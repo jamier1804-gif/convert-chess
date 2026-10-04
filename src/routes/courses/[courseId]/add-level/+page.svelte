@@ -11,13 +11,15 @@
   // src/lib/courses/customLevels.ts (and its two call sites) + the
   // custom_levels table when you're done using it.
   //
-  // A "level" can hold several examples (several pasted PGNs). There's no
-  // multi-position Line in the data model — each example is saved as its
-  // own ordinary custom_levels row (own id, own name suffixed "Example N
-  // of M"), which the course listing and Learn page already chain
-  // seamlessly via the existing "Next level" flow. That's also why editing
-  // an existing level always edits one example at a time: each row is
-  // independent once saved.
+  // A "level" can hold several examples (several pasted PGNs). Each example
+  // is still saved as its own ordinary custom_levels row (own id, own name
+  // suffixed "Example N of M") — there's no multi-position Line in the data
+  // model — but rows from one save batch share a sequenceId/sequenceIndex/
+  // sequenceCount (see types.ts Line fields) so only the first one appears
+  // on the course page, and the Learn page's "Continue" button chains
+  // straight into the next example without a full completion screen. See
+  // supabase/20261005_custom_levels_sequence.sql. Editing an existing level
+  // always edits one example at a time: each row is independent once saved.
 
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
@@ -45,6 +47,13 @@
     startFen: string;
     sideToMove: 'white' | 'black';
     completionText: string;
+    // Only set when this example was loaded from an existing saved row
+    // that's already part of a sequence — preserved on re-save so editing
+    // one example of a multi-example level doesn't detach it from the
+    // chain (see save()).
+    sequenceId?: string;
+    sequenceIndex?: number;
+    sequenceCount?: number;
   }
 
   interface SavedLevel {
@@ -55,6 +64,9 @@
     sideToMove: 'white' | 'black';
     completionText: string;
     mainLine: StepDraft[];
+    sequenceId?: string;
+    sequenceIndex?: number;
+    sequenceCount?: number;
   }
 
   function freshExample(): ExampleDraft {
@@ -198,6 +210,9 @@
       startFen: level.startFen,
       sideToMove: level.sideToMove,
       completionText: level.completionText,
+      sequenceId: level.sequenceId,
+      sequenceIndex: level.sequenceIndex,
+      sequenceCount: level.sequenceCount,
     }];
     savedOk = false;
     saveError = '';
@@ -227,6 +242,13 @@
         const ex = valid[i];
         const exLineId = multi ? `${slugify(lineIdBase)}-${i + 1}` : slugify(lineIdBase);
         const exName = multi ? `${name.trim()} (Example ${i + 1} of ${valid.length})` : name.trim();
+        // Saving several examples at once always (re)writes the sequence
+        // fields as a fresh group. Saving just one preserves whatever
+        // sequence fields it already had (e.g. editing example 2 of 3 from
+        // the list below) instead of detaching it from its chain.
+        const sequenceId = multi ? slugify(lineIdBase) : (ex.sequenceId ?? null);
+        const sequenceIndex = multi ? i + 1 : (ex.sequenceIndex ?? null);
+        const sequenceCount = multi ? valid.length : (ex.sequenceCount ?? null);
         const res = await fetch('/api/custom-levels', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -239,6 +261,9 @@
             sideToMove: ex.sideToMove,
             completionText: ex.completionText,
             mainLine: ex.steps,
+            sequenceId,
+            sequenceIndex,
+            sequenceCount,
           }),
         });
         if (!res.ok) {
@@ -292,7 +317,9 @@
         {#each existingLevels as lvl (lvl.id)}
           <li>
             <a href={`/courses/${courseId}/${lvl.id}/learn`} target="_blank" rel="noopener">{lvl.name}</a>
-            <span class="muted">({lvl.id}, {lvl.mainLine.length} plies)</span>
+            <span class="muted">
+              ({lvl.id}, {lvl.mainLine.length} plies{#if lvl.sequenceCount}, example {lvl.sequenceIndex} of {lvl.sequenceCount}{#if lvl.sequenceIndex !== 1} — not on the course page, reached via Continue{/if}{/if})
+            </span>
             <button type="button" class="link-btn" on:click={() => loadForEdit(lvl)}>Edit</button>
             <button type="button" class="link-btn danger" on:click={() => removeLevel(lvl.id)}>Delete</button>
           </li>
@@ -303,7 +330,7 @@
 
   <section class="builder">
     <h2>1. Level details</h2>
-    <p class="muted">One level can hold several examples (several pasted PGNs) — each is saved as its own level in a row, named "Example 1 of N", "Example 2 of N", etc., so the player clicks straight through them.</p>
+    <p class="muted">One level can hold several examples (several pasted PGNs) — they show up as one compact entry on the course page, and the player clicks "Continue" at the end of each example to move straight into the next.</p>
     <label>
       Name
       <input type="text" bind:value={name} placeholder="e.g. My Queen vs Rook escape" />

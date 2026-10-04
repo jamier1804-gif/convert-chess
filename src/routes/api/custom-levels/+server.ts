@@ -6,8 +6,13 @@
 //
 // GET    /api/custom-levels?courseId=X             → { levels: Line[] }
 // POST   /api/custom-levels { courseId, lineId, name, techniqueSummary,
-//                              startFen, sideToMove, mainLine, completionText }
+//                              startFen, sideToMove, mainLine, completionText,
+//                              sequenceId?, sequenceIndex?, sequenceCount? }
 //        → { ok: true }
+// sequenceId/sequenceIndex/sequenceCount (see supabase/
+// 20261005_custom_levels_sequence.sql) chain several examples saved under
+// one level into one compact Learn entry — set by the builder only when
+// it saves more than one example at once.
 // DELETE /api/custom-levels?courseId=X&lineId=Y     → { ok: true }
 //
 // The client builds `mainLine` itself (via chess.js walking the pasted PGN)
@@ -61,7 +66,7 @@ export const GET: RequestHandler = async ({ url }) => {
 
   const { data, error: readErr } = await supabase
     .from('custom_levels')
-    .select('line_id, name, technique_summary, start_fen, side_to_move, main_line, completion_text')
+    .select('line_id, name, technique_summary, start_fen, side_to_move, main_line, completion_text, sequence_id, sequence_index, sequence_count')
     .eq('course_id', courseId)
     .order('created_at', { ascending: true });
   if (readErr) throw error(500, `custom levels read: ${readErr.message}`);
@@ -79,6 +84,9 @@ export const GET: RequestHandler = async ({ url }) => {
       planCheckpoints: [],
       mainLine: row.main_line,
       variants: [],
+      sequenceId: row.sequence_id ?? undefined,
+      sequenceIndex: row.sequence_index ?? undefined,
+      sequenceCount: row.sequence_count ?? undefined,
     })),
   });
 };
@@ -93,6 +101,9 @@ export const POST: RequestHandler = async ({ request }) => {
   const sideToMove = body?.sideToMove;
   const mainLine = body?.mainLine;
   const completionText = body?.completionText ?? '';
+  const sequenceId = body?.sequenceId ?? null;
+  const sequenceIndex = body?.sequenceIndex ?? null;
+  const sequenceCount = body?.sequenceCount ?? null;
 
   if (!ID_RE.test(courseId ?? '')) throw error(400, 'courseId required');
   if (!ID_RE.test(lineId ?? '')) throw error(400, 'lineId required');
@@ -103,6 +114,9 @@ export const POST: RequestHandler = async ({ request }) => {
   if (typeof completionText !== 'string' || completionText.length > MAX_TEXT) throw error(400, 'completionText too long');
   if (!Array.isArray(mainLine) || mainLine.length === 0 || mainLine.length > MAX_PLIES) throw error(400, `mainLine must be 1-${MAX_PLIES} steps`);
   if (!mainLine.every(validStep)) throw error(400, 'mainLine contains an invalid step');
+  if (sequenceId !== null && !ID_RE.test(sequenceId)) throw error(400, 'sequenceId must be a valid id');
+  if (sequenceIndex !== null && (typeof sequenceIndex !== 'number' || !Number.isInteger(sequenceIndex) || sequenceIndex < 1)) throw error(400, 'sequenceIndex must be a positive integer');
+  if (sequenceCount !== null && (typeof sequenceCount !== 'number' || !Number.isInteger(sequenceCount) || sequenceCount < 1)) throw error(400, 'sequenceCount must be a positive integer');
 
   const { error: upErr } = await supabase
     .from('custom_levels')
@@ -116,6 +130,9 @@ export const POST: RequestHandler = async ({ request }) => {
         side_to_move: sideToMove,
         main_line: mainLine,
         completion_text: completionText,
+        sequence_id: sequenceId,
+        sequence_index: sequenceIndex,
+        sequence_count: sequenceCount,
         updated_at: new Date().toISOString(),
       },
       { onConflict: 'course_id,line_id' },

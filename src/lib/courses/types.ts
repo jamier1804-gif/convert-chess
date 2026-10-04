@@ -76,6 +76,18 @@ export interface Line {
   mainLine: MainLineStep[];
   planCheckpoints: PlanCheckpoint[];
   variants: Variant[];
+  // Chains several Lines into one compact Learn-page entry (e.g. several
+  // pasted-PGN examples under one custom level): only set by
+  // src/routes/courses/[courseId]/add-level — no generated course uses
+  // these. When set, reaching the end of this Line's mainLine shows a
+  // lightweight "Continue" instead of the full completion screen, as long
+  // as sequenceIndex < sequenceCount; the Learn page finds the next member
+  // via another Line in the same Course sharing this sequenceId with
+  // sequenceIndex + 1. Only the first member (sequenceIndex === 1) should
+  // ever appear in a Course's learnLineIds.
+  sequenceId?: string;
+  sequenceIndex?: number;
+  sequenceCount?: number;
 }
 
 export interface PlanCheckpoint {

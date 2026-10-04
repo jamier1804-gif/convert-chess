@@ -35,7 +35,10 @@
   export let data: { course: Course };
 
   const courseId = $page.params.courseId as string;
-  const lineId = $page.params.lineId as string;
+  // Mutable: continueSequence() below advances this (and `line`) in place,
+  // without a route change, when the current Line is one example of a
+  // multi-example custom level (see Line.sequenceId in $lib/courses/types).
+  let lineId = $page.params.lineId as string;
   // Temporary authoring mode while the coaching copy is rewritten across
   // the full catalog. Deliberately hardcoded ON for every visitor right
   // now (a live, open, no-login coach-text editor) — a short-lived product
@@ -63,7 +66,7 @@
     lines: Record<string, LineCopyDraft>;
   }
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'stage-break' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'stage-break' | 'example-complete' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
   // the FEN alone, independently of static/course-review-flags.json (which
@@ -156,18 +159,37 @@
     }
     const next = currentStep();
     if (!next) {
+      // A multi-example custom level: more examples left in this line's
+      // sequence, so pause on a lightweight "Continue" instead of the full
+      // completion screen — see continueSequence() and Line.sequenceId.
+      if (line?.sequenceId && line.sequenceIndex && line.sequenceCount && line.sequenceIndex < line.sequenceCount) {
+        const hasNext = course?.lines.some(
+          (candidate) => candidate.sequenceId === line!.sequenceId && candidate.sequenceIndex === line!.sequenceIndex! + 1,
+        );
+        if (hasNext) {
+          phase = 'example-complete';
+          void resetPanelScroll();
+          return;
+        }
+      }
+
       phase = 'complete';
       void resetPanelScroll();
       celebrateLessonComplete();
       if (line) {
-        markLearnComplete(courseId, lineId);
-        const completedIndex = learnLines.findIndex((candidate) => candidate.id === lineId);
+        // A multi-example level is only ever listed on the course page
+        // under its first example's id (see customLevels.ts) — progress,
+        // "next level" and analytics all need to key off that entry id
+        // even while the player is actually sitting on the last example.
+        const progressLineId = line.sequenceId ?? lineId;
+        markLearnComplete(courseId, progressLineId);
+        const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         rememberCourseHref(followingLine
           ? `/courses/${courseId}/${followingLine.id}/learn`
           : `/courses/${courseId}/practice`);
-        track('course_learn_completed', { courseId, lineId });
-        track('activation_completed', { kind: 'course', course_id: courseId, line_id: lineId });
+        track('course_learn_completed', { courseId, lineId: progressLineId });
+        track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
       }
       return;
     }
@@ -448,6 +470,71 @@
     URL.revokeObjectURL(url);
   }
 
+  // Loads a Line into the board and starts it. Shared by the initial mount
+  // and by continueSequence() (below), which advances to the next example
+  // of a multi-example custom level in place, with no route change — the
+  // isInitial flag only gates the one-time engine mount/activation tracking.
+  async function loadLine(targetLine: Line, isInitial: boolean) {
+    line = targetLine;
+    lineId = targetLine.id;
+
+    // Never let an illegal position reach the board (AGENTS.md's whole
+    // reason for existing) — two independent checks, both before
+    // engine.loadFen, not after: the pre-generated manifest (cheap, but
+    // only as fresh as its last regeneration) and validatePosition()
+    // itself (works from the FEN alone, so it still catches a position
+    // the manifest doesn't know about yet).
+    const reviewFlags = await loadReviewFlags();
+    if (isLineUnderReview(reviewFlags, courseId, lineId)) {
+      phase = 'under-review';
+      return;
+    }
+    if (!validatePosition(line.startFen).valid) {
+      phase = 'guard-failed';
+      return;
+    }
+
+    rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
+    userSteps = line.mainLine.filter((s) => s.mover === 'white');
+    stepIndex = 0;
+    reviewIndex = 0;
+    userStepNumber = 0;
+    hintLevel = 0;
+    wrongAttempts = 0;
+    correctAlternativeSan = null;
+    lastStageBreakAt = 0;
+
+    // Board only exists in the DOM once phase leaves 'loading' — flip
+    // first, then tick, so boardEl is actually bound before we mount.
+    phase = 'auto';
+    if (isInitial) {
+      await tick();
+      if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
+      engine.setPremoveEnabled(false);
+    }
+    engine.loadFen(line.startFen);
+    engine.setOrientation('white');
+    engine.syncBoard();
+    // Count a real activation only after entitlement, content loading and
+    // board mounting have all succeeded. Page hits and locked previews are
+    // deliberately excluded.
+    track('course_learn_opened', { courseId, lineId, accessible: true });
+    if (isInitial) track('activation_started', { kind: 'course', course_id: courseId, line_id: lineId });
+    await playAutoSteps();
+  }
+
+  // Advances from one example of a multi-example custom level to the next
+  // (see Line.sequenceId in $lib/courses/types) — triggered by the
+  // "Continue" button on the 'example-complete' phase.
+  async function continueSequence() {
+    if (!line?.sequenceId || line.sequenceIndex == null) return;
+    const nextExample = course?.lines.find(
+      (candidate) => candidate.sequenceId === line!.sequenceId && candidate.sequenceIndex === line!.sequenceIndex! + 1,
+    ) ?? null;
+    if (!nextExample) return;
+    await loadLine(nextExample, false);
+  }
+
   onMount(async () => {
     try {
       void loadCopyDraft();
@@ -457,8 +544,8 @@
         if (user && !get(tierState).loaded) await loadUserTier(user.id);
         if (!get(isPremium)) { phase = 'premium-locked'; return; }
       }
-      line = course?.lines.find((l) => l.id === lineId) ?? null;
-      if (!line) {
+      const initialLine = course?.lines.find((l) => l.id === lineId) ?? null;
+      if (!initialLine) {
         // A deployed course rewrite can remove old line ids while Safari's
         // back-forward cache still holds the previous course listing. Recover
         // stale bookmarked/cached lesson links with a full navigation so the
@@ -466,41 +553,7 @@
         window.location.replace(`/courses/${courseId}?content=latest`);
         return;
       }
-
-      // Never let an illegal position reach the board (AGENTS.md's whole
-      // reason for existing) — two independent checks, both before
-      // engine.loadFen, not after: the pre-generated manifest (cheap, but
-      // only as fresh as its last regeneration) and validatePosition()
-      // itself (works from the FEN alone, so it still catches a position
-      // the manifest doesn't know about yet).
-      const reviewFlags = await loadReviewFlags();
-      if (isLineUnderReview(reviewFlags, courseId, lineId)) {
-        phase = 'under-review';
-        return;
-      }
-      if (!validatePosition(line.startFen).valid) {
-        phase = 'guard-failed';
-        return;
-      }
-
-      rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
-      userSteps = line.mainLine.filter((s) => s.mover === 'white');
-
-      // Board only exists in the DOM once phase leaves 'loading' — flip
-      // first, then tick, so boardEl is actually bound before we mount.
-      phase = 'auto';
-      await tick();
-      if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
-      engine.setPremoveEnabled(false);
-      engine.loadFen(line.startFen);
-      engine.setOrientation('white');
-      engine.syncBoard();
-      // Count a real activation only after entitlement, content loading and
-      // board mounting have all succeeded. Page hits and locked previews are
-      // deliberately excluded.
-      track('course_learn_opened', { courseId, lineId, accessible: true });
-      track('activation_started', { kind: 'course', course_id: courseId, line_id: lineId });
-      await playAutoSteps();
+      await loadLine(initialLine, true);
     } catch {
       phase = 'not-found';
     }
@@ -530,7 +583,11 @@
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
   $: learnLines = course ? courseLearnLines(course) : [];
-  $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === line!.id) : -1;
+  // A multi-example custom level is only ever listed under its first
+  // example's id (see customLevels.ts) — "Level N Complete!" and "Next
+  // level" need that entry id even while `line` is sitting on the last
+  // example, so resolve through sequenceId rather than line.id directly.
+  $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
   $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
   $: nextHref = nextLine
     ? `/courses/${courseId}/${nextLine.id}/learn`
@@ -628,7 +685,7 @@
         <div class="lesson-head">
           <span class="lesson-name">{line?.name}</span>
           <span class="lesson-progress">
-            {#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
+            {#if line?.sequenceCount}Example {line.sequenceIndex}/{line.sequenceCount} · {/if}{#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
           </span>
         </div>
         {#if copyEditMode}
@@ -677,6 +734,33 @@
               </label>
             </div>
           {/if}
+        {:else if phase === 'example-complete'}
+          <div class="bubble bubble-complete">
+            <img class="bubble-avatar" src="/logo1.png" alt="" />
+            <div class="bubble-text">
+              <strong>Example {line?.sequenceIndex} of {line?.sequenceCount} complete</strong>
+              {#each coachParagraphs(completionCopy) as paragraph}
+                <p>{paragraph}</p>
+              {/each}
+            </div>
+          </div>
+          {#if copyEditMode}
+            <div class="copy-editor">
+              <div class="copy-editor-head">
+                <strong>Edit completion message</strong>
+                <span>Autosaved</span>
+              </div>
+              <label>
+                <span>Completion text</span>
+                <textarea
+                  rows="5"
+                  value={completionCopy}
+                  on:input={(event) => updateCompletionCopy(event.currentTarget.value)}
+                ></textarea>
+              </label>
+            </div>
+          {/if}
+          <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <img class="bubble-avatar" src="/logo1.png" alt="" />

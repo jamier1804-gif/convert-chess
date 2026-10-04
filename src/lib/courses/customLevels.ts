@@ -20,9 +20,13 @@ export async function mergeCustomLevels(course: Course, fetchFn: typeof fetch): 
     const newLines = levels.filter((l) => !existingIds.has(l.id));
     if (!newLines.length) return course;
 
-    const learnLineIds = course.learnLineIds?.length
-      ? [...course.learnLineIds, ...newLines.map((l) => l.id)]
-      : course.learnLineIds;
+    // A multi-example level saves one row per example, chained via
+    // sequenceId/sequenceIndex (see types.ts) — only the first example
+    // should appear as its own row on the course listing; the rest are
+    // reached via "Continue" inside the Learn page, not the course page.
+    const entryLines = newLines.filter((l) => !l.sequenceIndex || l.sequenceIndex === 1);
+    const baseLearnLineIds = course.learnLineIds?.length ? course.learnLineIds : course.lines.map((l) => l.id);
+    const learnLineIds = [...baseLearnLineIds, ...entryLines.map((l) => l.id)];
 
     return { ...course, lines: [...course.lines, ...newLines], learnLineIds };
   } catch {
