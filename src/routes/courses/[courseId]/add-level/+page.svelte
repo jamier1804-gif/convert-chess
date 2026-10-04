@@ -52,7 +52,10 @@
       loadingExisting = false;
     }
   }
-  onMount(loadExisting);
+  onMount(() => {
+    restoreDraft();
+    loadExisting();
+  });
 
   let lineId = '';
   let name = '';
@@ -72,6 +75,55 @@
     return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
   }
   $: if (name && !lineId) lineId = slugify(name);
+
+  // Autosave the in-progress draft to this browser so a wrong URL, a
+  // refresh, or navigating away mid-edit never loses the explanations
+  // you've already written. Restored on mount below, cleared once a save
+  // to the server actually succeeds.
+  const DRAFT_KEY = `custom-level-draft:${courseId}`;
+  let restoredDraftNotice = false;
+  let draftSaveTimer: ReturnType<typeof setTimeout>;
+
+  function persistDraft() {
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = setTimeout(() => {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({
+          lineId, name, techniqueSummary, completionText, pgnInput, steps, startFen, sideToMove,
+        }));
+      } catch { /* storage full/unavailable — draft just won't survive, not fatal */ }
+    }, 300);
+  }
+  $: draftSnapshot = { lineId, name, techniqueSummary, completionText, pgnInput, steps, startFen, sideToMove };
+  $: if (draftSnapshot.pgnInput || draftSnapshot.steps.length) persistDraft();
+
+  function restoreDraft() {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      lineId = d.lineId ?? '';
+      name = d.name ?? '';
+      techniqueSummary = d.techniqueSummary ?? '';
+      completionText = d.completionText ?? '';
+      pgnInput = d.pgnInput ?? '';
+      steps = d.steps ?? [];
+      startFen = d.startFen ?? '';
+      sideToMove = d.sideToMove ?? 'white';
+      if (steps.length) restoredDraftNotice = true;
+    } catch { /* ignore a corrupt draft */ }
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
+  }
+
+  function discardDraft() {
+    clearDraft();
+    lineId = ''; name = ''; techniqueSummary = ''; completionText = '';
+    pgnInput = ''; steps = []; startFen = ''; sideToMove = 'white';
+    restoredDraftNotice = false;
+  }
 
   function parsePgn() {
     parseError = '';
@@ -163,6 +215,7 @@
         return;
       }
       savedOk = true;
+      clearDraft();
       await loadExisting();
     } finally {
       saving = false;
@@ -179,10 +232,19 @@
 
 <div class="page-root">
   <p class="temp-banner">
-    Temporary admin tool — not linked from anywhere else. Builds a level for
-    <strong>{courseId}</strong> from a pasted PGN/FEN, with your own per-move
-    explanations.
+    Temporary admin tool — not linked from anywhere else. Adding a level to
+    course: <strong>{courseId}</strong>. If that's not the course you meant,
+    fix the URL before you type anything — switching courses here does not
+    move your draft.
   </p>
+
+  {#if restoredDraftNotice}
+    <p class="draft-banner">
+      Restored an unsaved draft from this browser ({steps.length} plies, "{name || 'untitled'}").
+      <button type="button" class="link-btn" on:click={() => (restoredDraftNotice = false)}>Keep editing</button>
+      <button type="button" class="link-btn danger" on:click={discardDraft}>Discard it</button>
+    </p>
+  {/if}
 
   <section class="existing" class:empty={!loadingExisting && existingLevels.length === 0}>
     <h2>Existing custom levels on this course</h2>
@@ -271,6 +333,11 @@
     background: #241b0a; border: 1px solid #4a3a16; color: #e8c97a;
     border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; line-height: 1.5;
   }
+  .draft-banner {
+    margin-top: 10px; background: #0e1c13; border: 1px solid #1f4030; color: #9adfb6;
+    border-radius: 10px; padding: 12px 16px; font-size: 0.85rem; line-height: 1.5;
+  }
+  .draft-banner .link-btn { margin-left: 10px; }
   h2 { font-size: 1.05rem; font-weight: 800; margin: 28px 0 10px; color: #f2f0ec; }
   .muted { color: #8a877e; font-size: 0.82rem; }
   .existing { margin-top: 20px; padding: 16px; border: 1px solid #2b2925; border-radius: 12px; background: #141210; }
