@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { loadReviewFlags } from '$lib/courses/reviewFlags';
+import { mergeCustomLevels } from '$lib/courses/customLevels';
 import type { TracksFile } from '$lib/courses/types';
 import type { PageLoad } from './$types';
 
@@ -7,7 +8,8 @@ export const load: PageLoad = async ({ fetch, params }) => {
   const response = await fetch(`/courses/${params.courseId}.json`);
   if (response.ok) {
     const reviewFlags = await loadReviewFlags(fetch);
-    return { course: await response.json(), listing: null, reviewFlags };
+    const course = await mergeCustomLevels(await response.json(), fetch);
+    return { course, listing: null, reviewFlags };
   }
 
   const tracksResponse = await fetch('/tracks.json');
