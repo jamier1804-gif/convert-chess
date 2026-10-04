@@ -14,7 +14,16 @@
           "lineIds": [
             "rule-of-the-square-box",
             "rule-of-the-square-double-step",
-            "opposition-white-to-move",
+            "opposition-white-to-move"
+          ]
+        },
+        {
+          "id": "distant-opposition",
+          "title": "Distant Opposition",
+          "description": "Learn how to control king-and-pawn endings by taking the opposition from a distance.",
+          "available": true,
+          "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "lineIds": [
             "distant-opposition-intro"
           ]
         },

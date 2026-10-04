@@ -547,7 +547,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   ) return pawnSquareRuleVisuals(step);
   if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
   if (courseId === 'breakthrough') return breakthroughVisuals(step);
-  if (courseId === 'pawn-endgame-fundamentals' && line.id === 'distant-opposition-intro') return distantOppositionIntroVisuals(line, step);
+  if (courseId === 'distant-opposition') return distantOppositionIntroVisuals(line, step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
