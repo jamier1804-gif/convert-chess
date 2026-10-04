@@ -13,7 +13,8 @@
           "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
           "lineIds": [
             "rule-of-the-square-box",
-            "rule-of-the-square-double-step"
+            "rule-of-the-square-double-step",
+            "opposition-white-to-move"
           ]
         },
         {

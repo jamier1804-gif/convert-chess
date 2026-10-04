@@ -5,7 +5,8 @@
   "description": "The core rules for judging pawn races, winning with the king, and promoting a passed pawn.",
   "learnLineIds": [
     "rule-of-the-square-box",
-    "rule-of-the-square-double-step"
+    "rule-of-the-square-double-step",
+    "opposition-white-to-move"
   ],
   "lines": [
     {
@@ -223,6 +224,132 @@
           "transform": "nudge-bk-0,1"
         }
       ]
+    },
+    {
+      "id": "opposition-white-to-move",
+      "name": "Level 3 — Opposition — White to Move",
+      "techniqueSummary": "With White to move, Black can answer every king advance by taking the opposition and hold the draw.",
+      "distinctnessNote": "User-supplied opposition line in which accurate defence funnels White into a final stalemate despite the advanced pawn.",
+      "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg5",
+          "moveUci": "f5g5",
+          "fenBefore": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1",
+          "fenAfter": "8/5k2/8/6K1/5P2/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "f5g5"
+          ],
+          "coachText": "White has to move first, allowing Black to answer the king’s approach and take the opposition. Begin the attempt by stepping closer. Play Kg5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "8/5k2/8/6K1/5P2/8/8/8 b - - 1 1",
+          "fenAfter": "8/6k1/8/6K1/5P2/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "f5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/6k1/8/6K1/5P2/8/8/8 w - - 2 2",
+          "fenAfter": "8/6k1/8/5PK1/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "f4f5"
+          ],
+          "coachText": "Advance the pawn while the kings remain locked in their opposition battle. Play f5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g7f7",
+          "fenBefore": "8/6k1/8/5PK1/8/8/8/8 b - - 0 2",
+          "fenAfter": "8/5k2/8/5PK1/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "f6",
+          "moveUci": "f5f6",
+          "fenBefore": "8/5k2/8/5PK1/8/8/8/8 w - - 1 3",
+          "fenAfter": "8/5k2/5P2/6K1/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "Keep pushing, but notice that Black’s king continues to meet White’s king from the key file. Play f6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "f7f8",
+          "fenBefore": "8/5k2/5P2/6K1/8/8/8/8 b - - 0 3",
+          "fenAfter": "5k2/8/5P2/6K1/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "g5g6",
+          "fenBefore": "5k2/8/5P2/6K1/8/8/8/8 w - - 1 4",
+          "fenAfter": "5k2/8/5PK1/8/8/8/8/8 b - - 2 4",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "Bring the king forward to support the pawn. Black still has the defensive opposition. Play Kg6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "f8g8",
+          "fenBefore": "5k2/8/5PK1/8/8/8/8/8 b - - 2 4",
+          "fenAfter": "6k1/8/5PK1/8/8/8/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "f7+",
+          "moveUci": "f6f7",
+          "fenBefore": "6k1/8/5PK1/8/8/8/8/8 w - - 3 5",
+          "fenAfter": "6k1/5P2/6K1/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "Push with check and force Black back in front of the pawn. Play f7+."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g8f8",
+          "fenBefore": "6k1/5P2/6K1/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "5k2/5P2/6K1/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "5k2/5P2/6K1/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "5k2/5P2/5K2/8/8/8/8/8 b - - 2 6",
+          "acceptedMoves": [
+            "g6f6"
+          ],
+          "coachText": "White cannot make progress without giving Black a move. This final king step produces stalemate and confirms the draw. Play Kf6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.",
+      "variants": []
     }
   ]
 }

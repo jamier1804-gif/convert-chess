@@ -81,6 +81,7 @@ describe('lessonVisuals', () => {
   it('keeps the gold box visible on every learner move in both shipped Rule of the Square levels', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/pawn-endgame-fundamentals.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
+      if (!lesson.id.startsWith('rule-of-the-square-')) continue;
       lesson.mainLine.forEach((step, stepIndex) => {
         if (step.mover !== 'white') return;
         const visual = lessonVisuals('pawn-endgame-fundamentals', lesson, stepIndex, lineIndex);

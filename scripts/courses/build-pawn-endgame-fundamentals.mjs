@@ -1,10 +1,9 @@
 #!/usr/bin/env node
 
-// The first two deliberately simple Pawn Endgame Fundamentals levels.
-// Both positions and teaching lines were previously verified against the
-// local Syzygy tablebase in build-square-of-the-pawn.mjs. This smaller,
-// deterministic builder keeps the approved geometry and replays every move
-// with chess.js before writing the new curriculum's course file.
+// Deterministic Pawn Endgame Fundamentals course builder. The first two
+// positions were previously verified against the local Syzygy tablebase in
+// build-square-of-the-pawn.mjs; later user-supplied PGNs are replayed move by
+// move and checked for their claimed terminal result before being written.
 
 import { Chess } from 'chess.js';
 import { writeCourseJson } from './output.mjs';
@@ -53,6 +52,26 @@ const specs = [
       ['K7/8/8/k7/8/8/6P1/8 w - - 0 1', 'nudge-bk-0,1'],
     ],
   },
+  {
+    id: 'opposition-white-to-move',
+    name: 'Level 3 — Opposition — White to Move',
+    techniqueSummary: 'With White to move, Black can answer every king advance by taking the opposition and hold the draw.',
+    distinctnessNote: 'User-supplied opposition line in which accurate defence funnels White into a final stalemate despite the advanced pawn.',
+    startFen: '8/5k2/8/5K2/5P2/8/8/8 w - - 0 1',
+    expectedResult: 'draw',
+    terminal: 'stalemate',
+    moves: ['f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8', 'g5g6', 'f8g8', 'f6f7', 'g8f8', 'g6f6'],
+    coachText: {
+      1: 'White has to move first, allowing Black to answer the king’s approach and take the opposition. Begin the attempt by stepping closer. Play Kg5.',
+      3: 'Advance the pawn while the kings remain locked in their opposition battle. Play f5.',
+      5: 'Keep pushing, but notice that Black’s king continues to meet White’s king from the key file. Play f6.',
+      7: 'Bring the king forward to support the pawn. Black still has the defensive opposition. Play Kg6.',
+      9: 'Push with check and force Black back in front of the pawn. Play f7+.',
+      11: 'White cannot make progress without giving Black a move. This final king step produces stalemate and confirms the draw. Play Kf6.',
+    },
+    completionText: 'Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.',
+    variants: [],
+  },
 ];
 
 function buildLine(spec) {
@@ -80,6 +99,10 @@ function buildLine(spec) {
       } : {}),
     };
   });
+
+  if (spec.terminal === 'stalemate' && !game.isStalemate()) {
+    throw new Error(`${spec.id}: supplied line does not finish in stalemate`);
+  }
 
   return {
     id: spec.id,
@@ -112,4 +135,4 @@ const course = {
 };
 
 writeCourseJson('static/courses/pawn-endgame-fundamentals.json', course);
-process.stdout.write(`wrote ${course.lines.length} Rule of the Square levels\n`);
+process.stdout.write(`wrote ${course.lines.length} Pawn Endgame Fundamentals levels\n`);
