@@ -10,6 +10,14 @@
   // table. Delete this route + src/routes/api/custom-levels +
   // src/lib/courses/customLevels.ts (and its two call sites) + the
   // custom_levels table when you're done using it.
+  //
+  // A "level" can hold several examples (several pasted PGNs). There's no
+  // multi-position Line in the data model — each example is saved as its
+  // own ordinary custom_levels row (own id, own name suffixed "Example N
+  // of M"), which the course listing and Learn page already chain
+  // seamlessly via the existing "Next level" flow. That's also why editing
+  // an existing level always edits one example at a time: each row is
+  // independent once saved.
 
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
@@ -30,6 +38,15 @@
     coachPrompt: string;
   }
 
+  interface ExampleDraft {
+    pgnInput: string;
+    parseError: string;
+    steps: StepDraft[];
+    startFen: string;
+    sideToMove: 'white' | 'black';
+    completionText: string;
+  }
+
   interface SavedLevel {
     id: string;
     name: string;
@@ -38,6 +55,10 @@
     sideToMove: 'white' | 'black';
     completionText: string;
     mainLine: StepDraft[];
+  }
+
+  function freshExample(): ExampleDraft {
+    return { pgnInput: '', parseError: '', steps: [], startFen: '', sideToMove: 'white', completionText: '' };
   }
 
   let existingLevels: SavedLevel[] = [];
@@ -57,29 +78,33 @@
     loadExisting();
   });
 
-  let lineId = '';
+  let lineIdBase = '';
   let name = '';
   let techniqueSummary = '';
-  let completionText = '';
-  let pgnInput = '';
-  let parseError = '';
-  let steps: StepDraft[] = [];
-  let startFen = '';
-  let sideToMove: 'white' | 'black' = 'white';
+  let examples: ExampleDraft[] = [freshExample()];
 
   let saving = false;
   let saveError = '';
   let savedOk = false;
+  let savedLinks: { id: string; name: string }[] = [];
 
   function slugify(s: string): string {
     return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
   }
-  $: if (name && !lineId) lineId = slugify(name);
+  $: if (name && !lineIdBase) lineIdBase = slugify(name);
+
+  function addExample() {
+    examples = [...examples, freshExample()];
+  }
+  function removeExample(index: number) {
+    if (examples.length <= 1) return;
+    examples = examples.filter((_, i) => i !== index);
+  }
 
   // Autosave the in-progress draft to this browser so a wrong URL, a
   // refresh, or navigating away mid-edit never loses the explanations
-  // you've already written. Restored on mount below, cleared once a save
-  // to the server actually succeeds.
+  // you've already written. Restored on mount below, cleared only once a
+  // save to the server actually succeeds.
   const DRAFT_KEY = `custom-level-draft:${courseId}`;
   let restoredDraftNotice = false;
   let draftSaveTimer: ReturnType<typeof setTimeout>;
@@ -88,29 +113,23 @@
     clearTimeout(draftSaveTimer);
     draftSaveTimer = setTimeout(() => {
       try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({
-          lineId, name, techniqueSummary, completionText, pgnInput, steps, startFen, sideToMove,
-        }));
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ lineIdBase, name, techniqueSummary, examples }));
       } catch { /* storage full/unavailable — draft just won't survive, not fatal */ }
     }, 300);
   }
-  $: draftSnapshot = { lineId, name, techniqueSummary, completionText, pgnInput, steps, startFen, sideToMove };
-  $: if (draftSnapshot.pgnInput || draftSnapshot.steps.length) persistDraft();
+  $: draftSnapshot = { lineIdBase, name, techniqueSummary, examples };
+  $: if (draftSnapshot.examples.some((ex) => ex.pgnInput || ex.steps.length)) persistDraft();
 
   function restoreDraft() {
     try {
       const raw = localStorage.getItem(DRAFT_KEY);
       if (!raw) return;
       const d = JSON.parse(raw);
-      lineId = d.lineId ?? '';
+      lineIdBase = d.lineIdBase ?? '';
       name = d.name ?? '';
       techniqueSummary = d.techniqueSummary ?? '';
-      completionText = d.completionText ?? '';
-      pgnInput = d.pgnInput ?? '';
-      steps = d.steps ?? [];
-      startFen = d.startFen ?? '';
-      sideToMove = d.sideToMove ?? 'white';
-      if (steps.length) restoredDraftNotice = true;
+      examples = Array.isArray(d.examples) && d.examples.length ? d.examples : [freshExample()];
+      if (examples.some((ex) => ex.steps.length)) restoredDraftNotice = true;
     } catch { /* ignore a corrupt draft */ }
   }
 
@@ -120,40 +139,42 @@
 
   function discardDraft() {
     clearDraft();
-    lineId = ''; name = ''; techniqueSummary = ''; completionText = '';
-    pgnInput = ''; steps = []; startFen = ''; sideToMove = 'white';
+    lineIdBase = ''; name = ''; techniqueSummary = '';
+    examples = [freshExample()];
     restoredDraftNotice = false;
   }
 
-  function parsePgn() {
-    parseError = '';
-    steps = [];
-    if (!pgnInput.trim()) { parseError = 'Paste a PGN first.'; return; }
+  function parseExample(index: number) {
+    const ex = examples[index];
+    ex.parseError = '';
+    ex.steps = [];
+    if (!ex.pgnInput.trim()) { ex.parseError = 'Paste a PGN first.'; examples = examples; return; }
 
     const game = new Chess();
     try {
-      game.loadPgn(pgnInput.trim());
+      game.loadPgn(ex.pgnInput.trim());
     } catch {
       // Not real PGN movetext (or chess.com gave us a bare FEN) — try
       // treating the whole input as a starting FEN with no moves.
       try {
-        game.load(pgnInput.trim());
+        game.load(ex.pgnInput.trim());
       } catch {
-        parseError = "Couldn't parse that as PGN or FEN. Paste the PGN export from chess.com's analysis board (Share → PGN).";
+        ex.parseError = "Couldn't parse that as PGN or FEN. Paste the PGN export from chess.com's analysis board (Share → PGN).";
+        examples = examples;
         return;
       }
     }
 
     const history = game.history({ verbose: true });
     if (history.length === 0) {
-      parseError = 'No moves found — this looks like a single position, not a game. This builder needs at least one move.';
+      ex.parseError = 'No moves found — this looks like a single position, not a game. This builder needs at least one move.';
+      examples = examples;
       return;
     }
 
-    startFen = history[0].before;
-    sideToMove = startFen.split(' ')[1] === 'b' ? 'black' : 'white';
-
-    steps = history.map((m, i) => ({
+    ex.startFen = history[0].before;
+    ex.sideToMove = ex.startFen.split(' ')[1] === 'b' ? 'black' : 'white';
+    ex.steps = history.map((m, i) => ({
       ply: i + 1,
       mover: m.color === 'w' ? 'white' : 'black',
       moveSan: m.san,
@@ -163,18 +184,21 @@
       coachText: '',
       coachPrompt: '',
     }));
+    examples = examples;
   }
 
   function loadForEdit(level: SavedLevel) {
-    lineId = level.id;
+    lineIdBase = level.id;
     name = level.name;
     techniqueSummary = level.techniqueSummary;
-    completionText = level.completionText;
-    startFen = level.startFen;
-    sideToMove = level.sideToMove;
-    steps = level.mainLine.map((s) => ({ ...s, coachText: s.coachText ?? '', coachPrompt: s.coachPrompt ?? '' }));
-    pgnInput = '';
-    parseError = '';
+    examples = [{
+      pgnInput: '',
+      parseError: '',
+      steps: level.mainLine.map((s) => ({ ...s, coachText: s.coachText ?? '', coachPrompt: s.coachPrompt ?? '' })),
+      startFen: level.startFen,
+      sideToMove: level.sideToMove,
+      completionText: level.completionText,
+    }];
     savedOk = false;
     saveError = '';
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -189,32 +213,43 @@
   async function save() {
     saveError = '';
     savedOk = false;
-    if (!lineId.trim()) { saveError = 'Level id is required.'; return; }
+    savedLinks = [];
+    if (!lineIdBase.trim()) { saveError = 'Level id is required.'; return; }
     if (!name.trim()) { saveError = 'Name is required.'; return; }
-    if (steps.length === 0) { saveError = 'Parse a PGN first.'; return; }
+    const valid = examples.filter((ex) => ex.steps.length > 0);
+    if (valid.length === 0) { saveError = 'Parse at least one PGN first.'; return; }
 
     saving = true;
     try {
-      const res = await fetch('/api/custom-levels', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          courseId,
-          lineId: slugify(lineId),
-          name: name.trim(),
-          techniqueSummary,
-          startFen,
-          sideToMove,
-          completionText,
-          mainLine: steps,
-        }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        saveError = body?.message ?? `Save failed (${res.status})`;
-        return;
+      const multi = valid.length > 1;
+      const links: { id: string; name: string }[] = [];
+      for (let i = 0; i < valid.length; i++) {
+        const ex = valid[i];
+        const exLineId = multi ? `${slugify(lineIdBase)}-${i + 1}` : slugify(lineIdBase);
+        const exName = multi ? `${name.trim()} (Example ${i + 1} of ${valid.length})` : name.trim();
+        const res = await fetch('/api/custom-levels', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            courseId,
+            lineId: exLineId,
+            name: exName,
+            techniqueSummary,
+            startFen: ex.startFen,
+            sideToMove: ex.sideToMove,
+            completionText: ex.completionText,
+            mainLine: ex.steps,
+          }),
+        });
+        if (!res.ok) {
+          const body = await res.json().catch(() => null);
+          saveError = `Example ${i + 1}: ${body?.message ?? `save failed (${res.status})`}`;
+          return;
+        }
+        links.push({ id: exLineId, name: exName });
       }
       savedOk = true;
+      savedLinks = links;
       clearDraft();
       await loadExisting();
     } finally {
@@ -240,7 +275,7 @@
 
   {#if restoredDraftNotice}
     <p class="draft-banner">
-      Restored an unsaved draft from this browser ({steps.length} plies, "{name || 'untitled'}").
+      Restored an unsaved draft from this browser ({examples.length} example{examples.length === 1 ? '' : 's'}, "{name || 'untitled'}").
       <button type="button" class="link-btn" on:click={() => (restoredDraftNotice = false)}>Keep editing</button>
       <button type="button" class="link-btn danger" on:click={discardDraft}>Discard it</button>
     </p>
@@ -267,65 +302,84 @@
   </section>
 
   <section class="builder">
-    <h2>1. Paste your PGN</h2>
-    <p class="muted">From chess.com: open the analysis board → Share → PGN. Include the <code>[FEN]</code> header if the game didn't start from the normal position — it's parsed automatically.</p>
-    <textarea bind:value={pgnInput} rows="8" placeholder={'1. e4 e5 2. Nf3 ...'}></textarea>
-    <button type="button" on:click={parsePgn}>Parse moves</button>
-    {#if parseError}<p class="error">{parseError}</p>{/if}
+    <h2>1. Level details</h2>
+    <p class="muted">One level can hold several examples (several pasted PGNs) — each is saved as its own level in a row, named "Example 1 of N", "Example 2 of N", etc., so the player clicks straight through them.</p>
+    <label>
+      Name
+      <input type="text" bind:value={name} placeholder="e.g. My Queen vs Rook escape" />
+    </label>
+    <label>
+      Level id (used in the URL, and as a prefix if there's more than one example)
+      <input type="text" bind:value={lineIdBase} />
+    </label>
+    <label>
+      Technique summary <span class="muted">(shown under the title on the course page, shared by every example)</span>
+      <input type="text" bind:value={techniqueSummary} />
+    </label>
 
-    {#if steps.length > 0}
-      <h2>2. Level details</h2>
-      <label>
-        Name
-        <input type="text" bind:value={name} placeholder="e.g. My Queen vs Rook escape" />
-      </label>
-      <label>
-        Level id (used in the URL)
-        <input type="text" bind:value={lineId} />
-      </label>
-      <label>
-        Technique summary <span class="muted">(shown under the title on the course page)</span>
-        <input type="text" bind:value={techniqueSummary} />
-      </label>
-      <label>
-        Completion text <span class="muted">(shown when the level is finished)</span>
-        <textarea bind:value={completionText} rows="2"></textarea>
-      </label>
+    <h2>2. Examples</h2>
+    {#each examples as example, index (index)}
+      <div class="example-block">
+        <div class="example-head">
+          <strong>Example {index + 1}{examples.length > 1 ? ` of ${examples.length}` : ''}</strong>
+          {#if examples.length > 1}
+            <button type="button" class="link-btn danger" on:click={() => removeExample(index)}>Remove this example</button>
+          {/if}
+        </div>
 
-      <h2>3. Explain each move</h2>
-      <p class="muted">{steps.length} plies parsed, starting as {sideToMove} to move. Black's moves play automatically — the Learn page never shows an explanation for them, so there's nothing to write here for those.</p>
-      <div class="steps">
-        {#each steps as step (step.ply)}
-          <div class="step-row" class:step-row-auto={step.mover === 'black'}>
-            <div class="step-board"><MiniBoard fen={step.fenBefore} size={84} /></div>
-            <div class="step-fields">
-              <div class="step-move">
-                Ply {step.ply} — {step.mover} plays <strong>{step.moveSan}</strong>
-                {#if step.mover === 'black'}<span class="muted">(auto-played)</span>{/if}
+        <label>
+          Paste PGN <span class="muted">(chess.com: analysis board → Share → PGN. Include <code>[FEN]</code> if it's not a normal start — parsed automatically.)</span>
+          <textarea bind:value={example.pgnInput} rows="6" placeholder={'1. e4 e5 2. Nf3 ...'}></textarea>
+        </label>
+        <button type="button" on:click={() => parseExample(index)}>Parse moves</button>
+        {#if example.parseError}<p class="error">{example.parseError}</p>{/if}
+
+        {#if example.steps.length > 0}
+          <label>
+            Completion text for this example <span class="muted">(shown when it's finished)</span>
+            <textarea bind:value={example.completionText} rows="2"></textarea>
+          </label>
+
+          <p class="muted">{example.steps.length} plies parsed, starting as {example.sideToMove} to move. Black's moves play automatically — the Learn page never shows an explanation for them, so there's nothing to write here for those.</p>
+          <div class="steps">
+            {#each example.steps as step (step.ply)}
+              <div class="step-row" class:step-row-auto={step.mover === 'black'}>
+                <div class="step-board"><MiniBoard fen={step.fenBefore} size={84} /></div>
+                <div class="step-fields">
+                  <div class="step-move">
+                    Ply {step.ply} — {step.mover} plays <strong>{step.moveSan}</strong>
+                    {#if step.mover === 'black'}<span class="muted">(auto-played)</span>{/if}
+                  </div>
+                  {#if step.mover === 'white'}
+                    <label>
+                      Coach text <span class="muted">(shown before this move)</span>
+                      <textarea bind:value={step.coachText} rows="2"></textarea>
+                    </label>
+                    <label>
+                      Coach prompt <span class="muted">(short nudge, optional)</span>
+                      <input type="text" bind:value={step.coachPrompt} />
+                    </label>
+                  {/if}
+                </div>
               </div>
-              {#if step.mover === 'white'}
-                <label>
-                  Coach text <span class="muted">(shown before this move)</span>
-                  <textarea bind:value={step.coachText} rows="2"></textarea>
-                </label>
-                <label>
-                  Coach prompt <span class="muted">(short nudge, optional)</span>
-                  <input type="text" bind:value={step.coachPrompt} />
-                </label>
-              {/if}
-            </div>
+            {/each}
           </div>
-        {/each}
+        {/if}
       </div>
+    {/each}
 
-      <h2>4. Save</h2>
-      <button type="button" on:click={save} disabled={saving}>{saving ? 'Saving…' : 'Save as level'}</button>
-      {#if saveError}<p class="error">{saveError}</p>{/if}
-      {#if savedOk}
-        <p class="success">
-          Saved. <a href={`/courses/${courseId}/${slugify(lineId)}/learn`} target="_blank" rel="noopener">Open the level →</a>
-        </p>
-      {/if}
+    <button type="button" class="btn-secondary" on:click={addExample}>+ Add another example</button>
+
+    <h2>3. Save</h2>
+    <button type="button" on:click={save} disabled={saving}>{saving ? 'Saving…' : `Save ${examples.filter((ex) => ex.steps.length > 0).length > 1 ? 'all examples' : 'as level'}`}</button>
+    {#if saveError}<p class="error">{saveError}</p>{/if}
+    {#if savedOk}
+      <p class="success">
+        Saved.
+        {#each savedLinks as link, i (link.id)}
+          {i > 0 ? ' · ' : ' '}<a href={`/courses/${courseId}/${link.id}/learn`} target="_blank" rel="noopener">Open {savedLinks.length > 1 ? `example ${i + 1}` : 'the level'} →</a>
+        {/each}
+      </p>
     {/if}
   </section>
 </div>
@@ -367,9 +421,16 @@
     font-weight: 800; padding: 10px 18px; border-radius: 10px; cursor: pointer; font-size: 0.88rem;
   }
   button:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-secondary { background: none; border: 1px dashed #3a3832; color: #c3c0b8; }
   .error { color: #e06a6a; font-size: 0.85rem; margin-top: 8px; }
   .success { color: #62db84; font-size: 0.88rem; margin-top: 10px; }
   .success a { color: inherit; text-decoration: underline; }
+
+  .example-block {
+    margin-top: 16px; padding: 14px 16px; border: 1px solid #2b2925; border-radius: 12px; background: #17160f;
+  }
+  .example-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .example-head strong { color: #f2f0ec; }
 
   .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
   .step-row {
