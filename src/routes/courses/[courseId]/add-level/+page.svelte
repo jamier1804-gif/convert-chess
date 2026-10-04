@@ -293,23 +293,26 @@
       </label>
 
       <h2>3. Explain each move</h2>
-      <p class="muted">{steps.length} plies parsed, starting as {sideToMove} to move.</p>
+      <p class="muted">{steps.length} plies parsed, starting as {sideToMove} to move. Black's moves play automatically — the Learn page never shows an explanation for them, so there's nothing to write here for those.</p>
       <div class="steps">
         {#each steps as step (step.ply)}
-          <div class="step-row">
+          <div class="step-row" class:step-row-auto={step.mover === 'black'}>
             <div class="step-board"><MiniBoard fen={step.fenBefore} size={84} /></div>
             <div class="step-fields">
               <div class="step-move">
                 Ply {step.ply} — {step.mover} plays <strong>{step.moveSan}</strong>
+                {#if step.mover === 'black'}<span class="muted">(auto-played)</span>{/if}
               </div>
-              <label>
-                Coach text <span class="muted">(shown before this move)</span>
-                <textarea bind:value={step.coachText} rows="2"></textarea>
-              </label>
-              <label>
-                Coach prompt <span class="muted">(short nudge, optional)</span>
-                <input type="text" bind:value={step.coachPrompt} />
-              </label>
+              {#if step.mover === 'white'}
+                <label>
+                  Coach text <span class="muted">(shown before this move)</span>
+                  <textarea bind:value={step.coachText} rows="2"></textarea>
+                </label>
+                <label>
+                  Coach prompt <span class="muted">(short nudge, optional)</span>
+                  <input type="text" bind:value={step.coachPrompt} />
+                </label>
+              {/if}
             </div>
           </div>
         {/each}
@@ -372,6 +375,8 @@
   .step-row {
     display: flex; gap: 14px; padding: 12px; border: 1px solid #2b2925; border-radius: 10px; background: #141210;
   }
+  .step-row-auto { opacity: 0.6; padding: 8px 12px; }
+  .step-row-auto .step-board { transform: scale(0.7); transform-origin: top left; }
   .step-board { flex-shrink: 0; }
   .step-fields { flex: 1; min-width: 0; }
   .step-move { font-size: 0.85rem; color: #c3c0b8; margin-bottom: 2px; }

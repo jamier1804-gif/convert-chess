@@ -335,7 +335,7 @@
 
       <div class="arena-panel" class:arena-panel-active={phase === 'thinking' || phase === 'playing'} bind:this={panelEl}>
         <div class="lesson-head">
-          <span class="lesson-name">Level {guidedLevelCount + 1} — Course Practice</span>
+          <span class="lesson-name">Course Practice</span>
           <span class="lesson-count">{queueIndex + 1} / {queue.length}</span>
         </div>
 

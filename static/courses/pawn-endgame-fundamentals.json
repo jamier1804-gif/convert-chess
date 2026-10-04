@@ -11,7 +11,7 @@
   "lines": [
     {
       "id": "rule-of-the-square-box",
-      "name": "Level 1 — Build the Square",
+      "name": "Build the Square",
       "techniqueSummary": "Picture the pawn’s square, watch it shrink after every push, and see an outside king lose the race.",
       "distinctnessNote": "Introduces the complete square overlay with an obviously distant king, then carries the pawn all the way to a queen.",
       "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
@@ -99,7 +99,7 @@
     },
     {
       "id": "rule-of-the-square-double-step",
-      "name": "Level 2 — Remember the Double Step",
+      "name": "Remember the Double Step",
       "techniqueSummary": "A pawn on its starting square may move two squares at once, so build the box using one fewer move to promotion.",
       "distinctnessNote": "In this tablebase-verified position g2-g4 is the only winning first move; g2-g3 merely draws, isolating the starting double-step as the deciding tempo.",
       "startFen": "K7/8/8/8/k7/8/6P1/8 w - - 0 1",
@@ -227,7 +227,7 @@
     },
     {
       "id": "opposition-white-to-move",
-      "name": "Level 3 — Opposition — White to Move",
+      "name": "Opposition — White to Move",
       "techniqueSummary": "With White to move, Black can answer every king advance by taking the opposition and hold the draw.",
       "distinctnessNote": "User-supplied opposition line in which accurate defence funnels White into a final stalemate despite the advanced pawn.",
       "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1",
