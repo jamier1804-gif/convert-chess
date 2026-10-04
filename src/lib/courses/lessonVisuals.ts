@@ -295,6 +295,21 @@ function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
   };
 }
 
+// Distant Opposition's very first move only: a one-time, non-hint-gated
+// overlay naming the geometry the whole course is built on (the kings
+// aren't aligned yet at this exact FEN, but will be once both have
+// stepped onto the e-file — see distant-opposition-intro's first two
+// learner moves). Every later move in the course falls back to the
+// default hint-gated behaviour, same as any course with no special case.
+function distantOppositionIntroVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
+  if (line.id !== 'distant-opposition-intro' || step.ply !== 1) return null;
+  return {
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: allSquaresOnFile(fileIndex('e1')),
+    note: 'Gold marks the e-file — the line both kings are heading toward. Face each other on the same file, rank, or diagonal with the right spacing, and the opposition idea works from a distance.',
+  };
+}
+
 function cutoffWallVisuals(step: MainLineStep, lineIndex: number): LessonVisuals | null {
   // Level 1 (index 0) introduces a file wall. Level 3 (index 2) is the
   // rotated example, where the same idea becomes a rank wall — see
@@ -532,6 +547,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   ) return pawnSquareRuleVisuals(step);
   if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
   if (courseId === 'breakthrough') return breakthroughVisuals(step);
+  if (courseId === 'distant-opposition') return distantOppositionIntroVisuals(line, step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);

@@ -52,6 +52,18 @@ export interface Course {
   // Ordered subset shown as guided Learn levels. Any remaining lines stay
   // available as additional positions in Course Practice.
   learnLineIds?: string[];
+  // Ordered Line ids forming ONE seamless multi-scene lesson: distinct
+  // starting positions (not reachable from one another by legal moves)
+  // chained with no level-select screen and no per-scene "Level N
+  // Complete!" stop. The first id must equal learnLineIds[0] — that's the
+  // only line a learner can navigate to directly; the rest live only in
+  // `lines` and are reached by the learn page swapping positions in place.
+  // See src/routes/courses/[courseId]/[lineId]/learn/+page.svelte's
+  // sequence-mode branch. Undefined for every other (single-scene) course.
+  sequenceLineIds?: string[];
+  // Shown instead of the generic "Level N Complete!" heading when a
+  // sequence's last line finishes. Falls back to `${title} Complete!`.
+  completionTitle?: string;
   lines: Line[];
 }
 

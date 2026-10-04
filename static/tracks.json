@@ -18,6 +18,16 @@
           ]
         },
         {
+          "id": "distant-opposition",
+          "title": "Distant Opposition",
+          "description": "Learn how to control king-and-pawn endings by taking the opposition from a distance.",
+          "available": true,
+          "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "lineIds": [
+            "distant-opposition-intro"
+          ]
+        },
+        {
           "id": "advanced-pawn-endgames",
           "title": "Advanced Pawn Endgames",
           "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
