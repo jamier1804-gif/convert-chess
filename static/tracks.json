@@ -14,7 +14,12 @@
           "lineIds": [
             "rule-of-the-square-box",
             "opposition-white-to-move",
+            "distant-opposition-1",
             "pawn-breakthroughs"
+          ],
+          "plannedLessons": [
+            "Pawn Race",
+            "Creating a Passed Pawn"
           ]
         },
         {
@@ -29,7 +34,6 @@
             "Triangulation",
             "Corresponding Squares",
             "Shouldering",
-            "Pawn Breakthroughs",
             "Connected Passed Pawns",
             "Outside Passed Pawns",
             "Réti Endgame Study"
@@ -93,21 +97,6 @@
             "two-rook-ladder",
             "queen-shrink-the-box",
             "rook-build-the-barrier"
-          ]
-        },
-        {
-          "id": "advanced-checkmates",
-          "title": "Advanced Checkmates",
-          "description": "Technical mates with unusual material and the attacking patterns that finish a boxed-in king.",
-          "available": false,
-          "lessons": [
-            "Checkmate with Two Bishops",
-            "Checkmate with Bishop and Knight",
-            "Queen + King vs King + Rook",
-            "Boden's Mate",
-            "Arabian Mate",
-            "Anastasia's Mate",
-            "Blackburne's Mate"
           ]
         }
       ]

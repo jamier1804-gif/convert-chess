@@ -42,6 +42,8 @@ export interface CourseListing {
   // Unavailable courses do not have either field yet.
   startFen?: string;
   lineIds?: string[];
+  // Levels on the roadmap that are not built yet; shown as shells on the homepage.
+  plannedLessons?: string[];
 }
 
 export interface Course {

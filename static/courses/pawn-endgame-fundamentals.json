@@ -6,6 +6,7 @@
   "learnLineIds": [
     "rule-of-the-square-box",
     "opposition-white-to-move",
+    "distant-opposition-1",
     "pawn-breakthroughs"
   ],
   "lines": [
@@ -437,6 +438,635 @@
       "sequenceId": "opposition-white-to-move",
       "sequenceIndex": 2,
       "sequenceCount": 2,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-1",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 1 of 9.",
+      "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e1d2",
+          "fenBefore": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "fenAfter": "8/8/8/3kp3/8/8/3K4/8 b - - 1 1",
+          "acceptedMoves": [
+            "e1d2"
+          ],
+          "coachText": "Distant Opposition is when the kings are facing each other and there is either 3 or 5 squares between them.\n\nIf it was Blacks move we could meet them wherever they went and give Opposition forcing a draw.\n\nBut here it is our move and we have 5 options.\n\nLets try Kd2\n\nPlay Kd2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/3kp3/8/8/3K4/8 b - - 1 1",
+          "fenAfter": "8/8/8/4p3/3k4/8/3K4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4p3/3k4/8/3K4/8 w - - 2 2",
+          "fenAfter": "8/8/8/4p3/3k4/8/4K3/8 b - - 3 2",
+          "acceptedMoves": [
+            "d2e2"
+          ],
+          "coachText": "Black gives Opposition which means we are going to lose.\n\nWhichever way we go Black will go the other way and roll out the red carpet for their pawn.\n\nLets try avoid reaching this position.\n\nPlay Ke2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/8/4p3/3k4/8/4K3/8 b - - 3 2",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 w - - 4 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Lets try a different move this time.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-2",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 2 of 9.",
+      "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "e1e2",
+          "fenBefore": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "fenAfter": "8/8/8/3kp3/8/8/4K3/8 b - - 1 1",
+          "acceptedMoves": [
+            "e1e2"
+          ],
+          "coachText": "Lets see what happens if we try Ke2\n\nPlay Ke2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/8/3kp3/8/8/4K3/8 b - - 1 1",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 w - - 2 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Whoops.\n\nWe were trying to avoid Black giving us Opposition.\n\nThat won't work.\n\nLet's try another move.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-3",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 3 of 9.",
+      "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "e1f1",
+          "fenBefore": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "fenAfter": "8/8/8/3kp3/8/8/8/5K2 b - - 1 1",
+          "acceptedMoves": [
+            "e1f1"
+          ],
+          "coachText": "Let's try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/3kp3/8/8/8/5K2 b - - 1 1",
+          "fenAfter": "8/8/8/4p3/3k4/8/8/5K2 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f1e2",
+          "fenBefore": "8/8/8/4p3/3k4/8/8/5K2 w - - 2 2",
+          "fenAfter": "8/8/8/4p3/3k4/8/4K3/8 b - - 3 2",
+          "acceptedMoves": [
+            "f1e2"
+          ],
+          "coachText": "Unfortunately Black has a better move: the king goes to d4.\n\nIf we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.\n\nIf we go to e2 instead, the same problem appears.\n\nPlay Ke2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/8/4p3/3k4/8/4K3/8 b - - 3 2",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 w - - 4 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Once again we are put into Opposition...\n\n2 more tries left.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-4",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 4 of 9.",
+      "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "e1f2",
+          "fenBefore": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "fenAfter": "8/8/8/3kp3/8/8/5K2/8 b - - 1 1",
+          "acceptedMoves": [
+            "e1f2"
+          ],
+          "coachText": "Let's try Kf2 this time.\n\nPlay Kf2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/3kp3/8/8/5K2/8 b - - 1 1",
+          "fenAfter": "8/8/8/4p3/3k4/8/5K2/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/8/4p3/3k4/8/5K2/8 w - - 2 2",
+          "fenAfter": "8/8/8/4p3/3k4/8/4K3/8 b - - 3 2",
+          "acceptedMoves": [
+            "f2e2"
+          ],
+          "coachText": "This here is Diagonal Opposition.\n\nSo again we are in trouble.\n\nPlay Ke2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/8/4p3/3k4/8/4K3/8 b - - 3 2",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 w - - 4 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Back here again...\n\nlets try the last option.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-5",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 5 of 9.",
+      "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd1",
+          "moveUci": "e1d1",
+          "fenBefore": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+          "fenAfter": "8/8/8/3kp3/8/8/8/3K4 b - - 1 1",
+          "acceptedMoves": [
+            "e1d1"
+          ],
+          "coachText": "Kd1 finally shows why Distant Opposition is crucial.\n\nYou can see both kings are facing each other with 3 squares apart, same as Direct Opposition, wherever the king goes we can meet them.\n\nPlay Kd1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/8/3kp3/8/8/8/3K4 b - - 1 1",
+          "fenAfter": "8/8/8/4p3/3k4/8/8/3K4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "d1d2",
+          "fenBefore": "8/8/8/4p3/3k4/8/8/3K4 w - - 2 2",
+          "fenAfter": "8/8/8/4p3/3k4/8/3K4/8 b - - 3 2",
+          "acceptedMoves": [
+            "d1d2"
+          ],
+          "coachText": "Now we can move up 1 square and give black opposition.\n\nPlay Kd2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/8/4p3/3k4/8/3K4/8 b - - 3 2",
+          "fenAfter": "8/8/8/4p3/4k3/8/3K4/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "d2e2",
+          "fenBefore": "8/8/8/4p3/4k3/8/3K4/8 w - - 4 3",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 b - - 5 3",
+          "acceptedMoves": [
+            "d2e2"
+          ],
+          "coachText": "Notice now we are in the exact same position as the previous 4 attempts but this time its Blacks turn to move, this detail turns the loss into a draw.\n\nNow wherever Black goes we can just meet them.\n\nPlay Ke2."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Well Done!\n\nNow you know the importance of Distant Opposition.\n\nLets look at another example.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-6",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 6 of 9.",
+      "startFen": "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd1",
+          "moveUci": "c1d1",
+          "fenBefore": "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
+          "fenAfter": "8/8/4p3/3k4/5P2/8/8/3K4 b - - 1 1",
+          "acceptedMoves": [
+            "c1d1"
+          ],
+          "coachText": "In this position we can see the Black king is looking to snack on our pawn.\n\nThere's not much we can do here as our King is too far away.\n\nBut let's try getting the Distant Opposition again.\n\nPlay Kd1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/4p3/3k4/5P2/8/8/3K4 b - - 1 1",
+          "fenAfter": "8/8/4p3/8/4kP2/8/8/3K4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "d1e2",
+          "fenBefore": "8/8/4p3/8/4kP2/8/8/3K4 w - - 2 2",
+          "fenAfter": "8/8/4p3/8/4kP2/8/4K3/8 b - - 3 2",
+          "acceptedMoves": [
+            "d1e2"
+          ],
+          "coachText": "Black goes for our pawn.\n\nGive Opposition.\n\nPlay Ke2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kxf4",
+          "moveUci": "e4f4",
+          "fenBefore": "8/8/4p3/8/4kP2/8/4K3/8 b - - 3 2",
+          "fenAfter": "8/8/4p3/8/5k2/8/4K3/8 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/4p3/8/5k2/8/4K3/8 w - - 0 3",
+          "fenAfter": "8/8/4p3/8/5k2/8/5K2/8 b - - 1 3",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "We can maintain Opposition.\n\nPlay Kf2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f4e4",
+          "fenBefore": "8/8/4p3/8/5k2/8/5K2/8 b - - 1 3",
+          "fenAfter": "8/8/4p3/8/4k3/8/5K2/8 w - - 2 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/4p3/8/4k3/8/5K2/8 w - - 2 4",
+          "fenAfter": "8/8/4p3/8/4k3/8/4K3/8 b - - 3 4",
+          "acceptedMoves": [
+            "f2e2"
+          ],
+          "coachText": "Now you can see like before we have opposition and its Blacks turn.\n\nUsually that would be good but unfortunately Blacks pawn is on the 6th rank instead of the 5th which means they can play a waiting move and give the Opposition back to us.\n\nPlay Ke2."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "e5",
+          "moveUci": "e6e5",
+          "fenBefore": "8/8/4p3/8/4k3/8/4K3/8 b - - 3 4",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 w - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Once again we reach this position and we do not want it to be our move.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-7",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 7 of 9.",
+      "startFen": "8/8/4p3/8/4kP2/8/8/3K4 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "f5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/4p3/8/4kP2/8/8/3K4 w - - 0 1",
+          "fenAfter": "8/8/4p3/5P2/4k3/8/8/3K4 b - - 0 1",
+          "acceptedMoves": [
+            "f4f5"
+          ],
+          "coachText": "Let's roll back a few moves.\n\nBlack is about to capture our pawn.\n\nThis time let's try push the pawn.\n\nBlack has 2 ways of capturing, either with the King or Pawn.\n\nPlay f5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "exf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4p3/5P2/4k3/8/8/3K4 b - - 0 1",
+          "fenAfter": "8/8/8/5p2/4k3/8/8/3K4 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "d1e2",
+          "fenBefore": "8/8/8/5p2/4k3/8/8/3K4 w - - 0 2",
+          "fenAfter": "8/8/8/5p2/4k3/8/4K3/8 b - - 1 2",
+          "acceptedMoves": [
+            "d1e2"
+          ],
+          "coachText": "Black took with the pawn, now let's give Opposition.\n\nPlay Ke2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "8/8/8/5p2/4k3/8/4K3/8 b - - 1 2",
+          "fenAfter": "8/8/8/5p2/5k2/8/4K3/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/5p2/5k2/8/4K3/8 w - - 2 3",
+          "fenAfter": "8/8/8/5p2/5k2/8/5K2/8 b - - 3 3",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "Great they moved to the side so lets match them.\n\nPlay Kf2."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "This worked out well for us.\n\nWe have gave black Opposition and the pawn is on the 5th rank so they don't have the cheeky waiting move and the game is a draw.\n\nBut if you remember black did not have to take with the pawn.\n\nLet's see what happens if they took with the King instead.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-8",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 8 of 9.",
+      "startFen": "8/8/4p3/8/4kP2/8/8/3K4 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "f5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/4p3/8/4kP2/8/8/3K4 w - - 0 1",
+          "fenAfter": "8/8/4p3/5P2/4k3/8/8/3K4 b - - 0 1",
+          "acceptedMoves": [
+            "f4f5"
+          ],
+          "coachText": "Lets play f5 just like last time\n\nPlay f5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/4p3/5P2/4k3/8/8/3K4 b - - 0 1",
+          "fenAfter": "8/8/4p3/5k2/8/8/8/3K4 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke1",
+          "moveUci": "d1e1",
+          "fenBefore": "8/8/4p3/5k2/8/8/8/3K4 w - - 0 2",
+          "fenAfter": "8/8/4p3/5k2/8/8/8/4K3 b - - 1 2",
+          "acceptedMoves": [
+            "d1e1"
+          ],
+          "coachText": "This time they captured with the King, lets try meet the King.\n\nPlay Ke1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/4p3/5k2/8/8/8/4K3 b - - 1 2",
+          "fenAfter": "8/8/4p3/8/4k3/8/8/4K3 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "e1e2",
+          "fenBefore": "8/8/4p3/8/4k3/8/8/4K3 w - - 2 3",
+          "fenAfter": "8/8/4p3/8/4k3/8/4K3/8 b - - 3 3",
+          "acceptedMoves": [
+            "e1e2"
+          ],
+          "coachText": "We can get Opposition with Ke2, but notice again Black has the cheeky waiting move as the pawn is on the 6th rank...\n\nPlay Ke2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "e5",
+          "moveUci": "e6e5",
+          "fenBefore": "8/8/4p3/8/4k3/8/4K3/8 b - - 3 3",
+          "fenAfter": "8/8/8/4p3/4k3/8/4K3/8 w - - 0 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "And we end up in the same position where we do not want the move...\n\nLet's go back.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 9,
+      "variants": []
+    },
+    {
+      "id": "distant-opposition-9",
+      "name": "Distant Opposition",
+      "techniqueSummary": "Use distant opposition to force the enemy king to give way.",
+      "distinctnessNote": "Distant Opposition, example 9 of 9.",
+      "startFen": "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "f5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
+          "fenAfter": "8/8/4p3/3k1P2/8/8/8/2K5 b - - 0 1",
+          "acceptedMoves": [
+            "f4f5"
+          ],
+          "coachText": "Our king is too far away to keep the pawn, so accept that it will be lost.\n\nLose it in a way that helps us.\n\nBlack’s pawn on the 6th rank gives Black a waiting move, so push the pawn to force a capture.\n\nPlay f5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "exf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4p3/3k1P2/8/8/8/2K5 b - - 0 1",
+          "fenAfter": "8/8/8/3k1p2/8/8/8/2K5 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd1",
+          "moveUci": "c1d1",
+          "fenBefore": "8/8/8/3k1p2/8/8/8/2K5 w - - 0 2",
+          "fenAfter": "8/8/8/3k1p2/8/8/8/3K4 b - - 1 2",
+          "acceptedMoves": [
+            "c1d1"
+          ],
+          "coachText": "Now their pawn is on the 5th rank which is good.\n\nLets get Distant Opposition by playing Kd1\n\nPlay Kd1."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/8/8/3k1p2/8/8/8/3K4 b - - 1 2",
+          "fenAfter": "8/8/8/4kp2/8/8/8/3K4 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke1",
+          "moveUci": "d1e1",
+          "fenBefore": "8/8/8/4kp2/8/8/8/3K4 w - - 2 3",
+          "fenAfter": "8/8/8/4kp2/8/8/8/4K3 b - - 3 3",
+          "acceptedMoves": [
+            "d1e1"
+          ],
+          "coachText": "Now all we do is follow their King and maintain Distant Opposition.\n\nPlay Ke1."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/8/4kp2/8/8/8/4K3 b - - 3 3",
+          "fenAfter": "8/8/8/5p2/4k3/8/8/4K3 w - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "e1e2",
+          "fenBefore": "8/8/8/5p2/4k3/8/8/4K3 w - - 4 4",
+          "fenAfter": "8/8/8/5p2/4k3/8/4K3/8 b - - 5 4",
+          "acceptedMoves": [
+            "e1e2"
+          ],
+          "coachText": "Give Opposition\n\nPlay Ke2."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "8/8/8/5p2/4k3/8/4K3/8 b - - 5 4",
+          "fenAfter": "8/8/8/5p2/5k2/8/4K3/8 w - - 6 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/8/5p2/5k2/8/4K3/8 w - - 6 5",
+          "fenAfter": "8/8/8/5p2/5k2/8/5K2/8 b - - 7 5",
+          "acceptedMoves": [
+            "e2f2"
+          ],
+          "coachText": "And you can see that very familiar position is coming up again...\n\nPlay Kf2."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Great!\n\nWe have reached that very familiar position.\n\nNotice this time it's Black to move and they have no pawn push to get out of it.\n\nSo move order is very important in these positions.",
+      "sequenceId": "distant-opposition-1",
+      "sequenceIndex": 9,
+      "sequenceCount": 9,
       "variants": []
     },
     {
