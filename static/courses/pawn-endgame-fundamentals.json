@@ -5,14 +5,13 @@
   "description": "The core rules for judging pawn races, winning with the king, and promoting a passed pawn.",
   "learnLineIds": [
     "rule-of-the-square-box",
-    "rule-of-the-square-double-step",
     "opposition-white-to-move",
     "pawn-breakthroughs"
   ],
   "lines": [
     {
       "id": "rule-of-the-square-box",
-      "name": "Build the Square",
+      "name": "Rule of the Square",
       "techniqueSummary": "Picture the pawn’s square, watch it shrink after every push, and see an outside king lose the race.",
       "distinctnessNote": "Introduces the complete square overlay with an obviously distant king, then carries the pawn all the way to a queen.",
       "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
@@ -74,6 +73,9 @@
       ],
       "planCheckpoints": [],
       "completionText": "Outside the square means the king cannot catch the pawn. Rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.",
+      "sequenceId": "rule-of-the-square-box",
+      "sequenceIndex": 1,
+      "sequenceCount": 2,
       "variants": [
         {
           "id": "rule-of-the-square-box-variant-1",
@@ -100,7 +102,7 @@
     },
     {
       "id": "rule-of-the-square-double-step",
-      "name": "Remember the Double Step",
+      "name": "Rule of the Square",
       "techniqueSummary": "A pawn on its starting square may move two squares at once, so build the box using one fewer move to promotion.",
       "distinctnessNote": "In this tablebase-verified position g2-g4 is the only winning first move; g2-g3 merely draws, isolating the starting double-step as the deciding tempo.",
       "startFen": "K7/8/8/8/k7/8/6P1/8 w - - 0 1",
@@ -202,6 +204,9 @@
       ],
       "planCheckpoints": [],
       "completionText": "When a pawn is still on its starting square, remember its two-square first move. Count that as one move when you build the square—the pawn may be one tempo faster than it looks.",
+      "sequenceId": "rule-of-the-square-box",
+      "sequenceIndex": 2,
+      "sequenceCount": 2,
       "variants": [
         {
           "id": "rule-of-the-square-double-step-variant-1",
@@ -228,8 +233,8 @@
     },
     {
       "id": "opposition-white-to-move",
-      "name": "Opposition — White to Move",
-      "techniqueSummary": "With White to move, Black can answer every king advance by taking the opposition and hold the draw.",
+      "name": "Opposition",
+      "techniqueSummary": "The opposition decides who has to give way, and the side to move changes everything.",
       "distinctnessNote": "User-supplied opposition line in which accurate defence funnels White into a final stalemate despite the advanced pawn.",
       "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -350,6 +355,88 @@
       ],
       "planCheckpoints": [],
       "completionText": "Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.",
+      "sequenceId": "opposition-white-to-move",
+      "sequenceIndex": 1,
+      "sequenceCount": 2,
+      "variants": []
+    },
+    {
+      "id": "opposition-black-to-move",
+      "name": "Opposition",
+      "techniqueSummary": "The opposition decides who has to give way, and the side to move changes everything.",
+      "distinctnessNote": "The same kings and pawn as the White-to-move example, but Black is to move. Every Black king move loses, so the lesson is the contrast with the draw.",
+      "startFen": "8/5k2/8/5K2/5P2/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "f7e7",
+          "fenBefore": "8/5k2/8/5K2/5P2/8/8/8 b - - 0 1",
+          "fenAfter": "8/4k3/8/5K2/5P2/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "f7e7",
+            "f7g7",
+            "f7g8"
+          ],
+          "coachText": "This is the same position as the White-to-move example, but now Black is to move.\n\nEvery king move loses here, so the aim is to resist as long as possible.\n\nKe7 is one of the most stubborn choices.\n\nPlay Ke7."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "8/4k3/8/5K2/5P2/8/8/8 w - - 1 2",
+          "fenAfter": "8/4k3/6K1/8/5P2/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e7e6",
+          "fenBefore": "8/4k3/6K1/8/5P2/8/8/8 b - - 2 2",
+          "fenAfter": "8/8/4k1K1/8/5P2/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "e7e6"
+          ],
+          "coachText": "White’s king has come to g6, so the kings now face each other on the sixth rank.\n\nBlack’s king takes the opposition on e6, with one square between the kings.\n\nPlay Ke6."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "f5+",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/4k1K1/8/5P2/8/8/8 w - - 3 3",
+          "fenAfter": "8/8/4k1K1/5P2/8/8/8/8 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/4k1K1/5P2/8/8/8/8 b - - 0 3",
+          "fenAfter": "8/4k3/6K1/5P2/8/8/8/8 w - - 1 4",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "White has pushed f5 with check.\n\nBlack cannot stay on e6, so the king steps back to e7.\n\nPlay Ke7."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/4k3/6K1/5P2/8/8/8/8 w - - 1 4",
+          "fenAfter": "8/4k1K1/8/5P2/8/8/8/8 b - - 2 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Same kings, same pawn, opposite result.\n\nWith White to move, the kings hold a draw.\n\nWith Black to move, White keeps the opposition and wins.",
+      "sequenceId": "opposition-white-to-move",
+      "sequenceIndex": 2,
+      "sequenceCount": 2,
       "variants": []
     },
     {
