@@ -370,7 +370,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "A passed pawn can be worth more than the pawns you sacrifice to create it. Black’s b-pawn is stopping both of yours. You do not need to save both pawns — offer the a-pawn as bait so the b7-pawn is dragged off the file it is guarding. Play a6."
+          "coachText": "A passed pawn can be worth more than the pawns you give up to create it.\n\nBlack’s b-pawn is stopping both of your pawns.\n\nYou do not have to save both.\n\nOffer the a-pawn as bait. If Black takes it, the b-pawn leaves the b-file.\n\nPlay a6."
         },
         {
           "ply": 2,
@@ -390,11 +390,11 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "The blocker has been deflected: Black’s pawn left the b-file to capture. Your b-pawn is now passed and the black king is far too late to catch it. Play b6."
+          "coachText": "Black’s b-pawn took the bait, so it has left the b-file.\n\nYour b-pawn is now passed. No black pawn can stop it.\n\nThe black king is too far away to catch it.\n\nPlay b6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "That’s the breakthrough. Sacrifice one pawn to deflect the pawn that is stopping another.",
+      "completionText": "That’s the breakthrough.\n\nYou gave up the a-pawn to pull the blocker away.\n\nSacrifice one pawn to deflect the pawn that stops another.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 1,
       "sequenceCount": 8,
@@ -418,7 +418,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Three pawns against three, and everything looks locked. The middle pawn is the wedge: from b6 it attacks both a7 and c7, so Black has to break its own chain. Play b6."
+          "coachText": "Three pawns against three, and nothing seems to move.\n\nThe middle pawn is the key. From b6 it attacks both a7 and c7 at once.\n\nBlack cannot defend both, so the chain has to break.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -438,7 +438,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black captured from the c-file. Now sacrifice from the opposite side: the a-pawn pulls the last blocker, b7, away. Play a6."
+          "coachText": "Black took on b6 with the c-pawn, so the c-pawn has left c7.\n\nNow the a-pawn is the bait.\n\nIf Black takes it with the b-pawn, the b-file opens for your c-pawn.\n\nPlay a6."
         },
         {
           "ply": 4,
@@ -458,11 +458,11 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Both blockers have been pulled away. Release the survivor. Play c6."
+          "coachText": "Both of Black’s blockers have been pulled away.\n\nYour c-pawn is now passed and has a clear road to promotion.\n\nYou gave up two pawns to create one passer.\n\nPlay c6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Two pawns were sacrificed so one could become unstoppable. The point is not “b6, a6, c6” — the middle pawn forces a capture, then the outside pawn on the opposite side deflects the last blocker. If Black answers ...axb6 instead, the geometry reverses and c6 frees the a-pawn.",
+      "completionText": "Two pawns were sacrificed so one could run.\n\nThe middle pawn forces Black to capture.\n\nThe outside pawn on the other side then pulls away the last blocker.\n\nIf Black takes on b6 with the a-pawn instead, the sides swap and the c-pawn still breaks through.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 2,
       "sequenceCount": 8,
@@ -486,7 +486,7 @@
           "acceptedMoves": [
             "g7g6"
           ],
-          "coachText": "White is threatening the classic g6! breakthrough. Do not wait for the sacrifice — change the pawn structure first. Moving your middle pawn to g6 removes White’s clean wedge. Play g6."
+          "coachText": "White is threatening the classic g6 breakthrough.\n\nYou could wait for the sacrifice, but it is better to change the structure first.\n\nMoving your g-pawn to g6 removes White’s clean wedge.\n\nPlay g6."
         },
         {
           "ply": 2,
@@ -506,7 +506,7 @@
           "acceptedMoves": [
             "h7g6"
           ],
-          "coachText": "Finish the defensive exchange: recapture with the h-pawn. White can no longer force the same two-sacrifice pattern. Play hxg6."
+          "coachText": "White has taken on g6, so now you recapture.\n\nAfter the h-pawn recaptures, White no longer has the two-pawn wedge.\n\nPlay hxg6."
         },
         {
           "ply": 4,
@@ -518,7 +518,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The breakthrough has been neutralized. White still has pawns, but no forcing wedge. Do not only ask “Can I break through?” — ask “Can my opponent?”",
+      "completionText": "The breakthrough has been stopped.\n\nWhite still has pawns, but it has no forcing wedge.\n\nWhen you defend, ask two questions: can I break through, and can my opponent?",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 3,
       "sequenceCount": 8,
@@ -542,7 +542,7 @@
           "acceptedMoves": [
             "f5f4"
           ],
-          "coachText": "This does not look like the textbook pattern, but Black can still win by creating threats on neighbouring files faster than White can contain them. ...f4! creates several capture problems: if the g-pawn takes on f4, the h-pawn can break through; if the e-pawn takes, ...h4 lets the g- and e-pawns create another passer. Play f4."
+          "coachText": "This does not look like the textbook pattern, but Black can still win.\n\nThe idea is to create threats on neighbouring files faster than White can defend them.\n\nPlay f4 first. It gives White two ways to capture, and both create a problem.\n\nIf the g-pawn takes on f4, the h-pawn can break through.\n\nIf the e-pawn takes, ...h4 lets the g- and e-pawns create another passer.\n\nPlay f4."
         },
         {
           "ply": 2,
@@ -562,7 +562,7 @@
           "acceptedMoves": [
             "h5h4"
           ],
-          "coachText": "Black does not rush one pawn. The h-pawn opens a second lever while White’s king is busy with e4. Play h4."
+          "coachText": "White’s king has come forward into the centre.\n\nBlack does not rush one pawn.\n\nThe h-pawn opens a second lever while White’s king is busy.\n\nPlay h4."
         },
         {
           "ply": 4,
@@ -582,7 +582,7 @@
           "acceptedMoves": [
             "f4f3"
           ],
-          "coachText": "Now the f-pawn becomes the sacrifice. Play f3."
+          "coachText": "White’s king has taken on e4.\n\nNow the f-pawn becomes the sacrifice.\n\nPlay f3."
         },
         {
           "ply": 6,
@@ -602,11 +602,11 @@
           "acceptedMoves": [
             "h4h3"
           ],
-          "coachText": "The g-pawn was dragged onto f3. What was that exchange designed to free? The h-pawn. Play h3."
+          "coachText": "The g-pawn has been dragged onto f3.\n\nNow the h-pawn has a clear path.\n\nPlay h3."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The h-pawn breaks through. This is the same idea as the simple examples, but the deflection happens across several files: create one threat, force the defender to react, then release a different pawn. A breakthrough is a mechanism, not a shape.",
+      "completionText": "The h-pawn breaks through.\n\nThis is the same idea as the simple examples, but it is spread across several files.\n\nCreate one threat, force the defender to react, then release a different pawn.\n\nA breakthrough is a mechanism, not a shape.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 4,
       "sequenceCount": 8,
@@ -630,7 +630,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "Black’s king looks active enough to hold everything, but Capablanca wins by creating passed-pawn threats on both wings. Start with the queenside break. If the c-pawn captures instead, White can take on d4 and use the kingside break. Play b4."
+          "coachText": "Black’s king looks active enough to hold everything.\n\nCapablanca wins by creating passed-pawn threats on both wings.\n\nStart on the queenside. b4 forces Black to decide what happens to the a- and c-pawns.\n\nIf Black captures with the c-pawn instead, White can take on d4 and use the kingside break.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -650,7 +650,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Black’s a-pawn left the a-file. Use the space it gave you. Play a5."
+          "coachText": "Black’s a-pawn has left the a-file.\n\nUse the space it gave you.\n\nPlay a5."
         },
         {
           "ply": 4,
@@ -670,7 +670,7 @@
           "acceptedMoves": [
             "g4g5"
           ],
-          "coachText": "The black king moved toward the queenside. That is your cue to switch wings. Play g5."
+          "coachText": "Black’s king is now busy on the queenside.\n\nThat is your cue to switch wings.\n\nPlay g5."
         },
         {
           "ply": 6,
@@ -690,7 +690,7 @@
           "acceptedMoves": [
             "f4g5"
           ],
-          "coachText": "Keep opening files. Play fxg5."
+          "coachText": "Keep opening files.\n\nPlay fxg5."
         },
         {
           "ply": 8,
@@ -710,7 +710,7 @@
           "acceptedMoves": [
             "h4g5"
           ],
-          "coachText": "One final capture creates the kingside passer. Play hxg5."
+          "coachText": "One more capture creates the kingside passer.\n\nPlay hxg5."
         },
         {
           "ply": 10,
@@ -730,7 +730,7 @@
           "acceptedMoves": [
             "e4d3"
           ],
-          "coachText": "Black has a passer too. Do not panic — bring the king close enough to contain it. Play Kd3."
+          "coachText": "Black now has a passer too.\n\nDo not panic.\n\nBring your king close enough to contain it.\n\nPlay Kd3."
         },
         {
           "ply": 12,
@@ -750,7 +750,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Now force the final kingside exchange. Play g6."
+          "coachText": "Now force the final kingside exchange.\n\nPlay g6."
         },
         {
           "ply": 14,
@@ -770,11 +770,11 @@
           "acceptedMoves": [
             "f5g6"
           ],
-          "coachText": "Black cannot stop both sides. The queenside break pulled the king one way; the kingside break created a second passer on the other side. Play fxg6."
+          "coachText": "Black has taken on g6, so recapture.\n\nBlack cannot stop both sides.\n\nThe queenside break pulled the king one way. The kingside break created a second passer on the other side.\n\nPlay fxg6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Sometimes the breakthrough is not one combination. It is making the king choose the wrong fire to put out.",
+      "completionText": "Sometimes the breakthrough is not one combination.\n\nIt is making the king choose which fire to put out.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 5,
       "sequenceCount": 8,
@@ -798,7 +798,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "This position has several pawn breaks, and only one sequence actually wins. Do not stop calculating when the first pawn is sacrificed. The first break forces Black’s f-pawn away from f5 and starts separating the kingside structure. Play g4."
+          "coachText": "This position has several pawn breaks, but only one sequence wins.\n\nDo not stop calculating when the first pawn is sacrificed.\n\ng4 forces Black’s f-pawn to capture, pulling it away from f5.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -818,7 +818,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "The f-pawn moved away. Create a passer candidate before Black reorganizes. Play f5."
+          "coachText": "The f-pawn has left f5.\n\nNow create a passer candidate before Black reorganizes.\n\nPlay f5."
         },
         {
           "ply": 4,
@@ -838,7 +838,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "Black used a check to destroy your c5-pawn. Recapture with the pawn that keeps your queenside connected. Play bxc5."
+          "coachText": "Black took your c5-pawn with check.\n\nRecapture with the b-pawn, which keeps your queenside connected.\n\nPlay bxc5."
         },
         {
           "ply": 6,
@@ -858,7 +858,7 @@
           "acceptedMoves": [
             "d4e3"
           ],
-          "coachText": "Black has a dangerous passer. Bring the king toward it without losing your own breakthrough. Play Ke3."
+          "coachText": "Black has a dangerous passer on g3.\n\nBring your king toward it without losing your own breakthrough.\n\nPlay Ke3."
         },
         {
           "ply": 8,
@@ -878,7 +878,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Now comes the hardest move. Pushing the d-pawn immediately is too soon: the tempting check with the d-pawn allows ...d5!, and the promotion race no longer works. c6 is a delayed breakthrough — create the c-pawn threat first. Play c6."
+          "coachText": "Now comes the hardest decision in the position.\n\nPushing the d-pawn straight away is too soon.\n\nIf you push it first, Black blocks with ...d5, and the race no longer works.\n\nc6 is a delayed breakthrough. Make the c-pawn threat first, then the d-pawn runs.\n\nPlay c6."
         },
         {
           "ply": 10,
@@ -898,7 +898,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "Now use the f-pawn with tempo. Play f6+."
+          "coachText": "Now use the f-pawn with tempo.\n\nThe push gives check to Black’s king on e7.\n\nPlay f6+."
         },
         {
           "ply": 12,
@@ -918,11 +918,11 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Black’s king was dragged to f6. Release the pawn that was waiting behind the tactic. Play d6."
+          "coachText": "Black’s king was dragged to f6.\n\nThe d-pawn was waiting behind the tactic.\n\nNow it runs to promotion.\n\nPlay d6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A breakthrough can be delayed by several moves. Do not stop calculating after the sacrifice — calculate until you know which pawn survives.",
+      "completionText": "A breakthrough can be delayed by several moves.\n\nDo not stop calculating after the sacrifice.\n\nCalculate until you know which pawn survives.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 6,
       "sequenceCount": 8,
@@ -946,7 +946,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "Black just played ...g5, expecting to fix your kingside. There is exactly one breakthrough move that turns the position around. Offer the g-pawn: whichever black pawn captures, you can create a passed pawn or give your king access. Play g4."
+          "coachText": "Black has just played ...g5, expecting to fix your kingside.\n\nThere is one breakthrough that turns the position around.\n\nOffer the g-pawn. Whichever black pawn captures, you gain either a passed pawn or a route for your king.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -966,7 +966,7 @@
           "acceptedMoves": [
             "h4h5"
           ],
-          "coachText": "Do not recapture. Create the passer first. Play h5."
+          "coachText": "Do not recapture yet.\n\nCreate the passer first.\n\nPlay h5."
         },
         {
           "ply": 4,
@@ -986,7 +986,7 @@
           "acceptedMoves": [
             "e3f2"
           ],
-          "coachText": "The h-pawn is now passed. Black’s king must come toward it, which gives your king a route into the kingside. Play Kf2."
+          "coachText": "Black’s king must come toward the h-pawn.\n\nThat gives your king a route into the kingside.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -1006,7 +1006,7 @@
           "acceptedMoves": [
             "f2g3"
           ],
-          "coachText": "Bring your king around to attack the pawns from behind. Play Kg3."
+          "coachText": "Bring your king around to attack the pawns from behind.\n\nPlay Kg3."
         },
         {
           "ply": 8,
@@ -1026,7 +1026,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "The sacrificed pawn has done its job: your king enters and removes the pawn that captured it. Play Kxg4."
+          "coachText": "The sacrificed pawn has done its job.\n\nYour king now takes the pawn that captured it, and the kingside is open.\n\nPlay Kxg4."
         },
         {
           "ply": 10,
@@ -1046,7 +1046,7 @@
           "acceptedMoves": [
             "g4f5"
           ],
-          "coachText": "Play Kf5."
+          "coachText": "Keep walking toward the black pawns.\n\nPlay Kf5."
         },
         {
           "ply": 12,
@@ -1066,7 +1066,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "The kingside has been cleared, so the e-pawn becomes the decisive passer. Play Kxf6."
+          "coachText": "Take the pawn on f6 and the kingside is cleared.\n\nPlay Kxf6."
         },
         {
           "ply": 14,
@@ -1086,7 +1086,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Now race. Play e5."
+          "coachText": "Now the e-pawn is the decisive passer.\n\nRace it up the board.\n\nPlay e5."
         },
         {
           "ply": 16,
@@ -1126,7 +1126,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Your pawn does not have to queen first if it queens with check. Play e7."
+          "coachText": "Your pawn does not have to queen first.\n\nIt just has to queen with check.\n\nPlay e7."
         },
         {
           "ply": 20,
@@ -1146,11 +1146,11 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "Black promoted first, but e8=Q+ is check, so Black gets no free move with the new queen. Play e8=Q+."
+          "coachText": "Black promoted first, but e8=Q+ is check.\n\nBlack gets no free move with the new queen.\n\nPlay e8=Q+."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black promoted first — and still lost the race. A breakthrough can be correct even when the opponent queens first. Calculate checks, not just promotion order.",
+      "completionText": "Black promoted first and still lost the race.\n\nA breakthrough can be correct even when the opponent queens first.\n\nCalculate checks, not just promotion order.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 7,
       "sequenceCount": 8,
@@ -1174,7 +1174,7 @@
           "acceptedMoves": [
             "c5c4"
           ],
-          "coachText": "Black to move and win. There is no textbook three-pawn wedge and no clue which wing matters. ...c4! looks like giving away a pawn, but it forces White’s b-pawn away from b3 and changes the geometry of the whole queenside. Play c4."
+          "coachText": "Black is to move, and Black wins.\n\nThere is no textbook wedge, and no clue which wing matters.\n\n...c4! looks like giving a pawn away.\n\nIt forces White’s b-pawn to leave b3, which changes the whole queenside.\n\nPlay c4."
         },
         {
           "ply": 2,
@@ -1194,7 +1194,7 @@
           "acceptedMoves": [
             "a5a4"
           ],
-          "coachText": "The b-pawn has been deflected. Use the a-pawn immediately. Play a4."
+          "coachText": "The b-pawn has been pulled away.\n\nUse the a-pawn now.\n\nPlay a4."
         },
         {
           "ply": 4,
@@ -1214,7 +1214,7 @@
           "acceptedMoves": [
             "a4a3"
           ],
-          "coachText": "Push the a-pawn. Play a3."
+          "coachText": "Push the a-pawn one more step.\n\nPlay a3."
         },
         {
           "ply": 6,
@@ -1234,7 +1234,7 @@
           "acceptedMoves": [
             "b4a3"
           ],
-          "coachText": "White stopped the a-pawn — but what did that capture leave behind? The b4-pawn can recapture on a3 and become the runner. Play bxa3."
+          "coachText": "White took on a3 with the b-pawn.\n\nWhat did that capture leave behind?\n\nThe b4-pawn can recapture on a3 and become the runner.\n\nPlay bxa3."
         },
         {
           "ply": 8,
@@ -1254,7 +1254,7 @@
           "acceptedMoves": [
             "a3a2"
           ],
-          "coachText": "Now the a-pawn is the runner. Do not get distracted by White’s c-pawn. Play a2."
+          "coachText": "Now the a-pawn is the runner.\n\nDo not get distracted by White’s c-pawn.\n\nPlay a2."
         },
         {
           "ply": 10,
@@ -1274,7 +1274,7 @@
           "acceptedMoves": [
             "a2a1q"
           ],
-          "coachText": "Play a1=Q."
+          "coachText": "The pawn has reached the last rank.\n\nPlay a1=Q."
         },
         {
           "ply": 12,
@@ -1294,11 +1294,11 @@
           "acceptedMoves": [
             "a1f1"
           ],
-          "coachText": "Both sides promoted. The breakthrough only works if your new queen arrives with tempo. Play Qf1+."
+          "coachText": "Both sides have promoted.\n\nThe breakthrough only works if your new queen arrives with tempo.\n\nPlay Qf1+."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "That is a real breakthrough calculation. ...c4! deflected White’s structure, created an outside passer, won the promotion race by a tempo, and gave Black the first check.\n\nFind the pawn you want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away.",
+      "completionText": "That is a real breakthrough calculation.\n\n...c4! deflected White’s structure, created an outside passer, won the promotion race by a tempo, and gave Black the first check.\n\nFind the pawn you want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 8,
       "sequenceCount": 8,
