@@ -111,7 +111,7 @@
     stepIndex = 0;
     hintVisible = false;
     engine.loadFen(line.startFen);
-    engine.setOrientation('white');
+    engine.setOrientation((line?.sideToMove ?? 'white'));
     engine.syncBoard();
     await advanceToPlayerTurn();
   }
@@ -132,7 +132,7 @@
     phase = 'thinking';
     engine.disableUserMoves();
 
-    while (currentStep()?.mover === 'black') {
+    while (currentStep() && currentStep()?.mover !== (line?.sideToMove ?? 'white')) {
       const reply = currentStep();
       if (!reply) break;
       await delay(450);
@@ -154,13 +154,13 @@
 
   async function onUserMove(orig: string, dest: string) {
     const step = currentStep();
-    if (phase !== 'playing' || !line || !step || step.mover !== 'white') return;
+    if (phase !== 'playing' || !line || !step || step.mover !== (line?.sideToMove ?? 'white')) return;
     phase = 'thinking';
     engine.disableUserMoves();
     engine.cancelPremove();
     unlockAudio();
 
-    if (!isTaughtPracticeMove(step, orig, dest)) {
+    if (!isTaughtPracticeMove(step, orig, dest, (line?.sideToMove ?? 'white'))) {
       engine.revertToCurrent();
       playSound('fail');
       showMoveEffect(dest, false);

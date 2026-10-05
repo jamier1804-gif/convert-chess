@@ -146,7 +146,7 @@
         break;
       }
       const step = currentStep();
-      if (!step || step.mover === 'white') break;
+      if (!step || step.mover === (line?.sideToMove ?? 'white')) break;
       phase = 'auto';
       await delay(500);
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
@@ -230,7 +230,7 @@
     correctAlternativeSan = null;
     lastStageBreakAt = 0;
     engine.loadFen(line.startFen);
-    engine.setOrientation('white');
+    engine.setOrientation((line?.sideToMove ?? 'white'));
     engine.syncBoard();
   }
 
@@ -244,7 +244,7 @@
     engine.cancelPremove();
     unlockAudio();
     const step = currentStep();
-    if (!step || step.mover !== 'white') return;
+    if (!step || step.mover !== (line?.sideToMove ?? 'white')) return;
     const verdict = classifyLearnMove(step, orig, dest);
     if (verdict.kind !== 'teaching-line') {
       engine.revertToCurrent();
@@ -334,7 +334,7 @@
   function reviewBackward() {
     if (!line) return;
     const previousSlide = line.mainLine
-      .map((candidate, index) => candidate.mover === 'white' ? index : -1)
+      .map((candidate, index) => candidate.mover === (line?.sideToMove ?? 'white') ? index : -1)
       .filter((index) => index >= 0 && index < reviewIndex)
       .at(-1);
     if (previousSlide !== undefined) showReviewPosition(previousSlide);
@@ -343,14 +343,14 @@
   function reviewForward() {
     if (!line) return;
     const nextSlide = line.mainLine
-      .map((candidate, index) => candidate.mover === 'white' ? index : -1)
+      .map((candidate, index) => candidate.mover === (line?.sideToMove ?? 'white') ? index : -1)
       .find((index) => index > reviewIndex && index <= stepIndex);
     showReviewPosition(nextSlide ?? stepIndex);
   }
 
   function showHint() {
     const step = currentStep();
-    if (!step || step.mover !== 'white') return;
+    if (!step || step.mover !== (line?.sideToMove ?? 'white')) return;
     hintLevel = Math.min(2, hintLevel + 1);
     const from = step.moveUci.slice(0, 2);
     const to = step.moveUci.slice(2, 4);
@@ -495,7 +495,7 @@
     }
 
     rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
-    userSteps = line.mainLine.filter((s) => s.mover === 'white');
+    userSteps = line.mainLine.filter((s) => s.mover === (line?.sideToMove ?? 'white'));
     stepIndex = 0;
     reviewIndex = 0;
     userStepNumber = 0;
@@ -513,7 +513,7 @@
       engine.setPremoveEnabled(false);
     }
     engine.loadFen(line.startFen);
-    engine.setOrientation('white');
+    engine.setOrientation((line?.sideToMove ?? 'white'));
     engine.syncBoard();
     // Count a real activation only after entitlement, content loading and
     // board mounting have all succeeded. Page hits and locked previews are
@@ -574,11 +574,11 @@
   $: completionCopy = line ? copyDraft.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
   $: coachText = activeCoachText && step
       ? displayCoachText(activeCoachText, step.moveSan, {
-        isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === 'white'),
+        isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === (line?.sideToMove ?? 'white')),
         isCheckpoint: !!step.checkpointId,
         includeMovePrompt: !activeStepDraft && !activeCoachPrompt,
       })
-    : (step && step.mover === 'white' ? `Play ${step.moveSan}.` : null);
+    : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
@@ -595,7 +595,7 @@
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
-  $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === 'white'
+  $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === (line?.sideToMove ?? 'white')
     ? line.mainLine[reviewIndex]
     : null;
   $: reviewedStepDraft = line && reviewedPromptStep
@@ -605,13 +605,13 @@
   $: reviewedCoachPrompt = reviewedStepDraft?.coachPrompt ?? reviewedPromptStep?.coachPrompt ?? '';
   $: reviewedCoachText = reviewedCoachTextRaw && reviewedPromptStep
     ? displayCoachText(reviewedCoachTextRaw, reviewedPromptStep.moveSan, {
-      isOpeningMove: reviewedPromptStep === line?.mainLine.find((candidate) => candidate.mover === 'white'),
+      isOpeningMove: reviewedPromptStep === line?.mainLine.find((candidate) => candidate.mover === (line?.sideToMove ?? 'white')),
       isCheckpoint: !!reviewedPromptStep.checkpointId,
       includeMovePrompt: !reviewedStepDraft && !reviewedCoachPrompt,
     })
     : null;
   $: reviewedSlideNumber = line && reviewedPromptStep
-    ? line.mainLine.slice(0, reviewIndex + 1).filter((candidate) => candidate.mover === 'white').length
+    ? line.mainLine.slice(0, reviewIndex + 1).filter((candidate) => candidate.mover === (line?.sideToMove ?? 'white')).length
     : 0;
 </script>
 

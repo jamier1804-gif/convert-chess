@@ -64,7 +64,7 @@ describe('course explanation facts', () => {
         const line = course.lines[lineIndex];
         const facts = buildFacts(generatorSteps(course, lineIndex), line.expectedResult);
         line.mainLine.forEach((step, stepIndex) => {
-          if (step.mover !== 'white') return;
+          if (step.mover !== line.sideToMove) return;
           expect(step.coachText, `${course.id}/${line.id} ply ${step.ply} has no explanation`).toBeTruthy();
           const result = verifyCoachText(step.coachText ?? '', facts[stepIndex], step.coachPrompt);
           expect(result.issues ?? [], `${course.id}/${line.id} ply ${step.ply}: ${step.coachText}`).toEqual([]);
@@ -77,7 +77,7 @@ describe('course explanation facts', () => {
     for (const course of courses) {
       for (const line of course.lines) {
         for (const step of line.mainLine) {
-          if (step.mover !== 'white') continue;
+          if (step.mover !== line.sideToMove) continue;
           const accepted = step.acceptedMoves ?? [];
           expect(accepted.length, `${course.id}/${line.id} ply ${step.ply} has no accepted moves`).toBeGreaterThan(0);
           expect(new Set(accepted).size, `${course.id}/${line.id} ply ${step.ply} repeats an accepted move`).toBe(accepted.length);

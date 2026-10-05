@@ -9,13 +9,170 @@ import { Chess } from 'chess.js';
 import { writeCourseJson } from './output.mjs';
 import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 
+// Pawn Breakthroughs is one entry on the course page. Its eight examples are
+// chained with sequenceId/sequenceIndex/sequenceCount (see Line in
+// src/lib/courses/types.ts), so the Learn page plays them one after another
+// with a "Continue" between them. Only the first example is listed in
+// learnLineIds, and it shares the sequence id so progress lands on the row.
+const BREAKTHROUGH_SEQUENCE = 'pawn-breakthroughs';
+
+const breakthroughExamples = [
+  {
+    id: 'pawn-breakthroughs',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'Deflect the blocker: one pawn sacrificed to pull the defender off the file of its neighbour.',
+    startFen: '7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1',
+    learnerSide: 'white',
+    moves: ['a5a6', 'b7a6', 'b5b6'],
+    coachText: {
+      1: 'A passed pawn can be worth more than the pawns you sacrifice to create it. Black’s b-pawn is stopping both of yours. You do not need to save both pawns — offer the a-pawn as bait so the b7-pawn is dragged off the file it is guarding. Play a6.',
+      3: 'The blocker has been deflected: Black’s pawn left the b-file to capture. Your b-pawn is now passed and the black king is far too late to catch it. Play b6.',
+    },
+    completionText: 'That’s the breakthrough. Sacrifice one pawn to deflect the pawn that is stopping another.',
+  },
+  {
+    id: 'pawn-breakthroughs-2',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'The classic three-versus-three wedge: the middle pawn attacks both sides of the chain.',
+    startFen: '8/ppp5/8/PPP5/8/7k/8/7K w - - 0 1',
+    learnerSide: 'white',
+    moves: ['b5b6', 'c7b6', 'a5a6', 'b7a6', 'c5c6'],
+    coachText: {
+      1: 'Three pawns against three, and everything looks locked. The middle pawn is the wedge: from b6 it attacks both a7 and c7, so Black has to break its own chain. Play b6.',
+      3: 'Black captured from the c-file. Now sacrifice from the opposite side: the a-pawn pulls the last blocker, b7, away. Play a6.',
+      5: 'Both blockers have been pulled away. Release the survivor. Play c6.',
+    },
+    completionText: 'Two pawns were sacrificed so one could become unstoppable. The point is not “b6, a6, c6” — the middle pawn forces a capture, then the outside pawn on the opposite side deflects the last blocker. If Black answers ...axb6 instead, the geometry reverses and c6 frees the a-pawn.',
+  },
+  {
+    id: 'pawn-breakthroughs-3',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'Defence: sometimes the best answer to a breakthrough is to change the structure before the wedge exists.',
+    startFen: '7k/5ppp/8/5PPP/8/8/8/K7 b - - 0 1',
+    learnerSide: 'black',
+    moves: ['g7g6', 'h5g6', 'h7g6', 'f5f6'],
+    coachText: {
+      1: 'White is threatening the classic g6! breakthrough. Do not wait for the sacrifice — change the pawn structure first. Moving your middle pawn to g6 removes White’s clean wedge. Play g6.',
+      3: 'Finish the defensive exchange: recapture with the h-pawn. White can no longer force the same two-sacrifice pattern. Play hxg6.',
+    },
+    completionText: 'The breakthrough has been neutralized. White still has pawns, but no forcing wedge. Do not only ask “Can I break through?” — ask “Can my opponent?”',
+  },
+  {
+    id: 'pawn-breakthroughs-4',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'Pomar–Cuadras, Olot 1974: several pawn levers while both kings are active, with Black to play.',
+    startFen: '8/8/3K1k2/5p1p/4p1p1/4P1P1/5PP1/8 b - - 0 1',
+    learnerSide: 'black',
+    moves: ['f5f4', 'd6d5', 'h5h4', 'd5e4', 'f4f3', 'g2f3', 'h4h3'],
+    coachText: {
+      1: 'This does not look like the textbook pattern, but Black can still win by creating threats on neighbouring files faster than White can contain them. ...f4! creates several capture problems: if the g-pawn takes on f4, the h-pawn can break through; if the e-pawn takes, ...h4 lets the g- and e-pawns create another passer. Play f4.',
+      3: 'Black does not rush one pawn. The h-pawn opens a second lever while White’s king is busy with e4. Play h4.',
+      5: 'Now the f-pawn becomes the sacrifice. Play f3.',
+      7: 'The g-pawn was dragged onto f3. What was that exchange designed to free? The h-pawn. Play h3.',
+    },
+    completionText: 'The h-pawn breaks through. This is the same idea as the simple examples, but the deflection happens across several files: create one threat, force the defender to react, then release a different pawn. A breakthrough is a mechanism, not a shape.',
+  },
+  {
+    id: 'pawn-breakthroughs-5',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'Capablanca–Conde, Hastings 1919: passed-pawn threats on both wings until one king cannot cover them.',
+    startFen: '8/3k1p2/5p1p/p1p2P2/P1PpKPPP/1P6/8/8 w - - 0 1',
+    learnerSide: 'white',
+    moves: ['b3b4', 'a5b4', 'a4a5', 'd7c7', 'g4g5', 'f6g5', 'f4g5', 'h6g5', 'h4g5', 'b4b3', 'e4d3', 'c7d7', 'g5g6', 'f7g6', 'f5g6'],
+    coachText: {
+      1: 'Black’s king looks active enough to hold everything, but Capablanca wins by creating passed-pawn threats on both wings. Start with the queenside break. If the c-pawn captures instead, White can take on d4 and use the kingside break. Play b4.',
+      3: 'Black’s a-pawn left the a-file. Use the space it gave you. Play a5.',
+      5: 'The black king moved toward the queenside. That is your cue to switch wings. Play g5.',
+      7: 'Keep opening files. Play fxg5.',
+      9: 'One final capture creates the kingside passer. Play hxg5.',
+      11: 'Black has a passer too. Do not panic — bring the king close enough to contain it. Play Kd3.',
+      13: 'Now force the final kingside exchange. Play g6.',
+      15: 'Black cannot stop both sides. The queenside break pulled the king one way; the kingside break created a second passer on the other side. Play fxg6.',
+    },
+    completionText: 'Sometimes the breakthrough is not one combination. It is making the king choose the wrong fire to put out.',
+  },
+  {
+    id: 'pawn-breakthroughs-6',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'Camacho Martínez–Hernández, Cuba 1995: the winning break is delayed several moves, and the order matters.',
+    startFen: '8/2p1k3/3p3p/2PP1pp1/1P1K1P2/6P1/8/8 w - - 0 1',
+    learnerSide: 'white',
+    moves: ['g3g4', 'f5g4', 'f4f5', 'd6c5', 'b4c5', 'g4g3', 'd4e3', 'g5g4', 'c5c6', 'h6h5', 'f5f6', 'e7f6', 'd5d6'],
+    coachText: {
+      1: 'This position has several pawn breaks, and only one sequence actually wins. Do not stop calculating when the first pawn is sacrificed. The first break forces Black’s f-pawn away from f5 and starts separating the kingside structure. Play g4.',
+      3: 'The f-pawn moved away. Create a passer candidate before Black reorganizes. Play f5.',
+      5: 'Black used a check to destroy your c5-pawn. Recapture with the pawn that keeps your queenside connected. Play bxc5.',
+      7: 'Black has a dangerous passer. Bring the king toward it without losing your own breakthrough. Play Ke3.',
+      9: 'Now comes the hardest move. Pushing the d-pawn immediately is too soon: the tempting check with the d-pawn allows ...d5!, and the promotion race no longer works. c6 is a delayed breakthrough — create the c-pawn threat first. Play c6.',
+      11: 'Now use the f-pawn with tempo. Play f6+.',
+      13: 'Black’s king was dragged to f6. Release the pawn that was waiting behind the tactic. Play d6.',
+    },
+    completionText: 'A breakthrough can be delayed by several moves. Do not stop calculating after the sacrifice — calculate until you know which pawn survives.',
+  },
+  {
+    id: 'pawn-breakthroughs-7',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'The hidden g4! breakthrough, after Black’s ...g5: a sacrifice that opens a king route and a promotion race.',
+    startFen: '8/8/1p3p2/4k1pp/p3P2P/P3K1P1/1P6/8 w - - 0 1',
+    learnerSide: 'white',
+    moves: ['g3g4', 'h5g4', 'h4h5', 'e5e6', 'e3f2', 'e6f7', 'f2g3', 'f7g7', 'g3g4', 'g7h6', 'g4f5', 'h6h5', 'f5f6', 'g5g4', 'e4e5', 'g4g3', 'e5e6', 'g3g2', 'e6e7', 'g2g1q', 'e7e8q'],
+    coachText: {
+      1: 'Black just played ...g5, expecting to fix your kingside. There is exactly one breakthrough move that turns the position around. Offer the g-pawn: whichever black pawn captures, you can create a passed pawn or give your king access. Play g4.',
+      3: 'Do not recapture. Create the passer first. Play h5.',
+      5: 'The h-pawn is now passed. Black’s king must come toward it, which gives your king a route into the kingside. Play Kf2.',
+      7: 'Bring your king around to attack the pawns from behind. Play Kg3.',
+      9: 'The sacrificed pawn has done its job: your king enters and removes the pawn that captured it. Play Kxg4.',
+      11: 'Play Kf5.',
+      13: 'The kingside has been cleared, so the e-pawn becomes the decisive passer. Play Kxf6.',
+      15: 'Now race. Play e5.',
+      17: 'Play e6.',
+      19: 'Your pawn does not have to queen first if it queens with check. Play e7.',
+      21: 'Black promoted first, but e8=Q+ is check, so Black gets no free move with the new queen. Play e8=Q+.',
+    },
+    completionText: 'Black promoted first — and still lost the race. A breakthrough can be correct even when the opponent queens first. Calculate checks, not just promotion order.',
+  },
+  {
+    id: 'pawn-breakthroughs-8',
+    name: 'Pawn Breakthroughs',
+    techniqueSummary: 'Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.',
+    distinctnessNote: 'Havasi–Reko, Budapest 1976: no pattern is announced, so calculate the structure yourself.',
+    startFen: '8/6p1/8/p1p1p1kP/1p1pP1P1/1P1P3K/1PP5/8 b - - 0 1',
+    learnerSide: 'black',
+    moves: ['c5c4', 'b3c4', 'a5a4', 'c4c5', 'a4a3', 'b2a3', 'b4a3', 'c5c6', 'a3a2', 'c6c7', 'a2a1q', 'c7c8q', 'a1f1'],
+    coachText: {
+      1: 'Black to move and win. There is no textbook three-pawn wedge and no clue which wing matters. ...c4! looks like giving away a pawn, but it forces White’s b-pawn away from b3 and changes the geometry of the whole queenside. Play c4.',
+      3: 'The b-pawn has been deflected. Use the a-pawn immediately. Play a4.',
+      5: 'Push the a-pawn. Play a3.',
+      7: 'White stopped the a-pawn — but what did that capture leave behind? The b4-pawn can recapture on a3 and become the runner. Play bxa3.',
+      9: 'Now the a-pawn is the runner. Do not get distracted by White’s c-pawn. Play a2.',
+      11: 'Play a1=Q.',
+      13: 'Both sides promoted. The breakthrough only works if your new queen arrives with tempo. Play Qf1+.',
+    },
+    completionText: 'That is a real breakthrough calculation. ...c4! deflected White’s structure, created an outside passer, won the promotion race by a tempo, and gave Black the first check.\n\nFind the pawn you want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away.',
+  },
+].map((example, index) => ({
+  ...example,
+  sequenceId: BREAKTHROUGH_SEQUENCE,
+  sequenceIndex: index + 1,
+  sequenceCount: 8,
+  variants: [],
+}));
+
 const specs = [
   {
     id: 'rule-of-the-square-box',
-    name: 'Level 1 — Build the Square',
+    name: 'Build the Square',
     techniqueSummary: 'Picture the pawn’s square, watch it shrink after every push, and see an outside king lose the race.',
     distinctnessNote: 'Introduces the complete square overlay with an obviously distant king, then carries the pawn all the way to a queen.',
     startFen: 'k7/8/8/7P/8/8/8/K7 w - - 0 1',
+    learnerSide: 'white',
     expectedResult: 'win',
     moves: ['h5h6', 'a8b7', 'h6h7', 'b7c6', 'h7h8q'],
     coachText: {
@@ -32,10 +189,11 @@ const specs = [
   },
   {
     id: 'rule-of-the-square-double-step',
-    name: 'Level 2 — Remember the Double Step',
+    name: 'Remember the Double Step',
     techniqueSummary: 'A pawn on its starting square may move two squares at once, so build the box using one fewer move to promotion.',
     distinctnessNote: 'In this tablebase-verified position g2-g4 is the only winning first move; g2-g3 merely draws, isolating the starting double-step as the deciding tempo.',
     startFen: 'K7/8/8/8/k7/8/6P1/8 w - - 0 1',
+    learnerSide: 'white',
     expectedResult: 'win',
     moves: ['g2g4', 'a4b5', 'g4g5', 'b5c5', 'g5g6', 'c5d4', 'g6g7', 'd4e3', 'g7g8q'],
     coachText: {
@@ -54,10 +212,11 @@ const specs = [
   },
   {
     id: 'opposition-white-to-move',
-    name: 'Level 3 — Opposition — White to Move',
+    name: 'Opposition — White to Move',
     techniqueSummary: 'With White to move, Black can answer every king advance by taking the opposition and hold the draw.',
     distinctnessNote: 'User-supplied opposition line in which accurate defence funnels White into a final stalemate despite the advanced pawn.',
     startFen: '8/5k2/8/5K2/5P2/8/8/8 w - - 0 1',
+    learnerSide: 'white',
     expectedResult: 'draw',
     terminal: 'stalemate',
     moves: ['f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8', 'g5g6', 'f8g8', 'f6f7', 'g8f8', 'g6f6'],
@@ -72,91 +231,14 @@ const specs = [
     completionText: 'Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.',
     variants: [],
   },
-  {
-    id: 'pawn-breakthrough-deflect-blocker',
-    name: 'Level 4 — Deflect the Blocker',
-    techniqueSummary: 'Sacrifice one pawn to lure away the pawn that is blocking its neighbor, so the neighbor promotes alone.',
-    distinctnessNote: 'The simplest breakthrough shape — one pawn sacrificed for one — before the three-versus-three wedge pattern.',
-    startFen: '7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1',
-    expectedResult: 'win',
-    moves: ['a5a6', 'b7a6', 'b5b6'],
-    coachText: {
-      1: 'Black’s b-pawn is stopping both of yours. You do not need to save both pawns — offer the a-pawn as bait so the b7-pawn is dragged off the file it is guarding. Play a6.',
-      3: 'The blocker has been deflected: Black’s pawn left the b-file to capture. Your b-pawn is now passed and the black king is far too late to catch it. Play b6.',
-    },
-    completionText: 'That’s the breakthrough. Breakthrough idea #1: sacrifice one pawn to deflect the pawn that is stopping another.',
-    variants: [],
-  },
-  {
-    id: 'pawn-breakthrough-classic-wedge',
-    name: 'Level 5 — The Classic 3 vs 3 Wedge',
-    techniqueSummary: 'Push the middle pawn of a three-pawn chain so it attacks both of Black’s outside pawns at once.',
-    distinctnessNote: 'Introduces the three-versus-three wedge: a single middle-pawn push forces Black to choose which side captures.',
-    startFen: '7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1',
-    expectedResult: 'win',
-    moves: ['b5b6', 'c7b6', 'a5a6', 'b7a6', 'c5c6'],
-    coachText: {
-      1: 'Three pawns against three, and everything looks locked. Push the middle pawn: it attacks both a7 and c7 at once, so Black cannot keep the structure intact. Play b6.',
-      3: 'Black captured from the c-file. One more sacrifice can pull the b7-pawn away and free your remaining pawn — offer the a-pawn. Play a6.',
-      5: 'Both defenders have been dragged away. The c-pawn now has a clear road to promotion — you gave up b5 and a5, but two pawns were the price of creating one unstoppable pawn. Play c6.',
-    },
-    completionText: 'Passed pawn created by force. Middle pawn first — its job is to make the enemy structure choose a side.',
-    variants: [],
-  },
-  {
-    id: 'pawn-breakthrough-mirrored-capture',
-    name: 'Level 6 — Same Idea, Other Capture',
-    techniqueSummary: 'Recognize the wedge pattern again when Black captures from the opposite side, instead of memorizing one sequence.',
-    distinctnessNote: 'Identical starting position to Level 5, but Black’s reply mirrors the capture, forcing the opposite outside-pawn sacrifice.',
-    startFen: '7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1',
-    expectedResult: 'win',
-    moves: ['b5b6', 'a7b6', 'c5c6', 'b7c6', 'a5a6'],
-    coachText: {
-      1: 'Same position — but this time Black will capture from the other side. Push the middle pawn again. Play b6.',
-      3: 'Black captured from the a-file this time, so don’t repeat the previous line blindly. Sacrifice the outside pawn on the opposite side from Black’s capture. Play c6.',
-      5: 'The b-pawn has been pulled away. Release the survivor: if Black captures the middle pawn from one side, sacrifice the outside pawn on the other, and the final pawn breaks free. Play a6.',
-    },
-    completionText: 'Exactly — the pattern works in both directions. Push the middle pawn, see which side captures, sacrifice the outside pawn on the opposite side, and the third pawn becomes passed. That is geometry to recognize, not a sequence to memorize.',
-    variants: [],
-  },
-  {
-    id: 'pawn-breakthrough-kingside-pattern',
-    name: 'Level 7 — Recognize the Pattern on the Kingside',
-    techniqueSummary: 'Apply the same wedge breakthrough on a different file to prove the idea is geometry, not memorized coordinates.',
-    distinctnessNote: 'Shifts the identical three-versus-three shape to the kingside with no a-, b- or c-pawns, testing pattern recognition over rote recall.',
-    startFen: 'k7/5ppp/8/5PPP/8/8/8/6K1 w - - 0 1',
-    expectedResult: 'win',
-    moves: ['g5g6', 'h7g6', 'f5f6', 'g7f6', 'h5h6'],
-    coachText: {
-      1: 'No a-, b- or c-pawns this time, but the geometry is the same. Create a passed pawn on the kingside by pushing the middle pawn. Play g6.',
-      3: 'Black captured from the h-file. Use the opposite outside pawn. Play f6.',
-      5: 'You recognized the pattern, not the coordinates: middle pawn first, opposite outside pawn second, final pawn runs. Play h6.',
-    },
-    completionText: 'Before sacrificing in your own games, check three things: can you force the defender’s pawns to move away, will your final pawn really be passed, and can the enemy king catch it or win a pawn race? The sacrifice is the beginning of the calculation, not the end.',
-    variants: [],
-  },
-  {
-    id: 'pawn-breakthrough-wade-korchnoi',
-    name: 'Level 8 — Practical Breakthrough: Wade–Korchnoi',
-    techniqueSummary: 'Spot the same deflection mechanism inside a messy real-game pawn structure instead of a clean textbook formation.',
-    distinctnessNote: 'Based on Wade vs Korchnoi, Buenos Aires 1960 — the chain is irregular and spans both wings, so the breakthrough is a mechanism to find, not a shape to recognize at a glance.',
-    startFen: '8/1pp5/1p4p1/1P1Pp2k/P3P2p/5K2/5P1P/8 w - - 0 38',
-    expectedResult: 'win',
-    moves: ['a4a5', 'b6a5', 'b5b6', 'c7b6', 'd5d6'],
-    coachText: {
-      1: 'Real games are messier than textbook diagrams. Threaten a6 to force a decision from Black’s queenside chain. Play a5.',
-      3: 'The b6-pawn has been pulled away. Attack the next link in the chain. Play b6.',
-      5: 'Black’s c-pawn has also been deflected. The d-pawn now has a clear path — each sacrifice forced a defender away until one pawn became passed. This is what to look for in your own games. Play d6.',
-    },
-    completionText: 'That’s a real-game breakthrough. The deeper idea was the same as the textbook pattern: each sacrifice forced a defender away until one pawn became passed.',
-    variants: [],
-  },
+  ...breakthroughExamples,
 ];
 
 function buildLine(spec) {
   const legality = validateGeneratedPosition(spec.startFen);
   if (!legality.valid) throw new Error(`${spec.id}: illegal starting position (${legality.reasons.join(', ')})`);
 
+  const learnerSide = spec.learnerSide;
   const game = new Chess(spec.startFen);
   const mainLine = spec.moves.map((uci, index) => {
     if (game.isGameOver()) throw new Error(`${spec.id}: line continues after the game ended`);
@@ -172,7 +254,7 @@ function buildLine(spec) {
       moveUci: uci,
       fenBefore,
       fenAfter: game.fen(),
-      ...(mover === 'white' ? {
+      ...(mover === learnerSide ? {
         acceptedMoves: [uci],
         coachText: spec.coachText[ply],
       } : {}),
@@ -189,29 +271,38 @@ function buildLine(spec) {
     techniqueSummary: spec.techniqueSummary,
     distinctnessNote: spec.distinctnessNote,
     startFen: spec.startFen,
-    sideToMove: 'white',
+    sideToMove: learnerSide,
     expectedResult: spec.expectedResult,
     mainLine,
     planCheckpoints: [],
-    completionText: spec.completionText,
+    ...(spec.completionText ? { completionText: spec.completionText } : {}),
+    ...(spec.sequenceId ? {
+      sequenceId: spec.sequenceId,
+      sequenceIndex: spec.sequenceIndex,
+      sequenceCount: spec.sequenceCount,
+    } : {}),
     variants: spec.variants.map(([fen, transform], index) => ({
       id: `${spec.id}-variant-${index + 1}`,
       fen,
-      sideToMove: 'white',
+      sideToMove: learnerSide,
       expectedResult: spec.expectedResult,
       transform,
     })),
   };
 }
 
+// Only the first member of a sequence is a row on the course page; the rest
+// are reached through "Continue" on the Learn page.
+const learnLineSpecs = specs.filter((spec) => !spec.sequenceIndex || spec.sequenceIndex === 1);
+
 const course = {
   id: 'pawn-endgame-fundamentals',
   trackId: 'pawn-endgames',
   title: 'Pawn Endgame Fundamentals',
   description: 'The core rules for judging pawn races, winning with the king, and promoting a passed pawn.',
-  learnLineIds: specs.map((spec) => spec.id),
+  learnLineIds: learnLineSpecs.map((spec) => spec.id),
   lines: specs.map(buildLine),
 };
 
 writeCourseJson('static/courses/pawn-endgame-fundamentals.json', course);
-process.stdout.write(`wrote ${course.lines.length} Pawn Endgame Fundamentals levels\n`);
+process.stdout.write(`wrote ${course.lines.length} Pawn Endgame Fundamentals lines (${course.learnLineIds.length} course rows)\n`);

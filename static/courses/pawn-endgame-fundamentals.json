@@ -7,16 +7,12 @@
     "rule-of-the-square-box",
     "rule-of-the-square-double-step",
     "opposition-white-to-move",
-    "pawn-breakthrough-deflect-blocker",
-    "pawn-breakthrough-classic-wedge",
-    "pawn-breakthrough-mirrored-capture",
-    "pawn-breakthrough-kingside-pattern",
-    "pawn-breakthrough-wade-korchnoi"
+    "pawn-breakthroughs"
   ],
   "lines": [
     {
       "id": "rule-of-the-square-box",
-      "name": "Level 1 — Build the Square",
+      "name": "Build the Square",
       "techniqueSummary": "Picture the pawn’s square, watch it shrink after every push, and see an outside king lose the race.",
       "distinctnessNote": "Introduces the complete square overlay with an obviously distant king, then carries the pawn all the way to a queen.",
       "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
@@ -104,7 +100,7 @@
     },
     {
       "id": "rule-of-the-square-double-step",
-      "name": "Level 2 — Remember the Double Step",
+      "name": "Remember the Double Step",
       "techniqueSummary": "A pawn on its starting square may move two squares at once, so build the box using one fewer move to promotion.",
       "distinctnessNote": "In this tablebase-verified position g2-g4 is the only winning first move; g2-g3 merely draws, isolating the starting double-step as the deciding tempo.",
       "startFen": "K7/8/8/8/k7/8/6P1/8 w - - 0 1",
@@ -232,7 +228,7 @@
     },
     {
       "id": "opposition-white-to-move",
-      "name": "Level 3 — Opposition — White to Move",
+      "name": "Opposition — White to Move",
       "techniqueSummary": "With White to move, Black can answer every king advance by taking the opposition and hold the draw.",
       "distinctnessNote": "User-supplied opposition line in which accurate defence funnels White into a final stalemate despite the advanced pawn.",
       "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1",
@@ -357,13 +353,12 @@
       "variants": []
     },
     {
-      "id": "pawn-breakthrough-deflect-blocker",
-      "name": "Level 4 — Deflect the Blocker",
-      "techniqueSummary": "Sacrifice one pawn to lure away the pawn that is blocking its neighbor, so the neighbor promotes alone.",
-      "distinctnessNote": "The simplest breakthrough shape — one pawn sacrificed for one — before the three-versus-three wedge pattern.",
+      "id": "pawn-breakthroughs",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "Deflect the blocker: one pawn sacrificed to pull the defender off the file of its neighbour.",
       "startFen": "7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -375,7 +370,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black’s b-pawn is stopping both of yours. You do not need to save both pawns — offer the a-pawn as bait so the b7-pawn is dragged off the file it is guarding. Play a6."
+          "coachText": "A passed pawn can be worth more than the pawns you sacrifice to create it. Black’s b-pawn is stopping both of yours. You do not need to save both pawns — offer the a-pawn as bait so the b7-pawn is dragged off the file it is guarding. Play a6."
         },
         {
           "ply": 2,
@@ -399,271 +394,914 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "That’s the breakthrough. Breakthrough idea #1: sacrifice one pawn to deflect the pawn that is stopping another.",
+      "completionText": "That’s the breakthrough. Sacrifice one pawn to deflect the pawn that is stopping another.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
       "variants": []
     },
     {
-      "id": "pawn-breakthrough-classic-wedge",
-      "name": "Level 5 — The Classic 3 vs 3 Wedge",
-      "techniqueSummary": "Push the middle pawn of a three-pawn chain so it attacks both of Black’s outside pawns at once.",
-      "distinctnessNote": "Introduces the three-versus-three wedge: a single middle-pawn push forces Black to choose which side captures.",
-      "startFen": "7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
+      "id": "pawn-breakthroughs-2",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "The classic three-versus-three wedge: the middle pawn attacks both sides of the chain.",
+      "startFen": "8/ppp5/8/PPP5/8/7k/8/7K w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
           "moveSan": "b6",
           "moveUci": "b5b6",
-          "fenBefore": "7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
-          "fenAfter": "7k/ppp5/1P6/P1P5/8/8/8/6K1 b - - 0 1",
+          "fenBefore": "8/ppp5/8/PPP5/8/7k/8/7K w - - 0 1",
+          "fenAfter": "8/ppp5/1P6/P1P5/8/7k/8/7K b - - 0 1",
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Three pawns against three, and everything looks locked. Push the middle pawn: it attacks both a7 and c7 at once, so Black cannot keep the structure intact. Play b6."
+          "coachText": "Three pawns against three, and everything looks locked. The middle pawn is the wedge: from b6 it attacks both a7 and c7, so Black has to break its own chain. Play b6."
         },
         {
           "ply": 2,
           "mover": "black",
           "moveSan": "cxb6",
           "moveUci": "c7b6",
-          "fenBefore": "7k/ppp5/1P6/P1P5/8/8/8/6K1 b - - 0 1",
-          "fenAfter": "7k/pp6/1p6/P1P5/8/8/8/6K1 w - - 0 2"
+          "fenBefore": "8/ppp5/1P6/P1P5/8/7k/8/7K b - - 0 1",
+          "fenAfter": "8/pp6/1p6/P1P5/8/7k/8/7K w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
           "moveSan": "a6",
           "moveUci": "a5a6",
-          "fenBefore": "7k/pp6/1p6/P1P5/8/8/8/6K1 w - - 0 2",
-          "fenAfter": "7k/pp6/Pp6/2P5/8/8/8/6K1 b - - 0 2",
+          "fenBefore": "8/pp6/1p6/P1P5/8/7k/8/7K w - - 0 2",
+          "fenAfter": "8/pp6/Pp6/2P5/8/7k/8/7K b - - 0 2",
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black captured from the c-file. One more sacrifice can pull the b7-pawn away and free your remaining pawn — offer the a-pawn. Play a6."
+          "coachText": "Black captured from the c-file. Now sacrifice from the opposite side: the a-pawn pulls the last blocker, b7, away. Play a6."
         },
         {
           "ply": 4,
           "mover": "black",
           "moveSan": "bxa6",
           "moveUci": "b7a6",
-          "fenBefore": "7k/pp6/Pp6/2P5/8/8/8/6K1 b - - 0 2",
-          "fenAfter": "7k/p7/pp6/2P5/8/8/8/6K1 w - - 0 3"
+          "fenBefore": "8/pp6/Pp6/2P5/8/7k/8/7K b - - 0 2",
+          "fenAfter": "8/p7/pp6/2P5/8/7k/8/7K w - - 0 3"
         },
         {
           "ply": 5,
           "mover": "white",
           "moveSan": "c6",
           "moveUci": "c5c6",
-          "fenBefore": "7k/p7/pp6/2P5/8/8/8/6K1 w - - 0 3",
-          "fenAfter": "7k/p7/ppP5/8/8/8/8/6K1 b - - 0 3",
+          "fenBefore": "8/p7/pp6/2P5/8/7k/8/7K w - - 0 3",
+          "fenAfter": "8/p7/ppP5/8/8/7k/8/7K b - - 0 3",
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Both defenders have been dragged away. The c-pawn now has a clear road to promotion — you gave up b5 and a5, but two pawns were the price of creating one unstoppable pawn. Play c6."
+          "coachText": "Both blockers have been pulled away. Release the survivor. Play c6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Passed pawn created by force. Middle pawn first — its job is to make the enemy structure choose a side.",
+      "completionText": "Two pawns were sacrificed so one could become unstoppable. The point is not “b6, a6, c6” — the middle pawn forces a capture, then the outside pawn on the opposite side deflects the last blocker. If Black answers ...axb6 instead, the geometry reverses and c6 frees the a-pawn.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
       "variants": []
     },
     {
-      "id": "pawn-breakthrough-mirrored-capture",
-      "name": "Level 6 — Same Idea, Other Capture",
-      "techniqueSummary": "Recognize the wedge pattern again when Black captures from the opposite side, instead of memorizing one sequence.",
-      "distinctnessNote": "Identical starting position to Level 5, but Black’s reply mirrors the capture, forcing the opposite outside-pawn sacrifice.",
-      "startFen": "7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
+      "id": "pawn-breakthroughs-3",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "Defence: sometimes the best answer to a breakthrough is to change the structure before the wedge exists.",
+      "startFen": "7k/5ppp/8/5PPP/8/8/8/K7 b - - 0 1",
+      "sideToMove": "black",
       "mainLine": [
         {
           "ply": 1,
-          "mover": "white",
-          "moveSan": "b6",
-          "moveUci": "b5b6",
-          "fenBefore": "7k/ppp5/8/PPP5/8/8/8/6K1 w - - 0 1",
-          "fenAfter": "7k/ppp5/1P6/P1P5/8/8/8/6K1 b - - 0 1",
+          "mover": "black",
+          "moveSan": "g6",
+          "moveUci": "g7g6",
+          "fenBefore": "7k/5ppp/8/5PPP/8/8/8/K7 b - - 0 1",
+          "fenAfter": "7k/5p1p/6p1/5PPP/8/8/8/K7 w - - 0 2",
           "acceptedMoves": [
-            "b5b6"
+            "g7g6"
           ],
-          "coachText": "Same position — but this time Black will capture from the other side. Push the middle pawn again. Play b6."
+          "coachText": "White is threatening the classic g6! breakthrough. Do not wait for the sacrifice — change the pawn structure first. Moving your middle pawn to g6 removes White’s clean wedge. Play g6."
         },
         {
           "ply": 2,
-          "mover": "black",
-          "moveSan": "axb6",
-          "moveUci": "a7b6",
-          "fenBefore": "7k/ppp5/1P6/P1P5/8/8/8/6K1 b - - 0 1",
-          "fenAfter": "7k/1pp5/1p6/P1P5/8/8/8/6K1 w - - 0 2"
+          "mover": "white",
+          "moveSan": "hxg6",
+          "moveUci": "h5g6",
+          "fenBefore": "7k/5p1p/6p1/5PPP/8/8/8/K7 w - - 0 2",
+          "fenAfter": "7k/5p1p/6P1/5PP1/8/8/8/K7 b - - 0 2"
         },
         {
           "ply": 3,
-          "mover": "white",
-          "moveSan": "c6",
-          "moveUci": "c5c6",
-          "fenBefore": "7k/1pp5/1p6/P1P5/8/8/8/6K1 w - - 0 2",
-          "fenAfter": "7k/1pp5/1pP5/P7/8/8/8/6K1 b - - 0 2",
-          "acceptedMoves": [
-            "c5c6"
-          ],
-          "coachText": "Black captured from the a-file this time, so don’t repeat the previous line blindly. Sacrifice the outside pawn on the opposite side from Black’s capture. Play c6."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "bxc6",
-          "moveUci": "b7c6",
-          "fenBefore": "7k/1pp5/1pP5/P7/8/8/8/6K1 b - - 0 2",
-          "fenAfter": "7k/2p5/1pp5/P7/8/8/8/6K1 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "7k/2p5/1pp5/P7/8/8/8/6K1 w - - 0 3",
-          "fenAfter": "7k/2p5/Ppp5/8/8/8/8/6K1 b - - 0 3",
-          "acceptedMoves": [
-            "a5a6"
-          ],
-          "coachText": "The b-pawn has been pulled away. Release the survivor: if Black captures the middle pawn from one side, sacrifice the outside pawn on the other, and the final pawn breaks free. Play a6."
-        }
-      ],
-      "planCheckpoints": [],
-      "completionText": "Exactly — the pattern works in both directions. Push the middle pawn, see which side captures, sacrifice the outside pawn on the opposite side, and the third pawn becomes passed. That is geometry to recognize, not a sequence to memorize.",
-      "variants": []
-    },
-    {
-      "id": "pawn-breakthrough-kingside-pattern",
-      "name": "Level 7 — Recognize the Pattern on the Kingside",
-      "techniqueSummary": "Apply the same wedge breakthrough on a different file to prove the idea is geometry, not memorized coordinates.",
-      "distinctnessNote": "Shifts the identical three-versus-three shape to the kingside with no a-, b- or c-pawns, testing pattern recognition over rote recall.",
-      "startFen": "k7/5ppp/8/5PPP/8/8/8/6K1 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "g6",
-          "moveUci": "g5g6",
-          "fenBefore": "k7/5ppp/8/5PPP/8/8/8/6K1 w - - 0 1",
-          "fenAfter": "k7/5ppp/6P1/5P1P/8/8/8/6K1 b - - 0 1",
-          "acceptedMoves": [
-            "g5g6"
-          ],
-          "coachText": "No a-, b- or c-pawns this time, but the geometry is the same. Create a passed pawn on the kingside by pushing the middle pawn. Play g6."
-        },
-        {
-          "ply": 2,
           "mover": "black",
           "moveSan": "hxg6",
           "moveUci": "h7g6",
-          "fenBefore": "k7/5ppp/6P1/5P1P/8/8/8/6K1 b - - 0 1",
-          "fenAfter": "k7/5pp1/6p1/5P1P/8/8/8/6K1 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "f6",
-          "moveUci": "f5f6",
-          "fenBefore": "k7/5pp1/6p1/5P1P/8/8/8/6K1 w - - 0 2",
-          "fenAfter": "k7/5pp1/5Pp1/7P/8/8/8/6K1 b - - 0 2",
+          "fenBefore": "7k/5p1p/6P1/5PP1/8/8/8/K7 b - - 0 2",
+          "fenAfter": "7k/5p2/6p1/5PP1/8/8/8/K7 w - - 0 3",
           "acceptedMoves": [
-            "f5f6"
+            "h7g6"
           ],
-          "coachText": "Black captured from the h-file. Use the opposite outside pawn. Play f6."
+          "coachText": "Finish the defensive exchange: recapture with the h-pawn. White can no longer force the same two-sacrifice pattern. Play hxg6."
         },
         {
           "ply": 4,
-          "mover": "black",
-          "moveSan": "gxf6",
-          "moveUci": "g7f6",
-          "fenBefore": "k7/5pp1/5Pp1/7P/8/8/8/6K1 b - - 0 2",
-          "fenAfter": "k7/5p2/5pp1/7P/8/8/8/6K1 w - - 0 3"
-        },
-        {
-          "ply": 5,
           "mover": "white",
-          "moveSan": "h6",
-          "moveUci": "h5h6",
-          "fenBefore": "k7/5p2/5pp1/7P/8/8/8/6K1 w - - 0 3",
-          "fenAfter": "k7/5p2/5ppP/8/8/8/8/6K1 b - - 0 3",
-          "acceptedMoves": [
-            "h5h6"
-          ],
-          "coachText": "You recognized the pattern, not the coordinates: middle pawn first, opposite outside pawn second, final pawn runs. Play h6."
+          "moveSan": "f6",
+          "moveUci": "f5f6",
+          "fenBefore": "7k/5p2/6p1/5PP1/8/8/8/K7 w - - 0 3",
+          "fenAfter": "7k/5p2/5Pp1/6P1/8/8/8/K7 b - - 0 3"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Before sacrificing in your own games, check three things: can you force the defender’s pawns to move away, will your final pawn really be passed, and can the enemy king catch it or win a pawn race? The sacrifice is the beginning of the calculation, not the end.",
+      "completionText": "The breakthrough has been neutralized. White still has pawns, but no forcing wedge. Do not only ask “Can I break through?” — ask “Can my opponent?”",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
       "variants": []
     },
     {
-      "id": "pawn-breakthrough-wade-korchnoi",
-      "name": "Level 8 — Practical Breakthrough: Wade–Korchnoi",
-      "techniqueSummary": "Spot the same deflection mechanism inside a messy real-game pawn structure instead of a clean textbook formation.",
-      "distinctnessNote": "Based on Wade vs Korchnoi, Buenos Aires 1960 — the chain is irregular and spans both wings, so the breakthrough is a mechanism to find, not a shape to recognize at a glance.",
-      "startFen": "8/1pp5/1p4p1/1P1Pp2k/P3P2p/5K2/5P1P/8 w - - 0 38",
+      "id": "pawn-breakthroughs-4",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "Pomar–Cuadras, Olot 1974: several pawn levers while both kings are active, with Black to play.",
+      "startFen": "8/8/3K1k2/5p1p/4p1p1/4P1P1/5PP1/8 b - - 0 1",
+      "sideToMove": "black",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "f4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/8/3K1k2/5p1p/4p1p1/4P1P1/5PP1/8 b - - 0 1",
+          "fenAfter": "8/8/3K1k2/7p/4ppp1/4P1P1/5PP1/8 w - - 0 2",
+          "acceptedMoves": [
+            "f5f4"
+          ],
+          "coachText": "This does not look like the textbook pattern, but Black can still win by creating threats on neighbouring files faster than White can contain them. ...f4! creates several capture problems: if the g-pawn takes on f4, the h-pawn can break through; if the e-pawn takes, ...h4 lets the g- and e-pawns create another passer. Play f4."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d6d5",
+          "fenBefore": "8/8/3K1k2/7p/4ppp1/4P1P1/5PP1/8 w - - 0 2",
+          "fenAfter": "8/8/5k2/3K3p/4ppp1/4P1P1/5PP1/8 b - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "h4",
+          "moveUci": "h5h4",
+          "fenBefore": "8/8/5k2/3K3p/4ppp1/4P1P1/5PP1/8 b - - 1 2",
+          "fenAfter": "8/8/5k2/3K4/4pppp/4P1P1/5PP1/8 w - - 0 3",
+          "acceptedMoves": [
+            "h5h4"
+          ],
+          "coachText": "Black does not rush one pawn. The h-pawn opens a second lever while White’s king is busy with e4. Play h4."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kxe4",
+          "moveUci": "d5e4",
+          "fenBefore": "8/8/5k2/3K4/4pppp/4P1P1/5PP1/8 w - - 0 3",
+          "fenAfter": "8/8/5k2/8/4Kppp/4P1P1/5PP1/8 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "f3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/8/5k2/8/4Kppp/4P1P1/5PP1/8 b - - 0 3",
+          "fenAfter": "8/8/5k2/8/4K1pp/4PpP1/5PP1/8 w - - 0 4",
+          "acceptedMoves": [
+            "f4f3"
+          ],
+          "coachText": "Now the f-pawn becomes the sacrifice. Play f3."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "gxf3",
+          "moveUci": "g2f3",
+          "fenBefore": "8/8/5k2/8/4K1pp/4PpP1/5PP1/8 w - - 0 4",
+          "fenAfter": "8/8/5k2/8/4K1pp/4PPP1/5P2/8 b - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "h3",
+          "moveUci": "h4h3",
+          "fenBefore": "8/8/5k2/8/4K1pp/4PPP1/5P2/8 b - - 0 4",
+          "fenAfter": "8/8/5k2/8/4K1p1/4PPPp/5P2/8 w - - 0 5",
+          "acceptedMoves": [
+            "h4h3"
+          ],
+          "coachText": "The g-pawn was dragged onto f3. What was that exchange designed to free? The h-pawn. Play h3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The h-pawn breaks through. This is the same idea as the simple examples, but the deflection happens across several files: create one threat, force the defender to react, then release a different pawn. A breakthrough is a mechanism, not a shape.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-breakthroughs-5",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "Capablanca–Conde, Hastings 1919: passed-pawn threats on both wings until one king cannot cover them.",
+      "startFen": "8/3k1p2/5p1p/p1p2P2/P1PpKPPP/1P6/8/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "a5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/1pp5/1p4p1/1P1Pp2k/P3P2p/5K2/5P1P/8 w - - 0 38",
-          "fenAfter": "8/1pp5/1p4p1/PP1Pp2k/4P2p/5K2/5P1P/8 b - - 0 38",
+          "moveSan": "b4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/3k1p2/5p1p/p1p2P2/P1PpKPPP/1P6/8/8 w - - 0 1",
+          "fenAfter": "8/3k1p2/5p1p/p1p2P2/PPPpKPPP/8/8/8 b - - 0 1",
           "acceptedMoves": [
-            "a4a5"
+            "b3b4"
           ],
-          "coachText": "Real games are messier than textbook diagrams. Threaten a6 to force a decision from Black’s queenside chain. Play a5."
+          "coachText": "Black’s king looks active enough to hold everything, but Capablanca wins by creating passed-pawn threats on both wings. Start with the queenside break. If the c-pawn captures instead, White can take on d4 and use the kingside break. Play b4."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "bxa5",
-          "moveUci": "b6a5",
-          "fenBefore": "8/1pp5/1p4p1/PP1Pp2k/4P2p/5K2/5P1P/8 b - - 0 38",
-          "fenAfter": "8/1pp5/6p1/pP1Pp2k/4P2p/5K2/5P1P/8 w - - 0 39"
+          "moveSan": "axb4",
+          "moveUci": "a5b4",
+          "fenBefore": "8/3k1p2/5p1p/p1p2P2/PPPpKPPP/8/8/8 b - - 0 1",
+          "fenAfter": "8/3k1p2/5p1p/2p2P2/PpPpKPPP/8/8/8 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "b6",
-          "moveUci": "b5b6",
-          "fenBefore": "8/1pp5/6p1/pP1Pp2k/4P2p/5K2/5P1P/8 w - - 0 39",
-          "fenAfter": "8/1pp5/1P4p1/p2Pp2k/4P2p/5K2/5P1P/8 b - - 0 39",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/3k1p2/5p1p/2p2P2/PpPpKPPP/8/8/8 w - - 0 2",
+          "fenAfter": "8/3k1p2/5p1p/P1p2P2/1pPpKPPP/8/8/8 b - - 0 2",
           "acceptedMoves": [
-            "b5b6"
+            "a4a5"
           ],
-          "coachText": "The b6-pawn has been pulled away. Attack the next link in the chain. Play b6."
+          "coachText": "Black’s a-pawn left the a-file. Use the space it gave you. Play a5."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "cxb6",
-          "moveUci": "c7b6",
-          "fenBefore": "8/1pp5/1P4p1/p2Pp2k/4P2p/5K2/5P1P/8 b - - 0 39",
-          "fenAfter": "8/1p6/1p4p1/p2Pp2k/4P2p/5K2/5P1P/8 w - - 0 40"
+          "moveSan": "Kc7",
+          "moveUci": "d7c7",
+          "fenBefore": "8/3k1p2/5p1p/P1p2P2/1pPpKPPP/8/8/8 b - - 0 2",
+          "fenAfter": "8/2k2p2/5p1p/P1p2P2/1pPpKPPP/8/8/8 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "d6",
-          "moveUci": "d5d6",
-          "fenBefore": "8/1p6/1p4p1/p2Pp2k/4P2p/5K2/5P1P/8 w - - 0 40",
-          "fenAfter": "8/1p6/1p1P2p1/p3p2k/4P2p/5K2/5P1P/8 b - - 0 40",
+          "moveSan": "g5",
+          "moveUci": "g4g5",
+          "fenBefore": "8/2k2p2/5p1p/P1p2P2/1pPpKPPP/8/8/8 w - - 1 3",
+          "fenAfter": "8/2k2p2/5p1p/P1p2PP1/1pPpKP1P/8/8/8 b - - 0 3",
           "acceptedMoves": [
-            "d5d6"
+            "g4g5"
           ],
-          "coachText": "Black’s c-pawn has also been deflected. The d-pawn now has a clear path — each sacrifice forced a defender away until one pawn became passed. This is what to look for in your own games. Play d6."
+          "coachText": "The black king moved toward the queenside. That is your cue to switch wings. Play g5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "fxg5",
+          "moveUci": "f6g5",
+          "fenBefore": "8/2k2p2/5p1p/P1p2PP1/1pPpKP1P/8/8/8 b - - 0 3",
+          "fenAfter": "8/2k2p2/7p/P1p2Pp1/1pPpKP1P/8/8/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "fxg5",
+          "moveUci": "f4g5",
+          "fenBefore": "8/2k2p2/7p/P1p2Pp1/1pPpKP1P/8/8/8 w - - 0 4",
+          "fenAfter": "8/2k2p2/7p/P1p2PP1/1pPpK2P/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "f4g5"
+          ],
+          "coachText": "Keep opening files. Play fxg5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "hxg5",
+          "moveUci": "h6g5",
+          "fenBefore": "8/2k2p2/7p/P1p2PP1/1pPpK2P/8/8/8 b - - 0 4",
+          "fenAfter": "8/2k2p2/8/P1p2Pp1/1pPpK2P/8/8/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "hxg5",
+          "moveUci": "h4g5",
+          "fenBefore": "8/2k2p2/8/P1p2Pp1/1pPpK2P/8/8/8 w - - 0 5",
+          "fenAfter": "8/2k2p2/8/P1p2PP1/1pPpK3/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "h4g5"
+          ],
+          "coachText": "One final capture creates the kingside passer. Play hxg5."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "b3",
+          "moveUci": "b4b3",
+          "fenBefore": "8/2k2p2/8/P1p2PP1/1pPpK3/8/8/8 b - - 0 5",
+          "fenAfter": "8/2k2p2/8/P1p2PP1/2PpK3/1p6/8/8 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "8/2k2p2/8/P1p2PP1/2PpK3/1p6/8/8 w - - 0 6",
+          "fenAfter": "8/2k2p2/8/P1p2PP1/2Pp4/1p1K4/8/8 b - - 1 6",
+          "acceptedMoves": [
+            "e4d3"
+          ],
+          "coachText": "Black has a passer too. Do not panic — bring the king close enough to contain it. Play Kd3."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "8/2k2p2/8/P1p2PP1/2Pp4/1p1K4/8/8 b - - 1 6",
+          "fenAfter": "8/3k1p2/8/P1p2PP1/2Pp4/1p1K4/8/8 w - - 2 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/3k1p2/8/P1p2PP1/2Pp4/1p1K4/8/8 w - - 2 7",
+          "fenAfter": "8/3k1p2/6P1/P1p2P2/2Pp4/1p1K4/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "Now force the final kingside exchange. Play g6."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "fxg6",
+          "moveUci": "f7g6",
+          "fenBefore": "8/3k1p2/6P1/P1p2P2/2Pp4/1p1K4/8/8 b - - 0 7",
+          "fenAfter": "8/3k4/6p1/P1p2P2/2Pp4/1p1K4/8/8 w - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "fxg6",
+          "moveUci": "f5g6",
+          "fenBefore": "8/3k4/6p1/P1p2P2/2Pp4/1p1K4/8/8 w - - 0 8",
+          "fenAfter": "8/3k4/6P1/P1p5/2Pp4/1p1K4/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "f5g6"
+          ],
+          "coachText": "Black cannot stop both sides. The queenside break pulled the king one way; the kingside break created a second passer on the other side. Play fxg6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "That’s a real-game breakthrough. The deeper idea was the same as the textbook pattern: each sacrifice forced a defender away until one pawn became passed.",
+      "completionText": "Sometimes the breakthrough is not one combination. It is making the king choose the wrong fire to put out.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-breakthroughs-6",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "Camacho Martínez–Hernández, Cuba 1995: the winning break is delayed several moves, and the order matters.",
+      "startFen": "8/2p1k3/3p3p/2PP1pp1/1P1K1P2/6P1/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "g4",
+          "moveUci": "g3g4",
+          "fenBefore": "8/2p1k3/3p3p/2PP1pp1/1P1K1P2/6P1/8/8 w - - 0 1",
+          "fenAfter": "8/2p1k3/3p3p/2PP1pp1/1P1K1PP1/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "g3g4"
+          ],
+          "coachText": "This position has several pawn breaks, and only one sequence actually wins. Do not stop calculating when the first pawn is sacrificed. The first break forces Black’s f-pawn away from f5 and starts separating the kingside structure. Play g4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "fxg4",
+          "moveUci": "f5g4",
+          "fenBefore": "8/2p1k3/3p3p/2PP1pp1/1P1K1PP1/8/8/8 b - - 0 1",
+          "fenAfter": "8/2p1k3/3p3p/2PP2p1/1P1K1Pp1/8/8/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "f5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/2p1k3/3p3p/2PP2p1/1P1K1Pp1/8/8/8 w - - 0 2",
+          "fenAfter": "8/2p1k3/3p3p/2PP1Pp1/1P1K2p1/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "f4f5"
+          ],
+          "coachText": "The f-pawn moved away. Create a passer candidate before Black reorganizes. Play f5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "dxc5+",
+          "moveUci": "d6c5",
+          "fenBefore": "8/2p1k3/3p3p/2PP1Pp1/1P1K2p1/8/8/8 b - - 0 2",
+          "fenAfter": "8/2p1k3/7p/2pP1Pp1/1P1K2p1/8/8/8 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "bxc5",
+          "moveUci": "b4c5",
+          "fenBefore": "8/2p1k3/7p/2pP1Pp1/1P1K2p1/8/8/8 w - - 0 3",
+          "fenAfter": "8/2p1k3/7p/2PP1Pp1/3K2p1/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "b4c5"
+          ],
+          "coachText": "Black used a check to destroy your c5-pawn. Recapture with the pawn that keeps your queenside connected. Play bxc5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "g3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/2p1k3/7p/2PP1Pp1/3K2p1/8/8/8 b - - 0 3",
+          "fenAfter": "8/2p1k3/7p/2PP1Pp1/3K4/6p1/8/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "8/2p1k3/7p/2PP1Pp1/3K4/6p1/8/8 w - - 0 4",
+          "fenAfter": "8/2p1k3/7p/2PP1Pp1/8/4K1p1/8/8 b - - 1 4",
+          "acceptedMoves": [
+            "d4e3"
+          ],
+          "coachText": "Black has a dangerous passer. Bring the king toward it without losing your own breakthrough. Play Ke3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "g4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/2p1k3/7p/2PP1Pp1/8/4K1p1/8/8 b - - 1 4",
+          "fenAfter": "8/2p1k3/7p/2PP1P2/6p1/4K1p1/8/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/2p1k3/7p/2PP1P2/6p1/4K1p1/8/8 w - - 0 5",
+          "fenAfter": "8/2p1k3/2P4p/3P1P2/6p1/4K1p1/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Now comes the hardest move. Pushing the d-pawn immediately is too soon: the tempting check with the d-pawn allows ...d5!, and the promotion race no longer works. c6 is a delayed breakthrough — create the c-pawn threat first. Play c6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "h5",
+          "moveUci": "h6h5",
+          "fenBefore": "8/2p1k3/2P4p/3P1P2/6p1/4K1p1/8/8 b - - 0 5",
+          "fenAfter": "8/2p1k3/2P5/3P1P1p/6p1/4K1p1/8/8 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "f6+",
+          "moveUci": "f5f6",
+          "fenBefore": "8/2p1k3/2P5/3P1P1p/6p1/4K1p1/8/8 w - - 0 6",
+          "fenAfter": "8/2p1k3/2P2P2/3P3p/6p1/4K1p1/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "Now use the f-pawn with tempo. Play f6+."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kxf6",
+          "moveUci": "e7f6",
+          "fenBefore": "8/2p1k3/2P2P2/3P3p/6p1/4K1p1/8/8 b - - 0 6",
+          "fenAfter": "8/2p5/2P2k2/3P3p/6p1/4K1p1/8/8 w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/2p5/2P2k2/3P3p/6p1/4K1p1/8/8 w - - 0 7",
+          "fenAfter": "8/2p5/2PP1k2/7p/6p1/4K1p1/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "coachText": "Black’s king was dragged to f6. Release the pawn that was waiting behind the tactic. Play d6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A breakthrough can be delayed by several moves. Do not stop calculating after the sacrifice — calculate until you know which pawn survives.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-breakthroughs-7",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "The hidden g4! breakthrough, after Black’s ...g5: a sacrifice that opens a king route and a promotion race.",
+      "startFen": "8/8/1p3p2/4k1pp/p3P2P/P3K1P1/1P6/8 w - - 0 1",
+      "sideToMove": "white",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "g4",
+          "moveUci": "g3g4",
+          "fenBefore": "8/8/1p3p2/4k1pp/p3P2P/P3K1P1/1P6/8 w - - 0 1",
+          "fenAfter": "8/8/1p3p2/4k1pp/p3P1PP/P3K3/1P6/8 b - - 0 1",
+          "acceptedMoves": [
+            "g3g4"
+          ],
+          "coachText": "Black just played ...g5, expecting to fix your kingside. There is exactly one breakthrough move that turns the position around. Offer the g-pawn: whichever black pawn captures, you can create a passed pawn or give your king access. Play g4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "hxg4",
+          "moveUci": "h5g4",
+          "fenBefore": "8/8/1p3p2/4k1pp/p3P1PP/P3K3/1P6/8 b - - 0 1",
+          "fenAfter": "8/8/1p3p2/4k1p1/p3P1pP/P3K3/1P6/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "h5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/8/1p3p2/4k1p1/p3P1pP/P3K3/1P6/8 w - - 0 2",
+          "fenAfter": "8/8/1p3p2/4k1pP/p3P1p1/P3K3/1P6/8 b - - 0 2",
+          "acceptedMoves": [
+            "h4h5"
+          ],
+          "coachText": "Do not recapture. Create the passer first. Play h5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e5e6",
+          "fenBefore": "8/8/1p3p2/4k1pP/p3P1p1/P3K3/1P6/8 b - - 0 2",
+          "fenAfter": "8/8/1p2kp2/6pP/p3P1p1/P3K3/1P6/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "e3f2",
+          "fenBefore": "8/8/1p2kp2/6pP/p3P1p1/P3K3/1P6/8 w - - 1 3",
+          "fenAfter": "8/8/1p2kp2/6pP/p3P1p1/P7/1P3K2/8 b - - 2 3",
+          "acceptedMoves": [
+            "e3f2"
+          ],
+          "coachText": "The h-pawn is now passed. Black’s king must come toward it, which gives your king a route into the kingside. Play Kf2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "8/8/1p2kp2/6pP/p3P1p1/P7/1P3K2/8 b - - 2 3",
+          "fenAfter": "8/5k2/1p3p2/6pP/p3P1p1/P7/1P3K2/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "f2g3",
+          "fenBefore": "8/5k2/1p3p2/6pP/p3P1p1/P7/1P3K2/8 w - - 3 4",
+          "fenAfter": "8/5k2/1p3p2/6pP/p3P1p1/P5K1/1P6/8 b - - 4 4",
+          "acceptedMoves": [
+            "f2g3"
+          ],
+          "coachText": "Bring your king around to attack the pawns from behind. Play Kg3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "8/5k2/1p3p2/6pP/p3P1p1/P5K1/1P6/8 b - - 4 4",
+          "fenAfter": "8/6k1/1p3p2/6pP/p3P1p1/P5K1/1P6/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxg4",
+          "moveUci": "g3g4",
+          "fenBefore": "8/6k1/1p3p2/6pP/p3P1p1/P5K1/1P6/8 w - - 5 5",
+          "fenAfter": "8/6k1/1p3p2/6pP/p3P1K1/P7/1P6/8 b - - 0 5",
+          "acceptedMoves": [
+            "g3g4"
+          ],
+          "coachText": "The sacrificed pawn has done its job: your king enters and removes the pawn that captured it. Play Kxg4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kh6",
+          "moveUci": "g7h6",
+          "fenBefore": "8/6k1/1p3p2/6pP/p3P1K1/P7/1P6/8 b - - 0 5",
+          "fenAfter": "8/8/1p3p1k/6pP/p3P1K1/P7/1P6/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/1p3p1k/6pP/p3P1K1/P7/1P6/8 w - - 1 6",
+          "fenAfter": "8/8/1p3p1k/5KpP/p3P3/P7/1P6/8 b - - 2 6",
+          "acceptedMoves": [
+            "g4f5"
+          ],
+          "coachText": "Play Kf5."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kxh5",
+          "moveUci": "h6h5",
+          "fenBefore": "8/8/1p3p1k/5KpP/p3P3/P7/1P6/8 b - - 2 6",
+          "fenAfter": "8/8/1p3p2/5Kpk/p3P3/P7/1P6/8 w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kxf6",
+          "moveUci": "f5f6",
+          "fenBefore": "8/8/1p3p2/5Kpk/p3P3/P7/1P6/8 w - - 0 7",
+          "fenAfter": "8/8/1p3K2/6pk/p3P3/P7/1P6/8 b - - 0 7",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "The kingside has been cleared, so the e-pawn becomes the decisive passer. Play Kxf6."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "g4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/8/1p3K2/6pk/p3P3/P7/1P6/8 b - - 0 7",
+          "fenAfter": "8/8/1p3K2/7k/p3P1p1/P7/1P6/8 w - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "e5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/1p3K2/7k/p3P1p1/P7/1P6/8 w - - 0 8",
+          "fenAfter": "8/8/1p3K2/4P2k/p5p1/P7/1P6/8 b - - 0 8",
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "coachText": "Now race. Play e5."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "g3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/1p3K2/4P2k/p5p1/P7/1P6/8 b - - 0 8",
+          "fenAfter": "8/8/1p3K2/4P2k/p7/P5p1/1P6/8 w - - 0 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "e6",
+          "moveUci": "e5e6",
+          "fenBefore": "8/8/1p3K2/4P2k/p7/P5p1/1P6/8 w - - 0 9",
+          "fenAfter": "8/8/1p2PK2/7k/p7/P5p1/1P6/8 b - - 0 9",
+          "acceptedMoves": [
+            "e5e6"
+          ],
+          "coachText": "Play e6."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "g2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/8/1p2PK2/7k/p7/P5p1/1P6/8 b - - 0 9",
+          "fenAfter": "8/8/1p2PK2/7k/p7/P7/1P4p1/8 w - - 0 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/1p2PK2/7k/p7/P7/1P4p1/8 w - - 0 10",
+          "fenAfter": "8/4P3/1p3K2/7k/p7/P7/1P4p1/8 b - - 0 10",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "Your pawn does not have to queen first if it queens with check. Play e7."
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "g1=Q",
+          "moveUci": "g2g1q",
+          "fenBefore": "8/4P3/1p3K2/7k/p7/P7/1P4p1/8 b - - 0 10",
+          "fenAfter": "8/4P3/1p3K2/7k/p7/P7/1P6/6q1 w - - 0 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "e8=Q+",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/4P3/1p3K2/7k/p7/P7/1P6/6q1 w - - 0 11",
+          "fenAfter": "4Q3/8/1p3K2/7k/p7/P7/1P6/6q1 b - - 0 11",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "coachText": "Black promoted first, but e8=Q+ is check, so Black gets no free move with the new queen. Play e8=Q+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Black promoted first — and still lost the race. A breakthrough can be correct even when the opponent queens first. Calculate checks, not just promotion order.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-breakthroughs-8",
+      "name": "Pawn Breakthroughs",
+      "techniqueSummary": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+      "distinctnessNote": "Havasi–Reko, Budapest 1976: no pattern is announced, so calculate the structure yourself.",
+      "startFen": "8/6p1/8/p1p1p1kP/1p1pP1P1/1P1P3K/1PP5/8 b - - 0 1",
+      "sideToMove": "black",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "c4",
+          "moveUci": "c5c4",
+          "fenBefore": "8/6p1/8/p1p1p1kP/1p1pP1P1/1P1P3K/1PP5/8 b - - 0 1",
+          "fenAfter": "8/6p1/8/p3p1kP/1pppP1P1/1P1P3K/1PP5/8 w - - 0 2",
+          "acceptedMoves": [
+            "c5c4"
+          ],
+          "coachText": "Black to move and win. There is no textbook three-pawn wedge and no clue which wing matters. ...c4! looks like giving away a pawn, but it forces White’s b-pawn away from b3 and changes the geometry of the whole queenside. Play c4."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "bxc4",
+          "moveUci": "b3c4",
+          "fenBefore": "8/6p1/8/p3p1kP/1pppP1P1/1P1P3K/1PP5/8 w - - 0 2",
+          "fenAfter": "8/6p1/8/p3p1kP/1pPpP1P1/3P3K/1PP5/8 b - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "a4",
+          "moveUci": "a5a4",
+          "fenBefore": "8/6p1/8/p3p1kP/1pPpP1P1/3P3K/1PP5/8 b - - 0 2",
+          "fenAfter": "8/6p1/8/4p1kP/ppPpP1P1/3P3K/1PP5/8 w - - 0 3",
+          "acceptedMoves": [
+            "a5a4"
+          ],
+          "coachText": "The b-pawn has been deflected. Use the a-pawn immediately. Play a4."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/6p1/8/4p1kP/ppPpP1P1/3P3K/1PP5/8 w - - 0 3",
+          "fenAfter": "8/6p1/8/2P1p1kP/pp1pP1P1/3P3K/1PP5/8 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "a3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/6p1/8/2P1p1kP/pp1pP1P1/3P3K/1PP5/8 b - - 0 3",
+          "fenAfter": "8/6p1/8/2P1p1kP/1p1pP1P1/p2P3K/1PP5/8 w - - 0 4",
+          "acceptedMoves": [
+            "a4a3"
+          ],
+          "coachText": "Push the a-pawn. Play a3."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "bxa3",
+          "moveUci": "b2a3",
+          "fenBefore": "8/6p1/8/2P1p1kP/1p1pP1P1/p2P3K/1PP5/8 w - - 0 4",
+          "fenAfter": "8/6p1/8/2P1p1kP/1p1pP1P1/P2P3K/2P5/8 b - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "bxa3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/6p1/8/2P1p1kP/1p1pP1P1/P2P3K/2P5/8 b - - 0 4",
+          "fenAfter": "8/6p1/8/2P1p1kP/3pP1P1/p2P3K/2P5/8 w - - 0 5",
+          "acceptedMoves": [
+            "b4a3"
+          ],
+          "coachText": "White stopped the a-pawn — but what did that capture leave behind? The b4-pawn can recapture on a3 and become the runner. Play bxa3."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/6p1/8/2P1p1kP/3pP1P1/p2P3K/2P5/8 w - - 0 5",
+          "fenAfter": "8/6p1/2P5/4p1kP/3pP1P1/p2P3K/2P5/8 b - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "a2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/6p1/2P5/4p1kP/3pP1P1/p2P3K/2P5/8 b - - 0 5",
+          "fenAfter": "8/6p1/2P5/4p1kP/3pP1P1/3P3K/p1P5/8 w - - 0 6",
+          "acceptedMoves": [
+            "a3a2"
+          ],
+          "coachText": "Now the a-pawn is the runner. Do not get distracted by White’s c-pawn. Play a2."
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/6p1/2P5/4p1kP/3pP1P1/3P3K/p1P5/8 w - - 0 6",
+          "fenAfter": "8/2P3p1/8/4p1kP/3pP1P1/3P3K/p1P5/8 b - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "a1=Q",
+          "moveUci": "a2a1q",
+          "fenBefore": "8/2P3p1/8/4p1kP/3pP1P1/3P3K/p1P5/8 b - - 0 6",
+          "fenAfter": "8/2P3p1/8/4p1kP/3pP1P1/3P3K/2P5/q7 w - - 0 7",
+          "acceptedMoves": [
+            "a2a1q"
+          ],
+          "coachText": "Play a1=Q."
+        },
+        {
+          "ply": 12,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P3p1/8/4p1kP/3pP1P1/3P3K/2P5/q7 w - - 0 7",
+          "fenAfter": "2Q5/6p1/8/4p1kP/3pP1P1/3P3K/2P5/q7 b - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "black",
+          "moveSan": "Qf1+",
+          "moveUci": "a1f1",
+          "fenBefore": "2Q5/6p1/8/4p1kP/3pP1P1/3P3K/2P5/q7 b - - 0 7",
+          "fenAfter": "2Q5/6p1/8/4p1kP/3pP1P1/3P3K/2P5/5q2 w - - 1 8",
+          "acceptedMoves": [
+            "a1f1"
+          ],
+          "coachText": "Both sides promoted. The breakthrough only works if your new queen arrives with tempo. Play Qf1+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "That is a real breakthrough calculation. ...c4! deflected White’s structure, created an outside passer, won the promotion race by a tempo, and gave Black the first check.\n\nFind the pawn you want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away.",
+      "sequenceId": "pawn-breakthroughs",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
       "variants": []
     }
   ]

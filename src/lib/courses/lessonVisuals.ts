@@ -506,9 +506,9 @@ function basicCheckmateVisuals(line: Line, step: MainLineStep): LessonVisuals | 
  * mechanically verified board relationship explains the lesson text.
  */
 export function lessonVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
-  const firstUserStep = line.mainLine.findIndex((step) => step.mover === 'white');
+  const firstUserStep = line.mainLine.findIndex((step) => step.mover === line.sideToMove);
   const step = line.mainLine[stepIndex];
-  if (!step || step.mover !== 'white') return null;
+  if (!step || step.mover !== line.sideToMove) return null;
 
   if (courseId === 'lucena-position') return lucenaVisuals(line, step);
   if (courseId === 'triangulation') return triangulationVisuals(step);
@@ -533,7 +533,7 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
   if (
     courseId === 'breakthrough'
-    || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('pawn-breakthrough-'))
+    || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('pawn-breakthroughs'))
   ) return breakthroughVisuals(step);
 
   if (stepIndex !== firstUserStep) return null;
