@@ -14,7 +14,12 @@
           "lineIds": [
             "rule-of-the-square-box",
             "rule-of-the-square-double-step",
-            "opposition-white-to-move"
+            "opposition-white-to-move",
+            "pawn-breakthrough-deflect-blocker",
+            "pawn-breakthrough-classic-wedge",
+            "pawn-breakthrough-mirrored-capture",
+            "pawn-breakthrough-kingside-pattern",
+            "pawn-breakthrough-wade-korchnoi"
           ]
         },
         {

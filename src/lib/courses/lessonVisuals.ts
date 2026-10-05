@@ -531,7 +531,10 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
     || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('rule-of-the-square-'))
   ) return pawnSquareRuleVisuals(step);
   if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
-  if (courseId === 'breakthrough') return breakthroughVisuals(step);
+  if (
+    courseId === 'breakthrough'
+    || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('pawn-breakthrough-'))
+  ) return breakthroughVisuals(step);
 
   if (stepIndex !== firstUserStep) return null;
   if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
