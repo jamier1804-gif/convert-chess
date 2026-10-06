@@ -8,7 +8,8 @@
     "opposition-white-to-move",
     "distant-opposition-1",
     "pawn-breakthroughs",
-    "creating-a-passed-pawn-1"
+    "creating-a-passed-pawn-1",
+    "promoting-a-passed-pawn-1"
   ],
   "lines": [
     {
@@ -2770,6 +2771,898 @@
       "planCheckpoints": [],
       "completionText": "The outside passer wins by distraction.\n\nThe a-pawn never had to queen. It forced Black’s king all the way to b7, leaving White’s king free to attack the kingside pawns.\n\nCreating a passed pawn is often valuable even when it never promotes. Its real job may be to tie down the king and create a second weakness somewhere else.",
       "sequenceId": "creating-a-passed-pawn-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-1",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "The Rule of the Square: the king is outside the pawn’s square, so the pawn runs alone.",
+      "startFen": "8/8/2k5/8/7P/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "h5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/8/2k5/8/7P/8/8/K7 w - - 0 1",
+          "fenAfter": "8/8/2k5/7P/8/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "h4h5"
+          ],
+          "coachText": "Can Black’s king catch the h-pawn?\n\nImagine a square running from the pawn to h8 and reaching toward Black’s king.\n\nBlack’s king is outside it, so it cannot get in time.\n\nThe pawn does not need an escort. Play h5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/8/2k5/7P/8/8/8/K7 b - - 0 1",
+          "fenAfter": "8/8/8/3k3P/8/8/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "h6",
+          "moveUci": "h5h6",
+          "fenBefore": "8/8/8/3k3P/8/8/8/K7 w - - 1 2",
+          "fenAfter": "8/8/7P/3k4/8/8/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "h5h6"
+          ],
+          "coachText": "Your king is irrelevant to this race.\n\nKeep running.\n\nPlay h6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/8/7P/3k4/8/8/8/K7 b - - 0 2",
+          "fenAfter": "8/8/4k2P/8/8/8/8/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "h7",
+          "moveUci": "h6h7",
+          "fenBefore": "8/8/4k2P/8/8/8/8/K7 w - - 1 3",
+          "fenAfter": "8/7P/4k3/8/8/8/8/K7 b - - 0 3",
+          "acceptedMoves": [
+            "h6h7"
+          ],
+          "coachText": "The square is shrinking, and Black is still outside it.\n\nPlay h7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "8/7P/4k3/8/8/8/8/K7 b - - 0 3",
+          "fenAfter": "8/5k1P/8/8/8/8/8/K7 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "h8=Q",
+          "moveUci": "h7h8q",
+          "fenBefore": "8/5k1P/8/8/8/8/8/K7 w - - 1 4",
+          "fenAfter": "7Q/5k2/8/8/8/8/8/K7 b - - 0 4",
+          "acceptedMoves": [
+            "h7h8q"
+          ],
+          "coachText": "The pawn promotes without any help.\n\nPlay h8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The pawn promoted without any help.\n\nThe Rule of the Square told you the answer before the first move.\n\nIf the defending king cannot enter the pawn’s square in time, push the passer immediately.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-2",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "King first, pawn second: the king takes the key squares before the pawn advances.",
+      "startFen": "4k3/8/8/5K2/4P3/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f5e6",
+          "fenBefore": "4k3/8/8/5K2/4P3/8/8/8 w - - 0 1",
+          "fenAfter": "4k3/8/4K3/8/4P3/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "f5e6"
+          ],
+          "coachText": "This pawn cannot simply run to e8, because Black’s king is close enough to blockade it.\n\nKey squares are the squares in front of the pawn that the defending king must not occupy.\n\nYour king has to reach them first. Play Ke6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/4K3/8/4P3/8/8/8 b - - 1 1",
+          "fenAfter": "3k4/8/4K3/8/4P3/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "3k4/8/4K3/8/4P3/8/8/8 w - - 2 2",
+          "fenAfter": "3k4/5K2/8/8/4P3/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "coachText": "Black’s king is being pushed back.\n\nKeep your king in front of the pawn. Play Kf7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/5K2/8/8/4P3/8/8/8 b - - 3 2",
+          "fenAfter": "8/3k1K2/8/8/4P3/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "e5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/3k1K2/8/8/4P3/8/8/8 w - - 4 3",
+          "fenAfter": "8/3k1K2/8/4P3/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "coachText": "The king has done the hard work, so the pawn can follow.\n\nPlay e5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "d7d8",
+          "fenBefore": "8/3k1K2/8/4P3/8/8/8/8 b - - 0 3",
+          "fenAfter": "3k4/5K2/8/4P3/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "e6",
+          "moveUci": "e5e6",
+          "fenBefore": "3k4/5K2/8/4P3/8/8/8/8 w - - 1 4",
+          "fenAfter": "3k4/5K2/4P3/8/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "e5e6"
+          ],
+          "coachText": "Keep the pawn moving behind your king.\n\nPlay e6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3k4/5K2/4P3/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "8/2k2K2/4P3/8/8/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/2k2K2/4P3/8/8/8/8/8 w - - 1 5",
+          "fenAfter": "8/2k1PK2/8/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "The pawn is on the seventh rank with its king support.\n\nPlay e7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "8/2k1PK2/8/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/3kPK2/8/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "e8=Q+",
+          "moveUci": "e7e8q",
+          "fenBefore": "8/3kPK2/8/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "4Q3/3k1K2/8/8/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "coachText": "Promotion comes with check, because the new queen attacks the black king on d7.\n\nPlay e8=Q+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "King first, pawn second.\n\nWhen the defender can blockade your passer, the attacking king must take the key squares and clear the promotion route.\n\nDo not rush the pawn past its king.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-3",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "The knight-pawn corner: the obvious king move allows a stalemate trick, so the king must approach from h6.",
+      "startFen": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kh6",
+          "moveUci": "g6h6",
+          "fenBefore": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
+          "fenAfter": "6k1/8/7K/6P1/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "g6h6"
+          ],
+          "coachText": "This is not an ordinary king-and-pawn ending.\n\nWith a g-pawn and the defending king near the corner, stalemate tricks appear.\n\nApproach with the king on h6, not toward the centre. Play Kh6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6k1/8/7K/6P1/8/8/8/8 b - - 1 1",
+          "fenAfter": "7k/8/7K/6P1/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "7k/8/7K/6P1/8/8/8/8 w - - 2 2",
+          "fenAfter": "7k/8/6PK/8/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "The pawn reaches g6 while Black’s king is still in the corner.\n\nPlay g6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/8/6PK/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "6k1/8/6PK/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "6k1/8/6PK/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "6k1/6P1/7K/8/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "The pawn reaches the seventh rank without giving check.\n\nThat matters, because Black is forced away instead of sitting in front of the pawn.\n\nPlay g7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g8f7",
+          "fenBefore": "6k1/6P1/7K/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "8/5kP1/7K/8/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kh7",
+          "moveUci": "h6h7",
+          "fenBefore": "8/5kP1/7K/8/8/8/8/8 w - - 1 4",
+          "fenAfter": "8/5kPK/8/8/8/8/8/8 b - - 2 4",
+          "acceptedMoves": [
+            "h6h7"
+          ],
+          "coachText": "Bring your king to h7 to support the promotion.\n\nPlay Kh7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "f7f6",
+          "fenBefore": "8/5kPK/8/8/8/8/8/8 b - - 2 4",
+          "fenAfter": "8/6PK/5k2/8/8/8/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "g8=Q",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/6PK/5k2/8/8/8/8/8 w - - 3 5",
+          "fenAfter": "6Q1/7K/5k2/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "coachText": "The pawn is ready to promote.\n\nPlay g8=Q."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Precision matters near the corner.\n\nThe g-pawn was winning, but White had to avoid a stalemate trap and make sure the pawn reached the seventh rank in the right circumstances.\n\nKnight pawns have corner tricks. When a b- or g-pawn is close to promotion, do not rely blindly on the normal king-and-pawn rules.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-4",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "The rook-pawn exception: even a pawn on the seventh rank cannot promote if the defending king holds the corner.",
+      "startFen": "k7/8/K7/P7/8/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/K7/P7/8/8/8/8 b - - 0 1",
+          "fenAfter": "1k6/8/K7/P7/8/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "a8b8"
+          ],
+          "coachText": "White has an extra passed pawn and an advanced king, but it is a rook pawn.\n\nIts promotion square is a8, so do not wander away from the corner.\n\nStay beside the corner. Play Kb8."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "1k6/8/K7/P7/8/8/8/8 w - - 1 2",
+          "fenAfter": "1k6/8/1K6/P7/8/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/1K6/P7/8/8/8/8 b - - 2 2",
+          "fenAfter": "k7/8/1K6/P7/8/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "b8a8"
+          ],
+          "coachText": "The king returns to the corner, which is the only square that matters.\n\nPlay Ka8."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "k7/8/1K6/P7/8/8/8/8 w - - 3 3",
+          "fenAfter": "k7/8/PK6/8/8/8/8/8 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/PK6/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "1k6/8/PK6/8/8/8/8/8 w - - 1 4",
+          "acceptedMoves": [
+            "a8b8"
+          ],
+          "coachText": "White’s pawn is advancing, but it cannot be forced through while you hold the corner.\n\nPlay Kb8."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "a7+",
+          "moveUci": "a6a7",
+          "fenBefore": "1k6/8/PK6/8/8/8/8/8 w - - 1 4",
+          "fenAfter": "1k6/P7/1K6/8/8/8/8/8 b - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/P7/1K6/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "k7/P7/1K6/8/8/8/8/8 w - - 1 5",
+          "acceptedMoves": [
+            "b8a8"
+          ],
+          "coachText": "The king stays in the corner.\n\nPlay Ka8."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "White cannot force the pawn through.\n\nThe black king reaches the corner and stays there. White’s king cannot drive it away, because there is no room on the other side of an a-pawn.\n\nAn a- or h-pawn behaves differently from central pawns. If the defending king reaches the promotion corner, king and rook pawn against king is usually a draw.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-5",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "Two connected passers on the sixth rank overload a rook: it cannot stop both promotion threats.",
+      "startFen": "r5k1/8/3PP3/8/8/8/8/6K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "r5k1/8/3PP3/8/8/8/8/6K1 w - - 0 1",
+          "fenAfter": "r5k1/3P4/4P3/8/8/8/8/6K1 b - - 0 1",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "A rook is worth more than two pawns, until the pawns get this far.\n\nBoth passers are on the sixth rank.\n\nPush the d-pawn to the seventh rank, so the rook has to stop it. Play d7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rd8",
+          "moveUci": "a8d8",
+          "fenBefore": "r5k1/3P4/4P3/8/8/8/8/6K1 b - - 0 1",
+          "fenAfter": "3r2k1/3P4/4P3/8/8/8/8/6K1 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "e7",
+          "moveUci": "e6e7",
+          "fenBefore": "3r2k1/3P4/4P3/8/8/8/8/6K1 w - - 1 2",
+          "fenAfter": "3r2k1/3PP3/8/8/8/8/8/6K1 b - - 0 2",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "Now the rook has two promotion threats to handle.\n\nIt cannot stop both the d-pawn and the e-pawn.\n\nPlay e7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rxd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3r2k1/3PP3/8/8/8/8/8/6K1 b - - 0 2",
+          "fenAfter": "6k1/3rP3/8/8/8/8/8/6K1 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "e8=Q+",
+          "moveUci": "e7e8q",
+          "fenBefore": "6k1/3rP3/8/8/8/8/8/6K1 w - - 0 3",
+          "fenAfter": "4Q1k1/3r4/8/8/8/8/8/6K1 b - - 0 3",
+          "acceptedMoves": [
+            "e7e8q"
+          ],
+          "coachText": "The other pawn promotes immediately.\n\nPlay e8=Q+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g8h7",
+          "fenBefore": "4Q1k1/3r4/8/8/8/8/8/6K1 b - - 0 3",
+          "fenAfter": "4Q3/3r3k/8/8/8/8/8/6K1 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qxd7+",
+          "moveUci": "e8d7",
+          "fenBefore": "4Q3/3r3k/8/8/8/8/8/6K1 w - - 1 4",
+          "fenAfter": "8/3Q3k/8/8/8/8/8/6K1 b - - 0 4",
+          "acceptedMoves": [
+            "e8d7"
+          ],
+          "coachText": "The new queen takes on d7 with check.\n\nPlay Qxd7+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The rook could stop one pawn, not both.\n\nTwo connected passed pawns on the sixth rank can overwhelm a lone rook, because sacrificing the rook for one lets the other promote.\n\nKeep connected passers working together.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-6",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "Tarrasch’s rule: the rook supports the passer from behind, then the king removes the blockading rook.",
+      "startFen": "3r4/7k/3P4/8/2K5/8/8/R7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1",
+          "moveUci": "a1d1",
+          "fenBefore": "3r4/7k/3P4/8/2K5/8/8/R7 w - - 0 1",
+          "fenAfter": "3r4/7k/3P4/8/2K5/8/8/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "a1d1"
+          ],
+          "coachText": "Black’s rook sits directly in front of your passed pawn.\n\nYour rook belongs behind the pawn. This is Tarrasch’s rule.\n\nPlay Rd1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kh6",
+          "moveUci": "h7h6",
+          "fenBefore": "3r4/7k/3P4/8/2K5/8/8/3R4 b - - 1 1",
+          "fenAfter": "3r4/8/3P3k/8/2K5/8/8/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "3r4/8/3P3k/8/2K5/8/8/3R4 w - - 2 2",
+          "fenAfter": "3r4/3P4/7k/8/2K5/8/8/3R4 b - - 0 2",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "The pawn reaches the seventh rank and traps Black’s rook on d8.\n\nPlay d7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kh5",
+          "moveUci": "h6h5",
+          "fenBefore": "3r4/3P4/7k/8/2K5/8/8/3R4 b - - 0 2",
+          "fenAfter": "3r4/3P4/8/7k/2K5/8/8/3R4 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "3r4/3P4/8/7k/2K5/8/8/3R4 w - - 1 3",
+          "fenAfter": "3r4/3P4/8/2K4k/8/8/8/3R4 b - - 2 3",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "The pawn cannot promote while the rook blockades d8.\n\nBring your king toward the rook. Play Kc5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "h5g4",
+          "fenBefore": "3r4/3P4/8/2K4k/8/8/8/3R4 b - - 2 3",
+          "fenAfter": "3r4/3P4/8/2K5/6k1/8/8/3R4 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "3r4/3P4/8/2K5/6k1/8/8/3R4 w - - 3 4",
+          "fenAfter": "3r4/3P4/2K5/8/6k1/8/8/3R4 b - - 4 4",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Keep the king moving toward the blockade. Play Kc6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "3r4/3P4/2K5/8/6k1/8/8/3R4 b - - 4 4",
+          "fenAfter": "3r4/3P4/2K5/5k2/8/8/8/3R4 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "3r4/3P4/2K5/5k2/8/8/8/3R4 w - - 5 5",
+          "fenAfter": "3r4/2KP4/8/5k2/8/8/8/3R4 b - - 6 5",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "The king is close enough to force the rook away from the promotion square.\n\nPlay Kc7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rf8",
+          "moveUci": "d8f8",
+          "fenBefore": "3r4/2KP4/8/5k2/8/8/8/3R4 b - - 6 5",
+          "fenAfter": "5r2/2KP4/8/5k2/8/8/8/3R4 w - - 7 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "d8=Q",
+          "moveUci": "d7d8q",
+          "fenBefore": "5r2/2KP4/8/5k2/8/8/8/3R4 w - - 7 6",
+          "fenAfter": "3Q1r2/2K5/8/5k2/8/8/8/3R4 b - - 0 6",
+          "acceptedMoves": [
+            "d7d8q"
+          ],
+          "coachText": "Promote the pawn.\n\nPlay d8=Q."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rxd8",
+          "moveUci": "f8d8",
+          "fenBefore": "3Q1r2/2K5/8/5k2/8/8/8/3R4 b - - 0 6",
+          "fenAfter": "3r4/2K5/8/5k2/8/8/8/3R4 w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kxd8",
+          "moveUci": "c7d8",
+          "fenBefore": "3r4/2K5/8/5k2/8/8/8/3R4 w - - 0 7",
+          "fenAfter": "3K4/8/8/5k2/8/8/8/3R4 b - - 0 7",
+          "acceptedMoves": [
+            "c7d8"
+          ],
+          "coachText": "Black’s rook has taken the new queen, so recapture with the king.\n\nPlay Kxd8."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The pawn did not promote by itself. The whole team promoted it.\n\nThe rook supported from behind, the pawn tied down the defender, and the king marched up to remove the blockade.\n\nRooks usually belong behind passed pawns.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-7",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "A promotion race won with check: the first queen arrives with tempo, so Black cannot queen.",
+      "startFen": "8/8/8/P7/6p1/5k2/8/1K6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/8/P7/6p1/5k2/8/1K6 w - - 0 1",
+          "fenAfter": "8/8/P7/8/6p1/5k2/8/1K6 b - - 0 1",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Both sides are about to run.\n\nYour king is too far away to catch the g-pawn, so count the race instead.\n\nYour a-pawn has the tempo. Play a6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "g3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/P7/8/6p1/5k2/8/1K6 b - - 0 1",
+          "fenAfter": "8/8/P7/8/8/5kp1/8/1K6 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/8/P7/8/8/5kp1/8/1K6 w - - 0 2",
+          "fenAfter": "8/P7/8/8/8/5kp1/8/1K6 b - - 0 2",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "Keep running. Play a7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "g2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/P7/8/8/8/5kp1/8/1K6 b - - 0 2",
+          "fenAfter": "8/P7/8/8/8/5k2/6p1/1K6 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "a8=Q+",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/P7/8/8/8/5k2/6p1/1K6 w - - 0 3",
+          "fenAfter": "Q7/8/8/8/8/5k2/6p1/1K6 b - - 0 3",
+          "acceptedMoves": [
+            "a7a8q"
+          ],
+          "coachText": "Promote with check. This is the point.\n\nThe king must answer the check before Black can push its pawn.\n\nPlay a8=Q+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf2",
+          "moveUci": "f3f2",
+          "fenBefore": "Q7/8/8/8/8/5k2/6p1/1K6 b - - 0 3",
+          "fenAfter": "Q7/8/8/8/8/8/5kp1/1K6 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qa7+",
+          "moveUci": "a8a7",
+          "fenBefore": "Q7/8/8/8/8/8/5kp1/1K6 w - - 1 4",
+          "fenAfter": "8/Q7/8/8/8/8/5kp1/1K6 b - - 2 4",
+          "acceptedMoves": [
+            "a8a7"
+          ],
+          "coachText": "Keep using checks. The new queen gains the tempi needed to deal with the g-pawn.\n\nPlay Qa7+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Promotion races are not just about who queens first.\n\nAsk what the promotion move does. A promotion with check changes the race, because the opponent must respond before pushing its pawn.\n\nCalculate one move beyond promotion.",
+      "sequenceId": "promoting-a-passed-pawn-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "promoting-a-passed-pawn-8",
+      "name": "Promoting a Passed Pawn",
+      "techniqueSummary": "Turn a passed pawn into a new queen by knowing when to run, when to escort it, and when promotion needs a tactical idea.",
+      "distinctnessNote": "The Saavedra position: the pawn promotes to a rook, because a queen runs into a stalemate trick.",
+      "startFen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+          "fenAfter": "8/2P5/1K6/3r4/8/8/8/k7 b - - 0 1",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Your c-pawn is two steps from promotion, but Black’s rook checks your king from the side.\n\nEscort the pawn through the checks. Play c7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rd6+",
+          "moveUci": "d5d6",
+          "fenBefore": "8/2P5/1K6/3r4/8/8/8/k7 b - - 0 1",
+          "fenAfter": "8/2P5/1K1r4/8/8/8/8/k7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b6b5",
+          "fenBefore": "8/2P5/1K1r4/8/8/8/8/k7 w - - 1 2",
+          "fenAfter": "8/2P5/3r4/1K6/8/8/8/k7 b - - 2 2",
+          "acceptedMoves": [
+            "b6b5"
+          ],
+          "coachText": "Do not hide randomly from the checks.\n\nYour king follows a precise route toward c2. Play Kb5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rd5+",
+          "moveUci": "d6d5",
+          "fenBefore": "8/2P5/3r4/1K6/8/8/8/k7 b - - 2 2",
+          "fenAfter": "8/2P5/8/1K1r4/8/8/8/k7 w - - 3 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "b5b4",
+          "fenBefore": "8/2P5/8/1K1r4/8/8/8/k7 w - - 3 3",
+          "fenAfter": "8/2P5/8/3r4/1K6/8/8/k7 b - - 4 3",
+          "acceptedMoves": [
+            "b5b4"
+          ],
+          "coachText": "Keep following the route. Play Kb4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rd4+",
+          "moveUci": "d5d4",
+          "fenBefore": "8/2P5/8/3r4/1K6/8/8/k7 b - - 4 3",
+          "fenAfter": "8/2P5/8/8/1K1r4/8/8/k7 w - - 5 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "b4b3",
+          "fenBefore": "8/2P5/8/8/1K1r4/8/8/k7 w - - 5 4",
+          "fenAfter": "8/2P5/8/8/3r4/1K6/8/k7 b - - 6 4",
+          "acceptedMoves": [
+            "b4b3"
+          ],
+          "coachText": "Play Kb3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rd3+",
+          "moveUci": "d4d3",
+          "fenBefore": "8/2P5/8/8/3r4/1K6/8/k7 b - - 6 4",
+          "fenAfter": "8/2P5/8/8/8/1K1r4/8/k7 w - - 7 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "b3c2",
+          "fenBefore": "8/2P5/8/8/8/1K1r4/8/k7 w - - 7 5",
+          "fenAfter": "8/2P5/8/8/8/3r4/2K5/k7 b - - 8 5",
+          "acceptedMoves": [
+            "b3c2"
+          ],
+          "coachText": "This is the key king move.\n\nThe king reaches the c-file, where it stays close enough to support the pawn. Play Kc2."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rd4",
+          "moveUci": "d3d4",
+          "fenBefore": "8/2P5/8/8/8/3r4/2K5/k7 b - - 8 5",
+          "fenAfter": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "c8=R",
+          "moveUci": "c7c8r",
+          "fenBefore": "8/2P5/8/8/3r4/8/2K5/k7 w - - 9 6",
+          "fenAfter": "2R5/8/8/8/3r4/8/2K5/k7 b - - 0 6",
+          "acceptedMoves": [
+            "c7c8r"
+          ],
+          "coachText": "Now comes the famous decision.\n\nYour pawn can promote, but the piece matters.\n\nA queen here allows a stalemate trick, so promote to a rook. Play c8=R."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ra4",
+          "moveUci": "d4a4",
+          "fenBefore": "2R5/8/8/8/3r4/8/2K5/k7 b - - 0 6",
+          "fenAfter": "2R5/8/8/8/r7/8/2K5/k7 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "c2b3",
+          "fenBefore": "2R5/8/8/8/r7/8/2K5/k7 w - - 1 7",
+          "fenAfter": "2R5/8/8/8/r7/1K6/8/k7 b - - 2 7",
+          "acceptedMoves": [
+            "c2b3"
+          ],
+          "coachText": "The rook has moved, so attack it with your king.\n\nPlay Kb3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You promoted, but not to a queen.\n\nIn the Saavedra position, promoting to a queen runs into a stalemate trick, while the rook keeps the win.\n\nPromotion is a chess move, not a reward screen. Calculate the position after the new piece appears.",
+      "sequenceId": "promoting-a-passed-pawn-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
       "variants": []
