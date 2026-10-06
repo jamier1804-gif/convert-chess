@@ -106,7 +106,7 @@ describe('course explanation facts', () => {
     ]);
     for (const course of courses) {
       if (exempt.has(course.id)) continue;
-      const opening = course.lines[0]?.mainLine.find((step) => step.mover === 'white');
+      const opening = course.lines[0]?.mainLine.find((step) => step.mover === course.lines[0]?.sideToMove);
       expect(opening?.coachText, `${course.id} has no course introduction`).toMatch(/^Welcome to\b/);
     }
   });

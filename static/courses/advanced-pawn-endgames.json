@@ -1,0 +1,854 @@
+{
+  "id": "advanced-pawn-endgames",
+  "trackId": "pawn-endgames",
+  "title": "Advanced Pawn Endgames",
+  "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
+  "learnLineIds": [
+    "pawn-endgame-draws-1"
+  ],
+  "lines": [
+    {
+      "id": "pawn-endgame-draws-1",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "Rule of the Square from the defending side: the king enters the pawn’s square in time.",
+      "startFen": "8/8/2k5/8/7P/8/8/K7 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/8/2k5/8/7P/8/8/K7 b - - 0 1",
+          "fenAfter": "8/8/8/3k4/7P/8/8/K7 w - - 1 2",
+          "acceptedMoves": [
+            "c6d5"
+          ],
+          "coachText": "Welcome to Pawn Endgame Draws.\n\nWhite’s king cannot help this pawn, so everything depends on your king.\n\nImagine the square running from h4 to h8. If your king gets inside it in time, the pawn can be caught.\n\nPlay Kd5."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "h5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/8/8/3k4/7P/8/8/K7 w - - 1 2",
+          "fenAfter": "8/8/8/3k3P/8/8/8/K7 b - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/8/8/3k3P/8/8/8/K7 b - - 0 2",
+          "fenAfter": "8/8/4k3/7P/8/8/8/K7 w - - 1 3",
+          "acceptedMoves": [
+            "d5e6"
+          ],
+          "coachText": "Head for the promotion corner, not for the pawn’s current square.\n\nPlay Ke6."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "h6",
+          "moveUci": "h5h6",
+          "fenBefore": "8/8/4k3/7P/8/8/8/K7 w - - 1 3",
+          "fenAfter": "8/8/4k2P/8/8/8/8/K7 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "8/8/4k2P/8/8/8/8/K7 b - - 0 3",
+          "fenAfter": "8/5k2/7P/8/8/8/8/K7 w - - 1 4",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "coachText": "Keep following the pawn toward h8.\n\nPlay Kf7."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "h7",
+          "moveUci": "h6h7",
+          "fenBefore": "8/5k2/7P/8/8/8/8/K7 w - - 1 4",
+          "fenAfter": "8/5k1P/8/8/8/8/8/K7 b - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kg7",
+          "moveUci": "f7g7",
+          "fenBefore": "8/5k1P/8/8/8/8/8/K7 b - - 0 4",
+          "fenAfter": "8/6kP/8/8/8/8/8/K7 w - - 1 5",
+          "acceptedMoves": [
+            "f7g7"
+          ],
+          "coachText": "The king reaches the corner before the pawn queens.\n\nPlay Kg7."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "h8=Q+",
+          "moveUci": "h7h8q",
+          "fenBefore": "8/6kP/8/8/8/8/8/K7 w - - 1 5",
+          "fenAfter": "7Q/6k1/8/8/8/8/8/K7 b - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kxh8",
+          "moveUci": "g7h8",
+          "fenBefore": "7Q/6k1/8/8/8/8/8/K7 b - - 0 5",
+          "fenAfter": "7k/8/8/8/8/8/8/K7 w - - 0 6",
+          "acceptedMoves": [
+            "g7h8"
+          ],
+          "coachText": "White’s new queen can be captured at once.\n\nPlay Kxh8."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Draw saved.\n\nThe Rule of the Square told you the king could catch the pawn before you calculated every move.\n\nIf you can enter the square in time, head toward the promotion corner, not merely toward the pawn’s current square.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-2",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "Direct opposition against a king and pawn: stay in front of the pawn and drop back only when it forces you.",
+      "startFen": "8/8/1k6/8/8/1KP5/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "b6b5",
+          "fenBefore": "8/8/1k6/8/8/1KP5/8/8 b - - 0 1",
+          "fenAfter": "8/8/8/1k6/8/1KP5/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "b6b5"
+          ],
+          "coachText": "White wants to put the king in front of the c-pawn and force you away.\n\nKeep the opposition: put your king directly in front of White’s king, with one square between them.\n\nPlay Kb5."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "c4+",
+          "moveUci": "c3c4",
+          "fenBefore": "8/8/8/1k6/8/1KP5/8/8 w - - 1 2",
+          "fenAfter": "8/8/8/1k6/2P5/1K6/8/8 b - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "8/8/8/1k6/2P5/1K6/8/8 b - - 0 2",
+          "fenAfter": "8/8/8/2k5/2P5/1K6/8/8 w - - 1 3",
+          "acceptedMoves": [
+            "b5c5"
+          ],
+          "coachText": "The pawn checked you, so step in front of it.\n\nPlay Kc5."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kc3",
+          "moveUci": "b3c3",
+          "fenBefore": "8/8/8/2k5/2P5/1K6/8/8 w - - 1 3",
+          "fenAfter": "8/8/8/2k5/2P5/2K5/8/8 b - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/8/2k5/2P5/2K5/8/8 b - - 2 3",
+          "fenAfter": "8/8/2k5/8/2P5/2K5/8/8 w - - 3 4",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Stay in front of the pawn.\n\nPlay Kc6."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c3d4",
+          "fenBefore": "8/8/2k5/8/2P5/2K5/8/8 w - - 3 4",
+          "fenAfter": "8/8/2k5/8/2PK4/8/8/8 b - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2k5/8/2PK4/8/8/8 b - - 4 4",
+          "fenAfter": "8/8/3k4/8/2PK4/8/8/8 w - - 5 5",
+          "acceptedMoves": [
+            "c6d6"
+          ],
+          "coachText": "White’s king keeps approaching, so match it.\n\nPlay Kd6."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "c5+",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/3k4/8/2PK4/8/8/8 w - - 5 5",
+          "fenAfter": "8/8/3k4/2P5/3K4/8/8/8 b - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/3k4/2P5/3K4/8/8/8 b - - 0 5",
+          "fenAfter": "8/3k4/8/2P5/3K4/8/8/8 w - - 1 6",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "Stay directly in front of the pawn.\n\nPlay Kd7."
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/3k4/8/2P5/3K4/8/8/8 w - - 1 6",
+          "fenAfter": "8/3k4/8/2PK4/8/8/8/8 b - - 2 6"
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d7c7",
+          "fenBefore": "8/3k4/8/2PK4/8/8/8/8 b - - 2 6",
+          "fenAfter": "8/2k5/8/2PK4/8/8/8/8 w - - 3 7",
+          "acceptedMoves": [
+            "d7c7"
+          ],
+          "coachText": "The pawn cannot make progress while you match White’s king.\n\nPlay Kc7."
+        },
+        {
+          "ply": 12,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/2k5/8/2PK4/8/8/8/8 w - - 3 7",
+          "fenAfter": "8/2k5/2P5/3K4/8/8/8/8 b - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "c7c8",
+          "fenBefore": "8/2k5/2P5/3K4/8/8/8/8 b - - 0 7",
+          "fenAfter": "2k5/8/2P5/3K4/8/8/8/8 w - - 1 8",
+          "acceptedMoves": [
+            "c7c8"
+          ],
+          "coachText": "This is the key defensive move.\n\nDo not step to d8 too early. Stay directly in front of the pawn and force White’s king to approach.\n\nPlay Kc8."
+        },
+        {
+          "ply": 14,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "2k5/8/2P5/3K4/8/8/8/8 w - - 1 8",
+          "fenAfter": "2k5/8/2PK4/8/8/8/8/8 b - - 2 8"
+        },
+        {
+          "ply": 15,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "c8d8",
+          "fenBefore": "2k5/8/2PK4/8/8/8/8/8 b - - 2 8",
+          "fenAfter": "3k4/8/2PK4/8/8/8/8/8 w - - 3 9",
+          "acceptedMoves": [
+            "c8d8"
+          ],
+          "coachText": "White’s king has come up, so you can now step to d8.\n\nPlay Kd8."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The pawn cannot make progress.\n\nEvery time White’s king approached, you matched it. Every time the pawn advanced, you dropped back toward the promotion square.\n\nStay in front of the pawn and give ground only when the pawn itself forces you back. One wrong king square can turn a draw into a loss.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-3",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "The rook-pawn corner: against an a-pawn, the defending king holds a8 and cannot be outflanked.",
+      "startFen": "k7/8/8/PK6/8/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/8/PK6/8/8/8/8 b - - 0 1",
+          "fenAfter": "1k6/8/8/PK6/8/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "a8b8"
+          ],
+          "coachText": "White’s king is already in front of the pawn.\n\nAgainst a central pawn this would often be losing, but this is an a-pawn.\n\nStay near the only promotion square that matters. Play Kb8."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "1k6/8/8/PK6/8/8/8/8 w - - 1 2",
+          "fenAfter": "1k6/8/1K6/P7/8/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/8/1K6/P7/8/8/8/8 b - - 2 2",
+          "fenAfter": "k7/8/1K6/P7/8/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "b8a8"
+          ],
+          "coachText": "Return to the corner.\n\nPlay Ka8."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "k7/8/1K6/P7/8/8/8/8 w - - 3 3",
+          "fenAfter": "k7/8/PK6/8/8/8/8/8 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/PK6/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "1k6/8/PK6/8/8/8/8/8 w - - 1 4",
+          "acceptedMoves": [
+            "a8b8"
+          ],
+          "coachText": "White’s pawn is advancing, but you keep the corner.\n\nPlay Kb8."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "a7+",
+          "moveUci": "a6a7",
+          "fenBefore": "1k6/8/PK6/8/8/8/8/8 w - - 1 4",
+          "fenAfter": "1k6/P7/1K6/8/8/8/8/8 b - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k6/P7/1K6/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "k7/P7/1K6/8/8/8/8/8 w - - 1 5",
+          "acceptedMoves": [
+            "b8a8"
+          ],
+          "coachText": "The check does not change the result.\n\nPlay Ka8."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Fortress reached.\n\nWhite’s pawn is on the seventh rank and its king is beside it, but there is still no way to drive your king out of a8.\n\nAgainst a rook pawn, the corner is often the whole game. If the defending king reaches the promotion corner, king and rook pawn against king is usually a draw.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-4",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "A defensive pawn sacrifice: giving up the a-pawn forces White’s b-pawn onto the a-file as a rook pawn.",
+      "startFen": "8/8/5k2/8/p7/2K5/1P6/8 b - - 1 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "a3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/8/5k2/8/p7/2K5/1P6/8 b - - 1 1",
+          "fenAfter": "8/8/5k2/8/8/p1K5/1P6/8 w - - 0 2",
+          "acceptedMoves": [
+            "a4a3"
+          ],
+          "coachText": "Your a-pawn is doomed, so saving it is not the goal.\n\nOffer it. If White captures with the b-pawn, that pawn lands on the a-file as a rook pawn.\n\nRook pawns are much easier to draw against than b-pawns. Play a3."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "bxa3",
+          "moveUci": "b2a3",
+          "fenBefore": "8/8/5k2/8/8/p1K5/1P6/8 w - - 0 2",
+          "fenAfter": "8/8/5k2/8/8/P1K5/8/8 b - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/8/8/P1K5/8/8 b - - 0 2",
+          "fenAfter": "8/8/4k3/8/8/P1K5/8/8 w - - 1 3",
+          "acceptedMoves": [
+            "f6e6"
+          ],
+          "coachText": "Now forget the pawn you sacrificed.\n\nHead toward the a8 promotion corner. Play Ke6."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "c3b4",
+          "fenBefore": "8/8/4k3/8/8/P1K5/8/8 w - - 1 3",
+          "fenAfter": "8/8/4k3/8/1K6/P7/8/8 b - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/4k3/8/1K6/P7/8/8 b - - 2 3",
+          "fenAfter": "8/3k4/8/8/1K6/P7/8/8 w - - 3 4",
+          "acceptedMoves": [
+            "e6d7"
+          ],
+          "coachText": "Keep heading for the corner. Play Kd7."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/3k4/8/8/1K6/P7/8/8 w - - 3 4",
+          "fenAfter": "8/3k4/8/1K6/8/P7/8/8 b - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d7c7",
+          "fenBefore": "8/3k4/8/1K6/8/P7/8/8 b - - 4 4",
+          "fenAfter": "8/2k5/8/1K6/8/P7/8/8 w - - 5 5",
+          "acceptedMoves": [
+            "d7c7"
+          ],
+          "coachText": "You are close to the corner now. Play Kc7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You changed the ending.\n\nBlack did not save the a-pawn. Black used it to push White into a rook-pawn ending, where the corner gives the defender drawing chances.\n\nWhen material cannot be saved, change the kind of ending you are defending. A defensive pawn sacrifice can be worth far more than the pawn itself.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-5",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "Corresponding squares: the defending king matches Black’s king square for square, rather than simple opposition.",
+      "startFen": "8/8/8/4p1p1/8/5P2/8/3k2K1 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kh1",
+          "moveUci": "g1h1",
+          "fenBefore": "8/8/8/4p1p1/8/5P2/8/3k2K1 w - - 0 1",
+          "fenAfter": "8/8/8/4p1p1/8/5P2/8/3k3K b - - 1 1",
+          "acceptedMoves": [
+            "g1h1"
+          ],
+          "coachText": "Black has two connected pawns and an active king, so there is no simple “stand in front of the pawn” answer.\n\nCorresponding squares are the squares your king must occupy to match each square Black’s king takes. If your king always answers on the matching square, Black’s king can never reach the squares in front of the pawns.\n\nDo not rush toward the pawns. Play Kh1."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d1d2",
+          "fenBefore": "8/8/8/4p1p1/8/5P2/8/3k3K b - - 1 1",
+          "fenAfter": "8/8/8/4p1p1/8/5P2/3k4/7K w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "h1h2",
+          "fenBefore": "8/8/8/4p1p1/8/5P2/3k4/7K w - - 2 2",
+          "fenAfter": "8/8/8/4p1p1/8/5P2/3k3K/8 b - - 3 2",
+          "acceptedMoves": [
+            "h1h2"
+          ],
+          "coachText": "Keep matching Black’s king. Play Kh2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "8/8/8/4p1p1/8/5P2/3k3K/8 b - - 3 2",
+          "fenAfter": "8/8/8/4p1p1/8/3k1P2/7K/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kh3",
+          "moveUci": "h2h3",
+          "fenBefore": "8/8/8/4p1p1/8/3k1P2/7K/8 w - - 4 3",
+          "fenAfter": "8/8/8/4p1p1/8/3k1P1K/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "h2h3"
+          ],
+          "coachText": "Your king reaches the matching square. Play Kh3."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "d3d4",
+          "fenBefore": "8/8/8/4p1p1/8/3k1P1K/8/8 b - - 5 3",
+          "fenAfter": "8/8/8/4p1p1/3k4/5P1K/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg4",
+          "moveUci": "h3g4",
+          "fenBefore": "8/8/8/4p1p1/3k4/5P1K/8/8 w - - 6 4",
+          "fenAfter": "8/8/8/4p1p1/3k2K1/5P2/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "h3g4"
+          ],
+          "coachText": "Now White steps toward the pawns, because Black’s king has reached its invasion square. Play Kg4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "8/8/8/4p1p1/3k2K1/5P2/8/8 b - - 7 4",
+          "fenAfter": "8/8/8/4p1p1/6K1/4kP2/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/8/4p1p1/6K1/4kP2/8/8 w - - 8 5",
+          "fenAfter": "8/8/8/4p1p1/8/4kPK1/8/8 b - - 9 5",
+          "acceptedMoves": [
+            "g4g3"
+          ],
+          "coachText": "Stay on the matching squares. Play Kg3."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/4p1p1/8/4kPK1/8/8 b - - 9 5",
+          "fenAfter": "8/8/8/4p1p1/8/5PK1/4k3/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/8/8/4p1p1/8/5PK1/4k3/8 w - - 10 6",
+          "fenAfter": "8/8/8/4p1p1/8/5P2/4k1K1/8 b - - 11 6",
+          "acceptedMoves": [
+            "g3g2"
+          ],
+          "coachText": "Keep following Black’s king. Play Kg2."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "e2d1",
+          "fenBefore": "8/8/8/4p1p1/8/5P2/4k1K1/8 b - - 11 6",
+          "fenAfter": "8/8/8/4p1p1/8/5P2/6K1/3k4 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kh1",
+          "moveUci": "g2h1",
+          "fenBefore": "8/8/8/4p1p1/8/5P2/6K1/3k4 w - - 12 7",
+          "fenAfter": "8/8/8/4p1p1/8/5P2/8/3k3K b - - 13 7",
+          "acceptedMoves": [
+            "g2h1"
+          ],
+          "coachText": "The position repeats, and Black cannot break through. Play Kh1."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The position repeats, and Black cannot break through.\n\nThis is corresponding squares: when Black’s king occupies one critical square, White’s king must occupy its matching defensive square.\n\nOpposition is only the simplest form of corresponding squares. In more complex endings, the right defensive square may be diagonal or several files away.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-6",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "Kamsky–Kramnik, Nice 2009: hold the promotion square until White’s only progress produces stalemate.",
+      "startFen": "5k2/8/2K1P3/8/8/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "f8e7",
+          "fenBefore": "5k2/8/2K1P3/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "8/4k3/2K1P3/8/8/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "f8e7"
+          ],
+          "coachText": "White’s king is active and the e-pawn is on the sixth rank.\n\nThis still draws. Stay close enough to e8 that White can never promote without giving you the square.\n\nPlay Ke7."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/4k3/2K1P3/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "8/4k3/4P3/3K4/8/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/4k3/4P3/3K4/8/8/8/8 b - - 2 2",
+          "fenAfter": "4k3/8/4P3/3K4/8/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "e7e8"
+          ],
+          "coachText": "Hold the promotion square. Play Ke8."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "4k3/8/4P3/3K4/8/8/8/8 w - - 3 3",
+          "fenAfter": "4k3/8/3KP3/8/8/8/8/8 b - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/3KP3/8/8/8/8/8 b - - 4 3",
+          "fenAfter": "3k4/8/3KP3/8/8/8/8/8 w - - 5 4",
+          "acceptedMoves": [
+            "e8d8"
+          ],
+          "coachText": "Keep the king in the drawing zone. Play Kd8."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "e7+",
+          "moveUci": "e6e7",
+          "fenBefore": "3k4/8/3KP3/8/8/8/8/8 w - - 5 4",
+          "fenAfter": "3k4/4P3/3K4/8/8/8/8/8 b - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d8e8",
+          "fenBefore": "3k4/4P3/3K4/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "4k3/4P3/3K4/8/8/8/8/8 w - - 1 5",
+          "acceptedMoves": [
+            "d8e8"
+          ],
+          "coachText": "Return to e8, and White runs out of useful moves. Play Ke8."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "4k3/4P3/3K4/8/8/8/8/8 w - - 1 5",
+          "fenAfter": "4k3/4P3/4K3/8/8/8/8/8 b - - 2 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Stalemate saves the draw.\n\nBlack never captured the pawn. The whole defence was about controlling e8 and leaving White with no useful king move.\n\nStalemate is a defensive resource you can aim for. In king-and-pawn endings, the defender’s lack of moves can be exactly what saves the game.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-7",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "The Réti study: one diagonal king route serves two distant goals at once.",
+      "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/6K1/k1P5/7p/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "h8g7"
+          ],
+          "coachText": "This looks hopeless. Black’s king can take your c-pawn, and your king seems too far away to catch the h-pawn.\n\nThe Réti idea: one king move can serve two aims. Your king needs to stop the h-pawn and stay close enough to protect your own c-pawn.\n\nFind a king move that moves toward both goals. Play Kg7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "h4",
+          "moveUci": "h5h4",
+          "fenBefore": "8/6K1/k1P5/7p/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/6K1/k1P5/8/7p/8/8/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g7f6",
+          "fenBefore": "8/6K1/k1P5/8/7p/8/8/8 w - - 0 2",
+          "fenAfter": "8/8/k1P2K2/8/7p/8/8/8 b - - 1 2",
+          "acceptedMoves": [
+            "g7f6"
+          ],
+          "coachText": "Your king is now close enough to support the c-pawn, and to catch the h-pawn if Black keeps running. Play Kf6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/k1P2K2/8/7p/8/8/8 b - - 1 2",
+          "fenAfter": "8/8/1kP2K2/8/7p/8/8/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/1kP2K2/8/7p/8/8/8 w - - 2 3",
+          "fenAfter": "8/8/1kP5/4K3/7p/8/8/8 b - - 3 3",
+          "acceptedMoves": [
+            "f6e5"
+          ],
+          "coachText": "Keep both goals in reach. Play Ke5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kxc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/8/1kP5/4K3/7p/8/8/8 b - - 3 3",
+          "fenAfter": "8/8/2k5/4K3/7p/8/8/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "e5f4",
+          "fenBefore": "8/8/2k5/4K3/7p/8/8/8 w - - 0 4",
+          "fenAfter": "8/8/2k5/8/5K1p/8/8/8 b - - 1 4",
+          "acceptedMoves": [
+            "e5f4"
+          ],
+          "coachText": "Play Kf4."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Both threats neutralize each other.\n\nBlack had time to capture your c-pawn only because the h-pawn had to stop running. Your king’s diagonal route made one king do two jobs.\n\nThe Réti principle: king geometry is not measured only in straight lines. A diagonal king route can move toward two distant objectives at once.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "pawn-endgame-draws-8",
+      "name": "Pawn Endgame Draws",
+      "techniqueSummary": "Save lost-looking pawn endings with opposition, corner fortresses, stalemate and exact king routes.",
+      "distinctnessNote": "Yates–Tartakower, Bad Homburg 1927: the natural capture loses, and one waiting move keeps the draw.",
+      "startFen": "8/8/8/1p6/1Pk5/K7/1p6/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ka2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/8/8/1p6/1Pk5/K7/1p6/8 w - - 0 1",
+          "fenAfter": "8/8/8/1p6/1Pk5/8/Kp6/8 b - - 1 1",
+          "acceptedMoves": [
+            "a3a2"
+          ],
+          "coachText": "Black’s b2-pawn is sitting next to your king. The obvious move is to take it.\n\nDo not take automatically. Calculate what happens to the other b-pawn after the capture.\n\nRefuse the pawn for one move. The waiting move changes whose turn it is in the ending. Play Ka2.",
+          "refutations": {
+            "a3b2": "The capture loses.\n\nAfter Kxb2, Black answers Kxb4, and the king-and-pawn ending that follows is lost for White.\n\nBlack gets the king position and the move order it needs.\n\nYou need to pass the move back to Black first. Play Ka2 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kxb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/8/1p6/1Pk5/8/Kp6/8 b - - 1 1",
+          "fenAfter": "8/8/8/1p6/1k6/8/Kp6/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kxb2",
+          "moveUci": "a2b2",
+          "fenBefore": "8/8/8/1p6/1k6/8/Kp6/8 w - - 0 2",
+          "fenAfter": "8/8/8/1p6/1k6/8/1K6/8 b - - 0 2",
+          "acceptedMoves": [
+            "a2b2"
+          ],
+          "coachText": "Black has had to resolve the queenside first.\n\nThe resulting king-and-pawn ending has the move order White needs. Play Kxb2."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Same material. Different move order. Draw.\n\nThe natural immediate capture lost, while Ka2 changed whose turn it was in the resulting ending.\n\nIn pawn endings, capturing is not automatically progress. Sometimes the only drawing move is a quiet waiting move.",
+      "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
+      "variants": []
+    }
+  ]
+}

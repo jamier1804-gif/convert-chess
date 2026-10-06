@@ -27,17 +27,18 @@
           "id": "advanced-pawn-endgames",
           "title": "Advanced Pawn Endgames",
           "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
-          "available": false,
-          "lessons": [
-            "Pawn Endgame Draws",
+          "available": true,
+          "startFen": "8/8/2k5/8/7P/8/8/K7 b - - 0 1",
+          "lineIds": [
+            "pawn-endgame-draws-1"
+          ],
+          "plannedLessons": [
             "Draws Against Rook Pawns",
             "Outflanking",
             "Triangulation",
-            "Corresponding Squares",
             "Shouldering",
             "Connected Passed Pawns",
-            "Outside Passed Pawns",
-            "Réti Endgame Study"
+            "Outside Passed Pawns"
           ]
         }
       ]
