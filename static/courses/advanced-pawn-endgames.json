@@ -4,7 +4,8 @@
   "title": "Advanced Pawn Endgames",
   "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
   "learnLineIds": [
-    "pawn-endgame-draws-1"
+    "pawn-endgame-draws-1",
+    "outflanking-1"
   ],
   "lines": [
     {
@@ -846,6 +847,1010 @@
       "planCheckpoints": [],
       "completionText": "Same material. Different move order. Draw.\n\nThe natural immediate capture lost, while Ka2 changed whose turn it was in the resulting ending.\n\nIn pawn endings, capturing is not automatically progress. Sometimes the only drawing move is a quiet waiting move.",
       "sequenceId": "pawn-endgame-draws-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-1",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "The basic outflank: the defender leaves one side open, so invade on the other.",
+      "startFen": "8/3k4/8/4K3/4P3/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/3k4/8/4K3/4P3/8/8/8 w - - 0 1",
+          "fenAfter": "8/3k4/5K2/8/4P3/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "e5f6"
+          ],
+          "coachText": "Black moved left, so the right side is open.\n\nThis is outflanking: go around the king instead of standing opposite it.\n\nPlay Kf6.",
+          "refutations": {
+            "e5d5": "You followed Black to the same side.\n\nOutflanking means using the side the defender just abandoned. Play Kf6 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d7e8",
+          "fenBefore": "8/3k4/5K2/8/4P3/8/8/8 b - - 1 1",
+          "fenAfter": "4k3/8/5K2/8/4P3/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "4k3/8/5K2/8/4P3/8/8/8 w - - 2 2",
+          "fenAfter": "4k3/8/4K3/8/4P3/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "f6e6"
+          ],
+          "coachText": "Return toward the pawn while keeping the territory you gained.\n\nPlay Ke6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/4K3/8/4P3/8/8/8 b - - 3 2",
+          "fenAfter": "3k4/8/4K3/8/4P3/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "3k4/8/4K3/8/4P3/8/8/8 w - - 4 3",
+          "fenAfter": "3k4/5K2/8/8/4P3/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "coachText": "Play Kf7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You got past the king.\n\nThe opposition forced Black aside, and the outflank turned that forced move into real progress.\n\nWhen the defender steps left, look right. When it steps right, look left.",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-2",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "Opposition is not the goal: penetrate to the key square at once instead of taking opposition first.",
+      "startFen": "8/8/4k3/8/2PK4/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d4c5",
+          "fenBefore": "8/8/4k3/8/2PK4/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/4k3/2K5/2P5/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "d4c5"
+          ],
+          "coachText": "Opposition is not the goal here. The goal is a key square.\n\nc5 is already a route into the key squares in front of the pawn, so you do not need the opposition.\n\nPlay Kc5.",
+          "refutations": {
+            "d4e4": "Opposition was the wrong objective.\n\nKe4 lets Black hold the key squares, and the position is a draw.\n\nIf you can penetrate immediately, do it. Play Kc5 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e6d7",
+          "fenBefore": "8/8/4k3/2K5/2P5/8/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/8/2K5/2P5/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c5b6",
+          "fenBefore": "8/3k4/8/2K5/2P5/8/8/8 w - - 2 2",
+          "fenAfter": "8/3k4/1K6/8/2P5/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "c5b6"
+          ],
+          "coachText": "Stay on the route to the key squares.\n\nPlay Kb6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You reached the winning zone without taking opposition first.\n\nOpposition is a means to penetration. Penetration is the goal.\n\nIf a key square is available now, take it now.",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-3",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "Going around your own pawn: approach the key squares from the side the defender cannot meet head-on.",
+      "startFen": "5k2/8/8/8/8/2P5/8/3K4 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "d1c2",
+          "fenBefore": "5k2/8/8/8/8/2P5/8/3K4 w - - 0 1",
+          "fenAfter": "5k2/8/8/8/8/2P5/2K5/8 b - - 1 1",
+          "acceptedMoves": [
+            "d1c2"
+          ],
+          "coachText": "The obvious route straight at the pawn lets Black meet you head-on.\n\nStart on the left side of the pawn, aiming for b5. Play Kc2.",
+          "refutations": {
+            "d1d2": "Going straight at the pawn lets Black meet you head-on.\n\nTry approaching from the other side of the c-pawn. Play Kc2 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "f8e7",
+          "fenBefore": "5k2/8/8/8/8/2P5/2K5/8 b - - 1 1",
+          "fenAfter": "8/4k3/8/8/8/2P5/2K5/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "c2b3",
+          "fenBefore": "8/4k3/8/8/8/2P5/2K5/8 w - - 2 2",
+          "fenAfter": "8/4k3/8/8/8/1KP5/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "c2b3"
+          ],
+          "coachText": "Keep moving around the left side of the pawn. Play Kb3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/4k3/8/8/8/1KP5/8/8 b - - 3 2",
+          "fenAfter": "8/8/3k4/8/8/1KP5/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/3k4/8/8/1KP5/8/8 w - - 4 3",
+          "fenAfter": "8/8/3k4/8/1K6/2P5/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "b3b4"
+          ],
+          "coachText": "Keep making forward progress without letting Black build a blockade. Play Kb4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/3k4/8/1K6/2P5/8/8 b - - 5 3",
+          "fenAfter": "8/8/2k5/8/1K6/2P5/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "b4c4",
+          "fenBefore": "8/8/2k5/8/1K6/2P5/8/8 w - - 6 4",
+          "fenAfter": "8/8/2k5/8/2K5/2P5/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "b4c4"
+          ],
+          "coachText": "Now the kings are in opposition, and you reached it from the useful side. Play Kc4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2k5/8/2K5/2P5/8/8 b - - 7 4",
+          "fenAfter": "8/8/3k4/8/2K5/2P5/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c4b5",
+          "fenBefore": "8/8/3k4/8/2K5/2P5/8/8 w - - 8 5",
+          "fenAfter": "8/8/3k4/1K6/8/2P5/8/8 b - - 9 5",
+          "acceptedMoves": [
+            "c4b5"
+          ],
+          "coachText": "Play Kb5."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You reached the key square by going around.\n\nThe shortest-looking route was not the winning route.\n\nAsk: from which side can the enemy king not block me?",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-4",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "Side opposition squeezes the defending king away from its pawn, one square at a time.",
+      "startFen": "8/3k4/K3p3/4P3/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "a6b7",
+          "fenBefore": "8/3k4/K3p3/4P3/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/1K1k4/4p3/4P3/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "a6b7"
+          ],
+          "coachText": "Black’s e6-pawn is protected by the king, so you cannot attack it directly.\n\nSide opposition across the seventh rank forces Black’s king to give ground. Play Kb7."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "d7d8",
+          "fenBefore": "8/1K1k4/4p3/4P3/8/8/8/8 b - - 1 1",
+          "fenAfter": "3k4/1K6/4p3/4P3/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "3k4/1K6/4p3/4P3/8/8/8/8 w - - 2 2",
+          "fenAfter": "3k4/8/2K1p3/4P3/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "b7c6"
+          ],
+          "coachText": "Black moved back, so use the space to come closer. Play Kc6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d8e7",
+          "fenBefore": "3k4/8/2K1p3/4P3/8/8/8/8 b - - 3 2",
+          "fenAfter": "8/4k3/2K1p3/4P3/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/4k3/2K1p3/4P3/8/8/8/8 w - - 4 3",
+          "fenAfter": "8/2K1k3/4p3/4P3/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Side opposition again: force the king away, move forward, then take opposition again. Play Kc7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/2K1k3/4p3/4P3/8/8/8/8 b - - 5 3",
+          "fenAfter": "4k3/2K5/4p3/4P3/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c7d6",
+          "fenBefore": "4k3/2K5/4p3/4P3/8/8/8/8 w - - 6 4",
+          "fenAfter": "4k3/8/3Kp3/4P3/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "c7d6"
+          ],
+          "coachText": "Play Kd6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k3/8/3Kp3/4P3/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/5k2/3Kp3/4P3/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/5k2/3Kp3/4P3/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/3K1k2/4p3/4P3/8/8/8/8 b - - 9 5",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "Play Kd7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "f7f8",
+          "fenBefore": "8/3K1k2/4p3/4P3/8/8/8/8 b - - 9 5",
+          "fenAfter": "5k2/3K4/4p3/4P3/8/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kxe6",
+          "moveUci": "d7e6",
+          "fenBefore": "5k2/3K4/4p3/4P3/8/8/8/8 w - - 10 6",
+          "fenAfter": "5k2/8/4K3/4P3/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "d7e6"
+          ],
+          "coachText": "Black’s king has been forced aside, so take the pawn. Play Kxe6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The pawn falls. You never attacked e6 head-on.\n\nYou used opposition to make Black’s king move, then outflanked into the space it surrendered.\n\nOutflanking is a squeeze: gain one square, retake the opposition, gain another, and repeat.",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-5",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "Read the defender’s king move and invade through the side it abandoned.",
+      "startFen": "8/4k3/3p4/3P1K2/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f5g6",
+          "fenBefore": "8/4k3/3p4/3P1K2/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/4k3/3p2K1/3P4/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "f5g6"
+          ],
+          "coachText": "Black has moved toward the queenside, so the kingside is open.\n\nDo not follow Black. Outflank to the right. Play Kg6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "e7e8",
+          "fenBefore": "8/4k3/3p2K1/3P4/8/8/8/8 b - - 1 1",
+          "fenAfter": "4k3/8/3p2K1/3P4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g6f6",
+          "fenBefore": "4k3/8/3p2K1/3P4/8/8/8/8 w - - 2 2",
+          "fenAfter": "4k3/8/3p1K2/3P4/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "g6f6"
+          ],
+          "coachText": "Play Kf6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e8d7",
+          "fenBefore": "4k3/8/3p1K2/3P4/8/8/8/8 b - - 3 2",
+          "fenAfter": "8/3k4/3p1K2/3P4/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/3k4/3p1K2/3P4/8/8/8/8 w - - 4 3",
+          "fenAfter": "8/3k1K2/3p4/3P4/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "Horizontal opposition: Black is forced away again. Play Kf7."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "d7d8",
+          "fenBefore": "8/3k1K2/3p4/3P4/8/8/8/8 b - - 5 3",
+          "fenAfter": "3k4/5K2/3p4/3P4/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f7e6",
+          "fenBefore": "3k4/5K2/3p4/3P4/8/8/8/8 w - - 6 4",
+          "fenAfter": "3k4/8/3pK3/3P4/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "f7e6"
+          ],
+          "coachText": "Play Ke6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3k4/8/3pK3/3P4/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/2k5/3pK3/3P4/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/2k5/3pK3/3P4/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/2k1K3/3p4/3P4/8/8/8/8 b - - 9 5",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "Horizontal opposition again. Play Ke7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "c7c8",
+          "fenBefore": "8/2k1K3/3p4/3P4/8/8/8/8 b - - 9 5",
+          "fenAfter": "2k5/4K3/3p4/3P4/8/8/8/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kxd6",
+          "moveUci": "e7d6",
+          "fenBefore": "2k5/4K3/3p4/3P4/8/8/8/8 w - - 10 6",
+          "fenAfter": "2k5/8/3K4/3P4/8/8/8/8 b - - 0 6",
+          "acceptedMoves": [
+            "e7d6"
+          ],
+          "coachText": "The defender has no square left in front of the pawn. Play Kxd6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You invaded from the side Black gave up.\n\nThe defender kept trying to stand between your king and the pawn. Outflanking made that impossible.\n\nThe defender’s move tells you where the hole is. Enter the space it left behind.",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-6",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "Outflank first, then use the pawn as a spare tempo to retake the opposition at the right moment.",
+      "startFen": "8/8/3k4/8/4K3/4P3/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/3k4/8/4K3/4P3/8/8 w - - 0 1",
+          "fenAfter": "8/8/3k4/5K2/8/4P3/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "e4f5"
+          ],
+          "coachText": "Black moved left, so White goes right.\n\nThis is the same basic outflank as before, but a pawn tempo will be needed later. Play Kf5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/3k4/5K2/8/4P3/8/8 b - - 1 1",
+          "fenAfter": "8/3k4/8/5K2/8/4P3/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "f5f6",
+          "fenBefore": "8/3k4/8/5K2/8/4P3/8/8 w - - 2 2",
+          "fenAfter": "8/3k4/5K2/8/8/4P3/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "Keep gaining territory. Play Kf6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "d7d8",
+          "fenBefore": "8/3k4/5K2/8/8/4P3/8/8 b - - 3 2",
+          "fenAfter": "3k4/8/5K2/8/8/4P3/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "e4",
+          "moveUci": "e3e4",
+          "fenBefore": "3k4/8/5K2/8/8/4P3/8/8 w - - 4 3",
+          "fenAfter": "3k4/8/5K2/8/4P3/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "e3e4"
+          ],
+          "coachText": "The king has reached the right zone. Now use the pawn.\n\nThe pawn move passes the turn back without giving up the king’s position. Play e4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/8/5K2/8/4P3/8/8/8 b - - 0 3",
+          "fenAfter": "8/3k4/5K2/8/4P3/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "e5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/3k4/5K2/8/4P3/8/8/8 w - - 1 4",
+          "fenAfter": "8/3k4/5K2/4P3/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "coachText": "Play e5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "d7e8",
+          "fenBefore": "8/3k4/5K2/4P3/8/8/8/8 b - - 0 4",
+          "fenAfter": "4k3/8/5K2/4P3/8/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "4k3/8/5K2/4P3/8/8/8/8 w - - 1 5",
+          "fenAfter": "4k3/8/4K3/4P3/8/8/8/8 b - - 2 5",
+          "acceptedMoves": [
+            "f6e6"
+          ],
+          "coachText": "Retake the opposition only after the outflank and the pawn tempi have done their work. Play Ke6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/4K3/4P3/8/8/8/8 b - - 2 5",
+          "fenAfter": "3k4/8/4K3/4P3/8/8/8/8 w - - 3 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "3k4/8/4K3/4P3/8/8/8/8 w - - 3 6",
+          "fenAfter": "3k4/5K2/8/4P3/8/8/8/8 b - - 4 6",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "coachText": "Play Kf7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Outflanking and opposition work together.\n\nThe outflank gained space, the pawn kept a spare tempo, and the final opposition converted the position.\n\nOpposition is not one permanent state. Take it, give it up to outflank, use a pawn tempo, then take it again.",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-7",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "A long practical outflank: repeated king manoeuvres until the defending pawn falls.",
+      "startFen": "8/8/2p1k3/8/2PP4/4K3/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "e3e4",
+          "fenBefore": "8/8/2p1k3/8/2PP4/4K3/8/8 w - - 0 1",
+          "fenAfter": "8/8/2p1k3/8/2PPK3/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "e3e4"
+          ],
+          "coachText": "This is the real test. Black’s king is centralised and the c6-pawn looks safe.\n\nYou will not win it with one opposition trick. Gradually outflank Black until your king gets behind the defence.\n\nConfront the king directly. Play Ke4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/2p1k3/8/2PPK3/8/8/8 b - - 1 1",
+          "fenAfter": "8/8/2pk4/8/2PPK3/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/2pk4/8/2PPK3/8/8/8 w - - 2 2",
+          "fenAfter": "8/8/2pk4/5K2/2PP4/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "e4f5"
+          ],
+          "coachText": "First outflank. Black went left, so you gain ground on the right. Play Kf5.",
+          "refutations": {
+            "d4d5": "Do not lock the pawn structure yet.\n\nYour king can still gain territory around Black’s king, and a pawn push now gives that up. Play Kf5 instead."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/8/2pk4/5K2/2PP4/8/8/8 b - - 3 2",
+          "fenAfter": "8/3k4/2p5/5K2/2PP4/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/3k4/2p5/5K2/2PP4/8/8/8 w - - 4 3",
+          "fenAfter": "8/3k4/2p5/4K3/2PP4/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "f5e5"
+          ],
+          "coachText": "Return toward the centre after gaining a rank. Play Ke5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "8/3k4/2p5/4K3/2PP4/8/8/8 b - - 5 3",
+          "fenAfter": "8/4k3/2p5/4K3/2PP4/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/4k3/2p5/4K3/2PP4/8/8/8 w - - 6 4",
+          "fenAfter": "8/4k3/2p5/2P1K3/3P4/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "The pawn move fixes Black’s c6-pawn and takes away squares. The king manoeuvre created the conditions for this push. Play c5."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/4k3/2p5/2P1K3/3P4/8/8/8 b - - 0 4",
+          "fenAfter": "8/3k4/2p5/2P1K3/3P4/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/3k4/2p5/2P1K3/3P4/8/8/8 w - - 1 5",
+          "fenAfter": "8/3k4/2p2K2/2P5/3P4/8/8/8 b - - 2 5",
+          "acceptedMoves": [
+            "e5f6"
+          ],
+          "coachText": "Outflank again. The target is now the queenside pawn. Play Kf6."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "d7d8",
+          "fenBefore": "8/3k4/2p2K2/2P5/3P4/8/8/8 b - - 2 5",
+          "fenAfter": "3k4/8/2p2K2/2P5/3P4/8/8/8 w - - 3 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "3k4/8/2p2K2/2P5/3P4/8/8/8 w - - 3 6",
+          "fenAfter": "3k4/8/2p1K3/2P5/3P4/8/8/8 b - - 4 6",
+          "acceptedMoves": [
+            "f6e6"
+          ],
+          "coachText": "Play Ke6."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d8c7",
+          "fenBefore": "3k4/8/2p1K3/2P5/3P4/8/8/8 b - - 4 6",
+          "fenAfter": "8/2k5/2p1K3/2P5/3P4/8/8/8 w - - 5 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/2k5/2p1K3/2P5/3P4/8/8/8 w - - 5 7",
+          "fenAfter": "8/2k1K3/2p5/2P5/3P4/8/8/8 b - - 6 7",
+          "acceptedMoves": [
+            "e6e7"
+          ],
+          "coachText": "The kings are fighting for the route to c6, and White keeps forcing Black back. Play Ke7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "c7c8",
+          "fenBefore": "8/2k1K3/2p5/2P5/3P4/8/8/8 b - - 6 7",
+          "fenAfter": "2k5/4K3/2p5/2P5/3P4/8/8/8 w - - 7 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "2k5/4K3/2p5/2P5/3P4/8/8/8 w - - 7 8",
+          "fenAfter": "2k5/8/2pK4/2P5/3P4/8/8/8 b - - 8 8",
+          "acceptedMoves": [
+            "e7d6"
+          ],
+          "coachText": "Play Kd6."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c8b7",
+          "fenBefore": "2k5/8/2pK4/2P5/3P4/8/8/8 b - - 8 8",
+          "fenAfter": "8/1k6/2pK4/2P5/3P4/8/8/8 w - - 9 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1k6/2pK4/2P5/3P4/8/8/8 w - - 9 9",
+          "fenAfter": "8/1k1K4/2p5/2P5/3P4/8/8/8 b - - 10 9",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "Play Kd7."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "b7b8",
+          "fenBefore": "8/1k1K4/2p5/2P5/3P4/8/8/8 b - - 10 9",
+          "fenAfter": "1k6/3K4/2p5/2P5/3P4/8/8/8 w - - 11 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "Kxc6",
+          "moveUci": "d7c6",
+          "fenBefore": "1k6/3K4/2p5/2P5/3P4/8/8/8 w - - 11 10",
+          "fenAfter": "1k6/8/2K5/2P5/3P4/8/8/8 b - - 0 10",
+          "acceptedMoves": [
+            "d7c6"
+          ],
+          "coachText": "The pawn finally falls. Play Kxc6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Ten learner moves of king geometry, and the defending pawn finally falls.\n\nYou rarely win with one elegant sidestep. Often you gain one square, reposition, and squeeze again.\n\nForce aside, gain ground, regroup, force aside again.",
+      "sequenceId": "outflanking-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "outflanking-8",
+      "name": "Outflanking",
+      "techniqueSummary": "When the enemy king steps to one side, go around the other side and take territory.",
+      "distinctnessNote": "Maróczy–Marshall, Monte Carlo 1903: Black’s king repeatedly slips around White’s king to escort the pawn.",
+      "startFen": "8/8/8/6p1/7k/8/6K1/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kg4",
+          "moveUci": "h4g4",
+          "fenBefore": "8/8/8/6p1/7k/8/6K1/8 b - - 0 1",
+          "fenAfter": "8/8/8/6p1/6k1/8/6K1/8 w - - 1 2",
+          "acceptedMoves": [
+            "h4g4"
+          ],
+          "coachText": "Black has one pawn, and White’s king is directly in the way.\n\nDo not rush the pawn. The pawn should follow the king, not lead it. Play Kg4."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g2h2",
+          "fenBefore": "8/8/8/6p1/6k1/8/6K1/8 w - - 1 2",
+          "fenAfter": "8/8/8/6p1/6k1/8/7K/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "g4f3",
+          "fenBefore": "8/8/8/6p1/6k1/8/7K/8 b - - 2 2",
+          "fenAfter": "8/8/8/6p1/8/5k2/7K/8 w - - 3 3",
+          "acceptedMoves": [
+            "g4f3"
+          ],
+          "coachText": "Black keeps moving around the left side, and White cannot take direct opposition. Play Kf3."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kh3",
+          "moveUci": "h2h3",
+          "fenBefore": "8/8/8/6p1/8/5k2/7K/8 w - - 3 3",
+          "fenAfter": "8/8/8/6p1/8/5k1K/8/8 b - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "g4+",
+          "moveUci": "g5g4",
+          "fenBefore": "8/8/8/6p1/8/5k1K/8/8 b - - 4 3",
+          "fenAfter": "8/8/8/8/6p1/5k1K/8/8 w - - 0 4",
+          "acceptedMoves": [
+            "g5g4"
+          ],
+          "coachText": "Now the pawn advances with check, because the king manoeuvre created the tempo. Play g4+."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/8/8/8/6p1/5k1K/8/8 w - - 0 4",
+          "fenAfter": "8/8/8/8/6p1/5k2/7K/8 b - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kf2",
+          "moveUci": "f3f2",
+          "fenBefore": "8/8/8/8/6p1/5k2/7K/8 b - - 1 4",
+          "fenAfter": "8/8/8/8/6p1/8/5k1K/8 w - - 2 5",
+          "acceptedMoves": [
+            "f3f2"
+          ],
+          "coachText": "Do not simply push again. The king takes the promotion route first. Play Kf2."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kh1",
+          "moveUci": "h2h1",
+          "fenBefore": "8/8/8/8/6p1/8/5k1K/8 w - - 2 5",
+          "fenAfter": "8/8/8/8/6p1/8/5k2/7K b - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "f2g3",
+          "fenBefore": "8/8/8/8/6p1/8/5k2/7K b - - 3 5",
+          "fenAfter": "8/8/8/8/6p1/6k1/8/7K w - - 4 6",
+          "acceptedMoves": [
+            "f2g3"
+          ],
+          "coachText": "Play Kg3."
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "h1g1",
+          "fenBefore": "8/8/8/8/6p1/6k1/8/7K w - - 4 6",
+          "fenAfter": "8/8/8/8/6p1/6k1/8/6K1 b - - 5 6"
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "Kh3",
+          "moveUci": "g3h3",
+          "fenBefore": "8/8/8/8/6p1/6k1/8/6K1 b - - 5 6",
+          "fenAfter": "8/8/8/8/6p1/7k/8/6K1 w - - 6 7",
+          "acceptedMoves": [
+            "g3h3"
+          ],
+          "coachText": "This is the decisive outflank. Black goes around to h3 instead of meeting White head-on. Play Kh3."
+        },
+        {
+          "ply": 12,
+          "mover": "white",
+          "moveSan": "Kh1",
+          "moveUci": "g1h1",
+          "fenBefore": "8/8/8/8/6p1/7k/8/6K1 w - - 6 7",
+          "fenAfter": "8/8/8/8/6p1/7k/8/7K b - - 7 7"
+        },
+        {
+          "ply": 13,
+          "mover": "black",
+          "moveSan": "g3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/8/8/6p1/7k/8/7K b - - 7 7",
+          "fenAfter": "8/8/8/8/8/6pk/8/7K w - - 0 8",
+          "acceptedMoves": [
+            "g4g3"
+          ],
+          "coachText": "White’s king is trapped in front of its own back rank, so the pawn advances. Play g3."
+        },
+        {
+          "ply": 14,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "h1g1",
+          "fenBefore": "8/8/8/8/8/6pk/8/7K w - - 0 8",
+          "fenAfter": "8/8/8/8/8/6pk/8/6K1 b - - 1 8"
+        },
+        {
+          "ply": 15,
+          "mover": "black",
+          "moveSan": "g2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/8/8/8/8/6pk/8/6K1 b - - 1 8",
+          "fenAfter": "8/8/8/8/8/7k/6p1/6K1 w - - 0 9",
+          "acceptedMoves": [
+            "g3g2"
+          ],
+          "coachText": "Play g2."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The kings decided the game before the pawn did.\n\nThe passed pawn only became unstoppable after the black king repeatedly stepped around White’s king and seized the squares it needed.\n\nThe pawn is often just the prize. The kings decide who gets to collect it.",
+      "sequenceId": "outflanking-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
       "variants": []
