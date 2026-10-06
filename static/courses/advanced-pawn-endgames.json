@@ -5,7 +5,8 @@
   "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
   "learnLineIds": [
     "pawn-endgame-draws-1",
-    "outflanking-1"
+    "outflanking-1",
+    "triangulation-1"
   ],
   "lines": [
     {
@@ -1851,6 +1852,771 @@
       "planCheckpoints": [],
       "completionText": "The kings decided the game before the pawn did.\n\nThe passed pawn only became unstoppable after the black king repeatedly stepped around White’s king and seized the squares it needed.\n\nThe pawn is often just the prize. The kings decide who gets to collect it.",
       "sequenceId": "outflanking-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-1",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "The pure king triangle: three king moves return to the same position with Black to move.",
+      "startFen": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/1p1k4/1P6/2P1K3/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "d5e5"
+          ],
+          "coachText": "If Black had the move in this position, its king would have to give ground.\n\nIt is your move, so you need to lose one tempo without changing the pawns.\n\nStart a three-square loop. Play Ke5.",
+          "refutations": {
+            "c5c6": "You changed the position instead of changing whose turn it is.\n\nKeep the pawns fixed and lose a king tempo. Play Ke5 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "8/1p1k4/1P6/2P1K3/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/1p6/1Pk5/2P1K3/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "8/1p6/1Pk5/2P1K3/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/1p6/1Pk5/2P5/3K4/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "e5d4"
+          ],
+          "coachText": "This is the second side of the triangle. Black has to spend its own moves staying in the same defensive area. Play Kd4."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c6d7",
+          "fenBefore": "8/1p6/1Pk5/2P5/3K4/8/8/8 b - - 3 2",
+          "fenAfter": "8/1p1k4/1P6/2P5/3K4/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/1p1k4/1P6/2P5/3K4/8/8/8 w - - 4 3",
+          "fenAfter": "8/1p1k4/1P6/2PK4/8/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "coachText": "Stop and compare the board with the start.\n\nThe pieces are back where they began, but Black is now to move. That one-tempo difference is the whole triangulation.\n\nPlay Kd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Same position, different turn.\n\nYou spent three king moves while Black had to spend its moves staying near the defence.\n\nReturn to the position you wanted, but make the opponent move first.",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-2",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Step aside, then return: one sideways king move is enough to change the move order.",
+      "startFen": "8/8/8/3k4/4p3/8/4K3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/3k4/4p3/8/4K3/8 w - - 0 1",
+          "fenAfter": "8/8/8/3k4/4p3/8/3K4/8 b - - 1 1",
+          "acceptedMoves": [
+            "e2d2"
+          ],
+          "coachText": "You want to attack the e4-pawn from e3.\n\nWalking straight there lets Black’s king meet you on e5.\n\nStep sideways first, so that you arrive on e3 one move later. Play Kd2.",
+          "refutations": {
+            "e2e3": "Too direct.\n\nBlack answers Ke5 and reaches the defensive setup it wants.\n\nThe square e3 is correct, but the timing is wrong. Play Kd2 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/8/8/3k4/4p3/8/3K4/8 b - - 1 1",
+          "fenAfter": "8/8/8/4k3/4p3/8/3K4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d2e3",
+          "fenBefore": "8/8/8/4k3/4p3/8/3K4/8 w - - 2 2",
+          "fenAfter": "8/8/8/4k3/4p3/4K3/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "d2e3"
+          ],
+          "coachText": "Now White reaches the same square with Black to move.\n\nBlack’s king has to give way, and the e4-pawn can no longer be held. Play Ke3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The square did not change. The move order did.\n\nA direct route can be too fast. Sometimes taking one extra king move is exactly what wins.",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-3",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Sometimes you do not need a triangle: a reserve pawn move can lose the tempo instead.",
+      "startFen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e1d2",
+          "fenBefore": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+          "fenAfter": "4k3/8/8/8/8/8/3KP3/8 b - - 1 1",
+          "acceptedMoves": [
+            "e1d2"
+          ],
+          "coachText": "The kings will eventually reach a position where neither king wants to move.\n\nBefore searching for a king triangle, notice that your pawn still has a spare move.\n\nPlay Kd2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd8",
+          "moveUci": "e8d8",
+          "fenBefore": "4k3/8/8/8/8/8/3KP3/8 b - - 1 1",
+          "fenAfter": "3k4/8/8/8/8/8/3KP3/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "d2d3",
+          "fenBefore": "3k4/8/8/8/8/8/3KP3/8 w - - 2 2",
+          "fenAfter": "3k4/8/8/8/8/3K4/4P3/8 b - - 3 2",
+          "acceptedMoves": [
+            "d2d3"
+          ],
+          "coachText": "Keep the king active while the kings approach. Play Kd3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "d8d7",
+          "fenBefore": "3k4/8/8/8/8/3K4/4P3/8 b - - 3 2",
+          "fenAfter": "8/3k4/8/8/8/3K4/4P3/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "8/3k4/8/8/8/3K4/4P3/8 w - - 4 3",
+          "fenAfter": "8/3k4/8/8/4K3/8/4P3/8 b - - 5 3",
+          "acceptedMoves": [
+            "d3e4"
+          ],
+          "coachText": "Now neither king wants to move. This is where you might think “triangulate.”\n\nBut you have an easier tempo move. Play Ke4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "8/3k4/8/8/4K3/8/4P3/8 b - - 5 3",
+          "fenAfter": "8/8/4k3/8/4K3/8/4P3/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "e3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/8/4k3/8/4K3/8/4P3/8 w - - 6 4",
+          "fenAfter": "8/8/4k3/8/4K3/4P3/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "e2e3"
+          ],
+          "coachText": "The pawn move passes the turn without moving the king, so Black has to give way. Play e3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Same goal, different tool.\n\nTriangulation is a way to pass the move, not a ritual you perform every time the kings face each other.\n\nBefore triangulating, ask: do I already have a harmless pawn move that can lose the tempo for me?",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-4",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Triangulation in a crowded pawn structure: the question is still who has to move when the kings reach the critical position.",
+      "startFen": "8/8/3k1p2/2p2Pp1/2P1p1P1/1P6/4K3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/3k1p2/2p2Pp1/2P1p1P1/1P6/4K3/8 w - - 0 1",
+          "fenAfter": "8/8/3k1p2/2p2Pp1/2P1p1P1/1P6/5K2/8 b - - 1 1",
+          "acceptedMoves": [
+            "e2f2",
+            "e2d2"
+          ],
+          "coachText": "The e4-pawn is the target, and the direct king approach gives Black the move order it wants.\n\nStep aside first, so the king can return toward the e-pawn with the turn transferred.\n\nGoing to d2 instead also works. Play Kf2.",
+          "refutations": {
+            "e2e3": "The target square is right, but the timing is wrong.\n\nBlack can meet you with ...Ke5 and keep control.\n\nLose a tempo before approaching. Play Kf2 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "e3+",
+          "moveUci": "e4e3",
+          "fenBefore": "8/8/3k1p2/2p2Pp1/2P1p1P1/1P6/5K2/8 b - - 1 1",
+          "fenAfter": "8/8/3k1p2/2p2Pp1/2P3P1/1P2p3/5K2/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/3k1p2/2p2Pp1/2P3P1/1P2p3/5K2/8 w - - 0 2",
+          "fenAfter": "8/8/3k1p2/2p2Pp1/2P3P1/1P2p3/4K3/8 b - - 1 2",
+          "acceptedMoves": [
+            "f2e2"
+          ],
+          "coachText": "White refuses to resolve the tension too early, so the king keeps the move-order advantage. Play Ke2."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/8/3k1p2/2p2Pp1/2P3P1/1P2p3/4K3/8 b - - 1 2",
+          "fenAfter": "8/8/5p2/2p1kPp1/2P3P1/1P2p3/4K3/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kxe3",
+          "moveUci": "e2e3",
+          "fenBefore": "8/8/5p2/2p1kPp1/2P3P1/1P2p3/4K3/8 w - - 2 3",
+          "fenAfter": "8/8/5p2/2p1kPp1/2P3P1/1P2K3/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "e2e3"
+          ],
+          "coachText": "The pawn falls because White fixed the move order first. Play Kxe3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The pawn falls because White fixed the move order first.\n\nThe board may contain several pawns, but the question is still simple: who has to move when the kings reach the critical position?\n\nFind the critical king position first, then ask who should have the move.",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-5",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Triangulation with the kings far apart: a tempo loop on the kingside, not an opposition pattern.",
+      "startFen": "4k3/4P3/3P4/2p3pp/2P5/8/6K1/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kh2",
+          "moveUci": "g2h2",
+          "fenBefore": "4k3/4P3/3P4/2p3pp/2P5/8/6K1/8 w - - 0 1",
+          "fenAfter": "4k3/4P3/3P4/2p3pp/2P5/8/7K/8 b - - 1 1",
+          "acceptedMoves": [
+            "g2h2"
+          ],
+          "coachText": "The kings are nowhere near each other, and triangulation can still work.\n\nWhite wants the same setup with Black to move, so spend one extra tempo without changing the pawns. Play Kh2."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k3/4P3/3P4/2p3pp/2P5/8/7K/8 b - - 1 1",
+          "fenAfter": "8/4Pk2/3P4/2p3pp/2P5/8/7K/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "h2g3",
+          "fenBefore": "8/4Pk2/3P4/2p3pp/2P5/8/7K/8 w - - 2 2",
+          "fenAfter": "8/4Pk2/3P4/2p3pp/2P5/6K1/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "h2g3"
+          ],
+          "coachText": "Continue the three-move loop. Play Kg3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f7e8",
+          "fenBefore": "8/4Pk2/3P4/2p3pp/2P5/6K1/8/8 b - - 3 2",
+          "fenAfter": "4k3/4P3/3P4/2p3pp/2P5/6K1/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "g3g2",
+          "fenBefore": "4k3/4P3/3P4/2p3pp/2P5/6K1/8/8 w - - 4 3",
+          "fenAfter": "4k3/4P3/3P4/2p3pp/2P5/8/6K1/8 b - - 5 3",
+          "acceptedMoves": [
+            "g3g2"
+          ],
+          "coachText": "The useful position has returned, with Black to move.\n\nThe kings never needed to face each other. The triangle simply changed the move order. Play Kg2."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "g4",
+          "moveUci": "g5g4",
+          "fenBefore": "4k3/4P3/3P4/2p3pp/2P5/8/6K1/8 b - - 5 3",
+          "fenAfter": "4k3/4P3/3P4/2p4p/2P3p1/8/6K1/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "g2g3",
+          "fenBefore": "4k3/4P3/3P4/2p4p/2P3p1/8/6K1/8 w - - 0 4",
+          "fenAfter": "4k3/4P3/3P4/2p4p/2P3p1/6K1/8/8 b - - 1 4",
+          "acceptedMoves": [
+            "g2g3"
+          ],
+          "coachText": "Black has had to disturb the pawn structure, so use the new weakness. Play Kg3."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k3/4P3/3P4/2p4p/2P3p1/6K1/8/8 b - - 1 4",
+          "fenAfter": "8/4Pk2/3P4/2p4p/2P3p1/6K1/8/8 w - - 2 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "g3f4",
+          "fenBefore": "8/4Pk2/3P4/2p4p/2P3p1/6K1/8/8 w - - 2 5",
+          "fenAfter": "8/4Pk2/3P4/2p4p/2P2Kp1/8/8/8 b - - 3 5",
+          "acceptedMoves": [
+            "g3f4"
+          ],
+          "coachText": "Play Kf4."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f7e8",
+          "fenBefore": "8/4Pk2/3P4/2p4p/2P2Kp1/8/8/8 b - - 3 5",
+          "fenAfter": "4k3/4P3/3P4/2p4p/2P2Kp1/8/8/8 w - - 4 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f4e5",
+          "fenBefore": "4k3/4P3/3P4/2p4p/2P2Kp1/8/8/8 w - - 4 6",
+          "fenAfter": "4k3/4P3/3P4/2p1K2p/2P3p1/8/8/8 b - - 5 6",
+          "acceptedMoves": [
+            "f4e5"
+          ],
+          "coachText": "The triangle forced Black to make the first concession. Play Ke5."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Triangulation is about move order, not king distance.\n\nWhite did not win because the kings had a particular opposition pattern. White won the tempo battle.",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-6",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Alburt–Kasparov, Daugavpils 1978: the active king move fails now and wins one tempo later.",
+      "startFen": "8/8/8/8/4k2p/5p1P/8/5K2 b - - 0 55",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/8/8/4k2p/5p1P/8/5K2 b - - 0 55",
+          "fenAfter": "8/8/8/5k2/7p/5p1P/8/5K2 w - - 1 56",
+          "acceptedMoves": [
+            "e4f5"
+          ],
+          "coachText": "Black is winning, but the obvious active move does not make progress.\n\nRushing straight toward the pawn lets White hold the critical king position.\n\nThe route is e4 to f5, then e5, then back to e4, with White to move. Play Kf5.",
+          "refutations": {
+            "e4f4": "Too direct.\n\nBlack reaches the position it wants with the wrong side to move, and White can hold the king setup.\n\nSpend a tempo first. Play Kf5 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "f1g1",
+          "fenBefore": "8/8/8/5k2/7p/5p1P/8/5K2 w - - 1 56",
+          "fenAfter": "8/8/8/5k2/7p/5p1P/8/6K1 b - - 2 56"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/8/8/5k2/7p/5p1P/8/6K1 b - - 2 56",
+          "fenAfter": "8/8/8/4k3/7p/5p1P/8/6K1 w - - 3 57",
+          "acceptedMoves": [
+            "f5e5"
+          ],
+          "coachText": "Keep going around the triangle. Play Ke5."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "g1f1",
+          "fenBefore": "8/8/8/4k3/7p/5p1P/8/6K1 w - - 3 57",
+          "fenAfter": "8/8/8/4k3/7p/5p1P/8/5K2 b - - 4 57"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/8/4k3/7p/5p1P/8/5K2 b - - 4 57",
+          "fenAfter": "8/8/8/8/4k2p/5p1P/8/5K2 w - - 5 58",
+          "acceptedMoves": [
+            "e5e4"
+          ],
+          "coachText": "The triangle is complete. Black’s king is back on e4, the pawns are unchanged, and now White has to move. Play Ke4."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "f1f2",
+          "fenBefore": "8/8/8/8/4k2p/5p1P/8/5K2 w - - 5 58",
+          "fenAfter": "8/8/8/8/4k2p/5p1P/5K2/8 b - - 6 58"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "e4f4",
+          "fenBefore": "8/8/8/8/4k2p/5p1P/5K2/8 b - - 6 58",
+          "fenAfter": "8/8/8/8/5k1p/5p1P/5K2/8 w - - 7 59",
+          "acceptedMoves": [
+            "e4f4"
+          ],
+          "coachText": "Now the active king move works, because White was forced to move first. Play Kf4."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "f2f1",
+          "fenBefore": "8/8/8/8/5k1p/5p1P/5K2/8 w - - 7 59",
+          "fenAfter": "8/8/8/8/5k1p/5p1P/8/5K2 b - - 8 59"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kg3",
+          "moveUci": "f4g3",
+          "fenBefore": "8/8/8/8/5k1p/5p1P/8/5K2 b - - 8 59",
+          "fenAfter": "8/8/8/8/7p/5pkP/8/5K2 w - - 9 60",
+          "acceptedMoves": [
+            "f4g3"
+          ],
+          "coachText": "Play Kg3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Kasparov did not gain a square. He gained the move.\n\nThe same Kf4 idea that failed immediately became winning after the triangle changed whose turn it was.\n\nA move can be correct one tempo later and wrong right now.",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-7",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Tal–Spassky, Candidates 1965: the same tempo idea with rooks still on the board. This is not a rook-endgame lesson.",
+      "startFen": "8/8/8/2p2r1p/2P4R/3k1p1P/5K2/8 b - - 0 64",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d3d2",
+          "fenBefore": "8/8/8/2p2r1p/2P4R/3k1p1P/5K2/8 b - - 0 64",
+          "fenAfter": "8/8/8/2p2r1p/2P4R/5p1P/3k1K2/8 w - - 1 65",
+          "acceptedMoves": [
+            "d3d2"
+          ],
+          "coachText": "Ignore the rooks for a moment.\n\nIf it were White’s turn in the important setup, White would be in zugzwang. Can Black’s king spend one extra tempo and return to d3? Play Kd2."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Re4",
+          "moveUci": "h4e4",
+          "fenBefore": "8/8/8/2p2r1p/2P4R/5p1P/3k1K2/8 w - - 1 65",
+          "fenAfter": "8/8/8/2p2r1p/2P1R3/5p1P/3k1K2/8 b - - 2 65"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "d2c3",
+          "fenBefore": "8/8/8/2p2r1p/2P1R3/5p1P/3k1K2/8 b - - 2 65",
+          "fenAfter": "8/8/8/2p2r1p/2P1R3/2k2p1P/5K2/8 w - - 3 66",
+          "acceptedMoves": [
+            "d2c3"
+          ],
+          "coachText": "Keep the triangle going. Play Kc3."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Rh4",
+          "moveUci": "e4h4",
+          "fenBefore": "8/8/8/2p2r1p/2P1R3/2k2p1P/5K2/8 w - - 3 66",
+          "fenAfter": "8/8/8/2p2r1p/2P4R/2k2p1P/5K2/8 b - - 4 66"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "c3d3",
+          "fenBefore": "8/8/8/2p2r1p/2P4R/2k2p1P/5K2/8 b - - 4 66",
+          "fenAfter": "8/8/8/2p2r1p/2P4R/3k1p1P/5K2/8 w - - 5 67",
+          "acceptedMoves": [
+            "c3d3"
+          ],
+          "coachText": "Return the king to d3. Play Kd3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Same idea, different material.\n\nWhite has spent two rook moves and now has the move in the critical setup. The triangle did not improve the king. It improved the move order.\n\nTriangulation is a timing technique. The king triangle is just its most common form.",
+      "sequenceId": "triangulation-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "triangulation-8",
+      "name": "Triangulation",
+      "techniqueSummary": "Lose a tempo on purpose, hand the move to your opponent, and turn a deadlock into zugzwang.",
+      "distinctnessNote": "Seirawan–Kasparov, 1983: Black recreates the critical pawn setup with White to move before changing the structure.",
+      "startFen": "8/8/5p2/p1k2P1p/Pp2P2P/3K4/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/5p2/p1k2P1p/Pp2P2P/3K4/8/8 b - - 0 1",
+          "fenAfter": "8/8/2k2p2/p4P1p/Pp2P2P/3K4/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Do not push a pawn yet. The winning position is almost on the board, but it is Black’s turn.\n\nWhite’s king is tied to several jobs, while Black’s king has more safe waiting squares. That extra mobility makes triangulation possible.\n\nYour task: recreate this setup with White to move. Play Kc6."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/8/2k2p2/p4P1p/Pp2P2P/3K4/8/8 w - - 1 2",
+          "fenAfter": "8/8/2k2p2/p4P1p/PpK1P2P/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2k2p2/p4P1p/PpK1P2P/8/8/8 b - - 2 2",
+          "fenAfter": "8/2k5/5p2/p4P1p/PpK1P2P/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Black keeps the king on a longer route. White cannot copy freely, because leaving the centre allows one of Black’s pawn plans. Play Kc7."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "c4d3",
+          "fenBefore": "8/2k5/5p2/p4P1p/PpK1P2P/8/8/8 w - - 3 3",
+          "fenAfter": "8/2k5/5p2/p4P1p/Pp2P2P/3K4/8/8 b - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "8/2k5/5p2/p4P1p/Pp2P2P/3K4/8/8 b - - 4 3",
+          "fenAfter": "8/3k4/5p2/p4P1p/Pp2P2P/3K4/8/8 w - - 5 4",
+          "acceptedMoves": [
+            "c7d7"
+          ],
+          "coachText": "Play Kd7."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d3e3",
+          "fenBefore": "8/3k4/5p2/p4P1p/Pp2P2P/3K4/8/8 w - - 5 4",
+          "fenAfter": "8/3k4/5p2/p4P1p/Pp2P2P/4K3/8/8 b - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "8/3k4/5p2/p4P1p/Pp2P2P/4K3/8/8 b - - 6 4",
+          "fenAfter": "8/8/2k2p2/p4P1p/Pp2P2P/4K3/8/8 w - - 7 5",
+          "acceptedMoves": [
+            "d7c6"
+          ],
+          "coachText": "Play Kc6."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e3d3",
+          "fenBefore": "8/8/2k2p2/p4P1p/Pp2P2P/4K3/8/8 w - - 7 5",
+          "fenAfter": "8/8/2k2p2/p4P1p/Pp2P2P/3K4/8/8 b - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "c6c5",
+          "fenBefore": "8/8/2k2p2/p4P1p/Pp2P2P/3K4/8/8 b - - 8 5",
+          "fenAfter": "8/8/5p2/p1k2P1p/Pp2P2P/3K4/8/8 w - - 9 6",
+          "acceptedMoves": [
+            "c6c5"
+          ],
+          "coachText": "Stop and compare this position with the start. The kings and pawns have returned to the same setup, but now White is to move. Play Kc5."
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Ke3",
+          "moveUci": "d3e3",
+          "fenBefore": "8/8/5p2/p1k2P1p/Pp2P2P/3K4/8/8 w - - 9 6",
+          "fenAfter": "8/8/5p2/p1k2P1p/Pp2P2P/4K3/8/8 b - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "b3",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/5p2/p1k2P1p/Pp2P2P/4K3/8/8 b - - 10 6",
+          "fenAfter": "8/8/5p2/p1k2P1p/P3P2P/1p2K3/8/8 w - - 0 7",
+          "acceptedMoves": [
+            "b4b3"
+          ],
+          "coachText": "Only now does Black change the pawn structure. The pawn push works best with White’s king on e3. Play b3."
+        },
+        {
+          "ply": 12,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e3d3",
+          "fenBefore": "8/8/5p2/p1k2P1p/P3P2P/1p2K3/8/8 w - - 0 7",
+          "fenAfter": "8/8/5p2/p1k2P1p/P3P2P/1p1K4/8/8 b - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "c5b4",
+          "fenBefore": "8/8/5p2/p1k2P1p/P3P2P/1p1K4/8/8 b - - 1 7",
+          "fenAfter": "8/8/5p2/p4P1p/Pk2P2P/1p1K4/8/8 w - - 2 8",
+          "acceptedMoves": [
+            "c5b4"
+          ],
+          "coachText": "Play Kb4."
+        },
+        {
+          "ply": 14,
+          "mover": "white",
+          "moveSan": "e5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/5p2/p4P1p/Pk2P2P/1p1K4/8/8 w - - 2 8",
+          "fenAfter": "8/8/5p2/p3PP1p/Pk5P/1p1K4/8/8 b - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "black",
+          "moveSan": "Ka3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/8/5p2/p3PP1p/Pk5P/1p1K4/8/8 b - - 0 8",
+          "fenAfter": "8/8/5p2/p3PP1p/P6P/kp1K4/8/8 w - - 1 9",
+          "acceptedMoves": [
+            "b4a3"
+          ],
+          "coachText": "The winning plan only worked because the king manoeuvre transferred the move. Play Ka3."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "This is practical triangulation at its highest level.\n\nBlack found the position it wanted with White to move, recreated it, and only then changed the pawn structure.\n\nFind the zugzwang you want. Notice which side has the move. Find extra king moves that preserve it. Return with the move reversed. Only then execute the winning plan.",
+      "sequenceId": "triangulation-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
       "variants": []

@@ -31,11 +31,11 @@
           "startFen": "8/8/2k5/8/7P/8/8/K7 b - - 0 1",
           "lineIds": [
             "pawn-endgame-draws-1",
-            "outflanking-1"
+            "outflanking-1",
+            "triangulation-1"
           ],
           "plannedLessons": [
             "Draws Against Rook Pawns",
-            "Triangulation",
             "Shouldering",
             "Connected Passed Pawns",
             "Outside Passed Pawns"
