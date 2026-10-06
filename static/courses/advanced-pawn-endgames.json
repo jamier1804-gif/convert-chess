@@ -7,7 +7,8 @@
     "pawn-endgame-draws-1",
     "outflanking-1",
     "triangulation-1",
-    "shouldering-1"
+    "shouldering-1",
+    "connected-passed-pawns-1"
   ],
   "lines": [
     {
@@ -3588,6 +3589,652 @@
       "planCheckpoints": [],
       "completionText": "The shortest path to the pawn was not the winning path.\n\nWhite first moved sideways to shoulder Black’s king away, advanced the pawn, bodychecked again, and only then went after f7.\n\nYour king has two jobs: reach your target and control the opponent’s route. Choose the move that does both.",
       "sequenceId": "shouldering-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-1",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "Side by side versus one rank apart: advance onto a square the other pawn protects.",
+      "startFen": "8/2k5/8/3PP3/8/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "d6+",
+          "moveUci": "d5d6",
+          "fenBefore": "8/2k5/8/3PP3/8/8/8/K7 w - - 0 1",
+          "fenAfter": "8/2k5/3P4/4P3/8/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "coachText": "Your pawns are connected, but side by side neither one protects the other.\n\nFind an advance onto a square protected by its neighbour, ideally one that checks. Play d6+.",
+          "refutations": {
+            "e5e6": "That is also protected, but there is a stronger version.\n\nOne pawn can advance with check. Play d6+ instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "8/2k5/3P4/4P3/8/8/8/K7 b - - 0 1",
+          "fenAfter": "8/3k4/3P4/4P3/8/8/8/K7 w - - 1 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Connection becomes power when the pawns actually support one another.\n\nSide by side they are only neighbours. One rank apart, the rear pawn protects the front pawn.\n\nWhen advancing connected passers, look for a protected front pawn.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-2",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "The leapfrog: move the pair forward in stages, so neither pawn runs far ahead alone.",
+      "startFen": "7k/8/8/3P4/2P5/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "7k/8/8/3P4/2P5/8/8/K7 w - - 0 1",
+          "fenAfter": "7k/8/8/2PP4/8/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "The black king is far away, so use the time to move the pawns up together.\n\nThe rear pawn catches up, and the pair stands side by side again. Play c5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/8/8/2PP4/8/8/8/K7 b - - 0 1",
+          "fenAfter": "6k1/8/8/2PP4/8/8/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "6k1/8/8/2PP4/8/8/8/K7 w - - 1 2",
+          "fenAfter": "6k1/8/3P4/2P5/8/8/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "coachText": "The d-pawn advances one rank ahead, protected by c5. Play d6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "g8f8",
+          "fenBefore": "6k1/8/3P4/2P5/8/8/8/K7 b - - 0 2",
+          "fenAfter": "5k2/8/3P4/2P5/8/8/8/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "5k2/8/3P4/2P5/8/8/8/K7 w - - 1 3",
+          "fenAfter": "5k2/8/2PP4/8/8/8/8/K7 b - - 0 3",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Catch up again, so the rear pawn keeps supporting the front. Play c6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/2PP4/8/8/8/8/K7 b - - 0 3",
+          "fenAfter": "4k3/8/2PP4/8/8/8/8/K7 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "d7+",
+          "moveUci": "d6d7",
+          "fenBefore": "4k3/8/2PP4/8/8/8/8/K7 w - - 1 4",
+          "fenAfter": "4k3/3P4/2P5/8/8/8/8/K7 b - - 0 4",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "The d-pawn advances under the protection of c6 and checks the king. Play d7+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "That is the leapfrog.\n\nCatch up, advance, catch up, advance. Advance the rear pawn when the front pawn is getting too far ahead.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-3",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "The pair ties down the king: taking one pawn may release the other, so your king has time to arrive.",
+      "startFen": "8/Pk6/1P6/8/4K3/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e4d5",
+          "fenBefore": "8/Pk6/1P6/8/4K3/8/8/8 w - - 0 1",
+          "fenAfter": "8/Pk6/1P6/3K4/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "e4d5"
+          ],
+          "coachText": "Black’s king looks as if it can eat your b6-pawn, but it cannot.\n\nIf it takes b6, your a-pawn queens at once, so you do not need to panic-push.\n\nYour king is free to approach. Play Kd5."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b7a8",
+          "fenBefore": "8/Pk6/1P6/3K4/8/8/8/8 b - - 1 1",
+          "fenAfter": "k7/P7/1P6/3K4/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "k7/P7/1P6/3K4/8/8/8/8 w - - 2 2",
+          "fenAfter": "k7/P7/1P6/2K5/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "d5c5"
+          ],
+          "coachText": "Keep bringing your king closer while the pawns hold Black’s king. Play Kc5.",
+          "refutations": {
+            "d5c6": "Stalemate.\n\nAfter ...Ka8, the king on a8 has no legal move. Your pawns are so restrictive that you must check for stalemate. Play Kc5 instead."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a8b7",
+          "fenBefore": "k7/P7/1P6/2K5/8/8/8/8 b - - 3 2",
+          "fenAfter": "8/Pk6/1P6/2K5/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "a8=Q+",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/Pk6/1P6/2K5/8/8/8/8 w - - 4 3",
+          "fenAfter": "Q7/1k6/1P6/2K5/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "a7a8q"
+          ],
+          "coachText": "Promote the front pawn, even though Black can capture the new queen. That capture drags Black’s king away from b7. Play a8=Q+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kxa8",
+          "moveUci": "b7a8",
+          "fenBefore": "Q7/1k6/1P6/2K5/8/8/8/8 b - - 0 3",
+          "fenAfter": "k7/8/1P6/2K5/8/8/8/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "c5c6",
+          "fenBefore": "k7/8/1P6/2K5/8/8/8/8 w - - 0 4",
+          "fenAfter": "k7/8/1PK5/8/8/8/8/8 b - - 1 4",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Play Kc6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k7/8/1PK5/8/8/8/8/8 b - - 1 4",
+          "fenAfter": "1k6/8/1PK5/8/8/8/8/8 w - - 2 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "1k6/8/1PK5/8/8/8/8/8 w - - 2 5",
+          "fenAfter": "1k6/1P6/2K5/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "coachText": "Play b7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b8a7",
+          "fenBefore": "1k6/1P6/2K5/8/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/kP6/2K5/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/kP6/2K5/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "8/kPK5/8/8/8/8/8/8 b - - 2 6",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Play Kc7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The connected pair controlled the king before your king even arrived.\n\nBlack could not capture the rear pawn freely, because the front pawn would promote. That gave White time to bring the king in.\n\nA connected pair can tie down a king, because taking one pawn may release the other.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-4",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "Connected does not mean unstoppable: while the pair is far back, get in front and attack the base pawn.",
+      "startFen": "8/8/1k6/8/2PP4/8/8/K7 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/8/1k6/8/2PP4/8/8/K7 b - - 0 1",
+          "fenAfter": "8/8/2k5/8/2PP4/8/8/K7 w - - 1 2",
+          "acceptedMoves": [
+            "b6c6"
+          ],
+          "coachText": "The pawns are still only on the fourth rank, so you have time.\n\nGet your king in front of the pair before they reach the sixth rank. Play Kc6."
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/2k5/8/2PP4/8/8/K7 w - - 1 2",
+          "fenAfter": "8/8/2k5/2P5/3P4/8/8/K7 b - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/8/2k5/2P5/3P4/8/8/K7 b - - 0 2",
+          "fenAfter": "8/8/8/2Pk4/3P4/8/8/K7 w - - 1 3",
+          "acceptedMoves": [
+            "c6d5"
+          ],
+          "coachText": "Now attack the formation from the inside. The rear pawn on d4 is what keeps the pair connected, and your king is next to it. Play Kd5."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/8/2Pk4/3P4/8/8/K7 w - - 1 3",
+          "fenAfter": "8/8/2P5/3k4/3P4/8/8/K7 b - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kxd4",
+          "moveUci": "d5d4",
+          "fenBefore": "8/8/2P5/3k4/3P4/8/8/K7 b - - 0 3",
+          "fenAfter": "8/8/2P5/8/3k4/8/8/K7 w - - 0 4",
+          "acceptedMoves": [
+            "d5d4"
+          ],
+          "coachText": "Capture the rear pawn. The c-pawn is still passed, but the pair is broken. Play Kxd4."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Connected passers are powerful, not magical.\n\nWhile the pair was still far back, Black got in front, waited for the pawns to advance, then attacked the rear pawn that held them together.\n\nAgainst connected passers that are not yet advanced, get your king in front and look for the base pawn.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-5",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "Three connected passers: the middle pawn is protected from both sides and anchors the group.",
+      "startFen": "8/6k1/8/2PPP3/8/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "d6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/6k1/8/2PPP3/8/8/8/K7 w - - 0 1",
+          "fenAfter": "8/6k1/3P4/2P1P3/8/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "coachText": "The d6-pawn is supported from both sides, by c5 and e5.\n\nThat makes the centre pawn a stable spearhead. Play d6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g7f7",
+          "fenBefore": "8/6k1/3P4/2P1P3/8/8/8/K7 b - - 0 1",
+          "fenAfter": "8/5k2/3P4/2P1P3/8/8/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/5k2/3P4/2P1P3/8/8/8/K7 w - - 1 2",
+          "fenAfter": "8/5k2/2PP4/4P3/8/8/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "An outside pawn advances while the central d6-pawn stays as the anchor. Play c6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f7e6",
+          "fenBefore": "8/5k2/2PP4/4P3/8/8/8/K7 b - - 0 2",
+          "fenAfter": "8/8/2PPk3/4P3/8/8/8/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2PPk3/4P3/8/8/8/K7 w - - 1 3",
+          "fenAfter": "8/2P5/3Pk3/4P3/8/8/8/K7 b - - 0 3",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "The c-pawn reaches the seventh rank under the protection of d6. Play c7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Three passers give you more than one running lane.\n\nThe middle pawn stabilises the formation while an outside member advances.\n\nWith three connected passers, keep the links between the pawns and make the defender answer several routes.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-6",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "Recognition test: the same supporting geometry on the other side of the board, with minimal guidance.",
+      "startFen": "8/2k5/6P1/5P2/8/8/8/K7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "f6",
+          "moveUci": "f5f6",
+          "fenBefore": "8/2k5/6P1/5P2/8/8/8/K7 w - - 0 1",
+          "fenAfter": "8/2k5/5PP1/8/8/8/8/K7 b - - 0 1",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "Your g-pawn is ahead of its partner.\n\nThink in terms of the distance between the two pawns, not their files. Catch up with the rear pawn. Play f6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c7d6",
+          "fenBefore": "8/2k5/5PP1/8/8/8/8/K7 b - - 0 1",
+          "fenAfter": "8/8/3k1PP1/8/8/8/8/K7 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/8/3k1PP1/8/8/8/8/K7 w - - 1 2",
+          "fenAfter": "8/6P1/3k1P2/8/8/8/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "Now g7 is protected by f6. Play g7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Same geometry, different side of the board.\n\nYou kept the rear pawn close, then advanced the front pawn onto a protected square.\n\nConnected-pawn technique transfers across the board. Do not memorise coordinates.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-7",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "The sixth-rank benchmark: two advanced connected passers can overload a lone rook. This is an evaluation, not rook technique.",
+      "startFen": "8/8/3P4/2P5/8/5r2/1k5K/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/3P4/2P5/8/5r2/1k5K/8 w - - 0 1",
+          "fenAfter": "8/8/2PP4/8/8/5r2/1k5K/8 b - - 0 1",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Your king is irrelevant here. The question is whether the pawns can create two promotion threats faster than the rook can stop them.\n\nThe rear pawn catches up, and the pair is now together on the sixth rank. Play c6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rd3",
+          "moveUci": "f3d3",
+          "fenBefore": "8/8/2PP4/8/8/5r2/1k5K/8 b - - 0 1",
+          "fenAfter": "8/8/2PP4/8/8/3r4/1k5K/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2PP4/8/8/3r4/1k5K/8 w - - 1 2",
+          "fenAfter": "8/2P5/3P4/8/8/3r4/1k5K/8 b - - 0 2",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Black can blockade one promotion route, but the second pawn is still coming. Play c7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc3",
+          "moveUci": "d3c3",
+          "fenBefore": "8/2P5/3P4/8/8/3r4/1k5K/8 b - - 0 2",
+          "fenAfter": "8/2P5/3P4/8/8/2r5/1k5K/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/2P5/3P4/8/8/2r5/1k5K/8 w - - 1 3",
+          "fenAfter": "8/2PP4/8/8/8/2r5/1k5K/8 b - - 0 3",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "Two promotion threats are now on the board. Play d7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The rook cannot cover both threats.\n\nThe lesson is the evaluation: once both pawns are this advanced, keeping them coordinated creates two immediate promotion threats.\n\nTwo connected passers on the sixth rank are often strong enough to overpower a lone rook, but king position and exact geometry still matter.",
+      "sequenceId": "connected-passed-pawns-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "connected-passed-pawns-8",
+      "name": "Connected Passed Pawns",
+      "techniqueSummary": "Advance connected passers as a team so they protect each other and overwhelm the defender.",
+      "distinctnessNote": "Capablanca–Beynon, New York 1913: once the pair exists, it ties down the king, rook and knight.",
+      "startFen": "5k2/3n3p/p2P2p1/2P1r3/3Rp3/7P/P5P1/7K w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "5k2/3n3p/p2P2p1/2P1r3/3Rp3/7P/P5P1/7K w - - 0 1",
+          "fenAfter": "5k2/3n3p/p1PP2p1/4r3/3Rp3/7P/P5P1/7K b - - 0 1",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "White’s connected passers are c5 and d6, and Black has a rook, knight and king ready to blockade them.\n\nDo not count material. Capablanca pushes the rear pawn, and the passers now stand together on the sixth rank. Play c6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/3n3p/p1PP2p1/4r3/3Rp3/7P/P5P1/7K b - - 0 1",
+          "fenAfter": "4k3/3n3p/p1PP2p1/4r3/3Rp3/7P/P5P1/7K w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "4k3/3n3p/p1PP2p1/4r3/3Rp3/7P/P5P1/7K w - - 1 2",
+          "fenAfter": "4k3/2Pn3p/p2P2p1/4r3/3Rp3/7P/P5P1/7K b - - 0 2",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "One pawn reaches the seventh rank, and the d6-pawn stops Black treating c7 as an isolated target. Play c7."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc5",
+          "moveUci": "e5c5",
+          "fenBefore": "4k3/2Pn3p/p2P2p1/4r3/3Rp3/7P/P5P1/7K b - - 0 2",
+          "fenAfter": "4k3/2Pn3p/p2P2p1/2r5/3Rp3/7P/P5P1/7K w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rxe4+",
+          "moveUci": "d4e4",
+          "fenBefore": "4k3/2Pn3p/p2P2p1/2r5/3Rp3/7P/P5P1/7K w - - 1 3",
+          "fenAfter": "4k3/2Pn3p/p2P2p1/2r5/4R3/7P/P5P1/7K b - - 0 3",
+          "acceptedMoves": [
+            "d4e4"
+          ],
+          "coachText": "The connected passers have forced Black’s pieces into passive jobs. White removes Black’s e4-pawn with check. Play Rxe4+."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "e8f8",
+          "fenBefore": "4k3/2Pn3p/p2P2p1/2r5/4R3/7P/P5P1/7K b - - 0 3",
+          "fenAfter": "5k2/2Pn3p/p2P2p1/2r5/4R3/7P/P5P1/7K w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Re7",
+          "moveUci": "e4e7",
+          "fenBefore": "5k2/2Pn3p/p2P2p1/2r5/4R3/7P/P5P1/7K w - - 1 4",
+          "fenAfter": "5k2/2PnR2p/p2P2p1/2r5/8/7P/P5P1/7K b - - 2 4",
+          "acceptedMoves": [
+            "e4e7"
+          ],
+          "coachText": "White attacks the last major blockader on d7 and supports the pawn advance. Play Re7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Nf6",
+          "moveUci": "d7f6",
+          "fenBefore": "5k2/2PnR2p/p2P2p1/2r5/8/7P/P5P1/7K b - - 2 4",
+          "fenAfter": "5k2/2P1R2p/p2P1np1/2r5/8/7P/P5P1/7K w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "d7",
+          "moveUci": "d6d7",
+          "fenBefore": "5k2/2P1R2p/p2P1np1/2r5/8/7P/P5P1/7K w - - 3 5",
+          "fenAfter": "5k2/2PPR2p/p4np1/2r5/8/7P/P5P1/7K b - - 0 5",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "The second passer reaches the seventh rank. Play d7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Nxd7",
+          "moveUci": "f6d7",
+          "fenBefore": "5k2/2PPR2p/p4np1/2r5/8/7P/P5P1/7K b - - 0 5",
+          "fenAfter": "5k2/2PnR2p/p5p1/2r5/8/7P/P5P1/7K w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rxd7",
+          "moveUci": "e7d7",
+          "fenBefore": "5k2/2PnR2p/p5p1/2r5/8/7P/P5P1/7K w - - 0 6",
+          "fenAfter": "5k2/2PR3p/p5p1/2r5/8/7P/P5P1/7K b - - 0 6",
+          "acceptedMoves": [
+            "e7d7"
+          ],
+          "coachText": "Black has taken the pawn on d7 with its knight, so recapture with the rook. Play Rxd7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The connected passers overloaded Black’s entire position.\n\nBlack used the king, the rook and the knight to stop two pawns, and still had to give up the knight.\n\nConnected passers create several jobs for the defender at once, so their practical value can be far greater than their material value.",
+      "sequenceId": "connected-passed-pawns-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
       "variants": []
