@@ -108,7 +108,8 @@
   }
   let panelEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
-  let hintLevel = 0; // 0 = none, 1 = target square shown, 2 = full move shown
+  // Each tap reveals one more: the step's authored hints, then the arrow, then the move.
+  let hintLevel = 0;
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
   let visualNote: string | null = null;
@@ -238,6 +239,18 @@
   let pendingPromotion: { orig: string; dest: string } | null = null;
   // Explanation for a legal move the lesson calls instructively wrong.
   let refutedText: string | null = null;
+  let refutedFen: string | null = null;
+
+  // Back to the decision the refuted move was played from.
+  function retryAfterRefutation() {
+    if (phase !== 'refuted' || !refutedFen) return;
+    engine.loadFen(refutedFen);
+    engine.syncBoard();
+    refutedText = null;
+    refutedFen = null;
+    phase = 'prompt';
+    engine.enableUserMoves();
+  }
 
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'prompt') return;
@@ -276,19 +289,23 @@
       // return to this same decision rather than restarting the level.
       engine.revertToCurrent();
       engine.disableUserMoves();
-      refutedText = verdict.text;
-      phase = 'refuted';
-      playSound('fail');
       engine.applyMoveToGame(orig, dest, promotion);
       engine.syncBoard([orig as any, dest as any]);
       showMoveEffect(dest, false);
+      if (verdict.reply) {
+        // Show the punishment, not just the claim that one exists.
+        await delay(700);
+        const reply = verdict.reply;
+        engine.applyMoveToGame(reply.slice(0, 2), reply.slice(2, 4), reply[4]);
+        engine.syncBoard([reply.slice(0, 2) as any, reply.slice(2, 4) as any]);
+        playSound('move');
+        await delay(400);
+      }
+      playSound('fail');
+      refutedText = verdict.text;
+      refutedFen = step.fenBefore;
+      phase = 'refuted';
       void resetPanelScroll();
-      await delay(4000);
-      refutedText = null;
-      engine.loadFen(step.fenBefore);
-      engine.syncBoard();
-      phase = 'prompt';
-      engine.enableUserMoves();
       return;
     }
     if (verdict.kind !== 'teaching-line') {
@@ -360,7 +377,7 @@
       : undefined);
     if (bounded === stepIndex && phase === 'prompt') {
       const liveStep = currentStep();
-      if (hintLevel > 0 && liveStep) {
+      if (liveStep && hintLevel > (liveStep.hints?.length ?? 0)) {
         engine.setAutoArrowsAndSquares([{
           orig: liveStep.moveUci.slice(0, 2),
           dest: liveStep.moveUci.slice(2, 4),
@@ -396,7 +413,9 @@
   function showHint() {
     const step = currentStep();
     if (!step || step.mover !== (line?.sideToMove ?? 'white')) return;
-    hintLevel = Math.min(2, hintLevel + 1);
+    const stages = step.hints?.length ?? 0;
+    hintLevel = Math.min(stages + 2, hintLevel + 1);
+    if (hintLevel <= stages) return;
     const from = step.moveUci.slice(0, 2);
     const to = step.moveUci.slice(2, 4);
     engine.setAutoArrowsAndSquares([{ orig: from, dest: to, brush: 'g' }], []);
@@ -640,6 +659,14 @@
   $: nextLabel = nextLine ? 'Next level' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
+  $: hintStageCount = step?.hints?.length ?? 0;
+  $: hintButtonLabel = hintLevel < hintStageCount
+    ? (hintLevel === 0 ? 'Hint' : 'Another hint')
+    : hintLevel === hintStageCount
+      ? (hintStageCount === 0 ? 'Hint' : 'Show the arrow')
+      : hintLevel === hintStageCount + 1
+        ? 'Show the move'
+        : 'Hint shown';
   $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === (line?.sideToMove ?? 'white')
     ? line.mainLine[reviewIndex]
     : null;
@@ -884,7 +911,12 @@
               {#if visualNote && phase === 'prompt'}
                 <span class="visual-note">{visualNote}</span>
               {/if}
-              {#if hintLevel >= 2 && step}
+              {#if phase === 'prompt' && step?.hints}
+                {#each step.hints.slice(0, hintLevel) as hint}
+                  <p class="bubble-hint">{hint}</p>
+                {/each}
+              {/if}
+              {#if step && hintLevel >= (step.hints?.length ?? 0) + 2}
                 <p class="bubble-hint">It's <strong>{step.moveSan}</strong>.</p>
               {/if}
             </div>
@@ -915,9 +947,12 @@
             </div>
           {/if}
 
+          {#if phase === 'refuted'}
+            <button class="btn btn-primary" on:click={retryAfterRefutation}>Try again</button>
+          {/if}
           {#if phase === 'prompt'}
             <button class="btn btn-ghost hint-btn" on:click={showHint}>
-              {hintLevel === 0 ? 'Hint' : hintLevel === 1 ? 'Show the move' : 'Hint shown'}
+              {hintButtonLabel}
             </button>
           {/if}
         {/if}

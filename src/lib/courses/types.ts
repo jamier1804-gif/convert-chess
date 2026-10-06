@@ -13,7 +13,9 @@
 //    lines).
 
 export type Side = 'white' | 'black';
-export type LineResult = 'win' | 'draw';
+// From the learner's side. 'loss' appears only on experiment scenes, where
+// the learner deliberately tests a move that throws the result away.
+export type LineResult = 'win' | 'draw' | 'loss';
 
 // static/tracks.json: the full track registry the homepage reads.
 export interface TracksFile {
@@ -90,6 +92,12 @@ export interface Line {
   sequenceId?: string;
   sequenceIndex?: number;
   sequenceCount?: number;
+  // 'experiment' scenes have the learner test a move that fails on purpose.
+  sceneRole?: 'lesson' | 'experiment';
+  // Scenes Course Practice draws from, instead of each row's first scene.
+  practiceEligible?: boolean;
+  // Set by the build when every claim in the scene passed the tablebase gate.
+  verified?: 'tablebase';
 }
 
 export interface PlanCheckpoint {
@@ -118,7 +126,11 @@ export interface MainLineStep {
   // Legal learner moves the lesson calls instructively wrong, keyed by full UCI
   // (including promotion piece). Each one plays out on the board, shows its
   // explanation, then returns to this same decision.
-  refutations?: Record<string, string>;
+  // A string is the explanation alone; with `reply`, the opponent's
+  // punishing move is played before the explanation is shown.
+  refutations?: Record<string, string | { text: string; reply: string }>;
+  // Authored hint stages, shown one per tap before the move arrow.
+  hints?: string[];
   // Oracle-derived candidate moves at `fenBefore`, other than the one played.
   // `category` is the tablebase result (win/draw/loss/cursed-win/blessed-loss)
   // for the position reached after playing this alternative, from the

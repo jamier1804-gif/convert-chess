@@ -8,6 +8,10 @@
 import { Chess } from 'chess.js';
 import { writeCourseJson } from './output.mjs';
 import { validateGeneratedPosition } from './lib/positionLegality.mjs';
+import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
+import { verifyScenes } from './lib/verifyLesson.mjs';
+import { saveTbCache } from './lib/tablebase.mjs';
+import { creatingPassedPawnScenes } from './lessons/creating-a-passed-pawn.mjs';
 
 // Pawn Breakthroughs is one entry on the course page. Its eight examples are
 // chained with sequenceId/sequenceIndex/sequenceCount (see Line in
@@ -352,180 +356,6 @@ const distantOppositionExamples = [
   },
 ];
 
-// Creating a Passed Pawn: eight examples, one row on the course page.
-const creatingPassedPawnExamples = [
-  {
-    id: "creating-a-passed-pawn-1",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "Creation without a pawn move: the king removes both Black pawns that block the c-pawn.",
-    startFen: "8/8/8/1p5k/2p1K3/2P5/8/8 w - - 0 1",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["e4d4","h5g5","d4c5","g5f5","c5b5","f5e5","b5c4","e5d6","c4b5","d6c7","b5c5"],
-    coachText: {
-      1: paragraphs("A pawn majority does not give you a passed pawn automatically.", "Your c-pawn is not passed yet, because Black’s b- and c-pawns control its route.", "Do not push the pawn. Use your king to remove both blockers.", "Play Kd4."),
-      3: paragraphs("Good.", "Now attack the outside pawn first.", "Play Kc5."),
-      5: paragraphs("The king can take the b5-pawn.", "That removes the first blocker, and the king can then turn back toward c4.", "Play Kxb5."),
-      7: paragraphs("The c4-pawn is the second blocker.", "Capture it, and the c3-pawn has no Black pawn on the b-, c- or d-file to stop it.", "Play Kxc4."),
-      9: paragraphs("Do not end the exercise yet.", "The passed pawn still needs its king close by.", "Play Kb5."),
-      11: paragraphs("The king has created the passer by removing the blockers.", "No pawn sacrifice was needed.", "Play Kc5."),
-    },
-    completionText: paragraphs("Creation method one: remove the blockers with your king.", "Before pushing pawns, ask whether your king can improve the structure for you."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 1,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-2",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "A 2-vs-1 majority: the pawn with no enemy pawn in front of it leads, and the exchange frees the other.",
-    startFen: "6k1/8/p7/8/PP6/8/8/6K1 w - - 0 1",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["b4b5","a6b5","a4b5"],
-    coachText: {
-      1: paragraphs("You have two pawns against one.", "Your goal is not to keep both pawns. Your goal is to finish the exchanges with one passed pawn.", "The b-pawn has no enemy pawn directly in front of it, so it is the prospective passer.", "Pushing it forces Black’s a-pawn to decide.", "Play b5."),
-      3: paragraphs("Black captured your candidate pawn on b5.", "Recapture with the a-pawn, the pawn you wanted to free.", "Play axb5."),
-    },
-    completionText: paragraphs("Passed pawn created.", "The b-pawn was offered to pull Black’s only queenside pawn off the a-file.", "Your a-pawn recaptured and became a passed b-pawn.", "With a healthy majority, start by finding the pawn that can force the useful exchange."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 2,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-3",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "A 3-vs-2 majority: choose the prospective passer before moving anything.",
-    startFen: "6k1/8/pp6/8/PPP5/8/8/6K1 w - - 0 1",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["c4c5","b6c5","b4c5"],
-    coachText: {
-      1: paragraphs("Three pawns against two gives you a majority.", "The question is which pawn should become passed.", "The c-pawn has no Black pawn directly in front of it, so it is the one to push.", "Play c5."),
-      3: paragraphs("Black’s b-pawn has captured onto c5.", "Recapture with the b-pawn, so that the c5-pawn is the passer.", "Play bxc5."),
-    },
-    completionText: paragraphs("The c5-pawn is passed.", "The key decision happened before the first move. You chose the future passer, then the exchange that removed every enemy pawn able to stop it.", "Push the prospective passed pawn first. It is not an automatic rule, but it is often the first move to calculate when you convert a majority."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 3,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-4",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "The Deep Freeze: move the h-pawn first so one Black pawn cannot lock both of yours.",
-    startFen: "8/8/2k3p1/1p6/1K6/6PP/8/8 w - - 0 1",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["h3h4","g6g5","h4g5"],
-    coachText: {
-      1: paragraphs("Your two kingside pawns should be able to create a passer against Black’s one pawn.", "But one careless pawn push lets Black’s g-pawn freeze both of them.", "Move the h-pawn first. Then ...g5 no longer locks the structure.", "Play h4."),
-      3: paragraphs("Black tries ...g5 anyway. Now prove why h4 was useful.", "The h-pawn captures on g5.", "Play hxg5."),
-    },
-    completionText: paragraphs("You preserved the majority.", "Because h4 was played first, Black could not freeze both pawns.", "The capture on g5 leaves White with passed kingside pawns.", "Do not push a majority on autopilot. One enemy pawn can freeze two or even three pawns if you give up your own flexibility."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 4,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-5",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "When the pawns are frozen, the king removes the freezing pawn.",
-    startFen: "k7/8/8/6p1/6P1/2K4P/8/8 w - - 0 1",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["c3d4","a8b7","d4e5","b7c6","e5f5","c6d6","f5g5"],
-    coachText: {
-      1: paragraphs("Black’s single g5-pawn freezes both of your pawns.", "Your g-pawn is blocked, and h4 simply loses a pawn to the g-pawn’s capture.", "So do not move the pawns. Bring the king.", "Play Kd4."),
-      3: paragraphs("Keep walking toward the blocker.", "Play Ke5."),
-      5: paragraphs("Your king is almost there.", "Play Kf5."),
-      7: paragraphs("The king takes the freezing pawn.", "Play Kxg5."),
-    },
-    completionText: paragraphs("The freeze is gone.", "Your king removed the pawn that held back both g4 and h3, so both are now passed.", "Creation method two: when the majority is frozen, use the king to remove the blocker."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 5,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-6",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "An exchange on the c- and b-files frees the a-pawn on another file.",
-    startFen: "8/4k3/1pp5/8/PPP1K3/8/8/8 w - - 0 1",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["c4c5","b6c5","b4c5"],
-    coachText: {
-      1: paragraphs("Which white pawn do you actually want to free?", "The answer is not necessarily the pawn you push first.", "Your a-pawn is stopped only because Black still has a pawn on the b-file.", "Push the c-pawn, so Black’s b-pawn has to capture and leave the b-file.", "Play c5."),
-      3: paragraphs("The b-file is now empty.", "Recapture on c5 with the b-pawn, then look again at the a-pawn.", "Play bxc5."),
-    },
-    completionText: paragraphs("The a4-pawn is now passed.", "The pawn you pushed was on the c-file, but the pawn you freed was on the a-file.", "Every pawn exchange changes the neighbouring files. Re-check the position from scratch after each exchange, because a pawn that was not passed a move ago may be passed now."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 6,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-7",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "Fischer–Cardoso, New York 1957: a queenside passer created while the rooks and bishops are still on the board.",
-    startFen: "5R2/1r3pp1/2kp1b2/1p2pP1p/1P2P3/2PKB3/6PP/8 w - - 0 33",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["c3c4","b7d7","f8a8","b5c4","d3c4","d7c7","a8a7","c7a7","e3a7","f6d8","a7e3","f7f6","b4b5","c6d7","c4d5"],
-    coachText: {
-      1: paragraphs("This time the board is not a clean pawn diagram.", "White still has a queenside majority, and the aim is to make one pawn passed.", "c4 challenges Black’s b5-pawn and forces the queenside to clarify.", "The goal is to remove the last Black pawn that can stop b4 from becoming passed.", "Play c4."),
-      3: paragraphs("Fischer activates the rook while keeping the pressure on.", "Black has to resolve the queenside.", "Play Ra8."),
-      5: paragraphs("Black has captured on c4 with check.", "Recapture with the king.", "Play Kxc4."),
-      7: paragraphs("Look at b4 now.", "It is a passed pawn, because Black has no pawn on the a-, b- or c-file left to stop it.", "The passer was created by the sequence that began with c4.", "Once the passer exists, simplify into an ending where it becomes stronger.", "Play Ra7."),
-      9: paragraphs("Black’s rook has captured on a7, so recapture with the bishop.", "That leaves the rooks off the board.", "Play Bxa7."),
-      11: paragraphs("The rooks are gone.", "Improve the bishop before pushing the passer.", "Play Be3."),
-      13: paragraphs("Now the passed pawn advances with check.", "Play b5+."),
-      15: paragraphs("The check forces the king away from the pawn.", "Your king can now come forward into the centre.", "Play Kd5."),
-    },
-    completionText: paragraphs("Fischer manufactured the passer before he started pushing it.", "c4 forced Black’s b-pawn to capture, which left White’s b-pawn passed.", "After Kxc4, Fischer simplified the position and only advanced the pawn when the timing was right.", "First create the passer. Then improve the position around it."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 7,
-    sequenceCount: 8,
-    variants: [],
-  },
-  {
-    id: "creating-a-passed-pawn-8",
-    name: 'Creating a Passed Pawn',
-    techniqueSummary: 'Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.',
-    distinctnessNote: "Fischer–Larsen, Denver 1971: why an outside passer is worth creating, even when it never promotes.",
-    startFen: "5k2/5p2/6p1/B6p/P7/3K2P1/1b5P/8 w - - 0 39",
-    learnerSide: 'white',
-    expectedResult: 'win',
-    moves: ["a5c3","b2c3","d3c3","f8e7","c3d4","e7d6","a4a5","f7f6","a5a6","d6c6","a6a7","c6b7","d4d5","h5h4","d5e6"],
-    coachText: {
-      1: paragraphs("You already know how to create a passer.", "Now see why an outside passer is so valuable.", "White’s a-pawn is far away from the kingside pawns.", "Trading bishops makes the outside passer much harder to contain.", "Play Bc3."),
-      3: paragraphs("Recapture with the king.", "Play Kxc3."),
-      5: paragraphs("Now centralise the king.", "Play Kd4."),
-      7: paragraphs("Now make Black’s king commit to the a-pawn.", "Play a5."),
-      9: paragraphs("Keep pushing the a-pawn.", "Play a6."),
-      11: paragraphs("Play a7."),
-      13: paragraphs("The a-pawn has done its job.", "Black’s king is trapped on the queenside, stopping promotion.", "White does not need to push it again.", "Now use your king on the opposite wing.", "Play Kd5."),
-      15: paragraphs("Play Ke6."),
-    },
-    completionText: paragraphs("The outside passer wins by distraction.", "The a-pawn never had to queen. It forced Black’s king all the way to b7, leaving White’s king free to attack the kingside pawns.", "Creating a passed pawn is often valuable even when it never promotes. Its real job may be to tie down the king and create a second weakness somewhere else."),
-    sequenceId: 'creating-a-passed-pawn-1',
-    sequenceIndex: 8,
-    sequenceCount: 8,
-    variants: [],
-  },
-];
-
 // Promoting a Passed Pawn: eight examples, one row on the course page.
 const promotingPassedPawnExamples = [
   {
@@ -812,7 +642,7 @@ const specs = [
   },
   ...distantOppositionExamples,
   ...breakthroughExamples,
-  ...creatingPassedPawnExamples,
+  ...creatingPassedPawnScenes.map((scene) => ({ ...scene, gate: true })),
   ...promotingPassedPawnExamples,
 ];
 
@@ -884,8 +714,15 @@ const course = {
   title: 'Pawn Endgame Fundamentals',
   description: 'The core rules for judging pawn races, winning with the king, and promoting a passed pawn.',
   learnLineIds: learnLineSpecs.map((spec) => spec.id),
-  lines: specs.map(buildLine),
+  lines: specs.map((spec) => (spec.gate ? buildSequenceLine(spec) : buildLine(spec))),
 };
+
+// Every gated scene's claims are checked against the tablebase before
+// anything is written; one false claim fails the whole build.
+await verifyScenes(specs
+  .map((spec, index) => ({ spec, line: course.lines[index] }))
+  .filter(({ spec }) => spec.gate));
+saveTbCache();
 
 writeCourseJson('static/courses/pawn-endgame-fundamentals.json', course);
 process.stdout.write(`wrote ${course.lines.length} Pawn Endgame Fundamentals lines (${course.learnLineIds.length} course rows)\n`);

@@ -29,6 +29,7 @@
   import {
     allPracticeLevelsCorrect,
     isTaughtPracticeMove,
+    practiceLines,
     type PracticeLevelStatuses,
   } from '$lib/courses/practice';
   import '$lib/chessground.base.css';
@@ -63,6 +64,8 @@
   let guidedLevelCount = 0;
   let queueIndex = 0;
   let hintVisible = false;
+  // Shown when the learner plays a correct move that is not this practice line's move.
+  let alternativeNote = false;
 
   let boardEl: HTMLDivElement | null = null;
   const engine = createTrainerEngine();
@@ -160,6 +163,17 @@
     engine.cancelPremove();
     unlockAudio();
 
+    alternativeNote = false;
+    const keepsResult = step.acceptedMoves?.some((uci) => uci.slice(0, 4) === orig + dest);
+    if (!isTaughtPracticeMove(step, orig, dest, (line?.sideToMove ?? 'white')) && keepsResult) {
+      // A tablebase-verified move that keeps the result is not a mistake, but
+      // practice follows one scripted line, so ask for the lesson's move.
+      engine.revertToCurrent();
+      alternativeNote = true;
+      phase = 'playing';
+      engine.enableUserMoves();
+      return;
+    }
     if (!isTaughtPracticeMove(step, orig, dest, (line?.sideToMove ?? 'white'))) {
       engine.revertToCurrent();
       playSound('fail');
@@ -214,7 +228,7 @@
         phase = 'locked';
         return;
       }
-      practiceLevels = guidedLines.filter((item) => isLineAvailableInPractice(reviewFlags, courseId, item.id));
+      practiceLevels = practiceLines(course, guidedLines).filter((item) => isLineAvailableInPractice(reviewFlags, courseId, item.id));
       if (!practiceLevels.length) { phase = 'not-found'; return; }
       practiceStatuses = Object.fromEntries(
         practiceLevels.map((item) => [item.id, 'pending'] as const),
@@ -339,6 +353,13 @@
           <span class="lesson-count">{queueIndex + 1} / {queue.length}</span>
         </div>
 
+        {#if alternativeNote && phase === 'playing'}
+          <div class="bubble bubble-soft">
+            <div class="bubble-text">
+              <p>That move also keeps the result. This practice follows the lesson’s plan, so find the move it used.</p>
+            </div>
+          </div>
+        {/if}
         {#if phase === 'failed'}
           <div class="bubble bubble-wrong">
             <div class="bubble-text">

@@ -114,7 +114,7 @@ function expectMoveInstruction(
   if (coachPrompt !== undefined) {
     expect(coachPrompt.trim(), `${courseId}/${lineId} ply ${ply} has an empty coach prompt`).not.toBe('');
     expect(coachPrompt.trim().split(/\s+/).length, `${courseId}/${lineId} ply ${ply} coach prompt is too dense`).toBeLessThanOrEqual(15);
-    expect(coachPrompt.trim(), `${courseId}/${lineId} ply ${ply} coach prompt is not a complete sentence`).toMatch(/\.$/);
+    expect(coachPrompt.trim(), `${courseId}/${lineId} ply ${ply} coach prompt is not a complete sentence`).toMatch(/[.?!]$/);
     return;
   }
   expect(displayCoachText(copy, moveSan), `${courseId}/${lineId} ply ${ply} does not display the move instruction`).toMatch(

@@ -2026,236 +2026,230 @@
     {
       "id": "creating-a-passed-pawn-1",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "Creation without a pawn move: the king removes both Black pawns that block the c-pawn.",
-      "startFen": "8/8/8/1p5k/2p1K3/2P5/8/8 w - - 0 1",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "Experiment one: g3 lets one black pawn freeze both white pawns.",
+      "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "e4d4",
-          "fenBefore": "8/8/8/1p5k/2p1K3/2P5/8/8 w - - 0 1",
-          "fenAfter": "8/8/8/1p5k/2pK4/2P5/8/8 b - - 1 1",
+          "moveSan": "g3",
+          "moveUci": "g2g3",
+          "fenBefore": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
+          "fenAfter": "8/k7/8/6p1/8/6P1/7P/K7 b - - 0 1",
           "acceptedMoves": [
-            "e4d4"
+            "g2g3"
           ],
-          "coachText": "A pawn majority does not give you a passed pawn automatically.\n\nYour c-pawn is not passed yet, because Black’s b- and c-pawns control its route.\n\nDo not push the pawn. Use your king to remove both blockers.\n\nPlay Kd4."
+          "coachText": "Two pawns against one on the same side of the board is a pawn majority.\n\nA majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.\n\nTest the natural idea first: bring the g-pawn forward.\n\nPlay g3."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "h5g5",
-          "fenBefore": "8/8/8/1p5k/2pK4/2P5/8/8 b - - 1 1",
-          "fenAfter": "8/8/8/1p4k1/2pK4/2P5/8/8 w - - 2 2"
+          "moveSan": "g4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/k7/8/6p1/8/6P1/7P/K7 b - - 0 1",
+          "fenAfter": "8/k7/8/8/6p1/6P1/7P/K7 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "d4c5",
-          "fenBefore": "8/8/8/1p4k1/2pK4/2P5/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/1pK3k1/2p5/2P5/8/8 b - - 3 2",
+          "moveSan": "h3",
+          "moveUci": "h2h3",
+          "fenBefore": "8/k7/8/8/6p1/6P1/7P/K7 w - - 0 2",
+          "fenAfter": "8/k7/8/8/6p1/6PP/8/K7 b - - 0 2",
           "acceptedMoves": [
-            "d4c5"
+            "h2h3"
           ],
-          "coachText": "Good.\n\nNow attack the outside pawn first.\n\nPlay Kc5."
+          "coachText": "Black answered with g4, and that one pawn now blocks your g-pawn.\n\nCan the h-pawn break the freeze? Test it.\n\nPlay h3."
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "g5f5",
-          "fenBefore": "8/8/8/1pK3k1/2p5/2P5/8/8 b - - 3 2",
-          "fenAfter": "8/8/8/1pK2k2/2p5/2P5/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kxb5",
-          "moveUci": "c5b5",
-          "fenBefore": "8/8/8/1pK2k2/2p5/2P5/8/8 w - - 4 3",
-          "fenAfter": "8/8/8/1K3k2/2p5/2P5/8/8 b - - 0 3",
-          "acceptedMoves": [
-            "c5b5"
-          ],
-          "coachText": "The king can take the b5-pawn.\n\nThat removes the first blocker, and the king can then turn back toward c4.\n\nPlay Kxb5."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Ke5",
-          "moveUci": "f5e5",
-          "fenBefore": "8/8/8/1K3k2/2p5/2P5/8/8 b - - 0 3",
-          "fenAfter": "8/8/8/1K2k3/2p5/2P5/8/8 w - - 1 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kxc4",
-          "moveUci": "b5c4",
-          "fenBefore": "8/8/8/1K2k3/2p5/2P5/8/8 w - - 1 4",
-          "fenAfter": "8/8/8/4k3/2K5/2P5/8/8 b - - 0 4",
-          "acceptedMoves": [
-            "b5c4"
-          ],
-          "coachText": "The c4-pawn is the second blocker.\n\nCapture it, and the c3-pawn has no Black pawn on the b-, c- or d-file to stop it.\n\nPlay Kxc4."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "e5d6",
-          "fenBefore": "8/8/8/4k3/2K5/2P5/8/8 b - - 0 4",
-          "fenAfter": "8/8/3k4/8/2K5/2P5/8/8 w - - 1 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "c4b5",
-          "fenBefore": "8/8/3k4/8/2K5/2P5/8/8 w - - 1 5",
-          "fenAfter": "8/8/3k4/1K6/8/2P5/8/8 b - - 2 5",
-          "acceptedMoves": [
-            "c4b5"
-          ],
-          "coachText": "Do not end the exercise yet.\n\nThe passed pawn still needs its king close by.\n\nPlay Kb5."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "d6c7",
-          "fenBefore": "8/8/3k4/1K6/8/2P5/8/8 b - - 2 5",
-          "fenAfter": "8/2k5/8/1K6/8/2P5/8/8 w - - 3 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "b5c5",
-          "fenBefore": "8/2k5/8/1K6/8/2P5/8/8 w - - 3 6",
-          "fenAfter": "8/2k5/8/2K5/8/2P5/8/8 b - - 4 6",
-          "acceptedMoves": [
-            "b5c5"
-          ],
-          "coachText": "The king has created the passer by removing the blockers.\n\nNo pawn sacrifice was needed.\n\nPlay Kc5."
+          "moveSan": "gxh3",
+          "moveUci": "g4h3",
+          "fenBefore": "8/k7/8/8/6p1/6PP/8/K7 b - - 0 2",
+          "fenAfter": "8/k7/8/8/8/6Pp/8/K7 w - - 0 3"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Creation method one: remove the blockers with your king.\n\nBefore pushing pawns, ask whether your king can improve the structure for you.",
+      "completionText": "The majority is frozen, and Black’s pawn has broken through instead.\n\ng3 already gave away the win: Black’s reply blocked g3 and attacked h3 at the same time.\n\nA majority only works if you keep the flexibility to create a lever later.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 8,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "creating-a-passed-pawn-2",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "A 2-vs-1 majority: the pawn with no enemy pawn in front of it leads, and the exchange frees the other.",
-      "startFen": "6k1/8/p7/8/PP6/8/8/6K1 w - - 0 1",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "Experiment two: h4 makes contact before the g-pawn can recapture.",
+      "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "b5",
-          "moveUci": "b4b5",
-          "fenBefore": "6k1/8/p7/8/PP6/8/8/6K1 w - - 0 1",
-          "fenAfter": "6k1/8/p7/1P6/P7/8/8/6K1 b - - 0 1",
+          "moveSan": "h4",
+          "moveUci": "h2h4",
+          "fenBefore": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
+          "fenAfter": "8/k7/8/6p1/7P/8/6P1/K7 b - - 0 1",
           "acceptedMoves": [
-            "b4b5"
+            "h2h4"
           ],
-          "coachText": "You have two pawns against one.\n\nYour goal is not to keep both pawns. Your goal is to finish the exchanges with one passed pawn.\n\nThe b-pawn has no enemy pawn directly in front of it, so it is the prospective passer.\n\nPushing it forces Black’s a-pawn to decide.\n\nPlay b5."
+          "coachText": "Same position.\n\nNow test the other natural idea: challenge Black’s pawn straight away with the h-pawn.\n\nPlay h4."
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "axb5",
-          "moveUci": "a6b5",
-          "fenBefore": "6k1/8/p7/1P6/P7/8/8/6K1 b - - 0 1",
-          "fenAfter": "6k1/8/8/1p6/P7/8/8/6K1 w - - 0 2"
+          "moveSan": "gxh4",
+          "moveUci": "g5h4",
+          "fenBefore": "8/k7/8/6p1/7P/8/6P1/K7 b - - 0 1",
+          "fenAfter": "8/k7/8/8/7p/8/6P1/K7 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "axb5",
-          "moveUci": "a4b5",
-          "fenBefore": "6k1/8/8/1p6/P7/8/8/6K1 w - - 0 2",
-          "fenAfter": "6k1/8/8/1P6/8/8/8/6K1 b - - 0 2",
+          "moveSan": "g3",
+          "moveUci": "g2g3",
+          "fenBefore": "8/k7/8/8/7p/8/6P1/K7 w - - 0 2",
+          "fenAfter": "8/k7/8/8/7p/6P1/8/K7 b - - 0 2",
           "acceptedMoves": [
-            "a4b5"
+            "g2g3"
           ],
-          "coachText": "Black captured your candidate pawn on b5.\n\nRecapture with the a-pawn, the pawn you wanted to free.\n\nPlay axb5."
+          "coachText": "Black took on h4, and your g-pawn on g2 cannot recapture there.\n\nBring it forward and see what happens.\n\nPlay g3."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "hxg3",
+          "moveUci": "h4g3",
+          "fenBefore": "8/k7/8/8/7p/6P1/8/K7 b - - 0 2",
+          "fenAfter": "8/k7/8/8/8/6p1/8/K7 w - - 0 3"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Passed pawn created.\n\nThe b-pawn was offered to pull Black’s only queenside pawn off the a-file.\n\nYour a-pawn recaptured and became a passed b-pawn.\n\nWith a healthy majority, start by finding the pawn that can force the useful exchange.",
+      "completionText": "Too early.\n\nh4 made contact before the g-pawn was close enough to recapture.\n\nSo g3 lets Black freeze your pawns, and h4 lets Black capture before the g-pawn can help.\n\nThe right first move has to solve both problems.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 2,
       "sequenceCount": 8,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "creating-a-passed-pawn-3",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "A 3-vs-2 majority: choose the prospective passer before moving anything.",
-      "startFen": "6k1/8/pp6/8/PPP5/8/8/6K1 w - - 0 1",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "The fix: h3 guards g4 and keeps both pawns flexible.",
+      "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "c5",
-          "moveUci": "c4c5",
-          "fenBefore": "6k1/8/pp6/8/PPP5/8/8/6K1 w - - 0 1",
-          "fenAfter": "6k1/8/pp6/2P5/PP6/8/8/6K1 b - - 0 1",
+          "moveSan": "h3",
+          "moveUci": "h2h3",
+          "fenBefore": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
+          "fenAfter": "8/k7/8/6p1/8/7P/6P1/K7 b - - 0 1",
           "acceptedMoves": [
-            "c4c5"
+            "g2g4",
+            "h2h3",
+            "a1a2",
+            "a1b2",
+            "a1b1"
           ],
-          "coachText": "Three pawns against two gives you a majority.\n\nThe question is which pawn should become passed.\n\nThe c-pawn has no Black pawn directly in front of it, so it is the one to push.\n\nPlay c5."
+          "coachText": "You have seen why both pushes fail.\n\nYou need a move that stops Black’s pawn from freezing yours, without letting Black capture anything.",
+          "coachPrompt": "Which pawn move keeps both of your pawns flexible?",
+          "hints": [
+            "Which black pawn move froze your pawns in the first test?",
+            "Can the h-pawn move one square so that it guards g4?"
+          ],
+          "refutations": {
+            "g2g3": {
+              "text": "You tested this already.\n\nBlack answers g4, and one pawn holds both of yours.",
+              "reply": "g5g4"
+            },
+            "h2h4": {
+              "text": "You tested this too.\n\nBlack takes on h4 before your g-pawn can recapture.",
+              "reply": "g5h4"
+            }
+          }
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "bxc5",
-          "moveUci": "b6c5",
-          "fenBefore": "6k1/8/pp6/2P5/PP6/8/8/6K1 b - - 0 1",
-          "fenAfter": "6k1/8/p7/2p5/PP6/8/8/6K1 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "bxc5",
-          "moveUci": "b4c5",
-          "fenBefore": "6k1/8/p7/2p5/PP6/8/8/6K1 w - - 0 2",
-          "fenAfter": "6k1/8/p7/2P5/P7/8/8/6K1 b - - 0 2",
-          "acceptedMoves": [
-            "b4c5"
-          ],
-          "coachText": "Black’s b-pawn has captured onto c5.\n\nRecapture with the b-pawn, so that the c5-pawn is the passer.\n\nPlay bxc5."
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/8/6p1/8/7P/6P1/K7 b - - 0 1",
+          "fenAfter": "k7/8/8/6p1/8/7P/6P1/K7 w - - 1 2"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The c5-pawn is passed.\n\nThe key decision happened before the first move. You chose the future passer, then the exchange that removed every enemy pawn able to stop it.\n\nPush the prospective passed pawn first. It is not an automatic rule, but it is often the first move to calculate when you convert a majority.",
+      "completionText": "h3 keeps the structure flexible.\n\nIf Black ever pushes to g4, the h3-pawn captures it, and Black’s pawn on g5 cannot reach h3.\n\nThis is preparation, not progress for its own sake.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 3,
       "sequenceCount": 8,
-      "variants": []
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "creating-a-passed-pawn-4",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "The Deep Freeze: move the h-pawn first so one Black pawn cannot lock both of yours.",
-      "startFen": "8/8/2k3p1/1p6/1K6/6PP/8/8 w - - 0 1",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "With h3 played, g3 is safe: the move that failed in experiment one now works.",
+      "startFen": "k7/8/8/6p1/8/7P/6P1/K7 w - - 1 2",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "g3",
+          "moveUci": "g2g3",
+          "fenBefore": "k7/8/8/6p1/8/7P/6P1/K7 w - - 1 2",
+          "fenAfter": "k7/8/8/6p1/8/6PP/8/K7 b - - 0 2",
+          "acceptedMoves": [
+            "g2g3",
+            "a1a2",
+            "a1b2",
+            "a1b1"
+          ],
+          "coachText": "The h-pawn has done its job.\n\nNow one pawn needs to come closer before you make contact.",
+          "coachPrompt": "Which pawn should improve next?",
+          "hints": [
+            "Which pawn was too far away to recapture in the second test?",
+            "Bring the g-pawn close enough to support an h-pawn push."
+          ]
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/8/8/6p1/8/6PP/8/K7 b - - 0 2",
+          "fenAfter": "8/k7/8/6p1/8/6PP/8/K7 w - - 1 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Now g3 is safe.\n\nIn the first test, g3 allowed Black to push to g4. Now your h3-pawn would simply capture it.\n\nThe same move went from bad to good because you prepared it.",
+      "sequenceId": "creating-a-passed-pawn-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "creating-a-passed-pawn-5",
+      "name": "Creating a Passed Pawn",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "The lever: h4 forces the exchange, and the g-pawn recaptures to make a passed pawn.",
+      "startFen": "8/k7/8/6p1/8/6PP/8/K7 w - - 1 3",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
@@ -2264,516 +2258,467 @@
           "mover": "white",
           "moveSan": "h4",
           "moveUci": "h3h4",
-          "fenBefore": "8/8/2k3p1/1p6/1K6/6PP/8/8 w - - 0 1",
-          "fenAfter": "8/8/2k3p1/1p6/1K5P/6P1/8/8 b - - 0 1",
+          "fenBefore": "8/k7/8/6p1/8/6PP/8/K7 w - - 1 3",
+          "fenAfter": "8/k7/8/6p1/7P/6P1/8/K7 b - - 0 3",
           "acceptedMoves": [
-            "h3h4"
+            "h3h4",
+            "a1a2",
+            "a1b2",
+            "a1b1"
           ],
-          "coachText": "Your two kingside pawns should be able to create a passer against Black’s one pawn.\n\nBut one careless pawn push lets Black’s g-pawn freeze both of them.\n\nMove the h-pawn first. Then ...g5 no longer locks the structure.\n\nPlay h4."
+          "coachText": "Everything is prepared.",
+          "coachPrompt": "Which move forces the exchange you prepared for?",
+          "hints": [
+            "Which white pawn can make contact with Black’s pawn on g5?",
+            "Push the h-pawn, ready to recapture with the g-pawn."
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "g5",
-          "moveUci": "g6g5",
-          "fenBefore": "8/8/2k3p1/1p6/1K5P/6P1/8/8 b - - 0 1",
-          "fenAfter": "8/8/2k5/1p4p1/1K5P/6P1/8/8 w - - 0 2"
+          "moveSan": "gxh4",
+          "moveUci": "g5h4",
+          "fenBefore": "8/k7/8/6p1/7P/6P1/8/K7 b - - 0 3",
+          "fenAfter": "8/k7/8/8/7p/6P1/8/K7 w - - 0 4"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "hxg5",
-          "moveUci": "h4g5",
-          "fenBefore": "8/8/2k5/1p4p1/1K5P/6P1/8/8 w - - 0 2",
-          "fenAfter": "8/8/2k5/1p4P1/1K6/6P1/8/8 b - - 0 2",
+          "moveSan": "gxh4",
+          "moveUci": "g3h4",
+          "fenBefore": "8/k7/8/8/7p/6P1/8/K7 w - - 0 4",
+          "fenAfter": "8/k7/8/8/7P/8/8/K7 b - - 0 4",
           "acceptedMoves": [
-            "h4g5"
+            "g3h4"
           ],
-          "coachText": "Black tries ...g5 anyway. Now prove why h4 was useful.\n\nThe h-pawn captures on g5.\n\nPlay hxg5."
+          "coachText": "Black took on h4.\n\nCompare this with the second test: this time your g-pawn is waiting on g3.",
+          "coachPrompt": "Which recapture gives you a passed pawn?"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You preserved the majority.\n\nBecause h4 was played first, Black could not freeze both pawns.\n\nThe capture on g5 leaves White with passed kingside pawns.\n\nDo not push a majority on autopilot. One enemy pawn can freeze two or even three pawns if you give up your own flexibility.",
-      "sequenceId": "creating-a-passed-pawn-1",
-      "sequenceIndex": 4,
-      "sequenceCount": 8,
-      "variants": []
-    },
-    {
-      "id": "creating-a-passed-pawn-5",
-      "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "When the pawns are frozen, the king removes the freezing pawn.",
-      "startFen": "k7/8/8/6p1/6P1/2K4P/8/8 w - - 0 1",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "c3d4",
-          "fenBefore": "k7/8/8/6p1/6P1/2K4P/8/8 w - - 0 1",
-          "fenAfter": "k7/8/8/6p1/3K2P1/7P/8/8 b - - 1 1",
-          "acceptedMoves": [
-            "c3d4"
-          ],
-          "coachText": "Black’s single g5-pawn freezes both of your pawns.\n\nYour g-pawn is blocked, and h4 simply loses a pawn to the g-pawn’s capture.\n\nSo do not move the pawns. Bring the king.\n\nPlay Kd4."
-        },
-        {
-          "ply": 2,
-          "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "a8b7",
-          "fenBefore": "k7/8/8/6p1/3K2P1/7P/8/8 b - - 1 1",
-          "fenAfter": "8/1k6/8/6p1/3K2P1/7P/8/8 w - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "d4e5",
-          "fenBefore": "8/1k6/8/6p1/3K2P1/7P/8/8 w - - 2 2",
-          "fenAfter": "8/1k6/8/4K1p1/6P1/7P/8/8 b - - 3 2",
-          "acceptedMoves": [
-            "d4e5"
-          ],
-          "coachText": "Keep walking toward the blocker.\n\nPlay Ke5."
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "b7c6",
-          "fenBefore": "8/1k6/8/4K1p1/6P1/7P/8/8 b - - 3 2",
-          "fenAfter": "8/8/2k5/4K1p1/6P1/7P/8/8 w - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kf5",
-          "moveUci": "e5f5",
-          "fenBefore": "8/8/2k5/4K1p1/6P1/7P/8/8 w - - 4 3",
-          "fenAfter": "8/8/2k5/5Kp1/6P1/7P/8/8 b - - 5 3",
-          "acceptedMoves": [
-            "e5f5"
-          ],
-          "coachText": "Your king is almost there.\n\nPlay Kf5."
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "c6d6",
-          "fenBefore": "8/8/2k5/5Kp1/6P1/7P/8/8 b - - 5 3",
-          "fenAfter": "8/8/3k4/5Kp1/6P1/7P/8/8 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Kxg5",
-          "moveUci": "f5g5",
-          "fenBefore": "8/8/3k4/5Kp1/6P1/7P/8/8 w - - 6 4",
-          "fenAfter": "8/8/3k4/6K1/6P1/7P/8/8 b - - 0 4",
-          "acceptedMoves": [
-            "f5g5"
-          ],
-          "coachText": "The king takes the freezing pawn.\n\nPlay Kxg5."
-        }
-      ],
-      "planCheckpoints": [],
-      "completionText": "The freeze is gone.\n\nYour king removed the pawn that held back both g4 and h3, so both are now passed.\n\nCreation method two: when the majority is frozen, use the king to remove the blocker.",
+      "completionText": "Passed pawn created.\n\nIn the second test, the g-pawn was too far away to recapture. This time it was ready on g3.\n\nPrepare the capture before you create the contact.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 5,
       "sequenceCount": 8,
-      "variants": []
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "creating-a-passed-pawn-6",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "An exchange on the c- and b-files frees the a-pawn on another file.",
-      "startFen": "8/4k3/1pp5/8/PPP1K3/8/8/8 w - - 0 1",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "One variable changed: with Black’s pawn on g6, h4 is no longer a mistake.",
+      "startFen": "8/k7/6p1/8/8/8/6PP/K7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "c5",
-          "moveUci": "c4c5",
-          "fenBefore": "8/4k3/1pp5/8/PPP1K3/8/8/8 w - - 0 1",
-          "fenAfter": "8/4k3/1pp5/2P5/PP2K3/8/8/8 b - - 0 1",
+          "moveSan": "h4",
+          "moveUci": "h2h4",
+          "fenBefore": "8/k7/6p1/8/8/8/6PP/K7 w - - 0 1",
+          "fenAfter": "8/k7/6p1/8/7P/8/6P1/K7 b - - 0 1",
           "acceptedMoves": [
-            "c4c5"
+            "g2g3",
+            "g2g4",
+            "h2h3",
+            "h2h4",
+            "a1a2",
+            "a1b2",
+            "a1b1"
           ],
-          "coachText": "Which white pawn do you actually want to free?\n\nThe answer is not necessarily the pawn you push first.\n\nYour a-pawn is stopped only because Black still has a pawn on the b-file.\n\nPush the c-pawn, so Black’s b-pawn has to capture and leave the b-file.\n\nPlay c5."
+          "coachText": "One thing changed: Black’s pawn is on g6 instead of g5.\n\nWith the pawn on g5, h4 failed at once. From g6, Black’s pawn cannot capture on h4.",
+          "coachPrompt": "Is the h-pawn push still a mistake here? Test it.",
+          "hints": [
+            "Can Black’s pawn on g6 capture anything on h4?",
+            "Push the h-pawn two squares."
+          ]
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "bxc5",
-          "moveUci": "b6c5",
-          "fenBefore": "8/4k3/1pp5/2P5/PP2K3/8/8/8 b - - 0 1",
-          "fenAfter": "8/4k3/2p5/2p5/PP2K3/8/8/8 w - - 0 2"
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/6p1/8/7P/8/6P1/K7 b - - 0 1",
+          "fenAfter": "k7/8/6p1/8/7P/8/6P1/K7 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "bxc5",
-          "moveUci": "b4c5",
-          "fenBefore": "8/4k3/2p5/2p5/PP2K3/8/8/8 w - - 0 2",
-          "fenAfter": "8/4k3/2p5/2P5/P3K3/8/8/8 b - - 0 2",
+          "moveSan": "g4",
+          "moveUci": "g2g4",
+          "fenBefore": "k7/8/6p1/8/7P/8/6P1/K7 w - - 1 2",
+          "fenAfter": "k7/8/6p1/8/6PP/8/8/K7 b - - 0 2",
           "acceptedMoves": [
-            "b4c5"
+            "g2g3",
+            "g2g4",
+            "a1a2",
+            "a1b2",
+            "a1b1"
           ],
-          "coachText": "The b-file is now empty.\n\nRecapture on c5 with the b-pawn, then look again at the a-pawn.\n\nPlay bxc5."
+          "coachText": "Black’s pawn cannot reach h4, so there is time to bring the g-pawn up.",
+          "coachPrompt": "Which pawn should come up behind the h-pawn?"
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k7/8/6p1/8/6PP/8/8/K7 b - - 0 2",
+          "fenAfter": "8/k7/6p1/8/6PP/8/8/K7 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "h5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/k7/6p1/8/6PP/8/8/K7 w - - 1 3",
+          "fenAfter": "8/k7/6p1/7P/6P1/8/8/K7 b - - 0 3",
+          "acceptedMoves": [
+            "g4g5",
+            "h4h5",
+            "a1a2",
+            "a1b2",
+            "a1b1"
+          ],
+          "coachText": "Both pawns are in place.",
+          "coachPrompt": "Which move creates the contact now?"
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "gxh5",
+          "moveUci": "g6h5",
+          "fenBefore": "8/k7/6p1/7P/6P1/8/8/K7 b - - 0 3",
+          "fenAfter": "8/k7/8/7p/6P1/8/8/K7 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "gxh5",
+          "moveUci": "g4h5",
+          "fenBefore": "8/k7/8/7p/6P1/8/8/K7 w - - 0 4",
+          "fenAfter": "8/k7/8/7P/8/8/8/K7 b - - 0 4",
+          "acceptedMoves": [
+            "g4h5"
+          ],
+          "coachText": "Black took on h5.",
+          "coachPrompt": "Which recapture leaves you with a passed pawn?"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The a4-pawn is now passed.\n\nThe pawn you pushed was on the c-file, but the pawn you freed was on the a-file.\n\nEvery pawn exchange changes the neighbouring files. Re-check the position from scratch after each exchange, because a pawn that was not passed a move ago may be passed now.",
+      "completionText": "Same idea, different move order.\n\nWith Black’s pawn on g5, h4 was too early. On g6, h4 is safe, because Black’s pawn cannot capture it.\n\nDo not memorise the pawn move. Check which captures are possible.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 6,
       "sequenceCount": 8,
-      "variants": []
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "creating-a-passed-pawn-7",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "Fischer–Cardoso, New York 1957: a queenside passer created while the rooks and bishops are still on the board.",
-      "startFen": "5R2/1r3pp1/2kp1b2/1p2pP1p/1P2P3/2PKB3/6PP/8 w - - 0 33",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "Transfer test on the a- and b-files, with no move given.",
+      "startFen": "8/7k/8/1p6/8/8/PP6/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "c4",
-          "moveUci": "c3c4",
-          "fenBefore": "5R2/1r3pp1/2kp1b2/1p2pP1p/1P2P3/2PKB3/6PP/8 w - - 0 33",
-          "fenAfter": "5R2/1r3pp1/2kp1b2/1p2pP1p/1PP1P3/3KB3/6PP/8 b - - 0 33",
+          "moveSan": "a3",
+          "moveUci": "a2a3",
+          "fenBefore": "8/7k/8/1p6/8/8/PP6/7K w - - 0 1",
+          "fenAfter": "8/7k/8/1p6/8/P7/1P6/7K b - - 0 1",
           "acceptedMoves": [
-            "c3c4"
+            "a2a3",
+            "b2b4",
+            "h1g2",
+            "h1h2",
+            "h1g1"
           ],
-          "coachText": "This time the board is not a clean pawn diagram.\n\nWhite still has a queenside majority, and the aim is to make one pawn passed.\n\nc4 challenges Black’s b5-pawn and forces the queenside to clarify.\n\nThe goal is to remove the last Black pawn that can stop b4 from becoming passed.\n\nPlay c4."
+          "coachText": "A new position, with the same kind of problem.",
+          "coachPrompt": "Create a passed pawn.",
+          "hints": [
+            "Which black pawn move could freeze both of your pawns?",
+            "Move the a-pawn one square so that it guards b4."
+          ],
+          "refutations": {
+            "b2b3": {
+              "text": "Black answers b4.\n\nThat one pawn blocks your b-pawn and guards a3, the square your a-pawn needs.\n\nWhich pawn can move first, so that b4 can be captured?",
+              "reply": "b5b4"
+            },
+            "a2a4": {
+              "text": "Black takes on a4 before your b-pawn can recapture.\n\nPrepare the capture before you make contact.",
+              "reply": "b5a4"
+            }
+          }
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Rd7",
-          "moveUci": "b7d7",
-          "fenBefore": "5R2/1r3pp1/2kp1b2/1p2pP1p/1PP1P3/3KB3/6PP/8 b - - 0 33",
-          "fenAfter": "5R2/3r1pp1/2kp1b2/1p2pP1p/1PP1P3/3KB3/6PP/8 w - - 1 34"
+          "moveSan": "Kh8",
+          "moveUci": "h7h8",
+          "fenBefore": "8/7k/8/1p6/8/P7/1P6/7K b - - 0 1",
+          "fenAfter": "7k/8/8/1p6/8/P7/1P6/7K w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Ra8",
-          "moveUci": "f8a8",
-          "fenBefore": "5R2/3r1pp1/2kp1b2/1p2pP1p/1PP1P3/3KB3/6PP/8 w - - 1 34",
-          "fenAfter": "R7/3r1pp1/2kp1b2/1p2pP1p/1PP1P3/3KB3/6PP/8 b - - 2 34",
+          "moveSan": "b3",
+          "moveUci": "b2b3",
+          "fenBefore": "7k/8/8/1p6/8/P7/1P6/7K w - - 1 2",
+          "fenAfter": "7k/8/8/1p6/8/PP6/8/7K b - - 0 2",
           "acceptedMoves": [
-            "f8a8"
+            "b2b3",
+            "h1g2",
+            "h1h2",
+            "h1g1"
           ],
-          "coachText": "Fischer activates the rook while keeping the pressure on.\n\nBlack has to resolve the queenside.\n\nPlay Ra8."
+          "coachText": "Your a-pawn now guards b4.",
+          "coachPrompt": "Which pawn needs to come closer now?"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "bxc4+",
-          "moveUci": "b5c4",
-          "fenBefore": "R7/3r1pp1/2kp1b2/1p2pP1p/1PP1P3/3KB3/6PP/8 b - - 2 34",
-          "fenAfter": "R7/3r1pp1/2kp1b2/4pP1p/1Pp1P3/3KB3/6PP/8 w - - 0 35"
+          "moveSan": "Kh7",
+          "moveUci": "h8h7",
+          "fenBefore": "7k/8/8/1p6/8/PP6/8/7K b - - 0 2",
+          "fenAfter": "8/7k/8/1p6/8/PP6/8/7K w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kxc4",
-          "moveUci": "d3c4",
-          "fenBefore": "R7/3r1pp1/2kp1b2/4pP1p/1Pp1P3/3KB3/6PP/8 w - - 0 35",
-          "fenAfter": "R7/3r1pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 b - - 0 35",
+          "moveSan": "a4",
+          "moveUci": "a3a4",
+          "fenBefore": "8/7k/8/1p6/8/PP6/8/7K w - - 1 3",
+          "fenAfter": "8/7k/8/1p6/P7/1P6/8/7K b - - 0 3",
           "acceptedMoves": [
-            "d3c4"
+            "a3a4",
+            "h1g2",
+            "h1h2",
+            "h1g1"
           ],
-          "coachText": "Black has captured on c4 with check.\n\nRecapture with the king.\n\nPlay Kxc4."
+          "coachText": "Both pawns are ready.",
+          "coachPrompt": "Make contact."
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Rc7",
-          "moveUci": "d7c7",
-          "fenBefore": "R7/3r1pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 b - - 0 35",
-          "fenAfter": "R7/2r2pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 w - - 1 36"
+          "moveSan": "bxa4",
+          "moveUci": "b5a4",
+          "fenBefore": "8/7k/8/1p6/P7/1P6/8/7K b - - 0 3",
+          "fenAfter": "8/7k/8/8/p7/1P6/8/7K w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Ra7",
-          "moveUci": "a8a7",
-          "fenBefore": "R7/2r2pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 w - - 1 36",
-          "fenAfter": "8/R1r2pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 b - - 2 36",
+          "moveSan": "bxa4",
+          "moveUci": "b3a4",
+          "fenBefore": "8/7k/8/8/p7/1P6/8/7K w - - 0 4",
+          "fenAfter": "8/7k/8/8/P7/8/8/7K b - - 0 4",
           "acceptedMoves": [
-            "a8a7"
+            "b3a4"
           ],
-          "coachText": "Look at b4 now.\n\nIt is a passed pawn, because Black has no pawn on the a-, b- or c-file left to stop it.\n\nThe passer was created by the sequence that began with c4.\n\nOnce the passer exists, simplify into an ending where it becomes stronger.\n\nPlay Ra7."
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Rxa7",
-          "moveUci": "c7a7",
-          "fenBefore": "8/R1r2pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 b - - 2 36",
-          "fenAfter": "8/r4pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 w - - 0 37"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Bxa7",
-          "moveUci": "e3a7",
-          "fenBefore": "8/r4pp1/2kp1b2/4pP1p/1PK1P3/4B3/6PP/8 w - - 0 37",
-          "fenAfter": "8/B4pp1/2kp1b2/4pP1p/1PK1P3/8/6PP/8 b - - 0 37",
-          "acceptedMoves": [
-            "e3a7"
-          ],
-          "coachText": "Black’s rook has captured on a7, so recapture with the bishop.\n\nThat leaves the rooks off the board.\n\nPlay Bxa7."
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Bd8",
-          "moveUci": "f6d8",
-          "fenBefore": "8/B4pp1/2kp1b2/4pP1p/1PK1P3/8/6PP/8 b - - 0 37",
-          "fenAfter": "3b4/B4pp1/2kp4/4pP1p/1PK1P3/8/6PP/8 w - - 1 38"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Be3",
-          "moveUci": "a7e3",
-          "fenBefore": "3b4/B4pp1/2kp4/4pP1p/1PK1P3/8/6PP/8 w - - 1 38",
-          "fenAfter": "3b4/5pp1/2kp4/4pP1p/1PK1P3/4B3/6PP/8 b - - 2 38",
-          "acceptedMoves": [
-            "a7e3"
-          ],
-          "coachText": "The rooks are gone.\n\nImprove the bishop before pushing the passer.\n\nPlay Be3."
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "f6",
-          "moveUci": "f7f6",
-          "fenBefore": "3b4/5pp1/2kp4/4pP1p/1PK1P3/4B3/6PP/8 b - - 2 38",
-          "fenAfter": "3b4/6p1/2kp1p2/4pP1p/1PK1P3/4B3/6PP/8 w - - 0 39"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "b5+",
-          "moveUci": "b4b5",
-          "fenBefore": "3b4/6p1/2kp1p2/4pP1p/1PK1P3/4B3/6PP/8 w - - 0 39",
-          "fenAfter": "3b4/6p1/2kp1p2/1P2pP1p/2K1P3/4B3/6PP/8 b - - 0 39",
-          "acceptedMoves": [
-            "b4b5"
-          ],
-          "coachText": "Now the passed pawn advances with check.\n\nPlay b5+."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "c6d7",
-          "fenBefore": "3b4/6p1/2kp1p2/1P2pP1p/2K1P3/4B3/6PP/8 b - - 0 39",
-          "fenAfter": "3b4/3k2p1/3p1p2/1P2pP1p/2K1P3/4B3/6PP/8 w - - 1 40"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "c4d5",
-          "fenBefore": "3b4/3k2p1/3p1p2/1P2pP1p/2K1P3/4B3/6PP/8 w - - 1 40",
-          "fenAfter": "3b4/3k2p1/3p1p2/1P1KpP1p/4P3/4B3/6PP/8 b - - 2 40",
-          "acceptedMoves": [
-            "c4d5"
-          ],
-          "coachText": "The check forces the king away from the pawn.\n\nYour king can now come forward into the centre.\n\nPlay Kd5."
+          "coachText": "Black took on a4.",
+          "coachPrompt": "Which recapture makes a passed pawn?"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Fischer manufactured the passer before he started pushing it.\n\nc4 forced Black’s b-pawn to capture, which left White’s b-pawn passed.\n\nAfter Kxc4, Fischer simplified the position and only advanced the pawn when the timing was right.\n\nFirst create the passer. Then improve the position around it.",
+      "completionText": "Transfer complete.\n\nDifferent files, same structure: prepare the outside pawn, bring the support pawn close, make contact, then recapture.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 7,
       "sequenceCount": 8,
-      "variants": []
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "creating-a-passed-pawn-8",
       "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passer by choosing the right pawn, exchange, or king route.",
-      "distinctnessNote": "Fischer–Larsen, Denver 1971: why an outside passer is worth creating, even when it never promotes.",
-      "startFen": "5k2/5p2/6p1/B6p/P7/3K2P1/1b5P/8 w - - 0 39",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "A practical deep freeze: g4 loses to g5, while keeping the majority flexible holds the draw.",
+      "startFen": "8/8/6p1/1pk5/8/1K6/6PP/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Bc3",
-          "moveUci": "a5c3",
-          "fenBefore": "5k2/5p2/6p1/B6p/P7/3K2P1/1b5P/8 w - - 0 39",
-          "fenAfter": "5k2/5p2/6p1/7p/P7/2BK2P1/1b5P/8 b - - 1 39",
+          "moveSan": "h4",
+          "moveUci": "h2h4",
+          "fenBefore": "8/8/6p1/1pk5/8/1K6/6PP/8 w - - 0 1",
+          "fenAfter": "8/8/6p1/1pk5/7P/1K6/6P1/8 b - - 0 1",
           "acceptedMoves": [
-            "a5c3"
+            "b3c3",
+            "b3c2",
+            "b3b2",
+            "b3a2",
+            "b3a3",
+            "g2g3",
+            "h2h3",
+            "h2h4"
           ],
-          "coachText": "You already know how to create a passer.\n\nNow see why an outside passer is so valuable.\n\nWhite’s a-pawn is far away from the kingside pawns.\n\nTrading bishops makes the outside passer much harder to contain.\n\nPlay Bc3."
+          "coachText": "This is the real test.\n\nBlack has an active king and a queenside pawn, and one kingside pawn against your two.\n\nYour majority has to stay flexible, or Black’s king will take over.",
+          "coachPrompt": "Which pawn move stops your majority from being frozen?",
+          "hints": [
+            "Which black pawn move could freeze both of your kingside pawns?",
+            "Move the h-pawn so that it controls g5."
+          ],
+          "refutations": {
+            "g2g4": {
+              "text": "This is the deep freeze.\n\nBlack’s pawn on g5 blocks your g-pawn and guards h4, so one pawn holds both of yours.\n\nWith your majority frozen, Black’s king and queenside pawn win the game.",
+              "reply": "g6g5"
+            }
+          }
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Bxc3",
-          "moveUci": "b2c3",
-          "fenBefore": "5k2/5p2/6p1/7p/P7/2BK2P1/1b5P/8 b - - 1 39",
-          "fenAfter": "5k2/5p2/6p1/7p/P7/2bK2P1/7P/8 w - - 0 40"
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/8/6p1/1pk5/7P/1K6/6P1/8 b - - 0 1",
+          "fenAfter": "8/8/6p1/1p6/3k3P/1K6/6P1/8 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kxc3",
-          "moveUci": "d3c3",
-          "fenBefore": "5k2/5p2/6p1/7p/P7/2bK2P1/7P/8 w - - 0 40",
-          "fenAfter": "5k2/5p2/6p1/7p/P7/2K3P1/7P/8 b - - 0 40",
+          "moveSan": "g4",
+          "moveUci": "g2g4",
+          "fenBefore": "8/8/6p1/1p6/3k3P/1K6/6P1/8 w - - 1 2",
+          "fenAfter": "8/8/6p1/1p6/3k2PP/1K6/8/8 b - - 0 2",
           "acceptedMoves": [
-            "d3c3"
+            "b3b4",
+            "b3c2",
+            "b3b2",
+            "b3a2",
+            "b3a3",
+            "g2g3",
+            "g2g4"
           ],
-          "coachText": "Recapture with the king.\n\nPlay Kxc3."
+          "coachText": "Your h4-pawn controls g5, so Black can no longer freeze your pawns.",
+          "coachPrompt": "Which pawn can now join the h-pawn safely?"
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Ke7",
-          "moveUci": "f8e7",
-          "fenBefore": "5k2/5p2/6p1/7p/P7/2K3P1/7P/8 b - - 0 40",
-          "fenAfter": "8/4kp2/6p1/7p/P7/2K3P1/7P/8 w - - 1 41"
+          "moveSan": "Ke4",
+          "moveUci": "d4e4",
+          "fenBefore": "8/8/6p1/1p6/3k2PP/1K6/8/8 b - - 0 2",
+          "fenAfter": "8/8/6p1/1p6/4k1PP/1K6/8/8 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "c3d4",
-          "fenBefore": "8/4kp2/6p1/7p/P7/2K3P1/7P/8 w - - 1 41",
-          "fenAfter": "8/4kp2/6p1/7p/P2K4/6P1/7P/8 b - - 2 41",
+          "moveSan": "h5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/8/6p1/1p6/4k1PP/1K6/8/8 w - - 1 3",
+          "fenAfter": "8/8/6p1/1p5P/4k1P1/1K6/8/8 b - - 0 3",
           "acceptedMoves": [
-            "c3d4"
+            "h4h5",
+            "b3b4",
+            "b3c3",
+            "b3c2",
+            "b3b2",
+            "b3a2",
+            "b3a3"
           ],
-          "coachText": "Now centralise the king.\n\nPlay Kd4."
+          "coachText": "Black’s king is coming for your pawns.",
+          "coachPrompt": "How do you make contact before the king arrives?"
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "e7d6",
-          "fenBefore": "8/4kp2/6p1/7p/P2K4/6P1/7P/8 b - - 2 41",
-          "fenAfter": "8/5p2/3k2p1/7p/P2K4/6P1/7P/8 w - - 3 42"
+          "moveSan": "gxh5",
+          "moveUci": "g6h5",
+          "fenBefore": "8/8/6p1/1p5P/4k1P1/1K6/8/8 b - - 0 3",
+          "fenAfter": "8/8/8/1p5p/4k1P1/1K6/8/8 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "a5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/5p2/3k2p1/7p/P2K4/6P1/7P/8 w - - 3 42",
-          "fenAfter": "8/5p2/3k2p1/P6p/3K4/6P1/7P/8 b - - 0 42",
+          "moveSan": "gxh5",
+          "moveUci": "g4h5",
+          "fenBefore": "8/8/8/1p5p/4k1P1/1K6/8/8 w - - 0 4",
+          "fenAfter": "8/8/8/1p5P/4k3/1K6/8/8 b - - 0 4",
           "acceptedMoves": [
-            "a4a5"
+            "g4h5"
           ],
-          "coachText": "Now make Black’s king commit to the a-pawn.\n\nPlay a5."
+          "coachText": "Black took on h5.",
+          "coachPrompt": "Which recapture keeps the game alive?"
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "f6",
-          "moveUci": "f7f6",
-          "fenBefore": "8/5p2/3k2p1/P6p/3K4/6P1/7P/8 b - - 0 42",
-          "fenAfter": "8/8/3k1pp1/P6p/3K4/6P1/7P/8 w - - 0 43"
+          "moveSan": "Kf5",
+          "moveUci": "e4f5",
+          "fenBefore": "8/8/8/1p5P/4k3/1K6/8/8 b - - 0 4",
+          "fenAfter": "8/8/8/1p3k1P/8/1K6/8/8 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "8/8/3k1pp1/P6p/3K4/6P1/7P/8 w - - 0 43",
-          "fenAfter": "8/8/P2k1pp1/7p/3K4/6P1/7P/8 b - - 0 43",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/1p3k1P/8/1K6/8/8 w - - 1 5",
+          "fenAfter": "8/8/8/1p3k1P/1K6/8/8/8 b - - 2 5",
           "acceptedMoves": [
-            "a5a6"
+            "h5h6",
+            "b3b4",
+            "b3c3",
+            "b3c2",
+            "b3b2",
+            "b3a2",
+            "b3a3"
           ],
-          "coachText": "Keep pushing the a-pawn.\n\nPlay a6."
+          "coachText": "Black’s king has to chase your passed h-pawn.\n\nUse that time to go after Black’s queenside pawn.",
+          "coachPrompt": "Where should your king go?"
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kc6",
-          "moveUci": "d6c6",
-          "fenBefore": "8/8/P2k1pp1/7p/3K4/6P1/7P/8 b - - 0 43",
-          "fenAfter": "8/8/P1k2pp1/7p/3K4/6P1/7P/8 w - - 1 44"
+          "moveSan": "Kg5",
+          "moveUci": "f5g5",
+          "fenBefore": "8/8/8/1p3k1P/1K6/8/8/8 b - - 2 5",
+          "fenAfter": "8/8/8/1p4kP/1K6/8/8/8 w - - 3 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "a7",
-          "moveUci": "a6a7",
-          "fenBefore": "8/8/P1k2pp1/7p/3K4/6P1/7P/8 w - - 1 44",
-          "fenAfter": "8/P7/2k2pp1/7p/3K4/6P1/7P/8 b - - 0 44",
+          "moveSan": "Kxb5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/8/1p4kP/1K6/8/8/8 w - - 3 6",
+          "fenAfter": "8/8/8/1K4kP/8/8/8/8 b - - 0 6",
           "acceptedMoves": [
-            "a6a7"
+            "h5h6",
+            "b4a5",
+            "b4b5",
+            "b4c5",
+            "b4c3",
+            "b4b3",
+            "b4a3"
           ],
-          "coachText": "Play a7."
+          "coachText": "Black’s king is busy on the h-file.",
+          "coachPrompt": "Take Black’s last pawn."
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Kb7",
-          "moveUci": "c6b7",
-          "fenBefore": "8/P7/2k2pp1/7p/3K4/6P1/7P/8 b - - 0 44",
-          "fenAfter": "8/Pk6/5pp1/7p/3K4/6P1/7P/8 w - - 1 45"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "d4d5",
-          "fenBefore": "8/Pk6/5pp1/7p/3K4/6P1/7P/8 w - - 1 45",
-          "fenAfter": "8/Pk6/5pp1/3K3p/8/6P1/7P/8 b - - 2 45",
-          "acceptedMoves": [
-            "d4d5"
-          ],
-          "coachText": "The a-pawn has done its job.\n\nBlack’s king is trapped on the queenside, stopping promotion.\n\nWhite does not need to push it again.\n\nNow use your king on the opposite wing.\n\nPlay Kd5."
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "h4",
-          "moveUci": "h5h4",
-          "fenBefore": "8/Pk6/5pp1/3K3p/8/6P1/7P/8 b - - 2 45",
-          "fenAfter": "8/Pk6/5pp1/3K4/7p/6P1/7P/8 w - - 0 46"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "d5e6",
-          "fenBefore": "8/Pk6/5pp1/3K4/7p/6P1/7P/8 w - - 0 46",
-          "fenAfter": "8/Pk6/4Kpp1/8/7p/6P1/7P/8 b - - 1 46",
-          "acceptedMoves": [
-            "d5e6"
-          ],
-          "coachText": "Play Ke6."
+          "moveSan": "Kxh5",
+          "moveUci": "g5h5",
+          "fenBefore": "8/8/8/1K4kP/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/8/8/1K5k/8/8/8/8 w - - 0 7"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The outside passer wins by distraction.\n\nThe a-pawn never had to queen. It forced Black’s king all the way to b7, leaving White’s king free to attack the kingside pawns.\n\nCreating a passed pawn is often valuable even when it never promotes. Its real job may be to tie down the king and create a second weakness somewhere else.",
+      "completionText": "Draw.\n\nYour passed h-pawn kept Black’s king busy, which let your king take the b-pawn.\n\nHad you pushed g4 first, Black’s reply would have frozen both pawns and won.\n\nBefore you create pawn contact, make sure the recapture you want is prepared.",
       "sequenceId": "creating-a-passed-pawn-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
-      "variants": []
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "promoting-a-passed-pawn-1",

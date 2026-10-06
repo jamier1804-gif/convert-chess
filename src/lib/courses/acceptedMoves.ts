@@ -5,7 +5,7 @@ export type LearnMoveVerdict =
   | { kind: 'teaching-line' }
   | { kind: 'correct-alternative'; uci: string }
   // A legal move the lesson names as instructively wrong, with its own explanation.
-  | { kind: 'refuted'; text: string }
+  | { kind: 'refuted'; text: string; reply?: string }
   | { kind: 'wrong' };
 
 // `promotion` is the piece the learner chose when the move reaches the last
@@ -23,7 +23,8 @@ export function classifyLearnMove(step: MainLineStep, from: string, to: string, 
   if (alternative) return { kind: 'correct-alternative', uci: alternative };
 
   const refutation = step.refutations?.[uci];
-  if (refutation) return { kind: 'refuted', text: refutation };
+  if (typeof refutation === 'string') return { kind: 'refuted', text: refutation };
+  if (refutation) return { kind: 'refuted', text: refutation.text, reply: refutation.reply };
 
   return { kind: 'wrong' };
 }

@@ -32,6 +32,9 @@ export function buildSequenceLine(spec) {
       ...(mover === learnerSide ? {
         acceptedMoves: spec.acceptedMoves?.[ply] ?? [uci],
         coachText: spec.coachText[ply],
+        // A prompt that asks for the move instead of naming it.
+        ...(spec.coachPrompt?.[ply] ? { coachPrompt: spec.coachPrompt[ply] } : {}),
+        ...(spec.hints?.[ply] ? { hints: spec.hints[ply] } : {}),
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
       } : {}),
     };
@@ -59,6 +62,8 @@ export function buildSequenceLine(spec) {
     sequenceId: spec.sequenceId,
     sequenceIndex: spec.sequenceIndex,
     sequenceCount: spec.sequenceCount,
+    ...(spec.sceneRole ? { sceneRole: spec.sceneRole } : {}),
+    ...(spec.practiceEligible ? { practiceEligible: true } : {}),
     variants: [],
   };
 }
