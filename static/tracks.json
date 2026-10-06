@@ -32,11 +32,11 @@
           "lineIds": [
             "pawn-endgame-draws-1",
             "outflanking-1",
-            "triangulation-1"
+            "triangulation-1",
+            "shouldering-1"
           ],
           "plannedLessons": [
             "Draws Against Rook Pawns",
-            "Shouldering",
             "Connected Passed Pawns",
             "Outside Passed Pawns"
           ]

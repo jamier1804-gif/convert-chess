@@ -6,7 +6,8 @@
   "learnLineIds": [
     "pawn-endgame-draws-1",
     "outflanking-1",
-    "triangulation-1"
+    "triangulation-1",
+    "shouldering-1"
   ],
   "lines": [
     {
@@ -2617,6 +2618,976 @@
       "planCheckpoints": [],
       "completionText": "This is practical triangulation at its highest level.\n\nBlack found the position it wanted with White to move, recreated it, and only then changed the pawn structure.\n\nFind the zugzwang you want. Notice which side has the move. Find extra king moves that preserve it. Return with the move reversed. Only then execute the winning plan.",
       "sequenceId": "triangulation-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-1",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "The one-move bodycheck: the king cuts the enemy king off from the pawn race before the pawn moves.",
+      "startFen": "8/7K/5p2/8/6kP/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kh5",
+          "moveUci": "g4h5",
+          "fenBefore": "8/7K/5p2/8/6kP/8/8/8 b - - 0 1",
+          "fenAfter": "8/7K/5p2/7k/7P/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "g4h5"
+          ],
+          "coachText": "Both sides have a passed pawn, and the tempting move is to start running with ...f5.\n\nBut White’s king is close enough to catch it, so block its route first.\n\nPlay Kh5.",
+          "refutations": {
+            "f6f5": "You pushed the pawn before blocking White’s king.\n\nWhite can use Kg6 and catch it. First use your king as a wall. Play Kh5 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "h7g7",
+          "fenBefore": "8/7K/5p2/7k/7P/8/8/8 w - - 1 2",
+          "fenAfter": "8/6K1/5p2/7k/7P/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "f5",
+          "moveUci": "f6f5",
+          "fenBefore": "8/6K1/5p2/7k/7P/8/8/8 b - - 2 2",
+          "fenAfter": "8/6K1/8/5p1k/7P/8/8/8 w - - 0 3",
+          "acceptedMoves": [
+            "f6f5"
+          ],
+          "coachText": "White’s route to g6 is cut off, so the pawn can run.\n\nPlay f5."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Now the pawn can run.\n\nThe winning move was not about moving closer to promotion. It was about making White’s king take a longer route.\n\nUse your king to take away the route the enemy king needs.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-2",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "Meet the king halfway: intercept the enemy king on a route that also keeps it out of the centre.",
+      "startFen": "8/8/8/3p3k/8/1K6/4P3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kb4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/8/3p3k/8/1K6/4P3/8 w - - 0 1",
+          "fenAfter": "8/8/8/3p3k/1K6/8/4P3/8 b - - 1 1",
+          "acceptedMoves": [
+            "b3b4"
+          ],
+          "coachText": "Black’s king is heading toward your e-pawn, and the d5-pawn is the target.\n\nMove toward the d5-pawn and toward the route Black’s king wants to use. That second job is what makes the move strong. Play Kb4.",
+          "refutations": {
+            "b3c3": "The route looks natural, but Black gets ...Kg5 and then ...Kf4.\n\nYour king has let Black enter from the side. Meet the king farther out. Play Kb4 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg5",
+          "moveUci": "h5g5",
+          "fenBefore": "8/8/8/3p3k/1K6/8/4P3/8 b - - 1 1",
+          "fenAfter": "8/8/8/3p2k1/1K6/8/4P3/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "b4c5",
+          "fenBefore": "8/8/8/3p2k1/1K6/8/4P3/8 w - - 2 2",
+          "fenAfter": "8/8/8/2Kp2k1/8/8/4P3/8 b - - 3 2",
+          "acceptedMoves": [
+            "b4c5"
+          ],
+          "coachText": "White keeps advancing while Black has to come around the outside. Play Kc5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "g5f4",
+          "fenBefore": "8/8/8/2Kp2k1/8/8/4P3/8 b - - 3 2",
+          "fenAfter": "8/8/8/2Kp4/5k2/8/4P3/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c5d4",
+          "fenBefore": "8/8/8/2Kp4/5k2/8/4P3/8 w - - 4 3",
+          "fenAfter": "8/8/8/3p4/3K1k2/8/4P3/8 b - - 5 3",
+          "acceptedMoves": [
+            "c5d4"
+          ],
+          "coachText": "This is the key bodycheck. White reaches d4 at exactly the right moment, and Black’s king cannot reach e4 and e3 cleanly. Play Kd4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/8/3p4/3K1k2/8/4P3/8 b - - 5 3",
+          "fenAfter": "8/8/8/3p1k2/3K4/8/4P3/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kxd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/8/3p1k2/3K4/8/4P3/8 w - - 6 4",
+          "fenAfter": "8/8/8/3K1k2/8/8/4P3/8 b - - 0 4",
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "coachText": "Play Kxd5."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You reached the pawn while keeping Black’s king at a distance.\n\nThe winning route was not simply the shortest path to d5. It made Black’s king travel around your king.\n\nA good king route solves your problem and creates one for the opponent.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-3",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "The fastest-looking route loses: approach the pawn by cutting the defending king off from its route.",
+      "startFen": "8/p4K2/P7/8/8/8/1k6/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f7e6",
+          "fenBefore": "8/p4K2/P7/8/8/8/1k6/8 w - - 0 1",
+          "fenAfter": "8/p7/P3K3/8/8/8/1k6/8 b - - 1 1",
+          "acceptedMoves": [
+            "f7e6"
+          ],
+          "coachText": "Your king has to cross the board to win a7, and Black’s king is racing toward c7.\n\nChoose a route that blocks Black while you approach. Play Ke6."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "b2c3",
+          "fenBefore": "8/p7/P3K3/8/8/8/1k6/8 b - - 1 1",
+          "fenAfter": "8/p7/P3K3/8/8/2k5/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e6d5",
+          "fenBefore": "8/p7/P3K3/8/8/2k5/8/8 w - - 2 2",
+          "fenAfter": "8/p7/P7/3K4/8/2k5/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "e6d5"
+          ],
+          "coachText": "This is the shouldering move. Kd5 gets closer to the target and also keeps Black’s king away from the central route it needs. Play Kd5.",
+          "refutations": {
+            "e6d6": "Closer to the pawn, but worse.\n\nBlack gets the king route it needs, and the ending can be held. The best route blocks Black, not the one that looks shortest. Play Kd5 instead."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb4",
+          "moveUci": "c3b4",
+          "fenBefore": "8/p7/P7/3K4/8/2k5/8/8 b - - 3 2",
+          "fenAfter": "8/p7/P7/3K4/1k6/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "8/p7/P7/3K4/1k6/8/8/8 w - - 4 3",
+          "fenAfter": "8/p7/P1K5/8/1k6/8/8/8 b - - 5 3",
+          "acceptedMoves": [
+            "d5c6"
+          ],
+          "coachText": "Keep Black’s king on the wrong side of the board. Play Kc6."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka5",
+          "moveUci": "b4a5",
+          "fenBefore": "8/p7/P1K5/8/1k6/8/8/8 b - - 5 3",
+          "fenAfter": "8/p7/P1K5/k7/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "8/p7/P1K5/k7/8/8/8/8 w - - 6 4",
+          "fenAfter": "8/pK6/P7/k7/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "c6b7"
+          ],
+          "coachText": "Play Kb7."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a5b5",
+          "fenBefore": "8/pK6/P7/k7/8/8/8/8 b - - 7 4",
+          "fenAfter": "8/pK6/P7/1k6/8/8/8/8 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxa7",
+          "moveUci": "b7a7",
+          "fenBefore": "8/pK6/P7/1k6/8/8/8/8 w - - 8 5",
+          "fenAfter": "8/K7/P7/1k6/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "b7a7"
+          ],
+          "coachText": "Play Kxa7."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "b5c6",
+          "fenBefore": "8/K7/P7/1k6/8/8/8/8 b - - 0 5",
+          "fenAfter": "8/K7/P1k5/8/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb8",
+          "moveUci": "a7b8",
+          "fenBefore": "8/K7/P1k5/8/8/8/8/8 w - - 1 6",
+          "fenAfter": "1K6/8/P1k5/8/8/8/8/8 b - - 2 6",
+          "acceptedMoves": [
+            "a7b8"
+          ],
+          "coachText": "Play Kb8."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You won the pawn because Black’s king arrived one route too late.\n\nThe decisive idea was Kd5: it shouldered the king away from the useful central route.\n\nIf your king controls the opponent’s route, you effectively make their journey longer.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-4",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "Avoid being shouldered: come around from the outside so the defending king cannot bodycheck you away.",
+      "startFen": "8/7p/8/3K3P/8/8/8/5k2 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "f1e2",
+          "fenBefore": "8/7p/8/3K3P/8/8/8/5k2 b - - 0 1",
+          "fenAfter": "8/7p/8/3K3P/8/8/4k3/8 w - - 1 2",
+          "acceptedMoves": [
+            "f1e2"
+          ],
+          "coachText": "Both kings are racing toward the kingside pawns, and the direct route runs into White’s bodycheck.\n\nCome around from the outside through e2, so your king keeps its distance. Play Ke2.",
+          "refutations": {
+            "f1f2": "Too direct.\n\nWhite’s king gets the shoulder, and your king loses a tempo going around. Approach from e2 instead. Play Ke2."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "h6",
+          "moveUci": "h5h6",
+          "fenBefore": "8/7p/8/3K3P/8/8/4k3/8 w - - 1 2",
+          "fenAfter": "8/7p/7P/3K4/8/8/4k3/8 b - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/7p/7P/3K4/8/8/4k3/8 b - - 0 2",
+          "fenAfter": "8/7p/7P/3K4/8/3k4/8/8 w - - 1 3",
+          "acceptedMoves": [
+            "e2d3"
+          ],
+          "coachText": "Keep coming around. Play Kd3."
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/7p/7P/3K4/8/3k4/8/8 w - - 1 3",
+          "fenAfter": "8/7p/7P/4K3/8/3k4/8/8 b - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/7p/7P/4K3/8/3k4/8/8 b - - 2 3",
+          "fenAfter": "8/7p/7P/4K3/2k5/8/8/8 w - - 3 4",
+          "acceptedMoves": [
+            "d3c4"
+          ],
+          "coachText": "Play Kc4."
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/7p/7P/4K3/2k5/8/8/8 w - - 3 4",
+          "fenAfter": "8/7p/5K1P/8/2k5/8/8/8 b - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "8/7p/5K1P/8/2k5/8/8/8 b - - 4 4",
+          "fenAfter": "8/7p/5K1P/3k4/8/8/8/8 w - - 5 5",
+          "acceptedMoves": [
+            "c4d5"
+          ],
+          "coachText": "Play Kd5."
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "f6g7",
+          "fenBefore": "8/7p/5K1P/3k4/8/8/8/8 w - - 5 5",
+          "fenAfter": "8/6Kp/7P/3k4/8/8/8/8 b - - 6 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d5e6",
+          "fenBefore": "8/6Kp/7P/3k4/8/8/8/8 b - - 6 5",
+          "fenAfter": "8/6Kp/4k2P/8/8/8/8/8 w - - 7 6",
+          "acceptedMoves": [
+            "d5e6"
+          ],
+          "coachText": "Play Ke6."
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Kxh7",
+          "moveUci": "g7h7",
+          "fenBefore": "8/6Kp/4k2P/8/8/8/8/8 w - - 7 6",
+          "fenAfter": "8/7K/4k2P/8/8/8/8/8 b - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e6f7",
+          "fenBefore": "8/7K/4k2P/8/8/8/8/8 b - - 0 6",
+          "fenAfter": "8/5k1K/7P/8/8/8/8/8 w - - 1 7",
+          "acceptedMoves": [
+            "e6f7"
+          ],
+          "coachText": "Play Kf7."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You avoided the bodycheck.\n\nThe direct route ran into White’s king, while the longer arc kept your king moving freely and reached the drawing zone in time.\n\nIf the opponent’s king can block your route, change the route before the collision happens.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-5",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "Six king moves with no tempo to spare: the fastest route through a crowded board is not the shortest on an empty one.",
+      "startFen": "2K5/8/8/8/p3k3/8/P7/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "2K5/8/8/8/p3k3/8/P7/8 w - - 0 1",
+          "fenAfter": "8/3K4/8/8/p3k3/8/P7/8 b - - 1 1",
+          "acceptedMoves": [
+            "c8d7"
+          ],
+          "coachText": "Black needs six moves to push the a-pawn, capture a2 and reach b2.\n\nYou need exactly six king moves to reach c2, and Black’s king can cut across any route that is too easy to block.\n\nStart diagonally. Play Kd7.",
+          "refutations": {
+            "c8c7": "That route is too easy for Black to block.\n\nAfter ...a3 and the king reaching d4, your king gets shouldered away and reaches c2 one move late. Play Kd7 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "a3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/3K4/8/8/p3k3/8/P7/8 b - - 1 1",
+          "fenAfter": "8/3K4/8/8/4k3/p7/P7/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "8/3K4/8/8/4k3/p7/P7/8 w - - 0 2",
+          "fenAfter": "8/8/4K3/8/4k3/p7/P7/8 b - - 1 2",
+          "acceptedMoves": [
+            "d7e6"
+          ],
+          "coachText": "Play Ke6."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/4K3/8/4k3/p7/P7/8 b - - 1 2",
+          "fenAfter": "8/8/4K3/8/3k4/p7/P7/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4K3/8/3k4/p7/P7/8 w - - 2 3",
+          "fenAfter": "8/8/8/5K2/3k4/p7/P7/8 b - - 3 3",
+          "acceptedMoves": [
+            "e6f5"
+          ],
+          "coachText": "This looks like moving away from c2. It is correct, because it keeps Black’s king from bodychecking your route. Play Kf5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc3",
+          "moveUci": "d4c3",
+          "fenBefore": "8/8/8/5K2/3k4/p7/P7/8 b - - 3 3",
+          "fenAfter": "8/8/8/5K2/8/p1k5/P7/8 w - - 4 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/8/5K2/8/p1k5/P7/8 w - - 4 4",
+          "fenAfter": "8/8/8/8/4K3/p1k5/P7/8 b - - 5 4",
+          "acceptedMoves": [
+            "f5e4"
+          ],
+          "coachText": "Play Ke4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "c3b2",
+          "fenBefore": "8/8/8/8/4K3/p1k5/P7/8 b - - 5 4",
+          "fenAfter": "8/8/8/8/4K3/p7/Pk6/8 w - - 6 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "8/8/8/8/4K3/p7/Pk6/8 w - - 6 5",
+          "fenAfter": "8/8/8/8/8/p2K4/Pk6/8 b - - 7 5",
+          "acceptedMoves": [
+            "e4d3"
+          ],
+          "coachText": "Play Kd3."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kxa2",
+          "moveUci": "b2a2",
+          "fenBefore": "8/8/8/8/8/p2K4/Pk6/8 b - - 7 5",
+          "fenAfter": "8/8/8/8/8/p2K4/k7/8 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc2",
+          "moveUci": "d3c2",
+          "fenBefore": "8/8/8/8/8/p2K4/k7/8 w - - 0 6",
+          "fenAfter": "8/8/8/8/8/p7/k1K5/8 b - - 1 6",
+          "acceptedMoves": [
+            "d3c2"
+          ],
+          "coachText": "Your king reaches c2 at the only moment that mattered. Play Kc2."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Exactly six moves.\n\nThe detour through f5 was not wasted time. It stopped Black’s king from cutting you off.\n\nThe fastest route through an occupied board may look longer on an empty board.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-6",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "Shoulder while your passer runs: the king keeps Black’s king away while the c-pawn advances on the other side.",
+      "startFen": "8/8/p7/5k2/2K5/8/2P5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "c4d4",
+          "fenBefore": "8/8/p7/5k2/2K5/8/2P5/8 w - - 0 1",
+          "fenAfter": "8/8/p7/5k2/3K4/8/2P5/8 b - - 1 1",
+          "acceptedMoves": [
+            "c4d4"
+          ],
+          "coachText": "Both sides have a passed pawn, but do not rush toward Black’s a-pawn.\n\nCentralise toward Black’s king, not toward the a-pawn. Your king keeps Black’s approach blocked while the c-pawn gets its route. Play Kd4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf4",
+          "moveUci": "f5f4",
+          "fenBefore": "8/8/p7/5k2/3K4/8/2P5/8 b - - 1 1",
+          "fenAfter": "8/8/p7/8/3K1k2/8/2P5/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c4",
+          "moveUci": "c2c4",
+          "fenBefore": "8/8/p7/8/3K1k2/8/2P5/8 w - - 2 2",
+          "fenAfter": "8/8/p7/8/2PK1k2/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "c2c4"
+          ],
+          "coachText": "Now the pawn can advance, because the king has limited Black’s access. Play c4."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/8/p7/8/2PK1k2/8/8/8 b - - 0 2",
+          "fenAfter": "8/8/p7/5k2/2PK4/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/8/p7/5k2/2PK4/8/8/8 w - - 1 3",
+          "fenAfter": "8/8/p7/3K1k2/2P5/8/8/8 b - - 2 3",
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "coachText": "Play Kd5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf6",
+          "moveUci": "f5f6",
+          "fenBefore": "8/8/p7/3K1k2/2P5/8/8/8 b - - 2 3",
+          "fenAfter": "8/8/p4k2/3K4/2P5/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/8/p4k2/3K4/2P5/8/8/8 w - - 3 4",
+          "fenAfter": "8/8/p2K1k2/8/2P5/8/8/8 b - - 4 4",
+          "acceptedMoves": [
+            "d5d6"
+          ],
+          "coachText": "The king keeps a barrier between Black’s king and the c-pawn. Play Kd6."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/8/p2K1k2/8/2P5/8/8/8 b - - 4 4",
+          "fenAfter": "8/5k2/p2K4/8/2P5/8/8/8 w - - 5 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/5k2/p2K4/8/2P5/8/8/8 w - - 5 5",
+          "fenAfter": "8/5k2/p2K4/2P5/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "Play c5."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f7e8",
+          "fenBefore": "8/5k2/p2K4/2P5/8/8/8/8 b - - 0 5",
+          "fenAfter": "4k3/8/p2K4/2P5/8/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "4k3/8/p2K4/2P5/8/8/8/8 w - - 1 6",
+          "fenAfter": "4k3/2K5/p7/2P5/8/8/8/8 b - - 2 6",
+          "acceptedMoves": [
+            "d6c7"
+          ],
+          "coachText": "Play Kc7."
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "a5",
+          "moveUci": "a6a5",
+          "fenBefore": "4k3/2K5/p7/2P5/8/8/8/8 b - - 2 6",
+          "fenAfter": "4k3/2K5/8/p1P5/8/8/8/8 w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c7b7",
+          "fenBefore": "4k3/2K5/8/p1P5/8/8/8/8 w - - 0 7",
+          "fenAfter": "4k3/1K6/8/p1P5/8/8/8/8 b - - 1 7",
+          "acceptedMoves": [
+            "c7b7"
+          ],
+          "coachText": "Play Kb7."
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "a4",
+          "moveUci": "a5a4",
+          "fenBefore": "4k3/1K6/8/p1P5/8/8/8/8 b - - 1 7",
+          "fenAfter": "4k3/1K6/8/2P5/p7/8/8/8 w - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "c6",
+          "moveUci": "c5c6",
+          "fenBefore": "4k3/1K6/8/2P5/p7/8/8/8 w - - 0 8",
+          "fenAfter": "4k3/1K6/2P5/8/p7/8/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Play c6."
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "a3",
+          "moveUci": "a4a3",
+          "fenBefore": "4k3/1K6/2P5/8/p7/8/8/8 b - - 0 8",
+          "fenAfter": "4k3/1K6/2P5/8/8/p7/8/8 w - - 0 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "4k3/1K6/2P5/8/8/p7/8/8 w - - 0 9",
+          "fenAfter": "4k3/1KP5/8/8/8/p7/8/8 b - - 0 9",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Play c7."
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "a2",
+          "moveUci": "a3a2",
+          "fenBefore": "4k3/1KP5/8/8/8/p7/8/8 b - - 0 9",
+          "fenAfter": "4k3/1KP5/8/8/8/8/p7/8 w - - 0 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "c8=Q+",
+          "moveUci": "c7c8q",
+          "fenBefore": "4k3/1KP5/8/8/8/8/p7/8 w - - 0 10",
+          "fenAfter": "2Q1k3/1K6/8/8/8/8/p7/8 b - - 0 10",
+          "acceptedMoves": [
+            "c7c8q"
+          ],
+          "coachText": "The king route has held Black back, and the queen arrives with check. Play c8=Q+."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The pawn race was won by the king route.\n\nThe c-pawn looked far from promotion, but White’s king shouldered Black away long enough for the pawn to run.\n\nA king can win a pawn race without touching either pawn. Its job may simply be to deny the enemy king the route it needs.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-7",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "Recognition test: the same geometry on the other side of the board, with minimal guidance.",
+      "startFen": "8/8/8/k3p3/8/6K1/3P4/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg4",
+          "moveUci": "g3g4",
+          "fenBefore": "8/8/8/k3p3/8/6K1/3P4/8 w - - 0 1",
+          "fenAfter": "8/8/8/k3p3/6K1/8/3P4/8 b - - 1 1",
+          "acceptedMoves": [
+            "g3g4"
+          ],
+          "coachText": "Find the king route that wins the e5-pawn while keeping Black’s king away.\n\nPlay Kg4."
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a5b5",
+          "fenBefore": "8/8/8/k3p3/6K1/8/3P4/8 b - - 1 1",
+          "fenAfter": "8/8/8/1k2p3/6K1/8/3P4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf5",
+          "moveUci": "g4f5",
+          "fenBefore": "8/8/8/1k2p3/6K1/8/3P4/8 w - - 2 2",
+          "fenAfter": "8/8/8/1k2pK2/8/8/3P4/8 b - - 3 2",
+          "acceptedMoves": [
+            "g4f5"
+          ],
+          "coachText": "Keep the same geometry: approach while Black’s king has to go around. Play Kf5."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b5c4",
+          "fenBefore": "8/8/8/1k2pK2/8/8/3P4/8 b - - 3 2",
+          "fenAfter": "8/8/8/4pK2/2k5/8/3P4/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/8/8/4pK2/2k5/8/3P4/8 w - - 4 3",
+          "fenAfter": "8/8/8/4p3/2k1K3/8/3P4/8 b - - 5 3",
+          "acceptedMoves": [
+            "f5e4"
+          ],
+          "coachText": "This is the key meeting point. Black’s king is kept away from the direct route toward d3 and d2. Play Ke4."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/8/4p3/2k1K3/8/3P4/8 b - - 5 3",
+          "fenAfter": "8/8/8/2k1p3/4K3/8/3P4/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kxe5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/8/2k1p3/4K3/8/3P4/8 w - - 6 4",
+          "fenAfter": "8/8/8/2k1K3/8/8/3P4/8 b - - 0 4",
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "coachText": "Play Kxe5."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Pattern recognized.\n\nYou were not remembering a file or a square. You identified the route that let your king advance while making the enemy king go around.\n\nShouldering is geometry, not coordinates.",
+      "sequenceId": "shouldering-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": []
+    },
+    {
+      "id": "shouldering-8",
+      "name": "Shouldering",
+      "techniqueSummary": "Use your king as a moving wall, choosing a route that keeps the enemy king away from the squares it needs.",
+      "distinctnessNote": "Rogers–Shirov, Groningen 1990: the winning king walks sideways, away from the target pawn, to keep the defending king at arm’s length.",
+      "startFen": "8/5p2/8/8/5K2/5P2/8/7k w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "f4g3",
+          "fenBefore": "8/5p2/8/8/5K2/5P2/8/7k w - - 0 1",
+          "fenAfter": "8/5p2/8/8/8/5PK1/8/7k b - - 1 1",
+          "acceptedMoves": [
+            "f4g3"
+          ],
+          "coachText": "Black’s f7-pawn is the target, but the obvious walk toward it lets Black’s king approach your pawn.\n\nThe winning move goes sideways, away from f7, so that Black’s king stays cut off on the h-file. Play Kg3.",
+          "refutations": {
+            "f4f5": "Closer to the f7-pawn, but you let Black’s king approach your f-pawn.\n\nThe target pawn can wait. Cut off the king first, so Black’s king stays boxed out. Play Kg3 instead."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg1",
+          "moveUci": "h1g1",
+          "fenBefore": "8/5p2/8/8/8/5PK1/8/7k b - - 1 1",
+          "fenAfter": "8/5p2/8/8/8/5PK1/8/6k1 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "f4",
+          "moveUci": "f3f4",
+          "fenBefore": "8/5p2/8/8/8/5PK1/8/6k1 w - - 2 2",
+          "fenAfter": "8/5p2/8/8/5P2/6K1/8/6k1 b - - 0 2",
+          "acceptedMoves": [
+            "f3f4"
+          ],
+          "coachText": "Now White gains space while Black’s king stays restricted. Play f4."
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kf1",
+          "moveUci": "g1f1",
+          "fenBefore": "8/5p2/8/8/5P2/6K1/8/6k1 b - - 0 2",
+          "fenAfter": "8/5p2/8/8/5P2/6K1/8/5k2 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "f5",
+          "moveUci": "f4f5",
+          "fenBefore": "8/5p2/8/8/5P2/6K1/8/5k2 w - - 1 3",
+          "fenAfter": "8/5p2/8/5P2/8/6K1/8/5k2 b - - 0 3",
+          "acceptedMoves": [
+            "f4f5"
+          ],
+          "coachText": "Play f5."
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "f1e2",
+          "fenBefore": "8/5p2/8/5P2/8/6K1/8/5k2 b - - 0 3",
+          "fenAfter": "8/5p2/8/5P2/8/6K1/4k3/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf4",
+          "moveUci": "g3f4",
+          "fenBefore": "8/5p2/8/5P2/8/6K1/4k3/8 w - - 1 4",
+          "fenAfter": "8/5p2/8/5P2/5K2/8/4k3/8 b - - 2 4",
+          "acceptedMoves": [
+            "g3f4"
+          ],
+          "coachText": "Second bodycheck. The king steps back toward the centre at exactly the moment Black tries to approach. Play Kf4."
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/5p2/8/5P2/5K2/8/4k3/8 b - - 2 4",
+          "fenAfter": "8/5p2/8/5P2/5K2/3k4/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f4e5",
+          "fenBefore": "8/5p2/8/5P2/5K2/3k4/8/8 w - - 3 5",
+          "fenAfter": "8/5p2/8/4KP2/8/3k4/8/8 b - - 4 5",
+          "acceptedMoves": [
+            "f4e5"
+          ],
+          "coachText": "Play Ke5."
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d3c4",
+          "fenBefore": "8/5p2/8/4KP2/8/3k4/8/8 b - - 4 5",
+          "fenAfter": "8/5p2/8/4KP2/2k5/8/8/8 w - - 5 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/5p2/8/4KP2/2k5/8/8/8 w - - 5 6",
+          "fenAfter": "8/5p2/5K2/5P2/2k5/8/8/8 b - - 6 6",
+          "acceptedMoves": [
+            "e5f6"
+          ],
+          "coachText": "Only now does White approach f7 directly. The sideways moves bought the time to keep Black’s king too far away. Play Kf6."
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "The shortest path to the pawn was not the winning path.\n\nWhite first moved sideways to shoulder Black’s king away, advanced the pawn, bodychecked again, and only then went after f7.\n\nYour king has two jobs: reach your target and control the opponent’s route. Choose the move that does both.",
+      "sequenceId": "shouldering-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
       "variants": []
