@@ -15,11 +15,11 @@
             "rule-of-the-square-box",
             "opposition-white-to-move",
             "distant-opposition-1",
-            "pawn-breakthroughs"
+            "pawn-breakthroughs",
+            "creating-a-passed-pawn-1"
           ],
           "plannedLessons": [
-            "Pawn Race",
-            "Creating a Passed Pawn"
+            "Pawn Race"
           ]
         },
         {
