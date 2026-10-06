@@ -3637,7 +3637,10 @@
           "acceptedMoves": [
             "c7c8r"
           ],
-          "coachText": "Now comes the famous decision.\n\nYour pawn can promote, but the piece matters.\n\nA queen here allows a stalemate trick, so promote to a rook. Play c8=R."
+          "coachText": "Now comes the famous decision.\n\nYour pawn can promote, but the piece matters.\n\nA queen here allows a stalemate trick, so promote to a rook. Play c8=R.",
+          "refutations": {
+            "c7c8q": "Queen is the natural choice, and it draws.\n\nBlack has ...Rc4+! If White captures the rook with Qxc4, Black has no legal move: stalemate.\n\nYou need a promotion piece that avoids that stalemate trick while creating a new threat."
+          }
         },
         {
           "ply": 12,

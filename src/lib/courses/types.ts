@@ -115,6 +115,10 @@ export interface MainLineStep {
   // list to acknowledge other objectively correct moves instead of marking
   // them wrong.
   acceptedMoves?: string[];
+  // Legal learner moves the lesson calls instructively wrong, keyed by full UCI
+  // (including promotion piece). Each one plays out on the board, shows its
+  // explanation, then returns to this same decision.
+  refutations?: Record<string, string>;
   // Oracle-derived candidate moves at `fenBefore`, other than the one played.
   // `category` is the tablebase result (win/draw/loss/cursed-win/blessed-loss)
   // for the position reached after playing this alternative, from the

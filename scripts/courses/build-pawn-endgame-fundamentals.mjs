@@ -691,6 +691,11 @@ const promotingPassedPawnExamples = [
     expectedResult: 'win',
     moves: ["c6c7","d5d6","b6b5","d6d5","b5b4","d5d4","b4b3","d4d3","b3c2","d3d4","c7c8r","d4a4","c2b3"],
     acceptedMoves: {"11":["c7c8r"]},
+    refutations: {
+      11: {
+        c7c8q: paragraphs("Queen is the natural choice, and it draws.", "Black has ...Rc4+! If White captures the rook with Qxc4, Black has no legal move: stalemate.", "You need a promotion piece that avoids that stalemate trick while creating a new threat."),
+      },
+    },
     coachText: {
       1: paragraphs("Your c-pawn is two steps from promotion, but Black’s rook checks your king from the side.", "Escort the pawn through the checks. Play c7."),
       3: paragraphs("Do not hide randomly from the checks.", "Your king follows a precise route toward c2. Play Kb5."),
@@ -834,6 +839,7 @@ function buildLine(spec) {
       ...(mover === learnerSide ? {
         acceptedMoves: spec.acceptedMoves?.[ply] ?? [uci],
         coachText: spec.coachText[ply],
+        ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
       } : {}),
     };
   });

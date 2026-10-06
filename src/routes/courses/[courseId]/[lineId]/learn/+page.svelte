@@ -24,7 +24,7 @@
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
-  import { acceptedMoveSan, classifyLearnMove } from '$lib/courses/acceptedMoves';
+  import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { courseLearnLines } from '$lib/courses/learnLines';
   import '$lib/chessground.base.css';
@@ -66,7 +66,7 @@
     lines: Record<string, LineCopyDraft>;
   }
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'stage-break' | 'example-complete' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'stage-break' | 'example-complete' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
   // the FEN alone, independently of static/course-review-flags.json (which
@@ -234,6 +234,11 @@
     engine.syncBoard();
   }
 
+  // A pawn that reaches the last rank waits here until the learner picks a piece.
+  let pendingPromotion: { orig: string; dest: string } | null = null;
+  // Explanation for a legal move the lesson calls instructively wrong.
+  let refutedText: string | null = null;
+
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'prompt') return;
     // Claim the input synchronously. Without this, another drag/click can be
@@ -245,7 +250,47 @@
     unlockAudio();
     const step = currentStep();
     if (!step || step.mover !== (line?.sideToMove ?? 'white')) return;
-    const verdict = classifyLearnMove(step, orig, dest);
+    if (isPromotionMove(step, orig, dest)) {
+      engine.revertToCurrent();
+      pendingPromotion = { orig, dest };
+      phase = 'promotion';
+      return;
+    }
+    await evaluateLearnerMove(step, orig, dest, undefined);
+  }
+
+  async function choosePromotion(piece: string) {
+    const pending = pendingPromotion;
+    const step = currentStep();
+    if (!pending || !step) return;
+    pendingPromotion = null;
+    phase = 'auto';
+    engine.disableUserMoves();
+    await evaluateLearnerMove(step, pending.orig, pending.dest, piece);
+  }
+
+  async function evaluateLearnerMove(step: MainLineStep, orig: string, dest: string, promotion: string | undefined) {
+    const verdict = classifyLearnMove(step, orig, dest, promotion);
+    if (verdict.kind === 'refuted') {
+      // Play the move out so the learner sees it, explain why it fails, then
+      // return to this same decision rather than restarting the level.
+      engine.revertToCurrent();
+      engine.disableUserMoves();
+      refutedText = verdict.text;
+      phase = 'refuted';
+      playSound('fail');
+      engine.applyMoveToGame(orig, dest, promotion);
+      engine.syncBoard([orig as any, dest as any]);
+      showMoveEffect(dest, false);
+      void resetPanelScroll();
+      await delay(4000);
+      refutedText = null;
+      engine.loadFen(step.fenBefore);
+      engine.syncBoard();
+      phase = 'prompt';
+      engine.enableUserMoves();
+      return;
+    }
     if (verdict.kind !== 'teaching-line') {
       engine.revertToCurrent();
       engine.disableUserMoves();
@@ -277,7 +322,7 @@
       await playAutoSteps();
       return;
     }
-    engine.applyMoveToGame(orig, dest, step.moveUci.length > 4 ? step.moveUci[4] : undefined);
+    engine.applyMoveToGame(orig, dest, promotion);
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
     playSound('move');
@@ -815,6 +860,17 @@
               {#if phase === 'wrong'}
                 <p><strong>Not quite.</strong> {coachText ?? 'Restarting this level…'}</p>
                 <p class="bubble-hint">Restarting the level from the top.</p>
+              {:else if phase === 'refuted' && refutedText}
+                {#each coachParagraphs(refutedText) as paragraph}
+                  <p>{paragraph}</p>
+                {/each}
+              {:else if phase === 'promotion'}
+                <p>Choose the piece to promote to.</p>
+                <div class="promotion-picker">
+                  {#each [['q', 'Queen'], ['r', 'Rook'], ['b', 'Bishop'], ['n', 'Knight']] as [piece, label]}
+                    <button class="btn btn-ghost" on:click={() => choosePromotion(piece)}>{label}</button>
+                  {/each}
+                </div>
               {:else if phase === 'alternative'}
                 <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
               {:else if phase === 'auto'}
@@ -932,6 +988,7 @@
     background: rgba(68,204,68,0.07); border: 1px solid rgba(68,204,68,0.24);
     transition: background 0.2s, border-color 0.2s;
   }
+  .promotion-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
   .bubble-complete .bubble-text > p { margin-top: 8px; }
