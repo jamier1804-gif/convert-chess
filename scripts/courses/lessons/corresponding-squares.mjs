@@ -1,125 +1,291 @@
-// Corresponding Squares: when there is no simple opposition to take, every
-// square the enemy king can reach still has one matching square for yours.
-// Learn the pattern and answer each enemy move with its partner.
+// Corresponding Squares: squares of mutual zugzwang. When the enemy king
+// steps onto its square, your king must be able to step onto yours; so keep
+// access to your square, and do not enter it too early.
 //
-// Anchor: Rösch–Mast, 1995. White: Ke2, h2; Black: Ke4, f5, h3; White to
-// move. Kd2 loses to Kf3; only Kf2 draws, and then White mirrors Black's king
-// two files to the right on the same rank (Kd3-Kf3, Kd2-Kf2, Kd1-Kf1), every
-// one an only move. Changed variable: Black's king on c3, where Kf2 loses and
-// only Ke3 draws. Last scene: Black punishes Kd2 with Kf3. Every claim is
-// checked by scripts/courses/lib/verifyLesson.mjs.
+// Follows a video lesson, line for line, as supplied by the course author.
+// First example (f6 <-> d5): the mutual zugzwang with each side to move, then
+// kings on g6 and c5, where the side to move forces the other onto its square
+// first (Kf7! / Kd4!). Second example (e3 <-> d5), the locked structure
+// 8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w: Ke3? Kd5! loses; Kd2 Kd5? Ke3! wins;
+// Kd2 Kf6? Ke3! wins; Kd2 Kd6! Ke2! repeats. Last: Rösch–Mast, 1995, a real
+// game with many corresponding squares.
+//
+// The locked structure has 12 pieces, beyond the tablebase, so its scenes
+// carry skipGate: their lines come from the course author. Every other scene
+// goes through scripts/courses/lib/verifyLesson.mjs.
 //
 // Overlay colours: green = the move, blue = support or control, red = threat
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Every square the enemy king can reach has one matching square for yours: find the pattern and answer each move with its partner.';
-const ANCHOR = '8/8/8/5p2/4k3/7p/4K2P/8 w - - 0 1';
+const SUMMARY = 'Corresponding squares are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.';
+const SETUP = '8/8/4p1K1/2k1P3/8/8/8/8';
+const LOCKED = '8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1';
+const RÖSCH_MAST = '8/8/8/5p2/4k3/7p/4K2P/8 w - - 0 1';
+
+const pair = (a, b) => [{ square: a, color: 'yellow' }, { square: b, color: 'yellow' }];
 
 export const correspondingSquaresScenes = [
   {
     id: 'corresponding-squares-1',
-    sceneRole: 'experiment',
-    distinctnessNote: 'Experiment: Kd2 heads toward Black’s king, but Kf3 gets in and the h2 pawn falls.',
-    startFen: ANCHOR,
-    moves: ['e2d2', 'e4f3', 'd2e1', 'f3g2', 'e1e2', 'g2h2'],
+    learnerSide: 'black',
+    distinctnessNote: 'Mutual zugzwang, White to move: White has to leave f6 with Kg5, Black takes e5 and queens.',
+    startFen: '8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1',
+    moves: ['d5e5', 'g5g4', 'e5e4', 'g4g3', 'e4e3', 'g3g2', 'e6e5', 'g2g3', 'e5e4', 'g3g2', 'e3d2', 'g2f2', 'e4e3', 'f2f3', 'e3e2', 'f3f2', 'e2e1q'],
     coachText: {
-      1: paragraphs('Welcome to Corresponding Squares.', 'Sometimes there is no simple opposition to take, but each square the enemy king can reach still has one right answer for your king.', 'This is Rösch against Mast, 1995. You are White.', 'Black’s king wants f3, then g2, to win your h-pawn.', 'A natural idea is to step toward Black’s king. Test it.', 'Play Kd2.'),
-      3: paragraphs('Black’s king reached f3.', 'Try to cover g2.', 'Play Ke1.'),
-      5: paragraphs('Black’s king is on g2, attacking h2.', 'Play Ke2.'),
+      1: paragraphs('Welcome to Corresponding Squares.', 'Corresponding squares are squares of mutual zugzwang.', 'White’s king was on f6 and yours on d5, each defending its own pawn.', 'Neither side wanted it to be their turn.', 'White had to move, and stepped away to g5. You are Black.', 'Play Kxe5.'),
+      3: paragraphs('Lead your pawn with the king.', 'Play Ke4.'),
+      5: paragraphs('Stay in front of the pawn.', 'Play Ke3.'),
+      7: paragraphs('Now the pawn can follow.', 'Play e5.'),
+      9: paragraphs('Keep pushing.', 'Play e4.'),
+      11: paragraphs('Cover the squares in front of your pawn.', 'Play Kd2.'),
+      13: paragraphs('Push with check.', 'Play e3+.'),
+      15: paragraphs('One more step.', 'Play e2.'),
+      17: paragraphs('Promote.', 'Play e1=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }, { from: 'e4', to: 'f3', color: 'red' }], squares: [{ square: 'h2', color: 'yellow' }], note: 'Red is the route Black’s king wants. Yellow is your pawn.' },
-      3: { arrows: [{ from: 'd2', to: 'e1', color: 'green' }, { from: 'f3', to: 'g2', color: 'red' }], note: 'Red shows Black’s king heading for g2.' },
-      5: { arrows: [{ from: 'e1', to: 'e2', color: 'green' }], squares: [{ square: 'h2', color: 'red' }], note: 'Red is your pawn, about to fall.' },
+      1: { arrows: [{ from: 'd5', to: 'e5', color: 'green' }], squares: pair('f6', 'd5'), note: 'Yellow is the pair: f6 for White, d5 for you. White had to leave first.' },
+      3: { arrows: [{ from: 'e5', to: 'e4', color: 'green' }], squares: [{ square: 'e6', color: 'blue' }], note: 'Blue is your pawn.' },
+      5: { arrows: [{ from: 'e4', to: 'e3', color: 'green' }], squares: [{ square: 'e1', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      7: { arrows: [{ from: 'e6', to: 'e5', color: 'green' }], note: 'Green advances the pawn.' },
+      9: { arrows: [{ from: 'e5', to: 'e4', color: 'green' }], note: 'Green advances the pawn.' },
+      11: { arrows: [{ from: 'e3', to: 'd2', color: 'green' }], squares: [{ square: 'e1', color: 'blue' }, { square: 'e2', color: 'blue' }], note: 'Blue shows the squares your king covers.' },
+      13: { arrows: [{ from: 'e4', to: 'e3', color: 'green' }], squares: [{ square: 'f2', color: 'red' }], note: 'Red is White’s king, in check after the push.' },
+      15: { arrows: [{ from: 'e3', to: 'e2', color: 'green' }], note: 'Green advances the pawn.' },
+      17: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], note: 'Green promotes the pawn.' },
     },
-    completionText: paragraphs('Black wins the h-pawn, and the game.', 'After Kd2, your king had no answer when Black’s king went to f3.'),
+    completionText: paragraphs('You win.', 'White lost only because it was White’s turn: it had to leave f6, and e5 fell.'),
   },
   {
     id: 'corresponding-squares-2',
+    distinctnessNote: 'The same mutual zugzwang with Black to move: Black has to leave d5 with Kc6, White takes e6 and queens.',
+    startFen: '8/8/2k1pK2/4P3/8/8/8/8 w - - 1 2',
+    moves: ['f6e6', 'c6c7', 'e6f7', 'c7d7', 'e5e6', 'd7d6', 'e6e7', 'd6d7', 'e7e8q'],
+    coachText: {
+      1: paragraphs('Same board, but this time Black had to move.', 'The result reverses: Black left d5 for c6, and e6 has no defender. You are White.', 'Play Kxe6.'),
+      3: paragraphs('Guard your pawn’s road.', 'Play Kf7.'),
+      5: paragraphs('Push with check.', 'Play e6+.'),
+      7: paragraphs('Your king guards the queening square.', 'Play e7.'),
+      9: paragraphs('Promote.', 'Play e8=Q+.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'f6', to: 'e6', color: 'green' }], squares: [{ square: 'd5', color: 'yellow' }], note: 'Yellow is the square Black had to leave.' },
+      3: { arrows: [{ from: 'e6', to: 'f7', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }, { square: 'e8', color: 'blue' }], note: 'Blue shows the squares your king will cover.' },
+      5: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], squares: [{ square: 'd7', color: 'red' }], note: 'Red is Black’s king, in check after the push.' },
+      7: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], squares: [{ square: 'e8', color: 'blue' }], note: 'Blue is the queening square, covered by your king.' },
+      9: { arrows: [{ from: 'e7', to: 'e8', color: 'green' }], note: 'Green promotes the pawn.' },
+    },
+    completionText: paragraphs('You win.', 'Same board, opposite result: in mutual zugzwang, the side to move loses.'),
+  },
+  {
+    id: 'corresponding-squares-3',
+    keyMoves: [1, 3],
+    distinctnessNote: 'Kings on g6 and c5, White to move. f6 and d5 correspond: White attacks e6 from f7, forces Black onto d5, and only then steps onto f6.',
+    startFen: `${SETUP} w - - 0 1`,
+    moves: ['g6f7', 'c5d5', 'f7f6', 'd5c6', 'f6e6', 'c6c7', 'e6f7', 'c7d7', 'e5e6', 'd7d6', 'e6e7', 'd6d7', 'e7e8q'],
+    coachText: {
+      1: paragraphs('Now the kings start on g6 and c5, and it is your move.', 'f6 and d5 are corresponding squares: when White goes to f6, Black must answer on d5, and when Black goes to d5, White must answer on f6.', 'Going to f6 now lets Black answer on d5, with you to move.', 'Attack e6 from f7 instead.', 'Play Kf7.'),
+      3: paragraphs('Black had to defend e6 from d5.', 'Now step onto f6, and Black has to move.', 'Play Kf6.'),
+      5: paragraphs('Black had to leave d5. Take the pawn.', 'Play Kxe6.'),
+      7: paragraphs('Guard your pawn’s road.', 'Play Kf7.'),
+      9: paragraphs('Push with check.', 'Play e6+.'),
+      11: paragraphs('Your king guards the queening square.', 'Play e7.'),
+      13: paragraphs('Promote.', 'Play e8=Q+.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [...pair('f6', 'd5'), { square: 'e6', color: 'red' }], note: 'Yellow is the pair. Red is the pawn you attack.' },
+      3: { arrows: [{ from: 'f7', to: 'f6', color: 'green' }], squares: pair('f6', 'd5'), note: 'Yellow is the pair. You step on second.' },
+      5: { arrows: [{ from: 'f6', to: 'e6', color: 'green' }], note: 'Green takes the pawn.' },
+      7: { arrows: [{ from: 'e6', to: 'f7', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }, { square: 'e8', color: 'blue' }], note: 'Blue shows the squares your king will cover.' },
+      9: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], squares: [{ square: 'd7', color: 'red' }], note: 'Red is Black’s king, in check after the push.' },
+      11: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], squares: [{ square: 'e8', color: 'blue' }], note: 'Blue is the queening square, covered by your king.' },
+      13: { arrows: [{ from: 'e7', to: 'e8', color: 'green' }], note: 'Green promotes the pawn.' },
+    },
+    refutations: {
+      1: {
+        g6f6: { text: paragraphs('Black answers on d5, and now you are the one who has to move.'), reply: 'c5d5' },
+      },
+    },
+    completionText: paragraphs('You win.', 'You forced Black onto d5 first, then stepped onto f6 with Black to move.'),
+  },
+  {
+    id: 'corresponding-squares-4',
+    practiceEligible: true,
+    keyMoves: [1, 3],
+    learnerSide: 'black',
+    distinctnessNote: 'Same kings, Black to move: the same idea in reverse. Kd4 attacks e5 and forces White onto f6, then Kd5.',
+    startFen: `${SETUP} b - - 0 1`,
+    moves: ['c5d4', 'g6f6', 'd4d5', 'f6g5', 'd5e5', 'g5g4', 'e5e4', 'g4g3', 'e4e3', 'g3g2', 'e6e5', 'g2g3', 'e5e4', 'g3g2', 'e3d2', 'g2f2', 'e4e3', 'f2f3', 'e3e2', 'f3f2', 'e2e1q'],
+    coachText: {
+      1: paragraphs('Same kings, but now it is Black’s move. You are Black.', 'Going to d5 now lets White answer on f6, with you to move.', 'Attack e5 from d4 instead.', 'Play Kd4.'),
+      3: paragraphs('White had to defend e5 from f6.', 'Now step onto d5, and White has to move.', 'Play Kd5.'),
+      5: paragraphs('White had to leave f6. Take the pawn.', 'Play Kxe5.'),
+      7: paragraphs('Lead your pawn with the king.', 'Play Ke4.'),
+      9: paragraphs('Stay in front of the pawn.', 'Play Ke3.'),
+      11: paragraphs('Now the pawn can follow.', 'Play e5.'),
+      13: paragraphs('Keep pushing.', 'Play e4.'),
+      15: paragraphs('Cover the squares in front of your pawn.', 'Play Kd2.'),
+      17: paragraphs('Push with check.', 'Play e3+.'),
+      19: paragraphs('One more step.', 'Play e2.'),
+      21: paragraphs('Promote.', 'Play e1=Q+.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'c5', to: 'd4', color: 'green' }], squares: [...pair('f6', 'd5'), { square: 'e5', color: 'red' }], note: 'Yellow is the pair. Red is the pawn you attack.' },
+      3: { arrows: [{ from: 'd4', to: 'd5', color: 'green' }], squares: pair('f6', 'd5'), note: 'Yellow is the pair. You step on second.' },
+      5: { arrows: [{ from: 'd5', to: 'e5', color: 'green' }], note: 'Green takes the pawn.' },
+      7: { arrows: [{ from: 'e5', to: 'e4', color: 'green' }], squares: [{ square: 'e6', color: 'blue' }], note: 'Blue is your pawn.' },
+      9: { arrows: [{ from: 'e4', to: 'e3', color: 'green' }], squares: [{ square: 'e1', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      11: { arrows: [{ from: 'e6', to: 'e5', color: 'green' }], note: 'Green advances the pawn.' },
+      13: { arrows: [{ from: 'e5', to: 'e4', color: 'green' }], note: 'Green advances the pawn.' },
+      15: { arrows: [{ from: 'e3', to: 'd2', color: 'green' }], squares: [{ square: 'e1', color: 'blue' }, { square: 'e2', color: 'blue' }], note: 'Blue shows the squares your king covers.' },
+      17: { arrows: [{ from: 'e4', to: 'e3', color: 'green' }], squares: [{ square: 'f2', color: 'red' }], note: 'Red is White’s king, in check after the push.' },
+      19: { arrows: [{ from: 'e3', to: 'e2', color: 'green' }], note: 'Green advances the pawn.' },
+      21: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], note: 'Green promotes the pawn.' },
+    },
+    refutations: {
+      1: {
+        c5d5: { text: paragraphs('White answers on f6, and now you are the one who has to move.'), reply: 'g6f6' },
+      },
+    },
+    completionText: paragraphs('You win.', 'The same idea in reverse: force the enemy king onto its square first, then step onto yours.'),
+  },
+  {
+    id: 'corresponding-squares-5',
+    skipGate: true,
+    distinctnessNote: 'Second example, e3 <-> d5. Ke3 looks like an improvement, but Kd5 leaves White to move in mutual zugzwang; d4 falls and Black queens.',
+    startFen: LOCKED,
+    moves: ['e2e3', 'e6d5', 'e3d2', 'd5d4', 'd2e2', 'e4e3', 'e2f3', 'd4d3', 'f3g2', 'e3e2', 'g2f2', 'd3d2', 'f2f3', 'e2e1q'],
+    coachText: {
+      1: paragraphs('A new position. The pawn chains are fixed, so the kings have to manoeuvre. You are White.', 'Here the corresponding squares are e3 and d5.', 'When White’s king goes to e3, Black needs to be able to answer on d5.', 'Ke3 looks like an improvement. Test it.', 'Play Ke3.'),
+      3: paragraphs('Black answered on d5. Both kings are on their squares, and it is your move.', 'You must leave e3, and d4 falls.', 'Play Kd2.'),
+      5: paragraphs('Black took d4.', 'Play Ke2.'),
+      7: paragraphs('Black’s e-pawn is running.', 'Play Kf3.'),
+      9: paragraphs('Black’s king supports the pawn.', 'Play Kg2.'),
+      11: paragraphs('Too late.', 'Play Kf2.'),
+      13: paragraphs('Black is about to queen.', 'Play Kf3.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e2', to: 'e3', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair: e3 for you, d5 for Black.' },
+      3: { arrows: [{ from: 'e3', to: 'd2', color: 'green' }, { from: 'd5', to: 'd4', color: 'red' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. Red is Black’s capture.' },
+      5: { arrows: [{ from: 'd2', to: 'e2', color: 'green' }, { from: 'e4', to: 'e1', color: 'red' }], note: 'Red is the road of Black’s e-pawn.' },
+      7: { arrows: [{ from: 'e2', to: 'f3', color: 'green' }], squares: [{ square: 'e3', color: 'red' }], note: 'Red is Black’s e-pawn.' },
+      9: { arrows: [{ from: 'f3', to: 'g2', color: 'green' }], squares: [{ square: 'e2', color: 'blue' }], note: 'Blue is the square Black’s king guards.' },
+      11: { arrows: [{ from: 'g2', to: 'f2', color: 'green' }], squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' },
+      13: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }], squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' },
+    },
+    completionText: paragraphs('Black queens and wins.', 'You entered e3 too early, so Black answered on d5 and left you to move.'),
+  },
+  {
+    id: 'corresponding-squares-6',
+    skipGate: true,
+    distinctnessNote: 'Kd2 waits on the second rank with access to e3. Black plays Kd5 too early; Ke3 reverses the zugzwang, White wins e4 and queens.',
+    startFen: LOCKED,
+    moves: ['e2d2', 'e6d5', 'd2e3', 'd5e6', 'e3e4', 'e6f6', 'd4d5', 'f6e7', 'e4e5', 'e7d7', 'd5d6', 'd7c6', 'e5e6', 'c6c5', 'd6d7', 'c5c6', 'd7d8q'],
+    coachText: {
+      1: paragraphs('Same position.', 'No matter where your king goes, it needs access to e3. Both d2 and f2 are fine.', 'Stay on the second rank.', 'Play Kd2.'),
+      3: paragraphs('Black stepped onto d5 too early.', 'Now step onto e3: the same king placement, but Black has the move.', 'Play Ke3.'),
+      5: paragraphs('Black had to leave d5. Take the pawn.', 'Play Kxe4.'),
+      7: paragraphs('Your d-pawn is free.', 'Play d5.'),
+      9: paragraphs('Support it with the king.', 'Play Ke5.'),
+      11: paragraphs('Keep pushing.', 'Play d6.'),
+      13: paragraphs('Guard the pawn’s road.', 'Play Ke6.'),
+      15: paragraphs('One more step.', 'Play d7.'),
+      17: paragraphs('Promote.', 'Play d8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. From d2 you keep access to e3.' },
+      3: { arrows: [{ from: 'd2', to: 'e3', color: 'green' }], squares: [...pair('e3', 'd5'), { square: 'e4', color: 'red' }], note: 'Yellow is the pair. Red is the pawn Black can no longer hold.' },
+      5: { arrows: [{ from: 'e3', to: 'e4', color: 'green' }], note: 'Green takes the pawn.' },
+      7: { arrows: [{ from: 'd4', to: 'd5', color: 'green' }, { from: 'd5', to: 'd8', color: 'blue' }], note: 'Blue is your pawn’s road.' },
+      9: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }], squares: [{ square: 'd6', color: 'blue' }], note: 'Blue is the square your king covers next.' },
+      11: { arrows: [{ from: 'd5', to: 'd6', color: 'green' }], note: 'Green advances the pawn.' },
+      13: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], squares: [{ square: 'd7', color: 'blue' }], note: 'Blue is the square your king covers.' },
+      15: { arrows: [{ from: 'd6', to: 'd7', color: 'green' }], squares: [{ square: 'd8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      17: { arrows: [{ from: 'd7', to: 'd8', color: 'green' }], note: 'Green promotes the pawn.' },
+    },
+    completionText: paragraphs('You win.', 'You kept access to e3 and stepped on only after Black took d5.', 'Black had to leave d5, and e4 fell.'),
+  },
+  {
+    id: 'corresponding-squares-7',
+    skipGate: true,
+    distinctnessNote: 'After Kd2, Black goes to f6: a huge mistake. After Ke3 Black can no longer reach d5, so e4 falls.',
+    startFen: LOCKED,
+    moves: ['e2d2', 'e6f6', 'd2e3', 'f6e6', 'e3e4', 'e6f6', 'd4d5', 'f6e7', 'e4e5', 'e7d7', 'd5d6', 'd7c6', 'e5e6', 'c6c5', 'd6d7', 'c5c6', 'd7d8q'],
+    coachText: {
+      1: paragraphs('Same position.', 'Keep access to e3.', 'Play Kd2.'),
+      3: paragraphs('Black went to f6: a huge mistake.', 'Black must also keep access to d5, and from f6 it is too far away.', 'Step onto e3: Black cannot answer on d5.', 'Play Ke3.'),
+      5: paragraphs('e4 has no defender.', 'Play Kxe4.'),
+      7: paragraphs('Your d-pawn is free.', 'Play d5.'),
+      9: paragraphs('Support it with the king.', 'Play Ke5.'),
+      11: paragraphs('Keep pushing.', 'Play d6.'),
+      13: paragraphs('Guard the pawn’s road.', 'Play Ke6.'),
+      15: paragraphs('One more step.', 'Play d7.'),
+      17: paragraphs('Promote.', 'Play d8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. From d2 you keep access to e3.' },
+      3: { arrows: [{ from: 'd2', to: 'e3', color: 'green' }], squares: [...pair('e3', 'd5'), { square: 'f6', color: 'red' }], note: 'Yellow is the pair. Red is Black’s king, too far from d5.' },
+      5: { arrows: [{ from: 'e3', to: 'e4', color: 'green' }], note: 'Green takes the pawn.' },
+      7: { arrows: [{ from: 'd4', to: 'd5', color: 'green' }, { from: 'd5', to: 'd8', color: 'blue' }], note: 'Blue is your pawn’s road.' },
+      9: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }], squares: [{ square: 'd6', color: 'blue' }], note: 'Blue is the square your king covers next.' },
+      11: { arrows: [{ from: 'd5', to: 'd6', color: 'green' }], note: 'Green advances the pawn.' },
+      13: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], squares: [{ square: 'd7', color: 'blue' }], note: 'Blue is the square your king covers.' },
+      15: { arrows: [{ from: 'd6', to: 'd7', color: 'green' }], squares: [{ square: 'd8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      17: { arrows: [{ from: 'd7', to: 'd8', color: 'green' }], note: 'Green promotes the pawn.' },
+    },
+    completionText: paragraphs('You win.', 'Black gave up access to d5, so you could step onto e3 and Black had no answer.'),
+  },
+  {
+    id: 'corresponding-squares-8',
+    skipGate: true,
+    distinctnessNote: 'Correct play from both sides: Kd2 Kd6! Ke2! Ke6, and the kings repeat. Neither side steps onto its square first; draw by threefold repetition.',
+    startFen: LOCKED,
+    moves: ['e2d2', 'e6d6', 'd2e2', 'd6e6', 'e2d2', 'e6d6', 'd2e2', 'd6e6'],
+    coachText: {
+      1: paragraphs('Same position.', 'Keep access to e3.', 'Play Kd2.'),
+      3: paragraphs('Black found the correct defence: from d6 it can still reach d5 if you enter e3.', 'So do not enter e3. Go back.', 'Play Ke2.'),
+      5: paragraphs('Black went back too.', 'Keep access to e3.', 'Play Kd2.'),
+      7: paragraphs('Same answer.', 'Play Ke2.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. From d2 you keep access to e3.' },
+      3: { arrows: [{ from: 'd2', to: 'e2', color: 'green' }, { from: 'd6', to: 'd5', color: 'red' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. Red shows Black’s answer if you enter e3.' },
+      5: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair.' },
+      7: { arrows: [{ from: 'd2', to: 'e2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair.' },
+    },
+    completionText: paragraphs('A draw by threefold repetition.', 'Both sides just repeat: neither can make progress, and neither should step onto its square first.'),
+  },
+  {
+    id: 'corresponding-squares-9',
     keyMoves: [1, 3, 5, 7, 9],
-    distinctnessNote: 'The fix: Kf2, then mirror Black’s king two files to the right on the same rank. Every one of these moves is the only draw.',
-    startFen: ANCHOR,
+    distinctnessNote: 'Real game, Rösch–Mast 1995: Kf2 is the only draw, then White answers Black’s king two files to the right on the same rank, every move the only draw.',
+    startFen: RÖSCH_MAST,
     moves: ['e2f2', 'e4d3', 'f2f3', 'd3d2', 'f3f2', 'd2d1', 'f2f1', 'f5f4', 'f1f2', 'd1d2', 'f2f3', 'd2d3', 'f3f4'],
     coachText: {
-      1: paragraphs('Same position.', 'Keep Black’s king off f3 and e3. This is the only drawing move.', 'Play Kf2.'),
-      3: paragraphs('Black’s king went to d3.', 'Its partner square is f3: two files to the right, on the same rank. This is the only drawing move.', 'Play Kf3.'),
-      5: paragraphs('Black’s king went to d2.', 'Answer with its partner, two files to the right. This is the only drawing move.', 'Play Kf2.'),
+      1: paragraphs('A real game: Rösch against Mast, 1995. You are White.', 'Black’s king wants f3, then g2, to win your h-pawn.', 'Here there are many corresponding squares, and they follow a pattern: two files to the right of Black’s king, on the same rank.', 'Keep Black’s king off f3 and e3. This is the only drawing move.', 'Play Kf2.'),
+      3: paragraphs('Black’s king went to d3.', 'Its corresponding square is f3. This is the only drawing move.', 'Play Kf3.'),
+      5: paragraphs('Black’s king went to d2.', 'Answer on its corresponding square. This is the only drawing move.', 'Play Kf2.'),
       7: paragraphs('Black’s king went to d1.', 'Same pattern. This is the only drawing move.', 'Play Kf1.'),
       9: paragraphs('Black tried a pawn move instead.', 'Step back up. This is the only drawing move.', 'Play Kf2.'),
       11: paragraphs('Black’s king went to d2 again.', 'Play Kf3.'),
       13: paragraphs('Take the pawn.', 'Play Kxf4.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'e2', to: 'f2', color: 'green' }], squares: [{ square: 'f3', color: 'blue' }, { square: 'e3', color: 'blue' }], note: 'Blue shows the squares your king keeps from Black’s king.' },
-      3: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }], squares: [{ square: 'd3', color: 'yellow' }, { square: 'f3', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
-      5: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }], squares: [{ square: 'd2', color: 'yellow' }, { square: 'f2', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
-      7: { arrows: [{ from: 'f2', to: 'f1', color: 'green' }], squares: [{ square: 'd1', color: 'yellow' }, { square: 'f1', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
+      1: { arrows: [{ from: 'e2', to: 'f2', color: 'green' }, { from: 'e4', to: 'f3', color: 'red' }], squares: [{ square: 'h2', color: 'yellow' }], note: 'Red is the route Black’s king wants. Yellow is your pawn.' },
+      3: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }], squares: pair('d3', 'f3'), note: 'Yellow is the pair: d3 for Black, f3 for you.' },
+      5: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }], squares: pair('d2', 'f2'), note: 'Yellow is the pair: d2 for Black, f2 for you.' },
+      7: { arrows: [{ from: 'f2', to: 'f1', color: 'green' }], squares: pair('d1', 'f1'), note: 'Yellow is the pair: d1 for Black, f1 for you.' },
       9: { arrows: [{ from: 'f1', to: 'f2', color: 'green' }], squares: [{ square: 'f4', color: 'red' }], note: 'Red is the pawn Black just pushed.' },
       11: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }], squares: [{ square: 'f4', color: 'red' }], note: 'Red is the f4 pawn, your next target.' },
       13: { arrows: [{ from: 'f3', to: 'f4', color: 'green' }], note: 'Green takes the pawn.' },
     },
     refutations: {
       1: {
-        e2d2: { text: paragraphs('You tested this already.', 'Black’s king goes to f3 and wins your h-pawn.'), reply: 'e4f3' },
+        e2d2: { text: paragraphs('Black’s king goes to f3, then g2, and your h-pawn falls.'), reply: 'e4f3' },
       },
     },
-    completionText: paragraphs('A draw.', 'Every time Black’s king moved, you answered with its partner square: two files to the right, on the same rank.', 'That is corresponding squares: find the pattern, then answer each move with its match.'),
-  },
-  {
-    id: 'corresponding-squares-3',
-    practiceEligible: true,
-    keyMoves: [1],
-    distinctnessNote: 'One variable changed: Black’s king starts on c3. Kf2 now loses; the partner of c3 is e3, and the same two-files pattern holds.',
-    startFen: '8/8/8/5p2/8/2k4p/4K2P/8 w - - 0 1',
-    moves: ['e2e3', 'c3c2', 'e3e2', 'c2c1', 'e2e1', 'c1b2', 'e1d2'],
-    coachText: {
-      1: paragraphs('One thing changed: Black’s king is on c3.', 'Going to f2 was right before, but here it loses.', 'Use the pattern: the partner of c3 is two files to the right, on the same rank. This is the only drawing move.', 'Play Ke3.'),
-      3: paragraphs('Black’s king went to c2.', 'Its partner is e2.', 'Play Ke2.'),
-      5: paragraphs('Black’s king went to c1.', 'Its partner is e1.', 'Play Ke1.'),
-      7: paragraphs('Black’s king went to b2.', 'Its partner is d2.', 'Play Kd2.'),
-    },
-    visuals: {
-      1: { arrows: [{ from: 'e2', to: 'e3', color: 'green' }], squares: [{ square: 'c3', color: 'yellow' }, { square: 'e3', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
-      3: { arrows: [{ from: 'e3', to: 'e2', color: 'green' }], squares: [{ square: 'c2', color: 'yellow' }, { square: 'e2', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
-      5: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: [{ square: 'c1', color: 'yellow' }, { square: 'e1', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
-      7: { arrows: [{ from: 'e1', to: 'd2', color: 'green' }], squares: [{ square: 'b2', color: 'yellow' }, { square: 'd2', color: 'blue' }], note: 'Yellow is Black’s king. Blue is its partner square.' },
-    },
-    refutations: {
-      1: {
-        e2f2: { text: paragraphs('That was the answer when Black’s king stood on e4.', 'Here it loses: the map moves with the enemy king.'), reply: 'c3d2' },
-      },
-    },
-    completionText: paragraphs('A draw.', 'The squares changed, but the pattern did not: two files to the right, on the same rank.', 'Do not memorise one square. Learn the map.'),
-  },
-  {
-    id: 'corresponding-squares-4',
-    practiceEligible: true,
-    keyMoves: [1],
-    learnerSide: 'black',
-    distinctnessNote: 'The other side: after White’s Kd2, Black punishes the wrong square with Kf3, wins the h-pawn and queens.',
-    startFen: '8/8/8/5p2/4k3/7p/3K3P/8 b - - 1 1',
-    moves: ['e4f3', 'd2e1', 'f3g2', 'e1e2', 'g2h2', 'e2f2', 'f5f4', 'f2f3', 'h2g1', 'f3f4', 'h3h2', 'f4g3', 'h2h1q'],
-    coachText: {
-      1: paragraphs('Now you are Black, and White has just played Kd2.', 'White’s king is on the wrong square. Head for g2. This is the only winning move.', 'Play Kf3.'),
-      3: paragraphs('Attack the h-pawn.', 'Play Kg2.'),
-      5: paragraphs('Take it.', 'Play Kxh2.'),
-      7: paragraphs('Push your f-pawn to keep White’s king busy.', 'Play f4.'),
-      9: paragraphs('Clear the way for your h-pawn.', 'Play Kg1.'),
-      11: paragraphs('White took on f4, but your h-pawn is free.', 'Play h2.'),
-      13: paragraphs('Promote.', 'Play h1=Q.'),
-    },
-    visuals: {
-      1: { arrows: [{ from: 'e4', to: 'f3', color: 'green' }, { from: 'f3', to: 'g2', color: 'blue' }], squares: [{ square: 'h2', color: 'red' }], note: 'Blue is your route to g2. Red is the target.' },
-      3: { arrows: [{ from: 'f3', to: 'g2', color: 'green' }], squares: [{ square: 'h2', color: 'red' }], note: 'Red is the target.' },
-      5: { arrows: [{ from: 'g2', to: 'h2', color: 'green' }], note: 'Green takes the pawn.' },
-      7: { arrows: [{ from: 'f5', to: 'f4', color: 'green' }], note: 'Green pushes the f-pawn.' },
-      9: { arrows: [{ from: 'h2', to: 'g1', color: 'green' }], squares: [{ square: 'h2', color: 'blue' }], note: 'Blue is your h-pawn’s next square.' },
-      11: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], note: 'Green advances the pawn.' },
-      13: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }], note: 'Green promotes the pawn.' },
-    },
-    completionText: paragraphs('You win.', 'One wrong square from White let your king through.', 'In these positions the defender has to find the partner square every move, and the attacker only needs one slip.'),
+    completionText: paragraphs('A draw.', 'Every time Black’s king moved, you answered on its corresponding square.', 'Keep access to your square, and never be the one forced to leave it.'),
   },
 ].map((scene, index, all) => ({
   name: 'Corresponding Squares',

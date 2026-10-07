@@ -23,7 +23,8 @@ import { spareTempoScenes } from './lessons/spare-tempo-moves.mjs';
 const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, spareTempoScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes, retiScenes];
 const scenes = rows.flat();
 const lines = scenes.map((scene) => buildSequenceLine(scene));
-await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })));
+// skipGate scenes are beyond the tablebase; their lines come from the course author.
+await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));
 saveTbCache();
 
 const course = {
