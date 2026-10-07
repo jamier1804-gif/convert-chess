@@ -28,7 +28,7 @@ export const connectedPassedPawnScenes = [
       1: paragraphs('Welcome to Connected Passed Pawns.', 'Two pawns on neighbouring files can protect each other, but only if they stay together.', 'You are Black. Your front pawn is on h3, and the rear pawn is on g5.', 'The natural move is to push the front pawn closer to queening. Test it.', 'Play h2.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], squares: [{ square: 'g5', color: 'yellow' }], note: 'Yellow is the rear pawn, too far back to help.' },
+      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }] },
     },
     completionText: paragraphs('White took the pawn, and it is a draw.', 'Your g-pawn was too far back to protect h2.', 'The front pawn ran away from its partner and was lost.'),
   },
@@ -47,10 +47,10 @@ export const connectedPassedPawnScenes = [
       13: paragraphs('White took the h-pawn, but your g-pawn is free.', 'Play g1=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g5', to: 'g4', color: 'green' }], squares: [{ square: 'h3', color: 'blue' }], note: 'Blue is the front pawn, waiting for its partner.' },
-      3: { arrows: [{ from: 'g4', to: 'g3', color: 'green' }], squares: [{ square: 'h3', color: 'blue' }], note: 'Blue is the front pawn. The rear pawn joins it.' },
+      1: { arrows: [{ from: 'g5', to: 'g4', color: 'green' }] },
+      3: { arrows: [{ from: 'g4', to: 'g3', color: 'green' }], note: 'The rear pawn joins the front pawn on h3.' },
       5: { arrows: [{ from: 'g3', to: 'g2', color: 'green' }, { from: 'h3', to: 'g2', color: 'blue' }], note: 'Blue shows the h3 pawn protecting g2.' },
-      7: { arrows: [{ from: 'h4', to: 'g4', color: 'green' }], squares: [{ square: 'g2', color: 'yellow' }], note: 'Yellow is the pawn your king will support.' },
+      7: { arrows: [{ from: 'h4', to: 'g4', color: 'green' }] },
       9: { arrows: [{ from: 'g4', to: 'f3', color: 'green' }, { from: 'f3', to: 'g2', color: 'blue' }], note: 'Blue shows your king protecting g2.' },
       11: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }], squares: [{ square: 'g1', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
       13: { arrows: [{ from: 'g2', to: 'g1', color: 'green' }], note: 'Green promotes the pawn.' },
@@ -77,9 +77,9 @@ export const connectedPassedPawnScenes = [
       11: paragraphs('White took the h-pawn, but your g-pawn is free.', 'Play g1=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g4', to: 'g3', color: 'green' }], squares: [{ square: 'h3', color: 'blue' }, { square: 'h2', color: 'red' }], note: 'Blue is the front pawn. Red is h2, which would be unprotected.' },
+      1: { arrows: [{ from: 'g4', to: 'g3', color: 'green' }], squares: [{ square: 'h2', color: 'red' }], note: 'Red is h2, which would be unprotected.' },
       3: { arrows: [{ from: 'g3', to: 'g2', color: 'green' }, { from: 'h3', to: 'g2', color: 'blue' }], note: 'Blue shows the h3 pawn protecting g2.' },
-      5: { arrows: [{ from: 'h4', to: 'g4', color: 'green' }], squares: [{ square: 'g2', color: 'yellow' }], note: 'Yellow is the pawn your king will support.' },
+      5: { arrows: [{ from: 'h4', to: 'g4', color: 'green' }] },
       7: { arrows: [{ from: 'g4', to: 'f3', color: 'green' }, { from: 'f3', to: 'g2', color: 'blue' }], note: 'Blue shows your king protecting g2.' },
       9: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }], squares: [{ square: 'g1', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
       11: { arrows: [{ from: 'g2', to: 'g1', color: 'green' }], note: 'Green promotes the pawn.' },
@@ -104,7 +104,7 @@ export const connectedPassedPawnScenes = [
       7: paragraphs('The front pawn can advance again: on c2 it is protected by b3.', 'Play c2+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'b5', to: 'b4', color: 'green' }], squares: [{ square: 'c4', color: 'blue' }, { square: 'c3', color: 'red' }], note: 'Blue is the front pawn. Red is c3, unprotected until b4 arrives.' },
+      1: { arrows: [{ from: 'b5', to: 'b4', color: 'green' }], squares: [{ square: 'c3', color: 'red' }], note: 'Red is c3, unprotected until b4 arrives.' },
       3: { arrows: [{ from: 'c4', to: 'c3', color: 'green' }, { from: 'b4', to: 'c3', color: 'blue' }], note: 'Blue shows the b4 pawn protecting c3.' },
       5: { arrows: [{ from: 'b4', to: 'b3', color: 'green' }], squares: [{ square: 'c2', color: 'red' }], note: 'Red is c2, unprotected until b3 arrives.' },
       7: { arrows: [{ from: 'c3', to: 'c2', color: 'green' }, { from: 'b3', to: 'c2', color: 'blue' }], note: 'Blue shows the b3 pawn protecting c2.' },

@@ -29,8 +29,8 @@ export const creatingPassedPawnScenes = [
       3: paragraphs('Black answered by pushing to g4.', 'That one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.', 'Test whether the h-pawn can break through anyway.', 'Play h3.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g2', to: 'g3', color: 'green' }], squares: [{ square: 'g5', color: 'red' }], note: 'Red is Black’s only pawn. Green is the move we are testing.' },
-      3: { squares: [{ square: 'g4', color: 'red' }, { square: 'h3', color: 'yellow' }], arrows: [{ from: 'g4', to: 'h3', color: 'red' }], note: 'Red is the blocker on g4. It also attacks h3, in yellow.' },
+      1: { arrows: [{ from: 'g2', to: 'g3', color: 'green' }] },
+      3: { squares: [{ square: 'h3', color: 'yellow' }], arrows: [{ from: 'g4', to: 'h3', color: 'red' }], note: 'Red shows the g4 blocker attacking h3, in yellow.' },
     },
     completionText: paragraphs('The majority is frozen, and Black’s pawn has broken through instead.', 'g3 already gave away the win: Black’s reply blocked g3 and attacked h3 at the same time.', 'A majority only works if you keep the flexibility to create a lever later.'),
   },
@@ -46,7 +46,7 @@ export const creatingPassedPawnScenes = [
     },
     visuals: {
       1: { arrows: [{ from: 'h2', to: 'h4', color: 'green' }, { from: 'g5', to: 'h4', color: 'red' }], note: 'Green is the move we are testing. Red shows Black’s pawn can capture on h4.' },
-      3: { squares: [{ square: 'h4', color: 'red' }, { square: 'g2', color: 'yellow' }], note: 'Red is Black’s pawn on h4. Your g-pawn, in yellow, cannot reach it.' },
+      3: { arrows: [{ from: 'g2', to: 'g3', color: 'green' }], note: 'Your g-pawn is too far back to recapture on h4.' },
     },
     completionText: paragraphs('Too early.', 'h4 made contact before the g-pawn was close enough to recapture.', 'So g3 lets Black freeze your pawns, and h4 lets Black capture before the g-pawn can help.', 'The right first move has to solve both problems.'),
   },
@@ -107,7 +107,7 @@ export const creatingPassedPawnScenes = [
       7: paragraphs('Black took on a4.', 'Recapture with the b-pawn, and your a-pawn is passed.', 'Play bxa4.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'a2', to: 'a3', color: 'green' }], squares: [{ square: 'b4', color: 'blue' }, { square: 'b5', color: 'red' }], note: 'Red is Black’s pawn. Blue is b4, which your a3-pawn will guard.' },
+      1: { arrows: [{ from: 'a2', to: 'a3', color: 'green' }], squares: [{ square: 'b4', color: 'blue' }], note: 'Blue is b4, which your a3-pawn will guard.' },
       3: { arrows: [{ from: 'b2', to: 'b3', color: 'green' }, { from: 'a3', to: 'b4', color: 'blue' }], note: 'Blue shows your a3-pawn guarding b4.' },
       5: { arrows: [{ from: 'a3', to: 'a4', color: 'green' }, { from: 'b3', to: 'a4', color: 'blue' }], note: 'Blue shows your b3-pawn ready to recapture on a4.' },
       7: { arrows: [{ from: 'b3', to: 'a4', color: 'green' }], note: 'Green is the recapture.' },
@@ -140,7 +140,7 @@ export const creatingPassedPawnScenes = [
       3: { arrows: [{ from: 'g2', to: 'g4', color: 'green' }, { from: 'h4', to: 'g5', color: 'blue' }], note: 'Blue shows your h4-pawn controlling g5.' },
       5: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }, { from: 'g4', to: 'h5', color: 'blue' }], note: 'Blue shows your g4-pawn ready to recapture.' },
       7: { arrows: [{ from: 'g4', to: 'h5', color: 'green' }], note: 'Green is the only recapture that holds.' },
-      9: { arrows: [{ from: 'b3', to: 'b4', color: 'green' }], squares: [{ square: 'b5', color: 'red' }], note: 'Red is Black’s queenside pawn, your king’s target.' },
+      9: { arrows: [{ from: 'b3', to: 'b4', color: 'green' }] },
       11: { arrows: [{ from: 'b4', to: 'b5', color: 'green' }], note: 'Green takes Black’s last pawn.' },
     },
     refutations: {
@@ -165,7 +165,7 @@ export const creatingPassedPawnScenes = [
       3: paragraphs('White’s king came to g6, but your king guards f6.', 'Now the g-pawn can advance. Spielmann resigned after this move.', 'Play g4.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'd6', to: 'e5', color: 'green' }], squares: [{ square: 'f6', color: 'blue' }, { square: 'f5', color: 'blue' }, { square: 'g6', color: 'red' }], note: 'Blue are the squares your king will guard. Red is the square White’s king is heading for.' },
+      1: { arrows: [{ from: 'd6', to: 'e5', color: 'green' }], squares: [{ square: 'f5', color: 'blue' }, { square: 'g6', color: 'red' }], note: 'Blue are the squares your king will guard. Red is the square White’s king is heading for.' },
       3: { arrows: [{ from: 'g5', to: 'g4', color: 'green' }, { from: 'e5', to: 'f6', color: 'blue' }], note: 'Blue shows your king guarding f6, so the g-pawn is free to advance.' },
     },
     refutations: {
@@ -189,10 +189,10 @@ export const creatingPassedPawnScenes = [
       9: paragraphs('Take the pawn. Your g-pawn is now passed, with your king beside it.', 'Play Kxh6.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }], squares: [{ square: 'h6', color: 'red' }], note: 'Red is Black’s pawn. After h5 it can never move again.' },
-      3: { arrows: [{ from: 'e7', to: 'f6', color: 'green' }], squares: [{ square: 'h6', color: 'red' }], note: 'Red is the fixed pawn your king is heading for.' },
+      1: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }], note: 'After h5, Black’s h6 pawn can never move again.' },
+      3: { arrows: [{ from: 'e7', to: 'f6', color: 'green' }] },
       5: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], note: 'Green keeps Black’s king in the corner.' },
-      7: { arrows: [{ from: 'f7', to: 'g6', color: 'green' }], squares: [{ square: 'h6', color: 'red' }], note: 'Red is the pawn your king attacks next.' },
+      7: { arrows: [{ from: 'f7', to: 'g6', color: 'green' }] },
       9: { arrows: [{ from: 'g6', to: 'h6', color: 'green' }], note: 'Green wins the blocker.' },
     },
     refutations: {
@@ -215,7 +215,7 @@ export const creatingPassedPawnScenes = [
       7: paragraphs('Black did not take on g5.', 'Take on h6, and your h-pawns are passed, with Black’s king far away.', 'Play gxh6.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'b2', to: 'b4', color: 'green' }], squares: [{ square: 'b5', color: 'red' }], note: 'Red is Black’s b-pawn. After b4 it is blocked for good.' },
+      1: { arrows: [{ from: 'b2', to: 'b4', color: 'green' }], note: 'After b4, Black’s b5 pawn is blocked for good.' },
       3: { arrows: [{ from: 'h3', to: 'g3', color: 'green' }], note: 'Green brings the king toward the kingside pawns.' },
       5: { arrows: [{ from: 'g4', to: 'g5', color: 'green' }, { from: 'h6', to: 'g5', color: 'red' }], note: 'Red is Black’s possible capture.' },
       7: { arrows: [{ from: 'g5', to: 'h6', color: 'green' }], note: 'Green captures and leaves you with passed pawns.' },

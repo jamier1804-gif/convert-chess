@@ -29,9 +29,9 @@ export const pawnRaceScenes = [
       5: paragraphs('White promoted first. Your queen arrives one move later.', 'Play h1=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [{ square: 'c6', color: 'red' }], note: 'Red is White’s pawn, which the king is trying to stop.' },
+      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }] },
       3: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], squares: [{ square: 'c8', color: 'red' }], note: 'Red is White’s promotion square, one move away.' },
-      5: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }], squares: [{ square: 'c8', color: 'red' }], note: 'Red is White’s new queen.' },
+      5: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }] },
     },
     completionText: paragraphs('It is only a draw.', 'The king move cost a tempo, so White queened first and your queen arrived too late to win.'),
   },
@@ -105,7 +105,7 @@ export const pawnRaceScenes = [
       3: paragraphs('Your queen arrives first.', 'Play c8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], squares: [{ square: 'h3', color: 'red' }], note: 'Red is Black’s pawn, also two pushes from promotion.' },
+      1: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }] },
       3: { arrows: [{ from: 'c7', to: 'c8', color: 'green' }, { from: 'h1', to: 'd5', color: 'red' }], note: 'Red shows the check Black’s queen will give when it arrives on h1.' },
     },
     completionText: paragraphs('A draw.', 'You queened first, but Black’s queen then arrives with check, so neither side gains the decisive tempo.'),

@@ -94,7 +94,7 @@ export const correspondingSquaresScenes = [
       13: paragraphs('Promote.', 'Play e8=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [...pair('f6', 'd5'), { square: 'e6', color: 'red' }], note: 'Yellow is the pair. Red is the pawn you attack.' },
+      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [...pair('f6', 'd5')] },
       3: { arrows: [{ from: 'f7', to: 'f6', color: 'green' }], note: 'Black is on d5, so you step onto f6 second.' },
       5: { arrows: [{ from: 'f6', to: 'e6', color: 'green' }], note: 'Green takes the pawn.' },
       7: { arrows: [{ from: 'e6', to: 'f7', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }, { square: 'e8', color: 'blue' }], note: 'Blue shows the squares your king will cover.' },
@@ -131,7 +131,7 @@ export const correspondingSquaresScenes = [
       21: paragraphs('Promote.', 'Play e1=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'c5', to: 'd4', color: 'green' }], squares: [...pair('f6', 'd5'), { square: 'e5', color: 'red' }], note: 'Yellow is the pair. Red is the pawn you attack.' },
+      1: { arrows: [{ from: 'c5', to: 'd4', color: 'green' }], squares: [...pair('f6', 'd5')] },
       3: { arrows: [{ from: 'd4', to: 'd5', color: 'green' }], note: 'White is on f6, so you step onto d5 second.' },
       5: { arrows: [{ from: 'd5', to: 'e5', color: 'green' }], note: 'Green takes the pawn.' },
       7: { arrows: [{ from: 'e5', to: 'e4', color: 'green' }] },
@@ -169,7 +169,7 @@ export const correspondingSquaresScenes = [
       1: { arrows: [{ from: 'e2', to: 'e3', color: 'green' }], squares: [{ square: 'd5', color: 'yellow' }], note: 'Yellow is d5, Black’s answer to e3.' },
       3: { arrows: [{ from: 'e3', to: 'd2', color: 'green' }, { from: 'd5', to: 'd4', color: 'red' }], note: 'Red is Black’s capture.' },
       5: { arrows: [{ from: 'd2', to: 'e2', color: 'green' }, { from: 'e4', to: 'e1', color: 'red' }], note: 'Red is the road of Black’s e-pawn.' },
-      7: { arrows: [{ from: 'e2', to: 'f3', color: 'green' }], squares: [{ square: 'e3', color: 'red' }], note: 'Red is Black’s e-pawn.' },
+      7: { arrows: [{ from: 'e2', to: 'f3', color: 'green' }] },
       9: { arrows: [{ from: 'f3', to: 'g2', color: 'green' }], squares: [{ square: 'e2', color: 'blue' }], note: 'Blue is the square Black’s king guards.' },
       11: { arrows: [{ from: 'g2', to: 'f2', color: 'green' }], squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' },
       13: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }], squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' },
@@ -195,7 +195,7 @@ export const correspondingSquaresScenes = [
     },
     visuals: {
       1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. From d2 you keep access to e3.' },
-      3: { arrows: [{ from: 'd2', to: 'e3', color: 'green' }], squares: [{ square: 'e4', color: 'red' }], note: 'Red is the pawn Black can no longer hold.' },
+      3: { arrows: [{ from: 'd2', to: 'e3', color: 'green' }] },
       5: { arrows: [{ from: 'e3', to: 'e4', color: 'green' }], note: 'Green takes the pawn.' },
       7: { arrows: [{ from: 'd4', to: 'd5', color: 'green' }, { from: 'd5', to: 'd8', color: 'blue' }], note: 'Blue is your pawn’s road.' },
       9: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }], squares: [{ square: 'd6', color: 'blue' }], note: 'Blue is the square your king covers next.' },
@@ -276,8 +276,8 @@ export const correspondingSquaresScenes = [
       3: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }] },
       5: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }] },
       7: { arrows: [{ from: 'f2', to: 'f1', color: 'green' }] },
-      9: { arrows: [{ from: 'f1', to: 'f2', color: 'green' }], squares: [{ square: 'f4', color: 'red' }], note: 'Red is the pawn Black just pushed.' },
-      11: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }], squares: [{ square: 'f4', color: 'red' }], note: 'Red is the f4 pawn, your next target.' },
+      9: { arrows: [{ from: 'f1', to: 'f2', color: 'green' }] },
+      11: { arrows: [{ from: 'f2', to: 'f3', color: 'green' }] },
       13: { arrows: [{ from: 'f3', to: 'f4', color: 'green' }], note: 'Green takes the pawn.' },
     },
     refutations: {

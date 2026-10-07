@@ -31,10 +31,10 @@ function line(overrides: Partial<Line> = {}): Line {
 }
 
 describe('lessonVisuals', () => {
-  it('fills the complete rule-of-the-square zone, without painting the defending king', () => {
+  it('fills the empty squares of the rule-of-the-square zone, never a piece', () => {
     const visual = lessonVisuals('square-of-the-pawn', line(), 0, 0);
     expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b6', brush: 'g' }]);
-    expect(visual?.squares).toHaveLength(16);
+    expect(visual?.squares).toHaveLength(15); // 16-cell square minus the pawn's own b5
     expect(visual?.squares).toContainEqual({
       square: 'e7',
       brush: 'y',
@@ -51,7 +51,7 @@ describe('lessonVisuals', () => {
 
   it('highlights Rule of the Square levels inside Pawn Endgame Fundamentals', () => {
     const visual = lessonVisuals('pawn-endgame-fundamentals', line({ id: 'rule-of-the-square-box' }), 0, 0);
-    expect(visual?.squares).toHaveLength(16);
+    expect(visual?.squares).toHaveLength(15);
   });
 
   it('moves a starting pawn\'s box forward one rank to account for its double step', () => {
@@ -390,8 +390,8 @@ describe('lessonVisuals', () => {
     expect(visual?.squares).toEqual([]);
     expect(visual?.note).toContain('skewer');
   });
-  // The highlight rule for every shipped course: paint squares that matter,
-  // never a king, never the square the green arrow already points to, and
+  // The highlight rule for every shipped course: highlights go on empty
+  // squares only, never on the square the green arrow already points to, and
   // at most three per step. The rule-of-the-square box is the one zone that
   // is itself the concept.
   it('follows the highlight rules on every step of every shipped course', () => {
@@ -408,7 +408,7 @@ describe('lessonVisuals', () => {
           const zone = lesson.id.startsWith('rule-of-the-square-');
           if (!zone) expect(visual.squares.length, where).toBeLessThanOrEqual(3);
           for (const { square } of visual.squares) {
-            expect(board.get(square as Parameters<Chess['get']>[0])?.type, `${where}: king on ${square}`).not.toBe('k');
+            expect(board.get(square as Parameters<Chess['get']>[0]), `${where}: piece on ${square}`).toBeUndefined();
             if (!zone) expect(greenDests.has(square), `${where}: ${square} is the arrow's own target`).toBe(false);
           }
         }

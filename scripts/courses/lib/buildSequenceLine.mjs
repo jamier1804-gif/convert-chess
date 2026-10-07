@@ -12,10 +12,9 @@ export const paragraphs = (...sentences) => sentences.join('\n\n');
 const SQUARE = /^[a-h][1-8]$/;
 const COLORS = new Set(['green', 'blue', 'red', 'yellow']);
 
-// Highlighted squares are for squares that matter, not for pointing at
-// pieces the learner can already see. A highlight must not sit under a king,
-// must not repeat the square a green arrow already points to, and a step has
-// at most MAX_SQUARES of them.
+// Highlights visualise concepts on empty squares: a piece is already visible,
+// so a highlight never sits under one. It must not repeat the square a green
+// arrow already points to, and a step has at most MAX_SQUARES of them.
 const MAX_SQUARES = 3;
 
 // Overlays name real squares and colours, and follow the highlight rules
@@ -31,7 +30,7 @@ function checkVisuals(id, ply, visuals, fenBefore) {
   if (squares.length > MAX_SQUARES) fail(`${squares.length} highlighted squares; at most ${MAX_SQUARES}`);
   for (const item of squares) {
     if (!SQUARE.test(item.square) || !COLORS.has(item.color)) fail(`bad square ${JSON.stringify(item)}`);
-    if (board.get(item.square)?.type === 'k') fail(`highlights the king on ${item.square}; highlight squares that matter, not pieces`);
+    if (board.get(item.square)) fail(`highlights ${item.square}, which has a piece on it; highlight empty squares only`);
     if (greenDests.has(item.square)) fail(`highlights ${item.square}, which the green arrow already points to`);
   }
   return visuals;

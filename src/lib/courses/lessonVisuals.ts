@@ -88,9 +88,11 @@ function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
   // draw the six-by-six box from rank 3, not a misleading six-by-seven
   // rectangle that includes the pawn's original rank.
   const squareStartRank = pawnRank === 2 ? 3 : pawnRank;
+  const occupied = new Set(pieces.map((piece) => piece.square));
   for (let rank = squareStartRank; rank <= 8; rank += 1) {
     for (let file = fromFile; file <= toFile; file += 1) {
-      squares.push({ square: square(file, rank), brush: 'y', fill: true });
+      // Highlights go on empty squares only; the pieces inside are visible.
+      if (!occupied.has(square(file, rank))) squares.push({ square: square(file, rank), brush: 'y', fill: true });
     }
   }
   const kingInside = kingFile >= fromFile && kingFile <= toFile && kingRank >= squareStartRank;
@@ -268,7 +270,9 @@ function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
     return { arrows: [arrow], squares: [], note: '' };
   }
 
+  const occupied = new Set(piecesFromFen(step.fenBefore).map((piece) => piece.square));
   const squares: Square[] = Array.from(namedSquares)
+    .filter((sq) => !occupied.has(sq))
     .sort()
     .map((sq) => ({ square: sq, brush: 'y', fill: true }));
 

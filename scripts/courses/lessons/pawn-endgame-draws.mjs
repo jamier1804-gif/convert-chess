@@ -149,7 +149,7 @@ export const pawnEndgameDrawsScenes = [
       7: paragraphs('Black pushed with check.', 'Step back in front of the pawn, with Black to move.', 'Play Kg1.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'f3', to: 'g2', color: 'green' }], squares: [{ square: 'g3', color: 'red' }], note: 'Red is the pawn you have to stop.' },
+      1: { arrows: [{ from: 'f3', to: 'g2', color: 'green' }] },
       3: { arrows: [{ from: 'g2', to: 'g1', color: 'green' }], squares: [{ square: 'f1', color: 'blue' }, { square: 'h1', color: 'blue' }], note: 'Blue shows where you can meet Black’s king.' },
       5: { arrows: [{ from: 'g1', to: 'h1', color: 'green' }] },
       7: { arrows: [{ from: 'h1', to: 'g1', color: 'green' }] },

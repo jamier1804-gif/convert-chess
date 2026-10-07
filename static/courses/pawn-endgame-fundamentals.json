@@ -2051,14 +2051,7 @@
                 "to": "g3",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "g5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s only pawn. Green is the move we are testing."
+            ]
           }
         },
         {
@@ -2083,10 +2076,6 @@
           "visuals": {
             "squares": [
               {
-                "square": "g4",
-                "color": "red"
-              },
-              {
                 "square": "h3",
                 "color": "yellow"
               }
@@ -2098,7 +2087,7 @@
                 "color": "red"
               }
             ],
-            "note": "Red is the blocker on g4. It also attacks h3, in yellow."
+            "note": "Red shows the g4 blocker attacking h3, in yellow."
           }
         },
         {
@@ -2175,17 +2164,14 @@
           ],
           "coachText": "Black took on h4.\n\nYour g-pawn on g2 is too far back to recapture there.\n\nSee what happens when it comes forward now.\n\nPlay g3.",
           "visuals": {
-            "squares": [
+            "arrows": [
               {
-                "square": "h4",
-                "color": "red"
-              },
-              {
-                "square": "g2",
-                "color": "yellow"
+                "from": "g2",
+                "to": "g3",
+                "color": "green"
               }
             ],
-            "note": "Red is Black’s pawn on h4. Your g-pawn, in yellow, cannot reach it."
+            "note": "Your g-pawn is too far back to recapture on h4."
           }
         },
         {
@@ -2567,13 +2553,9 @@
               {
                 "square": "b4",
                 "color": "blue"
-              },
-              {
-                "square": "b5",
-                "color": "red"
               }
             ],
-            "note": "Red is Black’s pawn. Blue is b4, which your a3-pawn will guard."
+            "note": "Blue is b4, which your a3-pawn will guard."
           },
           "refutations": {
             "b2b3": {
@@ -2896,14 +2878,7 @@
                 "to": "b4",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "b5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s queenside pawn, your king’s target."
+            ]
           }
         },
         {
@@ -2994,10 +2969,6 @@
               }
             ],
             "squares": [
-              {
-                "square": "f6",
-                "color": "blue"
-              },
               {
                 "square": "f5",
                 "color": "blue"
@@ -3095,13 +3066,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "h6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s pawn. After h5 it can never move again."
+            "note": "After h5, Black’s h6 pawn can never move again."
           },
           "refutations": {
             "g4g5": {
@@ -3139,14 +3104,7 @@
                 "to": "f6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "h6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the fixed pawn your king is heading for."
+            ]
           }
         },
         {
@@ -3214,14 +3172,7 @@
                 "to": "g6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "h6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn your king attacks next."
+            ]
           }
         },
         {
@@ -3295,13 +3246,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s b-pawn. After b4 it is blocked for good."
+            "note": "After b4, Black’s b5 pawn is blocked for good."
           },
           "refutations": {
             "g4g5": {
@@ -3820,14 +3765,7 @@
                 "to": "g5",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "h4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s h-pawn, your king’s new target."
+            ]
           }
         },
         {
@@ -3859,14 +3797,7 @@
                 "to": "h4",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "e6",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is your e-pawn, which keeps Black’s king busy."
+            ]
           }
         },
         {
@@ -4312,13 +4243,9 @@
               {
                 "square": "e5",
                 "color": "blue"
-              },
-              {
-                "square": "h4",
-                "color": "red"
               }
             ],
-            "note": "Blue is e5, which your king will protect. Red is Black’s h-pawn."
+            "note": "Blue is e5, which your king will protect."
           },
           "refutations": {
             "e4e5": {
@@ -5307,14 +5234,7 @@
                 "to": "f7",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s pawn, which the king is trying to stop."
+            ]
           }
         },
         {
@@ -5379,14 +5299,7 @@
                 "to": "h1",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c8",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s new queen."
+            ]
           }
         }
       ],
@@ -5736,14 +5649,7 @@
                 "to": "c7",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "h3",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s pawn, also two pushes from promotion."
+            ]
           }
         },
         {

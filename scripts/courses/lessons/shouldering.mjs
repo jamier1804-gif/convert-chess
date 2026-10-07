@@ -67,7 +67,7 @@ export const shoulderingScenes = [
     },
     visuals: {
       1: { arrows: [{ from: 'c6', to: 'b7', color: 'green' }], squares: [{ square: 'c7', color: 'blue' }, { square: 'c8', color: 'blue' }], note: 'Blue shows the squares your king takes away from Black’s king.' },
-      3: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], squares: [{ square: 'd5', color: 'red' }], note: 'Red is Black’s pawn, two moves behind yours.' },
+      3: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }] },
       5: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'c7', color: 'blue' }, { square: 'c8', color: 'blue' }], note: 'Blue shows the squares your king still covers.' },
       7: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], note: 'Green advances the pawn.' },
       9: { arrows: [{ from: 'a7', to: 'a8', color: 'green' }], note: 'Green promotes the pawn.' },
@@ -120,11 +120,11 @@ export const shoulderingScenes = [
       9: paragraphs('Back in front of the pawn. This is the only drawing move.', 'Play Ke1.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'e2', to: 'e3', color: 'green' }, { from: 'c3', to: 'd3', color: 'red' }], squares: [{ square: 'g3', color: 'yellow' }], note: 'Red is the route Black’s king wants. Yellow is the pawn you must ignore.' },
+      1: { arrows: [{ from: 'e2', to: 'e3', color: 'green' }, { from: 'c3', to: 'd3', color: 'red' }], note: 'Red is the route Black’s king wants.' },
       3: { arrows: [{ from: 'e3', to: 'e2', color: 'green' }], squares: [{ square: 'd2', color: 'blue' }, { square: 'd1', color: 'blue' }], note: 'Blue shows squares your king keeps from Black’s king.' },
-      5: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: [{ square: 'e4', color: 'red' }], note: 'Red is the advancing pawn.' },
+      5: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }] },
       7: { arrows: [{ from: 'e1', to: 'd1', color: 'green' }], note: '' },
-      9: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }], squares: [{ square: 'e3', color: 'red' }], note: 'Red is the pawn, two steps from promotion.' },
+      9: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }] },
     },
     refutations: {
       1: {
