@@ -1,100 +1,306 @@
-// Outflanking: when the defending king blocks one side, step round it on
-// the other side, one square at a time, until you reach the target.
+// Outflanking: gain the opposition first; when the enemy king gives way to
+// one side, invade on the other side.
 //
-// Anchor: pawns fixed on e5/e6; White Kc5, Black Kd7 (just gave way from c7);
-// White to move. Kd4, following Black's king, draws; Kb6 goes round the far
-// side and the dance Kc6, Kc7, Kd6, Kd7 wins e6. Changed variable: Black's
-// king stepped to b7 instead, so Kd6 walks straight in. Real games:
-// Botvinnik–Flohr, USSR Championship 1944 (Kf5 draws, Kd5 and Kc6 win) and
-// Anand–Mariotti, Thessaloniki Olympiad 1988 (Kg4 draws, Ke3 wins). Every
-// claim is checked by scripts/courses/lib/verifyLesson.mjs.
+// Follows a video lesson, line for line, as supplied by the course author.
+// Example 1: Ke6! takes the opposition, ...Kd8 Kf7! outflanks. Example 2:
+// diagonal opposition (Ke5!), and the b5 pawn takes c6 from Black's king.
+// Example 3: the central opposition with Black in zugzwang; with White to
+// move, Ke3? loses to ...Ke5 and Kd3! meets the king. Example 4: h5! passes
+// the move. Example 5: h3! is a reserve tempo. Final example: White's own c6
+// pawn blocks the route; Kd6? and Ke6 only stalemate, c7! clears it. Last:
+// the real games Botvinnik–Flohr 1944 and Anand–Mariotti 1988.
+//
+// Examples 3 to 5 have 8 or 9 pieces, beyond the tablebase, so those scenes
+// carry skipGate: their lines come from the course author. Every other scene
+// goes through scripts/courses/lib/verifyLesson.mjs.
 //
 // Overlay colours: green = the move, blue = support or control, red = threat
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'When the defending king blocks one side, step round it on the other side, one square at a time, until you reach the target.';
-const ANCHOR = '8/3k4/4p3/2K1P3/8/8/8/8 w - - 0 1';
+const SUMMARY = 'Gain the opposition first; when the enemy king gives way to one side, invade on the other side.';
+const CENTRAL = '8/8/1p2k3/1Pp3p1/2P1K1P1/8/8/8 w - - 0 1';
+const OWN_PAWN = '2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1';
 
 export const outflankingScenes = [
   {
     id: 'outflank-round-1',
-    sceneRole: 'experiment',
-    distinctnessNote: 'Experiment: following Black’s king toward the kingside lets it come straight back, and the position is a draw.',
-    startFen: ANCHOR,
-    moves: ['c5d4', 'd7c6', 'd4e4', 'c6c5'],
+    distinctnessNote: 'Example 1: Ke6 puts the king in front of the pawn and takes the opposition; after ...Kd8, Kf7 outflanks and the pawn queens.',
+    startFen: '4k3/8/8/4PK2/8/8/8/8 w - - 0 1',
+    moves: ['f5e6', 'e8d8', 'e6f7', 'd8d7', 'e5e6', 'd7d6', 'e6e7', 'd6d7', 'e7e8q'],
     coachText: {
-      1: paragraphs('Welcome to Outflanking.', 'When the defending king blocks you on one side, step round it on the other side.', 'Your target is the e6 pawn. Black’s king had to give way, and it stepped from c7 to d7.', 'A natural idea is to follow it toward the kingside. Test it.', 'Play Kd4.'),
-      3: paragraphs('Black’s king came straight back to c6.', 'Try to go round the kingside instead.', 'Play Ke4.'),
+      1: paragraphs('Welcome to Outflanking.', 'Outflanking comes after you gain the opposition: when the enemy king steps to one side, your king goes round it on the other side.', 'You are White. First put your king in front of the pawn and take the opposition.', 'Play Ke6.'),
+      3: paragraphs('Black’s king gave way to d8.', 'When the king goes one way, you go the other way.', 'Play Kf7.'),
+      5: paragraphs('You control e6, e7 and e8, the pawn’s key squares.', 'Push with check.', 'Play e6+.'),
+      7: paragraphs('Keep pushing.', 'Play e7.'),
+      9: paragraphs('Promote.', 'Play e8=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'c5', to: 'd4', color: 'green' }] },
-      3: { arrows: [{ from: 'd4', to: 'e4', color: 'green' }], note: '' },
+      1: { arrows: [{ from: 'f5', to: 'e6', color: 'green' }], squares: [{ square: 'e7', color: 'yellow' }], note: 'Yellow is the square between the kings: you take the opposition.' },
+      3: { arrows: [{ from: 'e6', to: 'f7', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }, { square: 'e8', color: 'blue' }], note: 'Blue shows the key squares your king takes over.' },
+      5: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }, { square: 'e8', color: 'blue' }], note: 'Blue shows the squares your king covers.' },
+      7: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], squares: [{ square: 'e8', color: 'blue' }], note: 'Blue is the queening square, covered by your king.' },
+      9: { arrows: [{ from: 'e7', to: 'e8', color: 'green' }] },
     },
-    completionText: paragraphs('A draw.', 'Black’s king kept facing you, and you never got past it.', 'You went toward the side where Black’s king already was.'),
+    completionText: paragraphs('You win.', 'Opposition creates the opportunity; outflanking exploits it.'),
   },
   {
     id: 'outflank-round-2',
-    distinctnessNote: 'The fix: Kb6, round the side Black’s king just left. Each sidestep forces it to give ground again until e6 falls.',
-    startFen: ANCHOR,
-    moves: ['c5b6', 'd7d8', 'b6c6', 'd8e7', 'c6c7', 'e7e8', 'c7d6', 'e8f7', 'd6d7', 'f7f8', 'd7e6', 'f8e8', 'e6f6', 'e8f8', 'e5e6', 'f8e8', 'e6e7', 'e8d7', 'f6f7', 'd7d6', 'e7e8q'],
+    distinctnessNote: 'Example 2: Ke5 takes the diagonal opposition, Kd5 the direct one. The b5 pawn takes c6 from Black’s king, so White goes round with Ke6, wins b6 and promotes.',
+    startFen: '8/2k5/1p6/1P6/5K2/8/8/8 w - - 0 1',
+    moves: ['f4e5', 'c7d7', 'e5d5', 'd7c7', 'd5e6', 'c7b7', 'e6d7', 'b7a7', 'd7c7', 'a7a8', 'c7b6', 'a8b8', 'b6a6', 'b8c7', 'b5b6', 'c7b8', 'b6b7', 'b8c7', 'a6a7', 'c7c6', 'b7b8q'],
     coachText: {
-      1: paragraphs('Same position.', 'Black’s king stepped to d7, toward the kingside.', 'So go round the other side, behind it.', 'Play Kb6.'),
-      3: paragraphs('Black’s king stepped back to d8 to keep you out of c7.', 'Keep going round.', 'Play Kc6.'),
-      5: paragraphs('Black’s king moved to e7 to guard d7 and d6.', 'Step round again.', 'Play Kc7.'),
-      7: paragraphs('Black had to give more ground.', 'Now d6 is free.', 'Play Kd6.'),
-      9: paragraphs('Black’s king is pushed to f7.', 'Keep stepping round.', 'Play Kd7.'),
-      11: paragraphs('Black’s king ran out of squares that guard e6.', 'Take the pawn.', 'Play Kxe6.'),
-      13: paragraphs('Now win with your own pawn. Get your king beside it.', 'Play Kf6.'),
-      15: paragraphs('Your king guards e7. Push.', 'Play e6.'),
-      17: paragraphs('Push again.', 'Play e7.'),
-      19: paragraphs('Cover the promotion square.', 'Play Kf7.'),
-      21: paragraphs('Promote.', 'Play e8=Q.'),
+      1: paragraphs('A new position. Your target is the b6 pawn.', 'Approach it with the opposition. From e5 you take the diagonal opposition.', 'Play Ke5.'),
+      3: paragraphs('Black tries to keep you out.', 'Turn it into direct opposition.', 'Play Kd5.'),
+      5: paragraphs('Black stepped to c7. Your b5 pawn controls c6, so Black’s king cannot use it.', 'Go round on the other side.', 'Play Ke6.'),
+      7: paragraphs('Keep edging round toward b6.', 'Play Kd7.'),
+      9: paragraphs('Keep going.', 'Play Kc7.'),
+      11: paragraphs('Take the pawn.', 'Play Kxb6.'),
+      13: paragraphs('Go to a6, not c6: with a knight pawn near the corner, watch for stalemate tricks.', 'Play Ka6.'),
+      15: paragraphs('Push with check.', 'Play b6+.'),
+      17: paragraphs('Keep pushing.', 'Play b7.'),
+      19: paragraphs('Guard the queening square.', 'Play Ka7.'),
+      21: paragraphs('Promote.', 'Play b8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'c5', to: 'b6', color: 'green' }, { from: 'b6', to: 'c7', color: 'blue' }], note: 'Blue shows your route round the queenside.' },
-      3: { arrows: [{ from: 'b6', to: 'c6', color: 'green' }], squares: [{ square: 'd6', color: 'yellow' }, { square: 'c7', color: 'yellow' }], note: 'Yellow shows the squares you are working toward.' },
-      5: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], squares: [{ square: 'd7', color: 'yellow' }], note: 'Yellow is d7, your next doorway.' },
-      7: { arrows: [{ from: 'c7', to: 'd6', color: 'green' }] },
-      9: { arrows: [{ from: 'd6', to: 'd7', color: 'green' }], note: 'Your king keeps edging round the e6 pawn.' },
-      11: { arrows: [{ from: 'd7', to: 'e6', color: 'green' }], note: '' },
-      13: { arrows: [{ from: 'e6', to: 'f6', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }], note: 'Blue is e7, which your king will guard.' },
-      15: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], note: 'Green advances the pawn.' },
-      17: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], note: 'Green advances the pawn.' },
-      19: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], squares: [{ square: 'e8', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
-      21: { arrows: [{ from: 'e7', to: 'e8', color: 'green' }], note: 'Green promotes the pawn.' },
+      1: { arrows: [{ from: 'f4', to: 'e5', color: 'green' }], squares: [{ square: 'd6', color: 'yellow' }], note: 'Yellow is the square between the kings on the diagonal.' },
+      3: { arrows: [{ from: 'e5', to: 'd5', color: 'green' }], squares: [{ square: 'd6', color: 'yellow' }], note: 'Yellow is the square between the kings: direct opposition.' },
+      5: { arrows: [{ from: 'd5', to: 'e6', color: 'green' }], squares: [{ square: 'c6', color: 'blue' }], note: 'Blue is c6, controlled by your b5 pawn.' },
+      7: { arrows: [{ from: 'e6', to: 'd7', color: 'green' }] },
+      9: { arrows: [{ from: 'd7', to: 'c7', color: 'green' }] },
+      11: { arrows: [{ from: 'c7', to: 'b6', color: 'green' }] },
+      13: { arrows: [{ from: 'b6', to: 'a6', color: 'green' }], squares: [{ square: 'c6', color: 'red' }], note: 'Red is c6, the square to avoid.' },
+      15: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }] },
+      17: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
+      19: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is the queening square your king will cover.' },
+      21: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
     },
-    refutations: {
-      1: {
-        c5d4: { text: paragraphs('That is the move you tested.', 'Black’s king comes back to c6 and keeps facing you.'), reply: 'd7c6' },
-      },
-    },
-    completionText: paragraphs('You win.', 'Every time Black’s king blocked one side, you stepped round the other.', 'That is outflanking: when the defender blocks one side, go round the opposite side.'),
+    completionText: paragraphs('You win.', 'Your b5 pawn took c6 away from Black’s king, and that let you go round.', 'A pawn can control squares and help your king outflank.'),
   },
   {
     id: 'outflank-round-3',
-    practiceEligible: true,
-    distinctnessNote: 'One variable changed: Black’s king stepped to b7, away from the target, so the doorway at d6 is open and you walk straight in.',
-    startFen: '8/1k6/4p3/2K1P3/8/8/8/8 w - - 0 1',
-    moves: ['c5d6', 'b7c8', 'd6e6', 'c8d8', 'e6f7', 'd8d7', 'e5e6', 'd7d6', 'e6e7', 'd6d7', 'e7e8q'],
+    skipGate: true,
+    distinctnessNote: 'Example 3, Black to move: White has the opposition and Black is in zugzwang. Black goes to f6, White invades on the other side with Kd5 and wins the queenside pawns.',
+    startFen: '8/8/1p3k2/1Pp3p1/2P1K1P1/8/8/8 w - - 1 2',
+    moves: ['e4d5', 'f6g6', 'd5c6', 'g6f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
     coachText: {
-      1: paragraphs('One thing changed: Black’s king stepped to b7 instead of d7.', 'It moved away from the target, so the side it left is now open.', 'Walk straight in.', 'Play Kd6.'),
-      3: paragraphs('Take the pawn.', 'Play Kxe6.'),
-      5: paragraphs('Get beside your pawn’s path.', 'Play Kf7.'),
-      7: paragraphs('Your king guards e6 and e7. Push, with check.', 'Play e6+.'),
-      9: paragraphs('Push again.', 'Play e7.'),
-      11: paragraphs('Your king covers e8. Promote, with check.', 'Play e8=Q+.'),
+      1: paragraphs('A new position. Your king was on e4 facing Black’s king on e6, and it was Black’s move.', 'You had the opposition, so Black was in zugzwang: whichever way its king goes, you invade on the other side.', 'Black went to f6, so go the other way.', 'Play Kd5.'),
+      3: paragraphs('Head for the queenside pawns.', 'Play Kc6.'),
+      5: paragraphs('Take the b6 pawn.', 'Play Kxb6.'),
+      7: paragraphs('Now the c5 pawn.', 'Play Kxc5.'),
+      9: paragraphs('Your b-pawn is free.', 'Play b6.'),
+      11: paragraphs('Keep pushing.', 'Play b7.'),
+      13: paragraphs('Promote.', 'Play b8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'c5', to: 'd6', color: 'green' }] },
-      3: { arrows: [{ from: 'd6', to: 'e6', color: 'green' }], note: 'Green takes the pawn.' },
-      5: { arrows: [{ from: 'e6', to: 'f7', color: 'green' }], squares: [{ square: 'e8', color: 'blue' }], note: 'Blue is the promotion square your king will cover.' },
-      7: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }], note: 'Green advances the pawn.' },
-      9: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], note: 'Green advances the pawn.' },
-      11: { arrows: [{ from: 'e7', to: 'e8', color: 'green' }], note: 'Green promotes the pawn.' },
+      1: { arrows: [{ from: 'e4', to: 'd5', color: 'green' }, { from: 'd5', to: 'c6', color: 'blue' }], note: 'Blue shows your road to the queenside pawns.' },
+      3: { arrows: [{ from: 'd5', to: 'c6', color: 'green' }] },
+      5: { arrows: [{ from: 'c6', to: 'b6', color: 'green' }] },
+      7: { arrows: [{ from: 'b6', to: 'c5', color: 'green' }] },
+      9: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }], squares: [{ square: 'b8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      11: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
+      13: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
     },
-    completionText: paragraphs('You win.', 'Black stepped the other way this time, so the open side was right next to the target.', 'Always read which side the defender has just given up.'),
+    completionText: paragraphs('You win.', 'When the king goes one way, you go the other way.'),
+  },
+  {
+    id: 'outflank-round-4',
+    skipGate: true,
+    distinctnessNote: 'Example 3, White to move: Ke3 walks into ...Ke5, and White has to give up the opposition. Black outflanks with ...Kf4, wins the pawns and queens.',
+    startFen: CENTRAL,
+    moves: ['e4e3', 'e6e5', 'e3d3', 'e5f4', 'd3c3', 'f4g4', 'c3d3', 'g4f4', 'd3c3', 'f4e3', 'c3b3', 'e3d3', 'b3a4', 'd3c4', 'a4a3', 'c4b5', 'a3b3', 'b5c6', 'b3c3', 'g5g4', 'c3d3', 'g4g3', 'd3e3', 'g3g2', 'e3d2', 'g2g1q'],
+    coachText: {
+      1: paragraphs('Same position, but now it is your move, so Black has the opposition.', 'You have three natural king moves: d3, e3 and f3.', 'Black is going to answer on e5. Test the natural one first.', 'Play Ke3.'),
+      3: paragraphs('Black answered on e5, and it is your move again.', 'You have to give way.', 'Play Kd3.'),
+      5: paragraphs('Black outflanked you on the other side.', 'Play Kc3.'),
+      7: paragraphs('Black took g4.', 'Play Kd3.'),
+      9: paragraphs('Black’s king heads for your queenside pawns.', 'Play Kc3.'),
+      11: paragraphs('Play Kb3.'),
+      13: paragraphs('Play Ka4.'),
+      15: paragraphs('Black took c4.', 'Play Ka3.'),
+      17: paragraphs('Black took b5 too.', 'Play Kb3.'),
+      19: paragraphs('Black’s g-pawn is running.', 'Play Kc3.'),
+      21: paragraphs('Play Kd3.'),
+      23: paragraphs('Play Ke3.'),
+      25: paragraphs('Too late.', 'Play Kd2.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e4', to: 'e3', color: 'green' }, { from: 'e6', to: 'e5', color: 'red' }], note: 'Red shows Black’s answer.' },
+      3: { arrows: [{ from: 'e3', to: 'd3', color: 'green' }, { from: 'e5', to: 'f4', color: 'red' }], note: 'Red shows Black going round on the other side.' },
+      5: { arrows: [{ from: 'd3', to: 'c3', color: 'green' }] },
+      7: { arrows: [{ from: 'c3', to: 'd3', color: 'green' }] },
+      9: { arrows: [{ from: 'd3', to: 'c3', color: 'green' }] },
+      11: { arrows: [{ from: 'c3', to: 'b3', color: 'green' }] },
+      13: { arrows: [{ from: 'b3', to: 'a4', color: 'green' }] },
+      15: { arrows: [{ from: 'a4', to: 'a3', color: 'green' }] },
+      17: { arrows: [{ from: 'a3', to: 'b3', color: 'green' }] },
+      19: { arrows: [{ from: 'b3', to: 'c3', color: 'green' }, { from: 'g4', to: 'g1', color: 'red' }], note: 'Red is the road of Black’s g-pawn.' },
+      21: { arrows: [{ from: 'c3', to: 'd3', color: 'green' }] },
+      23: { arrows: [{ from: 'd3', to: 'e3', color: 'green' }] },
+      25: { arrows: [{ from: 'e3', to: 'd2', color: 'green' }], squares: [{ square: 'g1', color: 'red' }], note: 'Red is the promotion square.' },
+    },
+    completionText: paragraphs('Black queens and wins.', 'After you went to e3, Black answered on e5, and you had to give up the opposition.'),
+  },
+  {
+    id: 'outflank-round-5',
+    skipGate: true,
+    distinctnessNote: 'Example 3, the correct idea: anticipate ...Ke5. Kd3 lets White meet it with Ke3, restoring the opposition, and the position repeats.',
+    startFen: CENTRAL,
+    moves: ['e4d3', 'e6e5', 'd3e3', 'e5d6', 'e3e4', 'd6e6', 'e4d3'],
+    coachText: {
+      1: paragraphs('Same position.', 'Ask where your king needs to be after Black answers on e5.', 'From d3 or f3 you can meet it on e3.', 'Play Kd3.'),
+      3: paragraphs('Black went to e5.', 'Meet the king and restore the opposition.', 'Play Ke3.'),
+      5: paragraphs('Black stepped back.', 'Take the opposition again.', 'Play Ke4.'),
+      7: paragraphs('Same position, same answer.', 'Play Kd3.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e4', to: 'd3', color: 'green' }], squares: [{ square: 'e3', color: 'blue' }], note: 'Blue is e3, where you meet Black’s king.' },
+      3: { arrows: [{ from: 'd3', to: 'e3', color: 'green' }] },
+      5: { arrows: [{ from: 'e3', to: 'e4', color: 'green' }] },
+      7: { arrows: [{ from: 'e4', to: 'd3', color: 'green' }], squares: [{ square: 'e3', color: 'blue' }], note: 'Blue is e3, where you meet Black’s king.' },
+    },
+    refutations: {
+      1: {
+        e4e3: { text: paragraphs('You tested this already.', 'Black answers on e5, and you have to give up the opposition.'), reply: 'e6e5' },
+      },
+    },
+    completionText: paragraphs('The position repeats: a draw.', 'When you do not have the opposition, ask where your king needs to be after the opponent’s next move.'),
+  },
+  {
+    id: 'outflank-round-6',
+    skipGate: true,
+    distinctnessNote: 'Example 4: the h4 pawn is attacked. h5 passes the move, so Black is in zugzwang; after ...Kf6, Kd5 invades and White promotes.',
+    startFen: '8/8/1p2k2p/1Pp3p1/2P1K1PP/8/8/8 w - - 0 1',
+    moves: ['h4h5', 'e6f6', 'e4d5', 'f6e7', 'd5c6', 'e7f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
+    coachText: {
+      1: paragraphs('Now White has an extra pawn on h4, and it is attacked.', 'Taking on g5 just returns to the last position, with you to move.', 'Instead, pass the move: Black has to move while the centre stays the same.', 'Play h5.'),
+      3: paragraphs('Black gave way to f6.', 'Invade on the other side.', 'Play Kd5.'),
+      5: paragraphs('Head for the queenside pawns.', 'Play Kc6.'),
+      7: paragraphs('Take the b6 pawn.', 'Play Kxb6.'),
+      9: paragraphs('Now the c5 pawn.', 'Play Kxc5.'),
+      11: paragraphs('Your b-pawn is free.', 'Play b6.'),
+      13: paragraphs('Keep pushing.', 'Play b7.'),
+      15: paragraphs('Promote.', 'Play b8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }], note: 'The pawn move passes the turn to Black.' },
+      3: { arrows: [{ from: 'e4', to: 'd5', color: 'green' }, { from: 'd5', to: 'c6', color: 'blue' }], note: 'Blue shows your road to the queenside pawns.' },
+      5: { arrows: [{ from: 'd5', to: 'c6', color: 'green' }] },
+      7: { arrows: [{ from: 'c6', to: 'b6', color: 'green' }] },
+      9: { arrows: [{ from: 'b6', to: 'c5', color: 'green' }] },
+      11: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }], squares: [{ square: 'b8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      13: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
+      15: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
+    },
+    refutations: {
+      1: {
+        h4g5: { text: paragraphs('After the exchange it is the last position again, with you to move.', 'Black keeps the opposition. Pass the move instead.'), reply: 'h6g5' },
+      },
+    },
+    completionText: paragraphs('You win.', 'A pawn move can be a waiting move: it changes whose turn it is, and so who has the opposition.'),
+  },
+  {
+    id: 'outflank-round-7',
+    skipGate: true,
+    distinctnessNote: 'Example 5: the h-pawn starts on h2, a reserve tempo. h3 passes the move, Black gives way with ...Kf6, and Kd5 wins the queenside pawns.',
+    startFen: '8/8/1p2k2p/1Pp3p1/2P1K1P1/8/7P/8 w - - 0 1',
+    moves: ['h2h3', 'e6f6', 'e4d5', 'f6g6', 'd5c6', 'g6f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
+    coachText: {
+      1: paragraphs('Now your h-pawn starts on h2. This is a reserve tempo: a move you can keep in hand to pass the turn.', 'Use it now, and Black has to move.', 'Play h3.'),
+      3: paragraphs('Black gave way to f6.', 'Invade on the other side.', 'Play Kd5.'),
+      5: paragraphs('Head for the queenside pawns.', 'Play Kc6.'),
+      7: paragraphs('Take the b6 pawn.', 'Play Kxb6.'),
+      9: paragraphs('Now the c5 pawn.', 'Play Kxc5.'),
+      11: paragraphs('Your b-pawn is free.', 'Play b6.'),
+      13: paragraphs('Keep pushing.', 'Play b7.'),
+      15: paragraphs('Promote.', 'Play b8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'h2', to: 'h3', color: 'green' }], note: 'The pawn move passes the turn to Black.' },
+      3: { arrows: [{ from: 'e4', to: 'd5', color: 'green' }, { from: 'd5', to: 'c6', color: 'blue' }], note: 'Blue shows your road to the queenside pawns.' },
+      5: { arrows: [{ from: 'd5', to: 'c6', color: 'green' }] },
+      7: { arrows: [{ from: 'c6', to: 'b6', color: 'green' }] },
+      9: { arrows: [{ from: 'b6', to: 'c5', color: 'green' }] },
+      11: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }], squares: [{ square: 'b8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      13: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
+      15: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
+    },
+    completionText: paragraphs('You win.', 'A reserve tempo lets you pass the move at the critical moment without changing the position.'),
+  },
+  {
+    id: 'outflank-round-8',
+    sceneRole: 'experiment',
+    distinctnessNote: 'Final example: White looks winning, but walking straight in with Kd6 and c7+ ends in stalemate on Kc6.',
+    startFen: OWN_PAWN,
+    moves: ['d5d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
+    coachText: {
+      1: paragraphs('A new position. You have an extra passed pawn on c6, it is protected, and your king is active.', 'It looks completely winning. Test the direct approach.', 'Play Kd6.'),
+      3: paragraphs('Push with check.', 'Play c7+.'),
+      5: paragraphs('Support the pawn.', 'Play Kc6.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'd5', to: 'd6', color: 'green' }] },
+      3: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }] },
+      5: { arrows: [{ from: 'd6', to: 'c6', color: 'green' }] },
+    },
+    completionText: paragraphs('Stalemate: a draw.', 'Black’s king has no legal move, and the b6 pawn is blocked by your b5 pawn.'),
+  },
+  {
+    id: 'outflank-round-9',
+    sceneRole: 'experiment',
+    distinctnessNote: 'Final example: entering from the side with Ke6 and Ke7 makes no progress; Black shuffles between c7 and c8, and it ends in the same stalemate.',
+    startFen: OWN_PAWN,
+    moves: ['d5e6', 'c8c7', 'e6e7', 'c7c8', 'e7d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
+    coachText: {
+      1: paragraphs('Same position.', 'Now try to enter from the side.', 'Play Ke6.'),
+      3: paragraphs('Black stepped to c7.', 'Play Ke7.'),
+      5: paragraphs('Black went back to c8. It can shuffle like this for ever.', 'Play Kd6.'),
+      7: paragraphs('Push with check.', 'Play c7+.'),
+      9: paragraphs('Support the pawn.', 'Play Kc6.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'd5', to: 'e6', color: 'green' }] },
+      3: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }] },
+      5: { arrows: [{ from: 'e7', to: 'd6', color: 'green' }] },
+      7: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }] },
+      9: { arrows: [{ from: 'd6', to: 'c6', color: 'green' }] },
+    },
+    completionText: paragraphs('The same stalemate.', 'Your own c6 pawn is in the way: it blocks the square your king needs to reach b6.'),
+  },
+  {
+    id: 'outflank-round-10',
+    practiceEligible: true,
+    distinctnessNote: 'The solution: c7 gets rid of the pawn that blocks the king. After ...Kxc7 it is Example 2 again: Ke6, round to b6, Ka6 rather than Kc6, and promote.',
+    startFen: OWN_PAWN,
+    moves: ['c6c7', 'c8c7', 'd5e6', 'c7b7', 'e6d7', 'b7b8', 'd7c6', 'b8a7', 'c6c7', 'a7a8', 'c7b6', 'a8b8', 'b6a6', 'b8c7', 'b5b6', 'c7b8', 'b6b7', 'b8c7', 'a6a7', 'c7c6', 'b7b8q'],
+    coachText: {
+      1: paragraphs('Same position.', 'Your c6 pawn is blocking your king. Get rid of it.', 'Play c7.'),
+      3: paragraphs('Black took the pawn. Now it is Example 2 again.', 'Go round the king.', 'Play Ke6.'),
+      5: paragraphs('Keep going round.', 'Play Kd7.'),
+      7: paragraphs('Now attack b6.', 'Play Kc6.'),
+      9: paragraphs('Keep going.', 'Play Kc7.'),
+      11: paragraphs('Take the pawn.', 'Play Kxb6.'),
+      13: paragraphs('Go to a6, not c6: with a knight pawn near the corner, watch for stalemate tricks.', 'Play Ka6.'),
+      15: paragraphs('Push with check.', 'Play b6+.'),
+      17: paragraphs('Keep pushing.', 'Play b7.'),
+      19: paragraphs('Guard the queening square.', 'Play Ka7.'),
+      21: paragraphs('Promote.', 'Play b8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], note: 'Green clears c6 for your king.' },
+      3: { arrows: [{ from: 'd5', to: 'e6', color: 'green' }, { from: 'e6', to: 'c6', color: 'blue' }], note: 'Blue shows the route round to b6.' },
+      5: { arrows: [{ from: 'e6', to: 'd7', color: 'green' }] },
+      7: { arrows: [{ from: 'd7', to: 'c6', color: 'green' }] },
+      9: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }] },
+      11: { arrows: [{ from: 'c7', to: 'b6', color: 'green' }] },
+      13: { arrows: [{ from: 'b6', to: 'a6', color: 'green' }], squares: [{ square: 'c6', color: 'red' }], note: 'Red is c6, the square to avoid.' },
+      15: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }] },
+      17: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
+      19: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is the queening square your king will cover.' },
+      21: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
+    },
+    completionText: paragraphs('You win.', 'The c6 pawn was blocking your king’s route. Once it was gone, outflanking won the real target, b6.'),
   },
   {
     id: 'outflank-4',
