@@ -776,7 +776,6 @@
 
         {#if isReviewing}
           <div class="bubble bubble-review">
-            <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               {#if reviewedCoachText}
                 {#each coachParagraphs(reviewedCoachText) as paragraph}
@@ -812,7 +811,6 @@
           {/if}
         {:else if phase === 'example-complete'}
           <div class="bubble bubble-complete">
-            <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Example {line?.sequenceIndex} of {line?.sequenceCount} complete</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
@@ -839,7 +837,6 @@
           <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
-            <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <strong>Level {currentLineIndex + 1} Complete!</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
@@ -876,7 +873,6 @@
           {/if}
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
-            <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               <span class="bubble-checkpoint">Stage {stageProgress.currentStage - 1} complete</span>
               <p>You kept the result through {userStepNumber} moves. Take a breath, then continue from this exact position.</p>
@@ -885,7 +881,6 @@
           <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
-            <img class="bubble-avatar" src="/logo1.png" alt="" />
             <div class="bubble-text">
               {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
               {#if phase === 'wrong'}
@@ -1033,8 +1028,7 @@
   .bubble-complete .bubble-text > p { margin-top: 8px; }
   .bubble.bubble-stage-break { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
   .bubble.bubble-review { background: rgba(255,255,255,0.035); border-color: #393732; }
-  .bubble-avatar { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; object-fit: contain; }
-  .bubble-text { min-width: 0; }
+  .bubble-text { min-width: 0; width: 100%; }
   .bubble-checkpoint {
     display: inline-block; margin-bottom: 4px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
     text-transform: uppercase; color: #62db84; background: rgba(68,204,68,0.14);
@@ -1136,6 +1130,83 @@
   }
 
   @media (max-width: 640px) {
-    .page { --mobile-nav-height: 56px; }
+    .page {
+      --mobile-nav-height: 56px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+    }
+    .arena-grid {
+      width: 100%;
+      max-width: 480px;
+      background: #0a0a09;
+      border-radius: 0;
+      overflow: visible;
+    }
+    .arena-panel,
+    .arena-panel.copy-edit-panel,
+    .arena-panel-active,
+    .arena-panel-active.copy-edit-panel,
+    .arena-panel:not(.arena-panel-active) {
+      height: auto;
+      min-height: 0;
+      padding: 12px 0 10px;
+      gap: 10px;
+      overflow: visible;
+      background: #0a0a09;
+    }
+    .arena-panel-active .lesson-head {
+      min-height: 34px;
+      padding: 0 16px 0 104px;
+      align-items: center;
+    }
+    .lesson-progress { font-size: 0.82rem; color: #96939c; }
+    .copy-mode-badge,
+    .copy-editor,
+    .move-nav { display: none; }
+    .lesson-track {
+      height: 7px;
+      margin: 0 16px 12px;
+      background: #2b2b2e;
+    }
+    .arena-panel-active .hint-btn {
+      top: 10px;
+      left: 16px;
+      padding: 7px 14px;
+      border-color: #343438;
+      border-radius: 999px;
+      color: #d2cfd6;
+    }
+    .bubble,
+    .arena-panel-active .bubble,
+    .arena-panel-active.copy-edit-panel .bubble {
+      display: block;
+      flex: none;
+      min-height: 0;
+      margin: 0;
+      padding: 15px 18px 16px;
+      border: 0;
+      border-radius: 13px;
+      overflow: visible;
+      background: #f6f6f7;
+    }
+    .bubble.bubble-wrong { background: #fff0f0; }
+    .bubble.bubble-complete,
+    .bubble.bubble-stage-break,
+    .bubble.bubble-review { background: #f6f6f7; border: 0; }
+    .bubble-text p {
+      color: #111114;
+      font-size: 1rem;
+      line-height: 1.34;
+      overflow-wrap: normal;
+    }
+    .bubble-text p + p { margin-top: 10px; }
+    .bubble-text p.coach-prompt { margin-top: 10px; }
+    .bubble-text strong { color: #08080a; font-size: 1.02rem; }
+    .bubble-hint { color: #5c5961 !important; font-size: 0.9rem !important; }
+    .bubble-hint strong { color: #111114; }
+    .visual-note { margin: 8px 0 0; color: #3d6645; }
+    .bubble-checkpoint { color: #176b32; background: #dff3e4; border-color: #b9dfc3; }
+    .arena-board-container { padding: 0; background: #0a0a09; }
+    .btn { margin-left: 16px; width: calc(100% - 32px); }
+    .promotion-picker .btn { margin-left: 0; width: auto; }
   }
 </style>
