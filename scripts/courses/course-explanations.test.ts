@@ -41,7 +41,8 @@ describe('course explanation facts', () => {
         const game = new Chess(line.startFen);
         for (let stepIndex = 0; stepIndex < line.mainLine.length; stepIndex += 1) {
           const step = line.mainLine[stepIndex];
-          expect(game.isGameOver(), `${course.id}/${line.id} continues after the game ended at ply ${stepIndex}`).toBe(false);
+          // A claimable draw (repetition, fifty moves) does not end a lesson line.
+          expect(game.isCheckmate() || game.isStalemate() || game.isInsufficientMaterial(), `${course.id}/${line.id} continues after the game ended at ply ${stepIndex}`).toBe(false);
           expect(game.fen(), `${course.id}/${line.id} ply ${step.ply} has the wrong fenBefore`).toBe(step.fenBefore);
           const move = game.move({
             from: step.moveUci.slice(0, 2),

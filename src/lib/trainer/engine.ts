@@ -373,6 +373,13 @@ export function createTrainerEngine() {
     return game.isGameOver();
   }
 
+  // Ends only on positions the board itself ends: checkmate, stalemate or
+  // insufficient material. A threefold repetition or the fifty-move rule is
+  // a draw a player may claim, so scripted lessons can play through it.
+  function isBoardTerminal() {
+    return game.isCheckmate() || game.isStalemate() || game.isInsufficientMaterial();
+  }
+
   function legalMoves(): { from: string; to: string }[] {
     return game.moves({ verbose: true }).map((m) => ({ from: m.from, to: m.to }));
   }
@@ -504,6 +511,7 @@ export function createTrainerEngine() {
     isStalemate,
     isDraw,
     isGameOver,
+    isBoardTerminal,
     legalMoves
   };
 }

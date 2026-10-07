@@ -141,9 +141,10 @@
     // step (or the end of the line).
     while (true) {
       // Course data is validated at build time, but the runtime must never
-      // ask for another move after checkmate, stalemate, insufficient
-      // material or another chess.js terminal state.
-      if (engine.isGameOver()) {
+      // ask for another move after checkmate, stalemate or insufficient
+      // material. A repetition is only claimable, so a lesson that
+      // demonstrates one plays on.
+      if (engine.isBoardTerminal()) {
         stepIndex = line?.mainLine.length ?? stepIndex;
         break;
       }

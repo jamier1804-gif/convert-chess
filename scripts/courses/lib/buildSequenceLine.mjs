@@ -44,7 +44,9 @@ export function buildSequenceLine(spec) {
   const learnerSide = spec.learnerSide;
   const game = new Chess(spec.startFen);
   const mainLine = spec.moves.map((uci, index) => {
-    if (game.isGameOver()) throw new Error(`${spec.id}: line continues after the game ended at ply ${index + 1}`);
+    // Repetition and the fifty-move rule are claimable draws, so a lesson may
+    // play through them; only a position the board ends stops the line.
+    if (game.isCheckmate() || game.isStalemate() || game.isInsufficientMaterial()) throw new Error(`${spec.id}: line continues after the game ended at ply ${index + 1}`);
     const fenBefore = game.fen();
     const move = game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] });
     if (!move) throw new Error(`${spec.id}: illegal move ${uci} at ply ${index + 1}`);

@@ -38,7 +38,7 @@ async function resultOf(fen, learnerSide) {
   const game = new Chess(fen);
   const toMove = game.turn() === 'w' ? 'white' : 'black';
   if (game.isCheckmate()) return toMove === learnerSide ? 'loss' : 'win';
-  if (game.isGameOver()) return 'draw';
+  if (game.isStalemate() || game.isInsufficientMaterial()) return 'draw';
   if (pieceCount(fen) > 7) throw new Error(`position has more than 7 pieces, the tablebase cannot verify it: ${fen}`);
   const entry = await tablebase(fen);
   if (!entry?.category) throw new Error(`tablebase lookup failed for ${fen}`);

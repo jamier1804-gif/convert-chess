@@ -1,164 +1,165 @@
-// Pawn Endgame Draws: a drawing resource has a deadline. Find the one active
-// move that changes the ending before passive defence lets the opponent shut
-// it down.
+// Pawn Endgame Draws: defending against an extra pawn. If the defending king
+// is in front of the pawn, the game should be a draw: stay in front of the
+// pawn, meet the attacking king, and do not let it get in front.
 //
-// Anchor: Carlsen–Giri, Tata Steel 2012 (classical). Black: Kf6, h6; White:
-// Ke3, f5, g4; Black to move. Only ...h5 and ...Ke5 draw. ...h5 trades the
-// g-pawn while f5 is still unprotected. Changed variable: White's king on e4
-// guards f5, and ...h5 loses. Transfer: Caruana–Carlsen, Norway Chess 2025,
-// where every White king move loses and a4 draws. Every claim is checked by
-// scripts/courses/lib/verifyLesson.mjs.
+// Follows a video lesson, line for line, as supplied by the course author.
+// Example 1 (White Ke2; Black Ke4, e3; White to move): Kd1? and Kf1? lose,
+// Ke1! draws by meeting the king, and when Black manoeuvres White shuttles
+// between e1 and e2. Example 2 (White Ke3; Black Ke5, e4): White uses the
+// second rank, meets the king, and transposes to Example 1. Last: the real
+// game Carlsen–Ding Liren, Norway Chess 2019, the same technique on the
+// g-file.
 //
 // Overlay colours: green = the move, blue = support or control, red = threat
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Find the one active move that changes the ending, and play it before passive defence lets your opponent shut it down.';
-const ANCHOR = '8/8/5k1p/5P2/6P1/4K3/8/8 b - - 0 60';
+const SUMMARY = 'Stay in front of the pawn, meet the attacking king, and do not let it get in front.';
+const BACK_RANK = '8/8/8/8/4k3/4p3/4K3/8 w - - 0 1';
+const meetSquares = [{ square: 'd1', color: 'blue' }, { square: 'f1', color: 'blue' }];
 
 export const pawnEndgameDrawsScenes = [
   {
     id: 'pawn-draws-1',
     sceneRole: 'experiment',
-    learnerSide: 'black',
-    distinctnessNote: 'Experiment: the passive ...Kf7 lets White’s king reach f4 and guard f5, and the f-pawn promotes.',
-    startFen: ANCHOR,
-    moves: ['f6f7', 'e3e4', 'f7f6', 'e4f4', 'f6e7', 'f4e5', 'e7f7', 'f5f6', 'f7e8', 'e5e6', 'e8f8', 'f6f7', 'f8g7', 'e6e7', 'g7g6', 'f7f8q'],
+    distinctnessNote: 'Experiment: Kd1 lets Black’s king follow to d3; after ...e2 it is White’s move, the king is pushed away and the pawn queens.',
+    startFen: BACK_RANK,
+    moves: ['e2d1', 'e4d3', 'd1e1', 'e3e2', 'e1f2', 'd3d2', 'f2g3', 'e2e1q'],
     coachText: {
-      1: paragraphs('Welcome to Pawn Endgame Draws.', 'Here you learn to find the one active move that saves a pawn ending.', 'This is Carlsen against Giri, Tata Steel 2012. You are Black, a pawn down.', 'The natural defence is to keep your king close to White’s pawns. Test it.', 'Play Kf7.'),
-      3: paragraphs('White’s king is heading for the f5 pawn.', 'Go back to f6 to block it.', 'Play Kf6.'),
-      5: paragraphs('White’s king now guards f5.', 'Your pawn push to h5 no longer helps: after White takes on h5, you cannot take f5.', 'You have to give way.', 'Play Ke7.'),
-      7: paragraphs('White’s king has reached e5, next to the pawn.', 'Play Kf7.'),
-      9: paragraphs('White pushed to f6 with the king’s support.', 'Play Ke8.'),
-      11: paragraphs('Stay in front of the pawn as long as you can.', 'Play Kf8.'),
-      13: paragraphs('The pawn is on f7, protected by the king on e6.', 'Play Kg7.'),
-      15: paragraphs('White’s king covers f8. The pawn is about to promote.', 'Play Kg6.'),
+      1: paragraphs('Welcome to Pawn Endgame Draws.', 'An extra pawn does not always win: if the defending king is in front of the pawn, the game should be a draw.', 'You are White, defending. Your king has to step back to the first rank.', 'You have three choices: d1, e1 and f1. Two lose and one draws.', 'Test d1 first.', 'Play Kd1.'),
+      3: paragraphs('Black’s king followed you to d3.', 'Get back in front of the pawn.', 'Play Ke1.'),
+      5: paragraphs('Your king is in front of the pawn, but it is your move.', 'You have to step away.', 'Play Kf2.'),
+      7: paragraphs('Black’s king guards the queening square.', 'Play Kg3.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], squares: [{ square: 'f5', color: 'yellow' }], note: 'Yellow is the f5 pawn, White’s winning chance.' },
-      3: { arrows: [{ from: 'f7', to: 'f6', color: 'green' }, { from: 'e4', to: 'f4', color: 'red' }], note: 'Red shows where White’s king is heading.' },
-      5: { arrows: [{ from: 'f6', to: 'e7', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the pawn White’s king now protects.' },
-      7: { arrows: [{ from: 'e7', to: 'f7', color: 'green' }], note: '' },
-      9: { arrows: [{ from: 'f7', to: 'e8', color: 'green' }], squares: [{ square: 'f6', color: 'red' }], note: 'Red is the advancing pawn.' },
-      11: { arrows: [{ from: 'e8', to: 'f8', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is the pawn’s next square.' },
-      13: { arrows: [{ from: 'f8', to: 'g7', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is the protected pawn.' },
-      15: { arrows: [{ from: 'g7', to: 'g6', color: 'green' }], squares: [{ square: 'f8', color: 'red' }], note: 'Red is the promotion square.' },
+      1: { arrows: [{ from: 'e2', to: 'd1', color: 'green' }], squares: [{ square: 'e1', color: 'yellow' }], note: 'Yellow is the square right in front of the pawn.' },
+      3: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }], squares: [{ square: 'e2', color: 'red' }], note: 'Red is where the pawn goes next.' },
+      5: { arrows: [{ from: 'e1', to: 'f2', color: 'green' }], squares: [{ square: 'd2', color: 'red' }], note: 'Red is d2: Black’s king steps there next and guards the queening square.' },
+      7: { arrows: [{ from: 'f2', to: 'g3', color: 'green' }], squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' },
     },
-    completionText: paragraphs('White promotes and wins.', 'Waiting gave White’s king time to protect f5.', 'Once that happened, your only active idea was gone.'),
+    completionText: paragraphs('Black queens and wins.', 'After d1, Black’s king followed to d3, and when the kings lined up it was your move.'),
   },
   {
     id: 'pawn-draws-2',
     sceneRole: 'experiment',
-    learnerSide: 'black',
-    distinctnessNote: 'Experiment: grabbing the g4 pawn wins material but leaves the king behind the f-pawn, which runs.',
-    startFen: ANCHOR,
-    moves: ['f6g5', 'e3e4', 'g5g4', 'e4e5', 'g4g5', 'f5f6', 'g5g6', 'e5e6', 'h6h5', 'f6f7', 'g6g7', 'e6e7', 'h5h4', 'f7f8q'],
+    distinctnessNote: 'Experiment: Kf1 is the mirror image. Black follows to f3, White has to move after ...e2, and the pawn queens.',
+    startFen: BACK_RANK,
+    moves: ['e2f1', 'e4f3', 'f1e1', 'e3e2', 'e1d2', 'f3f2', 'd2d3', 'e2e1q'],
     coachText: {
-      1: paragraphs('Same position.', 'Another idea: go after the g4 pawn and win your pawn back.', 'Test it.', 'Play Kg5.'),
-      3: paragraphs('White ignored the threat and centralised the king.', 'Take the pawn.', 'Play Kxg4.'),
-      5: paragraphs('Material is level, but your king is far from the f-pawn.', 'White’s king on e5 escorts it.', 'Play Kg5.'),
-      7: paragraphs('The pawn is on f6. Try to catch it from g6.', 'Play Kg6.'),
-      9: paragraphs('White’s king covers f7, so you cannot stop the pawn.', 'Run with your own pawn.', 'Play h5.'),
-      11: paragraphs('White’s pawn is one step from promotion.', 'Play Kg7.'),
-      13: paragraphs('Your pawn is far too slow.', 'Play h4.'),
+      1: paragraphs('Same position.', 'Now test the mirror move.', 'Play Kf1.'),
+      3: paragraphs('Black’s king followed you to f3.', 'Get back in front of the pawn.', 'Play Ke1.'),
+      5: paragraphs('Your move again, so you have to step away.', 'Play Kd2.'),
+      7: paragraphs('Black’s king guards the queening square.', 'Play Kd3.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'f6', to: 'g5', color: 'green' }], squares: [{ square: 'g4', color: 'yellow' }], note: 'Yellow is the pawn you are going after.' },
-      3: { arrows: [{ from: 'g5', to: 'g4', color: 'green' }, { from: 'e4', to: 'e5', color: 'red' }], note: 'Red shows White’s king stepping up beside the f-pawn.' },
-      5: { arrows: [{ from: 'g4', to: 'g5', color: 'green' }, { from: 'f5', to: 'f8', color: 'red' }], note: 'Red is the f-pawn’s road to promotion.' },
-      7: { arrows: [{ from: 'g5', to: 'g6', color: 'green' }], squares: [{ square: 'f6', color: 'red' }], note: 'Red is the advancing pawn.' },
-      9: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is f7, covered by White’s king.' },
-      11: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }], squares: [{ square: 'f8', color: 'red' }], note: 'Red is the promotion square.' },
-      13: { arrows: [{ from: 'h5', to: 'h4', color: 'green' }], squares: [{ square: 'f8', color: 'red' }], note: 'Red is the promotion square.' },
+      1: { arrows: [{ from: 'e2', to: 'f1', color: 'green' }], squares: [{ square: 'e1', color: 'yellow' }], note: 'Yellow is the square right in front of the pawn.' },
+      3: { arrows: [{ from: 'f1', to: 'e1', color: 'green' }], squares: [{ square: 'e2', color: 'red' }], note: 'Red is where the pawn goes next.' },
+      5: { arrows: [{ from: 'e1', to: 'd2', color: 'green' }], squares: [{ square: 'f2', color: 'red' }], note: 'Red is f2: Black’s king steps there next and guards the queening square.' },
+      7: { arrows: [{ from: 'd2', to: 'd3', color: 'green' }], squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' },
     },
-    completionText: paragraphs('White promotes and wins.', 'You won a pawn, but the wrong one.', 'The f-pawn was White’s winning chance, and your king walked away from it.'),
+    completionText: paragraphs('Black queens and wins.', 'The same thing on the other side: Black followed your king and left you to move.'),
   },
   {
     id: 'pawn-draws-3',
-    learnerSide: 'black',
-    distinctnessNote: 'The fix: ...h5, played while f5 is unprotected. After gxh5 Black takes f5, catches the h-pawn and reaches bare kings.',
-    startFen: ANCHOR,
-    moves: ['h6h5', 'g4h5', 'f6f5', 'h5h6', 'f5g6', 'h6h7', 'g6g7', 'e3e2', 'g7h7'],
+    keyMoves: [1],
+    distinctnessNote: 'The fix: Ke1, the centre square. White meets ...Kd3 with Kd1, and after ...e2+ Ke1 it is Black to move: ...Ke3 is stalemate.',
+    startFen: BACK_RANK,
+    moves: ['e2e1', 'e4d3', 'e1d1', 'e3e2', 'd1e1', 'd3e3'],
     coachText: {
-      1: paragraphs('Ask what White needs to win: a king on e4 or f4 protecting f5.', 'Right now f5 is unprotected, so this is the moment to act.', 'Push your pawn and offer a trade.', 'If White takes on h5, you take on f5.', 'Play h5.'),
-      3: paragraphs('White took on h5, and f5 is still unprotected.', 'Take it.', 'Play Kxf5.'),
-      5: paragraphs('Only White’s h-pawn is left, and your king is close enough to catch it.', 'Play Kg6.'),
-      7: paragraphs('Step in front of the pawn.', 'Play Kg7.'),
-      9: paragraphs('Take the last pawn.', 'Play Kxh7.'),
+      1: paragraphs('Same position.', 'Go to the centre square: from e1 you can meet Black’s king on whichever side it chooses.', 'This is the only drawing move.', 'Play Ke1.'),
+      3: paragraphs('Black’s king went to d3.', 'Meet it.', 'Play Kd1.'),
+      5: paragraphs('Black pushed with check.', 'Step back in front of the pawn. This time it is Black who has to move.', 'Play Ke1.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }, { from: 'f6', to: 'f5', color: 'blue' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the unprotected pawn. Blue shows the recapture you are preparing.' },
-      3: { arrows: [{ from: 'f6', to: 'f5', color: 'green' }], note: '' },
-      5: { arrows: [{ from: 'f5', to: 'g6', color: 'green' }], squares: [{ square: 'h6', color: 'red' }], note: 'Red is White’s last pawn.' },
-      7: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }], squares: [{ square: 'h8', color: 'blue' }], note: 'Blue is the promotion square your king will cover.' },
-      9: { arrows: [{ from: 'g7', to: 'h7', color: 'green' }], note: 'Green takes the last pawn.' },
+      1: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: meetSquares, note: 'Blue shows where you can meet Black’s king.' },
+      3: { arrows: [{ from: 'e1', to: 'd1', color: 'green' }] },
+      5: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }] },
     },
     refutations: {
       1: {
-        f6f7: { text: paragraphs('You tested this already.', 'Waiting lets White’s king protect f5, and the f-pawn wins.'), reply: 'e3e4' },
-        f6g5: { text: paragraphs('You tested this too.', 'Taking g4 leaves your king behind the f-pawn.'), reply: 'e3e4' },
+        e2d1: { text: paragraphs('You tested this already.', 'Black’s king follows to d3, and you end up having to move.'), reply: 'e4d3' },
+        e2f1: { text: paragraphs('You tested this already.', 'Black’s king follows to f3, and you end up having to move.'), reply: 'e4f3' },
       },
     },
-    completionText: paragraphs('Bare kings: a draw.', 'This is how Giri saved the game against Carlsen.', 'You did not hold everything. You found the one moment when a pawn trade removed White’s winning pawn.', 'Before you defend passively, ask: what does my opponent need, and can I act before they get it?'),
+    completionText: paragraphs('Stalemate: a draw.', 'Black’s king stayed with the pawn, and you have no legal move but are not in check.', 'Meet the attacking king, and make the attacker be the one who has to move.'),
   },
   {
     id: 'pawn-draws-4',
-    learnerSide: 'black',
-    distinctnessNote: 'One variable changed: White’s king already stands on e4 and guards f5, so ...h5 comes too late and loses.',
-    startFen: '8/8/5k1p/5P2/4K1P1/8/8/8 b - - 0 1',
-    moves: ['h6h5', 'g4h5', 'f6g5', 'e4e5', 'g5h5', 'f5f6', 'h5g6', 'e5e6', 'g6g5', 'f6f7', 'g5g4', 'f7f8q'],
+    practiceEligible: true,
+    keyMoves: [1],
+    distinctnessNote: 'Black refuses to commit: White shuttles between e1 and e2 until Black’s king goes to f3, then meets it on f1, and ...Ke3 is stalemate.',
+    startFen: BACK_RANK,
+    moves: ['e2e1', 'e4d4', 'e1e2', 'd4e4', 'e2e1', 'e4f4', 'e1e2', 'f4e4', 'e2e1', 'e4f3', 'e1f1', 'e3e2', 'f1e1', 'f3e3'],
     coachText: {
-      1: paragraphs('One thing changed: White’s king is on e4 instead of e3.', 'It already protects f5.', 'Try the same pawn trade and see what happens.', 'Play h5.'),
-      3: paragraphs('White took on h5, but f5 is protected, so you cannot take it.', 'Go after the h-pawn instead.', 'Play Kg5.'),
-      5: paragraphs('White’s king stepped up beside the f-pawn.', 'Take the h-pawn.', 'Play Kxh5.'),
-      7: paragraphs('The f-pawn is running, with the king behind it.', 'Play Kg6.'),
-      9: paragraphs('White’s king covers f7, and you cannot reach the pawn.', 'Play Kg5.'),
-      11: paragraphs('The pawn promotes next move.', 'Play Kg4.'),
+      1: paragraphs('Same position. This time Black will not commit straight away.', 'Play Ke1.'),
+      3: paragraphs('Black stepped back to d4.', 'Do not stay stuck on the back rank: come back up.', 'Play Ke2.'),
+      5: paragraphs('Back to the first position. Go to the centre square again.', 'Play Ke1.'),
+      7: paragraphs('Black stepped back again. Shuttle back up.', 'Play Ke2.'),
+      9: paragraphs('Same position again.', 'Play Ke1.'),
+      11: paragraphs('Black committed to f3.', 'Meet it.', 'Play Kf1.'),
+      13: paragraphs('Black pushed with check.', 'Step back in front of the pawn, with Black to move.', 'Play Ke1.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the pawn White’s king already protects.' },
-      3: { arrows: [{ from: 'f6', to: 'g5', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is f5, protected by White’s king.' },
-      5: { arrows: [{ from: 'g5', to: 'h5', color: 'green' }, { from: 'f5', to: 'f8', color: 'red' }], note: 'Red is the f-pawn’s road to promotion.' },
-      7: { arrows: [{ from: 'h5', to: 'g6', color: 'green' }], squares: [{ square: 'f6', color: 'red' }], note: 'Red is the advancing pawn.' },
-      9: { arrows: [{ from: 'g6', to: 'g5', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is f7, covered by White’s king.' },
-      11: { arrows: [{ from: 'g5', to: 'g4', color: 'green' }], squares: [{ square: 'f8', color: 'red' }], note: 'Red is the promotion square.' },
+      1: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: meetSquares, note: 'Blue shows where you can meet Black’s king.' },
+      3: { arrows: [{ from: 'e1', to: 'e2', color: 'green' }] },
+      5: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: meetSquares, note: 'Blue shows where you can meet Black’s king.' },
+      7: { arrows: [{ from: 'e1', to: 'e2', color: 'green' }] },
+      9: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }] },
+      11: { arrows: [{ from: 'e1', to: 'f1', color: 'green' }] },
+      13: { arrows: [{ from: 'f1', to: 'e1', color: 'green' }] },
     },
-    completionText: paragraphs('White promotes and wins.', 'Same move, one square different, different result.', 'h5 only worked while f5 was unprotected. A drawing resource has a deadline.'),
+    completionText: paragraphs('Stalemate again: a draw.', 'Shuttle between e1 and e2 until Black’s king commits to d3 or f3, then meet it on d1 or f1.'),
   },
   {
     id: 'pawn-draws-5',
     practiceEligible: true,
-    learnerSide: 'white',
-    distinctnessNote: 'Real game: Caruana–Carlsen, Norway Chess 2025. Every king move loses; a4 turns the a-pawn into a decoy and reaches bare kings.',
-    startFen: '8/8/8/8/1pk5/Pp6/1K6/8 w - - 0 63',
-    moves: ['a3a4', 'c4d5', 'b2b3', 'd5c5', 'a4a5', 'c5b5', 'a5a6', 'b5a6', 'b3b4'],
+    keyMoves: [7],
+    distinctnessNote: 'Example 2: the pawn is one rank further back. White stays on the second rank, meets the king, gets in front of the pawn, and transposes to Example 1.',
+    startFen: '8/8/8/4k3/4p3/4K3/8/8 w - - 0 1',
+    moves: ['e3e2', 'e5d4', 'e2d2', 'e4e3', 'd2e2', 'd4e4', 'e2e1', 'e4d3', 'e1d1', 'e3e2', 'd1e1', 'd3e3'],
     coachText: {
-      1: paragraphs('A new position: Caruana against Carlsen, Norway Chess 2025. You are White, a pawn down.', 'Ask what Black wants: to take on a3 and get two connected pawns.', 'If your king just waits, that happens.', 'Push your pawn past b4 before Black can take it.', 'Play a4.'),
-      3: paragraphs('Black’s king stepped back, and b3 is undefended.', 'Take it.', 'Play Kxb3.'),
-      5: paragraphs('Black’s king came over to protect b4.', 'Use your a-pawn as a decoy.', 'Play a5.'),
-      7: paragraphs('Keep going. If Black takes the a-pawn, your king takes b4.', 'Play a6.'),
-      9: paragraphs('Black took the a-pawn, so take the last pawn.', 'Play Kxb4.'),
+      1: paragraphs('A new position: the pawn is one rank further back.', 'You have more room, so stay on the second rank: d2, e2 and f2 all hold.', 'Play Ke2.'),
+      3: paragraphs('Black’s king went to d4.', 'Meet it, so it cannot get in front of the pawn.', 'Play Kd2.'),
+      5: paragraphs('Black pushed with check.', 'Get directly in front of the pawn.', 'Play Ke2.'),
+      7: paragraphs('This is the first position again.', 'You know the answer: the centre square. This is the only drawing move.', 'Play Ke1.'),
+      9: paragraphs('Black’s king went to d3.', 'Meet it.', 'Play Kd1.'),
+      11: paragraphs('Back in front of the pawn, with Black to move.', 'Play Ke1.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'a3', to: 'a4', color: 'green' }], squares: [{ square: 'b3', color: 'yellow' }, { square: 'a3', color: 'red' }], note: 'Red is the pawn Black wants to take. Yellow is the pawn your king can win.' },
-      3: { arrows: [{ from: 'b2', to: 'b3', color: 'green' }], note: '' },
-      5: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], squares: [{ square: 'b4', color: 'yellow' }], note: 'Yellow is the pawn your king is waiting to take.' },
-      7: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'b4', color: 'yellow' }], note: 'Yellow is b4, which Black’s king has to leave to take your pawn.' },
-      9: { arrows: [{ from: 'b3', to: 'b4', color: 'green' }], note: 'Green takes the last pawn.' },
+      1: { arrows: [{ from: 'e3', to: 'e2', color: 'green' }], squares: [{ square: 'd2', color: 'blue' }, { square: 'f2', color: 'blue' }], note: 'Blue shows the other second-rank squares that also hold.' },
+      3: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: [{ square: 'e3', color: 'red' }], note: 'Red is e3, in front of the pawn, where Black’s king wants to go.' },
+      5: { arrows: [{ from: 'd2', to: 'e2', color: 'green' }] },
+      7: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: meetSquares, note: 'Blue shows where you can meet Black’s king.' },
+      9: { arrows: [{ from: 'e1', to: 'd1', color: 'green' }] },
+      11: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }] },
     },
-    refutations: {
-      1: {
-        b2b1: { text: paragraphs('Black takes on a3 and gets two connected passed pawns.', 'Act with the pawn before it is taken.'), reply: 'b4a3' },
-        b2c1: { text: paragraphs('Black takes on a3 and gets two connected passed pawns.', 'Act with the pawn before it is taken.'), reply: 'b4a3' },
-        b2a1: { text: paragraphs('Black takes on a3 and gets two connected passed pawns.', 'Act with the pawn before it is taken.'), reply: 'b4a3' },
-      },
+    completionText: paragraphs('Stalemate: a draw.', 'With the pawn further back, you used the second rank, then reached the first position and knew the answer.', 'Stay in front of the pawn, meet the king, and do not let the attacking king get in front.'),
+  },
+  {
+    id: 'pawn-draws-6',
+    keyMoves: [1, 3, 5],
+    distinctnessNote: 'Real game, Carlsen–Ding Liren, Norway Chess 2019: the same technique on the g-file. Kg2 gets in front of the pawn, Kg1 takes the centre square, Kh1 meets the king.',
+    startFen: '8/8/8/8/7k/5Kp1/8/8 w - - 4 58',
+    moves: ['f3g2', 'h4g4', 'g2g1', 'g4h3', 'g1h1', 'g3g2', 'h1g1', 'h3g3'],
+    coachText: {
+      1: paragraphs('A real game: Carlsen against Ding Liren, Norway Chess 2019.', 'You are Carlsen, with White. Black has the extra pawn.', 'Get your king in front of the pawn. This is the only drawing move.', 'Play Kg2.'),
+      3: paragraphs('This is the first position of the course, moved over to the g-file.', 'Use the centre square: from g1 you can meet Black’s king on either side. This is the only drawing move.', 'Play Kg1.'),
+      5: paragraphs('Black’s king went to h3.', 'Meet it. This is the only drawing move.', 'Play Kh1.'),
+      7: paragraphs('Black pushed with check.', 'Step back in front of the pawn, with Black to move.', 'Play Kg1.'),
     },
-    completionText: paragraphs('Bare kings: a draw. Caruana played exactly this.', 'Waiting with the king lost. The pawn move changed the ending before Black could take on a3.', 'Find what your opponent needs, and act before they get it.'),
+    visuals: {
+      1: { arrows: [{ from: 'f3', to: 'g2', color: 'green' }], squares: [{ square: 'g3', color: 'red' }], note: 'Red is the pawn you have to stop.' },
+      3: { arrows: [{ from: 'g2', to: 'g1', color: 'green' }], squares: [{ square: 'f1', color: 'blue' }, { square: 'h1', color: 'blue' }], note: 'Blue shows where you can meet Black’s king.' },
+      5: { arrows: [{ from: 'g1', to: 'h1', color: 'green' }] },
+      7: { arrows: [{ from: 'h1', to: 'g1', color: 'green' }] },
+    },
+    completionText: paragraphs('Stalemate: a draw.', 'In the game, the players agreed a draw after Black’s pawn reached g2; this stalemate is why.', 'Carlsen used the technique from this course: the centre square first, then meet the king.'),
   },
 ].map((scene, index, all) => ({
   name: 'Pawn Endgame Draws',
   techniqueSummary: SUMMARY,
+  learnerSide: 'white',
   sequenceId: 'pawn-draws-1',
   sequenceIndex: index + 1,
   sequenceCount: all.length,
