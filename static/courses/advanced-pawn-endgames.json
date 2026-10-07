@@ -7,6 +7,7 @@
     "pawn-draws-1",
     "outflank-round-1",
     "triangulation-tempo-1",
+    "spare-tempo-1",
     "corresponding-squares-1",
     "shoulder-check-1",
     "connected-pawns-1",
@@ -4126,6 +4127,972 @@
       "planCheckpoints": [],
       "completionText": "Fischer played this exact triangle, and Bisguier resigned after b4.\n\nThree king moves brought the king back to b3, and the move had passed to Black.\n\nWhen a position would be better with your opponent to move, look for a triangle that lets your king return to the same square.",
       "sequenceId": "triangulation-tempo-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 4,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "spare-tempo-1",
+      "name": "Spare Tempo Moves",
+      "techniqueSummary": "When the kings are locked, a safe spare pawn move hands the move to your opponent: keep it until you need it, and make sure it is safe.",
+      "distinctnessNote": "Experiment: a4 spends the tempo with the double step, but the pawn can be taken, and Black’s new a-pawn queens.",
+      "startFen": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72",
+      "sideToMove": "white",
+      "expectedResult": "loss",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "a4",
+          "moveUci": "a2a4",
+          "fenBefore": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72",
+          "fenAfter": "8/5k2/5P2/1p3K2/P7/8/8/8 b - - 0 72",
+          "acceptedMoves": [
+            "a2a4"
+          ],
+          "coachText": "Welcome to Spare Tempo Moves.\n\nWhen the kings are locked face to face, a pawn move that hands over the turn can decide the game.\n\nThis is Smyslov against Keres, USSR Championship 1941. You are White.\n\nIf Black had to move here, its king would have to give way. So pass the move with your a-pawn. Test the double step.\n\nPlay a4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a2",
+                "to": "a4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s b-pawn, which attacks a4."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "bxa4",
+          "moveUci": "b5a4",
+          "fenBefore": "8/5k2/5P2/1p3K2/P7/8/8/8 b - - 0 72",
+          "fenAfter": "8/5k2/5P2/5K2/p7/8/8/8 w - - 0 73"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/5k2/5P2/5K2/p7/8/8/8 w - - 0 73",
+          "fenAfter": "8/5k2/5P2/4K3/p7/8/8/8 b - - 1 73",
+          "acceptedMoves": [
+            "f5e5"
+          ],
+          "coachText": "Black took your pawn, and now has a passed a-pawn.\n\nTry to chase it.\n\nPlay Ke5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f5",
+                "to": "e5",
+                "color": "green"
+              },
+              {
+                "from": "a4",
+                "to": "a1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the road of Black’s new passed pawn."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "a3",
+          "moveUci": "a4a3",
+          "fenBefore": "8/5k2/5P2/4K3/p7/8/8/8 b - - 1 73",
+          "fenAfter": "8/5k2/5P2/4K3/8/p7/8/8 w - - 0 74"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "8/5k2/5P2/4K3/8/p7/8/8 w - - 0 74",
+          "fenAfter": "8/5k2/3K1P2/8/8/p7/8/8 b - - 1 74",
+          "acceptedMoves": [
+            "e5d6"
+          ],
+          "coachText": "The a-pawn is running.\n\nPlay Kd6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e5",
+                "to": "d6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a3",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the passed pawn."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "a2",
+          "moveUci": "a3a2",
+          "fenBefore": "8/5k2/3K1P2/8/8/p7/8/8 b - - 1 74",
+          "fenAfter": "8/5k2/3K1P2/8/8/8/p7/8 w - - 0 75"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/5k2/3K1P2/8/8/8/p7/8 w - - 0 75",
+          "fenAfter": "8/3K1k2/5P2/8/8/8/p7/8 b - - 1 75",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "Too late.\n\nPlay Kd7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d6",
+                "to": "d7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the promotion square."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "a1=Q",
+          "moveUci": "a2a1q",
+          "fenBefore": "8/3K1k2/5P2/8/8/8/p7/8 b - - 1 75",
+          "fenAfter": "8/3K1k2/5P2/8/8/8/8/q7 w - - 0 76"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Black queens and wins.\n\nYour tempo move was not safe: it walked into a capture and gave Black a passed pawn.",
+      "sequenceId": "spare-tempo-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 4,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "spare-tempo-2",
+      "name": "Spare Tempo Moves",
+      "techniqueSummary": "When the kings are locked, a safe spare pawn move hands the move to your opponent: keep it until you need it, and make sure it is safe.",
+      "distinctnessNote": "Experiment: a king move hands the turn back to Black, who uses its own spare move b4 and reaches the queenside in time.",
+      "startFen": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f5e5",
+          "fenBefore": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72",
+          "fenAfter": "8/5k2/5P2/1p2K3/8/8/P7/8 b - - 2 72",
+          "acceptedMoves": [
+            "f5e5"
+          ],
+          "coachText": "Same position.\n\nAnother idea: keep the pawn at home and make a king move instead. Test it.\n\nPlay Ke5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f5",
+                "to": "e5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is Black’s pawn: Black has a spare move too."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "b4",
+          "moveUci": "b5b4",
+          "fenBefore": "8/5k2/5P2/1p2K3/8/8/P7/8 b - - 2 72",
+          "fenAfter": "8/5k2/5P2/4K3/1p6/8/P7/8 w - - 0 73"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "e5d4",
+          "fenBefore": "8/5k2/5P2/4K3/1p6/8/P7/8 w - - 0 73",
+          "fenAfter": "8/5k2/5P2/8/1p1K4/8/P7/8 b - - 1 73",
+          "acceptedMoves": [
+            "e5d4"
+          ],
+          "coachText": "Black used its own spare move, b4.\n\nGo after that pawn.\n\nPlay Kd4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e5",
+                "to": "d4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b4",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the pawn you are going after."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kxf6",
+          "moveUci": "f7f6",
+          "fenBefore": "8/5k2/5P2/8/1p1K4/8/P7/8 b - - 1 73",
+          "fenAfter": "8/8/5k2/8/1p1K4/8/P7/8 w - - 0 74"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/5k2/8/1p1K4/8/P7/8 w - - 0 74",
+          "fenAfter": "8/8/5k2/8/1pK5/8/P7/8 b - - 1 74",
+          "acceptedMoves": [
+            "d4c4"
+          ],
+          "coachText": "Black took on f6 while your king was away.\n\nPlay Kc4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "c4",
+                "color": "green"
+              }
+            ],
+            "note": "Green heads for b4."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "f6e7",
+          "fenBefore": "8/8/5k2/8/1pK5/8/P7/8 b - - 1 74",
+          "fenAfter": "8/4k3/8/8/1pK5/8/P7/8 w - - 2 75"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kxb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/4k3/8/8/1pK5/8/P7/8 w - - 2 75",
+          "fenAfter": "8/4k3/8/8/1K6/8/P7/8 b - - 0 75",
+          "acceptedMoves": [
+            "c4b4"
+          ],
+          "coachText": "Take the b-pawn.\n\nPlay Kxb4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "b4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the corner Black’s king is heading for."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/4k3/8/8/1K6/8/P7/8 b - - 0 75",
+          "fenAfter": "8/3k4/8/8/1K6/8/P7/8 w - - 1 76"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nBlack’s king is heading for the a8 corner in front of your rook pawn.\n\nYour king move gave the turn back to Black, and Black had a spare move of its own.",
+      "sequenceId": "spare-tempo-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 4,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "spare-tempo-3",
+      "name": "Spare Tempo Moves",
+      "techniqueSummary": "When the kings are locked, a safe spare pawn move hands the move to your opponent: keep it until you need it, and make sure it is safe.",
+      "distinctnessNote": "The fix: a3, Smyslov’s move. It is safe and passes the move, so Black is in zugzwang; White wins b5 and queens the a-pawn.",
+      "startFen": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "a3",
+          "moveUci": "a2a3",
+          "fenBefore": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72",
+          "fenAfter": "8/5k2/5P2/1p3K2/8/P7/8/8 b - - 0 72",
+          "acceptedMoves": [
+            "a2a3"
+          ],
+          "coachText": "Same position.\n\nPass the move with the single step: on a3 your pawn is safe from the b-pawn. This is the only winning move.\n\nPlay a3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a2",
+                "to": "a3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "yellow"
+              },
+              {
+                "square": "f7",
+                "color": "red"
+              }
+            ],
+            "note": "Yellow is the b-pawn, which cannot reach a3. Red is Black’s king, which now has to move."
+          },
+          "refutations": {
+            "a2a4": {
+              "text": "You tested this already.\n\nThe pawn can be taken on a4, and Black gets a passed pawn.",
+              "reply": "b5a4"
+            },
+            "f5e5": {
+              "text": "You tested this too.\n\nBlack answers with its own spare move, b4, and draws.",
+              "reply": "b5b4"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kf8",
+          "moveUci": "f7f8",
+          "fenBefore": "8/5k2/5P2/1p3K2/8/P7/8/8 b - - 0 72",
+          "fenAfter": "5k2/8/5P2/1p3K2/8/P7/8/8 w - - 1 73"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "f5e6",
+          "fenBefore": "5k2/8/5P2/1p3K2/8/P7/8/8 w - - 1 73",
+          "fenAfter": "5k2/8/4KP2/1p6/8/P7/8/8 b - - 2 73",
+          "acceptedMoves": [
+            "f5e6",
+            "f5g6",
+            "f5g5",
+            "f5g4",
+            "f5f4",
+            "f5e4",
+            "f5e5"
+          ],
+          "coachText": "Black had to give way.\n\nStep in front of Black’s king.\n\nPlay Ke6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f5",
+                "to": "e6",
+                "color": "green"
+              }
+            ],
+            "note": "Green steps up."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke8",
+          "moveUci": "f8e8",
+          "fenBefore": "5k2/8/4KP2/1p6/8/P7/8/8 b - - 2 73",
+          "fenAfter": "4k3/8/4KP2/1p6/8/P7/8/8 w - - 3 74"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e6d5",
+          "fenBefore": "4k3/8/4KP2/1p6/8/P7/8/8 w - - 3 74",
+          "fenAfter": "4k3/8/5P2/1p1K4/8/P7/8/8 b - - 4 74",
+          "acceptedMoves": [
+            "e6f5",
+            "e6e5",
+            "e6d5",
+            "e6d6"
+          ],
+          "coachText": "Now go for the b5 pawn.\n\nPlay Kd5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e6",
+                "to": "d5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the next target."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "e8f7",
+          "fenBefore": "4k3/8/5P2/1p1K4/8/P7/8/8 b - - 4 74",
+          "fenAfter": "8/5k2/5P2/1p1K4/8/P7/8/8 w - - 5 75"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc5",
+          "moveUci": "d5c5",
+          "fenBefore": "8/5k2/5P2/1p1K4/8/P7/8/8 w - - 5 75",
+          "fenAfter": "8/5k2/5P2/1pK5/8/P7/8/8 b - - 6 75",
+          "acceptedMoves": [
+            "d5c6",
+            "d5e5",
+            "d5c5"
+          ],
+          "coachText": "Keep going.\n\nPlay Kc5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "c5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the target."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kxf6",
+          "moveUci": "f7f6",
+          "fenBefore": "8/5k2/5P2/1pK5/8/P7/8/8 b - - 6 75",
+          "fenAfter": "8/8/5k2/1pK5/8/P7/8/8 w - - 0 76"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxb5",
+          "moveUci": "c5b5",
+          "fenBefore": "8/8/5k2/1pK5/8/P7/8/8 w - - 0 76",
+          "fenAfter": "8/8/5k2/1K6/8/P7/8/8 b - - 0 76",
+          "acceptedMoves": [
+            "c5b5"
+          ],
+          "coachText": "Black took on f6, and you take b5.\n\nPlay Kxb5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c5",
+                "to": "b5",
+                "color": "green"
+              }
+            ],
+            "note": "Green takes the pawn."
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/1K6/8/P7/8/8 b - - 0 76",
+          "fenAfter": "8/8/4k3/1K6/8/P7/8/8 w - - 1 77"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b5c6",
+          "fenBefore": "8/8/4k3/1K6/8/P7/8/8 w - - 1 77",
+          "fenAfter": "8/8/2K1k3/8/8/P7/8/8 b - - 2 77",
+          "acceptedMoves": [
+            "b5a6",
+            "b5b6",
+            "b5c6"
+          ],
+          "coachText": "Your a-pawn is a rook pawn: keep Black’s king out of the a8 corner.\n\nPlay Kc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b5",
+                "to": "c6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the corner Black’s king must not reach."
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/8/2K1k3/8/8/P7/8/8 b - - 2 77",
+          "fenAfter": "8/4k3/2K5/8/8/P7/8/8 w - - 3 78"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "8/4k3/2K5/8/8/P7/8/8 w - - 3 78",
+          "fenAfter": "8/1K2k3/8/8/8/P7/8/8 b - - 4 78",
+          "acceptedMoves": [
+            "c6b7",
+            "c6c7",
+            "c6b6",
+            "a3a4"
+          ],
+          "coachText": "Take b8 and c8 away from Black’s king.\n\nPlay Kb7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "b7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b8",
+                "color": "blue"
+              },
+              {
+                "square": "c8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows the squares your king takes from Black’s king."
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/1K2k3/8/8/8/P7/8/8 b - - 4 78",
+          "fenAfter": "8/1K1k4/8/8/8/P7/8/8 w - - 5 79"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "a4",
+          "moveUci": "a3a4",
+          "fenBefore": "8/1K1k4/8/8/8/P7/8/8 w - - 5 79",
+          "fenAfter": "8/1K1k4/8/8/P7/8/8/8 b - - 0 79",
+          "acceptedMoves": [
+            "a3a4"
+          ],
+          "coachText": "Now push. This is the only winning move.\n\nPlay a4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a3",
+                "to": "a4",
+                "color": "green"
+              }
+            ],
+            "note": "Green advances the pawn."
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d7d6",
+          "fenBefore": "8/1K1k4/8/8/P7/8/8/8 b - - 0 79",
+          "fenAfter": "8/1K6/3k4/8/P7/8/8/8 w - - 1 80"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/1K6/3k4/8/P7/8/8/8 w - - 1 80",
+          "fenAfter": "8/1K6/3k4/P7/8/8/8/8 b - - 0 80",
+          "acceptedMoves": [
+            "b7b6",
+            "a4a5"
+          ],
+          "coachText": "Keep pushing.\n\nPlay a5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a4",
+                "to": "a5",
+                "color": "green"
+              }
+            ],
+            "note": "Green advances the pawn."
+          }
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "d6c5",
+          "fenBefore": "8/1K6/3k4/P7/8/8/8/8 b - - 0 80",
+          "fenAfter": "8/1K6/8/P1k5/8/8/8/8 w - - 1 81"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/1K6/8/P1k5/8/8/8/8 w - - 1 81",
+          "fenAfter": "8/1K6/P7/2k5/8/8/8/8 b - - 0 81",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Push again. This is the only winning move.\n\nPlay a6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a5",
+                "to": "a6",
+                "color": "green"
+              }
+            ],
+            "note": "Green advances the pawn."
+          }
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "c5b5",
+          "fenBefore": "8/1K6/P7/2k5/8/8/8/8 b - - 0 81",
+          "fenAfter": "8/1K6/P7/1k6/8/8/8/8 w - - 1 82"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/1K6/P7/1k6/8/8/8/8 w - - 1 82",
+          "fenAfter": "8/PK6/8/1k6/8/8/8/8 b - - 0 82",
+          "acceptedMoves": [
+            "b7a7",
+            "a6a7"
+          ],
+          "coachText": "Push again.\n\nPlay a7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a6",
+                "to": "a7",
+                "color": "green"
+              }
+            ],
+            "note": "Green advances the pawn."
+          }
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "8/PK6/8/1k6/8/8/8/8 b - - 0 82",
+          "fenAfter": "8/PK6/8/2k5/8/8/8/8 w - - 1 83"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "a8=Q",
+          "moveUci": "a7a8q",
+          "fenBefore": "8/PK6/8/2k5/8/8/8/8 w - - 1 83",
+          "fenAfter": "Q7/1K6/8/2k5/8/8/8/8 b - - 0 83",
+          "acceptedMoves": [
+            "a7a8r",
+            "a7a8q",
+            "b7a8",
+            "b7b8",
+            "b7c8",
+            "b7c7",
+            "b7a6"
+          ],
+          "coachText": "Promote.\n\nPlay a8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a7",
+                "to": "a8",
+                "color": "green"
+              }
+            ],
+            "note": "Green promotes the pawn."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win. Keres resigned after a3.\n\nThe single step passed the move without giving Black anything to take.\n\nBefore you spend a tempo move, check two things: do you need it now, and is the pawn safe on its new square?",
+      "sequenceId": "spare-tempo-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 4,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "spare-tempo-4",
+      "name": "Spare Tempo Moves",
+      "techniqueSummary": "When the kings are locked, a safe spare pawn move hands the move to your opponent: keep it until you need it, and make sure it is safe.",
+      "distinctnessNote": "One variable changed: Black to move. Now Black has the spare move: b4 is the only draw, and every king move loses.",
+      "startFen": "8/5k2/5P2/1p3K2/8/8/P7/8 b - - 1 72",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "b4",
+          "moveUci": "b5b4",
+          "fenBefore": "8/5k2/5P2/1p3K2/8/8/P7/8 b - - 1 72",
+          "fenAfter": "8/5k2/5P2/5K2/1p6/8/P7/8 w - - 0 73",
+          "acceptedMoves": [
+            "b5b4"
+          ],
+          "coachText": "One thing changed: it is Black to move. You are Black.\n\nAny king move gives way to White’s king. Use your spare pawn move instead. This is the only drawing move.\n\nPlay b4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b5",
+                "to": "b4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "f5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is White’s king, which now has to move."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f5e4",
+          "fenBefore": "8/5k2/5P2/5K2/1p6/8/P7/8 w - - 0 73",
+          "fenAfter": "8/5k2/5P2/8/1p2K3/8/P7/8 b - - 1 73"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Kxf6",
+          "moveUci": "f7f6",
+          "fenBefore": "8/5k2/5P2/8/1p2K3/8/P7/8 b - - 1 73",
+          "fenAfter": "8/8/5k2/8/1p2K3/8/P7/8 w - - 0 74",
+          "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g6",
+            "f7f6",
+            "f7e6"
+          ],
+          "coachText": "White’s king went after your pawn.\n\nTake f6 while it is away.\n\nPlay Kxf6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f7",
+                "to": "f6",
+                "color": "green"
+              }
+            ],
+            "note": "Green takes the pawn."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kd4",
+          "moveUci": "e4d4",
+          "fenBefore": "8/8/5k2/8/1p2K3/8/P7/8 w - - 0 74",
+          "fenAfter": "8/8/5k2/8/1p1K4/8/P7/8 b - - 1 74"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
+          "fenBefore": "8/8/5k2/8/1p1K4/8/P7/8 b - - 1 74",
+          "fenAfter": "8/8/4k3/8/1p1K4/8/P7/8 w - - 2 75",
+          "acceptedMoves": [
+            "f6e7",
+            "f6f7",
+            "f6g7",
+            "f6g6",
+            "f6g5",
+            "f6f5",
+            "f6e6"
+          ],
+          "coachText": "Now head for the queenside, toward the a8 corner.\n\nPlay Ke6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e6",
+                "color": "green"
+              },
+              {
+                "from": "e6",
+                "to": "b7",
+                "color": "blue"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Blue is your road. Yellow is the corner."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/4k3/8/1p1K4/8/P7/8 w - - 2 75",
+          "fenAfter": "8/8/4k3/8/1pK5/8/P7/8 b - - 3 75"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/4k3/8/1pK5/8/P7/8 b - - 3 75",
+          "fenAfter": "8/8/3k4/8/1pK5/8/P7/8 w - - 4 76",
+          "acceptedMoves": [
+            "e6d7",
+            "e6e7",
+            "e6f7",
+            "e6f6",
+            "e6f5",
+            "e6e5",
+            "e6d6"
+          ],
+          "coachText": "Keep going.\n\nPlay Kd6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e6",
+                "to": "d6",
+                "color": "green"
+              }
+            ],
+            "note": "Green heads for the corner."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kxb4",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/3k4/8/1pK5/8/P7/8 w - - 4 76",
+          "fenAfter": "8/8/3k4/8/1K6/8/P7/8 b - - 0 76"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/3k4/8/1K6/8/P7/8 b - - 0 76",
+          "fenAfter": "8/8/2k5/8/1K6/8/P7/8 w - - 1 77",
+          "acceptedMoves": [
+            "d6c7",
+            "d6d7",
+            "d6e7",
+            "d6e6",
+            "d6c6"
+          ],
+          "coachText": "Your king is close enough to the corner in front of the a-pawn.\n\nPlay Kc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d6",
+                "to": "c6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the corner."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nWith the move, the spare tempo was yours, and it saved the game.\n\nCount the spare moves on both sides before the kings lock.",
+      "sequenceId": "spare-tempo-1",
       "sequenceIndex": 4,
       "sequenceCount": 4,
       "practiceEligible": true,
