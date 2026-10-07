@@ -743,7 +743,7 @@
         >
           <Board bind:el={boardEl} failed={phase === 'wrong'} />
           {#if moveEffect}
-            <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} />
+            <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={line?.sideToMove ?? 'white'} />
           {/if}
         </div>
       </div>

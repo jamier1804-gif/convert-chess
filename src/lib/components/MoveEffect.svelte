@@ -5,9 +5,11 @@
   // board, which read as noisy/too-big for a per-move cue.
   export let dest: string;
   export let correct: boolean;
+  // Which side sits at the bottom of the board; a flipped board mirrors both axes.
+  export let orientation: 'white' | 'black' = 'white';
 
-  $: file = dest.charCodeAt(0) - 97;
-  $: rank = 8 - parseInt(dest[1]);
+  $: file = orientation === 'white' ? dest.charCodeAt(0) - 97 : 7 - (dest.charCodeAt(0) - 97);
+  $: rank = orientation === 'white' ? 8 - parseInt(dest[1]) : parseInt(dest[1]) - 1;
 </script>
 
 <div class="move-effect" class:incorrect={!correct} style="left: {file * 12.5}%; top: {rank * 12.5}%;">

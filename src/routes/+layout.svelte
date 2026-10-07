@@ -6,7 +6,7 @@
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
   import ConsentBanner from '$lib/components/ConsentBanner.svelte';
-  import { page } from '$app/stores';
+  import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
   import { initProfile, loginDates } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
@@ -138,4 +138,26 @@
 
 <ConsentBanner />
 
+<!-- Pages can take a few seconds to load on the current host; show that a
+     click registered instead of leaving the page looking unresponsive. -->
+{#if $navigating}
+  <div class="nav-progress" role="progressbar" aria-label="Loading page"></div>
+{/if}
 {@render children()}
+
+<style>
+  .nav-progress {
+    position: fixed;
+    top: env(safe-area-inset-top, 0px);
+    left: 0;
+    z-index: 1000;
+    height: 3px;
+    width: 35%;
+    background: #43c76a;
+    animation: nav-progress 1.1s ease-in-out infinite;
+  }
+  @keyframes nav-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
+</style>
