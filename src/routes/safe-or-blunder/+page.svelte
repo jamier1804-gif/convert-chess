@@ -1765,7 +1765,7 @@
       width: 100%;
       height: auto;
       aspect-ratio: 1 / 1;
-      order: 1;
+      order: 2;
       min-width: 0;
       touch-action: none;
       overflow-anchor: none;
@@ -1776,7 +1776,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       overflow-anchor: none;
-      order: 2;
+      order: 1;
     }
     .arena-panel.question-phase,
     .arena-panel.refutation-phase { padding: 9px 10px; gap: 5px; overflow-y: auto; }
