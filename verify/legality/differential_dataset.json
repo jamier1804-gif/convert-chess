@@ -11944,6 +11944,18 @@
 "reasons": [],
 "valid": true
 },
+"8/8/8/5p2/4k3/7p/3K3P/8 b - - 1 1": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/4k3/7p/4K2P/8 w - - 0 1": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/4k3/7p/5K1P/8 b - - 1 1": {
+"reasons": [],
+"valid": true
+},
 "8/8/8/5p2/4k3/8/4K3/8 b - - 1 2": {
 "reasons": [],
 "valid": true
@@ -11973,6 +11985,86 @@
 "valid": true
 },
 "8/8/8/5p2/5k2/8/5K2/8 b - - 7 5": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/2k1K2p/7P/8 b - - 1 1": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/2k4p/4K2P/8 w - - 0 1": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/3k1K1p/7P/8 b - - 3 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/3k3p/5K1P/8 w - - 2 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/4K2p/2k4P/8 w - - 2 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/5K1p/3k3P/8 w - - 4 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/5k1p/3K3P/8 w - - 2 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/5k1p/7P/4K3 b - - 3 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/1k1K3P/8 b - - 7 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/1k5P/4K3 w - - 6 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/2k1K2P/8 b - - 3 2": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/3k1K1P/8 b - - 5 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/4K1kP/8 b - - 5 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/4K2P/2k5 w - - 4 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/4K2k/8 w - - 0 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/5K1P/3k4 w - - 6 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/5K1k/8 b - - 1 4": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/6kP/4K3 w - - 4 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/7P/2k1K3 b - - 5 3": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/5p2/8/7p/7P/3k1K2 b - - 7 4": {
 "reasons": [],
 "valid": true
 },
@@ -12972,6 +13064,10 @@
 "reasons": [],
 "valid": true
 },
+"8/8/8/8/5K2/3k3p/7P/8 b - - 0 7": {
+"reasons": [],
+"valid": true
+},
 "8/8/8/8/5K2/4N2k/8/3B4 w - - 18 10": {
 "reasons": [],
 "valid": true
@@ -12996,6 +13092,10 @@
 "reasons": [],
 "valid": true
 },
+"8/8/8/8/5K2/7p/8/6k1 b - - 0 6": {
+"reasons": [],
+"valid": true
+},
 "8/8/8/8/5K2/8/1k3P2/8 w - - 1 7": {
 "reasons": [],
 "valid": true
@@ -13005,6 +13105,10 @@
 "valid": true
 },
 "8/8/8/8/5K2/8/2N3k1/3B4 w - - 14 8": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5K2/8/7p/6k1 w - - 0 7": {
 "reasons": [],
 "valid": true
 },
@@ -13044,7 +13148,39 @@
 "reasons": [],
 "valid": true
 },
+"8/8/8/8/5p2/3k1K1p/7P/8 w - - 4 7": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/5K1p/3k3P/8 b - - 3 6": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/5K1p/7k/8 b - - 1 5": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/5K1p/8/6k1 w - - 2 6": {
+"reasons": [],
+"valid": true
+},
 "8/8/8/8/5p2/5K2/2k2P2/8 b - - 1 5": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/7p/3k1K1P/8 w - - 2 6": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/7p/5K1P/3k4 b - - 1 5": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/7p/5K1k/8 w - - 0 5": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/5p2/7p/7P/3k1K2 w - - 0 5": {
 "reasons": [],
 "valid": true
 },
@@ -13961,6 +14097,14 @@
 "valid": true
 },
 "8/8/8/8/8/6K1/2N5/3B2k1 w - - 20 11": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/8/6K1/7p/6k1 b - - 1 7": {
+"reasons": [],
+"valid": true
+},
+"8/8/8/8/8/6K1/8/6kq w - - 0 8": {
 "reasons": [],
 "valid": true
 },
