@@ -11,8 +11,8 @@
 #      match what's committed. Fix locally with:
 #        python3 verify/legality/generate_review_flags.py
 #   3. verify/legality/differential_dataset.json (every unique shipped FEN +
-#      every fixture, Python checker's results) must also match what's
-#      committed. Fix locally with:
+#      every fixture + every FEN it held before, all re-checked by the Python
+#      checker) must also match what's committed. Fix locally with:
 #        python3 verify/legality/export_differential_dataset.py
 #   4. The Vitest suite (validatePosition's own fixture proof, the
 #      differential test against #3's dataset, and the review-flags tests)

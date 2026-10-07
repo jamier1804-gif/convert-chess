@@ -7,6 +7,12 @@ differential test reads (src/lib/trainer/validatePosition.differential.test.ts).
 Vitest can't shell out to Python per-FEN at any reasonable speed (23k+
 positions), so this is computed once, here, and diffed against live in Node.
 
+The dataset only grows: FENs already in the committed file are kept (and
+re-checked) even after their course is rebuilt or retired, so rewriting a
+course never shrinks the differential test's coverage. Every verdict is
+recomputed on each run, so the output is deterministic and CI can still
+regenerate it and diff against the committed file.
+
 Run: python3 verify/legality/export_differential_dataset.py
 """
 
@@ -43,8 +49,14 @@ def all_shipped_fens() -> set[str]:
     return fens
 
 
+def previously_exported_fens() -> set[str]:
+    if not OUT_PATH.exists():
+        return set()
+    return set(json.loads(OUT_PATH.read_text(encoding="utf-8")))
+
+
 def main() -> None:
-    fens = all_shipped_fens()
+    fens = all_shipped_fens() | previously_exported_fens()
     for fx in load_legality_fixtures():
         fens.add(fx.fen)
 
