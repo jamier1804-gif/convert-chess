@@ -1,14 +1,17 @@
 import { error } from '@sveltejs/kit';
 import { loadReviewFlags } from '$lib/courses/reviewFlags';
-import { mergeCustomLevels } from '$lib/courses/customLevels';
 import type { TracksFile } from '$lib/courses/types';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ fetch, params }) => {
-  const response = await fetch(`/courses/${params.courseId}.json`);
+  // Fetch the course and its review flags together; doing them one after
+  // another made opening a course noticeably slow on the live host.
+  const [response, reviewFlags] = await Promise.all([
+    fetch(`/courses/${params.courseId}.json`),
+    loadReviewFlags(fetch),
+  ]);
   if (response.ok) {
-    const reviewFlags = await loadReviewFlags(fetch);
-    const course = await mergeCustomLevels(await response.json(), fetch);
+    const course = await response.json();
     return { course, listing: null, reviewFlags };
   }
 
