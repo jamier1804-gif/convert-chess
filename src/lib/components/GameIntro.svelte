@@ -19,7 +19,7 @@
   export let loading = false;
   export let note: string | null = null;
   /** Where the back link goes, and what it says. */
-  export let backHref = '/';
+  export let backHref = '/#practice';
   export let backLabel = 'Back to training area';
 
 

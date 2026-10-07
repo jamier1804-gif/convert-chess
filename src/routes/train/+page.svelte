@@ -597,7 +597,7 @@
             Try the training area instead.
           {/if}
         </p>
-        <a class="empty-cta" href="/">Back to training →</a>
+        <a class="empty-cta" href="/#practice">Back to training →</a>
       </div>
     </div>
   {:else}
@@ -667,7 +667,7 @@
               <strong>{CATEGORY_LABEL[category]} mastered.</strong>
               {bar.correct} of {bar.attempts} drills correct.
             </div>
-            <a class="btn btn-primary" href="/">Back to training →</a>
+            <a class="btn btn-primary" href="/#practice">Back to training →</a>
             <button class="btn btn-ghost" on:click={nextDrill}>Keep drilling</button>
           {:else}
             <button class="btn btn-primary" on:click={nextDrill}>

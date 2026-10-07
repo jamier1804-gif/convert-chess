@@ -29,7 +29,7 @@
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
-  $: resolvedBackHref = backHref ?? '/';
+  $: resolvedBackHref = backHref ?? '/#practice';
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
@@ -737,6 +737,7 @@
   {#if phase === 'lobby' && game}
     <GameIntro
       {backLabel}
+      backHref={resolvedBackHref}
       {game}
       rules={game.rules}
       bestLabel={personalBest !== null ? String(personalBest) : null}

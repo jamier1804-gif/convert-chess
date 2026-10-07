@@ -1180,31 +1180,35 @@
     .arena-panel-active.copy-edit-panel .bubble {
       display: block;
       flex: none;
-      min-height: 0;
+      box-sizing: border-box;
+      height: clamp(190px, 24svh, 220px);
+      min-height: 190px;
       margin: 0;
       padding: 15px 18px 16px;
-      border: 0;
+      border: 1px solid #34322e;
       border-radius: 13px;
-      overflow: visible;
-      background: #f6f6f7;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      background: #1b1a18;
     }
-    .bubble.bubble-wrong { background: #fff0f0; }
+    .bubble.bubble-wrong { background: #241718; border-color: #5c292c; }
     .bubble.bubble-complete,
-    .bubble.bubble-stage-break,
-    .bubble.bubble-review { background: #f6f6f7; border: 0; }
+    .bubble.bubble-stage-break { background: #172119; border-color: #2f5938; }
+    .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
-      color: #111114;
+      color: #f0ede6;
       font-size: 1rem;
       line-height: 1.34;
       overflow-wrap: normal;
     }
     .bubble-text p + p { margin-top: 10px; }
     .bubble-text p.coach-prompt { margin-top: 10px; }
-    .bubble-text strong { color: #08080a; font-size: 1.02rem; }
-    .bubble-hint { color: #5c5961 !important; font-size: 0.9rem !important; }
-    .bubble-hint strong { color: #111114; }
-    .visual-note { margin: 8px 0 0; color: #3d6645; }
-    .bubble-checkpoint { color: #176b32; background: #dff3e4; border-color: #b9dfc3; }
+    .bubble-text strong { color: #fff; font-size: 1.02rem; }
+    .bubble-hint { color: #aaa69d !important; font-size: 0.9rem !important; }
+    .bubble-hint strong { color: #f0ede6; }
+    .visual-note { margin: 8px 0 0; color: #9dc69a; }
+    .bubble-checkpoint { color: #7ee29a; background: #1e3825; border-color: #356b43; }
     .arena-board-container { padding: 0; background: #0a0a09; }
     .btn { margin-left: 16px; width: calc(100% - 32px); }
     .promotion-picker .btn { margin-left: 0; width: auto; }

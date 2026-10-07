@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import GameCard from '$lib/components/GameCard.svelte';
   import CourseCard from '$lib/components/CourseCard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -34,6 +34,18 @@
     else expandedTracks.add(id);
     expandedTracks = expandedTracks; // trigger reactivity
     track('home_track_toggled', { track_id: id, expanded: expandedTracks.has(id) });
+  }
+
+  // The course manifest loads after the browser performs its initial hash
+  // jump. On narrow screens, inserting the expanded first course track can
+  // then push #practice almost a full viewport down again. Re-apply the
+  // requested anchor after that layout-changing content has rendered.
+  async function restorePracticeAnchor() {
+    if (typeof window === 'undefined' || window.location.hash !== '#practice') return;
+    await tick();
+    requestAnimationFrame(() => {
+      document.getElementById('practice')?.scrollIntoView({ block: 'start' });
+    });
   }
 
   async function loadTracks() {
@@ -82,8 +94,10 @@
       // huge wall of them once there are several tracks.
       if (sections[0]) expandedTracks = new Set([sections[0].id]);
       tracksState = 'loaded';
+      await restorePracticeAnchor();
     } catch {
       tracksState = 'error';
+      await restorePracticeAnchor();
     }
   }
 

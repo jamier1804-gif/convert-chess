@@ -60,7 +60,7 @@
       game={GAME_BY_KEY['countdown']}
       courseId="mixed"
       levelId="mixed"
-      backHref="/"
+      backHref="/#practice"
     />
   {:else if failed}
     <div class="cd-loading">Couldn't load the puzzle pool. Please refresh.</div>

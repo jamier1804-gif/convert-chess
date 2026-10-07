@@ -25,7 +25,7 @@
       quota/session check on replay) — shows a spinner instead of leaving the
       button looking frozen/unresponsive for the ~1-2s round trip. */
   export let primaryLoading = false;
-  export let backHref = '/';
+  export let backHref = '/#practice';
   export let backLabel = 'Back to training area';
   /** When set, shows a "Share result" button. Web Share API on mobile/supported
       browsers, clipboard copy (text + link) as the fallback everywhere else. */
