@@ -100,6 +100,15 @@ export interface Line {
   verified?: 'tablebase';
 }
 
+export type VisualColor = 'green' | 'blue' | 'red' | 'yellow';
+
+export interface StepVisuals {
+  arrows?: { from: string; to: string; color: VisualColor }[];
+  squares?: { square: string; color: VisualColor }[];
+  // One short line under the explanation saying what the colours mean.
+  note?: string;
+}
+
 export interface PlanCheckpoint {
   id: string;
   label: string;
@@ -131,6 +140,10 @@ export interface MainLineStep {
   refutations?: Record<string, string | { text: string; reply: string }>;
   // Authored hint stages, shown one per tap before the move arrow.
   hints?: string[];
+  // Authored board overlay shown with this step's explanation. Colours:
+  // green = the move, blue = support or control, red = threat or target,
+  // yellow = a square to watch.
+  visuals?: StepVisuals;
   // Oracle-derived candidate moves at `fenBefore`, other than the one played.
   // `category` is the tablebase result (win/draw/loss/cursed-win/blessed-loss)
   // for the position reached after playing this alternative, from the

@@ -8,7 +8,7 @@
     "opposition-white-to-move",
     "distant-opposition-1",
     "pawn-breakthroughs",
-    "creating-a-passed-pawn-1",
+    "creating-passed-pawn-1",
     "promoting-a-passed-pawn-1"
   ],
   "lines": [
@@ -2024,7 +2024,7 @@
       "variants": []
     },
     {
-      "id": "creating-a-passed-pawn-1",
+      "id": "creating-passed-pawn-1",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
       "distinctnessNote": "Experiment one: g3 lets one black pawn freeze both white pawns.",
@@ -2042,7 +2042,23 @@
           "acceptedMoves": [
             "g2g3"
           ],
-          "coachText": "Two pawns against one on the same side of the board is a pawn majority.\n\nA majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.\n\nTest the natural idea first: bring the g-pawn forward.\n\nPlay g3."
+          "coachText": "Two pawns against one on the same side of the board is a pawn majority.\n\nA majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.\n\nTest the natural idea first: bring the g-pawn forward.\n\nPlay g3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "g3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "g5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s only pawn. Green is the move we are testing."
+          }
         },
         {
           "ply": 2,
@@ -2062,7 +2078,27 @@
           "acceptedMoves": [
             "h2h3"
           ],
-          "coachText": "Black answered with g4, and that one pawn now blocks your g-pawn.\n\nCan the h-pawn break the freeze? Test it.\n\nPlay h3."
+          "coachText": "Black answered by pushing to g4.\n\nThat one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.\n\nTest whether the h-pawn can break through anyway.\n\nPlay h3.",
+          "visuals": {
+            "squares": [
+              {
+                "square": "g4",
+                "color": "red"
+              },
+              {
+                "square": "h3",
+                "color": "yellow"
+              }
+            ],
+            "arrows": [
+              {
+                "from": "g4",
+                "to": "h3",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the blocker on g4. It also attacks h3, in yellow."
+          }
         },
         {
           "ply": 4,
@@ -2075,15 +2111,15 @@
       ],
       "planCheckpoints": [],
       "completionText": "The majority is frozen, and Black’s pawn has broken through instead.\n\ng3 already gave away the win: Black’s reply blocked g3 and attacked h3 at the same time.\n\nA majority only works if you keep the flexibility to create a lever later.",
-      "sequenceId": "creating-a-passed-pawn-1",
+      "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 1,
-      "sequenceCount": 8,
+      "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "creating-a-passed-pawn-2",
+      "id": "creating-passed-pawn-2",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
       "distinctnessNote": "Experiment two: h4 makes contact before the g-pawn can recapture.",
@@ -2101,7 +2137,22 @@
           "acceptedMoves": [
             "h2h4"
           ],
-          "coachText": "Same position.\n\nNow test the other natural idea: challenge Black’s pawn straight away with the h-pawn.\n\nPlay h4."
+          "coachText": "Same position.\n\nNow test the other natural idea: challenge Black’s pawn straight away with the h-pawn.\n\nPlay h4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h4",
+                "color": "green"
+              },
+              {
+                "from": "g5",
+                "to": "h4",
+                "color": "red"
+              }
+            ],
+            "note": "Green is the move we are testing. Red shows Black’s pawn can capture on h4."
+          }
         },
         {
           "ply": 2,
@@ -2121,7 +2172,20 @@
           "acceptedMoves": [
             "g2g3"
           ],
-          "coachText": "Black took on h4, and your g-pawn on g2 cannot recapture there.\n\nBring it forward and see what happens.\n\nPlay g3."
+          "coachText": "Black took on h4.\n\nYour g-pawn on g2 is too far back to recapture there.\n\nSee what happens when it comes forward now.\n\nPlay g3.",
+          "visuals": {
+            "squares": [
+              {
+                "square": "h4",
+                "color": "red"
+              },
+              {
+                "square": "g2",
+                "color": "yellow"
+              }
+            ],
+            "note": "Red is Black’s pawn on h4. Your g-pawn, in yellow, cannot reach it."
+          }
         },
         {
           "ply": 4,
@@ -2134,18 +2198,18 @@
       ],
       "planCheckpoints": [],
       "completionText": "Too early.\n\nh4 made contact before the g-pawn was close enough to recapture.\n\nSo g3 lets Black freeze your pawns, and h4 lets Black capture before the g-pawn can help.\n\nThe right first move has to solve both problems.",
-      "sequenceId": "creating-a-passed-pawn-1",
+      "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 2,
-      "sequenceCount": 8,
+      "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "creating-a-passed-pawn-3",
+      "id": "creating-passed-pawn-3",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-      "distinctnessNote": "The fix: h3 guards g4 and keeps both pawns flexible.",
+      "distinctnessNote": "The fix, played as one line: h3 guards g4, g3 comes up, and h4 creates the lever.",
       "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2164,15 +2228,26 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "You have seen why both pushes fail.\n\nYou need a move that stops Black’s pawn from freezing yours, without letting Black capture anything.",
-          "coachPrompt": "Which pawn move keeps both of your pawns flexible?",
-          "hints": [
-            "Which black pawn move froze your pawns in the first test?",
-            "Can the h-pawn move one square so that it guards g4?"
-          ],
+          "coachText": "You have seen why both pushes fail.\n\nThe answer is h3. It guards g4, so Black can no longer freeze your pawns there, and Black’s pawn on g5 cannot capture it.\n\nPlay h3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "g4",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is g4: once your pawn is on h3, it guards that square."
+          },
           "refutations": {
             "g2g3": {
-              "text": "You tested this already.\n\nBlack answers g4, and one pawn holds both of yours.",
+              "text": "You tested this already.\n\nBlack answers by pushing to g4, and one pawn holds both of yours.",
               "reply": "g5g4"
             },
             "h2h4": {
@@ -2188,27 +2263,9 @@
           "moveUci": "a7a8",
           "fenBefore": "8/k7/8/6p1/8/7P/6P1/K7 b - - 0 1",
           "fenAfter": "k7/8/8/6p1/8/7P/6P1/K7 w - - 1 2"
-        }
-      ],
-      "planCheckpoints": [],
-      "completionText": "h3 keeps the structure flexible.\n\nIf Black ever pushes to g4, the h3-pawn captures it, and Black’s pawn on g5 cannot reach h3.\n\nThis is preparation, not progress for its own sake.",
-      "sequenceId": "creating-a-passed-pawn-1",
-      "sequenceIndex": 3,
-      "sequenceCount": 8,
-      "variants": [],
-      "verified": "tablebase"
-    },
-    {
-      "id": "creating-a-passed-pawn-4",
-      "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-      "distinctnessNote": "With h3 played, g3 is safe: the move that failed in experiment one now works.",
-      "startFen": "k7/8/8/6p1/8/7P/6P1/K7 w - - 1 2",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
+        },
         {
-          "ply": 1,
+          "ply": 3,
           "mover": "white",
           "moveSan": "g3",
           "moveUci": "g2g3",
@@ -2220,41 +2277,33 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "The h-pawn has done its job.\n\nNow one pawn needs to come closer before you make contact.",
-          "coachPrompt": "Which pawn should improve next?",
-          "hints": [
-            "Which pawn was too far away to recapture in the second test?",
-            "Bring the g-pawn close enough to support an h-pawn push."
-          ]
+          "coachText": "Now g3 is safe.\n\nIn the first test, g3 let Black push to g4. Now your h3-pawn would simply capture that pawn.\n\nBring the g-pawn up so it can support the next push.\n\nPlay g3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "g3",
+                "color": "green"
+              },
+              {
+                "from": "h3",
+                "to": "g4",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your h3-pawn guarding g4. Green is the next move."
+          }
         },
         {
-          "ply": 2,
+          "ply": 4,
           "mover": "black",
           "moveSan": "Ka7",
           "moveUci": "a8a7",
           "fenBefore": "k7/8/8/6p1/8/6PP/8/K7 b - - 0 2",
           "fenAfter": "8/k7/8/6p1/8/6PP/8/K7 w - - 1 3"
-        }
-      ],
-      "planCheckpoints": [],
-      "completionText": "Now g3 is safe.\n\nIn the first test, g3 allowed Black to push to g4. Now your h3-pawn would simply capture it.\n\nThe same move went from bad to good because you prepared it.",
-      "sequenceId": "creating-a-passed-pawn-1",
-      "sequenceIndex": 4,
-      "sequenceCount": 8,
-      "variants": [],
-      "verified": "tablebase"
-    },
-    {
-      "id": "creating-a-passed-pawn-5",
-      "name": "Creating a Passed Pawn",
-      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-      "distinctnessNote": "The lever: h4 forces the exchange, and the g-pawn recaptures to make a passed pawn.",
-      "startFen": "8/k7/8/6p1/8/6PP/8/K7 w - - 1 3",
-      "sideToMove": "white",
-      "expectedResult": "win",
-      "mainLine": [
+        },
         {
-          "ply": 1,
+          "ply": 5,
           "mover": "white",
           "moveSan": "h4",
           "moveUci": "h3h4",
@@ -2266,15 +2315,25 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Everything is prepared.",
-          "coachPrompt": "Which move forces the exchange you prepared for?",
-          "hints": [
-            "Which white pawn can make contact with Black’s pawn on g5?",
-            "Push the h-pawn, ready to recapture with the g-pawn."
-          ]
+          "coachText": "Everything is prepared.\n\nPush the h-pawn to make contact. If Black captures on h4, your g-pawn is ready to recapture.\n\nPlay h4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h4",
+                "color": "green"
+              },
+              {
+                "from": "g3",
+                "to": "h4",
+                "color": "blue"
+              }
+            ],
+            "note": "Green is the push. Blue shows your g3-pawn ready to recapture on h4."
+          }
         },
         {
-          "ply": 2,
+          "ply": 6,
           "mover": "black",
           "moveSan": "gxh4",
           "moveUci": "g5h4",
@@ -2282,7 +2341,7 @@
           "fenAfter": "8/k7/8/8/7p/6P1/8/K7 w - - 0 4"
         },
         {
-          "ply": 3,
+          "ply": 7,
           "mover": "white",
           "moveSan": "gxh4",
           "moveUci": "g3h4",
@@ -2291,20 +2350,35 @@
           "acceptedMoves": [
             "g3h4"
           ],
-          "coachText": "Black took on h4.\n\nCompare this with the second test: this time your g-pawn is waiting on g3.",
-          "coachPrompt": "Which recapture gives you a passed pawn?"
+          "coachText": "Black took on h4.\n\nIn the second test, your g-pawn was too far back. This time it is waiting on g3.\n\nRecapture, and your pawn on h4 is passed.\n\nPlay gxh4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g3",
+                "to": "h4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h4",
+                "color": "red"
+              }
+            ],
+            "note": "Green is the recapture that leaves you with a passed pawn."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Passed pawn created.\n\nIn the second test, the g-pawn was too far away to recapture. This time it was ready on g3.\n\nPrepare the capture before you create the contact.",
-      "sequenceId": "creating-a-passed-pawn-1",
-      "sequenceIndex": 5,
-      "sequenceCount": 8,
+      "completionText": "Passed pawn created.\n\nh3 stopped the freeze, g3 brought the support close, and h4 forced the exchange your g-pawn was ready for.\n\nPrepare the capture before you create the contact.",
+      "sequenceId": "creating-passed-pawn-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "creating-a-passed-pawn-6",
+      "id": "creating-passed-pawn-4",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
       "distinctnessNote": "One variable changed: with Black’s pawn on g6, h4 is no longer a mistake.",
@@ -2328,12 +2402,27 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "One thing changed: Black’s pawn is on g6 instead of g5.\n\nWith the pawn on g5, h4 failed at once. From g6, Black’s pawn cannot capture on h4.",
-          "coachPrompt": "Is the h-pawn push still a mistake here? Test it.",
-          "hints": [
-            "Can Black’s pawn on g6 capture anything on h4?",
-            "Push the h-pawn two squares."
-          ]
+          "coachText": "One thing changed: Black’s pawn is on g6 instead of g5.\n\nWith the pawn on g5, h4 failed at once. From g6, Black’s pawn guards h5, not h4, so the push is safe.\n\nPlay h4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h5",
+                "color": "red"
+              },
+              {
+                "square": "f5",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the squares Black’s g6-pawn guards. h4 is not one of them."
+          }
         },
         {
           "ply": 2,
@@ -2357,8 +2446,17 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Black’s pawn cannot reach h4, so there is time to bring the g-pawn up.",
-          "coachPrompt": "Which pawn should come up behind the h-pawn?"
+          "coachText": "Black’s pawn cannot reach h4, so there is time to bring the g-pawn up beside it.\n\nPlay g4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "g4",
+                "color": "green"
+              }
+            ],
+            "note": "Green brings the g-pawn up beside the h-pawn."
+          }
         },
         {
           "ply": 4,
@@ -2382,8 +2480,22 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Both pawns are in place.",
-          "coachPrompt": "Which move creates the contact now?"
+          "coachText": "Both pawns are in place.\n\nNow make contact: if Black captures on h5, your g4-pawn recaptures.\n\nPlay h5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h4",
+                "to": "h5",
+                "color": "green"
+              },
+              {
+                "from": "g4",
+                "to": "h5",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your g4-pawn ready to recapture on h5."
+          }
         },
         {
           "ply": 6,
@@ -2403,23 +2515,32 @@
           "acceptedMoves": [
             "g4h5"
           ],
-          "coachText": "Black took on h5.",
-          "coachPrompt": "Which recapture leaves you with a passed pawn?"
+          "coachText": "Black took on h5.\n\nRecapture with the g-pawn, and you have a passed pawn.\n\nPlay gxh5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g4",
+                "to": "h5",
+                "color": "green"
+              }
+            ],
+            "note": "Green is the recapture."
+          }
         }
       ],
       "planCheckpoints": [],
       "completionText": "Same idea, different move order.\n\nWith Black’s pawn on g5, h4 was too early. On g6, h4 is safe, because Black’s pawn cannot capture it.\n\nDo not memorise the pawn move. Check which captures are possible.",
-      "sequenceId": "creating-a-passed-pawn-1",
-      "sequenceIndex": 6,
-      "sequenceCount": 8,
+      "sequenceId": "creating-passed-pawn-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "creating-a-passed-pawn-7",
+      "id": "creating-passed-pawn-5",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-      "distinctnessNote": "Transfer test on the a- and b-files, with no move given.",
+      "distinctnessNote": "Transfer to the a- and b-files.",
       "startFen": "8/7k/8/1p6/8/8/PP6/7K w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2438,15 +2559,30 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "A new position, with the same kind of problem.",
-          "coachPrompt": "Create a passed pawn.",
-          "hints": [
-            "Which black pawn move could freeze both of your pawns?",
-            "Move the a-pawn one square so that it guards b4."
-          ],
+          "coachText": "A new position with the same structure, on the other side of the board.\n\nBlack’s pawn on b5 could push to b4 and freeze your pawns.\n\nSo first move the a-pawn one square: from a3 it guards b4.\n\nPlay a3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a2",
+                "to": "a3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b4",
+                "color": "blue"
+              },
+              {
+                "square": "b5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s pawn. Blue is b4, which your a3-pawn will guard."
+          },
           "refutations": {
             "b2b3": {
-              "text": "Black answers b4.\n\nThat one pawn blocks your b-pawn and guards a3, the square your a-pawn needs.\n\nWhich pawn can move first, so that b4 can be captured?",
+              "text": "Black answers by pushing to b4.\n\nThat one pawn blocks your b-pawn and guards a3, the square your a-pawn needs.\n\nMove the a-pawn first, so a push to b4 can be captured.",
               "reply": "b5b4"
             },
             "a2a4": {
@@ -2476,8 +2612,22 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "Your a-pawn now guards b4.",
-          "coachPrompt": "Which pawn needs to come closer now?"
+          "coachText": "Your a-pawn now guards b4.\n\nBring the b-pawn up so it can support the next push.\n\nPlay b3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b2",
+                "to": "b3",
+                "color": "green"
+              },
+              {
+                "from": "a3",
+                "to": "b4",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your a3-pawn guarding b4."
+          }
         },
         {
           "ply": 4,
@@ -2500,8 +2650,22 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "Both pawns are ready.",
-          "coachPrompt": "Make contact."
+          "coachText": "Both pawns are ready.\n\nMake contact: if Black captures on a4, your b3-pawn recaptures.\n\nPlay a4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a3",
+                "to": "a4",
+                "color": "green"
+              },
+              {
+                "from": "b3",
+                "to": "a4",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your b3-pawn ready to recapture on a4."
+          }
         },
         {
           "ply": 6,
@@ -2521,21 +2685,30 @@
           "acceptedMoves": [
             "b3a4"
           ],
-          "coachText": "Black took on a4.",
-          "coachPrompt": "Which recapture makes a passed pawn?"
+          "coachText": "Black took on a4.\n\nRecapture with the b-pawn, and your a-pawn is passed.\n\nPlay bxa4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "a4",
+                "color": "green"
+              }
+            ],
+            "note": "Green is the recapture."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Transfer complete.\n\nDifferent files, same structure: prepare the outside pawn, bring the support pawn close, make contact, then recapture.",
-      "sequenceId": "creating-a-passed-pawn-1",
-      "sequenceIndex": 7,
-      "sequenceCount": 8,
+      "completionText": "Same structure, different files.\n\nPrepare the outside pawn, bring the support pawn close, make contact, then recapture.",
+      "sequenceId": "creating-passed-pawn-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "creating-a-passed-pawn-8",
+      "id": "creating-passed-pawn-6",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
       "distinctnessNote": "A practical deep freeze: g4 loses to g5, while keeping the majority flexible holds the draw.",
@@ -2560,12 +2733,23 @@
             "h2h3",
             "h2h4"
           ],
-          "coachText": "This is the real test.\n\nBlack has an active king and a queenside pawn, and one kingside pawn against your two.\n\nYour majority has to stay flexible, or Black’s king will take over.",
-          "coachPrompt": "Which pawn move stops your majority from being frozen?",
-          "hints": [
-            "Which black pawn move could freeze both of your kingside pawns?",
-            "Move the h-pawn so that it controls g5."
-          ],
+          "coachText": "Now a practical ending. Black has an active king and a queenside pawn.\n\nPushing g4 first would let Black answer g5 and freeze both of your pawns.\n\nSo start with the h-pawn: from h4 it controls g5.\n\nPlay h4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "g5",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is g5: from h4, your pawn controls it."
+          },
           "refutations": {
             "g2g4": {
               "text": "This is the deep freeze.\n\nBlack’s pawn on g5 blocks your g-pawn and guards h4, so one pawn holds both of yours.\n\nWith your majority frozen, Black’s king and queenside pawn win the game.",
@@ -2597,8 +2781,22 @@
             "g2g3",
             "g2g4"
           ],
-          "coachText": "Your h4-pawn controls g5, so Black can no longer freeze your pawns.",
-          "coachPrompt": "Which pawn can now join the h-pawn safely?"
+          "coachText": "Your h4-pawn controls g5, so Black can no longer freeze your pawns.\n\nNow the g-pawn can join it safely.\n\nPlay g4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "g4",
+                "color": "green"
+              },
+              {
+                "from": "h4",
+                "to": "g5",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your h4-pawn controlling g5."
+          }
         },
         {
           "ply": 4,
@@ -2624,8 +2822,28 @@
             "b3a2",
             "b3a3"
           ],
-          "coachText": "Black’s king is coming for your pawns.",
-          "coachPrompt": "How do you make contact before the king arrives?"
+          "coachText": "Black’s king is coming for your pawns, so make contact before it arrives.\n\nPlay h5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h4",
+                "to": "h5",
+                "color": "green"
+              },
+              {
+                "from": "g4",
+                "to": "h5",
+                "color": "blue"
+              }
+            ],
+            "squares": [
+              {
+                "square": "e4",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s king. Blue shows your g4-pawn ready to recapture."
+          }
         },
         {
           "ply": 6,
@@ -2645,8 +2863,17 @@
           "acceptedMoves": [
             "g4h5"
           ],
-          "coachText": "Black took on h5.",
-          "coachPrompt": "Which recapture keeps the game alive?"
+          "coachText": "Black took on h5.\n\nThis is the only move that holds: recapture, and your h-pawn is passed.\n\nPlay gxh5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g4",
+                "to": "h5",
+                "color": "green"
+              }
+            ],
+            "note": "Green is the only recapture that holds."
+          }
         },
         {
           "ply": 8,
@@ -2672,8 +2899,23 @@
             "b3a2",
             "b3a3"
           ],
-          "coachText": "Black’s king has to chase your passed h-pawn.\n\nUse that time to go after Black’s queenside pawn.",
-          "coachPrompt": "Where should your king go?"
+          "coachText": "Black’s king has to chase your passed h-pawn.\n\nUse that time to go after Black’s queenside pawn.\n\nPlay Kb4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "b4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s queenside pawn, your king’s target."
+          }
         },
         {
           "ply": 10,
@@ -2699,8 +2941,17 @@
             "b4b3",
             "b4a3"
           ],
-          "coachText": "Black’s king is busy on the h-file.",
-          "coachPrompt": "Take Black’s last pawn."
+          "coachText": "Black’s king is busy on the h-file, so take the b-pawn.\n\nPlay Kxb5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "b5",
+                "color": "green"
+              }
+            ],
+            "note": "Green takes Black’s last pawn."
+          }
         },
         {
           "ply": 12,
@@ -2713,9 +2964,488 @@
       ],
       "planCheckpoints": [],
       "completionText": "Draw.\n\nYour passed h-pawn kept Black’s king busy, which let your king take the b-pawn.\n\nHad you pushed g4 first, Black’s reply would have frozen both pawns and won.\n\nBefore you create pawn contact, make sure the recapture you want is prepared.",
-      "sequenceId": "creating-a-passed-pawn-1",
+      "sequenceId": "creating-passed-pawn-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 9,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "creating-passed-pawn-7",
+      "name": "Creating a Passed Pawn",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "Real game: Spielmann–Rubinstein, St Petersburg 1909. The natural push f5 throws away the win; the king goes first.",
+      "startFen": "8/7K/3k1p2/6p1/8/8/5P2/8 b - - 0 74",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d6e5",
+          "fenBefore": "8/7K/3k1p2/6p1/8/8/5P2/8 b - - 0 74",
+          "fenAfter": "8/7K/5p2/4k1p1/8/8/5P2/8 w - - 1 75",
+          "acceptedMoves": [
+            "d6d7",
+            "d6e7",
+            "d6e6",
+            "d6e5",
+            "d6d5",
+            "g5g4"
+          ],
+          "coachText": "A real game: Spielmann against Rubinstein, St Petersburg 1909. You are Black.\n\nPushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.\n\nRubinstein brought his king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d6",
+                "to": "e5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "f6",
+                "color": "blue"
+              },
+              {
+                "square": "f5",
+                "color": "blue"
+              },
+              {
+                "square": "g6",
+                "color": "red"
+              }
+            ],
+            "note": "Blue are the squares your king will guard. Red is the square White’s king is heading for."
+          },
+          "refutations": {
+            "f6f5": {
+              "text": "White’s king goes to g6 and attacks both of your pawns.\n\nWith the pawns loose, the win is gone. Bring the king up first.",
+              "reply": "h7g6"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "h7g6",
+          "fenBefore": "8/7K/5p2/4k1p1/8/8/5P2/8 w - - 1 75",
+          "fenAfter": "8/8/5pK1/4k1p1/8/8/5P2/8 b - - 2 75"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "g4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/8/5pK1/4k1p1/8/8/5P2/8 b - - 2 75",
+          "fenAfter": "8/8/5pK1/4k3/6p1/8/5P2/8 w - - 0 76",
+          "acceptedMoves": [
+            "e5e6",
+            "g5g4"
+          ],
+          "coachText": "White’s king came to g6, but your king guards f6.\n\nNow the g-pawn can advance. Spielmann resigned after this move.\n\nPlay g4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g5",
+                "to": "g4",
+                "color": "green"
+              },
+              {
+                "from": "e5",
+                "to": "f6",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your king guarding f6, so the g-pawn is free to advance."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Rubinstein won the game.\n\nThe natural push would have left both pawns undefended. He supported them with his king first, and only then pushed.\n\nPawns need their king’s support before they move.",
+      "sequenceId": "creating-passed-pawn-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 9,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "creating-passed-pawn-8",
+      "name": "Creating a Passed Pawn",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "Real game: Kramnik–Topalov, Las Vegas 1999 (rapid). h5 fixes the blocker; g5 throws away the win.",
+      "startFen": "8/4K1k1/7p/8/6PP/8/8/8 w - - 1 60",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "h5",
+          "moveUci": "h4h5",
+          "fenBefore": "8/4K1k1/7p/8/6PP/8/8/8 w - - 1 60",
+          "fenAfter": "8/4K1k1/7p/7P/6P1/8/8/8 b - - 0 60",
+          "acceptedMoves": [
+            "e7d8",
+            "e7e8",
+            "e7e6",
+            "e7d6",
+            "e7d7",
+            "h4h5"
+          ],
+          "coachText": "A real game: Kramnik against Topalov, Las Vegas 1999. You are White.\n\nPushing g5 lets Black take on g5, and the win is gone.\n\nKramnik played h5. It fixes Black’s pawn on h6, where his king can win it.\n\nPlay h5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h4",
+                "to": "h5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s pawn. After h5 it can never move again."
+          },
+          "refutations": {
+            "g4g5": {
+              "text": "Black takes on g5, and one of your pawns is gone.\n\nFix Black’s pawn first, so it can never capture anything.",
+              "reply": "h6g5"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "g7g8",
+          "fenBefore": "8/4K1k1/7p/7P/6P1/8/8/8 b - - 0 60",
+          "fenAfter": "6k1/4K3/7p/7P/6P1/8/8/8 w - - 1 61"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e7f6",
+          "fenBefore": "6k1/4K3/7p/7P/6P1/8/8/8 w - - 1 61",
+          "fenAfter": "6k1/8/5K1p/7P/6P1/8/8/8 b - - 2 61",
+          "acceptedMoves": [
+            "e7e8",
+            "e7f6",
+            "e7e6",
+            "e7d6"
+          ],
+          "coachText": "Topalov resigned here. The rest shows why.\n\nBlack’s h6-pawn cannot move, so your king simply walks over to it.\n\nPlay Kf6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e7",
+                "to": "f6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the fixed pawn your king is heading for."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g8h7",
+          "fenBefore": "6k1/8/5K1p/7P/6P1/8/8/8 b - - 2 61",
+          "fenAfter": "8/7k/5K1p/7P/6P1/8/8/8 w - - 3 62"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "f6f7",
+          "fenBefore": "8/7k/5K1p/7P/6P1/8/8/8 w - - 3 62",
+          "fenAfter": "8/5K1k/7p/7P/6P1/8/8/8 b - - 4 62",
+          "acceptedMoves": [
+            "f6e7",
+            "f6f7",
+            "f6f5",
+            "f6e5",
+            "f6e6"
+          ],
+          "coachText": "Keep Black’s king pushed into the corner.\n\nPlay Kf7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "f7",
+                "color": "green"
+              }
+            ],
+            "note": "Green keeps Black’s king in the corner."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "h7h8",
+          "fenBefore": "8/5K1k/7p/7P/6P1/8/8/8 b - - 4 62",
+          "fenAfter": "7k/5K2/7p/7P/6P1/8/8/8 w - - 5 63"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "f7g6",
+          "fenBefore": "7k/5K2/7p/7P/6P1/8/8/8 w - - 5 63",
+          "fenAfter": "7k/8/6Kp/7P/6P1/8/8/8 b - - 6 63",
+          "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g6",
+            "f7f6",
+            "f7e6",
+            "f7e7"
+          ],
+          "coachText": "Your king is one step from the h6-pawn.\n\nPlay Kg6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f7",
+                "to": "g6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the pawn your king attacks next."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/8/6Kp/7P/6P1/8/8/8 b - - 6 63",
+          "fenAfter": "6k1/8/6Kp/7P/6P1/8/8/8 w - - 7 64"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxh6",
+          "moveUci": "g6h6",
+          "fenBefore": "6k1/8/6Kp/7P/6P1/8/8/8 w - - 7 64",
+          "fenAfter": "6k1/8/7K/7P/6P1/8/8/8 b - - 0 64",
+          "acceptedMoves": [
+            "g6h6",
+            "g6f6"
+          ],
+          "coachText": "Take the pawn. Your g-pawn is now passed, with your king beside it.\n\nPlay Kxh6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "h6",
+                "color": "green"
+              }
+            ],
+            "note": "Green wins the blocker."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A passed pawn without a single exchange.\n\nh5 fixed Black’s only pawn, and the king removed it.\n\nSometimes the right push is the one that stops the enemy pawn from ever moving.",
+      "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 8,
-      "sequenceCount": 8,
+      "sequenceCount": 9,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "creating-passed-pawn-9",
+      "name": "Creating a Passed Pawn",
+      "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+      "distinctnessNote": "Real game: Kramnik–Aronian, Amber blindfold 2007. Fix the queenside first, bring the king, then make the kingside contact.",
+      "startFen": "8/8/7p/1p6/5kPP/7K/1P6/8 w - - 0 50",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "b4",
+          "moveUci": "b2b4",
+          "fenBefore": "8/8/7p/1p6/5kPP/7K/1P6/8 w - - 0 50",
+          "fenAfter": "8/8/7p/1p6/1P3kPP/7K/8/8 b - - 0 50",
+          "acceptedMoves": [
+            "h4h5",
+            "b2b3",
+            "b2b4"
+          ],
+          "coachText": "A real game: Kramnik against Aronian, Monaco 2007, played blindfold. You are White.\n\nYou have two kingside pawns against one, and a pawn on the queenside to look after.\n\nPushing g5 now lets Black take on g5 and hold.\n\nKramnik first played b4, fixing Black’s b-pawn so it can never run.\n\nPlay b4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b2",
+                "to": "b4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s b-pawn. After b4 it is blocked for good."
+          },
+          "refutations": {
+            "g4g5": {
+              "text": "Black takes on g5, and the win slips away.\n\nDeal with the queenside first, and bring the king before making contact.",
+              "reply": "h6g5"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "f4e5",
+          "fenBefore": "8/8/7p/1p6/1P3kPP/7K/8/8 b - - 0 50",
+          "fenAfter": "8/8/7p/1p2k3/1P4PP/7K/8/8 w - - 1 51"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "h3g3",
+          "fenBefore": "8/8/7p/1p2k3/1P4PP/7K/8/8 w - - 1 51",
+          "fenAfter": "8/8/7p/1p2k3/1P4PP/6K1/8/8 b - - 2 51",
+          "acceptedMoves": [
+            "g4g5",
+            "h4h5",
+            "h3h2",
+            "h3g2",
+            "h3g3"
+          ],
+          "coachText": "Bring your king closer to the kingside pawns.\n\nPlay Kg3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "g3",
+                "color": "green"
+              }
+            ],
+            "note": "Green brings the king toward the kingside pawns."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/7p/1p2k3/1P4PP/6K1/8/8 b - - 2 51",
+          "fenAfter": "8/8/7p/1p6/1P2k1PP/6K1/8/8 w - - 3 52"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "g5",
+          "moveUci": "g4g5",
+          "fenBefore": "8/8/7p/1p6/1P2k1PP/6K1/8/8 w - - 3 52",
+          "fenAfter": "8/8/7p/1p4P1/1P2k2P/6K1/8/8 b - - 0 52",
+          "acceptedMoves": [
+            "g4g5",
+            "h4h5",
+            "g3h3",
+            "g3h2",
+            "g3g2",
+            "g3f2"
+          ],
+          "coachText": "Black’s king is heading for your queenside pawn, away from the kingside.\n\nNow make contact on the kingside.\n\nPlay g5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g4",
+                "to": "g5",
+                "color": "green"
+              },
+              {
+                "from": "h6",
+                "to": "g5",
+                "color": "red"
+              }
+            ],
+            "squares": [
+              {
+                "square": "e4",
+                "color": "yellow"
+              }
+            ],
+            "note": "Red is Black’s possible capture. Yellow is Black’s king, heading away from the kingside."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "8/8/7p/1p4P1/1P2k2P/6K1/8/8 b - - 0 52",
+          "fenAfter": "8/8/7p/1p4P1/1P5P/3k2K1/8/8 w - - 1 53"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "gxh6",
+          "moveUci": "g5h6",
+          "fenBefore": "8/8/7p/1p4P1/1P5P/3k2K1/8/8 w - - 1 53",
+          "fenAfter": "8/8/7P/1p6/1P5P/3k2K1/8/8 b - - 0 53",
+          "acceptedMoves": [
+            "g5g6",
+            "g5h6",
+            "h4h5",
+            "g3f4",
+            "g3g4",
+            "g3h3",
+            "g3h2",
+            "g3g2",
+            "g3f2",
+            "g3f3"
+          ],
+          "coachText": "Black did not take on g5.\n\nTake on h6, and your h-pawns are passed, with Black’s king far away.\n\nPlay gxh6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g5",
+                "to": "h6",
+                "color": "green"
+              }
+            ],
+            "note": "Green captures and leaves you with passed pawns."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Kramnik won the game.\n\nHe did not rush the kingside push. He fixed the queenside pawn, brought the king, and only then made contact.\n\nPrepare first, then create the passer.",
+      "sequenceId": "creating-passed-pawn-1",
+      "sequenceIndex": 9,
+      "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"

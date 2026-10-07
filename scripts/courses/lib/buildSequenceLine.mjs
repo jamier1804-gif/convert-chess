@@ -9,6 +9,20 @@ import { validateGeneratedPosition } from './positionLegality.mjs';
 // Each sentence sits in its own paragraph, as the Learn page renders them.
 export const paragraphs = (...sentences) => sentences.join('\n\n');
 
+const SQUARE = /^[a-h][1-8]$/;
+const COLORS = new Set(['green', 'blue', 'red', 'yellow']);
+
+// Overlays name real squares and colours, or the build fails.
+function checkVisuals(id, ply, visuals) {
+  for (const arrow of visuals.arrows ?? []) {
+    if (!SQUARE.test(arrow.from) || !SQUARE.test(arrow.to) || !COLORS.has(arrow.color)) throw new Error(`${id}: bad arrow at ply ${ply}: ${JSON.stringify(arrow)}`);
+  }
+  for (const item of visuals.squares ?? []) {
+    if (!SQUARE.test(item.square) || !COLORS.has(item.color)) throw new Error(`${id}: bad square at ply ${ply}: ${JSON.stringify(item)}`);
+  }
+  return visuals;
+}
+
 export function buildSequenceLine(spec) {
   const legality = validateGeneratedPosition(spec.startFen);
   if (!legality.valid) throw new Error(`${spec.id}: illegal starting position (${legality.reasons.join(', ')})`);
@@ -35,6 +49,7 @@ export function buildSequenceLine(spec) {
         // A prompt that asks for the move instead of naming it.
         ...(spec.coachPrompt?.[ply] ? { coachPrompt: spec.coachPrompt[ply] } : {}),
         ...(spec.hints?.[ply] ? { hints: spec.hints[ply] } : {}),
+        ...(spec.visuals?.[ply] ? { visuals: checkVisuals(spec.id, ply, spec.visuals[ply]) } : {}),
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
       } : {}),
     };

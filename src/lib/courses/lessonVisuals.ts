@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js';
 import type { Arrow, Square } from '$lib/types';
-import type { Line, MainLineStep } from '$lib/courses/types';
+import type { Line, MainLineStep, StepVisuals, VisualColor } from '$lib/courses/types';
 
 export interface LessonVisuals {
   arrows: Arrow[];
@@ -501,6 +501,16 @@ function basicCheckmateVisuals(line: Line, step: MainLineStep): LessonVisuals | 
   };
 }
 
+const BRUSH: Record<VisualColor, Arrow['brush']> = { green: 'g', blue: 'b', red: 'r', yellow: 'y' };
+
+function authoredVisuals(visuals: StepVisuals): LessonVisuals {
+  return {
+    arrows: (visuals.arrows ?? []).map((arrow) => ({ orig: arrow.from, dest: arrow.to, brush: BRUSH[arrow.color] })),
+    squares: (visuals.squares ?? []).map((item) => ({ square: item.square, brush: BRUSH[item.color] ?? 'y', fill: true })),
+    note: visuals.note ?? '',
+  };
+}
+
 /**
  * Selective teaching overlays. A diagram is returned only when a concrete,
  * mechanically verified board relationship explains the lesson text.
@@ -509,6 +519,9 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, l
   const firstUserStep = line.mainLine.findIndex((step) => step.mover === line.sideToMove);
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== line.sideToMove) return null;
+
+  // Authored overlays in the lesson data take precedence over generated ones.
+  if (step.visuals) return authoredVisuals(step.visuals);
 
   if (courseId === 'lucena-position') return lucenaVisuals(line, step);
   if (courseId === 'triangulation') return triangulationVisuals(step);
