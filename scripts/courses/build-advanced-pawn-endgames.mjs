@@ -17,8 +17,9 @@ import { connectedPassedPawnScenes } from './lessons/connected-passed-pawns.mjs'
 import { outsidePassedPawnScenes } from './lessons/outside-passed-pawns.mjs';
 import { rookPawnDrawScenes } from './lessons/rook-pawn-draws.mjs';
 import { correspondingSquaresScenes } from './lessons/corresponding-squares.mjs';
+import { retiScenes } from './lessons/reti-manoeuvre.mjs';
 
-const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes];
+const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes, retiScenes];
 const scenes = rows.flat();
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })));
