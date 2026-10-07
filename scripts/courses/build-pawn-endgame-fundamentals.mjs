@@ -13,6 +13,7 @@ import { verifyScenes } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
 import { creatingPassedPawnScenes } from './lessons/creating-a-passed-pawn.mjs';
 import { promotingPassedPawnScenes } from './lessons/promoting-a-passed-pawn.mjs';
+import { pawnRaceScenes } from './lessons/pawn-race.mjs';
 
 // Pawn Breakthroughs is one entry on the course page. Its eight examples are
 // chained with sequenceId/sequenceIndex/sequenceCount (see Line in
@@ -458,6 +459,7 @@ const specs = [
   ...breakthroughExamples,
   ...creatingPassedPawnScenes.map((scene) => ({ ...scene, gate: true })),
   ...promotingPassedPawnScenes.map((scene) => ({ ...scene, gate: true })),
+  ...pawnRaceScenes.map((scene) => ({ ...scene, gate: true })),
 ];
 
 function buildLine(spec) {

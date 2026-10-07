@@ -9,7 +9,8 @@
     "distant-opposition-1",
     "pawn-breakthroughs",
     "creating-passed-pawn-1",
-    "promoting-passed-pawn-1"
+    "promoting-passed-pawn-1",
+    "pawn-race-1"
   ],
   "lines": [
     {
@@ -5303,6 +5304,631 @@
       "planCheckpoints": [],
       "completionText": "Rubinstein won the game.\n\nHis king went first and guarded the promotion square, and the pawn followed.\n\nWhen the defending king can stop the pawn, the king leads and the pawn follows.",
       "sequenceId": "promoting-passed-pawn-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 6,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "pawn-race-1",
+      "name": "Pawn Race",
+      "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+      "distinctnessNote": "Experiment: treating equal pushes as a draw, Black spends a tempo on the king and throws away the win.",
+      "startFen": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kf7",
+          "moveUci": "g6f7",
+          "fenBefore": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+          "fenAfter": "8/5k2/2P5/3K4/8/7p/8/8 w - - 1 59",
+          "acceptedMoves": [
+            "g6f7"
+          ],
+          "coachText": "This position is from Navara against Carlsen, Shamkir 2019. You are Black.\n\nBoth pawns need two pushes to promote, so it looks equal.\n\nA natural idea is to bring your king back to stop White’s pawn. Test it.\n\nPlay Kf7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "f7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h3",
+                "color": "yellow"
+              },
+              {
+                "square": "c6",
+                "color": "red"
+              }
+            ],
+            "note": "Yellow is your pawn. Red is White’s pawn, which the king is trying to stop."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/5k2/2P5/3K4/8/7p/8/8 w - - 1 59",
+          "fenAfter": "8/2P2k2/8/3K4/8/7p/8/8 b - - 0 59"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/2P2k2/8/3K4/8/7p/8/8 b - - 0 59",
+          "fenAfter": "8/2P2k2/8/3K4/8/8/7p/8 w - - 0 60",
+          "acceptedMoves": [
+            "h3h2"
+          ],
+          "coachText": "White pushed to c7, and your king is too late to stop it.\n\nNow you have to race too.\n\nPlay h2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h2",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c8",
+                "color": "red"
+              }
+            ],
+            "note": "Red is White’s promotion square, one move away."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P2k2/8/3K4/8/8/7p/8 w - - 0 60",
+          "fenAfter": "2Q5/5k2/8/3K4/8/8/7p/8 b - - 0 60"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "h1=Q+",
+          "moveUci": "h2h1q",
+          "fenBefore": "2Q5/5k2/8/3K4/8/8/7p/8 b - - 0 60",
+          "fenAfter": "2Q5/5k2/8/3K4/8/8/8/7q w - - 0 61",
+          "acceptedMoves": [
+            "h2h1q"
+          ],
+          "coachText": "White promoted first. Your queen arrives one move later.\n\nPlay h1=Q+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c8",
+                "color": "red"
+              }
+            ],
+            "note": "Red is White’s new queen."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "It is only a draw.\n\nThe king move cost a tempo, so White queened first and your queen arrived too late to win.",
+      "sequenceId": "pawn-race-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 6,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "pawn-race-2",
+      "name": "Pawn Race",
+      "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+      "distinctnessNote": "Experiment: ...Kf5 walks onto the c8–f5 diagonal, so White’s promotion comes with check.",
+      "startFen": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+      "sideToMove": "black",
+      "expectedResult": "loss",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "g6f5",
+          "fenBefore": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+          "fenAfter": "8/8/2P5/3K1k2/8/7p/8/8 w - - 1 59",
+          "acceptedMoves": [
+            "g6f5"
+          ],
+          "coachText": "Same position.\n\nAnother idea: bring the king toward the centre with Kf5.\n\nTest it.\n\nPlay Kf5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "f5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is White’s promotion square. Watch the diagonal from c8 to f5."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2P5/3K1k2/8/7p/8/8 w - - 1 59",
+          "fenAfter": "8/2P5/8/3K1k2/8/7p/8/8 b - - 0 59"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/2P5/8/3K1k2/8/7p/8/8 b - - 0 59",
+          "fenAfter": "8/2P5/8/3K1k2/8/8/7p/8 w - - 0 60",
+          "acceptedMoves": [
+            "h3h2"
+          ],
+          "coachText": "White pushed to c7. Race your pawn.\n\nPlay h2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h2",
+                "color": "green"
+              },
+              {
+                "from": "c8",
+                "to": "f5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the diagonal a new queen on c8 would attack along."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "c8=Q+",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P5/8/3K1k2/8/8/7p/8 w - - 0 60",
+          "fenAfter": "2Q5/8/8/3K1k2/8/8/7p/8 b - - 0 60"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check.",
+      "sequenceId": "pawn-race-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 6,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "pawn-race-3",
+      "name": "Pawn Race",
+      "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+      "distinctnessNote": "The fix: ...h2, the only winning move. ...h1=Q comes with check, and the queen then covers c8.",
+      "startFen": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+      "sideToMove": "black",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+          "fenAfter": "8/8/2P3k1/3K4/8/8/7p/8 w - - 0 59",
+          "acceptedMoves": [
+            "h3h2"
+          ],
+          "coachText": "Count the whole race, not just the pushes.\n\nIf you push now, your pawn queens on h1 one move before White’s pawn reaches c8.\n\nAnd h1=Q gives check, because White’s king on d5 stands on the long diagonal.\n\nThis is the only winning move. Play h2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h2",
+                "color": "green"
+              },
+              {
+                "from": "h1",
+                "to": "d5",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the long diagonal: a queen on h1 will check the king on d5."
+          },
+          "refutations": {
+            "g6f7": "You tested this already.\n\nThe king move costs a tempo, and the race becomes a draw.",
+            "g6f5": {
+              "text": "You tested this too.\n\nWhite pushes to c7, and its queen will arrive with check on the c8–f5 diagonal.",
+              "reply": "c6c7"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2P3k1/3K4/8/8/7p/8 w - - 0 59",
+          "fenAfter": "8/2P5/6k1/3K4/8/8/7p/8 b - - 0 59"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "h1=Q+",
+          "moveUci": "h2h1q",
+          "fenBefore": "8/2P5/6k1/3K4/8/8/7p/8 b - - 0 59",
+          "fenAfter": "8/2P5/6k1/3K4/8/8/8/7q w - - 0 60",
+          "acceptedMoves": [
+            "h2h1q"
+          ],
+          "coachText": "White pushed to c7.\n\nPromote with check: White must move the king instead of promoting.\n\nPlay h1=Q+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h1",
+                "color": "green"
+              },
+              {
+                "from": "h1",
+                "to": "d5",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the check your new queen gives."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "8/2P5/6k1/3K4/8/8/8/7q w - - 0 60",
+          "fenAfter": "8/2P5/3K2k1/8/8/8/8/7q b - - 1 60"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Qh8",
+          "moveUci": "h1h8",
+          "fenBefore": "8/2P5/3K2k1/8/8/8/8/7q b - - 1 60",
+          "fenAfter": "7q/2P5/3K2k1/8/8/8/8/8 w - - 2 61",
+          "acceptedMoves": [
+            "h1b7",
+            "h1a8",
+            "h1h2",
+            "h1h3",
+            "h1h8",
+            "h1d1",
+            "h1c1"
+          ],
+          "coachText": "White’s king had to move.\n\nNow put your queen on the eighth rank, where it controls c8.\n\nPlay Qh8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h1",
+                "to": "h8",
+                "color": "green"
+              },
+              {
+                "from": "h8",
+                "to": "c8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your queen covering c8, White’s promotion square."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Carlsen played h2 and won the game.\n\nBoth pawns needed two pushes, but your queen arrived with check, which gave you the extra tempo to stop White’s pawn.\n\nBefore you race, ask: who queens first, and does that promotion give check?",
+      "sequenceId": "pawn-race-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 6,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "pawn-race-4",
+      "name": "Pawn Race",
+      "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+      "distinctnessNote": "One variable changed: with White’s king on d6, ...h1=Q is no longer check, and the race is only a draw.",
+      "startFen": "8/8/2PK2k1/8/8/7p/8/8 b - - 0 58",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/8/2PK2k1/8/8/7p/8/8 b - - 0 58",
+          "fenAfter": "8/8/2PK2k1/8/8/8/7p/8 w - - 0 59",
+          "acceptedMoves": [
+            "g6f7",
+            "g6g7",
+            "g6h7",
+            "g6g5",
+            "g6f6",
+            "h3h2"
+          ],
+          "coachText": "One thing changed: White’s king is on d6 instead of d5.\n\nThe pawns are exactly the same distance from promotion.\n\nPush and see what changes.\n\nPlay h2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h2",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "d6",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is White’s king, now off the long diagonal."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2PK2k1/8/8/8/7p/8 w - - 0 59",
+          "fenAfter": "8/2P5/3K2k1/8/8/8/7p/8 b - - 0 59"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "h1=Q",
+          "moveUci": "h2h1q",
+          "fenBefore": "8/2P5/3K2k1/8/8/8/7p/8 b - - 0 59",
+          "fenAfter": "8/2P5/3K2k1/8/8/8/8/7q w - - 0 60",
+          "acceptedMoves": [
+            "g6f7",
+            "g6g7",
+            "g6h7",
+            "g6g5",
+            "g6f6",
+            "h2h1q"
+          ],
+          "coachText": "Your queen still arrives first.\n\nPlay h1=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h2",
+                "to": "h1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "d6",
+                "color": "yellow"
+              }
+            ],
+            "note": "Your queen will not attack the king on d6."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P5/3K2k1/8/8/8/8/7q w - - 0 60",
+          "fenAfter": "2Q5/8/3K2k1/8/8/8/8/7q b - - 0 60"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nWith the king on d6, your promotion was not check, so White queened straight after you.\n\nSame pushes, one square different, different result. The promotion move itself decides the race.",
+      "sequenceId": "pawn-race-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 6,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "pawn-race-5",
+      "name": "Pawn Race",
+      "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+      "distinctnessNote": "Side to move swapped: White moves first in the anchor position, and the race is a draw.",
+      "startFen": "8/8/2P3k1/3K4/8/7p/8/8 w - - 0 58",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/2P3k1/3K4/8/7p/8/8 w - - 0 58",
+          "fenAfter": "8/2P5/6k1/3K4/8/7p/8/8 b - - 0 58",
+          "acceptedMoves": [
+            "c6c7",
+            "d5d6",
+            "d5e5",
+            "d5d4"
+          ],
+          "coachText": "Same position, but now White is to move. You are White.\n\nYour pawn needs two pushes, and so does Black’s, but you move first.\n\nPlay c7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h3",
+                "color": "red"
+              }
+            ],
+            "note": "Red is Black’s pawn, also two pushes from promotion."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/2P5/6k1/3K4/8/7p/8/8 b - - 0 58",
+          "fenAfter": "8/2P5/6k1/3K4/8/8/7p/8 w - - 0 59"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P5/6k1/3K4/8/8/7p/8 w - - 0 59",
+          "fenAfter": "2Q5/8/6k1/3K4/8/8/7p/8 b - - 0 59",
+          "acceptedMoves": [
+            "c7c8q",
+            "d5d6",
+            "d5e5",
+            "d5d4"
+          ],
+          "coachText": "Your queen arrives first.\n\nPlay c8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "c8",
+                "color": "green"
+              },
+              {
+                "from": "h1",
+                "to": "d5",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the check Black’s queen will give when it arrives on h1."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "h1=Q+",
+          "moveUci": "h2h1q",
+          "fenBefore": "2Q5/8/6k1/3K4/8/8/7p/8 b - - 0 59",
+          "fenAfter": "2Q5/8/6k1/3K4/8/8/8/7q w - - 0 60"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nYou queened first, but Black’s queen then arrives with check, so neither side gains the decisive tempo.",
+      "sequenceId": "pawn-race-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 6,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "pawn-race-6",
+      "name": "Pawn Race",
+      "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+      "distinctnessNote": "Real game: Karpov–Kasparov, World Championship 1987. Black queens first, but b7 is the only move that holds.",
+      "startFen": "8/8/1P6/8/3k4/8/p3K1P1/8 w - - 0 74",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/1P6/8/3k4/8/p3K1P1/8 w - - 0 74",
+          "fenAfter": "8/1P6/8/8/3k4/8/p3K1P1/8 b - - 0 74",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "coachText": "A real game: Karpov against Kasparov, World Championship 1987. You are White.\n\nBlack’s a-pawn queens in one move, and your b-pawn needs two.\n\nBut Black’s promotion will not be check, so you get time to queen as well.\n\nEvery other move loses. Play b7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "b7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a1",
+                "color": "red"
+              },
+              {
+                "square": "e2",
+                "color": "yellow"
+              }
+            ],
+            "note": "Red is Black’s promotion square. Yellow is your king, which a queen on a1 will not attack."
+          },
+          "refutations": {
+            "g2g4": {
+              "text": "Black queens, and your b-pawn is still two moves away.\n\nThat race is lost. Push the b-pawn at once.",
+              "reply": "a2a1q"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "a1=Q",
+          "moveUci": "a2a1q",
+          "fenBefore": "8/1P6/8/8/3k4/8/p3K1P1/8 b - - 0 74",
+          "fenAfter": "8/1P6/8/8/3k4/8/4K1P1/q7 w - - 0 75"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P6/8/8/3k4/8/4K1P1/q7 w - - 0 75",
+          "fenAfter": "1Q6/8/8/8/3k4/8/4K1P1/q7 b - - 0 75",
+          "acceptedMoves": [
+            "b7b8q"
+          ],
+          "coachText": "Black queened first, but it was not check.\n\nPromote now.\n\nPlay b8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ],
+            "note": "Green promotes your pawn."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Karpov played b7, and the game was drawn.\n\nBlack queened first, but its promotion was not check, so White’s queen arrived in time.\n\nQueening first is not enough: the promotion also has to gain a tempo.",
+      "sequenceId": "pawn-race-1",
       "sequenceIndex": 6,
       "sequenceCount": 6,
       "practiceEligible": true,

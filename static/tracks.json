@@ -17,10 +17,8 @@
             "distant-opposition-1",
             "pawn-breakthroughs",
             "creating-passed-pawn-1",
-            "promoting-passed-pawn-1"
-          ],
-          "plannedLessons": [
-            "Pawn Race"
+            "promoting-passed-pawn-1",
+            "pawn-race-1"
           ]
         },
         {
@@ -28,13 +26,13 @@
           "title": "Advanced Pawn Endgames",
           "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
           "available": true,
-          "startFen": "8/8/2k5/8/7P/8/8/K7 b - - 0 1",
+          "startFen": "8/8/5k1p/5P2/6P1/4K3/8/8 b - - 0 60",
           "lineIds": [
-            "pawn-endgame-draws-1",
-            "outflanking-1",
-            "triangulation-1",
-            "shouldering-1",
-            "connected-passed-pawns-1"
+            "pawn-draws-1",
+            "outflank-1",
+            "triangulation-tempo-1",
+            "shoulder-1",
+            "connected-pawns-1"
           ],
           "plannedLessons": [
             "Draws Against Rook Pawns",
