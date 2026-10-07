@@ -2360,12 +2360,6 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "h4",
-                "color": "red"
-              }
-            ],
             "note": "Green is the recapture that leaves you with a passed pawn."
           }
         }
@@ -2837,13 +2831,7 @@
                 "color": "blue"
               }
             ],
-            "squares": [
-              {
-                "square": "e4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king. Blue shows your g4-pawn ready to recapture."
+            "note": "Blue shows your g4-pawn ready to recapture."
           }
         },
         {
@@ -3393,13 +3381,7 @@
                 "color": "red"
               }
             ],
-            "squares": [
-              {
-                "square": "e4",
-                "color": "yellow"
-              }
-            ],
-            "note": "Red is Black’s possible capture. Yellow is Black’s king, heading away from the kingside."
+            "note": "Red is Black’s possible capture."
           }
         },
         {
@@ -3479,13 +3461,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "g5",
-                "color": "red"
-              }
-            ],
-            "note": "Green is the push we are testing. Red is Black’s king."
+            "note": "Green is the push we are testing."
           }
         },
         {
@@ -3692,13 +3668,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "e6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, blocking the pawn. Green faces it."
+            "note": "Green faces Black’s king, which blocks the pawn."
           }
         },
         {
@@ -5340,15 +5310,11 @@
             ],
             "squares": [
               {
-                "square": "h3",
-                "color": "yellow"
-              },
-              {
                 "square": "c6",
                 "color": "red"
               }
             ],
-            "note": "Yellow is your pawn. Red is White’s pawn, which the king is trying to stop."
+            "note": "Red is White’s pawn, which the king is trying to stop."
           }
         },
         {
@@ -5684,13 +5650,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d6",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is White’s king, now off the long diagonal."
+            "note": ""
           }
         },
         {
@@ -5723,12 +5683,6 @@
                 "from": "h2",
                 "to": "h1",
                 "color": "green"
-              }
-            ],
-            "squares": [
-              {
-                "square": "d6",
-                "color": "yellow"
               }
             ],
             "note": "Your queen will not attack the king on d6."
@@ -5880,13 +5834,9 @@
               {
                 "square": "a1",
                 "color": "red"
-              },
-              {
-                "square": "e2",
-                "color": "yellow"
               }
             ],
-            "note": "Red is Black’s promotion square. Yellow is your king, which a queen on a1 will not attack."
+            "note": "Red is Black’s promotion square."
           },
           "refutations": {
             "g2g4": {

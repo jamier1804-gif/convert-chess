@@ -28,7 +28,7 @@ export const connectedPassedPawnScenes = [
       1: paragraphs('Welcome to Connected Passed Pawns.', 'Two pawns on neighbouring files can protect each other, but only if they stay together.', 'You are Black. Your front pawn is on h3, and the rear pawn is on g5.', 'The natural move is to push the front pawn closer to queening. Test it.', 'Play h2.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], squares: [{ square: 'g5', color: 'yellow' }, { square: 'h2', color: 'red' }], note: 'Yellow is the rear pawn, too far back to help. Red is h2, which nothing of yours protects.' },
+      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], squares: [{ square: 'g5', color: 'yellow' }], note: 'Yellow is the rear pawn, too far back to help.' },
     },
     completionText: paragraphs('White took the pawn, and it is a draw.', 'Your g-pawn was too far back to protect h2.', 'The front pawn ran away from its partner and was lost.'),
   },

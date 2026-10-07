@@ -29,7 +29,7 @@ export const pawnRaceScenes = [
       5: paragraphs('White promoted first. Your queen arrives one move later.', 'Play h1=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [{ square: 'h3', color: 'yellow' }, { square: 'c6', color: 'red' }], note: 'Yellow is your pawn. Red is White’s pawn, which the king is trying to stop.' },
+      1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [{ square: 'c6', color: 'red' }], note: 'Red is White’s pawn, which the king is trying to stop.' },
       3: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], squares: [{ square: 'c8', color: 'red' }], note: 'Red is White’s promotion square, one move away.' },
       5: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }], squares: [{ square: 'c8', color: 'red' }], note: 'Red is White’s new queen.' },
     },
@@ -89,8 +89,8 @@ export const pawnRaceScenes = [
       3: paragraphs('Your queen still arrives first.', 'Play h1=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], squares: [{ square: 'd6', color: 'yellow' }], note: 'Yellow is White’s king, now off the long diagonal.' },
-      3: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }], squares: [{ square: 'd6', color: 'yellow' }], note: 'Your queen will not attack the king on d6.' },
+      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], note: '' },
+      3: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }], note: 'Your queen will not attack the king on d6.' },
     },
     completionText: paragraphs('A draw.', 'With the king on d6, your promotion was not check, so White queened straight after you.', 'Same pushes, one square different, different result. The promotion move itself decides the race.'),
   },
@@ -122,7 +122,7 @@ export const pawnRaceScenes = [
       3: paragraphs('Black queened first, but it was not check.', 'Promote now.', 'Play b8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }], squares: [{ square: 'a1', color: 'red' }, { square: 'e2', color: 'yellow' }], note: 'Red is Black’s promotion square. Yellow is your king, which a queen on a1 will not attack.' },
+      1: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }], squares: [{ square: 'a1', color: 'red' }], note: 'Red is Black’s promotion square.' },
       3: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }], note: 'Green promotes your pawn.' },
     },
     refutations: {

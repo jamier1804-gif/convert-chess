@@ -78,7 +78,7 @@ export const spareTempoScenes = [
       23: paragraphs('Promote.', 'Play a8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'a2', to: 'a3', color: 'green' }], squares: [{ square: 'b5', color: 'yellow' }, { square: 'f7', color: 'red' }], note: 'Yellow is the b-pawn, which cannot reach a3. Red is Black’s king, which now has to move.' },
+      1: { arrows: [{ from: 'a2', to: 'a3', color: 'green' }], squares: [{ square: 'b5', color: 'yellow' }], note: 'Yellow is the b-pawn, which cannot reach a3.' },
       3: { arrows: [{ from: 'f5', to: 'e6', color: 'green' }], note: 'Green steps up.' },
       5: { arrows: [{ from: 'e6', to: 'd5', color: 'green' }], squares: [{ square: 'b5', color: 'red' }], note: 'Red is the next target.' },
       7: { arrows: [{ from: 'd5', to: 'c5', color: 'green' }], squares: [{ square: 'b5', color: 'red' }], note: 'Red is the target.' },
@@ -115,7 +115,7 @@ export const spareTempoScenes = [
       9: paragraphs('Your king is close enough to the corner in front of the a-pawn.', 'Play Kc6.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'b5', to: 'b4', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is White’s king, which now has to move.' },
+      1: { arrows: [{ from: 'b5', to: 'b4', color: 'green' }], note: '' },
       3: { arrows: [{ from: 'f7', to: 'f6', color: 'green' }], note: 'Green takes the pawn.' },
       5: { arrows: [{ from: 'f6', to: 'e6', color: 'green' }, { from: 'e6', to: 'b7', color: 'blue' }], squares: [{ square: 'a8', color: 'yellow' }], note: 'Blue is your road. Yellow is the corner.' },
       7: { arrows: [{ from: 'e6', to: 'd6', color: 'green' }], note: 'Green heads for the corner.' },

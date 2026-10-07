@@ -123,7 +123,7 @@ export const rookPawnDrawScenes = [
     visuals: {
       1: { arrows: [{ from: 'f8', to: 'e7', color: 'green' }, { from: 'e7', to: 'b7', color: 'blue' }], squares: [{ square: 'a5', color: 'red' }], note: 'Red is the a-pawn. Blue is your road to its corner.' },
       3: { arrows: [{ from: 'e7', to: 'd7', color: 'green' }], note: 'Green heads for the queenside.' },
-      5: { arrows: [{ from: 'd7', to: 'c7', color: 'green' }], squares: [{ square: 'd5', color: 'red' }], note: 'Red is Black’s king, racing you.' },
+      5: { arrows: [{ from: 'd7', to: 'c7', color: 'green' }], note: '' },
       7: { arrows: [{ from: 'c7', to: 'b7', color: 'green' }], squares: [{ square: 'a6', color: 'blue' }], note: 'Blue is a6, in front of the a-pawn.' },
       9: { arrows: [{ from: 'b7', to: 'a6', color: 'green' }], squares: [{ square: 'a5', color: 'red' }], note: 'Red is the a-pawn, now blocked by your king.' },
       11: { arrows: [{ from: 'b3', to: 'a4', color: 'green' }], note: 'Green takes the last Black pawn.' },

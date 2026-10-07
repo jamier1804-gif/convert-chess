@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Chess } from 'chess.js';
 import { lessonVisuals } from './lessonVisuals';
@@ -31,21 +31,17 @@ function line(overrides: Partial<Line> = {}): Line {
 }
 
 describe('lessonVisuals', () => {
-  it('fills the complete rule-of-the-square zone plus the defending king on the introductory lesson', () => {
+  it('fills the complete rule-of-the-square zone, without painting the defending king', () => {
     const visual = lessonVisuals('square-of-the-pawn', line(), 0, 0);
     expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b6', brush: 'g' }]);
-    expect(visual?.squares).toHaveLength(17); // 16-cell square + the defending king's own square
+    expect(visual?.squares).toHaveLength(16);
     expect(visual?.squares).toContainEqual({
       square: 'e7',
       brush: 'y',
       fill: true,
     });
-    expect(visual?.squares).toContainEqual({
-      square: 'a4',
-      brush: 'b',
-      fill: true,
-    });
-    expect(visual?.note).toContain('defending king');
+    expect(visual?.squares.some((square) => square.square === 'a4')).toBe(false);
+    expect(visual?.note).toContain('defending king on a4');
   });
 
   it('draws the box overlay on every square-of-the-pawn level, not just the first', () => {
@@ -55,7 +51,7 @@ describe('lessonVisuals', () => {
 
   it('highlights Rule of the Square levels inside Pawn Endgame Fundamentals', () => {
     const visual = lessonVisuals('pawn-endgame-fundamentals', line({ id: 'rule-of-the-square-box' }), 0, 0);
-    expect(visual?.squares).toHaveLength(17);
+    expect(visual?.squares).toHaveLength(16);
   });
 
   it('moves a starting pawn\'s box forward one rank to account for its double step', () => {
@@ -108,11 +104,8 @@ describe('lessonVisuals', () => {
     });
     expect(lessonVisuals('rook-pawn-exception', racing, 0, 0)).toEqual({
       arrows: [{ orig: 'c5', dest: 'b6', brush: 'g' }],
-      squares: [
-        { square: 'a8', brush: 'y', fill: true },
-        { square: 'd7', brush: 'b', fill: true },
-      ],
-      note: 'Gold marks a8, the promotion corner. Blue is the defending king on d7, 3 king moves away.',
+      squares: [{ square: 'a8', brush: 'y', fill: true }],
+      note: 'Gold marks a8, the promotion corner. The defending king on d7 is 3 king moves away.',
     });
   });
 
@@ -132,14 +125,11 @@ describe('lessonVisuals', () => {
       ],
     });
     const visual = lessonVisuals('rook-pawn-exception', onCorner, 0, 0);
-    expect(visual?.squares).toEqual([
-      { square: 'a8', brush: 'y', fill: true },
-      { square: 'a8', brush: 'b', fill: true },
-    ]);
-    expect(visual?.note).toBe('Gold marks a8, the promotion corner. Blue is the defending king — already standing on it.');
+    expect(visual?.squares).toEqual([]);
+    expect(visual?.note).toBe('The defending king already stands on a8, the promotion corner.');
   });
 
-  it('marks the sacrificed pawn and the file it clears on Breakthrough', () => {
+  it('draws the cleared road of the new passed pawn on Breakthrough', () => {
     const sac = line({
       id: 'what-a-breakthrough-is',
       startFen: '7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1',
@@ -155,15 +145,13 @@ describe('lessonVisuals', () => {
       ],
     });
     const visual = lessonVisuals('breakthrough', sac, 0, 0);
-    expect(visual?.arrows).toEqual([{ orig: 'c4', dest: 'b5', brush: 'g' }]);
-    expect(visual?.squares).toContainEqual({ square: 'c4', brush: 'r', fill: true });
-    expect(visual?.squares).toContainEqual({ square: 'b5', brush: 'b', fill: true });
-    // b4 is the resulting passed pawn (Black has nothing left on the a, b
-    // or c files ahead of it) — its whole file should be gold.
-    for (let rank = 1; rank <= 8; rank += 1) {
-      expect(visual?.squares).toContainEqual({ square: `b${rank}`, brush: 'y', fill: true });
-    }
-    expect(visual?.note).toContain('gave itself up on b5');
+    // The capturing pawn on b5 is now passed: a blue arrow shows its road.
+    expect(visual?.arrows).toEqual([
+      { orig: 'c4', dest: 'b5', brush: 'g' },
+      { orig: 'b5', dest: 'b8', brush: 'b' },
+    ]);
+    expect(visual?.squares).toEqual([]);
+    expect(visual?.note).toContain('passed pawn on b5');
   });
 
   it('returns no overlay for a Breakthrough king move that does not touch a pawn', () => {
@@ -309,30 +297,17 @@ describe('lessonVisuals', () => {
     });
   });
 
-  it('shows a move arrow, destination, supporting piece, and boxed king on every basic-checkmate move', () => {
+  it('shows a move arrow and a note, without painting pieces, on every basic-checkmate move', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/basic-checkmates.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
       for (const [stepIndex, step] of lesson.mainLine.entries()) {
         if (step.mover !== 'white') continue;
         const visual = lessonVisuals('basic-checkmates', lesson, stepIndex, lineIndex);
-        const defendingKing = new Chess(step.fenBefore).board().flat()
-          .find((piece) => piece?.type === 'k' && piece.color === 'b');
-
         expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
           { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
         ]);
-        expect(visual?.squares, `${lesson.id} destination`).toContainEqual({
-          square: step.moveUci.slice(2, 4),
-          brush: 'y',
-          fill: true,
-        });
-        expect(visual?.squares, `${lesson.id} support`).toContainEqual(expect.objectContaining({ brush: 'b', fill: true }));
-        expect(visual?.squares, `${lesson.id} boxed king`).toContainEqual({
-          square: defendingKing?.square,
-          brush: 'r',
-          fill: true,
-        });
-        expect(visual?.note, `${lesson.id} note`).toContain('Yellow');
+        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([]);
+        expect(visual?.note, `${lesson.id} note`).not.toBe('');
       }
     }
   });
@@ -414,5 +389,30 @@ describe('lessonVisuals', () => {
     });
     expect(visual?.squares).toEqual([]);
     expect(visual?.note).toContain('skewer');
+  });
+  // The highlight rule for every shipped course: paint squares that matter,
+  // never a king, never the square the green arrow already points to, and
+  // at most three per step. The rule-of-the-square box is the one zone that
+  // is itself the concept.
+  it('follows the highlight rules on every step of every shipped course', () => {
+    const dir = resolve(process.cwd(), 'static/courses');
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+      const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { id: string; lines: Line[] };
+      for (const [lineIndex, lesson] of course.lines.entries()) {
+        for (const [stepIndex, step] of lesson.mainLine.entries()) {
+          const visual = lessonVisuals(course.id, lesson, stepIndex, lineIndex);
+          if (!visual) continue;
+          const where = `${course.id}/${lesson.id} ply ${step.ply}`;
+          const board = new Chess(step.fenBefore);
+          const greenDests = new Set(visual.arrows.filter((arrow) => arrow.brush === 'g').map((arrow) => arrow.dest));
+          const zone = lesson.id.startsWith('rule-of-the-square-');
+          if (!zone) expect(visual.squares.length, where).toBeLessThanOrEqual(3);
+          for (const { square } of visual.squares) {
+            expect(board.get(square as Parameters<Chess['get']>[0])?.type, `${where}: king on ${square}`).not.toBe('k');
+            if (!zone) expect(greenDests.has(square), `${where}: ${square} is the arrow's own target`).toBe(false);
+          }
+        }
+      }
+    }
   });
 });

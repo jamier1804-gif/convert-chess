@@ -113,12 +113,39 @@ cg-board square.annotation-best {
   background: rgba(47, 174, 78, 0.62) !important;
 }
 
-/* Course teaching diagrams. These intentionally use restrained translucent
-   fills so a multi-square concept reads as one zone without hiding pieces. */
-cg-board square.concept-g { background: rgba(21, 120, 27, 0.30) !important; }
-cg-board square.concept-r { background: rgba(204, 34, 34, 0.28) !important; }
-cg-board square.concept-b { background: rgba(59, 130, 246, 0.28) !important; }
-cg-board square.concept-y { background: rgba(249, 115, 22, 0.27) !important; }
+/* Course teaching highlights: a translucent fill plus a darker inset ring, so
+   a highlighted square stands out on both light and dark squares. Each board
+   theme sets its own values, because a colour that reads on one board can
+   vanish on another (yellow on brown, green on green, blue on blue, red on
+   pink). */
+cg-board {
+  --hl-g: rgba(0, 90, 40, 0.45);    --hl-g-ring: rgb(0, 70, 30);
+  --hl-r: rgba(220, 30, 30, 0.50);  --hl-r-ring: rgb(160, 10, 10);
+  --hl-b: rgba(30, 90, 230, 0.50);  --hl-b-ring: rgb(20, 60, 180);
+  --hl-y: rgba(255, 215, 0, 0.65);  --hl-y-ring: rgb(200, 150, 0);
+}
+.board-brown cg-board {
+  --hl-g: rgba(20, 160, 60, 0.55);  --hl-g-ring: rgb(10, 110, 40);
+  --hl-r: rgba(225, 25, 25, 0.55);  --hl-r-ring: rgb(150, 0, 0);
+  --hl-b: rgba(25, 95, 235, 0.55);  --hl-b-ring: rgb(15, 55, 170);
+  --hl-y: rgba(255, 240, 40, 0.80); --hl-y-ring: rgb(150, 105, 0);
+}
+.board-blue cg-board {
+  --hl-g: rgba(20, 150, 60, 0.50);  --hl-g-ring: rgb(10, 110, 40);
+  --hl-r: rgba(220, 30, 30, 0.50);  --hl-r-ring: rgb(150, 0, 0);
+  --hl-b: rgba(10, 40, 160, 0.55);  --hl-b-ring: rgb(5, 25, 110);
+  --hl-y: rgba(255, 215, 0, 0.70);  --hl-y-ring: rgb(190, 140, 0);
+}
+.board-pink cg-board {
+  --hl-g: rgba(20, 150, 60, 0.50);  --hl-g-ring: rgb(10, 110, 40);
+  --hl-r: rgba(150, 0, 20, 0.60);   --hl-r-ring: rgb(100, 0, 10);
+  --hl-b: rgba(30, 90, 230, 0.50);  --hl-b-ring: rgb(20, 60, 180);
+  --hl-y: rgba(255, 215, 0, 0.70);  --hl-y-ring: rgb(190, 140, 0);
+}
+cg-board square.concept-g { background: var(--hl-g) !important; box-shadow: inset 0 0 0 3px var(--hl-g-ring); }
+cg-board square.concept-r { background: var(--hl-r) !important; box-shadow: inset 0 0 0 3px var(--hl-r-ring); }
+cg-board square.concept-b { background: var(--hl-b) !important; box-shadow: inset 0 0 0 3px var(--hl-b-ring); }
+cg-board square.concept-y { background: var(--hl-y) !important; box-shadow: inset 0 0 0 3px var(--hl-y-ring); }
 
 /* This handles the pulse on the King piece */
 /* We target the piece directly using the 'check' class Chessground provides */

@@ -159,7 +159,7 @@ export function createTrainerEngine() {
           green:  { key: 'g', color: '#15781B', opacity: 1,   lineWidth: 10 },
           red:    { key: 'r', color: '#cc2222', opacity: 0.8, lineWidth: 10 },
           blue:   { key: 'b', color: '#3b82f6', opacity: 0.8, lineWidth: 10 },
-          yellow: { key: 'y', color: '#f97316', opacity: 0.85, lineWidth: 10 },
+          yellow: { key: 'y', color: '#eab308', opacity: 0.9, lineWidth: 10 },
         }
       }
     });

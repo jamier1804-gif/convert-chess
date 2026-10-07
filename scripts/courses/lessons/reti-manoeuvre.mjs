@@ -53,10 +53,10 @@ export const retiScenes = [
       11: paragraphs('Promote, with check. This is the only drawing move.', 'Play c8=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h8', to: 'g7', color: 'green' }, { from: 'g7', to: 'f6', color: 'blue' }], squares: [{ square: 'h5', color: 'red' }, { square: 'c6', color: 'yellow' }], note: 'Blue is your diagonal route. It heads toward both pawns.' },
+      1: { arrows: [{ from: 'h8', to: 'g7', color: 'green' }, { from: 'g7', to: 'f6', color: 'blue' }], squares: [{ square: 'h5', color: 'red' }], note: 'Blue is your diagonal route. It heads toward both pawns.' },
       3: { arrows: [{ from: 'g7', to: 'f6', color: 'green' }], squares: [{ square: 'h4', color: 'red' }, { square: 'c6', color: 'yellow' }], note: 'Red is the enemy pawn. Yellow is yours.' },
       5: { arrows: [{ from: 'f6', to: 'e7', color: 'green' }], squares: [{ square: 'c7', color: 'blue' }], note: 'Blue is c7, which your king is heading to support.' },
-      7: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], squares: [{ square: 'e7', color: 'blue' }], note: 'Blue is your king, supporting the pawn.' },
+      7: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], note: '' },
       9: { arrows: [{ from: 'e7', to: 'd7', color: 'green' }], squares: [{ square: 'c8', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
       11: { arrows: [{ from: 'c7', to: 'c8', color: 'green' }], note: 'Green promotes the pawn.' },
     },
@@ -85,7 +85,7 @@ export const retiScenes = [
     visuals: {
       1: { arrows: [{ from: 'h8', to: 'g7', color: 'green' }], note: 'Green starts the diagonal walk.' },
       3: { arrows: [{ from: 'g7', to: 'f6', color: 'green' }], note: 'Green keeps both threats alive.' },
-      5: { arrows: [{ from: 'f6', to: 'e5', color: 'green' }], squares: [{ square: 'c6', color: 'yellow' }, { square: 'h4', color: 'red' }], note: 'Yellow is your pawn. Red is the h-pawn: Ke5 heads toward both.' },
+      5: { arrows: [{ from: 'f6', to: 'e5', color: 'green' }], squares: [{ square: 'h4', color: 'red' }], note: 'Red is the h-pawn: Ke5 heads toward both.' },
       7: { arrows: [{ from: 'e5', to: 'f4', color: 'green' }], squares: [{ square: 'h4', color: 'red' }], note: 'Red is the h-pawn, now within reach.' },
       9: { arrows: [{ from: 'f4', to: 'g3', color: 'green' }], squares: [{ square: 'h2', color: 'red' }], note: 'Red is the pawn’s next square.' },
       11: { arrows: [{ from: 'g3', to: 'h2', color: 'green' }], note: 'Green takes the pawn.' },
@@ -127,7 +127,7 @@ export const retiScenes = [
       11: paragraphs('And the last.', 'Play Kxa5.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g6', to: 'f5', color: 'green' }, { from: 'f5', to: 'c5', color: 'blue' }], squares: [{ square: 'b3', color: 'yellow' }], note: 'Blue is your route to Black’s pawns. Yellow is your own pawn.' },
+      1: { arrows: [{ from: 'g6', to: 'f5', color: 'green' }, { from: 'f5', to: 'c5', color: 'blue' }], note: 'Blue is your route to Black’s pawns.' },
       3: { arrows: [{ from: 'f5', to: 'e4', color: 'green' }], note: 'Green heads for the queenside.' },
       5: { arrows: [{ from: 'e4', to: 'd5', color: 'green' }], squares: [{ square: 'c5', color: 'red' }], note: 'Red is the next target.' },
       7: { arrows: [{ from: 'd5', to: 'c5', color: 'green' }], note: 'Green takes the pawn.' },

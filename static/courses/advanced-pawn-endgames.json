@@ -117,15 +117,11 @@
             ],
             "squares": [
               {
-                "square": "f4",
-                "color": "red"
-              },
-              {
                 "square": "f5",
                 "color": "red"
               }
             ],
-            "note": "Red is White’s king and the pawn it now protects."
+            "note": "Red is the pawn White’s king now protects."
           }
         },
         {
@@ -155,13 +151,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "e5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s king beside the pawn."
+            "note": ""
           }
         },
         {
@@ -633,13 +623,9 @@
               {
                 "square": "f5",
                 "color": "red"
-              },
-              {
-                "square": "e3",
-                "color": "yellow"
               }
             ],
-            "note": "Red is the unprotected pawn. Blue shows the recapture you are preparing. Yellow is White’s king, one move from protecting f5."
+            "note": "Red is the unprotected pawn. Blue shows the recapture you are preparing."
           },
           "refutations": {
             "f6f7": {
@@ -679,13 +665,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "f5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn you can now take."
+            "note": ""
           }
         },
         {
@@ -836,15 +816,11 @@
             ],
             "squares": [
               {
-                "square": "e4",
-                "color": "red"
-              },
-              {
                 "square": "f5",
                 "color": "red"
               }
             ],
-            "note": "Red is White’s king and the pawn it already protects."
+            "note": "Red is the pawn White’s king already protects."
           }
         },
         {
@@ -1148,13 +1124,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b3",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the undefended pawn."
+            "note": ""
           }
         },
         {
@@ -1312,13 +1282,9 @@
               {
                 "square": "e6",
                 "color": "red"
-              },
-              {
-                "square": "d7",
-                "color": "yellow"
               }
             ],
-            "note": "Red is the target. Yellow is Black’s king, which just stepped toward it."
+            "note": "Red is the target."
           }
         },
         {
@@ -1348,13 +1314,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "c6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, back in front of you."
+            "note": ""
           }
         },
         {
@@ -1618,13 +1578,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "e6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn you are taking."
+            "note": ""
           }
         },
         {
@@ -1837,13 +1791,9 @@
               {
                 "square": "e6",
                 "color": "red"
-              },
-              {
-                "square": "b7",
-                "color": "yellow"
               }
             ],
-            "note": "Yellow is Black’s king, now on the far side. Red is the target."
+            "note": "Red is the target."
           }
         },
         {
@@ -2138,13 +2088,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn you are taking."
+            "note": ""
           }
         },
         {
@@ -2213,13 +2157,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn you are taking."
+            "note": ""
           }
         },
         {
@@ -2251,13 +2189,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b3",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is your pawn."
+            "note": ""
           }
         },
         {
@@ -2389,13 +2321,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b6",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, in front of the pawn."
+            "note": ""
           }
         },
         {
@@ -2692,13 +2618,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn you are taking."
+            "note": ""
           }
         },
         {
@@ -2729,13 +2649,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d5",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, which guards e6."
+            "note": ""
           }
         },
         {
@@ -3023,16 +2937,6 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d4",
-                "color": "blue"
-              },
-              {
-                "square": "e6",
-                "color": "red"
-              }
-            ],
             "note": "The same standoff as before, but now Black is the one who has to move."
           }
         },
@@ -3106,13 +3010,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d5",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, which guards e6."
+            "note": ""
           }
         },
         {
@@ -3228,13 +3126,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d6",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, which guards e7."
+            "note": ""
           }
         },
         {
@@ -3434,16 +3326,6 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d4",
-                "color": "blue"
-              },
-              {
-                "square": "e6",
-                "color": "red"
-              }
-            ],
             "note": "The pawn move passes the turn while your king stays on d4."
           },
           "refutations": {
@@ -3523,13 +3405,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d5",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, which guards e6."
+            "note": ""
           }
         },
         {
@@ -3606,13 +3482,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d6",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, which guards e7."
+            "note": ""
           }
         },
         {
@@ -4484,13 +4354,9 @@
               {
                 "square": "b5",
                 "color": "yellow"
-              },
-              {
-                "square": "f7",
-                "color": "red"
               }
             ],
-            "note": "Yellow is the b-pawn, which cannot reach a3. Red is Black’s king, which now has to move."
+            "note": "Yellow is the b-pawn, which cannot reach a3."
           },
           "refutations": {
             "a2a4": {
@@ -4922,13 +4788,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "f5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s king, which now has to move."
+            "note": ""
           }
         },
         {
@@ -5132,13 +4992,9 @@
               {
                 "square": "f6",
                 "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
               }
             ],
-            "note": "Yellow is the pair: f6 for White, d5 for you. White had to leave first."
+            "note": "Yellow is f6, the square White had to leave."
           }
         },
         {
@@ -5170,14 +5026,7 @@
                 "to": "e4",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "e6",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your pawn."
+            ]
           }
         },
         {
@@ -5362,14 +5211,7 @@
                 "to": "e3",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "f2",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s king, in check after the push."
+            ]
           }
         },
         {
@@ -5555,14 +5397,7 @@
                 "to": "e6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "d7",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, in check after the push."
+            ]
           }
         },
         {
@@ -5721,17 +5556,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "f6",
-                "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair. You step on second."
+            "note": "Black is on d5, so you step onto f6 second."
           }
         },
         {
@@ -5838,14 +5663,7 @@
                 "to": "e6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "d7",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, in check after the push."
+            ]
           }
         },
         {
@@ -6004,17 +5822,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "f6",
-                "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair. You step on second."
+            "note": "White is on f6, so you step onto d5 second."
           }
         },
         {
@@ -6077,14 +5885,7 @@
                 "to": "e4",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "e6",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your pawn."
+            ]
           }
         },
         {
@@ -6269,14 +6070,7 @@
                 "to": "e3",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "f2",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s king, in check after the push."
+            ]
           }
         },
         {
@@ -6381,15 +6175,11 @@
             ],
             "squares": [
               {
-                "square": "e3",
-                "color": "yellow"
-              },
-              {
                 "square": "d5",
                 "color": "yellow"
               }
             ],
-            "note": "Yellow is the pair: e3 for you, d5 for Black."
+            "note": "Yellow is d5, Black’s answer to e3."
           }
         },
         {
@@ -6424,17 +6214,7 @@
                 "color": "red"
               }
             ],
-            "squares": [
-              {
-                "square": "e3",
-                "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair. Red is Black’s capture."
+            "note": "Red is Black’s capture."
           }
         },
         {
@@ -6701,19 +6481,11 @@
             ],
             "squares": [
               {
-                "square": "e3",
-                "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
-              },
-              {
                 "square": "e4",
                 "color": "red"
               }
             ],
-            "note": "Yellow is the pair. Red is the pawn Black can no longer hold."
+            "note": "Red is the pawn Black can no longer hold."
           }
         },
         {
@@ -7026,19 +6798,11 @@
             ],
             "squares": [
               {
-                "square": "e3",
-                "color": "yellow"
-              },
-              {
                 "square": "d5",
                 "color": "yellow"
-              },
-              {
-                "square": "f6",
-                "color": "red"
               }
             ],
-            "note": "Yellow is the pair. Red is Black’s king, too far from d5."
+            "note": "Yellow is d5: Black’s king cannot reach it."
           }
         },
         {
@@ -7393,18 +7157,7 @@
                 "to": "d2",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "e3",
-                "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair."
+            ]
           }
         },
         {
@@ -7433,18 +7186,7 @@
                 "to": "e2",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "e3",
-                "color": "yellow"
-              },
-              {
-                "square": "d5",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair."
+            ]
           }
         },
         {
@@ -7496,13 +7238,7 @@
                 "color": "red"
               }
             ],
-            "squares": [
-              {
-                "square": "h2",
-                "color": "yellow"
-              }
-            ],
-            "note": "Red is the route Black’s king wants. Yellow is your pawn."
+            "note": "Red is the route Black’s king wants: f3, then g2, then your h-pawn."
           },
           "refutations": {
             "e2d2": {
@@ -7537,18 +7273,7 @@
                 "to": "f3",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "d3",
-                "color": "yellow"
-              },
-              {
-                "square": "f3",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair: d3 for Black, f3 for you."
+            ]
           }
         },
         {
@@ -7577,18 +7302,7 @@
                 "to": "f2",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "d2",
-                "color": "yellow"
-              },
-              {
-                "square": "f2",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair: d2 for Black, f2 for you."
+            ]
           }
         },
         {
@@ -7617,18 +7331,7 @@
                 "to": "f1",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "d1",
-                "color": "yellow"
-              },
-              {
-                "square": "f1",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is the pair: d1 for Black, f1 for you."
+            ]
           }
         },
         {
@@ -7777,13 +7480,7 @@
                 "color": "red"
               }
             ],
-            "squares": [
-              {
-                "square": "a4",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is your pawn. Red is the route Black’s king wants."
+            "note": "Red is the route Black’s king wants."
           }
         },
         {
@@ -7813,13 +7510,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "c8",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, already on the queenside."
+            "note": ""
           }
         },
         {
@@ -7849,13 +7540,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "b7",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, guarding a6."
+            "note": ""
           }
         },
         {
@@ -8198,13 +7883,7 @@
                 "color": "red"
               }
             ],
-            "squares": [
-              {
-                "square": "e8",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is Black’s king, one square further back. Red is its route."
+            "note": "Red is the route of Black’s king, one square further back."
           },
           "refutations": {
             "c6d6": {
@@ -8481,13 +8160,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d3",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king."
+            "note": ""
           }
         },
         {
@@ -8717,13 +8390,9 @@
               {
                 "square": "g5",
                 "color": "yellow"
-              },
-              {
-                "square": "h2",
-                "color": "red"
               }
             ],
-            "note": "Yellow is the rear pawn, too far back to help. Red is h2, which nothing of yours protects."
+            "note": "Yellow is the rear pawn, too far back to help."
           }
         },
         {
@@ -9514,13 +9183,9 @@
               {
                 "square": "a5",
                 "color": "red"
-              },
-              {
-                "square": "f5",
-                "color": "yellow"
               }
             ],
-            "note": "Red is your real target. Yellow is Black’s king, right next to your g-pawn."
+            "note": "Red is your real target."
           }
         },
         {
@@ -9585,13 +9250,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "g4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, which took the pawn on g4."
+            "note": ""
           }
         },
         {
@@ -9800,13 +9459,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "g4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, chasing the bait."
+            "note": ""
           }
         },
         {
@@ -9837,13 +9490,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "g3",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, on the far side of the board."
+            "note": ""
           }
         },
         {
@@ -10236,13 +9883,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "h4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, in the far corner."
+            "note": ""
           }
         },
         {
@@ -10682,13 +10323,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "c4",
-                "color": "red"
-              }
-            ],
-            "note": "Red is White’s king, being dragged away."
+            "note": ""
           }
         },
         {
@@ -10877,13 +10512,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "g6",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your pawn, which will queen."
+            "note": ""
           }
         },
         {
@@ -11324,13 +10953,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "h6",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, near the bait."
+            "note": ""
           }
         },
         {
@@ -11362,13 +10985,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "h5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, on the edge of the board."
+            "note": ""
           }
         },
         {
@@ -12462,13 +12079,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "d5",
-                "color": "red"
-              }
-            ],
-            "note": "Red is Black’s king, racing you."
+            "note": ""
           }
         },
         {
@@ -12797,10 +12408,6 @@
               {
                 "square": "h5",
                 "color": "red"
-              },
-              {
-                "square": "c6",
-                "color": "yellow"
               }
             ],
             "note": "Blue is your diagonal route. It heads toward both pawns."
@@ -12920,13 +12527,7 @@
                 "color": "green"
               }
             ],
-            "squares": [
-              {
-                "square": "e7",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is your king, supporting the pawn."
+            "note": ""
           }
         },
         {
@@ -13095,15 +12696,11 @@
             ],
             "squares": [
               {
-                "square": "c6",
-                "color": "yellow"
-              },
-              {
                 "square": "h4",
                 "color": "red"
               }
             ],
-            "note": "Yellow is your pawn. Red is the h-pawn: Ke5 heads toward both."
+            "note": "Red is the h-pawn: Ke5 heads toward both."
           }
         },
         {
@@ -13442,13 +13039,7 @@
                 "color": "blue"
               }
             ],
-            "squares": [
-              {
-                "square": "b3",
-                "color": "yellow"
-              }
-            ],
-            "note": "Blue is your route to Black’s pawns. Yellow is your own pawn."
+            "note": "Blue is your route to Black’s pawns."
           }
         },
         {

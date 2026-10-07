@@ -31,7 +31,7 @@ export const promotingPassedPawnScenes = [
       3: paragraphs('Black’s king stepped to f5 and attacks your pawn.', 'Your king cannot come to e4 to defend it, because e4 is next to Black’s king.', 'Bring the king closer anyway and see what happens.', 'Play Ke3.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }], squares: [{ square: 'g5', color: 'red' }], note: 'Green is the push we are testing. Red is Black’s king.' },
+      1: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }], note: 'Green is the push we are testing.' },
       3: { arrows: [{ from: 'f5', to: 'e5', color: 'red' }], squares: [{ square: 'e4', color: 'yellow' }], note: 'Red shows Black’s king attacking the pawn. Yellow is e4, where your king is not allowed to go.' },
     },
     completionText: paragraphs('The pawn falls, and the win is gone.', 'Pushing let Black’s king attack the pawn before your king could support it.'),
@@ -69,7 +69,7 @@ export const promotingPassedPawnScenes = [
       1: { arrows: [{ from: 'f3', to: 'e3', color: 'green' }], squares: [{ square: 'd4', color: 'blue' }, { square: 'e5', color: 'yellow' }], note: "Blue is d4, where your king can support the pawn. Yellow is the pawn’s next square." },
       3: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }, { from: 'e3', to: 'd4', color: 'blue' }], squares: [], note: "Green is the push. Blue shows your king ready to defend from d4." },
       5: { arrows: [{ from: 'e3', to: 'd4', color: 'green' }, { from: 'f5', to: 'e5', color: 'red' }], squares: [], note: "Red is Black’s attack on the pawn. Green is your king defending it." },
-      7: { arrows: [{ from: 'd4', to: 'e4', color: 'green' }], squares: [{ square: 'e6', color: 'red' }], note: "Red is Black’s king, blocking the pawn. Green faces it." },
+      7: { arrows: [{ from: 'd4', to: 'e4', color: 'green' }], note: 'Green faces Black’s king, which blocks the pawn.' },
       9: { arrows: [{ from: 'e4', to: 'f5', color: 'green' }], squares: [{ square: 'e6', color: 'yellow' }], note: "Yellow is the pawn’s next square. Your king goes beside it." },
       11: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }, { from: 'f5', to: 'e6', color: 'blue' }], squares: [], note: "Blue shows your king guarding e6." },
       13: { arrows: [{ from: 'f5', to: 'f6', color: 'green' }], squares: [], note: "Green keeps the king beside the pawn." },

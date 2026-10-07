@@ -65,7 +65,7 @@ export const creatingPassedPawnScenes = [
       1: { arrows: [{ from: 'h2', to: 'h3', color: 'green' }], squares: [{ square: 'g4', color: 'blue' }], note: 'Blue is g4: once your pawn is on h3, it guards that square.' },
       3: { arrows: [{ from: 'g2', to: 'g3', color: 'green' }, { from: 'h3', to: 'g4', color: 'blue' }], note: 'Blue shows your h3-pawn guarding g4. Green is the next move.' },
       5: { arrows: [{ from: 'h3', to: 'h4', color: 'green' }, { from: 'g3', to: 'h4', color: 'blue' }], note: 'Green is the push. Blue shows your g3-pawn ready to recapture on h4.' },
-      7: { arrows: [{ from: 'g3', to: 'h4', color: 'green' }], squares: [{ square: 'h4', color: 'red' }], note: 'Green is the recapture that leaves you with a passed pawn.' },
+      7: { arrows: [{ from: 'g3', to: 'h4', color: 'green' }], note: 'Green is the recapture that leaves you with a passed pawn.' },
     },
     refutations: {
       1: {
@@ -138,7 +138,7 @@ export const creatingPassedPawnScenes = [
     visuals: {
       1: { arrows: [{ from: 'h2', to: 'h4', color: 'green' }], squares: [{ square: 'g5', color: 'blue' }], note: 'Blue is g5: from h4, your pawn controls it.' },
       3: { arrows: [{ from: 'g2', to: 'g4', color: 'green' }, { from: 'h4', to: 'g5', color: 'blue' }], note: 'Blue shows your h4-pawn controlling g5.' },
-      5: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }, { from: 'g4', to: 'h5', color: 'blue' }], squares: [{ square: 'e4', color: 'red' }], note: 'Red is Black’s king. Blue shows your g4-pawn ready to recapture.' },
+      5: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }, { from: 'g4', to: 'h5', color: 'blue' }], note: 'Blue shows your g4-pawn ready to recapture.' },
       7: { arrows: [{ from: 'g4', to: 'h5', color: 'green' }], note: 'Green is the only recapture that holds.' },
       9: { arrows: [{ from: 'b3', to: 'b4', color: 'green' }], squares: [{ square: 'b5', color: 'red' }], note: 'Red is Black’s queenside pawn, your king’s target.' },
       11: { arrows: [{ from: 'b4', to: 'b5', color: 'green' }], note: 'Green takes Black’s last pawn.' },
@@ -217,7 +217,7 @@ export const creatingPassedPawnScenes = [
     visuals: {
       1: { arrows: [{ from: 'b2', to: 'b4', color: 'green' }], squares: [{ square: 'b5', color: 'red' }], note: 'Red is Black’s b-pawn. After b4 it is blocked for good.' },
       3: { arrows: [{ from: 'h3', to: 'g3', color: 'green' }], note: 'Green brings the king toward the kingside pawns.' },
-      5: { arrows: [{ from: 'g4', to: 'g5', color: 'green' }, { from: 'h6', to: 'g5', color: 'red' }], squares: [{ square: 'e4', color: 'yellow' }], note: 'Red is Black’s possible capture. Yellow is Black’s king, heading away from the kingside.' },
+      5: { arrows: [{ from: 'g4', to: 'g5', color: 'green' }, { from: 'h6', to: 'g5', color: 'red' }], note: 'Red is Black’s possible capture.' },
       7: { arrows: [{ from: 'g5', to: 'h6', color: 'green' }], note: 'Green captures and leaves you with passed pawns.' },
     },
     refutations: {

@@ -30,9 +30,9 @@ export const shoulderingScenes = [
       5: paragraphs('Black’s king is in front of the pawn.', 'Play a6+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'c6', to: 'd6', color: 'green' }, { from: 'd8', to: 'b7', color: 'red' }], squares: [{ square: 'a4', color: 'yellow' }], note: 'Yellow is your pawn. Red is the route Black’s king wants.' },
-      3: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], squares: [{ square: 'c8', color: 'red' }], note: 'Red is Black’s king, already on the queenside.' },
-      5: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'b7', color: 'red' }], note: 'Red is Black’s king, guarding a6.' },
+      1: { arrows: [{ from: 'c6', to: 'd6', color: 'green' }, { from: 'd8', to: 'b7', color: 'red' }], note: 'Red is the route Black’s king wants.' },
+      3: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], note: '' },
+      5: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], note: '' },
     },
     completionText: paragraphs('Black took the pawn, and it is a draw.', 'Grabbing d6 moved your king away from c7, and Black’s king walked straight through.'),
   },
@@ -93,7 +93,7 @@ export const shoulderingScenes = [
       7: paragraphs('Promote, with check.', 'Play a8=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }, { from: 'e8', to: 'b8', color: 'red' }], squares: [{ square: 'e8', color: 'yellow' }], note: 'Yellow is Black’s king, one square further back. Red is its route.' },
+      1: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }, { from: 'e8', to: 'b8', color: 'red' }], note: 'Red is the route of Black’s king, one square further back.' },
       3: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], note: 'Green advances the pawn.' },
       5: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b7', color: 'blue' }, { square: 'b8', color: 'blue' }], note: 'Blue shows squares Black’s king will not be able to use.' },
       7: { arrows: [{ from: 'a7', to: 'a8', color: 'green' }], note: 'Green promotes the pawn.' },
@@ -123,7 +123,7 @@ export const shoulderingScenes = [
       1: { arrows: [{ from: 'e2', to: 'e3', color: 'green' }, { from: 'c3', to: 'd3', color: 'red' }], squares: [{ square: 'g3', color: 'yellow' }], note: 'Red is the route Black’s king wants. Yellow is the pawn you must ignore.' },
       3: { arrows: [{ from: 'e3', to: 'e2', color: 'green' }], squares: [{ square: 'd2', color: 'blue' }, { square: 'd1', color: 'blue' }], note: 'Blue shows squares your king keeps from Black’s king.' },
       5: { arrows: [{ from: 'e2', to: 'e1', color: 'green' }], squares: [{ square: 'e4', color: 'red' }], note: 'Red is the advancing pawn.' },
-      7: { arrows: [{ from: 'e1', to: 'd1', color: 'green' }], squares: [{ square: 'd3', color: 'red' }], note: 'Red is Black’s king.' },
+      7: { arrows: [{ from: 'e1', to: 'd1', color: 'green' }], note: '' },
       9: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }], squares: [{ square: 'e3', color: 'red' }], note: 'Red is the pawn, two steps from promotion.' },
     },
     refutations: {

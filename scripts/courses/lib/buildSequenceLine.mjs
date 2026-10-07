@@ -12,13 +12,27 @@ export const paragraphs = (...sentences) => sentences.join('\n\n');
 const SQUARE = /^[a-h][1-8]$/;
 const COLORS = new Set(['green', 'blue', 'red', 'yellow']);
 
-// Overlays name real squares and colours, or the build fails.
-function checkVisuals(id, ply, visuals) {
+// Highlighted squares are for squares that matter, not for pointing at
+// pieces the learner can already see. A highlight must not sit under a king,
+// must not repeat the square a green arrow already points to, and a step has
+// at most MAX_SQUARES of them.
+const MAX_SQUARES = 3;
+
+// Overlays name real squares and colours, and follow the highlight rules
+// above, or the build fails.
+function checkVisuals(id, ply, visuals, fenBefore) {
+  const board = new Chess(fenBefore);
+  const fail = (message) => { throw new Error(`${id}: ply ${ply}: ${message}`); };
   for (const arrow of visuals.arrows ?? []) {
-    if (!SQUARE.test(arrow.from) || !SQUARE.test(arrow.to) || !COLORS.has(arrow.color)) throw new Error(`${id}: bad arrow at ply ${ply}: ${JSON.stringify(arrow)}`);
+    if (!SQUARE.test(arrow.from) || !SQUARE.test(arrow.to) || !COLORS.has(arrow.color)) fail(`bad arrow ${JSON.stringify(arrow)}`);
   }
-  for (const item of visuals.squares ?? []) {
-    if (!SQUARE.test(item.square) || !COLORS.has(item.color)) throw new Error(`${id}: bad square at ply ${ply}: ${JSON.stringify(item)}`);
+  const greenDests = new Set((visuals.arrows ?? []).filter((arrow) => arrow.color === 'green').map((arrow) => arrow.to));
+  const squares = visuals.squares ?? [];
+  if (squares.length > MAX_SQUARES) fail(`${squares.length} highlighted squares; at most ${MAX_SQUARES}`);
+  for (const item of squares) {
+    if (!SQUARE.test(item.square) || !COLORS.has(item.color)) fail(`bad square ${JSON.stringify(item)}`);
+    if (board.get(item.square)?.type === 'k') fail(`highlights the king on ${item.square}; highlight squares that matter, not pieces`);
+    if (greenDests.has(item.square)) fail(`highlights ${item.square}, which the green arrow already points to`);
   }
   return visuals;
 }
@@ -49,7 +63,7 @@ export function buildSequenceLine(spec) {
         // A prompt that asks for the move instead of naming it.
         ...(spec.coachPrompt?.[ply] ? { coachPrompt: spec.coachPrompt[ply] } : {}),
         ...(spec.hints?.[ply] ? { hints: spec.hints[ply] } : {}),
-        ...(spec.visuals?.[ply] ? { visuals: checkVisuals(spec.id, ply, spec.visuals[ply]) } : {}),
+        ...(spec.visuals?.[ply] ? { visuals: checkVisuals(spec.id, ply, spec.visuals[ply], fenBefore) } : {}),
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
       } : {}),
     };

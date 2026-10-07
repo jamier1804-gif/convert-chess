@@ -94,14 +94,13 @@ function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
     }
   }
   const kingInside = kingFile >= fromFile && kingFile <= toFile && kingRank >= squareStartRank;
-  squares.push({ square: enemyKing.square, brush: 'b', fill: true });
 
   return {
     arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
     squares,
     note: kingInside
-      ? `Gold marks the square; blue is the defending king on ${enemyKing.square} — already inside, so the pawn can't escape it.`
-      : `Gold marks the square; blue is the defending king on ${enemyKing.square} — still outside, so the pawn runs it down.`,
+      ? `Gold marks the square. The defending king on ${enemyKing.square} is already inside, so the pawn can't escape it.`
+      : `Gold marks the square. The defending king on ${enemyKing.square} is still outside, so the pawn runs it down.`,
   };
 }
 
@@ -130,13 +129,10 @@ function rookPawnExceptionVisuals(step: MainLineStep): LessonVisuals | null {
 
   return {
     arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
-    squares: [
-      { square: corner, brush: 'y', fill: true },
-      { square: defendingKing.square, brush: 'b', fill: true },
-    ],
+    squares: distance === 0 ? [] : [{ square: corner, brush: 'y', fill: true }],
     note: distance === 0
-      ? `Gold marks ${corner}, the promotion corner. Blue is the defending king — already standing on it.`
-      : `Gold marks ${corner}, the promotion corner. Blue is the defending king on ${defendingKing.square}, ${distance} king move${distance === 1 ? '' : 's'} away.`,
+      ? `The defending king already stands on ${corner}, the promotion corner.`
+      : `Gold marks ${corner}, the promotion corner. The defending king on ${defendingKing.square} is ${distance} king move${distance === 1 ? '' : 's'} away.`,
   };
 }
 
@@ -178,31 +174,19 @@ function breakthroughVisuals(step: MainLineStep): LessonVisuals | null {
     .filter((piece) => piece.piece === ownPawn)
     .find((piece) => isPawnPassed(after, piece.square, isWhite));
 
-  const squares: Square[] = [];
-  if (move.captured) {
-    squares.push({ square: from, brush: 'r', fill: true });
-    squares.push({ square: to, brush: 'b', fill: true });
-  }
+  const arrows: Arrow[] = [{ orig: from, dest: to, brush: 'g' }];
   let note: string;
   if (passedPawn) {
-    const passedFile = fileIndex(passedPawn.square);
-    for (let rank = 1; rank <= 8; rank += 1) {
-      squares.push({ square: square(passedFile, rank), brush: 'y', fill: true });
-    }
-    note = move.captured
-      ? `Red is the pawn that gave itself up on ${to}; gold marks the ${passedPawn.square[0]}-file, now clear for White's pawn on ${passedPawn.square} to run.`
-      : `Gold marks the ${passedPawn.square[0]}-file, clear for White's pawn on ${passedPawn.square} to run all the way to promotion.`;
+    const promotion = `${passedPawn.square[0]}${isWhite ? 8 : 1}`;
+    if (passedPawn.square !== promotion) arrows.push({ orig: passedPawn.square, dest: promotion, brush: 'b' });
+    note = `Blue is the road for your passed pawn on ${passedPawn.square}.`;
   } else if (move.captured) {
-    note = `Red is the pawn that gave itself up on ${to} — blue is where it fell, clearing the way for another pawn.`;
+    note = 'The capture clears the way for another pawn.';
   } else {
     return null;
   }
 
-  return {
-    arrows: [{ orig: from, dest: to, brush: 'g' }],
-    squares,
-    note,
-  };
+  return { arrows, squares: [], note };
 }
 
 const SQUARE_PATTERN = /\b[a-h][1-8]\b/g;
@@ -365,8 +349,8 @@ function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
   const to = step.moveUci.slice(2, 4);
   return {
     arrows: [arrow],
-    squares: [{ square: to, brush: 'y', fill: true }],
-    note: `Gold marks ${to}: the king completes its three-square circuit and hands Black the move.`,
+    squares: [],
+    note: `On ${to} the king completes its three-square circuit and hands Black the move.`,
   };
 }
 
@@ -464,41 +448,24 @@ function basicCheckmateVisuals(line: Line, step: MainLineStep): LessonVisuals | 
   const from = step.moveUci.slice(0, 2);
   const to = step.moveUci.slice(2, 4);
   const movingPiece = pieces.find((piece) => piece.square === from)?.piece;
-  const defendingKing = pieces.find((piece) => piece.piece === 'k');
-  if (!movingPiece || !defendingKing) return null;
+  if (!movingPiece) return null;
 
-  let supportPiece: BoardPiece | undefined;
+  // The arrow shows the move; the note names the idea. The king, the walls
+  // and the supporting pieces are all visible, so no squares are painted.
   let note: string;
-
   if (line.id === 'queen-rook-ladder') {
-    supportPiece = pieces.find((piece) => piece.piece === (movingPiece === 'Q' ? 'R' : 'Q'));
-    note = 'Yellow is the next wall square, blue is the other heavy piece protecting the ladder, and red is the boxed king.';
+    note = 'The queen and rook take turns: each builds the next wall while the other holds the last one.';
   } else if (line.id === 'two-rook-ladder') {
-    supportPiece = pieces.find((piece) => piece.piece === 'R' && piece.square !== from);
-    note = 'Yellow is the next ladder step, blue is the rook holding the previous wall, and red is the boxed king.';
+    note = 'The rooks take turns: each builds the next wall while the other holds the last one.';
   } else if (line.id === 'queen-shrink-the-box') {
-    supportPiece = pieces.find((piece) => piece.piece === (movingPiece === 'Q' ? 'K' : 'Q'));
-    note = movingPiece === 'Q'
-      ? 'Yellow is the queen’s next box square, blue is your supporting king, and red is the boxed king.'
-      : 'Yellow is your king’s next step, blue is the queen holding the box, and red is the boxed king.';
+    note = movingPiece === 'Q' ? 'The queen shrinks the box.' : 'Your king walks up to support the queen.';
   } else if (line.id === 'rook-build-the-barrier') {
-    supportPiece = pieces.find((piece) => piece.piece === (movingPiece === 'R' ? 'K' : 'R'));
-    note = movingPiece === 'R'
-      ? 'Yellow is the rook’s next wall square, blue is your supporting king, and red is the boxed king.'
-      : 'Yellow is your king’s next step, blue is the rook holding the wall, and red is the boxed king.';
+    note = movingPiece === 'R' ? 'The rook builds the wall.' : 'Your king walks up to support the rook.';
   } else {
     return null;
   }
 
-  return {
-    arrows: [{ orig: from, dest: to, brush: 'g' }],
-    squares: [
-      { square: to, brush: 'y', fill: true },
-      ...(supportPiece ? [{ square: supportPiece.square, brush: 'b' as const, fill: true }] : []),
-      { square: defendingKing.square, brush: 'r', fill: true },
-    ],
-    note,
-  };
+  return { arrows: [{ orig: from, dest: to, brush: 'g' }], squares: [], note };
 }
 
 const BRUSH: Record<VisualColor, Arrow['brush']> = { green: 'g', blue: 'b', red: 'r', yellow: 'y' };

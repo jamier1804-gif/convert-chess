@@ -38,8 +38,8 @@ export const pawnEndgameDrawsScenes = [
     visuals: {
       1: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], squares: [{ square: 'f5', color: 'yellow' }], note: 'Yellow is the f5 pawn, White’s winning chance.' },
       3: { arrows: [{ from: 'f7', to: 'f6', color: 'green' }, { from: 'e4', to: 'f4', color: 'red' }], note: 'Red shows where White’s king is heading.' },
-      5: { arrows: [{ from: 'f6', to: 'e7', color: 'green' }], squares: [{ square: 'f4', color: 'red' }, { square: 'f5', color: 'red' }], note: 'Red is White’s king and the pawn it now protects.' },
-      7: { arrows: [{ from: 'e7', to: 'f7', color: 'green' }], squares: [{ square: 'e5', color: 'red' }], note: 'Red is White’s king beside the pawn.' },
+      5: { arrows: [{ from: 'f6', to: 'e7', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the pawn White’s king now protects.' },
+      7: { arrows: [{ from: 'e7', to: 'f7', color: 'green' }], note: '' },
       9: { arrows: [{ from: 'f7', to: 'e8', color: 'green' }], squares: [{ square: 'f6', color: 'red' }], note: 'Red is the advancing pawn.' },
       11: { arrows: [{ from: 'e8', to: 'f8', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is the pawn’s next square.' },
       13: { arrows: [{ from: 'f8', to: 'g7', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is the protected pawn.' },
@@ -88,8 +88,8 @@ export const pawnEndgameDrawsScenes = [
       9: paragraphs('Take the last pawn.', 'Play Kxh7.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }, { from: 'f6', to: 'f5', color: 'blue' }], squares: [{ square: 'f5', color: 'red' }, { square: 'e3', color: 'yellow' }], note: 'Red is the unprotected pawn. Blue shows the recapture you are preparing. Yellow is White’s king, one move from protecting f5.' },
-      3: { arrows: [{ from: 'f6', to: 'f5', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the pawn you can now take.' },
+      1: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }, { from: 'f6', to: 'f5', color: 'blue' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the unprotected pawn. Blue shows the recapture you are preparing.' },
+      3: { arrows: [{ from: 'f6', to: 'f5', color: 'green' }], note: '' },
       5: { arrows: [{ from: 'f5', to: 'g6', color: 'green' }], squares: [{ square: 'h6', color: 'red' }], note: 'Red is White’s last pawn.' },
       7: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }], squares: [{ square: 'h8', color: 'blue' }], note: 'Blue is the promotion square your king will cover.' },
       9: { arrows: [{ from: 'g7', to: 'h7', color: 'green' }], note: 'Green takes the last pawn.' },
@@ -117,7 +117,7 @@ export const pawnEndgameDrawsScenes = [
       11: paragraphs('The pawn promotes next move.', 'Play Kg4.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }], squares: [{ square: 'e4', color: 'red' }, { square: 'f5', color: 'red' }], note: 'Red is White’s king and the pawn it already protects.' },
+      1: { arrows: [{ from: 'h6', to: 'h5', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is the pawn White’s king already protects.' },
       3: { arrows: [{ from: 'f6', to: 'g5', color: 'green' }], squares: [{ square: 'f5', color: 'red' }], note: 'Red is f5, protected by White’s king.' },
       5: { arrows: [{ from: 'g5', to: 'h5', color: 'green' }, { from: 'f5', to: 'f8', color: 'red' }], note: 'Red is the f-pawn’s road to promotion.' },
       7: { arrows: [{ from: 'h5', to: 'g6', color: 'green' }], squares: [{ square: 'f6', color: 'red' }], note: 'Red is the advancing pawn.' },
@@ -142,7 +142,7 @@ export const pawnEndgameDrawsScenes = [
     },
     visuals: {
       1: { arrows: [{ from: 'a3', to: 'a4', color: 'green' }], squares: [{ square: 'b3', color: 'yellow' }, { square: 'a3', color: 'red' }], note: 'Red is the pawn Black wants to take. Yellow is the pawn your king can win.' },
-      3: { arrows: [{ from: 'b2', to: 'b3', color: 'green' }], squares: [{ square: 'b3', color: 'red' }], note: 'Red is the undefended pawn.' },
+      3: { arrows: [{ from: 'b2', to: 'b3', color: 'green' }], note: '' },
       5: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], squares: [{ square: 'b4', color: 'yellow' }], note: 'Yellow is the pawn your king is waiting to take.' },
       7: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'b4', color: 'yellow' }], note: 'Yellow is b4, which Black’s king has to leave to take your pawn.' },
       9: { arrows: [{ from: 'b3', to: 'b4', color: 'green' }], note: 'Green takes the last pawn.' },
