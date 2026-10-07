@@ -185,10 +185,16 @@ export function createTrainerEngine() {
   function setOrientation(color: 'white' | 'black') {
     userColor = color;
     if (cg) {
+      const flipped = cg.state.orientation !== color;
       cg.set({
         orientation: color,
         movable: { color: analysisMode ? 'both' : color }
       });
+      // Flipping rebuilds chessground's DOM, but a redraw queued before the
+      // flip still fires afterwards, draws the arrows into the discarded SVG
+      // and records them as drawn, so the live board never shows them. Redraw
+      // once more after that stale frame.
+      if (flipped) requestAnimationFrame(() => cg?.redrawAll());
     }
   }
 
