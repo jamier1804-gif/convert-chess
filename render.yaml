@@ -10,7 +10,7 @@ services:
   - type: web
     name: convertchess
     runtime: node
-    plan: free            # free tier: ~0.1 CPU, 512MB, sleeps after 15min idle
+    plan: starter         # paid Starter plan: always on (no idle sleep), 0.5 CPU, 512MB
     buildCommand: npm ci && npm run build && bash scripts/fetch-stockfish.sh
     startCommand: node build
     healthCheckPath: /
