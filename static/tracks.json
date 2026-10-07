@@ -29,14 +29,14 @@
           "startFen": "8/8/5k1p/5P2/6P1/4K3/8/8 b - - 0 60",
           "lineIds": [
             "pawn-draws-1",
-            "outflank-1",
+            "outflank-round-1",
             "triangulation-tempo-1",
-            "shoulder-1",
-            "connected-pawns-1"
+            "shoulder-check-1",
+            "connected-pawns-1",
+            "outside-passer-1"
           ],
           "plannedLessons": [
-            "Draws Against Rook Pawns",
-            "Outside Passed Pawns"
+            "Draws Against Rook Pawns"
           ]
         }
       ]

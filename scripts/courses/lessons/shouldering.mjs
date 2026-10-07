@@ -1,147 +1,109 @@
-// Shouldering: when two routes to your target are equally long, take the one
-// that also blocks the other king's route.
+// Shouldering: use your king as a wall. Kings can never stand side by side,
+// so stepping into the other king's path forces it to take the long way.
 //
-// Anchor: a-pawn race (textbook). White: Kf7, a6; Black: Kb2, a7; White to
-// move. Ke7 (the 7th-rank route) draws because Black's king walks up the
-// centre to c7; Ke6 and Kd5 shoulder it away and win. Changed variable:
-// Black's king one square further back, where the direct route also wins.
-// Transfer: Kf4/f3 against Kh1/f7, where only Kg3, away from the target,
-// wins. Real games: Westerinen–Smyslov, Szolnok 1975 (Ke3 draws, ending in
-// stalemate) and Smirin–Anand, PCA Grand Prix 1994 (rapid; Kg2 draws).
-// Every claim is checked by scripts/courses/lib/verifyLesson.mjs.
+// Anchor (textbook): White Kc6, a4; Black Kd8, d6; White to move. Grabbing
+// d6 draws, running with a5 draws; only Kb7, sideways and away from the free
+// pawn, wins by shutting Black's king out of c7 and c8. Changed variable:
+// Black's king one square further away, so running also wins. Real games:
+// Westerinen–Smyslov, Szolnok 1975 (Ke3 draws, ending in stalemate) and
+// Smirin–Anand, PCA Grand Prix 1994 (rapid; Kg2 draws). Every claim is
+// checked by scripts/courses/lib/verifyLesson.mjs.
 //
 // Overlay colours: green = the move, blue = support or control, red = threat
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Use your king as a moving wall: choose the route that reaches your target and blocks the other king’s route at the same time.';
-const ANCHOR = '8/p4K2/P7/8/8/8/1k6/8 w - - 0 1';
+const SUMMARY = 'Use your king as a wall: step into the other king’s path so it has to take the long way round.';
+const ANCHOR = '3k4/8/2Kp4/8/P7/8/8/8 w - - 0 1';
 
 export const shoulderingScenes = [
   {
-    id: 'shoulder-1',
+    id: 'shoulder-check-1',
     sceneRole: 'experiment',
-    distinctnessNote: 'Experiment: the 7th-rank route reaches a7, but Black’s king walks up the centre to c7 and traps White’s king.',
+    distinctnessNote: 'Experiment: grabbing the d6 pawn lets Black’s king slip across to the a-pawn, and the position is a draw.',
     startFen: ANCHOR,
-    moves: ['f7e7', 'b2c3', 'e7d7', 'c3d4', 'd7c7', 'd4c5', 'c7b7', 'c5d6', 'b7a7', 'd6c7'],
+    moves: ['c6d6', 'd8c8', 'a4a5', 'c8b7', 'a5a6', 'b7a6'],
     coachText: {
-      1: paragraphs('Welcome to Shouldering.', 'Here you learn to use your king as a wall that pushes the other king onto a longer route.', 'Your target is the a7 pawn. Black wants its king on c7, to shut yours in.', 'The direct route runs along the 7th rank. Test it.', 'Play Ke7.'),
-      3: paragraphs('Keep walking toward b7.', 'Play Kd7.'),
-      5: paragraphs('Black’s king is coming straight up the centre.', 'Play Kc7.'),
-      7: paragraphs('One more step to the pawn.', 'Play Kb7.'),
-      9: paragraphs('Take the pawn.', 'Play Kxa7.'),
+      1: paragraphs('Welcome to Shouldering.', 'Kings can never stand next to each other, so your king can block the other king’s path like a wall.', 'You want to queen your a-pawn. Black’s king wants to cross to the queenside and stop it.', 'The natural move is to grab the free pawn. Test it.', 'Play Kxd6.'),
+      3: paragraphs('Black’s king slipped through to c8.', 'Run with the pawn.', 'Play a5.'),
+      5: paragraphs('Black’s king is in front of the pawn.', 'Play a6+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'f7', to: 'e7', color: 'green' }, { from: 'b2', to: 'c7', color: 'red' }], squares: [{ square: 'a7', color: 'yellow' }], note: 'Yellow is your target. Red is the route Black’s king wants.' },
-      3: { arrows: [{ from: 'e7', to: 'd7', color: 'green' }], squares: [{ square: 'c3', color: 'red' }], note: 'Red is Black’s king, heading up the board.' },
-      5: { arrows: [{ from: 'd7', to: 'c7', color: 'green' }], squares: [{ square: 'd4', color: 'red' }], note: 'Red is Black’s king in the centre.' },
-      7: { arrows: [{ from: 'c7', to: 'b7', color: 'green' }], squares: [{ square: 'c7', color: 'red' }], note: 'Red is c7, the square Black’s king wants.' },
-      9: { arrows: [{ from: 'b7', to: 'a7', color: 'green' }], squares: [{ square: 'c7', color: 'red' }], note: 'Red is c7: Black’s king will step in next.' },
+      1: { arrows: [{ from: 'c6', to: 'd6', color: 'green' }, { from: 'd8', to: 'b7', color: 'red' }], squares: [{ square: 'a4', color: 'yellow' }], note: 'Yellow is your pawn. Red is the route Black’s king wants.' },
+      3: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], squares: [{ square: 'c8', color: 'red' }], note: 'Red is Black’s king, already on the queenside.' },
+      5: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'b7', color: 'red' }], note: 'Red is Black’s king, guarding a6.' },
     },
-    completionText: paragraphs('A draw.', 'Black’s king reached c7, and your king is shut in on the edge.', 'Your route was short, but it did nothing to slow Black’s king down.'),
+    completionText: paragraphs('Black took the pawn, and it is a draw.', 'Grabbing d6 moved your king away from c7, and Black’s king walked straight through.'),
   },
   {
-    id: 'shoulder-2',
-    keyMoves: [1, 3],
-    distinctnessNote: 'The fix: Ke6 and Kd5, an equally short route that keeps Black’s king out of the centre, so it arrives too late.',
+    id: 'shoulder-check-2',
+    sceneRole: 'experiment',
+    distinctnessNote: 'Experiment: just running with the a-pawn lets Black’s king reach the corner in front of it, and the position is a draw.',
     startFen: ANCHOR,
-    moves: ['f7e6', 'b2c3', 'e6d5', 'c3b4', 'd5c6', 'b4a5', 'c6b7', 'a5b5', 'b7a7', 'b5c6', 'a7b8', 'c6b6', 'a6a7', 'b6a6', 'a7a8q'],
+    moves: ['a4a5', 'd8c8', 'a5a6', 'c8b8'],
     coachText: {
-      1: paragraphs('Same position.', 'There is another route to b7 that is just as short: e6, d5, c6, b7.', 'It runs through the centre, right where Black’s king wants to go.', 'This is the only winning move.', 'Play Ke6.'),
-      3: paragraphs('Black’s king came to c3.', 'Kd5 takes c4 and d4 away from it, so it has to go round the edge.', 'This is the only winning move.', 'Play Kd5.'),
-      5: paragraphs('Black’s king went round to b4.', 'Keep going, and keep it away from c5.', 'Play Kc6.'),
-      7: paragraphs('Black’s king is on the edge, a step behind.', 'Play Kb7.'),
-      9: paragraphs('Take the pawn.', 'Play Kxa7.'),
-      11: paragraphs('Get out of the corner before Black’s king reaches c7.', 'Play Kb8.'),
-      13: paragraphs('Your king guards a7. Push.', 'Play a7.'),
-      15: paragraphs('Promote.', 'Play a8=Q+.'),
+      1: paragraphs('Same position.', 'Another idea: forget the d-pawn and just run with the a-pawn.', 'Test it.', 'Play a5.'),
+      3: paragraphs('Black’s king stepped to c8, heading for the corner.', 'Keep running.', 'Play a6.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'f7', to: 'e6', color: 'green' }, { from: 'e6', to: 'd5', color: 'blue' }, { from: 'd5', to: 'c6', color: 'blue' }], squares: [{ square: 'a7', color: 'yellow' }], note: 'Blue is your route through the centre. Yellow is the target.' },
-      3: { arrows: [{ from: 'e6', to: 'd5', color: 'green' }], squares: [{ square: 'c4', color: 'blue' }, { square: 'd4', color: 'blue' }], note: 'Blue shows the squares your king takes from Black’s king.' },
-      5: { arrows: [{ from: 'd5', to: 'c6', color: 'green' }], squares: [{ square: 'c5', color: 'blue' }, { square: 'b5', color: 'blue' }], note: 'Blue shows squares your king still covers.' },
-      7: { arrows: [{ from: 'c6', to: 'b7', color: 'green' }], squares: [{ square: 'a7', color: 'red' }], note: 'Red is the target, one step away.' },
-      9: { arrows: [{ from: 'b7', to: 'a7', color: 'green' }], note: 'Green takes the pawn.' },
-      11: { arrows: [{ from: 'a7', to: 'b8', color: 'green' }], squares: [{ square: 'c7', color: 'red' }], note: 'Red is c7, which Black’s king must not be allowed to use against you.' },
-      13: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is your king, guarding the pawn’s path.' },
-      15: { arrows: [{ from: 'a7', to: 'a8', color: 'green' }], note: 'Green promotes the pawn.' },
+      1: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }, { from: 'd8', to: 'b8', color: 'red' }], note: 'Red is the route Black’s king wants.' },
+      3: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'b8', color: 'red' }], note: 'Red is b8, where Black’s king is heading.' },
     },
-    refutations: {
-      1: {
-        f7e7: { text: paragraphs('That is the route you tested.', 'Black’s king walks up the centre and reaches c7 in time.'), reply: 'b2c3' },
-      },
-    },
-    completionText: paragraphs('You win.', 'Both routes were four moves long, but yours also blocked Black’s king.', 'Black had to go round the edge, and that cost the one move it needed.'),
+    completionText: paragraphs('A draw.', 'Black’s king reached b8, in front of your pawn.', 'Your king did nothing to stop it getting there.'),
   },
   {
-    id: 'shoulder-3',
-    practiceEligible: true,
-    distinctnessNote: 'One variable changed: Black’s king starts on b1, one square further back, and the direct route also wins.',
-    startFen: '8/p4K2/P7/8/8/8/8/1k6 w - - 0 1',
-    moves: ['f7e7', 'b1c2', 'e7d7', 'c2d3', 'd7c7', 'd3c4', 'c7b7', 'c4b5', 'b7a7', 'b5c6', 'a7b8', 'c6b6', 'a6a7', 'b6a6', 'a7a8q'],
-    coachText: {
-      1: paragraphs('One thing changed: Black’s king starts on b1 instead of b2.', 'Count its route to c7: it is now one move longer.', 'That spare move means you do not need to block it. The direct route works this time.', 'Play Ke7.'),
-      3: paragraphs('Keep walking toward b7.', 'Play Kd7.'),
-      5: paragraphs('Black’s king is a step behind the last example.', 'Play Kc7.'),
-      7: paragraphs('Reach the pawn first.', 'Play Kb7.'),
-      9: paragraphs('Take the pawn.', 'Play Kxa7.'),
-      11: paragraphs('Get out of the corner.', 'Play Kb8.'),
-      13: paragraphs('Your king guards a7. Push.', 'Play a7.'),
-      15: paragraphs('Promote.', 'Play a8=Q+.'),
-    },
-    visuals: {
-      1: { arrows: [{ from: 'f7', to: 'e7', color: 'green' }, { from: 'b1', to: 'c7', color: 'red' }], squares: [{ square: 'b1', color: 'yellow' }], note: 'Yellow is Black’s king, one square further back. Red is its route.' },
-      3: { arrows: [{ from: 'e7', to: 'd7', color: 'green' }], note: 'Green continues along the 7th rank.' },
-      5: { arrows: [{ from: 'd7', to: 'c7', color: 'green' }], squares: [{ square: 'd3', color: 'red' }], note: 'Red is Black’s king, a step slower than before.' },
-      7: { arrows: [{ from: 'c7', to: 'b7', color: 'green' }], squares: [{ square: 'a7', color: 'red' }], note: 'Red is the target.' },
-      9: { arrows: [{ from: 'b7', to: 'a7', color: 'green' }], note: 'Green takes the pawn.' },
-      11: { arrows: [{ from: 'a7', to: 'b8', color: 'green' }], squares: [{ square: 'c7', color: 'red' }], note: 'Red is c7, the square Black’s king was too slow to reach.' },
-      13: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is your king, guarding the pawn’s path.' },
-      15: { arrows: [{ from: 'a7', to: 'a8', color: 'green' }], note: 'Green promotes the pawn.' },
-    },
-    completionText: paragraphs('You win.', 'With a move to spare, either route works.', 'Shouldering matters when the race is close, so count the other king’s route before you choose yours.'),
-  },
-  {
-    id: 'shoulder-4',
-    practiceEligible: true,
+    id: 'shoulder-check-3',
     keyMoves: [1],
-    distinctnessNote: 'Fresh position: every move toward the f7 target draws; Kg3, sideways and away from it, keeps Black’s king boxed in the corner.',
-    startFen: '8/5p2/8/8/5K2/5P2/8/7k w - - 0 1',
-    moves: ['f4g3', 'h1g1', 'f3f4', 'g1f1', 'f4f5', 'f1e2', 'g3f4', 'e2d3', 'f4e5', 'd3c4', 'e5f6', 'c4d5', 'f6f7', 'd5e5', 'f5f6', 'e5f5', 'f7g7', 'f5g5', 'f6f7', 'g5f5', 'f7f8q'],
+    distinctnessNote: 'The fix: Kb7, sideways and away from the d-pawn, shuts Black’s king out of c7 and c8, and the a-pawn runs home.',
+    startFen: ANCHOR,
+    moves: ['c6b7', 'd6d5', 'a4a5', 'd5d4', 'a5a6', 'd4d3', 'a6a7', 'd3d2', 'a7a8q'],
     coachText: {
-      1: paragraphs('A new position. Your target is the f7 pawn.', 'Black’s king is stuck in the corner, and it needs to get out toward the centre.', 'Every move toward f7 lets it out and only draws.', 'Step sideways instead, to keep it boxed in. This is the only winning move.', 'Play Kg3.'),
-      3: paragraphs('Black’s king is still boxed in.', 'Now push your pawn, protected by your king.', 'Play f4.'),
-      5: paragraphs('Keep pushing.', 'Play f5.'),
-      7: paragraphs('Black’s king finally got out, but it is far from the action.', 'Now head for f7.', 'Play Kf4.'),
-      9: paragraphs('Keep going.', 'Play Ke5.'),
-      11: paragraphs('Attack the pawn.', 'Play Kf6.'),
-      13: paragraphs('Take it.', 'Play Kxf7.'),
-      15: paragraphs('Now run with your pawn.', 'Play f6.'),
-      17: paragraphs('Your king covers the pawn’s path.', 'Play Kg7.'),
-      19: paragraphs('Push.', 'Play f7.'),
-      21: paragraphs('Promote.', 'Play f8=Q+.'),
+      1: paragraphs('Same position.', 'Black’s king needs c7 or c8 to reach your pawn.', 'Step into its path. On b7 your king takes both squares away.', 'This is the only winning move.', 'Play Kb7.'),
+      3: paragraphs('Black’s king is shut out, so Black runs with the d-pawn.', 'Your pawn is faster.', 'Play a5.'),
+      5: paragraphs('Keep running. Your king still blocks Black’s king.', 'Play a6.'),
+      7: paragraphs('Push again.', 'Play a7.'),
+      9: paragraphs('Promote, with check.', 'Play a8=Q+.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'f4', to: 'g3', color: 'green' }], squares: [{ square: 'f2', color: 'blue' }, { square: 'g2', color: 'blue' }, { square: 'h2', color: 'blue' }, { square: 'f7', color: 'yellow' }], note: 'Blue shows the escape squares your king will cover. Yellow is your target.' },
-      3: { arrows: [{ from: 'f3', to: 'f4', color: 'green' }], squares: [{ square: 'g1', color: 'red' }], note: 'Red is Black’s king, still near the corner.' },
-      5: { arrows: [{ from: 'f4', to: 'f5', color: 'green' }], note: 'Green advances the pawn.' },
-      7: { arrows: [{ from: 'g3', to: 'f4', color: 'green' }, { from: 'f4', to: 'f7', color: 'blue' }], squares: [{ square: 'e2', color: 'red' }], note: 'Blue is your route to f7. Red is Black’s king, far behind.' },
-      9: { arrows: [{ from: 'f4', to: 'e5', color: 'green' }], note: 'Green heads for f7.' },
-      11: { arrows: [{ from: 'e5', to: 'f6', color: 'green' }], squares: [{ square: 'f7', color: 'red' }], note: 'Red is the target.' },
-      13: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], note: 'Green takes the pawn.' },
-      15: { arrows: [{ from: 'f5', to: 'f6', color: 'green' }], note: 'Green advances the pawn.' },
-      17: { arrows: [{ from: 'f7', to: 'g7', color: 'green' }], squares: [{ square: 'f8', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
-      19: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], note: 'Green advances the pawn.' },
-      21: { arrows: [{ from: 'f7', to: 'f8', color: 'green' }], note: 'Green promotes the pawn.' },
+      1: { arrows: [{ from: 'c6', to: 'b7', color: 'green' }], squares: [{ square: 'c7', color: 'blue' }, { square: 'c8', color: 'blue' }], note: 'Blue shows the squares your king takes away from Black’s king.' },
+      3: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }], squares: [{ square: 'd5', color: 'red' }], note: 'Red is Black’s pawn, two moves behind yours.' },
+      5: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], squares: [{ square: 'c7', color: 'blue' }, { square: 'c8', color: 'blue' }], note: 'Blue shows the squares your king still covers.' },
+      7: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], note: 'Green advances the pawn.' },
+      9: { arrows: [{ from: 'a7', to: 'a8', color: 'green' }], note: 'Green promotes the pawn.' },
     },
     refutations: {
       1: {
-        f4f5: { text: paragraphs('That heads for f7, but it lets Black’s king out of the corner.', 'It gets back in time, and the position is a draw.'), reply: 'h1g2' },
-        f4e3: { text: paragraphs('Black’s king gets out of the corner.', 'Keep it boxed in instead.'), reply: 'h1g2' },
+        c6d6: { text: paragraphs('You tested this already.', 'Grabbing d6 lets Black’s king through to c8.'), reply: 'd8c8' },
+        a4a5: { text: paragraphs('You tested this too.', 'Black’s king walks to c8 and reaches the corner.'), reply: 'd8c8' },
       },
     },
-    completionText: paragraphs('You win.', 'Your first move went away from the target, but it kept Black’s king in the corner.', 'Sometimes the best route to your target starts by blocking the other king.'),
+    completionText: paragraphs('You win.', 'Your king stepped sideways, away from the free pawn, and stood in Black’s king’s path.', 'That is shouldering: use your king as a wall, so the other king has to take the long way round.'),
+  },
+  {
+    id: 'shoulder-check-4',
+    practiceEligible: true,
+    distinctnessNote: 'One variable changed: Black’s king starts on e8, one square further away, so running with the pawn also wins; grabbing d6 still draws.',
+    startFen: '4k3/8/2Kp4/8/P7/8/8/8 w - - 0 1',
+    moves: ['a4a5', 'e8d8', 'a5a6', 'd8c8', 'a6a7', 'c8d8', 'a7a8q'],
+    coachText: {
+      1: paragraphs('One thing changed: Black’s king starts on e8, one square further away.', 'Count its route to b8: it is now a move too slow, so you can just run.', 'Grabbing d6 would still let it through.', 'Play a5.'),
+      3: paragraphs('Black’s king is one step behind.', 'Play a6.'),
+      5: paragraphs('Black’s king reached c8.', 'Your king covers b7, and after a7 your pawn covers b8.', 'Play a7.'),
+      7: paragraphs('Promote, with check.', 'Play a8=Q+.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'a4', to: 'a5', color: 'green' }, { from: 'e8', to: 'b8', color: 'red' }], squares: [{ square: 'e8', color: 'yellow' }], note: 'Yellow is Black’s king, one square further back. Red is its route.' },
+      3: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }], note: 'Green advances the pawn.' },
+      5: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b7', color: 'blue' }, { square: 'b8', color: 'blue' }], note: 'Blue shows squares Black’s king will not be able to use.' },
+      7: { arrows: [{ from: 'a7', to: 'a8', color: 'green' }], note: 'Green promotes the pawn.' },
+    },
+    refutations: {
+      1: {
+        c6d6: { text: paragraphs('Grabbing d6 still lets Black’s king through to c8.', 'It draws. You have a move to spare, so just run.'), reply: 'e8d8' },
+      },
+    },
+    completionText: paragraphs('You win.', 'With Black’s king one square further away, you did not need to block it.', 'Shoulder when the race is close. Count the other king’s route first.'),
   },
   {
     id: 'shoulder-5',
@@ -197,7 +159,7 @@ export const shoulderingScenes = [
   name: 'Shouldering',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
-  sequenceId: 'shoulder-1',
+  sequenceId: 'shoulder-check-1',
   sequenceIndex: index + 1,
   sequenceCount: all.length,
   ...scene,
