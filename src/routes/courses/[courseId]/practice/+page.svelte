@@ -7,7 +7,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { triggerWinConfetti } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
@@ -143,7 +143,7 @@
       if (!result.ok) { phase = 'error'; return; }
       if (!guardOrFail(engine.getFen())) return;
       engine.syncBoard([reply.moveUci.slice(0, 2) as any, reply.moveUci.slice(2, 4) as any]);
-      playSound('move');
+      playSound(result.capture ? 'capture' : 'move');
       stepIndex++;
     }
 
@@ -186,10 +186,12 @@
       return;
     }
 
-    engine.applyMoveToGame(orig, dest, step.moveUci.length > 4 ? step.moveUci[4] : undefined);
+    const fenBeforeMove = engine.getFen();
+    const promotion = step.moveUci.length > 4 ? step.moveUci[4] : undefined;
+    engine.applyMoveToGame(orig, dest, promotion);
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
-    playSound('move');
+    playMoveSound(fenBeforeMove, orig, dest, promotion);
     showMoveEffect(dest, true);
     stepIndex++;
     await advanceToPlayerTurn();

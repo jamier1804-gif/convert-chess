@@ -9,7 +9,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
@@ -154,7 +154,7 @@
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
       if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
       if (!guardOrFail(engine.getFen())) return;
-      playSound('move');
+      playSound(result.capture ? 'capture' : 'move');
       await delay(350);
       stepIndex++;
       reviewIndex = stepIndex;
@@ -297,9 +297,10 @@
         // Show the punishment, not just the claim that one exists.
         await delay(700);
         const reply = verdict.reply;
+        const fenBeforeReply = engine.getFen();
         engine.applyMoveToGame(reply.slice(0, 2), reply.slice(2, 4), reply[4]);
         engine.syncBoard([reply.slice(0, 2) as any, reply.slice(2, 4) as any]);
-        playSound('move');
+        playMoveSound(fenBeforeReply, reply.slice(0, 2), reply.slice(2, 4), reply[4]);
         await delay(400);
       }
       playSound('fail');
@@ -315,7 +316,7 @@
       if (verdict.kind === 'correct-alternative') {
         correctAlternativeSan = acceptedMoveSan(step, verdict.uci);
         phase = 'alternative';
-        playSound('move');
+        playMoveSound(engine.getFen(), orig, dest, promotion);
         showMoveEffect(dest, true);
         void resetPanelScroll();
         await delay(1600);
@@ -340,10 +341,11 @@
       await playAutoSteps();
       return;
     }
+    const fenBeforeMove = engine.getFen();
     engine.applyMoveToGame(orig, dest, promotion);
     if (!guardOrFail(engine.getFen())) return;
     engine.syncBoard([orig as any, dest as any]);
-    playSound('move');
+    playMoveSound(fenBeforeMove, orig, dest, promotion);
     showMoveEffect(dest, true);
     engine.setAutoArrowsAndSquares([], []);
     visualNote = null;

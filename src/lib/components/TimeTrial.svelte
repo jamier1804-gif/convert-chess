@@ -465,9 +465,9 @@
     const record = drillHistory[reviewDrillIndex];
     if (reviewStepIndex >= record.drill.steps.length - 1) return;
     reviewStepIndex++;
-    engine.playStep(record.drill.steps[reviewStepIndex]);
+    const result = engine.playStep(record.drill.steps[reviewStepIndex]);
     applyReviewHintArrow(record, reviewStepIndex);
-    playSound('move');
+    playSound(result.capture ? 'capture' : 'move');
   }
 
   function reviewStepBackward() {

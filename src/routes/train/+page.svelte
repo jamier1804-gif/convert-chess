@@ -21,7 +21,7 @@
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { evalPosition } from '$lib/engine/convertDefense';
   import { getTablebaseAll } from '$lib/engine/tablebase';
-  import { playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL, asEndgameCategory, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
@@ -170,8 +170,8 @@
       while (stepIndex < drill.steps.length && drill.steps[stepIndex].auto) {
         await delay(300);
         if (s !== seq) return;
-        engine.playStep({ move: drill.steps[stepIndex].move });
-        playSound('move');
+        const result = engine.playStep({ move: drill.steps[stepIndex].move });
+        playSound(result.capture ? 'capture' : 'move');
         stepIndex += 1;
       }
     } else if ((drill.kind === 'convert' || drill.kind === 'hold') && drill.preFen) {
@@ -191,7 +191,7 @@
             if (engine.applyMoveToGame(from, to, opening.uci.length > 4 ? opening.uci[4] : 'q')
                 && !engine.isCheckmate() && !engine.isStalemate()) {
               engine.syncBoard([from as any, to as any]);
-              playSound('move');
+              playMoveSound(drill.preFen, from, to, opening.uci.length > 4 ? opening.uci[4] : 'q');
               applied = true;
               await delay(520);
             }
@@ -357,9 +357,10 @@
       settle(false, 'Right call, wrong punishment.');
       return;
     }
+    const fenBeforeMove = engine.getFen();
     engine.applyMoveToGame(orig, dest);
     engine.syncBoard([orig as any, dest as any]);
-    playSound('move');
+    playMoveSound(fenBeforeMove, orig, dest);
     settle(true, `Called it and punished it — ${drill.san} loses.`);
   }
 
@@ -384,7 +385,7 @@
 
     engine.applyMoveToGame(orig, dest);
     engine.syncBoard([orig as any, dest as any]);
-    playSound('move');
+    playMoveSound(before, orig, dest);
     stepIndex += 1;
     void advanceSolve();
   }
@@ -397,8 +398,8 @@
     while (stepIndex < drill.steps.length && drill.steps[stepIndex].auto) {
       await delay(420);
       if (s !== seq) return;
-      engine.playStep({ move: drill.steps[stepIndex].move });
-      playSound('move');
+      const result = engine.playStep({ move: drill.steps[stepIndex].move });
+      playSound(result.capture ? 'capture' : 'move');
       stepIndex += 1;
     }
     busy = false;
@@ -416,7 +417,7 @@
     if (!engine.applyMoveToGame(orig, dest)) return;
     engine.syncBoard([orig as any, dest as any]);
     plies += 1;
-    playSound('move');
+    playMoveSound(fenBefore, orig, dest);
 
     const done = terminalOutcome();
     if (done) return finishEngineDrill(done);
@@ -500,7 +501,7 @@
     engine.applyMoveToGame(uci.slice(0, 2), uci.slice(2, 4));
     engine.syncBoard([uci.slice(0, 2) as any, uci.slice(2, 4) as any]);
     plies += 1;
-    playSound('move');
+    playMoveSound(fen, uci.slice(0, 2), uci.slice(2, 4), uci[4]);
 
     const done = terminalOutcome();
     if (done) return finishEngineDrill(done);
