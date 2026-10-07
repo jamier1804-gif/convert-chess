@@ -1,6 +1,7 @@
-// Temporary, unauthenticated coach-text editor backing store for the Learn
+// Temporary coach-text editor backing store for the Learn
 // page's "copy edit mode" (src/routes/courses/[courseId]/[lineId]/learn/
-// +page.svelte). Deliberately open to any visitor — see
+// +page.svelte). Reads stay public so the edited copy renders for visitors;
+// writes are restricted to the configured admin allowlist. See
 // supabase/20261002_course_copy_overrides.sql for the removal plan once the
 // wording pass on a course is done.
 //
@@ -16,6 +17,7 @@ import type { RequestHandler } from './$types';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { requireAdmin } from '$lib/server/admin';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -46,6 +48,8 @@ export const GET: RequestHandler = async ({ url }) => {
 };
 
 export const PUT: RequestHandler = async ({ request }) => {
+  await requireAdmin(request);
+
   const body = await request.json().catch(() => null);
   const courseId = body?.courseId;
   const lineId = body?.lineId;

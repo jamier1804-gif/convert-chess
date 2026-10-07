@@ -54,6 +54,7 @@ over time*, not as an authoritative apply order.
 | `lifecycle_emails.sql` | Send ledger for lifecycle/retention email. |
 | `drop_diagnosis_current.sql` | Drops the schema footprint of the old homepage username/diagnosis flow. |
 | `20261002_course_copy_overrides.sql` | Temporary live-site coach-text editor backing store — see file header for the removal plan. |
+| `20261007_security_hardening.sql` | Locks server-only tables and RPCs to the service role after the Security Advisor audit. |
 
 ## Going forward
 

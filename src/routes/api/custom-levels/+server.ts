@@ -1,6 +1,7 @@
-// Temporary, unauthenticated backing store for the "paste your own PGN"
+// Temporary backing store for the "paste your own PGN"
 // level builder (src/routes/courses/[courseId]/add-level/+page.svelte).
-// Deliberately open to any visitor — see
+// Reads stay public because course pages merge these levels at request time;
+// writes and deletes are restricted to the configured admin allowlist. See
 // supabase/20261004_custom_levels.sql for the removal plan once you're done
 // adding levels this way.
 //
@@ -24,6 +25,7 @@ import type { RequestHandler } from './$types';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { requireAdmin } from '$lib/server/admin';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -92,6 +94,8 @@ export const GET: RequestHandler = async ({ url }) => {
 };
 
 export const POST: RequestHandler = async ({ request }) => {
+  await requireAdmin(request);
+
   const body = await request.json().catch(() => null);
   const courseId = body?.courseId;
   const lineId = body?.lineId;
@@ -141,7 +145,9 @@ export const POST: RequestHandler = async ({ request }) => {
   return json({ ok: true });
 };
 
-export const DELETE: RequestHandler = async ({ url }) => {
+export const DELETE: RequestHandler = async ({ request, url }) => {
+  await requireAdmin(request);
+
   const courseId = url.searchParams.get('courseId') ?? '';
   const lineId = url.searchParams.get('lineId') ?? '';
   if (!ID_RE.test(courseId)) throw error(400, 'courseId required');

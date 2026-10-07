@@ -1,7 +1,7 @@
 <script lang="ts">
-  // Temporary, unauthenticated "paste your own game" level builder. Open to
-  // anyone who finds the URL — no nav link to it by design, same posture as
-  // the Learn page's copy-edit mode (see src/routes/api/course-copy-overrides).
+  // Temporary "paste your own game" level builder. The page can be viewed by
+  // anyone who finds the URL, but save/delete requests are authenticated and
+  // restricted to the configured admin allowlist.
   //
   // Paste a PGN exported from chess.com analysis (with or without a [FEN]
   // header), write a per-move explanation, and save it — it appears
@@ -22,6 +22,7 @@
   // always edits one example at a time: each row is independent once saved.
 
   import { onMount } from 'svelte';
+  import { authedFetch } from '$lib/authedFetch';
   import { page } from '$app/stores';
   import { Chess } from 'chess.js';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -221,7 +222,7 @@
 
   async function removeLevel(id: string) {
     if (!confirm(`Delete custom level "${id}"? This can't be undone.`)) return;
-    await fetch(`/api/custom-levels?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    await authedFetch(`/api/custom-levels?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent(id)}`, { method: 'DELETE' });
     await loadExisting();
   }
 
@@ -249,7 +250,7 @@
         const sequenceId = multi ? slugify(lineIdBase) : (ex.sequenceId ?? null);
         const sequenceIndex = multi ? i + 1 : (ex.sequenceIndex ?? null);
         const sequenceCount = multi ? valid.length : (ex.sequenceCount ?? null);
-        const res = await fetch('/api/custom-levels', {
+        const res = await authedFetch('/api/custom-levels', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

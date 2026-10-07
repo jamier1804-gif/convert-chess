@@ -25,6 +25,7 @@
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
+  import { authedFetch } from '$lib/authedFetch';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { courseLearnLines } from '$lib/courses/learnLines';
   import '$lib/chessground.base.css';
@@ -40,9 +41,9 @@
   // multi-example custom level (see Line.sequenceId in $lib/courses/types).
   let lineId = $page.params.lineId as string;
   // Temporary authoring mode while the coaching copy is rewritten across
-  // the full catalog. Deliberately hardcoded ON for every visitor right
-  // now (a live, open, no-login coach-text editor) — a short-lived product
-  // decision, not an oversight. Edits autosave to Supabase via
+  // the full catalog. The controls are currently visible to visitors, but
+  // autosave requests are authenticated and restricted to the configured
+  // admin allowlist. Edits autosave to Supabase via
   // /api/course-copy-overrides (see supabase/20261002_course_copy_overrides.sql
   // for the schema and the removal plan). When the wording pass is done:
   // run `node scripts/courses/apply-copy-overrides.mjs <courseId>` to fold
@@ -474,7 +475,7 @@
     saveTimers.set(key, setTimeout(async () => {
       saveTimers.delete(key);
       try {
-        await fetch('/api/course-copy-overrides', {
+        await authedFetch('/api/course-copy-overrides', {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ courseId, lineId: targetLineId, ply, field, value }),
