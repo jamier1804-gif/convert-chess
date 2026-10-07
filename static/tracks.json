@@ -33,11 +33,10 @@
             "triangulation-tempo-1",
             "shoulder-check-1",
             "connected-pawns-1",
-            "outside-passer-1"
+            "outside-passer-1",
+            "rook-pawn-draws-1"
           ],
-          "plannedLessons": [
-            "Draws Against Rook Pawns"
-          ]
+          "plannedLessons": []
         }
       ]
     },
