@@ -1,31 +1,44 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
-  import GameCard from '$lib/components/GameCard.svelte';
-  import CourseCard from '$lib/components/CourseCard.svelte';
-  import Navbar from '$lib/components/Navbar.svelte';
-  import TestimonialSection from '$lib/components/TestimonialSection.svelte';
-  import { currentUser } from '$lib/stores/auth';
-  import { track } from '$lib/analytics';
-  import { GAMES } from '$lib/data/skills';
-  import { isPremium, tierState } from '$lib/stores/tier';
-  import { isFreeCourse } from '$lib/courses/entitlements';
-  import { COURSE_PRACTICE_LINE_ID, DEFAULT_COURSE_HREF, courseLinesLearned, hasCourseProgress, isCourseComplete, readLastCourseHref, readLineProgress } from '$lib/courses/progress';
-  import type { TracksFile } from '$lib/courses/types';
-  import '$lib/styles/theme.css';
+  import { onMount, tick } from "svelte";
+  import GameCard from "$lib/components/GameCard.svelte";
+  import CourseCard from "$lib/components/CourseCard.svelte";
+  import Navbar from "$lib/components/Navbar.svelte";
+  import TestimonialSection from "$lib/components/TestimonialSection.svelte";
+  import { currentUser } from "$lib/stores/auth";
+  import { track } from "$lib/analytics";
+  import { GAMES } from "$lib/data/skills";
+  import { isPremium, tierState } from "$lib/stores/tier";
+  import { isFreeCourse } from "$lib/courses/entitlements";
+  import {
+    DEFAULT_COURSE_HREF,
+    hasCourseProgress,
+    readLastCourseHref,
+    readLineProgress,
+  } from "$lib/courses/progress";
+  import type { TracksFile } from "$lib/courses/types";
+  import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
 
   interface CourseCardData {
-    id: string; title: string; description: string; startFen: string;
-    linesTotal: number; linesLearned: number; completed: boolean; href: string; ctaLabel: string;
+    id: string;
+    courseId: string;
+    title: string;
+    description: string;
+    startFen: string | null;
+    completed: boolean;
+    href: string;
+    ctaLabel: string;
+    comingSoon: boolean;
   }
   interface TrackSection {
-    id: string; title: string; description: string;
+    id: string;
+    title: string;
+    description: string;
     courses: CourseCardData[];
-    comingSoon: { id: string; href: string; title: string; description: string; lessons?: string[]; partOf?: string }[];
   }
   let trackSections: TrackSection[] = [];
-  let tracksState: 'loading' | 'loaded' | 'error' = 'loading';
+  let tracksState: "loading" | "loaded" | "error" = "loading";
   let expandedTracks = new Set<string>();
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
@@ -33,7 +46,10 @@
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
     expandedTracks = expandedTracks; // trigger reactivity
-    track('home_track_toggled', { track_id: id, expanded: expandedTracks.has(id) });
+    track("home_track_toggled", {
+      track_id: id,
+      expanded: expandedTracks.has(id),
+    });
   }
 
   // The course manifest loads after the browser performs its initial hash
@@ -41,51 +57,61 @@
   // then push #practice almost a full viewport down again. Re-apply the
   // requested anchor after that layout-changing content has rendered.
   async function restorePracticeAnchor() {
-    if (typeof window === 'undefined' || window.location.hash !== '#practice') return;
+    if (typeof window === "undefined" || window.location.hash !== "#practice")
+      return;
     await tick();
     requestAnimationFrame(() => {
-      document.getElementById('practice')?.scrollIntoView({ block: 'start' });
+      document.getElementById("practice")?.scrollIntoView({ block: "start" });
     });
   }
 
   async function loadTracks() {
-    tracksState = 'loading';
+    tracksState = "loading";
     try {
-      const res = await fetch('/tracks.json');
-      if (!res.ok) throw new Error('tracks unavailable');
+      const res = await fetch("/tracks.json");
+      if (!res.ok) throw new Error("tracks unavailable");
       const data: TracksFile = await res.json();
       // The manifest carries only the metadata these cards need. Full lesson
       // files are fetched after a player opens a course, not on the homepage.
       const sections = data.tracks.map((t): TrackSection => {
-        const loaded = t.courses.filter((c) => c.available).map((course) => {
-          if (!course.startFen || !Array.isArray(course.lineIds)) {
-            throw new Error(`Course summary missing for ${course.id}`);
+        const loaded = t.courses.flatMap((course): CourseCardData[] => {
+          if (!course.available) {
+            return (course.lessons ?? []).map((lesson, index) => ({
+              id: `${course.id}-planned-${index}`,
+              courseId: course.id,
+              title: lesson,
+              description: course.description,
+              startFen: null,
+              completed: false,
+              href: "",
+              ctaLabel: "Coming soon",
+              comingSoon: true,
+            }));
           }
-          const learned = courseLinesLearned(course.id, course.lineIds);
-          const completed = isCourseComplete(course.id, course.lineIds);
-          const practiceLearned = readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt ? 1 : 0;
-          return {
-            id: course.id,
-            title: course.title,
-            description: course.description,
-            startFen: course.startFen,
-            linesTotal: course.lineIds.length + 1,
-            linesLearned: learned + practiceLearned,
-            completed,
-            href: `/courses/${course.id}`,
-            ctaLabel: completed ? 'Review course' : learned > 0 ? 'Continue' : 'Start learning',
-          } satisfies CourseCardData;
+          if (!course.levels?.length)
+            throw new Error(`Level summaries missing for ${course.id}`);
+          return course.levels.map((level) => {
+            const completed = Boolean(
+              readLineProgress(course.id, level.id).learnCompletedAt,
+            );
+            return {
+              id: `${course.id}:${level.id}`,
+              courseId: course.id,
+              title: level.title,
+              description: level.description,
+              startFen: level.startFen,
+              completed,
+              href: `/courses/${course.id}/${level.id}/learn`,
+              ctaLabel: completed ? "Review level" : "Start level",
+              comingSoon: false,
+            };
+          });
         });
-        const shells = [
-          ...t.courses.filter((c) => !c.available).map((c) => ({ id: c.id, href: `/courses/${c.id}`, title: c.title, description: c.description, lessons: c.lessons })),
-          ...t.courses.filter((c) => c.available && c.plannedLessons?.length).map((c) => ({ id: `${c.id}-planned`, href: `/courses/${c.id}`, title: c.title, description: c.description, lessons: c.plannedLessons, partOf: c.id })),
-        ];
         return {
           id: t.id,
           title: t.title,
           description: t.description,
           courses: loaded,
-          comingSoon: shells,
         };
       });
       trackSections = sections;
@@ -93,10 +119,10 @@
       // what a course card looks like without the page opening onto a
       // huge wall of them once there are several tracks.
       if (sections[0]) expandedTracks = new Set([sections[0].id]);
-      tracksState = 'loaded';
+      tracksState = "loaded";
       await restorePracticeAnchor();
     } catch {
-      tracksState = 'error';
+      tracksState = "error";
       await restorePracticeAnchor();
     }
   }
@@ -105,63 +131,94 @@
 
   let statByGame: Record<string, string | null> = {};
   function readJson(key: string): any {
-    try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch { return null; }
+    try {
+      return JSON.parse(localStorage.getItem(key) || "null");
+    } catch {
+      return null;
+    }
   }
   const STAT_UNIT: Record<string, string> = {
-    countdown: 'solved',
-    'safe-or-blunder': 'pts',
-    'mate-rush': 'pts',
-    'convert-it': 'pts',
-    'hold-the-draw': 'pts',
+    countdown: "solved",
+    "safe-or-blunder": "pts",
+    "mate-rush": "pts",
+    "convert-it": "pts",
+    "hold-the-draw": "pts",
   };
   function bestFor(gameKey: string): string | null {
-    if (typeof localStorage === 'undefined') return null;
+    if (typeof localStorage === "undefined") return null;
     try {
       let n = 0;
-      if (gameKey === 'countdown') {
+      if (gameKey === "countdown") {
         for (let i = 0; i < localStorage.length; i++) {
           const k = localStorage.key(i);
-          if (k && k.startsWith('countdown-best-')) { const v = parseInt(localStorage.getItem(k) ?? ''); if (!Number.isNaN(v) && v > n) n = v; }
+          if (k && k.startsWith("countdown-best-")) {
+            const v = parseInt(localStorage.getItem(k) ?? "");
+            if (!Number.isNaN(v) && v > n) n = v;
+          }
         }
-      } else if (gameKey === 'safe-or-blunder') {
-        n = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0;
-      } else if (gameKey === 'mate-rush' || gameKey === 'convert-it' || gameKey === 'hold-the-draw') {
+      } else if (gameKey === "safe-or-blunder") {
+        n = parseInt(localStorage.getItem("sob-best-run") ?? "") || 0;
+      } else if (
+        gameKey === "mate-rush" ||
+        gameKey === "convert-it" ||
+        gameKey === "hold-the-draw"
+      ) {
         n = readJson(`${gameKey}-stats`)?.bestScore || 0;
       }
-      return n > 0 ? `${n} ${STAT_UNIT[gameKey] ?? 'pts'}` : null;
-    } catch { /* ignore */ }
+      return n > 0 ? `${n} ${STAT_UNIT[gameKey] ?? "pts"}` : null;
+    } catch {
+      /* ignore */
+    }
     return null;
   }
 
   onMount(() => {
-    track('home_viewed');
+    track("home_viewed");
     continueLearningHref = readLastCourseHref();
     startedCourse = hasCourseProgress();
-    const refreshContinueHref = () => { continueLearningHref = readLastCourseHref(); startedCourse = hasCourseProgress(); };
-    window.addEventListener('cc-progress-synced', refreshContinueHref);
+    const refreshContinueHref = () => {
+      continueLearningHref = readLastCourseHref();
+      startedCourse = hasCourseProgress();
+    };
+    window.addEventListener("cc-progress-synced", refreshContinueHref);
     try {
-      const key = 'cc_first_seen_at';
+      const key = "cc_first_seen_at";
       const firstSeen = Number(localStorage.getItem(key));
       if (!firstSeen) {
         localStorage.setItem(key, String(Date.now()));
       } else {
-        const daysSinceFirst = Math.floor((Date.now() - firstSeen) / 86_400_000);
-        if (daysSinceFirst >= 1) track('return_visit', { days_since_first: daysSinceFirst });
+        const daysSinceFirst = Math.floor(
+          (Date.now() - firstSeen) / 86_400_000,
+        );
+        if (daysSinceFirst >= 1)
+          track("return_visit", { days_since_first: daysSinceFirst });
       }
-    } catch { /* analytics storage is best-effort */ }
+    } catch {
+      /* analytics storage is best-effort */
+    }
     const map: Record<string, string | null> = {};
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
     void loadTracks();
-    return () => window.removeEventListener('cc-progress-synced', refreshContinueHref);
+    return () =>
+      window.removeEventListener("cc-progress-synced", refreshContinueHref);
   });
 </script>
 
 <svelte:head>
   <title>ConvertChess — Stop throwing away winning endgames</title>
-  <meta name="description" content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back." />
-  <meta property="og:title" content="ConvertChess — Stop throwing away winning endgames" />
-  <meta property="og:description" content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back." />
+  <meta
+    name="description"
+    content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back."
+  />
+  <meta
+    property="og:title"
+    content="ConvertChess — Stop throwing away winning endgames"
+  />
+  <meta
+    property="og:description"
+    content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back."
+  />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -171,23 +228,34 @@
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
-      <p>Learn the techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back.</p>
+      <p>
+        Learn the techniques that decide real games, then prove you can convert
+        wins and hold draws against an engine that fights back.
+      </p>
       <div class="hero-actions">
         <a
           class="hero-cta"
           href={continueLearningHref}
-          on:click={() => track('primary_cta_clicked', { cta: startedCourse ? 'continue_course' : 'start_course', href: continueLearningHref })}
-        >{startedCourse ? 'Continue Course' : 'Start Course'}</a>
+          on:click={() =>
+            track("primary_cta_clicked", {
+              cta: startedCourse ? "continue_course" : "start_course",
+              href: continueLearningHref,
+            })}>{startedCourse ? "Continue Course" : "Start Course"}</a
+        >
         <a
           class="hero-secondary"
           href="#practice"
-          on:click={() => track('primary_cta_clicked', { cta: 'start_training' })}
-        >Start Training</a>
+          on:click={() =>
+            track("primary_cta_clicked", { cta: "start_training" })}
+          >Start Training</a
+        >
         <a
           class="hero-tertiary"
           href="/how-it-works"
-          on:click={() => track('secondary_cta_clicked', { cta: 'how_it_works' })}
-        >How It Works</a>
+          on:click={() =>
+            track("secondary_cta_clicked", { cta: "how_it_works" })}
+          >How It Works</a
+        >
       </div>
     </div>
   </section>
@@ -197,13 +265,15 @@
     <div class="arcade-head">
       <div class="arcade-head-text">
         <span class="arcade-label">Courses</span>
-        <span class="arcade-sub">Guided lessons on the techniques that win and hold endgames.</span>
+        <span class="arcade-sub"
+          >Guided lessons on the techniques that win and hold endgames.</span
+        >
       </div>
     </div>
     {#if trackSections.length}
       {#each trackSections as t (t.id)}
         {@const expanded = expandedTracks.has(t.id)}
-        {@const totalCourses = t.courses.length + t.comingSoon.filter((c) => !c.partOf).length}
+        {@const totalCourses = t.courses.length}
         <div class="track-section">
           <button
             type="button"
@@ -213,7 +283,9 @@
           >
             <span class="track-chevron" class:open={expanded}>›</span>
             <h2 class="track-title">{t.title}</h2>
-            <span class="track-count">{totalCourses} {totalCourses === 1 ? 'course' : 'courses'}</span>
+            <span class="track-count"
+              >{totalCourses} {totalCourses === 1 ? "course" : "courses"}</span
+            >
           </button>
           {#if expanded}
             <div class="courses-grid">
@@ -222,33 +294,33 @@
                   title={c.title}
                   description={c.description}
                   startFen={c.startFen}
-                  linesTotal={c.linesTotal}
-                  linesLearned={c.linesLearned}
+                  linesTotal={1}
+                  linesLearned={c.completed ? 1 : 0}
+                  progressLabel={c.comingSoon
+                    ? "Planned level"
+                    : c.completed
+                      ? "Level complete"
+                      : "Level"}
                   completed={c.completed}
                   href={c.href}
                   ctaLabel={c.ctaLabel}
-                  locked={!isFreeCourse(c.id) && $tierState.loaded && !$isPremium}
+                  comingSoon={c.comingSoon}
+                  locked={!c.comingSoon &&
+                    !isFreeCourse(c.courseId) &&
+                    $tierState.loaded &&
+                    !$isPremium}
                 />
-              {/each}
-              {#each t.comingSoon as c (c.id)}
-                <a class="course-card-soon" href={c.href}>
-                  <h3 class="course-card-title">{c.title}</h3>
-                  <p class="course-card-desc">{c.description}</p>
-                  {#if c.lessons?.length}
-                    <ol class="course-card-lessons" aria-label="Planned lessons">
-                      {#each c.lessons as lesson}
-                        <li>{lesson}</li>
-                      {/each}
-                    </ol>
-                  {/if}
-                </a>
               {/each}
             </div>
           {/if}
         </div>
       {/each}
-    {:else if tracksState === 'loading'}
-      <div class="course-loading" aria-live="polite" aria-label="Loading courses">
+    {:else if tracksState === "loading"}
+      <div
+        class="course-loading"
+        aria-live="polite"
+        aria-label="Loading courses"
+      >
         <div class="course-loading-head skeleton"></div>
         <div class="courses-grid">
           <div class="course-loading-card skeleton"></div>
@@ -258,7 +330,9 @@
     {:else}
       <div class="course-load-error">
         <span>Courses couldn’t load.</span>
-        <button type="button" on:click={() => void loadTracks()}>Try again</button>
+        <button type="button" on:click={() => void loadTracks()}
+          >Try again</button
+        >
       </div>
     {/if}
   </section>
@@ -269,7 +343,8 @@
       <div class="arcade-head-text">
         <span class="arcade-label">Training modes</span>
         <span class="arcade-sub">
-          Five ways to put the courses under pressure — each one trains a different part of actually converting an endgame, not just knowing it.
+          Five ways to put the courses under pressure — each one trains a
+          different part of actually converting an endgame, not just knowing it.
         </span>
       </div>
       {#if $currentUser}
@@ -299,129 +374,366 @@
 <style>
   .page-root {
     position: relative;
-    max-width: 1120px; margin: 0 auto; padding: 0 40px;
-    font-family: 'Inter', sans-serif; min-height: 100vh;
-    display: flex; flex-direction: column;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 40px;
+    font-family: "Inter", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
   .page-root::before {
-    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background:
-      radial-gradient(80% 46% at 50% -8%, rgba(67, 199, 106, 0.07), transparent 62%),
-      radial-gradient(120% 70% at 50% -18%, rgba(255, 255, 255, 0.035), transparent 60%);
+      radial-gradient(
+        80% 46% at 50% -8%,
+        rgba(67, 199, 106, 0.07),
+        transparent 62%
+      ),
+      radial-gradient(
+        120% 70% at 50% -18%,
+        rgba(255, 255, 255, 0.035),
+        transparent 60%
+      );
   }
 
-  .hero { padding: clamp(26px, 4vw, 44px) 0 24px; display: flex; justify-content: center; }
+  .hero {
+    padding: clamp(26px, 4vw, 44px) 0 24px;
+    display: flex;
+    justify-content: center;
+  }
 
   /* ── Hero ──────────────────────────────────────────────────────────────── */
-  .hero-copy { min-width: 0; max-width: 780px; text-align: center; }
-  .connect-eyebrow { display: block; margin-bottom: 9px; color: #62db84; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  .hero-copy h1 { margin: 0 auto; max-width: 15ch; color: #f5f3ee; font-size: clamp(2.35rem, 4.6vw, 3.85rem); line-height: 1; letter-spacing: -0.05em; font-weight: 950; }
-  .hero-copy > p { max-width: 58ch; margin: 14px auto 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
-  .hero-actions { display: flex; justify-content: center; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
-  .hero-cta, .hero-secondary, .hero-tertiary { padding: 13px 18px; border-radius: 11px; font-size: 0.9rem; font-weight: 850; text-decoration: none; }
-  .hero-cta { color: #071009; background: #44cc44; }
-  .hero-secondary { color: #1a0d02; border: 1px solid #ffad55; background: #fb923c; }
-  .hero-secondary:hover { background: #ffa353; border-color: #ffb66c; }
-  .hero-tertiary { color: #d8d5cd; border: 1px solid #34312c; background: transparent; }
-  .hero-tertiary:hover { border-color: #4a4640; color: #fff; }
+  .hero-copy {
+    min-width: 0;
+    max-width: 780px;
+    text-align: center;
+  }
+  .connect-eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: #62db84;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hero-copy h1 {
+    margin: 0 auto;
+    max-width: 15ch;
+    color: #f5f3ee;
+    font-size: clamp(2.35rem, 4.6vw, 3.85rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 950;
+  }
+  .hero-copy > p {
+    max-width: 58ch;
+    margin: 14px auto 0;
+    color: #b5b1a8;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+  .hero-cta,
+  .hero-secondary,
+  .hero-tertiary {
+    padding: 13px 18px;
+    border-radius: 11px;
+    font-size: 0.9rem;
+    font-weight: 850;
+    text-decoration: none;
+  }
+  .hero-cta {
+    color: #071009;
+    background: #44cc44;
+  }
+  .hero-secondary {
+    color: #1a0d02;
+    border: 1px solid #ffad55;
+    background: #fb923c;
+  }
+  .hero-secondary:hover {
+    background: #ffa353;
+    border-color: #ffb66c;
+  }
+  .hero-tertiary {
+    color: #d8d5cd;
+    border: 1px solid #34312c;
+    background: transparent;
+  }
+  .hero-tertiary:hover {
+    border-color: #4a4640;
+    color: #fff;
+  }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
-  .courses { width: 100%; max-width: 1120px; margin: 0 auto; padding: 18px 0 0; }
-  .track-section { margin: 0 0 14px; }
-  .track-section:last-child { margin-bottom: 0; }
-  .track-head {
-    display: flex; align-items: center; gap: 12px; width: 100%;
-    margin: 0 0 18px; padding: 14px 4px; border: none; background: none; cursor: pointer;
-    text-align: left; border-bottom: 1px solid #211f1c;
+  .courses {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 0 0;
   }
-  .track-head:hover .track-title { color: #ffffff; }
+  .track-section {
+    margin: 0 0 14px;
+  }
+  .track-section:last-child {
+    margin-bottom: 0;
+  }
+  .track-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 18px;
+    padding: 14px 4px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    border-bottom: 1px solid #211f1c;
+  }
+  .track-head:hover .track-title {
+    color: #ffffff;
+  }
   .track-chevron {
-    flex-shrink: 0; display: inline-block; font-size: 1.3rem; color: #6f6c66;
+    flex-shrink: 0;
+    display: inline-block;
+    font-size: 1.3rem;
+    color: #6f6c66;
     transition: transform 0.18s ease;
   }
-  .track-chevron.open { transform: rotate(90deg); }
-  .track-title { flex: 1; font-size: 1.5rem; font-weight: 900; letter-spacing: -0.02em; color: #f2f0ec; margin: 0; transition: color 0.15s; }
-  .track-count { flex-shrink: 0; font-size: 0.82rem; font-weight: 700; color: #6f6c66; }
-  .courses-grid { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 26px; }
-  .courses-grid > :global(.course-card) { flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); }
-  .course-card-soon {
-    flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); min-height: 240px;
-    border-radius: 18px; padding: 28px; opacity: 0.7;
-    border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
-    display: flex; flex-direction: column; gap: 10px;
-    color: inherit; text-decoration: none;
+  .track-chevron.open {
+    transform: rotate(90deg);
   }
-  .course-card-soon:hover { opacity: 0.9; border-color: rgba(67,199,106,0.38); }
-  .course-card-title { margin: 4px 0 0; font-size: 1.3rem; font-weight: 800; color: #f2f0ec; }
-  .course-card-desc { margin: 0; color: #8f8c85; font-size: 0.95rem; line-height: 1.5; }
-  .course-card-lessons {
-    margin: 4px 0 0; padding-left: 20px; color: #aaa69e;
-    font-size: 0.84rem; line-height: 1.55;
+  .track-title {
+    flex: 1;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #f2f0ec;
+    margin: 0;
+    transition: color 0.15s;
   }
-  .course-card-lessons li::marker { color: #5a5751; font-weight: 700; }
-  .course-loading { min-height: 330px; }
+  .track-count {
+    flex-shrink: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #6f6c66;
+  }
+  .courses-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  .courses-grid > :global(.course-card) {
+    flex: 1 1 calc(50% - 11px);
+    max-width: calc(50% - 11px);
+  }
+  .course-loading {
+    min-height: 330px;
+  }
   .skeleton {
-    position: relative; overflow: hidden; background: #191816; border: 1px solid #24221f;
+    position: relative;
+    overflow: hidden;
+    background: #191816;
+    border: 1px solid #24221f;
   }
   .skeleton::after {
-    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.035), transparent);
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.035),
+      transparent
+    );
     animation: course-shimmer 1.25s infinite;
   }
-  .course-loading-head { width: 100%; height: 64px; margin-bottom: 18px; border-radius: 10px; }
+  .course-loading-head {
+    width: 100%;
+    height: 64px;
+    margin-bottom: 18px;
+    border-radius: 10px;
+  }
   .course-loading-card {
-    flex: 1 1 calc(50% - 11px); max-width: calc(50% - 11px); min-height: 240px; border-radius: 18px;
+    flex: 1 1 calc(50% - 11px);
+    max-width: calc(50% - 11px);
+    min-height: 240px;
+    border-radius: 18px;
   }
   .course-load-error {
-    min-height: 160px; display: flex; align-items: center; justify-content: center; gap: 12px;
-    color: #8f8c85; font-size: 0.9rem;
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #8f8c85;
+    font-size: 0.9rem;
   }
   .course-load-error button {
-    border: 1px solid #34312c; border-radius: 9px; padding: 8px 12px; cursor: pointer;
-    background: #1d1b18; color: #d8d5cd; font: inherit; font-weight: 700;
+    border: 1px solid #34312c;
+    border-radius: 9px;
+    padding: 8px 12px;
+    cursor: pointer;
+    background: #1d1b18;
+    color: #d8d5cd;
+    font: inherit;
+    font-weight: 700;
   }
-  .course-load-error button:hover { border-color: #4a4640; color: #fff; }
-  @keyframes course-shimmer { to { transform: translateX(100%); } }
+  .course-load-error button:hover {
+    border-color: #4a4640;
+    color: #fff;
+  }
+  @keyframes course-shimmer {
+    to {
+      transform: translateX(100%);
+    }
+  }
   @media (max-width: 700px) {
     .courses-grid > :global(.course-card),
-    .course-card-soon,
-    .course-loading-card { flex-basis: 100%; max-width: 100%; }
-    .course-loading-card:nth-child(2) { display: none; }
+    .course-loading-card {
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+    .course-loading-card:nth-child(2) {
+      display: none;
+    }
   }
 
   /* ── Modes grid ──────────────────────────────────────────────────────── */
-  .arcade { flex-grow: 1; width: 100%; max-width: 1040px; margin: 0 auto; padding: 18px 0 0; scroll-margin-top: 16px; }
-  .arcade-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 0 0 14px; }
-  .arcade-head-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-  .arcade-label {
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #77746d;
+  .arcade {
+    flex-grow: 1;
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 0 0;
+    scroll-margin-top: 16px;
   }
-  .arcade-sub { font-size: 0.86rem; color: #918e86; line-height: 1.45; }
-  .arcade-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-  .arcade-grid > :global(*) { flex: 1 1 calc(33.333% - 12px); max-width: calc(33.333% - 12px); }
-  .arcade-grid > :global(.game-card) { min-height: 196px; padding: 22px; opacity: 0.88; }
-  .arcade-grid > :global(.game-card:hover) { opacity: 1; }
-  @media (max-width: 900px) { .arcade-grid > :global(*) { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); } }
-  @media (max-width: 560px) { .arcade-grid > :global(*) { flex-basis: 100%; max-width: 100%; } }
+  .arcade-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 14px;
+  }
+  .arcade-head-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .arcade-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #77746d;
+  }
+  .arcade-sub {
+    font-size: 0.86rem;
+    color: #918e86;
+    line-height: 1.45;
+  }
+  .arcade-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+  }
+  .arcade-grid > :global(*) {
+    flex: 1 1 calc(33.333% - 12px);
+    max-width: calc(33.333% - 12px);
+  }
+  .arcade-grid > :global(.game-card) {
+    min-height: 196px;
+    padding: 22px;
+    opacity: 0.88;
+  }
+  .arcade-grid > :global(.game-card:hover) {
+    opacity: 1;
+  }
+  @media (max-width: 900px) {
+    .arcade-grid > :global(*) {
+      flex-basis: calc(50% - 9px);
+      max-width: calc(50% - 9px);
+    }
+  }
+  @media (max-width: 560px) {
+    .arcade-grid > :global(*) {
+      flex-basis: 100%;
+      max-width: 100%;
+    }
+  }
 
-  .progress-link { font-size: 0.82rem; font-weight: 700; color: #a8a49c; text-decoration: none; }
-  .progress-link:hover { color: #e6e3db; }
+  .progress-link {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #a8a49c;
+    text-decoration: none;
+  }
+  .progress-link:hover {
+    color: #e6e3db;
+  }
 
   .app-footer {
-    border-top: 1px solid #1a1917; padding: 26px 4px; margin-top: 44px;
-    display: flex; justify-content: space-between; align-items: center;
-    color: #747169; font-size: 0.8rem; font-weight: 500;
+    border-top: 1px solid #1a1917;
+    padding: 26px 4px;
+    margin-top: 44px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #747169;
+    font-size: 0.8rem;
+    font-weight: 500;
   }
-  .footer-links { display: flex; gap: 24px; }
-  .footer-links a { color: inherit; text-decoration: none; }
-  .footer-links a:hover { color: #8f8c85; }
+  .footer-links {
+    display: flex;
+    gap: 24px;
+  }
+  .footer-links a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: #8f8c85;
+  }
 
   @media (max-width: 640px) {
-    .page-root { padding: 0 16px; }
-    .hero { padding-top: 28px; }
-    .hero-copy h1 { font-size: clamp(2.35rem, 13vw, 3.5rem); }
-    .arcade-grid { gap: 14px; }
-    .app-footer { flex-direction: column; gap: 18px; text-align: center; }
-    .footer-links { justify-content: center; flex-wrap: wrap; gap: 16px; }
+    .page-root {
+      padding: 0 16px;
+    }
+    .hero {
+      padding-top: 28px;
+    }
+    .hero-copy h1 {
+      font-size: clamp(2.35rem, 13vw, 3.5rem);
+    }
+    .arcade-grid {
+      gap: 14px;
+    }
+    .app-footer {
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+    }
+    .footer-links {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
   }
 </style>

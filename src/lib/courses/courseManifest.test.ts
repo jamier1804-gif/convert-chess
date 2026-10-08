@@ -11,7 +11,11 @@ const tracks = JSON.parse(
 describe("homepage course summaries", () => {
   it("lists every shipped course exactly once", () => {
     const listed = tracks.tracks
-      .flatMap((track) => track.courses.filter((course) => course.available).map((course) => course.id))
+      .flatMap((track) =>
+        track.courses
+          .filter((course) => course.available)
+          .map((course) => course.id),
+      )
       .sort();
     const shipped = readdirSync(resolve(root, "static/courses"))
       .filter((filename) => filename.endsWith(".json"))
@@ -22,12 +26,27 @@ describe("homepage course summaries", () => {
   });
 
   it("gives every planned course a syllabus without pretending it is shipped", () => {
-    const planned = tracks.tracks.flatMap((track) => track.courses.filter((course) => !course.available));
+    const planned = tracks.tracks.flatMap((track) =>
+      track.courses.filter((course) => !course.available),
+    );
     expect(planned.length).toBeGreaterThan(0);
     for (const course of planned) {
-      expect(course.lessons?.length, `${course.id} has no planned lessons`).toBeGreaterThan(0);
-      expect(course.startFen, `${course.id} should not have a generated position`).toBeUndefined();
-      expect(course.lineIds, `${course.id} should not have generated lines`).toBeUndefined();
+      expect(
+        course.lessons?.length,
+        `${course.id} has no planned lessons`,
+      ).toBeGreaterThan(0);
+      expect(
+        course.startFen,
+        `${course.id} should not have a generated position`,
+      ).toBeUndefined();
+      expect(
+        course.lineIds,
+        `${course.id} should not have generated lines`,
+      ).toBeUndefined();
+      expect(
+        course.levels,
+        `${course.id} should not have generated levels`,
+      ).toBeUndefined();
     }
   });
 
@@ -43,10 +62,26 @@ describe("homepage course summaries", () => {
 
         expect(listing.title).toBe(course.title);
         expect(listing.description).toBe(course.description);
-        const lineIds = course.learnLineIds ?? course.lines.map((line) => line.id);
-        const firstLearnLine = course.lines.find((line) => line.id === lineIds[0]);
+        const lineIds =
+          course.learnLineIds ?? course.lines.map((line) => line.id);
+        const firstLearnLine = course.lines.find(
+          (line) => line.id === lineIds[0],
+        );
         expect(listing.startFen).toBe(firstLearnLine?.startFen);
         expect(listing.lineIds).toEqual(lineIds);
+        expect(listing.levels).toEqual(
+          lineIds.map((lineId) => {
+            const line = course.lines.find(
+              (candidate) => candidate.id === lineId,
+            );
+            return {
+              id: line?.id,
+              title: line?.name,
+              description: line?.techniqueSummary,
+              startFen: line?.startFen,
+            };
+          }),
+        );
       });
     }
   }

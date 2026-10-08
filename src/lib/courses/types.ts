@@ -12,10 +12,10 @@
 //    on the board; randomized Practice starting positions, NOT separate
 //    lines).
 
-export type Side = 'white' | 'black';
+export type Side = "white" | "black";
 // From the learner's side. 'loss' appears only on experiment scenes, where
 // the learner deliberately tests a move that throws the result away.
-export type LineResult = 'win' | 'draw' | 'loss';
+export type LineResult = "win" | "draw" | "loss";
 
 // static/tracks.json: the full track registry the homepage reads.
 export interface TracksFile {
@@ -44,8 +44,18 @@ export interface CourseListing {
   // Unavailable courses do not have either field yet.
   startFen?: string;
   lineIds?: string[];
+  // One lightweight card summary per guided Learn level. This keeps the
+  // homepage fast while allowing every level to be presented independently.
+  levels?: CourseLevelListing[];
   // Levels on the roadmap that are not built yet; shown as shells on the homepage.
   plannedLessons?: string[];
+}
+
+export interface CourseLevelListing {
+  id: string;
+  title: string;
+  description: string;
+  startFen: string;
 }
 
 export interface Course {
@@ -93,14 +103,14 @@ export interface Line {
   sequenceIndex?: number;
   sequenceCount?: number;
   // 'experiment' scenes have the learner test a move that fails on purpose.
-  sceneRole?: 'lesson' | 'experiment';
+  sceneRole?: "lesson" | "experiment";
   // Scenes Course Practice draws from, instead of each row's first scene.
   practiceEligible?: boolean;
   // Set by the build when every claim in the scene passed the tablebase gate.
-  verified?: 'tablebase';
+  verified?: "tablebase";
 }
 
-export type VisualColor = 'green' | 'blue' | 'red' | 'yellow';
+export type VisualColor = "green" | "blue" | "red" | "yellow";
 
 export interface StepVisuals {
   arrows?: { from: string; to: string; color: VisualColor }[];
@@ -157,7 +167,7 @@ export interface MainLineStep {
 export interface AlternativeMove {
   san: string;
   uci: string;
-  category: 'win' | 'draw' | 'loss' | 'cursed-win' | 'blessed-loss';
+  category: "win" | "draw" | "loss" | "cursed-win" | "blessed-loss";
   checkmate?: boolean;
 }
 

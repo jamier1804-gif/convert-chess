@@ -1,36 +1,62 @@
 <script lang="ts">
-  import MiniBoard from '$lib/components/MiniBoard.svelte';
+  import MiniBoard from "$lib/components/MiniBoard.svelte";
 
   export let title: string;
   export let description: string;
-  export let startFen: string;
-  export let linesTotal: number;
+  export let startFen: string | null = null;
+  export let linesTotal: number = 1;
   export let linesLearned: number = 0; // lines with Learn completed
   export let href: string;
-  export let ctaLabel: string = 'Start learning';
+  export let ctaLabel: string = "Start learning";
   export let badge: string | null = null; // e.g. 'New'
   export let completed: boolean = false;
   export let locked: boolean = false;
+  export let comingSoon: boolean = false;
+  export let progressLabel: string | null = null;
 
   $: pct = linesTotal > 0 ? Math.round((linesLearned / linesTotal) * 100) : 0;
 </script>
 
-<a class="course-card" class:locked href={locked ? '/pricing' : href}>
+<a
+  class="course-card"
+  class:locked
+  class:coming-soon={comingSoon}
+  href={comingSoon ? undefined : locked ? "/pricing" : href}
+  aria-disabled={comingSoon}
+>
   <div class="cc-board">
-    <MiniBoard fen={startFen} size={148} />
+    {#if startFen}
+      <MiniBoard fen={startFen} size={148} />
+    {:else}
+      <span class="cc-placeholder" aria-hidden="true"></span>
+    {/if}
   </div>
   <div class="cc-body">
     <div class="cc-head">
       <h3 class="cc-title">{title}</h3>
-      {#if completed}<span class="cc-complete" aria-label="Course completed">✓</span>{/if}
+      {#if completed}<span class="cc-complete" aria-label="Level completed"
+          >✓</span
+        >{/if}
       {#if locked}<span class="cc-badge premium">Premium</span>{/if}
+      {#if comingSoon}<span class="cc-badge soon">Coming soon</span>{/if}
       {#if badge}<span class="cc-badge">{badge}</span>{/if}
     </div>
     <p class="cc-desc">{description}</p>
     <div class="cc-foot">
-      <span class="cc-lines">{linesTotal} {linesTotal === 1 ? 'line' : 'lines'} total</span>
-      <div class="cc-bar"><span class="cc-bar-fill" style="width: {pct}%"></span></div>
-      <span class="cc-cta">{locked ? 'Unlock course' : ctaLabel} →</span>
+      <span class="cc-lines"
+        >{progressLabel ??
+          `${linesTotal} ${linesTotal === 1 ? "line" : "lines"} total`}</span
+      >
+      <div class="cc-bar">
+        <span class="cc-bar-fill" style="width: {pct}%"></span>
+      </div>
+      <span class="cc-cta"
+        >{comingSoon
+          ? "Coming soon"
+          : locked
+            ? "Unlock level"
+            : ctaLabel}{comingSoon ? "" : " →"}</span
+      >
     </div>
   </div>
 </a>
@@ -45,20 +71,51 @@
     background: linear-gradient(158deg, #1d1c19, #151310);
     text-decoration: none;
     color: inherit;
-    transition: border-color 0.18s ease, transform 0.18s ease;
+    transition:
+      border-color 0.18s ease,
+      transform 0.18s ease;
   }
   .course-card:hover {
     border-color: color-mix(in srgb, #44cc44 55%, #2b2925);
     transform: translateY(-2px);
   }
+  .course-card.coming-soon {
+    cursor: default;
+    opacity: 0.68;
+  }
+  .course-card.coming-soon:hover {
+    border-color: #2b2925;
+    transform: none;
+  }
   .course-card.locked .cc-board,
   .course-card.locked .cc-desc,
-  .course-card.locked .cc-lines { opacity: 0.72; }
+  .course-card.locked .cc-lines {
+    opacity: 0.72;
+  }
   .cc-board {
     flex-shrink: 0;
     border-radius: 10px;
     overflow: hidden;
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+  .cc-placeholder {
+    width: 148px;
+    height: 148px;
+    display: grid;
+    place-items: center;
+    background:
+      linear-gradient(
+        45deg,
+        #211f1c 25%,
+        transparent 25%,
+        transparent 75%,
+        #211f1c 75%
+      ),
+      linear-gradient(45deg, #211f1c 25%, #191815 25%, #191815 75%, #211f1c 75%);
+    background-position:
+      0 0,
+      18px 18px;
+    background-size: 36px 36px;
   }
   .cc-body {
     min-width: 0;
@@ -67,7 +124,12 @@
     flex-direction: column;
     gap: 8px;
   }
-  .cc-head { display: flex; align-items: center; gap: 8px; }
+  .cc-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .cc-title {
     margin: 0;
     font-size: 1.3rem;
@@ -89,9 +151,21 @@
     background: #44cc44;
     box-shadow: 0 0 14px rgba(68, 204, 68, 0.22);
   }
+  .cc-badge.soon {
+    color: #d2cec5;
+    background: #38352f;
+  }
   .cc-complete {
-    width: 24px; height: 24px; flex-shrink: 0; display: grid; place-items: center;
-    border-radius: 50%; background: #43c76a; color: #06140a; font-size: 0.82rem; font-weight: 1000;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #43c76a;
+    color: #06140a;
+    font-size: 0.82rem;
+    font-weight: 1000;
   }
   .cc-desc {
     margin: 0;
@@ -125,7 +199,12 @@
     border-radius: 999px;
     transition: width 0.3s ease;
   }
-  .course-card:has(.cc-complete) .cc-bar-fill { background: #43c76a; }
+  .course-card:has(.cc-complete) .cc-bar-fill {
+    background: #43c76a;
+  }
+  .course-card.coming-soon .cc-bar {
+    visibility: hidden;
+  }
   .cc-cta {
     font-size: 0.92rem;
     font-weight: 800;
@@ -133,7 +212,11 @@
   }
 
   @media (max-width: 560px) {
-    .course-card { flex-direction: column; }
-    .cc-board { align-self: flex-start; }
+    .course-card {
+      flex-direction: column;
+    }
+    .cc-board {
+      align-self: flex-start;
+    }
   }
 </style>

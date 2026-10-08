@@ -1,9 +1,9 @@
 {
   "tracks": [
     {
-      "id": "pawn-endgames",
-      "title": "Pawn Endgames",
-      "description": "Build the essential king-and-pawn skills first, then progress to the deeper tempo, geometry, and passed-pawn ideas.",
+      "id": "pawn-endgame-fundamentals",
+      "title": "Pawn Endgame Fundamentals",
+      "description": "Build the essential king-and-pawn skills for judging races, winning with the king, and promoting a passed pawn.",
       "courses": [
         {
           "id": "pawn-endgame-fundamentals",
@@ -19,8 +19,59 @@
             "creating-passed-pawn-1",
             "promoting-passed-pawn-1",
             "pawn-race-1"
+          ],
+          "levels": [
+            {
+              "id": "rule-of-the-square-box",
+              "title": "Rule of the Square",
+              "description": "Picture the pawn’s square, watch it shrink after every push, and see an outside king lose the race.",
+              "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1"
+            },
+            {
+              "id": "opposition-white-to-move",
+              "title": "Opposition",
+              "description": "The opposition decides who has to give way, and the side to move changes everything.",
+              "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1"
+            },
+            {
+              "id": "distant-opposition-1",
+              "title": "Distant Opposition",
+              "description": "Use distant opposition to force the enemy king to give way.",
+              "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1"
+            },
+            {
+              "id": "pawn-breakthroughs",
+              "title": "Pawn Breakthroughs",
+              "description": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
+              "startFen": "7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1"
+            },
+            {
+              "id": "creating-passed-pawn-1",
+              "title": "Creating a Passed Pawn",
+              "description": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
+              "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1"
+            },
+            {
+              "id": "promoting-passed-pawn-1",
+              "title": "Promoting a Passed Pawn",
+              "description": "Learn when a passed pawn should advance, and when your king must improve first.",
+              "startFen": "8/8/8/6k1/4P2p/5K2/6P1/8 w - - 1 91"
+            },
+            {
+              "id": "pawn-race-1",
+              "title": "Pawn Race",
+              "description": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
+              "startFen": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58"
+            }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "advanced-pawn-endgames",
+      "title": "Advanced Pawn Endgames",
+      "description": "Master the tempo, geometry, drawing resources, and unusual king routes that decide harder pawn endings.",
+      "courses": [
         {
           "id": "advanced-pawn-endgames",
           "title": "Advanced Pawn Endgames",
@@ -39,7 +90,69 @@
             "rook-pawn-draws-1",
             "reti-1"
           ],
-          "plannedLessons": []
+          "plannedLessons": [],
+          "levels": [
+            {
+              "id": "pawn-draws-1",
+              "title": "Pawn Endgame Draws",
+              "description": "Stay in front of the pawn, meet the attacking king, and do not let it get in front.",
+              "startFen": "8/8/8/8/4k3/4p3/4K3/8 w - - 0 1"
+            },
+            {
+              "id": "outflank-round-1",
+              "title": "Outflanking",
+              "description": "Gain the opposition first; when the enemy king gives way to one side, invade on the other side.",
+              "startFen": "4k3/8/8/4PK2/8/8/8/8 w - - 0 1"
+            },
+            {
+              "id": "triangulation-tempo-1",
+              "title": "Triangulation",
+              "description": "When the right square comes with the wrong side to move, take a longer king route so your opponent has to move instead.",
+              "startFen": "8/3k4/8/4P3/4P3/3K4/8/8 w - - 5 62"
+            },
+            {
+              "id": "spare-tempo-1",
+              "title": "Spare Tempo Moves",
+              "description": "When the kings are locked, a safe spare pawn move hands the move to your opponent: keep it until you need it, and make sure it is safe.",
+              "startFen": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72"
+            },
+            {
+              "id": "corresponding-squares-1",
+              "title": "Corresponding Squares",
+              "description": "Corresponding squares are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
+              "startFen": "8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1"
+            },
+            {
+              "id": "shoulder-check-1",
+              "title": "Shouldering",
+              "description": "Use your king as a wall: step into the other king’s path so it has to take the long way round.",
+              "startFen": "3k4/8/2Kp4/8/P7/8/8/8 w - - 0 1"
+            },
+            {
+              "id": "connected-pawns-1",
+              "title": "Connected Passed Pawns",
+              "description": "Move the pawn that keeps the pair together: the rear pawn catches up, and the front pawn advances only onto a protected square.",
+              "startFen": "8/8/8/6p1/7k/7p/8/7K b - - 3 69"
+            },
+            {
+              "id": "outside-passer-1",
+              "title": "Outside Passed Pawns",
+              "description": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
+              "startFen": "8/8/8/p4k2/P7/5KP1/8/8 w - - 1 64"
+            },
+            {
+              "id": "rook-pawn-draws-1",
+              "title": "Draws Against Rook Pawns",
+              "description": "A rook pawn cannot push the defending king out of its corner: race your king to the corner in front of it.",
+              "startFen": "8/8/8/p3k2K/P6P/8/8/8 b - - 0 50"
+            },
+            {
+              "id": "reti-1",
+              "title": "The Réti Manoeuvre",
+              "description": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
+              "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"
+            }
+          ]
         }
       ]
     },
@@ -99,6 +212,32 @@
             "two-rook-ladder",
             "queen-shrink-the-box",
             "rook-build-the-barrier"
+          ],
+          "levels": [
+            {
+              "id": "queen-rook-ladder",
+              "title": "Queen and Rook — The Fast Ladder",
+              "description": "Use the queen and rook as a protected ladder to drive the king straight to the edge.",
+              "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1"
+            },
+            {
+              "id": "two-rook-ladder",
+              "title": "Two Rooks — The Ladder Mate",
+              "description": "Alternate the rooks to close one rank at a time until the king has nowhere left to run.",
+              "startFen": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1"
+            },
+            {
+              "id": "queen-shrink-the-box",
+              "title": "Queen Mate — Build the Box",
+              "description": "Build a box with the queen, shrink it around the bare king, then bring your king up to finish.",
+              "startFen": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1"
+            },
+            {
+              "id": "rook-build-the-barrier",
+              "title": "Rook Mate — Build the Box",
+              "description": "Hold the rook wall, walk your king forward, and squeeze the box one rank at a time toward the board edge.",
+              "startFen": "8/8/3k4/5R2/4K3/8/8/8 w - - 0 1"
+            }
           ]
         }
       ]

@@ -10,6 +10,7 @@ for (const track of tracks.tracks) {
     if (!listing.available) {
       delete listing.startFen;
       delete listing.lineIds;
+      delete listing.levels;
       continue;
     }
 
@@ -26,9 +27,24 @@ for (const track of tracks.tracks) {
     const byId = new Map(course.lines.map((line) => [line.id, line]));
     const firstLearnLine = byId.get(lineIds[0]);
     if (!firstLearnLine)
-      throw new Error(`Course ${listing.id} has an unknown learn line ${lineIds[0]}`);
+      throw new Error(
+        `Course ${listing.id} has an unknown learn line ${lineIds[0]}`,
+      );
     listing.startFen = firstLearnLine.startFen;
     listing.lineIds = lineIds;
+    listing.levels = lineIds.map((lineId) => {
+      const line = byId.get(lineId);
+      if (!line)
+        throw new Error(
+          `Course ${listing.id} has an unknown learn line ${lineId}`,
+        );
+      return {
+        id: line.id,
+        title: line.name,
+        description: line.techniqueSummary,
+        startFen: line.startFen,
+      };
+    });
   }
 }
 
