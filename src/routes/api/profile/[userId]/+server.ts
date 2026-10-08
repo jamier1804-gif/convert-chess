@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
+import { safePublicProfileName } from '$lib/profile/namePolicy';
 
 // Public profile lookup — no auth required. Service role bypasses RLS (the
 // `profiles` table only allows a user to SELECT their own row), so this
@@ -32,7 +33,8 @@ export const GET: RequestHandler = async ({ params }) => {
   if (profile.leaderboard_opt_in !== true) return json({ error: 'Not found' }, { status: 404 });
 
   // Do not expose the internal visibility flag in the public response.
-  const { leaderboard_opt_in: _visibility, ...publicProfile } = profile;
+  const { leaderboard_opt_in: _visibility, ...profileFields } = profile;
+  const publicProfile = { ...profileFields, username: safePublicProfileName(profileFields.username) };
 
   // Best score per arcade mode this player has posted — same public data the
   // leaderboards already show, just pivoted to "one player, every mode".

@@ -12,6 +12,7 @@
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
   import { readLocalDiagnostics } from '$lib/skill/diagnostics';
+  import { validateProfileName } from '$lib/profile/namePolicy';
   import '$lib/styles/theme.css';
 
   onMount(() => {
@@ -100,6 +101,7 @@
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
   let nameInput = '';
+  let nameError = '';
   let showPiecePicker = false;
   let fileInput: HTMLInputElement;
 
@@ -108,7 +110,18 @@
   // zoom / output and emits the cropped JPEG back via the `apply` event.
   let cropImageSrc = '';
 
+  function requireProfileAccount(): boolean {
+    if ($currentUser) return true;
+    editingName = false;
+    nameError = '';
+    showPiecePicker = false;
+    cropImageSrc = '';
+    showSignInModal('profile-edit');
+    return false;
+  }
+
   function onCropApply(e: CustomEvent<string>) {
+    if (!requireProfileAccount()) return;
     customAvatarUrl.set(e.detail);
     cropImageSrc = '';
     showPiecePicker = false;
@@ -134,32 +147,49 @@
   ];
 
   function startEditName() {
+    if (!requireProfileAccount()) return;
     nameInput = $userName;
+    nameError = '';
     editingName = true;
   }
 
   function saveName() {
-    const trimmed = nameInput.trim();
-    if (trimmed) userName.set(trimmed);
+    if (!requireProfileAccount()) return;
+    const result = validateProfileName(nameInput);
+    if (!result.ok) {
+      nameError = result.error;
+      return;
+    }
+    userName.set(result.value);
+    nameError = '';
     editingName = false;
   }
 
   function handleNameKey(e: KeyboardEvent) {
     if (e.key === 'Enter') saveName();
-    if (e.key === 'Escape') editingName = false;
+    if (e.key === 'Escape') {
+      nameError = '';
+      editingName = false;
+    }
   }
 
   function selectPiece(symbol: string) {
+    if (!requireProfileAccount()) return;
     avatarPiece.set(symbol);
     customAvatarUrl.set(null);
     showPiecePicker = false;
   }
 
   function triggerUpload() {
+    if (!requireProfileAccount()) return;
     fileInput.click();
   }
 
   function handlePhotoUpload(e: Event) {
+    if (!requireProfileAccount()) {
+      (e.target as HTMLInputElement).value = '';
+      return;
+    }
     const file = (e.target as HTMLInputElement).files?.[0];
     if (!file) return;
     const reader = new FileReader();
@@ -175,6 +205,7 @@
   }
 
   function removePhoto() {
+    if (!requireProfileAccount()) return;
     customAvatarUrl.set(null);
     showPiecePicker = false;
   }
@@ -230,7 +261,7 @@
       <!-- Identity -->
       <div class="identity-card card">
         {#if !$currentUser}
-          <button class="guest-banner" on:click={showSignInModal}>
+          <button class="guest-banner" on:click={() => showSignInModal()}>
             <div class="guest-banner-text">
               <strong>Save your progress</strong>
               <span>Create a free account to sync your stats and streak across devices.</span>
@@ -241,7 +272,14 @@
         <div class="id-top-row">
           <!-- Avatar with piece picker -->
           <div class="id-avatar-wrap">
-            <button class="id-avatar" on:click={() => showPiecePicker = !showPiecePicker} title="Change avatar" aria-label="Change avatar">
+            <button
+              class="id-avatar"
+              on:click={() => {
+                if (requireProfileAccount()) showPiecePicker = !showPiecePicker;
+              }}
+              title="Change avatar"
+              aria-label="Change avatar"
+            >
               {#if $customAvatarUrl}
                 <img src={$customAvatarUrl} alt="Profile" class="avatar-photo" />
               {:else}
@@ -290,11 +328,13 @@
               <div class="id-name-edit-row">
                 <input
                   class="id-name-input"
+                  class:input-error={!!nameError}
                   bind:value={nameInput}
                   on:keydown={handleNameKey}
                   on:blur={saveName}
                   maxlength={24}
                 />
+                {#if nameError}<span class="id-name-error">{nameError}</span>{/if}
               </div>
             {:else}
               <div class="id-name-row">
@@ -771,7 +811,7 @@
     margin-bottom: 4px;
   }
   .id-edit-btn:hover { color: #44cc44; background: rgba(68,204,68,0.08); }
-  .id-name-edit-row { margin-bottom: 4px; }
+  .id-name-edit-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 4px; }
   .id-name-input {
     font-size: 1.5rem;
     font-weight: 900;
@@ -785,6 +825,8 @@
     width: 100%;
     font-family: inherit;
   }
+  .id-name-input.input-error { border-color: #ef6464; }
+  .id-name-error { color: #ef8585; font-size: 0.72rem; font-weight: 700; }
   .id-since { font-size: 0.88rem; color: #85827a; margin: 0; }
 
   .id-streak {

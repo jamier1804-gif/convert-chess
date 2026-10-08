@@ -11,6 +11,8 @@ export const isGuest = writable<boolean>(false);
 // from the automatic route guard. Public routes suppress the latter, but must
 // still be able to open auth when the visitor asks for an account-bound action.
 export const authModalRequested = writable<boolean>(false);
+export type AuthPromptReason = 'default' | 'profile-edit';
+export const authPromptReason = writable<AuthPromptReason>('default');
 
 // Return the user to wherever they triggered sign-in from (e.g. /pricing),
 // not always the homepage — otherwise a signed-out visitor starting a
@@ -38,11 +40,13 @@ export function continueAsGuest(): void {
   try { localStorage.setItem('guestMode', 'true'); } catch { /* private/storage-restricted browser */ }
   isGuest.set(true);
   authModalRequested.set(false);
+  authPromptReason.set('default');
 }
 
-export function showSignInModal(): void {
+export function showSignInModal(reason: AuthPromptReason = 'default'): void {
   try { localStorage.removeItem('guestMode'); } catch { /* private/storage-restricted browser */ }
   isGuest.set(false);
+  authPromptReason.set(reason);
   authModalRequested.set(true);
 }
 
@@ -51,6 +55,7 @@ export async function signOut(): Promise<void> {
   localStorage.removeItem('guestMode');
   isGuest.set(false);
   authModalRequested.set(false);
+  authPromptReason.set('default');
   // currentUser will be updated by onAuthStateChange listener
 }
 
@@ -75,6 +80,7 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
         localStorage.removeItem('guestMode');
         isGuest.set(false);
         authModalRequested.set(false);
+        authPromptReason.set('default');
         onUserReady(user.id);
       }
     }

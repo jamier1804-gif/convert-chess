@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { requireUser } from '$lib/server/auth';
+import { safePublicProfileName, validateProfileName } from '$lib/profile/namePolicy';
 
 // Service role: RLS is bypassed, so we MUST scope every query by the
 // authenticated user's id (from the verified JWT), never from the body.
@@ -25,18 +26,20 @@ export const GET: RequestHandler = async ({ request }) => {
     return json({ error: error.message }, { status: 500 });
   }
 
-  return json(data ?? null);
+  return json(data ? { ...data, username: safePublicProfileName(data.username) } : null);
 }
 
 export const PUT: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
   const { username, avatarPiece, customAvatarUrl, memberSince, playerRating, leaderboardOptIn } =
     await request.json();
+  const checkedName = validateProfileName(username ?? 'Chess Player');
+  if (!checkedName.ok) return json({ error: checkedName.error }, { status: 400 });
 
   const { error } = await supabase.from('profiles').upsert(
     {
       user_id: user.id,
-      username: (username ?? 'Chess Player').slice(0, 32),
+      username: checkedName.value,
       avatar_piece: avatarPiece ?? '♚',
       custom_avatar_url: customAvatarUrl ?? null,
       member_since: memberSince ?? null,

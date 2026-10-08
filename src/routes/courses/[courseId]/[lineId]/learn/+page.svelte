@@ -113,7 +113,6 @@
   let hintLevel = 0;
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
-  let visualNote: string | null = null;
   let copyDraft: CourseCopyDraft = { version: 1, courseId, lines: {} };
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -215,26 +214,9 @@
     const lineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
     const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
     engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
-    visualNote = visuals?.note ?? null;
     engine.enableUserMoves();
     phase = 'prompt';
     void resetPanelScroll();
-  }
-
-  // A wrong move resets the whole level back to its start position rather
-  // than just re-prompting the same ply — the learner gets a clean rerun of
-  // the line they were shown, not a retry parked mid-sequence.
-  function resetLineToStart() {
-    if (!line) return;
-    stepIndex = 0;
-    reviewIndex = 0;
-    userStepNumber = 0;
-    hintLevel = 0;
-    correctAlternativeSan = null;
-    lastStageBreakAt = 0;
-    engine.loadFen(line.startFen);
-    engine.setOrientation((line?.sideToMove ?? 'white'));
-    engine.syncBoard();
   }
 
   // A pawn that reaches the last rank waits here until the learner picks a piece.
@@ -328,18 +310,20 @@
         }
         return;
       }
-      // A genuine wrong move: show the explanation for what should have been
-      // played (the same coachText the prompt was already displaying, so the
-      // learner sees why, not just that), then restart the level from move 1.
+      // A genuine wrong move: show the explanation, then return to this exact
+      // decision. Earlier correct moves stay completed; making the learner
+      // replay the whole level turns one slip into unnecessary busywork.
       wrongAttempts++;
       phase = 'wrong';
       playSound('fail');
       showMoveEffect(dest, false);
       void resetPanelScroll();
       await delay(2400);
-      resetLineToStart();
-      phase = 'auto';
-      await playAutoSteps();
+      if (currentStep() === step && phase === 'wrong') {
+        phase = 'prompt';
+        engine.enableUserMoves();
+        void resetPanelScroll();
+      }
       return;
     }
     const fenBeforeMove = engine.getFen();
@@ -349,7 +333,6 @@
     playMoveSound(fenBeforeMove, orig, dest, promotion);
     showMoveEffect(dest, true);
     engine.setAutoArrowsAndSquares([], []);
-    visualNote = null;
     userStepNumber++;
     stepIndex++;
     reviewIndex = stepIndex;
@@ -834,7 +817,9 @@
               </label>
             </div>
           {/if}
-          <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
+          <div class="lesson-footer-actions">
+            <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
+          </div>
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
@@ -860,17 +845,19 @@
               </label>
             </div>
             {#if !nextLine}
-              <button class="btn btn-primary" on:click={downloadCopyDraft}>Download all coaching edits</button>
+              <button class="btn btn-primary copy-download-btn" on:click={downloadCopyDraft}>Download all coaching edits</button>
             {/if}
           {/if}
-          {#if !$currentUser}
-            <button class="btn btn-primary" on:click={promptSaveProgress}>Save my progress free →</button>
-            <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>Keep learning without an account</a>
-          {:else}
-          <!-- The next lesson uses the same dynamic route component. Force a
-               fresh mount so its captured line id and chess engine reset. -->
-            <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
-          {/if}
+          <div class="lesson-footer-actions">
+            {#if !$currentUser}
+              <button class="btn btn-primary" on:click={promptSaveProgress}>Save progress →</button>
+              <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>Keep learning</a>
+            {:else}
+            <!-- The next lesson uses the same dynamic route component. Force a
+                 fresh mount so its captured line id and chess engine reset. -->
+              <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
+            {/if}
+          </div>
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
             <div class="bubble-text">
@@ -878,14 +865,16 @@
               <p>You kept the result through {userStepNumber} moves. Take a breath, then continue from this exact position.</p>
             </div>
           </div>
-          <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
+          <div class="lesson-footer-actions">
+            <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
+          </div>
         {:else}
           <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
             <div class="bubble-text">
               {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
               {#if phase === 'wrong'}
-                <p><strong>Not quite.</strong> {coachText ?? 'Restarting this level…'}</p>
-                <p class="bubble-hint">Restarting the level from the top.</p>
+                <p><strong>Not quite.</strong> {coachText ?? 'Try this position again.'}</p>
+                <p class="bubble-hint">Try this position again.</p>
               {:else if phase === 'refuted' && refutedText}
                 {#each coachParagraphs(refutedText) as paragraph}
                   <p>{paragraph}</p>
@@ -906,9 +895,6 @@
                   <p>{paragraph}</p>
                 {/each}
                 {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
-              {/if}
-              {#if visualNote && phase === 'prompt'}
-                <span class="visual-note">{visualNote}</span>
               {/if}
               {#if phase === 'prompt' && step?.hints}
                 {#each step.hints.slice(0, hintLevel) as hint}
@@ -947,7 +933,9 @@
           {/if}
 
           {#if phase === 'refuted'}
-            <button class="btn btn-primary" on:click={retryAfterRefutation}>Try again</button>
+            <div class="lesson-footer-actions">
+              <button class="btn btn-primary" on:click={retryAfterRefutation}>Try again</button>
+            </div>
           {/if}
           {#if phase === 'prompt'}
             <button class="btn btn-ghost hint-btn" on:click={showHint}>
@@ -1040,7 +1028,6 @@
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }
-  .visual-note { display: block; margin-top: 12px; color: #b7d9a8; font-size: 0.78rem; line-height: 1.4; }
 
   .copy-editor {
     display: flex; flex-direction: column; gap: 10px; padding: 12px;
@@ -1059,6 +1046,9 @@
   .copy-editor textarea:focus { border-color: rgba(232,200,91,0.75); box-shadow: 0 0 0 2px rgba(232,200,91,0.1); }
 
   .hint-btn { align-self: flex-start; }
+
+  .lesson-footer-actions { display: flex; gap: 8px; }
+  .lesson-footer-actions .btn { flex: 1; }
 
   .btn {
     width: 100%; padding: 13px; border-radius: 12px; border: none; cursor: pointer;
@@ -1125,7 +1115,6 @@
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
     .bubble-text p { font-size: 0.95rem; line-height: 1.42; }
-    .visual-note { margin-top: 6px; }
     .btn { padding: 10px 12px; }
   }
 
@@ -1153,11 +1142,18 @@
       overflow: visible;
       background: #0a0a09;
     }
-    .arena-panel-active .lesson-head {
+    .arena-panel,
+    .arena-panel.copy-edit-panel,
+    .arena-panel-active,
+    .arena-panel-active.copy-edit-panel,
+    .arena-panel:not(.arena-panel-active) { padding-bottom: 68px; }
+    .arena-panel .lesson-head {
       min-height: 34px;
       padding: 0 16px 0 104px;
       align-items: center;
+      justify-content: flex-end;
     }
+    .arena-panel .lesson-name { display: none; }
     .lesson-progress { font-size: 0.82rem; color: #96939c; }
     .copy-mode-badge,
     .copy-editor,
@@ -1174,6 +1170,7 @@
       border-color: #343438;
       border-radius: 999px;
       color: #d2cfd6;
+      margin-left: 0;
     }
     .bubble,
     .arena-panel-active .bubble,
@@ -1207,10 +1204,19 @@
     .bubble-text strong { color: #fff; font-size: 1.02rem; }
     .bubble-hint { color: #aaa69d !important; font-size: 0.9rem !important; }
     .bubble-hint strong { color: #f0ede6; }
-    .visual-note { margin: 8px 0 0; color: #9dc69a; }
     .bubble-checkpoint { color: #7ee29a; background: #1e3825; border-color: #356b43; }
     .arena-board-container { padding: 0; background: #0a0a09; }
     .btn { margin-left: 16px; width: calc(100% - 32px); }
+    .lesson-footer-actions {
+      position: absolute;
+      z-index: 2;
+      left: 16px;
+      right: 16px;
+      bottom: 10px;
+      gap: 8px;
+    }
+    .lesson-footer-actions .btn { width: auto; margin-left: 0; padding: 10px 8px; }
+    .copy-download-btn { display: none; }
     .promotion-picker .btn { margin-left: 0; width: auto; }
   }
 </style>

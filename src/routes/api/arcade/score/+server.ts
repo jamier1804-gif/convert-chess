@@ -5,6 +5,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { redeemArcadeToken, VALID_ARCADE_MODES, MODE_MAX_SCORE } from '$lib/server/arcadeToken';
 import { requireUser } from '$lib/server/auth';
+import { safePublicProfileName } from '$lib/profile/namePolicy';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -24,12 +25,12 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 // competitive/reward-bearing feature people have a reason to grind.
 export const POST: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
-  const { mode, username, avatarPiece, score, accuracy, bestCombo, sessionToken } = await request.json();
+  const { mode, score, accuracy, bestCombo, sessionToken } = await request.json();
 
   if (!VALID_ARCADE_MODES.has(mode)) {
     return json({ error: 'Invalid mode' }, { status: 400 });
   }
-  if (!username || typeof score !== 'number') {
+  if (typeof score !== 'number') {
     return json({ error: 'Invalid payload' }, { status: 400 });
   }
 
@@ -44,7 +45,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
   const { data: profile } = await supabase
     .from('profiles')
-    .select('leaderboard_opt_in')
+    .select('leaderboard_opt_in, username, avatar_piece')
     .eq('user_id', user.id)
     .maybeSingle();
   if (profile?.leaderboard_opt_in !== true) {
@@ -54,8 +55,8 @@ export const POST: RequestHandler = async ({ request }) => {
   const { error } = await supabase.from('arcade_scores').insert({
     user_id: user.id,
     mode,
-    username: String(username).slice(0, 32),
-    avatar_piece: avatarPiece ?? '♟',
+    username: safePublicProfileName(profile.username),
+    avatar_piece: profile.avatar_piece ?? '♟',
     score,
     accuracy: typeof accuracy === 'number' ? Math.max(0, Math.min(100, Math.round(accuracy))) : null,
     best_combo: typeof bestCombo === 'number' ? Math.max(0, Math.round(bestCombo)) : null,

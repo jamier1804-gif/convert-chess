@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { signInWithGoogle, signInWithEmail, continueAsGuest } from '$lib/stores/auth';
+  import { signInWithGoogle, signInWithEmail, continueAsGuest, authPromptReason } from '$lib/stores/auth';
 
   let email = $state('');
   let emailSent = $state(false);
@@ -30,8 +30,14 @@
       <span class="logo-cg">Convert</span><span class="logo-cw">Chess</span>
     </div>
 
-    <h2 class="modal-title">Save your progress</h2>
-    <p class="modal-sub">Sign in to sync your drills and scores across devices.</p>
+    <h2 class="modal-title">
+      {$authPromptReason === 'profile-edit' ? 'Create an account to customise your profile' : 'Save your progress'}
+    </h2>
+    <p class="modal-sub">
+      {$authPromptReason === 'profile-edit'
+        ? 'Sign in to change your display name or profile picture and keep it synced across devices.'
+        : 'Sign in to sync your drills and scores across devices.'}
+    </p>
 
     {#if emailSent}
       <div class="email-sent">

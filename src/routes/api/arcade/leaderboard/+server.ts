@@ -4,6 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
+import { safePublicProfileName } from '$lib/profile/namePolicy';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -81,7 +82,7 @@ export const GET: RequestHandler = async ({ url }) => {
       const live = liveProfileById.get(entry.user_id);
       return {
         ...entry,
-        username: live?.username ?? entry.username,
+        username: safePublicProfileName(live?.username ?? entry.username),
         avatar_piece: live?.avatar_piece ?? entry.avatar_piece,
         rank: i + 1,
       };
