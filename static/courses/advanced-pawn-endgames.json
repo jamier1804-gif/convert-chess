@@ -17189,8 +17189,8 @@
     {
       "id": "reti-1",
       "name": "The Réti Manoeuvre",
-      "techniqueSummary": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
-      "distinctnessNote": "Experiment: chasing the h-pawn straight down the file is too slow, and the pawn queens.",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
+      "distinctnessNote": "Experiment: c7 races the pawn, but Black’s king catches it, and White’s king is too far from the h-pawn.",
       "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "loss",
@@ -17198,19 +17198,83 @@
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Kh7",
-          "moveUci": "h8h7",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
           "fenBefore": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/7K/k1P5/7p/8/8/8/8 b - - 1 1",
+          "fenAfter": "7K/2P5/k7/7p/8/8/8/8 b - - 0 1",
           "acceptedMoves": [
-            "h8h7"
+            "c6c7"
           ],
-          "coachText": "Welcome to the Réti Manoeuvre.\n\nA king moving diagonally reaches a square as fast as one moving straight, and the diagonal can do two jobs at once.\n\nThis is Réti’s famous study from 1921. You are White.\n\nBlack’s h-pawn looks unstoppable. The natural try is to chase it down the h-file. Test it.\n\nPlay Kh7.",
+          "coachText": "Welcome to the Réti Manoeuvre, a famous study.\n\nYour king looks too far from Black’s h-pawn, and Black’s king looks close enough to your c-pawn.\n\nYou are White. Test the obvious race first.\n\nPlay c7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c7",
+                "color": "green"
+              },
+              {
+                "from": "a6",
+                "to": "b7",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows Black’s king catching the pawn."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "a6b7",
+          "fenBefore": "7K/2P5/k7/7p/8/8/8/8 b - - 0 1",
+          "fenAfter": "7K/1kP5/8/7p/8/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7K/1kP5/8/7p/8/8/8/8 w - - 1 2",
+          "fenAfter": "8/1kP3K1/8/7p/8/8/8/8 b - - 2 2",
+          "acceptedMoves": [
+            "h8g7"
+          ],
+          "coachText": "Black’s king is about to take the pawn.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
                 "from": "h8",
-                "to": "h7",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kxc7",
+          "moveUci": "b7c7",
+          "fenBefore": "8/1kP3K1/8/7p/8/8/8/8 b - - 2 2",
+          "fenAfter": "8/2k3K1/8/7p/8/8/8/8 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg6",
+          "moveUci": "g7g6",
+          "fenBefore": "8/2k3K1/8/7p/8/8/8/8 w - - 0 3",
+          "fenAfter": "8/2k5/6K1/7p/8/8/8/8 b - - 1 3",
+          "acceptedMoves": [
+            "g7g6"
+          ],
+          "coachText": "The c-pawn is gone. Chase the h-pawn.\n\nPlay Kg6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "g6",
                 "color": "green"
               },
               {
@@ -17223,87 +17287,87 @@
           }
         },
         {
-          "ply": 2,
+          "ply": 6,
           "mover": "black",
           "moveSan": "h4",
           "moveUci": "h5h4",
-          "fenBefore": "8/7K/k1P5/7p/8/8/8/8 b - - 1 1",
-          "fenAfter": "8/7K/k1P5/8/7p/8/8/8 w - - 0 2"
-        },
-        {
-          "ply": 3,
-          "mover": "white",
-          "moveSan": "Kg6",
-          "moveUci": "h7g6",
-          "fenBefore": "8/7K/k1P5/8/7p/8/8/8 w - - 0 2",
-          "fenAfter": "8/8/k1P3K1/8/7p/8/8/8 b - - 1 2",
-          "acceptedMoves": [
-            "h7g6"
-          ],
-          "coachText": "The pawn is still ahead of your king.\n\nPlay Kg6.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "h7",
-                "to": "g6",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 4,
-          "mover": "black",
-          "moveSan": "h3",
-          "moveUci": "h4h3",
-          "fenBefore": "8/8/k1P3K1/8/7p/8/8/8 b - - 1 2",
-          "fenAfter": "8/8/k1P3K1/8/8/7p/8/8 w - - 0 3"
-        },
-        {
-          "ply": 5,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "g6f6",
-          "fenBefore": "8/8/k1P3K1/8/8/7p/8/8 w - - 0 3",
-          "fenAfter": "8/8/k1P2K2/8/8/7p/8/8 b - - 1 3",
-          "acceptedMoves": [
-            "g6f6"
-          ],
-          "coachText": "You cannot catch it. Head for your own pawn instead.\n\nPlay Kf6.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "g6",
-                "to": "f6",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 6,
-          "mover": "black",
-          "moveSan": "h2",
-          "moveUci": "h3h2",
-          "fenBefore": "8/8/k1P2K2/8/8/7p/8/8 b - - 1 3",
-          "fenAfter": "8/8/k1P2K2/8/8/8/7p/8 w - - 0 4"
+          "fenBefore": "8/2k5/6K1/7p/8/8/8/8 b - - 1 3",
+          "fenAfter": "8/2k5/6K1/8/7p/8/8/8 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "f6e7",
-          "fenBefore": "8/8/k1P2K2/8/8/8/7p/8 w - - 0 4",
-          "fenAfter": "8/4K3/k1P5/8/8/8/7p/8 b - - 1 4",
+          "moveSan": "Kg5",
+          "moveUci": "g6g5",
+          "fenBefore": "8/2k5/6K1/8/7p/8/8/8 w - - 0 4",
+          "fenAfter": "8/2k5/8/6K1/7p/8/8/8 b - - 1 4",
           "acceptedMoves": [
-            "f6e7"
+            "g6g5"
           ],
-          "coachText": "Too late on both sides.\n\nPlay Ke7.",
+          "coachText": "Play Kg5.",
           "visuals": {
             "arrows": [
               {
-                "from": "f6",
-                "to": "e7",
+                "from": "g6",
+                "to": "g5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "h3",
+          "moveUci": "h4h3",
+          "fenBefore": "8/2k5/8/6K1/7p/8/8/8 b - - 1 4",
+          "fenAfter": "8/2k5/8/6K1/8/7p/8/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kg4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/2k5/8/6K1/8/7p/8/8 w - - 0 5",
+          "fenAfter": "8/2k5/8/8/6K1/7p/8/8 b - - 1 5",
+          "acceptedMoves": [
+            "g5g4"
+          ],
+          "coachText": "Play Kg4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g5",
+                "to": "g4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/2k5/8/8/6K1/7p/8/8 b - - 1 5",
+          "fenAfter": "8/2k5/8/8/6K1/8/7p/8 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "g4g3",
+          "fenBefore": "8/2k5/8/8/6K1/8/7p/8 w - - 0 6",
+          "fenAfter": "8/2k5/8/8/8/6K1/7p/8 b - - 1 6",
+          "acceptedMoves": [
+            "g4g3"
+          ],
+          "coachText": "Too late.\n\nPlay Kg3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g4",
+                "to": "g3",
                 "color": "green"
               }
             ],
@@ -17317,19 +17381,19 @@
           }
         },
         {
-          "ply": 8,
+          "ply": 12,
           "mover": "black",
           "moveSan": "h1=Q",
           "moveUci": "h2h1q",
-          "fenBefore": "8/4K3/k1P5/8/8/8/7p/8 b - - 1 4",
-          "fenAfter": "8/4K3/k1P5/8/8/8/8/7q w - - 0 5"
+          "fenBefore": "8/2k5/8/8/8/6K1/7p/8 b - - 1 6",
+          "fenAfter": "8/2k5/8/8/8/6K1/8/7q w - - 0 7"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nChasing down the file did only one job, and it was not fast enough.",
+      "completionText": "Black queens and wins.\n\nThe c-pawn could not save the position on its own: White needs two threats at once.",
       "sequenceId": "reti-1",
       "sequenceIndex": 1,
-      "sequenceCount": 6,
+      "sequenceCount": 7,
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
@@ -17337,8 +17401,8 @@
     {
       "id": "reti-2",
       "name": "The Réti Manoeuvre",
-      "techniqueSummary": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
-      "distinctnessNote": "The fix: Kg7, Kf6, Ke7. Each diagonal step chases the h-pawn and heads for the c-pawn; both sides queen and it is a draw.",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
+      "distinctnessNote": "The fix: Kg7 heads for the h-pawn and toward the c-pawn at once. If Black races the h-pawn, Kf6, Ke6 and Kd7 support c7, and both sides queen.",
       "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -17353,7 +17417,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position.\n\nGo diagonally instead. Kg7 is just as close to the h-pawn, and it is one step closer to your c-pawn. This is the only drawing move.\n\nPlay Kg7.",
+          "coachText": "Same position.\n\nMove your king diagonally: each step gets closer to the h-pawn and closer to your c-pawn.\n\nThis is the only drawing move.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -17363,19 +17427,15 @@
               },
               {
                 "from": "g7",
-                "to": "f6",
+                "to": "d7",
                 "color": "blue"
               }
             ],
-            "note": "Blue is your diagonal route. It heads toward both pawns."
+            "note": "Blue shows your king’s road, heading toward both pawns."
           },
           "refutations": {
-            "h8h7": {
-              "text": "You tested this already.\n\nChasing down the file is too slow.",
-              "reply": "h5h4"
-            },
             "c6c7": {
-              "text": "Black’s king takes the pawn after Kb7, and the h-pawn runs.\n\nUse your king first.",
+              "text": "You tested this already.\n\nBlack’s king takes c7, and your king is too far from the h-pawn.",
               "reply": "a6b7"
             }
           }
@@ -17398,7 +17458,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "Black pushed the h-pawn.\n\nKeep both threats alive: closer to the h-pawn, and closer to your c-pawn. This is the only drawing move.\n\nPlay Kf6.",
+          "coachText": "Black raced the h-pawn.\n\nKeep going diagonally.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -17420,30 +17480,23 @@
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Ke7",
-          "moveUci": "f6e7",
+          "moveSan": "Ke6",
+          "moveUci": "f6e6",
           "fenBefore": "8/8/k1P2K2/8/8/7p/8/8 w - - 0 3",
-          "fenAfter": "8/4K3/k1P5/8/8/7p/8/8 b - - 1 3",
+          "fenAfter": "8/8/k1P1K3/8/8/7p/8/8 b - - 1 3",
           "acceptedMoves": [
             "f6e7",
             "f6e6"
           ],
-          "coachText": "The h-pawn is out of reach now, but your king is near your c-pawn.\n\nPlay Ke7.",
+          "coachText": "The h-pawn is too fast to catch now. Switch jobs and help your pawn.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
                 "from": "f6",
-                "to": "e7",
+                "to": "e6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c7",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is c7, which your king is heading to support."
+            ]
           }
         },
         {
@@ -17451,20 +17504,20 @@
           "mover": "black",
           "moveSan": "h2",
           "moveUci": "h3h2",
-          "fenBefore": "8/4K3/k1P5/8/8/7p/8/8 b - - 1 3",
-          "fenAfter": "8/4K3/k1P5/8/8/8/7p/8 w - - 0 4"
+          "fenBefore": "8/8/k1P1K3/8/8/7p/8/8 b - - 1 3",
+          "fenAfter": "8/8/k1P1K3/8/8/8/7p/8 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
           "moveSan": "c7",
           "moveUci": "c6c7",
-          "fenBefore": "8/4K3/k1P5/8/8/8/7p/8 w - - 0 4",
-          "fenAfter": "8/2P1K3/k7/8/8/8/7p/8 b - - 0 4",
+          "fenBefore": "8/8/k1P1K3/8/8/8/7p/8 w - - 0 4",
+          "fenAfter": "8/2P5/k3K3/8/8/8/7p/8 b - - 0 4",
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Push. Your king will support the pawn. This is the only drawing move.\n\nPlay c7.",
+          "coachText": "Push.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -17472,8 +17525,7 @@
                 "to": "c7",
                 "color": "green"
               }
-            ],
-            "note": ""
+            ]
           }
         },
         {
@@ -17481,25 +17533,24 @@
           "mover": "black",
           "moveSan": "Kb7",
           "moveUci": "a6b7",
-          "fenBefore": "8/2P1K3/k7/8/8/8/7p/8 b - - 0 4",
-          "fenAfter": "8/1kP1K3/8/8/8/8/7p/8 w - - 1 5"
+          "fenBefore": "8/2P5/k3K3/8/8/8/7p/8 b - - 0 4",
+          "fenAfter": "8/1kP5/4K3/8/8/8/7p/8 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
           "moveSan": "Kd7",
-          "moveUci": "e7d7",
-          "fenBefore": "8/1kP1K3/8/8/8/8/7p/8 w - - 1 5",
+          "moveUci": "e6d7",
+          "fenBefore": "8/1kP5/4K3/8/8/8/7p/8 w - - 1 5",
           "fenAfter": "8/1kPK4/8/8/8/8/7p/8 b - - 2 5",
           "acceptedMoves": [
-            "e7d8",
-            "e7d7"
+            "e6d7"
           ],
-          "coachText": "Cover c8 for your pawn.\n\nPlay Kd7.",
+          "coachText": "Your king protects c8 and supports the pawn.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
-                "from": "e7",
+                "from": "e6",
                 "to": "d7",
                 "color": "green"
               }
@@ -17510,7 +17561,7 @@
                 "color": "blue"
               }
             ],
-            "note": "Blue is the promotion square your king covers."
+            "note": "Blue is c8, which your king now covers."
           }
         },
         {
@@ -17531,7 +17582,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "Promote, with check. This is the only drawing move.\n\nPlay c8=Q+.",
+          "coachText": "Black queened. So do you, with check.\n\nPlay c8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -17539,24 +17590,23 @@
                 "to": "c8",
                 "color": "green"
               }
-            ],
-            "note": "Green promotes the pawn."
+            ]
           }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Both sides queen: a draw.\n\nYour king chased the h-pawn and headed for your c-pawn with the same moves.\n\nBlack could not stop both threats.",
+      "completionText": "Both sides have a queen: a draw.\n\nThe king’s path h8, g7, f6, e6, d7 chased the h-pawn and supported the c-pawn at the same time.",
       "sequenceId": "reti-1",
       "sequenceIndex": 2,
-      "sequenceCount": 6,
+      "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase"
     },
     {
       "id": "reti-3",
       "name": "The Réti Manoeuvre",
-      "techniqueSummary": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
-      "distinctnessNote": "Same start, the other branch: Black stops the c-pawn with Kb6, and the diagonal king now catches the h-pawn.",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
+      "distinctnessNote": "If Black uses the king sooner and takes c6, White’s king switches jobs: Kf4, Kg3 and Kxh2 catch the h-pawn.",
       "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -17571,7 +17621,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position, and Black will try something different this time.\n\nPlay Kg7.",
+          "coachText": "Same position.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -17579,8 +17629,13 @@
                 "to": "g7",
                 "color": "green"
               }
-            ],
-            "note": "Green starts the diagonal walk."
+            ]
+          },
+          "refutations": {
+            "c6c7": {
+              "text": "You tested this already.\n\nBlack’s king takes c7, and your king is too far from the h-pawn.",
+              "reply": "a6b7"
+            }
           }
         },
         {
@@ -17601,7 +17656,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "Keep both threats alive.\n\nPlay Kf6.",
+          "coachText": "Keep going diagonally.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -17609,8 +17664,7 @@
                 "to": "f6",
                 "color": "green"
               }
-            ],
-            "note": "Green keeps both threats alive."
+            ]
           }
         },
         {
@@ -17631,7 +17685,7 @@
           "acceptedMoves": [
             "f6e5"
           ],
-          "coachText": "Black went after your c-pawn instead of pushing.\n\nKe5 threatens to protect c6 from d6, and keeps heading for the h-pawn. This is the only drawing move.\n\nPlay Ke5.",
+          "coachText": "Black brought the king toward your pawn.\n\nKeep both threats alive.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -17661,15 +17715,21 @@
             "e5f4",
             "e5e4"
           ],
-          "coachText": "Black took your pawn, but Kf4 steps into the h-pawn’s square.\n\nPlay Kf4.",
+          "coachText": "Black took the c-pawn, but spent time doing it.\n\nSwitch jobs: catch the h-pawn.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
                 "from": "e5",
                 "to": "f4",
                 "color": "green"
+              },
+              {
+                "from": "f4",
+                "to": "g3",
+                "color": "blue"
               }
-            ]
+            ],
+            "note": "Blue shows your king catching the h-pawn."
           }
         },
         {
@@ -17691,7 +17751,7 @@
             "f4g3",
             "f4f3"
           ],
-          "coachText": "Catch it.\n\nPlay Kg3.",
+          "coachText": "Play Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -17699,14 +17759,7 @@
                 "to": "g3",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "h2",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the pawn’s next square."
+            ]
           }
         },
         {
@@ -17728,7 +17781,7 @@
             "g3h2",
             "g3g2"
           ],
-          "coachText": "Take the last pawn.\n\nPlay Kxh2.",
+          "coachText": "Take it.\n\nPlay Kxh2.",
           "visuals": {
             "arrows": [
               {
@@ -17736,42 +17789,38 @@
                 "to": "h2",
                 "color": "green"
               }
-            ],
-            "note": "Green takes the pawn."
+            ]
           }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Bare kings: a draw.\n\nWhen Black stopped your pawn, your king was already close enough to catch the h-pawn.\n\nOne route, two threats: Black could stop only one of them.",
+      "completionText": "Bare kings: a draw.\n\nIf Black’s king chases the c-pawn, your king catches the h-pawn.",
       "sequenceId": "reti-1",
       "sequenceIndex": 3,
-      "sequenceCount": 6,
+      "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase"
     },
     {
       "id": "reti-4",
       "name": "The Réti Manoeuvre",
-      "techniqueSummary": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
-      "distinctnessNote": "One variable changed: the c-pawn starts on c5. The same diagonal walk now fails, because the second threat is one step too slow.",
-      "startFen": "7K/8/k7/2P4p/8/8/8/8 w - - 0 1",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
+      "distinctnessNote": "If Black brings the king to b6 and then races the h-pawn, Ke5, Kd6, c7 and Kd7 reach the same two-way threat, and both sides queen.",
+      "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "loss",
+      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
           "moveSan": "Kg7",
           "moveUci": "h8g7",
-          "fenBefore": "7K/8/k7/2P4p/8/8/8/8 w - - 0 1",
-          "fenAfter": "8/6K1/k7/2P4p/8/8/8/8 b - - 1 1",
+          "fenBefore": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/6K1/k1P5/7p/8/8/8/8 b - - 1 1",
           "acceptedMoves": [
-            "h8h7",
-            "h8g7",
-            "h8g8",
-            "c5c6"
+            "h8g7"
           ],
-          "coachText": "One thing changed: your pawn is on c5, one rank further back.\n\nTry the same diagonal walk.\n\nPlay Kg7.",
+          "coachText": "Same position.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -17780,6 +17829,12 @@
                 "color": "green"
               }
             ]
+          },
+          "refutations": {
+            "c6c7": {
+              "text": "You tested this already.\n\nBlack’s king takes c7, and your king is too far from the h-pawn.",
+              "reply": "a6b7"
+            }
           }
         },
         {
@@ -17787,28 +17842,20 @@
           "mover": "black",
           "moveSan": "h4",
           "moveUci": "h5h4",
-          "fenBefore": "8/6K1/k7/2P4p/8/8/8/8 b - - 1 1",
-          "fenAfter": "8/6K1/k7/2P5/7p/8/8/8 w - - 0 2"
+          "fenBefore": "8/6K1/k1P5/7p/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/6K1/k1P5/8/7p/8/8/8 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
           "moveSan": "Kf6",
           "moveUci": "g7f6",
-          "fenBefore": "8/6K1/k7/2P5/7p/8/8/8 w - - 0 2",
-          "fenAfter": "8/8/k4K2/2P5/7p/8/8/8 b - - 1 2",
+          "fenBefore": "8/6K1/k1P5/8/7p/8/8/8 w - - 0 2",
+          "fenAfter": "8/8/k1P2K2/8/7p/8/8/8 b - - 1 2",
           "acceptedMoves": [
-            "g7f8",
-            "g7g8",
-            "g7h8",
-            "g7h7",
-            "g7h6",
-            "g7g6",
-            "g7f6",
-            "g7f7",
-            "c5c6"
+            "g7f6"
           ],
-          "coachText": "Keep heading for both pawns.\n\nPlay Kf6.",
+          "coachText": "Play Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -17822,35 +17869,27 @@
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "h3",
-          "moveUci": "h4h3",
-          "fenBefore": "8/8/k4K2/2P5/7p/8/8/8 b - - 1 2",
-          "fenAfter": "8/8/k4K2/2P5/8/7p/8/8 w - - 0 3"
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/8/k1P2K2/8/7p/8/8/8 b - - 1 2",
+          "fenAfter": "8/8/1kP2K2/8/7p/8/8/8 w - - 2 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Ke6",
-          "moveUci": "f6e6",
-          "fenBefore": "8/8/k4K2/2P5/8/7p/8/8 w - - 0 3",
-          "fenAfter": "8/8/k3K3/2P5/8/7p/8/8 b - - 1 3",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/1kP2K2/8/7p/8/8/8 w - - 2 3",
+          "fenAfter": "8/8/1kP5/4K3/7p/8/8/8 b - - 3 3",
           "acceptedMoves": [
-            "f6e7",
-            "f6f7",
-            "f6g7",
-            "f6g6",
-            "f6g5",
-            "f6f5",
-            "f6e5",
-            "f6e6",
-            "c5c6"
+            "f6e5"
           ],
-          "coachText": "Get close to your own pawn.\n\nPlay Ke6.",
+          "coachText": "Black’s king came to b6.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
                 "from": "f6",
-                "to": "e6",
+                "to": "e5",
                 "color": "green"
               }
             ]
@@ -17859,35 +17898,27 @@
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "h2",
-          "moveUci": "h3h2",
-          "fenBefore": "8/8/k3K3/2P5/8/7p/8/8 b - - 1 3",
-          "fenAfter": "8/8/k3K3/2P5/8/8/7p/8 w - - 0 4"
+          "moveSan": "h3",
+          "moveUci": "h4h3",
+          "fenBefore": "8/8/1kP5/4K3/7p/8/8/8 b - - 3 3",
+          "fenAfter": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "c6",
-          "moveUci": "c5c6",
-          "fenBefore": "8/8/k3K3/2P5/8/8/7p/8 w - - 0 4",
-          "fenAfter": "8/8/k1P1K3/8/8/8/7p/8 b - - 0 4",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 4",
+          "fenAfter": "8/8/1kPK4/8/8/7p/8/8 b - - 1 4",
           "acceptedMoves": [
-            "e6d7",
-            "e6e7",
-            "e6f7",
-            "e6f6",
-            "e6f5",
-            "e6e5",
-            "e6d5",
-            "e6d6",
-            "c5c6"
+            "e5d6"
           ],
-          "coachText": "Push your pawn.\n\nPlay c6.",
+          "coachText": "Black went back to racing the h-pawn.\n\nSupport your pawn.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
-                "from": "c5",
-                "to": "c6",
+                "from": "e5",
+                "to": "d6",
                 "color": "green"
               }
             ]
@@ -17896,24 +17927,301 @@
         {
           "ply": 8,
           "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/8/1kPK4/8/8/7p/8/8 b - - 1 4",
+          "fenAfter": "8/8/1kPK4/8/8/8/7p/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/1kPK4/8/8/8/7p/8 w - - 0 5",
+          "fenAfter": "8/2P5/1k1K4/8/8/8/7p/8 b - - 0 5",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Push. Your king protects it.\n\nPlay c7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/2P5/1k1K4/8/8/8/7p/8 b - - 0 5",
+          "fenAfter": "8/1kP5/3K4/8/8/8/7p/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd7",
+          "moveUci": "d6d7",
+          "fenBefore": "8/1kP5/3K4/8/8/8/7p/8 w - - 1 6",
+          "fenAfter": "8/1kPK4/8/8/8/8/7p/8 b - - 2 6",
+          "acceptedMoves": [
+            "d6d7"
+          ],
+          "coachText": "Cover c8.\n\nPlay Kd7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d6",
+                "to": "d7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is c8, which your king now covers."
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
           "moveSan": "h1=Q",
           "moveUci": "h2h1q",
-          "fenBefore": "8/8/k1P1K3/8/8/8/7p/8 b - - 0 4",
-          "fenAfter": "8/8/k1P1K3/8/8/8/8/7q w - - 0 5"
+          "fenBefore": "8/1kPK4/8/8/8/8/7p/8 b - - 2 6",
+          "fenAfter": "8/1kPK4/8/8/8/8/8/7q w - - 0 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "c8=Q+",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/1kPK4/8/8/8/8/8/7q w - - 0 7",
+          "fenAfter": "2Q5/1k1K4/8/8/8/8/8/7q b - - 0 7",
+          "acceptedMoves": [
+            "c7c8q"
+          ],
+          "coachText": "Black queened. So do you, with check.\n\nPlay c8=Q+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "c8",
+                "color": "green"
+              }
+            ]
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nWith your pawn one step further back, the threat to queen it came too late, so Black just ran.\n\nThe diagonal only works when both targets are within reach.",
+      "completionText": "Both sides have a queen: a draw.\n\nBlack tried both plans, and your diagonal route had an answer to each.",
       "sequenceId": "reti-1",
       "sequenceIndex": 4,
-      "sequenceCount": 6,
+      "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase"
     },
     {
       "id": "reti-5",
       "name": "The Réti Manoeuvre",
-      "techniqueSummary": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
+      "distinctnessNote": "If Black moves the king first, Kf6, Ke5 and Kd6 protect c7; Black cannot take it, and both sides queen.",
+      "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+          "fenAfter": "8/6K1/k1P5/7p/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "h8g7"
+          ],
+          "coachText": "Same position.\n\nPlay Kg7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          },
+          "refutations": {
+            "c6c7": {
+              "text": "You tested this already.\n\nBlack’s king takes c7, and your king is too far from the h-pawn.",
+              "reply": "a6b7"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "a6b6",
+          "fenBefore": "8/6K1/k1P5/7p/8/8/8/8 b - - 1 1",
+          "fenAfter": "8/6K1/1kP5/7p/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "g7f6",
+          "fenBefore": "8/6K1/1kP5/7p/8/8/8/8 w - - 2 2",
+          "fenAfter": "8/8/1kP2K2/7p/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "g7f6"
+          ],
+          "coachText": "Black moved the king first.\n\nPlay Kf6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "f6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "h4",
+          "moveUci": "h5h4",
+          "fenBefore": "8/8/1kP2K2/7p/8/8/8/8 b - - 3 2",
+          "fenAfter": "8/8/1kP2K2/8/7p/8/8/8 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "8/8/1kP2K2/8/7p/8/8/8 w - - 0 3",
+          "fenAfter": "8/8/1kP5/4K3/7p/8/8/8 b - - 1 3",
+          "acceptedMoves": [
+            "f6e5"
+          ],
+          "coachText": "Play Ke5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "h3",
+          "moveUci": "h4h3",
+          "fenBefore": "8/8/1kP5/4K3/7p/8/8/8 b - - 1 3",
+          "fenAfter": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 4",
+          "fenAfter": "8/8/1kPK4/8/8/7p/8/8 b - - 1 4",
+          "acceptedMoves": [
+            "e5d6"
+          ],
+          "coachText": "Get next to your pawn.\n\nPlay Kd6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e5",
+                "to": "d6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "h2",
+          "moveUci": "h3h2",
+          "fenBefore": "8/8/1kPK4/8/8/7p/8/8 b - - 1 4",
+          "fenAfter": "8/8/1kPK4/8/8/8/7p/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "c7",
+          "moveUci": "c6c7",
+          "fenBefore": "8/8/1kPK4/8/8/8/7p/8 w - - 0 5",
+          "fenAfter": "8/2P5/1k1K4/8/8/8/7p/8 b - - 0 5",
+          "acceptedMoves": [
+            "c6c7"
+          ],
+          "coachText": "Push. Black cannot take it: your king protects c7.\n\nPlay c7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "h1=Q",
+          "moveUci": "h2h1q",
+          "fenBefore": "8/2P5/1k1K4/8/8/8/7p/8 b - - 0 5",
+          "fenAfter": "8/2P5/1k1K4/8/8/8/8/7q w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "c8=Q",
+          "moveUci": "c7c8q",
+          "fenBefore": "8/2P5/1k1K4/8/8/8/8/7q w - - 0 6",
+          "fenAfter": "2Q5/8/1k1K4/8/8/8/8/7q b - - 0 6",
+          "acceptedMoves": [
+            "c7c8q"
+          ],
+          "coachText": "Black queened. So do you.\n\nPlay c8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "c8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Both sides have a queen: a draw.\n\nMove the king diagonally toward both pawns, and make the opponent choose which threat to stop.",
+      "sequenceId": "reti-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 7,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "reti-6",
+      "name": "The Réti Manoeuvre",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
       "distinctnessNote": "Real game: Lasker–Tarrasch, St Petersburg 1914. Kf5 is the only draw: the king heads for Black’s queenside pawns and stays close to its own.",
       "startFen": "8/8/6K1/ppp5/7k/1P6/1P6/8 w - - 0 42",
       "sideToMove": "white",
@@ -18121,16 +18429,16 @@
       "planCheckpoints": [],
       "completionText": "A draw, as Lasker played it.\n\nBlack’s king went after your pawns, but your king took all of Black’s.\n\nThe diagonal walk kept your king in touch with both wings.",
       "sequenceId": "reti-1",
-      "sequenceIndex": 5,
-      "sequenceCount": 6,
+      "sequenceIndex": 6,
+      "sequenceCount": 7,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "reti-6",
+      "id": "reti-7",
       "name": "The Réti Manoeuvre",
-      "techniqueSummary": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
+      "techniqueSummary": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
       "distinctnessNote": "Real game: Yates–Marshall, 1929. Kb2 is the only draw: the king gives up the a-pawn and heads for White’s f-pawn.",
       "startFen": "8/8/8/8/pK6/8/5P2/1k6 b - - 0 60",
       "sideToMove": "black",
@@ -18289,8 +18597,8 @@
       "planCheckpoints": [],
       "completionText": "Bare kings: a draw.\n\nYour king lost the a-pawn but was already on its way to the f-pawn.",
       "sequenceId": "reti-1",
-      "sequenceIndex": 6,
-      "sequenceCount": 6,
+      "sequenceIndex": 7,
+      "sequenceCount": 7,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"

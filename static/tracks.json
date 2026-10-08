@@ -149,7 +149,7 @@
             {
               "id": "reti-1",
               "title": "The Réti Manoeuvre",
-              "description": "A diagonal king walk is as fast as a straight one: choose the route that chases the enemy pawn and supports your own at the same time.",
+              "description": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
               "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"
             }
           ]
