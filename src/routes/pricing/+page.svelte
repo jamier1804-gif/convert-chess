@@ -77,7 +77,7 @@
   });
 
   const FEATURES = [
-    'A focused 7-course path from pawn fundamentals to advanced checkmates',
+    'A growing course path from pawn fundamentals to advanced checkmates',
     'Guided lessons, unguided course tests, and engine-backed practice',
     'Personalised training packs built from your weakest endgame categories',
     'Unlimited runs across all five pressure-training modes',
@@ -153,6 +153,10 @@
         <li>{f}</li>
       {/each}
     </ul>
+
+    <p class="library-note">
+      Your membership grows with the library. New courses and lessons are added over time and are included with Premium at no extra cost.
+    </p>
 
     {#if errorMessage}
       <p class="error">{errorMessage}</p>
@@ -274,6 +278,12 @@
   }
   .features li::before {
     content: '✓'; position: absolute; left: 0; color: #6a8d3d; font-weight: 800;
+  }
+  .library-note {
+    margin: -8px 0 24px; padding: 12px 14px;
+    border: 1px solid #2f4322; border-radius: 10px;
+    background: #182014; color: #b9c9a7;
+    font-size: 0.88rem; line-height: 1.5;
   }
   .error {
     background: #2a1818; border: 1px solid #5a3030;

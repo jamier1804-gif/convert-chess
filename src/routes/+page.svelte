@@ -3,7 +3,6 @@
   import GameCard from "$lib/components/GameCard.svelte";
   import CourseCard from "$lib/components/CourseCard.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
-  import TestimonialSection from "$lib/components/TestimonialSection.svelte";
   import { currentUser } from "$lib/stores/auth";
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
@@ -358,8 +357,6 @@
     </div>
   </section>
 
-  <TestimonialSection />
-
   <footer class="app-footer">
     <div class="footer-links">
       <a href="/privacy">Privacy Policy</a>
@@ -637,11 +634,22 @@
     min-width: 0;
   }
   .arcade-label {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.2em;
+    font-size: 0.88rem;
+    font-weight: 900;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: #77746d;
+  }
+  #courses .arcade-label {
+    color: #65f58c;
+    text-shadow:
+      0 0 8px rgba(68, 204, 68, 0.72),
+      0 0 20px rgba(68, 204, 68, 0.34);
+  }
+  #practice .arcade-label {
+    color: #ff9e4a;
+    text-shadow:
+      0 0 8px rgba(251, 146, 60, 0.72),
+      0 0 20px rgba(251, 146, 60, 0.34);
   }
   .arcade-sub {
     font-size: 0.86rem;
