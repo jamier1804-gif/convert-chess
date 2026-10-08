@@ -131,8 +131,8 @@
             {
               "id": "connected-pawns-1",
               "title": "Connected Passed Pawns",
-              "description": "Move the pawn that keeps the pair together: the rear pawn catches up, and the front pawn advances only onto a protected square.",
-              "startFen": "8/8/8/6p1/7k/7p/8/7K b - - 3 69"
+              "description": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
+              "startFen": "8/8/8/6P1/5k2/8/8/K7 w - - 0 2"
             },
             {
               "id": "outside-passer-1",

@@ -1,98 +1,251 @@
-// Connected Passed Pawns: move the pawn that keeps the pair together. The
-// rear pawn catches up first; the front pawn advances only when the other
-// pawn will protect its new square.
+// Connected Passed Pawns: passed pawns on adjacent files protect one another,
+// even with their king far away, which frees the king for other jobs.
 //
-// Anchor: Black Kh4, g5, h3 against White Kh1 (Cherniaiev–Kramnik, online
-// blitz 2024). ...h2 pushes the front pawn onto an unprotected square and
-// draws; ...g4 brings the rear pawn up and wins. Changed variable: the
-// g-pawn one rank further up. Real game: Janata–Smyslov, Lugano Olympiad
-// 1968, where the pair leapfrogs b4, c3, b3, c2+. Every claim is checked by
-// scripts/courses/lib/verifyLesson.mjs.
+// Follows a video lesson, as supplied by the course author. Example 1
+// (f4/g5): taking f4 lets g5 run; staying in the square lets White's king
+// walk up. Example 2: the pawns defend themselves while the king takes a7.
+// Example 3: connected passers on both sides, a draw. Example 4: the
+// rook-pawn stalemate trap and the h8=Q+ sacrifice. Example 5: a mating net.
+// Example 6: against a bishop, push the pawn it cannot blockade. Example 7:
+// two pawns on the sixth beat a rook. Last: the real game Janata–Smyslov
+// 1968. Every claim is checked by scripts/courses/lib/verifyLesson.mjs.
+//
+// Corrections to the source, both made with the tablebase: Example 4 starts
+// with Black's king on g7 (from h6 none of the demonstrated moves is legal),
+// and Example 5 plays 2.Kf7 (the source's 2.h7 Kh8 cannot happen, since
+// Black's king is already on h8, and 2.h7 loses).
 //
 // Overlay colours: green = the move, blue = support or control, red = threat
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Move the pawn that keeps the pair together: the rear pawn catches up, and the front pawn advances only onto a protected square.';
-const ANCHOR = '8/8/8/6p1/7k/7p/8/7K b - - 3 69';
+const SUMMARY = 'Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.';
+const STALEMATE_TRAP = '8/6kP/6P1/4K3/8/8/8/8 w - - 0 1';
+const BISHOP = '2b5/8/8/1PP5/7k/8/7K/8 w - - 0 1';
 
 export const connectedPassedPawnScenes = [
   {
     id: 'connected-pawns-1',
-    sceneRole: 'experiment',
-    distinctnessNote: 'Experiment: pushing the front pawn to h2 leaves it unprotected, White’s king takes it, and the win is gone.',
-    startFen: ANCHOR,
-    moves: ['h3h2', 'h1h2'],
+    distinctnessNote: 'Example 1: f4 protects g5, and g5 protects f4 indirectly. Black took f4, so g5 runs and queens: Black’s king is outside its square.',
+    startFen: '8/8/8/6P1/5k2/8/8/K7 w - - 0 2',
+    moves: ['g5g6', 'f4e5', 'g6g7', 'e5f6', 'g7g8q'],
     coachText: {
-      1: paragraphs('Welcome to Connected Passed Pawns.', 'Two pawns on neighbouring files can protect each other, but only if they stay together.', 'You are Black. Your front pawn is on h3, and the rear pawn is on g5.', 'The natural move is to push the front pawn closer to queening. Test it.', 'Play h2.'),
+      1: paragraphs('Welcome to Connected Passed Pawns: passed pawns on next-door files that protect each other.', 'Your f4 pawn protected g5, and g5 protected f4 in a different way: taking f4 lets g5 run.', 'Black took f4 anyway. You are White.', 'Play g6.'),
+      3: paragraphs('Black’s king is behind the pawn.', 'Play g7.'),
+      5: paragraphs('Promote.', 'Play g8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }] },
+      1: { arrows: [{ from: 'g5', to: 'g6', color: 'green' }, { from: 'g6', to: 'g8', color: 'blue' }], note: 'Blue is the pawn’s road. Black’s king cannot catch it.' },
+      3: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }], squares: [{ square: 'g8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      5: { arrows: [{ from: 'g7', to: 'g8', color: 'green' }] },
     },
-    completionText: paragraphs('White took the pawn, and it is a draw.', 'Your g-pawn was too far back to protect h2.', 'The front pawn ran away from its partner and was lost.'),
+    completionText: paragraphs('You win.', 'The rear pawn was untouchable: taking it let the front pawn run.'),
   },
   {
     id: 'connected-pawns-2',
-    distinctnessNote: 'The fix: the rear pawn catches up with g4 and g3; then the g-pawn leads with h3 guarding it, and the king escorts it home.',
-    startFen: ANCHOR,
-    moves: ['g5g4', 'h1g1', 'g4g3', 'g1h1', 'g3g2', 'h1h2', 'h4g4', 'h2g1', 'g4f3', 'g1h2', 'f3f2', 'h2h3', 'g2g1q'],
+    distinctnessNote: 'Example 1, the better defence: Black stays in the square, but cannot take either pawn, so White’s king walks all the way up and the pawns queen.',
+    startFen: '8/8/6k1/6P1/5P2/8/8/K7 w - - 1 2',
+    moves: ['a1b2', 'g6f5', 'b2c3', 'f5g6', 'c3d4', 'g6f5', 'd4d5', 'f5g6', 'd5e6', 'g6g7', 'f4f5', 'g7h7', 'f5f6', 'h7g6', 'f6f7', 'g6g7', 'e6e7', 'g7g6', 'f7f8q'],
     coachText: {
-      1: paragraphs('Same position.', 'Before the front pawn moves again, bring the rear pawn up to join it.', 'Play g4.'),
-      3: paragraphs('Keep closing the gap.', 'On g3, your g-pawn will stand right beside the h-pawn.', 'Play g3.'),
-      5: paragraphs('Now the pawns stand side by side.', 'Push the g-pawn: on g2 it is protected by the h3 pawn.', 'Play g2+.'),
-      7: paragraphs('White’s king is stuck near your pawns, but it can still attack them.', 'Bring your king to help.', 'Play Kg4.'),
-      9: paragraphs('Protect the g2 pawn with your king.', 'Play Kf3.'),
-      11: paragraphs('Your king now covers the promotion square.', 'Play Kf2.'),
-      13: paragraphs('White took the h-pawn, but your g-pawn is free.', 'Play g1=Q.'),
+      1: paragraphs('Same position, but this time Black stayed in the square.', 'Black still cannot take f4. Do not waste time defending your pawns: bring your king.', 'Play Kb2.'),
+      3: paragraphs('Keep coming.', 'Play Kc3.'),
+      5: paragraphs('Play Kd4.'),
+      7: paragraphs('Play Kd5.'),
+      9: paragraphs('Your king joins the pawns.', 'Play Ke6.'),
+      11: paragraphs('Now push.', 'Play f5.'),
+      13: paragraphs('Keep pushing.', 'Play f6.'),
+      15: paragraphs('Play f7.'),
+      17: paragraphs('Guard the queening square.', 'Play Ke7.'),
+      19: paragraphs('Promote.', 'Play f8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g5', to: 'g4', color: 'green' }] },
-      3: { arrows: [{ from: 'g4', to: 'g3', color: 'green' }], note: 'The rear pawn joins the front pawn on h3.' },
-      5: { arrows: [{ from: 'g3', to: 'g2', color: 'green' }, { from: 'h3', to: 'g2', color: 'blue' }], note: 'Blue shows the h3 pawn protecting g2.' },
-      7: { arrows: [{ from: 'h4', to: 'g4', color: 'green' }] },
-      9: { arrows: [{ from: 'g4', to: 'f3', color: 'green' }, { from: 'f3', to: 'g2', color: 'blue' }], note: 'Blue shows your king protecting g2.' },
-      11: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }], squares: [{ square: 'g1', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
-      13: { arrows: [{ from: 'g2', to: 'g1', color: 'green' }], note: 'Green promotes the pawn.' },
+      1: { arrows: [{ from: 'a1', to: 'b2', color: 'green' }, { from: 'b2', to: 'e5', color: 'blue' }], note: 'Blue is your king’s road to the pawns.' },
+      3: { arrows: [{ from: 'b2', to: 'c3', color: 'green' }] },
+      5: { arrows: [{ from: 'c3', to: 'd4', color: 'green' }] },
+      7: { arrows: [{ from: 'd4', to: 'd5', color: 'green' }] },
+      9: { arrows: [{ from: 'd5', to: 'e6', color: 'green' }] },
+      11: { arrows: [{ from: 'f4', to: 'f5', color: 'green' }] },
+      13: { arrows: [{ from: 'f5', to: 'f6', color: 'green' }] },
+      15: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }] },
+      17: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], squares: [{ square: 'f8', color: 'blue' }], note: 'Blue is the queening square your king covers.' },
+      19: { arrows: [{ from: 'f7', to: 'f8', color: 'green' }] },
     },
-    refutations: {
-      1: {
-        h3h2: { text: paragraphs('You tested this already.', 'The front pawn is unprotected on h2, and White’s king takes it.'), reply: 'h1h2' },
-      },
-    },
-    completionText: paragraphs('You win.', 'Kramnik won the game the same way, starting with g4 and g3.', 'The rear pawn caught up first. Then the front pawn moved only onto squares its partner protected.', 'Before you push, ask: which pawn is behind, and will the pawn I move still be protected?'),
+    completionText: paragraphs('You win.', 'Do not waste moves defending an untouchable pawn with your king.'),
   },
   {
     id: 'connected-pawns-3',
     practiceEligible: true,
-    distinctnessNote: 'One variable changed: the g-pawn starts on g4. It is still the rear pawn, so it moves first; h2 still only draws.',
-    startFen: '8/8/8/8/6pk/7p/8/7K b - - 0 1',
-    moves: ['g4g3', 'h1g1', 'g3g2', 'g1h2', 'h4g4', 'h2g1', 'g4f3', 'g1h2', 'f3f2', 'h2h3', 'g2g1q'],
+    distinctnessNote: 'Example 2: Black also has an a-pawn, but still cannot take the connected pawns. White’s king leaves them, takes a7, walks back and queens.',
+    startFen: '8/p7/8/5kP1/5P2/2K5/8/8 w - - 0 1',
+    moves: ['c3b4', 'f5g6', 'b4a5', 'g6f5', 'a5a6', 'f5e6', 'a6a7', 'e6f5', 'a7b6', 'f5g6', 'b6c5', 'g6f5', 'c5d5', 'f5g6', 'd5e6', 'g6g7', 'f4f5', 'g7h7', 'f5f6', 'h7g6', 'f6f7', 'g6g7', 'e6e7', 'g7g6', 'f7f8q'],
     coachText: {
-      1: paragraphs('One thing changed: your g-pawn starts on g4, one rank further up.', 'Which pawn is behind? Still the g-pawn.', 'Pushing h2 would still leave the front pawn unprotected.', 'Bring the rear pawn up beside it.', 'Play g3.'),
-      3: paragraphs('The pawns stand side by side.', 'On g2 the g-pawn is protected by the h3 pawn.', 'Play g2.'),
-      5: paragraphs('Bring your king to help.', 'Play Kg4.'),
-      7: paragraphs('Protect the g2 pawn with your king.', 'Play Kf3.'),
-      9: paragraphs('Your king now covers the promotion square.', 'Play Kf2.'),
-      11: paragraphs('White took the h-pawn, but your g-pawn is free.', 'Play g1=Q.'),
+      1: paragraphs('A new position. Black has a passed a-pawn of its own.', 'Your pawns defend themselves, so your king is free: go and take a7 first.', 'Play Kb4.'),
+      3: paragraphs('Keep going.', 'Play Ka5.'),
+      5: paragraphs('Play Ka6.'),
+      7: paragraphs('Take it.', 'Play Kxa7.'),
+      9: paragraphs('Now walk back to your pawns.', 'Play Kb6.'),
+      11: paragraphs('Play Kc5.'),
+      13: paragraphs('Play Kd5.'),
+      15: paragraphs('Your king joins the pawns.', 'Play Ke6.'),
+      17: paragraphs('Now push.', 'Play f5.'),
+      19: paragraphs('Keep pushing.', 'Play f6.'),
+      21: paragraphs('Play f7.'),
+      23: paragraphs('Guard the queening square.', 'Play Ke7.'),
+      25: paragraphs('Promote.', 'Play f8=Q.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'g4', to: 'g3', color: 'green' }], squares: [{ square: 'h2', color: 'red' }], note: 'Red is h2, which would be unprotected.' },
-      3: { arrows: [{ from: 'g3', to: 'g2', color: 'green' }, { from: 'h3', to: 'g2', color: 'blue' }], note: 'Blue shows the h3 pawn protecting g2.' },
-      5: { arrows: [{ from: 'h4', to: 'g4', color: 'green' }] },
-      7: { arrows: [{ from: 'g4', to: 'f3', color: 'green' }, { from: 'f3', to: 'g2', color: 'blue' }], note: 'Blue shows your king protecting g2.' },
-      9: { arrows: [{ from: 'f3', to: 'f2', color: 'green' }], squares: [{ square: 'g1', color: 'blue' }], note: 'Blue is the promotion square your king covers.' },
-      11: { arrows: [{ from: 'g2', to: 'g1', color: 'green' }], note: 'Green promotes the pawn.' },
+      1: { arrows: [{ from: 'c3', to: 'b4', color: 'green' }, { from: 'b4', to: 'a6', color: 'blue' }], note: 'Blue is your king’s road to the a-pawn.' },
+      3: { arrows: [{ from: 'b4', to: 'a5', color: 'green' }] },
+      5: { arrows: [{ from: 'a5', to: 'a6', color: 'green' }] },
+      7: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }] },
+      9: { arrows: [{ from: 'a7', to: 'b6', color: 'green' }, { from: 'b6', to: 'e6', color: 'blue' }], note: 'Blue is your road back to the pawns.' },
+      11: { arrows: [{ from: 'b6', to: 'c5', color: 'green' }] },
+      13: { arrows: [{ from: 'c5', to: 'd5', color: 'green' }] },
+      15: { arrows: [{ from: 'd5', to: 'e6', color: 'green' }] },
+      17: { arrows: [{ from: 'f4', to: 'f5', color: 'green' }] },
+      19: { arrows: [{ from: 'f5', to: 'f6', color: 'green' }] },
+      21: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }] },
+      23: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], squares: [{ square: 'f8', color: 'blue' }], note: 'Blue is the queening square your king covers.' },
+      25: { arrows: [{ from: 'f7', to: 'f8', color: 'green' }] },
     },
-    refutations: {
-      1: {
-        h3h2: { text: paragraphs('The front pawn is unprotected on h2, and White’s king takes it.', 'Bring the rear pawn up first.'), reply: 'h1h2' },
-      },
-    },
-    completionText: paragraphs('You win.', 'Same rule, fewer moves: the rear pawn caught up, then the front pawn advanced under protection.'),
+    completionText: paragraphs('You win.', 'Connected passers defend themselves, which frees your king for another job.'),
   },
   {
     id: 'connected-pawns-4',
+    distinctnessNote: 'Example 3: both sides have connected passers. Neither king can take a front pawn without releasing its partner, so both shuffle: a draw.',
+    startFen: '8/8/8/1p3kP1/2p2P2/2K5/8/8 w - - 0 1',
+    moves: ['c3b4', 'f5g6', 'b4c3', 'g6f5'],
+    coachText: {
+      1: paragraphs('A new position: Black has connected passers too.', 'Your king cannot take the front pawn without releasing its partner, and neither can Black’s.', 'Play Kb4.'),
+      3: paragraphs('Black shuffles too.', 'Play Kc3.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'c3', to: 'b4', color: 'green' }] },
+      3: { arrows: [{ from: 'b4', to: 'c3', color: 'green' }] },
+    },
+    completionText: paragraphs('A draw.', 'Both kings shuffle, and neither side can make progress.'),
+  },
+  {
+    id: 'connected-pawns-5',
+    sceneRole: 'experiment',
+    distinctnessNote: 'Example 4, experiment: the natural king approach Ke6, ...Kh8, Kf7 stalemates Black.',
+    startFen: STALEMATE_TRAP,
+    moves: ['e5e6', 'g7h8', 'e6f7'],
+    coachText: {
+      1: paragraphs('A new position, with a rook pawn on h7.', 'Rook pawns bring stalemate tricks. Test the natural king approach.', 'Play Ke6.'),
+      3: paragraphs('Black’s king went into the corner.', 'Come closer.', 'Play Kf7.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'e5', to: 'e6', color: 'green' }] },
+      3: { arrows: [{ from: 'e6', to: 'f7', color: 'green' }], squares: [{ square: 'g8', color: 'red' }], note: 'Red is g8: with f7 covered too, Black’s king will have no move.' },
+    },
+    completionText: paragraphs('Stalemate: a draw.', 'Black’s king has no legal move and is not in check.'),
+  },
+  {
+    id: 'connected-pawns-6',
+    distinctnessNote: 'Example 4, the fix: give up the rook pawn with h8=Q+. After ...Kxh8, the g-pawn and king win with no stalemate tricks.',
+    startFen: STALEMATE_TRAP,
+    moves: ['h7h8q', 'g7h8', 'e5f6', 'h8g8', 'g6g7', 'g8h7', 'f6f7', 'h7h6', 'g7g8q'],
+    coachText: {
+      1: paragraphs('Same position.', 'Both pawns do not have to survive. Give up the rook pawn.', 'Play h8=Q+.'),
+      3: paragraphs('Black took it. Now the g-pawn wins on its own.', 'Play Kf6.'),
+      5: paragraphs('Push.', 'Play g7.'),
+      7: paragraphs('Guard the queening square.', 'Play Kf7.'),
+      9: paragraphs('Promote.', 'Play g8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'h7', to: 'h8', color: 'green' }], note: 'Green gives up the rook pawn.' },
+      3: { arrows: [{ from: 'e5', to: 'f6', color: 'green' }] },
+      5: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }] },
+      7: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], squares: [{ square: 'g8', color: 'blue' }], note: 'Blue is the queening square your king covers.' },
+      9: { arrows: [{ from: 'g7', to: 'g8', color: 'green' }] },
+    },
+    completionText: paragraphs('You win.', 'The rook pawn was the source of the stalemate tricks, so you gave it up.'),
+  },
+  {
+    id: 'connected-pawns-7',
+    distinctnessNote: 'Example 5: Black’s c-pawn is about to queen, but Kf6 and Kf7 build a mating net with the connected pawns, and Qg6 is mate.',
+    startFen: '7k/8/6PP/5K2/8/2p5/8/8 w - - 0 1',
+    moves: ['f5f6', 'c3c2', 'f6f7', 'c2c1q', 'g6g7', 'h8h7', 'g7g8q', 'h7h6', 'g8g6'],
+    coachText: {
+      1: paragraphs('A new position. Black’s c-pawn is close to queening.', 'Pushing a pawn now lets Black’s king blockade them. Improve your king first.', 'Play Kf6.'),
+      3: paragraphs('Keep closing in. Let Black queen: your pawns and king build a mating net.', 'Play Kf7.'),
+      5: paragraphs('Black queened. Check.', 'Play g7+.'),
+      7: paragraphs('Promote, with check.', 'Play g8=Q+.'),
+      9: paragraphs('Checkmate.', 'Play Qg6#.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'f5', to: 'f6', color: 'green' }] },
+      3: { arrows: [{ from: 'f6', to: 'f7', color: 'green' }], squares: [{ square: 'g8', color: 'blue' }, { square: 'g7', color: 'blue' }], note: 'Blue shows squares your king takes from Black’s king.' },
+      5: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }] },
+      7: { arrows: [{ from: 'g7', to: 'g8', color: 'green' }] },
+      9: { arrows: [{ from: 'g8', to: 'g6', color: 'green' }] },
+    },
+    completionText: paragraphs('Checkmate.', 'You let Black queen because your connected pawns and king had a forced mating net.'),
+  },
+  {
+    id: 'connected-pawns-8',
+    sceneRole: 'experiment',
+    distinctnessNote: 'Example 6, experiment: b6 lets the bishop blockade on b7, and Black’s king can come back. The win is gone.',
+    startFen: BISHOP,
+    moves: ['b5b6', 'c8b7'],
+    coachText: {
+      1: paragraphs('A new position: two connected pawns against a bishop.', 'Test the push on the b-file.', 'Play b6.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }], squares: [{ square: 'b7', color: 'red' }], note: 'Red is b7, a light square the bishop can reach.' },
+    },
+    completionText: paragraphs('A draw.', 'The bishop blockades on b7, a light square, and Black’s king has time to come back.'),
+  },
+  {
+    id: 'connected-pawns-9',
+    practiceEligible: true,
+    keyMoves: [1],
+    distinctnessNote: 'Example 6, the fix: c6 takes the light squares from the bishop. The b-pawn queens on b8, a dark square the bishop can never cover.',
+    startFen: BISHOP,
+    moves: ['c5c6', 'h4g5', 'b5b6', 'g5f6', 'b6b7', 'c8b7', 'c6b7', 'f6e7', 'b7b8q'],
+    coachText: {
+      1: paragraphs('Same position.', 'Push the pawn that stops the bishop’s blockade. Your b-pawn queens on b8, a dark square the bishop can never cover.', 'This is the only winning move.', 'Play c6.'),
+      3: paragraphs('Now the b-pawn runs.', 'Play b6.'),
+      5: paragraphs('Keep pushing.', 'Play b7.'),
+      7: paragraphs('The bishop gave itself up. Take it.', 'Play cxb7.'),
+      9: paragraphs('Promote.', 'Play b8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'c5', to: 'c6', color: 'green' }], squares: [{ square: 'b7', color: 'blue' }, { square: 'b8', color: 'yellow' }], note: 'Blue is b7, now covered by your c-pawn. Yellow is b8, a dark square.' },
+      3: { arrows: [{ from: 'b5', to: 'b6', color: 'green' }] },
+      5: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
+      7: { arrows: [{ from: 'c6', to: 'b7', color: 'green' }] },
+      9: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
+    },
+    refutations: {
+      1: {
+        b5b6: { text: paragraphs('You tested this already.', 'The bishop blockades on b7.'), reply: 'c8b7' },
+      },
+    },
+    completionText: paragraphs('You win.', 'Against a bishop, push the pawn that stops it blockading.'),
+  },
+  {
+    id: 'connected-pawns-10',
+    distinctnessNote: 'Example 7: two connected pawns on the sixth rank beat a rook when the kings are far away. After c6, Rb8 and c7, the rook takes b6 and c8=Q follows.',
+    startFen: '7r/8/1P6/2P5/7k/8/7K/8 w - - 0 1',
+    moves: ['c5c6', 'h8b8', 'c6c7', 'b8b6', 'c7c8q'],
+    coachText: {
+      1: paragraphs('A new position: two pawns against a rook, with both kings far away.', 'Two connected pawns on the sixth rank can beat a rook.', 'Play c6.'),
+      3: paragraphs('The rook attacks b6. Push the other one.', 'Play c7.'),
+      5: paragraphs('The rook took b6. Promote.', 'Play c8=Q.'),
+    },
+    visuals: {
+      1: { arrows: [{ from: 'c5', to: 'c6', color: 'green' }] },
+      3: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], squares: [{ square: 'c8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
+      5: { arrows: [{ from: 'c7', to: 'c8', color: 'green' }] },
+    },
+    completionText: paragraphs('You win: a queen against a rook.', 'This only works when the enemy king is too far away to help.'),
+  },
+  {
+    id: 'connected-pawns-11',
+    learnerSide: 'black',
     practiceEligible: true,
     distinctnessNote: 'Real game: Janata–Smyslov, Lugano Olympiad 1968. The b- and c-pawns leapfrog: b4, c3, b3, c2+, each pawn moving only onto a protected square.',
     startFen: '8/8/4k3/1pp5/2p1PP2/8/3K4/8 b - - 1 39',
@@ -122,7 +275,7 @@ export const connectedPassedPawnScenes = [
 ].map((scene, index, all) => ({
   name: 'Connected Passed Pawns',
   techniqueSummary: SUMMARY,
-  learnerSide: 'black',
+  learnerSide: 'white',
   sequenceId: 'connected-pawns-1',
   sequenceIndex: index + 1,
   sequenceCount: all.length,
