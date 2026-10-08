@@ -143,8 +143,8 @@
             {
               "id": "rook-pawn-draws-1",
               "title": "Draws Against Rook Pawns",
-              "description": "A rook pawn cannot push the defending king out of its corner: race your king to the corner in front of it.",
-              "startFen": "8/8/8/p3k2K/P6P/8/8/8 b - - 0 50"
+              "description": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
+              "startFen": "8/8/8/8/7k/7p/7K/8 w - - 0 1"
             },
             {
               "id": "reti-1",

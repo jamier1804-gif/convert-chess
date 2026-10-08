@@ -1,56 +1,143 @@
-// Draws Against Rook Pawns: a rook pawn can never drive the defending king
-// out of its corner. Race your king to the corner in front of it, not after
-// other pawns.
+// Draws Against Rook Pawns: the edge of the board helps the defender. Reach
+// the corner in front of the rook pawn, or keep the attacking king boxed in
+// there, and stalemate saves you.
 //
-// Anchor: Svidler–Carlsen, European Club Cup 2018 (classical). White: Kh5,
-// a4, h4; Black: Ke5, a5; Black to move. Grabbing a4 loses; Carlsen's Kf5,
-// Kf6, Kf7, Kg7 reaches the h8 corner and the game ends in stalemate.
-// Changed variable: White to move, where Kg6 shuts Black out of the corner
-// and Kh6 (king in front of its own rook pawn) only draws. Practice:
-// Polgar–Anand, M-Tel Masters 2005, White's king races to the a-pawn's corner.
-// Every claim is checked by scripts/courses/lib/verifyLesson.mjs.
+// Follows a video lesson, line for line, as supplied by the course author.
+// Example 1: the king is already in front, Kh1 and Kg1 draw. Example 2:
+// Black's king is in front, but Kf2 and Kf1 box it in. Example 3: after
+// ...h3, Kf3? lets the king reach g1 and loses, Kf1! draws. Example 4: from
+// far away, race to g1/h1, not to the pawn. Last: the real games
+// Svidler–Carlsen 2018 and Polgar–Anand 2005. Every claim is checked by
+// scripts/courses/lib/verifyLesson.mjs.
 //
 // Overlay colours: green = the move, blue = support or control, red = threat
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'A rook pawn cannot push the defending king out of its corner: race your king to the corner in front of it.';
+const SUMMARY = 'Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.';
 const ANCHOR = '8/8/8/p3k2K/P6P/8/8/8 b - - 0 50';
+const ACCURACY = '8/8/8/8/5K1p/7k/8/8 w - - 0 1';
+const go = (from, to, extra = {}) => ({ arrows: [{ from, to, color: 'green' }], ...extra });
 
 export const rookPawnDrawScenes = [
   {
     id: 'rook-pawn-draws-1',
-    sceneRole: 'experiment',
-    learnerSide: 'black',
-    distinctnessNote: 'Experiment: going after the a4 pawn wins it, but the h-pawn queens.',
-    startFen: ANCHOR,
-    moves: ['e5d4', 'h5g6', 'd4c4', 'h4h5', 'c4b4', 'h5h6', 'b4a4', 'h6h7', 'a4b3', 'h7h8q'],
+    distinctnessNote: 'Example 1: White’s king is already in front of the h-pawn. It shuffles between h1 and g1, and the game ends in stalemate.',
+    startFen: '8/8/8/8/7k/7p/7K/8 w - - 0 1',
+    moves: ['h2h1', 'h4g3', 'h1g1', 'h3h2', 'g1h1', 'g3h3'],
     coachText: {
-      1: paragraphs('Welcome to Draws Against Rook Pawns.', 'A pawn on the a- or h-file is the hardest pawn to win with: if the defending king reaches the corner in front of it, it can never be driven out.', 'This is Svidler against Carlsen, European Club Cup 2018. You are Black.', 'The tempting idea is to win the a4 pawn. Test it.', 'Play Kd4.'),
-      3: paragraphs('White’s king stepped forward to clear the way for its h-pawn.', 'Keep going for a4.', 'Play Kc4.'),
-      5: paragraphs('The h-pawn is running.', 'Play Kb4.'),
-      7: paragraphs('Take the pawn.', 'Play Kxa4.'),
-      9: paragraphs('The h-pawn is about to queen.', 'Play Kb3.'),
+      1: paragraphs('Welcome to Draws Against Rook Pawns.', 'With a rook pawn, if your king gets to the corner in front of it, it is an easy draw.', 'You are White, and your king is already in front of the pawn. Step into the corner.', 'Play Kh1.'),
+      3: paragraphs('Black’s king came closer.', 'Move between g1 and h1.', 'Play Kg1.'),
+      5: paragraphs('Black pushed with check.', 'Back into the corner.', 'Play Kh1.'),
     },
     visuals: {
-      1: { arrows: [{ from: 'e5', to: 'd4', color: 'green' }], squares: [{ square: 'h8', color: 'red' }], note: 'Red is the corner you are leaving behind.' },
-      3: { arrows: [{ from: 'd4', to: 'c4', color: 'green' }, { from: 'h4', to: 'h8', color: 'red' }], note: 'Red is the h-pawn’s road to promotion.' },
-      5: { arrows: [{ from: 'c4', to: 'b4', color: 'green' }] },
-      7: { arrows: [{ from: 'b4', to: 'a4', color: 'green' }] },
-      9: { arrows: [{ from: 'a4', to: 'b3', color: 'green' }], squares: [{ square: 'h8', color: 'red' }], note: 'Red is the promotion square.' },
+      1: go('h2', 'h1', { squares: [{ square: 'g1', color: 'yellow' }], note: 'Yellow is g1, the other drawing square.' }),
+      3: go('h1', 'g1'),
+      5: go('g1', 'h1'),
     },
-    completionText: paragraphs('White queens and wins.', 'You won a pawn, but your king was on the wrong side of the board.', 'Against a rook pawn, your king belongs in the corner in front of it.'),
+    completionText: paragraphs('Stalemate: a draw.', 'To push your king aside, Black would need another file beyond the h-file, and there is none.'),
   },
   {
     id: 'rook-pawn-draws-2',
+    keyMoves: [1],
+    distinctnessNote: 'Example 2: Black’s king is in front of its pawn, but White follows it with Kf2 and Kf1 and keeps it boxed in; ...h2 ends in stalemate.',
+    startFen: '8/8/8/8/8/4K2p/7k/8 w - - 0 1',
+    moves: ['e3f2', 'h2h1', 'f2f1', 'h1h2', 'f1f2', 'h2h1', 'f2f1', 'h3h2', 'f1f2'],
+    coachText: {
+      1: paragraphs('A new position. This time Black’s king is in front of the pawn.', 'Use the edge of the board: box the king in. This is the only drawing move.', 'Play Kf2.'),
+      3: paragraphs('Follow the king.', 'Play Kf1.'),
+      5: paragraphs('Follow it again.', 'Play Kf2.'),
+      7: paragraphs('Keep boxing it in.', 'Play Kf1.'),
+      9: paragraphs('Black pushed the pawn.', 'Play Kf2.'),
+    },
+    visuals: {
+      1: go('e3', 'f2', { squares: [{ square: 'g1', color: 'blue' }, { square: 'g2', color: 'blue' }, { square: 'g3', color: 'blue' }], note: 'Blue shows the squares your king keeps Black’s king off.' }),
+      3: go('f2', 'f1'),
+      5: go('f1', 'f2'),
+      7: go('f2', 'f1'),
+      9: go('f1', 'f2'),
+    },
+    completionText: paragraphs('Stalemate: a draw.', 'Black’s king never got out of the box, and when the pawn moved, Black had no moves left.'),
+  },
+  {
+    id: 'rook-pawn-draws-3',
+    sceneRole: 'experiment',
+    distinctnessNote: 'Example 3, experiment: after ...h3, Kf3 steps the wrong way. Black’s king reaches g1, beside the promotion square, and the pawn queens.',
+    startFen: ACCURACY,
+    moves: ['f4f3', 'h3h2', 'f3f2', 'h4h3', 'f2f3', 'h2g1', 'f3g3', 'h3h2', 'g3f4', 'h2h1q'],
+    coachText: {
+      1: paragraphs('A new position. You must stop Black’s king reaching g1 and keep your way to the corner.', 'Play Kf3.'),
+      3: paragraphs('Box the king in.', 'Play Kf2.'),
+      5: paragraphs('Black pushed to h3. Test the natural move.', 'Play Kf3.'),
+      7: paragraphs('Black’s king reached g1, beside the promotion square.', 'Play Kg3.'),
+      9: paragraphs('Too late.', 'Play Kf4.'),
+    },
+    visuals: {
+      1: go('f4', 'f3'),
+      3: go('f3', 'f2'),
+      5: go('f2', 'f3', { squares: [{ square: 'g1', color: 'red' }], note: 'Red is g1: Black’s king gets there now.' }),
+      7: go('f3', 'g3'),
+      9: go('g3', 'f4', { squares: [{ square: 'h1', color: 'red' }], note: 'Red is the promotion square.' }),
+    },
+    completionText: paragraphs('Black queens and wins.', 'Do not let the attacking king reach the square beside the promotion square.'),
+  },
+  {
+    id: 'rook-pawn-draws-4',
+    keyMoves: [5],
+    distinctnessNote: 'Example 3, the fix: Kf1 keeps g1 and the road to the corner. After ...Kg3, Kg1 and Kh1 reach the corner and the game ends in stalemate.',
+    startFen: ACCURACY,
+    moves: ['f4f3', 'h3h2', 'f3f2', 'h4h3', 'f2f1', 'h2g3', 'f1g1', 'h3h2', 'g1h1', 'g3h3'],
+    coachText: {
+      1: paragraphs('Same position.', 'Play Kf3.'),
+      3: paragraphs('Box the king in.', 'Play Kf2.'),
+      5: paragraphs('Black pushed to h3.', 'Keep g1 for yourself and stay ready to run into the corner. This is the only drawing move.', 'Play Kf1.'),
+      7: paragraphs('Black’s king stepped out.', 'Take the corner.', 'Play Kg1.'),
+      9: paragraphs('Black pushed with check.', 'Play Kh1.'),
+    },
+    visuals: {
+      1: go('f4', 'f3'),
+      3: go('f3', 'f2'),
+      5: go('f2', 'f1', { squares: [{ square: 'g1', color: 'blue' }], note: 'Blue is g1, which your king keeps from Black’s king.' }),
+      7: go('f1', 'g1'),
+      9: go('g1', 'h1'),
+    },
+    refutations: {
+      5: {
+        f2f3: { text: paragraphs('You tested this already.', 'Black’s king reaches g1 and the pawn queens.'), reply: 'h2g1' },
+      },
+    },
+    completionText: paragraphs('Stalemate: a draw.', 'After h3 you had two jobs: keep Black’s king boxed in, and keep your road to the corner. Kf1 did both.'),
+  },
+  {
+    id: 'rook-pawn-draws-5',
+    practiceEligible: true,
+    distinctnessNote: 'Example 4: White’s king starts far away. It races for g1 and h1, not for the pawn, and gets to g1 just in time.',
+    startFen: '8/7p/4k3/2K5/8/8/8/8 w - - 0 1',
+    moves: ['c5d4', 'e6f5', 'd4e3', 'f5g4', 'e3f2', 'g4h3', 'f2g1'],
+    coachText: {
+      1: paragraphs('A new position. Your king looks far from the h-pawn.', 'Your target is not the pawn: it is the drawing zone at g1 and h1. Take the diagonal.', 'Play Kd4.'),
+      3: paragraphs('Black’s king is racing to cut you off.', 'Play Ke3.'),
+      5: paragraphs('Keep heading for the corner.', 'Play Kf2.'),
+      7: paragraphs('Black’s king reached h3. Get to g1 just in time.', 'Play Kg1.'),
+    },
+    visuals: {
+      1: go('c5', 'd4', { squares: [{ square: 'g1', color: 'yellow' }, { square: 'h1', color: 'yellow' }], note: 'Yellow is the drawing zone.' }),
+      3: go('d4', 'e3'),
+      5: go('e3', 'f2'),
+      7: go('f2', 'g1', { squares: [{ square: 'h1', color: 'yellow' }], note: 'Yellow is the corner.' }),
+    },
+    completionText: paragraphs('A draw.', 'From g1 you move between g1 and h1, and Black can never force your king out.'),
+  },
+  {
+    id: 'rook-pawn-draws-6',
     keyMoves: [3, 5, 7],
     learnerSide: 'black',
-    distinctnessNote: 'The fix: Carlsen’s Kf5, Kf6, Kf7, Kg7 reaches the h8 corner; White cannot drive the king out and the game ends in stalemate.',
+    distinctnessNote: 'Real game, Svidler–Carlsen 2018: Carlsen’s Kf5, Kf6, Kf7, Kg7 reaches the h8 corner; White cannot drive the king out and the game ends in stalemate.',
     startFen: ANCHOR,
     moves: ['e5f5', 'h5h6', 'f5f6', 'h4h5', 'f6f7', 'h6g5', 'f7g7', 'h5h6', 'g7h7', 'g5h5', 'h7h8', 'h5g6', 'h8g8', 'h6h7', 'g8h8', 'g6h6'],
     coachText: {
-      1: paragraphs('Same position.', 'Forget the a4 pawn. Race your king toward the h8 corner.', 'Play Kf5.'),
+      1: paragraphs('A real game: Svidler against Carlsen, European Club Cup 2018. You are Black, a pawn down.', 'Going after the a4 pawn wins it, but White’s h-pawn queens.', 'Forget it. Race your king toward the h8 corner.', 'Play Kf5.'),
       3: paragraphs('White’s king went to h6, in front of its own pawn.', 'Keep it boxed in on the h-file. This is the only drawing move.', 'Play Kf6.'),
       5: paragraphs('White pushed the pawn.', 'Head for g7. This is the only drawing move.', 'Play Kf7.'),
       7: paragraphs('White’s king stepped out to g5.', 'Get in front of the pawn. This is the only drawing move.', 'Play Kg7.'),
@@ -71,42 +158,13 @@ export const rookPawnDrawScenes = [
     },
     refutations: {
       1: {
-        e5d4: { text: paragraphs('You tested this already.', 'Winning a4 lets the h-pawn queen.'), reply: 'h5g6' },
+        e5d4: { text: paragraphs('Winning a4 lets the h-pawn queen.', 'Race for the corner instead.'), reply: 'h5g6' },
       },
     },
     completionText: paragraphs('Stalemate: a draw. This is how Carlsen held the game.', 'Your king reached the corner in front of the h-pawn, and White had no way to push it out.'),
   },
   {
-    id: 'rook-pawn-draws-3',
-    practiceEligible: true,
-    distinctnessNote: 'One variable changed: White to move. Kg6 gets there first and shuts Black out of the corner; Kh6, in front of the pawn, only draws.',
-    startFen: '8/8/8/p3k2K/P6P/8/8/8 w - - 0 50',
-    moves: ['h5g6', 'e5e6', 'h4h5', 'e6e7', 'g6g7', 'e7e6', 'h5h6', 'e6f5', 'h6h7', 'f5g5', 'h7h8q'],
-    coachText: {
-      1: paragraphs('One thing changed: it is White to move. You are White.', 'Black’s king wants the h8 corner. Get there first and block its road.', 'Do not put your king in front of your own pawn on h6: that only draws.', 'Play Kg6.'),
-      3: paragraphs('Black’s king cannot reach f7 or g7.', 'Push.', 'Play h5.'),
-      5: paragraphs('Take g8 and h8 away from Black’s king.', 'Play Kg7.'),
-      7: paragraphs('Push.', 'Play h6.'),
-      9: paragraphs('Push again.', 'Play h7.'),
-      11: paragraphs('Promote.', 'Play h8=Q.'),
-    },
-    visuals: {
-      1: { arrows: [{ from: 'h5', to: 'g6', color: 'green' }], squares: [{ square: 'f7', color: 'blue' }, { square: 'g7', color: 'blue' }, { square: 'h8', color: 'yellow' }], note: 'Blue shows the squares your king takes from Black’s king. Yellow is the corner.' },
-      3: { arrows: [{ from: 'h4', to: 'h5', color: 'green' }], note: 'Green advances the pawn.' },
-      5: { arrows: [{ from: 'g6', to: 'g7', color: 'green' }], squares: [{ square: 'h8', color: 'blue' }, { square: 'g8', color: 'blue' }], note: 'Blue shows the squares your king will control.' },
-      7: { arrows: [{ from: 'h5', to: 'h6', color: 'green' }], note: 'Green advances the pawn.' },
-      9: { arrows: [{ from: 'h6', to: 'h7', color: 'green' }], note: 'Green advances the pawn.' },
-      11: { arrows: [{ from: 'h7', to: 'h8', color: 'green' }], note: 'Green promotes the pawn.' },
-    },
-    refutations: {
-      1: {
-        h5h6: { text: paragraphs('Your king is now in front of its own rook pawn.', 'Black’s king reaches f7 and g7, and it is only a draw.'), reply: 'e5f6' },
-      },
-    },
-    completionText: paragraphs('You win.', 'With the move, your king got to the corner first and kept Black’s king out.', 'Whichever side you are, the corner in front of the rook pawn is the square that matters.'),
-  },
-  {
-    id: 'rook-pawn-draws-4',
+    id: 'rook-pawn-draws-7',
     practiceEligible: true,
     keyMoves: [7],
     distinctnessNote: 'Real game: Polgar–Anand, M-Tel Masters 2005. White’s king races to the a-pawn’s corner and then trades the b-pawn for it.',
