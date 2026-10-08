@@ -18,9 +18,9 @@ import { outsidePassedPawnScenes } from './lessons/outside-passed-pawns.mjs';
 import { rookPawnDrawScenes } from './lessons/rook-pawn-draws.mjs';
 import { correspondingSquaresScenes } from './lessons/corresponding-squares.mjs';
 import { retiScenes } from './lessons/reti-manoeuvre.mjs';
-import { spareTempoScenes } from './lessons/spare-tempo-moves.mjs';
+import { kingOnSixthRankScenes } from './lessons/king-on-sixth-rank.mjs';
 
-const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, spareTempoScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes, retiScenes];
+const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, kingOnSixthRankScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes, retiScenes];
 const scenes = rows.flat();
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 // skipGate scenes are beyond the tablebase; their lines come from the course author.

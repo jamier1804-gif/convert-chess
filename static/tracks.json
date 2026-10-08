@@ -82,7 +82,7 @@
             "pawn-draws-1",
             "outflank-round-1",
             "triangulation-tempo-1",
-            "spare-tempo-1",
+            "king-sixth-1",
             "corresponding-squares-1",
             "shoulder-check-1",
             "connected-pawns-1",
@@ -111,10 +111,10 @@
               "startFen": "8/3k4/8/4P3/4P3/3K4/8/8 w - - 5 62"
             },
             {
-              "id": "spare-tempo-1",
-              "title": "Spare Tempo Moves",
-              "description": "When the kings are locked, a safe spare pawn move hands the move to your opponent: keep it until you need it, and make sure it is safe.",
-              "startFen": "8/5k2/5P2/1p3K2/8/8/P7/8 w - - 1 72"
+              "id": "king-sixth-1",
+              "title": "King on the Sixth Rank",
+              "description": "King on the sixth rank in front of its pawn wins, whoever is to move, except with a rook pawn; with a knight pawn, watch for stalemate.",
+              "startFen": "3k4/8/4K3/4P3/8/8/8/8 w - - 1 2"
             },
             {
               "id": "corresponding-squares-1",
