@@ -15,6 +15,11 @@
     readLineProgress,
   } from "$lib/courses/progress";
   import type { TracksFile } from "$lib/courses/types";
+  import { dailyReviewQueue } from "$lib/reviews/schedule";
+  import {
+    enrollCompletedLessons,
+    fetchReviewItems,
+  } from "$lib/reviews/client";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -41,6 +46,18 @@
   let expandedTracks = new Set<string>();
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
+
+  // Signed-in learners with lessons due see a review prompt above the hero
+  // actions. Checked once per visit, after auth settles.
+  let reviewsDue = 0;
+  let reviewsChecked = false;
+  async function loadReviewsDue() {
+    reviewsChecked = true;
+    await enrollCompletedLessons();
+    const items = await fetchReviewItems();
+    reviewsDue = items ? dailyReviewQueue(items).length : 0;
+  }
+  $: if ($currentUser && !reviewsChecked) void loadReviewsDue();
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -231,6 +248,21 @@
         Learn the techniques that decide real games, then prove you can convert
         wins and hold draws against an engine that fights back.
       </p>
+      {#if reviewsDue > 0}
+        <a
+          class="review-due"
+          href="/review"
+          on:click={() => track("review_prompt_clicked", { due: reviewsDue })}
+        >
+          <span
+            ><strong
+              >{reviewsDue}
+              {reviewsDue === 1 ? "lesson" : "lessons"} due for review</strong
+            > · about {Math.max(1, Math.round(reviewsDue * 0.75))} min</span
+          >
+          <span class="review-due-go">Start review →</span>
+        </a>
+      {/if}
       <div class="hero-actions">
         <a
           class="hero-cta"
@@ -434,6 +466,32 @@
     color: #b5b1a8;
     font-size: 1rem;
     line-height: 1.55;
+  }
+  .review-due {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 520px;
+    margin: 20px auto 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    background: rgba(167, 139, 250, 0.1);
+    color: #e6e3db;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .review-due strong {
+    color: #f2f0ec;
+  }
+  .review-due-go {
+    color: #c4b5fd;
+    font-weight: 850;
+  }
+  .review-due:hover {
+    border-color: rgba(167, 139, 250, 0.6);
   }
   .hero-actions {
     display: flex;

@@ -19,4 +19,5 @@ export const USER_TABLES = [
   'llm_usage',
   'arcade_sessions',
   'lifecycle_emails',
+  'review_items',
 ] as const;
