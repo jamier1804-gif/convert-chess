@@ -125,8 +125,8 @@
             {
               "id": "shoulder-check-1",
               "title": "Shouldering",
-              "description": "Use your king as a wall: step into the other king’s path so it has to take the long way round.",
-              "startFen": "3k4/8/2Kp4/8/P7/8/8/8 w - - 0 1"
+              "description": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
+              "startFen": "8/8/4k3/1K6/P7/8/8/8 w - - 0 1"
             },
             {
               "id": "connected-pawns-1",
