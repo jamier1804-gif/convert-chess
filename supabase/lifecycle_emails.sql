@@ -16,7 +16,7 @@ CREATE TABLE IF NOT EXISTS lifecycle_emails (
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
 
   user_id     TEXT NOT NULL,
-  -- 'trial_ending' | 'abandoned_checkout' | 'cancellation_feedback'
+  -- 'trial_ending' | 'abandoned_checkout' | 'cancellation_feedback' | 'review_due'
   kind        TEXT NOT NULL,
   dedupe_key  TEXT NOT NULL UNIQUE,
 

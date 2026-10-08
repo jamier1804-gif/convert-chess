@@ -1,6 +1,6 @@
 // Lifecycle / retention email triggers.
 //
-// Two scans run periodically (see routes/api/cron/lifecycle-emails), driven
+// Scans run periodically (see routes/api/cron/lifecycle-emails), driven
 // by a secret-guarded endpoint that a free GitHub Actions schedule pings —
 // this app has no paid Render cron add-on. The third trigger (cancellation
 // feedback) fires synchronously from the Lemon Squeezy webhook instead of a
@@ -18,7 +18,9 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { env } from '$env/dynamic/private';
 import { sendEmail } from './email';
-import { trialEndingEmail, abandonedCheckoutEmail, cancellationFeedbackEmail } from './emailTemplates';
+import { trialEndingEmail, abandonedCheckoutEmail, cancellationFeedbackEmail, reviewsDueEmail } from './emailTemplates';
+import { unsubscribeUrl } from './reviewReminders';
+import { reviewReminderDueCount } from '$lib/reviews/reminders';
 
 const supabase: SupabaseClient = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -75,6 +77,9 @@ export const trialEndingDedupeKey = (userId: string, now: Date = new Date()) =>
 
 export const abandonedCheckoutDedupeKey = (userId: string, now: Date = new Date()) =>
   `abandoned_checkout:${userId}:${dayBucket(now)}`;
+
+export const reviewsDueDedupeKey = (userId: string, now: Date = new Date()) =>
+  `review_due:${userId}:${dayBucket(now)}`;
 
 export const cancellationFeedbackDedupeKey = (userId: string, subscriptionId: string) =>
   `cancellation_feedback:${userId}:${subscriptionId}`;
@@ -214,4 +219,70 @@ export async function sendCancellationFeedback(userId: string, subscriptionId: s
   const content = cancellationFeedbackEmail({ supportEmail: SUPPORT_EMAIL });
   const result = await sendEmail({ to: email, ...content });
   await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
+}
+
+/**
+ * Emails opted-in learners whose reviews have been waiting a while. Opt-in
+ * only (email_preferences.review_reminders); see $lib/reviews/reminders.ts
+ * for when a reminder is worth sending.
+ */
+export async function runReviewDueScan(now: Date = new Date()): Promise<ScanResult> {
+  const { data: prefs, error: prefErr } = await supabase
+    .from('email_preferences')
+    .select('user_id')
+    .eq('review_reminders', true)
+    .limit(5000);
+  if (prefErr) throw new Error(`review reminder prefs query failed: ${prefErr.message}`);
+
+  let sent = 0, skipped = 0;
+  for (const { user_id: userId } of prefs ?? []) {
+    const { data: items, error: itemsErr } = await supabase
+      .from('review_items')
+      .select('due_at, last_reviewed_at')
+      .eq('user_id', userId)
+      .limit(1000);
+    if (itemsErr) throw new Error(`review reminder items query failed: ${itemsErr.message}`);
+
+    const { data: lastReminder } = await supabase
+      .from('lifecycle_emails')
+      .select('created_at')
+      .eq('user_id', userId)
+      .eq('kind', 'review_due')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    const lastReviewedAt = (items ?? [])
+      .map((item) => item.last_reviewed_at as string | null)
+      .filter((d): d is string => !!d)
+      .sort()
+      .at(-1) ?? null;
+    const dueCount = reviewReminderDueCount({
+      dueAts: (items ?? []).map((item) => item.due_at as string),
+      lastReviewedAt,
+      lastReminderAt: lastReminder?.created_at ?? null,
+      now,
+    });
+    if (dueCount == null) { skipped++; continue; }
+
+    const unsubscribe = unsubscribeUrl(userId);
+    if (!unsubscribe) { skipped++; continue; } // never send without a working opt-out
+    const email = await userEmail(userId);
+    if (!email) { skipped++; continue; }
+    const dedupeKey = reviewsDueDedupeKey(userId, now);
+    if (!await reserveSend({ userId, kind: 'review_due', dedupeKey, meta: { dueCount } })) { skipped++; continue; }
+
+    const content = reviewsDueEmail({ dueCount, unsubscribeUrl: unsubscribe });
+    const result = await sendEmail({
+      to: email,
+      ...content,
+      headers: {
+        'List-Unsubscribe': `<${unsubscribe}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
+    });
+    await finishSend({ dedupeKey, sent: result.sent, resendId: result.id, meta: { dueCount } });
+    if (result.sent) sent++; else skipped++;
+  }
+  return { scanned: prefs?.length ?? 0, sent, skipped };
 }

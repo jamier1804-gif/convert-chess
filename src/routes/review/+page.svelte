@@ -30,7 +30,13 @@
     pickReviewScene,
     type ReviewItem,
   } from '$lib/reviews/schedule';
-  import { enrollCompletedLessons, fetchReviewItems, submitReviewResult } from '$lib/reviews/client';
+  import {
+    enrollCompletedLessons,
+    fetchReviewItems,
+    fetchReviewReminders,
+    saveReviewReminders,
+    submitReviewResult,
+  } from '$lib/reviews/client';
   import { reviewTransformFor, transformLabel, transformLine, type BoardTransform } from '$lib/reviews/transform';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -61,6 +67,23 @@
   let alternativeNote = false;
   let outcome: { passed: boolean; item: ReviewItem; counted: boolean } | null = null;
   let results: boolean[] = [];
+
+  // Opt-in "reviews due" email. null = unknown (signed out / failed load).
+  let remindersEnabled: boolean | null = null;
+  let remindersSaving = false;
+  let remindersJustOff = false;
+
+  async function toggleReminders() {
+    if (remindersEnabled === null || remindersSaving) return;
+    const next = !remindersEnabled;
+    remindersSaving = true;
+    if (await saveReviewReminders(next)) {
+      remindersEnabled = next;
+      remindersJustOff = false;
+      track('review_reminders_changed', { enabled: next });
+    }
+    remindersSaving = false;
+  }
 
   let boardEl: HTMLDivElement | null = null;
   let panelEl: HTMLDivElement | null = null;
@@ -258,13 +281,15 @@
 
   onMount(async () => {
     track('review_opened');
+    remindersJustOff = new URL(location.href).searchParams.get('reminders') === 'off';
     try {
       await waitForAuth();
       const user = get(currentUser);
       if (!user) { phase = 'signed-out'; return; }
       if (!get(tierState).loaded) await loadUserTier(user.id);
       await enrollCompletedLessons();
-      const [items, flags] = await Promise.all([fetchReviewItems(), loadReviewFlags()]);
+      const [items, flags, reminders] = await Promise.all([fetchReviewItems(), loadReviewFlags(), fetchReviewReminders()]);
+      remindersEnabled = reminders;
       if (!items) { phase = 'error'; return; }
       allItems = items;
       if (!items.length) { phase = 'empty'; return; }
@@ -310,8 +335,21 @@
   <title>Daily Review — ConvertChess</title>
 </svelte:head>
 
+{#snippet reminderToggle()}
+  {#if remindersEnabled !== null}
+    <label class="reminder-toggle">
+      <input type="checkbox" checked={remindersEnabled} disabled={remindersSaving} on:change={toggleReminders} />
+      <span>Email me when reviews are due <span class="reminder-note">(at most every 3 days)</span></span>
+    </label>
+  {/if}
+{/snippet}
+
 <div class="page">
   <Navbar showStreakAndProfile={true} mobileTitle="Daily review" mobileBackHref="/" />
+
+  {#if remindersJustOff}
+    <p class="reminder-off-note">Review reminders are off. You won't get any more of those emails.</p>
+  {/if}
 
   {#if phase === 'loading'}
     <div class="wrap"><p class="loading-text">Loading your reviews…</p></div>
@@ -329,6 +367,7 @@
         <h1>Nothing to review yet</h1>
         <p>Finish a lesson and it'll come back here tomorrow, so you remember it in your own games, not just today.</p>
         <a class="empty-cta" href="/#courses">Pick a lesson →</a>
+        {@render reminderToggle()}
       </div>
     </div>
   {:else if phase === 'all-done'}
@@ -340,6 +379,7 @@
           Learning a new lesson adds it to your schedule.
         </p>
         <a class="empty-cta" href="/#courses">Learn something new →</a>
+        {@render reminderToggle()}
       </div>
     </div>
   {:else if phase === 'locked'}
@@ -377,6 +417,7 @@
           <p>{lockedDueCount} more {lockedDueCount === 1 ? 'review is' : 'reviews are'} waiting from Premium lessons.</p>
         {/if}
         <a class="empty-cta" href="/#courses">Back to courses →</a>
+        {@render reminderToggle()}
       </div>
     </div>
   {/if}
@@ -481,6 +522,17 @@
   .hidden { display: none !important; }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
+  .reminder-toggle {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 22px; color: #d8d4cb; font-size: 0.9rem; cursor: pointer;
+  }
+  .reminder-toggle input { width: 18px; height: 18px; accent-color: #43c76a; cursor: pointer; }
+  .reminder-note { color: #8f8c85; }
+  .reminder-off-note {
+    max-width: 640px; width: calc(100% - 32px); margin: 16px auto 0; padding: 10px 16px; border-radius: 10px; box-sizing: border-box;
+    background: rgba(245,197,66,0.08); border: 1px solid rgba(245,197,66,0.28);
+    color: #e6e3db; font-family: 'Inter', sans-serif; font-size: 0.88rem; text-align: center;
+  }
   .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
   .empty p { color: #9a978f; margin: 0 0 20px; line-height: 1.5; }
   .empty-cta {

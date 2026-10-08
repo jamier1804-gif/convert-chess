@@ -56,6 +56,7 @@ over time*, not as an authoritative apply order.
 | `20261002_course_copy_overrides.sql` | Temporary live-site coach-text editor backing store — see file header for the removal plan. |
 | `20261007_security_hardening.sql` | Locks server-only tables and RPCs to the service role after the Security Advisor audit. |
 | `20261008_review_items.sql` | Spaced-repetition review schedule (one row per finished lesson / imported position). |
+| `20261008_email_preferences.sql` | Opt-in email preferences (review reminders). |
 
 ## Going forward
 

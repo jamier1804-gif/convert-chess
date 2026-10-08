@@ -66,3 +66,16 @@ export async function submitReviewResult(
   if (!res?.ok) return null;
   return res.json().catch(() => null);
 }
+
+/** Whether "reviews due" emails are on; null when signed out or unknown. */
+export async function fetchReviewReminders(): Promise<boolean | null> {
+  const res = await call('/api/reviews/reminders');
+  if (!res?.ok) return null;
+  const body = await res.json().catch(() => null);
+  return typeof body?.enabled === 'boolean' ? body.enabled : null;
+}
+
+export async function saveReviewReminders(enabled: boolean): Promise<boolean> {
+  const res = await call('/api/reviews/reminders', { method: 'PUT', body: JSON.stringify({ enabled }) });
+  return !!res?.ok;
+}
