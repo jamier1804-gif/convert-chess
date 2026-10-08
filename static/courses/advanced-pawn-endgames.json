@@ -12641,28 +12641,315 @@
     {
       "id": "outside-passer-1",
       "name": "Outside Passed Pawns",
-      "techniqueSummary": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
-      "distinctnessNote": "Experiment: pushing the outside passer with g4+ lets Black’s king take it one rank nearer the queenside, and it gets back in time.",
-      "startFen": "8/8/8/p4k2/P7/5KP1/8/8 w - - 1 64",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
+      "distinctnessNote": "Example 1: White already has an outside a-pawn. Pushing it drags Black’s king to the queenside, and White’s king takes e5 and g6 and queens the g-pawn.",
+      "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "g4+",
-          "moveUci": "g3g4",
-          "fenBefore": "8/8/8/p4k2/P7/5KP1/8/8 w - - 1 64",
-          "fenAfter": "8/8/8/p4k2/P5P1/5K2/8/8 b - - 0 64",
+          "moveSan": "a5",
+          "moveUci": "a4a5",
+          "fenBefore": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/4k1p1/P3p1Pp/4K2P/8/8/8 b - - 0 1",
           "acceptedMoves": [
-            "g3g4"
+            "a4a5"
           ],
-          "coachText": "Welcome to Outside Passed Pawns.\n\nA passed pawn far from the other pawns drags the enemy king away from the rest of the board.\n\nThis is Carlsen against Navara, Biel 2018. You are White.\n\nYour outside passer is the g-pawn. The natural idea is to push it with check. Test it.\n\nPlay g4+.",
+          "coachText": "Welcome to Outside Passed Pawns.\n\nAn outside passer is far from the other pawns, and it distracts the enemy king.\n\nYou are White. Push your a-pawn and make Black’s king chase it.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
-                "from": "g3",
-                "to": "g4",
+                "from": "a4",
+                "to": "a5",
+                "color": "green"
+              },
+              {
+                "from": "a5",
+                "to": "a8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is the road Black’s king has to block."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/4k1p1/P3p1Pp/4K2P/8/8/8 b - - 0 1",
+          "fenAfter": "8/8/3k2p1/P3p1Pp/4K2P/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "a6",
+          "moveUci": "a5a6",
+          "fenBefore": "8/8/3k2p1/P3p1Pp/4K2P/8/8/8 w - - 1 2",
+          "fenAfter": "8/8/P2k2p1/4p1Pp/4K2P/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a5a6"
+          ],
+          "coachText": "Black’s king is heading for the pawn.\n\nKeep pushing.\n\nPlay a6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a5",
+                "to": "a6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/P2k2p1/4p1Pp/4K2P/8/8/8 b - - 0 2",
+          "fenAfter": "8/8/P1k3p1/4p1Pp/4K2P/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kxe5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/P1k3p1/4p1Pp/4K2P/8/8/8 w - - 1 3",
+          "fenAfter": "8/8/P1k3p1/4K1Pp/7P/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "e4e5"
+          ],
+          "coachText": "Black’s king left e5 behind. Take it.\n\nPlay Kxe5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "e5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "8/8/P1k3p1/4K1Pp/7P/8/8/8 b - - 0 3",
+          "fenAfter": "8/8/Pk4p1/4K1Pp/7P/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/Pk4p1/4K1Pp/7P/8/8/8 w - - 1 4",
+          "fenAfter": "8/8/Pk3Kp1/6Pp/7P/8/8/8 b - - 2 4",
+          "acceptedMoves": [
+            "e5f6"
+          ],
+          "coachText": "Let the a-pawn go: it has done its job.\n\nGo for the kingside pawns.\n\nPlay Kf6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e5",
+                "to": "f6",
+                "color": "green"
+              },
+              {
+                "from": "f6",
+                "to": "g6",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows your next target."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kxa6",
+          "moveUci": "b6a6",
+          "fenBefore": "8/8/Pk3Kp1/6Pp/7P/8/8/8 b - - 2 4",
+          "fenAfter": "8/8/k4Kp1/6Pp/7P/8/8/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxg6",
+          "moveUci": "f6g6",
+          "fenBefore": "8/8/k4Kp1/6Pp/7P/8/8/8 w - - 0 5",
+          "fenAfter": "8/8/k5K1/6Pp/7P/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "f6g6"
+          ],
+          "coachText": "Take g6.\n\nPlay Kxg6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "g6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a6b5",
+          "fenBefore": "8/8/k5K1/6Pp/7P/8/8/8 b - - 0 5",
+          "fenAfter": "8/8/6K1/1k4Pp/7P/8/8/8 w - - 1 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "g6f7",
+          "fenBefore": "8/8/6K1/1k4Pp/7P/8/8/8 w - - 1 6",
+          "fenAfter": "8/5K2/8/1k4Pp/7P/8/8/8 b - - 2 6",
+          "acceptedMoves": [
+            "g6f7"
+          ],
+          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "f7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "g8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the promotion square."
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "8/5K2/8/1k4Pp/7P/8/8/8 b - - 2 6",
+          "fenAfter": "8/5K2/8/2k3Pp/7P/8/8/8 w - - 3 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/5K2/8/2k3Pp/7P/8/8/8 w - - 3 7",
+          "fenAfter": "8/5K2/6P1/2k4p/7P/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "Push.\n\nPlay g6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g5",
+                "to": "g6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c5d5",
+          "fenBefore": "8/5K2/6P1/2k4p/7P/8/8/8 b - - 0 7",
+          "fenAfter": "8/5K2/6P1/3k3p/7P/8/8/8 w - - 1 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/5K2/6P1/3k3p/7P/8/8/8 w - - 1 8",
+          "fenAfter": "8/5KP1/8/3k3p/7P/8/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "Keep pushing.\n\nPlay g7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/5KP1/8/3k3p/7P/8/8/8 b - - 0 8",
+          "fenAfter": "8/5KP1/8/4k2p/7P/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "g8=Q",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/5KP1/8/4k2p/7P/8/8/8 w - - 1 9",
+          "fenAfter": "6Q1/5K2/8/4k2p/7P/8/8/8 b - - 0 9",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "coachText": "Promote.\n\nPlay g8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "g8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nThe outside pawn was lost, but it bought enough time for your king to win the other wing.",
+      "sequenceId": "outside-passer-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 7,
+      "variants": []
+    },
+    {
+      "id": "outside-passer-2",
+      "name": "Outside Passed Pawns",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
+      "distinctnessNote": "Example 2: b5 forces axb5, and axb5 leaves White with an outside b-pawn. It drags Black’s king to b6 while White wins e5 and g6.",
+      "startFen": "8/8/p3k1p1/4p1Pp/PP2K2P/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "b5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/p3k1p1/4p1Pp/PP2K2P/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/p3k1p1/1P2p1Pp/P3K2P/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "b4b5"
+          ],
+          "coachText": "A new position: now nobody has an outside passer yet.\n\nCreate one with a pawn exchange.\n\nPlay b5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "b5",
                 "color": "green"
               }
             ]
@@ -12671,327 +12958,396 @@
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "f5g5",
-          "fenBefore": "8/8/8/p4k2/P5P1/5K2/8/8 b - - 0 64",
-          "fenAfter": "8/8/8/p5k1/P5P1/5K2/8/8 w - - 1 65"
+          "moveSan": "axb5",
+          "moveUci": "a6b5",
+          "fenBefore": "8/8/p3k1p1/1P2p1Pp/P3K2P/8/8/8 b - - 0 1",
+          "fenAfter": "8/8/4k1p1/1p2p1Pp/P3K2P/8/8/8 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Ke4",
-          "moveUci": "f3e4",
-          "fenBefore": "8/8/8/p5k1/P5P1/5K2/8/8 w - - 1 65",
-          "fenAfter": "8/8/8/p5k1/P3K1P1/8/8/8 b - - 2 65",
+          "moveSan": "axb5",
+          "moveUci": "a4b5",
+          "fenBefore": "8/8/4k1p1/1p2p1Pp/P3K2P/8/8/8 w - - 0 2",
+          "fenAfter": "8/8/4k1p1/1P2p1Pp/4K2P/8/8/8 b - - 0 2",
           "acceptedMoves": [
-            "f3e4"
+            "a4b5"
           ],
-          "coachText": "Black’s king will take the pawn.\n\nHead for the a5 pawn.\n\nPlay Ke4.",
+          "coachText": "Recapture with the a-pawn, and your b-pawn is passed.\n\nPlay axb5.",
           "visuals": {
             "arrows": [
               {
-                "from": "f3",
-                "to": "e4",
+                "from": "a4",
+                "to": "b5",
                 "color": "green"
-              },
-              {
-                "from": "e4",
-                "to": "a5",
-                "color": "blue"
               }
-            ],
-            "note": "Blue is your king’s long road to a5."
+            ]
           }
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kxg4",
-          "moveUci": "g5g4",
-          "fenBefore": "8/8/8/p5k1/P3K1P1/8/8/8 b - - 2 65",
-          "fenAfter": "8/8/8/p7/P3K1k1/8/8/8 w - - 0 66"
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/4k1p1/1P2p1Pp/4K2P/8/8/8 b - - 0 2",
+          "fenAfter": "8/8/3k2p1/1P2p1Pp/4K2P/8/8/8 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "e4d5",
-          "fenBefore": "8/8/8/p7/P3K1k1/8/8/8 w - - 0 66",
-          "fenAfter": "8/8/8/p2K4/P5k1/8/8/8 b - - 1 66",
+          "moveSan": "b6",
+          "moveUci": "b5b6",
+          "fenBefore": "8/8/3k2p1/1P2p1Pp/4K2P/8/8/8 w - - 1 3",
+          "fenAfter": "8/8/1P1k2p1/4p1Pp/4K2P/8/8/8 b - - 0 3",
           "acceptedMoves": [
-            "e4d5"
+            "b5b6"
           ],
-          "coachText": "Black took on g4.\n\nKeep going.\n\nPlay Kd5.",
+          "coachText": "Push the decoy.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
-                "from": "e4",
-                "to": "d5",
+                "from": "b5",
+                "to": "b6",
                 "color": "green"
               }
-            ],
-            "note": ""
+            ]
           }
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "g4f5",
-          "fenBefore": "8/8/8/p2K4/P5k1/8/8/8 b - - 1 66",
-          "fenAfter": "8/8/8/p2K1k2/P7/8/8/8 w - - 2 67"
+          "moveSan": "Kc6",
+          "moveUci": "d6c6",
+          "fenBefore": "8/8/1P1k2p1/4p1Pp/4K2P/8/8/8 b - - 0 3",
+          "fenAfter": "8/8/1Pk3p1/4p1Pp/4K2P/8/8/8 w - - 1 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "d5c5",
-          "fenBefore": "8/8/8/p2K1k2/P7/8/8/8 w - - 2 67",
-          "fenAfter": "8/8/8/p1K2k2/P7/8/8/8 b - - 3 67",
+          "moveSan": "Kxe5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/1Pk3p1/4p1Pp/4K2P/8/8/8 w - - 1 4",
+          "fenAfter": "8/8/1Pk3p1/4K1Pp/7P/8/8/8 b - - 0 4",
           "acceptedMoves": [
-            "d5c5"
+            "e4e5"
           ],
-          "coachText": "Black’s king is already turning back.\n\nPlay Kc5.",
+          "coachText": "Black’s king went after it. Take e5.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
-                "from": "d5",
-                "to": "c5",
+                "from": "e4",
+                "to": "e5",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c7",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is c7, where Black’s king is heading."
+            ]
           }
         },
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "f5e6",
-          "fenBefore": "8/8/8/p1K2k2/P7/8/8/8 b - - 3 67",
-          "fenAfter": "8/8/4k3/p1K5/P7/8/8/8 w - - 4 68"
+          "moveSan": "Kxb6",
+          "moveUci": "c6b6",
+          "fenBefore": "8/8/1Pk3p1/4K1Pp/7P/8/8/8 b - - 0 4",
+          "fenAfter": "8/8/1k4p1/4K1Pp/7P/8/8/8 w - - 0 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "c5b5",
-          "fenBefore": "8/8/4k3/p1K5/P7/8/8/8 w - - 4 68",
-          "fenAfter": "8/8/4k3/pK6/P7/8/8/8 b - - 5 68",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/1k4p1/4K1Pp/7P/8/8/8 w - - 0 5",
+          "fenAfter": "8/8/1k3Kp1/6Pp/7P/8/8/8 b - - 1 5",
           "acceptedMoves": [
-            "c5b5"
+            "e5f6"
           ],
-          "coachText": "Play Kb5.",
+          "coachText": "Go for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
-                "from": "c5",
-                "to": "b5",
+                "from": "e5",
+                "to": "f6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c7",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is c7, where Black’s king is heading."
+            ]
           }
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "e6d7",
-          "fenBefore": "8/8/4k3/pK6/P7/8/8/8 b - - 5 68",
-          "fenAfter": "8/3k4/8/pK6/P7/8/8/8 w - - 6 69"
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/8/1k3Kp1/6Pp/7P/8/8/8 b - - 1 5",
+          "fenAfter": "8/8/2k2Kp1/6Pp/7P/8/8/8 w - - 2 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Kxa5",
-          "moveUci": "b5a5",
-          "fenBefore": "8/3k4/8/pK6/P7/8/8/8 w - - 6 69",
-          "fenAfter": "8/3k4/8/K7/P7/8/8/8 b - - 0 69",
+          "moveSan": "Kxg6",
+          "moveUci": "f6g6",
+          "fenBefore": "8/8/2k2Kp1/6Pp/7P/8/8/8 w - - 2 6",
+          "fenAfter": "8/8/2k3K1/6Pp/7P/8/8/8 b - - 0 6",
           "acceptedMoves": [
-            "b5a5"
+            "f6g6"
           ],
-          "coachText": "Take the pawn.\n\nPlay Kxa5.",
+          "coachText": "Take g6.\n\nPlay Kxg6.",
           "visuals": {
             "arrows": [
               {
-                "from": "b5",
-                "to": "a5",
+                "from": "f6",
+                "to": "g6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c7",
-                "color": "red"
-              }
-            ],
-            "note": "Red is c7: Black’s king arrives there next."
+            ]
           }
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Kc7",
-          "moveUci": "d7c7",
-          "fenBefore": "8/3k4/8/K7/P7/8/8/8 b - - 0 69",
-          "fenAfter": "8/2k5/8/K7/P7/8/8/8 w - - 1 70"
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/8/2k3K1/6Pp/7P/8/8/8 b - - 0 6",
+          "fenAfter": "8/8/6K1/3k2Pp/7P/8/8/8 w - - 1 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "g6f7",
+          "fenBefore": "8/8/6K1/3k2Pp/7P/8/8/8 w - - 1 7",
+          "fenAfter": "8/5K2/8/3k2Pp/7P/8/8/8 b - - 2 7",
+          "acceptedMoves": [
+            "g6f7"
+          ],
+          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "f7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "g8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the promotion square."
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/5K2/8/3k2Pp/7P/8/8/8 b - - 2 7",
+          "fenAfter": "8/5K2/8/6Pp/2k4P/8/8/8 w - - 3 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/5K2/8/6Pp/2k4P/8/8/8 w - - 3 8",
+          "fenAfter": "8/5K2/6P1/7p/2k4P/8/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "Push.\n\nPlay g6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g5",
+                "to": "g6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "8/5K2/6P1/7p/2k4P/8/8/8 b - - 0 8",
+          "fenAfter": "8/5K2/6P1/3k3p/7P/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/5K2/6P1/3k3p/7P/8/8/8 w - - 1 9",
+          "fenAfter": "8/5KP1/8/3k3p/7P/8/8/8 b - - 0 9",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "Keep pushing.\n\nPlay g7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/5KP1/8/3k3p/7P/8/8/8 b - - 0 9",
+          "fenAfter": "8/5KP1/8/4k2p/7P/8/8/8 w - - 1 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "g8=Q",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/5KP1/8/4k2p/7P/8/8/8 w - - 1 10",
+          "fenAfter": "6Q1/5K2/8/4k2p/7P/8/8/8 b - - 0 10",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "coachText": "Promote.\n\nPlay g8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "g8",
+                "color": "green"
+              }
+            ]
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nYou won the a5 pawn, but Black’s king reached c7 and blocks your a-pawn.\n\nPushing g4 let Black take the pawn one rank closer to the queenside, and that saved Black a move.",
+      "completionText": "You win.\n\nCreating an outside passer can be as strong as already having one.",
       "sequenceId": "outside-passer-1",
-      "sequenceIndex": 1,
-      "sequenceCount": 5,
-      "sceneRole": "experiment",
-      "variants": [],
-      "verified": "tablebase"
+      "sequenceIndex": 2,
+      "sequenceCount": 7,
+      "variants": []
     },
     {
-      "id": "outside-passer-2",
+      "id": "outside-passer-3",
       "name": "Outside Passed Pawns",
-      "techniqueSummary": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
-      "distinctnessNote": "The fix: Ke3, Carlsen’s move. The g-pawn stays as bait; Black’s king spends its moves eating it while White wins a5 and queens the a-pawn.",
-      "startFen": "8/8/8/p4k2/P7/5KP1/8/8 w - - 1 64",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
+      "distinctnessNote": "Example 3, experiment: a3 lets Black answer a4, fixing the queenside. White cannot create the passer, and Black’s king invades the kingside and queens.",
+      "startFen": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Ke3",
-          "moveUci": "f3e3",
-          "fenBefore": "8/8/8/p4k2/P7/5KP1/8/8 w - - 1 64",
-          "fenAfter": "8/8/8/p4k2/P7/4K1P1/8/8 b - - 2 64",
+          "moveSan": "a3",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
+          "fenAfter": "8/8/4k1p1/p3p1Pp/4K2P/P7/1P6/8 b - - 0 1",
           "acceptedMoves": [
-            "f3g2",
-            "f3f2",
-            "f3e2",
-            "f3e3"
+            "a2a3"
           ],
-          "coachText": "Same position.\n\nLeave the g-pawn where it is. It is bait: if Black’s king goes to take it, it is far from the queenside.\n\nStart walking to a5 now.\n\nPlay Ke3.",
+          "coachText": "A new position. You want to create an outside passer with a3 and b4.\n\nTest the natural move order.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
-                "from": "f3",
-                "to": "e3",
+                "from": "a2",
+                "to": "a3",
                 "color": "green"
               },
               {
-                "from": "e3",
-                "to": "a5",
-                "color": "blue"
+                "from": "a5",
+                "to": "a4",
+                "color": "red"
               }
             ],
-            "note": "Blue is your king’s road to the real target."
-          },
-          "refutations": {
-            "g3g4": {
-              "text": "You tested this already.\n\nBlack takes on g4 and gets back to the queenside in time.",
-              "reply": "f5g5"
-            }
+            "note": "Red shows Black’s answer."
           }
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "f5g4",
-          "fenBefore": "8/8/8/p4k2/P7/4K1P1/8/8 b - - 2 64",
-          "fenAfter": "8/8/8/p7/P5k1/4K1P1/8/8 w - - 3 65"
+          "moveSan": "a4",
+          "moveUci": "a5a4",
+          "fenBefore": "8/8/4k1p1/p3p1Pp/4K2P/P7/1P6/8 b - - 0 1",
+          "fenAfter": "8/8/4k1p1/4p1Pp/p3K2P/P7/1P6/8 w - - 0 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "e3d4",
-          "fenBefore": "8/8/8/p7/P5k1/4K1P1/8/8 w - - 3 65",
-          "fenAfter": "8/8/8/p7/P2K2k1/6P1/8/8 b - - 4 65",
+          "moveSan": "Ke3",
+          "moveUci": "e4e3",
+          "fenBefore": "8/8/4k1p1/4p1Pp/p3K2P/P7/1P6/8 w - - 0 2",
+          "fenAfter": "8/8/4k1p1/4p1Pp/p6P/P3K3/1P6/8 b - - 1 2",
           "acceptedMoves": [
-            "e3d4",
-            "e3f2",
-            "e3d3"
+            "e4e3"
           ],
-          "coachText": "Black’s king went for the bait.\n\nKeep walking.\n\nPlay Kd4.",
+          "coachText": "Black answered a4, fixing your queenside pawns: b4 now runs into an en passant capture.\n\nYou cannot create the passer. Black’s king is coming.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
-                "from": "e3",
-                "to": "d4",
+                "from": "e4",
+                "to": "e3",
                 "color": "green"
               }
-            ],
-            "note": ""
+            ]
           }
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kxg3",
-          "moveUci": "g4g3",
-          "fenBefore": "8/8/8/p7/P2K2k1/6P1/8/8 b - - 4 65",
-          "fenAfter": "8/8/8/p7/P2K4/6k1/8/8 w - - 0 66"
+          "moveSan": "Kf5",
+          "moveUci": "e6f5",
+          "fenBefore": "8/8/4k1p1/4p1Pp/p6P/P3K3/1P6/8 b - - 1 2",
+          "fenAfter": "8/8/6p1/4pkPp/p6P/P3K3/1P6/8 w - - 2 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "d4c5",
-          "fenBefore": "8/8/8/p7/P2K4/6k1/8/8 w - - 0 66",
-          "fenAfter": "8/8/8/p1K5/P7/6k1/8/8 b - - 1 66",
+          "moveSan": "Kf3",
+          "moveUci": "e3f3",
+          "fenBefore": "8/8/6p1/4pkPp/p6P/P3K3/1P6/8 w - - 2 3",
+          "fenAfter": "8/8/6p1/4pkPp/p6P/P4K2/1P6/8 b - - 3 3",
           "acceptedMoves": [
-            "d4c5",
-            "d4c4"
+            "e3f3"
           ],
-          "coachText": "Black took the g-pawn on g3, far from the queenside.\n\nPlay Kc5.",
+          "coachText": "Play Kf3.",
           "visuals": {
             "arrows": [
               {
-                "from": "d4",
-                "to": "c5",
+                "from": "e3",
+                "to": "f3",
                 "color": "green"
               }
-            ],
-            "note": ""
+            ]
           }
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kf4",
-          "moveUci": "g3f4",
-          "fenBefore": "8/8/8/p1K5/P7/6k1/8/8 b - - 1 66",
-          "fenAfter": "8/8/8/p1K5/P4k2/8/8/8 w - - 2 67"
+          "moveSan": "e4+",
+          "moveUci": "e5e4",
+          "fenBefore": "8/8/6p1/4pkPp/p6P/P4K2/1P6/8 b - - 3 3",
+          "fenAfter": "8/8/6p1/5kPp/p3p2P/P4K2/1P6/8 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "c5b5",
-          "fenBefore": "8/8/8/p1K5/P4k2/8/8/8 w - - 2 67",
-          "fenAfter": "8/8/8/pK6/P4k2/8/8/8 b - - 3 67",
+          "moveSan": "Ke3",
+          "moveUci": "f3e3",
+          "fenBefore": "8/8/6p1/5kPp/p3p2P/P4K2/1P6/8 w - - 0 4",
+          "fenAfter": "8/8/6p1/5kPp/p3p2P/P3K3/1P6/8 b - - 1 4",
           "acceptedMoves": [
-            "c5b6",
-            "c5b5"
+            "f3e3"
           ],
-          "coachText": "Black’s king is racing back, but it is too far away.\n\nPlay Kb5.",
+          "coachText": "Black pushed with check.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
-                "from": "c5",
-                "to": "b5",
+                "from": "f3",
+                "to": "e3",
                 "color": "green"
               }
             ]
@@ -13001,379 +13357,497 @@
           "ply": 8,
           "mover": "black",
           "moveSan": "Ke5",
-          "moveUci": "f4e5",
-          "fenBefore": "8/8/8/pK6/P4k2/8/8/8 b - - 3 67",
-          "fenAfter": "8/8/8/pK2k3/P7/8/8/8 w - - 4 68"
+          "moveUci": "f5e5",
+          "fenBefore": "8/8/6p1/5kPp/p3p2P/P3K3/1P6/8 b - - 1 4",
+          "fenAfter": "8/8/6p1/4k1Pp/p3p2P/P3K3/1P6/8 w - - 2 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kxa5",
-          "moveUci": "b5a5",
-          "fenBefore": "8/8/8/pK2k3/P7/8/8/8 w - - 4 68",
-          "fenAfter": "8/8/8/K3k3/P7/8/8/8 b - - 0 68",
+          "moveSan": "Ke2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/6p1/4k1Pp/p3p2P/P3K3/1P6/8 w - - 2 5",
+          "fenAfter": "8/8/6p1/4k1Pp/p3p2P/P7/1P2K3/8 b - - 3 5",
           "acceptedMoves": [
-            "b5a5"
+            "e3e2"
           ],
-          "coachText": "Take the pawn.\n\nPlay Kxa5.",
+          "coachText": "Play Ke2.",
           "visuals": {
             "arrows": [
               {
-                "from": "b5",
-                "to": "a5",
+                "from": "e3",
+                "to": "e2",
                 "color": "green"
               }
-            ],
-            "note": "Green takes the pawn."
+            ]
           }
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "e5d6",
-          "fenBefore": "8/8/8/K3k3/P7/8/8/8 b - - 0 68",
-          "fenAfter": "8/8/3k4/K7/P7/8/8/8 w - - 1 69"
+          "moveSan": "Kf4",
+          "moveUci": "e5f4",
+          "fenBefore": "8/8/6p1/4k1Pp/p3p2P/P7/1P2K3/8 b - - 3 5",
+          "fenAfter": "8/8/6p1/6Pp/p3pk1P/P7/1P2K3/8 w - - 4 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a5b6",
-          "fenBefore": "8/8/3k4/K7/P7/8/8/8 w - - 1 69",
-          "fenAfter": "8/8/1K1k4/8/P7/8/8/8 b - - 2 69",
+          "moveSan": "Kf2",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/6p1/6Pp/p3pk1P/P7/1P2K3/8 w - - 4 6",
+          "fenAfter": "8/8/6p1/6Pp/p3pk1P/P7/1P3K2/8 b - - 5 6",
           "acceptedMoves": [
-            "a5b6"
+            "e2f2"
           ],
-          "coachText": "Get your king in front of your pawn.\n\nPlay Kb6.",
+          "coachText": "Black’s king is entering your kingside.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
-                "from": "a5",
-                "to": "b6",
+                "from": "e2",
+                "to": "f2",
                 "color": "green"
               }
-            ],
-            "note": "Green puts your king in front of the pawn."
+            ]
           }
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "d6d7",
-          "fenBefore": "8/8/1K1k4/8/P7/8/8/8 b - - 2 69",
-          "fenAfter": "8/3k4/1K6/8/P7/8/8/8 w - - 3 70"
+          "moveSan": "Kg4",
+          "moveUci": "f4g4",
+          "fenBefore": "8/8/6p1/6Pp/p3pk1P/P7/1P3K2/8 b - - 5 6",
+          "fenAfter": "8/8/6p1/6Pp/p3p1kP/P7/1P3K2/8 w - - 6 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/3k4/1K6/8/P7/8/8/8 w - - 3 70",
-          "fenAfter": "8/1K1k4/8/8/P7/8/8/8 b - - 4 70",
+          "moveSan": "Kg2",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/6p1/6Pp/p3p1kP/P7/1P3K2/8 w - - 6 7",
+          "fenAfter": "8/8/6p1/6Pp/p3p1kP/P7/1P4K1/8 b - - 7 7",
           "acceptedMoves": [
-            "b6b7"
+            "f2g2"
           ],
-          "coachText": "Black’s king is heading for c7 and c8.\n\nTake those squares away. This is the only winning move.\n\nPlay Kb7.",
+          "coachText": "Play Kg2.",
           "visuals": {
             "arrows": [
               {
-                "from": "b6",
-                "to": "b7",
+                "from": "f2",
+                "to": "g2",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c7",
-                "color": "blue"
-              },
-              {
-                "square": "c8",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue shows the squares your king takes from Black’s king."
+            ]
           }
         },
         {
           "ply": 14,
           "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "d7d6",
-          "fenBefore": "8/1K1k4/8/8/P7/8/8/8 b - - 4 70",
-          "fenAfter": "8/1K6/3k4/8/P7/8/8/8 w - - 5 71"
+          "moveSan": "Kxh4",
+          "moveUci": "g4h4",
+          "fenBefore": "8/8/6p1/6Pp/p3p1kP/P7/1P4K1/8 b - - 7 7",
+          "fenAfter": "8/8/6p1/6Pp/p3p2k/P7/1P4K1/8 w - - 0 8"
         },
         {
           "ply": 15,
           "mover": "white",
-          "moveSan": "a5",
-          "moveUci": "a4a5",
-          "fenBefore": "8/1K6/3k4/8/P7/8/8/8 w - - 5 71",
-          "fenAfter": "8/1K6/3k4/P7/8/8/8/8 b - - 0 71",
+          "moveSan": "Kf2",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/6p1/6Pp/p3p2k/P7/1P4K1/8 w - - 0 8",
+          "fenAfter": "8/8/6p1/6Pp/p3p2k/P7/1P3K2/8 b - - 1 8",
           "acceptedMoves": [
-            "b7b6",
-            "a4a5"
+            "g2f2"
           ],
-          "coachText": "Your king controls the queening path. Push.\n\nPlay a5.",
+          "coachText": "Black took h4.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
-                "from": "a4",
-                "to": "a5",
+                "from": "g2",
+                "to": "f2",
                 "color": "green"
               }
-            ],
-            "note": "Green advances the pawn."
+            ]
           }
         },
         {
           "ply": 16,
           "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d6c5",
-          "fenBefore": "8/1K6/3k4/P7/8/8/8/8 b - - 0 71",
-          "fenAfter": "8/1K6/8/P1k5/8/8/8/8 w - - 1 72"
+          "moveSan": "Kxg5",
+          "moveUci": "h4g5",
+          "fenBefore": "8/8/6p1/6Pp/p3p2k/P7/1P3K2/8 b - - 1 8",
+          "fenAfter": "8/8/6p1/6kp/p3p3/P7/1P3K2/8 w - - 0 9"
         },
         {
           "ply": 17,
           "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "8/1K6/8/P1k5/8/8/8/8 w - - 1 72",
-          "fenAfter": "8/1K6/P7/2k5/8/8/8/8 b - - 0 72",
+          "moveSan": "Ke2",
+          "moveUci": "f2e2",
+          "fenBefore": "8/8/6p1/6kp/p3p3/P7/1P3K2/8 w - - 0 9",
+          "fenAfter": "8/8/6p1/6kp/p3p3/P7/1P2K3/8 b - - 1 9",
           "acceptedMoves": [
-            "a5a6"
+            "f2e2"
           ],
-          "coachText": "Push again.\n\nPlay a6.",
+          "coachText": "Black took g5 too.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
-                "from": "a5",
-                "to": "a6",
+                "from": "f2",
+                "to": "e2",
                 "color": "green"
               }
-            ],
-            "note": "Green advances the pawn."
+            ]
           }
         },
         {
           "ply": 18,
           "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "c5b5",
-          "fenBefore": "8/1K6/P7/2k5/8/8/8/8 b - - 0 72",
-          "fenAfter": "8/1K6/P7/1k6/8/8/8/8 w - - 1 73"
+          "moveSan": "Kf4",
+          "moveUci": "g5f4",
+          "fenBefore": "8/8/6p1/6kp/p3p3/P7/1P2K3/8 b - - 1 9",
+          "fenAfter": "8/8/6p1/7p/p3pk2/P7/1P2K3/8 w - - 2 10"
         },
         {
           "ply": 19,
           "mover": "white",
-          "moveSan": "a7",
-          "moveUci": "a6a7",
-          "fenBefore": "8/1K6/P7/1k6/8/8/8/8 w - - 1 73",
-          "fenAfter": "8/PK6/8/1k6/8/8/8/8 b - - 0 73",
+          "moveSan": "Kf2",
+          "moveUci": "e2f2",
+          "fenBefore": "8/8/6p1/7p/p3pk2/P7/1P2K3/8 w - - 2 10",
+          "fenAfter": "8/8/6p1/7p/p3pk2/P7/1P3K2/8 b - - 3 10",
           "acceptedMoves": [
-            "b7a7",
-            "a6a7"
+            "e2f2"
           ],
-          "coachText": "Push again.\n\nPlay a7.",
+          "coachText": "Play Kf2.",
           "visuals": {
             "arrows": [
               {
-                "from": "a6",
-                "to": "a7",
+                "from": "e2",
+                "to": "f2",
                 "color": "green"
               }
-            ],
-            "note": "Green advances the pawn."
+            ]
           }
         },
         {
           "ply": 20,
           "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "b5c5",
-          "fenBefore": "8/PK6/8/1k6/8/8/8/8 b - - 0 73",
-          "fenAfter": "8/PK6/8/2k5/8/8/8/8 w - - 1 74"
+          "moveSan": "g5",
+          "moveUci": "g6g5",
+          "fenBefore": "8/8/6p1/7p/p3pk2/P7/1P3K2/8 b - - 3 10",
+          "fenAfter": "8/8/8/6pp/p3pk2/P7/1P3K2/8 w - - 0 11"
         },
         {
           "ply": 21,
           "mover": "white",
-          "moveSan": "a8=Q",
-          "moveUci": "a7a8q",
-          "fenBefore": "8/PK6/8/2k5/8/8/8/8 w - - 1 74",
-          "fenAfter": "Q7/1K6/8/2k5/8/8/8/8 b - - 0 74",
+          "moveSan": "Kg2",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/6pp/p3pk2/P7/1P3K2/8 w - - 0 11",
+          "fenAfter": "8/8/8/6pp/p3pk2/P7/1P4K1/8 b - - 1 11",
           "acceptedMoves": [
-            "a7a8r",
-            "a7a8q",
-            "b7a8",
-            "b7b8",
-            "b7c8",
-            "b7c7",
-            "b7a6"
+            "f2g2"
           ],
-          "coachText": "Promote.\n\nPlay a8=Q.",
+          "coachText": "Play Kg2.",
           "visuals": {
             "arrows": [
               {
-                "from": "a7",
-                "to": "a8",
+                "from": "f2",
+                "to": "g2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "g4",
+          "moveUci": "g5g4",
+          "fenBefore": "8/8/8/6pp/p3pk2/P7/1P4K1/8 b - - 1 11",
+          "fenAfter": "8/8/8/7p/p3pkp1/P7/1P4K1/8 w - - 0 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Kf2",
+          "moveUci": "g2f2",
+          "fenBefore": "8/8/8/7p/p3pkp1/P7/1P4K1/8 w - - 0 12",
+          "fenAfter": "8/8/8/7p/p3pkp1/P7/1P3K2/8 b - - 1 12",
+          "acceptedMoves": [
+            "g2f2"
+          ],
+          "coachText": "Play Kf2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "f2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "g3+",
+          "moveUci": "g4g3",
+          "fenBefore": "8/8/8/7p/p3pkp1/P7/1P3K2/8 b - - 1 12",
+          "fenAfter": "8/8/8/7p/p3pk2/P5p1/1P3K2/8 w - - 0 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "f2g2",
+          "fenBefore": "8/8/8/7p/p3pk2/P5p1/1P3K2/8 w - - 0 13",
+          "fenAfter": "8/8/8/7p/p3pk2/P5p1/1P4K1/8 b - - 1 13",
+          "acceptedMoves": [
+            "f2g2"
+          ],
+          "coachText": "Play Kg2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f2",
+                "to": "g2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 26,
+          "mover": "black",
+          "moveSan": "e3",
+          "moveUci": "e4e3",
+          "fenBefore": "8/8/8/7p/p3pk2/P5p1/1P4K1/8 b - - 1 13",
+          "fenAfter": "8/8/8/7p/p4k2/P3p1p1/1P4K1/8 w - - 0 14"
+        },
+        {
+          "ply": 27,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "g2f1",
+          "fenBefore": "8/8/8/7p/p4k2/P3p1p1/1P4K1/8 w - - 0 14",
+          "fenAfter": "8/8/8/7p/p4k2/P3p1p1/1P6/5K2 b - - 1 14",
+          "acceptedMoves": [
+            "g2f1"
+          ],
+          "coachText": "Play Kf1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "f1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 28,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "f4f3",
+          "fenBefore": "8/8/8/7p/p4k2/P3p1p1/1P6/5K2 b - - 1 14",
+          "fenAfter": "8/8/8/7p/p7/P3pkp1/1P6/5K2 w - - 2 15"
+        },
+        {
+          "ply": 29,
+          "mover": "white",
+          "moveSan": "Kg1",
+          "moveUci": "f1g1",
+          "fenBefore": "8/8/8/7p/p7/P3pkp1/1P6/5K2 w - - 2 15",
+          "fenAfter": "8/8/8/7p/p7/P3pkp1/1P6/6K1 b - - 3 15",
+          "acceptedMoves": [
+            "f1g1"
+          ],
+          "coachText": "Play Kg1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f1",
+                "to": "g1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 30,
+          "mover": "black",
+          "moveSan": "e2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/7p/p7/P3pkp1/1P6/6K1 b - - 3 15",
+          "fenAfter": "8/8/8/7p/p7/P4kp1/1P2p3/6K1 w - - 0 16"
+        },
+        {
+          "ply": 31,
+          "mover": "white",
+          "moveSan": "Kh1",
+          "moveUci": "g1h1",
+          "fenBefore": "8/8/8/7p/p7/P4kp1/1P2p3/6K1 w - - 0 16",
+          "fenAfter": "8/8/8/7p/p7/P4kp1/1P2p3/7K b - - 1 16",
+          "acceptedMoves": [
+            "g1h1"
+          ],
+          "coachText": "Too late.\n\nPlay Kh1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g1",
+                "to": "h1",
                 "color": "green"
               }
             ],
-            "note": "Green promotes the pawn."
+            "squares": [
+              {
+                "square": "e1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the promotion square."
           }
+        },
+        {
+          "ply": 32,
+          "mover": "black",
+          "moveSan": "e1=Q#",
+          "moveUci": "e2e1q",
+          "fenBefore": "8/8/8/7p/p7/P4kp1/1P2p3/7K b - - 1 16",
+          "fenAfter": "8/8/8/7p/p7/P4kp1/1P6/4q2K w - - 0 17"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win. Navara resigned after Ke3.\n\nYour g-pawn never moved. It won the game by being taken.\n\nAsk: has the outside passer done its job? If the enemy king is going after it, your king should be going somewhere else.",
+      "completionText": "Black queens with checkmate.\n\nDo not rush your plan when the opponent has a move like a4 that stops it.",
       "sequenceId": "outside-passer-1",
-      "sequenceIndex": 2,
-      "sequenceCount": 5,
-      "variants": [],
-      "verified": "tablebase"
+      "sequenceIndex": 3,
+      "sequenceCount": 7,
+      "variants": []
     },
     {
-      "id": "outside-passer-3",
+      "id": "outside-passer-4",
       "name": "Outside Passed Pawns",
-      "techniqueSummary": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
-      "distinctnessNote": "One variable changed: the passer is on h3, one file further out. Guarding it with the king draws; walking to the queenside still wins.",
-      "startFen": "8/8/8/p4k2/P7/5K1P/8/8 w - - 0 1",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
+      "distinctnessNote": "Example 3, the fix: b3 first, so ...a4 no longer fixes both pawns. Then a3 and b4 create the outside passer, and White wins.",
+      "startFen": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Ke3",
-          "moveUci": "f3e3",
-          "fenBefore": "8/8/8/p4k2/P7/5K1P/8/8 w - - 0 1",
-          "fenAfter": "8/8/8/p4k2/P7/4K2P/8/8 b - - 1 1",
+          "moveSan": "b3",
+          "moveUci": "b2b3",
+          "fenBefore": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
+          "fenAfter": "8/8/4k1p1/p3p1Pp/4K2P/1P6/P7/8 b - - 0 1",
           "acceptedMoves": [
-            "f3f2",
-            "f3e2",
-            "f3e3",
-            "h3h4"
+            "b2b3"
           ],
-          "coachText": "One thing changed: your passer is on h3, one file further out.\n\nGuarding it with your king would only draw. Your king belongs on the queenside.\n\nPlay Ke3.",
+          "coachText": "Same position.\n\nStop Black’s idea first: after b3, a4 no longer fixes your pawns.\n\nPlay b3.",
           "visuals": {
             "arrows": [
               {
-                "from": "f3",
-                "to": "e3",
+                "from": "b2",
+                "to": "b3",
                 "color": "green"
-              },
-              {
-                "from": "e3",
-                "to": "a5",
-                "color": "blue"
               }
             ],
-            "note": "Blue is your road to a5."
+            "squares": [
+              {
+                "square": "a4",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is a4, the square Black wanted."
           },
           "refutations": {
-            "f3g3": {
-              "text": "Your king is guarding the bait instead of using it.\n\nThis only draws.",
-              "reply": "f5g5"
+            "a2a3": {
+              "text": "You tested this already.\n\nBlack answers a4 and fixes your queenside pawns.",
+              "reply": "a5a4"
             }
           }
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Kg5",
-          "moveUci": "f5g5",
-          "fenBefore": "8/8/8/p4k2/P7/4K2P/8/8 b - - 1 1",
-          "fenAfter": "8/8/8/p5k1/P7/4K2P/8/8 w - - 2 2"
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/4k1p1/p3p1Pp/4K2P/1P6/P7/8 b - - 0 1",
+          "fenAfter": "8/8/3k2p1/p3p1Pp/4K2P/1P6/P7/8 w - - 1 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kd4",
-          "moveUci": "e3d4",
-          "fenBefore": "8/8/8/p5k1/P7/4K2P/8/8 w - - 2 2",
-          "fenAfter": "8/8/8/p5k1/P2K4/7P/8/8 b - - 3 2",
+          "moveSan": "a3",
+          "moveUci": "a2a3",
+          "fenBefore": "8/8/3k2p1/p3p1Pp/4K2P/1P6/P7/8 w - - 1 2",
+          "fenAfter": "8/8/3k2p1/p3p1Pp/4K2P/PP6/8/8 b - - 0 2",
           "acceptedMoves": [
-            "e3d4",
-            "e3e4",
-            "e3e2",
-            "e3d2",
-            "e3d3"
+            "a2a3"
           ],
-          "coachText": "Black’s king goes after the bait.\n\nPlay Kd4.",
+          "coachText": "Now a3 is safe.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
-                "from": "e3",
-                "to": "d4",
+                "from": "a2",
+                "to": "a3",
                 "color": "green"
               }
-            ],
-            "note": "Green heads for the queenside."
+            ]
           }
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Kh4",
-          "moveUci": "g5h4",
-          "fenBefore": "8/8/8/p5k1/P2K4/7P/8/8 b - - 3 2",
-          "fenAfter": "8/8/8/p7/P2K3k/7P/8/8 w - - 4 3"
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/8/3k2p1/p3p1Pp/4K2P/PP6/8/8 b - - 0 2",
+          "fenAfter": "8/8/4k1p1/p3p1Pp/4K2P/PP6/8/8 w - - 1 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kc5",
-          "moveUci": "d4c5",
-          "fenBefore": "8/8/8/p7/P2K3k/7P/8/8 w - - 4 3",
-          "fenAfter": "8/8/8/p1K5/P6k/7P/8/8 b - - 5 3",
+          "moveSan": "b4",
+          "moveUci": "b3b4",
+          "fenBefore": "8/8/4k1p1/p3p1Pp/4K2P/PP6/8/8 w - - 1 3",
+          "fenAfter": "8/8/4k1p1/p3p1Pp/1P2K2P/P7/8/8 b - - 0 3",
           "acceptedMoves": [
-            "d4c5",
-            "d4d5",
-            "d4d3",
-            "d4c3",
-            "d4c4"
+            "b3b4"
           ],
-          "coachText": "Keep walking toward a5.\n\nPlay Kc5.",
+          "coachText": "Make the exchange.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
-                "from": "d4",
-                "to": "c5",
+                "from": "b3",
+                "to": "b4",
                 "color": "green"
               }
-            ],
-            "note": ""
+            ]
           }
         },
         {
           "ply": 6,
           "mover": "black",
-          "moveSan": "Kxh3",
-          "moveUci": "h4h3",
-          "fenBefore": "8/8/8/p1K5/P6k/7P/8/8 b - - 5 3",
-          "fenAfter": "8/8/8/p1K5/P7/7k/8/8 w - - 0 4"
+          "moveSan": "axb4",
+          "moveUci": "a5b4",
+          "fenBefore": "8/8/4k1p1/p3p1Pp/1P2K2P/P7/8/8 b - - 0 3",
+          "fenAfter": "8/8/4k1p1/4p1Pp/1p2K2P/P7/8/8 w - - 0 4"
         },
         {
           "ply": 7,
           "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "c5b5",
-          "fenBefore": "8/8/8/p1K5/P7/7k/8/8 w - - 0 4",
-          "fenAfter": "8/8/8/pK6/P7/7k/8/8 b - - 1 4",
+          "moveSan": "axb4",
+          "moveUci": "a3b4",
+          "fenBefore": "8/8/4k1p1/4p1Pp/1p2K2P/P7/8/8 w - - 0 4",
+          "fenAfter": "8/8/4k1p1/4p1Pp/1P2K2P/8/8/8 b - - 0 4",
           "acceptedMoves": [
-            "c5b6",
-            "c5c6",
-            "c5c4",
-            "c5b5"
+            "a3b4"
           ],
-          "coachText": "Black took the h-pawn in the corner.\n\nPlay Kb5.",
+          "coachText": "Recapture, and your b-pawn is the outside passer.\n\nPlay axb4.",
           "visuals": {
             "arrows": [
               {
-                "from": "c5",
-                "to": "b5",
+                "from": "a3",
+                "to": "b4",
                 "color": "green"
               }
             ]
@@ -13382,131 +13856,356 @@
         {
           "ply": 8,
           "mover": "black",
-          "moveSan": "Kg4",
-          "moveUci": "h3g4",
-          "fenBefore": "8/8/8/pK6/P7/7k/8/8 b - - 1 4",
-          "fenAfter": "8/8/8/pK6/P5k1/8/8/8 w - - 2 5"
+          "moveSan": "Kd6",
+          "moveUci": "e6d6",
+          "fenBefore": "8/8/4k1p1/4p1Pp/1P2K2P/8/8/8 b - - 0 4",
+          "fenAfter": "8/8/3k2p1/4p1Pp/1P2K2P/8/8/8 w - - 1 5"
         },
         {
           "ply": 9,
           "mover": "white",
-          "moveSan": "Kxa5",
-          "moveUci": "b5a5",
-          "fenBefore": "8/8/8/pK6/P5k1/8/8/8 w - - 2 5",
-          "fenAfter": "8/8/8/K7/P5k1/8/8/8 b - - 0 5",
+          "moveSan": "b5",
+          "moveUci": "b4b5",
+          "fenBefore": "8/8/3k2p1/4p1Pp/1P2K2P/8/8/8 w - - 1 5",
+          "fenAfter": "8/8/3k2p1/1P2p1Pp/4K2P/8/8/8 b - - 0 5",
           "acceptedMoves": [
-            "b5a6",
-            "b5b6",
-            "b5a5"
+            "b4b5"
           ],
-          "coachText": "Take the pawn.\n\nPlay Kxa5.",
+          "coachText": "Push the decoy.\n\nPlay b5.",
           "visuals": {
             "arrows": [
               {
-                "from": "b5",
-                "to": "a5",
+                "from": "b4",
+                "to": "b5",
                 "color": "green"
               }
-            ],
-            "note": "Green takes the pawn."
+            ]
           }
         },
         {
           "ply": 10,
           "mover": "black",
-          "moveSan": "Kf5",
-          "moveUci": "g4f5",
-          "fenBefore": "8/8/8/K7/P5k1/8/8/8 b - - 0 5",
-          "fenAfter": "8/8/8/K4k2/P7/8/8/8 w - - 1 6"
+          "moveSan": "Kc5",
+          "moveUci": "d6c5",
+          "fenBefore": "8/8/3k2p1/1P2p1Pp/4K2P/8/8/8 b - - 0 5",
+          "fenAfter": "8/8/6p1/1Pk1p1Pp/4K2P/8/8/8 w - - 1 6"
         },
         {
           "ply": 11,
           "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "a5b6",
-          "fenBefore": "8/8/8/K4k2/P7/8/8/8 w - - 1 6",
-          "fenAfter": "8/8/1K6/5k2/P7/8/8/8 b - - 2 6",
+          "moveSan": "Kxe5",
+          "moveUci": "e4e5",
+          "fenBefore": "8/8/6p1/1Pk1p1Pp/4K2P/8/8/8 w - - 1 6",
+          "fenAfter": "8/8/6p1/1Pk1K1Pp/7P/8/8/8 b - - 0 6",
           "acceptedMoves": [
-            "a5a6",
-            "a5b6",
-            "a5b5"
+            "e4e5"
           ],
-          "coachText": "Get in front of your pawn.\n\nPlay Kb6.",
+          "coachText": "Black’s king went after it. Take e5.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
-                "from": "a5",
-                "to": "b6",
+                "from": "e4",
+                "to": "e5",
                 "color": "green"
               }
-            ],
-            "note": "Green puts your king in front of the pawn."
+            ]
           }
         },
         {
           "ply": 12,
           "mover": "black",
-          "moveSan": "Ke6",
-          "moveUci": "f5e6",
-          "fenBefore": "8/8/1K6/5k2/P7/8/8/8 b - - 2 6",
-          "fenAfter": "8/8/1K2k3/8/P7/8/8/8 w - - 3 7"
+          "moveSan": "Kxb5",
+          "moveUci": "c5b5",
+          "fenBefore": "8/8/6p1/1Pk1K1Pp/7P/8/8/8 b - - 0 6",
+          "fenAfter": "8/8/6p1/1k2K1Pp/7P/8/8/8 w - - 0 7"
         },
         {
           "ply": 13,
           "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "8/8/1K2k3/8/P7/8/8/8 w - - 3 7",
-          "fenAfter": "8/1K6/4k3/8/P7/8/8/8 b - - 4 7",
+          "moveSan": "Kf6",
+          "moveUci": "e5f6",
+          "fenBefore": "8/8/6p1/1k2K1Pp/7P/8/8/8 w - - 0 7",
+          "fenAfter": "8/8/5Kp1/1k4Pp/7P/8/8/8 b - - 1 7",
           "acceptedMoves": [
-            "b6a7",
-            "b6b7",
-            "b6c7",
-            "b6c6",
-            "b6a6",
-            "a4a5"
+            "e5f6"
           ],
-          "coachText": "Keep Black’s king away from c7 and c8.\n\nPlay Kb7.",
+          "coachText": "Go for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
-                "from": "b6",
-                "to": "b7",
+                "from": "e5",
+                "to": "f6",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c7",
-                "color": "blue"
-              },
-              {
-                "square": "c8",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue shows the squares your king takes from Black’s king."
+            ]
           }
         },
         {
           "ply": 14,
           "mover": "black",
-          "moveSan": "Kd7",
-          "moveUci": "e6d7",
-          "fenBefore": "8/1K6/4k3/8/P7/8/8/8 b - - 4 7",
-          "fenAfter": "8/1K1k4/8/8/P7/8/8/8 w - - 5 8"
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "8/8/5Kp1/1k4Pp/7P/8/8/8 b - - 1 7",
+          "fenAfter": "8/8/5Kp1/2k3Pp/7P/8/8/8 w - - 2 8"
         },
         {
           "ply": 15,
           "mover": "white",
+          "moveSan": "Kxg6",
+          "moveUci": "f6g6",
+          "fenBefore": "8/8/5Kp1/2k3Pp/7P/8/8/8 w - - 2 8",
+          "fenAfter": "8/8/6K1/2k3Pp/7P/8/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "f6g6"
+          ],
+          "coachText": "Take g6.\n\nPlay Kxg6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "g6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "c5c4",
+          "fenBefore": "8/8/6K1/2k3Pp/7P/8/8/8 b - - 0 8",
+          "fenAfter": "8/8/6K1/6Pp/2k4P/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kf7",
+          "moveUci": "g6f7",
+          "fenBefore": "8/8/6K1/6Pp/2k4P/8/8/8 w - - 1 9",
+          "fenAfter": "8/5K2/8/6Pp/2k4P/8/8/8 b - - 2 9",
+          "acceptedMoves": [
+            "g6f7"
+          ],
+          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "f7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "g8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the promotion square."
+          }
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "8/5K2/8/6Pp/2k4P/8/8/8 b - - 2 9",
+          "fenAfter": "8/5K2/8/3k2Pp/7P/8/8/8 w - - 3 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/5K2/8/3k2Pp/7P/8/8/8 w - - 3 10",
+          "fenAfter": "8/5K2/6P1/3k3p/7P/8/8/8 b - - 0 10",
+          "acceptedMoves": [
+            "g5g6"
+          ],
+          "coachText": "Push.\n\nPlay g6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g5",
+                "to": "g6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/5K2/6P1/3k3p/7P/8/8/8 b - - 0 10",
+          "fenAfter": "8/5K2/6P1/4k2p/7P/8/8/8 w - - 1 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/5K2/6P1/4k2p/7P/8/8/8 w - - 1 11",
+          "fenAfter": "8/5KP1/8/4k2p/7P/8/8/8 b - - 0 11",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "Keep pushing.\n\nPlay g7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e5f5",
+          "fenBefore": "8/5KP1/8/4k2p/7P/8/8/8 b - - 0 11",
+          "fenAfter": "8/5KP1/8/5k1p/7P/8/8/8 w - - 1 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "g8=Q",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/5KP1/8/5k1p/7P/8/8/8 w - - 1 12",
+          "fenAfter": "6Q1/5K2/8/5k1p/7P/8/8/8 b - - 0 12",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "coachText": "Promote.\n\nPlay g8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "g8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nStop the opponent’s idea before you start your own plan.",
+      "sequenceId": "outside-passer-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 7,
+      "variants": []
+    },
+    {
+      "id": "outside-passer-5",
+      "name": "Outside Passed Pawns",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
+      "distinctnessNote": "Example 4: c5+ sacrifices a pawn to deflect b6. White’s king takes c5 and c6, the a-pawn drags Black’s king to a5, and White wins the kingside race.",
+      "startFen": "8/8/1ppk2p1/6Pp/P1PK3P/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "c5+",
+          "moveUci": "c4c5",
+          "fenBefore": "8/8/1ppk2p1/6Pp/P1PK3P/8/8/8 w - - 0 1",
+          "fenAfter": "8/8/1ppk2p1/2P3Pp/P2K3P/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "A new position: nobody has a passed pawn on the queenside.\n\nCreate one with a pawn sacrifice that deflects the b6 pawn.\n\nPlay c5+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "c5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "bxc5+",
+          "moveUci": "b6c5",
+          "fenBefore": "8/8/1ppk2p1/2P3Pp/P2K3P/8/8/8 b - - 0 1",
+          "fenAfter": "8/8/2pk2p1/2p3Pp/P2K3P/8/8/8 w - - 0 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d4c4",
+          "fenBefore": "8/8/2pk2p1/2p3Pp/P2K3P/8/8/8 w - - 0 2",
+          "fenAfter": "8/8/2pk2p1/2p3Pp/P1K4P/8/8/8 b - - 1 2",
+          "acceptedMoves": [
+            "d4c4"
+          ],
+          "coachText": "Black took with check.\n\nPlay Kc4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "c4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/8/2pk2p1/2p3Pp/P1K4P/8/8/8 b - - 1 2",
+          "fenAfter": "8/2k5/2p3p1/2p3Pp/P1K4P/8/8/8 w - - 2 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kxc5",
+          "moveUci": "c4c5",
+          "fenBefore": "8/2k5/2p3p1/2p3Pp/P1K4P/8/8/8 w - - 2 3",
+          "fenAfter": "8/2k5/2p3p1/2K3Pp/P6P/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "c4c5"
+          ],
+          "coachText": "Win the pawn back.\n\nPlay Kxc5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "c5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb7",
+          "moveUci": "c7b7",
+          "fenBefore": "8/2k5/2p3p1/2K3Pp/P6P/8/8/8 b - - 0 3",
+          "fenAfter": "8/1k6/2p3p1/2K3Pp/P6P/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
           "moveSan": "a5",
           "moveUci": "a4a5",
-          "fenBefore": "8/1K1k4/8/8/P7/8/8/8 w - - 5 8",
-          "fenAfter": "8/1K1k4/8/P7/8/8/8/8 b - - 0 8",
+          "fenBefore": "8/1k6/2p3p1/2K3Pp/P6P/8/8/8 w - - 1 4",
+          "fenAfter": "8/1k6/2p3p1/P1K3Pp/7P/8/8/8 b - - 0 4",
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Push.\n\nPlay a5.",
+          "coachText": "Now your a-pawn is the decoy.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
@@ -13514,124 +14213,295 @@
                 "to": "a5",
                 "color": "green"
               }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "b7a6",
+          "fenBefore": "8/1k6/2p3p1/P1K3Pp/7P/8/8/8 b - - 0 4",
+          "fenAfter": "8/8/k1p3p1/P1K3Pp/7P/8/8/8 w - - 1 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxc6",
+          "moveUci": "c5c6",
+          "fenBefore": "8/8/k1p3p1/P1K3Pp/7P/8/8/8 w - - 1 5",
+          "fenAfter": "8/8/k1K3p1/P5Pp/7P/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "c5c6"
+          ],
+          "coachText": "Black’s king went after it. Take c6.\n\nPlay Kxc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c5",
+                "to": "c6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kxa5",
+          "moveUci": "a6a5",
+          "fenBefore": "8/8/k1K3p1/P5Pp/7P/8/8/8 b - - 0 5",
+          "fenAfter": "8/8/2K3p1/k5Pp/7P/8/8/8 w - - 0 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/2K3p1/k5Pp/7P/8/8/8 w - - 0 6",
+          "fenAfter": "8/8/3K2p1/k5Pp/7P/8/8/8 b - - 1 6",
+          "acceptedMoves": [
+            "c6d6"
+          ],
+          "coachText": "Black took the a-pawn, but its king is on a5. Race to the kingside.\n\nPlay Kd6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "d6",
+                "color": "green"
+              },
+              {
+                "from": "d6",
+                "to": "g6",
+                "color": "blue"
+              }
             ],
-            "note": "Green advances the pawn."
+            "note": "Blue is your king’s road to the kingside."
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kb5",
+          "moveUci": "a5b5",
+          "fenBefore": "8/8/3K2p1/k5Pp/7P/8/8/8 b - - 1 6",
+          "fenAfter": "8/8/3K2p1/1k4Pp/7P/8/8/8 w - - 2 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ke6",
+          "moveUci": "d6e6",
+          "fenBefore": "8/8/3K2p1/1k4Pp/7P/8/8/8 w - - 2 7",
+          "fenAfter": "8/8/4K1p1/1k4Pp/7P/8/8/8 b - - 3 7",
+          "acceptedMoves": [
+            "d6e6"
+          ],
+          "coachText": "Play Ke6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d6",
+                "to": "e6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kc5",
+          "moveUci": "b5c5",
+          "fenBefore": "8/8/4K1p1/1k4Pp/7P/8/8/8 b - - 3 7",
+          "fenAfter": "8/8/4K1p1/2k3Pp/7P/8/8/8 w - - 4 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "8/8/4K1p1/2k3Pp/7P/8/8/8 w - - 4 8",
+          "fenAfter": "8/8/5Kp1/2k3Pp/7P/8/8/8 b - - 5 8",
+          "acceptedMoves": [
+            "e6f6"
+          ],
+          "coachText": "Play Kf6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e6",
+                "to": "f6",
+                "color": "green"
+              }
+            ]
           }
         },
         {
           "ply": 16,
           "mover": "black",
-          "moveSan": "Kd6",
-          "moveUci": "d7d6",
-          "fenBefore": "8/1K1k4/8/P7/8/8/8/8 b - - 0 8",
-          "fenAfter": "8/1K6/3k4/P7/8/8/8/8 w - - 1 9"
+          "moveSan": "Kd5",
+          "moveUci": "c5d5",
+          "fenBefore": "8/8/5Kp1/2k3Pp/7P/8/8/8 b - - 5 8",
+          "fenAfter": "8/8/5Kp1/3k2Pp/7P/8/8/8 w - - 6 9"
         },
         {
           "ply": 17,
           "mover": "white",
-          "moveSan": "a6",
-          "moveUci": "a5a6",
-          "fenBefore": "8/1K6/3k4/P7/8/8/8/8 w - - 1 9",
-          "fenAfter": "8/1K6/P2k4/8/8/8/8/8 b - - 0 9",
+          "moveSan": "Kxg6",
+          "moveUci": "f6g6",
+          "fenBefore": "8/8/5Kp1/3k2Pp/7P/8/8/8 w - - 6 9",
+          "fenAfter": "8/8/6K1/3k2Pp/7P/8/8/8 b - - 0 9",
           "acceptedMoves": [
-            "b7b8",
-            "b7b6",
-            "a5a6"
+            "f6g6"
           ],
-          "coachText": "Push again.\n\nPlay a6.",
+          "coachText": "Take g6.\n\nPlay Kxg6.",
           "visuals": {
             "arrows": [
               {
-                "from": "a5",
-                "to": "a6",
+                "from": "f6",
+                "to": "g6",
                 "color": "green"
               }
-            ],
-            "note": "Green advances the pawn."
+            ]
           }
         },
         {
           "ply": 18,
           "mover": "black",
-          "moveSan": "Kc5",
-          "moveUci": "d6c5",
-          "fenBefore": "8/1K6/P2k4/8/8/8/8/8 b - - 0 9",
-          "fenAfter": "8/1K6/P7/2k5/8/8/8/8 w - - 1 10"
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/8/6K1/3k2Pp/7P/8/8/8 b - - 0 9",
+          "fenAfter": "8/8/6K1/6Pp/2k4P/8/8/8 w - - 1 10"
         },
         {
           "ply": 19,
           "mover": "white",
-          "moveSan": "a7",
-          "moveUci": "a6a7",
-          "fenBefore": "8/1K6/P7/2k5/8/8/8/8 w - - 1 10",
-          "fenAfter": "8/PK6/8/2k5/8/8/8/8 b - - 0 10",
+          "moveSan": "Kf7",
+          "moveUci": "g6f7",
+          "fenBefore": "8/8/6K1/6Pp/2k4P/8/8/8 w - - 1 10",
+          "fenAfter": "8/5K2/8/6Pp/2k4P/8/8/8 b - - 2 10",
           "acceptedMoves": [
-            "b7b8",
-            "b7c7",
-            "b7a7",
-            "a6a7"
+            "g6f7"
           ],
-          "coachText": "Push again.\n\nPlay a7.",
+          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
-                "from": "a6",
-                "to": "a7",
+                "from": "g6",
+                "to": "f7",
                 "color": "green"
               }
             ],
-            "note": "Green advances the pawn."
+            "squares": [
+              {
+                "square": "g8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is the promotion square."
           }
         },
         {
           "ply": 20,
           "mover": "black",
-          "moveSan": "Kb5",
-          "moveUci": "c5b5",
-          "fenBefore": "8/PK6/8/2k5/8/8/8/8 b - - 0 10",
-          "fenAfter": "8/PK6/8/1k6/8/8/8/8 w - - 1 11"
+          "moveSan": "Kd5",
+          "moveUci": "c4d5",
+          "fenBefore": "8/5K2/8/6Pp/2k4P/8/8/8 b - - 2 10",
+          "fenAfter": "8/5K2/8/3k2Pp/7P/8/8/8 w - - 3 11"
         },
         {
           "ply": 21,
           "mover": "white",
-          "moveSan": "a8=Q",
-          "moveUci": "a7a8q",
-          "fenBefore": "8/PK6/8/1k6/8/8/8/8 w - - 1 11",
-          "fenAfter": "Q7/1K6/8/1k6/8/8/8/8 b - - 0 11",
+          "moveSan": "g6",
+          "moveUci": "g5g6",
+          "fenBefore": "8/5K2/8/3k2Pp/7P/8/8/8 w - - 3 11",
+          "fenAfter": "8/5K2/6P1/3k3p/7P/8/8/8 b - - 0 11",
           "acceptedMoves": [
-            "a7a8r",
-            "a7a8q",
-            "b7a8",
-            "b7b8",
-            "b7c8",
-            "b7c7"
+            "g5g6"
           ],
-          "coachText": "Promote.\n\nPlay a8=Q.",
+          "coachText": "Push.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
-                "from": "a7",
-                "to": "a8",
+                "from": "g5",
+                "to": "g6",
                 "color": "green"
               }
-            ],
-            "note": "Green promotes the pawn."
+            ]
+          }
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "8/5K2/6P1/3k3p/7P/8/8/8 b - - 0 11",
+          "fenAfter": "8/5K2/6P1/4k2p/7P/8/8/8 w - - 1 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "g7",
+          "moveUci": "g6g7",
+          "fenBefore": "8/5K2/6P1/4k2p/7P/8/8/8 w - - 1 12",
+          "fenAfter": "8/5KP1/8/4k2p/7P/8/8/8 b - - 0 12",
+          "acceptedMoves": [
+            "g6g7"
+          ],
+          "coachText": "Keep pushing.\n\nPlay g7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g6",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kf5",
+          "moveUci": "e5f5",
+          "fenBefore": "8/5KP1/8/4k2p/7P/8/8/8 b - - 0 12",
+          "fenAfter": "8/5KP1/8/5k1p/7P/8/8/8 w - - 1 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "g8=Q",
+          "moveUci": "g7g8q",
+          "fenBefore": "8/5KP1/8/5k1p/7P/8/8/8 w - - 1 13",
+          "fenAfter": "6Q1/5K2/8/5k1p/7P/8/8/8 b - - 0 13",
+          "acceptedMoves": [
+            "g7g8q"
+          ],
+          "coachText": "Promote.\n\nPlay g8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "g8",
+                "color": "green"
+              }
+            ]
           }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe further out the bait, the longer Black’s king takes to come back.\n\nNever guard the bait with your king. Let it be taken.",
+      "completionText": "You win.\n\nYou created the outside passer with a sacrifice, then used it as bait.",
       "sequenceId": "outside-passer-1",
-      "sequenceIndex": 3,
-      "sequenceCount": 5,
-      "practiceEligible": true,
-      "variants": [],
-      "verified": "tablebase"
+      "sequenceIndex": 5,
+      "sequenceCount": 7,
+      "variants": []
     },
     {
-      "id": "outside-passer-4",
+      "id": "outside-passer-6",
       "name": "Outside Passed Pawns",
-      "techniqueSummary": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Real game: Burn–Rubinstein, 1912. Escorting the a-pawn draws; Kc5 heads for the centre, the a-pawn drags White’s king away, and Black wins d5 and g5.",
       "startFen": "8/8/p5p1/3P2P1/1k6/3K4/8/8 b - - 0 55",
       "sideToMove": "black",
@@ -14254,16 +15124,16 @@
       "planCheckpoints": [],
       "completionText": "You win, as Rubinstein did.\n\nThe a-pawn pulled White’s king to a4, and your king took d5 and g5 while it was away.\n\nThe pawn that queened was not the outside passer.",
       "sequenceId": "outside-passer-1",
-      "sequenceIndex": 4,
-      "sequenceCount": 5,
+      "sequenceIndex": 6,
+      "sequenceCount": 7,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "outside-passer-5",
+      "id": "outside-passer-7",
       "name": "Outside Passed Pawns",
-      "techniqueSummary": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
+      "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Real game: Rubinstein–Duras, San Sebastian 1911. h6+ throws the bait away; the king walks to a6 while Black’s king takes the h-pawn.",
       "startFen": "8/6k1/p7/P6P/6K1/8/8/8 w - - 1 71",
       "sideToMove": "white",
@@ -14638,8 +15508,8 @@
       "planCheckpoints": [],
       "completionText": "You win. Duras resigned when Rubinstein played Kf6.\n\nThe h-pawn kept Black’s king busy on the kingside while your king took a6.",
       "sequenceId": "outside-passer-1",
-      "sequenceIndex": 5,
-      "sequenceCount": 5,
+      "sequenceIndex": 7,
+      "sequenceCount": 7,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"

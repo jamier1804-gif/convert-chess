@@ -137,8 +137,8 @@
             {
               "id": "outside-passer-1",
               "title": "Outside Passed Pawns",
-              "description": "An outside passed pawn is bait: let the enemy king spend its moves taking it, and win on the other wing.",
-              "startFen": "8/8/8/p4k2/P7/5KP1/8/8 w - - 1 64"
+              "description": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
+              "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1"
             },
             {
               "id": "rook-pawn-draws-1",
