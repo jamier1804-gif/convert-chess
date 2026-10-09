@@ -212,7 +212,8 @@
           "lineIds": [
             "rook-passive-1",
             "rook-lucena-1",
-            "rook-philidor-1"
+            "rook-philidor-1",
+            "rook-seventh-1"
           ],
           "levels": [
             {
@@ -232,10 +233,13 @@
               "title": "Philidor Position",
               "description": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
               "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1"
+            },
+            {
+              "id": "rook-seventh-1",
+              "title": "Pawn on the 7th Rank",
+              "description": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
+              "startFen": "R7/Pr3k2/8/8/8/8/6K1/8 w - - 0 1"
             }
-          ],
-          "plannedLessons": [
-            "Pawn on the 7th Rank"
           ]
         }
       ]
