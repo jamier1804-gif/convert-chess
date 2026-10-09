@@ -34,7 +34,7 @@
     concept: string; label: string; attempts: number; correct: number;
     accuracy: number | null; trend: 'up' | 'down' | 'flat' | null;
     enoughData: boolean; lastAttemptAt: string | null;
-    courseId: string; courseTitle: string; reason: string;
+    courseId: string | null; courseTitle: string | null; reason: string;
   }
   let endgameStats: TechniqueStat[] = [];
   let endgameWeakest: string | null = null;
@@ -493,7 +493,9 @@
             <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start training pack →</a>
             <div class="eg-course-links">
               {#each due as c (c)}
-                <a href="/courses/{CONCEPT_INFO[c].courseId}">{CONCEPT_INFO[c].courseTitle} course →</a>
+                {#if CONCEPT_INFO[c].courseId && CONCEPT_INFO[c].courseTitle}
+                  <a href="/courses/{CONCEPT_INFO[c].courseId}">{CONCEPT_INFO[c].courseTitle} course →</a>
+                {/if}
               {/each}
             </div>
           </div>
@@ -513,7 +515,9 @@
               <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
             {/if}
             <div class="eg-course-links">
-              <a href="/courses/{endgameWeakestStat.courseId}">{endgameWeakestStat.courseTitle} course →</a>
+              {#if endgameWeakestStat.courseId && endgameWeakestStat.courseTitle}
+                <a href="/courses/{endgameWeakestStat.courseId}">{endgameWeakestStat.courseTitle} course →</a>
+              {/if}
             </div>
           </div>
         {:else}

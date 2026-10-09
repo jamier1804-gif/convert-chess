@@ -742,7 +742,7 @@
     <div class="wrap">
       <div class="empty">
         <h1>Unlock this course</h1>
-        <p>Premium includes all 19 guided courses, final practice courses, and unlimited training modes.</p>
+        <p>Premium includes the complete guided course library, every final course test, detailed technique recommendations, and unlimited training modes.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>

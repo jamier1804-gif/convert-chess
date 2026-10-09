@@ -44,8 +44,8 @@ export interface DiagnosticCategoryStat {
 }
 
 export interface CourseRecommendation {
-  courseId: string;
-  title: string;
+  courseId: string | null;
+  title: string | null;
   reason: string;
 }
 
@@ -58,8 +58,8 @@ export interface DiagnosticConceptStat {
   trend: 'up' | 'down' | 'flat' | null;
   enoughData: boolean;
   lastAttemptAt: string | null;
-  courseId: string;
-  courseTitle: string;
+  courseId: string | null;
+  courseTitle: string | null;
   reason: string;
 }
 
@@ -75,8 +75,8 @@ export const COURSE_RECOMMENDATION: Record<EndgameCategory, CourseRecommendation
     reason: 'Learn the essential bridge-building technique for converting rook endings.',
   },
   minor: {
-    courseId: 'minor-piece-pawn-endgames',
-    title: 'Minor Piece + Pawn Endgames',
+    courseId: null,
+    title: null,
     reason: 'Train promotion-square control and the fortress patterns that decide bishop endings.',
   },
   queen: {

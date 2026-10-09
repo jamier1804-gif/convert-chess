@@ -26,8 +26,9 @@ export type EndgameConcept = typeof ENDGAME_CONCEPTS[number];
 
 export interface ConceptInfo {
   label: string;
-  courseId: string;
-  courseTitle: string;
+  /** Null until a real course exists; callers must not create dead links. */
+  courseId: string | null;
+  courseTitle: string | null;
   reason: string;
 }
 
@@ -65,19 +66,19 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Keep checking distance and activate your rook from the correct side.',
   },
   'knight-vs-pawns': {
-    label: 'Knight versus pawns', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
+    label: 'Knight versus pawns', courseId: null, courseTitle: null,
     reason: 'Strengthen pawn-race calculation and recognise whether a passed pawn can be stopped.',
   },
   'bishop-vs-pawns': {
-    label: 'Bishop versus pawns', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
+    label: 'Bishop versus pawns', courseId: null, courseTitle: null,
     reason: 'Train promotion-square control and recognise the critical bishop-colour exception.',
   },
   'wrong-coloured-bishop': {
-    label: 'Wrong-coloured bishop endings', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
+    label: 'Wrong-coloured bishop endings', courseId: null, courseTitle: null,
     reason: 'Recognise the rook-pawn fortress and get the defending king to the right corner.',
   },
   'opposite-coloured-bishops': {
-    label: 'Opposite-coloured bishop endings', courseId: 'minor-piece-pawn-endgames', courseTitle: 'Minor Piece + Pawn Endgames',
+    label: 'Opposite-coloured bishop endings', courseId: null, courseTitle: null,
     reason: 'Learn the blockades and drawing setups that neutralise extra pawns.',
   },
   'queen-vs-pawn': {
@@ -85,7 +86,7 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Practise checking patterns and the fortress exceptions near promotion.',
   },
   'queen-vs-rook': {
-    label: 'Queen versus rook', courseId: 'advanced-checkmates', courseTitle: 'Advanced Checkmates',
+    label: 'Queen versus rook', courseId: null, courseTitle: null,
     reason: 'Reinforce queen-and-king coordination before returning to this conversion pattern.',
   },
   'queen-coordination': {
@@ -93,7 +94,7 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Sharpen queen-and-king coordination and practise finishing without stalemate.',
   },
   'rook-vs-knight': {
-    label: 'Rook versus knight', courseId: 'advanced-checkmates', courseTitle: 'Advanced Checkmates',
+    label: 'Rook versus knight', courseId: null, courseTitle: null,
     reason: 'Reinforce rook-and-king coordination before returning to this conversion pattern.',
   },
   'stalemate-resources': {

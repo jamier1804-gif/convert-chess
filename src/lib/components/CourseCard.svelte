@@ -35,7 +35,7 @@
     <div class="cc-head">
       <h3 class="cc-title">{title}</h3>
       {#if completed}
-        <span class="cc-complete" aria-label="Course completed">
+        <span class="cc-complete" aria-label="Lesson completed">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m4.5 12.5 4.5 4.5L19.5 6.5" />
           </svg>
@@ -58,7 +58,7 @@
         >{comingSoon
           ? "Coming soon"
           : locked
-            ? "Unlock course"
+            ? "Unlock lesson"
             : ctaLabel}{comingSoon ? "" : " →"}</span
       >
     </div>

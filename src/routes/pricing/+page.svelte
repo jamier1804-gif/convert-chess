@@ -77,9 +77,9 @@
   });
 
   const FEATURES = [
-    'A growing course path from pawn fundamentals to advanced checkmates',
-    'Guided lessons, unguided course tests, and engine-backed practice',
-    'Personalised training packs built from your weakest endgame categories',
+    'Every guided course and lesson as the library grows',
+    'Every unguided course test and engine-backed practice position',
+    'Detailed weakness diagnosis with technique-level recommendations',
     'Unlimited runs across all five pressure-training modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
@@ -88,8 +88,9 @@
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Guided course library', free: 'Basic Checkmates', premium: 'Every course as released' },
-    { feature: 'Course tests', free: 'Starter courses', premium: 'Every course' },
-    { feature: 'Weakness diagnosis', free: 'Basic', premium: 'Technique-level, with training packs' },
+    { feature: 'Course tests', free: 'Basic Checkmates', premium: 'Every course' },
+    { feature: 'Weekly training pack', free: 'Included', premium: 'Included' },
+    { feature: 'Weakness diagnosis', free: 'Basic', premium: 'Detailed, by technique' },
     { feature: 'Pressure-training runs', free: '5 per mode / day', premium: 'Unlimited' },
     { feature: 'Progress across devices', free: 'Included', premium: 'Included' },
   ];
@@ -109,7 +110,7 @@
   <title>Pricing — ConvertChess</title>
   <meta name="description" content="Master practical chess endgames with a focused course path, engine tests, and technique-level progress. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="The complete guided path for mastering practical chess endgames." />
+  <meta property="og:description" content="A focused, growing path for mastering practical chess endgames." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -117,7 +118,7 @@
 <div class="page">
   <header class="header">
     <h1>Master the endgames that decide your games.</h1>
-    <p class="sub">Follow a complete learning path, prove each technique without guidance, and always know what to train next. 7 days free.</p>
+    <p class="sub">Follow a focused learning path, prove each technique without guidance, and always know what to train next. 7 days free.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -195,14 +196,14 @@
     <h3>Why we charge for Premium</h3>
     <p>
       Knowing an endgame rule is not the same as being able to play it. Premium
-      takes you from an explained position to an unguided test, then reinforces
-      the same ideas in pressure modes against an active defence — and tracks
-      which techniques are actually costing you games, so you know what to
-      train next instead of guessing.
+      unlocks the complete guided course library, every unguided course test,
+      detailed technique-level recommendations, and unlimited pressure training
+      against active defence.
     </p>
     <p>
-      The free tier includes one complete starter course in each track and five
-      daily runs per mode, so you can judge the teaching before committing.
+      The free tier includes the complete Basic Checkmates course and its final
+      test, a weekly training pack, synced progress, and five daily runs in each
+      pressure-training mode, so you can judge the teaching before committing.
     </p>
   </section>
 
@@ -210,7 +211,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>Five complete starter courses, their final practice tests, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
+      <dd>The complete Basic Checkmates course and its final test, a weekly training pack, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>

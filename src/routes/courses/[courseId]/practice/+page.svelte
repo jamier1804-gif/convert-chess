@@ -282,13 +282,13 @@
 </script>
 
 <svelte:head>
-  <title>{course ? `${course.title}: Final Practice` : 'Course Practice'} — ConvertChess</title>
+  <title>{course ? `${course.title}: Course Test` : 'Course Test'} — ConvertChess</title>
 </svelte:head>
 
 <div class="page">
   <Navbar
     showStreakAndProfile={true}
-    mobileTitle={course ? `${course.title} — Final practice` : null}
+    mobileTitle={course ? `${course.title} — Course test` : null}
     mobileBackHref="/courses/{courseId}"
   />
 
@@ -305,7 +305,7 @@
     <div class="wrap">
       <div class="empty">
         <h1>Practice is locked</h1>
-        <p>Complete every course first. The final course mixes all of them together.</p>
+        <p>Complete every lesson first. The final course test mixes all of them together.</p>
         <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
       </div>
     </div>
@@ -319,15 +319,15 @@
   {:else if phase === 'premium-locked'}
     <div class="wrap">
       <div class="empty">
-        <h1>Unlock course practice</h1>
-        <p>Premium includes every guided course and its final mixed practice course.</p>
+        <h1>Unlock this course test</h1>
+        <p>Premium includes every guided course and its final mixed course test.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>
   {:else if phase === 'error'}
     <div class="wrap">
       <div class="empty">
-        <h1>Couldn't continue this practice course</h1>
+        <h1>Couldn't continue this course test</h1>
         <p>Reload the position and try again.</p>
         <button class="empty-cta" on:click={() => startAttempt()}>Try again</button>
       </div>
@@ -351,7 +351,7 @@
 
       <div class="arena-panel" class:arena-panel-active={phase === 'thinking' || phase === 'playing'} bind:this={panelEl}>
         <div class="lesson-head">
-          <span class="lesson-name">Course Practice</span>
+          <span class="lesson-name">Course Test</span>
           <span class="lesson-count">{queueIndex + 1} / {queue.length}</span>
         </div>
 
@@ -387,7 +387,7 @@
           <div class="bubble bubble-complete">
             <div class="bubble-text">
               <strong>Course correct.</strong>
-              <p>{queueIndex + 1} of {queue.length} guided courses recalled.</p>
+              <p>{queueIndex + 1} of {queue.length} guided lessons recalled.</p>
             </div>
           </div>
           <button class="btn btn-primary" on:click={() => nextLevel()}>
@@ -412,7 +412,7 @@
           </div>
         {/if}
 
-        <div class="practice-checklist" aria-label="Practice course checklist">
+        <div class="practice-checklist" aria-label="Course test checklist">
           <strong class="checklist-title">Course checklist</strong>
           {#each practiceLevels as practiceLevel, index}
             <div class="checklist-row" class:checklist-active={practiceLevel.id === line?.id}>

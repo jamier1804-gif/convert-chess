@@ -135,10 +135,10 @@
         <div class="line-board"><MiniBoard fen={course.lines[0]?.startFen ?? 'start'} size={92} /></div>
         <div class="line-info">
           <div class="line-name-row">
-            <span class="line-name">Course Practice</span>
+            <span class="line-name">Course Test</span>
             {#if practiceCompleted}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
           </div>
-          <p class="line-desc">Face every course position without guidance. Reveal a hint only when you need one.</p>
+          <p class="line-desc">Face every lesson position without guidance. Reveal a hint only when you need one.</p>
         </div>
         <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
       </a>

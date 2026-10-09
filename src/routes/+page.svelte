@@ -435,7 +435,7 @@
     {#if trackSections.length}
       {#each trackSections as t (t.id)}
         {@const expanded = expandedTracks.has(t.id)}
-        {@const totalCourses = t.courses.length}
+        {@const totalLessons = t.courses.length}
         <div class="track-section">
           <button
             type="button"
@@ -446,7 +446,7 @@
             <span class="track-chevron" class:open={expanded}>›</span>
             <h2 class="track-title">{t.title}</h2>
             <span class="track-count"
-              >{totalCourses} {totalCourses === 1 ? "course" : "courses"}</span
+              >{totalLessons} {totalLessons === 1 ? "lesson" : "lessons"}</span
             >
           </button>
           {#if expanded}
@@ -459,10 +459,10 @@
                   linesTotal={1}
                   linesLearned={c.completed ? 1 : 0}
                   progressLabel={c.comingSoon
-                    ? "Planned course"
+                    ? "Planned lesson"
                     : c.completed
-                      ? "Course complete"
-                      : "Course"}
+                      ? "Lesson complete"
+                      : "Lesson"}
                   completed={c.completed}
                   href={c.href}
                   ctaLabel={c.ctaLabel}

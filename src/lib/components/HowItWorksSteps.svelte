@@ -3,10 +3,10 @@
   const STEPS: Step[] = [
     {
       n: '01',
-      title: '19 guided courses',
+      title: 'Guided endgame lessons',
       body: "Learn the endgame techniques that actually decide games — pawn endings, rook endings, the Lucena and Philidor positions, minor-piece endings, and more — one step at a time.",
       href: '/#courses',
-      linkLabel: 'See the courses',
+      linkLabel: 'See the lessons',
     },
     {
       n: '02',
@@ -18,7 +18,7 @@
     {
       n: '03',
       title: 'Your profile',
-      body: "Every course and every run feeds your profile. It tells you exactly which technique is costing you games, and builds a training pack to fix it.",
+      body: "Every lesson, course test, and training run feeds your profile. It shows which technique needs work and builds a training pack to practise it.",
       href: '/profile',
       linkLabel: 'See your profile',
     },
