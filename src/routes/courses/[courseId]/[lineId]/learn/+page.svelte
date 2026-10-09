@@ -221,6 +221,23 @@
 
   // A pawn that reaches the last rank waits here until the learner picks a piece.
   let pendingPromotion: { orig: string; dest: string } | null = null;
+  const promotionChoices = [
+    { piece: 'q', name: 'queen' },
+    { piece: 'r', name: 'rook' },
+    { piece: 'b', name: 'bishop' },
+    { piece: 'n', name: 'knight' },
+  ] as const;
+  $: promotionColor = pendingPromotion?.dest[1] === '1' ? 'black' : 'white';
+  $: promotionMenuFromTop = pendingPromotion
+    ? ((line?.sideToMove ?? 'white') === 'white'
+      ? pendingPromotion.dest[1] === '8'
+      : pendingPromotion.dest[1] === '1')
+    : true;
+  $: promotionMenuStyle = pendingPromotion
+    ? `left: ${(((line?.sideToMove ?? 'white') === 'white'
+      ? 'abcdefgh'.indexOf(pendingPromotion.dest[0])
+      : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5)}%;`
+    : '';
   // Explanation for a legal move the lesson calls instructively wrong.
   let refutedText: string | null = null;
   let refutedFen: string | null = null;
@@ -264,6 +281,13 @@
     phase = 'auto';
     engine.disableUserMoves();
     await evaluateLearnerMove(step, pending.orig, pending.dest, piece);
+  }
+
+  function cancelPromotion() {
+    if (!pendingPromotion) return;
+    pendingPromotion = null;
+    phase = 'prompt';
+    engine.enableUserMoves();
   }
 
   async function evaluateLearnerMove(step: MainLineStep, orig: string, dest: string, promotion: string | undefined) {
@@ -748,6 +772,26 @@
           class:board-pink={$boardTheme === 'pink'}
         >
           <Board bind:el={boardEl} failed={phase === 'wrong'} />
+          {#if pendingPromotion}
+            <div
+              class="promotion-menu cg-wrap"
+              class:promotion-menu-bottom={!promotionMenuFromTop}
+              style={promotionMenuStyle}
+              aria-label="Choose promotion piece"
+            >
+              {#each promotionChoices as choice}
+                <button
+                  type="button"
+                  class="promotion-choice"
+                  aria-label={`Promote to ${choice.name}`}
+                  on:click={() => choosePromotion(choice.piece)}
+                >
+                  <piece class={choice.name} class:white={promotionColor === 'white'} class:black={promotionColor === 'black'} aria-hidden="true"></piece>
+                </button>
+              {/each}
+              <button type="button" class="promotion-cancel" aria-label="Cancel promotion" on:click={cancelPromotion}>×</button>
+            </div>
+          {/if}
           {#if moveEffect}
             <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={line?.sideToMove ?? 'white'} />
           {/if}
@@ -898,13 +942,6 @@
                 {#each coachParagraphs(refutedText) as paragraph}
                   <p>{paragraph}</p>
                 {/each}
-              {:else if phase === 'promotion'}
-                <p>Choose the piece to promote to.</p>
-                <div class="promotion-picker">
-                  {#each [['q', 'Queen'], ['r', 'Rook'], ['b', 'Bishop'], ['n', 'Knight']] as [piece, label]}
-                    <button class="btn btn-ghost" on:click={() => choosePromotion(piece)}>{label}</button>
-                  {/each}
-                </div>
               {:else if phase === 'alternative'}
                 <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
               {:else if phase === 'auto'}
@@ -1000,6 +1037,33 @@
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
+  .promotion-menu {
+    position: absolute; top: 0; width: 12.5%; z-index: 20;
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #f4f4f4; border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+  }
+  .promotion-menu-bottom {
+    top: auto; bottom: 0; flex-direction: column-reverse;
+    border-radius: 6px 6px 0 0;
+    box-shadow: 0 -4px 14px rgba(0,0,0,0.45);
+  }
+  .promotion-choice,
+  .promotion-cancel {
+    position: relative; width: 100%; aspect-ratio: 1; flex: 0 0 auto;
+    display: grid; place-items: center; padding: 0; border: 0;
+    background: #f4f4f4; color: #777; cursor: pointer;
+  }
+  .promotion-choice:hover,
+  .promotion-choice:focus-visible,
+  .promotion-cancel:hover,
+  .promotion-cancel:focus-visible { background: #dedede; outline: none; }
+  .promotion-choice piece {
+    position: relative; inset: auto; width: 100%; height: 100%;
+    display: block; background-size: contain; background-position: center;
+    background-repeat: no-repeat; pointer-events: none;
+  }
+  .promotion-cancel { font: 400 2rem/1 'Inter', sans-serif; }
 
   .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
   .arena-panel.copy-edit-panel { max-height: 85vh; overflow-y: auto; }
@@ -1037,7 +1101,6 @@
     background: rgba(68,204,68,0.07); border: 1px solid rgba(68,204,68,0.24);
     transition: background 0.2s, border-color 0.2s;
   }
-  .promotion-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
   .bubble-complete .bubble-text > p { margin-top: 8px; }
@@ -1251,6 +1314,5 @@
     }
     .lesson-footer-actions .btn { width: auto; margin-left: 0; padding: 10px 8px; }
     .copy-download-btn { display: none; }
-    .promotion-picker .btn { margin-left: 0; width: auto; }
   }
 </style>

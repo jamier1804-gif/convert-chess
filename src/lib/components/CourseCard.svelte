@@ -34,9 +34,13 @@
   <div class="cc-body">
     <div class="cc-head">
       <h3 class="cc-title">{title}</h3>
-      {#if completed}<span class="cc-complete" aria-label="Course completed"
-          >✓</span
-        >{/if}
+      {#if completed}
+        <span class="cc-complete" aria-label="Course completed">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4.5 12.5 4.5 4.5L19.5 6.5" />
+          </svg>
+        </span>
+      {/if}
       {#if locked}<span class="cc-badge premium">Premium</span>{/if}
       {#if comingSoon}<span class="cc-badge soon">Coming soon</span>{/if}
       {#if badge}<span class="cc-badge">{badge}</span>{/if}
@@ -156,16 +160,27 @@
     background: #38352f;
   }
   .cc-complete {
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    border-radius: 50%;
-    background: #43c76a;
-    color: #06140a;
-    font-size: 0.82rem;
-    font-weight: 1000;
+    color: #65f58c;
+    filter:
+      drop-shadow(0 0 3px rgba(101, 245, 140, 0.9))
+      drop-shadow(0 0 8px rgba(68, 204, 68, 0.5));
+  }
+  .cc-complete svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .cc-complete path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .cc-desc {
     margin: 0;

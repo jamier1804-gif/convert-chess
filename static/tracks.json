@@ -162,16 +162,6 @@
       "description": "Learn how minor pieces, queens, and rooks change the race to stop or support a passed pawn.",
       "courses": [
         {
-          "id": "minor-piece-pawn-endgames",
-          "title": "Minor Piece + Pawn Endgames",
-          "description": "Recognise when a bishop or knight can force promotion—and when the defending king can hold the draw.",
-          "available": false,
-          "lessons": [
-            "King + Minor Piece + Pawn vs King — Draws",
-            "King + Minor Piece + Pawn vs King — Wins"
-          ]
-        },
-        {
           "id": "queen-vs-pawn-endgames",
           "title": "Queen vs Pawn Endgames",
           "description": "Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.",

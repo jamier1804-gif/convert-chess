@@ -359,29 +359,30 @@
           {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
         </form>
       {/if}
-      <p class="hero-links">
+      <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
+          class="hero-link hero-link-course"
           href={startedCourse ? continueLearningHref : "#courses"}
           on:click={() =>
             track("primary_cta_clicked", {
               cta: startedCourse ? "continue_course" : "browse_courses",
             })}>{startedCourse ? "Continue your course" : "Browse courses"}</a
         >
-        <span aria-hidden="true">·</span>
         <a
+          class="hero-link hero-link-practice"
           href="#practice"
           on:click={() =>
             track("primary_cta_clicked", { cta: "start_training" })}
           >Practice modes</a
         >
-        <span aria-hidden="true">·</span>
         <a
+          class="hero-link hero-link-info"
           href="/how-it-works"
           on:click={() =>
             track("secondary_cta_clicked", { cta: "how_it_works" })}
           >How it works</a
         >
-      </p>
+      </nav>
     </div>
   </section>
 
@@ -466,7 +467,7 @@
   <section class="arcade" id="practice">
     <div class="arcade-head">
       <div class="arcade-head-text">
-        <span class="arcade-label">Training modes</span>
+        <span class="arcade-label">Practice</span>
         <span class="arcade-sub">
           Five ways to put the courses under pressure — each one trains a
           different part of actually converting an endgame, not just knowing it.
@@ -488,7 +489,6 @@
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
       <a href="/support">Support</a>
-      <a href="/courses/add-level">Add custom course</a>
     </div>
     <div class="footer-copy">© 2026 ConvertChess. All rights reserved.</div>
   </footer>
@@ -688,19 +688,81 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 6px 10px;
-    margin: 18px 0 0;
-    color: #5c5a55;
-    font-size: 0.9rem;
+    gap: 10px;
+    margin: 20px 0 0;
   }
-  .hero-links a {
-    color: #9a978f;
-    font-weight: 700;
+  .hero-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 38px;
+    padding: 0 16px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
     text-decoration: none;
+    transition:
+      color 0.16s ease,
+      border-color 0.16s ease,
+      background 0.16s ease,
+      box-shadow 0.16s ease,
+      transform 0.16s ease;
   }
-  .hero-links a:hover {
+  .hero-link:hover {
+    transform: translateY(-1px);
+  }
+  .hero-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+  .hero-link-course {
+    color: #72f495;
+    border-color: rgba(101, 245, 140, 0.62);
+    background: rgba(68, 204, 68, 0.09);
+    box-shadow:
+      inset 0 0 12px rgba(68, 204, 68, 0.07),
+      0 0 10px rgba(68, 204, 68, 0.2);
+  }
+  .hero-link-course:hover {
+    color: #a1ffb9;
+    border-color: #65f58c;
+    background: rgba(68, 204, 68, 0.15);
+    box-shadow:
+      inset 0 0 14px rgba(68, 204, 68, 0.12),
+      0 0 16px rgba(68, 204, 68, 0.36);
+  }
+  .hero-link-practice {
+    color: #ffad66;
+    border-color: rgba(251, 146, 60, 0.62);
+    background: rgba(251, 146, 60, 0.09);
+    box-shadow:
+      inset 0 0 12px rgba(251, 146, 60, 0.07),
+      0 0 10px rgba(251, 146, 60, 0.2);
+  }
+  .hero-link-practice:hover {
+    color: #ffc18a;
+    border-color: #ff9e4a;
+    background: rgba(251, 146, 60, 0.15);
+    box-shadow:
+      inset 0 0 14px rgba(251, 146, 60, 0.12),
+      0 0 16px rgba(251, 146, 60, 0.36);
+  }
+  .hero-link-info {
+    color: #c6c4bf;
+    border-color: rgba(184, 181, 174, 0.5);
+    background: rgba(184, 181, 174, 0.07);
+    box-shadow:
+      inset 0 0 12px rgba(220, 218, 212, 0.05),
+      0 0 10px rgba(184, 181, 174, 0.12);
+  }
+  .hero-link-info:hover {
     color: #f2f0ec;
-    text-decoration: underline;
+    border-color: #aaa7a0;
+    background: rgba(184, 181, 174, 0.12);
+    box-shadow:
+      inset 0 0 14px rgba(220, 218, 212, 0.08),
+      0 0 16px rgba(184, 181, 174, 0.24);
   }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
