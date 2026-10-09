@@ -1102,7 +1102,7 @@
             "f5e6",
             "f5f6"
           ],
-          "coachText": "Welcome to Outflanking.\n\nOutflanking comes after you gain the opposition: when the enemy king steps to one side, your king goes round it on the other side.\n\nYou are White. First put your king in front of the pawn and take the opposition.\n\nPlay Ke6.",
+          "coachText": "Welcome to Outflanking.\n\nOutflanking is what you do after you gain the opposition: when the enemy king gives way to one side, your king goes round it on the other side and reaches the key squares.\n\nAs the rule goes: get the opposition, and when the king goes one way, you go the other way.\n\nYou are White. First put your king in front of the pawn and take the opposition.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -1140,7 +1140,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Black’s king gave way to d8.\n\nWhen the king goes one way, you go the other way.\n\nPlay Kf7.",
+          "coachText": "You have the opposition: the kings face each other with one square between them, and Black had to move.\n\nBlack’s king gave way to d8.\n\nSo go round the other way.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -1181,7 +1181,7 @@
             "f7f6",
             "e5e6"
           ],
-          "coachText": "You control e6, e7 and e8, the pawn’s key squares.\n\nPush with check.\n\nPlay e6+.",
+          "coachText": "Your king now controls e6, e7 and e8, the pawn’s key squares.\n\nBlack’s king cannot get back in front of the pawn, so it simply walks up.\n\nPush with check.\n\nPlay e6+.",
           "visuals": {
             "arrows": [
               {
@@ -1222,7 +1222,7 @@
             "f7f6",
             "e6e7"
           ],
-          "coachText": "Keep pushing.\n\nPlay e7.",
+          "coachText": "Your king guards e7 and e8, so the pawn is safe all the way.\n\nPlay e7.",
           "visuals": {
             "arrows": [
               {
@@ -1273,7 +1273,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nOpposition creates the opportunity; outflanking exploits it.",
+      "completionText": "You win.\n\nThe opposition created the chance, and outflanking used it: when Black’s king stepped aside, yours went round the other side.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 1,
       "sequenceCount": 12,
@@ -1299,7 +1299,7 @@
           "acceptedMoves": [
             "f4e5"
           ],
-          "coachText": "A new position. Your target is the b6 pawn.\n\nApproach it with the opposition. From e5 you take the diagonal opposition.\n\nPlay Ke5.",
+          "coachText": "A new position. Your target is the b6 pawn.\n\nBlack’s king is close to it, but yours is much more active.\n\nApproach it with the opposition. From e5 you take the diagonal opposition: the kings face each other on a diagonal with one square between them.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -1335,7 +1335,7 @@
           "acceptedMoves": [
             "e5d5"
           ],
-          "coachText": "Black tries to keep you out.\n\nTurn it into direct opposition.\n\nPlay Kd5.",
+          "coachText": "Black tries to keep you out.\n\nTurn the diagonal opposition into direct opposition.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -1372,7 +1372,7 @@
             "d5e6",
             "d5e5"
           ],
-          "coachText": "Black stepped to c7. Your b5 pawn controls c6, so Black’s king cannot use it.\n\nGo round on the other side.\n\nPlay Ke6.",
+          "coachText": "Black stepped to c7, and now your b5 pawn becomes important.\n\nIt controls c6, so Black’s king cannot use that square to block you.\n\nGo round on the other side.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -1415,7 +1415,7 @@
             "e6d5",
             "e6d6"
           ],
-          "coachText": "Keep edging round toward b6.\n\nPlay Kd7.",
+          "coachText": "Keep edging round toward b6, one square at a time.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -1451,7 +1451,7 @@
             "d7c6",
             "d7c7"
           ],
-          "coachText": "Keep going.\n\nPlay Kc7.",
+          "coachText": "Black’s king is being pushed into the corner.\n\nKeep going.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -1485,7 +1485,7 @@
             "c7c6",
             "c7b6"
           ],
-          "coachText": "Take the pawn.\n\nPlay Kxb6.",
+          "coachText": "The b6 pawn has no defender left.\n\nTake it.\n\nPlay Kxb6.",
           "visuals": {
             "arrows": [
               {
@@ -1515,7 +1515,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Go to a6, not c6: with a knight pawn near the corner, watch for stalemate tricks.\n\nPlay Ka6.",
+          "coachText": "Careful now: with a knight pawn near the corner, there are stalemate tricks.\n\nGoing to c6 would box Black’s king in too tightly, so go to a6 instead and leave it room.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -1663,7 +1663,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYour b5 pawn took c6 away from Black’s king, and that let you go round.\n\nA pawn can control squares and help your king outflank.",
+      "completionText": "You win.\n\nA pawn is not only something to promote: your b5 pawn took c6 away from Black’s king, and that let your king go round.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 2,
       "sequenceCount": 12,
@@ -1688,7 +1688,7 @@
           "acceptedMoves": [
             "e4d5"
           ],
-          "coachText": "A new position. Your king was on e4 facing Black’s king on e6, and it was Black’s move.\n\nYou had the opposition, so Black was in zugzwang: whichever way its king goes, you invade on the other side.\n\nBlack went to f6, so go the other way.\n\nPlay Kd5.",
+          "coachText": "A new position. Your king was on e4 facing Black’s king on e6, and it was Black’s move.\n\nYou had the opposition, so Black was in zugzwang: any king move gives you a way in.\n\nIf Black goes left, you go right toward g5; if Black goes right, you go left toward the queenside pawns.\n\nBlack went to f6, so go the other way.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -1723,7 +1723,7 @@
           "acceptedMoves": [
             "d5c6"
           ],
-          "coachText": "Head for the queenside pawns.\n\nPlay Kc6.",
+          "coachText": "Your king is through. Head for the queenside pawns.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -1781,7 +1781,7 @@
           "acceptedMoves": [
             "b6c5"
           ],
-          "coachText": "Now the c5 pawn.\n\nPlay Kxc5.",
+          "coachText": "Now the c5 pawn, and both queenside pawns are gone.\n\nPlay Kxc5.",
           "visuals": {
             "arrows": [
               {
@@ -1810,7 +1810,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Your b-pawn is free.\n\nPlay b6.",
+          "coachText": "Your b-pawn is free, and Black’s king is far away.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -1888,7 +1888,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nWhen the king goes one way, you go the other way.",
+      "completionText": "You win.\n\nWith the opposition, Black was in zugzwang: when its king went one way, yours went the other.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 3,
       "sequenceCount": 12,
@@ -1912,7 +1912,7 @@
           "acceptedMoves": [
             "e4e3"
           ],
-          "coachText": "Same position, but now it is your move, so Black has the opposition.\n\nYou have three natural king moves: d3, e3 and f3.\n\nBlack is going to answer on e5. Test the natural one first.\n\nPlay Ke3.",
+          "coachText": "Same position, but now it is your move, so Black has the opposition.\n\nYou have three natural king moves: d3, e3 and f3.\n\nBefore you move, predict Black’s answer: it will go to e5.\n\nSo the question is which square lets you meet it there. Test the natural one first.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -1947,7 +1947,7 @@
           "acceptedMoves": [
             "e3d3"
           ],
-          "coachText": "Black answered on e5, and it is your move again.\n\nYou have to give way.\n\nPlay Kd3.",
+          "coachText": "Black answered on e5, and the kings face each other with you to move again.\n\nYou have to give up the opposition and step aside.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -1982,7 +1982,7 @@
           "acceptedMoves": [
             "d3c3"
           ],
-          "coachText": "Black outflanked you on the other side.\n\nPlay Kc3.",
+          "coachText": "Black outflanked you on the other side and is heading for your g-pawn.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -2040,7 +2040,7 @@
           "acceptedMoves": [
             "d3c3"
           ],
-          "coachText": "Black’s king heads for your queenside pawns.\n\nPlay Kc3.",
+          "coachText": "Black’s king now heads for your queenside pawns.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -2069,7 +2069,7 @@
           "acceptedMoves": [
             "c3b3"
           ],
-          "coachText": "Play Kb3.",
+          "coachText": "Your king cannot hold everything.\n\nPlay Kb3.",
           "visuals": {
             "arrows": [
               {
@@ -2185,7 +2185,7 @@
           "acceptedMoves": [
             "b3c3"
           ],
-          "coachText": "Black’s g-pawn is running.\n\nPlay Kc3.",
+          "coachText": "Black’s g-pawn is running, and your king is too far away.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -2306,7 +2306,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nAfter you went to e3, Black answered on e5, and you had to give up the opposition.",
+      "completionText": "Black queens and wins.\n\nAfter you went to e3, Black answered on e5, and you had to give up the opposition.\n\nBlack then went round you, exactly as you did to Black in the last scene.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 4,
       "sequenceCount": 12,
@@ -2330,7 +2330,7 @@
           "acceptedMoves": [
             "e4d3"
           ],
-          "coachText": "Same position.\n\nAsk where your king needs to be after Black answers on e5.\n\nFrom d3 or f3 you can meet it on e3.\n\nPlay Kd3.",
+          "coachText": "Same position.\n\nAsk where your king needs to be after Black answers on e5.\n\nFrom d3 or f3, you can step back to e3 and meet the king.\n\nYou always want to meet your opponent’s king.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -2372,7 +2372,7 @@
           "acceptedMoves": [
             "d3e3"
           ],
-          "coachText": "Black went to e5.\n\nMeet the king and restore the opposition.\n\nPlay Ke3.",
+          "coachText": "Black went to e5.\n\nMeet it: the kings face each other again, and now Black has to move.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -2450,7 +2450,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The position repeats: a draw.\n\nWhen you do not have the opposition, ask where your king needs to be after the opponent’s next move.",
+      "completionText": "The position repeats: a draw.\n\nWhen you do not have the opposition, do not move automatically.\n\nAsk where your king needs to be after the opponent’s next move.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 5,
       "sequenceCount": 12,
@@ -2474,7 +2474,7 @@
           "acceptedMoves": [
             "h4h5"
           ],
-          "coachText": "Now White has an extra pawn on h4, and it is attacked.\n\nTaking on g5 just returns to the last position, with you to move.\n\nInstead, pass the move: Black has to move while the centre stays the same.\n\nPlay h5.",
+          "coachText": "Now White has an extra pawn on h4, and it is attacked.\n\nTaking on g5 just returns to the last position with you to move, so Black would have the opposition.\n\nInstead, pass the move with your pawn: the centre stays exactly the same, but now Black has to move.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -2510,7 +2510,7 @@
           "acceptedMoves": [
             "e4d5"
           ],
-          "coachText": "Black gave way to f6.\n\nInvade on the other side.\n\nPlay Kd5.",
+          "coachText": "Black is in zugzwang and gave way to f6.\n\nInvade on the other side.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -2734,7 +2734,7 @@
           "acceptedMoves": [
             "h2h3"
           ],
-          "coachText": "Now your h-pawn starts on h2. This is a reserve tempo: a move you can keep in hand to pass the turn.\n\nUse it now, and Black has to move.\n\nPlay h3.",
+          "coachText": "Now your h-pawn starts on h2.\n\nHere we have what we call a reserve tempo: a pawn move you can keep in hand to pass the turn without changing the position.\n\nUse it now, and Black has to move.\n\nPlay h3.",
           "visuals": {
             "arrows": [
               {
@@ -2764,7 +2764,7 @@
           "acceptedMoves": [
             "e4d5"
           ],
-          "coachText": "Black gave way to f6.\n\nInvade on the other side.\n\nPlay Kd5.",
+          "coachText": "Black is in zugzwang and gave way to f6.\n\nInvade on the other side.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -2989,7 +2989,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "A new position. You have an extra passed pawn on c6, it is protected, and your king is active.\n\nIt looks completely winning. Test the direct approach.\n\nPlay Kd6.",
+          "coachText": "A new position. You have an extra passed pawn on c6, it is protected, your king is active, and Black’s king is stuck on the back rank.\n\nIt looks completely winning.\n\nTest the direct approach first.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -3018,7 +3018,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Push with check.\n\nPlay c7+.",
+          "coachText": "Push with check, to drive Black’s king away from c8.\n\nPlay c7+.",
           "visuals": {
             "arrows": [
               {
@@ -3060,7 +3060,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, and the b6 pawn is blocked by your b5 pawn.",
+      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, and the b6 pawn cannot move because your b5 pawn stands right in front of it.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 8,
       "sequenceCount": 12,
@@ -3087,7 +3087,7 @@
           "acceptedMoves": [
             "d5e6"
           ],
-          "coachText": "Same position.\n\nNow try to enter from the side.\n\nPlay Ke6.",
+          "coachText": "Same position.\n\nNow try to enter from the side instead.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -3145,7 +3145,7 @@
           "acceptedMoves": [
             "e7d6"
           ],
-          "coachText": "Black went back to c8. It can shuffle like this for ever.\n\nPlay Kd6.",
+          "coachText": "Black went back to c8.\n\nIt can shuffle between c8 and c7 like this for ever, because you are making no progress.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -3216,7 +3216,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The same stalemate.\n\nYour own c6 pawn is in the way: it blocks the square your king needs to reach b6.",
+      "completionText": "The same stalemate.\n\nYour own c6 pawn is in the way: it stands on the square your king needs to reach the b6 pawn.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 9,
       "sequenceCount": 12,
@@ -3249,7 +3249,7 @@
             "d5d4",
             "d5c4"
           ],
-          "coachText": "Same position.\n\nYour c6 pawn is blocking your king. Get rid of it.\n\nPlay c7.",
+          "coachText": "Same position.\n\nYour c6 pawn is not an asset here: it blocks your own king.\n\nGet rid of it. If Black does not take it, it simply promotes.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -3280,7 +3280,7 @@
             "d5e6",
             "d5e5"
           ],
-          "coachText": "Black took the pawn. Now it is Example 2 again.\n\nGo round the king.\n\nPlay Ke6.",
+          "coachText": "Black took the pawn, and c6 is free for your king.\n\nThis is the b-pawn ending from earlier in the course.\n\nGo round the king.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -3356,7 +3356,7 @@
             "d7d6",
             "d7c6"
           ],
-          "coachText": "Now attack b6.\n\nPlay Kc6.",
+          "coachText": "Now c6 is yours, and the b6 pawn is attacked.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -3388,7 +3388,7 @@
             "c6d6",
             "c6d5"
           ],
-          "coachText": "Keep going.\n\nPlay Kc7.",
+          "coachText": "Keep pushing Black’s king into the corner.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -3452,7 +3452,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Go to a6, not c6: with a knight pawn near the corner, watch for stalemate tricks.\n\nPlay Ka6.",
+          "coachText": "With a knight pawn near the corner, watch for stalemate tricks: go to a6, not c6.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -3600,7 +3600,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe c6 pawn was blocking your king’s route. Once it was gone, outflanking won the real target, b6.",
+      "completionText": "You win.\n\nSometimes a passed pawn is not an asset in its current form.\n\nYour c6 pawn was blocking your king; once it was gone, outflanking won the real target, b6.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 10,
       "sequenceCount": 12,
@@ -5580,7 +5580,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Welcome to King on the Sixth Rank.\n\nIf your king reaches the sixth rank in front of its pawn, you win, whoever is to move.\n\nYou are White. Black had to move and went to d8.\n\nStep round on the other side to clear the pawn’s path.\n\nPlay Kf7.",
+          "coachText": "Welcome to King on the Sixth Rank.\n\nIf your king reaches the sixth rank in front of its pawn, the ending is won, whoever is to move, unless it is a rook pawn.\n\nOnce you recognise this setup, you do not need to calculate from scratch.\n\nYou are White. Black had to move and went to d8.\n\nStep round on the other side: your king clears the pawn’s path.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -5621,7 +5621,7 @@
             "f7f6",
             "e5e6"
           ],
-          "coachText": "Push with check.\n\nPlay e6+.",
+          "coachText": "Your king guards e7 and e8, so the pawn walks up.\n\nPush with check.\n\nPlay e6+.",
           "visuals": {
             "arrows": [
               {
@@ -5696,7 +5696,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYour king stepped round the defending king and cleared the way for the pawn.",
+      "completionText": "You win.\n\nYour king stepped round the defending king and cleared the way for the pawn.\n\nIf Black had gone to f8 instead, the same idea works from the other side.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 1,
       "sequenceCount": 8,
@@ -5723,7 +5723,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Same position, but now it is your move. You still win.\n\nFirst get your king out of the pawn’s way. Going to d6 or f6 both win.\n\nPlay Kd6.",
+          "coachText": "Same position, but now it is your move. The rule says you still win.\n\nFirst get your king out of the pawn’s way.\n\nGoing to d6 or to f6 both win.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -5760,7 +5760,7 @@
             "d6e6",
             "e5e6"
           ],
-          "coachText": "Push.\n\nPlay e6.",
+          "coachText": "Now the pawn can advance.\n\nPlay e6.",
           "visuals": {
             "arrows": [
               {
@@ -5818,7 +5818,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "Step back in front to cover the queening square.\n\nPlay Kd7.",
+          "coachText": "Step back in front at the right moment, to cover the queening square.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -5871,7 +5871,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe king stepped aside, let the pawn through, and came back in front at the right moment.",
+      "completionText": "You win.\n\nThe king stepped aside, let the pawn advance, and came back in front at the right moment.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 2,
       "sequenceCount": 8,
@@ -5903,7 +5903,7 @@
             "e2e3",
             "e2e4"
           ],
-          "coachText": "A new position: your pawn is still back on e2.\n\nOnce the king is on the sixth rank in front, the pawn’s distance does not matter. March it up.\n\nPlay e4.",
+          "coachText": "A new position: your king is already on e6, but your pawn is still back on e2.\n\nThat does not change anything: once the king is on the sixth rank in front, the pawn’s distance does not matter.\n\nMarch it up.\n\nPlay e4.",
           "visuals": {
             "arrows": [
               {
@@ -5972,7 +5972,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Step aside to let the pawn through.\n\nPlay Kf6.",
+          "coachText": "Now step aside to let the pawn through.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -6139,7 +6139,7 @@
           "acceptedMoves": [
             "b6c6"
           ],
-          "coachText": "A new position: a knight pawn on the b-file.\n\nIt still wins, but watch for stalemate near the edge. Test the central route and see where the traps are.\n\nPlay Kc6.",
+          "coachText": "A new position: a knight pawn, on the b-file.\n\nKnight pawns still win under the rule, but near the edge there are stalemate tricks.\n\nTest the central route and see where the traps are.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -6204,7 +6204,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Take b8 away from Black’s king.\n\nPlay Kc7.",
+          "coachText": "Now take b8 away from Black’s king.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -6217,7 +6217,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move and is not in check.",
+      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move and is not in check.\n\nYour king on the c-file boxed it in too tightly.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 4,
       "sequenceCount": 8,
@@ -6344,7 +6344,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate again.\n\nWith your king on the c-file, you box Black’s king in too tightly.",
+      "completionText": "Stalemate again.\n\nWith your king on the c-file, you box Black’s king in too tightly, whichever way you push.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 5,
       "sequenceCount": 8,
@@ -6372,7 +6372,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Same position.\n\nGo round the outside instead, and leave Black’s king room to move: then there are no stalemate tricks at all.\n\nPlay Ka6.",
+          "coachText": "Same position.\n\nGo round the outside instead, and deliberately leave Black’s king room to move.\n\nWith your king on the a-file, Black is never stalemated, so you can keep improving your position.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -6471,7 +6471,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "Black’s king had to step aside. Cover the queening square.\n\nPlay Ka7.",
+          "coachText": "Black’s king had to step aside.\n\nCover the queening square.\n\nPlay Ka7.",
           "visuals": {
             "arrows": [
               {
@@ -6546,7 +6546,7 @@
             "a6b6",
             "a6b5"
           ],
-          "coachText": "A new position: the same rule with a rook pawn.\n\nYour king is on the sixth rank in front of its pawn. Try to win.\n\nPlay Kb6.",
+          "coachText": "A new position: the same setup with a rook pawn.\n\nYour king is on the sixth rank in front of its pawn, so try to win.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -6626,7 +6626,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nThe rule does not work for a rook pawn: there is no file beyond the a-file to step round on.",
+      "completionText": "Stalemate: a draw.\n\nThe rule does not work for a rook pawn: there is no file beyond the a-file for your king to step round on.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 7,
       "sequenceCount": 8,
@@ -6854,7 +6854,7 @@
             "d5e5",
             "d5e4"
           ],
-          "coachText": "Welcome to Corresponding Squares.\n\nCorresponding squares are squares of mutual zugzwang.\n\nWhite’s king was on f6 and yours on d5, each defending its own pawn.\n\nNeither side wanted it to be their turn.\n\nWhite had to move, and stepped away to g5. You are Black.\n\nPlay Kxe5.",
+          "coachText": "Welcome to Corresponding Squares.\n\nCorresponding squares are squares of mutual zugzwang: positions where whoever has to move loses.\n\nWhite’s king was on f6 and yours on d5, each defending its own pawn and attacking the other.\n\nThis is a clear example of a mutual zugzwang: neither side wants it to be their turn.\n\nWhite had to move, stepped away to g5, and left e5 undefended. You are Black.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -6893,7 +6893,7 @@
             "e5d4",
             "e5d5"
           ],
-          "coachText": "Lead your pawn with the king.\n\nPlay Ke4.",
+          "coachText": "You won the pawn, and now your king leads your own pawn home.\n\nKeep your king in front of it.\n\nPlay Ke4.",
           "visuals": {
             "arrows": [
               {
@@ -6927,7 +6927,7 @@
             "e4d3",
             "e4d4"
           ],
-          "coachText": "Stay in front of the pawn.\n\nPlay Ke3.",
+          "coachText": "Stay in front of the pawn, so White’s king can never block it.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -6969,7 +6969,7 @@
             "e3d2",
             "e3d3"
           ],
-          "coachText": "Now the pawn can follow.\n\nPlay e5.",
+          "coachText": "Your king has cleared the way. Now the pawn can follow.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -7037,7 +7037,7 @@
             "e3d2",
             "e3d3"
           ],
-          "coachText": "Cover the squares in front of your pawn.\n\nPlay Kd2.",
+          "coachText": "Cover the squares in front of your pawn, so White’s king cannot get in front of it.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -7108,7 +7108,7 @@
             "e3e2",
             "d2d3"
           ],
-          "coachText": "One more step.\n\nPlay e2.",
+          "coachText": "One more step: your king guards the queening square.\n\nPlay e2.",
           "visuals": {
             "arrows": [
               {
@@ -7154,7 +7154,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nWhite lost only because it was White’s turn: it had to leave f6, and e5 fell.",
+      "completionText": "You win.\n\nWhite lost only because it was White’s turn: it had to leave f6, and e5 fell.\n\nIn mutual zugzwang, the side to move loses.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 1,
       "sequenceCount": 9,
@@ -7184,7 +7184,7 @@
             "f6g6",
             "f6e6"
           ],
-          "coachText": "Same board, but this time Black had to move.\n\nThe result reverses: Black left d5 for c6, and e6 has no defender. You are White.\n\nPlay Kxe6.",
+          "coachText": "Same board, but this time Black had to move.\n\nThe result reverses: Black had to leave d5, its king went to c6, and now e6 has no defender.\n\nYou are White.\n\nPlay Kxe6.",
           "visuals": {
             "arrows": [
               {
@@ -7223,7 +7223,7 @@
             "e6f6",
             "e6f5"
           ],
-          "coachText": "Guard your pawn’s road.\n\nPlay Kf7.",
+          "coachText": "Now your pawn runs, and your king guards its road.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -7372,7 +7372,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Now the kings start on g6 and c5, and it is your move.\n\nf6 and d5 are corresponding squares: when White goes to f6, Black must answer on d5, and when Black goes to d5, White must answer on f6.\n\nGoing to f6 now lets Black answer on d5, with you to move.\n\nAttack e6 from f7 instead.\n\nPlay Kf7.",
+          "coachText": "Now the kings start on g6 and c5, and it is your move.\n\nf6 and d5 are corresponding squares: whenever White plays king to f6, Black has to respond with king to d5, and whenever Black plays king to d5, White has to respond with king to f6.\n\nGoing to f6 now lets Black answer on d5, and you would be the one to move.\n\nAttack e6 from f7 instead: Black has to defend it.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -7417,7 +7417,7 @@
           "acceptedMoves": [
             "f7f6"
           ],
-          "coachText": "Black had to defend e6 from d5.\n\nNow step onto f6, and Black has to move.\n\nPlay Kf6.",
+          "coachText": "Black defended e6 by stepping onto d5.\n\nNow step onto f6: the mutual zugzwang, with Black to move.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -7451,7 +7451,7 @@
             "f6g6",
             "f6e6"
           ],
-          "coachText": "Black had to leave d5. Take the pawn.\n\nPlay Kxe6.",
+          "coachText": "Black had to leave d5, and e6 has no defender.\n\nTake the pawn.\n\nPlay Kxe6.",
           "visuals": {
             "arrows": [
               {
@@ -7607,7 +7607,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYou forced Black onto d5 first, then stepped onto f6 with Black to move.",
+      "completionText": "You win.\n\nYou did not rush onto f6.\n\nYou forced Black onto d5 first, then stepped onto f6 with Black to move.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
@@ -7633,7 +7633,7 @@
           "acceptedMoves": [
             "c5d4"
           ],
-          "coachText": "Same kings, but now it is Black’s move. You are Black.\n\nGoing to d5 now lets White answer on f6, with you to move.\n\nAttack e5 from d4 instead.\n\nPlay Kd4.",
+          "coachText": "Same kings, but now it is Black’s move. You are Black.\n\nGoing to d5 now lets White answer on f6, and you would be the one to move.\n\nAttack e5 from d4 instead: White has to defend it.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -7678,7 +7678,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "White had to defend e5 from f6.\n\nNow step onto d5, and White has to move.\n\nPlay Kd5.",
+          "coachText": "White defended e5 by stepping onto f6.\n\nNow step onto d5: the mutual zugzwang, with White to move.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -7709,7 +7709,7 @@
             "d5e5",
             "d5e4"
           ],
-          "coachText": "White had to leave f6. Take the pawn.\n\nPlay Kxe5.",
+          "coachText": "White had to leave f6, and e5 has no defender.\n\nTake the pawn.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -8029,7 +8029,7 @@
           "acceptedMoves": [
             "e2e3"
           ],
-          "coachText": "A new position. The pawn chains are fixed, so the kings have to manoeuvre. You are White.\n\nHere the corresponding squares are e3 and d5.\n\nWhen White’s king goes to e3, Black needs to be able to answer on d5.\n\nKe3 looks like an improvement. Test it.\n\nPlay Ke3.",
+          "coachText": "A new position. The pawn chains are fixed, so only the kings can fight.\n\nThe corresponding squares here are e3 and d5: from e3 your king attacks e4, and from d5 Black’s king guards it and attacks your d4 pawn.\n\nWhenever White’s king goes to e3, Black needs to be able to answer on d5.\n\nKe3 looks like an improvement. Test it.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -8065,7 +8065,7 @@
           "acceptedMoves": [
             "e3d2"
           ],
-          "coachText": "Black answered on d5. Both kings are on their squares, and it is your move.\n\nYou must leave e3, and d4 falls.\n\nPlay Kd2.",
+          "coachText": "Black answered on d5. Both kings are on their squares, and it is your move.\n\nEvery king move leaves e3, and then nothing defends d4.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -8100,7 +8100,7 @@
           "acceptedMoves": [
             "d2e2"
           ],
-          "coachText": "Black took d4.\n\nPlay Ke2.",
+          "coachText": "Black took d4, and its e-pawn is free.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -8135,7 +8135,7 @@
           "acceptedMoves": [
             "e2f3"
           ],
-          "coachText": "Black’s e-pawn is running.\n\nPlay Kf3.",
+          "coachText": "Black’s e-pawn is running, supported by its king.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -8164,7 +8164,7 @@
           "acceptedMoves": [
             "f3g2"
           ],
-          "coachText": "Black’s king supports the pawn.\n\nPlay Kg2.",
+          "coachText": "Black’s king guards the pawn’s road.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -8264,7 +8264,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nYou entered e3 too early, so Black answered on d5 and left you to move.",
+      "completionText": "Black queens and wins.\n\nYou stepped onto e3 too early, so Black answered on d5 and left you to move.\n\nThen your king had to leave e3, and d4 fell.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 5,
       "sequenceCount": 9,
@@ -8288,7 +8288,7 @@
           "acceptedMoves": [
             "e2d2"
           ],
-          "coachText": "Same position.\n\nNo matter where your king goes, it needs access to e3. Both d2 and f2 are fine.\n\nStay on the second rank.\n\nPlay Kd2.",
+          "coachText": "Same position.\n\nNo matter where your king goes, it needs access to e3. Both d2 and f2 are fine.\n\nStay on the second rank: from there you can step onto e3 the moment Black’s king lands on d5.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -8328,7 +8328,7 @@
           "acceptedMoves": [
             "d2e3"
           ],
-          "coachText": "Black stepped onto d5 too early.\n\nNow step onto e3: the same king placement, but Black has the move.\n\nPlay Ke3.",
+          "coachText": "Black stepped onto d5 too early.\n\nNow step onto e3: the same placement that lost for you, but this time Black has the move.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -8357,7 +8357,7 @@
           "acceptedMoves": [
             "e3e4"
           ],
-          "coachText": "Black had to leave d5. Take the pawn.\n\nPlay Kxe4.",
+          "coachText": "Black had to leave d5, and e4 has no defender.\n\nTake the pawn.\n\nPlay Kxe4.",
           "visuals": {
             "arrows": [
               {
@@ -8574,7 +8574,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYou kept access to e3 and stepped on only after Black took d5.\n\nBlack had to leave d5, and e4 fell.",
+      "completionText": "You win.\n\nYou kept access to e3 and stepped onto it only after Black took d5.\n\nBlack then had to leave d5, and e4 fell.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 6,
       "sequenceCount": 9,
@@ -8638,7 +8638,7 @@
           "acceptedMoves": [
             "d2e3"
           ],
-          "coachText": "Black went to f6: a huge mistake.\n\nBlack must also keep access to d5, and from f6 it is too far away.\n\nStep onto e3: Black cannot answer on d5.\n\nPlay Ke3.",
+          "coachText": "Black went to f6, and that is a huge mistake.\n\nBlack must also keep access to d5, and from f6 it cannot get there in one move.\n\nSo step onto e3 at once: Black cannot answer on d5, and e4 falls.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -8674,7 +8674,7 @@
           "acceptedMoves": [
             "e3e4"
           ],
-          "coachText": "e4 has no defender.\n\nPlay Kxe4.",
+          "coachText": "e4 has no defender.\n\nTake it.\n\nPlay Kxe4.",
           "visuals": {
             "arrows": [
               {
@@ -8891,7 +8891,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nBlack gave up access to d5, so you could step onto e3 and Black had no answer.",
+      "completionText": "You win.\n\nBlack gave up access to d5, so you could step onto e3 straight away and Black had no answer.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 7,
       "sequenceCount": 9,
@@ -8955,7 +8955,7 @@
           "acceptedMoves": [
             "d2e2"
           ],
-          "coachText": "Black found the correct defence: from d6 it can still reach d5 if you enter e3.\n\nSo do not enter e3. Go back.\n\nPlay Ke2.",
+          "coachText": "Black found the correct defence.\n\nFrom d6, Black’s king can still reach d5 if you step onto e3.\n\nSo do not step onto it: go back to e2 and keep your own access.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -9050,7 +9050,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw by threefold repetition.\n\nBoth sides just repeat: neither can make progress, and neither should step onto its square first.",
+      "completionText": "A draw by threefold repetition.\n\nBoth sides just repeat this position: neither can make progress.\n\nNeither side should step onto its corresponding square first.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 8,
       "sequenceCount": 9,
@@ -9305,7 +9305,7 @@
             "b5b6",
             "b5c6"
           ],
-          "coachText": "Welcome to Shouldering.\n\nShouldering means using your king to block the enemy king’s path, so it has to take a longer route.\n\nYou are White. Do not push the pawn yet: put your king in the way of Black’s king first.\n\nPlay Kc6.",
+          "coachText": "Welcome to Shouldering.\n\nShouldering means using your king to block the enemy king’s path, forcing it to take a longer route.\n\nThe benefit is time: while the enemy king walks round, you gain a tempo.\n\nYou are White. Do not push the pawn yet, or Black’s king walks over to the corner in front of it.\n\nPut your king in the way first, to stop Black’s king crossing toward c8.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -9353,7 +9353,7 @@
             "c6b6",
             "a4a5"
           ],
-          "coachText": "Reinforce the barrier.\n\nPlay Kc7.",
+          "coachText": "Reinforce the barrier, so Black’s king cannot get near b8 or c8.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -9398,7 +9398,7 @@
             "c7b7",
             "a4a5"
           ],
-          "coachText": "Black’s king cannot get to the corner. Now push.\n\nPlay a5.",
+          "coachText": "Black’s king is shut out of the corner. Now push.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
@@ -9437,7 +9437,7 @@
             "c7b7",
             "a5a6"
           ],
-          "coachText": "Keep pushing.\n\nPlay a6.",
+          "coachText": "Keep pushing: your king guards the pawn’s path.\n\nPlay a6.",
           "visuals": {
             "arrows": [
               {
@@ -9517,7 +9517,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYour king stood in the way, so Black’s king never reached the corner.",
+      "completionText": "You win.\n\nYour king stood in the way, so Black’s king never reached the corner in front of your pawn.",
       "sequenceId": "shoulder-check-1",
       "sequenceIndex": 1,
       "sequenceCount": 8,
@@ -9543,7 +9543,7 @@
           "acceptedMoves": [
             "e6d7"
           ],
-          "coachText": "A new position. Your target is the a7 pawn.\n\nThree king routes reach it in four moves: via d7, d6 or d5.\n\nTest d7 first.\n\nPlay Kd7.",
+          "coachText": "A new position. Your target is the a7 pawn.\n\nThree king routes reach it in four moves: via d7, d6 or d5.\n\nThey look equally fast, but they are not equally good: what matters is what Black’s king does in the meantime.\n\nTest d7 first.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -9584,7 +9584,7 @@
           "acceptedMoves": [
             "d7c7"
           ],
-          "coachText": "Black’s king is heading for c7.\n\nPlay Kc7.",
+          "coachText": "Black’s king is taking the shortcut, through d4 and toward c7.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -9671,7 +9671,7 @@
           "acceptedMoves": [
             "a7a8"
           ],
-          "coachText": "Black’s king reached c7, and you are trapped by the a-file.\n\nPlay Ka8.",
+          "coachText": "Black’s king reached c7, and your king is trapped against the a-file.\n\nPlay Ka8.",
           "visuals": {
             "arrows": [
               {
@@ -9721,7 +9721,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king took the shortcut through d4 and reached c7 in time.",
+      "completionText": "Stalemate: a draw.\n\nYour route reached a7 in time, but it did nothing to slow Black’s king, which took the shortcut through d4 to c7.",
       "sequenceId": "shoulder-check-1",
       "sequenceIndex": 2,
       "sequenceCount": 8,
@@ -9818,7 +9818,7 @@
           "acceptedMoves": [
             "c6b7"
           ],
-          "coachText": "Black went round through e5.\n\nPlay Kb7.",
+          "coachText": "Black went round through e5, another shortcut.\n\nPlay Kb7.",
           "visuals": {
             "arrows": [
               {
@@ -9902,7 +9902,7 @@
           "acceptedMoves": [
             "e6d5"
           ],
-          "coachText": "Same position.\n\nTake the route that also gets in the way: from d5 your king blocks Black’s shortcut through d4 and e5.\n\nThis is the only winning move.\n\nPlay Kd5.",
+          "coachText": "Same position.\n\nTake the route that also gets in the way.\n\nFrom d5 your king stands right on Black’s path and takes away the shortcut through d4 and e5.\n\nIt reaches a7 just as fast, but now Black has to go the long way round.\n\nThis is the only winning move.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -10145,7 +10145,7 @@
           "acceptedMoves": [
             "c2c3"
           ],
-          "coachText": "A new race. You want to win b7 before Black’s king gets to your pawn.\n\nTest the direct route.\n\nPlay Kc3.",
+          "coachText": "A new race. You want to win b7 before Black’s king gets to your pawn.\n\nThe direct route along the c-file is the shortest. Test it.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -10180,7 +10180,7 @@
           "acceptedMoves": [
             "c3c4"
           ],
-          "coachText": "Black’s king came in through e4.\n\nPlay Kc4.",
+          "coachText": "Black’s king came in through e4, heading for your pawn.\n\nPlay Kc4.",
           "visuals": {
             "arrows": [
               {
@@ -10259,7 +10259,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nYou attack b7, but Black attacks your b-pawn: each side takes the other’s pawn.",
+      "completionText": "A draw.\n\nYou attack b7, but Black’s king came round through e4, e5 and d5 and attacks your pawn too: each side takes the other’s pawn.",
       "sequenceId": "shoulder-check-1",
       "sequenceIndex": 5,
       "sequenceCount": 8,
@@ -10286,7 +10286,7 @@
           "acceptedMoves": [
             "c2d3"
           ],
-          "coachText": "Same position.\n\nGo the way that blocks Black: from d3 your king takes e4.\n\nThis is the only winning move.\n\nPlay Kd3.",
+          "coachText": "Same position.\n\nDo not choose a route only because it is the shortest.\n\nFrom d3 your king still heads for b7, and it also takes e4 away from Black’s king.\n\nThis is the only winning move.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -10328,7 +10328,7 @@
           "acceptedMoves": [
             "d3d4"
           ],
-          "coachText": "Keep shouldering.\n\nPlay Kd4.",
+          "coachText": "Black’s king had to go round. Keep shouldering.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -10364,7 +10364,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "Now take e6 away.\n\nPlay Kd5.",
+          "coachText": "Now take e6 away as well.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -10400,7 +10400,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Black’s king is pushed further out.\n\nPlay Kd6.",
+          "coachText": "Black’s king has been pushed further and further out.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -10431,7 +10431,7 @@
             "d6d5",
             "b2b4"
           ],
-          "coachText": "Now run with your pawn.\n\nPlay b4.",
+          "coachText": "Now run with your pawn: Black’s king is a tempo short.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -10550,7 +10550,7 @@
           "acceptedMoves": [
             "c7b7"
           ],
-          "coachText": "Take it. You are one tempo ahead.\n\nPlay Kxb7.",
+          "coachText": "Take it. You got there one tempo earlier.\n\nPlay Kxb7.",
           "visuals": {
             "arrows": [
               {
@@ -10617,7 +10617,7 @@
             "c7c6",
             "b6b7"
           ],
-          "coachText": "Black never reached a6 in time.\n\nPlay b7.",
+          "coachText": "Black’s king never reached a6 in time.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -10661,7 +10661,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYou can gain an extra tempo and keep the enemy king away by putting your king in its path.",
+      "completionText": "You win.\n\nYou can gain an extra tempo and keep the enemy king away by positioning your king in its path.",
       "sequenceId": "shoulder-check-1",
       "sequenceIndex": 6,
       "sequenceCount": 8,
@@ -11017,7 +11017,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Welcome to Connected Passed Pawns: passed pawns on next-door files that protect each other.\n\nYour f4 pawn protected g5, and g5 protected f4 in a different way: taking f4 lets g5 run.\n\nBlack took f4 anyway. You are White.\n\nPlay g6.",
+          "coachText": "Welcome to Connected Passed Pawns: passed pawns on next-door files.\n\nTheir great strength is that they protect each other, even when their king is far away.\n\nYour f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.\n\nBlack took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -11052,7 +11052,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Black’s king is behind the pawn.\n\nPlay g7.",
+          "coachText": "Black’s king cannot catch the pawn.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -11102,7 +11102,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe rear pawn was untouchable: taking it let the front pawn run.",
+      "completionText": "You win.\n\nThe rear pawn was untouchable: taking it let the front pawn run.\n\nBefore rushing your king over, check whether one pawn already makes the other untouchable.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 1,
       "sequenceCount": 11,
@@ -11130,7 +11130,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Same position, but this time Black stayed in the square.\n\nBlack still cannot take f4. Do not waste time defending your pawns: bring your king.\n\nPlay Kb2.",
+          "coachText": "Same position, but this time Black stayed in the square of the pawns.\n\nBlack still cannot take f4, because g5 would run.\n\nSo do not waste time defending your pawns with the king: they defend themselves. Bring your king up.\n\nPlay Kb2.",
           "visuals": {
             "arrows": [
               {
@@ -11172,7 +11172,7 @@
             "b2a1",
             "b2a2"
           ],
-          "coachText": "Keep coming.\n\nPlay Kc3.",
+          "coachText": "Black can only shuffle between f5 and g6.\n\nKeep coming.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -11315,7 +11315,7 @@
             "g5g6",
             "f4f5"
           ],
-          "coachText": "Now push.\n\nPlay f5.",
+          "coachText": "Now the pawns can advance with your king beside them.\n\nPlay f5.",
           "visuals": {
             "arrows": [
               {
@@ -11506,7 +11506,7 @@
             "c3b2",
             "c3b3"
           ],
-          "coachText": "A new position. Black has a passed a-pawn of its own.\n\nYour pawns defend themselves, so your king is free: go and take a7 first.\n\nPlay Kb4.",
+          "coachText": "A new position. Black has a passed a-pawn of its own.\n\nBlack’s king still cannot take your connected pawns safely, so they defend themselves.\n\nThat frees your king for another job: go and take a7 first.\n\nPlay Kb4.",
           "visuals": {
             "arrows": [
               {
@@ -11548,7 +11548,7 @@
             "b4a3",
             "b4a4"
           ],
-          "coachText": "Keep going.\n\nPlay Ka5.",
+          "coachText": "Keep going. Black’s king cannot leave your pawns alone, and cannot take them either.\n\nPlay Ka5.",
           "visuals": {
             "arrows": [
               {
@@ -11645,7 +11645,7 @@
             "a7b6",
             "a7a6"
           ],
-          "coachText": "Now walk back to your pawns.\n\nPlay Kb6.",
+          "coachText": "Black’s only passer is gone. Now walk back to your pawns.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -11953,7 +11953,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nConnected passers defend themselves, which frees your king for another job.",
+      "completionText": "You win.\n\nConnected passers can act as a self-defending unit, which frees your king for another job.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 3,
       "sequenceCount": 11,
@@ -11984,7 +11984,7 @@
             "c3c2",
             "c3b2"
           ],
-          "coachText": "A new position: Black has connected passers too.\n\nYour king cannot take the front pawn without releasing its partner, and neither can Black’s.\n\nPlay Kb4.",
+          "coachText": "A new position: now Black has connected passers too.\n\nYour king cannot take the front black pawn without releasing its partner, and Black’s king has the same problem with yours.\n\nPlay Kb4.",
           "visuals": {
             "arrows": [
               {
@@ -12014,7 +12014,7 @@
             "b4c3",
             "b4a3"
           ],
-          "coachText": "Black shuffles too.\n\nPlay Kc3.",
+          "coachText": "Black shuffles too.\n\nNeither side can make progress.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -12035,7 +12035,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nBoth kings shuffle, and neither side can make progress.",
+      "completionText": "A draw.\n\nWith connected passers on both sides, both kings are tied to the enemy pawns and just shuffle.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 4,
       "sequenceCount": 11,
@@ -12061,7 +12061,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "A new position, with a rook pawn on h7.\n\nRook pawns bring stalemate tricks. Test the natural king approach.\n\nPlay Ke6.",
+          "coachText": "A new position, with your rook pawn on h7.\n\nRook pawns bring stalemate tricks near the corner.\n\nTest the natural king approach.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -12090,7 +12090,7 @@
           "acceptedMoves": [
             "e6f7"
           ],
-          "coachText": "Black’s king went into the corner.\n\nCome closer.\n\nPlay Kf7.",
+          "coachText": "Black’s king went into the corner.\n\nCome closer to support the pawns.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -12110,7 +12110,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move and is not in check.",
+      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move and is not in check.\n\nWith a rook pawn in the corner, the natural approach boxes the king in.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 5,
       "sequenceCount": 11,
@@ -12146,7 +12146,7 @@
             "e5d4",
             "e5d5"
           ],
-          "coachText": "Same position.\n\nBoth pawns do not have to survive. Give up the rook pawn.\n\nPlay h8=Q+.",
+          "coachText": "Same position.\n\nTwo connected passers do not mean both must survive.\n\nGive up the rook pawn: it is the one causing the stalemate tricks.\n\nPlay h8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -12176,7 +12176,7 @@
           "acceptedMoves": [
             "e5f6"
           ],
-          "coachText": "Black took it. Now the g-pawn wins on its own.\n\nPlay Kf6.",
+          "coachText": "Black took it, and now the g-pawn wins on its own.\n\nBring your king next to it.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -12287,7 +12287,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe rook pawn was the source of the stalemate tricks, so you gave it up.",
+      "completionText": "You win.\n\nThe rook pawn was the source of the stalemate tricks, so you gave it up and won with the other pawn.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 6,
       "sequenceCount": 11,
@@ -12315,7 +12315,7 @@
             "f5e6",
             "f5f6"
           ],
-          "coachText": "A new position. Black’s c-pawn is close to queening.\n\nPushing a pawn now lets Black’s king blockade them. Improve your king first.\n\nPlay Kf6.",
+          "coachText": "A new position. Black’s c-pawn is close to queening, and Black’s king blocks your pawns.\n\nPushing a pawn now would let Black’s king blockade them.\n\nImprove your king first.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -12345,7 +12345,7 @@
             "f6f7",
             "g6g7"
           ],
-          "coachText": "Keep closing in. Let Black queen: your pawns and king build a mating net.\n\nPlay Kf7.",
+          "coachText": "Keep closing in.\n\nYou can let Black queen: your pawns and king are building a mating net.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -12385,7 +12385,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Black queened. Check.\n\nPlay g7+.",
+          "coachText": "Black queened.\n\nNow check, and keep checking.\n\nPlay g7+.",
           "visuals": {
             "arrows": [
               {
@@ -12456,7 +12456,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nYou let Black queen because your connected pawns and king had a forced mating net.",
+      "completionText": "Checkmate.\n\nYou deliberately let Black queen, because your connected pawns and king had a forced mating net.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 7,
       "sequenceCount": 11,
@@ -12482,7 +12482,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "A new position: two connected pawns against a bishop.\n\nTest the push on the b-file.\n\nPlay b6.",
+          "coachText": "A new position: two connected pawns against a light-squared bishop, with the kings far away.\n\nWhich pawn you push matters.\n\nTest the push on the b-file.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -12537,7 +12537,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Same position.\n\nPush the pawn that stops the bishop’s blockade. Your b-pawn queens on b8, a dark square the bishop can never cover.\n\nThis is the only winning move.\n\nPlay c6.",
+          "coachText": "Same position.\n\nPush the pawn that stops the bishop’s blockade.\n\nOn c6 your pawn takes b7 away, and your b-pawn will queen on b8, a dark square the bishop can never cover.\n\nThis is the only winning move.\n\nPlay c6.",
           "visuals": {
             "arrows": [
               {
@@ -12648,7 +12648,7 @@
           "acceptedMoves": [
             "c6b7"
           ],
-          "coachText": "The bishop gave itself up. Take it.\n\nPlay cxb7.",
+          "coachText": "The bishop gave itself up on b7.\n\nTake it.\n\nPlay cxb7.",
           "visuals": {
             "arrows": [
               {
@@ -12696,7 +12696,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nAgainst a bishop, push the pawn that stops it blockading.",
+      "completionText": "You win.\n\nAgainst a bishop, push the pawn that stops it from blockading.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 9,
       "sequenceCount": 11,
@@ -12724,7 +12724,7 @@
             "b6b7",
             "c5c6"
           ],
-          "coachText": "A new position: two pawns against a rook, with both kings far away.\n\nTwo connected pawns on the sixth rank can beat a rook.\n\nPlay c6.",
+          "coachText": "A new position: two pawns against a rook, with both kings far away.\n\nTwo connected pawns on the sixth rank can overpower a rook when the kings are far away.\n\nFor Black, the mirror rule is two connected pawns on the third rank.\n\nPlay c6.",
           "visuals": {
             "arrows": [
               {
@@ -12754,7 +12754,7 @@
             "b6b7",
             "c6c7"
           ],
-          "coachText": "The rook attacks b6. Push the other one.\n\nPlay c7.",
+          "coachText": "The rook attacks b6.\n\nPush the other one: the rook cannot stop both.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -12790,7 +12790,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "The rook took b6. Promote.\n\nPlay c8=Q.",
+          "coachText": "The rook took b6.\n\nPromote.\n\nPlay c8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -12803,7 +12803,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win: a queen against a rook.\n\nThis only works when the enemy king is too far away to help.",
+      "completionText": "You win: a queen against a rook.\n\nThis rule depends on the enemy king being too far away to help.",
       "sequenceId": "connected-pawns-1",
       "sequenceIndex": 10,
       "sequenceCount": 11,
@@ -13024,7 +13024,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Welcome to Outside Passed Pawns.\n\nAn outside passer is far from the other pawns, and it distracts the enemy king.\n\nYou are White. Push your a-pawn and make Black’s king chase it.\n\nPlay a5.",
+          "coachText": "Welcome to Outside Passed Pawns.\n\nAn outside passer is far away from the other pawns, usually on the a- or h-file.\n\nOutside passed pawns are very dangerous because they act as a distraction for the opposing king.\n\nYou are White. Your king already stands in front of Black’s e-pawn.\n\nPush the a-pawn far enough that Black’s king has to chase it.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
@@ -13059,7 +13059,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black’s king is heading for the pawn.\n\nKeep pushing.\n\nPlay a6.",
+          "coachText": "Black’s king is heading for the pawn.\n\nKeep pushing, so it has to go all the way.\n\nPlay a6.",
           "visuals": {
             "arrows": [
               {
@@ -13088,7 +13088,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king left e5 behind. Take it.\n\nPlay Kxe5.",
+          "coachText": "Black’s king left e5 behind to stop your pawn.\n\nTake it.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -13117,7 +13117,7 @@
           "acceptedMoves": [
             "e5f6"
           ],
-          "coachText": "Let the a-pawn go: it has done its job.\n\nGo for the kingside pawns.\n\nPlay Kf6.",
+          "coachText": "Let the a-pawn go: it has already done its job.\n\nWhile Black’s king is busy on the queenside, go for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -13217,7 +13217,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Push.\n\nPlay g6.",
+          "coachText": "Black’s king is far too far away.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -13288,7 +13288,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe outside pawn was lost, but it bought enough time for your king to win the other wing.",
+      "completionText": "You win.\n\nThe outside pawn was lost, but it bought enough time for your king to win the other wing.\n\nThe pawn that distracts the king does not have to survive.",
       "sequenceId": "outside-passer-1",
       "sequenceIndex": 1,
       "sequenceCount": 7,
@@ -13312,7 +13312,7 @@
           "acceptedMoves": [
             "b4b5"
           ],
-          "coachText": "A new position: now nobody has an outside passer yet.\n\nCreate one with a pawn exchange.\n\nPlay b5.",
+          "coachText": "A new position: now you have b4 as well, and Black has a6, so nobody has an outside passer yet.\n\nCreate one with a pawn exchange.\n\nPlay b5.",
           "visuals": {
             "arrows": [
               {
@@ -13341,7 +13341,7 @@
           "acceptedMoves": [
             "a4b5"
           ],
-          "coachText": "Recapture with the a-pawn, and your b-pawn is passed.\n\nPlay axb5.",
+          "coachText": "Recapture with the a-pawn, and your b-pawn is a distant passer.\n\nPlay axb5.",
           "visuals": {
             "arrows": [
               {
@@ -13370,7 +13370,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Push the decoy.\n\nPlay b6.",
+          "coachText": "Now push the decoy, so Black’s king has to chase it.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -13399,7 +13399,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king went after it. Take e5.\n\nPlay Kxe5.",
+          "coachText": "Black’s king went after it, and e5 is left behind.\n\nTake it.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -13617,7 +13617,7 @@
           "acceptedMoves": [
             "a2a3"
           ],
-          "coachText": "A new position. You want to create an outside passer with a3 and b4.\n\nTest the natural move order.\n\nPlay a3.",
+          "coachText": "A new position. You want to create an outside passer with a3 and b4.\n\nTest the natural move order first.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
@@ -13652,7 +13652,7 @@
           "acceptedMoves": [
             "e4e3"
           ],
-          "coachText": "Black answered a4, fixing your queenside pawns: b4 now runs into an en passant capture.\n\nYou cannot create the passer. Black’s king is coming.\n\nPlay Ke3.",
+          "coachText": "Black answered a4, and that fixes your queenside.\n\nIf you push b4 now, Black takes it en passant, so you can no longer create the passer.\n\nBlack’s king is free to invade the kingside.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -14086,7 +14086,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens with checkmate.\n\nDo not rush your plan when the opponent has a move like a4 that stops it.",
+      "completionText": "Black queens with checkmate.\n\nThe lesson is not to push the outside pawn as fast as possible.\n\nFirst stop the opponent’s counterplay, like a4.",
       "sequenceId": "outside-passer-1",
       "sequenceIndex": 3,
       "sequenceCount": 7,
@@ -14110,7 +14110,7 @@
           "acceptedMoves": [
             "b2b3"
           ],
-          "coachText": "Same position.\n\nStop Black’s idea first: after b3, a4 no longer fixes your pawns.\n\nPlay b3.",
+          "coachText": "Same position.\n\nStop Black’s idea before starting your own: after b3, a4 no longer fixes both your pawns.\n\nThere is no need to rush when your opponent cannot stop your plan.\n\nPlay b3.",
           "visuals": {
             "arrows": [
               {
@@ -14181,7 +14181,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "Make the exchange.\n\nPlay b4.",
+          "coachText": "Now make the exchange.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -14268,7 +14268,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king went after it. Take e5.\n\nPlay Kxe5.",
+          "coachText": "Black’s king went after it, and e5 is left behind.\n\nTake it.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -14462,7 +14462,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nStop the opponent’s idea before you start your own plan.",
+      "completionText": "You win.\n\nMove order mattered: stop the fixing move first, then create the passer.",
       "sequenceId": "outside-passer-1",
       "sequenceIndex": 4,
       "sequenceCount": 7,
@@ -14486,7 +14486,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "A new position: nobody has a passed pawn on the queenside.\n\nCreate one with a pawn sacrifice that deflects the b6 pawn.\n\nPlay c5+.",
+          "coachText": "A new position: nobody has a passed pawn on the queenside.\n\nYour king is active, but if Black keeps the structure intact there is no way in.\n\nCreate a distant passer by sacrificing the c-pawn: it deflects Black’s b6 pawn.\n\nPlay c5+.",
           "visuals": {
             "arrows": [
               {
@@ -14602,7 +14602,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Black’s king went after it. Take c6.\n\nPlay Kxc6.",
+          "coachText": "Black’s king went after it, and c6 is left behind.\n\nTake it.\n\nPlay Kxc6.",
           "visuals": {
             "arrows": [
               {
@@ -14631,7 +14631,7 @@
           "acceptedMoves": [
             "c6d6"
           ],
-          "coachText": "Black took the a-pawn, but its king is on a5. Race to the kingside.\n\nPlay Kd6.",
+          "coachText": "Black took the a-pawn too, but its king has been dragged all the way to a5.\n\nYour king has cleared the queenside and is much closer to the kingside.\n\nRace over.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -14860,7 +14860,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYou created the outside passer with a sacrifice, then used it as bait.",
+      "completionText": "You win.\n\nYou created the outside passer with a sacrifice, then used it as bait.\n\nCreate the decoy, make the king chase it, and win the other side.",
       "sequenceId": "outside-passer-1",
       "sequenceIndex": 5,
       "sequenceCount": 7,
@@ -15902,7 +15902,7 @@
             "h2h1",
             "h2g1"
           ],
-          "coachText": "Welcome to Draws Against Rook Pawns.\n\nWith a rook pawn, if your king gets to the corner in front of it, it is an easy draw.\n\nYou are White, and your king is already in front of the pawn. Step into the corner.\n\nPlay Kh1.",
+          "coachText": "Welcome to Draws Against Rook Pawns: the a- and h-pawns.\n\nThey give the defender big drawing chances, because the edge of the board takes away one of the attacking king’s flanking squares.\n\nWhenever you are dealing with a rook pawn, as long as you get to the corner in front of it, it is an easy draw.\n\nYou are White, and your king is already in front of the pawn. Step into the corner.\n\nPlay Kh1.",
           "visuals": {
             "arrows": [
               {
@@ -15938,7 +15938,7 @@
           "acceptedMoves": [
             "h1g1"
           ],
-          "coachText": "Black’s king came closer.\n\nMove between g1 and h1.\n\nPlay Kg1.",
+          "coachText": "Black’s king came closer.\n\nYou just move between g1 and h1.\n\nPlay Kg1.",
           "visuals": {
             "arrows": [
               {
@@ -16014,7 +16014,7 @@
           "acceptedMoves": [
             "e3f2"
           ],
-          "coachText": "A new position. This time Black’s king is in front of the pawn.\n\nUse the edge of the board: box the king in. This is the only drawing move.\n\nPlay Kf2.",
+          "coachText": "A new position. This time Black’s king is in front of its pawn, which is normally what the attacker wants.\n\nBut you can use the edge of the board against it: box the king in, so it can never get out of the corner.\n\nThis is the only drawing move.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -16059,7 +16059,7 @@
             "f2g3",
             "f2f1"
           ],
-          "coachText": "Follow the king.\n\nPlay Kf1.",
+          "coachText": "Follow the king, keeping it trapped against the edge.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -16147,7 +16147,7 @@
           "acceptedMoves": [
             "f1f2"
           ],
-          "coachText": "Black pushed the pawn.\n\nPlay Kf2.",
+          "coachText": "Black finally pushed the pawn.\n\nClose the box.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -16160,7 +16160,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king never got out of the box, and when the pawn moved, Black had no moves left.",
+      "completionText": "Stalemate: a draw.\n\nBlack’s king never got out of the box, and when the pawn moved, Black had no legal moves left.",
       "sequenceId": "rook-pawn-draws-1",
       "sequenceIndex": 2,
       "sequenceCount": 7,
@@ -16186,7 +16186,7 @@
           "acceptedMoves": [
             "f4f3"
           ],
-          "coachText": "A new position. You must stop Black’s king reaching g1 and keep your way to the corner.\n\nPlay Kf3.",
+          "coachText": "A new position. Here you have two jobs.\n\nStop Black’s king reaching g1, beside the promotion square, and keep your own road to the corner.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -16244,7 +16244,7 @@
           "acceptedMoves": [
             "f2f3"
           ],
-          "coachText": "Black pushed to h3. Test the natural move.\n\nPlay Kf3.",
+          "coachText": "Black pushed to h3, and now every move matters.\n\nTest the natural move, stepping up beside the pawn.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -16280,7 +16280,7 @@
           "acceptedMoves": [
             "f3g3"
           ],
-          "coachText": "Black’s king reached g1, beside the promotion square.\n\nPlay Kg3.",
+          "coachText": "Black’s king reached g1, beside the promotion square, where it supports the pawn.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -16337,7 +16337,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nDo not let the attacking king reach the square beside the promotion square.",
+      "completionText": "Black queens and wins.\n\nYou stepped the wrong way and let Black’s king reach g1.\n\nNever let the attacking king onto the square beside the promotion square.",
       "sequenceId": "rook-pawn-draws-1",
       "sequenceIndex": 3,
       "sequenceCount": 7,
@@ -16422,7 +16422,7 @@
           "acceptedMoves": [
             "f2f1"
           ],
-          "coachText": "Black pushed to h3.\n\nKeep g1 for yourself and stay ready to run into the corner. This is the only drawing move.\n\nPlay Kf1.",
+          "coachText": "Black pushed to h3.\n\nKeep g1 for yourself and stay ready to run into the corner: f1 does both jobs.\n\nThis is the only drawing move.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -16464,7 +16464,7 @@
           "acceptedMoves": [
             "f1g1"
           ],
-          "coachText": "Black’s king stepped out.\n\nTake the corner.\n\nPlay Kg1.",
+          "coachText": "Black’s king stepped out of the corner.\n\nTake the corner yourself.\n\nPlay Kg1.",
           "visuals": {
             "arrows": [
               {
@@ -16514,7 +16514,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nAfter h3 you had two jobs: keep Black’s king boxed in, and keep your road to the corner. Kf1 did both.",
+      "completionText": "Stalemate: a draw.\n\nAfter h3 you had two jobs: keep Black’s king boxed in, and keep your road to the corner.\n\nGoing to f1 did both; stepping up beside the pawn did neither.",
       "sequenceId": "rook-pawn-draws-1",
       "sequenceIndex": 4,
       "sequenceCount": 7,
@@ -16541,7 +16541,7 @@
             "c5d4",
             "c5c4"
           ],
-          "coachText": "A new position. Your king looks far from the h-pawn.\n\nYour target is not the pawn: it is the drawing zone at g1 and h1. Take the diagonal.\n\nPlay Kd4.",
+          "coachText": "A new position. Your king looks far from the h-pawn.\n\nBut your target is not the pawn: it is the drawing zone at g1 and h1.\n\nTake the diagonal, the shortest road there.\n\nIf Black just pushes the pawn, your king keeps running toward the h-file and gets in front of it.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -16582,7 +16582,7 @@
             "d4e3",
             "d4d3"
           ],
-          "coachText": "Black’s king is racing to cut you off.\n\nPlay Ke3.",
+          "coachText": "Black is using its king to try to cut you off.\n\nKeep going.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -16643,7 +16643,7 @@
             "f2g1",
             "f2f1"
           ],
-          "coachText": "Black’s king reached h3. Get to g1 just in time.\n\nPlay Kg1.",
+          "coachText": "Black’s king reached h3.\n\nGet to g1 just in time.\n\nPlay Kg1.",
           "visuals": {
             "arrows": [
               {
@@ -16663,7 +16663,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nFrom g1 you move between g1 and h1, and Black can never force your king out.",
+      "completionText": "A draw.\n\nFrom g1 you move between g1 and h1, and Black can never force your king out.\n\nWhen you are far away, race to the drawing zone, not to the pawn.",
       "sequenceId": "rook-pawn-draws-1",
       "sequenceIndex": 5,
       "sequenceCount": 7,
