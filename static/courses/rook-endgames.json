@@ -1,0 +1,1120 @@
+{
+  "id": "rook-endgames",
+  "trackId": "piece-and-pawn-endgames",
+  "title": "Rook Endgames",
+  "description": "The essential winning and drawing setups for rook-and-pawn endings.",
+  "learnLineIds": [
+    "rook-passive-1"
+  ],
+  "lines": [
+    {
+      "id": "rook-passive-1",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "The a-pawn: Black’s rook waits on g8. After a7+ Ka8 Ka6, Rg6+ offers the rook, and Rxg6 is stalemate.",
+      "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "k5r1/P7/1K5R/8/8/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "b8a8"
+          ],
+          "coachText": "Welcome to Rook Endgames: Passive Defence.\n\nYour rook waits on the back rank, and the pawn’s file decides whether that holds.\n\nYou are Black. White pushed the rook pawn with check.\n\nGo into the corner.\n\nPlay Ka8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "a8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "b6a6",
+          "fenBefore": "k5r1/P7/1K5R/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "k5r1/P7/K6R/8/8/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Rg6+",
+          "moveUci": "g8g6",
+          "fenBefore": "k5r1/P7/K6R/8/8/8/8/8 b - - 2 2",
+          "fenAfter": "k7/P7/K5rR/8/8/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "g8g6",
+            "g8f8",
+            "g8e8",
+            "g8d8",
+            "g8c8"
+          ],
+          "coachText": "Your king has no moves left. Use that: offer your rook with check.\n\nIf White takes it, you are stalemated.\n\nPlay Rg6+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g8",
+                "to": "g6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b7",
+                "color": "yellow"
+              },
+              {
+                "square": "b8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow shows your king’s only squares, both covered."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Rxg6",
+          "moveUci": "h6g6",
+          "fenBefore": "k7/P7/K5rR/8/8/8/8/8 w - - 3 3",
+          "fenAfter": "k7/P7/K5R1/8/8/8/8/8 b - - 0 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Stalemate: a draw.\n\nTaking the rook left your king with no legal move. The edge of the board did the defending.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 7,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-passive-2",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "The b-pawn: once it moves to b7, b6 is empty and Black’s rook checks along the sixth rank with Rg6+.",
+      "startFen": "1k4r1/1P5R/K7/8/8/8/8/8 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Rg6+",
+          "moveUci": "g8g6",
+          "fenBefore": "1k4r1/1P5R/K7/8/8/8/8/8 b - - 0 1",
+          "fenAfter": "1k6/1P5R/K5r1/8/8/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "g8g6",
+            "g8f8",
+            "g8e8",
+            "g8d8"
+          ],
+          "coachText": "A new position: now it is a b-pawn, and White pushed it to b7.\n\nThat left the sixth rank open. Check along it.\n\nPlay Rg6+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g8",
+                "to": "g6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b6",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is b6, the square the pawn left empty."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "a6b5",
+          "fenBefore": "1k6/1P5R/K5r1/8/8/8/8/8 w - - 1 2",
+          "fenAfter": "1k6/1P5R/6r1/1K6/8/8/8/8 b - - 2 2"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nWith a b-pawn, the defending rook has checks along the sixth rank.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 7,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-passive-3",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "Experiment: White checks first with Rb7+ and Ra7+, then pushes b7. Rg6+ drives the king off a6 and Black takes the rook on a7: White loses.",
+      "startFen": "1k4r1/7R/KP6/8/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "loss",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb7+",
+          "moveUci": "h7b7",
+          "fenBefore": "1k4r1/7R/KP6/8/8/8/8/8 w - - 0 1",
+          "fenAfter": "1k4r1/1R6/KP6/8/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "h7b7"
+          ],
+          "coachText": "Same b-pawn, now you are White.\n\nTry to improve with rook checks first.\n\nPlay Rb7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h7",
+                "to": "b7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k4r1/1R6/KP6/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "k5r1/1R6/KP6/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra7+",
+          "moveUci": "b7a7",
+          "fenBefore": "k5r1/1R6/KP6/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "k5r1/R7/KP6/8/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "b7a7"
+          ],
+          "coachText": "Check again.\n\nPlay Ra7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "a7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k5r1/R7/KP6/8/8/8/8/8 b - - 3 2",
+          "fenAfter": "1k4r1/R7/KP6/8/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "1k4r1/R7/KP6/8/8/8/8/8 w - - 4 3",
+          "fenAfter": "1k4r1/RP6/K7/8/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "coachText": "Now push the pawn.\n\nPlay b7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "b7",
+                "color": "green"
+              },
+              {
+                "from": "g8",
+                "to": "g6",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the check this allows."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rg6+",
+          "moveUci": "g8g6",
+          "fenBefore": "1k4r1/RP6/K7/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "1k6/RP6/K5r1/8/8/8/8/8 w - - 1 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You lose.\n\nRg6+ drives your king off a6, and Black’s king takes your rook on a7.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 7,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-passive-4",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "The c-pawn: with the pawn on c6, White’s king on b6 is shielded from sixth-rank checks. Rook checks and c7+ drive Black’s king away, and Rxg8 wins the rook.",
+      "startFen": "1k4r1/7R/1KP5/8/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rb7+",
+          "moveUci": "h7b7",
+          "fenBefore": "1k4r1/7R/1KP5/8/8/8/8/8 w - - 0 1",
+          "fenAfter": "1k4r1/1R6/1KP5/8/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "h7h6",
+            "h7h5",
+            "h7h4",
+            "h7h3",
+            "h7h2",
+            "h7h1",
+            "h7f7",
+            "h7e7",
+            "h7d7",
+            "h7b7",
+            "h7a7"
+          ],
+          "coachText": "A new position: now it is a c-pawn.\n\nYour pawn on c6 shields your king on b6 from checks along the sixth rank.\n\nPlay Rb7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h7",
+                "to": "b7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "b8a8",
+          "fenBefore": "1k4r1/1R6/1KP5/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "k5r1/1R6/1KP5/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ra7+",
+          "moveUci": "b7a7",
+          "fenBefore": "k5r1/1R6/1KP5/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "k5r1/R7/1KP5/8/8/8/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "b7c7",
+            "b7d7",
+            "b7e7",
+            "b7f7",
+            "b7h7",
+            "b7a7"
+          ],
+          "coachText": "Check again.\n\nPlay Ra7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "a7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "a8b8",
+          "fenBefore": "k5r1/R7/1KP5/8/8/8/8/8 b - - 3 2",
+          "fenAfter": "1k4r1/R7/1KP5/8/8/8/8/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "c7+",
+          "moveUci": "c6c7",
+          "fenBefore": "1k4r1/R7/1KP5/8/8/8/8/8 w - - 4 3",
+          "fenAfter": "1k4r1/R1P5/1K6/8/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "a7b7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7h7",
+            "c6c7"
+          ],
+          "coachText": "Push with check.\n\nPlay c7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k4r1/R1P5/1K6/8/8/8/8/8 b - - 0 3",
+          "fenAfter": "2k3r1/R1P5/1K6/8/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Ra8+",
+          "moveUci": "a7a8",
+          "fenBefore": "2k3r1/R1P5/1K6/8/8/8/8/8 w - - 1 4",
+          "fenAfter": "R1k3r1/2P5/1K6/8/8/8/8/8 b - - 2 4",
+          "acceptedMoves": [
+            "a7a8"
+          ],
+          "coachText": "Check from the back rank.\n\nPlay Ra8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a7",
+                "to": "a8",
+                "color": "green"
+              },
+              {
+                "from": "a8",
+                "to": "g8",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the rook you are going to win."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "R1k3r1/2P5/1K6/8/8/8/8/8 b - - 2 4",
+          "fenAfter": "R5r1/2Pk4/1K6/8/8/8/8/8 w - - 3 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rxg8",
+          "moveUci": "a8g8",
+          "fenBefore": "R5r1/2Pk4/1K6/8/8/8/8/8 w - - 3 5",
+          "fenAfter": "6R1/2Pk4/1K6/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "a8g8",
+            "a8a5",
+            "a8a4",
+            "a8a3",
+            "a8a2",
+            "a8a1"
+          ],
+          "coachText": "Black’s king had to leave the back rank. Take the rook.\n\nPlay Rxg8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a8",
+                "to": "g8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win the rook.\n\nWith a c-pawn, the defender has no sixth-rank checks, and the rook falls.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 7,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-passive-5",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "The c-pawn again, with White’s rook on f7 and Black’s king on c8: Ra7, c7+, Ra8+ and Rxg8 win the rook the same way.",
+      "startFen": "2k3r1/5R2/1KP5/8/8/8/8/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Ra7",
+          "moveUci": "f7a7",
+          "fenBefore": "2k3r1/5R2/1KP5/8/8/8/8/8 w - - 0 1",
+          "fenAfter": "2k3r1/R7/1KP5/8/8/8/8/8 b - - 1 1",
+          "acceptedMoves": [
+            "f7h7",
+            "f7f6",
+            "f7f5",
+            "f7f4",
+            "f7f3",
+            "f7f2",
+            "f7f1",
+            "f7e7",
+            "f7c7",
+            "f7a7"
+          ],
+          "coachText": "Same idea from a different start.\n\nBring your rook to the a-file.\n\nPlay Ra7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f7",
+                "to": "a7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb8",
+          "moveUci": "c8b8",
+          "fenBefore": "2k3r1/R7/1KP5/8/8/8/8/8 b - - 1 1",
+          "fenAfter": "1k4r1/R7/1KP5/8/8/8/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "c7+",
+          "moveUci": "c6c7",
+          "fenBefore": "1k4r1/R7/1KP5/8/8/8/8/8 w - - 2 2",
+          "fenAfter": "1k4r1/R1P5/1K6/8/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "a7b7",
+            "a7d7",
+            "a7e7",
+            "a7f7",
+            "a7h7",
+            "c6c7"
+          ],
+          "coachText": "Push with check.\n\nPlay c7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1k4r1/R1P5/1K6/8/8/8/8/8 b - - 0 2",
+          "fenAfter": "2k3r1/R1P5/1K6/8/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Ra8+",
+          "moveUci": "a7a8",
+          "fenBefore": "2k3r1/R1P5/1K6/8/8/8/8/8 w - - 1 3",
+          "fenAfter": "R1k3r1/2P5/1K6/8/8/8/8/8 b - - 2 3",
+          "acceptedMoves": [
+            "a7a8"
+          ],
+          "coachText": "Check from the back rank.\n\nPlay Ra8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a7",
+                "to": "a8",
+                "color": "green"
+              },
+              {
+                "from": "a8",
+                "to": "g8",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the rook you are going to win."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c8d7",
+          "fenBefore": "R1k3r1/2P5/1K6/8/8/8/8/8 b - - 2 3",
+          "fenAfter": "R5r1/2Pk4/1K6/8/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rxg8",
+          "moveUci": "a8g8",
+          "fenBefore": "R5r1/2Pk4/1K6/8/8/8/8/8 w - - 3 4",
+          "fenAfter": "6R1/2Pk4/1K6/8/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "a8g8",
+            "a8a5",
+            "a8a4",
+            "a8a3",
+            "a8a2",
+            "a8a1"
+          ],
+          "coachText": "Take the rook.\n\nPlay Rxg8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a8",
+                "to": "g8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win the rook.\n\nThe c-pawn changed the checking geometry.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 7,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-passive-6",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "Experiment: with a second b-pawn, White is winning, but pushing b7 too early lets Black check, sacrifice the rook on b6, and Kxb6 is stalemate.",
+      "startFen": "1k4r1/7R/KP6/8/8/8/1P6/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "b4",
+          "moveUci": "b2b4",
+          "fenBefore": "1k4r1/7R/KP6/8/8/8/1P6/8 w - - 0 1",
+          "fenAfter": "1k4r1/7R/KP6/8/1P6/8/8/8 b - - 0 1",
+          "acceptedMoves": [
+            "b2b4"
+          ],
+          "coachText": "A new position: you have a second b-pawn, and this is a win.\n\nBring it up.\n\nPlay b4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b2",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rf8",
+          "moveUci": "g8f8",
+          "fenBefore": "1k4r1/7R/KP6/8/1P6/8/8/8 b - - 0 1",
+          "fenAfter": "1k3r2/7R/KP6/8/1P6/8/8/8 w - - 1 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "b5",
+          "moveUci": "b4b5",
+          "fenBefore": "1k3r2/7R/KP6/8/1P6/8/8/8 w - - 1 2",
+          "fenAfter": "1k3r2/7R/KP6/1P6/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "b4b5"
+          ],
+          "coachText": "Keep coming.\n\nPlay b5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "b5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rg8",
+          "moveUci": "f8g8",
+          "fenBefore": "1k3r2/7R/KP6/1P6/8/8/8/8 b - - 0 2",
+          "fenAfter": "1k4r1/7R/KP6/1P6/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "1k4r1/7R/KP6/1P6/8/8/8/8 w - - 1 3",
+          "fenAfter": "1k4r1/1P5R/K7/1P6/8/8/8/8 b - - 0 3",
+          "acceptedMoves": [
+            "b6b7"
+          ],
+          "coachText": "Test pushing the front pawn now.\n\nPlay b7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "b7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rg6+",
+          "moveUci": "g8g6",
+          "fenBefore": "1k4r1/1P5R/K7/1P6/8/8/8/8 b - - 0 3",
+          "fenAfter": "1k6/1P5R/K5r1/1P6/8/8/8/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "b6",
+          "moveUci": "b5b6",
+          "fenBefore": "1k6/1P5R/K5r1/1P6/8/8/8/8 w - - 1 4",
+          "fenAfter": "1k6/1P5R/KP4r1/8/8/8/8/8 b - - 0 4",
+          "acceptedMoves": [
+            "b5b6"
+          ],
+          "coachText": "Black checked along the sixth rank. Block with your other pawn.\n\nPlay b6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b5",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rxb6+",
+          "moveUci": "g6b6",
+          "fenBefore": "1k6/1P5R/KP4r1/8/8/8/8/8 b - - 0 4",
+          "fenAfter": "1k6/1P5R/Kr6/8/8/8/8/8 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kxb6",
+          "moveUci": "a6b6",
+          "fenBefore": "1k6/1P5R/Kr6/8/8/8/8/8 w - - 0 5",
+          "fenAfter": "1k6/1P5R/1K6/8/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "a6b6"
+          ],
+          "coachText": "Black gave up the rook. Take it.\n\nPlay Kxb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a6",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Stalemate: a draw.\n\nThe extra pawn should have won. Pushing b7 too early gave Black the check and the stalemate trick.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 7,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-passive-7",
+      "name": "Passive Defence",
+      "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+      "distinctnessNote": "The fix: with the extra pawn already on b5, White pushes b7, brings the rook to c6 and c8, and after the rooks come off the b5 pawn survives and queens.",
+      "startFen": "1k3r2/8/KP5R/1P6/8/8/8/8 w - - 1 2",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "1k3r2/8/KP5R/1P6/8/8/8/8 w - - 1 2",
+          "fenAfter": "1k3r2/1P6/K6R/1P6/8/8/8/8 b - - 0 2",
+          "acceptedMoves": [
+            "b6b7",
+            "h6h7",
+            "h6h5",
+            "h6h4",
+            "h6h3",
+            "h6h2",
+            "h6h1",
+            "h6g6",
+            "h6e6",
+            "h6d6",
+            "h6c6"
+          ],
+          "coachText": "A new position: your extra pawn is already on b5, and Black’s rook went to f8.\n\nNow the front pawn can go.\n\nPlay b7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "b7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rg8",
+          "moveUci": "f8g8",
+          "fenBefore": "1k3r2/1P6/K6R/1P6/8/8/8/8 b - - 0 2",
+          "fenAfter": "1k4r1/1P6/K6R/1P6/8/8/8/8 w - - 1 3"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rc6",
+          "moveUci": "h6c6",
+          "fenBefore": "1k4r1/1P6/K6R/1P6/8/8/8/8 w - - 1 3",
+          "fenAfter": "1k4r1/1P6/K1R5/1P6/8/8/8/8 b - - 2 3",
+          "acceptedMoves": [
+            "h6f6",
+            "h6e6",
+            "h6d6",
+            "h6c6",
+            "b5b6"
+          ],
+          "coachText": "Bring your rook round to the c-file.\n\nPlay Rc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h6",
+                "to": "c6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rf8",
+          "moveUci": "g8f8",
+          "fenBefore": "1k4r1/1P6/K1R5/1P6/8/8/8/8 b - - 2 3",
+          "fenAfter": "1k3r2/1P6/K1R5/1P6/8/8/8/8 w - - 3 4"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc8+",
+          "moveUci": "c6c8",
+          "fenBefore": "1k3r2/1P6/K1R5/1P6/8/8/8/8 w - - 3 4",
+          "fenAfter": "1kR2r2/1P6/K7/1P6/8/8/8/8 b - - 4 4",
+          "acceptedMoves": [
+            "a6b6",
+            "c6c8",
+            "c6d6",
+            "c6e6",
+            "c6g6",
+            "c6h6",
+            "c6c5",
+            "c6c4",
+            "c6c3",
+            "c6c2",
+            "c6c1",
+            "b5b6"
+          ],
+          "coachText": "Offer the rook exchange with check.\n\nPlay Rc8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "c8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rxc8",
+          "moveUci": "f8c8",
+          "fenBefore": "1kR2r2/1P6/K7/1P6/8/8/8/8 b - - 4 4",
+          "fenAfter": "1kr5/1P6/K7/1P6/8/8/8/8 w - - 0 5"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "bxc8=R+",
+          "moveUci": "b7c8r",
+          "fenBefore": "1kr5/1P6/K7/1P6/8/8/8/8 w - - 0 5",
+          "fenAfter": "1kR5/8/K7/1P6/8/8/8/8 b - - 0 5",
+          "acceptedMoves": [
+            "b7c8n",
+            "b7c8b",
+            "b7c8r",
+            "b7c8q"
+          ],
+          "coachText": "Black took. Take back, with check.\n\nPlay bxc8=R+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "c8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kxc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1kR5/8/K7/1P6/8/8/8/8 b - - 0 5",
+          "fenAfter": "2k5/8/K7/1P6/8/8/8/8 w - - 0 6"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Ka7",
+          "moveUci": "a6a7",
+          "fenBefore": "2k5/8/K7/1P6/8/8/8/8 w - - 0 6",
+          "fenAfter": "2k5/K7/8/1P6/8/8/8/8 b - - 1 6",
+          "acceptedMoves": [
+            "a6a7",
+            "a6b6",
+            "b5b6"
+          ],
+          "coachText": "The rooks are gone, and your b5 pawn is still here: no stalemate.\n\nGuard b8.\n\nPlay Ka7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a6",
+                "to": "a7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is the queening square your king covers."
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "c8c7",
+          "fenBefore": "2k5/K7/8/1P6/8/8/8/8 b - - 1 6",
+          "fenAfter": "8/K1k5/8/1P6/8/8/8/8 w - - 2 7"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "b6+",
+          "moveUci": "b5b6",
+          "fenBefore": "8/K1k5/8/1P6/8/8/8/8 w - - 2 7",
+          "fenAfter": "8/K1k5/1P6/8/8/8/8/8 b - - 0 7",
+          "acceptedMoves": [
+            "a7a6",
+            "b5b6"
+          ],
+          "coachText": "Push with check.\n\nPlay b6+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b5",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "c7c6",
+          "fenBefore": "8/K1k5/1P6/8/8/8/8/8 b - - 0 7",
+          "fenAfter": "8/K7/1Pk5/8/8/8/8/8 w - - 1 8"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Ka6",
+          "moveUci": "a7a6",
+          "fenBefore": "8/K7/1Pk5/8/8/8/8/8 w - - 1 8",
+          "fenAfter": "8/8/KPk5/8/8/8/8/8 b - - 2 8",
+          "acceptedMoves": [
+            "a7a6",
+            "b6b7"
+          ],
+          "coachText": "Play Ka6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a7",
+                "to": "a6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "c6d6",
+          "fenBefore": "8/8/KPk5/8/8/8/8/8 b - - 2 8",
+          "fenAfter": "8/8/KP1k4/8/8/8/8/8 w - - 3 9"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "b7",
+          "moveUci": "b6b7",
+          "fenBefore": "8/8/KP1k4/8/8/8/8/8 w - - 3 9",
+          "fenAfter": "8/1P6/K2k4/8/8/8/8/8 b - - 0 9",
+          "acceptedMoves": [
+            "a6a7",
+            "a6b7",
+            "a6b5",
+            "a6a5",
+            "b6b7"
+          ],
+          "coachText": "Push.\n\nPlay b7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "b7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kc7",
+          "moveUci": "d6c7",
+          "fenBefore": "8/1P6/K2k4/8/8/8/8/8 b - - 0 9",
+          "fenAfter": "8/1Pk5/K7/8/8/8/8/8 w - - 1 10"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Ka7",
+          "moveUci": "a6a7",
+          "fenBefore": "8/1Pk5/K7/8/8/8/8/8 w - - 1 10",
+          "fenAfter": "8/KPk5/8/8/8/8/8/8 b - - 2 10",
+          "acceptedMoves": [
+            "a6a7"
+          ],
+          "coachText": "Guard the queening square.\n\nPlay Ka7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a6",
+                "to": "a7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is the queening square your king covers."
+          }
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "c7d7",
+          "fenBefore": "8/KPk5/8/8/8/8/8/8 b - - 2 10",
+          "fenAfter": "8/KP1k4/8/8/8/8/8/8 w - - 3 11"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/KP1k4/8/8/8/8/8/8 w - - 3 11",
+          "fenAfter": "1Q6/K2k4/8/8/8/8/8/8 b - - 0 11",
+          "acceptedMoves": [
+            "a7a8",
+            "a7b8",
+            "a7b6",
+            "a7a6",
+            "b7b8r",
+            "b7b8q"
+          ],
+          "coachText": "Promote.\n\nPlay b8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nWith the spare pawn far enough up, the rook exchange left a pawn ending you win.",
+      "sequenceId": "rook-passive-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 7,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    }
+  ]
+}

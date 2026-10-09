@@ -186,9 +186,20 @@
           "id": "rook-endgames",
           "title": "Rook Endgames",
           "description": "The essential winning and drawing setups for rook-and-pawn endings.",
-          "available": false,
-          "lessons": [
-            "Passive Defence",
+          "available": true,
+          "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
+          "lineIds": [
+            "rook-passive-1"
+          ],
+          "levels": [
+            {
+              "id": "rook-passive-1",
+              "title": "Passive Defence",
+              "description": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
+              "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1"
+            }
+          ],
+          "plannedLessons": [
             "Lucena Position",
             "Philidor Position",
             "Pawn on the 7th Rank"

@@ -135,8 +135,10 @@
       // files are fetched after a player opens a course, not on the homepage.
       const sections = data.tracks.map((t): TrackSection => {
         const loaded = t.courses.flatMap((course): CourseCardData[] => {
-          if (!course.available) {
-            return (course.lessons ?? []).map((lesson, index) => ({
+          // Planned lessons render as "coming soon" cards: every lesson of an
+          // unavailable course, and the not-yet-built ones of a live course.
+          const planned = (lessons: string[]): CourseCardData[] =>
+            lessons.map((lesson, index) => ({
               id: `${course.id}-planned-${index}`,
               courseId: course.id,
               title: lesson,
@@ -147,10 +149,10 @@
               ctaLabel: "Coming soon",
               comingSoon: true,
             }));
-          }
+          if (!course.available) return planned(course.lessons ?? []);
           if (!course.levels?.length)
             throw new Error(`Level summaries missing for ${course.id}`);
-          return course.levels.map((level) => {
+          return course.levels.map((level): CourseCardData => {
             const completed = Boolean(
               readLineProgress(course.id, level.id).learnCompletedAt,
             );
@@ -165,7 +167,7 @@
               ctaLabel: completed ? "Review level" : "Start level",
               comingSoon: false,
             };
-          });
+          }).concat(planned(course.plannedLessons ?? []));
         });
         return {
           id: t.id,
