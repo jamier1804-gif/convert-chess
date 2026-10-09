@@ -54,7 +54,11 @@ export const rookPhilidorScenes = [
       5: paragraphs('Black shuffles again.', 'Stay on the third rank.', 'Play Rh3.'),
       7: paragraphs('Black finally pushed the pawn onto your third rank: this is the trigger to switch plans.', 'Staying on the third rank now loses, because Black’s king can come to d3 with mating and promotion threats.', 'But with the pawn in front of it, Black’s king has no shelter from checks from behind.', 'Go to the far end of the board.', 'Play Rh8.'),
       9: paragraphs('Black’s king went to d3, threatening mate on your back rank.', 'Check it from behind. This is the only drawing move.', 'Play Rd8+.'),
-      11: paragraphs('Keep checking from behind.', 'Play Re8+.'),
+      11: paragraphs(
+        'Black’s king stepped up to e4.',
+        'Keep checking from behind: there is nowhere for it to hide.',
+        'Play Re8+.',
+      ),
       13: paragraphs('Keep checking.', 'If Black’s king walks far enough away, you can attack the pawn instead.', 'Play Rf8+.'),
       15: paragraphs('Black cannot escape the checks.', 'Play Re8+.'),
     },
@@ -84,7 +88,11 @@ export const rookPhilidorScenes = [
     coachText: {
       1: paragraphs('Black has just pushed its pawn onto your third rank.', 'Test staying on the third rank anyway.', 'Play Rg3.'),
       3: paragraphs('Black’s king came to d3, and now Black threatens to check on your back rank.', 'Play Kf1.'),
-      5: paragraphs('Black checked.', 'Play Kg2.'),
+      5: paragraphs(
+        'Black’s rook checks on the back rank.',
+        'Step out toward the kingside.',
+        'Play Kg2.',
+      ),
       7: paragraphs('Black’s king is supporting the pawn.', 'Play Kf3.'),
       9: paragraphs('The pawn is one step from queening.', 'Play Rg2.'),
       11: paragraphs('Black’s rook checks and covers the queening square.', 'Play Ke4.'),
@@ -110,8 +118,16 @@ export const rookPhilidorScenes = [
     coachText: {
       1: paragraphs('Same position: the pawn has just reached your third rank.', 'Switch plans now: go to the far end and get ready to check from behind.', 'Play Rh8.'),
       3: paragraphs('Black’s king went to d3.', 'Check it from behind. This is the only drawing move.', 'Play Rd8+.'),
-      5: paragraphs('Keep checking.', 'Play Re8+.'),
-      7: paragraphs('Keep checking.', 'Play Rf8+.'),
+      5: paragraphs(
+        'Black’s king stepped up to e4.',
+        'Keep checking from behind.',
+        'Play Re8+.',
+      ),
+      7: paragraphs(
+        'Black’s king tries the other side.',
+        'Check again, from f8.',
+        'Play Rf8+.',
+      ),
       9: paragraphs('Black cannot escape the checks.', 'Play Re8+.'),
     },
     visuals: {

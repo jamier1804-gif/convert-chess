@@ -1260,7 +1260,7 @@
             "e7e8q",
             "f7f8"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q+.",
+          "coachText": "Your king on f7 guards e8.\n\nPromote, with check.\n\nPlay e8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -1451,7 +1451,7 @@
             "d7c6",
             "d7c7"
           ],
-          "coachText": "Black’s king is being pushed into the corner.\n\nKeep going.\n\nPlay Kc7.",
+          "coachText": "Black’s king is being pushed toward the corner.\n\nFrom c7 your king attacks b6 and takes b7 and b8 away from Black’s king.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -1552,7 +1552,7 @@
             "a6a7",
             "b5b6"
           ],
-          "coachText": "Push with check.\n\nPlay b6+.",
+          "coachText": "Black’s king came back to c7.\n\nPush with check: your king on a6 protects the pawn.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -1581,7 +1581,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Keep pushing.\n\nPlay b7.",
+          "coachText": "Black’s king blocks the pawn from b8.\n\nPush anyway: your king protects b7, and Black’s king still has c7, so there is no stalemate.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -1610,7 +1610,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "Guard the queening square.\n\nPlay Ka7.",
+          "coachText": "Black’s king attacks the pawn.\n\nFrom a7 your king protects the pawn and guards b8.\n\nPlay Ka7.",
           "visuals": {
             "arrows": [
               {
@@ -1650,7 +1650,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Black’s king cannot stop it.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -1752,7 +1752,7 @@
           "acceptedMoves": [
             "c6b6"
           ],
-          "coachText": "Take the b6 pawn.\n\nPlay Kxb6.",
+          "coachText": "Black’s king is coming back, but too late to save the queenside.\n\nTake the b6 pawn.\n\nPlay Kxb6.",
           "visuals": {
             "arrows": [
               {
@@ -1781,7 +1781,7 @@
           "acceptedMoves": [
             "b6c5"
           ],
-          "coachText": "Now the c5 pawn, and both queenside pawns are gone.\n\nPlay Kxc5.",
+          "coachText": "Black’s king is heading for your kingside pawns.\n\nIgnore it, and take c5 as well.\n\nPlay Kxc5.",
           "visuals": {
             "arrows": [
               {
@@ -1810,7 +1810,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Your b-pawn is free, and Black’s king is far away.\n\nPlay b6.",
+          "coachText": "Black’s king attacks g4, but your b-pawn is free and far faster.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -1846,7 +1846,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Keep pushing.\n\nPlay b7.",
+          "coachText": "Black’s king is nowhere near the b-pawn.\n\nKeep pushing.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -2011,7 +2011,7 @@
           "acceptedMoves": [
             "c3d3"
           ],
-          "coachText": "Black took g4.\n\nPlay Kd3.",
+          "coachText": "Black took g4.\n\nTry to bring your king back to help.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -2098,7 +2098,7 @@
           "acceptedMoves": [
             "b3a4"
           ],
-          "coachText": "Play Ka4.",
+          "coachText": "Black’s king attacks c4, and you cannot hold it.\n\nPlay Ka4.",
           "visuals": {
             "arrows": [
               {
@@ -2220,7 +2220,7 @@
           "acceptedMoves": [
             "c3d3"
           ],
-          "coachText": "Play Kd3.",
+          "coachText": "The g-pawn keeps running.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -2249,7 +2249,7 @@
           "acceptedMoves": [
             "d3e3"
           ],
-          "coachText": "Play Ke3.",
+          "coachText": "The pawn is two steps from queening.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -2278,7 +2278,7 @@
           "acceptedMoves": [
             "e3d2"
           ],
-          "coachText": "Too late.\n\nPlay Kd2.",
+          "coachText": "It is too late: even without the g-pawn, Black’s queenside pawns would win.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -2545,7 +2545,7 @@
           "acceptedMoves": [
             "d5c6"
           ],
-          "coachText": "Head for the queenside pawns.\n\nPlay Kc6.",
+          "coachText": "Black’s king is trying to come back to the queenside.\n\nHead for the pawns there.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -2574,7 +2574,7 @@
           "acceptedMoves": [
             "c6b6"
           ],
-          "coachText": "Take the b6 pawn.\n\nPlay Kxb6.",
+          "coachText": "Black’s king went back to f6, far from b6.\n\nTake the b6 pawn.\n\nPlay Kxb6.",
           "visuals": {
             "arrows": [
               {
@@ -2603,7 +2603,7 @@
           "acceptedMoves": [
             "b6c5"
           ],
-          "coachText": "Now the c5 pawn.\n\nPlay Kxc5.",
+          "coachText": "Black’s king is heading for your kingside pawns.\n\nTake c5 as well.\n\nPlay Kxc5.",
           "visuals": {
             "arrows": [
               {
@@ -2632,7 +2632,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Your b-pawn is free.\n\nPlay b6.",
+          "coachText": "Black’s king attacks g4, but your b-pawn is far faster.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -2668,7 +2668,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Keep pushing.\n\nPlay b7.",
+          "coachText": "Black’s king cannot get back in time.\n\nKeep pushing.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -2799,7 +2799,7 @@
           "acceptedMoves": [
             "d5c6"
           ],
-          "coachText": "Head for the queenside pawns.\n\nPlay Kc6.",
+          "coachText": "Black’s king is trying to come back.\n\nHead for the queenside pawns.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -2828,7 +2828,7 @@
           "acceptedMoves": [
             "c6b6"
           ],
-          "coachText": "Take the b6 pawn.\n\nPlay Kxb6.",
+          "coachText": "Black’s king went back to f6, far from b6.\n\nTake the b6 pawn.\n\nPlay Kxb6.",
           "visuals": {
             "arrows": [
               {
@@ -2857,7 +2857,7 @@
           "acceptedMoves": [
             "b6c5"
           ],
-          "coachText": "Now the c5 pawn.\n\nPlay Kxc5.",
+          "coachText": "Black’s king is heading for your kingside pawns.\n\nTake c5 as well.\n\nPlay Kxc5.",
           "visuals": {
             "arrows": [
               {
@@ -2886,7 +2886,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Your b-pawn is free.\n\nPlay b6.",
+          "coachText": "Black’s king attacks g4, but your b-pawn is far faster.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -2922,7 +2922,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Keep pushing.\n\nPlay b7.",
+          "coachText": "Black’s king cannot get back in time.\n\nKeep pushing.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -3047,7 +3047,7 @@
           "acceptedMoves": [
             "d6c6"
           ],
-          "coachText": "Support the pawn.\n\nPlay Kc6.",
+          "coachText": "Black’s king stepped back in front of the pawn.\n\nSupport the pawn with your king.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -3116,7 +3116,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Black stepped to c7.\n\nPlay Ke7.",
+          "coachText": "Black stepped to c7.\n\nKeep trying to get round.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {
@@ -3203,7 +3203,7 @@
           "acceptedMoves": [
             "d6c6"
           ],
-          "coachText": "Support the pawn.\n\nPlay Kc6.",
+          "coachText": "Black’s king stepped back in front of the pawn.\n\nSupport the pawn with your king.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -3322,7 +3322,7 @@
             "e6d5",
             "e6d6"
           ],
-          "coachText": "Keep going round.\n\nPlay Kd7.",
+          "coachText": "Black’s king guards b6 from b7.\n\nKeep going round, toward c6.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -3388,7 +3388,7 @@
             "c6d6",
             "c6d5"
           ],
-          "coachText": "Keep pushing Black’s king into the corner.\n\nPlay Kc7.",
+          "coachText": "Black’s king still defends b6 from a7.\n\nPush it into the corner: from c7 your king takes b7 and b8.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -3422,7 +3422,7 @@
             "c7c6",
             "c7b6"
           ],
-          "coachText": "Take the pawn.\n\nPlay Kxb6.",
+          "coachText": "Black’s king is in the corner, and b6 has no defender left.\n\nTake it.\n\nPlay Kxb6.",
           "visuals": {
             "arrows": [
               {
@@ -3489,7 +3489,7 @@
             "a6a7",
             "b5b6"
           ],
-          "coachText": "Push with check.\n\nPlay b6+.",
+          "coachText": "Black’s king came back to c7.\n\nPush with check: your king on a6 protects the pawn.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -3518,7 +3518,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Keep pushing.\n\nPlay b7.",
+          "coachText": "Black’s king blocks the pawn from b8.\n\nPush anyway: your king protects b7, and Black’s king still has c7, so there is no stalemate.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -3547,7 +3547,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "Guard the queening square.\n\nPlay Ka7.",
+          "coachText": "Black’s king attacks the pawn.\n\nFrom a7 your king protects the pawn and guards b8.\n\nPlay Ka7.",
           "visuals": {
             "arrows": [
               {
@@ -3587,7 +3587,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Black’s king cannot stop it.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -3737,7 +3737,7 @@
             "b6b5",
             "b6a5"
           ],
-          "coachText": "Now go for the b4 pawn too.\n\nPlay Kc5.",
+          "coachText": "Black’s king is coming back, but it is too late for the queenside.\n\nGo for the b4 pawn too.\n\nPlay Kc5.",
           "visuals": {
             "arrows": [
               {
@@ -3766,7 +3766,7 @@
           "acceptedMoves": [
             "c5b4"
           ],
-          "coachText": "Take it.\n\nPlay Kxb4.",
+          "coachText": "Nothing protects b4.\n\nTake it.\n\nPlay Kxb4.",
           "visuals": {
             "arrows": [
               {
@@ -3828,7 +3828,7 @@
           "acceptedMoves": [
             "a5b5"
           ],
-          "coachText": "Keep moving up the board.\n\nPlay Kb5.",
+          "coachText": "Black’s king is guarding the queening corner.\n\nKeep moving up the board, ahead of your pawn.\n\nPlay Kb5.",
           "visuals": {
             "arrows": [
               {
@@ -3861,7 +3861,7 @@
             "b5a4",
             "b5a5"
           ],
-          "coachText": "Keep moving up.\n\nPlay Ka6.",
+          "coachText": "Keep moving up: the king leads the way.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -3894,7 +3894,7 @@
             "a6a5",
             "b3b4"
           ],
-          "coachText": "Your king stands in front of the pawn.\n\nPlay Kb6.",
+          "coachText": "Step to b6: on the sixth rank, ahead of its pawn, your king has a winning set-up.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -3962,7 +3962,7 @@
             "b6a6",
             "b4b5"
           ],
-          "coachText": "Push again.\n\nPlay b5.",
+          "coachText": "Black’s king can only shuffle.\n\nPush again.\n\nPlay b5.",
           "visuals": {
             "arrows": [
               {
@@ -4035,7 +4035,7 @@
             "a7a6",
             "b5b6"
           ],
-          "coachText": "Push.\n\nPlay b6.",
+          "coachText": "Your king on a7 protects b6 and guards b8, so push.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -4066,7 +4066,7 @@
             "a7a6",
             "b6b7"
           ],
-          "coachText": "Push again.\n\nPlay b7.",
+          "coachText": "Your king protects b7.\n\nPush again.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -4098,7 +4098,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q+.",
+          "coachText": "Your king guards b8.\n\nPromote, with check.\n\nPlay b8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -4308,7 +4308,7 @@
             "d6d7",
             "e6e7"
           ],
-          "coachText": "Push.\n\nPlay e7.",
+          "coachText": "Black’s last pawn is far away.\n\nPush.\n\nPlay e7.",
           "visuals": {
             "arrows": [
               {
@@ -4340,7 +4340,7 @@
             "e7e8q",
             "d6d7"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q.",
+          "coachText": "Nothing can stop it.\n\nPromote.\n\nPlay e8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -5621,7 +5621,7 @@
             "f7f6",
             "e5e6"
           ],
-          "coachText": "Your king guards e7 and e8, so the pawn walks up.\n\nPush with check.\n\nPlay e6+.",
+          "coachText": "Black’s king came back to d7, next to the pawn’s path.\n\nYour king on f7 guards e7 and e8, so the pawn can walk up.\n\nPush with check.\n\nPlay e6+.",
           "visuals": {
             "arrows": [
               {
@@ -5652,7 +5652,7 @@
             "f7f6",
             "e6e7"
           ],
-          "coachText": "Push again with check.\n\nPlay e7+.",
+          "coachText": "Black’s king went back to d8, but it can never get in front of the pawn.\n\nPush again, with check.\n\nPlay e7+.",
           "visuals": {
             "arrows": [
               {
@@ -5683,7 +5683,7 @@
             "e7e8q",
             "f7f8"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q+.",
+          "coachText": "Your king on f7 guards e8, so the pawn promotes safely.\n\nPromote, with check.\n\nPlay e8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -5760,7 +5760,7 @@
             "d6e6",
             "e5e6"
           ],
-          "coachText": "Now the pawn can advance.\n\nPlay e6.",
+          "coachText": "Black’s king went to d8.\n\nWith your king on d6 beside its path, the pawn can advance.\n\nPlay e6.",
           "visuals": {
             "arrows": [
               {
@@ -5789,7 +5789,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Push again.\n\nPlay e7.",
+          "coachText": "Black’s king moved back in front of the pawn.\n\nYour king guards e7, so push again.\n\nPlay e7.",
           "visuals": {
             "arrows": [
               {
@@ -5818,7 +5818,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "At the right moment, step back in front of the pawn to guard the queening square.\n\nPlay Kd7.",
+          "coachText": "Black’s king stepped to f7 to attack the pawn, but your king protects it.\n\nAt the right moment, step back in front: from d7 your king guards both the pawn and e8.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -5858,7 +5858,7 @@
             "e7e8r",
             "e7e8q"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q.",
+          "coachText": "Black’s king cannot stop it.\n\nPromote.\n\nPlay e8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -5942,7 +5942,7 @@
             "e6d6",
             "e4e5"
           ],
-          "coachText": "Keep coming.\n\nPlay e5.",
+          "coachText": "Black’s king just waits on the back rank.\n\nKeep the pawn coming.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -5972,7 +5972,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Now step aside to let the pawn through.\n\nPlay Kf6.",
+          "coachText": "This is the same position as the last example, with you to move.\n\nStep aside to let the pawn through.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -6002,7 +6002,7 @@
             "f6e6",
             "e5e6"
           ],
-          "coachText": "Push.\n\nPlay e6.",
+          "coachText": "Black’s king mirrored you, going to f8.\n\nYour king on f6 covers e6 and e7, so push.\n\nPlay e6.",
           "visuals": {
             "arrows": [
               {
@@ -6031,7 +6031,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Push again.\n\nPlay e7.",
+          "coachText": "Black’s king returned to e8.\n\nPush again: on e7 the pawn is protected by your king.\n\nPlay e7.",
           "visuals": {
             "arrows": [
               {
@@ -6060,7 +6060,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "Cover the queening square.\n\nPlay Kf7.",
+          "coachText": "Black’s king attacks the pawn from d7.\n\nStep to f7: your king protects the pawn and guards e8.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -6100,7 +6100,7 @@
             "f7f8",
             "f7f6"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q.",
+          "coachText": "Black’s king has nothing left.\n\nPromote.\n\nPlay e8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -6175,7 +6175,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Black ran toward the corner.\n\nPush with check.\n\nPlay b6+.",
+          "coachText": "Black’s king ran toward the corner.\n\nPush with check, to drive it further in.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -6204,7 +6204,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Now take b8 away from Black’s king.\n\nPlay Kc7.",
+          "coachText": "Black’s king is in the corner.\n\nTaking b8 away from it looks like the natural way to finish.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -6244,7 +6244,7 @@
           "acceptedMoves": [
             "b6c6"
           ],
-          "coachText": "Same position.\n\nPlay Kc6.",
+          "coachText": "Same position.\n\nTake the central route again, and this time try a different finish.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -6273,7 +6273,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Push with check.\n\nPlay b6+.",
+          "coachText": "Black’s king ran toward the corner again.\n\nPush with check.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -6331,7 +6331,7 @@
           "acceptedMoves": [
             "c6b6"
           ],
-          "coachText": "Support the pawn.\n\nPlay Kb6.",
+          "coachText": "Black’s king went back to b8, right in front of the pawn.\n\nSupport the pawn with your king.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -6413,7 +6413,7 @@
             "a6b6",
             "b5b6"
           ],
-          "coachText": "Push.\n\nPlay b6.",
+          "coachText": "Black’s king went into the corner, but it still has b8 to move to.\n\nPush.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -6442,7 +6442,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "Push again.\n\nPlay b7.",
+          "coachText": "Black’s king stepped in front of the pawn.\n\nPush again: your king protects b7, and Black’s king still has a square, so there is no stalemate.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -6505,7 +6505,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Black’s king is too far away now.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -6579,7 +6579,7 @@
             "b6a6",
             "a5a6"
           ],
-          "coachText": "Push.\n\nPlay a6.",
+          "coachText": "Black’s king is guarding the corner from b8.\n\nPush.\n\nPlay a6.",
           "visuals": {
             "arrows": [
               {
@@ -6613,7 +6613,7 @@
             "b6b5",
             "b6a5"
           ],
-          "coachText": "Push again.\n\nPlay a7.",
+          "coachText": "Black’s king slipped into the corner.\n\nPush again, and see what happens.\n\nPlay a7.",
           "visuals": {
             "arrows": [
               {
@@ -6681,7 +6681,7 @@
           "acceptedMoves": [
             "a6b6"
           ],
-          "coachText": "Your king gets to the sixth rank, ahead of the pawn.\n\nPlay Kb6.",
+          "coachText": "Black’s king went to b8.\n\nStep up to b6: your king reaches the sixth rank ahead of its pawn, and the rule says that wins.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -6780,7 +6780,7 @@
             "a7a6",
             "b6b7"
           ],
-          "coachText": "Push again with check.\n\nPlay b7+.",
+          "coachText": "Black’s king is back on c8.\n\nPush again, with check.\n\nPlay b7+.",
           "visuals": {
             "arrows": [
               {
@@ -6814,7 +6814,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Your king on a7 guards b8.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -7004,7 +7004,7 @@
             "e3d2",
             "e3d3"
           ],
-          "coachText": "Keep pushing.\n\nPlay e4.",
+          "coachText": "White’s king is still stuck on the g-file.\n\nKeep pushing.\n\nPlay e4.",
           "visuals": {
             "arrows": [
               {
@@ -7078,7 +7078,7 @@
             "e4e3",
             "d2d3"
           ],
-          "coachText": "Push with check.\n\nPlay e3+.",
+          "coachText": "Your king on d2 covers e1, e2 and e3.\n\nPush with check.\n\nPlay e3+.",
           "visuals": {
             "arrows": [
               {
@@ -7140,7 +7140,7 @@
             "e2e1r",
             "e2e1q"
           ],
-          "coachText": "Promote.\n\nPlay e1=Q+.",
+          "coachText": "Promote, with check.\n\nPlay e1=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -7332,7 +7332,7 @@
             "e7e8q",
             "f7f8"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q+.",
+          "coachText": "Promote, with check.\n\nPlay e8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -7484,7 +7484,7 @@
             "e6f6",
             "e6f5"
           ],
-          "coachText": "Guard your pawn’s road.\n\nPlay Kf7.",
+          "coachText": "Black’s king is too far away to stop the pawn.\n\nStep to f7, so your king guards its road.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -7593,7 +7593,7 @@
             "e7e8q",
             "f7f8"
           ],
-          "coachText": "Promote.\n\nPlay e8=Q+.",
+          "coachText": "Promote, with check.\n\nPlay e8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -7742,7 +7742,7 @@
             "e5d4",
             "e5d5"
           ],
-          "coachText": "Lead your pawn with the king.\n\nPlay Ke4.",
+          "coachText": "White’s king cannot get in front of your pawn.\n\nLead the pawn with your king.\n\nPlay Ke4.",
           "visuals": {
             "arrows": [
               {
@@ -7776,7 +7776,7 @@
             "e4d3",
             "e4d4"
           ],
-          "coachText": "Stay in front of the pawn.\n\nPlay Ke3.",
+          "coachText": "Stay in front of the pawn: White’s king can never block it.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -7853,7 +7853,7 @@
             "e3d2",
             "e3d3"
           ],
-          "coachText": "Keep pushing.\n\nPlay e4.",
+          "coachText": "White’s king is still stuck on the g-file.\n\nKeep pushing.\n\nPlay e4.",
           "visuals": {
             "arrows": [
               {
@@ -7957,7 +7957,7 @@
             "e3e2",
             "d2d3"
           ],
-          "coachText": "One more step.\n\nPlay e2.",
+          "coachText": "One more step: your king guards e1.\n\nPlay e2.",
           "visuals": {
             "arrows": [
               {
@@ -7989,7 +7989,7 @@
             "e2e1r",
             "e2e1q"
           ],
-          "coachText": "Promote.\n\nPlay e1=Q+.",
+          "coachText": "Promote, with check.\n\nPlay e1=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -8387,7 +8387,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "Your d-pawn is free.\n\nPlay d5.",
+          "coachText": "Your d-pawn is free, and Black’s king is on the wrong side of it.\n\nPush.\n\nPlay d5.",
           "visuals": {
             "arrows": [
               {
@@ -8422,7 +8422,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Support it with the king.\n\nPlay Ke5.",
+          "coachText": "Black’s king is coming back to stop the pawn.\n\nSupport it with your king.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -8458,7 +8458,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Keep pushing.\n\nPlay d6.",
+          "coachText": "Black’s king stands in the pawn’s path, but your king supports d6.\n\nKeep pushing.\n\nPlay d6.",
           "visuals": {
             "arrows": [
               {
@@ -8488,7 +8488,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "Guard the pawn’s road.\n\nPlay Ke6.",
+          "coachText": "Black’s king attacks the pawn from c6.\n\nFrom e6 your king protects it and guards d7.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -8524,7 +8524,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "One more step.\n\nPlay d7.",
+          "coachText": "Push: on d7 the pawn is protected by your king.\n\nPlay d7.",
           "visuals": {
             "arrows": [
               {
@@ -8560,7 +8560,7 @@
           "acceptedMoves": [
             "d7d8q"
           ],
-          "coachText": "Promote.\n\nPlay d8=Q.",
+          "coachText": "Black’s king cannot stop it.\n\nPromote.\n\nPlay d8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -8704,7 +8704,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "Your d-pawn is free.\n\nPlay d5.",
+          "coachText": "Your d-pawn is free, and Black’s king is on the wrong side of it.\n\nPush.\n\nPlay d5.",
           "visuals": {
             "arrows": [
               {
@@ -8739,7 +8739,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Support it with the king.\n\nPlay Ke5.",
+          "coachText": "Black’s king is coming back to stop the pawn.\n\nSupport it with your king.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -8775,7 +8775,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Keep pushing.\n\nPlay d6.",
+          "coachText": "Black’s king stands in the pawn’s path, but your king supports d6.\n\nKeep pushing.\n\nPlay d6.",
           "visuals": {
             "arrows": [
               {
@@ -8805,7 +8805,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "Guard the pawn’s road.\n\nPlay Ke6.",
+          "coachText": "Black’s king attacks the pawn from c6.\n\nFrom e6 your king protects it and guards d7.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -8841,7 +8841,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "One more step.\n\nPlay d7.",
+          "coachText": "Push: on d7 the pawn is protected by your king.\n\nPlay d7.",
           "visuals": {
             "arrows": [
               {
@@ -8877,7 +8877,7 @@
           "acceptedMoves": [
             "d7d8q"
           ],
-          "coachText": "Promote.\n\nPlay d8=Q.",
+          "coachText": "Black’s king cannot stop it.\n\nPromote.\n\nPlay d8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -9263,7 +9263,7 @@
             "f3f4",
             "f3f2"
           ],
-          "coachText": "Take the pawn.\n\nPlay Kxf4.",
+          "coachText": "Black’s f4 pawn has no defender.\n\nTake it.\n\nPlay Kxf4.",
           "visuals": {
             "arrows": [
               {
@@ -9468,7 +9468,7 @@
             "c7b7",
             "a6a7"
           ],
-          "coachText": "One more.\n\nPlay a7.",
+          "coachText": "Your king on c7 keeps Black’s king off b6, b7 and b8.\n\nPush.\n\nPlay a7.",
           "visuals": {
             "arrows": [
               {
@@ -9504,7 +9504,7 @@
             "c7d6",
             "c7b7"
           ],
-          "coachText": "Promote.\n\nPlay a8=Q.",
+          "coachText": "Nothing can stop it now.\n\nPromote.\n\nPlay a8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -9613,7 +9613,7 @@
           "acceptedMoves": [
             "c7b7"
           ],
-          "coachText": "Play Kb7.",
+          "coachText": "Black’s king is still coming, through d5.\n\nPlay Kb7.",
           "visuals": {
             "arrows": [
               {
@@ -9700,7 +9700,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "Push.\n\nPlay a7.",
+          "coachText": "Black’s king is on c8, right beside your pawn’s path.\n\nPush.\n\nPlay a7.",
           "visuals": {
             "arrows": [
               {
@@ -9789,7 +9789,7 @@
           "acceptedMoves": [
             "d6c6"
           ],
-          "coachText": "Black’s king is coming.\n\nPlay Kc6.",
+          "coachText": "Black’s king is coming, through d4, straight toward your pawn.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -9981,7 +9981,7 @@
           "acceptedMoves": [
             "c6b7"
           ],
-          "coachText": "Play Kb7.",
+          "coachText": "Black’s king is a step behind now.\n\nPlay Kb7.",
           "visuals": {
             "arrows": [
               {
@@ -10068,7 +10068,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "Push.\n\nPlay a7.",
+          "coachText": "Your king on b8 guards a7 and a8.\n\nPush.\n\nPlay a7.",
           "visuals": {
             "arrows": [
               {
@@ -10106,7 +10106,7 @@
             "a7a8r",
             "a7a8q"
           ],
-          "coachText": "Promote.\n\nPlay a8=Q+.",
+          "coachText": "Promote, with check.\n\nPlay a8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -10209,7 +10209,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "Play Kc5.",
+          "coachText": "Black’s king keeps coming round.\n\nPlay Kc5.",
           "visuals": {
             "arrows": [
               {
@@ -10492,7 +10492,7 @@
             "d6c7",
             "b5b6"
           ],
-          "coachText": "Play b6.",
+          "coachText": "Black’s king is chasing your pawn, one step behind.\n\nPush.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -10580,7 +10580,7 @@
             "b7c7",
             "b7a7"
           ],
-          "coachText": "Guard the pawn’s path.\n\nPlay Kc7.",
+          "coachText": "Black’s king attacks your pawn, but your king protects it.\n\nFrom c7 your king still protects it and guards b8.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -10648,7 +10648,7 @@
             "b7b8q",
             "c7c8"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q+.",
+          "coachText": "Promote, with check.\n\nPlay b8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -10946,7 +10946,7 @@
           "acceptedMoves": [
             "h3h2"
           ],
-          "coachText": "Keep pushing.\n\nPlay h2.",
+          "coachText": "White’s pawn is about to queen, and yours is one step behind.\n\nKeep pushing.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -11052,7 +11052,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Black’s king cannot catch the pawn.\n\nPlay g7.",
+          "coachText": "Black’s king is behind your g-pawn and cannot catch it.\n\nPush again.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -11089,7 +11089,7 @@
             "g7g8r",
             "g7g8q"
           ],
-          "coachText": "Promote.\n\nPlay g8=Q.",
+          "coachText": "Black’s king is one step too late.\n\nPromote.\n\nPlay g8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -11208,7 +11208,7 @@
             "c3b2",
             "c3b3"
           ],
-          "coachText": "Play Kd4.",
+          "coachText": "Black’s king is back on g6, in front of your pawns.\n\nKeep bringing your king.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -11243,7 +11243,7 @@
             "d4c3",
             "d4c4"
           ],
-          "coachText": "Play Kd5.",
+          "coachText": "Black’s king attacks f4 again, but it still cannot take it.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -11352,7 +11352,7 @@
             "f5f6",
             "g5g6"
           ],
-          "coachText": "Keep pushing.\n\nPlay f6.",
+          "coachText": "Your king on e6 supports the pawns.\n\nKeep pushing.\n\nPlay f6.",
           "visuals": {
             "arrows": [
               {
@@ -11386,7 +11386,7 @@
             "e6d6",
             "f6f7"
           ],
-          "coachText": "Play f7.",
+          "coachText": "Push again: on f7 the pawn is protected by your king.\n\nPlay f7.",
           "visuals": {
             "arrows": [
               {
@@ -11420,7 +11420,7 @@
             "e6e7",
             "g5g6"
           ],
-          "coachText": "Guard the queening square.\n\nPlay Ke7.",
+          "coachText": "Black’s king attacks your f7 pawn.\n\nFrom e7 your king protects it and guards f8.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {
@@ -11460,7 +11460,7 @@
             "f7f8r",
             "f7f8q"
           ],
-          "coachText": "Promote.\n\nPlay f8=Q.",
+          "coachText": "Black’s king could not stop it.\n\nPromote.\n\nPlay f8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -11580,7 +11580,7 @@
             "a5b4",
             "a5a4"
           ],
-          "coachText": "Play Ka6.",
+          "coachText": "Black’s king is shuffling beside your pawns.\n\nKeep going toward a7.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -11687,7 +11687,7 @@
             "b6a5",
             "b6a6"
           ],
-          "coachText": "Play Kc5.",
+          "coachText": "Walk back to your pawns.\n\nPlay Kc5.",
           "visuals": {
             "arrows": [
               {
@@ -11723,7 +11723,7 @@
             "c5b4",
             "c5b5"
           ],
-          "coachText": "Play Kd5.",
+          "coachText": "Black’s king still cannot take f4.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -11866,7 +11866,7 @@
             "e6d6",
             "f6f7"
           ],
-          "coachText": "Play f7.",
+          "coachText": "Push again: on f7 the pawn is protected by your king.\n\nPlay f7.",
           "visuals": {
             "arrows": [
               {
@@ -11900,7 +11900,7 @@
             "e6e7",
             "g5g6"
           ],
-          "coachText": "Guard the queening square.\n\nPlay Ke7.",
+          "coachText": "Black’s king attacks your f7 pawn.\n\nFrom e7 your king protects it and guards f8.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {
@@ -11940,7 +11940,7 @@
             "f7f8r",
             "f7f8q"
           ],
-          "coachText": "Promote.\n\nPlay f8=Q.",
+          "coachText": "Black’s king could not stop it.\n\nPromote.\n\nPlay f8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -12205,7 +12205,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Push.\n\nPlay g7.",
+          "coachText": "Black’s king stepped in front of your pawn.\n\nPush: your king on f6 protects g7.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -12234,7 +12234,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "Guard the queening square.\n\nPlay Kf7.",
+          "coachText": "Black’s king attacks the pawn, but your king protects it.\n\nFrom f7 your king also guards g8.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -12619,7 +12619,7 @@
             "h2g1",
             "h2g2"
           ],
-          "coachText": "Keep pushing.\n\nPlay b7.",
+          "coachText": "Black’s king is still far away.\n\nPush on: if the bishop takes on b7, your c-pawn takes back.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -12683,7 +12683,7 @@
             "h2g1",
             "h2g2"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Black’s king is too far away.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -13059,7 +13059,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black’s king is heading for the pawn.\n\nKeep pushing, so it has to go all the way.\n\nPlay a6.",
+          "coachText": "Black’s king is heading for the pawn, but from d6 it still guards e5.\n\nPush again: the further the pawn goes, the further the king must follow.\n\nPlay a6.",
           "visuals": {
             "arrows": [
               {
@@ -13088,7 +13088,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king left e5 behind to stop your pawn.\n\nTake it.\n\nPlay Kxe5.",
+          "coachText": "Black’s king stepped to c6 to catch the pawn, and that left e5 without a guard.\n\nTake it, and your king has a road into Black’s kingside.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -13117,7 +13117,7 @@
           "acceptedMoves": [
             "e5f6"
           ],
-          "coachText": "Let the a-pawn go: it has already done its job.\n\nWhile Black’s king is busy on the queenside, go for the kingside pawns.\n\nPlay Kf6.",
+          "coachText": "Black’s king is about to take the a-pawn, but that leaves it on the edge of the board, far from the kingside.\n\nLet the a-pawn go: it has already done its job.\n\nGo for the kingside pawns instead.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -13152,7 +13152,7 @@
           "acceptedMoves": [
             "f6g6"
           ],
-          "coachText": "Take g6.\n\nPlay Kxg6.",
+          "coachText": "Black’s king took the a-pawn, on the far edge of the board.\n\nNothing defends g6, so collect it.\n\nPlay Kxg6.",
           "visuals": {
             "arrows": [
               {
@@ -13181,7 +13181,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "coachText": "Black’s king is starting the long trip back.\n\nYour king on g6 is standing in front of your own g-pawn, so step aside.\n\nFrom f7 it also guards the pawn’s path.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -13217,7 +13217,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Black’s king is far too far away.\n\nPlay g6.",
+          "coachText": "Black’s king is still on the c-file, far too far away to catch the g-pawn.\n\nPush.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -13246,7 +13246,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Keep pushing.\n\nPlay g7.",
+          "coachText": "Your king on f7 guards g7 and g8, so the pawn walks in.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -13275,7 +13275,7 @@
           "acceptedMoves": [
             "g7g8q"
           ],
-          "coachText": "Promote.\n\nPlay g8=Q.",
+          "coachText": "Black’s king arrives much too late.\n\nPromote.\n\nPlay g8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -13341,7 +13341,7 @@
           "acceptedMoves": [
             "a4b5"
           ],
-          "coachText": "Recapture with the a-pawn, and your b-pawn is a distant passer.\n\nPlay axb5.",
+          "coachText": "Black took on b5.\n\nRecapture with the a-pawn: your new b-pawn is passed, and a long way from Black’s king.\n\nPlay axb5.",
           "visuals": {
             "arrows": [
               {
@@ -13370,7 +13370,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Now push the decoy, so Black’s king has to chase it.\n\nPlay b6.",
+          "coachText": "Black’s king is on d6, still guarding e5.\n\nPush the passer, so the king has to choose between the pawn and e5.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -13399,7 +13399,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king went after it, and e5 is left behind.\n\nTake it.\n\nPlay Kxe5.",
+          "coachText": "Black’s king had to go after the b-pawn, and e5 lost its guard.\n\nTake it, and your king is through to the kingside.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -13428,7 +13428,7 @@
           "acceptedMoves": [
             "e5f6"
           ],
-          "coachText": "Go for the kingside pawns.\n\nPlay Kf6.",
+          "coachText": "Black’s king took the b-pawn, but now it is stranded on the queenside.\n\nHead for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -13457,7 +13457,7 @@
           "acceptedMoves": [
             "f6g6"
           ],
-          "coachText": "Take g6.\n\nPlay Kxg6.",
+          "coachText": "Black’s king is far too far away to defend g6.\n\nTake it.\n\nPlay Kxg6.",
           "visuals": {
             "arrows": [
               {
@@ -13486,7 +13486,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "coachText": "Your king stands in front of your g-pawn, so step aside to f7.\n\nFrom there it also guards the pawn’s path.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -13522,7 +13522,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Push.\n\nPlay g6.",
+          "coachText": "Black’s king cannot get back in time.\n\nPush.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -13551,7 +13551,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Keep pushing.\n\nPlay g7.",
+          "coachText": "Your king on f7 covers g7 and g8.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -13580,7 +13580,7 @@
           "acceptedMoves": [
             "g7g8q"
           ],
-          "coachText": "Promote.\n\nPlay g8=Q.",
+          "coachText": "Black’s king is too late.\n\nPromote.\n\nPlay g8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -13593,7 +13593,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nCreating an outside passer can be as strong as already having one.",
+      "completionText": "You win.\n\nYou did not start with an outside passer, but the exchange on b5 created one.\n\nMaking an outside passer can be as strong as already having one.",
       "sequenceId": "outside-passer-1",
       "sequenceIndex": 2,
       "sequenceCount": 7,
@@ -13681,7 +13681,7 @@
           "acceptedMoves": [
             "e3f3"
           ],
-          "coachText": "Play Kf3.",
+          "coachText": "Black’s king went to f5, eyeing your g5 and h4 pawns.\n\nBring your king back toward them.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -13710,7 +13710,7 @@
           "acceptedMoves": [
             "f3e3"
           ],
-          "coachText": "Black pushed with check.\n\nPlay Ke3.",
+          "coachText": "Black pushed the e-pawn with check, and your king has to give ground.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -13739,7 +13739,7 @@
           "acceptedMoves": [
             "e3e2"
           ],
-          "coachText": "Play Ke2.",
+          "coachText": "Black’s king stepped back to protect its e-pawn.\n\nYour queenside pawns are fixed, and Black’s king is the more active one: you have no useful plan.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -13768,7 +13768,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "Black’s king is entering your kingside.\n\nPlay Kf2.",
+          "coachText": "Black’s king is entering your kingside, heading for h4 and g5.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -13797,7 +13797,7 @@
           "acceptedMoves": [
             "f2g2"
           ],
-          "coachText": "Play Kg2.",
+          "coachText": "Black’s king attacks h4, and you cannot defend it: g3 and h3 are both next to Black’s king.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -13826,7 +13826,7 @@
           "acceptedMoves": [
             "g2f2"
           ],
-          "coachText": "Black took h4.\n\nPlay Kf2.",
+          "coachText": "Black took h4, and your g5 pawn is next.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -13855,7 +13855,7 @@
           "acceptedMoves": [
             "f2e2"
           ],
-          "coachText": "Black took g5 too.\n\nPlay Ke2.",
+          "coachText": "Black took g5 too, and is now two pawns up.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -13884,7 +13884,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "Play Kf2.",
+          "coachText": "Black’s king and pawns are coming forward together.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -13913,7 +13913,7 @@
           "acceptedMoves": [
             "f2g2"
           ],
-          "coachText": "Play Kg2.",
+          "coachText": "Black is pushing the kingside pawns now.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -13942,7 +13942,7 @@
           "acceptedMoves": [
             "g2f2"
           ],
-          "coachText": "Play Kf2.",
+          "coachText": "Your king can only wait.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -13971,7 +13971,7 @@
           "acceptedMoves": [
             "f2g2"
           ],
-          "coachText": "Play Kg2.",
+          "coachText": "Another pawn push with check.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -14000,7 +14000,7 @@
           "acceptedMoves": [
             "g2f1"
           ],
-          "coachText": "Play Kf1.",
+          "coachText": "The e-pawn runs as well, and your king cannot stop both pawns.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -14029,7 +14029,7 @@
           "acceptedMoves": [
             "f1g1"
           ],
-          "coachText": "Play Kg1.",
+          "coachText": "Black’s king supports both pawns.\n\nPlay Kg1.",
           "visuals": {
             "arrows": [
               {
@@ -14058,7 +14058,7 @@
           "acceptedMoves": [
             "g1h1"
           ],
-          "coachText": "Too late.\n\nPlay Kh1.",
+          "coachText": "Nothing helps now: the e-pawn queens next move.\n\nPlay Kh1.",
           "visuals": {
             "arrows": [
               {
@@ -14152,7 +14152,7 @@
           "acceptedMoves": [
             "a2a3"
           ],
-          "coachText": "Now a3 is safe.\n\nPlay a3.",
+          "coachText": "Now a3 is safe: if Black answers with a4, your b3 pawn takes it.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
@@ -14181,7 +14181,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "Now make the exchange.\n\nPlay b4.",
+          "coachText": "Black’s king is just waiting.\n\nNow make the exchange: b4 attacks the a5 pawn.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -14210,7 +14210,7 @@
           "acceptedMoves": [
             "a3b4"
           ],
-          "coachText": "Recapture, and your b-pawn is the outside passer.\n\nPlay axb4.",
+          "coachText": "Black took on b4.\n\nRecapture, and your b-pawn is the outside passer.\n\nPlay axb4.",
           "visuals": {
             "arrows": [
               {
@@ -14239,7 +14239,7 @@
           "acceptedMoves": [
             "b4b5"
           ],
-          "coachText": "Push the decoy.\n\nPlay b5.",
+          "coachText": "Black’s king still guards e5 from d6.\n\nPush the decoy, so the king has to choose.\n\nPlay b5.",
           "visuals": {
             "arrows": [
               {
@@ -14268,7 +14268,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king went after it, and e5 is left behind.\n\nTake it.\n\nPlay Kxe5.",
+          "coachText": "Black’s king had to chase the b-pawn, and e5 lost its guard.\n\nTake it.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -14297,7 +14297,7 @@
           "acceptedMoves": [
             "e5f6"
           ],
-          "coachText": "Go for the kingside pawns.\n\nPlay Kf6.",
+          "coachText": "Black’s king took the bait, on the far side of the board.\n\nGo for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -14326,7 +14326,7 @@
           "acceptedMoves": [
             "f6g6"
           ],
-          "coachText": "Take g6.\n\nPlay Kxg6.",
+          "coachText": "Black’s king is far too far away to defend g6.\n\nTake it.\n\nPlay Kxg6.",
           "visuals": {
             "arrows": [
               {
@@ -14355,7 +14355,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "coachText": "Step aside so your g-pawn can run, with your king guarding its path.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -14391,7 +14391,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Push.\n\nPlay g6.",
+          "coachText": "Your king guards g7 and g8, so nothing can stop the pawn.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -14420,7 +14420,7 @@
           "acceptedMoves": [
             "g6g7"
           ],
-          "coachText": "Keep pushing.\n\nPlay g7.",
+          "coachText": "Keep going.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -14449,7 +14449,7 @@
           "acceptedMoves": [
             "g7g8q"
           ],
-          "coachText": "Promote.\n\nPlay g8=Q.",
+          "coachText": "Black’s king is one step too slow.\n\nPromote.\n\nPlay g8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -14515,7 +14515,7 @@
           "acceptedMoves": [
             "d4c4"
           ],
-          "coachText": "Black took with check.\n\nPlay Kc4.",
+          "coachText": "Black took with check, and its b-pawn has left b6.\n\nThat makes your a-pawn a passed pawn.\n\nStep out of check, toward the c5 pawn.\n\nPlay Kc4.",
           "visuals": {
             "arrows": [
               {
@@ -14544,7 +14544,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "Win the pawn back.\n\nPlay Kxc5.",
+          "coachText": "Black’s king went back to c7 to watch your a-pawn.\n\nWin your pawn back.\n\nPlay Kxc5.",
           "visuals": {
             "arrows": [
               {
@@ -14573,7 +14573,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Now your a-pawn is the decoy.\n\nPlay a5.",
+          "coachText": "Black’s king stands guard on b7.\n\nNow your a-pawn is the decoy: push it, and the king must go after it.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
@@ -14602,7 +14602,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Black’s king went after it, and c6 is left behind.\n\nTake it.\n\nPlay Kxc6.",
+          "coachText": "Black’s king went after the a-pawn, and c6 lost its guard.\n\nTake it.\n\nPlay Kxc6.",
           "visuals": {
             "arrows": [
               {
@@ -14666,7 +14666,7 @@
           "acceptedMoves": [
             "d6e6"
           ],
-          "coachText": "Play Ke6.",
+          "coachText": "Black’s king is trying to come back.\n\nKeep racing toward g6.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -14695,7 +14695,7 @@
           "acceptedMoves": [
             "e6f6"
           ],
-          "coachText": "Play Kf6.",
+          "coachText": "You are a step ahead in the race.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -14724,7 +14724,7 @@
           "acceptedMoves": [
             "f6g6"
           ],
-          "coachText": "Take g6.\n\nPlay Kxg6.",
+          "coachText": "Black’s king cannot reach g6 in time.\n\nTake it.\n\nPlay Kxg6.",
           "visuals": {
             "arrows": [
               {
@@ -14753,7 +14753,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Clear the way for your g-pawn.\n\nPlay Kf7.",
+          "coachText": "Step aside so your g-pawn can run.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -14789,7 +14789,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Push.\n\nPlay g6.",
+          "coachText": "Your king guards g7 and g8.\n\nPush.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -14924,7 +14924,7 @@
           "acceptedMoves": [
             "c5d6"
           ],
-          "coachText": "Your king attacks d5 and keeps an eye on it.\n\nPlay Kd6.",
+          "coachText": "White’s king came to e4 to defend d5.\n\nStep to d6, still watching the d5 pawn.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -14955,7 +14955,7 @@
             "d6d7",
             "d6e7"
           ],
-          "coachText": "Now use the a-pawn as bait.\n\nPlay a5.",
+          "coachText": "White’s king is tied to d5.\n\nNow use the a-pawn as bait: White’s king will have to chase it.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
@@ -14988,7 +14988,7 @@
             "d6e7",
             "a5a4"
           ],
-          "coachText": "White’s king has to chase it.\n\nPlay a4.",
+          "coachText": "White’s king is going after the pawn.\n\nKeep pushing, to pull it even further away.\n\nPlay a4.",
           "visuals": {
             "arrows": [
               {
@@ -15059,7 +15059,7 @@
             "d5c4",
             "d5c5"
           ],
-          "coachText": "Now go for the g5 pawn.\n\nPlay Ke5.",
+          "coachText": "White’s king is stuck on the a-file.\n\nNow go for the g5 pawn.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -15100,7 +15100,7 @@
             "e5d4",
             "e5d5"
           ],
-          "coachText": "Keep going.\n\nPlay Kf5.",
+          "coachText": "White’s king is coming back, but too slowly.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -15134,7 +15134,7 @@
             "f5e4",
             "f5e5"
           ],
-          "coachText": "Take it.\n\nPlay Kxg5.",
+          "coachText": "Take the g5 pawn: then you have the only pawn left on the board.\n\nPlay Kxg5.",
           "visuals": {
             "arrows": [
               {
@@ -15344,7 +15344,7 @@
             "h3h4",
             "h3h2"
           ],
-          "coachText": "Now push.\n\nPlay g4.",
+          "coachText": "Your king on h3 protects g4, so now the pawn can advance.\n\nPlay g4.",
           "visuals": {
             "arrows": [
               {
@@ -15664,7 +15664,7 @@
             "d6c5",
             "d6c6"
           ],
-          "coachText": "Play Kc6.",
+          "coachText": "Black’s king is three files away from your target.\n\nKeep walking toward a6.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -15695,7 +15695,7 @@
             "c6b7",
             "c6b6"
           ],
-          "coachText": "Play Kb6.",
+          "coachText": "Black’s king is hurrying back, but it is too slow.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -15792,7 +15792,7 @@
             "b7b6",
             "a5a6"
           ],
-          "coachText": "Push.\n\nPlay a6.",
+          "coachText": "Your king on b7 controls a8, the queening square.\n\nPush.\n\nPlay a6.",
           "visuals": {
             "arrows": [
               {
@@ -15825,7 +15825,7 @@
             "b7a7",
             "a6a7"
           ],
-          "coachText": "Push again.\n\nPlay a7.",
+          "coachText": "Black’s king cannot get near a8.\n\nPush again.\n\nPlay a7.",
           "visuals": {
             "arrows": [
               {
@@ -15967,7 +15967,7 @@
           "acceptedMoves": [
             "g1h1"
           ],
-          "coachText": "Black pushed with check.\n\nBack into the corner.\n\nPlay Kh1.",
+          "coachText": "Black pushed with check.\n\nBack into the corner: Black’s king can never push yours out of it.\n\nPlay Kh1.",
           "visuals": {
             "arrows": [
               {
@@ -16088,7 +16088,7 @@
           "acceptedMoves": [
             "f1f2"
           ],
-          "coachText": "Follow it again.\n\nPlay Kf2.",
+          "coachText": "Black’s king stepped out to h2.\n\nFollow it again: from f2 your king covers g1, g2 and g3.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -16118,7 +16118,7 @@
             "f2g3",
             "f2f1"
           ],
-          "coachText": "Keep boxing it in.\n\nPlay Kf1.",
+          "coachText": "Black’s king went back into the corner.\n\nKeep boxing it in: from f1 your king covers g1 and g2.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -16215,7 +16215,7 @@
           "acceptedMoves": [
             "f3f2"
           ],
-          "coachText": "Box the king in.\n\nPlay Kf2.",
+          "coachText": "Black’s king went to h2.\n\nBox it in: from f2 your king covers g1, g2 and g3.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -16309,7 +16309,7 @@
           "acceptedMoves": [
             "g3f4"
           ],
-          "coachText": "Too late.\n\nPlay Kf4.",
+          "coachText": "Too late: the pawn queens next move, and Black’s king already owns g1.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -16364,7 +16364,7 @@
           "acceptedMoves": [
             "f4f3"
           ],
-          "coachText": "Same position.\n\nPlay Kf3.",
+          "coachText": "Same position.\n\nAgain, start by heading toward the corner.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -16393,7 +16393,7 @@
           "acceptedMoves": [
             "f3f2"
           ],
-          "coachText": "Box the king in.\n\nPlay Kf2.",
+          "coachText": "Black’s king went to h2.\n\nBox it in: from f2 your king covers g1, g2 and g3.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -16493,7 +16493,7 @@
           "acceptedMoves": [
             "g1h1"
           ],
-          "coachText": "Black pushed with check.\n\nPlay Kh1.",
+          "coachText": "Black pushed with check.\n\nStep into the corner: Black has no way to push you out.\n\nPlay Kh1.",
           "visuals": {
             "arrows": [
               {
@@ -17028,7 +17028,7 @@
             "e7d8",
             "e7d7"
           ],
-          "coachText": "Keep walking toward the queenside.\n\nPlay Kd7.",
+          "coachText": "Black’s king is shadowing yours.\n\nKeep walking toward the queenside.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -18307,7 +18307,7 @@
             "f5e4",
             "f5e5"
           ],
-          "coachText": "Keep going toward the queenside.\n\nPlay Ke4.",
+          "coachText": "Black’s king is going after your b-pawns.\n\nKeep heading diagonally toward the queenside.\n\nPlay Ke4.",
           "visuals": {
             "arrows": [
               {
@@ -18338,7 +18338,7 @@
             "e4d5",
             "e4e5"
           ],
-          "coachText": "Attack the c5 pawn.\n\nPlay Kd5.",
+          "coachText": "Black’s king is still a couple of moves from your pawns.\n\nAttack the c5 pawn: nothing defends it.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -18368,7 +18368,7 @@
             "d5c6",
             "d5c5"
           ],
-          "coachText": "Take it.\n\nPlay Kxc5.",
+          "coachText": "Black’s king is coming for your b-pawns.\n\nTake c5.\n\nPlay Kxc5.",
           "visuals": {
             "arrows": [
               {
@@ -18401,7 +18401,7 @@
             "c5b5",
             "b3b4"
           ],
-          "coachText": "Take the next one.\n\nPlay Kxb5.",
+          "coachText": "Black’s king is one step from your pawns.\n\nTake the next one: b5 is unprotected too.\n\nPlay Kxb5.",
           "visuals": {
             "arrows": [
               {
@@ -18438,7 +18438,7 @@
             "b5a5",
             "b3b4"
           ],
-          "coachText": "And the last.\n\nPlay Kxa5.",
+          "coachText": "Black’s king is about to take b3.\n\nTake the last pawn first.\n\nPlay Kxa5.",
           "visuals": {
             "arrows": [
               {
@@ -18552,7 +18552,7 @@
             "c3c4",
             "c3d4"
           ],
-          "coachText": "The f-pawn is running.\n\nPlay Kd4.",
+          "coachText": "The f-pawn is running, but your king is closing in on the diagonal.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -18583,7 +18583,7 @@
             "d4d5",
             "d4e5"
           ],
-          "coachText": "Step into its square.\n\nPlay Ke5.",
+          "coachText": "Step into the pawn’s square: from there your king catches it.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -18614,7 +18614,7 @@
             "e5e6",
             "e5f6"
           ],
-          "coachText": "Take it.\n\nPlay Kxf6.",
+          "coachText": "Your king reached the pawn just in time.\n\nTake it.\n\nPlay Kxf6.",
           "visuals": {
             "arrows": [
               {

@@ -462,7 +462,7 @@
           "acceptedMoves": [
             "e1d2"
           ],
-          "coachText": "Distant Opposition is when the kings are facing each other and there is either 3 or 5 squares between them.\n\nIf it was Blacks move we could meet them wherever they went and give Opposition forcing a draw.\n\nBut here it is our move and we have 5 options.\n\nLets try Kd2\n\nPlay Kd2."
+          "coachText": "Distant opposition is when the kings face each other with either three or five squares between them.\n\nIf it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it is our move, and we have five options.\n\nLet’s try Kd2.\n\nPlay Kd2."
         },
         {
           "ply": 2,
@@ -482,7 +482,7 @@
           "acceptedMoves": [
             "d2e2"
           ],
-          "coachText": "Black gives Opposition which means we are going to lose.\n\nWhichever way we go Black will go the other way and roll out the red carpet for their pawn.\n\nLets try avoid reaching this position.\n\nPlay Ke2."
+          "coachText": "Black takes the opposition, which means we are going to lose.\n\nWhichever way we go, Black will go the other way and roll out the red carpet for the pawn.\n\nLet’s try to avoid reaching this position.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -494,7 +494,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Lets try a different move this time.",
+      "completionText": "Let’s try a different move this time.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 1,
       "sequenceCount": 9,
@@ -519,7 +519,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Lets see what happens if we try Ke2\n\nPlay Ke2."
+          "coachText": "Let’s see what happens if we try Ke2.\n\nPlay Ke2."
         },
         {
           "ply": 2,
@@ -531,7 +531,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Whoops.\n\nWe were trying to avoid Black giving us Opposition.\n\nThat won't work.\n\nLet's try another move.",
+      "completionText": "Whoops.\n\nWe were trying to avoid Black taking the opposition.\n\nThat won’t work.\n\nLet’s try another move.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 2,
       "sequenceCount": 9,
@@ -556,7 +556,7 @@
           "acceptedMoves": [
             "e1f1"
           ],
-          "coachText": "Let's try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1."
+          "coachText": "Let’s try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1."
         },
         {
           "ply": 2,
@@ -576,7 +576,7 @@
           "acceptedMoves": [
             "f1e2"
           ],
-          "coachText": "Unfortunately Black has a better move: the king goes to d4.\n\nIf we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.\n\nIf we go to e2 instead, the same problem appears.\n\nPlay Ke2."
+          "coachText": "Unfortunately, Black has a better move: the king goes to d4.\n\nIf we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.\n\nIf we go to e2 instead, the same problem appears.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -588,7 +588,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Once again we are put into Opposition...\n\n2 more tries left.",
+      "completionText": "Once again, Black has the opposition...\n\nTwo more tries left.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
@@ -613,7 +613,7 @@
           "acceptedMoves": [
             "e1f2"
           ],
-          "coachText": "Let's try Kf2 this time.\n\nPlay Kf2."
+          "coachText": "Let’s try Kf2 this time.\n\nPlay Kf2."
         },
         {
           "ply": 2,
@@ -633,7 +633,7 @@
           "acceptedMoves": [
             "f2e2"
           ],
-          "coachText": "This here is Diagonal Opposition.\n\nSo again we are in trouble.\n\nPlay Ke2."
+          "coachText": "This is diagonal opposition.\n\nSo again, we are in trouble.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -645,7 +645,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Back here again...\n\nlets try the last option.",
+      "completionText": "Back here again...\n\nLet’s try the last option.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 4,
       "sequenceCount": 9,
@@ -670,7 +670,7 @@
           "acceptedMoves": [
             "e1d1"
           ],
-          "coachText": "Kd1 finally shows why Distant Opposition is crucial.\n\nYou can see both kings are facing each other with 3 squares apart, same as Direct Opposition, wherever the king goes we can meet them.\n\nPlay Kd1."
+          "coachText": "Kd1 finally shows why distant opposition is crucial.\n\nThe kings face each other with three squares between them, and just as with direct opposition, wherever Black’s king goes, we can meet it.\n\nPlay Kd1."
         },
         {
           "ply": 2,
@@ -690,7 +690,7 @@
           "acceptedMoves": [
             "d1d2"
           ],
-          "coachText": "Now we can move up 1 square and give black opposition.\n\nPlay Kd2."
+          "coachText": "Now we can move up one square and take the opposition.\n\nPlay Kd2."
         },
         {
           "ply": 4,
@@ -710,11 +710,11 @@
           "acceptedMoves": [
             "d2e2"
           ],
-          "coachText": "Notice now we are in the exact same position as the previous 4 attempts but this time its Blacks turn to move, this detail turns the loss into a draw.\n\nNow wherever Black goes we can just meet them.\n\nPlay Ke2."
+          "coachText": "Notice that we are in exactly the same position as in the previous four attempts, but this time it is Black’s turn to move, and that detail turns the loss into a draw.\n\nNow, wherever Black’s king goes, we can just meet it.\n\nPlay Ke2."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Well Done!\n\nNow you know the importance of Distant Opposition.\n\nLets look at another example.",
+      "completionText": "Well done!\n\nNow you know the importance of distant opposition.\n\nLet’s look at another example.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 5,
       "sequenceCount": 9,
@@ -739,7 +739,7 @@
           "acceptedMoves": [
             "c1d1"
           ],
-          "coachText": "In this position we can see the Black king is looking to snack on our pawn.\n\nThere's not much we can do here as our King is too far away.\n\nBut let's try getting the Distant Opposition again.\n\nPlay Kd1."
+          "coachText": "In this position, Black’s king is looking to snack on our pawn.\n\nThere’s not much we can do about that, as our king is too far away.\n\nBut let’s try to get the distant opposition again.\n\nPlay Kd1."
         },
         {
           "ply": 2,
@@ -759,7 +759,7 @@
           "acceptedMoves": [
             "d1e2"
           ],
-          "coachText": "Black goes for our pawn.\n\nGive Opposition.\n\nPlay Ke2."
+          "coachText": "Black goes for our pawn.\n\nTake the opposition.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -779,7 +779,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "We can maintain Opposition.\n\nPlay Kf2."
+          "coachText": "We can keep the opposition.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -799,7 +799,7 @@
           "acceptedMoves": [
             "f2e2"
           ],
-          "coachText": "Now you can see like before we have opposition and its Blacks turn.\n\nUsually that would be good but unfortunately Blacks pawn is on the 6th rank instead of the 5th which means they can play a waiting move and give the Opposition back to us.\n\nPlay Ke2."
+          "coachText": "Like before, we have the opposition, and it is Black’s turn.\n\nUsually that would be good, but unfortunately Black’s pawn is on the 6th rank instead of the 5th, which means Black can play a waiting move with it and hand the opposition back to us.\n\nPlay Ke2."
         },
         {
           "ply": 8,
@@ -811,7 +811,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Once again we reach this position and we do not want it to be our move.",
+      "completionText": "Once again, we reach this position, and we do not want it to be our move.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 6,
       "sequenceCount": 9,
@@ -836,7 +836,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Let's roll back a few moves.\n\nBlack is about to capture our pawn.\n\nThis time let's try push the pawn.\n\nBlack has 2 ways of capturing, either with the King or Pawn.\n\nPlay f5."
+          "coachText": "Let’s roll back a few moves.\n\nBlack is about to capture our pawn.\n\nThis time, let’s try pushing the pawn.\n\nBlack has two ways of capturing it: with the king or with the pawn.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -856,7 +856,7 @@
           "acceptedMoves": [
             "d1e2"
           ],
-          "coachText": "Black took with the pawn, now let's give Opposition.\n\nPlay Ke2."
+          "coachText": "Black took with the pawn, so now let’s take the opposition.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -876,11 +876,11 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "Great they moved to the side so lets match them.\n\nPlay Kf2."
+          "coachText": "Great: Black’s king moved to the side, so let’s match it.\n\nPlay Kf2."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "This worked out well for us.\n\nWe have gave black Opposition and the pawn is on the 5th rank so they don't have the cheeky waiting move and the game is a draw.\n\nBut if you remember black did not have to take with the pawn.\n\nLet's see what happens if they took with the King instead.",
+      "completionText": "This worked out well for us.\n\nWe have the opposition, and Black’s pawn is on the 5th rank, so Black doesn’t have the cheeky waiting move, and the game is a draw.\n\nBut remember: Black did not have to take with the pawn.\n\nLet’s see what happens if Black takes with the king instead.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 7,
       "sequenceCount": 9,
@@ -905,7 +905,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Lets play f5 just like last time\n\nPlay f5."
+          "coachText": "Let’s play f5, just like last time.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -925,7 +925,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "This time they captured with the King, lets try meet the King.\n\nPlay Ke1."
+          "coachText": "This time Black captured with the king, so let’s try to meet it.\n\nPlay Ke1."
         },
         {
           "ply": 4,
@@ -945,7 +945,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "We can get Opposition with Ke2, but notice again Black has the cheeky waiting move as the pawn is on the 6th rank...\n\nPlay Ke2."
+          "coachText": "We can take the opposition with Ke2, but notice that Black again has the cheeky waiting move, as the pawn is on the 6th rank...\n\nPlay Ke2."
         },
         {
           "ply": 6,
@@ -957,7 +957,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "And we end up in the same position where we do not want the move...\n\nLet's go back.",
+      "completionText": "And we end up in the same position, where we do not want the move...\n\nLet’s go back.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 8,
       "sequenceCount": 9,
@@ -1002,7 +1002,7 @@
           "acceptedMoves": [
             "c1d1"
           ],
-          "coachText": "Now their pawn is on the 5th rank which is good.\n\nLets get Distant Opposition by playing Kd1\n\nPlay Kd1."
+          "coachText": "Now Black’s pawn is on the 5th rank, which is good.\n\nLet’s take the distant opposition by playing Kd1.\n\nPlay Kd1."
         },
         {
           "ply": 4,
@@ -1022,7 +1022,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "Now all we do is follow their King and maintain Distant Opposition.\n\nPlay Ke1."
+          "coachText": "Now all we do is follow Black’s king and keep the distant opposition.\n\nPlay Ke1."
         },
         {
           "ply": 6,
@@ -1042,7 +1042,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Give Opposition\n\nPlay Ke2."
+          "coachText": "Take the opposition.\n\nPlay Ke2."
         },
         {
           "ply": 8,
@@ -1062,11 +1062,11 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "And you can see that very familiar position is coming up again...\n\nPlay Kf2."
+          "coachText": "And you can see that very familiar position coming up again...\n\nPlay Kf2."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Great!\n\nWe have reached that very familiar position.\n\nNotice this time it's Black to move and they have no pawn push to get out of it.\n\nSo move order is very important in these positions.",
+      "completionText": "Great!\n\nWe have reached that very familiar position.\n\nNotice that this time it is Black to move, and Black has no pawn move to get out of it.\n\nSo move order is very important in these positions.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 9,
       "sequenceCount": 9,
@@ -3886,7 +3886,7 @@
           "acceptedMoves": [
             "h5g5"
           ],
-          "coachText": "Play Kg5.",
+          "coachText": "Black’s king blocks the pawn’s path from g7.\n\nBring your king up beside the pawn.\n\nPlay Kg5.",
           "visuals": {
             "arrows": [
               {
@@ -4020,7 +4020,7 @@
             "f7g6",
             "f7f6"
           ],
-          "coachText": "Play Kg6.",
+          "coachText": "Black’s king is in the corner.\n\nStep in front of your pawn, onto the sixth rank: from there the ending wins.\n\nPlay Kg6.",
           "visuals": {
             "arrows": [
               {
@@ -4052,7 +4052,7 @@
             "g6h6",
             "g6f6"
           ],
-          "coachText": "Play Kh6.",
+          "coachText": "Black’s king faces yours.\n\nStep aside to h6, keeping your king ahead of the pawn.\n\nPlay Kh6.",
           "visuals": {
             "arrows": [
               {
@@ -4155,7 +4155,7 @@
             "h7g7",
             "g6g7"
           ],
-          "coachText": "Play g7.",
+          "coachText": "Your king on h7 guards g8.\n\nPush.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -4316,7 +4316,7 @@
             "f4g5",
             "f4g4"
           ],
-          "coachText": "Bring the king up beside the pawn again.\n\nPlay Kf5.",
+          "coachText": "Black’s king attacks your pawn, but your king protects it.\n\nBring the king up beside the pawn again.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -5146,7 +5146,7 @@
             "g3g2",
             "h2h3"
           ],
-          "coachText": "Play g2.",
+          "coachText": "Push again: your king guards g1.\n\nPlay g2.",
           "visuals": {
             "arrows": [
               {

@@ -54,15 +54,31 @@ export const promotingPassedPawnScenes = [
       17: paragraphs("Take the h-pawn. Black’s king will take your e-pawn, but your g-pawn is now passed.", "Play Kxh4."),
       19: paragraphs("Black took the e-pawn. Now the g-pawn advances, with your king beside it.", "Play g4."),
       21: paragraphs("King first: keep it ahead of the pawn.", "Play Kh5."),
-      23: paragraphs("Play Kg5."),
+      23: paragraphs(
+        'Black’s king blocks the pawn’s path from g7.',
+        'Bring your king up beside the pawn.',
+        'Play Kg5.',
+      ),
       25: paragraphs("Your king takes the square in front of the pawn’s path.", "Play Kf6."),
       27: paragraphs("Now push, with check.", "Play g5+."),
       29: paragraphs("Keep Black’s king out of the way.", "Play Kf7."),
-      31: paragraphs("Play Kg6."),
-      33: paragraphs("Play Kh6."),
+      31: paragraphs(
+        'Black’s king is in the corner.',
+        'Step in front of your pawn, onto the sixth rank: from there the ending wins.',
+        'Play Kg6.',
+      ),
+      33: paragraphs(
+        'Black’s king faces yours.',
+        'Step aside to h6, keeping your king ahead of the pawn.',
+        'Play Kh6.',
+      ),
       35: paragraphs("The king is in front, so the pawn advances with check.", "Play g6+."),
       37: paragraphs("Your king guards g8, the promotion square.", "Play Kh7."),
-      39: paragraphs("Play g7."),
+      39: paragraphs(
+        'Your king on h7 guards g8.',
+        'Push.',
+        'Play g7.',
+      ),
       41: paragraphs("The pawn promotes.", "Play g8=Q+."),
     },
     visuals: {
@@ -106,7 +122,11 @@ export const promotingPassedPawnScenes = [
     coachText: {
       1: paragraphs("One thing changed: Black’s king is on d4, on the other side of your pawn.", "Pushing e5 still fails: Black answers h3, swaps off your g-pawn, then takes e5.", "Bring the king to f4 first. It protects e5 and watches Black’s h-pawn.", "Play Kf4."),
       3: paragraphs("Your king protects e5, so the push is safe now.", "Play e5."),
-      5: paragraphs("Bring the king up beside the pawn again.", "Play Kf5."),
+      5: paragraphs(
+        'Black’s king attacks your pawn, but your king protects it.',
+        'Bring the king up beside the pawn again.',
+        'Play Kf5.',
+      ),
       7: paragraphs("Your king on f5 guards e6.", "Play e6."),
       9: paragraphs("Black’s king cannot reach the pawn’s path in time.", "Play e7."),
       11: paragraphs("The pawn promotes.", "Play e8=Q+."),
@@ -194,7 +214,10 @@ export const promotingPassedPawnScenes = [
       5: paragraphs("Keep pushing while your king covers the pawn’s path.", "Play g4."),
       7: paragraphs("Your king takes h2, guarding g1, the promotion square.", "Play Kh2."),
       9: paragraphs("The pawn advances with check.", "Play g3+."),
-      11: paragraphs("Play g2."),
+      11: paragraphs(
+        'Push again: your king guards g1.',
+        'Play g2.',
+      ),
       13: paragraphs("The pawn promotes with check.", "Play g1=Q+."),
     },
     visuals: {

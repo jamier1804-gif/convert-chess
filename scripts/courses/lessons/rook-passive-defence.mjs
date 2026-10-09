@@ -144,10 +144,26 @@ export const rookPassiveDefenceScenes = [
       7: paragraphs('Black took.', 'Take back with check: whatever you promote to, Black’s king takes it.', 'Play bxc8=R+.'),
       9: paragraphs('The rooks are gone, and your b5 pawn is still here: no stalemate.', 'Guard b8.', 'Play Ka7.'),
       11: paragraphs('Push with check.', 'Play b6+.'),
-      13: paragraphs('Play Ka6.'),
-      15: paragraphs('Push.', 'Play b7.'),
-      17: paragraphs('Guard the queening square.', 'Play Ka7.'),
-      19: paragraphs('Promote.', 'Play b8=Q.'),
+      13: paragraphs(
+        'Black’s king stepped to c6, attacking your pawn.',
+        'Stay beside it.',
+        'Play Ka6.',
+      ),
+      15: paragraphs(
+        'Black’s king stepped back.',
+        'Push: your king on a6 protects b7.',
+        'Play b7.',
+      ),
+      17: paragraphs(
+        'Black’s king attacks the pawn.',
+        'From a7 your king protects it and guards b8.',
+        'Play Ka7.',
+      ),
+      19: paragraphs(
+        'Nothing can stop it.',
+        'Promote.',
+        'Play b8=Q.',
+      ),
     },
     visuals: {
       1: go('b6', 'b7'),

@@ -38,11 +38,22 @@ export const correspondingSquaresScenes = [
       3: paragraphs('You won the pawn, and now your king leads your own pawn home.', 'Keep your king in front of it.', 'Play Ke4.'),
       5: paragraphs('Stay in front of the pawn, so White’s king can never block it.', 'Play Ke3.'),
       7: paragraphs('Your king has cleared the way. Now the pawn can follow.', 'Play e5.'),
-      9: paragraphs('Keep pushing.', 'Play e4.'),
+      9: paragraphs(
+        'White’s king is still stuck on the g-file.',
+        'Keep pushing.',
+        'Play e4.',
+      ),
       11: paragraphs('Cover the squares in front of your pawn, so White’s king cannot get in front of it.', 'Play Kd2.'),
-      13: paragraphs('Push with check.', 'Play e3+.'),
+      13: paragraphs(
+        'Your king on d2 covers e1, e2 and e3.',
+        'Push with check.',
+        'Play e3+.',
+      ),
       15: paragraphs('One more step: your king guards the queening square.', 'Play e2.'),
-      17: paragraphs('Promote.', 'Play e1=Q+.'),
+      17: paragraphs(
+        'Promote, with check.',
+        'Play e1=Q+.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'd5', to: 'e5', color: 'green' }], squares: [{ square: 'f6', color: 'yellow' }], note: 'Yellow is f6, the square White had to leave.' },
@@ -67,7 +78,10 @@ export const correspondingSquaresScenes = [
       3: paragraphs('Now your pawn runs, and your king guards its road.', 'Play Kf7.'),
       5: paragraphs('Push with check.', 'Play e6+.'),
       7: paragraphs('Your king guards the queening square.', 'Play e7.'),
-      9: paragraphs('Promote.', 'Play e8=Q+.'),
+      9: paragraphs(
+        'Promote, with check.',
+        'Play e8=Q+.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'f6', to: 'e6', color: 'green' }], squares: [{ square: 'd5', color: 'yellow' }], note: 'Yellow is the square Black had to leave.' },
@@ -88,10 +102,17 @@ export const correspondingSquaresScenes = [
       1: paragraphs('Now the kings start on g6 and c5, and it is your move.', 'f6 and d5 are corresponding squares: whenever White plays king to f6, Black has to respond with king to d5, and whenever Black plays king to d5, White has to respond with king to f6.', 'Going to f6 now lets Black answer on d5, and you would be the one to move.', 'Attack e6 from f7 instead: Black has to defend it.', 'Play Kf7.'),
       3: paragraphs('Black defended e6 by stepping onto d5.', 'Now step onto f6: the mutual zugzwang, with Black to move.', 'Play Kf6.'),
       5: paragraphs('Black had to leave d5, and e6 has no defender.', 'Take the pawn.', 'Play Kxe6.'),
-      7: paragraphs('Guard your pawn’s road.', 'Play Kf7.'),
+      7: paragraphs(
+        'Black’s king is too far away to stop the pawn.',
+        'Step to f7, so your king guards its road.',
+        'Play Kf7.',
+      ),
       9: paragraphs('Push with check.', 'Play e6+.'),
       11: paragraphs('Your king guards the queening square.', 'Play e7.'),
-      13: paragraphs('Promote.', 'Play e8=Q+.'),
+      13: paragraphs(
+        'Promote, with check.',
+        'Play e8=Q+.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'g6', to: 'f7', color: 'green' }], squares: [...pair('f6', 'd5')] },
@@ -121,14 +142,31 @@ export const correspondingSquaresScenes = [
       1: paragraphs('Same kings, but now it is Black’s move. You are Black.', 'Going to d5 now lets White answer on f6, and you would be the one to move.', 'Attack e5 from d4 instead: White has to defend it.', 'Play Kd4.'),
       3: paragraphs('White defended e5 by stepping onto f6.', 'Now step onto d5: the mutual zugzwang, with White to move.', 'Play Kd5.'),
       5: paragraphs('White had to leave f6, and e5 has no defender.', 'Take the pawn.', 'Play Kxe5.'),
-      7: paragraphs('Lead your pawn with the king.', 'Play Ke4.'),
-      9: paragraphs('Stay in front of the pawn.', 'Play Ke3.'),
+      7: paragraphs(
+        'White’s king cannot get in front of your pawn.',
+        'Lead the pawn with your king.',
+        'Play Ke4.',
+      ),
+      9: paragraphs(
+        'Stay in front of the pawn: White’s king can never block it.',
+        'Play Ke3.',
+      ),
       11: paragraphs('Now the pawn can follow.', 'Play e5.'),
-      13: paragraphs('Keep pushing.', 'Play e4.'),
+      13: paragraphs(
+        'White’s king is still stuck on the g-file.',
+        'Keep pushing.',
+        'Play e4.',
+      ),
       15: paragraphs('Cover the squares in front of your pawn.', 'Play Kd2.'),
       17: paragraphs('Push with check.', 'Play e3+.'),
-      19: paragraphs('One more step.', 'Play e2.'),
-      21: paragraphs('Promote.', 'Play e1=Q+.'),
+      19: paragraphs(
+        'One more step: your king guards e1.',
+        'Play e2.',
+      ),
+      21: paragraphs(
+        'Promote, with check.',
+        'Play e1=Q+.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'c5', to: 'd4', color: 'green' }], squares: [...pair('f6', 'd5')] },
@@ -186,12 +224,35 @@ export const correspondingSquaresScenes = [
       1: paragraphs('Same position.', 'No matter where your king goes, it needs access to e3. Both d2 and f2 are fine.', 'Stay on the second rank: from there you can step onto e3 the moment Black’s king lands on d5.', 'Play Kd2.'),
       3: paragraphs('Black stepped onto d5 too early.', 'Now step onto e3: the same placement that lost for you, but this time Black has the move.', 'Play Ke3.'),
       5: paragraphs('Black had to leave d5, and e4 has no defender.', 'Take the pawn.', 'Play Kxe4.'),
-      7: paragraphs('Your d-pawn is free.', 'Play d5.'),
-      9: paragraphs('Support it with the king.', 'Play Ke5.'),
-      11: paragraphs('Keep pushing.', 'Play d6.'),
-      13: paragraphs('Guard the pawn’s road.', 'Play Ke6.'),
-      15: paragraphs('One more step.', 'Play d7.'),
-      17: paragraphs('Promote.', 'Play d8=Q.'),
+      7: paragraphs(
+        'Your d-pawn is free, and Black’s king is on the wrong side of it.',
+        'Push.',
+        'Play d5.',
+      ),
+      9: paragraphs(
+        'Black’s king is coming back to stop the pawn.',
+        'Support it with your king.',
+        'Play Ke5.',
+      ),
+      11: paragraphs(
+        'Black’s king stands in the pawn’s path, but your king supports d6.',
+        'Keep pushing.',
+        'Play d6.',
+      ),
+      13: paragraphs(
+        'Black’s king attacks the pawn from c6.',
+        'From e6 your king protects it and guards d7.',
+        'Play Ke6.',
+      ),
+      15: paragraphs(
+        'Push: on d7 the pawn is protected by your king.',
+        'Play d7.',
+      ),
+      17: paragraphs(
+        'Black’s king cannot stop it.',
+        'Promote.',
+        'Play d8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. From d2 you keep access to e3.' },
@@ -216,12 +277,35 @@ export const correspondingSquaresScenes = [
       1: paragraphs('Same position.', 'Keep access to e3.', 'Play Kd2.'),
       3: paragraphs('Black went to f6, and that is a huge mistake.', 'Black must also keep access to d5, and from f6 it cannot get there in one move.', 'So step onto e3 at once: Black cannot answer on d5, and e4 falls.', 'Play Ke3.'),
       5: paragraphs('e4 has no defender.', 'Take it.', 'Play Kxe4.'),
-      7: paragraphs('Your d-pawn is free.', 'Play d5.'),
-      9: paragraphs('Support it with the king.', 'Play Ke5.'),
-      11: paragraphs('Keep pushing.', 'Play d6.'),
-      13: paragraphs('Guard the pawn’s road.', 'Play Ke6.'),
-      15: paragraphs('One more step.', 'Play d7.'),
-      17: paragraphs('Promote.', 'Play d8=Q.'),
+      7: paragraphs(
+        'Your d-pawn is free, and Black’s king is on the wrong side of it.',
+        'Push.',
+        'Play d5.',
+      ),
+      9: paragraphs(
+        'Black’s king is coming back to stop the pawn.',
+        'Support it with your king.',
+        'Play Ke5.',
+      ),
+      11: paragraphs(
+        'Black’s king stands in the pawn’s path, but your king supports d6.',
+        'Keep pushing.',
+        'Play d6.',
+      ),
+      13: paragraphs(
+        'Black’s king attacks the pawn from c6.',
+        'From e6 your king protects it and guards d7.',
+        'Play Ke6.',
+      ),
+      15: paragraphs(
+        'Push: on d7 the pawn is protected by your king.',
+        'Play d7.',
+      ),
+      17: paragraphs(
+        'Black’s king cannot stop it.',
+        'Promote.',
+        'Play d8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'e2', to: 'd2', color: 'green' }], squares: pair('e3', 'd5'), note: 'Yellow is the pair. From d2 you keep access to e3.' },
@@ -269,7 +353,11 @@ export const correspondingSquaresScenes = [
       7: paragraphs('Black’s king went to d1.', 'Same pattern. This is the only drawing move.', 'Play Kf1.'),
       9: paragraphs('Black tried a pawn move instead.', 'Step back up. This is the only drawing move.', 'Play Kf2.'),
       11: paragraphs('Black’s king went to d2 again.', 'Play Kf3.'),
-      13: paragraphs('Take the pawn.', 'Play Kxf4.'),
+      13: paragraphs(
+        'Black’s f4 pawn has no defender.',
+        'Take it.',
+        'Play Kxf4.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'e2', to: 'f2', color: 'green' }, { from: 'e4', to: 'f3', color: 'red' }], note: 'Red is the route Black’s king wants: f3, then g2, then your h-pawn.' },

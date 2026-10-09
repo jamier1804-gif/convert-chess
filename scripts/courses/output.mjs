@@ -97,7 +97,7 @@ const KEEP_SCENARIO_NAME = new Set([
 /** Turns generator-facing position labels into player-facing level names. */
 export function levelNameFor(courseId, line, index) {
   const level = `Level ${index + 1}`;
-  if (KEEP_SCENARIO_NAME.has(courseId)) return `${level} — ${line.name.replace(/^Level \d+ — /, '')}`;
+  if (KEEP_SCENARIO_NAME.has(courseId)) return line.name.replace(/^Level \d+ — /, '');
   const motif = COURSE_MOTIFS[courseId]?.[line.expectedResult === 'draw' ? 1 : 0] ?? 'Endgame Test';
   return `${level} — The ${EPITHETS[index % EPITHETS.length]} ${motif}`;
 }

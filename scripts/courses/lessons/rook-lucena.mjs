@@ -77,7 +77,11 @@ export const rookLucenaScenes = [
         'Your king has nowhere to hide.',
         'Play Kb6.',
       ),
-      7: paragraphs('Another check, down the b-file this time.', 'Play Kc6.'),
+      7: paragraphs(
+        'Another check, down the b-file this time.',
+        'There is still nowhere to hide.',
+        'Play Kc6.',
+      ),
       9: paragraphs(
         'And another.',
         'Your king keeps zigzagging, and the rook can follow it forever.',
@@ -164,11 +168,31 @@ export const rookLucenaScenes = [
     startFen: LUCENA,
     moves: ['e1d1', 'd7e7', 'd1d4', 'a2a1', 'b8c7', 'a1c1', 'c7b6', 'c1b1', 'b6c6', 'b1b2', 'd4d5', 'b2c2', 'd5c5', 'c2b2', 'c5b5', 'b2c2', 'c6b6', 'e7d7', 'b7b8q'],
     coachText: {
-      1: paragraphs('Same position.', 'Play Rd1+.'),
-      3: paragraphs('Rook to the fourth rank.', 'Play Rd4.'),
-      5: paragraphs('Walk the king out.', 'Play Kc7.'),
-      7: paragraphs('Head toward your rook.', 'Play Kb6.'),
-      9: paragraphs('Keep coming.', 'Play Kc6.'),
+      1: paragraphs(
+        'Same position.',
+        'Start with the check that drives Black’s king away from the pawn.',
+        'Play Rd1+.',
+      ),
+      3: paragraphs(
+        'Black kept the king close, on e7.',
+        'Rook to the fourth rank, ready to become a bridge.',
+        'Play Rd4.',
+      ),
+      5: paragraphs(
+        'Black’s rook went to the far end of the first rank.',
+        'Now walk the king out.',
+        'Play Kc7.',
+      ),
+      7: paragraphs(
+        'Black checks from the c-file.',
+        'Head toward your rook.',
+        'Play Kb6.',
+      ),
+      9: paragraphs(
+        'Another check, from the b-file.',
+        'Keep coming.',
+        'Play Kc6.',
+      ),
       11: paragraphs(
         'Black stopped checking and put the rook behind your pawn.',
         'Build the bridge one rank higher instead.',
@@ -187,7 +211,10 @@ export const rookLucenaScenes = [
         'If Black trades rooks, your king takes back and the pawn queens.',
         'Play Kb6.',
       ),
-      19: paragraphs('Promote.', 'Play b8=Q.'),
+      19: paragraphs(
+        'Your rook and king block the b-file, so nothing stops the pawn.',
+        'Play b8=Q.',
+      ),
     },
     visuals: {
       1: go('e1', 'd1'),
@@ -285,7 +312,11 @@ export const rookLucenaScenes = [
     startFen: LUCENA,
     moves: ['e1d1', 'd7e7', 'd1d5', 'e7e6', 'b8c7', 'e6d5', 'b7b8q'],
     coachText: {
-      1: paragraphs('Same position.', 'Play Rd1+.'),
+      1: paragraphs(
+        'Same position.',
+        'Start with the check that drives Black’s king away from the pawn.',
+        'Play Rd1+.',
+      ),
       3: paragraphs(
         'Black’s king stays close, on e7.',
         'The bridge normally starts on the fourth rank.',
@@ -321,7 +352,11 @@ export const rookLucenaScenes = [
     startFen: LUCENA,
     moves: ['e1d1', 'd7e6', 'd1d4', 'e6e5', 'd4c4', 'e5d5', 'c4c1', 'd5d6', 'b8c8', 'a2b2', 'b7b8q'],
     coachText: {
-      1: paragraphs('Same position.', 'Play Rd1+.'),
+      1: paragraphs(
+        'Same position.',
+        'Start with the check that drives Black’s king away from the pawn.',
+        'Play Rd1+.',
+      ),
       3: paragraphs(
         'Black’s king went to e6, heading for your pawn rather than waiting.',
         'Build the bridge in the same way.',

@@ -1,6 +1,6 @@
 # Basic Checkmating Techniques — generation review
 
-Generated 2026-10-02T20:14:13.345Z
+Generated 2026-10-09T21:56:45.188Z
 
 4 lines shipped, 0 dropped.
 

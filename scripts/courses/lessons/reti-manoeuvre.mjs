@@ -152,11 +152,31 @@ export const retiScenes = [
     moves: ['g6f5', 'h4g3', 'f5e4', 'g3f2', 'e4d5', 'f2e3', 'd5c5', 'e3d3', 'c5b5', 'd3c2', 'b5a5', 'c2b3'],
     coachText: {
       1: paragraphs('A real game: Lasker against Tarrasch, St Petersburg 1914. You are White.', 'Black’s queenside pawns are dangerous, and your b-pawns need protecting.', 'Head diagonally toward both. This is the only drawing move.', 'Play Kf5.'),
-      3: paragraphs('Keep going toward the queenside.', 'Play Ke4.'),
-      5: paragraphs('Attack the c5 pawn.', 'Play Kd5.'),
-      7: paragraphs('Take it.', 'Play Kxc5.'),
-      9: paragraphs('Take the next one.', 'Play Kxb5.'),
-      11: paragraphs('And the last.', 'Play Kxa5.'),
+      3: paragraphs(
+        'Black’s king is going after your b-pawns.',
+        'Keep heading diagonally toward the queenside.',
+        'Play Ke4.',
+      ),
+      5: paragraphs(
+        'Black’s king is still a couple of moves from your pawns.',
+        'Attack the c5 pawn: nothing defends it.',
+        'Play Kd5.',
+      ),
+      7: paragraphs(
+        'Black’s king is coming for your b-pawns.',
+        'Take c5.',
+        'Play Kxc5.',
+      ),
+      9: paragraphs(
+        'Black’s king is one step from your pawns.',
+        'Take the next one: b5 is unprotected too.',
+        'Play Kxb5.',
+      ),
+      11: paragraphs(
+        'Black’s king is about to take b3.',
+        'Take the last pawn first.',
+        'Play Kxa5.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'g6', to: 'f5', color: 'green' }, { from: 'f5', to: 'c5', color: 'blue' }], note: 'Blue is your route to Black’s pawns.' },
@@ -179,9 +199,19 @@ export const retiScenes = [
     coachText: {
       1: paragraphs('A real game: Yates against Marshall, 1929. You are Black.', 'Your a-pawn will fall. What matters is where your king goes next.', 'Kb2 heads toward the f-pawn along the diagonal. This is the only drawing move.', 'Play Kb2.'),
       3: paragraphs('White took the a-pawn.', 'Keep heading for the f-pawn.', 'Play Kc3.'),
-      5: paragraphs('The f-pawn is running.', 'Play Kd4.'),
-      7: paragraphs('Step into its square.', 'Play Ke5.'),
-      9: paragraphs('Take it.', 'Play Kxf6.'),
+      5: paragraphs(
+        'The f-pawn is running, but your king is closing in on the diagonal.',
+        'Play Kd4.',
+      ),
+      7: paragraphs(
+        'Step into the pawn’s square: from there your king catches it.',
+        'Play Ke5.',
+      ),
+      9: paragraphs(
+        'Your king reached the pawn just in time.',
+        'Take it.',
+        'Play Kxf6.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'b1', to: 'b2', color: 'green' }, { from: 'b2', to: 'f6', color: 'blue' }], note: 'Blue is your route.' },

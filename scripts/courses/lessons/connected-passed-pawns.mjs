@@ -32,8 +32,16 @@ export const connectedPassedPawnScenes = [
     moves: ['g5g6', 'f4e5', 'g6g7', 'e5f6', 'g7g8q'],
     coachText: {
       1: paragraphs('Welcome to Pawns That Guard Each Other: connected passed pawns, on next-door files.', 'Their great strength is that they protect each other, even when their king is far away.', 'Your f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.', 'Black took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.', 'Play g6.'),
-      3: paragraphs('Black’s king cannot catch the pawn.', 'Play g7.'),
-      5: paragraphs('Promote.', 'Play g8=Q.'),
+      3: paragraphs(
+        'Black’s king is behind your g-pawn and cannot catch it.',
+        'Push again.',
+        'Play g7.',
+      ),
+      5: paragraphs(
+        'Black’s king is one step too late.',
+        'Promote.',
+        'Play g8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'g5', to: 'g6', color: 'green' }, { from: 'g6', to: 'g8', color: 'blue' }], note: 'Blue is the pawn’s road. Black’s king cannot catch it.' },
@@ -50,14 +58,36 @@ export const connectedPassedPawnScenes = [
     coachText: {
       1: paragraphs('Same position, but this time Black stayed in the square of the pawns.', 'Black still cannot take f4, because g5 would run.', 'So do not waste time defending your pawns with the king: they defend themselves. Bring your king up.', 'Play Kb2.'),
       3: paragraphs('Black can only shuffle between f5 and g6.', 'Keep coming.', 'Play Kc3.'),
-      5: paragraphs('Play Kd4.'),
-      7: paragraphs('Play Kd5.'),
+      5: paragraphs(
+        'Black’s king is back on g6, in front of your pawns.',
+        'Keep bringing your king.',
+        'Play Kd4.',
+      ),
+      7: paragraphs(
+        'Black’s king attacks f4 again, but it still cannot take it.',
+        'Play Kd5.',
+      ),
       9: paragraphs('Your king joins the pawns.', 'Play Ke6.'),
       11: paragraphs('Now the pawns can advance with your king beside them.', 'Play f5.'),
-      13: paragraphs('Keep pushing.', 'Play f6.'),
-      15: paragraphs('Play f7.'),
-      17: paragraphs('Guard the queening square.', 'Play Ke7.'),
-      19: paragraphs('Promote.', 'Play f8=Q.'),
+      13: paragraphs(
+        'Your king on e6 supports the pawns.',
+        'Keep pushing.',
+        'Play f6.',
+      ),
+      15: paragraphs(
+        'Push again: on f7 the pawn is protected by your king.',
+        'Play f7.',
+      ),
+      17: paragraphs(
+        'Black’s king attacks your f7 pawn.',
+        'From e7 your king protects it and guards f8.',
+        'Play Ke7.',
+      ),
+      19: paragraphs(
+        'Black’s king could not stop it.',
+        'Promote.',
+        'Play f8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'a1', to: 'b2', color: 'green' }, { from: 'b2', to: 'e5', color: 'blue' }], note: 'Blue is your king’s road to the pawns.' },
@@ -82,17 +112,38 @@ export const connectedPassedPawnScenes = [
     coachText: {
       1: paragraphs('A new position. Black has a passed a-pawn of its own.', 'Black’s king still cannot take your connected pawns safely, so they defend themselves.', 'That frees your king for another job: go and take a7 first.', 'Play Kb4.'),
       3: paragraphs('Keep going. Black’s king cannot leave your pawns alone, and cannot take them either.', 'Play Ka5.'),
-      5: paragraphs('Play Ka6.'),
+      5: paragraphs(
+        'Black’s king is shuffling beside your pawns.',
+        'Keep going toward a7.',
+        'Play Ka6.',
+      ),
       7: paragraphs('Take it.', 'Play Kxa7.'),
       9: paragraphs('Black’s only passer is gone. Now walk back to your pawns.', 'Play Kb6.'),
-      11: paragraphs('Play Kc5.'),
-      13: paragraphs('Play Kd5.'),
+      11: paragraphs(
+        'Walk back to your pawns.',
+        'Play Kc5.',
+      ),
+      13: paragraphs(
+        'Black’s king still cannot take f4.',
+        'Play Kd5.',
+      ),
       15: paragraphs('Your king joins the pawns.', 'Play Ke6.'),
       17: paragraphs('Now push.', 'Play f5.'),
       19: paragraphs('Keep pushing.', 'Play f6.'),
-      21: paragraphs('Play f7.'),
-      23: paragraphs('Guard the queening square.', 'Play Ke7.'),
-      25: paragraphs('Promote.', 'Play f8=Q.'),
+      21: paragraphs(
+        'Push again: on f7 the pawn is protected by your king.',
+        'Play f7.',
+      ),
+      23: paragraphs(
+        'Black’s king attacks your f7 pawn.',
+        'From e7 your king protects it and guards f8.',
+        'Play Ke7.',
+      ),
+      25: paragraphs(
+        'Black’s king could not stop it.',
+        'Promote.',
+        'Play f8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'c3', to: 'b4', color: 'green' }, { from: 'b4', to: 'a6', color: 'blue' }], note: 'Blue is your king’s road to the a-pawn.' },
@@ -150,9 +201,20 @@ export const connectedPassedPawnScenes = [
     coachText: {
       1: paragraphs('Same position.', 'You do not need to keep both pawns of the pair alive.', 'Give up the rook pawn: it is the one causing the stalemate tricks.', 'Play h8=Q+.'),
       3: paragraphs('Black took it, and now the g-pawn wins on its own.', 'Bring your king next to it.', 'Play Kf6.'),
-      5: paragraphs('Push.', 'Play g7.'),
-      7: paragraphs('Guard the queening square.', 'Play Kf7.'),
-      9: paragraphs('Promote.', 'Play g8=Q.'),
+      5: paragraphs(
+        'Black’s king stepped in front of your pawn.',
+        'Push: your king on f6 protects g7.',
+        'Play g7.',
+      ),
+      7: paragraphs(
+        'Black’s king attacks the pawn, but your king protects it.',
+        'From f7 your king also guards g8.',
+        'Play Kf7.',
+      ),
+      9: paragraphs(
+        'Promote.',
+        'Play g8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'h7', to: 'h8', color: 'green' }], note: 'Green gives up the rook pawn.' },
@@ -208,9 +270,17 @@ export const connectedPassedPawnScenes = [
     coachText: {
       1: paragraphs('Same position.', 'Push the pawn that stops the bishop’s blockade.', 'On c6 your pawn takes b7 away, and your b-pawn will queen on b8, a dark square the bishop can never cover.', 'This is the only winning move.', 'Play c6.'),
       3: paragraphs('Now the b-pawn runs.', 'Play b6.'),
-      5: paragraphs('Keep pushing.', 'Play b7.'),
+      5: paragraphs(
+        'Black’s king is still far away.',
+        'Push on: if the bishop takes on b7, your c-pawn takes back.',
+        'Play b7.',
+      ),
       7: paragraphs('The bishop gave itself up on b7.', 'Take it.', 'Play cxb7.'),
-      9: paragraphs('Promote.', 'Play b8=Q.'),
+      9: paragraphs(
+        'Black’s king is too far away.',
+        'Promote.',
+        'Play b8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'c5', to: 'c6', color: 'green' }], squares: [{ square: 'b7', color: 'blue' }, { square: 'b8', color: 'yellow' }], note: 'Blue is b7, now covered by your c-pawn. Yellow is b8, a dark square.' },

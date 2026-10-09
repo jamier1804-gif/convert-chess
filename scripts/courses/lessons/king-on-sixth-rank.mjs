@@ -28,9 +28,22 @@ export const kingOnSixthRankScenes = [
     moves: ['e6f7', 'd8d7', 'e5e6', 'd7d8', 'e6e7', 'd8d7', 'e7e8q'],
     coachText: {
       1: paragraphs('Welcome to the Sixth-Rank Rule.', 'Get your king to the sixth rank ahead of its pawn and you win, no matter whose move it is, except with a rook pawn.', 'Once you recognise this setup, you do not need to calculate from scratch.', 'You are White. Black had to move and went to d8.', 'Step round on the other side: your king clears the pawn’s path.', 'Play Kf7.'),
-      3: paragraphs('Your king guards e7 and e8, so the pawn walks up.', 'Push with check.', 'Play e6+.'),
-      5: paragraphs('Push again with check.', 'Play e7+.'),
-      7: paragraphs('Promote.', 'Play e8=Q+.'),
+      3: paragraphs(
+        'Black’s king came back to d7, next to the pawn’s path.',
+        'Your king on f7 guards e7 and e8, so the pawn can walk up.',
+        'Push with check.',
+        'Play e6+.',
+      ),
+      5: paragraphs(
+        'Black’s king went back to d8, but it can never get in front of the pawn.',
+        'Push again, with check.',
+        'Play e7+.',
+      ),
+      7: paragraphs(
+        'Your king on f7 guards e8, so the pawn promotes safely.',
+        'Promote, with check.',
+        'Play e8=Q+.',
+      ),
     },
     visuals: {
       1: go('e6', 'f7', { squares: [{ square: 'e7', color: 'blue' }, { square: 'e8', color: 'blue' }], note: 'Blue shows the pawn’s path, covered by your king.' }),
@@ -47,10 +60,26 @@ export const kingOnSixthRankScenes = [
     moves: ['e6d6', 'e8d8', 'e5e6', 'd8e8', 'e6e7', 'e8f7', 'd6d7', 'f7f6', 'e7e8q'],
     coachText: {
       1: paragraphs('Same position, but now it is your move. The rule says you still win.', 'First get your king out of the pawn’s way.', 'Going to d6 or to f6 both win.', 'Play Kd6.'),
-      3: paragraphs('Now the pawn can advance.', 'Play e6.'),
-      5: paragraphs('Push again.', 'Play e7.'),
-      7: paragraphs('At the right moment, step back in front of the pawn to guard the queening square.', 'Play Kd7.'),
-      9: paragraphs('Promote.', 'Play e8=Q.'),
+      3: paragraphs(
+        'Black’s king went to d8.',
+        'With your king on d6 beside its path, the pawn can advance.',
+        'Play e6.',
+      ),
+      5: paragraphs(
+        'Black’s king moved back in front of the pawn.',
+        'Your king guards e7, so push again.',
+        'Play e7.',
+      ),
+      7: paragraphs(
+        'Black’s king stepped to f7 to attack the pawn, but your king protects it.',
+        'At the right moment, step back in front: from d7 your king guards both the pawn and e8.',
+        'Play Kd7.',
+      ),
+      9: paragraphs(
+        'Black’s king cannot stop it.',
+        'Promote.',
+        'Play e8=Q.',
+      ),
     },
     visuals: {
       1: go('e6', 'd6', { squares: [{ square: 'f6', color: 'yellow' }], note: 'Yellow is f6, which also wins.' }),
@@ -68,12 +97,36 @@ export const kingOnSixthRankScenes = [
     moves: ['e2e4', 'e8d8', 'e4e5', 'd8e8', 'e6f6', 'e8f8', 'e5e6', 'f8e8', 'e6e7', 'e8d7', 'f6f7', 'd7d6', 'e7e8q'],
     coachText: {
       1: paragraphs('A new position: your king is already on e6, but your pawn is still back on e2.', 'That does not change anything: once the king is on the sixth rank in front, the pawn’s distance does not matter.', 'March it up.', 'Play e4.'),
-      3: paragraphs('Keep coming.', 'Play e5.'),
-      5: paragraphs('Now step aside to let the pawn through.', 'Play Kf6.'),
-      7: paragraphs('Push.', 'Play e6.'),
-      9: paragraphs('Push again.', 'Play e7.'),
-      11: paragraphs('Cover the queening square.', 'Play Kf7.'),
-      13: paragraphs('Promote.', 'Play e8=Q.'),
+      3: paragraphs(
+        'Black’s king just waits on the back rank.',
+        'Keep the pawn coming.',
+        'Play e5.',
+      ),
+      5: paragraphs(
+        'This is the same position as the last example, with you to move.',
+        'Step aside to let the pawn through.',
+        'Play Kf6.',
+      ),
+      7: paragraphs(
+        'Black’s king mirrored you, going to f8.',
+        'Your king on f6 covers e6 and e7, so push.',
+        'Play e6.',
+      ),
+      9: paragraphs(
+        'Black’s king returned to e8.',
+        'Push again: on e7 the pawn is protected by your king.',
+        'Play e7.',
+      ),
+      11: paragraphs(
+        'Black’s king attacks the pawn from d7.',
+        'Step to f7: your king protects the pawn and guards e8.',
+        'Play Kf7.',
+      ),
+      13: paragraphs(
+        'Black’s king has nothing left.',
+        'Promote.',
+        'Play e8=Q.',
+      ),
     },
     visuals: {
       1: go('e2', 'e4', { arrows: [{ from: 'e2', to: 'e4', color: 'green' }, { from: 'e4', to: 'e5', color: 'blue' }], note: 'Blue is the pawn’s way up to your king.' }),
@@ -94,8 +147,16 @@ export const kingOnSixthRankScenes = [
     moves: ['b6c6', 'b8a7', 'b5b6', 'a7a8', 'c6c7'],
     coachText: {
       1: paragraphs('A new position: a knight pawn, on the b-file.', 'Knight pawns still win under the rule, but near the edge there are stalemate tricks.', 'Test the central route and see where the traps are.', 'Play Kc6.'),
-      3: paragraphs('Black ran toward the corner.', 'Push with check.', 'Play b6+.'),
-      5: paragraphs('Now take b8 away from Black’s king.', 'Play Kc7.'),
+      3: paragraphs(
+        'Black’s king ran toward the corner.',
+        'Push with check, to drive it further in.',
+        'Play b6+.',
+      ),
+      5: paragraphs(
+        'Black’s king is in the corner.',
+        'Taking b8 away from it looks like the natural way to finish.',
+        'Play Kc7.',
+      ),
     },
     visuals: {
       1: go('b6', 'c6', { squares: [{ square: 'a7', color: 'red' }], note: 'Red is a7, where Black’s king runs.' }),
@@ -111,10 +172,22 @@ export const kingOnSixthRankScenes = [
     startFen: KNIGHT_PAWN,
     moves: ['b6c6', 'b8a7', 'b5b6', 'a7a8', 'b6b7', 'a8b8', 'c6b6'],
     coachText: {
-      1: paragraphs('Same position.', 'Play Kc6.'),
-      3: paragraphs('Push with check.', 'Play b6+.'),
+      1: paragraphs(
+        'Same position.',
+        'Take the central route again, and this time try a different finish.',
+        'Play Kc6.',
+      ),
+      3: paragraphs(
+        'Black’s king ran toward the corner again.',
+        'Push with check.',
+        'Play b6+.',
+      ),
       5: paragraphs('Try a different way: push again with check.', 'Play b7+.'),
-      7: paragraphs('Support the pawn.', 'Play Kb6.'),
+      7: paragraphs(
+        'Black’s king went back to b8, right in front of the pawn.',
+        'Support the pawn with your king.',
+        'Play Kb6.',
+      ),
     },
     visuals: {
       1: go('b6', 'c6'),
@@ -132,10 +205,22 @@ export const kingOnSixthRankScenes = [
     moves: ['b6a6', 'b8a8', 'b5b6', 'a8b8', 'b6b7', 'b8c7', 'a6a7', 'c7d7', 'b7b8q'],
     coachText: {
       1: paragraphs('Same position.', 'Go round the outside instead, and deliberately leave Black’s king room to move.', 'With your king on the a-file, Black is never stalemated, so you can keep improving your position.', 'Play Ka6.'),
-      3: paragraphs('Push.', 'Play b6.'),
-      5: paragraphs('Push again.', 'Play b7.'),
+      3: paragraphs(
+        'Black’s king went into the corner, but it still has b8 to move to.',
+        'Push.',
+        'Play b6.',
+      ),
+      5: paragraphs(
+        'Black’s king stepped in front of the pawn.',
+        'Push again: your king protects b7, and Black’s king still has a square, so there is no stalemate.',
+        'Play b7.',
+      ),
       7: paragraphs('Black’s king had to step aside.', 'Cover the queening square.', 'Play Ka7.'),
-      9: paragraphs('Promote.', 'Play b8=Q.'),
+      9: paragraphs(
+        'Black’s king is too far away now.',
+        'Promote.',
+        'Play b8=Q.',
+      ),
     },
     visuals: {
       1: go('b6', 'a6', { squares: [{ square: 'c7', color: 'blue' }, { square: 'c8', color: 'blue' }], note: 'Blue shows the room you leave Black’s king.' }),
@@ -153,8 +238,16 @@ export const kingOnSixthRankScenes = [
     moves: ['a6b6', 'a8b8', 'a5a6', 'b8a8', 'a6a7'],
     coachText: {
       1: paragraphs('A new position: the same setup with a rook pawn.', 'Your king has reached the sixth rank ahead of its pawn, so play for the win.', 'Play Kb6.'),
-      3: paragraphs('Push.', 'Play a6.'),
-      5: paragraphs('Push again.', 'Play a7.'),
+      3: paragraphs(
+        'Black’s king is guarding the corner from b8.',
+        'Push.',
+        'Play a6.',
+      ),
+      5: paragraphs(
+        'Black’s king slipped into the corner.',
+        'Push again, and see what happens.',
+        'Play a7.',
+      ),
     },
     visuals: {
       1: go('a6', 'b6'),
@@ -170,11 +263,23 @@ export const kingOnSixthRankScenes = [
     moves: ['a5a6', 'c7b8', 'a6b6', 'b8c8', 'b6a7', 'c8c7', 'b5b6', 'c7c8', 'b6b7', 'c8d7', 'b7b8q'],
     coachText: {
       1: paragraphs('A real game: Fischer against Bisguier, US Championship 1958. You are Fischer, with White.', 'This is the knight-pawn ending from Example 4. First bring your king up on the outside.', 'Play Ka6.'),
-      3: paragraphs('Your king gets to the sixth rank, ahead of the pawn.', 'Play Kb6.'),
+      3: paragraphs(
+        'Black’s king went to b8.',
+        'Step up to b6: your king reaches the sixth rank ahead of its pawn, and the rule says that wins.',
+        'Play Kb6.',
+      ),
       5: paragraphs('Black stepped to c8. Go round the outside, away from the stalemate tricks.', 'Play Ka7.'),
       7: paragraphs('Bisguier resigned here. Push with check.', 'Play b6+.'),
-      9: paragraphs('Push again with check.', 'Play b7+.'),
-      11: paragraphs('Promote.', 'Play b8=Q.'),
+      9: paragraphs(
+        'Black’s king is back on c8.',
+        'Push again, with check.',
+        'Play b7+.',
+      ),
+      11: paragraphs(
+        'Your king on a7 guards b8.',
+        'Promote.',
+        'Play b8=Q.',
+      ),
     },
     visuals: {
       1: go('a5', 'a6'),

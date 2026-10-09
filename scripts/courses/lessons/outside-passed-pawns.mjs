@@ -31,14 +31,47 @@ export const outsidePassedPawnScenes = [
     moves: ['a4a5', 'e6d6', 'a5a6', 'd6c6', 'e4e5', 'c6b6', 'e5f6', 'b6a6', 'f6g6', 'a6b5', 'g6f7', 'b5c5', 'g5g6', 'c5d5', 'g6g7', 'd5e5', 'g7g8q'],
     coachText: {
       1: paragraphs('Welcome to the Distant Passer.', 'An outside passed pawn sits well away from the rest, most often on the a- or h-file.', 'An outside passer is strong because it drags the enemy king away from the action.', 'You are White. Your king already stands in front of Black’s e-pawn.', 'Push the a-pawn far enough that Black’s king has to chase it.', 'Play a5.'),
-      3: paragraphs('Black’s king is heading for the pawn.', 'Keep pushing, so it has to go all the way.', 'Play a6.'),
-      5: paragraphs('Black’s king left e5 behind to stop your pawn.', 'Take it.', 'Play Kxe5.'),
-      7: paragraphs('Let the a-pawn go: it has already done its job.', 'While Black’s king is busy on the queenside, go for the kingside pawns.', 'Play Kf6.'),
-      9: paragraphs('Take g6.', 'Play Kxg6.'),
-      11: paragraphs('Clear the way for your g-pawn.', 'Play Kf7.'),
-      13: paragraphs('Black’s king is far too far away.', 'Play g6.'),
-      15: paragraphs('Keep pushing.', 'Play g7.'),
-      17: paragraphs('Promote.', 'Play g8=Q.'),
+      3: paragraphs(
+        'Black’s king is heading for the pawn, but from d6 it still guards e5.',
+        'Push again: the further the pawn goes, the further the king must follow.',
+        'Play a6.',
+      ),
+      5: paragraphs(
+        'Black’s king stepped to c6 to catch the pawn, and that left e5 without a guard.',
+        'Take it, and your king has a road into Black’s kingside.',
+        'Play Kxe5.',
+      ),
+      7: paragraphs(
+        'Black’s king is about to take the a-pawn, but that leaves it on the edge of the board, far from the kingside.',
+        'Let the a-pawn go: it has already done its job.',
+        'Go for the kingside pawns instead.',
+        'Play Kf6.',
+      ),
+      9: paragraphs(
+        'Black’s king took the a-pawn, on the far edge of the board.',
+        'Nothing defends g6, so collect it.',
+        'Play Kxg6.',
+      ),
+      11: paragraphs(
+        'Black’s king is starting the long trip back.',
+        'Your king on g6 is standing in front of your own g-pawn, so step aside.',
+        'From f7 it also guards the pawn’s path.',
+        'Play Kf7.',
+      ),
+      13: paragraphs(
+        'Black’s king is still on the c-file, far too far away to catch the g-pawn.',
+        'Push.',
+        'Play g6.',
+      ),
+      15: paragraphs(
+        'Your king on f7 guards g7 and g8, so the pawn walks in.',
+        'Play g7.',
+      ),
+      17: paragraphs(
+        'Black’s king arrives much too late.',
+        'Promote.',
+        'Play g8=Q.',
+      ),
     },
     visuals: {
       1: go('a4', 'a5', { arrows: [{ from: 'a5', to: 'a8', color: 'blue' }], note: 'Blue is the road Black’s king has to block.' }),
@@ -61,15 +94,50 @@ export const outsidePassedPawnScenes = [
     moves: ['b4b5', 'a6b5', 'a4b5', 'e6d6', 'b5b6', 'd6c6', 'e4e5', 'c6b6', 'e5f6', 'b6c6', 'f6g6', 'c6d5', 'g6f7', 'd5c4', 'g5g6', 'c4d5', 'g6g7', 'd5e5', 'g7g8q'],
     coachText: {
       1: paragraphs('A new position: now you have b4 as well, and Black has a6, so nobody has an outside passer yet.', 'Create one with a pawn exchange.', 'Play b5.'),
-      3: paragraphs('Recapture with the a-pawn, and your b-pawn is a distant passer.', 'Play axb5.'),
-      5: paragraphs('Now push the decoy, so Black’s king has to chase it.', 'Play b6.'),
-      7: paragraphs('Black’s king went after it, and e5 is left behind.', 'Take it.', 'Play Kxe5.'),
-      9: paragraphs('Go for the kingside pawns.', 'Play Kf6.'),
-      11: paragraphs('Take g6.', 'Play Kxg6.'),
-      13: paragraphs('Clear the way for your g-pawn.', 'Play Kf7.'),
-      15: paragraphs('Push.', 'Play g6.'),
-      17: paragraphs('Keep pushing.', 'Play g7.'),
-      19: paragraphs('Promote.', 'Play g8=Q.'),
+      3: paragraphs(
+        'Black took on b5.',
+        'Recapture with the a-pawn: your new b-pawn is passed, and a long way from Black’s king.',
+        'Play axb5.',
+      ),
+      5: paragraphs(
+        'Black’s king is on d6, still guarding e5.',
+        'Push the passer, so the king has to choose between the pawn and e5.',
+        'Play b6.',
+      ),
+      7: paragraphs(
+        'Black’s king had to go after the b-pawn, and e5 lost its guard.',
+        'Take it, and your king is through to the kingside.',
+        'Play Kxe5.',
+      ),
+      9: paragraphs(
+        'Black’s king took the b-pawn, but now it is stranded on the queenside.',
+        'Head for the kingside pawns.',
+        'Play Kf6.',
+      ),
+      11: paragraphs(
+        'Black’s king is far too far away to defend g6.',
+        'Take it.',
+        'Play Kxg6.',
+      ),
+      13: paragraphs(
+        'Your king stands in front of your g-pawn, so step aside to f7.',
+        'From there it also guards the pawn’s path.',
+        'Play Kf7.',
+      ),
+      15: paragraphs(
+        'Black’s king cannot get back in time.',
+        'Push.',
+        'Play g6.',
+      ),
+      17: paragraphs(
+        'Your king on f7 covers g7 and g8.',
+        'Play g7.',
+      ),
+      19: paragraphs(
+        'Black’s king is too late.',
+        'Promote.',
+        'Play g8=Q.',
+      ),
     },
     visuals: {
       1: go('b4', 'b5'),
@@ -83,7 +151,11 @@ export const outsidePassedPawnScenes = [
       17: go('g6', 'g7'),
       19: go('g7', 'g8'),
     },
-    completionText: paragraphs('You win.', 'Creating an outside passer can be as strong as already having one.'),
+    completionText: paragraphs(
+      'You win.',
+      'You did not start with an outside passer, but the exchange on b5 created one.',
+      'Making an outside passer can be as strong as already having one.',
+    ),
   },
   {
     id: 'outside-passer-3',
@@ -94,20 +166,64 @@ export const outsidePassedPawnScenes = [
     coachText: {
       1: paragraphs('A new position. Your plan is a3 and b4, making a passer out on the wing.', 'Test the natural move order first.', 'Play a3.'),
       3: paragraphs('Black answered a4, and that fixes your queenside.', 'If you push b4 now, Black takes it en passant, so you can no longer create the passer.', 'Black’s king is free to invade the kingside.', 'Play Ke3.'),
-      5: paragraphs('Play Kf3.'),
-      7: paragraphs('Black pushed with check.', 'Play Ke3.'),
-      9: paragraphs('Play Ke2.'),
-      11: paragraphs('Black’s king is entering your kingside.', 'Play Kf2.'),
-      13: paragraphs('Play Kg2.'),
-      15: paragraphs('Black took h4.', 'Play Kf2.'),
-      17: paragraphs('Black took g5 too.', 'Play Ke2.'),
-      19: paragraphs('Play Kf2.'),
-      21: paragraphs('Play Kg2.'),
-      23: paragraphs('Play Kf2.'),
-      25: paragraphs('Play Kg2.'),
-      27: paragraphs('Play Kf1.'),
-      29: paragraphs('Play Kg1.'),
-      31: paragraphs('Too late.', 'Play Kh1.'),
+      5: paragraphs(
+        'Black’s king went to f5, eyeing your g5 and h4 pawns.',
+        'Bring your king back toward them.',
+        'Play Kf3.',
+      ),
+      7: paragraphs(
+        'Black pushed the e-pawn with check, and your king has to give ground.',
+        'Play Ke3.',
+      ),
+      9: paragraphs(
+        'Black’s king stepped back to protect its e-pawn.',
+        'Your queenside pawns are fixed, and Black’s king is the more active one: you have no useful plan.',
+        'Play Ke2.',
+      ),
+      11: paragraphs(
+        'Black’s king is entering your kingside, heading for h4 and g5.',
+        'Play Kf2.',
+      ),
+      13: paragraphs(
+        'Black’s king attacks h4, and you cannot defend it: g3 and h3 are both next to Black’s king.',
+        'Play Kg2.',
+      ),
+      15: paragraphs(
+        'Black took h4, and your g5 pawn is next.',
+        'Play Kf2.',
+      ),
+      17: paragraphs(
+        'Black took g5 too, and is now two pawns up.',
+        'Play Ke2.',
+      ),
+      19: paragraphs(
+        'Black’s king and pawns are coming forward together.',
+        'Play Kf2.',
+      ),
+      21: paragraphs(
+        'Black is pushing the kingside pawns now.',
+        'Play Kg2.',
+      ),
+      23: paragraphs(
+        'Your king can only wait.',
+        'Play Kf2.',
+      ),
+      25: paragraphs(
+        'Another pawn push with check.',
+        'Play Kg2.',
+      ),
+      27: paragraphs(
+        'The e-pawn runs as well, and your king cannot stop both pawns.',
+        'Play Kf1.',
+      ),
+      29: paragraphs(
+        'Black’s king supports both pawns.',
+        'Play Kg1.',
+      ),
+      31: paragraphs(
+        'Nothing helps now: the e-pawn queens next move.',
+        'Play Kh1.',
+      ),
     },
     visuals: {
       1: go('a2', 'a3', { arrows: [{ from: 'a5', to: 'a4', color: 'red' }], note: 'Red shows Black’s answer.' }),
@@ -137,17 +253,57 @@ export const outsidePassedPawnScenes = [
     moves: ['b2b3', 'e6d6', 'a2a3', 'd6e6', 'b3b4', 'a5b4', 'a3b4', 'e6d6', 'b4b5', 'd6c5', 'e4e5', 'c5b5', 'e5f6', 'b5c5', 'f6g6', 'c5c4', 'g6f7', 'c4d5', 'g5g6', 'd5e5', 'g6g7', 'e5f5', 'g7g8q'],
     coachText: {
       1: paragraphs('Same position.', 'Stop Black’s idea before starting your own: after b3, a4 no longer fixes both your pawns.', 'There is no need to rush when your opponent cannot stop your plan.', 'Play b3.'),
-      3: paragraphs('Now a3 is safe.', 'Play a3.'),
-      5: paragraphs('Now make the exchange.', 'Play b4.'),
-      7: paragraphs('Recapture, and your b-pawn is the outside passer.', 'Play axb4.'),
-      9: paragraphs('Push the decoy.', 'Play b5.'),
-      11: paragraphs('Black’s king went after it, and e5 is left behind.', 'Take it.', 'Play Kxe5.'),
-      13: paragraphs('Go for the kingside pawns.', 'Play Kf6.'),
-      15: paragraphs('Take g6.', 'Play Kxg6.'),
-      17: paragraphs('Clear the way for your g-pawn.', 'Play Kf7.'),
-      19: paragraphs('Push.', 'Play g6.'),
-      21: paragraphs('Keep pushing.', 'Play g7.'),
-      23: paragraphs('Promote.', 'Play g8=Q.'),
+      3: paragraphs(
+        'Now a3 is safe: if Black answers with a4, your b3 pawn takes it.',
+        'Play a3.',
+      ),
+      5: paragraphs(
+        'Black’s king is just waiting.',
+        'Now make the exchange: b4 attacks the a5 pawn.',
+        'Play b4.',
+      ),
+      7: paragraphs(
+        'Black took on b4.',
+        'Recapture, and your b-pawn is the outside passer.',
+        'Play axb4.',
+      ),
+      9: paragraphs(
+        'Black’s king still guards e5 from d6.',
+        'Push the decoy, so the king has to choose.',
+        'Play b5.',
+      ),
+      11: paragraphs(
+        'Black’s king had to chase the b-pawn, and e5 lost its guard.',
+        'Take it.',
+        'Play Kxe5.',
+      ),
+      13: paragraphs(
+        'Black’s king took the bait, on the far side of the board.',
+        'Go for the kingside pawns.',
+        'Play Kf6.',
+      ),
+      15: paragraphs(
+        'Black’s king is far too far away to defend g6.',
+        'Take it.',
+        'Play Kxg6.',
+      ),
+      17: paragraphs(
+        'Step aside so your g-pawn can run, with your king guarding its path.',
+        'Play Kf7.',
+      ),
+      19: paragraphs(
+        'Your king guards g7 and g8, so nothing can stop the pawn.',
+        'Play g6.',
+      ),
+      21: paragraphs(
+        'Keep going.',
+        'Play g7.',
+      ),
+      23: paragraphs(
+        'Black’s king is one step too slow.',
+        'Promote.',
+        'Play g8=Q.',
+      ),
     },
     visuals: {
       1: go('b2', 'b3', { squares: [{ square: 'a4', color: 'yellow' }], note: 'Yellow is a4, the square Black wanted.' }),
@@ -178,18 +334,59 @@ export const outsidePassedPawnScenes = [
     moves: ['c4c5', 'b6c5', 'd4c4', 'd6c7', 'c4c5', 'c7b7', 'a4a5', 'b7a6', 'c5c6', 'a6a5', 'c6d6', 'a5b5', 'd6e6', 'b5c5', 'e6f6', 'c5d5', 'f6g6', 'd5c4', 'g6f7', 'c4d5', 'g5g6', 'd5e5', 'g6g7', 'e5f5', 'g7g8q'],
     coachText: {
       1: paragraphs('A new position: nobody has a passed pawn on the queenside.', 'Your king is active, but if Black keeps the structure intact there is no way in.', 'Give up the c-pawn to pull Black’s b6 pawn away and make a passer on the far side.', 'Play c5+.'),
-      3: paragraphs('Black took with check.', 'Play Kc4.'),
-      5: paragraphs('Win the pawn back.', 'Play Kxc5.'),
-      7: paragraphs('Now your a-pawn is the decoy.', 'Play a5.'),
-      9: paragraphs('Black’s king went after it, and c6 is left behind.', 'Take it.', 'Play Kxc6.'),
+      3: paragraphs(
+        'Black took with check, and its b-pawn has left b6.',
+        'That makes your a-pawn a passed pawn.',
+        'Step out of check, toward the c5 pawn.',
+        'Play Kc4.',
+      ),
+      5: paragraphs(
+        'Black’s king went back to c7 to watch your a-pawn.',
+        'Win your pawn back.',
+        'Play Kxc5.',
+      ),
+      7: paragraphs(
+        'Black’s king stands guard on b7.',
+        'Now your a-pawn is the decoy: push it, and the king must go after it.',
+        'Play a5.',
+      ),
+      9: paragraphs(
+        'Black’s king went after the a-pawn, and c6 lost its guard.',
+        'Take it.',
+        'Play Kxc6.',
+      ),
       11: paragraphs('Black won the a-pawn as well, but only by pulling its king right over to a5.', 'Your king has cleared the queenside and is much closer to the kingside.', 'Race over.', 'Play Kd6.'),
-      13: paragraphs('Play Ke6.'),
-      15: paragraphs('Play Kf6.'),
-      17: paragraphs('Take g6.', 'Play Kxg6.'),
-      19: paragraphs('Clear the way for your g-pawn.', 'Play Kf7.'),
-      21: paragraphs('Push.', 'Play g6.'),
-      23: paragraphs('Keep pushing.', 'Play g7.'),
-      25: paragraphs('Promote.', 'Play g8=Q.'),
+      13: paragraphs(
+        'Black’s king is trying to come back.',
+        'Keep racing toward g6.',
+        'Play Ke6.',
+      ),
+      15: paragraphs(
+        'You are a step ahead in the race.',
+        'Play Kf6.',
+      ),
+      17: paragraphs(
+        'Black’s king cannot reach g6 in time.',
+        'Take it.',
+        'Play Kxg6.',
+      ),
+      19: paragraphs(
+        'Step aside so your g-pawn can run.',
+        'Play Kf7.',
+      ),
+      21: paragraphs(
+        'Your king guards g7 and g8.',
+        'Push.',
+        'Play g6.',
+      ),
+      23: paragraphs(
+        'Keep pushing.',
+        'Play g7.',
+      ),
+      25: paragraphs(
+        'Promote.',
+        'Play g8=Q.',
+      ),
     },
     visuals: {
       1: go('c4', 'c5'),
@@ -218,19 +415,44 @@ export const outsidePassedPawnScenes = [
     moves: ['b4c5', 'd3e4', 'c5d6', 'e4d4', 'a6a5', 'd4c4', 'a5a4', 'c4b4', 'd6d5', 'b4a4', 'd5e5', 'a4b4', 'e5f5', 'b4c4', 'f5g5', 'c4d3', 'g5f4', 'd3e2', 'f4g3', 'e2f1', 'g3h2', 'f1f2', 'g6g5', 'f2f3', 'h2h3', 'f3f2', 'g5g4', 'f2f1', 'h3h2', 'f1f2', 'g4g3', 'f2f3', 'g3g2', 'f3f2', 'g2g1q'],
     coachText: {
       1: paragraphs('A real game: Burn against Rubinstein, 1912. You are Black.', 'Your outside passer is the a6 pawn. Escorting it with your king only draws.', 'Send your king toward the centre instead, where White’s pawns are. This is the only winning move.', 'Play Kc5.'),
-      3: paragraphs('Your king attacks d5 and keeps an eye on it.', 'Play Kd6.'),
-      5: paragraphs('Now use the a-pawn as bait.', 'Play a5.'),
-      7: paragraphs('White’s king has to chase it.', 'Play a4.'),
+      3: paragraphs(
+        'White’s king came to e4 to defend d5.',
+        'Step to d6, still watching the d5 pawn.',
+        'Play Kd6.',
+      ),
+      5: paragraphs(
+        'White’s king is tied to d5.',
+        'Now use the a-pawn as bait: White’s king will have to chase it.',
+        'Play a5.',
+      ),
+      7: paragraphs(
+        'White’s king is going after the pawn.',
+        'Keep pushing, to pull it even further away.',
+        'Play a4.',
+      ),
       9: paragraphs('White’s king went after the a-pawn, so take d5.', 'Play Kxd5.'),
-      11: paragraphs('Now go for the g5 pawn.', 'Play Ke5.'),
-      13: paragraphs('Keep going.', 'Play Kf5.'),
-      15: paragraphs('Take it.', 'Play Kxg5.'),
+      11: paragraphs(
+        'White’s king is stuck on the a-file.',
+        'Now go for the g5 pawn.',
+        'Play Ke5.',
+      ),
+      13: paragraphs(
+        'White’s king is coming back, but too slowly.',
+        'Play Kf5.',
+      ),
+      15: paragraphs(
+        'Take the g5 pawn: then you have the only pawn left on the board.',
+        'Play Kxg5.',
+      ),
       17: paragraphs('Now escort your own g-pawn. Your king goes first.', 'Play Kf4.'),
       19: paragraphs('Keep leading the way.', 'Play Kg3.'),
       21: paragraphs('Clear the path for your pawn.', 'Play Kh2.'),
       23: paragraphs('Your king controls the queening path. Push.', 'Play g5.'),
       25: paragraphs('Pushing g4 with check now would only draw.', 'Step up first, so your king supports the pawn. This is the only winning move.', 'Play Kh3.'),
-      27: paragraphs('Now push.', 'Play g4.'),
+      27: paragraphs(
+        'Your king on h3 protects g4, so now the pawn can advance.',
+        'Play g4.',
+      ),
       29: paragraphs('Your king goes back to guard g1.', 'Play Kh2.'),
       31: paragraphs('Push, with check.', 'Play g3+.'),
       33: paragraphs('Push again.', 'Play g2.'),
@@ -275,13 +497,34 @@ export const outsidePassedPawnScenes = [
       3: paragraphs('Black’s king guards the h-pawn’s path.', 'Keep walking.', 'Play Kf6.'),
       5: paragraphs('Black’s king is going for the bait.', 'Play Ke6.'),
       7: paragraphs('Black took the h-pawn, far from the queenside.', 'Play Kd6.'),
-      9: paragraphs('Play Kc6.'),
-      11: paragraphs('Play Kb6.'),
-      13: paragraphs('Take the pawn.', 'Play Kxa6.'),
+      9: paragraphs(
+        'Black’s king is three files away from your target.',
+        'Keep walking toward a6.',
+        'Play Kc6.',
+      ),
+      11: paragraphs(
+        'Black’s king is hurrying back, but it is too slow.',
+        'Play Kb6.',
+      ),
+      13: paragraphs(
+        'Take the pawn.',
+        'Play Kxa6.',
+      ),
       15: paragraphs('Get in front of your pawn.', 'Play Kb7.'),
-      17: paragraphs('Push.', 'Play a6.'),
-      19: paragraphs('Push again.', 'Play a7.'),
-      21: paragraphs('Promote.', 'Play a8=Q.'),
+      17: paragraphs(
+        'Your king on b7 controls a8, the queening square.',
+        'Push.',
+        'Play a6.',
+      ),
+      19: paragraphs(
+        'Black’s king cannot get near a8.',
+        'Push again.',
+        'Play a7.',
+      ),
+      21: paragraphs(
+        'Promote.',
+        'Play a8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'g4', to: 'g5', color: 'green' }] },

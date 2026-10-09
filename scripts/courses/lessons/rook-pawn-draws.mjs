@@ -29,7 +29,11 @@ export const rookPawnDrawScenes = [
     coachText: {
       1: paragraphs('Welcome to the Rook-Pawn Corner: draws against a- and h-pawns.', 'They are good news for the defender: the edge removes one side the attacking king could go round.', 'Against a rook pawn, reaching the corner square in front of it makes the draw easy.', 'You are White, and your king already blocks the pawn. Step into the corner.', 'Play Kh1.'),
       3: paragraphs('Black’s king came closer.', 'You just move between g1 and h1.', 'Play Kg1.'),
-      5: paragraphs('Black pushed with check.', 'Back into the corner.', 'Play Kh1.'),
+      5: paragraphs(
+        'Black pushed with check.',
+        'Back into the corner: Black’s king can never push yours out of it.',
+        'Play Kh1.',
+      ),
     },
     visuals: {
       1: go('h2', 'h1', { squares: [{ square: 'g1', color: 'yellow' }], note: 'Yellow is g1, the other drawing square.' }),
@@ -47,8 +51,16 @@ export const rookPawnDrawScenes = [
     coachText: {
       1: paragraphs('A new position. This time Black’s king is in front of its pawn, which is normally what the attacker wants.', 'But the edge of the board can work for you too: shut the king in so it never escapes the corner.', 'This is the only drawing move.', 'Play Kf2.'),
       3: paragraphs('Follow the king, keeping it trapped against the edge.', 'Play Kf1.'),
-      5: paragraphs('Follow it again.', 'Play Kf2.'),
-      7: paragraphs('Keep boxing it in.', 'Play Kf1.'),
+      5: paragraphs(
+        'Black’s king stepped out to h2.',
+        'Follow it again: from f2 your king covers g1, g2 and g3.',
+        'Play Kf2.',
+      ),
+      7: paragraphs(
+        'Black’s king went back into the corner.',
+        'Keep boxing it in: from f1 your king covers g1 and g2.',
+        'Play Kf1.',
+      ),
       9: paragraphs('Black finally pushed the pawn.', 'Close the box.', 'Play Kf2.'),
     },
     visuals: {
@@ -68,10 +80,17 @@ export const rookPawnDrawScenes = [
     moves: ['f4f3', 'h3h2', 'f3f2', 'h4h3', 'f2f3', 'h2g1', 'f3g3', 'h3h2', 'g3f4', 'h2h1q'],
     coachText: {
       1: paragraphs('A new position. Here you have two jobs.', 'Stop Black’s king reaching g1, beside the promotion square, and keep your own road to the corner.', 'Play Kf3.'),
-      3: paragraphs('Box the king in.', 'Play Kf2.'),
+      3: paragraphs(
+        'Black’s king went to h2.',
+        'Box it in: from f2 your king covers g1, g2 and g3.',
+        'Play Kf2.',
+      ),
       5: paragraphs('Black pushed to h3, and now every move matters.', 'Test the natural move, stepping up beside the pawn.', 'Play Kf3.'),
       7: paragraphs('Black’s king reached g1, beside the promotion square, where it supports the pawn.', 'Play Kg3.'),
-      9: paragraphs('Too late.', 'Play Kf4.'),
+      9: paragraphs(
+        'Too late: the pawn queens next move, and Black’s king already owns g1.',
+        'Play Kf4.',
+      ),
     },
     visuals: {
       1: go('f4', 'f3'),
@@ -89,11 +108,23 @@ export const rookPawnDrawScenes = [
     startFen: ACCURACY,
     moves: ['f4f3', 'h3h2', 'f3f2', 'h4h3', 'f2f1', 'h2g3', 'f1g1', 'h3h2', 'g1h1', 'g3h3'],
     coachText: {
-      1: paragraphs('Same position.', 'Play Kf3.'),
-      3: paragraphs('Box the king in.', 'Play Kf2.'),
+      1: paragraphs(
+        'Same position.',
+        'Again, start by heading toward the corner.',
+        'Play Kf3.',
+      ),
+      3: paragraphs(
+        'Black’s king went to h2.',
+        'Box it in: from f2 your king covers g1, g2 and g3.',
+        'Play Kf2.',
+      ),
       5: paragraphs('Black pushed to h3.', 'Keep g1 for yourself and stay ready to run into the corner: f1 does both jobs.', 'This is the only drawing move.', 'Play Kf1.'),
       7: paragraphs('Black’s king stepped out of the corner.', 'Take the corner yourself.', 'Play Kg1.'),
-      9: paragraphs('Black pushed with check.', 'Play Kh1.'),
+      9: paragraphs(
+        'Black pushed with check.',
+        'Step into the corner: Black has no way to push you out.',
+        'Play Kh1.',
+      ),
     },
     visuals: {
       1: go('f4', 'f3'),
@@ -172,7 +203,11 @@ export const rookPawnDrawScenes = [
     moves: ['f8e7', 'f4e5', 'e7d7', 'e5d5', 'd7c7', 'd5c5', 'c7b7', 'c5b4', 'b7a6', 'a5a4', 'b3a4', 'b4a4'],
     coachText: {
       1: paragraphs('A real game: Polgar against Anand, M-Tel Masters 2005. You are White, defending.', 'Black has a passed a-pawn. Your king must get to its corner, in front of it.', 'Play Ke7.'),
-      3: paragraphs('Keep walking toward the queenside.', 'Play Kd7.'),
+      3: paragraphs(
+        'Black’s king is shadowing yours.',
+        'Keep walking toward the queenside.',
+        'Play Kd7.',
+      ),
       5: paragraphs('Black’s king is walking alongside you.', 'Play Kc7.'),
       7: paragraphs('Reach the a-pawn’s path first. This is the only drawing move.', 'Play Kb7.'),
       9: paragraphs('Your king is in front of the a-pawn now.', 'Play Ka6.'),

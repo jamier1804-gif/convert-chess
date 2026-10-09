@@ -995,7 +995,7 @@
             "a7a6",
             "b6b7"
           ],
-          "coachText": "Play Ka6.",
+          "coachText": "Black’s king stepped to c6, attacking your pawn.\n\nStay beside it.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -1028,7 +1028,7 @@
             "a6a5",
             "b6b7"
           ],
-          "coachText": "Push.\n\nPlay b7.",
+          "coachText": "Black’s king stepped back.\n\nPush: your king on a6 protects b7.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -1057,7 +1057,7 @@
           "acceptedMoves": [
             "a6a7"
           ],
-          "coachText": "Guard the queening square.\n\nPlay Ka7.",
+          "coachText": "Black’s king attacks the pawn.\n\nFrom a7 your king protects it and guards b8.\n\nPlay Ka7.",
           "visuals": {
             "arrows": [
               {
@@ -1098,7 +1098,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Nothing can stop it.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -1378,7 +1378,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Another check, down the b-file this time.\n\nPlay Kc6.",
+          "coachText": "Another check, down the b-file this time.\n\nThere is still nowhere to hide.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -1817,7 +1817,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position.\n\nPlay Rd1+.",
+          "coachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -1856,7 +1856,7 @@
             "d1c1",
             "d1b1"
           ],
-          "coachText": "Rook to the fourth rank.\n\nPlay Rd4.",
+          "coachText": "Black kept the king close, on e7.\n\nRook to the fourth rank, ready to become a bridge.\n\nPlay Rd4.",
           "visuals": {
             "arrows": [
               {
@@ -1895,7 +1895,7 @@
             "d4c4",
             "d4b4"
           ],
-          "coachText": "Walk the king out.\n\nPlay Kc7.",
+          "coachText": "Black’s rook went to the far end of the first rank.\n\nNow walk the king out.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -1925,7 +1925,7 @@
             "c7b8",
             "c7b6"
           ],
-          "coachText": "Head toward your rook.\n\nPlay Kb6.",
+          "coachText": "Black checks from the c-file.\n\nHead toward your rook.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -1957,7 +1957,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Keep coming.\n\nPlay Kc6.",
+          "coachText": "Another check, from the b-file.\n\nKeep coming.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -2148,7 +2148,7 @@
             "b5b1",
             "b5a5"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Your rook and king block the b-file, so nothing stops the pawn.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -2466,7 +2466,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position.\n\nPlay Rd1+.",
+          "coachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -2626,7 +2626,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position.\n\nPlay Rd1+.",
+          "coachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -3232,7 +3232,7 @@
             "e1f1",
             "e1d1"
           ],
-          "coachText": "Keep checking from behind.\n\nPlay Re8+.",
+          "coachText": "Black’s king stepped up to e4.\n\nKeep checking from behind: there is nowhere for it to hide.\n\nPlay Re8+.",
           "visuals": {
             "arrows": [
               {
@@ -3405,7 +3405,7 @@
           "acceptedMoves": [
             "f1g2"
           ],
-          "coachText": "Black checked.\n\nPlay Kg2.",
+          "coachText": "Black’s rook checks on the back rank.\n\nStep out toward the kingside.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -3645,7 +3645,7 @@
             "e1f1",
             "e1d1"
           ],
-          "coachText": "Keep checking.\n\nPlay Re8+.",
+          "coachText": "Black’s king stepped up to e4.\n\nKeep checking from behind.\n\nPlay Re8+.",
           "visuals": {
             "arrows": [
               {
@@ -3674,7 +3674,7 @@
           "acceptedMoves": [
             "e8f8"
           ],
-          "coachText": "Keep checking.\n\nPlay Rf8+.",
+          "coachText": "Black’s king tries the other side.\n\nCheck again, from f8.\n\nPlay Rf8+.",
           "visuals": {
             "arrows": [
               {

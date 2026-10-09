@@ -30,8 +30,16 @@ export const shoulderingScenes = [
       3: paragraphs('Reinforce the barrier, so Black’s king cannot get near b8 or c8.', 'Play Kc7.'),
       5: paragraphs('Black’s king is shut out of the corner. Now push.', 'Play a5.'),
       7: paragraphs('Keep pushing: your king guards the pawn’s path.', 'Play a6.'),
-      9: paragraphs('One more.', 'Play a7.'),
-      11: paragraphs('Promote.', 'Play a8=Q.'),
+      9: paragraphs(
+        'Your king on c7 keeps Black’s king off b6, b7 and b8.',
+        'Push.',
+        'Play a7.',
+      ),
+      11: paragraphs(
+        'Nothing can stop it now.',
+        'Promote.',
+        'Play a8=Q.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'b5', to: 'c6', color: 'green' }], squares: [{ square: 'c7', color: 'yellow' }, { square: 'd7', color: 'blue' }], note: 'Yellow is the route to the corner. Blue is a square your king takes from Black’s king.' },
@@ -52,10 +60,17 @@ export const shoulderingScenes = [
     coachText: {
       1: paragraphs('A new position. Your target is the a7 pawn.', 'Three king routes reach it in four moves: via d7, d6 or d5.', 'They look equally fast, but they are not equally good: what matters is what Black’s king does in the meantime.', 'Test d7 first.', 'Play Kd7.'),
       3: paragraphs('Black’s king is taking the shortcut, through d4 and toward c7.', 'Play Kc7.'),
-      5: paragraphs('Play Kb7.'),
+      5: paragraphs(
+        'Black’s king is still coming, through d5.',
+        'Play Kb7.',
+      ),
       7: paragraphs('Take the pawn.', 'Play Kxa7.'),
       9: paragraphs('Black’s king reached c7, and your king is trapped against the a-file.', 'Play Ka8.'),
-      11: paragraphs('Push.', 'Play a7.'),
+      11: paragraphs(
+        'Black’s king is on c8, right beside your pawn’s path.',
+        'Push.',
+        'Play a7.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'e6', to: 'd7', color: 'green' }, { from: 'c3', to: 'd4', color: 'red' }], squares: [{ square: 'c7', color: 'yellow' }], note: 'Red is Black’s route. Yellow is c7, the drawing square.' },
@@ -75,7 +90,10 @@ export const shoulderingScenes = [
     moves: ['e6d6', 'c3d4', 'd6c6', 'd4e5', 'c6b7', 'e5d6', 'b7a7', 'd6c7'],
     coachText: {
       1: paragraphs('Same position.', 'Test the middle route.', 'Play Kd6.'),
-      3: paragraphs('Black’s king is coming.', 'Play Kc6.'),
+      3: paragraphs(
+        'Black’s king is coming, through d4, straight toward your pawn.',
+        'Play Kc6.',
+      ),
       5: paragraphs('Black went round through e5, another shortcut.', 'Play Kb7.'),
       7: paragraphs('Take the pawn.', 'Play Kxa7.'),
     },
@@ -96,11 +114,21 @@ export const shoulderingScenes = [
     coachText: {
       1: paragraphs('Same position.', 'Take the route that also gets in the way.', 'From d5 your king stands right on Black’s path and takes away the shortcut through d4 and e5.', 'It reaches a7 just as fast, but now Black has to go the long way round.', 'This is the only winning move.', 'Play Kd5.'),
       3: paragraphs('Black had to go the long way.', 'Play Kc6.'),
-      5: paragraphs('Play Kb7.'),
+      5: paragraphs(
+        'Black’s king is a step behind now.',
+        'Play Kb7.',
+      ),
       7: paragraphs('Take the pawn.', 'Play Kxa7.'),
       9: paragraphs('Guard your pawn’s path from b8.', 'Play Kb8.'),
-      11: paragraphs('Push.', 'Play a7.'),
-      13: paragraphs('Promote.', 'Play a8=Q+.'),
+      11: paragraphs(
+        'Your king on b8 guards a7 and a8.',
+        'Push.',
+        'Play a7.',
+      ),
+      13: paragraphs(
+        'Promote, with check.',
+        'Play a8=Q+.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'e6', to: 'd5', color: 'green' }], squares: [{ square: 'd4', color: 'blue' }, { square: 'e5', color: 'blue' }], note: 'Blue shows the shortcut squares your king takes from Black.' },
@@ -128,7 +156,10 @@ export const shoulderingScenes = [
     coachText: {
       1: paragraphs('A new race. You want to win b7 before Black’s king gets to your pawn.', 'The direct route along the c-file is the shortest. Test it.', 'Play Kc3.'),
       3: paragraphs('Black’s king came in through e4, heading for your pawn.', 'Play Kc4.'),
-      5: paragraphs('Play Kc5.'),
+      5: paragraphs(
+        'Black’s king keeps coming round.',
+        'Play Kc5.',
+      ),
       7: paragraphs('Attack the pawn.', 'Play Kb6.'),
     },
     visuals: {
@@ -153,12 +184,23 @@ export const shoulderingScenes = [
       7: paragraphs('Black’s king has been pushed further and further out.', 'Play Kd6.'),
       9: paragraphs('Now run with your pawn: Black’s king is a tempo short.', 'Play b4.'),
       11: paragraphs('Keep pushing.', 'Play b5.'),
-      13: paragraphs('Play b6.'),
+      13: paragraphs(
+        'Black’s king is chasing your pawn, one step behind.',
+        'Push.',
+        'Play b6.',
+      ),
       15: paragraphs('Go for b7.', 'Play Kc7.'),
       17: paragraphs('Take it. You got there one tempo earlier.', 'Play Kxb7.'),
-      19: paragraphs('Guard the pawn’s path.', 'Play Kc7.'),
+      19: paragraphs(
+        'Black’s king attacks your pawn, but your king protects it.',
+        'From c7 your king still protects it and guards b8.',
+        'Play Kc7.',
+      ),
       21: paragraphs('Black’s king never reached a6 in time.', 'Play b7.'),
-      23: paragraphs('Promote.', 'Play b8=Q+.'),
+      23: paragraphs(
+        'Promote, with check.',
+        'Play b8=Q+.',
+      ),
     },
     visuals: {
       1: { arrows: [{ from: 'c2', to: 'd3', color: 'green' }], squares: [{ square: 'e4', color: 'blue' }], note: 'Blue is e4, the square your king takes from Black.' },
@@ -220,7 +262,11 @@ export const shoulderingScenes = [
     coachText: {
       1: paragraphs('A real game: Smirin against Anand, PCA Grand Prix 1994, a rapid event. You are Black.', 'White’s f-pawn will queen, so your h-pawn has to queen too.', 'White’s king wants to reach f1 or f2 to stop your pawn.', 'Kg2 covers both squares and clears the way for your pawn. This is the only drawing move.', 'Play Kg2.'),
       3: paragraphs('White’s king cannot get near your pawn.', 'Play h3.'),
-      5: paragraphs('Keep pushing.', 'Play h2.'),
+      5: paragraphs(
+        'White’s pawn is about to queen, and yours is one step behind.',
+        'Keep pushing.',
+        'Play h2.',
+      ),
       7: paragraphs('White queened, and so do you, with check.', 'Play h1=Q+.'),
     },
     visuals: {
