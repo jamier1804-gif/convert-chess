@@ -4,7 +4,7 @@
   import CourseCard from "$lib/components/CourseCard.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
   import SpeedIcon from "$lib/components/SpeedIcon.svelte";
-  import { currentUser } from "$lib/stores/auth";
+  import { authLoading, currentUser } from "$lib/stores/auth";
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
   import { isPremium, tierState } from "$lib/stores/tier";
@@ -53,13 +53,15 @@
   // status once there is one.
   let pack: TrainingPack | null = null;
   let packChecked = false;
+  let packLoading = false;
   let packPlatform: "lichess" | "chesscom" = "lichess";
   let packUsername = "";
   let packSpeeds: PackSpeed[] = ["blitz", "rapid"];
   let packFormError = "";
   let resumeHref: string | null = null;
   async function loadPack() {
-    packChecked = true;
+    if (packLoading || packChecked) return;
+    packLoading = true;
     const pending = unfinishedScan();
     if (pending) {
       resumeHref = `/pack?${new URLSearchParams({
@@ -72,9 +74,12 @@
       pack = await fetchCurrentPack();
     } catch {
       pack = null;
+    } finally {
+      packChecked = true;
+      packLoading = false;
     }
   }
-  $: if ($currentUser && !packChecked) void loadPack();
+  $: if ($currentUser && !packChecked && !packLoading) void loadPack();
   $: packStatus = pack ? packProgress(pack) : null;
   $: packExpired = pack ? isPackExpired(pack) : false;
 
@@ -114,15 +119,14 @@
   }
 
   // The course manifest loads after the browser performs its initial hash
-  // jump. On narrow screens, inserting the expanded first course track can
-  // then push #practice almost a full viewport down again. Re-apply the
-  // requested anchor after that layout-changing content has rendered.
-  async function restorePracticeAnchor() {
-    if (typeof window === "undefined" || window.location.hash !== "#practice")
-      return;
+  // jump. Re-apply any requested homepage anchor after the tracks have been
+  // inserted so links returning from a lesson land on the right section.
+  async function restoreHomeAnchor() {
+    if (typeof window === "undefined" || !window.location.hash) return;
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
     await tick();
     requestAnimationFrame(() => {
-      document.getElementById("practice")?.scrollIntoView({ block: "start" });
+      document.getElementById(targetId)?.scrollIntoView({ block: "start" });
     });
   }
 
@@ -178,15 +182,22 @@
         };
       });
       trackSections = sections;
-      // Collapsed by default, except the first track — gives a sense of
-      // what a course card looks like without the page opening onto a
-      // huge wall of them once there are several tracks.
-      if (sections[0]) expandedTracks = new Set([sections[0].id]);
+      // Collapsed by default, except the first track. A lesson's back link
+      // targets its track id, so also reopen that track before scrolling.
+      const initialTracks = new Set<string>();
+      if (sections[0]) initialTracks.add(sections[0].id);
+      if (typeof window !== "undefined" && window.location.hash) {
+        const requestedTrackId = decodeURIComponent(window.location.hash.slice(1));
+        if (sections.some((section) => section.id === requestedTrackId)) {
+          initialTracks.add(requestedTrackId);
+        }
+      }
+      expandedTracks = initialTracks;
       tracksState = "loaded";
-      await restorePracticeAnchor();
+      await restoreHomeAnchor();
     } catch {
       tracksState = "error";
-      await restorePracticeAnchor();
+      await restoreHomeAnchor();
     }
   }
 
@@ -296,7 +307,16 @@
         wins and hold draws against an engine that fights back.
       </p>
       <div class="hero-dashboard">
-        {#if resumeHref && !(pack && packStatus && !packExpired)}
+        {#if $authLoading || ($currentUser && !packChecked)}
+          <div class="pack-card pack-card-loading" aria-live="polite" aria-label="Loading your training pack">
+            <span class="pack-card-icon pack-loading-block" aria-hidden="true"></span>
+            <span class="pack-card-content">
+              <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
+              <span class="pack-loading-line pack-loading-line-detail" aria-hidden="true"></span>
+            </span>
+            <span class="pack-loading-action pack-loading-block" aria-hidden="true"></span>
+          </div>
+        {:else if resumeHref && !(pack && packStatus && !packExpired)}
           <a class="pack-card" href={resumeHref}>
             <span class="pack-card-icon" aria-hidden="true">↻</span>
             <span class="pack-card-content">
@@ -436,7 +456,7 @@
       {#each trackSections as t (t.id)}
         {@const expanded = expandedTracks.has(t.id)}
         {@const totalLessons = t.courses.length}
-        <div class="track-section">
+        <div class="track-section" id={t.id}>
           <button
             type="button"
             class="track-head"
@@ -789,6 +809,43 @@
       background 0.16s ease,
       transform 0.16s ease;
   }
+  .pack-card-loading {
+    min-height: 70px;
+    pointer-events: none;
+  }
+  .pack-loading-block,
+  .pack-loading-line,
+  .pack-loading-action {
+    background: linear-gradient(90deg, #22221e 25%, #2d2d28 50%, #22221e 75%);
+    background-size: 200% 100%;
+    animation: pack-loading-shimmer 1.25s ease-in-out infinite;
+  }
+  .pack-card-icon.pack-loading-block {
+    border-color: #302f2b;
+    box-shadow: none;
+  }
+  .pack-loading-line {
+    display: block;
+    height: 10px;
+    border-radius: 999px;
+  }
+  .pack-loading-line-title { width: min(72%, 260px); }
+  .pack-loading-line-detail { width: min(90%, 360px); height: 8px; }
+  .pack-loading-action {
+    width: 82px;
+    height: 34px;
+    flex: 0 0 82px;
+    border-radius: 9px;
+  }
+  @keyframes pack-loading-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pack-loading-block,
+    .pack-loading-line,
+    .pack-loading-action { animation: none; }
+  }
   .pack-card-icon {
     width: 38px;
     height: 38px;
@@ -993,6 +1050,7 @@
   }
   .track-section {
     margin: 0 0 14px;
+    scroll-margin-top: 16px;
   }
   .track-section:last-child {
     margin-bottom: 0;

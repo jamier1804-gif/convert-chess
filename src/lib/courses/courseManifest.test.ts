@@ -59,6 +59,7 @@ describe("homepage course summaries", () => {
           ),
         ) as Course;
 
+        expect(course.trackId).toBe(track.id);
         expect(listing.title).toBe(course.title);
         expect(listing.description).toBe(course.description);
         const lineIds =

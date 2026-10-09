@@ -526,7 +526,7 @@ const learnLineSpecs = specs.filter((spec) => !spec.sequenceIndex || spec.sequen
 
 const course = {
   id: 'pawn-endgame-fundamentals',
-  trackId: 'pawn-endgames',
+  trackId: 'pawn-endgame-fundamentals',
   title: 'Pawn Endgame Fundamentals',
   description: 'The core rules for judging pawn races, winning with the king, and promoting a passed pawn.',
   learnLineIds: learnLineSpecs.map((spec) => spec.id),

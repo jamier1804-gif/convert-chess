@@ -12,7 +12,7 @@ export const load: PageServerLoad = async ({ fetch, params, setHeaders }) => {
   const course = (await response.json()) as Course;
   const lineStillExists = courseLearnLines(course).some((line) => line.id === params.lineId);
   if (!lineStillExists) {
-    throw redirect(307, `/courses/${encodeURIComponent(params.courseId)}?content=latest`);
+    throw redirect(307, `/#${encodeURIComponent(course.trackId)}`);
   }
 
   return { course };

@@ -279,6 +279,7 @@
       ?? practiceStep.coachText
       ?? line.techniqueSummary
     : line?.techniqueSummary ?? '';
+  $: courseLibraryHref = course?.trackId ? `/#${course.trackId}` : '/#courses';
 </script>
 
 <svelte:head>
@@ -289,7 +290,7 @@
   <Navbar
     showStreakAndProfile={true}
     mobileTitle={course ? `${course.title} — Course test` : null}
-    mobileBackHref="/courses/{courseId}"
+    mobileBackHref={courseLibraryHref}
   />
 
   {#if phase === 'loading'}
@@ -306,14 +307,14 @@
       <div class="empty">
         <h1>Practice is locked</h1>
         <p>Complete every lesson first. The final course test mixes all of them together.</p>
-        <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
+        <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
     </div>
   {:else if phase === 'guard-failed'}
     <div class="wrap">
       <div class="empty">
         <h1>This lesson is temporarily unavailable while we check it.</h1>
-        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
+        <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
     </div>
   {:else if phase === 'premium-locked'}
@@ -400,7 +401,7 @@
               <p>You completed every guided course and the full practice run.</p>
             </div>
           </div>
-          <a class="btn btn-primary" href="/courses/{courseId}">Back to course →</a>
+          <a class="btn btn-primary" href={courseLibraryHref}>Back to courses →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>
         {:else}
           <div class="status-line">

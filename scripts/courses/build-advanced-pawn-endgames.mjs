@@ -29,7 +29,7 @@ saveTbCache();
 
 const course = {
   id: 'advanced-pawn-endgames',
-  trackId: 'pawn-endgames',
+  trackId: 'advanced-pawn-endgames',
   title: 'Advanced Pawn Endgames',
   description: 'The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.',
   learnLineIds: rows.map((row) => row[0].id),

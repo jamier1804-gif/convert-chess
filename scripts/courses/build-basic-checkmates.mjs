@@ -275,7 +275,7 @@ async function main() {
   const shipped = orderedReports.filter((report) => report.line);
   const course = buildCourseJson({
     id: 'basic-checkmates',
-    trackId: 'basic-checkmates',
+    trackId: 'checkmates',
     title: 'Basic Checkmating Techniques',
     description: 'Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.',
     lines: shipped.map((report) => report.line),

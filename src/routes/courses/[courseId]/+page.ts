@@ -1,18 +1,14 @@
-import { error } from '@sveltejs/kit';
-import { loadReviewFlags } from '$lib/courses/reviewFlags';
-import type { TracksFile } from '$lib/courses/types';
+import { error, redirect } from '@sveltejs/kit';
+import type { Course, TracksFile } from '$lib/courses/types';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ fetch, params }) => {
-  // Fetch the course and its review flags together; doing them one after
-  // another made opening a course noticeably slow on the live host.
-  const [response, reviewFlags] = await Promise.all([
-    fetch(`/courses/${params.courseId}.json`),
-    loadReviewFlags(fetch),
-  ]);
+  const response = await fetch(`/courses/${params.courseId}.json`);
   if (response.ok) {
-    const course = await response.json();
-    return { course, listing: null, reviewFlags };
+    const course = await response.json() as Course;
+    // Live lessons are listed directly on the homepage now. Keep old links
+    // useful without exposing the retired aggregate course page.
+    throw redirect(307, `/#${encodeURIComponent(course.trackId)}`);
   }
 
   const tracksResponse = await fetch('/tracks.json');

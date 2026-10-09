@@ -15,7 +15,7 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
-  import { coachPages, coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
+  import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
@@ -102,6 +102,9 @@
     }, 500);
   }
   let panelEl: HTMLDivElement | null = null;
+  let coachBubbleEl: HTMLDivElement | null = null;
+  let coachHasOverflow = false;
+  let coachScrolledToEnd = true;
   const engine = createTrainerEngine();
   // Each tap reveals one more: the step's authored hints, then the arrow, then the move.
   let hintLevel = 0;
@@ -114,6 +117,24 @@
   async function resetPanelScroll() {
     await tick();
     panelEl?.scrollTo({ top: 0 });
+  }
+
+  function updateCoachScrollState() {
+    if (!coachBubbleEl) {
+      coachHasOverflow = false;
+      coachScrolledToEnd = true;
+      return;
+    }
+    coachHasOverflow = coachBubbleEl.scrollHeight > coachBubbleEl.clientHeight + 2;
+    coachScrolledToEnd = coachBubbleEl.scrollTop + coachBubbleEl.clientHeight >= coachBubbleEl.scrollHeight - 2;
+  }
+
+  async function resetCoachScroll() {
+    await tick();
+    if (!coachBubbleEl) return;
+    coachBubbleEl.scrollTop = 0;
+    updateCoachScrollState();
+    requestAnimationFrame(updateCoachScrollState);
   }
 
   function waitForAuth(): Promise<void> {
@@ -557,18 +578,10 @@
 
   onDestroy(() => engine.destroy());
 
-  // On phones the coach box is a fixed size, so a long explanation becomes a
-  // short book: whole paragraphs grouped into pages, flipped with ‹ ›, with
-  // the "Play X." instruction pinned underneath. Wider screens show it all.
-  const PHONE_PAGE_CHARS = 210;
-  let isPhone = false;
-  let coachPageIndex = 0;
   onMount(() => {
-    const query = window.matchMedia('(max-width: 640px)');
-    const update = () => { isPhone = query.matches; };
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
+    const update = () => requestAnimationFrame(updateCoachScrollState);
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
   });
 
   // Deliberately NOT `$: step = currentStep()` — currentStep() reads
@@ -590,10 +603,8 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
-  $: coachBookPages = isPhone ? coachPages(coachSplit.body, PHONE_PAGE_CHARS) : [coachSplit.body];
-  // A new step always opens on its first page.
-  $: coachText, (coachPageIndex = 0);
-  $: coachPage = coachBookPages[Math.min(coachPageIndex, Math.max(coachBookPages.length - 1, 0))] ?? [];
+  $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}:${hintLevel}`;
+  $: coachScrollKey, void resetCoachScroll();
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
@@ -607,7 +618,8 @@
   $: nextHref = nextLine
     ? `/courses/${courseId}/${nextLine.id}/learn`
     : `/courses/${courseId}/practice`;
-  $: nextLabel = nextLine ? 'Next course' : 'Start practice';
+  $: courseLibraryHref = course?.trackId ? `/#${course.trackId}` : '/#courses';
+  $: nextLabel = nextLine ? 'Next lesson' : 'Start course test';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
   $: hintStageCount = step?.hints?.length ?? 0;
@@ -646,7 +658,7 @@
   <Navbar
     showStreakAndProfile={true}
     mobileTitle={line?.name ?? course?.title ?? null}
-    mobileBackHref="/courses/{courseId}"
+    mobileBackHref={courseLibraryHref}
   />
 
   {#if phase === 'loading'}
@@ -656,7 +668,7 @@
       <div class="empty">
         <h1>Couldn't load this lesson</h1>
         <p>It may have moved after a course update.</p>
-        <a class="empty-cta" href="/courses/{courseId}?content=latest">Back to course →</a>
+        <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
     </div>
   {:else if phase === 'premium-locked'}
@@ -672,14 +684,14 @@
       <div class="empty">
         <h1>This course is under review</h1>
         <p>We found an issue with this position and pulled it while we check it. Nothing is lost — it'll come back once it's verified.</p>
-        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
+        <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
     </div>
   {:else if phase === 'guard-failed'}
     <div class="wrap">
       <div class="empty">
         <h1>This lesson is temporarily unavailable while we check it.</h1>
-        <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
+        <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
     </div>
   {:else}
@@ -763,7 +775,7 @@
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              <strong>Course {currentLineIndex + 1} Complete!</strong>
+              <strong>Lesson {currentLineIndex + 1} complete!</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}
@@ -790,43 +802,49 @@
             <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
           </div>
         {:else}
-          <div class="bubble" class:bubble-wrong={phase === 'wrong'}>
-            <div class="bubble-text">
-              {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
-              {#if phase === 'wrong'}
-                <p><strong>Not quite.</strong> {coachText ?? 'Try this position again.'}</p>
-                <p class="bubble-hint">Try this position again.</p>
-              {:else if phase === 'refuted' && refutedText}
-                {#each coachParagraphs(refutedText) as paragraph}
-                  <p>{paragraph}</p>
-                {/each}
-              {:else if phase === 'alternative'}
-                <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
-              {:else if phase === 'auto'}
-                <p>Watching the defense…</p>
-              {:else if coachText}
-                {#each coachPage as paragraph}
-                  <p>{paragraph}</p>
-                {/each}
-                {#if coachBookPages.length > 1}
-                  <div class="coach-pager">
-                    <button class="coach-page-btn" aria-label="Previous page" disabled={coachPageIndex === 0} on:click={() => (coachPageIndex -= 1)}>‹</button>
-                    <span class="coach-page-count">{coachPageIndex + 1} / {coachBookPages.length}</span>
-                    <button class="coach-page-btn" aria-label="Next page" disabled={coachPageIndex >= coachBookPages.length - 1} on:click={() => (coachPageIndex += 1)}>›</button>
-                  </div>
+          <div class="coach-bubble-wrap">
+            <div
+              class="bubble"
+              class:bubble-wrong={phase === 'wrong'}
+              bind:this={coachBubbleEl}
+              on:scroll={updateCoachScrollState}
+            >
+              <div class="bubble-text">
+                {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
+                {#if phase === 'wrong'}
+                  <p><strong>Not quite.</strong> {coachText ?? 'Try this position again.'}</p>
+                  <p class="bubble-hint">Try this position again.</p>
+                {:else if phase === 'refuted' && refutedText}
+                  {#each coachParagraphs(refutedText) as paragraph}
+                    <p>{paragraph}</p>
+                  {/each}
+                {:else if phase === 'alternative'}
+                  <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
+                {:else if phase === 'auto'}
+                  <p>Watching the defense…</p>
+                {:else if coachText}
+                  {#each coachSplit.body as paragraph}
+                    <p>{paragraph}</p>
+                  {/each}
+                  {#if coachSplit.play}<p class="coach-play">{coachSplit.play}</p>{/if}
+                  {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
                 {/if}
-                {#if coachSplit.play}<p class="coach-play">{coachSplit.play}</p>{/if}
-                {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
-              {/if}
-              {#if phase === 'prompt' && step?.hints}
-                {#each step.hints.slice(0, hintLevel) as hint}
-                  <p class="bubble-hint">{hint}</p>
-                {/each}
-              {/if}
-              {#if step && hintLevel >= (step.hints?.length ?? 0) + 2}
-                <p class="bubble-hint">It's <strong>{step.moveSan}</strong>.</p>
-              {/if}
+                {#if phase === 'prompt' && step?.hints}
+                  {#each step.hints.slice(0, hintLevel) as hint}
+                    <p class="bubble-hint">{hint}</p>
+                  {/each}
+                {/if}
+                {#if step && hintLevel >= (step.hints?.length ?? 0) + 2}
+                  <p class="bubble-hint">It's <strong>{step.moveSan}</strong>.</p>
+                {/if}
+              </div>
             </div>
+            {#if coachHasOverflow && !coachScrolledToEnd}
+              <div class="coach-scroll-cue" aria-hidden="true">
+                <span>Scroll for more</span>
+                <span class="coach-scroll-arrow">↓</span>
+              </div>
+            {/if}
           </div>
 
           {#if phase === 'refuted'}
@@ -933,6 +951,8 @@
   .bubble-complete .bubble-text > p { margin-top: 8px; }
   .bubble.bubble-stage-break { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
   .bubble.bubble-review { background: rgba(255,255,255,0.035); border-color: #393732; }
+  .coach-bubble-wrap { min-width: 0; width: 100%; }
+  .coach-scroll-cue { display: none; }
   .bubble-text { min-width: 0; width: 100%; }
   .bubble-checkpoint {
     display: inline-block; margin-bottom: 4px; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.08em;
@@ -942,13 +962,6 @@
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
-  .coach-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
-  .coach-page-btn {
-    width: 34px; height: 30px; border-radius: 8px; border: 1px solid #3a3833;
-    background: #1c1b18; color: #d8d4cb; font-size: 1.15rem; line-height: 1; cursor: pointer;
-  }
-  .coach-page-btn:disabled { opacity: 0.35; cursor: default; }
-  .coach-page-count { color: #8f8c85; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }
@@ -1010,10 +1023,29 @@
     .arena-panel-active .lesson-name { display: none; }
     .arena-panel-active .lesson-track { flex-shrink: 0; }
     .arena-panel-active .move-nav { flex-shrink: 0; }
-    .arena-panel-active .bubble {
+    .arena-panel-active > .bubble,
+    .arena-panel-active .coach-bubble-wrap {
       flex: 1 1 auto; min-height: 0; overflow-y: auto;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
+    .arena-panel-active .coach-bubble-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .arena-panel-active .coach-bubble-wrap .bubble {
+      height: 100%; min-height: 0; overflow-y: auto;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+    }
+    .coach-scroll-cue {
+      position: absolute; z-index: 2; left: 1px; right: 1px; bottom: 1px;
+      height: 54px; padding: 25px 14px 7px;
+      display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+      border-radius: 0 0 13px 13px;
+      background: linear-gradient(to bottom, rgba(27,26,24,0), rgba(27,26,24,0.97) 62%);
+      color: #c8c4bb; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.02em; pointer-events: none;
+    }
+    .coach-scroll-arrow { color: #62db84; font-size: 0.9rem; line-height: 1; }
     .arena-panel-active .hint-btn {
       position: absolute; z-index: 1; top: 8px; left: 16px;
       width: auto; padding: 7px 12px;
@@ -1087,6 +1119,13 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       background: #1b1a18;
+    }
+    .arena-panel-active .coach-bubble-wrap {
+      flex: none;
+      height: clamp(190px, 24svh, 220px);
+    }
+    .arena-panel-active .coach-bubble-wrap .bubble {
+      height: 100%; min-height: 0;
     }
     .bubble.bubble-wrong { background: #241718; border-color: #5c292c; }
     .bubble.bubble-complete,
