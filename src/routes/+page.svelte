@@ -336,6 +336,10 @@
               <span aria-hidden="true">→</span></span
             >
           </a>
+          <a class="pack-change-account" href="/pack?change=1">
+            Change game username{pack.username ? ` · ${pack.username}` : ""}
+            <span aria-hidden="true">→</span>
+          </a>
         {:else}
           <form class="pack-form" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
@@ -687,7 +691,49 @@
   .pack-speed input {
     width: 17px;
     height: 17px;
-    accent-color: #44cc44;
+    flex: 0 0 17px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #4a4842;
+    border-radius: 5px;
+    background: #11110f;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .pack-speed input::after {
+    content: "";
+    width: 4px;
+    height: 8px;
+    margin-top: -2px;
+    border-right: 2px solid #72f495;
+    border-bottom: 2px solid #72f495;
+    opacity: 0;
+    transform: rotate(45deg) scale(0.65);
+    transition:
+      opacity 0.15s ease,
+      transform 0.15s ease;
+  }
+  .pack-speed input:checked {
+    border-color: #65f58c;
+    background: rgba(68, 204, 68, 0.1);
+    box-shadow:
+      inset 0 0 7px rgba(68, 204, 68, 0.1),
+      0 0 7px rgba(68, 204, 68, 0.48);
+  }
+  .pack-speed input:checked::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+    filter: drop-shadow(0 0 3px rgba(101, 245, 140, 0.9));
+  }
+  .pack-speed input:focus-visible {
+    outline: 2px solid #65f58c;
+    outline-offset: 2px;
   }
   .pack-submit {
     margin-left: auto;
@@ -809,6 +855,19 @@
     border-color: rgba(101, 245, 140, 0.45);
     background: rgba(13, 16, 12, 0.76);
     transform: translateY(-1px);
+  }
+  .pack-change-account {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 10px 4px 0;
+    color: #8f8c85;
+    font-size: 0.73rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .pack-change-account:hover {
+    color: #72f495;
   }
   @media (max-width: 520px) {
     .pack-submit {

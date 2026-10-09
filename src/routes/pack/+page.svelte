@@ -127,6 +127,11 @@
     }
 
     const params = get(page).url.searchParams;
+    if (params.get('change') === '1') {
+      changeAccount();
+      await goto('/pack', { replaceState: true, noScroll: true, keepFocus: true });
+      return;
+    }
     const fromHome = params.get('username');
     if (fromHome) {
       platform = params.get('platform') === 'chesscom' ? 'chesscom' : 'lichess';
@@ -308,7 +313,7 @@
         {/if}
         <button type="button" class="account-link" on:click={changeAccount}>
           {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} · ${pack.username}` : 'Add your games'}
-          <span>{pack.username ? 'Change' : 'Connect'}</span>
+          <span>{pack.username ? 'Change username' : 'Connect username'}</span>
         </button>
       </div>
     </section>
@@ -365,7 +370,43 @@
   .speeds { display: flex; flex-wrap: wrap; gap: 8px 18px; border: none; padding: 0; margin: 4px 0 0; }
   .speeds legend { width: 100%; padding: 0; margin-bottom: 8px; color: #8f8c85; font-size: 0.85rem; font-weight: 700; }
   .speed { display: flex; align-items: center; gap: 8px; color: #d8d4cb; font-size: 0.95rem; cursor: pointer; }
-  .speed input { width: 18px; height: 18px; accent-color: #43c76a; }
+  .speed input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1px solid #4a4842;
+    border-radius: 5px;
+    background: #11110f;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .speed input::after {
+    content: '';
+    width: 4px;
+    height: 8px;
+    margin-top: -2px;
+    border-right: 2px solid #72f495;
+    border-bottom: 2px solid #72f495;
+    opacity: 0;
+    transform: rotate(45deg) scale(0.65);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .speed input:checked {
+    border-color: #65f58c;
+    background: rgba(68, 204, 68, 0.1);
+    box-shadow: inset 0 0 7px rgba(68, 204, 68, 0.1), 0 0 7px rgba(68, 204, 68, 0.48);
+  }
+  .speed input:checked::after {
+    opacity: 1;
+    transform: rotate(45deg) scale(1);
+    filter: drop-shadow(0 0 3px rgba(101, 245, 140, 0.9));
+  }
+  .speed input:focus-visible { outline: 2px solid #65f58c; outline-offset: 2px; }
   .form-error { color: #f87171; font-size: 0.9rem; margin: 0; }
 
   .cta {
