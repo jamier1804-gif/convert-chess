@@ -30,9 +30,21 @@ export interface CheckoutArgs {
   analyticsConsent: boolean;
 }
 
+// The checkout's `custom` payload, echoed back on every webhook — it carries
+// our user_id so the webhook can match the subscription to the right profile
+// row. Lemon Squeezy rejects the whole checkout (422) unless every value is a
+// string, so booleans go through as 'true' / 'false'.
+export function checkoutCustomData(args: CheckoutArgs): Record<string, string> {
+  return {
+    user_id: args.userId,
+    anonymous_id: args.anonymousId,
+    analytics_consent: String(args.analyticsConsent),
+    cadence: args.cadence,
+    price_variant: args.priceVariant,
+  };
+}
+
 // Creates a hosted checkout session via the LS API and returns the URL.
-// The `custom` payload carries our user_id through so the webhook can
-// match the subscription back to the right profile row.
 export async function createCheckout(args: CheckoutArgs): Promise<string> {
   const apiKey  = need('LEMONSQUEEZY_API_KEY');
   const storeId = need('LEMONSQUEEZY_STORE_ID');
@@ -43,13 +55,7 @@ export async function createCheckout(args: CheckoutArgs): Promise<string> {
       attributes: {
         checkout_data: {
           email: args.userEmail,
-          custom: {
-            user_id: args.userId,
-            anonymous_id: args.anonymousId,
-            analytics_consent: args.analyticsConsent,
-            cadence: args.cadence,
-            price_variant: args.priceVariant,
-          },
+          custom: checkoutCustomData(args),
         },
         product_options: {
           redirect_url: args.successUrl,
