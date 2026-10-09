@@ -5,6 +5,7 @@
   "description": "Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.",
   "learnLineIds": [
     "queen-pawn-1",
+    "queen-rook-pawn-1",
     "queen-bishop-pawn-1"
   ],
   "lines": [
@@ -754,6 +755,610 @@
       "sequenceIndex": 2,
       "sequenceCount": 2,
       "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-rook-pawn-1",
+      "name": "Queen vs Rook Pawn",
+      "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
+      "distinctnessNote": "The corner shell: with White’s king on h8, Qb3+ Ka1 leaves Black stalemated on any quiet move, so White can only check (Qc3+ Kb1 Qb3+ Ka1): a draw.",
+      "startFen": "7K/8/8/8/8/Q7/p7/1k6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb3+",
+          "moveUci": "a3b3",
+          "fenBefore": "7K/8/8/8/8/Q7/p7/1k6 w - - 0 1",
+          "fenAfter": "7K/8/8/8/8/1Q6/p7/1k6 b - - 1 1",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "a3a4",
+            "a3a5",
+            "a3a6",
+            "a3a7",
+            "a3a8",
+            "a3b4",
+            "a3c5",
+            "a3d6",
+            "a3e7",
+            "a3f8",
+            "a3b3",
+            "a3c3",
+            "a3d3",
+            "a3e3",
+            "a3f3",
+            "a3g3",
+            "a3h3",
+            "a3a2"
+          ],
+          "coachText": "A new position: now Black has a rook pawn, an a-pawn, one step from queening.\n\nRook pawns are a- and h-pawns, and like bishop pawns they are dangerous because of stalemate.\n\nYour king is far away on h8.\n\nStart with a check.\n\nPlay Qb3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a3",
+                "to": "b3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a1",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is a1, the corner Black’s king wants."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b1a1",
+          "fenBefore": "7K/8/8/8/8/1Q6/p7/1k6 b - - 1 1",
+          "fenAfter": "7K/8/8/8/8/1Q6/p7/k7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qc3+",
+          "moveUci": "b3c3",
+          "fenBefore": "7K/8/8/8/8/1Q6/p7/k7 w - - 2 2",
+          "fenAfter": "7K/8/8/8/8/2Q5/p7/k7 b - - 3 2",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "b3a4",
+            "b3b4",
+            "b3b5",
+            "b3b6",
+            "b3b7",
+            "b3b8",
+            "b3c4",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8",
+            "b3c3",
+            "b3d3",
+            "b3e3",
+            "b3f3",
+            "b3g3",
+            "b3h3",
+            "b3c2",
+            "b3d1",
+            "b3a2",
+            "b3a3"
+          ],
+          "coachText": "Black’s king went into the corner, its only move.\n\nIf it were Black’s turn now, Black would have no legal move: stalemate.\n\nSo you cannot spend a move bringing your king closer.\n\nForce the king out with a check.\n\nPlay Qc3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "c3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "7K/8/8/8/8/2Q5/p7/k7 b - - 3 2",
+          "fenAfter": "7K/8/8/8/8/2Q5/p7/1k6 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qb3+",
+          "moveUci": "c3b3",
+          "fenBefore": "7K/8/8/8/8/2Q5/p7/1k6 w - - 4 3",
+          "fenAfter": "7K/8/8/8/8/1Q6/p7/1k6 b - - 5 3",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "c3b4",
+            "c3a5",
+            "c3c4",
+            "c3c5",
+            "c3c6",
+            "c3c7",
+            "c3c8",
+            "c3d4",
+            "c3e5",
+            "c3f6",
+            "c3g7",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3h3",
+            "c3d2",
+            "c3e1",
+            "c3b3",
+            "c3a3"
+          ],
+          "coachText": "Black’s king came out to b1, but it can go straight back.\n\nPlay Qb3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "b3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b1a1",
+          "fenBefore": "7K/8/8/8/8/1Q6/p7/1k6 b - - 5 3",
+          "fenAfter": "7K/8/8/8/8/1Q6/p7/k7 w - - 6 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nBlack just shuttles between a1 and b1, and whenever the king is back on a1, you have no free move for your king.\n\nWith a rook pawn on the second rank and your king far away, the corner holds.",
+      "sequenceId": "queen-rook-pawn-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 4,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-rook-pawn-2",
+      "name": "Queen vs Rook Pawn",
+      "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
+      "distinctnessNote": "The small box: with the king on e4, Qc3+ Kb1 Kd3! lets the pawn queen, and Qc2# follows because the king guards c2.",
+      "startFen": "8/8/8/8/4K3/1Q6/p7/k7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qc3+",
+          "moveUci": "b3c3",
+          "fenBefore": "8/8/8/8/4K3/1Q6/p7/k7 w - - 0 1",
+          "fenAfter": "8/8/8/8/4K3/2Q5/p7/k7 b - - 1 1",
+          "acceptedMoves": [
+            "b3a4",
+            "b3c4",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8",
+            "b3c3",
+            "b3d3",
+            "b3e3",
+            "b3f3",
+            "b3g3",
+            "b3h3",
+            "b3d1",
+            "b3a3"
+          ],
+          "coachText": "A new position: your king is on e4.\n\nWith your king inside the small box from a4 to e4 and down to e1, this wins.\n\nFirst get Black’s king out of the stalemate.\n\nPlay Qc3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "c3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "8/8/8/8/4K3/2Q5/p7/k7 b - - 1 1",
+          "fenAfter": "8/8/8/8/4K3/2Q5/p7/1k6 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e4d3",
+          "fenBefore": "8/8/8/8/4K3/2Q5/p7/1k6 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/2QK4/p7/1k6 b - - 3 2",
+          "acceptedMoves": [
+            "e4d3",
+            "c3b4",
+            "c3d3",
+            "c3e1",
+            "c3b3"
+          ],
+          "coachText": "Black’s king had to go to b1.\n\nNow bring your king closer, even though the pawn can queen.\n\nPlay Kd3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "d3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c2",
+                "color": "red"
+              }
+            ],
+            "note": "Red is c2, your mating square."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "a1=Q",
+          "moveUci": "a2a1q",
+          "fenBefore": "8/8/8/8/8/2QK4/p7/1k6 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/2QK4/8/qk6 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qc2#",
+          "moveUci": "c3c2",
+          "fenBefore": "8/8/8/8/8/2QK4/8/qk6 w - - 0 3",
+          "fenAfter": "8/8/8/8/8/3K4/2Q5/qk6 b - - 1 3",
+          "acceptedMoves": [
+            "c3c2"
+          ],
+          "coachText": "Black made a queen, but your king guards c2.\n\nPlay Qc2#.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "c2",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Checkmate.\n\nWith your king close enough, the promotion just walks into mate.",
+      "sequenceId": "queen-rook-pawn-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 4,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-rook-pawn-3",
+      "name": "Queen vs Rook Pawn",
+      "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
+      "distinctnessNote": "A bigger zone: from d5, checks drive Black’s king back to the first rank, Kc4 and Kb3 follow, and even after a1=Q the new queen is dominated; Qd1# after ...Qe5. From e5 it would be a draw.",
+      "startFen": "8/8/8/3K4/8/1Q6/p7/k7 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qc3+",
+          "moveUci": "b3c3",
+          "fenBefore": "8/8/8/3K4/8/1Q6/p7/k7 w - - 0 1",
+          "fenAfter": "8/8/8/3K4/8/2Q5/p7/k7 b - - 1 1",
+          "acceptedMoves": [
+            "b3a4",
+            "b3c4",
+            "b3c3",
+            "b3d3",
+            "b3e3",
+            "b3f3",
+            "b3g3",
+            "b3h3",
+            "b3d1",
+            "b3a3"
+          ],
+          "coachText": "A new position: your king is on d5, just outside the small box.\n\nThis still wins, but one square further, on e5, it would be a draw.\n\nCheck the king out of the corner.\n\nPlay Qc3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "c3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "8/8/8/3K4/8/2Q5/p7/k7 b - - 1 1",
+          "fenAfter": "8/8/8/3K4/8/2Q5/p7/1k6 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qe1+",
+          "moveUci": "c3e1",
+          "fenBefore": "8/8/8/3K4/8/2Q5/p7/1k6 w - - 2 2",
+          "fenAfter": "8/8/8/3K4/8/8/p7/1k2Q3 b - - 3 2",
+          "acceptedMoves": [
+            "d5c4",
+            "c3b4",
+            "c3d3",
+            "c3e1",
+            "c3b3"
+          ],
+          "coachText": "Keep checking, to drive the king back to the first rank.\n\nPlay Qe1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "e1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "b1b2",
+          "fenBefore": "8/8/8/3K4/8/8/p7/1k2Q3 b - - 3 2",
+          "fenAfter": "8/8/8/3K4/8/8/pk6/4Q3 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qd2+",
+          "moveUci": "e1d2",
+          "fenBefore": "8/8/8/3K4/8/8/pk6/4Q3 w - - 4 3",
+          "fenAfter": "8/8/8/3K4/8/8/pk1Q4/8 b - - 5 3",
+          "acceptedMoves": [
+            "d5c4",
+            "e1d2",
+            "e1b4",
+            "e1e2",
+            "e1e5",
+            "e1f2"
+          ],
+          "coachText": "Black’s king stepped up to b2.\n\nCheck it back down.\n\nPlay Qd2+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "b2b1",
+          "fenBefore": "8/8/8/3K4/8/8/pk1Q4/8 b - - 5 3",
+          "fenAfter": "8/8/8/3K4/8/8/p2Q4/1k6 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc4",
+          "moveUci": "d5c4",
+          "fenBefore": "8/8/8/3K4/8/8/p2Q4/1k6 w - - 6 4",
+          "fenAfter": "8/8/8/8/2K5/8/p2Q4/1k6 b - - 7 4",
+          "acceptedMoves": [
+            "d5c4",
+            "d2b4",
+            "d2d3",
+            "d2e1",
+            "d2d1"
+          ],
+          "coachText": "Black’s king is back on the first rank, and the pawn is not giving check when it queens.\n\nNow you have time for a king move.\n\nPlay Kc4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "c4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "a1=Q",
+          "moveUci": "a2a1q",
+          "fenBefore": "8/8/8/8/2K5/8/p2Q4/1k6 b - - 7 4",
+          "fenAfter": "8/8/8/8/2K5/8/3Q4/qk6 w - - 0 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "c4b3",
+          "fenBefore": "8/8/8/8/2K5/8/3Q4/qk6 w - - 0 5",
+          "fenAfter": "8/8/8/8/8/1K6/3Q4/qk6 b - - 1 5",
+          "acceptedMoves": [
+            "c4b3",
+            "d2d3",
+            "d2d1"
+          ],
+          "coachText": "Black made a queen, and it looks as if the defence has escaped.\n\nBut from b3, your king leaves the new queen stuck in the corner with no useful checks.\n\nPlay Kb3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "b3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Qe5",
+          "moveUci": "a1e5",
+          "fenBefore": "8/8/8/8/8/1K6/3Q4/qk6 b - - 1 5",
+          "fenAfter": "8/8/8/4q3/8/1K6/3Q4/1k6 w - - 2 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Qd1#",
+          "moveUci": "d2d1",
+          "fenBefore": "8/8/8/4q3/8/1K6/3Q4/1k6 w - - 2 6",
+          "fenAfter": "8/8/8/4q3/8/1K6/8/1k1Q4 b - - 3 6",
+          "acceptedMoves": [
+            "d2d3",
+            "d2d1",
+            "d2c2",
+            "d2a2"
+          ],
+          "coachText": "Black’s queen moved away, and the back rank is open.\n\nPlay Qd1#.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d2",
+                "to": "d1",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Checkmate.\n\nEven after Black queens, a close king builds a mating net.\n\nForce the king out of the corner, bring your king, and do not fear the promotion.",
+      "sequenceId": "queen-rook-pawn-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 4,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-rook-pawn-4",
+      "name": "Queen vs Rook Pawn",
+      "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
+      "distinctnessNote": "With the pawn still on a3, the corner shell has not formed: Qb4 Ka1 Qxa3+ wins the pawn without the king.",
+      "startFen": "1Q5K/8/8/8/8/p7/k7/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb4",
+          "moveUci": "b8b4",
+          "fenBefore": "1Q5K/8/8/8/8/p7/k7/8 w - - 0 1",
+          "fenAfter": "7K/8/8/8/1Q6/p7/k7/8 b - - 1 1",
+          "acceptedMoves": [
+            "b8c8",
+            "b8d8",
+            "b8e8",
+            "b8f8",
+            "b8g8",
+            "b8c7",
+            "b8d6",
+            "b8e5",
+            "b8f4",
+            "b8g3",
+            "b8h2",
+            "b8b7",
+            "b8b6",
+            "b8b5",
+            "b8b4",
+            "b8a7",
+            "b8a8",
+            "h8h7",
+            "h8g7",
+            "h8g8"
+          ],
+          "coachText": "A new position: the pawn is still on a3, so the corner shell has not formed yet.\n\nYou do not even need your king.\n\nAttack the pawn.\n\nPlay Qb4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "a2a1",
+          "fenBefore": "7K/8/8/8/1Q6/p7/k7/8 b - - 1 1",
+          "fenAfter": "7K/8/8/8/1Q6/p7/8/k7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qxa3+",
+          "moveUci": "b4a3",
+          "fenBefore": "7K/8/8/8/1Q6/p7/8/k7 w - - 2 2",
+          "fenAfter": "7K/8/8/8/8/Q7/8/k7 b - - 0 2",
+          "acceptedMoves": [
+            "b4c5",
+            "b4c4",
+            "b4d4",
+            "b4f4",
+            "b4c3",
+            "b4d2",
+            "b4e1",
+            "b4a3"
+          ],
+          "coachText": "Black’s king had only one move, into the corner.\n\nTake the pawn, with check.\n\nPlay Qxa3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "a3",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win: a queen against a bare king.\n\nTake a rook pawn before it reaches the second rank.\n\nAnd as the defender, play these endings out: make the stronger side prove it knows the technique.",
+      "sequenceId": "queen-rook-pawn-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 4,
       "variants": [],
       "verified": "tablebase"
     },

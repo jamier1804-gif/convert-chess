@@ -3,11 +3,11 @@ import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
 import { queenPawnScenes } from './lessons/queen-pawn.mjs';
+import { queenRookPawnScenes } from './lessons/queen-rook-pawn.mjs';
 import { queenBishopPawnScenes } from './lessons/queen-bishop-pawn.mjs';
 
-// One row per lesson; the other planned Queen vs Pawn Endgames lessons are
-// listed as plannedLessons in static/tracks.json until they are built.
-const rows = [queenPawnScenes, queenBishopPawnScenes];
+// One row per lesson.
+const rows = [queenPawnScenes, queenRookPawnScenes, queenBishopPawnScenes];
 const scenes = rows.flat();
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));
