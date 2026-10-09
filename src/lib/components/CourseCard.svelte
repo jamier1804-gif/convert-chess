@@ -160,19 +160,25 @@
     background: #38352f;
   }
   .cc-complete {
-    width: 22px;
-    height: 22px;
+    width: 25px;
+    height: 25px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: rgba(68, 204, 68, 0.07);
     color: #65f58c;
+    box-shadow:
+      inset 0 0 7px rgba(101, 245, 140, 0.08),
+      0 0 8px rgba(68, 204, 68, 0.25);
     filter:
-      drop-shadow(0 0 3px rgba(101, 245, 140, 0.9))
-      drop-shadow(0 0 8px rgba(68, 204, 68, 0.5));
+      drop-shadow(0 0 3px rgba(101, 245, 140, 0.55))
+      drop-shadow(0 0 7px rgba(68, 204, 68, 0.25));
   }
   .cc-complete svg {
-    width: 100%;
-    height: 100%;
+    width: 16px;
+    height: 16px;
     overflow: visible;
   }
   .cc-complete path {

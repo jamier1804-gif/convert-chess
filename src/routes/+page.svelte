@@ -294,72 +294,98 @@
         Learn the techniques that decide real games, then prove you can convert
         wins and hold draws against an engine that fights back.
       </p>
-      {#if resumeHref && !(pack && packStatus && !packExpired)}
-        <a class="pack-card" href={resumeHref}>
-          <span><strong>Your pack is half built</strong> · pick up where the scan stopped</span>
-          <span class="pack-card-go">Finish it →</span>
-        </a>
-      {:else if pack && packStatus}
-        <a class="pack-card" href="/pack">
-          <span>
-            <strong>This week’s pack</strong>
-            {#if packExpired}
-              · your new pack is ready to build
-            {:else if packStatus.finished}
-              · done, {packStatus.correct} of {packStatus.total} right
-            {:else}
-              · {packStatus.done} of {packStatus.total} done
-            {/if}
-          </span>
-          <span class="pack-card-go"
-            >{packExpired ? "Build it" : packStatus.finished ? "See it" : "Continue"} →</span
-          >
-        </a>
-      {:else}
-        <form class="pack-form" on:submit|preventDefault={submitPackForm}>
-          <p class="pack-form-title">
-            Get drills from the endgames you misplayed in your own games.
-          </p>
-          <div class="pack-form-row">
-            <div class="pack-seg" role="radiogroup" aria-label="Site">
-              <button
-                type="button"
-                class:active={packPlatform === "lichess"}
-                on:click={() => (packPlatform = "lichess")}>Lichess</button
-              >
-              <button
-                type="button"
-                class:active={packPlatform === "chesscom"}
-                on:click={() => (packPlatform = "chesscom")}>Chess.com</button
-              >
+      <div class="hero-dashboard">
+        {#if resumeHref && !(pack && packStatus && !packExpired)}
+          <a class="pack-card" href={resumeHref}>
+            <span class="pack-card-icon" aria-hidden="true">↻</span>
+            <span class="pack-card-content">
+              <span class="pack-card-head">
+                <strong>Finish building your pack</strong>
+                <span class="pack-card-count">Paused</span>
+              </span>
+              <span class="pack-card-detail">Pick up where your game scan stopped.</span>
+            </span>
+            <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
+          </a>
+        {:else if pack && packStatus}
+          <a class="pack-card" href="/pack">
+            <span class="pack-card-icon" aria-hidden="true">20</span>
+            <span class="pack-card-content">
+              <span class="pack-card-head">
+                <strong>This week’s pack</strong>
+                <span class="pack-card-count">
+                  {packExpired ? "New pack" : `${packStatus.done} / ${packStatus.total}`}
+                </span>
+              </span>
+              <span class="pack-card-detail">
+                {packExpired
+                  ? "Your next personalised drill set is ready."
+                  : packStatus.finished
+                    ? `Complete · ${packStatus.correct} correct`
+                    : "Personal drills from your games and course work."}
+              </span>
+              {#if !packExpired}
+                <span class="pack-progress" aria-hidden="true">
+                  <span style={`width: ${packStatus.total ? (packStatus.done / packStatus.total) * 100 : 0}%`}></span>
+                </span>
+              {/if}
+            </span>
+            <span class="pack-card-go"
+              >{packExpired ? "Build it" : packStatus.finished ? "Review" : "Continue"}
+              <span aria-hidden="true">→</span></span
+            >
+          </a>
+        {:else}
+          <form class="pack-form" on:submit|preventDefault={submitPackForm}>
+            <div class="pack-form-head">
+              <span class="pack-card-icon" aria-hidden="true">20</span>
+              <div>
+                <span class="pack-form-kicker">Your weekly pack</span>
+                <p class="pack-form-title">
+                  Build personal drills from the endgames you misplayed.
+                </p>
+              </div>
             </div>
-            <input
-              class="pack-input"
-              type="text"
-              placeholder="Your username"
-              autocomplete="off"
-              autocapitalize="off"
-              spellcheck="false"
-              bind:value={packUsername}
-            />
-          </div>
-          <div class="pack-form-row">
-            {#each PACK_SPEEDS as speed}
-              <label class="pack-speed">
-                <input
-                  type="checkbox"
-                  checked={packSpeeds.includes(speed)}
-                  on:change={() => togglePackSpeed(speed)}
-                />
-                <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
-              </label>
-            {/each}
-            <button class="pack-submit" type="submit">Build my pack</button>
-          </div>
-          {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
-        </form>
-      {/if}
-      <nav class="hero-links" aria-label="Homepage shortcuts">
+            <div class="pack-form-row">
+              <div class="pack-seg" role="radiogroup" aria-label="Site">
+                <button
+                  type="button"
+                  class:active={packPlatform === "lichess"}
+                  on:click={() => (packPlatform = "lichess")}>Lichess</button
+                >
+                <button
+                  type="button"
+                  class:active={packPlatform === "chesscom"}
+                  on:click={() => (packPlatform = "chesscom")}>Chess.com</button
+                >
+              </div>
+              <input
+                class="pack-input"
+                type="text"
+                placeholder="Your username"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                bind:value={packUsername}
+              />
+            </div>
+            <div class="pack-form-row">
+              {#each PACK_SPEEDS as speed}
+                <label class="pack-speed">
+                  <input
+                    type="checkbox"
+                    checked={packSpeeds.includes(speed)}
+                    on:change={() => togglePackSpeed(speed)}
+                  />
+                  <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
+                </label>
+              {/each}
+              <button class="pack-submit" type="submit">Build my pack →</button>
+            </div>
+            {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
+          </form>
+        {/if}
+        <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
           href={startedCourse ? continueLearningHref : "#courses"}
@@ -382,7 +408,8 @@
             track("secondary_cta_clicked", { cta: "how_it_works" })}
           >How it works</a
         >
-      </nav>
+        </nav>
+      </div>
     </div>
   </section>
 
@@ -561,17 +588,39 @@
     font-size: 1rem;
     line-height: 1.55;
   }
-  .pack-form {
-    max-width: 560px;
+  .hero-dashboard {
+    width: min(100%, 650px);
     margin: 24px auto 0;
-    padding: 16px;
+    padding: 12px;
     border: 1px solid #2a2928;
-    border-radius: 14px;
-    background: #121210;
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 12% 0%, rgba(68, 204, 68, 0.07), transparent 36%),
+      linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
+    box-shadow:
+      0 16px 44px rgba(0, 0, 0, 0.24),
+      inset 0 1px rgba(255, 255, 255, 0.025);
+  }
+  .pack-form {
+    padding: 6px;
     text-align: left;
   }
+  .pack-form-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pack-form-kicker {
+    display: block;
+    margin-bottom: 3px;
+    color: #65f58c;
+    font-size: 0.66rem;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
   .pack-form-title {
-    margin: 0 0 12px;
+    margin: 0;
     color: #e6e3db;
     font-size: 0.95rem;
     font-weight: 700;
@@ -584,6 +633,9 @@
   }
   .pack-form-row + .pack-form-row {
     margin-top: 12px;
+  }
+  .pack-form-head + .pack-form-row {
+    margin-top: 16px;
   }
   .pack-seg {
     display: inline-flex;
@@ -638,14 +690,24 @@
   .pack-submit {
     margin-left: auto;
     padding: 10px 16px;
-    border: none;
+    border: 1px solid #65f58c;
     border-radius: 10px;
-    background: #44cc44;
+    background: #57e07c;
     color: #071009;
     font: inherit;
     font-size: 0.9rem;
     font-weight: 850;
     cursor: pointer;
+    box-shadow: 0 0 14px rgba(68, 204, 68, 0.2);
+    transition:
+      background 0.16s ease,
+      box-shadow 0.16s ease,
+      transform 0.16s ease;
+  }
+  .pack-submit:hover {
+    background: #72f495;
+    box-shadow: 0 0 18px rgba(68, 204, 68, 0.34);
+    transform: translateY(-1px);
   }
   .pack-form-error {
     margin: 10px 0 0;
@@ -655,48 +717,132 @@
   .pack-card {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    max-width: 560px;
-    margin: 24px auto 0;
-    padding: 14px 16px;
+    gap: 14px;
+    padding: 15px;
     border-radius: 12px;
-    border: 1px solid #2a2928;
-    background: #121210;
+    border: 1px solid #302f2b;
+    background: rgba(9, 10, 8, 0.54);
     color: #b1aea6;
-    font-size: 0.92rem;
     text-decoration: none;
+    transition:
+      border-color 0.16s ease,
+      background 0.16s ease,
+      transform 0.16s ease;
   }
-  .pack-card strong {
+  .pack-card-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(101, 245, 140, 0.5);
+    border-radius: 11px;
+    background: rgba(68, 204, 68, 0.09);
+    color: #72f495;
+    font-size: 0.76rem;
+    font-weight: 950;
+    box-shadow:
+      inset 0 0 10px rgba(68, 204, 68, 0.08),
+      0 0 12px rgba(68, 204, 68, 0.14);
+  }
+  .pack-card-content {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+  }
+  .pack-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pack-card-head strong {
     color: #f2f0ec;
+    font-size: 0.94rem;
+  }
+  .pack-card-count {
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #23231f;
+    color: #aaa79f;
+    font-size: 0.67rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .pack-card-detail {
+    color: #8f8c85;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .pack-progress {
+    width: 100%;
+    height: 3px;
+    margin-top: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #292823;
+  }
+  .pack-progress > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: #65f58c;
+    box-shadow: 0 0 8px rgba(68, 204, 68, 0.7);
   }
   .pack-card-go {
-    color: #44cc44;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: rgba(68, 204, 68, 0.09);
+    color: #72f495;
+    font-size: 0.8rem;
     font-weight: 850;
+    white-space: nowrap;
   }
   .pack-card:hover {
-    border-color: #3a3833;
+    border-color: rgba(101, 245, 140, 0.45);
+    background: rgba(13, 16, 12, 0.76);
+    transform: translateY(-1px);
   }
   @media (max-width: 520px) {
     .pack-submit {
       width: 100%;
       margin-left: 0;
     }
+    .pack-card {
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .pack-card-content {
+      flex-basis: calc(100% - 52px);
+    }
+    .pack-card-go {
+      margin-left: 52px;
+    }
+    .hero-link {
+      flex-basis: 100%;
+    }
   }
   .hero-links {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0 0;
+    gap: 8px;
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #292823;
   }
   .hero-link {
+    flex: 1 1 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 38px;
-    padding: 0 16px;
+    min-height: 40px;
+    padding: 0 14px;
     border: 1px solid;
     border-radius: 10px;
     font-size: 0.88rem;
