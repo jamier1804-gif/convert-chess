@@ -42,8 +42,8 @@ function validDrill(d: any): boolean {
 }
 
 /** The drills, if the whole list is a valid pack; otherwise null. */
-export function validatePackDrills(value: unknown): PackDrill[] | null {
-  if (!Array.isArray(value) || value.length === 0 || value.length > PACK_SIZE) return null;
+export function validatePackDrills(value: unknown, maxSize: number = PACK_SIZE): PackDrill[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > maxSize) return null;
   if (JSON.stringify(value).length > MAX_PACK_BYTES) return null;
   const ids = new Set<string>();
   for (const d of value) {

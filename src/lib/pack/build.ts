@@ -111,12 +111,15 @@ export interface PackInputs {
   focus: PackDrill[];
 }
 
-/** The week's drills: up to 10 game, up to 5 site, focus drills to fill 20. */
-export function assembleDrills({ carryOver, games, site, focus }: PackInputs): PackDrill[] {
+/**
+ * The week's drills: up to 10 game, up to 5 site, focus drills to fill
+ * `size` (20 for Premium). A smaller free pack fills from games first.
+ */
+export function assembleDrills({ carryOver, games, site, focus }: PackInputs, size: number = PACK_SIZE): PackDrill[] {
   const taken = new Set<string>();
-  const gamePick = uniqueById([...carryOver, ...games], taken, PACK_GAME_SLOTS);
-  const sitePick = uniqueById(site, taken, PACK_SITE_SLOTS);
-  const focusPick = uniqueById(focus, taken, PACK_SIZE - gamePick.length - sitePick.length);
+  const gamePick = uniqueById([...carryOver, ...games], taken, Math.min(PACK_GAME_SLOTS, size));
+  const sitePick = uniqueById(site, taken, Math.min(PACK_SITE_SLOTS, size - gamePick.length));
+  const focusPick = uniqueById(focus, taken, size - gamePick.length - sitePick.length);
   return interleave({ game: gamePick, site: sitePick, focus: focusPick });
 }
 

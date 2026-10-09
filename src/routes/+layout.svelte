@@ -78,6 +78,7 @@
   const PUBLIC_ROUTES = new Set([
     '/',
     '/train',
+    '/pack',
     '/pricing',
     '/privacy',
     '/terms',

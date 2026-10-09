@@ -6,24 +6,28 @@
   // when they come back after that.
   //
   // ?platform=&username=&speeds= (from the homepage form) builds straight away.
+  // Signed out, the same form runs just the game scan and shows what it found;
+  // signing in then saves the pack from the cached scan without rescanning.
+  // Free accounts get FREE_PACK_SIZE drills, Premium PACK_SIZE.
   import { onMount } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
-  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
+  import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL } from '$lib/endgame/categories';
   import { KIND_LABEL } from '$lib/training/drills';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
   import { describeWhen, isPackExpired, packProgress } from '$lib/pack/build';
-  import { buildPack, fetchCurrentPack, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
-  import { PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
+  import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
+  import { FREE_PACK_SIZE, PACK_GAME_SLOTS, PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
   import '$lib/styles/theme.css';
 
-  type Phase = 'loading' | 'form' | 'building' | 'ready' | 'error';
+  type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'error';
   let phase: Phase = 'loading';
 
   let pack: TrainingPack | null = null;
@@ -36,6 +40,9 @@
   let scanDone = 0;
   let scanTotal = 0;
   let errorText = '';
+  // Signed-out scan result: the game drills it found and how many endgames it checked.
+  let previewGames: PackDrill[] = [];
+  let previewEndgames = 0;
 
   const STAGE_TEXT: Record<BuildStage, string> = {
     games: 'Getting your games',
@@ -45,6 +52,7 @@
     save: 'Saving your training pack',
   };
   const STAGES: BuildStage[] = ['games', 'scan', 'site', 'focus', 'save'];
+  const GUEST_STAGES: BuildStage[] = ['games', 'scan'];
 
   function waitForAuth(): Promise<void> {
     if (!get(authLoading)) return Promise.resolve();
@@ -77,6 +85,36 @@
     return 'Something went wrong building your training pack. Try again.';
   }
 
+  function onBuildProgress(s: BuildStage, done?: number, total?: number) {
+    stage = s;
+    if (s === 'scan') { scanDone = done ?? 0; scanTotal = total ?? 0; }
+  }
+
+  async function preview(account: PackAccount) {
+    phase = 'building';
+    stage = 'games';
+    scanDone = 0;
+    scanTotal = 0;
+    track('pack_preview_started', { platform: account.platform, speeds: account.speeds });
+    try {
+      const { candidates, games } = await scanGames(account, onBuildProgress);
+      previewGames = games;
+      previewEndgames = candidates.length;
+      track('pack_preview_shown', { endgames: candidates.length, from_games: games.length });
+      phase = 'preview';
+    } catch (e) {
+      formError = errorMessage(e, account);
+      track('pack_preview_failed', { code: e instanceof PackBuildError ? e.code : 'unknown' });
+      phase = 'form';
+    }
+  }
+
+  function requestSignIn() {
+    awaitingSignIn = true;
+    track('authentication_prompted', { trigger: 'pack_preview' });
+    showSignInModal();
+  }
+
   async function build(account: PackAccount | null) {
     phase = 'building';
     stage = 'games';
@@ -84,10 +122,7 @@
     scanTotal = 0;
     track('pack_build_started', { platform: account?.platform ?? null, speeds: account?.speeds ?? [] });
     try {
-      pack = await buildPack(account, pack, (s, done, total) => {
-        stage = s;
-        if (s === 'scan') { scanDone = done ?? 0; scanTotal = total ?? 0; }
-      });
+      pack = await buildPack(account, pack, onBuildProgress, get(isPremium) ? PACK_SIZE : FREE_PACK_SIZE);
       const games = pack.drills.filter((d) => d.meta.source === 'game').length;
       track('pack_built', { drills: pack.drills.length, from_games: games, weakness: pack.weakness });
       phase = 'ready';
@@ -101,7 +136,29 @@
 
   function submit() {
     const account = accountFromForm();
-    if (account) void build(account);
+    if (!account) return;
+    if (get(currentUser)) { void build(account); return; }
+    // Keep the account in the URL so signing in (including a Google
+    // redirect) comes back here and builds from the cached scan.
+    const params = new URLSearchParams({ platform: account.platform, username: account.username, speeds: account.speeds.join(',') });
+    void goto(`/pack?${params}`, { replaceState: true, noScroll: true, keepFocus: true });
+    void preview(account);
+  }
+
+  function buildWithoutGames() {
+    if (get(currentUser)) void build(null);
+    else requestSignIn();
+  }
+
+  /** Fill the form from ?platform=&username=&speeds=; true if a username was given. */
+  function fillFormFromParams(params: URLSearchParams): boolean {
+    const name = params.get('username');
+    if (!name) return false;
+    platform = params.get('platform') === 'chesscom' ? 'chesscom' : 'lichess';
+    username = name;
+    const picked = (params.get('speeds') ?? '').split(',') as PackSpeed[];
+    speeds = PACK_SPEEDS.filter((s) => picked.includes(s));
+    return true;
   }
 
   function changeAccount() {
@@ -116,7 +173,17 @@
   async function start() {
     phase = 'loading';
     await waitForAuth();
-    if (!get(currentUser)) { awaitingSignIn = true; phase = 'form'; return; }
+    const params = get(page).url.searchParams;
+    const user = get(currentUser);
+    if (!user) {
+      if (fillFormFromParams(params)) {
+        const account = accountFromForm();
+        if (account) { await preview(account); return; }
+      }
+      phase = 'form';
+      return;
+    }
+    if (!get(tierState).loaded) await loadUserTier(user.id);
 
     try {
       pack = await fetchCurrentPack();
@@ -126,18 +193,12 @@
       return;
     }
 
-    const params = get(page).url.searchParams;
     if (params.get('change') === '1') {
       changeAccount();
       await goto('/pack', { replaceState: true, noScroll: true, keepFocus: true });
       return;
     }
-    const fromHome = params.get('username');
-    if (fromHome) {
-      platform = params.get('platform') === 'chesscom' ? 'chesscom' : 'lichess';
-      username = fromHome;
-      const picked = (params.get('speeds') ?? '').split(',') as PackSpeed[];
-      speeds = PACK_SPEEDS.filter((s) => picked.includes(s));
+    if (fillFormFromParams(params)) {
       await goto('/pack', { replaceState: true, noScroll: true, keepFocus: true });
       submit();
       return;
@@ -208,6 +269,7 @@
   }
 
   $: progress = pack ? packProgress(pack) : null;
+  $: previewOverFree = previewGames.length > FREE_PACK_SIZE && !$isPremium;
   $: fromGames = pack ? pack.drills.filter((d) => d.meta.source === 'game').length : 0;
 </script>
 
@@ -226,7 +288,9 @@
     <h1>Your weekly training pack</h1>
     <p class="lead">We look through your recent games for endgames you should have won or held.</p>
     <p class="lead">Each one becomes a drill, along with positions you missed here and practice on your weakest endgame type.</p>
-    <p class="lead">You get {PACK_SIZE} drills a week.</p>
+    <p class="lead">
+      {#if $isPremium}You get {PACK_SIZE} drills a week.{:else}Free training packs have {FREE_PACK_SIZE} drills a week; Premium packs have {PACK_SIZE}.{/if}
+    </p>
 
     <form class="form" on:submit|preventDefault={submit}>
       <div class="seg" role="radiogroup" aria-label="Site">
@@ -258,12 +322,12 @@
       {#if formError}<p class="form-error">{formError}</p>{/if}
       <button class="cta" type="submit">Build my training pack</button>
     </form>
-    <button class="link" on:click={() => build(null)}>Build a training pack without my games</button>
+    <button class="link" on:click={buildWithoutGames}>Build a training pack without my games</button>
 
   {:else if phase === 'building'}
-    <h1>Building your training pack</h1>
+    <h1>{$currentUser ? 'Building your training pack' : 'Scanning your games'}</h1>
     <ol class="stages">
-      {#each STAGES as s, i}
+      {#each $currentUser ? STAGES : GUEST_STAGES as s, i}
         <li class:done={STAGES.indexOf(stage) > i} class:current={stage === s}>
           <span class="stage-mark">{STAGES.indexOf(stage) > i ? '✓' : i + 1}</span>
           <span>
@@ -275,6 +339,45 @@
     </ol>
     <p class="muted">The scan runs on your device and can take up to a minute.</p>
     <p class="muted">If you leave, it carries on from here next time.</p>
+
+  {:else if phase === 'preview'}
+    <span class="eyebrow">Scan complete</span>
+    {#if previewGames.length}
+      <h1 class="preview-title">
+        {previewGames.length} {previewGames.length === 1 ? 'endgame' : 'endgames'} you could have played better
+      </h1>
+      <p class="lead">Each one becomes a drill: you replay the position against the engine and go for the result you missed.</p>
+      <ol class="drills preview-drills">
+        {#each previewGames.slice(0, PACK_GAME_SLOTS) as d, i (d.id)}
+          <li data-kind={d.kind}>
+            <span class="drill-num">{i + 1}</span>
+            <span class="drill-text">
+              <span class="drill-topline">
+                <strong>{KIND_LABEL[d.kind]}</strong>
+                <span class="source-pill game-source">{CATEGORY_LABEL[d.meta.category]}</span>
+              </span>
+              <span class="muted">{sourceText(d)}</span>
+            </span>
+          </li>
+        {/each}
+      </ol>
+      {#if previewOverFree}
+        <p class="upsell">
+          Free training packs drill {FREE_PACK_SIZE} of these a week.
+          <a href="/pricing">Premium</a> drills up to {PACK_GAME_SLOTS} from your games in a {PACK_SIZE}-drill pack.
+        </p>
+      {/if}
+    {:else}
+      <h1 class="preview-title">No clear endgame mistakes in your recent games</h1>
+      <p class="lead">
+        {previewEndgames
+          ? `We checked ${previewEndgames} ${previewEndgames === 1 ? 'endgame' : 'endgames'} from games you didn’t win and didn’t find one move that threw it away.`
+          : 'None of your recent games that you didn’t win reached an endgame.'}
+      </p>
+      <p class="lead">Your training pack will focus on your weakest endgame type instead.</p>
+    {/if}
+    <p class="lead preview-signin">Sign in to save your training pack and start the drills. It’s free.</p>
+    <button class="cta" on:click={requestSignIn}>Sign in to start training →</button>
 
   {:else if phase === 'error'}
     <h1>Couldn’t build your training pack</h1>
@@ -319,6 +422,12 @@
           <span>{pack.username ? 'Change username' : 'Connect username'}</span>
         </button>
       </div>
+      {#if !$isPremium}
+        <p class="upsell">
+          Free training packs have {FREE_PACK_SIZE} drills a week.
+          <a href="/pricing">Premium packs have {PACK_SIZE}</a>, with up to {PACK_GAME_SLOTS} from your own games.
+        </p>
+      {/if}
     </section>
 
     <details class="drill-details">
@@ -422,6 +531,12 @@
   }
   .speed input:focus-visible + .speed-checkbox { outline: 2px solid #65f58c; outline-offset: 2px; }
   .form-error { color: #f87171; font-size: 0.9rem; margin: 0; }
+
+  .preview-title { margin-top: 9px; }
+  .drills.preview-drills { margin: 22px 0; padding: 0; }
+  .preview-signin { margin-top: 20px; color: #e6e3db; }
+  .upsell { margin: 18px 0 0; color: #a8a49c; font-size: 0.88rem; line-height: 1.5; }
+  .upsell a { color: #72f495; font-weight: 800; }
 
   .cta {
     display: inline-block; align-self: flex-start; margin-top: 8px; padding: 13px 20px; border-radius: 12px;

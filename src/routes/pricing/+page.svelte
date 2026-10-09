@@ -79,17 +79,19 @@
   const FEATURES = [
     'Every guided course and lesson as the library grows',
     'Every unguided course test and engine-backed practice position',
+    'A 20-drill weekly training pack built from your own games',
     'Detailed weakness diagnosis with technique-level recommendations',
     'Unlimited runs across all five pressure-training modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
   // Side-by-side comparison rows. Keep in sync with the free run cap in
-  // src/lib/server/quotas.ts (LIMITS.free.arcade_run).
+  // src/lib/server/quotas.ts (LIMITS.free.arcade_run) and the pack sizes in
+  // src/lib/pack/types.ts (FREE_PACK_SIZE / PACK_SIZE).
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Guided course library', free: 'Basic Checkmates', premium: 'Every course as released' },
     { feature: 'Course tests', free: 'Basic Checkmates', premium: 'Every course' },
-    { feature: 'Weekly training pack', free: 'Included', premium: 'Included' },
+    { feature: 'Weekly training pack', free: '5 drills', premium: '20 drills' },
     { feature: 'Weakness diagnosis', free: 'Basic', premium: 'Detailed, by technique' },
     { feature: 'Pressure-training runs', free: '5 per mode / day', premium: 'Unlimited' },
     { feature: 'Progress across devices', free: 'Included', premium: 'Included' },
@@ -202,7 +204,7 @@
     </p>
     <p>
       The free tier includes the complete Basic Checkmates course and its final
-      test, a weekly training pack, synced progress, and five daily runs in each
+      test, a 5-drill weekly training pack, synced progress, and five daily runs in each
       pressure-training mode, so you can judge the teaching before committing.
     </p>
   </section>
@@ -211,7 +213,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The complete Basic Checkmates course and its final test, a weekly training pack, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
+      <dd>The complete Basic Checkmates course and its final test, a 5-drill weekly training pack, five runs in every pressure mode each day, synced progress, and basic stats.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>

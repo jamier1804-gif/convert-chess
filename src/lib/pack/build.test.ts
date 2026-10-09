@@ -11,7 +11,7 @@ import {
   pickWeakness,
 } from './build';
 import { validatePackDrills } from './validate';
-import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
+import { FREE_PACK_SIZE, PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
 
 const FEN = '8/8/8/4k3/8/8/4P3/4K3 w - - 0 1';
 
@@ -55,6 +55,23 @@ describe('assembleDrills', () => {
     expect(ids).toContain('old');
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).not.toContain('g9'); // 10 game slots: old + g0..g8
+  });
+
+  it('fills a free-sized pack from games first', () => {
+    const out = assembleDrills(
+      { carryOver: [], games: many('g', 'game', 12), site: many('s', 'site', 3), focus: many('f', 'focus', 30) },
+      FREE_PACK_SIZE,
+    );
+    expect(out).toHaveLength(FREE_PACK_SIZE);
+    expect(out.every((d) => d.meta.source === 'game')).toBe(true);
+  });
+
+  it('tops up a free-sized pack with site misses, then focus drills', () => {
+    const out = assembleDrills(
+      { carryOver: [], games: many('g', 'game', 2), site: many('s', 'site', 2), focus: many('f', 'focus', 30) },
+      FREE_PACK_SIZE,
+    );
+    expect(out.map((d) => d.meta.source).sort()).toEqual(['focus', 'game', 'game', 'site', 'site']);
   });
 });
 
@@ -140,6 +157,11 @@ describe('validatePackDrills', () => {
     expect(validatePackDrills(many('x', 'focus', PACK_SIZE + 1))).toBeNull();
     expect(validatePackDrills([{ ...drill('a', 'game'), openingUci: 'zz' }])).toBeNull();
     expect(validatePackDrills(many('x', 'focus', 3))).toHaveLength(3);
+  });
+
+  it('honours a smaller max size', () => {
+    expect(validatePackDrills(many('x', 'focus', FREE_PACK_SIZE + 1), FREE_PACK_SIZE)).toBeNull();
+    expect(validatePackDrills(many('x', 'focus', FREE_PACK_SIZE), FREE_PACK_SIZE)).toHaveLength(FREE_PACK_SIZE);
   });
 });
 

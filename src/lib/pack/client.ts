@@ -74,49 +74,64 @@ async function siteMissDrills(): Promise<PackDrill[]> {
   }));
 }
 
+type OnProgress = (stage: BuildStage, done?: number, total?: number) => void;
+
 /**
- * Build and store a new pack. `account` is null when the player hasn't
- * linked a username — the pack is then site misses + focus drills only.
+ * Pull the account's games and scan them with the local engine. Works signed
+ * out, so a visitor can see what it finds before making an account. Progress
+ * is cached in the browser, so a later buildPack() for the same account (say,
+ * right after signing in) reuses it instead of scanning again.
+ */
+export async function scanGames(
+  account: PackAccount,
+  onProgress: OnProgress = () => {},
+): Promise<{ candidates: EndgameSweepCandidate[]; games: PackDrill[] }> {
+  const key = accountKey(account.platform, account.username, account.speeds);
+  const progress = loadScanProgress(key) ?? { account: key, savedAt: Date.now(), candidates: [], scanned: {} };
+  onProgress('games');
+  if (!progress.candidates.length) {
+    progress.candidates = await importGames(account);
+    saveScanProgress(progress);
+  }
+  const candidates = progress.candidates;
+
+  const todo = candidates.filter((c) => !(candidateId(c) in progress.scanned));
+  const already = candidates.length - todo.length;
+  if (todo.length) {
+    onProgress('scan', already, candidates.length);
+    const { client, ready } = getSharedStockfish();
+    await ready;
+    await sweepEndgames(todo, client, {
+      onProgress: (done) => onProgress('scan', already + done, candidates.length),
+      onScanned: (i, found) => {
+        progress.scanned[candidateId(todo[i])] = found;
+        progress.savedAt = Date.now();
+        saveScanProgress(progress);
+      },
+    });
+  }
+  const games = candidates
+    .map((c) => progress.scanned[candidateId(c)])
+    .filter((r): r is NonNullable<typeof r> => !!r)
+    .map(gameDrillFrom)
+    .filter((d): d is PackDrill => !!d);
+  return { candidates, games };
+}
+
+/**
+ * Build and store a new pack of up to `size` drills (FREE_PACK_SIZE for free
+ * accounts). `account` is null when the player hasn't linked a username —
+ * the pack is then site misses + focus drills only.
  */
 export async function buildPack(
   account: PackAccount | null,
   previous: TrainingPack | null,
-  onProgress: (stage: BuildStage, done?: number, total?: number) => void = () => {},
+  onProgress: OnProgress = () => {},
+  size: number = PACK_SIZE,
 ): Promise<TrainingPack> {
   let candidates: EndgameSweepCandidate[] = [];
   let games: PackDrill[] = [];
-  if (account) {
-    // Resume an interrupted build for the same account instead of starting over.
-    const key = accountKey(account.platform, account.username, account.speeds);
-    const progress = loadScanProgress(key) ?? { account: key, savedAt: Date.now(), candidates: [], scanned: {} };
-    onProgress('games');
-    if (!progress.candidates.length) {
-      progress.candidates = await importGames(account);
-      saveScanProgress(progress);
-    }
-    candidates = progress.candidates;
-
-    const todo = candidates.filter((c) => !(candidateId(c) in progress.scanned));
-    const already = candidates.length - todo.length;
-    if (todo.length) {
-      onProgress('scan', already, candidates.length);
-      const { client, ready } = getSharedStockfish();
-      await ready;
-      await sweepEndgames(todo, client, {
-        onProgress: (done) => onProgress('scan', already + done, candidates.length),
-        onScanned: (i, found) => {
-          progress.scanned[candidateId(todo[i])] = found;
-          progress.savedAt = Date.now();
-          saveScanProgress(progress);
-        },
-      });
-    }
-    games = candidates
-      .map((c) => progress.scanned[candidateId(c)])
-      .filter((r): r is NonNullable<typeof r> => !!r)
-      .map(gameDrillFrom)
-      .filter((d): d is PackDrill => !!d);
-  }
+  if (account) ({ candidates, games } = await scanGames(account, onProgress));
 
   onProgress('site');
   const site = await siteMissDrills();
@@ -130,12 +145,12 @@ export async function buildPack(
       .concat(candidates.map((c) => c.category)),
     previous?.weakness ?? 'rook',
   );
-  const focus: PackDrill[] = (await sampleDrills(weakness, PACK_SIZE)).map((d) => ({
+  const focus: PackDrill[] = (await sampleDrills(weakness, size)).map((d) => ({
     ...d,
     meta: { source: 'focus', category: weakness },
   }));
 
-  const drills = assembleDrills({ carryOver, games, site, focus });
+  const drills = assembleDrills({ carryOver, games, site, focus }, size);
   if (!drills.length) throw new PackBuildError('empty');
 
   onProgress('save');

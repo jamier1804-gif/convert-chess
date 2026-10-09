@@ -3,10 +3,13 @@
 // Pulls the player's recent games and returns the endgame portions of the
 // ones they didn't win. Runs server-side because Lichess's export API needs a
 // User-Agent browsers can't set. The engine scan happens in the browser.
+//
+// Open to signed-out visitors so they can see what the scan finds before
+// creating an account; they're rate-limited by IP instead of user id.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { requireUser } from '$lib/server/auth';
+import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { asPackSpeeds, importEndgameCandidates, USERNAME_RE } from '$lib/import';
 import type { Platform } from '$lib/import/types';
@@ -16,8 +19,8 @@ import type { Platform } from '$lib/import/types';
 const RATE_LIMIT = 6;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 
-export const POST: RequestHandler = async ({ request }) => {
-  const user = await requireUser(request);
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+  const user = await getUserFromRequest(request);
   const body = await request.json().catch(() => null);
   const username = typeof body?.username === 'string' ? body.username.trim() : '';
   const platform: Platform = body?.platform === 'chesscom' ? 'chesscom' : 'lichess';
@@ -25,7 +28,8 @@ export const POST: RequestHandler = async ({ request }) => {
 
   if (!USERNAME_RE.test(username)) return json({ error: 'bad_username' }, { status: 400 });
   if (!speeds.length) return json({ error: 'no_speeds' }, { status: 400 });
-  if (!checkRateLimit(`import:${user.id}`, RATE_LIMIT, RATE_WINDOW_MS)) {
+  const limitKey = user ? `import:${user.id}` : `import:ip:${getClientAddress()}`;
+  if (!checkRateLimit(limitKey, RATE_LIMIT, RATE_WINDOW_MS)) {
     return json({ error: 'rate_limited' }, { status: 429 });
   }
 

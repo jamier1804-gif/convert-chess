@@ -2,7 +2,8 @@
 // POST /api/pack { platform?, username?, speeds, weakness, drills } → { pack }
 //
 // The browser builds the drills (the game scan needs its engine); the server
-// checks their shape and stores them with a one-week expiry.
+// checks their shape, trims a free account's pack to FREE_PACK_SIZE, and
+// stores them with a one-week expiry.
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -10,7 +11,8 @@ import { requireUser } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { latestPack, packsDb, PACK_COLUMNS, toPack } from '$lib/server/packs';
 import { validatePackDrills } from '$lib/pack/validate';
-import { PACK_DAYS } from '$lib/pack/types';
+import { FREE_PACK_SIZE, PACK_DAYS } from '$lib/pack/types';
+import { getEffectiveTier } from '$lib/server/quotas';
 import { asEndgameCategory } from '$lib/endgame/categories';
 import { asPackSpeeds, USERNAME_RE } from '$lib/import';
 
@@ -24,8 +26,11 @@ export const POST: RequestHandler = async ({ request }) => {
   if (!checkRateLimit(`pack:${user.id}`, 10, 60 * 60 * 1000)) throw error(429, 'Too many new packs — try again later.');
 
   const body = await request.json().catch(() => null);
-  const drills = validatePackDrills(body?.drills);
-  if (!drills) throw error(400, 'invalid drills');
+  const valid = validatePackDrills(body?.drills);
+  if (!valid) throw error(400, 'invalid drills');
+  // The client builds a free-sized pack already; this keeps a stale or
+  // modified client from storing a full one.
+  const drills = (await getEffectiveTier(user.id)) === 'premium' ? valid : valid.slice(0, FREE_PACK_SIZE);
   const weakness = asEndgameCategory(body?.weakness);
   if (!weakness) throw error(400, 'invalid weakness');
   const platform = body?.platform === 'lichess' || body?.platform === 'chesscom' ? body.platform : null;

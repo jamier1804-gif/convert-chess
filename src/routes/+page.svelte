@@ -21,7 +21,7 @@
   import { fetchCurrentPack } from "$lib/pack/client";
   import { isPackExpired, packProgress } from "$lib/pack/build";
   import { unfinishedScan } from "$lib/pack/scanCache";
-  import type { TrainingPack } from "$lib/pack/types";
+  import { FREE_PACK_SIZE, PACK_SIZE, type TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -310,7 +310,7 @@
           </a>
         {:else if pack && packStatus}
           <a class="pack-card" href="/pack">
-            <span class="pack-card-icon" aria-hidden="true">20</span>
+            <span class="pack-card-icon" aria-hidden="true">{packStatus.total}</span>
             <span class="pack-card-content">
               <span class="pack-card-head">
                 <strong>This week’s training pack</strong>
@@ -343,7 +343,7 @@
         {:else}
           <form class="pack-form" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
-              <span class="pack-card-icon" aria-hidden="true">20</span>
+              <span class="pack-card-icon" aria-hidden="true">{$isPremium ? PACK_SIZE : FREE_PACK_SIZE}</span>
               <div>
                 <span class="pack-form-kicker">Your weekly training pack</span>
                 <p class="pack-form-title">
