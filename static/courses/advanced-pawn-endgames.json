@@ -18243,7 +18243,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Both sides have a queen: a draw.\n\nThat is the Réti manoeuvre: move the king diagonally, so one move keeps two threats alive.\n\nIn an endgame the king can make several threats and take several paths to the same goal.",
+      "completionText": "Both sides have a queen: a draw.\n\nThat is the Réti manoeuvre: move the king diagonally, so one move keeps two threats alive.\n\nThe route g7, f6, e5 is the heart of it.\n\nIn an endgame the king can make several threats and take several paths to the same goal.",
       "sequenceId": "reti-1",
       "sequenceIndex": 5,
       "sequenceCount": 7,

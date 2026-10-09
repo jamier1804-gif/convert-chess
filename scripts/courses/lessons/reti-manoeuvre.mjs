@@ -141,7 +141,7 @@ export const retiScenes = [
       11: go('c7', 'c8'),
     },
     refutations: { 1: refuteC7 },
-    completionText: paragraphs('Both sides have a queen: a draw.', 'That is the Réti manoeuvre: move the king diagonally, so one move keeps two threats alive.', 'In an endgame the king can make several threats and take several paths to the same goal.'),
+    completionText: paragraphs('Both sides have a queen: a draw.', 'That is the Réti manoeuvre: move the king diagonally, so one move keeps two threats alive.', 'The route g7, f6, e5 is the heart of it.', 'In an endgame the king can make several threats and take several paths to the same goal.'),
   },
   {
     id: 'reti-6',
