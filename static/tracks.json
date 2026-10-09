@@ -190,7 +190,8 @@
           "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
           "lineIds": [
             "rook-passive-1",
-            "rook-lucena-1"
+            "rook-lucena-1",
+            "rook-philidor-1"
           ],
           "levels": [
             {
@@ -204,10 +205,15 @@
               "title": "Lucena Position",
               "description": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
               "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1"
+            },
+            {
+              "id": "rook-philidor-1",
+              "title": "Philidor Position",
+              "description": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
+              "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1"
             }
           ],
           "plannedLessons": [
-            "Philidor Position",
             "Pawn on the 7th Rank"
           ]
         }

@@ -5,7 +5,8 @@
   "description": "The essential winning and drawing setups for rook-and-pawn endings.",
   "learnLineIds": [
     "rook-passive-1",
-    "rook-lucena-1"
+    "rook-lucena-1",
+    "rook-philidor-1"
   ],
   "lines": [
     {
@@ -2476,6 +2477,880 @@
       "sequenceId": "rook-lucena-1",
       "sequenceIndex": 6,
       "sequenceCount": 6,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-philidor-1",
+      "name": "Philidor Position",
+      "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
+      "distinctnessNote": "Experiment: the natural check Rd8+ lets Black’s king step forward to e3. Black threatens to trade rooks, its king gets in front of the pawn, and Black wins.",
+      "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "loss",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd8+",
+          "moveUci": "h8d8",
+          "fenBefore": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
+          "fenAfter": "3R4/8/8/8/3kp3/8/r7/4K3 b - - 1 1",
+          "acceptedMoves": [
+            "h8d8"
+          ],
+          "coachText": "Welcome to the Philidor Position, the must-know drawing method in rook endings.\n\nThis time you are the defender: White is a pawn down and trying to draw.\n\nBlack’s king and pawn have not reached your third rank yet, and your king stands on the queening square.\n\nPhilidor is a defensive technique designed to stop Black reaching Lucena.\n\nFirst, test the natural active move.\n\nPlay Rd8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "d8",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "e3",
+                "color": "red"
+              }
+            ],
+            "note": "Red is e3, where Black’s king steps after the check."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke3",
+          "moveUci": "d4e3",
+          "fenBefore": "3R4/8/8/8/3kp3/8/r7/4K3 b - - 1 1",
+          "fenAfter": "3R4/8/8/8/4p3/4k3/r7/4K3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "e1f1",
+          "fenBefore": "3R4/8/8/8/4p3/4k3/r7/4K3 w - - 2 2",
+          "fenAfter": "3R4/8/8/8/4p3/4k3/r7/5K2 b - - 3 2",
+          "acceptedMoves": [
+            "e1f1"
+          ],
+          "coachText": "Black’s king stepped forward to e3, in front of its pawn.\n\nNow Black threatens to bring its rook to a1 and force a rook trade, and that pawn ending wins for Black.\n\nStep your king aside.\n\nPlay Kf1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "f1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is a1, where Black’s rook comes to offer the trade."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra1+",
+          "moveUci": "a2a1",
+          "fenBefore": "3R4/8/8/8/4p3/4k3/r7/5K2 b - - 3 2",
+          "fenAfter": "3R4/8/8/8/4p3/4k3/8/r4K2 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "f1g2",
+          "fenBefore": "3R4/8/8/8/4p3/4k3/8/r4K2 w - - 4 3",
+          "fenAfter": "3R4/8/8/8/4p3/4k3/6K1/r7 b - - 5 3",
+          "acceptedMoves": [
+            "f1g2"
+          ],
+          "coachText": "Black checked, and your king is being driven away from the pawn.\n\nPlay Kg2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f1",
+                "to": "g2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ke2",
+          "moveUci": "e3e2",
+          "fenBefore": "3R4/8/8/8/4p3/4k3/6K1/r7 b - - 5 3",
+          "fenAfter": "3R4/8/8/8/4p3/8/4k1K1/r7 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kg3",
+          "moveUci": "g2g3",
+          "fenBefore": "3R4/8/8/8/4p3/8/4k1K1/r7 w - - 6 4",
+          "fenAfter": "3R4/8/8/8/4p3/6K1/4k3/r7 b - - 7 4",
+          "acceptedMoves": [
+            "g2g3"
+          ],
+          "coachText": "Black’s king is now in front of the pawn, heading for a Lucena position.\n\nPlay Kg3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "g3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "e1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the queening square."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "e3",
+          "moveUci": "e4e3",
+          "fenBefore": "3R4/8/8/8/4p3/6K1/4k3/r7 b - - 7 4",
+          "fenAfter": "3R4/8/8/8/8/4p1K1/4k3/r7 w - - 0 5"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Black wins.\n\nThe check was activity without a barrier: it pushed Black’s king exactly where it wanted to go.\n\nDo not let the attacker reach Lucena.",
+      "sequenceId": "rook-philidor-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 4,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-philidor-2",
+      "name": "Philidor Position",
+      "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
+      "distinctnessNote": "The Philidor defence: Rh3 puts the rook on the third rank so Black’s king cannot cross. White slides along the rank while Black shuffles; after ...e3, Rh8 and checks from behind give a draw.",
+      "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "h8h3",
+          "fenBefore": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
+          "fenAfter": "8/8/8/8/3kp3/7R/r7/4K3 b - - 1 1",
+          "acceptedMoves": [
+            "h8h7",
+            "h8h6",
+            "h8h5",
+            "h8h3",
+            "h8g8",
+            "h8e8",
+            "h8c8",
+            "h8b8",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Same position.\n\nThe clean solution is to cut Black’s king off on your third rank.\n\nWith your rook on the third rank, Black’s king cannot cross it, so it can never get in front of its pawn.\n\nPlay Rh3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "h3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "d3",
+                "color": "blue"
+              },
+              {
+                "square": "f3",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows third-rank squares Black’s king cannot cross to."
+          },
+          "refutations": {
+            "h8d8": {
+              "text": "You tested this already.\n\nThe check lets Black’s king step forward to e3, and Black wins.",
+              "reply": "d4e3"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rb2",
+          "moveUci": "a2b2",
+          "fenBefore": "8/8/8/8/3kp3/7R/r7/4K3 b - - 1 1",
+          "fenAfter": "8/8/8/8/3kp3/7R/1r6/4K3 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rg3",
+          "moveUci": "h3g3",
+          "fenBefore": "8/8/8/8/3kp3/7R/1r6/4K3 w - - 2 2",
+          "fenAfter": "8/8/8/8/3kp3/6R1/1r6/4K3 b - - 3 2",
+          "acceptedMoves": [
+            "h3h5",
+            "h3h6",
+            "h3h7",
+            "h3h8",
+            "h3g3",
+            "h3a3",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Black shuffles its rook.\n\nJust slide along the third rank: the exact file does not matter, the rank does.\n\nPlay Rg3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "g3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc2",
+          "moveUci": "b2c2",
+          "fenBefore": "8/8/8/8/3kp3/6R1/1r6/4K3 b - - 3 2",
+          "fenAfter": "8/8/8/8/3kp3/6R1/2r5/4K3 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rh3",
+          "moveUci": "g3h3",
+          "fenBefore": "8/8/8/8/3kp3/6R1/2r5/4K3 w - - 4 3",
+          "fenAfter": "8/8/8/8/3kp3/7R/2r5/4K3 b - - 5 3",
+          "acceptedMoves": [
+            "g3g5",
+            "g3g6",
+            "g3g7",
+            "g3g8",
+            "g3h3",
+            "g3b3",
+            "g3a3",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Black shuffles again.\n\nStay on the third rank.\n\nPlay Rh3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g3",
+                "to": "h3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "e3",
+          "moveUci": "e4e3",
+          "fenBefore": "8/8/8/8/3kp3/7R/2r5/4K3 b - - 5 3",
+          "fenAfter": "8/8/8/8/3k4/4p2R/2r5/4K3 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rh8",
+          "moveUci": "h3h8",
+          "fenBefore": "8/8/8/8/3k4/4p2R/2r5/4K3 w - - 0 4",
+          "fenAfter": "7R/8/8/8/3k4/4p3/2r5/4K3 b - - 1 4",
+          "acceptedMoves": [
+            "h3h5",
+            "h3h6",
+            "h3h7",
+            "h3h8",
+            "e1d1"
+          ],
+          "coachText": "Black finally pushed the pawn onto your third rank: this is the trigger to switch plans.\n\nStaying on the third rank now loses, because Black’s king can come to d3 with mating and promotion threats.\n\nBut with the pawn in front of it, Black’s king has no shelter from checks from behind.\n\nGo to the far end of the board.\n\nPlay Rh8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "7R/8/8/8/3k4/4p3/2r5/4K3 b - - 1 4",
+          "fenAfter": "7R/8/8/8/8/3kp3/2r5/4K3 w - - 2 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rd8+",
+          "moveUci": "h8d8",
+          "fenBefore": "7R/8/8/8/8/3kp3/2r5/4K3 w - - 2 5",
+          "fenAfter": "3R4/8/8/8/8/3kp3/2r5/4K3 b - - 3 5",
+          "acceptedMoves": [
+            "h8d8"
+          ],
+          "coachText": "Black’s king went to d3, threatening mate on your back rank.\n\nCheck it from behind. This is the only drawing move.\n\nPlay Rd8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "d8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "3R4/8/8/8/8/3kp3/2r5/4K3 b - - 3 5",
+          "fenAfter": "3R4/8/8/8/4k3/4p3/2r5/4K3 w - - 4 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Re8+",
+          "moveUci": "d8e8",
+          "fenBefore": "3R4/8/8/8/4k3/4p3/2r5/4K3 w - - 4 6",
+          "fenAfter": "4R3/8/8/8/4k3/4p3/2r5/4K3 b - - 5 6",
+          "acceptedMoves": [
+            "d8e8",
+            "d8f8",
+            "d8g8",
+            "d8h8",
+            "d8d7",
+            "d8d6",
+            "d8b8",
+            "d8a8",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Keep checking from behind.\n\nPlay Re8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d8",
+                "to": "e8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e4f3",
+          "fenBefore": "4R3/8/8/8/4k3/4p3/2r5/4K3 b - - 5 6",
+          "fenAfter": "4R3/8/8/8/8/4pk2/2r5/4K3 w - - 6 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rf8+",
+          "moveUci": "e8f8",
+          "fenBefore": "4R3/8/8/8/8/4pk2/2r5/4K3 w - - 6 7",
+          "fenAfter": "5R2/8/8/8/8/4pk2/2r5/4K3 b - - 7 7",
+          "acceptedMoves": [
+            "e8f8",
+            "e1d1"
+          ],
+          "coachText": "Keep checking.\n\nIf Black’s king walks far enough away, you can attack the pawn instead.\n\nPlay Rf8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e8",
+                "to": "f8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f3e4",
+          "fenBefore": "5R2/8/8/8/8/4pk2/2r5/4K3 b - - 7 7",
+          "fenAfter": "5R2/8/8/8/4k3/4p3/2r5/4K3 w - - 8 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Re8+",
+          "moveUci": "f8e8",
+          "fenBefore": "5R2/8/8/8/4k3/4p3/2r5/4K3 w - - 8 8",
+          "fenAfter": "4R3/8/8/8/4k3/4p3/2r5/4K3 b - - 9 8",
+          "acceptedMoves": [
+            "f8g8",
+            "f8h8",
+            "f8f7",
+            "f8f6",
+            "f8e8",
+            "f8d8",
+            "f8b8",
+            "f8a8",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Black cannot escape the checks.\n\nPlay Re8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f8",
+                "to": "e8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw: Black cannot escape the checks.\n\nBarrier first, rear checks second.\n\nCut the king off on the third rank; when the pawn advances there, activate the rook and check from behind.",
+      "sequenceId": "rook-philidor-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 4,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-philidor-3",
+      "name": "Philidor Position",
+      "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
+      "distinctnessNote": "Experiment: after ...e3, staying on the third rank with Rg3 is too passive. Black’s king comes to d3, the pawn reaches e2, and Black wins.",
+      "startFen": "8/8/8/8/3k4/4p2R/r7/4K3 w - - 0 4",
+      "sideToMove": "white",
+      "expectedResult": "loss",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rg3",
+          "moveUci": "h3g3",
+          "fenBefore": "8/8/8/8/3k4/4p2R/r7/4K3 w - - 0 4",
+          "fenAfter": "8/8/8/8/3k4/4p1R1/r7/4K3 b - - 1 4",
+          "acceptedMoves": [
+            "h3g3"
+          ],
+          "coachText": "Black has just pushed its pawn onto your third rank.\n\nTest staying on the third rank anyway.\n\nPlay Rg3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "g3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "d3",
+                "color": "red"
+              }
+            ],
+            "note": "Red is d3, where Black’s king comes next."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "8/8/8/8/3k4/4p1R1/r7/4K3 b - - 1 4",
+          "fenAfter": "8/8/8/8/8/3kp1R1/r7/4K3 w - - 2 5"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kf1",
+          "moveUci": "e1f1",
+          "fenBefore": "8/8/8/8/8/3kp1R1/r7/4K3 w - - 2 5",
+          "fenAfter": "8/8/8/8/8/3kp1R1/r7/5K2 b - - 3 5",
+          "acceptedMoves": [
+            "e1f1"
+          ],
+          "coachText": "Black’s king came to d3, and now Black threatens to check on your back rank.\n\nPlay Kf1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "f1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra1+",
+          "moveUci": "a2a1",
+          "fenBefore": "8/8/8/8/8/3kp1R1/r7/5K2 b - - 3 5",
+          "fenAfter": "8/8/8/8/8/3kp1R1/8/r4K2 w - - 4 6"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kg2",
+          "moveUci": "f1g2",
+          "fenBefore": "8/8/8/8/8/3kp1R1/8/r4K2 w - - 4 6",
+          "fenAfter": "8/8/8/8/8/3kp1R1/6K1/r7 b - - 5 6",
+          "acceptedMoves": [
+            "f1g2"
+          ],
+          "coachText": "Black checked.\n\nPlay Kg2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f1",
+                "to": "g2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d3d2",
+          "fenBefore": "8/8/8/8/8/3kp1R1/6K1/r7 b - - 5 6",
+          "fenAfter": "8/8/8/8/8/4p1R1/3k2K1/r7 w - - 6 7"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kf3",
+          "moveUci": "g2f3",
+          "fenBefore": "8/8/8/8/8/4p1R1/3k2K1/r7 w - - 6 7",
+          "fenAfter": "8/8/8/8/8/4pKR1/3k4/r7 b - - 7 7",
+          "acceptedMoves": [
+            "g2f3"
+          ],
+          "coachText": "Black’s king is supporting the pawn.\n\nPlay Kf3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "f3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "e2",
+          "moveUci": "e3e2",
+          "fenBefore": "8/8/8/8/8/4pKR1/3k4/r7 b - - 7 7",
+          "fenAfter": "8/8/8/8/8/5KR1/3kp3/r7 w - - 0 8"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Rg2",
+          "moveUci": "g3g2",
+          "fenBefore": "8/8/8/8/8/5KR1/3kp3/r7 w - - 0 8",
+          "fenAfter": "8/8/8/8/8/5K2/3kp1R1/r7 b - - 1 8",
+          "acceptedMoves": [
+            "g3g2"
+          ],
+          "coachText": "The pawn is one step from queening.\n\nPlay Rg2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g3",
+                "to": "g2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rf1+",
+          "moveUci": "a1f1",
+          "fenBefore": "8/8/8/8/8/5K2/3kp1R1/r7 b - - 1 8",
+          "fenAfter": "8/8/8/8/8/5K2/3kp1R1/5r2 w - - 2 9"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Ke4",
+          "moveUci": "f3e4",
+          "fenBefore": "8/8/8/8/8/5K2/3kp1R1/5r2 w - - 2 9",
+          "fenAfter": "8/8/8/8/4K3/8/3kp1R1/5r2 b - - 3 9",
+          "acceptedMoves": [
+            "f3e4"
+          ],
+          "coachText": "Black’s rook checks and covers the queening square.\n\nPlay Ke4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f3",
+                "to": "e4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "d2d1",
+          "fenBefore": "8/8/8/8/4K3/8/3kp1R1/5r2 b - - 3 9",
+          "fenAfter": "8/8/8/8/4K3/8/4p1R1/3k1r2 w - - 4 10"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rxe2",
+          "moveUci": "g2e2",
+          "fenBefore": "8/8/8/8/4K3/8/4p1R1/3k1r2 w - - 4 10",
+          "fenAfter": "8/8/8/8/4K3/8/4R3/3k1r2 b - - 0 10",
+          "acceptedMoves": [
+            "g2e2"
+          ],
+          "coachText": "Give up the rook to stop the pawn.\n\nPlay Rxe2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g2",
+                "to": "e2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Kxe2",
+          "moveUci": "d1e2",
+          "fenBefore": "8/8/8/8/4K3/8/4R3/3k1r2 b - - 0 10",
+          "fenAfter": "8/8/8/8/4K3/8/4k3/5r2 w - - 0 11"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive.",
+      "sequenceId": "rook-philidor-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 4,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-philidor-4",
+      "name": "Philidor Position",
+      "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
+      "distinctnessNote": "The fix at the trigger: after ...e3, Rh8 at once, and the checks from behind draw.",
+      "startFen": "8/8/8/8/3k4/4p2R/r7/4K3 w - - 0 4",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rh8",
+          "moveUci": "h3h8",
+          "fenBefore": "8/8/8/8/3k4/4p2R/r7/4K3 w - - 0 4",
+          "fenAfter": "7R/8/8/8/3k4/4p3/r7/4K3 b - - 1 4",
+          "acceptedMoves": [
+            "h3h5",
+            "h3h6",
+            "h3h7",
+            "h3h8"
+          ],
+          "coachText": "Same position: the pawn has just reached your third rank.\n\nSwitch plans now: go to the far end and get ready to check from behind.\n\nPlay Rh8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h3",
+                "to": "h8",
+                "color": "green"
+              }
+            ]
+          },
+          "refutations": {
+            "h3g3": {
+              "text": "You tested this already.\n\nBlack’s king comes to d3 and the pawn runs through.",
+              "reply": "d4d3"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd3",
+          "moveUci": "d4d3",
+          "fenBefore": "7R/8/8/8/3k4/4p3/r7/4K3 b - - 1 4",
+          "fenAfter": "7R/8/8/8/8/3kp3/r7/4K3 w - - 2 5"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd8+",
+          "moveUci": "h8d8",
+          "fenBefore": "7R/8/8/8/8/3kp3/r7/4K3 w - - 2 5",
+          "fenAfter": "3R4/8/8/8/8/3kp3/r7/4K3 b - - 3 5",
+          "acceptedMoves": [
+            "h8d8"
+          ],
+          "coachText": "Black’s king went to d3.\n\nCheck it from behind. This is the only drawing move.\n\nPlay Rd8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "d8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "d3e4",
+          "fenBefore": "3R4/8/8/8/8/3kp3/r7/4K3 b - - 3 5",
+          "fenAfter": "3R4/8/8/8/4k3/4p3/r7/4K3 w - - 4 6"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Re8+",
+          "moveUci": "d8e8",
+          "fenBefore": "3R4/8/8/8/4k3/4p3/r7/4K3 w - - 4 6",
+          "fenAfter": "4R3/8/8/8/4k3/4p3/r7/4K3 b - - 5 6",
+          "acceptedMoves": [
+            "d8e8",
+            "d8f8",
+            "d8g8",
+            "d8h8",
+            "d8d7",
+            "d8d6",
+            "d8c8",
+            "d8b8",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Keep checking.\n\nPlay Re8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d8",
+                "to": "e8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kf3",
+          "moveUci": "e4f3",
+          "fenBefore": "4R3/8/8/8/4k3/4p3/r7/4K3 b - - 5 6",
+          "fenAfter": "4R3/8/8/8/8/4pk2/r7/4K3 w - - 6 7"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rf8+",
+          "moveUci": "e8f8",
+          "fenBefore": "4R3/8/8/8/8/4pk2/r7/4K3 w - - 6 7",
+          "fenAfter": "5R2/8/8/8/8/4pk2/r7/4K3 b - - 7 7",
+          "acceptedMoves": [
+            "e8f8"
+          ],
+          "coachText": "Keep checking.\n\nPlay Rf8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e8",
+                "to": "f8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Ke4",
+          "moveUci": "f3e4",
+          "fenBefore": "5R2/8/8/8/8/4pk2/r7/4K3 b - - 7 7",
+          "fenAfter": "5R2/8/8/8/4k3/4p3/r7/4K3 w - - 8 8"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Re8+",
+          "moveUci": "f8e8",
+          "fenBefore": "5R2/8/8/8/4k3/4p3/r7/4K3 w - - 8 8",
+          "fenAfter": "4R3/8/8/8/4k3/4p3/r7/4K3 b - - 9 8",
+          "acceptedMoves": [
+            "f8g8",
+            "f8h8",
+            "f8f7",
+            "f8f6",
+            "f8e8",
+            "f8d8",
+            "f8c8",
+            "f8b8",
+            "e1f1",
+            "e1d1"
+          ],
+          "coachText": "Black cannot escape the checks.\n\nPlay Re8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f8",
+                "to": "e8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nLucena is the winning construction to aim for with the extra pawn; Philidor is the defence that stops it.",
+      "sequenceId": "rook-philidor-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 4,
       "variants": [],
       "verified": "tablebase"
     }
