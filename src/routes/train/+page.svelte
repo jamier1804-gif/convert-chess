@@ -35,6 +35,7 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { fetchCurrentPack, recordPackResult } from '$lib/pack/client';
   import { describeWhen, packProgress } from '$lib/pack/build';
+  import { packDrillHref } from '$lib/pack/play';
   import type { PackDrill, TrainingPack } from '$lib/pack/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -61,7 +62,10 @@
 
   // ?pack=current — the player's weekly pack: a fixed list of drills played
   // in order, each result saved to the pack instead of the mastery bar.
+  // Only Endgame Puzzle Rush drills play here; every other kind opens on its
+  // own mode's page (see $lib/pack/play.ts).
   const isPack = get(page).url.searchParams.get('pack') === 'current';
+  const packStartId = get(page).url.searchParams.get('drill');
   let pack: TrainingPack | null = null;
   $: packDone = pack ? packProgress(pack) : null;
   $: packMeta = isPack && drill ? (drill as PackDrill).meta ?? null : null;
@@ -141,6 +145,7 @@
     const s = ++seq;
     const d = stream?.next() ?? null;
     if (!d) { phase = 'empty'; return; }
+    if (isPack && d.kind !== 'solve') { void goto(packDrillHref(d), { replaceState: true }); return; }
     drill = d;
     plies = 0;
     stepIndex = 0;
@@ -609,7 +614,10 @@
       }
       if (!pack) { await goto('/pack'); return; }
       // Drills not yet attempted, in pack order; picks up where they left off.
-      const remaining = pack.drills.filter((d) => !pack!.results[d.id]);
+      // A ?drill= link starts on that drill, even one already played.
+      const unplayed = pack.drills.filter((d) => !pack!.results[d.id]);
+      const start = packStartId ? pack.drills.find((d) => d.id === packStartId) : undefined;
+      const remaining = start ? [start, ...unplayed.filter((d) => d !== start)] : unplayed;
       let cursor = 0;
       stream = { kinds: [], size: remaining.length, next: () => remaining[cursor++] ?? null };
       poolSize = pack.drills.length;

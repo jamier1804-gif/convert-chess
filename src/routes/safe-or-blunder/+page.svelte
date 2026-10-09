@@ -17,6 +17,9 @@
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
   import { get } from 'svelte/store';
+  import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
+  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillHref, packDrillIdFrom, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
@@ -152,7 +155,13 @@
   const MAX_REFUTATION_USER_MOVES = 4;
 
   const sobGame = GAME_BY_KEY['safe-or-blunder'];
-  let started = false;   // show the intro/start screen until the player begins
+  // ?pack=current&drill=id — one drill from the weekly pack, played exactly
+  // like a position in a run (clock, refutation, line review), minus the
+  // run's score, lives, stats and leaderboard.
+  const packDrillId = packDrillIdFrom(get(page).url);
+  let packPlay: LoadedPackDrill | null = null;
+  let packSaved = false;
+  let started = !!packDrillId;   // show the intro/start screen until the player begins
 
   let runScore = 0;
   let lives = MAX_LIVES;
@@ -189,6 +198,7 @@
   let playingThrough = false;
 
   function awardRating(delta: number) {
+    if (packDrillId) return;
     addRatingGain(delta);
     ratingDelta = delta;
     ratingAnimDir = delta > 0 ? 'up' : 'down';
@@ -196,7 +206,7 @@
   }
 
   function saveSobStat(correct: boolean, isSafe: boolean, patternTag: string, newStreak: number, category?: string) {
-    if (typeof localStorage === 'undefined') return;
+    if (packDrillId || typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('sob-stats');
     const s = raw ? JSON.parse(raw) : {
       totalPlayed: 0, totalCorrect: 0, bestStreak: 0,
@@ -313,6 +323,7 @@
     if (!d) return;
 
     clearAutoAdvance();
+    packSaved = false;
     phase = 'question';
     wasCorrect = false;
     autoFailedRefutation = false;
@@ -743,11 +754,14 @@
   function clearAutoAdvance() { if (autoAdvanceId) { clearTimeout(autoAdvanceId); autoAdvanceId = null; } }
   function scheduleAutoAdvance() {
     clearAutoAdvance();
+    // A pack drill waits on its result screen; there's no run to keep moving.
+    if (packDrillId) return;
     autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 1100);
   }
 
   function nextDrill() {
     clearAutoAdvance();
+    if (packPlay) { void nextPackStep(); return; }
     if (lives <= 0) { endRun(); return; }
     if (currentIndex + 1 >= drills.length) {
       loadDrills();
@@ -840,10 +854,49 @@
     if (await startRun()) started = true;
   }
 
+  // ── Weekly pack ──────────────────────────────────────────────────
+  $: if (packPlay && phase === 'result' && !packSaved) {
+    packSaved = true;
+    const correct = wasCorrect && !autoFailedRefutation;
+    packPlay = { ...packPlay, pack: savePackDrillResult(packPlay.pack, packPlay.drill.id, correct) };
+    track('pack_drill_graded', { kind: 'judge', correct });
+  }
+
+  async function showPackDrill(drillId: string) {
+    loading = true;
+    loadError = '';
+    const loaded = packPlay?.pack.drills.some((d) => d.id === drillId)
+      ? { pack: packPlay.pack, drill: packPlay.pack.drills.find((d) => d.id === drillId)!, number: packPlay.pack.drills.findIndex((d) => d.id === drillId) + 1 }
+      : await loadPackDrill(drillId);
+    if (!loaded || loaded.drill.kind !== 'judge') { await goto(loaded ? packDrillHref(loaded.drill) : '/pack', { replaceState: true }); return; }
+    packPlay = loaded;
+    const { data, error } = await supabase
+      .from('safe_or_blunder_drills')
+      .select('*')
+      .eq('id', Number(loaded.drill.id.replace('judge-', '')))
+      .maybeSingle();
+    if (error || !data) { loadError = 'Failed to load this drill.'; loading = false; return; }
+    drills = [data];
+    currentIndex = 0;
+    loading = false;
+    showDrill(0);
+  }
+
+  /** Next pack drill: in place when it's another Safe or Blunder drill, else its own mode. */
+  async function nextPackStep() {
+    if (!packPlay) return;
+    const next = nextPackDrill(packPlay.pack);
+    const href = nextPackHref(packPlay.pack);
+    if (next?.kind !== 'judge') { await goto(href); return; }
+    await goto(href, { replaceState: true, noScroll: true, keepFocus: true });
+    await showPackDrill(next.id);
+  }
+
   onMount(async () => {
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
+    if (packDrillId) { void showPackDrill(packDrillId); return; }
     // Wait on the intro screen — the run starts from begin().
 
   });
@@ -854,7 +907,7 @@
     // Leaving mid-run (without hitting "End run" or running out of lives)
     // shouldn't lose drills already answered — bank them now. Guarded by
     // runOver so a run that already ended never double-saves.
-    if (started && !runOver && totalCount > 0) endRun();
+    if (!packDrillId && started && !runOver && totalCount > 0) endRun();
     engine.destroy();
   });
 </script>
@@ -965,13 +1018,15 @@
       class:reviewing-phase={reviewing}
     >
       <div class="panel-top">
-        <span class="header-label">Safe or Blunder?</span>
-        {#if started && !runOver && !loading && !loadError}
+        <span class="header-label">{packDrillId ? "This week's pack · Safe or Blunder?" : 'Safe or Blunder?'}</span>
+        {#if packPlay}
+          <span class="pack-drill-count">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
+        {:else if started && !runOver && !loading && !loadError && !packDrillId}
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
       </div>
 
-      {#if !reviewing}
+      {#if !reviewing && !packDrillId}
       <div class="run-hud">
         <div class="hud-cell">
           <span class="hud-val hud-score">{runScore}</span>
@@ -1038,7 +1093,7 @@
       {:else if loadError}
         <div class="panel-error">
           <p>{loadError}</p>
-          <button class="btn-retry" on:click={loadDrills}>Try again</button>
+          <button class="btn-retry" on:click={() => (packDrillId ? location.reload() : loadDrills())}>Try again</button>
         </div>
       {:else if drill}
         <!-- Phase: question -->
@@ -1079,7 +1134,7 @@
             {#if refUserTotal > 1}
               <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
-            <p class="refutation-warn">One wrong move costs a life.</p>
+            <p class="refutation-warn">{packDrillId ? 'One wrong move ends the drill.' : 'One wrong move costs a life.'}</p>
           </div>
 
         <!-- Phase: result -->
@@ -1147,7 +1202,11 @@
             </div>
           {/if}
           <button class="btn-next" on:click={nextDrill}>
-            {lives <= 0 ? 'See results' : 'Next position'}
+            {#if packPlay}
+              {nextPackDrill(packPlay.pack) ? 'Next drill' : 'Finish pack'}
+            {:else}
+              {lives <= 0 ? 'See results' : 'Next position'}
+            {/if}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <a
@@ -1162,6 +1221,7 @@
         {/if}
 
         <!-- Stats footer -->
+        {#if !packDrillId}
         <div class="stats-footer">
           <span class="stats-score">This run: {correctCount}/{totalCount}</span>
           {#if totalCount > 0}
@@ -1169,6 +1229,7 @@
           {/if}
           <span class="stats-progress">Best {bestRunScore}</span>
         </div>
+        {/if}
       {/if}
     </div>
   </div>
@@ -1184,6 +1245,12 @@
   /* Center the arena in the space left below the top navbar. */
   .arena-grid { margin: auto; }
 
+  .pack-drill-count {
+    color: #8f8c85;
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
   .header-label {
     font-size: 0.68rem;
     font-weight: 800;

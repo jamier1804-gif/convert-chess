@@ -23,6 +23,7 @@
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
   import { describeWhen, isPackExpired, packProgress } from '$lib/pack/build';
+  import { nextPackHref } from '$lib/pack/play';
   import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
   import { FREE_PACK_SIZE, PACK_GAME_SLOTS, PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
   import '$lib/styles/theme.css';
@@ -271,6 +272,19 @@
   $: progress = pack ? packProgress(pack) : null;
   $: previewOverFree = previewGames.length > FREE_PACK_SIZE && !$isPremium;
   $: fromGames = pack ? pack.drills.filter((d) => d.meta.source === 'game').length : 0;
+  $: fromSite = pack ? pack.drills.filter((d) => d.meta.source === 'site').length : 0;
+  $: focusCount = pack ? pack.drills.filter((d) => d.meta.source === 'focus').length : 0;
+  // "1 from your games, 4 you missed here and 15 on rook endings."
+  $: mixParts = pack
+    ? [
+        fromGames ? `${fromGames} from your own games` : null,
+        fromSite ? `${fromSite} you missed here` : null,
+        focusCount ? `${focusCount} on ${CATEGORY_LABEL[pack.weakness].toLowerCase()}, your weakest endgame type` : null,
+      ].filter((p): p is string => !!p)
+    : [];
+  $: mixText = mixParts.length > 1
+    ? `${mixParts.slice(0, -1).join(', ')} and ${mixParts[mixParts.length - 1]}`
+    : mixParts[0] ?? '';
 </script>
 
 <svelte:head>
@@ -390,13 +404,7 @@
       <div class="pack-title-row">
         <div>
           <h1>This week’s training pack</h1>
-          <p class="pack-summary">
-            {#if fromGames}
-              Built around {fromGames} {fromGames === 1 ? 'position' : 'positions'} from your own games.
-            {:else}
-              Focused practice on {CATEGORY_LABEL[pack.weakness].toLowerCase()}.
-            {/if}
-          </p>
+          <p class="pack-summary">{progress.total} drills picked for you: {mixText}.</p>
         </div>
         <div class="progress-count">
           <strong>{progress.done}</strong><span>/ {progress.total}</span>
@@ -406,17 +414,13 @@
       <div class="progress-track" aria-label={`${progress.done} of ${progress.total} drills complete`}>
         <span style={`width: ${progress.total ? (progress.done / progress.total) * 100 : 0}%`}></span>
       </div>
-      <div class="pack-meta">
-        <span><strong>{fromGames}</strong> from your games</span>
-        <span><strong>{CATEGORY_LABEL[pack.weakness]}</strong> focus</span>
-        <span>Refreshes <strong>{describeWhen(pack.expiresAt)}</strong></span>
-      </div>
       <div class="pack-actions">
         {#if !progress.finished}
-          <a class="cta" href="/train?pack=current">{progress.done ? 'Continue training pack' : 'Start training'} <span aria-hidden="true">→</span></a>
+          <a class="cta" href={nextPackHref(pack)}>{progress.done ? 'Continue' : 'Start'} drill {progress.done + 1} <span aria-hidden="true">→</span></a>
         {:else}
           <span class="pack-complete">✓ Training pack complete · {progress.correct} of {progress.total} correct</span>
         {/if}
+        <span class="pack-refresh">New pack {describeWhen(pack.expiresAt)}</span>
         <button type="button" class="account-link" on:click={changeAccount}>
           {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} · ${pack.username}` : 'Add your games'}
           <span>{pack.username ? 'Change username' : 'Connect username'}</span>
@@ -627,26 +631,11 @@
     box-shadow: 0 0 12px rgba(68, 204, 68, 0.7);
     transition: width 0.3s ease;
   }
-  .pack-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 9px;
-    margin-top: 16px;
-  }
-  .pack-meta > span {
-    padding: 7px 10px;
-    border: 1px solid #302f2b;
-    border-radius: 999px;
-    background: rgba(8, 8, 7, 0.35);
-    color: #8f8c85;
-    font-size: 0.73rem;
-    font-weight: 650;
-  }
-  .pack-meta strong { color: #d8d5cd; }
   .pack-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: 16px;
     margin-top: 22px;
   }
@@ -661,7 +650,9 @@
     box-shadow: 0 0 22px rgba(68, 204, 68, 0.34);
   }
   .pack-complete { color: #72f495; font-size: 0.88rem; font-weight: 800; }
+  .pack-refresh { color: #77746d; font-size: 0.8rem; font-weight: 700; }
   .account-link {
+    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 9px;
@@ -777,7 +768,6 @@
     .wrap { padding: 30px 16px 56px; }
     .pack-hero { padding: 21px; }
     .pack-title-row { gap: 14px; }
-    .pack-meta { gap: 7px; }
     .pack-actions { align-items: flex-start; flex-direction: column; }
     .drills { grid-template-columns: 1fr; }
   }

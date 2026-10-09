@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
+  import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -22,6 +24,8 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import type { ConvertDrill } from '$lib/training/drills';
   import {
     CONVERT_CONFIGS,
     pickRoundOrder,
@@ -66,6 +70,34 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
+
+  // ?pack=current&drill=id — one drill from the weekly pack, played as a
+  // single round of this mode: same board, clock, defender and analysis,
+  // minus the run's scoring, stats and leaderboard.
+  const packDrillId = packDrillIdFrom(get(page).url);
+  let packPlay: LoadedPackDrill | null = null;
+  let packStarted = false;
+  // Positions from the player's own games have no pool budget; these sit
+  // in the middle of the pool's range.
+  const GAME_DRILL_MOVE_CAP = 40;
+  const GAME_DRILL_TIME_SECS = 100;
+
+  // Everything a round needs, whether it came from the pool or the pack.
+  interface RoundSpec {
+    fen: string;
+    preFen: string | null;
+    // The opponent's exact opening move (a position from the player's own
+    // game); otherwise the engine chooses it from preFen.
+    openingUci: string | null;
+    playerColor: 'white' | 'black';
+    startCp: number | null;
+    timeLimitSecs: number;
+    moveCap: number;
+    contentId: string | null;
+    type: ConvertType | null;
+  }
+  let packRound: RoundSpec | null = null;
+  let extraPool: (Omit<ConvertPoolEntry, 'type'> & { type: string })[] = [];
 
   type RoundOutcome = 'converted' | 'blundered' | 'timeout' | 'moveCap' | 'mated';
   interface RoundResult { type: ConvertType; outcome: RoundOutcome; score: number; }
@@ -211,10 +243,16 @@
   $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? CONVERT_CONFIGS[currentType] : null;
-  $: timeRemainingSecs = currentConfig ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
+  // A pack drill from the player's own game has no archetype, so "is a round
+  // set up" can't hang off currentConfig alone.
+  $: roundReady = !!currentConfig || !!packRound;
+  // The starting-eval pill reads from the player's side: a Black player who
+  // is winning sees "+3.0", not White's "-3.0".
+  $: povSign = roundPlayerColor === 'black' ? -1 : 1;
+  $: timeRemainingSecs = roundReady ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
   // Drives the big clock's progress track — fraction of the round's time
   // budget still left, not a countdown from some arbitrary max.
-  $: clockPct = currentConfig && currentTimeLimitSecs > 0 ? Math.max(0, Math.min(100, (timeRemainingSecs / currentTimeLimitSecs) * 100)) : 100;
+  $: clockPct = roundReady && currentTimeLimitSecs > 0 ? Math.max(0, Math.min(100, (timeRemainingSecs / currentTimeLimitSecs) * 100)) : 100;
 
   // Eval bar, shown during analysis mode — tracks the live-computed eval
   // of whatever position the player has navigated/played to, not a
@@ -269,6 +307,12 @@
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
+    if (packDrillId) {
+      fetch('/pools/convert-extra-pool.json')
+        .then((r) => (r.ok ? r.json() : []))
+        .then((data) => { extraPool = Array.isArray(data) ? data : []; })
+        .catch(() => { extraPool = []; });
+    }
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
@@ -276,7 +320,7 @@
 
   onDestroy(() => {
     clearLiveTimer();
-    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
+    if (!packDrillId && (phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
 
@@ -319,26 +363,33 @@
     startRound();
   }
 
+  // Bumped every round so a stale opening move can tell it's been overtaken.
+  let roundSeq = 0;
+
   async function startRound() {
     clearLiveTimer();
-    currentType = roundOrder[roundIdx];
-    const roundToken = currentType;
+    currentType = packRound ? packRound.type : roundOrder[roundIdx];
+    const roundToken = ++roundSeq;
 
     // Positions come from the static pool (see convertIt.ts's file-level
     // comment) — already verified offline, no live validation or reroll
     // needed. pickFromPool only returns null if the pool genuinely has no
     // entries for this type at all, which shouldn't happen with the
     // shipped pool; fall back to any entry rather than getting stuck.
-    const generated = pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.type, pool);
-    if (!generated) return; // pool is empty — nothing playable, bail out of the round
-    if (currentType !== roundToken) return; // user backed out / advanced while this was resolving
-    const { fen, playerColor, preFen } = generated;
+    const picked = packRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.type, pool);
+    const round: RoundSpec | null = packRound ?? (picked && {
+      fen: picked.fen, preFen: picked.preFen, openingUci: null, playerColor: picked.playerColor,
+      startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs, moveCap: picked.moveCap,
+      contentId: picked.id, type: currentType,
+    });
+    if (!round) return; // pool is empty — nothing playable, bail out of the round
+    const { fen, playerColor, preFen } = round;
     roundPlayerColor = playerColor;
-    roundStartCp = generated.startCp;
+    roundStartCp = round.startCp;
     roundStartMateInN = null;
-    currentTimeLimitSecs = generated.timeLimitSecs;
-    currentMoveCap = generated.moveCap;
-    roundContentId = generated.id;
+    currentTimeLimitSecs = round.timeLimitSecs;
+    currentMoveCap = round.moveCap;
+    roundContentId = round.contentId;
     roundCategory = classifyEndgame(fen);
 
     engine.cancelPremove();
@@ -357,21 +408,22 @@
     // player first sees is one where black has just moved — which side is
     // which, and what black was going for, is legible immediately instead
     // of the player having to infer it from a static, never-moved position.
-    engine.loadFen(preFen);
+    engine.loadFen(preFen ?? fen);
     engine.setOrientation(playerColor);
     engine.syncBoard();
     engine.lockBoard();
     boardLocked = true;
-    awaitingOpeningMove = true;
+    awaitingOpeningMove = !!preFen;
 
     let openingApplied = false;
-    if (stockfish) {
+    if (preFen && (round.openingUci || stockfish)) {
       try {
-        const opening = await getDefenderMove(preFen, stockfish, { movetimeMs: 500 });
-        if (opening.uci) {
-          const from = opening.uci.slice(0, 2);
-          const to = opening.uci.slice(2, 4);
-          const promotion = opening.uci.length >= 5 ? opening.uci[4] : 'q';
+        const openingUci = round.openingUci
+          ?? (await getDefenderMove(preFen, stockfish!, { movetimeMs: 500 })).uci;
+        if (openingUci) {
+          const from = openingUci.slice(0, 2);
+          const to = openingUci.slice(2, 4);
+          const promotion = openingUci.length >= 5 ? openingUci[4] : 'q';
           if (engine.applyMoveToGame(from, to, promotion) && !engine.isCheckmate() && !engine.isStalemate()) {
             engine.syncBoard([from as any, to as any]);
             playMoveSound(preFen, from, to, promotion);
@@ -383,7 +435,7 @@
     }
     // The round may have moved on (user backed out / next round started)
     // while the opening move was in flight — don't clobber it.
-    if (currentType !== roundToken) return;
+    if (roundSeq !== roundToken) return;
 
     if (!openingApplied) {
       // Engine hiccup, or the opening search produced nothing usable —
@@ -659,7 +711,7 @@
 
   function onUserMove(orig: string, dest: string) {
     if (analysisMode) { onAnalysisMove(orig, dest); return; }
-    if (phase !== 'playing' || boardLocked || !currentConfig) return;
+    if (phase !== 'playing' || boardLocked || !roundReady) return;
 
     const fenBeforeMove = engine.getFen();
     let san = '';
@@ -696,7 +748,7 @@
   function resumeClock() {
     liveTimer = setInterval(() => {
       elapsedMs = Date.now() - roundStartMs;
-      if (currentConfig && elapsedMs >= currentTimeLimitSecs * 1000) {
+      if (roundReady && elapsedMs >= currentTimeLimitSecs * 1000) {
         clearLiveTimer();
         finishRound('timeout');
       }
@@ -704,7 +756,7 @@
   }
 
   async function playDefenderMove() {
-    if (!stockfish || !currentConfig) return;
+    if (!stockfish || !roundReady) return;
     const fenAtRequest = engine.getFen();
     let result;
     try {
@@ -712,7 +764,9 @@
       // so the full result can be kept for the review badges.
       const ev = await evalPosition(fenAtRequest, stockfish, { movetimeMs: 700 });
       evalCache.set(fenAtRequest, ev);
-      result = { uci: ev.uci, attackerCp: ev.whiteCp };
+      // The player's advantage, from their side of the board.
+      const attackerCp = ev.whiteCp === null ? null : roundPlayerColor === 'white' ? ev.whiteCp : -ev.whiteCp;
+      result = { uci: ev.uci, attackerCp };
     } catch {
       if (phase === 'playing') { boardLocked = false; engine.enableUserMoves(); resumeClock(); }
       return;
@@ -835,7 +889,10 @@
     }
 
     playSound(outcome === 'converted' ? 'success' : 'fail');
-    if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
+    if (packPlay) {
+      packPlay = { ...packPlay, pack: savePackDrillResult(packPlay.pack, packPlay.drill.id, outcome === 'converted') };
+      track('pack_drill_graded', { kind: 'convert', correct: outcome === 'converted' });
+    } else if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
 
@@ -852,10 +909,64 @@
   }
 
   function nextRound() {
+    if (packPlay) { void nextPackStep(); return; }
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
     startRound();
+  }
+
+  // ── Weekly pack ──────────────────────────────────────────────────
+  $: if (packDrillId && readyToPlay && !packStarted) void startPackDrill(packDrillId);
+
+  async function startPackDrill(drillId: string) {
+    packStarted = true;
+    const loaded = await loadPackDrill(drillId);
+    if (!loaded || loaded.drill.kind !== 'convert') { await goto(loaded ? packDrillHref(loaded.drill) : '/pack', { replaceState: true }); return; }
+    packPlay = loaded;
+    await playPackRound();
+  }
+
+  async function playPackRound() {
+    if (!packPlay) return;
+    const d = packPlay.drill as ConvertDrill;
+    // Pool drills keep their pool entry's own budget; the pack's copy only
+    // carries the tighter /train cap.
+    const poolId = d.id.startsWith('convert-') ? d.id.slice('convert-'.length) : null;
+    const entry = poolId ? [...pool, ...extraPool].find((e) => String(e.id) === poolId) : undefined;
+    let startCp = entry?.startCp ?? null;
+    if (!entry && stockfish) {
+      try { startCp = (await evalPosition(d.fen, stockfish, { movetimeMs: 400 })).whiteCp; } catch { /* no eval pill */ }
+    }
+    packRound = {
+      fen: d.fen,
+      preFen: d.preFen ?? null,
+      openingUci: d.openingUci ?? null,
+      playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
+      startCp,
+      timeLimitSecs: entry?.timeLimitSecs ?? GAME_DRILL_TIME_SECS,
+      moveCap: entry?.moveCap ?? GAME_DRILL_MOVE_CAP,
+      contentId: entry ? poolId : null,
+      type: entry && entry.type in CONVERT_CONFIGS ? (entry.type as ConvertType) : null,
+    };
+    unlockAudio();
+    roundIdx = 0;
+    roundResults = [];
+    totalScore = 0;
+    phase = 'playing';
+    await tick();
+    startRound();
+  }
+
+  /** Next pack drill: in place when it's another Convert It drill, else its own mode. */
+  async function nextPackStep() {
+    if (!packPlay) return;
+    const next = nextPackDrill(packPlay.pack);
+    const href = nextPackHref(packPlay.pack);
+    if (next?.kind !== 'convert') { await goto(href); return; }
+    await goto(href, { replaceState: true, noScroll: true, keepFocus: true });
+    packPlay = { pack: packPlay.pack, drill: next, number: packPlay.pack.drills.indexOf(next) + 1 };
+    await playPackRound();
   }
 
   function endRun() {
@@ -947,7 +1058,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby'}
+  {#if phase === 'lobby' && !packDrillId}
     <GameIntro
       game={ciGame}
       rules={ciGame.rules}
@@ -990,13 +1101,25 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">Convert It</span>
-        {#if phase === 'playing' || phase === 'round-end'}
+        <span class="header-label">{packDrillId ? "This week's pack · Convert It" : 'Convert It'}</span>
+        {#if packPlay && (phase === 'playing' || phase === 'round-end')}
+          <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
+        {:else if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
         {/if}
       </div>
 
-      {#if phase === 'lobby'}
+      {#if packPlay && (phase === 'playing' || phase === 'round-end')}
+        {@const source = packDrillSource(packPlay.drill)}
+        <p class="pack-source" class:pack-source-playing={phase === 'playing'}>
+          {source.text}
+          {#if source.gameUrl}<a href={source.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
+        </p>
+      {/if}
+
+      {#if phase === 'lobby' && packDrillId}
+        <p class="ci-intro">{loadFailed ? 'Failed to load. Reload the page to try again.' : 'Loading your drill…'}</p>
+      {:else if phase === 'lobby'}
         <p class="ci-intro">
           You're winning — but not by a landslide. Real positions, not
           generated ones: queen vs rook, rook &amp; pawn endings, up a pawn
@@ -1006,9 +1129,9 @@
         </p>
 
       {:else if phase === 'playing' || phase === 'round-end'}
-        {#if currentConfig}
+        {#if roundReady}
           <div class="ci-tag-row">
-            <div class="ci-type-tag" title={currentConfig.label}>
+            <div class="ci-type-tag" title={currentConfig?.label ?? ''}>
               {#if roundStartCp !== null}
                 {#if phase === 'round-end' && analysisMode}
                   <!-- The live eval bar next to the board tracks whatever
@@ -1018,12 +1141,12 @@
                        reads as a bug (an inconsistent eval) rather than
                        what it is: the round's starting advantage vs the
                        current line's eval. -->
-                  Started {formatStartedEval(roundStartCp, roundStartMateInN)}
+                  Started {formatStartedEval(roundStartCp * povSign, roundStartMateInN === null ? null : roundStartMateInN * povSign)}
                 {:else}
-                  {formatEvalBarCp(roundStartCp)}
+                  {formatEvalBarCp(roundStartCp * povSign)}
                 {/if}
               {:else}
-                {currentConfig.label}
+                {currentConfig?.label ?? "You're winning"}
               {/if}
             </div>
             <span class="ci-move-count">Move {moveCount} / {currentMoveCap}</span>
@@ -1049,10 +1172,10 @@
               ></div>
             </div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? 'Black moves first…' : 'Stockfish is defending…'}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : 'Stockfish is defending…'}</div>
             {/if}
           </div>
-        {:else if phase === 'round-end' && currentConfig}
+        {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
@@ -1081,10 +1204,19 @@
               <p class="ci-analysis-hint">Move either side to test another line.</p>
             </div>
           {/if}
-          <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+          {#if packPlay && packGameMoveNote(packPlay.drill)}
+            <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
+          {/if}
+          {#if !packPlay}
+            <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+          {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
+            {#if packPlay}
+              {nextPackDrill(packPlay.pack) ? 'Next drill →' : 'Finish pack →'}
+            {:else}
+              {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
+            {/if}
           </button>
         {/if}
 
@@ -1289,4 +1421,9 @@
       min-height: calc(100dvh - 56px);
     }
   }
+  .pack-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
+  .pack-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
+  .pack-source a:hover { text-decoration: underline; }
+  /* Phones keep the board as big as the mode's own; the source line waits for the result. */
+  @media (max-width: 640px) { .pack-source-playing { display: none; } }
 </style>

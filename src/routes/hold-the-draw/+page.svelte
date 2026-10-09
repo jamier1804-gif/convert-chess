@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
+  import { page } from '$app/stores';
+  import { goto } from '$app/navigation';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -24,6 +26,8 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import type { HoldDrill } from '$lib/training/drills';
   import {
     HOLD_CONFIGS,
     pickRoundOrder,
@@ -61,6 +65,35 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
+
+  // ?pack=current&drill=id — one drill from the weekly pack, played as a
+  // single round of this mode: same board, clock, attacker and analysis,
+  // minus the run's scoring, stats and leaderboard.
+  const packDrillId = packDrillIdFrom(get(page).url);
+  let packPlay: LoadedPackDrill | null = null;
+  let packStarted = false;
+  // Positions from the player's own games have no pool budget; these sit
+  // in the middle of the pool's range.
+  const GAME_DRILL_MOVE_CAP = 40;
+  const GAME_DRILL_TIME_SECS = 110;
+
+  // Everything a round needs, whether it came from the pool or the pack.
+  interface RoundSpec {
+    id: string | null;
+    type: HoldType | null;
+    fen: string;
+    preFen: string | null;
+    openingMove: string | null;
+    playerColor: 'white' | 'black';
+    savingMoves: string[];
+    timeLimitSecs: number;
+    moveCap: number;
+    difficulty: number;
+  }
+  let packRound: RoundSpec | null = null;
+  // Pool positions always have White defending; one from the player's own
+  // game can have them defending with Black.
+  let roundPlayerColor: 'white' | 'black' = 'white';
 
   interface RoundResult { type: HoldType; outcome: HoldOutcome; score: number; }
 
@@ -124,8 +157,7 @@
   let analysisEvalToken = 0;
   // Move-quality badges (chess.com-style ?? / ?! / ★) for the player's own
   // moves — see convert-it/+page.svelte's classifyRoundMoves for the full
-  // rationale. The player is always White here (engine.setOrientation is
-  // hardcoded 'white' below), so no per-round color to track.
+  // rationale. Swings are read from roundPlayerColor's side.
   type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
   interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality; bestUci: string | null }
   let moveAnnotations: (MoveAnnotation | null)[] = [];
@@ -143,8 +175,11 @@
   $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? HOLD_CONFIGS[currentType] : null;
-  $: timeRemainingSecs = currentConfig ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
-  $: clockPct = currentConfig && currentTimeLimitSecs > 0
+  // A pack drill from the player's own game has no archetype, so "is a round
+  // set up" can't hang off currentConfig alone.
+  $: roundReady = !!currentConfig || !!packRound;
+  $: timeRemainingSecs = roundReady ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
+  $: clockPct = roundReady && currentTimeLimitSecs > 0
     ? Math.max(0, Math.min(100, (timeRemainingSecs / currentTimeLimitSecs) * 100)) : 100;
 
   $: evalBarBlackHeightPct = analysisEvalCp === null ? 50 : Math.max(5, Math.min(95, 50 - analysisEvalCp / 20));
@@ -193,7 +228,7 @@
 
   onDestroy(() => {
     clearLiveTimer();
-    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
+    if (!packDrillId && (phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
 
@@ -240,21 +275,25 @@
     startRound();
   }
 
+  // Bumped every round so a stale opening move can tell it's been overtaken.
+  let roundSeq = 0;
+
   async function startRound() {
     clearLiveTimer();
-    currentType = roundOrder[roundIdx];
-    const roundToken = currentType;
+    currentType = packRound ? packRound.type : roundOrder[roundIdx];
+    const roundToken = ++roundSeq;
 
-    const picked = pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
-    if (!picked) return;
-    if (currentType !== roundToken) return;
-    const { fen, preFen, openingMove, savingMoves } = picked;
-    roundContentId = picked.id;
+    const picked = packRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
+    const round: RoundSpec | null = packRound ?? (picked && { ...picked, type: currentType });
+    if (!round) return;
+    const { fen, preFen, openingMove, savingMoves } = round;
+    roundPlayerColor = round.playerColor;
+    roundContentId = round.id;
     roundCategory = classifyEndgame(fen);
     liveSavingMoves = savingMoves;
-    currentTimeLimitSecs = picked.timeLimitSecs;
-    currentMoveCap = picked.moveCap;
-    roundDifficulty = picked.difficulty;
+    currentTimeLimitSecs = round.timeLimitSecs;
+    currentMoveCap = round.moveCap;
+    roundDifficulty = round.difficulty;
 
     engine.cancelPremove();
     exitAnalysisMode();
@@ -264,7 +303,7 @@
     crackHeldSans = [];
     elapsedMs = 0;
 
-    engine.setOrientation('white');
+    engine.setOrientation(roundPlayerColor);
 
     // When the entry carries a real one-ply-earlier position, open with
     // the attacker's move already on the board so the player lands on a
@@ -292,7 +331,7 @@
       } catch {
         /* fall through to the verified root below */
       }
-      if (currentType !== roundToken) return;
+      if (roundSeq !== roundToken) return;
     }
 
     if (!openingApplied) {
@@ -345,8 +384,7 @@
     engine.setAutoArrows([]);
   }
 
-  // See convert-it/+page.svelte's classifyRoundMoves — identical approach,
-  // minus the color-sign flip (the player is always White here).
+  // See convert-it/+page.svelte's classifyRoundMoves — identical approach.
   async function classifyRoundMoves() {
     const token = ++annotationToken;
     annotationsReady = false;
@@ -386,7 +424,7 @@
       const after = cps[i + 1];
       if (before === null || after === null) return null;
       if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const, bestUci: bestUcis[i] };
-      const swing = after - before;
+      const swing = (after - before) * (roundPlayerColor === 'white' ? 1 : -1);
       if (swing <= -200) return { origin, dest, quality: 'blunder' as const, bestUci: bestUcis[i] };
       if (swing <= -100) return { origin, dest, quality: 'mistake' as const, bestUci: bestUcis[i] };
       if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const, bestUci: bestUcis[i] };
@@ -457,7 +495,7 @@
 
   function onUserMove(orig: string, dest: string) {
     if (analysisMode) { onAnalysisMove(orig, dest); return; }
-    if (phase !== 'playing' || boardLocked || !currentConfig) return;
+    if (phase !== 'playing' || boardLocked || !roundReady) return;
 
     const fenBeforeMove = engine.getFen();
     let san = '';
@@ -493,7 +531,7 @@
   function resumeClock() {
     liveTimer = setInterval(() => {
       elapsedMs = Date.now() - roundStartMs;
-      if (currentConfig && elapsedMs >= currentTimeLimitSecs * 1000) {
+      if (roundReady && elapsedMs >= currentTimeLimitSecs * 1000) {
         clearLiveTimer();
         // Ran out the clock with the draw still intact — that's a hold.
         finishRound('timeout');
@@ -502,7 +540,7 @@
   }
 
   async function judgeAndReply(fenBeforePlayerMove: string, playerSan: string) {
-    if (!stockfish || !currentConfig) return;
+    if (!stockfish || !roundReady) return;
     const fenAfterPlayer = engine.getFen(); // attacker to move
     const playerUci = roundHistory[roundHistory.length - 1]?.uci ?? '';
 
@@ -539,7 +577,8 @@
       // No tablebase verdict for the pre-move position — fall back to a
       // deep-ish engine eval of the resulting position.
       const ev = await evalPosition(fenAfterPlayer, stockfish, { movetimeMs: 700 }).catch(() => null);
-      const cp = ev?.whiteCp ?? null;
+      const whiteCp = ev?.whiteCp ?? null;
+      const cp = whiteCp === null ? null : roundPlayerColor === 'white' ? whiteCp : -whiteCp;
       const lost = ev?.exact ? (cp !== null && cp < 0) : (cp !== null && cp < DEEP_LOSE_CP);
       if (lost) { recordCrack(fenBeforePlayerMove, playerSan); finishRound('cracked'); return; }
     }
@@ -638,7 +677,10 @@
 
     const held = outcome !== 'cracked';
     playSound(held ? 'success' : 'fail');
-    if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
+    if (packPlay) {
+      packPlay = { ...packPlay, pack: savePackDrillResult(packPlay.pack, packPlay.drill.id, held) };
+      track('pack_drill_graded', { kind: 'hold', correct: held });
+    } else if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
 
     // Cross-mode endgame-category signal: did the player hold this round?
     // Client-graded — server stamps user_id + dedupes per pool entry.
@@ -662,11 +704,62 @@
   }
 
   function nextRound() {
+    if (packPlay) { void nextPackStep(); return; }
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
     startRound();
   }
+  // ── Weekly pack ──────────────────────────────────────────────────
+  $: if (packDrillId && readyToPlay && !packStarted) void startPackDrill(packDrillId);
+
+  async function startPackDrill(drillId: string) {
+    packStarted = true;
+    const loaded = await loadPackDrill(drillId);
+    if (!loaded || loaded.drill.kind !== 'hold') { await goto(loaded ? packDrillHref(loaded.drill) : '/pack', { replaceState: true }); return; }
+    packPlay = loaded;
+    await playPackRound();
+  }
+
+  async function playPackRound() {
+    if (!packPlay) return;
+    const d = packPlay.drill as HoldDrill;
+    // Pool drills keep their pool entry's own budget and verified opening;
+    // the pack's copy only carries the tighter /train cap.
+    const poolId = d.id.startsWith('hold-') ? d.id.slice('hold-'.length) : null;
+    const entry = poolId ? pool.find((e) => String(e.id) === poolId) : undefined;
+    packRound = {
+      id: entry ? entry.id : null,
+      type: entry && entry.archetype in HOLD_CONFIGS ? entry.archetype : null,
+      fen: d.fen,
+      preFen: entry ? entry.preFen : d.preFen ?? null,
+      openingMove: entry ? entry.opening_move : d.openingUci ?? null,
+      playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
+      savingMoves: entry?.saving_moves ?? [],
+      timeLimitSecs: entry?.timeLimitSecs ?? GAME_DRILL_TIME_SECS,
+      moveCap: entry?.moveCap ?? GAME_DRILL_MOVE_CAP,
+      difficulty: entry?.difficulty ?? 0.5,
+    };
+    unlockAudio();
+    roundIdx = 0;
+    roundResults = [];
+    totalScore = 0;
+    phase = 'playing';
+    await tick();
+    startRound();
+  }
+
+  /** Next pack drill: in place when it's another Hold the Draw drill, else its own mode. */
+  async function nextPackStep() {
+    if (!packPlay) return;
+    const next = nextPackDrill(packPlay.pack);
+    const href = nextPackHref(packPlay.pack);
+    if (next?.kind !== 'hold') { await goto(href); return; }
+    await goto(href, { replaceState: true, noScroll: true, keepFocus: true });
+    packPlay = { pack: packPlay.pack, drill: next, number: packPlay.pack.drills.indexOf(next) + 1 };
+    await playPackRound();
+  }
+
   function endRun() {
     finalizeRun();
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
@@ -747,7 +840,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby'}
+  {#if phase === 'lobby' && !packDrillId}
     <GameIntro
       game={htdGame}
       rules={htdGame.rules}
@@ -790,13 +883,25 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">Hold the Draw</span>
-        {#if phase === 'playing' || phase === 'round-end'}
+        <span class="header-label">{packDrillId ? "This week's pack · Hold the Draw" : 'Hold the Draw'}</span>
+        {#if packPlay && (phase === 'playing' || phase === 'round-end')}
+          <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
+        {:else if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
         {/if}
       </div>
 
-      {#if phase === 'lobby'}
+      {#if packPlay && (phase === 'playing' || phase === 'round-end')}
+        {@const source = packDrillSource(packPlay.drill)}
+        <p class="pack-source" class:pack-source-playing={phase === 'playing'}>
+          {source.text}
+          {#if source.gameUrl}<a href={source.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
+        </p>
+      {/if}
+
+      {#if phase === 'lobby' && packDrillId}
+        <p class="ci-intro">{loadFailed ? 'Failed to load. Reload the page to try again.' : 'Loading your drill…'}</p>
+      {:else if phase === 'lobby'}
         <p class="ci-intro">
           Every position is objectively a draw, verified by the endgame
           tablebase. You're the defending side against Stockfish, and its
@@ -806,7 +911,7 @@
         </p>
 
       {:else if phase === 'playing' || phase === 'round-end'}
-        {#if currentConfig}
+        {#if roundReady}
           <div class="ci-tag-row">
             <span class="ci-move-count">Move {moveCount} / {currentMoveCap}</span>
           </div>
@@ -828,7 +933,7 @@
               <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Stockfish is pressing…'}</div>
             {/if}
           </div>
-        {:else if phase === 'round-end' && currentConfig}
+        {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
@@ -858,9 +963,20 @@
               <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
             </div>
           {/if}
-          <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+          {#if packPlay && packGameMoveNote(packPlay.drill)}
+            <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
+          {/if}
+          {#if !packPlay}
+            <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+          {/if}
           <div class="ci-spacer"></div>
-          <button class="ci-primary" on:click={nextRound}>{roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}</button>
+          <button class="ci-primary" on:click={nextRound}>
+            {#if packPlay}
+              {nextPackDrill(packPlay.pack) ? 'Next drill →' : 'Finish pack →'}
+            {:else}
+              {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
+            {/if}
+          </button>
         {/if}
 
       {/if}
@@ -1041,4 +1157,9 @@
       min-height: calc(100dvh - 56px);
     }
   }
+  .pack-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
+  .pack-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
+  .pack-source a:hover { text-decoration: underline; }
+  /* Phones keep the board as big as the mode's own; the source line waits for the result. */
+  @media (max-width: 640px) { .pack-source-playing { display: none; } }
 </style>

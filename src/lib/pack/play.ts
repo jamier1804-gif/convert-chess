@@ -1,0 +1,88 @@
+// Playing the weekly pack inside the real modes.
+//
+// Each pack drill opens on its home mode's own page (?pack=current&drill=id),
+// so a Convert It drill in the pack looks and plays exactly like a Convert It
+// round, analysis board included. Only Endgame Puzzle Rush drills stay on
+// /train: the mode itself is a timed rush, which has no one-drill form.
+
+import { CATEGORY_LABEL } from '$lib/endgame/categories';
+import type { DrillKind } from '$lib/training/drills';
+import { fetchCurrentPack, recordPackResult } from './client';
+import type { PackDrill, TrainingPack } from './types';
+
+const DRILL_ROUTE: Record<DrillKind, string> = {
+  judge: '/safe-or-blunder',
+  convert: '/convert-it',
+  hold: '/hold-the-draw',
+  solve: '/train',
+};
+
+/** Where to play one pack drill. */
+export function packDrillHref(drill: Pick<PackDrill, 'kind' | 'id'>): string {
+  return `${DRILL_ROUTE[drill.kind]}?pack=current&drill=${encodeURIComponent(drill.id)}`;
+}
+
+/** The first drill in pack order without a result yet. */
+export function nextPackDrill(pack: Pick<TrainingPack, 'drills' | 'results'>): PackDrill | null {
+  return pack.drills.find((d) => !pack.results[d.id]) ?? null;
+}
+
+/** Where "continue" goes: the next unplayed drill, or the pack's finish screen. */
+export function nextPackHref(pack: Pick<TrainingPack, 'drills' | 'results'>): string {
+  const next = nextPackDrill(pack);
+  return next ? packDrillHref(next) : '/train?pack=current';
+}
+
+/** The drill id a mode page was opened with, when it's playing a pack drill. */
+export function packDrillIdFrom(url: URL): string | null {
+  return url.searchParams.get('pack') === 'current' ? url.searchParams.get('drill') : null;
+}
+
+export interface LoadedPackDrill {
+  pack: TrainingPack;
+  drill: PackDrill;
+  /** 1-based position in the pack. */
+  number: number;
+}
+
+export async function loadPackDrill(drillId: string): Promise<LoadedPackDrill | null> {
+  let pack: TrainingPack | null = null;
+  try {
+    pack = await fetchCurrentPack();
+  } catch {
+    return null;
+  }
+  if (!pack) return null;
+  const index = pack.drills.findIndex((d) => d.id === drillId);
+  return index < 0 ? null : { pack, drill: pack.drills[index], number: index + 1 };
+}
+
+/**
+ * Save a drill's result and return the pack with it applied locally, so the
+ * caller can work out the next drill without waiting for the server. A drill
+ * keeps its first result; replaying it doesn't change the score.
+ */
+export function savePackDrillResult(pack: TrainingPack, drillId: string, correct: boolean): TrainingPack {
+  if (pack.results[drillId]) return pack;
+  void recordPackResult(pack.id, drillId, correct);
+  return { ...pack, results: { ...pack.results, [drillId]: { correct, at: new Date().toISOString() } } };
+}
+
+/** One line on where a drill came from, for the mode page's panel. */
+export function packDrillSource(drill: PackDrill): { text: string; gameUrl: string | null } {
+  const m = drill.meta;
+  if (m.source === 'game') {
+    const speed = m.speed ? `${m.speed} ` : '';
+    return { text: `From your ${speed}game${m.opponent ? ` against ${m.opponent}` : ''}.`, gameUrl: m.gameUrl ?? null };
+  }
+  if (m.source === 'site') return { text: `You missed this in ${m.mode ?? 'a training mode'}.`, gameUrl: null };
+  return { text: `${CATEGORY_LABEL[m.category]}, your weakest endgame type.`, gameUrl: null };
+}
+
+/** "In your game you played Rd1, and Kf2 kept it." — for a game drill's result. */
+export function packGameMoveNote(drill: PackDrill): string | null {
+  const m = drill.meta;
+  if (m.source !== 'game' || !m.playedSan) return null;
+  const kept = m.bestSan && m.bestSan !== m.playedSan ? `, and ${m.bestSan} kept it` : '';
+  return `In your game you played ${m.playedSan}${kept}.`;
+}

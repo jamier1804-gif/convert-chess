@@ -19,7 +19,9 @@
   import { goto } from "$app/navigation";
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
-  import { isPackExpired, packProgress } from "$lib/pack/build";
+  import { describeWhen, isPackExpired, packProgress } from "$lib/pack/build";
+  import { nextPackHref } from "$lib/pack/play";
+  import { CATEGORY_LABEL } from "$lib/endgame/categories";
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { FREE_PACK_SIZE, PACK_SIZE, type TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
@@ -82,6 +84,19 @@
   $: if ($currentUser && !packChecked && !packLoading) void loadPack();
   $: packStatus = pack ? packProgress(pack) : null;
   $: packExpired = pack ? isPackExpired(pack) : false;
+  $: packHref = pack && packStatus && !packExpired && !packStatus.finished ? nextPackHref(pack) : "/pack";
+  $: packFromGames = pack ? pack.drills.filter((d) => d.meta.source === "game").length : 0;
+  $: packDetail = !pack || !packStatus
+    ? ""
+    : packExpired
+      ? "Your new drills are ready to build."
+      : packStatus.finished
+        ? `Done · ${packStatus.correct} of ${packStatus.total} correct · new pack ${describeWhen(pack.expiresAt)}`
+        : [
+            packFromGames ? `${packFromGames} from your games` : null,
+            `${CATEGORY_LABEL[pack.weakness]} focus`,
+            `new pack ${describeWhen(pack.expiresAt)}`,
+          ].filter(Boolean).join(" · ");
 
   function togglePackSpeed(speed: PackSpeed) {
     packSpeeds = packSpeeds.includes(speed)
@@ -309,7 +324,6 @@
       <div class="hero-dashboard">
         {#if $authLoading || ($currentUser && !packChecked)}
           <div class="pack-card pack-card-loading" aria-live="polite" aria-label="Loading your training pack">
-            <span class="pack-card-icon pack-loading-block" aria-hidden="true"></span>
             <span class="pack-card-content">
               <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
               <span class="pack-loading-line pack-loading-line-detail" aria-hidden="true"></span>
@@ -329,37 +343,29 @@
             <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
           </a>
         {:else if pack && packStatus}
-          <a class="pack-card" href="/pack">
-            <span class="pack-card-icon" aria-hidden="true">{packStatus.total}</span>
+          <a class="pack-card" href={packHref}>
             <span class="pack-card-content">
               <span class="pack-card-head">
                 <strong>This week’s training pack</strong>
-                <span class="pack-card-count">
-                  {packExpired ? "New training pack" : `${packStatus.done} / ${packStatus.total}`}
-                </span>
-              </span>
-              <span class="pack-card-detail">
-                {packExpired
-                  ? "Your next personalised drill set is ready."
-                  : packStatus.finished
-                    ? `Complete · ${packStatus.correct} correct`
-                    : "Personal drills from your games and course work."}
+                {#if !packExpired}
+                  <span class="pack-card-count">{packStatus.done} / {packStatus.total}</span>
+                {/if}
               </span>
               {#if !packExpired}
                 <span class="pack-progress" aria-hidden="true">
                   <span style={`width: ${packStatus.total ? (packStatus.done / packStatus.total) * 100 : 0}%`}></span>
                 </span>
               {/if}
+              <span class="pack-card-detail">{packDetail}</span>
             </span>
             <span class="pack-card-go"
-              >{packExpired ? "Build it" : packStatus.finished ? "Review" : "Continue"}
+              >{packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
               <span aria-hidden="true">→</span></span
             >
           </a>
-          <a class="pack-change-account" href="/pack?change=1">
-            Change game username{pack.username ? ` · ${pack.username}` : ""}
-            <span aria-hidden="true">→</span>
-          </a>
+          {#if !packExpired && !packStatus.finished}
+            <a class="pack-overview-link" href="/pack">See this week’s drills</a>
+          {/if}
         {:else}
           <form class="pack-form" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
@@ -414,7 +420,8 @@
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
           </form>
         {/if}
-        <nav class="hero-links" aria-label="Homepage shortcuts">
+      </div>
+      <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
           href={startedCourse ? continueLearningHref : "#courses"}
@@ -437,8 +444,7 @@
             track("secondary_cta_clicked", { cta: "how_it_works" })}
           >How it works</a
         >
-        </nav>
-      </div>
+      </nav>
     </div>
   </section>
 
@@ -618,20 +624,16 @@
     line-height: 1.55;
   }
   .hero-dashboard {
-    width: min(100%, 650px);
-    margin: 24px auto 0;
-    padding: 12px;
+    width: min(100%, 600px);
+    margin: 26px auto 0;
+  }
+  .pack-form {
+    padding: 18px;
     border: 1px solid #2a2928;
-    border-radius: 18px;
+    border-radius: 16px;
     background:
       radial-gradient(circle at 12% 0%, rgba(68, 204, 68, 0.07), transparent 36%),
       linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
-    box-shadow:
-      0 16px 44px rgba(0, 0, 0, 0.24),
-      inset 0 1px rgba(255, 255, 255, 0.025);
-  }
-  .pack-form {
-    padding: 6px;
     text-align: left;
   }
   .pack-form-head {
@@ -797,11 +799,14 @@
   .pack-card {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #302f2b;
-    background: rgba(9, 10, 8, 0.54);
+    gap: 18px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(101, 245, 140, 0.28);
+    background:
+      radial-gradient(circle at 10% 0%, rgba(68, 204, 68, 0.1), transparent 45%),
+      linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
     color: #b1aea6;
     text-decoration: none;
     transition:
@@ -819,10 +824,6 @@
     background: linear-gradient(90deg, #22221e 25%, #2d2d28 50%, #22221e 75%);
     background-size: 200% 100%;
     animation: pack-loading-shimmer 1.25s ease-in-out infinite;
-  }
-  .pack-card-icon.pack-loading-block {
-    border-color: #302f2b;
-    box-shadow: none;
   }
   .pack-loading-line {
     display: block;
@@ -867,7 +868,7 @@
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 8px;
     text-align: left;
   }
   .pack-card-head {
@@ -877,7 +878,7 @@
   }
   .pack-card-head strong {
     color: #f2f0ec;
-    font-size: 0.94rem;
+    font-size: 1.02rem;
   }
   .pack-card-count {
     padding: 3px 7px;
@@ -912,11 +913,11 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 8px 10px;
-    border-radius: 9px;
-    background: rgba(68, 204, 68, 0.09);
-    color: #72f495;
-    font-size: 0.8rem;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: #57e07c;
+    color: #071009;
+    font-size: 0.88rem;
     font-weight: 850;
     white-space: nowrap;
   }
@@ -925,17 +926,15 @@
     background: rgba(13, 16, 12, 0.76);
     transform: translateY(-1px);
   }
-  .pack-change-account {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin: 10px 4px 0;
+  .pack-overview-link {
+    display: inline-block;
+    margin-top: 10px;
     color: #8f8c85;
-    font-size: 0.73rem;
-    font-weight: 750;
+    font-size: 0.78rem;
+    font-weight: 700;
     text-decoration: none;
   }
-  .pack-change-account:hover {
+  .pack-overview-link:hover {
     color: #72f495;
   }
   @media (max-width: 520px) {
@@ -948,23 +947,23 @@
       flex-wrap: wrap;
     }
     .pack-card-content {
-      flex-basis: calc(100% - 52px);
+      flex-basis: 100%;
     }
     .pack-card-go {
-      margin-left: 52px;
+      width: 100%;
+      justify-content: center;
     }
     .hero-link {
       flex-basis: 100%;
     }
   }
   .hero-links {
+    width: min(100%, 600px);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 12px 0 0;
-    padding-top: 12px;
-    border-top: 1px solid #292823;
+    margin: 28px auto 0;
   }
   .hero-link {
     flex: 1 1 0;
