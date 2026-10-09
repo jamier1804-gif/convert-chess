@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { currentUser } from '$lib/stores/auth';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
   import { onMount } from 'svelte';
@@ -37,6 +37,9 @@
       params.set('signin', '1');
       params.set('checkout', variant);
       await goto(`/pricing?${params.toString()}`);
+      // ?signin=1 alone doesn't open the modal for someone who earlier chose
+      // "Skip for now" (guest mode) — the button would silently do nothing.
+      showSignInModal();
       return;
     }
     loading = true;
