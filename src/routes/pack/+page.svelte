@@ -247,6 +247,9 @@
         {#each PACK_SPEEDS as speed}
           <label class="speed">
             <input type="checkbox" checked={speeds.includes(speed)} on:change={() => toggleSpeed(speed)} />
+            <span class="speed-checkbox" aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3 3 6.6-6.7" /></svg>
+            </span>
             <SpeedIcon {speed} />
             <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
           </label>
@@ -318,31 +321,33 @@
       </div>
     </section>
 
-    <div class="drills-heading">
-      <div>
-        <span class="eyebrow">Your lineup</span>
-        <h2>{progress.total} drills</h2>
-      </div>
-      <span class="drills-note">Played in this order</span>
-    </div>
-    <ol class="drills">
-      {#each pack.drills as d, i (d.id)}
-        {@const result = pack.results[d.id]}
-        <li data-kind={d.kind} class:completed={!!result}>
-          <span class="drill-num">{i + 1}</span>
-          <span class="drill-text">
-            <span class="drill-topline">
-              <strong>{KIND_LABEL[d.kind]}</strong>
-              <span class="source-pill" class:game-source={d.meta.source === 'game'}>{sourceLabel(d)}</span>
+    <details class="drill-details">
+      <summary>
+        <span>
+          <strong>Your {progress.total}-drill lineup</strong>
+          <small>See the modes and where each position came from</small>
+        </span>
+        <span class="details-action">View all <span aria-hidden="true">↓</span></span>
+      </summary>
+      <ol class="drills">
+        {#each pack.drills as d, i (d.id)}
+          {@const result = pack.results[d.id]}
+          <li data-kind={d.kind} class:completed={!!result}>
+            <span class="drill-num">{i + 1}</span>
+            <span class="drill-text">
+              <span class="drill-topline">
+                <strong>{KIND_LABEL[d.kind]}</strong>
+                <span class="source-pill" class:game-source={d.meta.source === 'game'}>{sourceLabel(d)}</span>
+              </span>
+              <span class="muted">{sourceText(d)}</span>
             </span>
-            <span class="muted">{sourceText(d)}</span>
-          </span>
-          <span class="drill-mark" class:ok={result?.correct} class:bad={result && !result.correct}>
-            {result ? (result.correct ? '✓' : '✕') : ''}
-          </span>
-        </li>
-      {/each}
-    </ol>
+            <span class="drill-mark" class:ok={result?.correct} class:bad={result && !result.correct}>
+              {result ? (result.correct ? '✓' : '✕') : ''}
+            </span>
+          </li>
+        {/each}
+      </ol>
+    </details>
   {/if}
 </main>
 
@@ -371,42 +376,51 @@
   .speeds legend { width: 100%; padding: 0; margin-bottom: 8px; color: #8f8c85; font-size: 0.85rem; font-weight: 700; }
   .speed { display: flex; align-items: center; gap: 8px; color: #d8d4cb; font-size: 0.95rem; cursor: pointer; }
   .speed input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .speed-checkbox {
     width: 18px;
     height: 18px;
     flex: 0 0 18px;
     display: grid;
     place-items: center;
-    margin: 0;
-    appearance: none;
-    -webkit-appearance: none;
     border: 1px solid #4a4842;
     border-radius: 5px;
     background: #11110f;
-    cursor: pointer;
     transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
   }
-  .speed input::after {
-    content: '';
-    width: 4px;
-    height: 8px;
-    margin-top: -2px;
-    border-right: 2px solid #72f495;
-    border-bottom: 2px solid #72f495;
+  .speed-checkbox svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: #72f495;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     opacity: 0;
-    transform: rotate(45deg) scale(0.65);
+    transform: scale(0.65);
     transition: opacity 0.15s ease, transform 0.15s ease;
   }
-  .speed input:checked {
+  .speed input:checked + .speed-checkbox {
     border-color: #65f58c;
     background: rgba(68, 204, 68, 0.1);
     box-shadow: inset 0 0 7px rgba(68, 204, 68, 0.1), 0 0 7px rgba(68, 204, 68, 0.48);
   }
-  .speed input:checked::after {
+  .speed input:checked + .speed-checkbox svg {
     opacity: 1;
-    transform: rotate(45deg) scale(1);
+    transform: scale(1);
     filter: drop-shadow(0 0 3px rgba(101, 245, 140, 0.9));
   }
-  .speed input:focus-visible { outline: 2px solid #65f58c; outline-offset: 2px; }
+  .speed input:focus-visible + .speed-checkbox { outline: 2px solid #65f58c; outline-offset: 2px; }
   .form-error { color: #f87171; font-size: 0.9rem; margin: 0; }
 
   .cta {
@@ -547,21 +561,43 @@
   }
   .account-link span { color: #b8b5ae; font-weight: 800; }
   .account-link:hover { background: #22211e; color: #aaa79f; }
-  .drills-heading {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 38px 2px 14px;
+  .drill-details {
+    margin-top: 24px;
+    border: 1px solid #292824;
+    border-radius: 14px;
+    background: #131210;
+    overflow: hidden;
   }
-  .drills-heading h2 { margin: 5px 0 0; color: #f2f0ec; font-size: 1.35rem; letter-spacing: -0.02em; }
-  .drills-note { color: #706d66; font-size: 0.75rem; font-weight: 700; }
+  .drill-details summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .drill-details summary::-webkit-details-marker { display: none; }
+  .drill-details summary > span:first-child { display: flex; flex-direction: column; gap: 3px; }
+  .drill-details summary strong { color: #e6e3db; font-size: 0.9rem; }
+  .drill-details summary small { color: #77746d; font-size: 0.72rem; }
+  .details-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #72f495;
+    font-size: 0.75rem;
+    font-weight: 850;
+    white-space: nowrap;
+  }
+  .details-action span { display: inline-block; transition: transform 0.16s ease; }
+  .drill-details[open] .details-action span { transform: rotate(180deg); }
   .drills {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 0 12px 12px;
     list-style: none;
-    padding: 0;
     margin: 0;
   }
   .drills li {
@@ -634,6 +670,5 @@
     .pack-title-row { flex-direction: column; }
     .progress-count { text-align: left; }
     .pack-actions .cta { width: 100%; box-sizing: border-box; text-align: center; }
-    .drills-note { display: none; }
   }
 </style>

@@ -382,6 +382,9 @@
                     checked={packSpeeds.includes(speed)}
                     on:change={() => togglePackSpeed(speed)}
                   />
+                  <span class="speed-checkbox" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3 3 6.6-6.7" /></svg>
+                  </span>
                   <SpeedIcon {speed} />
                   <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
                 </label>
@@ -689,49 +692,58 @@
     cursor: pointer;
   }
   .pack-speed input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  .speed-checkbox {
     width: 17px;
     height: 17px;
     flex: 0 0 17px;
     display: grid;
     place-items: center;
-    margin: 0;
-    appearance: none;
-    -webkit-appearance: none;
     border: 1px solid #4a4842;
     border-radius: 5px;
     background: #11110f;
-    cursor: pointer;
     transition:
       border-color 0.15s ease,
       background 0.15s ease,
       box-shadow 0.15s ease;
   }
-  .pack-speed input::after {
-    content: "";
-    width: 4px;
-    height: 8px;
-    margin-top: -2px;
-    border-right: 2px solid #72f495;
-    border-bottom: 2px solid #72f495;
+  .speed-checkbox svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: #72f495;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
     opacity: 0;
-    transform: rotate(45deg) scale(0.65);
+    transform: scale(0.65);
     transition:
       opacity 0.15s ease,
       transform 0.15s ease;
   }
-  .pack-speed input:checked {
+  .pack-speed input:checked + .speed-checkbox {
     border-color: #65f58c;
     background: rgba(68, 204, 68, 0.1);
     box-shadow:
       inset 0 0 7px rgba(68, 204, 68, 0.1),
       0 0 7px rgba(68, 204, 68, 0.48);
   }
-  .pack-speed input:checked::after {
+  .pack-speed input:checked + .speed-checkbox svg {
     opacity: 1;
-    transform: rotate(45deg) scale(1);
+    transform: scale(1);
     filter: drop-shadow(0 0 3px rgba(101, 245, 140, 0.9));
   }
-  .pack-speed input:focus-visible {
+  .pack-speed input:focus-visible + .speed-checkbox {
     outline: 2px solid #65f58c;
     outline-offset: 2px;
   }

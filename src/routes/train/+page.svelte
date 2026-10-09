@@ -307,6 +307,28 @@
 
   let judgeAnswer = false; // what the player called ("is it safe?")
 
+  function judgeRefutationSan(d: Extract<Drill, { kind: 'judge' }>): string {
+    if (!d.refutationUci) return '';
+    try {
+      const c = new Chess(d.fen);
+      c.move({ from: d.uci.slice(0, 2), to: d.uci.slice(2, 4), promotion: 'q' });
+      return c.move({
+        from: d.refutationUci.slice(0, 2),
+        to: d.refutationUci.slice(2, 4),
+        promotion: 'q',
+      })?.san ?? '';
+    } catch {
+      return '';
+    }
+  }
+
+  function verdictHeading(): string {
+    if (!drill || drill.kind !== 'judge') return lastCorrect ? '✓ Correct' : '✗ Missed';
+    if (lastCorrect) return '✓ Correct!';
+    if (drill.isSafe) return '✗ This move is safe!';
+    return judgeAnswer ? "✗ It's a blunder!" : '✗ Refutation missed';
+  }
+
   async function onJudge(guessSafe: boolean) {
     if (phase !== 'prompt' || !drill || drill.kind !== 'judge' || busy) return;
     unlockAudio();
@@ -315,14 +337,15 @@
 
     if (!right) {
       await revealJudge();
+      const refutation = judgeRefutationSan(drill);
       settle(false, drill.isSafe
-        ? `${drill.san} is actually fine here.`
-        : `${drill.san} loses material — it's a blunder.`);
+        ? 'This move is safe.'
+        : refutation ? `The refutation is ${refutation}.` : "It's a blunder.");
       return;
     }
     if (drill.isSafe) {
       await revealJudge();
-      settle(true, `Right — ${drill.san} holds.`);
+      settle(true, 'Correct — this move is safe.');
       return;
     }
     // Called the blunder correctly: now prove it by playing the punishment.
@@ -384,14 +407,15 @@
       hintSan = best?.san ?? '';
       engine.setAutoArrowsAndSquares([{ orig: want.slice(0, 2), dest: want.slice(2, 4), brush: 'g' }], []);
       engine.syncBoard();
-      settle(false, 'Right call, wrong punishment.');
+      settle(false, hintSan ? `The refutation was ${hintSan}.` : 'Refutation missed.');
       return;
     }
     const fenBeforeMove = engine.getFen();
     engine.applyMoveToGame(orig, dest);
     engine.syncBoard([orig as any, dest as any]);
     playMoveSound(fenBeforeMove, orig, dest);
-    settle(true, `Called it and punished it — ${drill.san} loses.`);
+    const refutation = judgeRefutationSan(drill);
+    settle(true, refutation ? `The refutation is ${refutation}.` : 'Correct!');
   }
 
   function onSolveMove(orig: string, dest: string) {
@@ -734,14 +758,11 @@
 
         {:else if phase === 'verdict' || phase === 'mastered'}
           <div class="verdict" class:ok={lastCorrect} class:bad={!lastCorrect}>
-            <span class="v-head">{lastCorrect ? '✓ Correct' : '✗ Missed'}</span>
+            <span class="v-head">{verdictHeading()}</span>
             <p class="v-body">{verdictText}</p>
-            {#if hintSan}<p class="v-hint">Best was <strong>{hintSan}</strong> (shown).</p>{/if}
-            {#if packMeta?.source === 'game' && packMeta.playedSan}
+            {#if hintSan && drill?.kind !== 'judge'}<p class="v-hint">Best was <strong>{hintSan}</strong> (shown).</p>{/if}
+            {#if drill?.kind !== 'judge' && packMeta?.source === 'game' && packMeta.playedSan}
               <p class="v-hint">In your game you played <strong>{packMeta.playedSan}</strong>{#if packMeta.bestSan && packMeta.bestSan !== packMeta.playedSan}, and <strong>{packMeta.bestSan}</strong> kept it{/if}.</p>
-            {/if}
-            {#if drill?.kind === 'judge' && drill.explanation}
-              <p class="v-hint">{drill.explanation}</p>
             {/if}
           </div>
           {#if phase === 'mastered'}
@@ -762,13 +783,22 @@
 
         {:else if drill?.kind === 'judge' && phase === 'prompt'}
           <p class="prompt">
-            {playerColor === 'white' ? 'White' : 'Black'} wants to play
-            <strong>{drill.san}</strong> (arrow).
+            {playerColor === 'white' ? 'White' : 'Black'} plays <strong>{drill.san}</strong>.
           </p>
-          <p class="sub-prompt">{KIND_PROMPT.judge}</p>
+          <p class="sub-prompt">Is this move safe?</p>
           <div class="answer-row">
-            <button class="ans safe" on:click={() => onJudge(true)}>Safe</button>
-            <button class="ans blunder" on:click={() => onJudge(false)}>Blunder</button>
+            <button class="ans safe" on:click={() => onJudge(true)}>
+              <span class="answer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+              </span>
+              Safe
+            </button>
+            <button class="ans blunder" on:click={() => onJudge(false)}>
+              <span class="answer-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </span>
+              Blunder
+            </button>
           </div>
 
         {:else}
@@ -856,11 +886,14 @@
   .prompt strong { color: #fff; }
   .sub-prompt { font-size: 0.88rem; color: #8f8c85; margin: 0; }
 
-  .answer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+  .answer-row { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
   .ans {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
     padding: 15px 0; border-radius: 12px; font: inherit; font-size: 1rem; font-weight: 800;
     cursor: pointer; border: 1px solid transparent; transition: transform 0.12s, filter 0.15s;
   }
+  .answer-icon { display: grid; place-items: center; width: 21px; height: 21px; border: 2px solid currentColor; border-radius: 50%; }
+  .answer-icon svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
   .ans:hover { transform: translateY(-2px); filter: brightness(1.1); }
   .ans.safe { background: rgba(68,204,68,0.14); border-color: rgba(68,204,68,0.4); color: #6ee66e; }
   .ans.blunder { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #ff7b7b; }
