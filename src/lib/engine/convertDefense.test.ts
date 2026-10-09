@@ -220,7 +220,7 @@ describe('isEngineTopMove — tablebase-exact grading within range', () => {
     await expect(isEngineTopMove(KP_ENDGAME_FEN, uci, stockfish)).resolves.toBe(false);
   });
 
-  it('a move that drops a tablebase win all the way to a loss is unsound — the actual "Threw it away" scenario', async () => {
+  it('a move that drops a tablebase win all the way to a loss is unsound — the actual "win slipped away" scenario', async () => {
     // Same shape as the draw case above, but the more severe (and more
     // common in practice) transition: White was winning, the move hands
     // Black a tablebase win outright. This is the literal condition the

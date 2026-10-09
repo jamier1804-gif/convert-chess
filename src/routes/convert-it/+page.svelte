@@ -923,10 +923,10 @@
 
   function outcomeLabel(o: RoundOutcome): string {
     if (o === 'converted') return 'Converted!';
-    if (o === 'blundered') return 'Threw it away';
-    if (o === 'mated') return 'Got mated';
-    if (o === 'timeout') return 'Too slow';
-    return 'Ran out of moves';
+    if (o === 'blundered') return 'The win slipped away';
+    if (o === 'mated') return 'Checkmated';
+    if (o === 'timeout') return 'Out of time';
+    return 'Out of moves';
   }
 
 
@@ -1061,9 +1061,9 @@
           {:else if roundOutcome === 'moveCap'}
             <p class="ci-slip">Still winning, just took too many moves to finish.</p>
           {:else if roundOutcome === 'mated'}
-            <p class="ci-slip">Got checkmated — analyze the position below to see where it went wrong.</p>
+            <p class="ci-slip">The defender turned it around. Step back through the game to find the moment.</p>
           {:else if roundOutcome === 'blundered'}
-            <p class="ci-slip">Your advantage slipped away — analyze the position below to see where.</p>
+            <p class="ci-slip">One move let the advantage go. Step back to find it — the badges show which.</p>
           {/if}
           {#if analysisMode}
             <div class="ci-seq-controls">
