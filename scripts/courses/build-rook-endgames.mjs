@@ -3,10 +3,11 @@ import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
 import { rookPassiveDefenceScenes } from './lessons/rook-passive-defence.mjs';
+import { rookLucenaScenes } from './lessons/rook-lucena.mjs';
 
 // One row per lesson; the other planned Rook Endgames lessons are listed as
 // plannedLessons in static/tracks.json until they are built.
-const rows = [rookPassiveDefenceScenes];
+const rows = [rookPassiveDefenceScenes, rookLucenaScenes];
 const scenes = rows.flat();
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));

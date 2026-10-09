@@ -189,7 +189,8 @@
           "available": true,
           "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
           "lineIds": [
-            "rook-passive-1"
+            "rook-passive-1",
+            "rook-lucena-1"
           ],
           "levels": [
             {
@@ -197,10 +198,15 @@
               "title": "Passive Defence",
               "description": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
               "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1"
+            },
+            {
+              "id": "rook-lucena-1",
+              "title": "Lucena Position",
+              "description": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+              "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1"
             }
           ],
           "plannedLessons": [
-            "Lucena Position",
             "Philidor Position",
             "Pawn on the 7th Rank"
           ]

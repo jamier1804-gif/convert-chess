@@ -4,7 +4,8 @@
   "title": "Rook Endgames",
   "description": "The essential winning and drawing setups for rook-and-pawn endings.",
   "learnLineIds": [
-    "rook-passive-1"
+    "rook-passive-1",
+    "rook-lucena-1"
   ],
   "lines": [
     {
@@ -1113,6 +1114,1368 @@
       "sequenceIndex": 7,
       "sequenceCount": 7,
       "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-1",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "The problem: after Rd1+ Ke7, walking the king out at once lets Black’s rook check from the side again and again. White is still winning, but makes no progress.",
+      "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+          "fenAfter": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e1d1",
+            "e1c1",
+            "e1b1"
+          ],
+          "coachText": "Welcome to the Lucena Position, the basic winning rook ending.\n\nYour king is in front of your pawn and has to step out of the way. First cut Black’s king off with a check.\n\nIf it goes to c6 instead, your king just steps to c8 and the pawn is free.\n\nPlay Rd1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is c8, where your king steps if Black goes the other way."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "8/1PK1k3/8/8/8/8/r7/3R4 b - - 3 2",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1b1"
+          ],
+          "coachText": "Black’s king went the other way.\n\nTry walking your king out straight away.\n\nPlay Kc7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "a2c2",
+          "fenBefore": "8/1PK1k3/8/8/8/8/r7/3R4 b - - 3 2",
+          "fenAfter": "8/1PK1k3/8/8/8/8/2r5/3R4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "8/1PK1k3/8/8/8/8/2r5/3R4 w - - 4 3",
+          "fenAfter": "8/1P2k3/1K6/8/8/8/2r5/3R4 b - - 5 3",
+          "acceptedMoves": [
+            "c7b8",
+            "c7b6"
+          ],
+          "coachText": "Black checks from the side.\n\nPlay Kb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rb2+",
+          "moveUci": "c2b2",
+          "fenBefore": "8/1P2k3/1K6/8/8/8/2r5/3R4 b - - 5 3",
+          "fenAfter": "8/1P2k3/1K6/8/8/8/1r6/3R4 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/1P2k3/1K6/8/8/8/1r6/3R4 w - - 6 4",
+          "fenAfter": "8/1P2k3/2K5/8/8/8/1r6/3R4 b - - 7 4",
+          "acceptedMoves": [
+            "b6a7",
+            "b6c7",
+            "b6c6",
+            "b6a6"
+          ],
+          "coachText": "Another check.\n\nPlay Kc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "c6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/1P2k3/2K5/8/8/8/1r6/3R4 b - - 7 4",
+          "fenAfter": "8/1P2k3/2K5/8/8/8/2r5/3R4 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "8/1P2k3/2K5/8/8/8/2r5/3R4 w - - 8 5",
+          "fenAfter": "8/1P2k3/8/3K4/8/8/2r5/3R4 b - - 9 5",
+          "acceptedMoves": [
+            "c6d5",
+            "c6b5",
+            "c6b6"
+          ],
+          "coachText": "And another. Try coming up the board.\n\nPlay Kd5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "d5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rb2",
+          "moveUci": "c2b2",
+          "fenBefore": "8/1P2k3/8/3K4/8/8/2r5/3R4 b - - 9 5",
+          "fenAfter": "8/1P2k3/8/3K4/8/8/1r6/3R4 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "d5c6",
+          "fenBefore": "8/1P2k3/8/3K4/8/8/1r6/3R4 w - - 10 6",
+          "fenAfter": "8/1P2k3/2K5/8/8/8/1r6/3R4 b - - 11 6",
+          "acceptedMoves": [
+            "d5c6",
+            "d1g1",
+            "d1h1"
+          ],
+          "coachText": "Black’s rook went behind your pawn. Go back to defend it.\n\nPlay Kc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "c6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/1P2k3/2K5/8/8/8/1r6/3R4 b - - 11 6",
+          "fenAfter": "8/1P2k3/2K5/8/8/8/2r5/3R4 w - - 12 7"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "No progress: the checks just keep coming.\n\nYou lost nothing, but without a shield your king can never get away. Prepare the bridge first.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 6,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-2",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "The bridge: after Rd1+ Ke7, Rd4 puts the rook on the fourth rank first. The king walks out toward it, and Rb4 blocks the last check; if Black takes, Kxb4 and the pawn queens.",
+      "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+          "fenAfter": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e1d1",
+            "e1c1",
+            "e1b1"
+          ],
+          "coachText": "Same position.\n\nCut Black’s king off first.\n\nPlay Rd1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1b1"
+          ],
+          "coachText": "This time, prepare before your king walks out: put your rook on the fourth rank.\n\nPlay Rd4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d1",
+                "to": "d4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b4",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is b4, where the bridge will go."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "a2a1",
+          "fenBefore": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d4d5",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "d4h4",
+            "d4d3",
+            "d4d2",
+            "d4c4",
+            "d4b4"
+          ],
+          "coachText": "Now walk the king out.\n\nPlay Kc7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rc1+",
+          "moveUci": "a1c1",
+          "fenBefore": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
+          "acceptedMoves": [
+            "c7b8",
+            "c7b6"
+          ],
+          "coachText": "Black checks. Head toward your rook.\n\nPlay Kb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rb1+",
+          "moveUci": "c1b1",
+          "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
+          "acceptedMoves": [
+            "b6a7",
+            "b6c7",
+            "b6c6",
+            "b6a6"
+          ],
+          "coachText": "Keep coming.\n\nPlay Kc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "c6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rc1+",
+          "moveUci": "b1c1",
+          "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "c6b5",
+          "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 10 6",
+          "fenAfter": "8/1P2k3/8/1K6/3R4/8/8/2r5 b - - 11 6",
+          "acceptedMoves": [
+            "c6d5",
+            "c6b5",
+            "c6b6"
+          ],
+          "coachText": "One more step toward the rook.\n\nPlay Kb5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "b5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rb1+",
+          "moveUci": "c1b1",
+          "fenBefore": "8/1P2k3/8/1K6/3R4/8/8/2r5 b - - 11 6",
+          "fenAfter": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rb4",
+          "moveUci": "d4b4",
+          "fenBefore": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
+          "fenAfter": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 13 7",
+          "acceptedMoves": [
+            "b5a6",
+            "b5c6",
+            "d4b4"
+          ],
+          "coachText": "Now put your rook in the way of the check: this is the bridge.\n\nPlay Rb4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rxb4+",
+          "moveUci": "b1b4",
+          "fenBefore": "8/1P2k3/8/1K6/1R6/8/8/1r6 b - - 13 7",
+          "fenAfter": "8/1P2k3/8/1K6/1r6/8/8/8 w - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Kxb4",
+          "moveUci": "b5b4",
+          "fenBefore": "8/1P2k3/8/1K6/1r6/8/8/8 w - - 0 8",
+          "fenAfter": "8/1P2k3/8/8/1K6/8/8/8 b - - 0 8",
+          "acceptedMoves": [
+            "b5b4"
+          ],
+          "coachText": "Black traded rooks. Take back.\n\nPlay Kxb4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b5",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "e7d6",
+          "fenBefore": "8/1P2k3/8/8/1K6/8/8/8 b - - 0 8",
+          "fenAfter": "8/1P6/3k4/8/1K6/8/8/8 w - - 1 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "b8=Q+",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P6/3k4/8/1K6/8/8/8 w - - 1 9",
+          "fenAfter": "1Q6/8/3k4/8/1K6/8/8/8 b - - 0 9",
+          "acceptedMoves": [
+            "b7b8r",
+            "b7b8q"
+          ],
+          "coachText": "Promote.\n\nPlay b8=Q+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nRook to the fourth, walk the king out, block the check, queen the pawn.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 6,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-3",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "If Black stops checking and puts the rook behind the pawn, White builds the bridge one rank higher: Rd5, Rc5 and Rb5.",
+      "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+          "fenAfter": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e1d1",
+            "e1c1",
+            "e1b1"
+          ],
+          "coachText": "Same position.\n\nPlay Rd1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1b1"
+          ],
+          "coachText": "Rook to the fourth rank.\n\nPlay Rd4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d1",
+                "to": "d4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "a2a1",
+          "fenBefore": "1K6/1P2k3/8/8/3R4/8/r7/8 b - - 3 2",
+          "fenAfter": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1K6/1P2k3/8/8/3R4/8/8/r7 w - - 4 3",
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d4d5",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "d4h4",
+            "d4d3",
+            "d4d2",
+            "d4c4",
+            "d4b4"
+          ],
+          "coachText": "Walk the king out.\n\nPlay Kc7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rc1+",
+          "moveUci": "a1c1",
+          "fenBefore": "8/1PK1k3/8/8/3R4/8/8/r7 b - - 5 3",
+          "fenAfter": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c7b6",
+          "fenBefore": "8/1PK1k3/8/8/3R4/8/8/2r5 w - - 6 4",
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
+          "acceptedMoves": [
+            "c7b8",
+            "c7b6"
+          ],
+          "coachText": "Play Kb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rb1+",
+          "moveUci": "c1b1",
+          "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/2r5 b - - 7 4",
+          "fenAfter": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b6c6",
+          "fenBefore": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 8 5",
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
+          "acceptedMoves": [
+            "b6a7",
+            "b6c7",
+            "b6c6",
+            "b6a6"
+          ],
+          "coachText": "Play Kc6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "c6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rb2",
+          "moveUci": "b1b2",
+          "fenBefore": "8/1P2k3/2K5/8/3R4/8/8/1r6 b - - 9 5",
+          "fenAfter": "8/1P2k3/2K5/8/3R4/8/1r6/8 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/1P2k3/2K5/8/3R4/8/1r6/8 w - - 10 6",
+          "fenAfter": "8/1P2k3/2K5/3R4/8/8/1r6/8 b - - 11 6",
+          "acceptedMoves": [
+            "c6c7",
+            "d4d5",
+            "d4d7",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "d4h4",
+            "d4d3",
+            "d4d2",
+            "d4d1",
+            "d4c4",
+            "d4a4"
+          ],
+          "coachText": "Black stopped checking and went behind your pawn.\n\nBuild the bridge one rank higher instead.\n\nPlay Rd5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "d5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is b5, where the bridge will go."
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/1P2k3/2K5/3R4/8/8/1r6/8 b - - 11 6",
+          "fenAfter": "8/1P2k3/2K5/3R4/8/8/2r5/8 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Rc5",
+          "moveUci": "d5c5",
+          "fenBefore": "8/1P2k3/2K5/3R4/8/8/2r5/8 w - - 12 7",
+          "fenAfter": "8/1P2k3/2K5/2R5/8/8/2r5/8 b - - 13 7",
+          "acceptedMoves": [
+            "c6b5",
+            "c6b6",
+            "d5c5"
+          ],
+          "coachText": "Black checked on the c-file. Block it.\n\nPlay Rc5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "c5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Rb2",
+          "moveUci": "c2b2",
+          "fenBefore": "8/1P2k3/2K5/2R5/8/8/2r5/8 b - - 13 7",
+          "fenAfter": "8/1P2k3/2K5/2R5/8/8/1r6/8 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Rb5",
+          "moveUci": "c5b5",
+          "fenBefore": "8/1P2k3/2K5/2R5/8/8/1r6/8 w - - 14 8",
+          "fenAfter": "8/1P2k3/2K5/1R6/8/8/1r6/8 b - - 15 8",
+          "acceptedMoves": [
+            "c6c7",
+            "c5d5",
+            "c5e5",
+            "c5f5",
+            "c5g5",
+            "c5h5",
+            "c5c4",
+            "c5c3",
+            "c5c1",
+            "c5b5",
+            "c5a5"
+          ],
+          "coachText": "Now shield the b-file.\n\nPlay Rb5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c5",
+                "to": "b5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Rc2+",
+          "moveUci": "b2c2",
+          "fenBefore": "8/1P2k3/2K5/1R6/8/8/1r6/8 b - - 15 8",
+          "fenAfter": "8/1P2k3/2K5/1R6/8/8/2r5/8 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "8/1P2k3/2K5/1R6/8/8/2r5/8 w - - 16 9",
+          "fenAfter": "8/1P2k3/1K6/1R6/8/8/2r5/8 b - - 17 9",
+          "acceptedMoves": [
+            "c6d5",
+            "c6b6",
+            "b5c5"
+          ],
+          "coachText": "Step out of the check.\n\nPlay Kb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 18,
+          "mover": "black",
+          "moveSan": "Kd7",
+          "moveUci": "e7d7",
+          "fenBefore": "8/1P2k3/1K6/1R6/8/8/2r5/8 b - - 17 9",
+          "fenAfter": "8/1P1k4/1K6/1R6/8/8/2r5/8 w - - 18 10"
+        },
+        {
+          "ply": 19,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P1k4/1K6/1R6/8/8/2r5/8 w - - 18 10",
+          "fenAfter": "1Q6/3k4/1K6/1R6/8/8/2r5/8 b - - 0 10",
+          "acceptedMoves": [
+            "b7b8r",
+            "b7b8q",
+            "b6a7",
+            "b6a5",
+            "b6a6",
+            "b5c5",
+            "b5d5",
+            "b5e5",
+            "b5f5",
+            "b5g5",
+            "b5h5",
+            "b5b4",
+            "b5b3",
+            "b5b1",
+            "b5a5"
+          ],
+          "coachText": "Promote.\n\nPlay b8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nWhen Black stops checking, the same shelter works one rank higher.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 6,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-4",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "Experiment: after ...Ke6, building the fifth-rank bridge at once with Rd5 lets Black’s rook take b7: the win is gone.",
+      "startFen": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d4d5",
+          "fenBefore": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
+          "fenAfter": "8/1P6/2K1k3/3R4/8/8/8/1r6 b - - 2 6",
+          "acceptedMoves": [
+            "d4d5"
+          ],
+          "coachText": "A new position: Black’s king has come up to e6, near your pawn.\n\nTest building the bridge on the fifth rank straight away.\n\nPlay Rd5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "d5",
+                "color": "green"
+              },
+              {
+                "from": "b1",
+                "to": "b7",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows Black’s rook taking your pawn."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Rxb7",
+          "moveUci": "b1b7",
+          "fenBefore": "8/1P6/2K1k3/3R4/8/8/8/1r6 b - - 2 6",
+          "fenAfter": "8/1r6/2K1k3/3R4/8/8/8/8 w - - 0 7"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nYour rook left the fourth rank, and Black’s rook took the pawn.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 6,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-5",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "The fix: check the king away with Rd6+ first. After ...Ke7, Rd5 is safe, the bridge goes up on b5, and the pawn queens.",
+      "startFen": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd6+",
+          "moveUci": "d4d6",
+          "fenBefore": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
+          "fenAfter": "8/1P6/2KRk3/8/8/8/8/1r6 b - - 2 6",
+          "acceptedMoves": [
+            "c6c7",
+            "d4d6",
+            "d4d8",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "d4h4",
+            "d4d3",
+            "d4d2",
+            "d4c4",
+            "d4a4"
+          ],
+          "coachText": "Same position.\n\nCheck the king away first, then build the bridge.\n\nPlay Rd6+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "d6",
+                "color": "green"
+              }
+            ]
+          },
+          "refutations": {
+            "d4d5": {
+              "text": "You tested this already.\n\nBlack’s rook takes your pawn.",
+              "reply": "b1b7"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "e6e7",
+          "fenBefore": "8/1P6/2KRk3/8/8/8/8/1r6 b - - 2 6",
+          "fenAfter": "8/1P2k3/2KR4/8/8/8/8/1r6 w - - 3 7"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d6d5",
+          "fenBefore": "8/1P2k3/2KR4/8/8/8/8/1r6 w - - 3 7",
+          "fenAfter": "8/1P2k3/2K5/3R4/8/8/8/1r6 b - - 4 7",
+          "acceptedMoves": [
+            "d6d7",
+            "d6g6",
+            "d6h6",
+            "d6d5",
+            "d6d4",
+            "d6d3",
+            "d6d2",
+            "d6d1"
+          ],
+          "coachText": "Now the fifth-rank bridge is safe.\n\nPlay Rd5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d6",
+                "to": "d5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is b5, where the bridge will go."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rb4",
+          "moveUci": "b1b4",
+          "fenBefore": "8/1P2k3/2K5/3R4/8/8/8/1r6 b - - 4 7",
+          "fenAfter": "8/1P2k3/2K5/3R4/1r6/8/8/8 w - - 5 8"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rb5",
+          "moveUci": "d5b5",
+          "fenBefore": "8/1P2k3/2K5/3R4/1r6/8/8/8 w - - 5 8",
+          "fenAfter": "8/1P2k3/2K5/1R6/1r6/8/8/8 b - - 6 8",
+          "acceptedMoves": [
+            "c6c7",
+            "d5d7",
+            "d5e5",
+            "d5f5",
+            "d5g5",
+            "d5h5",
+            "d5d4",
+            "d5d3",
+            "d5d2",
+            "d5d1",
+            "d5c5",
+            "d5b5",
+            "d5a5"
+          ],
+          "coachText": "Shield the b-file.\n\nPlay Rb5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "b5",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rc4+",
+          "moveUci": "b4c4",
+          "fenBefore": "8/1P2k3/2K5/1R6/1r6/8/8/8 b - - 6 8",
+          "fenAfter": "8/1P2k3/2K5/1R6/2r5/8/8/8 w - - 7 9"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "c6b6",
+          "fenBefore": "8/1P2k3/2K5/1R6/2r5/8/8/8 w - - 7 9",
+          "fenAfter": "8/1P2k3/1K6/1R6/2r5/8/8/8 b - - 8 9",
+          "acceptedMoves": [
+            "c6d5",
+            "c6b6",
+            "b5c5"
+          ],
+          "coachText": "Step out of the check.\n\nPlay Kb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c6",
+                "to": "b6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Re4",
+          "moveUci": "c4e4",
+          "fenBefore": "8/1P2k3/1K6/1R6/2r5/8/8/8 b - - 8 9",
+          "fenAfter": "8/1P2k3/1K6/1R6/4r3/8/8/8 w - - 9 10"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1P2k3/1K6/1R6/4r3/8/8/8 w - - 9 10",
+          "fenAfter": "1Q6/4k3/1K6/1R6/4r3/8/8/8 b - - 0 10",
+          "acceptedMoves": [
+            "b7b8r",
+            "b7b8q",
+            "b6a7",
+            "b6c7",
+            "b6c6",
+            "b6c5",
+            "b6a5",
+            "b6a6",
+            "b5c5",
+            "b5d5",
+            "b5e5",
+            "b5f5",
+            "b5g5",
+            "b5h5",
+            "b5b3",
+            "b5b2",
+            "b5b1",
+            "b5a5"
+          ],
+          "coachText": "Promote.\n\nPlay b8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nWhen the defending king comes close to the pawn, check it away before you build the bridge.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 6,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-6",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "If Black’s king comes toward the pawn instead of waiting, White keeps it cut off: Rd4, Rc4 and Rc1.",
+      "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+          "fenAfter": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e1d1",
+            "e1c1",
+            "e1b1"
+          ],
+          "coachText": "Same position.\n\nPlay Rd1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "d7e6",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P6/4k3/8/8/8/r7/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd4",
+          "moveUci": "d1d4",
+          "fenBefore": "1K6/1P6/4k3/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "1K6/1P6/4k3/8/3R4/8/r7/8 b - - 3 2",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d1d3",
+            "d1d4",
+            "d1d8",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1b1"
+          ],
+          "coachText": "Black’s king is heading for your pawn.\n\nPlay Rd4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d1",
+                "to": "d4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke5",
+          "moveUci": "e6e5",
+          "fenBefore": "1K6/1P6/4k3/8/3R4/8/r7/8 b - - 3 2",
+          "fenAfter": "1K6/1P6/8/4k3/3R4/8/r7/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Rc4",
+          "moveUci": "d4c4",
+          "fenBefore": "1K6/1P6/8/4k3/3R4/8/r7/8 w - - 4 3",
+          "fenAfter": "1K6/1P6/8/4k3/2R5/8/r7/8 b - - 5 3",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d4d7",
+            "d4d8",
+            "d4g4",
+            "d4h4",
+            "d4d3",
+            "d4d1",
+            "d4c4",
+            "d4b4"
+          ],
+          "coachText": "It came closer. Keep it cut off on the other side.\n\nPlay Rc4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "c4",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c6",
+                "color": "blue"
+              },
+              {
+                "square": "c7",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows squares your rook keeps Black’s king off."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "1K6/1P6/8/4k3/2R5/8/r7/8 b - - 5 3",
+          "fenAfter": "1K6/1P6/8/3k4/2R5/8/r7/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Rc1",
+          "moveUci": "c4c1",
+          "fenBefore": "1K6/1P6/8/3k4/2R5/8/r7/8 w - - 6 4",
+          "fenAfter": "1K6/1P6/8/3k4/8/8/r7/2R5 b - - 7 4",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "c4c7",
+            "c4c8",
+            "c4f4",
+            "c4g4",
+            "c4h4",
+            "c4c3",
+            "c4c1",
+            "c4b4"
+          ],
+          "coachText": "Keep the c-file wall.\n\nPlay Rc1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "c1",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Still winning.\n\nWhatever the defending king does, keep it cut off, prepare a shield, walk the king out, and promote.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 6,
       "variants": [],
       "verified": "tablebase"
     }
