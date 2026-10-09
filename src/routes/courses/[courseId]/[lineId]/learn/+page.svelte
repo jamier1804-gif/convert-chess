@@ -662,7 +662,7 @@
   $: nextHref = nextLine
     ? `/courses/${courseId}/${nextLine.id}/learn`
     : `/courses/${courseId}/practice`;
-  $: nextLabel = nextLine ? 'Next level' : 'Start practice';
+  $: nextLabel = nextLine ? 'Next course' : 'Start practice';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
   $: hintStageCount = step?.hints?.length ?? 0;
@@ -718,14 +718,14 @@
     <div class="wrap">
       <div class="empty">
         <h1>Unlock this course</h1>
-        <p>Premium includes all 19 guided courses, final practice levels, and unlimited training modes.</p>
+        <p>Premium includes all 19 guided courses, final practice courses, and unlimited training modes.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>
   {:else if phase === 'under-review'}
     <div class="wrap">
       <div class="empty">
-        <h1>This level is under review</h1>
+        <h1>This course is under review</h1>
         <p>We found an issue with this position and pulled it while we check it. Nothing is lost — it'll come back once it's verified.</p>
         <a class="empty-cta" href="/courses/{courseId}">Back to the course →</a>
       </div>
@@ -842,7 +842,7 @@
         {:else if phase === 'complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              <strong>Level {currentLineIndex + 1} Complete!</strong>
+              <strong>Course {currentLineIndex + 1} Complete!</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}

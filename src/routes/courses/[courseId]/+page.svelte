@@ -95,7 +95,7 @@
       {#if courseLocked}
         <div class="premium-notice">
           <strong>Premium course</strong>
-          <span>Preview the syllabus below, then start a 7-day trial to train every level.</span>
+          <span>Preview the syllabus below, then start a 7-day trial to train every course.</span>
           <a href="/pricing">Unlock every course →</a>
         </div>
       {:else if isFreeCourse(courseId)}
@@ -113,7 +113,7 @@
                 <span class="line-name">{row.line.name}</span>
                 <span class="review-badge">Under review</span>
               </div>
-              <p class="line-desc">This level is temporarily unavailable while we check it. Nothing is lost — it'll return once it's verified.</p>
+              <p class="line-desc">This course is temporarily unavailable while we check it. Nothing is lost — it'll return once it's verified.</p>
             </div>
           </div>
         {:else}

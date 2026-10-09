@@ -305,7 +305,7 @@
     <div class="wrap">
       <div class="empty">
         <h1>Practice is locked</h1>
-        <p>Complete every course level first. The final level mixes all of them together.</p>
+        <p>Complete every course first. The final course mixes all of them together.</p>
         <a class="empty-cta" href="/courses/{courseId}">Back to course →</a>
       </div>
     </div>
@@ -320,14 +320,14 @@
     <div class="wrap">
       <div class="empty">
         <h1>Unlock course practice</h1>
-        <p>Premium includes every guided course and its final mixed practice level.</p>
+        <p>Premium includes every guided course and its final mixed practice course.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>
   {:else if phase === 'error'}
     <div class="wrap">
       <div class="empty">
-        <h1>Couldn't continue this practice level</h1>
+        <h1>Couldn't continue this practice course</h1>
         <p>Reload the position and try again.</p>
         <button class="empty-cta" on:click={() => startAttempt()}>Try again</button>
       </div>
@@ -365,7 +365,7 @@
         {#if phase === 'failed'}
           <div class="bubble bubble-wrong">
             <div class="bubble-text">
-              <strong>That isn't the move taught in this level.</strong>
+              <strong>That isn't the move taught in this course.</strong>
               <p>Would you like to see the lesson explanation before trying again?</p>
             </div>
           </div>
@@ -386,8 +386,8 @@
         {:else if phase === 'round-complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              <strong>Level correct.</strong>
-              <p>{queueIndex + 1} of {queue.length} guided levels recalled.</p>
+              <strong>Course correct.</strong>
+              <p>{queueIndex + 1} of {queue.length} guided courses recalled.</p>
             </div>
           </div>
           <button class="btn btn-primary" on:click={() => nextLevel()}>
@@ -397,7 +397,7 @@
           <div class="bubble bubble-complete">
             <div class="bubble-text">
               <strong>Course complete.</strong>
-              <p>You completed every guided level and the full practice run.</p>
+              <p>You completed every guided course and the full practice run.</p>
             </div>
           </div>
           <a class="btn btn-primary" href="/courses/{courseId}">Back to course →</a>
@@ -412,8 +412,8 @@
           </div>
         {/if}
 
-        <div class="practice-checklist" aria-label="Practice level checklist">
-          <strong class="checklist-title">Level checklist</strong>
+        <div class="practice-checklist" aria-label="Practice course checklist">
+          <strong class="checklist-title">Course checklist</strong>
           {#each practiceLevels as practiceLevel, index}
             <div class="checklist-row" class:checklist-active={practiceLevel.id === line?.id}>
               <span
@@ -426,7 +426,7 @@
                   ? '✓'
                   : practiceStatuses[practiceLevel.id] === 'failed' ? '✕' : '○'}
               </span>
-              <span>Level {index + 1}</span>
+              <span>Course {index + 1}</span>
             </div>
           {/each}
         </div>

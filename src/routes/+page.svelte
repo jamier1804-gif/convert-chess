@@ -164,7 +164,7 @@
               startFen: level.startFen,
               completed,
               href: `/courses/${course.id}/${level.id}/learn`,
-              ctaLabel: completed ? "Review level" : "Start level",
+              ctaLabel: completed ? "Review course" : "Start course",
               comingSoon: false,
             };
           }).concat(planned(course.plannedLessons ?? []));
@@ -422,10 +422,10 @@
                   linesTotal={1}
                   linesLearned={c.completed ? 1 : 0}
                   progressLabel={c.comingSoon
-                    ? "Planned level"
+                    ? "Planned course"
                     : c.completed
-                      ? "Level complete"
-                      : "Level"}
+                      ? "Course complete"
+                      : "Course"}
                   completed={c.completed}
                   href={c.href}
                   ctaLabel={c.ctaLabel}
@@ -488,7 +488,7 @@
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
       <a href="/support">Support</a>
-      <a href="/courses/add-level">Add custom level</a>
+      <a href="/courses/add-level">Add custom course</a>
     </div>
     <div class="footer-copy">© 2026 ConvertChess. All rights reserved.</div>
   </footer>

@@ -17,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <title>Add custom level — pick a course</title>
+  <title>Add custom course — pick a course</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
@@ -25,9 +25,9 @@
 
 <div class="page-root">
   <p class="temp-banner">
-    Temporary admin tool. Pick which course to add a custom level to — this
+    Temporary admin tool. Pick which course to add a custom course to — this
     only lists courses that actually exist (static JSON built), since a
-    custom level is merged into a real course at request time.
+    custom course is merged into a real course at request time.
   </p>
 
   <ul class="course-list">

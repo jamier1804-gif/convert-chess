@@ -34,7 +34,7 @@
   <div class="cc-body">
     <div class="cc-head">
       <h3 class="cc-title">{title}</h3>
-      {#if completed}<span class="cc-complete" aria-label="Level completed"
+      {#if completed}<span class="cc-complete" aria-label="Course completed"
           >✓</span
         >{/if}
       {#if locked}<span class="cc-badge premium">Premium</span>{/if}
@@ -54,7 +54,7 @@
         >{comingSoon
           ? "Coming soon"
           : locked
-            ? "Unlock level"
+            ? "Unlock course"
             : ctaLabel}{comingSoon ? "" : " →"}</span
       >
     </div>

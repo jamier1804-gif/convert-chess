@@ -221,7 +221,7 @@
   }
 
   async function removeLevel(id: string) {
-    if (!confirm(`Delete custom level "${id}"? This can't be undone.`)) return;
+    if (!confirm(`Delete custom course "${id}"? This can't be undone.`)) return;
     await authedFetch(`/api/custom-levels?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent(id)}`, { method: 'DELETE' });
     await loadExisting();
   }
@@ -230,7 +230,7 @@
     saveError = '';
     savedOk = false;
     savedLinks = [];
-    if (!lineIdBase.trim()) { saveError = 'Level id is required.'; return; }
+    if (!lineIdBase.trim()) { saveError = 'Course id is required.'; return; }
     if (!name.trim()) { saveError = 'Name is required.'; return; }
     const valid = examples.filter((ex) => ex.steps.length > 0);
     if (valid.length === 0) { saveError = 'Parse at least one PGN first.'; return; }
@@ -285,7 +285,7 @@
 </script>
 
 <svelte:head>
-  <title>Add custom level — {courseId}</title>
+  <title>Add custom course — {courseId}</title>
   <meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
@@ -293,7 +293,7 @@
 
 <div class="page-root">
   <p class="temp-banner">
-    Temporary admin tool — not linked from anywhere else. Adding a level to
+    Temporary admin tool — not linked from anywhere else. Adding a course to
     course: <strong>{courseId}</strong>. If that's not the course you meant,
     fix the URL before you type anything — switching courses here does not
     move your draft.
@@ -308,7 +308,7 @@
   {/if}
 
   <section class="existing" class:empty={!loadingExisting && existingLevels.length === 0}>
-    <h2>Existing custom levels on this course</h2>
+    <h2>Existing custom courses on this course</h2>
     {#if loadingExisting}
       <p class="muted">Loading…</p>
     {:else if existingLevels.length === 0}
@@ -330,14 +330,14 @@
   </section>
 
   <section class="builder">
-    <h2>1. Level details</h2>
-    <p class="muted">One level can hold several examples (several pasted PGNs) — they show up as one compact entry on the course page, and the player clicks "Continue" at the end of each example to move straight into the next.</p>
+    <h2>1. Course details</h2>
+    <p class="muted">One course can hold several examples (several pasted PGNs) — they show up as one compact entry on the course page, and the player clicks "Continue" at the end of each example to move straight into the next.</p>
     <label>
       Name
       <input type="text" bind:value={name} placeholder="e.g. My Queen vs Rook escape" />
     </label>
     <label>
-      Level id (used in the URL, and as a prefix if there's more than one example)
+      Course id (used in the URL, and as a prefix if there's more than one example)
       <input type="text" bind:value={lineIdBase} />
     </label>
     <label>
@@ -399,13 +399,13 @@
     <button type="button" class="btn-secondary" on:click={addExample}>+ Add another example</button>
 
     <h2>3. Save</h2>
-    <button type="button" on:click={save} disabled={saving}>{saving ? 'Saving…' : `Save ${examples.filter((ex) => ex.steps.length > 0).length > 1 ? 'all examples' : 'as level'}`}</button>
+    <button type="button" on:click={save} disabled={saving}>{saving ? 'Saving…' : `Save ${examples.filter((ex) => ex.steps.length > 0).length > 1 ? 'all examples' : 'as course'}`}</button>
     {#if saveError}<p class="error">{saveError}</p>{/if}
     {#if savedOk}
       <p class="success">
         Saved.
         {#each savedLinks as link, i (link.id)}
-          {i > 0 ? ' · ' : ' '}<a href={`/courses/${courseId}/${link.id}/learn`} target="_blank" rel="noopener">Open {savedLinks.length > 1 ? `example ${i + 1}` : 'the level'} →</a>
+          {i > 0 ? ' · ' : ' '}<a href={`/courses/${courseId}/${link.id}/learn`} target="_blank" rel="noopener">Open {savedLinks.length > 1 ? `example ${i + 1}` : 'the course'} →</a>
         {/each}
       </p>
     {/if}
