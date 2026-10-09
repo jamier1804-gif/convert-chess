@@ -75,7 +75,7 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k4r1/7R/1KP5/8/8/8/8/8 w - - 0 1',
     moves: ['h7b7', 'b8a8', 'b7a7', 'a8b8', 'c6c7', 'b8c8', 'a7a8', 'c8d7', 'a8g8'],
     coachText: {
-      1: paragraphs('A new position: now it is a bishop pawn, on the c-file.', 'This changes everything.', 'Your pawn on c6 shields your king from checks along the sixth rank.', 'And there is now an extra file on the outside, the a-file, for your rook to check from.', 'Play Rb7+.'),
+      1: paragraphs('A new position: now it is a bishop pawn, on the c-file.', 'This changes everything.', 'Your pawn on c6 shields your king from checks along the sixth rank.', 'And there is now an extra file on the outside, the a-file, for your rook to check from.', 'With Black’s king on b8, start with a check.', 'If your rook goes straight to the a-file, Black’s rook comes to the sixth rank, and your pawn cannot move without exposing your king.', 'Play Rb7+.'),
       3: paragraphs('Swing to the outside file.', 'Play Ra7+.'),
       5: paragraphs('Push with check, so Black has no time for counterplay.', 'Play c7+.'),
       7: paragraphs('Black’s king had to go to c8.', 'Check from the back rank: the king must leave it, and Black’s rook on g8 is left alone.', 'Play Ra8+.'),

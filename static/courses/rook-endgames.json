@@ -298,7 +298,7 @@
             "h7b7",
             "h7a7"
           ],
-          "coachText": "A new position: now it is a bishop pawn, on the c-file.\n\nThis changes everything.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there is now an extra file on the outside, the a-file, for your rook to check from.\n\nPlay Rb7+.",
+          "coachText": "A new position: now it is a bishop pawn, on the c-file.\n\nThis changes everything.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there is now an extra file on the outside, the a-file, for your rook to check from.\n\nWith Black’s king on b8, start with a check.\n\nIf your rook goes straight to the a-file, Black’s rook comes to the sixth rank, and your pawn cannot move without exposing your king.\n\nPlay Rb7+.",
           "visuals": {
             "arrows": [
               {
