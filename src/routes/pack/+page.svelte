@@ -11,6 +11,7 @@
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
+  import SpeedIcon from '$lib/components/SpeedIcon.svelte';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL } from '$lib/endgame/categories';
@@ -41,7 +42,7 @@
     scan: 'Finding the endgames that went wrong',
     site: 'Adding drills you missed here',
     focus: 'Adding practice on your weakest endgame type',
-    save: 'Saving your pack',
+    save: 'Saving your training pack',
   };
   const STAGES: BuildStage[] = ['games', 'scan', 'site', 'focus', 'save'];
 
@@ -72,8 +73,8 @@
       return `We couldn’t find ${account.username} on ${account.platform === 'lichess' ? 'Lichess' : 'Chess.com'}.`;
     }
     if (code === 'rate_limited') return 'Too many scans in a row. Try again in a few minutes.';
-    if (code === 'empty') return 'We couldn’t find any drills to put in your pack yet.';
-    return 'Something went wrong building your pack. Try again.';
+    if (code === 'empty') return 'We couldn’t find any drills to put in your training pack yet.';
+    return 'Something went wrong building your training pack. Try again.';
   }
 
   async function build(account: PackAccount | null) {
@@ -120,7 +121,7 @@
     try {
       pack = await fetchCurrentPack();
     } catch {
-      errorText = 'We couldn’t load your pack. Reload the page to try again.';
+      errorText = 'We couldn’t load your training pack. Reload the page to try again.';
       phase = 'error';
       return;
     }
@@ -162,9 +163,43 @@
   }
 
   function sourceText(d: PackDrill): string {
-    if (d.meta.source === 'game') return d.meta.playedSan ? `Your game, where you played ${d.meta.playedSan}` : 'Your game';
+    if (d.meta.source === 'game') {
+      const speed = d.meta.speed
+        ? `${d.meta.speed[0].toUpperCase()}${d.meta.speed.slice(1)} `
+        : '';
+      const date = formatGameDate(d.meta.playedAt);
+      let detail = `Your ${speed}game`;
+      if (date) detail += ` on ${date}`;
+      if (d.meta.opponent) detail += ` against ${d.meta.opponent}`;
+      return detail;
+    }
     if (d.meta.source === 'site') return `Missed in ${d.meta.mode ?? 'training'}`;
-    return CATEGORY_LABEL[d.meta.category];
+    return `${CATEGORY_LABEL[d.meta.category]} practice`;
+  }
+
+  function formatGameDate(value: string | null | undefined): string | null {
+    if (!value) return null;
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return null;
+    const day = date.getUTCDate();
+    const mod100 = day % 100;
+    const suffix = mod100 >= 11 && mod100 <= 13
+      ? 'th'
+      : day % 10 === 1
+        ? 'st'
+        : day % 10 === 2
+          ? 'nd'
+          : day % 10 === 3
+            ? 'rd'
+            : 'th';
+    const month = date.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+    return `${month} ${day}${suffix}`;
+  }
+
+  function sourceLabel(d: PackDrill): string {
+    if (d.meta.source === 'game') return 'From your game';
+    if (d.meta.source === 'site') return 'Retry';
+    return 'Focus drill';
   }
 
   $: progress = pack ? packProgress(pack) : null;
@@ -207,17 +242,18 @@
         {#each PACK_SPEEDS as speed}
           <label class="speed">
             <input type="checkbox" checked={speeds.includes(speed)} on:change={() => toggleSpeed(speed)} />
+            <SpeedIcon {speed} />
             <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
           </label>
         {/each}
       </fieldset>
       {#if formError}<p class="form-error">{formError}</p>{/if}
-      <button class="cta" type="submit">Build my pack</button>
+      <button class="cta" type="submit">Build my training pack</button>
     </form>
-    <button class="link" on:click={() => build(null)}>Build one without my games</button>
+    <button class="link" on:click={() => build(null)}>Build a training pack without my games</button>
 
   {:else if phase === 'building'}
-    <h1>Building your pack</h1>
+    <h1>Building your training pack</h1>
     <ol class="stages">
       {#each STAGES as s, i}
         <li class:done={STAGES.indexOf(stage) > i} class:current={stage === s}>
@@ -233,34 +269,67 @@
     <p class="muted">If you leave, it carries on from here next time.</p>
 
   {:else if phase === 'error'}
-    <h1>Couldn’t build your pack</h1>
+    <h1>Couldn’t build your training pack</h1>
     <p class="lead">{errorText}</p>
     <button class="cta" on:click={() => location.reload()}>Try again</button>
 
   {:else if phase === 'ready' && pack && progress}
-    <h1>This week’s pack</h1>
-    <p class="lead">
-      {#if fromGames}{fromGames} of these come from your own games.{:else}No misplayed endgames turned up in your recent games, so this week is practice on {CATEGORY_LABEL[pack.weakness].toLowerCase()}.{/if}
-    </p>
-    <p class="lead">
-      {#if progress.finished}
-        Done. {progress.correct} of {progress.total} right. Your next pack is ready {describeWhen(pack.expiresAt)}.
-      {:else}
-        {progress.done} of {progress.total} done. Your next pack is ready {describeWhen(pack.expiresAt)}.
-      {/if}
-    </p>
+    <section class="pack-hero">
+      <span class="eyebrow">Weekly training pack</span>
+      <div class="pack-title-row">
+        <div>
+          <h1>This week’s training pack</h1>
+          <p class="pack-summary">
+            {#if fromGames}
+              Built around {fromGames} {fromGames === 1 ? 'position' : 'positions'} from your own games.
+            {:else}
+              Focused practice on {CATEGORY_LABEL[pack.weakness].toLowerCase()}.
+            {/if}
+          </p>
+        </div>
+        <div class="progress-count">
+          <strong>{progress.done}</strong><span>/ {progress.total}</span>
+          <small>complete</small>
+        </div>
+      </div>
+      <div class="progress-track" aria-label={`${progress.done} of ${progress.total} drills complete`}>
+        <span style={`width: ${progress.total ? (progress.done / progress.total) * 100 : 0}%`}></span>
+      </div>
+      <div class="pack-meta">
+        <span><strong>{fromGames}</strong> from your games</span>
+        <span><strong>{CATEGORY_LABEL[pack.weakness]}</strong> focus</span>
+        <span>Refreshes <strong>{describeWhen(pack.expiresAt)}</strong></span>
+      </div>
+      <div class="pack-actions">
+        {#if !progress.finished}
+          <a class="cta" href="/train?pack=current">{progress.done ? 'Continue training pack' : 'Start training'} <span aria-hidden="true">→</span></a>
+        {:else}
+          <span class="pack-complete">✓ Training pack complete · {progress.correct} of {progress.total} correct</span>
+        {/if}
+        <button type="button" class="account-link" on:click={changeAccount}>
+          {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} · ${pack.username}` : 'Add your games'}
+          <span>{pack.username ? 'Change' : 'Connect'}</span>
+        </button>
+      </div>
+    </section>
 
-    {#if !progress.finished}
-      <a class="cta" href="/train?pack=current">{progress.done ? 'Continue' : 'Start'} →</a>
-    {/if}
-
+    <div class="drills-heading">
+      <div>
+        <span class="eyebrow">Your lineup</span>
+        <h2>{progress.total} drills</h2>
+      </div>
+      <span class="drills-note">Played in this order</span>
+    </div>
     <ol class="drills">
       {#each pack.drills as d, i (d.id)}
         {@const result = pack.results[d.id]}
-        <li>
+        <li data-kind={d.kind} class:completed={!!result}>
           <span class="drill-num">{i + 1}</span>
           <span class="drill-text">
-            <strong>{KIND_LABEL[d.kind]}</strong>
+            <span class="drill-topline">
+              <strong>{KIND_LABEL[d.kind]}</strong>
+              <span class="source-pill" class:game-source={d.meta.source === 'game'}>{sourceLabel(d)}</span>
+            </span>
             <span class="muted">{sourceText(d)}</span>
           </span>
           <span class="drill-mark" class:ok={result?.correct} class:bad={result && !result.correct}>
@@ -269,23 +338,19 @@
         </li>
       {/each}
     </ol>
-
-    <button class="link" on:click={changeAccount}>
-      {pack.username ? `Scanning ${pack.username} on ${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}. Change` : 'Add your games'}
-    </button>
   {/if}
 </main>
 
 <style>
   .wrap {
-    max-width: 560px; margin: 0 auto; padding: 48px 16px 64px;
+    max-width: 920px; margin: 0 auto; padding: 48px 24px 72px;
     font-family: 'Inter', sans-serif; color: #e6e3db;
   }
   h1 { font-size: 1.9rem; font-weight: 900; letter-spacing: -0.03em; color: #f2f0ec; margin: 0 0 14px; }
   .lead { color: #b1aea6; font-size: 1rem; line-height: 1.55; margin: 0 0 8px; }
   .muted { color: #8f8c85; }
 
-  .form { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .form { max-width: 560px; display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
   .seg { display: inline-flex; align-self: flex-start; background: #151412; border: 1px solid #2a2928; border-radius: 12px; padding: 3px; }
   .seg-btn {
     border: none; background: none; color: #9a978f; font: inherit; font-size: 0.9rem; font-weight: 800;
@@ -326,13 +391,208 @@
   .stages li.done .stage-mark { border-color: #43c76a; color: #43c76a; }
   .stages li.current .stage-mark { border-color: #f2f0ec; }
 
-  .drills { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid #1e1e1c; }
-  .drills li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid #1e1e1c; }
-  .drill-num { width: 22px; flex: 0 0 22px; color: #6f6c66; font-size: 0.82rem; font-weight: 800; text-align: right; }
-  .drill-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 0.9rem; }
-  .drill-text strong { color: #e6e3db; }
-  .drill-text .muted { font-size: 0.82rem; overflow-wrap: anywhere; }
-  .drill-mark { margin-left: auto; width: 18px; text-align: center; font-weight: 900; }
-  .drill-mark.ok { color: #62db84; }
-  .drill-mark.bad { color: #f87171; }
+  .pack-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid #2c2b27;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 92% 0%, rgba(68, 204, 68, 0.11), transparent 33%),
+      linear-gradient(145deg, #191815, #11110f);
+    box-shadow:
+      0 22px 60px rgba(0, 0, 0, 0.24),
+      inset 0 1px rgba(255, 255, 255, 0.025);
+  }
+  .eyebrow {
+    display: block;
+    color: #65f58c;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-shadow: 0 0 12px rgba(68, 204, 68, 0.38);
+  }
+  .pack-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 9px;
+  }
+  .pack-title-row h1 { margin-bottom: 7px; font-size: clamp(2rem, 5vw, 2.7rem); }
+  .pack-summary { max-width: 54ch; margin: 0; color: #a8a49c; font-size: 0.95rem; line-height: 1.5; }
+  .progress-count {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: auto auto;
+    align-items: baseline;
+    column-gap: 4px;
+    text-align: right;
+  }
+  .progress-count strong { color: #f5f3ee; font-size: 2rem; line-height: 1; }
+  .progress-count > span { color: #77746d; font-size: 0.9rem; font-weight: 800; }
+  .progress-count small {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    color: #77746d;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .progress-track {
+    height: 7px;
+    margin-top: 24px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #292823;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+  .progress-track span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #43c76a, #72f495);
+    box-shadow: 0 0 12px rgba(68, 204, 68, 0.7);
+    transition: width 0.3s ease;
+  }
+  .pack-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .pack-meta > span {
+    padding: 7px 10px;
+    border: 1px solid #302f2b;
+    border-radius: 999px;
+    background: rgba(8, 8, 7, 0.35);
+    color: #8f8c85;
+    font-size: 0.73rem;
+    font-weight: 650;
+  }
+  .pack-meta strong { color: #d8d5cd; }
+  .pack-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .pack-actions .cta {
+    margin: 0;
+    border: 1px solid #65f58c;
+    background: #57e07c;
+    box-shadow: 0 0 18px rgba(68, 204, 68, 0.2);
+  }
+  .pack-actions .cta:hover {
+    background: #72f495;
+    box-shadow: 0 0 22px rgba(68, 204, 68, 0.34);
+  }
+  .pack-complete { color: #72f495; font-size: 0.88rem; font-weight: 800; }
+  .account-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #85827a;
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  .account-link span { color: #b8b5ae; font-weight: 800; }
+  .account-link:hover { background: #22211e; color: #aaa79f; }
+  .drills-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 38px 2px 14px;
+  }
+  .drills-heading h2 { margin: 5px 0 0; color: #f2f0ec; font-size: 1.35rem; letter-spacing: -0.02em; }
+  .drills-note { color: #706d66; font-size: 0.75rem; font-weight: 700; }
+  .drills {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .drills li {
+    --drill-accent: #8f8c85;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 68px;
+    padding: 14px;
+    border: 1px solid #292824;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #181714, #12110f);
+    box-shadow: inset 3px 0 var(--drill-accent);
+  }
+  .drills li[data-kind='judge'] { --drill-accent: #f5c542; }
+  .drills li[data-kind='solve'] { --drill-accent: #44cc44; }
+  .drills li[data-kind='convert'] { --drill-accent: #fb923c; }
+  .drills li[data-kind='hold'] { --drill-accent: #60a5fa; }
+  .drills li.completed { opacity: 0.72; }
+  .drill-num {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #34322e;
+    border-radius: 9px;
+    color: #77746d;
+    font-size: 0.74rem;
+    font-weight: 900;
+  }
+  .drill-text { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; font-size: 0.9rem; }
+  .drill-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+  .drill-text strong { color: #ece9e2; }
+  .drill-text .muted { color: #88857d; font-size: 0.78rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .source-pill {
+    padding: 3px 6px;
+    border-radius: 999px;
+    background: #292824;
+    color: #8f8c85;
+    font-size: 0.58rem;
+    font-weight: 850;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .source-pill.game-source { background: rgba(68, 204, 68, 0.1); color: #72f495; }
+  .drill-mark {
+    margin-left: auto;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+  .drill-mark.ok { border: 1px solid #62db84; color: #62db84; box-shadow: 0 0 8px rgba(68, 204, 68, 0.2); }
+  .drill-mark.bad { border: 1px solid #f87171; color: #f87171; }
+
+  @media (max-width: 700px) {
+    .wrap { padding: 30px 16px 56px; }
+    .pack-hero { padding: 21px; }
+    .pack-title-row { gap: 14px; }
+    .pack-meta { gap: 7px; }
+    .pack-actions { align-items: flex-start; flex-direction: column; }
+    .drills { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 430px) {
+    .pack-title-row { flex-direction: column; }
+    .progress-count { text-align: left; }
+    .pack-actions .cta { width: 100%; box-sizing: border-box; text-align: center; }
+    .drills-note { display: none; }
+  }
 </style>

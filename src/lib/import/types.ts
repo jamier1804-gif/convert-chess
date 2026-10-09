@@ -73,7 +73,13 @@ export interface EndgameLineMove {
 
 /** A candidate game for the blunder sweep — its endgame portion as a line. */
 export interface EndgameSweepCandidate {
-  game: { url: string; platform: Platform; speed: Speed | null; playedAt: string | null };
+  game: {
+    url: string;
+    platform: Platform;
+    speed: Speed | null;
+    playedAt: string | null;
+    opponent?: string | null;
+  };
   playerColor: 'white' | 'black';
   playerResult: PlayerResult;
   category: EndgameCategory;
@@ -130,6 +136,8 @@ export interface ReplayableEndgame {
   sourceUrl: string;
   speed: Speed | null;
   playedAt: string | null;
+  /** Opponent username as reported by the source platform. */
+  opponent?: string | null;
 }
 
 /** Why a lost/drawn endgame produced no replayable blunder. */
@@ -149,4 +157,5 @@ export interface UnexplainedLoss {
   sourceUrl: string;
   speed: Speed | null;
   playedAt: string | null;
+  opponent?: string | null;
 }

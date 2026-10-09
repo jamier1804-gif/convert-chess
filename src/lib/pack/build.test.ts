@@ -103,14 +103,22 @@ describe('gameDrillFrom', () => {
     tier: 'lost',
     sourceUrl: 'https://lichess.org/abc',
     speed: 'blitz',
-    playedAt: null,
+    playedAt: '2026-08-18T18:00:00.000Z',
+    opponent: 'xay',
   };
 
   it('makes a convert drill that opens with the opponent’s real move', () => {
     const d = gameDrillFrom(base)!;
     expect(d.kind).toBe('convert');
     expect(d.kind === 'convert' && d.openingUci).toBe('d5e5');
-    expect(d.meta).toMatchObject({ source: 'game', playedSan: 'e4', bestSan: 'Kd3' });
+    expect(d.meta).toMatchObject({
+      source: 'game',
+      playedSan: 'e4',
+      bestSan: 'Kd3',
+      speed: 'blitz',
+      playedAt: '2026-08-18T18:00:00.000Z',
+      opponent: 'xay',
+    });
   });
 
   it('makes a hold drill for a lost draw, and drops a bad lead-in move', () => {

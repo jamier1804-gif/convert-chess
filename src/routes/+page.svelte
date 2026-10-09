@@ -3,6 +3,7 @@
   import GameCard from "$lib/components/GameCard.svelte";
   import CourseCard from "$lib/components/CourseCard.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
+  import SpeedIcon from "$lib/components/SpeedIcon.svelte";
   import { currentUser } from "$lib/stores/auth";
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
@@ -300,7 +301,7 @@
             <span class="pack-card-icon" aria-hidden="true">↻</span>
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <strong>Finish building your pack</strong>
+                <strong>Finish building your training pack</strong>
                 <span class="pack-card-count">Paused</span>
               </span>
               <span class="pack-card-detail">Pick up where your game scan stopped.</span>
@@ -312,9 +313,9 @@
             <span class="pack-card-icon" aria-hidden="true">20</span>
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <strong>This week’s pack</strong>
+                <strong>This week’s training pack</strong>
                 <span class="pack-card-count">
-                  {packExpired ? "New pack" : `${packStatus.done} / ${packStatus.total}`}
+                  {packExpired ? "New training pack" : `${packStatus.done} / ${packStatus.total}`}
                 </span>
               </span>
               <span class="pack-card-detail">
@@ -340,7 +341,7 @@
             <div class="pack-form-head">
               <span class="pack-card-icon" aria-hidden="true">20</span>
               <div>
-                <span class="pack-form-kicker">Your weekly pack</span>
+                <span class="pack-form-kicker">Your weekly training pack</span>
                 <p class="pack-form-title">
                   Build personal drills from the endgames you misplayed.
                 </p>
@@ -377,10 +378,11 @@
                     checked={packSpeeds.includes(speed)}
                     on:change={() => togglePackSpeed(speed)}
                   />
+                  <SpeedIcon {speed} />
                   <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
                 </label>
               {/each}
-              <button class="pack-submit" type="submit">Build my pack →</button>
+              <button class="pack-submit" type="submit">Build my training pack →</button>
             </div>
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
           </form>

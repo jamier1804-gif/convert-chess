@@ -185,6 +185,7 @@ describe('endgameLine', () => {
     expect(c).not.toBeNull();
     expect(c!.playerColor).toBe('white');
     expect(c!.playerResult).toBe('draw');
+    expect(c!.game.opponent).toBe('opp');
     // white moves sit on even half-move indices
     for (const m of c!.line) {
       if (m.uci) expect(m.byPlayer).toBe(m.ply % 2 === 0);

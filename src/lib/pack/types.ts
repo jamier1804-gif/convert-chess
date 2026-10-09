@@ -24,6 +24,7 @@ export interface PackDrillMeta {
   gameUrl?: string;
   playedAt?: string | null;
   speed?: string | null;
+  opponent?: string | null;
   playedSan?: string;
   bestSan?: string | null;
   /** site: which mode it was missed in. */

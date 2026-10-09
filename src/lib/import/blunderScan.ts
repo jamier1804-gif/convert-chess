@@ -213,6 +213,7 @@ function toUnexplained(cand: EndgameSweepCandidate, sawEdge: boolean): Unexplain
     sourceUrl: cand.game.url,
     speed: cand.game.speed,
     playedAt: cand.game.playedAt,
+    opponent: cand.game.opponent,
   };
 }
 
@@ -241,6 +242,7 @@ function toReplayable(cand: EndgameSweepCandidate, f: BlunderFinding): Replayabl
     sourceUrl: cand.game.url,
     speed: cand.game.speed,
     playedAt: cand.game.playedAt,
+    opponent: cand.game.opponent,
   };
 }
 

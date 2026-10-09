@@ -126,7 +126,13 @@ export function endgameLine(game: RawGame, playerUsername: string): EndgameSweep
   });
 
   return {
-    game: { url: game.url, platform: game.platform, speed: game.speed, playedAt: game.playedAt },
+    game: {
+      url: game.url,
+      platform: game.platform,
+      speed: game.speed,
+      playedAt: game.playedAt,
+      opponent: playerColor === 'white' ? game.black : game.white,
+    },
     playerColor,
     playerResult,
     category: classifyEndgame(moves[entryIdx].after),

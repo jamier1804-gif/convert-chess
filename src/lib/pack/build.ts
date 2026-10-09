@@ -45,6 +45,7 @@ export function gameDrillFrom(r: ReplayableEndgame): PackDrill | null {
     gameUrl: r.sourceUrl,
     playedAt: r.playedAt,
     speed: r.speed,
+    opponent: r.opponent,
     playedSan: r.blunderSan,
     bestSan: r.bestMoveSan ?? null,
   };

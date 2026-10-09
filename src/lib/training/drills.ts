@@ -76,10 +76,10 @@ export interface HoldDrill {
 export type Drill = JudgeDrill | SolveDrill | ConvertDrill | HoldDrill;
 
 export const KIND_LABEL: Record<DrillKind, string> = {
-  judge: 'Judge it',
-  solve: 'Solve it',
-  convert: 'Convert it',
-  hold: 'Hold it',
+  judge: 'Safe or Blunder?',
+  solve: 'Endgame Puzzle Rush',
+  convert: 'Convert It',
+  hold: 'Hold the Draw',
 };
 
 export const KIND_PROMPT: Record<DrillKind, string> = {
