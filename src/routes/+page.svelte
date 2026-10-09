@@ -20,6 +20,11 @@
     enrollCompletedLessons,
     fetchReviewItems,
   } from "$lib/reviews/client";
+  import { goto } from "$app/navigation";
+  import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
+  import { fetchCurrentPack } from "$lib/pack/client";
+  import { isPackExpired, packProgress } from "$lib/pack/build";
+  import type { TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -58,6 +63,52 @@
     reviewsDue = items ? dailyReviewQueue(items).length : 0;
   }
   $: if ($currentUser && !reviewsChecked) void loadReviewsDue();
+
+  // The weekly pack: a username form in the hero, or the current pack's
+  // status once there is one.
+  let pack: TrainingPack | null = null;
+  let packChecked = false;
+  let packPlatform: "lichess" | "chesscom" = "lichess";
+  let packUsername = "";
+  let packSpeeds: PackSpeed[] = ["blitz", "rapid"];
+  let packFormError = "";
+  async function loadPack() {
+    packChecked = true;
+    try {
+      pack = await fetchCurrentPack();
+    } catch {
+      pack = null;
+    }
+  }
+  $: if ($currentUser && !packChecked) void loadPack();
+  $: packStatus = pack ? packProgress(pack) : null;
+  $: packExpired = pack ? isPackExpired(pack) : false;
+
+  function togglePackSpeed(speed: PackSpeed) {
+    packSpeeds = packSpeeds.includes(speed)
+      ? packSpeeds.filter((s) => s !== speed)
+      : [...packSpeeds, speed];
+  }
+
+  function submitPackForm() {
+    const name = packUsername.trim();
+    if (!USERNAME_RE.test(name)) {
+      packFormError = "That doesn’t look like a username.";
+      return;
+    }
+    if (!packSpeeds.length) {
+      packFormError = "Pick at least one time control.";
+      return;
+    }
+    packFormError = "";
+    track("primary_cta_clicked", { cta: "build_pack", platform: packPlatform });
+    const params = new URLSearchParams({
+      platform: packPlatform,
+      username: name,
+      speeds: PACK_SPEEDS.filter((s) => packSpeeds.includes(s)).join(","),
+    });
+    void goto(`/pack?${params}`);
+  }
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -248,6 +299,66 @@
         Learn the techniques that decide real games, then prove you can convert
         wins and hold draws against an engine that fights back.
       </p>
+      {#if pack && packStatus}
+        <a class="pack-card" href="/pack">
+          <span>
+            <strong>This week’s pack</strong>
+            {#if packExpired}
+              · your new pack is ready to build
+            {:else if packStatus.finished}
+              · done, {packStatus.correct} of {packStatus.total} right
+            {:else}
+              · {packStatus.done} of {packStatus.total} done
+            {/if}
+          </span>
+          <span class="pack-card-go"
+            >{packExpired ? "Build it" : packStatus.finished ? "See it" : "Continue"} →</span
+          >
+        </a>
+      {:else}
+        <form class="pack-form" on:submit|preventDefault={submitPackForm}>
+          <p class="pack-form-title">
+            Get drills from the endgames you misplayed in your own games.
+          </p>
+          <div class="pack-form-row">
+            <div class="pack-seg" role="radiogroup" aria-label="Site">
+              <button
+                type="button"
+                class:active={packPlatform === "lichess"}
+                on:click={() => (packPlatform = "lichess")}>Lichess</button
+              >
+              <button
+                type="button"
+                class:active={packPlatform === "chesscom"}
+                on:click={() => (packPlatform = "chesscom")}>Chess.com</button
+              >
+            </div>
+            <input
+              class="pack-input"
+              type="text"
+              placeholder="Your username"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              bind:value={packUsername}
+            />
+          </div>
+          <div class="pack-form-row">
+            {#each PACK_SPEEDS as speed}
+              <label class="pack-speed">
+                <input
+                  type="checkbox"
+                  checked={packSpeeds.includes(speed)}
+                  on:change={() => togglePackSpeed(speed)}
+                />
+                <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
+              </label>
+            {/each}
+            <button class="pack-submit" type="submit">Build my pack</button>
+          </div>
+          {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
+        </form>
+      {/if}
       {#if reviewsDue > 0}
         <a
           class="review-due"
@@ -466,6 +577,129 @@
     color: #b5b1a8;
     font-size: 1rem;
     line-height: 1.55;
+  }
+  .pack-form {
+    max-width: 560px;
+    margin: 24px auto 0;
+    padding: 16px;
+    border: 1px solid #2a2928;
+    border-radius: 14px;
+    background: #121210;
+    text-align: left;
+  }
+  .pack-form-title {
+    margin: 0 0 12px;
+    color: #e6e3db;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .pack-form-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+  .pack-form-row + .pack-form-row {
+    margin-top: 12px;
+  }
+  .pack-seg {
+    display: inline-flex;
+    background: #1a1917;
+    border: 1px solid #2a2928;
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .pack-seg button {
+    border: none;
+    background: none;
+    color: #9a978f;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .pack-seg button.active {
+    background: #2c2a26;
+    color: #f2f0ec;
+  }
+  .pack-input {
+    flex: 1 1 180px;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #2a2928;
+    background: #1a1917;
+    color: #f2f0ec;
+    font: inherit;
+    font-size: 0.95rem;
+  }
+  .pack-input:focus {
+    outline: none;
+    border-color: #44cc44;
+  }
+  .pack-speed {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #d8d5cd;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .pack-speed input {
+    width: 17px;
+    height: 17px;
+    accent-color: #44cc44;
+  }
+  .pack-submit {
+    margin-left: auto;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;
+    background: #44cc44;
+    color: #071009;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 850;
+    cursor: pointer;
+  }
+  .pack-form-error {
+    margin: 10px 0 0;
+    color: #f87171;
+    font-size: 0.85rem;
+  }
+  .pack-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    max-width: 560px;
+    margin: 24px auto 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid #2a2928;
+    background: #121210;
+    color: #b1aea6;
+    font-size: 0.92rem;
+    text-decoration: none;
+  }
+  .pack-card strong {
+    color: #f2f0ec;
+  }
+  .pack-card-go {
+    color: #44cc44;
+    font-weight: 850;
+  }
+  .pack-card:hover {
+    border-color: #3a3833;
+  }
+  @media (max-width: 520px) {
+    .pack-submit {
+      width: 100%;
+      margin-left: 0;
+    }
   }
   .review-due {
     display: flex;

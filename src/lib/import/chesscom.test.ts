@@ -1,0 +1,96 @@
+import { describe, it, expect, vi } from 'vitest';
+import { chesscomGameToRawGame, fetchChesscomGames } from './chesscom';
+
+const baseGame = {
+  url: 'https://www.chess.com/game/live/123',
+  pgn: '[Event "x"]\n\n1. e4 e5 *',
+  time_class: 'rapid',
+  rated: true,
+  rules: 'chess',
+  end_time: 1_700_000_000,
+  white: { username: 'Me', result: 'win' },
+  black: { username: 'Opp', result: 'resigned' },
+};
+
+describe('chesscomGameToRawGame', () => {
+  it('maps a standard game and reads the winner from result strings', () => {
+    const g = chesscomGameToRawGame(baseGame)!;
+    expect(g.platform).toBe('chesscom');
+    expect(g.id).toBe('123');
+    expect(g.white).toBe('me');
+    expect(g.black).toBe('opp');
+    expect(g.winner).toBe('white');
+    expect(g.speed).toBe('rapid');
+    expect(g.playedAt).toBe(new Date(1_700_000_000 * 1000).toISOString());
+  });
+
+  it('reads a draw when neither side has result "win"', () => {
+    const g = chesscomGameToRawGame({
+      ...baseGame,
+      white: { username: 'Me', result: 'agreed' },
+      black: { username: 'Opp', result: 'agreed' },
+    })!;
+    expect(g.winner).toBeNull();
+  });
+
+  it('maps daily → correspondence', () => {
+    const g = chesscomGameToRawGame({ ...baseGame, time_class: 'daily' })!;
+    expect(g.speed).toBe('correspondence');
+  });
+
+  it('rejects non-standard variants', () => {
+    expect(chesscomGameToRawGame({ ...baseGame, rules: 'chess960' })).toBeNull();
+  });
+
+  it('rejects objects with no pgn', () => {
+    expect(chesscomGameToRawGame({ ...baseGame, pgn: undefined })).toBeNull();
+  });
+});
+
+describe('fetchChesscomGames', () => {
+  function mockFetch(archives: string[], byUrl: Record<string, unknown>) {
+    return vi.fn(async (url: string) => {
+      if (url.endsWith('/games/archives')) {
+        return new Response(JSON.stringify({ archives }), { status: 200 });
+      }
+      const body = byUrl[url];
+      if (body === undefined) return new Response('not found', { status: 404 });
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as unknown as typeof fetch;
+  }
+
+  it('walks archives newest-first and trims to `max`, newest game first', async () => {
+    const archives = [
+      'https://api.chess.com/pub/player/me/games/2026/01',
+      'https://api.chess.com/pub/player/me/games/2026/02',
+    ];
+    const g = (n: number, end: number) => ({
+      ...baseGame, url: `https://www.chess.com/game/live/${n}`, end_time: end,
+    });
+    const fetchImpl = mockFetch(archives, {
+      [archives[0]]: { games: [g(1, 100), g(2, 200)] },
+      [archives[1]]: { games: [g(3, 300), g(4, 400)] },
+    });
+    const out = await fetchChesscomGames('me', { max: 3, fetchImpl, speeds: ['rapid'] });
+    expect(out.map((x) => x.id)).toEqual(['4', '3', '2']); // Feb before Jan, newest within month first
+  });
+
+  it('throws a "not found" error on 404 from the archives list', async () => {
+    const fetchImpl = vi.fn(async () => new Response('', { status: 404 })) as unknown as typeof fetch;
+    await expect(fetchChesscomGames('ghost', { fetchImpl })).rejects.toThrow(/not found/i);
+  });
+
+  it('filters unrated games when ratedOnly', async () => {
+    const archives = ['https://api.chess.com/pub/player/me/games/2026/01'];
+    const fetchImpl = mockFetch(archives, {
+      [archives[0]]: {
+        games: [
+          { ...baseGame, url: 'https://www.chess.com/game/live/10', rated: true },
+          { ...baseGame, url: 'https://www.chess.com/game/live/11', rated: false },
+        ],
+      },
+    });
+    const out = await fetchChesscomGames('me', { fetchImpl, speeds: ['rapid'] });
+    expect(out.map((x) => x.id)).toEqual(['10']);
+  });
+});

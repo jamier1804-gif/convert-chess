@@ -21,4 +21,5 @@ export const USER_TABLES = [
   'lifecycle_emails',
   'review_items',
   'email_preferences',
+  'training_packs',
 ] as const;

@@ -54,6 +54,9 @@ export interface ConvertDrill {
   /** Position one ply earlier — the opponent's move is played from here on
    *  entry, so the drill opens with them having just moved (same as the mode). */
   preFen: string | null;
+  /** The opponent's move from preFen, when it must be that exact move (a
+   *  position from the player's own game). Otherwise the engine picks it. */
+  openingUci?: string | null;
   moveCap: number;
   concept?: EndgameConcept | null;
 }
@@ -65,6 +68,7 @@ export interface HoldDrill {
   fen: string;
   /** As ConvertDrill.preFen — the winning side moves first. */
   preFen: string | null;
+  openingUci?: string | null;
   moveCap: number;
   concept?: EndgameConcept | null;
 }
@@ -107,6 +111,17 @@ export interface DrillPools {
   hold: HoldDrill[];
 }
 
+const toJudgeDrill = (r: any): JudgeDrill => ({
+  kind: 'judge',
+  id: `judge-${r.id}`,
+  fen: r.fen,
+  uci: r.proposed_move_uci,
+  san: r.proposed_move_san,
+  isSafe: !!r.is_safe,
+  refutationUci: r.refutation_move_uci ?? null,
+  explanation: r.explanation ?? '',
+});
+
 async function loadJudge(category: EndgameCategory): Promise<JudgeDrill[]> {
   try {
     const { supabase } = await import('$lib/supabase');
@@ -124,16 +139,7 @@ async function loadJudge(category: EndgameCategory): Promise<JudgeDrill[]> {
       .select('id, fen, proposed_move_uci, proposed_move_san, is_safe, refutation_move_uci, explanation')
       .eq('endgame_category', category)
       .range(offset, offset + take - 1);
-    return (data ?? []).map((r: any): JudgeDrill => ({
-      kind: 'judge',
-      id: `judge-${r.id}`,
-      fen: r.fen,
-      uci: r.proposed_move_uci,
-      san: r.proposed_move_san,
-      isSafe: !!r.is_safe,
-      refutationUci: r.refutation_move_uci ?? null,
-      explanation: r.explanation ?? '',
-    }));
+    return (data ?? []).map(toJudgeDrill);
   } catch {
     return [];
   }
@@ -146,14 +152,7 @@ async function loadSolve(category: EndgameCategory): Promise<SolveDrill[]> {
     const pool = (await res.json()) as any[];
     return pool
       .filter((d) => classifyEndgame(d.fen, d.themes ?? []) === category)
-      .map((d): SolveDrill => ({
-        kind: 'solve',
-        id: `solve-${d.id}`,
-        fen: d.fen,
-        steps: d.steps ?? [],
-        orientation: d.orientation === 'black' ? 'black' : 'white',
-        concept: conceptFromPuzzle(d.themes ?? []),
-      }))
+      .map(toSolveDrill)
       .filter((d) => d.steps.length > 0);
   } catch {
     return [];
@@ -206,6 +205,24 @@ async function loadConvert(category: EndgameCategory): Promise<ConvertDrill[]> {
   ].map(toConvertDrill);
 }
 
+const toHoldDrill = (e: any): HoldDrill => ({
+  kind: 'hold',
+  id: `hold-${e.id}`,
+  fen: e.fen,
+  preFen: e.preFen ?? null,
+  moveCap: Math.min(SESSION_MOVE_CAP, e.moveCap ?? SESSION_MOVE_CAP),
+  concept: HOLD_CONCEPT[e.archetype as HoldType] ?? null,
+});
+
+const toSolveDrill = (d: any): SolveDrill => ({
+  kind: 'solve',
+  id: `solve-${d.id}`,
+  fen: d.fen,
+  steps: d.steps ?? [],
+  orientation: d.orientation === 'black' ? 'black' : 'white',
+  concept: conceptFromPuzzle(d.themes ?? []),
+});
+
 /** Archetypes that appear in some category's list — anything NOT here is
  *  material-agnostic and gets placed by the board instead (see loadHold). */
 const MAPPED_HOLD_TYPES = new Set<string>(
@@ -228,14 +245,7 @@ async function loadHold(category: EndgameCategory): Promise<HoldDrill[]> {
         if (MAPPED_HOLD_TYPES.has(e.archetype)) return false;
         return classifyEndgame(e.fen) === category;
       })
-      .map((e): HoldDrill => ({
-        kind: 'hold',
-        id: `hold-${e.id}`,
-        fen: e.fen,
-        preFen: e.preFen ?? null,
-        moveCap: Math.min(SESSION_MOVE_CAP, e.moveCap ?? SESSION_MOVE_CAP),
-        concept: HOLD_CONCEPT[e.archetype as HoldType] ?? null,
-      }));
+      .map(toHoldDrill);
   } catch {
     return [];
   }
@@ -356,4 +366,69 @@ export function createStream(pools: DrillPools, allowedKinds?: DrillKind[]) {
       return queues[kind][cursors[kind]++];
     },
   };
+}
+
+// ── Rebuilding specific drills ──────────────────────────────────────────────
+
+/**
+ * Turn logged attempts (game key + content id, as skill_attempts stores them)
+ * back into drills, in the order given, each paired with its ref. Unknown
+ * ids are dropped. Mate Rush
+ * isn't here: its positions are generated per run and not stored.
+ */
+export async function loadDrillsByContent<R extends { gameKey: string; contentId: string }>(
+  refs: readonly R[],
+): Promise<{ ref: R; drill: Drill }[]> {
+  const want = (key: string) => refs.filter((r) => r.gameKey === key).map((r) => r.contentId);
+  const judgeIds = want('safe-or-blunder').map(Number).filter(Number.isFinite);
+  const solveIds = new Set(want('countdown'));
+  const convertIds = new Set(want('convert-it'));
+  const holdIds = new Set(want('hold-the-draw'));
+
+  const [judgeRows, solvePool, convertMain, convertExtra, holdPool] = await Promise.all([
+    judgeIds.length ? loadJudgeRows(judgeIds) : Promise.resolve([]),
+    solveIds.size ? loadJson('/endgame-rush-pool.json') : Promise.resolve([]),
+    convertIds.size ? loadJson('/convert-it-pool.json') : Promise.resolve([]),
+    convertIds.size ? loadJson('/pools/convert-extra-pool.json') : Promise.resolve([]),
+    holdIds.size ? loadJson('/pools/hold-the-draw-pool.json') : Promise.resolve([]),
+  ]);
+
+  const byKey = new Map<string, Drill>();
+  for (const d of judgeRows) byKey.set(`safe-or-blunder:${d.id.replace('judge-', '')}`, d);
+  for (const e of solvePool) if (solveIds.has(String(e.id))) byKey.set(`countdown:${e.id}`, toSolveDrill(e));
+  for (const e of [...convertMain, ...convertExtra]) if (convertIds.has(String(e.id))) byKey.set(`convert-it:${e.id}`, toConvertDrill(e));
+  for (const e of holdPool) if (holdIds.has(String(e.id))) byKey.set(`hold-the-draw:${e.id}`, toHoldDrill(e));
+
+  return refs.flatMap((ref) => {
+    const drill = byKey.get(`${ref.gameKey}:${ref.contentId}`);
+    return drill && (drill.kind !== 'solve' || drill.steps.length > 0) ? [{ ref, drill }] : [];
+  });
+}
+
+async function loadJudgeRows(ids: number[]): Promise<JudgeDrill[]> {
+  try {
+    const { supabase } = await import('$lib/supabase');
+    const { data } = await supabase
+      .from('safe_or_blunder_drills')
+      .select('id, fen, proposed_move_uci, proposed_move_san, is_safe, refutation_move_uci, explanation')
+      .in('id', ids);
+    return (data ?? []).map(toJudgeDrill);
+  } catch {
+    return [];
+  }
+}
+
+/** `count` distinct drills of one category, mixed across kinds. */
+export async function sampleDrills(category: EndgameCategory, count: number): Promise<Drill[]> {
+  const stream = createStream(await loadPools(category));
+  const out: Drill[] = [];
+  const seen = new Set<string>();
+  for (let tries = 0; out.length < Math.min(count, stream.size) && tries < count * 4; tries++) {
+    const d = stream.next();
+    if (!d) break;
+    if (seen.has(d.id)) continue;
+    seen.add(d.id);
+    out.push(d);
+  }
+  return out;
 }

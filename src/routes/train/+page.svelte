@@ -33,6 +33,10 @@
   import { mastery, masteryFor, recordDrill, MASTERY_TARGET, isMastered } from '$lib/training/mastery';
   import { REVIEW_PACK_SIZE, recordReviewPackOutcome } from '$lib/training/spacedRepetition';
   import { celebratePersonalBest } from '$lib/confetti';
+  import { fetchCurrentPack, recordPackResult } from '$lib/pack/client';
+  import { packProgress } from '$lib/pack/build';
+  import type { PackDrill, TrainingPack } from '$lib/pack/types';
+  import { describeDue } from '$lib/reviews/schedule';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -42,7 +46,7 @@
   const STILL_WINNING_CP = 150;
   const ACCENT = '#43c76a';
 
-  type Phase = 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered';
+  type Phase = 'loading' | 'empty' | 'prompt' | 'playing' | 'thinking' | 'verdict' | 'mastered' | 'pack-done';
 
   const category: EndgameCategory =
     asEndgameCategory(get(page).url.searchParams.get('category')) ?? 'rook';
@@ -55,6 +59,13 @@
     .map((v) => asEndgameConcept(v.trim()))
     .filter((v): v is NonNullable<typeof v> => v != null);
   const isReview = reviewConcepts.length > 0;
+
+  // ?pack=current — the player's weekly pack: a fixed list of drills played
+  // in order, each result saved to the pack instead of the mastery bar.
+  const isPack = get(page).url.searchParams.get('pack') === 'current';
+  let pack: TrainingPack | null = null;
+  $: packDone = pack ? packProgress(pack) : null;
+  $: packMeta = isPack && drill ? (drill as PackDrill).meta ?? null : null;
   const reviewLabel = reviewConcepts.map((c) => CONCEPT_INFO[c].label).join(', ');
 
   let phase: Phase = 'loading';
@@ -109,7 +120,21 @@
     await goto('/profile?review=complete');
   }
 
+  function savePackResult(packId: string, drillId: string, correct: boolean) {
+    if (pack && !pack.results[drillId]) {
+      pack = { ...pack, results: { ...pack.results, [drillId]: { correct, at: new Date().toISOString() } } };
+    }
+    void recordPackResult(packId, drillId, correct).then((results) => {
+      if (results && pack?.id === packId) pack = { ...pack, results };
+    });
+  }
+
   function nextDrill() {
+    if (isPack && pack && packProgress(pack).finished) {
+      phase = 'pack-done';
+      track('pack_completed', { correct: packProgress(pack).correct, total: pack.drills.length });
+      return;
+    }
     if (isReview && sessionAttempts >= REVIEW_PACK_SIZE) {
       void finishReviewPack();
       return;
@@ -182,8 +207,12 @@
       if (s !== seq) return;
       let applied = false;
       try {
-        if (stockfish) {
-          const opening = await stockfish.getBestMove(drill.preFen, { movetimeMs: 400 });
+        if (stockfish || drill.openingUci) {
+          // A position from the player's own game opens with the move their
+          // opponent actually played; pool positions let the engine choose.
+          const opening = drill.openingUci
+            ? { uci: drill.openingUci }
+            : await stockfish!.getBestMove(drill.preFen, { movetimeMs: 400 });
           if (s !== seq) return;
           if (opening?.uci) {
             const from = opening.uci.slice(0, 2);
@@ -229,10 +258,12 @@
 
     playSound(correct ? 'success' : 'fail');
 
-    // Review sessions span every category and aren't scored against any
-    // single category's mastery bar.
-    const wasMastered = !isReview && isMastered(bar);
-    const next = isReview ? bar : recordDrill(category, since, correct);
+    // Review and pack sessions span every category and aren't scored
+    // against any single category's mastery bar.
+    const scoresBar = !isReview && !isPack;
+    const wasMastered = scoresBar && isMastered(bar);
+    const next = scoresBar ? recordDrill(category, since, correct) : bar;
+    if (isPack && pack && drill) savePackResult(pack.id, drill.id, correct);
     track(isReview ? 'train_review_drill_graded' : 'train_drill_graded', {
       category, kind: drill?.kind, correct, score: next.score,
     });
@@ -266,7 +297,7 @@
       });
     }
 
-    if (!isReview && !wasMastered && isMastered(next)) {
+    if (scoresBar && !wasMastered && isMastered(next)) {
       celebratePersonalBest();
       track('train_category_mastered', { category, attempts: next.attempts });
       phase = 'mastered';
@@ -547,6 +578,22 @@
     await tick();
     if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
 
+    if (isPack) {
+      try {
+        pack = await fetchCurrentPack();
+      } catch {
+        pack = null;
+      }
+      if (!pack) { await goto('/pack'); return; }
+      // Drills not yet attempted, in pack order; picks up where they left off.
+      const remaining = pack.drills.filter((d) => !pack!.results[d.id]);
+      let cursor = 0;
+      stream = { kinds: [], size: remaining.length, next: () => remaining[cursor++] ?? null };
+      poolSize = pack.drills.length;
+      if (!remaining.length) { phase = 'pack-done'; return; }
+      nextDrill();
+      return;
+    }
     const pools = isReview ? await loadPoolsForConcepts(reviewConcepts) : await loadPools(category);
     stream = createStream(pools);
     poolSize = stream.size;
@@ -555,7 +602,7 @@
   }
 
   onMount(async () => {
-    track(isReview ? 'train_review_session_opened' : 'train_session_opened', { category, reviewConcepts });
+    track(isPack ? 'pack_session_opened' : isReview ? 'train_review_session_opened' : 'train_session_opened', { category, reviewConcepts });
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
@@ -572,7 +619,9 @@
 </script>
 
 <svelte:head>
-  {#if isReview}
+  {#if isPack}
+    <title>Your training pack — ConvertChess</title>
+  {:else if isReview}
     <title>Review: {reviewLabel} — ConvertChess</title>
     <meta name="description" content="A short review session for concepts you've been missing: {reviewLabel}." />
   {:else}
@@ -615,7 +664,17 @@
       </div>
 
       <div class="arena-panel">
-        {#if isReview}
+        {#if isPack}
+          <div class="mastery">
+            <div class="m-top">
+              <span class="m-label">This week's pack</span>
+              <span class="m-count">{packDone?.done ?? 0} / {packDone?.total ?? 0}</span>
+            </div>
+            <div class="m-track">
+              <span class="m-fill" style="width: {packDone?.total ? Math.round((packDone.done / packDone.total) * 100) : 0}%"></span>
+            </div>
+          </div>
+        {:else if isReview}
           <div class="mastery">
             <div class="m-top">
               <span class="m-label">Review: {reviewLabel}</span>
@@ -646,18 +705,42 @@
             <span class="kind-tag">{KIND_LABEL[drill.kind]}</span>
             {#if streak > 1}<span class="streak-tag">{streak} in a row</span>{/if}
           </div>
+          {#if packMeta}
+            <p class="pack-source">
+              {#if packMeta.source === 'game'}
+                From your {packMeta.speed ? `${packMeta.speed} ` : ''}game.
+                {#if packMeta.gameUrl}<a href={packMeta.gameUrl} target="_blank" rel="noopener">See the game</a>{/if}
+              {:else if packMeta.source === 'site'}
+                You missed this in {packMeta.mode ?? 'a training mode'}.
+              {:else}
+                {CATEGORY_LABEL[packMeta.category]}, your weakest endgame type.
+              {/if}
+            </p>
+          {/if}
         {/if}
 
         {#if phase === 'loading'}
           <p class="prompt">
-            {#if isReview}Loading your review session…{:else}Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…{/if}
+            {#if isPack}Loading your pack…{:else if isReview}Loading your review session…{:else}Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…{/if}
           </p>
+
+        {:else if phase === 'pack-done'}
+          <div class="mastered-note">
+            <strong>Pack finished.</strong>
+            {packDone?.correct ?? 0} of {packDone?.total ?? 0} right.
+            {#if pack}Your next pack is ready {describeDue(pack.expiresAt)}.{/if}
+          </div>
+          <a class="btn btn-primary" href="/pack">See your pack →</a>
+          <a class="btn btn-ghost" href="/">Back to home</a>
 
         {:else if phase === 'verdict' || phase === 'mastered'}
           <div class="verdict" class:ok={lastCorrect} class:bad={!lastCorrect}>
             <span class="v-head">{lastCorrect ? '✓ Correct' : '✗ Missed'}</span>
             <p class="v-body">{verdictText}</p>
             {#if hintSan}<p class="v-hint">Best was <strong>{hintSan}</strong> (shown).</p>{/if}
+            {#if packMeta?.source === 'game' && packMeta.playedSan}
+              <p class="v-hint">In your game you played <strong>{packMeta.playedSan}</strong>{#if packMeta.bestSan && packMeta.bestSan !== packMeta.playedSan}, and <strong>{packMeta.bestSan}</strong> kept it{/if}.</p>
+            {/if}
             {#if drill?.kind === 'judge' && drill.explanation}
               <p class="v-hint">{drill.explanation}</p>
             {/if}
@@ -671,7 +754,9 @@
             <button class="btn btn-ghost" on:click={nextDrill}>Keep drilling</button>
           {:else}
             <button class="btn btn-primary" on:click={nextDrill}>
-              {isReview && sessionAttempts >= REVIEW_PACK_SIZE ? 'Finish review →' : 'Next drill →'}
+              {isReview && sessionAttempts >= REVIEW_PACK_SIZE
+                ? 'Finish review →'
+                : isPack && packDone?.finished ? 'Finish pack →' : 'Next drill →'}
             </button>
             <p class="kbd-hint">or press Enter</p>
           {/if}
@@ -765,6 +850,8 @@
     border-radius: 999px; padding: 3px 10px;
   }
   .streak-tag { font-size: 0.72rem; font-weight: 800; color: #43c76a; }
+  .pack-source { margin: -4px 0 0; font-size: 0.82rem; color: #8f8c85; line-height: 1.45; }
+  .pack-source a { color: #b7b4ac; }
 
   .prompt { font-size: 1rem; color: #e6e3db; line-height: 1.5; margin: 0; }
   .prompt strong { color: #fff; }

@@ -57,6 +57,7 @@ over time*, not as an authoritative apply order.
 | `20261007_security_hardening.sql` | Locks server-only tables and RPCs to the service role after the Security Advisor audit. |
 | `20261008_review_items.sql` | Spaced-repetition review schedule (one row per finished lesson / imported position). |
 | `20261008_email_preferences.sql` | Opt-in email preferences (review reminders). |
+| `20261009_training_packs.sql` | Weekly personal training pack (drills from the player's games and site misses). |
 
 ## Going forward
 
