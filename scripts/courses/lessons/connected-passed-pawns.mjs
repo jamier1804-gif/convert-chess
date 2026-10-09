@@ -31,7 +31,7 @@ export const connectedPassedPawnScenes = [
     startFen: '8/8/8/6P1/5k2/8/8/K7 w - - 0 2',
     moves: ['g5g6', 'f4e5', 'g6g7', 'e5f6', 'g7g8q'],
     coachText: {
-      1: paragraphs('Welcome to Connected Passed Pawns: passed pawns on next-door files.', 'Their great strength is that they protect each other, even when their king is far away.', 'Your f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.', 'Black took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.', 'Play g6.'),
+      1: paragraphs('Welcome to Pawns That Guard Each Other: connected passed pawns, on next-door files.', 'Their great strength is that they protect each other, even when their king is far away.', 'Your f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.', 'Black took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.', 'Play g6.'),
       3: paragraphs('Black’s king cannot catch the pawn.', 'Play g7.'),
       5: paragraphs('Promote.', 'Play g8=Q.'),
     },
@@ -109,7 +109,7 @@ export const connectedPassedPawnScenes = [
       23: { arrows: [{ from: 'e6', to: 'e7', color: 'green' }], squares: [{ square: 'f8', color: 'blue' }], note: 'Blue is the queening square your king covers.' },
       25: { arrows: [{ from: 'f7', to: 'f8', color: 'green' }] },
     },
-    completionText: paragraphs('You win.', 'Connected passers can act as a self-defending unit, which frees your king for another job.'),
+    completionText: paragraphs('You win.', 'Two connected passers guard each other, so your king is free to do something else.'),
   },
   {
     id: 'connected-pawns-4',
@@ -148,7 +148,7 @@ export const connectedPassedPawnScenes = [
     startFen: STALEMATE_TRAP,
     moves: ['h7h8q', 'g7h8', 'e5f6', 'h8g8', 'g6g7', 'g8h7', 'f6f7', 'h7h6', 'g7g8q'],
     coachText: {
-      1: paragraphs('Same position.', 'Two connected passers do not mean both must survive.', 'Give up the rook pawn: it is the one causing the stalemate tricks.', 'Play h8=Q+.'),
+      1: paragraphs('Same position.', 'You do not need to keep both pawns of the pair alive.', 'Give up the rook pawn: it is the one causing the stalemate tricks.', 'Play h8=Q+.'),
       3: paragraphs('Black took it, and now the g-pawn wins on its own.', 'Bring your king next to it.', 'Play Kf6.'),
       5: paragraphs('Push.', 'Play g7.'),
       7: paragraphs('Guard the queening square.', 'Play Kf7.'),
@@ -228,11 +228,11 @@ export const connectedPassedPawnScenes = [
   },
   {
     id: 'connected-pawns-10',
-    distinctnessNote: 'Example 7: two connected pawns on the sixth rank beat a rook when the kings are far away. After c6, Rb8 and c7, the rook takes b6 and c8=Q follows.',
+    distinctnessNote: 'Example 7: with both kings far away, a pair of connected pawns on the sixth rank is stronger than a rook. After c6, Rb8 and c7, the rook takes b6 and c8=Q follows.',
     startFen: '7r/8/1P6/2P5/7k/8/7K/8 w - - 0 1',
     moves: ['c5c6', 'h8b8', 'c6c7', 'b8b6', 'c7c8q'],
     coachText: {
-      1: paragraphs('A new position: two pawns against a rook, with both kings far away.', 'Two connected pawns on the sixth rank can overpower a rook when the kings are far away.', 'For Black, the mirror rule is two connected pawns on the third rank.', 'Play c6.'),
+      1: paragraphs('A new position: two pawns against a rook, with both kings far away.', 'With both kings far away, a connected pair on the sixth rank can beat a rook.', 'For Black it works the same way, with the pair on the third rank.', 'Play c6.'),
       3: paragraphs('The rook attacks b6.', 'Push the other one: the rook cannot stop both.', 'Play c7.'),
       5: paragraphs('The rook took b6.', 'Promote.', 'Play c8=Q.'),
     },
@@ -241,7 +241,7 @@ export const connectedPassedPawnScenes = [
       3: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }], squares: [{ square: 'c8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
       5: { arrows: [{ from: 'c7', to: 'c8', color: 'green' }] },
     },
-    completionText: paragraphs('You win: a queen against a rook.', 'This rule depends on the enemy king being too far away to help.'),
+    completionText: paragraphs('You win: a queen against a rook.', 'It only holds while the other king is too far off to join in.'),
   },
   {
     id: 'connected-pawns-11',
@@ -273,7 +273,7 @@ export const connectedPassedPawnScenes = [
     completionText: paragraphs('Smyslov played b4 and c3, and White resigned.', 'The pawns took turns: the rear pawn caught up, then the front pawn stepped onto a protected square.', 'White’s king cannot take either pawn, and Black wins.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Connected Passed Pawns',
+  name: 'Pawns That Guard Each Other',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'connected-pawns-1',

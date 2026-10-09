@@ -28,7 +28,7 @@ export const rookLucenaScenes = [
     moves: ['e1d1', 'd7c6', 'b8c8', 'a2b2', 'b7b8q'],
     coachText: {
       1: paragraphs(
-        'Welcome to the Lucena Position, one of the most important rook endings of all.',
+        'Welcome to Lucena: Building the Bridge, the most important winning rook ending.',
         'You have a rook and a pawn against a rook, and your pawn is on the seventh rank with your king in front of it.',
         'As long as it is not a rook pawn, this wins by force, if you know the technique.',
         'The problem is your own king, which blocks the pawn.',
@@ -101,8 +101,8 @@ export const rookLucenaScenes = [
     },
     completionText: paragraphs(
       'No progress: the checks just start again.',
-      'You have lost nothing, and the position still wins, but you have not solved the checking problem.',
-      'If this happens in a game, walk your king back to b8 and start again with the right method.',
+      'You still have the win, but the checks have not been dealt with.',
+      'If you land in this in a game, go back to b8 and start over the right way.',
       'Your king needs a shield.',
     ),
   },
@@ -115,7 +115,7 @@ export const rookLucenaScenes = [
       1: paragraphs('Same position.', 'Cut Black’s king off first.', 'Play Rd1+.'),
       3: paragraphs(
         'Black’s king stays close, on e7.',
-        'Before your king walks out, play a move that looks mysterious at first: lift your rook to the fourth rank.',
+        'Before your king walks out, play a quiet move that seems odd at first: put your rook on the fourth rank.',
         'Soon it will become a shield against the side checks.',
         'This is called building a bridge.',
         'Play Rd4.',
@@ -154,7 +154,7 @@ export const rookLucenaScenes = [
     },
     completionText: paragraphs(
       'You win.',
-      'Rook lift first, king walk second, then the rook blocks the last check.',
+      'Rook to the fourth rank, then the king walk, then the rook blocks the final check.',
       'If Black trades, the pawn queens; if not, the checks are over.',
     ),
   },
@@ -246,7 +246,7 @@ export const rookLucenaScenes = [
       ),
       3: paragraphs(
         'Black’s king stepped back to e7, too far from d5.',
-        'Now build higher: the fifth-rank bridge is safe.',
+        'Now the bridge on the fifth rank is safe.',
         'Play Rd5.',
       ),
       5: paragraphs(
@@ -275,7 +275,7 @@ export const rookLucenaScenes = [
     },
     completionText: paragraphs(
       'You win.',
-      'Check first, then build higher.',
+      'Drive the king back with a check before you bridge on the fifth rank.',
       'When the defending king comes close, chase it away before you put your rook where it can be taken.',
     ),
   },
@@ -311,7 +311,7 @@ export const rookLucenaScenes = [
     },
     completionText: paragraphs(
       'You are still winning, but only with a queen against a rook.',
-      'That ending is technically won, but much harder to convert.',
+      'Queen against rook is a win, but a long and tricky one.',
       'The bridge on the fourth rank wins simply and by force, so prefer it.',
     ),
   },
@@ -359,13 +359,13 @@ export const rookLucenaScenes = [
     },
     completionText: paragraphs(
       'You win.',
-      'The bridge idea is flexible: your rook’s exact square changes, but its job does not.',
-      'Reach the Lucena and you have a guaranteed path to victory, so the defender must stop you getting there.',
-      'That is the next lesson: the Philidor Position.',
+      'Where the rook builds the bridge can change; what it does stays the same.',
+      'Once you reach the Lucena the win is certain, which is why the defender must keep you out of it.',
+      'The next lesson shows how: the Philidor defence.',
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Lucena Position',
+  name: 'Lucena: Building the Bridge',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-lucena-1',

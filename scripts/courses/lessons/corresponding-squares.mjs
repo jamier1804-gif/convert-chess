@@ -19,7 +19,7 @@
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Corresponding squares are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.';
+const SUMMARY = 'Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.';
 const SETUP = '8/8/4p1K1/2k1P3/8/8/8/8';
 const LOCKED = '8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1';
 const RÖSCH_MAST = '8/8/8/5p2/4k3/7p/4K2P/8 w - - 0 1';
@@ -34,7 +34,7 @@ export const correspondingSquaresScenes = [
     startFen: '8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1',
     moves: ['d5e5', 'g5g4', 'e5e4', 'g4g3', 'e4e3', 'g3g2', 'e6e5', 'g2g3', 'e5e4', 'g3g2', 'e3d2', 'g2f2', 'e4e3', 'f2f3', 'e3e2', 'f3f2', 'e2e1q'],
     coachText: {
-      1: paragraphs('Welcome to Corresponding Squares.', 'Corresponding squares are squares of mutual zugzwang: positions where whoever has to move loses.', 'White’s king was on f6 and yours on d5, each defending its own pawn and attacking the other.', 'This is a clear example of a mutual zugzwang: neither side wants it to be their turn.', 'White had to move, stepped away to g5, and left e5 undefended. You are Black.', 'Play Kxe5.'),
+      1: paragraphs('Welcome to Related Squares.', 'Related squares, often called corresponding squares, are squares of mutual zugzwang: positions where whoever has to move loses.', 'White’s king was on f6 and yours on d5, each defending its own pawn and attacking the other.', 'This is a clear example of a mutual zugzwang: neither side wants it to be their turn.', 'White had to move, stepped away to g5, and left e5 undefended. You are Black.', 'Play Kxe5.'),
       3: paragraphs('You won the pawn, and now your king leads your own pawn home.', 'Keep your king in front of it.', 'Play Ke4.'),
       5: paragraphs('Stay in front of the pawn, so White’s king can never block it.', 'Play Ke3.'),
       7: paragraphs('Your king has cleared the way. Now the pawn can follow.', 'Play e5.'),
@@ -288,7 +288,7 @@ export const correspondingSquaresScenes = [
     completionText: paragraphs('A draw.', 'Every time Black’s king moved, you answered on its corresponding square.', 'Keep access to your square, and never be the one forced to leave it.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Corresponding Squares',
+  name: 'Related Squares',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'corresponding-squares-1',

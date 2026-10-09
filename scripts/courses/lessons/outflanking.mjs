@@ -19,7 +19,7 @@
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Gain the opposition first; when the enemy king gives way to one side, invade on the other side.';
+const SUMMARY = 'Take the opposition; when the enemy king steps aside, go round it on the other side.';
 const CENTRAL = '8/8/1p2k3/1Pp3p1/2P1K1P1/8/8/8 w - - 0 1';
 const OWN_PAWN = '2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1';
 
@@ -30,8 +30,8 @@ export const outflankingScenes = [
     startFen: '4k3/8/8/4PK2/8/8/8/8 w - - 0 1',
     moves: ['f5e6', 'e8d8', 'e6f7', 'd8d7', 'e5e6', 'd7d6', 'e6e7', 'd6d7', 'e7e8q'],
     coachText: {
-      1: paragraphs('Welcome to Outflanking.', 'Outflanking is what you do after you gain the opposition: when the enemy king gives way to one side, your king goes round it on the other side and reaches the key squares.', 'As the rule goes: get the opposition, and when the king goes one way, you go the other way.', 'You are White. First put your king in front of the pawn and take the opposition.', 'Play Ke6.'),
-      3: paragraphs('You have the opposition: the kings face each other with one square between them, and Black had to move.', 'Black’s king gave way to d8.', 'So go round the other way.', 'Play Kf7.'),
+      1: paragraphs('Welcome to Going Round the King.', 'Outflanking comes after the opposition: once the enemy king steps aside, your king walks round it, on the other side, to the key squares.', 'So: take the opposition first, and when the king gives way to one side, go round on the other.', 'You are White. First put your king in front of the pawn and take the opposition.', 'Play Ke6.'),
+      3: paragraphs('You hold the opposition: one square separates the kings, and it was Black who had to move.', 'Black’s king gave way to d8.', 'So go round the other way.', 'Play Kf7.'),
       5: paragraphs('Your king now controls e6, e7 and e8, the pawn’s key squares.', 'Black’s king cannot get back in front of the pawn, so it simply walks up.', 'Push with check.', 'Play e6+.'),
       7: paragraphs('Your king guards e7 and e8, so the pawn is safe all the way.', 'Play e7.'),
       9: paragraphs('Promote.', 'Play e8=Q+.'),
@@ -76,7 +76,7 @@ export const outflankingScenes = [
       19: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is the queening square your king will cover.' },
       21: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
     },
-    completionText: paragraphs('You win.', 'A pawn is not only something to promote: your b5 pawn took c6 away from Black’s king, and that let your king go round.'),
+    completionText: paragraphs('You win.', 'Your b5 pawn did more than head for promotion: it took c6 from Black’s king, which opened the way round for yours.'),
   },
   {
     id: 'outflank-round-3',
@@ -149,7 +149,7 @@ export const outflankingScenes = [
     startFen: CENTRAL,
     moves: ['e4d3', 'e6e5', 'd3e3', 'e5d6', 'e3e4', 'd6e6', 'e4d3'],
     coachText: {
-      1: paragraphs('Same position.', 'Ask where your king needs to be after Black answers on e5.', 'From d3 or f3, you can step back to e3 and meet the king.', 'You always want to meet your opponent’s king.', 'Play Kd3.'),
+      1: paragraphs('Same position.', 'Ask where your king needs to be after Black answers on e5.', 'From d3 or f3, you can step back to e3 and meet the king.', 'Keep your king facing your opponent’s king.', 'Play Kd3.'),
       3: paragraphs('Black went to e5.', 'Meet it: the kings face each other again, and now Black has to move.', 'Play Ke3.'),
       5: paragraphs('Black stepped back.', 'Take the opposition again.', 'Play Ke4.'),
       7: paragraphs('Same position, same answer.', 'Play Kd3.'),
@@ -207,7 +207,7 @@ export const outflankingScenes = [
     startFen: '8/8/1p2k2p/1Pp3p1/2P1K1P1/8/7P/8 w - - 0 1',
     moves: ['h2h3', 'e6f6', 'e4d5', 'f6g6', 'd5c6', 'g6f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
     coachText: {
-      1: paragraphs('Now your h-pawn starts on h2.', 'Here we have what we call a reserve tempo: a pawn move you can keep in hand to pass the turn without changing the position.', 'Use it now, and Black has to move.', 'Play h3.'),
+      1: paragraphs('Now your h-pawn starts on h2.', 'Your spare pawn move is a reserve tempo: you can use it whenever you need to hand the turn to Black.', 'Use it now, and Black has to move.', 'Play h3.'),
       3: paragraphs('Black is in zugzwang and gave way to f6.', 'Invade on the other side.', 'Play Kd5.'),
       5: paragraphs('Head for the queenside pawns.', 'Play Kc6.'),
       7: paragraphs('Take the b6 pawn.', 'Play Kxb6.'),
@@ -226,7 +226,7 @@ export const outflankingScenes = [
       13: { arrows: [{ from: 'b6', to: 'b7', color: 'green' }] },
       15: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
     },
-    completionText: paragraphs('You win.', 'A reserve tempo lets you pass the move at the critical moment without changing the position.'),
+    completionText: paragraphs('You win.', 'A spare pawn move lets you hand over the turn at the critical moment without changing anything else.'),
   },
   {
     id: 'outflank-round-8',
@@ -235,7 +235,7 @@ export const outflankingScenes = [
     startFen: OWN_PAWN,
     moves: ['d5d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
     coachText: {
-      1: paragraphs('A new position. You have an extra passed pawn on c6, it is protected, your king is active, and Black’s king is stuck on the back rank.', 'It looks completely winning.', 'Test the direct approach first.', 'Play Kd6.'),
+      1: paragraphs('A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.', 'It looks completely winning.', 'Test the direct approach first.', 'Play Kd6.'),
       3: paragraphs('Push with check, to drive Black’s king away from c8.', 'Play c7+.'),
       5: paragraphs('Support the pawn.', 'Play Kc6.'),
     },
@@ -281,7 +281,7 @@ export const outflankingScenes = [
       7: paragraphs('Now c6 is yours, and the b6 pawn is attacked.', 'Play Kc6.'),
       9: paragraphs('Keep pushing Black’s king into the corner.', 'Play Kc7.'),
       11: paragraphs('Take the pawn.', 'Play Kxb6.'),
-      13: paragraphs('With a knight pawn near the corner, watch for stalemate tricks: go to a6, not c6.', 'Play Ka6.'),
+      13: paragraphs('Near the corner with a knight pawn, stalemate is a danger: use a6, not c6.', 'Play Ka6.'),
       15: paragraphs('Push with check.', 'Play b6+.'),
       17: paragraphs('Keep pushing.', 'Play b7.'),
       19: paragraphs('Guard the queening square.', 'Play Ka7.'),
@@ -300,7 +300,7 @@ export const outflankingScenes = [
       19: { arrows: [{ from: 'a6', to: 'a7', color: 'green' }], squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is the queening square your king will cover.' },
       21: { arrows: [{ from: 'b7', to: 'b8', color: 'green' }] },
     },
-    completionText: paragraphs('You win.', 'Sometimes a passed pawn is not an asset in its current form.', 'Your c6 pawn was blocking your king; once it was gone, outflanking won the real target, b6.'),
+    completionText: paragraphs('You win.', 'A passed pawn is not always worth keeping as it is.', 'Your c6 pawn was blocking your king; once it was gone, outflanking won the real target, b6.'),
   },
   {
     id: 'outflank-4',
@@ -386,7 +386,7 @@ export const outflankingScenes = [
     completionText: paragraphs('Mariotti resigned after Ke3.', 'Anand turned away from Black’s king and went round to the pawn that mattered.', 'Find the target first. Then take the route the defender cannot cover.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Outflanking',
+  name: 'Going Round the King',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'outflank-round-1',

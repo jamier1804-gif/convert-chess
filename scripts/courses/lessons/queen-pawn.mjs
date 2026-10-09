@@ -24,26 +24,26 @@ export const queenPawnScenes = [
     moves: ['a8a4', 'c3b2', 'a4d1', 'b2c3', 'g5f4', 'c3d3', 'f4f3', 'd3c3', 'f3e3', 'c3b2', 'd1d2'],
     coachText: {
       1: paragraphs(
-        'Welcome to Queen vs Pawn Endgames.',
-        'Black’s pawn is one step from queening: if it were Black’s move, it would promote, and the game would be level.',
-        'A pawn this far advanced is dangerous, even against a queen.',
-        'The best way to deal with it is to put your queen right in front of it.',
-        'From a4, your queen controls d1, the queening square, and the whole diagonal, so Black’s king cannot use c2.',
+        'Welcome to Queen Against Pawns.',
+        'Black’s pawn is one square from queening: with Black to move, it would promote and the material would be equal.',
+        'Even against a queen, a pawn this close to queening is a real danger.',
+        'Your best plan is to block it with the queen.',
+        'From a4, your queen covers d1, the queening square, and keeps Black’s king off c2.',
         'Play Qa4.',
       ),
       3: paragraphs(
         'Black’s king stepped to b2.',
-        'Now put the queen directly in front of the pawn.',
+        'Now plant your queen on d1, the square in front of the pawn.',
         'Play Qd1.',
       ),
       5: paragraphs(
-        'Your queen is in front of the pawn: Black’s king can never attack it there, and the pawn cannot promote.',
+        'Now the pawn is blocked, and Black’s king can never reach your queen there.',
         'Black’s king went back to defend the pawn.',
-        'The queen alone is not enough to win it, so bring in your king.',
+        'Your queen cannot win the pawn on its own, so your king has to help.',
         'Play Kf4.',
       ),
       7: paragraphs(
-        'Black’s king has to stay close to defend the pawn.',
+        'Black’s king cannot leave the pawn’s side.',
         'Bring your king even closer.',
         'Play Kf3.',
       ),
@@ -54,7 +54,7 @@ export const queenPawnScenes = [
       ),
       11: paragraphs(
         'Black’s king could not keep the pawn.',
-        'Scoop it up, with check.',
+        'Take it, with check.',
         'Play Qxd2+.',
       ),
     },
@@ -68,7 +68,7 @@ export const queenPawnScenes = [
     },
     completionText: paragraphs(
       'You win: a queen and king against a bare king is a simple mate.',
-      'Once your queen gets in front of the pawn, the rest is easy: bring the king and take the pawn.',
+      'With the queen blocking the pawn, the rest is simple: march the king over and win it.',
     ),
   },
   {
@@ -81,10 +81,10 @@ export const queenPawnScenes = [
       1: paragraphs(
         'A new position: Black’s king is on e2 and controls d1, so your queen cannot get in front of the pawn.',
         'Unlike before, going to a4 would just let the pawn promote.',
-        'Instead, ask one question every move: is the pawn threatening to queen?',
-        'If not, bring your king closer.',
-        'If it is, use a forcing move: checking the king, attacking the pawn when it is undefended, or pinning it.',
-        'Here it is threatening, so check.',
+        'Instead, before every move, check one thing: can the pawn queen next move?',
+        'If it cannot, use the time to bring your king nearer.',
+        'If it can, you need a forcing move: checking, attacking the undefended pawn, or pinning it.',
+        'Here it can, so give check.',
         'Play Qe4+.',
       ),
       3: paragraphs(
@@ -94,14 +94,14 @@ export const queenPawnScenes = [
         'Play Qd3.',
       ),
       5: paragraphs(
-        'Black had no other choice than to bring the king back to defend the pawn.',
-        'Now the pawn threatens to queen again, and there is a very annoying check.',
+        'Black had to bring the king back to guard the pawn.',
+        'The pawn can queen again, but you have a check that is awkward for Black.',
         'It checks the king and attacks the pawn at the same time.',
         'Play Qe3+.',
       ),
       7: paragraphs(
         'Black’s king could not go to f1, because you would take the pawn, so it had to step in front of it.',
-        'The pawn is no longer threatening to queen.',
+        'The pawn cannot queen for now.',
         'So bring your king closer.',
         'Play Kf4.',
       ),
@@ -113,7 +113,7 @@ export const queenPawnScenes = [
       ),
       11: paragraphs(
         'Black’s king stepped to c1, and the pawn threatens to queen once more.',
-        'This backwards queen move is very hard for Black to deal with.',
+        'Going back to check from c4 leaves Black without a comfortable square.',
         'Play Qc4+.',
       ),
       13: paragraphs(
@@ -127,13 +127,13 @@ export const queenPawnScenes = [
         'Play Qc3+.',
       ),
       17: paragraphs(
-        'Black’s king is forced in front of the pawn again, so there is no threat.',
+        'Black’s king had to block its own pawn again, so the pawn cannot queen.',
         'Bring your king closer.',
         'Play Ke3.',
       ),
       19: paragraphs(
         'Black’s only move was to e1.',
-        'You are two moves from mate: first take the pawn, with check.',
+        'Mate is now two moves away: take the pawn first, with check.',
         'Play Qxd2+.',
       ),
       21: paragraphs(
@@ -155,14 +155,14 @@ export const queenPawnScenes = [
     },
     completionText: paragraphs(
       'Checkmate.',
-      'Ask one question every move: is the pawn threatening to queen?',
-      'If not, bring your king closer.',
-      'If it is, check the king, attack the pawn, or pin it.',
-      'If your king starts further away, it just takes longer: the pattern stays the same.',
+      'Before every move, check one thing: can the pawn queen next move?',
+      'If it cannot, use the time to bring your king nearer.',
+      'If it can, force matters: give check, hit the pawn, or pin it.',
+      'A king that starts further off only makes the process longer; the method is unchanged.',
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Queen vs Pawn',
+  name: 'Queen Against a Runaway Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'queen-pawn-1',

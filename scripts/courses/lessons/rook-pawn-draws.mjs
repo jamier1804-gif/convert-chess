@@ -27,7 +27,7 @@ export const rookPawnDrawScenes = [
     startFen: '8/8/8/8/7k/7p/7K/8 w - - 0 1',
     moves: ['h2h1', 'h4g3', 'h1g1', 'h3h2', 'g1h1', 'g3h3'],
     coachText: {
-      1: paragraphs('Welcome to Draws Against Rook Pawns: the a- and h-pawns.', 'They give the defender big drawing chances, because the edge of the board takes away one of the attacking king’s flanking squares.', 'Whenever you are dealing with a rook pawn, as long as you get to the corner in front of it, it is an easy draw.', 'You are White, and your king is already in front of the pawn. Step into the corner.', 'Play Kh1.'),
+      1: paragraphs('Welcome to the Rook-Pawn Corner: draws against a- and h-pawns.', 'They are good news for the defender: the edge removes one side the attacking king could go round.', 'Against a rook pawn, reaching the corner square in front of it makes the draw easy.', 'You are White, and your king already blocks the pawn. Step into the corner.', 'Play Kh1.'),
       3: paragraphs('Black’s king came closer.', 'You just move between g1 and h1.', 'Play Kg1.'),
       5: paragraphs('Black pushed with check.', 'Back into the corner.', 'Play Kh1.'),
     },
@@ -36,7 +36,7 @@ export const rookPawnDrawScenes = [
       3: go('h1', 'g1'),
       5: go('g1', 'h1'),
     },
-    completionText: paragraphs('Stalemate: a draw.', 'To push your king aside, Black would need another file beyond the h-file, and there is none.'),
+    completionText: paragraphs('Stalemate: a draw.', 'Black could only push your king aside from a file beyond the h-file, which does not exist.'),
   },
   {
     id: 'rook-pawn-draws-2',
@@ -45,7 +45,7 @@ export const rookPawnDrawScenes = [
     startFen: '8/8/8/8/8/4K2p/7k/8 w - - 0 1',
     moves: ['e3f2', 'h2h1', 'f2f1', 'h1h2', 'f1f2', 'h2h1', 'f2f1', 'h3h2', 'f1f2'],
     coachText: {
-      1: paragraphs('A new position. This time Black’s king is in front of its pawn, which is normally what the attacker wants.', 'But you can use the edge of the board against it: box the king in, so it can never get out of the corner.', 'This is the only drawing move.', 'Play Kf2.'),
+      1: paragraphs('A new position. This time Black’s king is in front of its pawn, which is normally what the attacker wants.', 'But the edge of the board can work for you too: shut the king in so it never escapes the corner.', 'This is the only drawing move.', 'Play Kf2.'),
       3: paragraphs('Follow the king, keeping it trapped against the edge.', 'Play Kf1.'),
       5: paragraphs('Follow it again.', 'Play Kf2.'),
       7: paragraphs('Keep boxing it in.', 'Play Kf1.'),
@@ -189,7 +189,7 @@ export const rookPawnDrawScenes = [
     completionText: paragraphs('Bare kings: a draw. Polgar played exactly this.', 'Her king reached the a-pawn’s corner in time, so the extra pawn was worth nothing.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Draws Against Rook Pawns',
+  name: 'The Rook-Pawn Corner',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-pawn-draws-1',

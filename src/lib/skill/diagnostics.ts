@@ -81,7 +81,7 @@ export const COURSE_RECOMMENDATION: Record<EndgameCategory, CourseRecommendation
   },
   queen: {
     courseId: 'queen-vs-pawn-endgames',
-    title: 'Queen vs Pawn Endgames',
+    title: 'Queen Against Pawns',
     reason: 'Practise the checking patterns and fortress exceptions in queen endings.',
   },
   other: {

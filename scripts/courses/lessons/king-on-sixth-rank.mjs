@@ -16,7 +16,7 @@
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'King on the sixth rank in front of its pawn wins, whoever is to move, except with a rook pawn; with a knight pawn, watch for stalemate.';
+const SUMMARY = 'A king on the sixth rank ahead of its pawn wins whoever is to move, unless it is a rook pawn; with a knight pawn, beware of stalemate.';
 const KNIGHT_PAWN = '1k6/8/1K6/1P6/8/8/8/8 w - - 0 1';
 const go = (from, to, extra = {}) => ({ arrows: [{ from, to, color: 'green' }], ...extra });
 
@@ -27,7 +27,7 @@ export const kingOnSixthRankScenes = [
     startFen: '3k4/8/4K3/4P3/8/8/8/8 w - - 1 2',
     moves: ['e6f7', 'd8d7', 'e5e6', 'd7d8', 'e6e7', 'd8d7', 'e7e8q'],
     coachText: {
-      1: paragraphs('Welcome to King on the Sixth Rank.', 'If your king reaches the sixth rank in front of its pawn, the ending is won, whoever is to move, unless it is a rook pawn.', 'Once you recognise this setup, you do not need to calculate from scratch.', 'You are White. Black had to move and went to d8.', 'Step round on the other side: your king clears the pawn’s path.', 'Play Kf7.'),
+      1: paragraphs('Welcome to the Sixth-Rank Rule.', 'Get your king to the sixth rank ahead of its pawn and you win, no matter whose move it is, except with a rook pawn.', 'Once you recognise this setup, you do not need to calculate from scratch.', 'You are White. Black had to move and went to d8.', 'Step round on the other side: your king clears the pawn’s path.', 'Play Kf7.'),
       3: paragraphs('Your king guards e7 and e8, so the pawn walks up.', 'Push with check.', 'Play e6+.'),
       5: paragraphs('Push again with check.', 'Play e7+.'),
       7: paragraphs('Promote.', 'Play e8=Q+.'),
@@ -49,7 +49,7 @@ export const kingOnSixthRankScenes = [
       1: paragraphs('Same position, but now it is your move. The rule says you still win.', 'First get your king out of the pawn’s way.', 'Going to d6 or to f6 both win.', 'Play Kd6.'),
       3: paragraphs('Now the pawn can advance.', 'Play e6.'),
       5: paragraphs('Push again.', 'Play e7.'),
-      7: paragraphs('Step back in front at the right moment, to cover the queening square.', 'Play Kd7.'),
+      7: paragraphs('At the right moment, step back in front of the pawn to guard the queening square.', 'Play Kd7.'),
       9: paragraphs('Promote.', 'Play e8=Q.'),
     },
     visuals: {
@@ -63,7 +63,7 @@ export const kingOnSixthRankScenes = [
   },
   {
     id: 'king-sixth-3',
-    distinctnessNote: 'Example 3: the king is already on e6 but the pawn is still on e2. It does not matter: White marches the pawn up and wins.',
+    distinctnessNote: 'Example 3: the pawn is still back on e2, but the king has already reached e6. It does not matter: White marches the pawn up and wins.',
     startFen: '4k3/8/4K3/8/8/8/4P3/8 w - - 0 1',
     moves: ['e2e4', 'e8d8', 'e4e5', 'd8e8', 'e6f6', 'e8f8', 'e5e6', 'f8e8', 'e6e7', 'e8d7', 'f6f7', 'd7d6', 'e7e8q'],
     coachText: {
@@ -148,11 +148,11 @@ export const kingOnSixthRankScenes = [
   },
   {
     id: 'king-sixth-7',
-    distinctnessNote: 'Example 5: the rook-pawn exception. The king is on the sixth rank in front of the a-pawn, but there is no outside file, and a7 is stalemate.',
+    distinctnessNote: 'Example 5: the rook-pawn exception. The king stands on the sixth rank ahead of the a-pawn, but there is no file beyond the a-file, and a7 is stalemate.',
     startFen: 'k7/8/K7/P7/8/8/8/8 w - - 0 1',
     moves: ['a6b6', 'a8b8', 'a5a6', 'b8a8', 'a6a7'],
     coachText: {
-      1: paragraphs('A new position: the same setup with a rook pawn.', 'Your king is on the sixth rank in front of its pawn, so try to win.', 'Play Kb6.'),
+      1: paragraphs('A new position: the same setup with a rook pawn.', 'Your king has reached the sixth rank ahead of its pawn, so play for the win.', 'Play Kb6.'),
       3: paragraphs('Push.', 'Play a6.'),
       5: paragraphs('Push again.', 'Play a7.'),
     },
@@ -170,7 +170,7 @@ export const kingOnSixthRankScenes = [
     moves: ['a5a6', 'c7b8', 'a6b6', 'b8c8', 'b6a7', 'c8c7', 'b5b6', 'c7c8', 'b6b7', 'c8d7', 'b7b8q'],
     coachText: {
       1: paragraphs('A real game: Fischer against Bisguier, US Championship 1958. You are Fischer, with White.', 'This is the knight-pawn ending from Example 4. First bring your king up on the outside.', 'Play Ka6.'),
-      3: paragraphs('Your king reaches the sixth rank in front of the pawn.', 'Play Kb6.'),
+      3: paragraphs('Your king gets to the sixth rank, ahead of the pawn.', 'Play Kb6.'),
       5: paragraphs('Black stepped to c8. Go round the outside, away from the stalemate tricks.', 'Play Ka7.'),
       7: paragraphs('Bisguier resigned here. Push with check.', 'Play b6+.'),
       9: paragraphs('Push again with check.', 'Play b7+.'),
@@ -187,7 +187,7 @@ export const kingOnSixthRankScenes = [
     completionText: paragraphs('You win, as Fischer did.', 'He went round the outside of his knight pawn, so stalemate never came into it.'),
   },
 ].map((scene, index, all) => ({
-  name: 'King on the Sixth Rank',
+  name: 'The Sixth-Rank Rule',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'king-sixth-1',

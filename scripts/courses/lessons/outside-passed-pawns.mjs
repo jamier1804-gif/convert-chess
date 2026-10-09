@@ -30,7 +30,7 @@ export const outsidePassedPawnScenes = [
     startFen: '8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1',
     moves: ['a4a5', 'e6d6', 'a5a6', 'd6c6', 'e4e5', 'c6b6', 'e5f6', 'b6a6', 'f6g6', 'a6b5', 'g6f7', 'b5c5', 'g5g6', 'c5d5', 'g6g7', 'd5e5', 'g7g8q'],
     coachText: {
-      1: paragraphs('Welcome to Outside Passed Pawns.', 'An outside passer is far away from the other pawns, usually on the a- or h-file.', 'Outside passed pawns are very dangerous because they act as a distraction for the opposing king.', 'You are White. Your king already stands in front of Black’s e-pawn.', 'Push the a-pawn far enough that Black’s king has to chase it.', 'Play a5.'),
+      1: paragraphs('Welcome to the Distant Passer.', 'An outside passed pawn sits well away from the rest, most often on the a- or h-file.', 'An outside passer is strong because it drags the enemy king away from the action.', 'You are White. Your king already stands in front of Black’s e-pawn.', 'Push the a-pawn far enough that Black’s king has to chase it.', 'Play a5.'),
       3: paragraphs('Black’s king is heading for the pawn.', 'Keep pushing, so it has to go all the way.', 'Play a6.'),
       5: paragraphs('Black’s king left e5 behind to stop your pawn.', 'Take it.', 'Play Kxe5.'),
       7: paragraphs('Let the a-pawn go: it has already done its job.', 'While Black’s king is busy on the queenside, go for the kingside pawns.', 'Play Kf6.'),
@@ -51,7 +51,7 @@ export const outsidePassedPawnScenes = [
       15: go('g6', 'g7'),
       17: go('g7', 'g8'),
     },
-    completionText: paragraphs('You win.', 'The outside pawn was lost, but it bought enough time for your king to win the other wing.', 'The pawn that distracts the king does not have to survive.'),
+    completionText: paragraphs('You win.', 'The outside pawn was lost, but it bought enough time for your king to win the other wing.', 'The decoy pawn can be lost: its only job is to pull the king away.'),
   },
   {
     id: 'outside-passer-2',
@@ -92,7 +92,7 @@ export const outsidePassedPawnScenes = [
     startFen: MOVE_ORDER,
     moves: ['a2a3', 'a5a4', 'e4e3', 'e6f5', 'e3f3', 'e5e4', 'f3e3', 'f5e5', 'e3e2', 'e5f4', 'e2f2', 'f4g4', 'f2g2', 'g4h4', 'g2f2', 'h4g5', 'f2e2', 'g5f4', 'e2f2', 'g6g5', 'f2g2', 'g5g4', 'g2f2', 'g4g3', 'f2g2', 'e4e3', 'g2f1', 'f4f3', 'f1g1', 'e3e2', 'g1h1', 'e2e1q'],
     coachText: {
-      1: paragraphs('A new position. You want to create an outside passer with a3 and b4.', 'Test the natural move order first.', 'Play a3.'),
+      1: paragraphs('A new position. Your plan is a3 and b4, making a passer out on the wing.', 'Test the natural move order first.', 'Play a3.'),
       3: paragraphs('Black answered a4, and that fixes your queenside.', 'If you push b4 now, Black takes it en passant, so you can no longer create the passer.', 'Black’s king is free to invade the kingside.', 'Play Ke3.'),
       5: paragraphs('Play Kf3.'),
       7: paragraphs('Black pushed with check.', 'Play Ke3.'),
@@ -127,7 +127,7 @@ export const outsidePassedPawnScenes = [
       29: go('f1', 'g1'),
       31: go('g1', 'h1', { squares: [{ square: 'e1', color: 'red' }], note: 'Red is the promotion square.' }),
     },
-    completionText: paragraphs('Black queens with checkmate.', 'The lesson is not to push the outside pawn as fast as possible.', 'First stop the opponent’s counterplay, like a4.'),
+    completionText: paragraphs('Black queens with checkmate.', 'Racing the outside pawn forward is not the point.', 'First stop the opponent’s counterplay, like a4.'),
   },
   {
     id: 'outside-passer-4',
@@ -177,12 +177,12 @@ export const outsidePassedPawnScenes = [
     startFen: '8/8/1ppk2p1/6Pp/P1PK3P/8/8/8 w - - 0 1',
     moves: ['c4c5', 'b6c5', 'd4c4', 'd6c7', 'c4c5', 'c7b7', 'a4a5', 'b7a6', 'c5c6', 'a6a5', 'c6d6', 'a5b5', 'd6e6', 'b5c5', 'e6f6', 'c5d5', 'f6g6', 'd5c4', 'g6f7', 'c4d5', 'g5g6', 'd5e5', 'g6g7', 'e5f5', 'g7g8q'],
     coachText: {
-      1: paragraphs('A new position: nobody has a passed pawn on the queenside.', 'Your king is active, but if Black keeps the structure intact there is no way in.', 'Create a distant passer by sacrificing the c-pawn: it deflects Black’s b6 pawn.', 'Play c5+.'),
+      1: paragraphs('A new position: nobody has a passed pawn on the queenside.', 'Your king is active, but if Black keeps the structure intact there is no way in.', 'Give up the c-pawn to pull Black’s b6 pawn away and make a passer on the far side.', 'Play c5+.'),
       3: paragraphs('Black took with check.', 'Play Kc4.'),
       5: paragraphs('Win the pawn back.', 'Play Kxc5.'),
       7: paragraphs('Now your a-pawn is the decoy.', 'Play a5.'),
       9: paragraphs('Black’s king went after it, and c6 is left behind.', 'Take it.', 'Play Kxc6.'),
-      11: paragraphs('Black took the a-pawn too, but its king has been dragged all the way to a5.', 'Your king has cleared the queenside and is much closer to the kingside.', 'Race over.', 'Play Kd6.'),
+      11: paragraphs('Black won the a-pawn as well, but only by pulling its king right over to a5.', 'Your king has cleared the queenside and is much closer to the kingside.', 'Race over.', 'Play Kd6.'),
       13: paragraphs('Play Ke6.'),
       15: paragraphs('Play Kf6.'),
       17: paragraphs('Take g6.', 'Play Kxg6.'),
@@ -304,7 +304,7 @@ export const outsidePassedPawnScenes = [
     completionText: paragraphs('You win. Duras resigned when Rubinstein played Kf6.', 'The h-pawn kept Black’s king busy on the kingside while your king took a6.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Outside Passed Pawns',
+  name: 'The Distant Passer',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'outside-passer-1',

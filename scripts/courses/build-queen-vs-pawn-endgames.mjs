@@ -16,11 +16,11 @@ saveTbCache();
 const course = {
   id: 'queen-vs-pawn-endgames',
   trackId: 'piece-and-pawn-endgames',
-  title: 'Queen vs Pawn Endgames',
+  title: 'Queen Against Pawns',
   description: 'Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.',
   learnLineIds: rows.map((row) => row[0].id),
   lines,
 };
 
 writeCourseJson('static/courses/queen-vs-pawn-endgames.json', course);
-process.stdout.write(`wrote ${lines.length} Queen vs Pawn Endgames scenes (${course.learnLineIds.length} course rows)\n`);
+process.stdout.write(`wrote ${lines.length} Queen Against Pawns scenes (${course.learnLineIds.length} course rows)\n`);

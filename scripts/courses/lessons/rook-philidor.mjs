@@ -28,7 +28,7 @@ export const rookPhilidorScenes = [
     startFen: PHILIDOR,
     moves: ['h8d8', 'd4e3', 'e1f1', 'a2a1', 'f1g2', 'e3e2', 'g2g3', 'e4e3'],
     coachText: {
-      1: paragraphs('Welcome to the Philidor Position, the must-know drawing method in rook endings.', 'This time you are the defender: White is a pawn down and trying to draw.', 'Black’s king and pawn have not reached your third rank yet, and your king stands on the queening square.', 'Philidor is a defensive technique designed to stop Black reaching Lucena.', 'First, test the natural active move.', 'Play Rd8+.'),
+      1: paragraphs('Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.', 'This time you are the defender: White is a pawn down and trying to draw.', 'Black’s king and pawn have not reached your third rank yet, and your king stands on the queening square.', 'Philidor is a defensive technique designed to stop Black reaching Lucena.', 'First, test the natural active move.', 'Play Rd8+.'),
       3: paragraphs('Black’s king stepped forward to e3, in front of its pawn.', 'Now Black threatens to bring its rook to a1 and force a rook trade, and that pawn ending wins for Black.', 'Step your king aside.', 'Play Kf1.'),
       5: paragraphs('Black checked, and your king is being driven away from the pawn.', 'Play Kg2.'),
       7: paragraphs('Black’s king is now in front of the pawn, heading for a Lucena position.', 'Play Kg3.'),
@@ -39,7 +39,7 @@ export const rookPhilidorScenes = [
       5: go('f1', 'g2'),
       7: go('g2', 'g3', { squares: [{ square: 'e1', color: 'red' }], note: 'Red is the queening square.' }),
     },
-    completionText: paragraphs('Black wins.', 'The check was activity without a barrier: it pushed Black’s king exactly where it wanted to go.', 'Do not let the attacker reach Lucena.'),
+    completionText: paragraphs('Black wins.', 'That check looked active but cut nothing off: it drove Black’s king just where it wanted to be.', 'Do not let the attacker reach Lucena.'),
   },
   {
     id: 'rook-philidor-2',
@@ -73,7 +73,7 @@ export const rookPhilidorScenes = [
         h8d8: { text: paragraphs('You tested this already.', 'The check lets Black’s king step forward to e3, and Black wins.'), reply: 'd4e3' },
       },
     },
-    completionText: paragraphs('A draw: Black cannot escape the checks.', 'Barrier first, rear checks second.', 'Cut the king off on the third rank; when the pawn advances there, activate the rook and check from behind.'),
+    completionText: paragraphs('A draw: Black cannot escape the checks.', 'Cut off first, check from behind later.', 'Hold the third rank against the king; once the pawn steps onto it, swing the rook away and check from behind.'),
   },
   {
     id: 'rook-philidor-3',
@@ -126,10 +126,10 @@ export const rookPhilidorScenes = [
         h3g3: { text: paragraphs('You tested this already.', 'Black’s king comes to d3 and the pawn runs through.'), reply: 'd4d3' },
       },
     },
-    completionText: paragraphs('A draw.', 'Lucena is the winning construction to aim for with the extra pawn; Philidor is the defence that stops it.'),
+    completionText: paragraphs('A draw.', 'With the extra pawn you aim for the Lucena; without it, the Philidor stops you getting there.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Philidor Position',
+  name: 'Philidor: The Third-Rank Wall',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-philidor-1',

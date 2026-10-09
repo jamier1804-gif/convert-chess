@@ -26,20 +26,20 @@ export const queenRookPawnScenes = [
       1: paragraphs(
         'A new position: now Black has a rook pawn, an a-pawn, one step from queening.',
         'Rook pawns are a- and h-pawns, and the same ideas work for both.',
-        'You have just seen how queen and king beat a pawn, but against a rook pawn this often ends in a draw.',
+        'Queen and king normally beat a lone pawn, but a rook pawn often holds the draw.',
         'Your king is far away on h8.',
         'Start with a check.',
         'Play Qb3+.',
       ),
       3: paragraphs(
         'Black’s king did not go to c1, where you would take the pawn: it went into the corner.',
-        'Normally, when the king stands in front of its pawn, that is your moment to bring your king closer.',
+        'Usually a king blocking its own pawn gives you time to bring up your king.',
         'But here Black has no legal move, so any quiet move would be stalemate.',
         'Force the king out with a check.',
         'Play Qc3+.',
       ),
       5: paragraphs(
-        'Black’s king came out to b1, but it is happy to go straight back.',
+        'Black’s king stepped out to b1, but can simply return.',
         'Play Qb3+.',
       ),
     },
@@ -51,7 +51,7 @@ export const queenRookPawnScenes = [
     completionText: paragraphs(
       'A draw.',
       'Black just shuttles between a1 and b1, and whenever the king is back on a1, you have no free move for your king.',
-      'This was easily drawn because your king was too far away.',
+      'Your king was simply too far away to help.',
     ),
   },
   {
@@ -62,15 +62,15 @@ export const queenRookPawnScenes = [
     coachText: {
       1: paragraphs(
         'A new position: your king is on e4.',
-        'If your king is anywhere inside the small box from a4 to e4 and down to e1, this wins.',
-        'With your king this close, you can even let the pawn promote and then mate.',
-        'First get Black’s king out of the stalemate.',
+        'This wins whenever your king is inside the box with corners a4, e4 and e1.',
+        'This close, your king lets you allow the promotion and still mate.',
+        'Start by checking Black’s king out of the corner.',
         'Play Qc3+.',
       ),
       3: paragraphs(
         'Black’s king had to go to b1.',
         'Now bring your king closer.',
-        'You are allowing the pawn to queen, but mate on c2 is unstoppable.',
+        'This lets the pawn queen, but nothing can stop your mate on c2.',
         'Play Kd3.',
       ),
       5: paragraphs(
@@ -97,9 +97,9 @@ export const queenRookPawnScenes = [
     coachText: {
       1: paragraphs(
         'A new position: your king is on d5, a little further away.',
-        'Anywhere in this bigger box, the idea you are about to see still wins, but not from e5: there, Black draws.',
-        'Because your king is further away, use a different method.',
-        'First let the king out of the stalemate.',
+        'From anywhere in this larger box the next idea still wins; from e5 it does not, and Black draws.',
+        'With your king further away, you need another method.',
+        'First check the king out of the corner.',
         'Play Qc3+.',
       ),
       3: paragraphs(
@@ -118,13 +118,13 @@ export const queenRookPawnScenes = [
         'Play Kc4.',
       ),
       9: paragraphs(
-        'Black made a queen, and it looks as if the defence has survived.',
-        'But bring your king even closer: you threaten several mates.',
+        'Black now has a queen, and the danger seems over.',
+        'Keep bringing your king: now several mates are threatened.',
         'From b3, your king leaves the new queen stuck on a1 with no useful checks.',
         'Play Kb3.',
       ),
       11: paragraphs(
-        'Wherever Black’s queen goes, there is mate.',
+        'Any queen move allows a mate.',
         'Here it went to e5.',
         'Play Qd1#.',
       ),
@@ -139,7 +139,7 @@ export const queenRookPawnScenes = [
     },
     completionText: paragraphs(
       'Checkmate.',
-      'Because your king was in the bigger box, you won.',
+      'Your king was close enough, inside the larger box, so it was a win.',
       'With the pawn on the second rank and your king far away, these endings are a draw.',
     ),
   },
@@ -150,8 +150,8 @@ export const queenRookPawnScenes = [
     moves: ['b8b4', 'a2a1', 'b4a3'],
     coachText: {
       1: paragraphs(
-        'A new position: the pawn has not reached the second rank yet.',
-        'Here you do not even need your king.',
+        'A new position: the pawn is still on the third rank.',
+        'Your king is not needed here.',
         'Just attack the pawn.',
         'Play Qb4.',
       ),
@@ -167,12 +167,12 @@ export const queenRookPawnScenes = [
     },
     completionText: paragraphs(
       'You win: a queen against a bare king.',
-      'You now know how to draw with a rook pawn against a queen, and how to win when your king is close enough.',
-      'If you are ever the side with the pawn, do not despair: play it out to the end and make your opponent prove they know how to win.',
+      'So a rook pawn can hold the draw against a queen, unless the queen’s king is near enough.',
+      'When you are the one with the pawn, keep fighting: plenty of players with the queen do not know this technique.',
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Queen vs Rook Pawn',
+  name: 'Queen Against an a- or h-Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'queen-rook-pawn-1',

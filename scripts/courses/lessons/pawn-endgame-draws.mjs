@@ -15,7 +15,7 @@
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Stay in front of the pawn, meet the attacking king, and do not let it get in front.';
+const SUMMARY = 'Keep your king ahead of the pawn, face the attacking king, and never let it past.';
 const BACK_RANK = '8/8/8/8/4k3/4p3/4K3/8 w - - 0 1';
 const meetSquares = [{ square: 'd1', color: 'blue' }, { square: 'f1', color: 'blue' }];
 
@@ -27,7 +27,7 @@ export const pawnEndgameDrawsScenes = [
     startFen: BACK_RANK,
     moves: ['e2d1', 'e4d3', 'd1e1', 'e3e2', 'e1f2', 'd3d2', 'f2g3', 'e2e1q'],
     coachText: {
-      1: paragraphs('Welcome to Pawn Endgame Draws.', 'An extra pawn does not always win.', 'The rule is: if the defending king is in front of the pawn, the endgame should end in a draw.', 'You are White, defending, and your king is in front of Black’s pawn.', 'But the pawn is about to push your king back to the first rank, and there the exact square matters.', 'You have three choices: d1, e1 and f1. Two of them lose.', 'Test d1 first.', 'Play Kd1.'),
+      1: paragraphs('Welcome to Drawing King and Pawn Endings.', 'An extra pawn does not always win.', 'If the defending king gets in front of the pawn, the result should be a draw.', 'You are White, defending, and your king is in front of Black’s pawn.', 'But the pawn is about to push your king back to the first rank, and there the exact square matters.', 'You have three choices: d1, e1 and f1. Two of them lose.', 'Test d1 first.', 'Play Kd1.'),
       3: paragraphs('Black’s king followed you straight to d3.', 'Now it stands beside its pawn, ready to support it.', 'Get back in front of the pawn.', 'Play Ke1.'),
       5: paragraphs('Here is the problem.', 'The kings are lined up with your king in front of the pawn, but it is your move.', 'Every square except f2 is covered, so your king has to step aside.', 'Play Kf2.'),
       7: paragraphs('Black’s king took d2, right beside the queening square.', 'Nothing can stop the pawn now.', 'Play Kg3.'),
@@ -67,7 +67,7 @@ export const pawnEndgameDrawsScenes = [
     startFen: BACK_RANK,
     moves: ['e2e1', 'e4d3', 'e1d1', 'e3e2', 'd1e1', 'd3e3'],
     coachText: {
-      1: paragraphs('Same position.', 'Go to the centre square, right in front of the pawn.', 'From e1 you can meet Black’s king whichever side it chooses: d1 if it goes to d3, f1 if it goes to f3.', 'You always want to meet your opponent’s king, so it cannot get in front of the pawn and your own king does not get pushed.', 'This is the only drawing move.', 'Play Ke1.'),
+      1: paragraphs('Same position.', 'Go to the centre square, right in front of the pawn.', 'From e1 you can meet Black’s king whichever side it chooses: d1 if it goes to d3, f1 if it goes to f3.', 'Face the other king head-on, so it can never get ahead of the pawn and push yours aside.', 'This is the only drawing move.', 'Play Ke1.'),
       3: paragraphs('Black’s king went to d3.', 'Meet it: step across to d1, so the kings face each other.', 'Play Kd1.'),
       5: paragraphs('Black pushed with check.', 'Step back in front of the pawn.', 'The kings are now lined up exactly as in the losing lines, but this time it is Black who has to move.', 'Play Ke1.'),
     },
@@ -134,7 +134,7 @@ export const pawnEndgameDrawsScenes = [
       9: { arrows: [{ from: 'e1', to: 'd1', color: 'green' }] },
       11: { arrows: [{ from: 'd1', to: 'e1', color: 'green' }] },
     },
-    completionText: paragraphs('Stalemate: a draw.', 'With the pawn further back, the second rank gave you room.', 'Once you were pushed to the back rank, you were in the first position and used the centre square.', 'Stay in front of the pawn, meet the king, and do not let the attacking king get in front.'),
+    completionText: paragraphs('Stalemate: a draw.', 'With the pawn further back, the second rank gave you room.', 'Once you were pushed to the back rank, you were in the first position and used the centre square.', 'Keep ahead of the pawn, face the king, and never let the attacker get in front.'),
   },
   {
     id: 'pawn-draws-6',
@@ -157,7 +157,7 @@ export const pawnEndgameDrawsScenes = [
     completionText: paragraphs('Stalemate: a draw.', 'The players agreed a draw after the pawn reached g2, because this stalemate was coming.', 'Carlsen used exactly the method from this course: get in front of the pawn, take the centre square, and meet the king.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Pawn Endgame Draws',
+  name: 'Drawing King and Pawn Endings',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'pawn-draws-1',

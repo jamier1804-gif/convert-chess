@@ -26,7 +26,7 @@ export const retiScenes = [
     startFen: ANCHOR,
     moves: ['c6c7', 'a6b7', 'h8g7', 'b7c7', 'g7g6', 'h5h4', 'g6g5', 'h4h3', 'g5g4', 'h3h2', 'g4g3', 'h2h1q'],
     coachText: {
-      1: paragraphs('Welcome to the Réti Manoeuvre, from Richard Réti’s famous 1921 study.', 'At first glance White loses both races.', 'Your king is outside the square of Black’s h-pawn, so it cannot catch it.', 'It is also far from your own pawn, while Black’s king is right next to it.', 'Yet White can draw, with an idea that shows how strong the king is in an endgame.', 'First, test the obvious pawn race.', 'Play c7.'),
+      1: paragraphs('Welcome to Réti’s Double Threat, from his famous 1921 study.', 'It looks as if White is too slow in both races.', 'Your king stands outside the h-pawn’s square, so a straight chase fails.', 'It is also far from your own pawn, while Black’s king is right next to it.', 'Yet White can draw, with an idea that shows how strong the king is in an endgame.', 'First, test the obvious pawn race.', 'Play c7.'),
       3: paragraphs('Black’s king steps to b7 and will take the pawn next move.', 'Turn back and chase the h-pawn.', 'Play Kg7.'),
       5: paragraphs('The c-pawn is gone, so the race against the h-pawn is all that is left.', 'Play Kg6.'),
       7: paragraphs('Your king is still one step outside the pawn’s square.', 'Play Kg5.'),
@@ -76,7 +76,7 @@ export const retiScenes = [
     coachText: {
       1: paragraphs('Same position.', 'Play Kg7.'),
       3: paragraphs('Black pushed the h-pawn.', 'Keep moving diagonally.', 'Play Kf6.'),
-      5: paragraphs('This time Black’s king attacks your pawn from b6.', 'Now comes the hero move.', 'From e5, your king threatens two things at once: stepping into the h-pawn’s square on f4, or stepping next to your pawn on d6.', 'Black cannot stop both.', 'Play Ke5.'),
+      5: paragraphs('This time Black’s king attacks your pawn from b6.', 'Now comes the key move.', 'From e5, your king threatens two things at once: stepping into the h-pawn’s square on f4, or stepping next to your pawn on d6.', 'Black cannot stop both.', 'Play Ke5.'),
       7: paragraphs('Black took your pawn, but spent a move doing it.', 'Now the other plan works: your king steps into the h-pawn’s square.', 'Play Kf4.'),
       9: paragraphs('You are inside the square now.', 'Play Kg3.'),
       11: paragraphs('Take the last pawn.', 'Play Kxh2.'),
@@ -100,7 +100,7 @@ export const retiScenes = [
     coachText: {
       1: paragraphs('Same position.', 'Play Kg7.'),
       3: paragraphs('Keep both plans alive.', 'Play Kf6.'),
-      5: paragraphs('Black’s king came to b6 again.', 'Play the hero move: from e5 you threaten both pawns.', 'Play Ke5.'),
+      5: paragraphs('Black’s king came to b6 again.', 'Play the key move: from e5 you threaten both pawns.', 'Play Ke5.'),
       7: paragraphs('This time Black raced the h-pawn instead of taking yours.', 'So take the other road: step next to your pawn.', 'Play Kd6.'),
       9: paragraphs('Your king protects c7, so push.', 'Play c7.'),
       11: paragraphs('Black’s king came to b7.', 'Cover the queening square.', 'Play Kd7.'),
@@ -127,7 +127,7 @@ export const retiScenes = [
     coachText: {
       1: paragraphs('Same position.', 'Play Kg7.'),
       3: paragraphs('Black moved the king to b6 first, attacking your pawn.', 'The same logic applies: keep moving diagonally.', 'Play Kf6.'),
-      5: paragraphs('Black pushed the h-pawn.', 'Play the hero move again: from e5 you threaten both pawns.', 'Play Ke5.'),
+      5: paragraphs('Black pushed the h-pawn.', 'Play the same key move: from e5 you threaten both pawns.', 'Play Ke5.'),
       7: paragraphs('Black kept racing.', 'Step next to your pawn.', 'Play Kd6.'),
       9: paragraphs('Push.', 'Black cannot take the pawn on c7, because your king protects it.', 'Play c7.'),
       11: paragraphs('Black queened, and so do you.', 'Play c8=Q.'),
@@ -141,7 +141,7 @@ export const retiScenes = [
       11: go('c7', 'c8'),
     },
     refutations: { 1: refuteC7 },
-    completionText: paragraphs('Both sides have a queen: a draw.', 'That is the Réti manoeuvre: move the king diagonally, so one move keeps two threats alive.', 'The route g7, f6, e5 is the heart of it.', 'In an endgame the king can make several threats and take several paths to the same goal.'),
+    completionText: paragraphs('Both sides have a queen: a draw.', 'That is the Réti manoeuvre: a diagonal king walk that keeps two threats going with every step.', 'Note the king’s path: g7, f6, e5.', 'In the endgame a king can pursue two aims at once and reach its goal by more than one route.'),
   },
   {
     id: 'reti-6',
@@ -193,7 +193,7 @@ export const retiScenes = [
     completionText: paragraphs('Bare kings: a draw.', 'Your king lost the a-pawn but was already on its way to the f-pawn.'),
   },
 ].map((scene, index, all) => ({
-  name: 'The Réti Manoeuvre',
+  name: 'Réti’s Double Threat',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'reti-1',

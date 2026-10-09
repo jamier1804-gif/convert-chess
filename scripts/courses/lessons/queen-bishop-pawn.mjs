@@ -14,7 +14,7 @@
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
 
-const SUMMARY = 'Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.';
+const SUMMARY = 'A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.';
 const KB4 = '8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1';
 const KE2 = '8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1';
 const go = (from, to, extra = {}) => ({ arrows: [{ from, to, color: 'green' }], ...extra });
@@ -27,17 +27,17 @@ export const queenBishopPawnScenes = [
     moves: ['c3b3', 'b1a1', 'b3c2'],
     coachText: {
       1: paragraphs(
-        'Welcome to Queen vs Bishop Pawn.',
+        'Welcome to Queen Against a c- or f-Pawn.',
         'A bishop pawn is a c-pawn or an f-pawn, and against a queen it is surprisingly tricky.',
         'Black’s pawn is one step from queening, and your king is far away on h8.',
-        'Your queen can stop the pawn, but stalemate ideas make it hard to win, just as against a rook pawn.',
+        'Your queen can stop the pawn; the trouble, as with a rook pawn, is stalemate.',
         'Start by checking from b3.',
         'Play Qb3+.',
       ),
       3: paragraphs(
         'If Black’s king had stepped in front of the pawn, you would have had time to bring your king closer.',
         'Instead it went to the corner, and the pawn is ready to queen.',
-        'Black is happy here: if you take the pawn, Black has no legal move.',
+        'This suits Black: taking the pawn would leave Black with no legal move.',
         'Test it.',
         'Play Qxc2.',
       ),
@@ -48,8 +48,8 @@ export const queenBishopPawnScenes = [
     },
     completionText: paragraphs(
       'Stalemate: a draw.',
-      'Unlike with a rook pawn, here Black gives up the pawn to force the draw.',
-      'With the pawn on the second rank and Black’s king on the short side, this is generally a draw, unless your king stands on one of the right squares.',
+      'This time Black is happy to lose the pawn itself, because losing it means stalemate.',
+      'So with the pawn on the second rank and Black’s king on the short side, expect a draw unless your king is on one of a few winning squares.',
     ),
   },
   {
@@ -118,7 +118,7 @@ export const queenBishopPawnScenes = [
     },
     completionText: paragraphs(
       'Checkmate.',
-      'Because your king was so close, you could even let the pawn become a queen.',
+      'Your king was near enough that the new queen did not matter.',
     ),
   },
   {
@@ -135,7 +135,7 @@ export const queenBishopPawnScenes = [
       ),
       3: paragraphs(
         'Black’s king went to the side, to a2.',
-        'No fancy mate is needed: just bring your king closer.',
+        'Nothing clever is needed: walk your king in.',
         'Play Kd2.',
       ),
       5: paragraphs(
@@ -163,7 +163,7 @@ export const queenBishopPawnScenes = [
       3: paragraphs(
         'This time Black’s king went in front of the pawn, to c1.',
         'If it were Black’s turn now, Black would have no legal move: stalemate.',
-        'So give the king a square on purpose, by stepping your king back.',
+        'So deliberately hand Black’s king a square by stepping back with yours.',
         'Play Kd3.',
       ),
       5: paragraphs('Black had to take the square you gave it.', 'Play Qd2#.'),
@@ -173,7 +173,7 @@ export const queenBishopPawnScenes = [
       3: go('e2', 'd3', { squares: [{ square: 'd1', color: 'yellow' }], note: 'Yellow is d1, the square you are giving back.' }),
       5: go('b4', 'd2'),
     },
-    completionText: paragraphs('Checkmate.', 'Sometimes the winning move is a king retreat that removes stalemate.'),
+    completionText: paragraphs('Checkmate.', 'A king step backwards can be the winning move, because it lifts the stalemate.'),
   },
   {
     id: 'queen-bishop-pawn-6',
@@ -197,7 +197,7 @@ export const queenBishopPawnScenes = [
     completionText: paragraphs(
       'A draw.',
       'Black is back on a1, and your king is too far away to reach the squares it needs.',
-      'Letting the pawn queen does not help either: the new queen would start checking your exposed king.',
+      'Allowing promotion is no answer either: the new queen would be free to check your king.',
     ),
   },
   {
@@ -207,13 +207,13 @@ export const queenBishopPawnScenes = [
     moves: ['c3d3', 'd1c1', 'h8g7', 'c1b2'],
     coachText: {
       1: paragraphs(
-        'A new position: Black’s king is on the other side of the pawn, on d1.',
+        'A new position: Black’s king is now on d1, on the far side of the pawn.',
         'Your king is far away again.',
         'Check the king.',
         'Play Qd3+.',
       ),
       3: paragraphs(
-        'Black’s king could not go to e1, because you would take the pawn, so it went to c1.',
+        'Going to e1 would lose the pawn, so Black’s king went to c1.',
         'Now the pawn is blocked by its own king, so you have a free move.',
         'Bring your king closer.',
         'Play Kg7.',
@@ -225,7 +225,7 @@ export const queenBishopPawnScenes = [
     },
     completionText: paragraphs(
       'A draw.',
-      'Black’s king reached b2, where it wants to be, and can keep hiding on a1.',
+      'Black’s king got to b2, its ideal square, and can shelter on a1 from now on.',
       'Your king started too far away.',
       'If it could reach a4, b4 or c4 in time, this would win, because Black loses a move getting to b2.',
     ),
@@ -239,15 +239,15 @@ export const queenBishopPawnScenes = [
     coachText: {
       1: paragraphs(
         'A new position: the same setup, but your king is on g4.',
-        'With your king anywhere from g1 to g4, or closer, this wins.',
-        'Your king is on this side, so do not let Black’s king run to the short side.',
+        'This wins with your king on g1, g2, g3 or g4, or anywhere nearer.',
+        'Since your king is over here, keep Black’s king from escaping to the short side.',
         'Pin the pawn.',
         'Play Qb3.',
       ),
       3: paragraphs('Black’s king stepped to d2.', 'Pin it again, along the second rank.', 'Play Qb2.'),
       5: paragraphs(
         'Black’s king went back to d1, and the pawn threatens to queen.',
-        'Ignore it, and bring your king closer.',
+        'Let it promote: bring your king up instead.',
         'Play Kf3.',
       ),
       7: paragraphs('Black made a queen.', 'Play Qe2#.'),
@@ -282,7 +282,7 @@ export const queenBishopPawnScenes = [
         'Play Qa1.',
       ),
       7: paragraphs(
-        'Black’s king cannot get any closer, so it stepped away to c4.',
+        'With no way forward, Black’s king had to step back to c4.',
         'Now put your queen directly in front of the pawn.',
         'Play Qc1.',
       ),
@@ -294,14 +294,14 @@ export const queenBishopPawnScenes = [
       7: go('a1', 'c1'),
     },
     completionText: paragraphs(
-      'This is the dream position.',
-      'Your queen stands in front of the pawn, and Black’s king can never attack it there.',
-      'Now you bring your king closer, move by move, and take the pawn.',
+      'This is the ideal set-up.',
+      'Your queen blocks the pawn, on a square Black’s king can never attack.',
+      'From here, walk your king over and win the pawn.',
       'As the defender, look for stalemate and the knight promotion; as the attacker, get your king close enough first.',
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Queen vs Bishop Pawn',
+  name: 'Queen Against a c- or f-Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'queen-bishop-pawn-1',

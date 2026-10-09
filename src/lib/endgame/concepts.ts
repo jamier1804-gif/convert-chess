@@ -81,7 +81,7 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Learn the blockades and drawing setups that neutralise extra pawns.',
   },
   'queen-vs-pawn': {
-    label: 'Queen versus advanced pawns', courseId: 'queen-vs-pawn-endgames', courseTitle: 'Queen vs Pawn Endgames',
+    label: 'Queen versus advanced pawns', courseId: 'queen-vs-pawn-endgames', courseTitle: 'Queen Against Pawns',
     reason: 'Practise checking patterns and the fortress exceptions near promotion.',
   },
   'queen-vs-rook': {
@@ -97,7 +97,7 @@ export const CONCEPT_INFO: Record<EndgameConcept, ConceptInfo> = {
     reason: 'Reinforce rook-and-king coordination before returning to this conversion pattern.',
   },
   'stalemate-resources': {
-    label: 'Stalemate and fortress resources', courseId: 'queen-vs-pawn-endgames', courseTitle: 'Queen vs Pawn Endgames',
+    label: 'Stalemate and fortress resources', courseId: 'queen-vs-pawn-endgames', courseTitle: 'Queen Against Pawns',
     reason: 'Recognise the corner fortresses and stalemate ideas that save advanced-pawn endings.',
   },
 };

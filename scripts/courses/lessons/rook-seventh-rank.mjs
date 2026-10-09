@@ -26,10 +26,10 @@ export const rookSeventhRankScenes = [
     moves: ['a8f8', 'f7f8', 'a7a8q', 'f8e7', 'a8b7'],
     coachText: {
       1: paragraphs(
-        'Welcome to Pawn on the 7th Rank.',
-        'In rook endings, your rook normally belongs behind a passed pawn, pushing it forward.',
-        'Sometimes it gets stuck in front instead, and a pawn on the seventh rank then means either an easy win or an easy draw.',
-        'Here your rook is in front of the pawn, but Black’s rook is even worse: beside the pawn, not behind it.',
+        'Welcome to Rook Stuck in Front.',
+        'In rook endings, the best place for your rook is usually behind a passed pawn.',
+        'Sometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.',
+        'Your rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.',
         'Move your rook away with check, clearing a8.',
         'Play Rf8+.',
       ),
@@ -88,7 +88,7 @@ export const rookSeventhRankScenes = [
       ),
       3: paragraphs(
         'White’s rook went to h8, and the pawn threatens to queen.',
-        'Checking does not help: White’s king just walks toward your rook.',
+        'Checks will not save you either: White’s king just walks over to your rook.',
         'Take the pawn.',
         'Play Rxa7.',
       ),
@@ -100,7 +100,7 @@ export const rookSeventhRankScenes = [
     completionText: paragraphs(
       'You lose.',
       'The check on h7 is a skewer: your king moves, and White takes your rook on a7.',
-      'Do not try to win the pawn with your king.',
+      'Leave the pawn alone; your king should not go after it.',
     ),
   },
   {
@@ -113,11 +113,11 @@ export const rookSeventhRankScenes = [
       1: paragraphs(
         'Same position.',
         'The right defence is to wait.',
-        'Keep your rook behind the pawn, and your king on g7 and h7, where it is always safe.',
+        'Keep the rook behind the pawn and walk the king between g7 and h7, two squares where it is never in danger.',
         'Play Kh7.',
       ),
       3: paragraphs('White’s king is coming, but there is nothing to fear.', 'Shuffle back.', 'Play Kg7.'),
-      5: paragraphs('Keep shuffling: no checks, no adventures.', 'Play Kh7.'),
+      5: paragraphs('Keep shuffling; there is no need to check or go anywhere.', 'Play Kh7.'),
     },
     visuals: {
       1: go('g7', 'h7'),
@@ -125,8 +125,8 @@ export const rookSeventhRankScenes = [
       5: go('g7', 'h7'),
     },
     completionText: paragraphs(
-      'A comfortable draw.',
-      'Shuffle the king between g7 and h7, or the rook along the a-file, and White cannot make progress.',
+      'A safe draw.',
+      'Move the king between g7 and h7, or the rook up and down the a-file, and White gets nowhere.',
     ),
   },
   {
@@ -138,7 +138,7 @@ export const rookSeventhRankScenes = [
     coachText: {
       1: paragraphs(
         'A new position: White’s king came up to b6 and now defends the pawn.',
-        'This is the only danger: White’s rook is free to move, threatening to go to b8 and promote.',
+        'Now there is a real threat: with the pawn defended, White’s rook can go to b8 and the pawn promotes.',
         'Check the king away.',
         'Play Rb1+.',
       ),
@@ -150,7 +150,7 @@ export const rookSeventhRankScenes = [
     },
     completionText: paragraphs(
       'A draw.',
-      'Wherever White’s king starts, check it as soon as it reaches b6 or b7, then go back behind the pawn.',
+      'It does not matter where White’s king is: when it reaches b6 or b7, check it away and return behind the pawn.',
     ),
   },
   {
@@ -233,7 +233,7 @@ export const rookSeventhRankScenes = [
     },
     completionText: paragraphs(
       'A draw.',
-      'If White ever gives up the a-pawn, you take it, and your king is already in front of the other pawn.',
+      'If White ever lets the a-pawn go, take it: your king already blocks the other pawn.',
     ),
   },
   {
@@ -245,7 +245,7 @@ export const rookSeventhRankScenes = [
       1: paragraphs(
         'A new position: you are White, and your extra pawn is on f2.',
         'An f-pawn is far enough from g7 and h7 to break Black’s defence.',
-        'Black’s rook cannot leave the a-file, so just push.',
+        'Black’s rook is tied to the a-file, so push the pawn.',
         'Play f4.',
       ),
       3: paragraphs('Keep pushing.', 'Play f5.'),
@@ -268,11 +268,11 @@ export const rookSeventhRankScenes = [
     completionText: paragraphs(
       'You win the rook.',
       'With a g- or h-pawn, Black could wait forever; the f-pawn pushed the king off its safe squares.',
-      'If you can reach one of these winning setups, run the pawn all the way to the seventh rank.',
+      'When one of these winning set-ups is available, push the pawn right up to the seventh.',
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Pawn on the 7th Rank',
+  name: 'Rook Stuck in Front',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-seventh-1',

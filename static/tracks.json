@@ -94,14 +94,14 @@
           "levels": [
             {
               "id": "pawn-draws-1",
-              "title": "Pawn Endgame Draws",
-              "description": "Stay in front of the pawn, meet the attacking king, and do not let it get in front.",
+              "title": "Drawing King and Pawn Endings",
+              "description": "Keep your king ahead of the pawn, face the attacking king, and never let it past.",
               "startFen": "8/8/8/8/4k3/4p3/4K3/8 w - - 0 1"
             },
             {
               "id": "outflank-round-1",
-              "title": "Outflanking",
-              "description": "Gain the opposition first; when the enemy king gives way to one side, invade on the other side.",
+              "title": "Going Round the King",
+              "description": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
               "startFen": "4k3/8/8/4PK2/8/8/8/8 w - - 0 1"
             },
             {
@@ -112,43 +112,43 @@
             },
             {
               "id": "king-sixth-1",
-              "title": "King on the Sixth Rank",
-              "description": "King on the sixth rank in front of its pawn wins, whoever is to move, except with a rook pawn; with a knight pawn, watch for stalemate.",
+              "title": "The Sixth-Rank Rule",
+              "description": "A king on the sixth rank ahead of its pawn wins whoever is to move, unless it is a rook pawn; with a knight pawn, beware of stalemate.",
               "startFen": "3k4/8/4K3/4P3/8/8/8/8 w - - 1 2"
             },
             {
               "id": "corresponding-squares-1",
-              "title": "Corresponding Squares",
-              "description": "Corresponding squares are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
+              "title": "Related Squares",
+              "description": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
               "startFen": "8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1"
             },
             {
               "id": "shoulder-check-1",
-              "title": "Shouldering",
+              "title": "Body-Checking the King",
               "description": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
               "startFen": "8/8/4k3/1K6/P7/8/8/8 w - - 0 1"
             },
             {
               "id": "connected-pawns-1",
-              "title": "Connected Passed Pawns",
+              "title": "Pawns That Guard Each Other",
               "description": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
               "startFen": "8/8/8/6P1/5k2/8/8/K7 w - - 0 2"
             },
             {
               "id": "outside-passer-1",
-              "title": "Outside Passed Pawns",
+              "title": "The Distant Passer",
               "description": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
               "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1"
             },
             {
               "id": "rook-pawn-draws-1",
-              "title": "Draws Against Rook Pawns",
+              "title": "The Rook-Pawn Corner",
               "description": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
               "startFen": "8/8/8/8/7k/7p/7K/8 w - - 0 1"
             },
             {
               "id": "reti-1",
-              "title": "The Réti Manoeuvre",
+              "title": "Réti’s Double Threat",
               "description": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
               "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"
             }
@@ -163,7 +163,7 @@
       "courses": [
         {
           "id": "queen-vs-pawn-endgames",
-          "title": "Queen vs Pawn Endgames",
+          "title": "Queen Against Pawns",
           "description": "Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.",
           "available": true,
           "startFen": "Q7/8/8/6K1/8/2k5/3p4/8 w - - 0 1",
@@ -175,20 +175,20 @@
           "levels": [
             {
               "id": "queen-pawn-1",
-              "title": "Queen vs Pawn",
+              "title": "Queen Against a Runaway Pawn",
               "description": "Every move, ask whether the pawn threatens to queen: if not, bring your king closer; if it does, check, attack the pawn, or pin it.",
               "startFen": "Q7/8/8/6K1/8/2k5/3p4/8 w - - 0 1"
             },
             {
               "id": "queen-rook-pawn-1",
-              "title": "Queen vs Rook Pawn",
+              "title": "Queen Against an a- or h-Pawn",
               "description": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
               "startFen": "7K/8/8/8/8/Q7/p7/1k6 w - - 0 1"
             },
             {
               "id": "queen-bishop-pawn-1",
-              "title": "Queen vs Bishop Pawn",
-              "description": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+              "title": "Queen Against a c- or f-Pawn",
+              "description": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
               "startFen": "7K/8/8/8/8/2Q5/2p5/1k6 w - - 0 1"
             }
           ]
@@ -208,25 +208,25 @@
           "levels": [
             {
               "id": "rook-passive-1",
-              "title": "Passive Defence",
+              "title": "Waiting on the Back Rank",
               "description": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
               "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1"
             },
             {
               "id": "rook-lucena-1",
-              "title": "Lucena Position",
+              "title": "Lucena: Building the Bridge",
               "description": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
               "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1"
             },
             {
               "id": "rook-philidor-1",
-              "title": "Philidor Position",
+              "title": "Philidor: The Third-Rank Wall",
               "description": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
               "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1"
             },
             {
               "id": "rook-seventh-1",
-              "title": "Pawn on the 7th Rank",
+              "title": "Rook Stuck in Front",
               "description": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
               "startFen": "R7/Pr3k2/8/8/8/8/6K1/8 w - - 0 1"
             }

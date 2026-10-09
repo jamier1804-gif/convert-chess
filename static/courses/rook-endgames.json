@@ -12,7 +12,7 @@
   "lines": [
     {
       "id": "rook-passive-1",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The a-pawn: Black’s rook waits on g8. After a7+ Ka8 Ka6, Rg6+ offers the rook, and Rxg6 is stalemate.",
       "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
@@ -29,7 +29,7 @@
           "acceptedMoves": [
             "b8a8"
           ],
-          "coachText": "Welcome to Rook Endgames: Passive Defence.\n\nNormally a defending rook should be active, checking the enemy king.\n\nPassive defence is different: your rook waits on the back rank, because leaving it would allow mate.\n\nThat sounds bad, but sometimes it is good enough, and the pawn’s file decides when.\n\nYou are Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nPlay Ka8.",
+          "coachText": "Welcome to Rook Endgames: Waiting on the Back Rank.\n\nNormally a defending rook should be active, checking the enemy king.\n\nIn passive defence your rook stays on the back rank instead, because if it left, you would be mated.\n\nThat sounds bad, but sometimes it is good enough, and the pawn’s file decides when.\n\nYou are Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nPlay Ka8.",
           "visuals": {
             "arrows": [
               {
@@ -103,7 +103,7 @@
     },
     {
       "id": "rook-passive-2",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The b-pawn: once it moves to b7, b6 is empty and Black’s rook checks along the sixth rank with Rg6+.",
       "startFen": "1k4r1/1P5R/K7/8/8/8/8/8 b - - 0 1",
@@ -151,7 +151,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nYour rook can stay on the sixth rank, or go behind the king and keep checking from there.\n\nAgainst a knight pawn, White should accept the draw rather than overpress.",
+      "completionText": "A draw.\n\nYour rook can stay on the sixth rank, or go behind the king and keep checking from there.\n\nAgainst a knight pawn, White should take the draw instead of pushing too hard.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 2,
       "sequenceCount": 7,
@@ -160,7 +160,7 @@
     },
     {
       "id": "rook-passive-3",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "Experiment: White checks first with Rb7+ and Ra7+, then pushes b7. Rg6+ drives the king off a6 and Black takes the rook on a7: White loses.",
       "startFen": "1k4r1/7R/KP6/8/8/8/8/8 w - - 0 1",
@@ -262,7 +262,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nOverpressing with the pawn turned the tables.",
+      "completionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 3,
       "sequenceCount": 7,
@@ -272,7 +272,7 @@
     },
     {
       "id": "rook-passive-4",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The c-pawn: with the pawn on c6, White’s king on b6 is shielded from sixth-rank checks. Rook checks and c7+ drive Black’s king away, and Rxg8 wins the rook.",
       "startFen": "1k4r1/7R/1KP5/8/8/8/8/8 w - - 0 1",
@@ -299,7 +299,7 @@
             "h7b7",
             "h7a7"
           ],
-          "coachText": "A new position: now it is a bishop pawn, on the c-file.\n\nThis changes everything.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there is now an extra file on the outside, the a-file, for your rook to check from.\n\nWith Black’s king on b8, start with a check.\n\nIf your rook goes straight to the a-file, Black’s rook comes to the sixth rank, and your pawn cannot move without exposing your king.\n\nPlay Rb7+.",
+          "coachText": "A new position: now it is a bishop pawn, on the c-file.\n\nThat makes a big difference.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there is now an extra file on the outside, the a-file, for your rook to check from.\n\nWith Black’s king on b8, start with a check.\n\nIf your rook goes straight to the a-file, Black’s rook comes to the sixth rank, and your pawn cannot move without exposing your king.\n\nPlay Rb7+.",
           "visuals": {
             "arrows": [
               {
@@ -449,7 +449,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win the rook.\n\nWith a bishop pawn, the extra outside file gave your rook checks and mating threats, and the passive rook could not cope.\n\nThe same goes for centre pawns, so there the defender must get active much earlier.",
+      "completionText": "You win the rook.\n\nWith a c-pawn, the spare file on the outside gave your rook room for checks and mate threats, and the waiting rook could not handle them.\n\nThe same goes for centre pawns, so there the defender must get active much earlier.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 4,
       "sequenceCount": 7,
@@ -458,7 +458,7 @@
     },
     {
       "id": "rook-passive-5",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The c-pawn again, with White’s rook on f7 and Black’s king on c8: Ra7, c7+, Ra8+ and Rxg8 win the rook the same way.",
       "startFen": "2k3r1/5R2/1KP5/8/8/8/8/8 w - - 0 1",
@@ -609,7 +609,7 @@
     },
     {
       "id": "rook-passive-6",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "Experiment: with a second b-pawn, White is winning, but pushing b7 too early lets Black check, sacrifice the rook on b6, and Kxb6 is stalemate.",
       "startFen": "1k4r1/7R/KP6/8/8/8/1P6/8 w - - 0 1",
@@ -755,7 +755,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nThe extra pawn should have won.\n\nPushing too early gave Black the sixth-rank check and a stalemate trick.\n\nForce the defender’s rook off the back rank only on your terms.",
+      "completionText": "Stalemate: a draw.\n\nThe extra pawn should have won.\n\nPushing too early gave Black the sixth-rank check and a stalemate trick.\n\nMake the defending rook leave the back rank only when you are ready.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 6,
       "sequenceCount": 7,
@@ -765,7 +765,7 @@
     },
     {
       "id": "rook-passive-7",
-      "name": "Passive Defence",
+      "name": "Waiting on the Back Rank",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The fix: with the extra pawn already on b5, White pushes b7, brings the rook to c6 and c8, and after the rooks come off the b5 pawn survives and queens.",
       "startFen": "1k3r2/8/KP5R/1P6/8/8/8/8 w - - 1 2",
@@ -792,7 +792,7 @@
             "h6d6",
             "h6c6"
           ],
-          "coachText": "A new position: your spare pawn is already on b5, and Black’s rook went to f8.\n\nYour rook on the sixth rank keeps Black’s rook tied to the back rank.\n\nWith the second pawn this close, the front pawn can go.\n\nPlay b7.",
+          "coachText": "A new position: your spare pawn is already on b5, and Black’s rook went to f8.\n\nFrom the sixth rank, your rook keeps Black’s rook stuck on the back rank.\n\nWith the second pawn this close, the front pawn can go.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -1111,7 +1111,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nOne pawn paid for the rook trade, and the other queened.\n\nThe rule: passive defence is comfortable against rook and knight pawns, but against bishop and centre pawns the defender must get active much earlier.",
+      "completionText": "You win.\n\nOne pawn paid for the rook trade, and the other queened.\n\nIn short: waiting on the back rank holds against rook and knight pawns, but against bishop and centre pawns you must activate the rook much sooner.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 7,
       "sequenceCount": 7,
@@ -1121,7 +1121,7 @@
     },
     {
       "id": "rook-lucena-1",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "What makes the Lucena: White’s king blocks its own seventh-rank pawn. Rd1+ drives Black’s king away; if it goes to c6, Kc8 frees the pawn and it queens.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
@@ -1146,7 +1146,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Welcome to the Lucena Position, one of the most important rook endings of all.\n\nYou have a rook and a pawn against a rook, and your pawn is on the seventh rank with your king in front of it.\n\nAs long as it is not a rook pawn, this wins by force, if you know the technique.\n\nThe problem is your own king, which blocks the pawn.\n\nIf it steps aside, Black’s rook checks it from the side.\n\nSo first, drive Black’s king further away with a check.\n\nPlay Rd1+.",
+          "coachText": "Welcome to Lucena: Building the Bridge, the most important winning rook ending.\n\nYou have a rook and a pawn against a rook, and your pawn is on the seventh rank with your king in front of it.\n\nAs long as it is not a rook pawn, this wins by force, if you know the technique.\n\nThe problem is your own king, which blocks the pawn.\n\nIf it steps aside, Black’s rook checks it from the side.\n\nSo first, drive Black’s king further away with a check.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -1252,7 +1252,7 @@
     },
     {
       "id": "rook-lucena-2",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "The problem: after Rd1+ Ke7, walking the king out at once lets Black’s rook check from the side again and again. White is still winning, but makes no progress.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
@@ -1468,7 +1468,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "No progress: the checks just start again.\n\nYou have lost nothing, and the position still wins, but you have not solved the checking problem.\n\nIf this happens in a game, walk your king back to b8 and start again with the right method.\n\nYour king needs a shield.",
+      "completionText": "No progress: the checks just start again.\n\nYou still have the win, but the checks have not been dealt with.\n\nIf you land in this in a game, go back to b8 and start over the right way.\n\nYour king needs a shield.",
       "sequenceId": "rook-lucena-1",
       "sequenceIndex": 2,
       "sequenceCount": 8,
@@ -1477,7 +1477,7 @@
     },
     {
       "id": "rook-lucena-3",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "The bridge: after Rd1+ Ke7, Rd4 puts the rook on the fourth rank first. The king walks out toward it, and Rb4 blocks the last check; if Black takes, Kxb4 and the pawn queens.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
@@ -1541,7 +1541,7 @@
             "d1c1",
             "d1b1"
           ],
-          "coachText": "Black’s king stays close, on e7.\n\nBefore your king walks out, play a move that looks mysterious at first: lift your rook to the fourth rank.\n\nSoon it will become a shield against the side checks.\n\nThis is called building a bridge.\n\nPlay Rd4.",
+          "coachText": "Black’s king stays close, on e7.\n\nBefore your king walks out, play a quiet move that seems odd at first: put your rook on the fourth rank.\n\nSoon it will become a shield against the side checks.\n\nThis is called building a bridge.\n\nPlay Rd4.",
           "visuals": {
             "arrows": [
               {
@@ -1783,7 +1783,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nRook lift first, king walk second, then the rook blocks the last check.\n\nIf Black trades, the pawn queens; if not, the checks are over.",
+      "completionText": "You win.\n\nRook to the fourth rank, then the king walk, then the rook blocks the final check.\n\nIf Black trades, the pawn queens; if not, the checks are over.",
       "sequenceId": "rook-lucena-1",
       "sequenceIndex": 3,
       "sequenceCount": 8,
@@ -1792,7 +1792,7 @@
     },
     {
       "id": "rook-lucena-4",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "If Black stops checking and puts the rook behind the pawn, White builds the bridge one rank higher: Rd5, Rc5 and Rb5.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
@@ -2170,7 +2170,7 @@
     },
     {
       "id": "rook-lucena-5",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "Experiment: after ...Ke6, building the fifth-rank bridge at once with Rd5 lets Black’s rook take b7: White’s king cannot take back without losing the rook on d5.",
       "startFen": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
@@ -2224,7 +2224,7 @@
     },
     {
       "id": "rook-lucena-6",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "The fix: check the king away with Rd6+ first. After ...Ke7, Rd5 is safe, the bridge goes up on b5, and the pawn queens.",
       "startFen": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
@@ -2293,7 +2293,7 @@
             "d6d2",
             "d6d1"
           ],
-          "coachText": "Black’s king stepped back to e7, too far from d5.\n\nNow build higher: the fifth-rank bridge is safe.\n\nPlay Rd5.",
+          "coachText": "Black’s king stepped back to e7, too far from d5.\n\nNow the bridge on the fifth rank is safe.\n\nPlay Rd5.",
           "visuals": {
             "arrows": [
               {
@@ -2431,7 +2431,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nCheck first, then build higher.\n\nWhen the defending king comes close, chase it away before you put your rook where it can be taken.",
+      "completionText": "You win.\n\nDrive the king back with a check before you bridge on the fifth rank.\n\nWhen the defending king comes close, chase it away before you put your rook where it can be taken.",
       "sequenceId": "rook-lucena-1",
       "sequenceIndex": 6,
       "sequenceCount": 8,
@@ -2441,7 +2441,7 @@
     },
     {
       "id": "rook-lucena-7",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "Skipping the fourth-rank bridge: Rd5 at once lets Black’s king attack the rook. If White walks out anyway, Black takes the rook and White is left with queen against rook: still a win, but a hard one.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
@@ -2592,7 +2592,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You are still winning, but only with a queen against a rook.\n\nThat ending is technically won, but much harder to convert.\n\nThe bridge on the fourth rank wins simply and by force, so prefer it.",
+      "completionText": "You are still winning, but only with a queen against a rook.\n\nQueen against rook is a win, but a long and tricky one.\n\nThe bridge on the fourth rank wins simply and by force, so prefer it.",
       "sequenceId": "rook-lucena-1",
       "sequenceIndex": 7,
       "sequenceCount": 8,
@@ -2601,7 +2601,7 @@
     },
     {
       "id": "rook-lucena-8",
-      "name": "Lucena Position",
+      "name": "Lucena: Building the Bridge",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "If Black’s king comes toward the pawn after Rd1+ Ke6, White keeps it cut off with Rd4, Rc4 and Rc1; the king cannot reach the c-file, so White’s king steps to c8 and the pawn queens.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
@@ -2851,7 +2851,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nThe bridge idea is flexible: your rook’s exact square changes, but its job does not.\n\nReach the Lucena and you have a guaranteed path to victory, so the defender must stop you getting there.\n\nThat is the next lesson: the Philidor Position.",
+      "completionText": "You win.\n\nWhere the rook builds the bridge can change; what it does stays the same.\n\nOnce you reach the Lucena the win is certain, which is why the defender must keep you out of it.\n\nThe next lesson shows how: the Philidor defence.",
       "sequenceId": "rook-lucena-1",
       "sequenceIndex": 8,
       "sequenceCount": 8,
@@ -2860,7 +2860,7 @@
     },
     {
       "id": "rook-philidor-1",
-      "name": "Philidor Position",
+      "name": "Philidor: The Third-Rank Wall",
       "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
       "distinctnessNote": "Experiment: the natural check Rd8+ lets Black’s king step forward to e3. Black threatens to trade rooks, its king gets in front of the pawn, and Black wins.",
       "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
@@ -2877,7 +2877,7 @@
           "acceptedMoves": [
             "h8d8"
           ],
-          "coachText": "Welcome to the Philidor Position, the must-know drawing method in rook endings.\n\nThis time you are the defender: White is a pawn down and trying to draw.\n\nBlack’s king and pawn have not reached your third rank yet, and your king stands on the queening square.\n\nPhilidor is a defensive technique designed to stop Black reaching Lucena.\n\nFirst, test the natural active move.\n\nPlay Rd8+.",
+          "coachText": "Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.\n\nThis time you are the defender: White is a pawn down and trying to draw.\n\nBlack’s king and pawn have not reached your third rank yet, and your king stands on the queening square.\n\nPhilidor is a defensive technique designed to stop Black reaching Lucena.\n\nFirst, test the natural active move.\n\nPlay Rd8+.",
           "visuals": {
             "arrows": [
               {
@@ -3006,7 +3006,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black wins.\n\nThe check was activity without a barrier: it pushed Black’s king exactly where it wanted to go.\n\nDo not let the attacker reach Lucena.",
+      "completionText": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena.",
       "sequenceId": "rook-philidor-1",
       "sequenceIndex": 1,
       "sequenceCount": 4,
@@ -3016,7 +3016,7 @@
     },
     {
       "id": "rook-philidor-2",
-      "name": "Philidor Position",
+      "name": "Philidor: The Third-Rank Wall",
       "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
       "distinctnessNote": "The Philidor defence: Rh3 puts the rook on the third rank so Black’s king cannot cross. White slides along the rank while Black shuffles; after ...e3, Rh8 and checks from behind give a draw.",
       "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
@@ -3313,7 +3313,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw: Black cannot escape the checks.\n\nBarrier first, rear checks second.\n\nCut the king off on the third rank; when the pawn advances there, activate the rook and check from behind.",
+      "completionText": "A draw: Black cannot escape the checks.\n\nCut off first, check from behind later.\n\nHold the third rank against the king; once the pawn steps onto it, swing the rook away and check from behind.",
       "sequenceId": "rook-philidor-1",
       "sequenceIndex": 2,
       "sequenceCount": 4,
@@ -3323,7 +3323,7 @@
     },
     {
       "id": "rook-philidor-3",
-      "name": "Philidor Position",
+      "name": "Philidor: The Third-Rank Wall",
       "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
       "distinctnessNote": "Experiment: after ...e3, staying on the third rank with Rg3 is too passive. Black’s king comes to d3, the pawn reaches e2, and Black wins.",
       "startFen": "8/8/8/8/3k4/4p2R/r7/4K3 w - - 0 4",
@@ -3552,7 +3552,7 @@
     },
     {
       "id": "rook-philidor-4",
-      "name": "Philidor Position",
+      "name": "Philidor: The Third-Rank Wall",
       "techniqueSummary": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
       "distinctnessNote": "The fix at the trigger: after ...e3, Rh8 at once, and the checks from behind draw.",
       "startFen": "8/8/8/8/3k4/4p2R/r7/4K3 w - - 0 4",
@@ -3725,7 +3725,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nLucena is the winning construction to aim for with the extra pawn; Philidor is the defence that stops it.",
+      "completionText": "A draw.\n\nWith the extra pawn you aim for the Lucena; without it, the Philidor stops you getting there.",
       "sequenceId": "rook-philidor-1",
       "sequenceIndex": 4,
       "sequenceCount": 4,
@@ -3734,7 +3734,7 @@
     },
     {
       "id": "rook-seventh-1",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Black’s rook beside the pawn on b7: Rf8+ clears a8 with check, the pawn queens with check and the queen takes b7.",
       "startFen": "R7/Pr3k2/8/8/8/8/6K1/8 w - - 0 1",
@@ -3760,7 +3760,7 @@
             "g2f1",
             "g2f2"
           ],
-          "coachText": "Welcome to Pawn on the 7th Rank.\n\nIn rook endings, your rook normally belongs behind a passed pawn, pushing it forward.\n\nSometimes it gets stuck in front instead, and a pawn on the seventh rank then means either an easy win or an easy draw.\n\nHere your rook is in front of the pawn, but Black’s rook is even worse: beside the pawn, not behind it.\n\nMove your rook away with check, clearing a8.\n\nPlay Rf8+.",
+          "coachText": "Welcome to Rook Stuck in Front.\n\nIn rook endings, the best place for your rook is usually behind a passed pawn.\n\nSometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.\n\nYour rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.\n\nMove your rook away with check, clearing a8.\n\nPlay Rf8+.",
           "visuals": {
             "arrows": [
               {
@@ -3857,7 +3857,7 @@
     },
     {
       "id": "rook-seventh-2",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Experiment: with Black’s rook correctly on a1, ...Kf6? leaves the seventh rank and Rf8+ clears a8 with check.",
       "startFen": "R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1",
@@ -3912,7 +3912,7 @@
     },
     {
       "id": "rook-seventh-3",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Experiment: ...Kf7? stays on the seventh rank but walks into Rh8!, and after ...Rxa7, Rh7+ skewers king and rook.",
       "startFen": "R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1",
@@ -3958,7 +3958,7 @@
           "acceptedMoves": [
             "a1a7"
           ],
-          "coachText": "White’s rook went to h8, and the pawn threatens to queen.\n\nChecking does not help: White’s king just walks toward your rook.\n\nTake the pawn.\n\nPlay Rxa7.",
+          "coachText": "White’s rook went to h8, and the pawn threatens to queen.\n\nChecks will not save you either: White’s king just walks over to your rook.\n\nTake the pawn.\n\nPlay Rxa7.",
           "visuals": {
             "arrows": [
               {
@@ -3986,7 +3986,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nDo not try to win the pawn with your king.",
+      "completionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it.",
       "sequenceId": "rook-seventh-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
@@ -3996,7 +3996,7 @@
     },
     {
       "id": "rook-seventh-4",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "The draw: Black simply waits, shuffling the king between g7 and h7 with the rook behind the pawn.",
       "startFen": "R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1",
@@ -4018,7 +4018,7 @@
             "a1a5",
             "a1a6"
           ],
-          "coachText": "Same position.\n\nThe right defence is to wait.\n\nKeep your rook behind the pawn, and your king on g7 and h7, where it is always safe.\n\nPlay Kh7.",
+          "coachText": "Same position.\n\nThe right defence is to wait.\n\nKeep the rook behind the pawn and walk the king between g7 and h7, two squares where it is never in danger.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -4088,7 +4088,7 @@
             "a1a6",
             "a1f1"
           ],
-          "coachText": "Keep shuffling: no checks, no adventures.\n\nPlay Kh7.",
+          "coachText": "Keep shuffling; there is no need to check or go anywhere.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -4101,7 +4101,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A comfortable draw.\n\nShuffle the king between g7 and h7, or the rook along the a-file, and White cannot make progress.",
+      "completionText": "A safe draw.\n\nMove the king between g7 and h7, or the rook up and down the a-file, and White gets nowhere.",
       "sequenceId": "rook-seventh-1",
       "sequenceIndex": 4,
       "sequenceCount": 9,
@@ -4110,7 +4110,7 @@
     },
     {
       "id": "rook-seventh-5",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "White’s king came to b6 to defend the pawn and free its rook: ...Rb1+ Kc5 ...Ra1 restores the setup.",
       "startFen": "R7/P5k1/1K6/8/8/8/8/r7 b - - 0 1",
@@ -4127,7 +4127,7 @@
           "acceptedMoves": [
             "a1b1"
           ],
-          "coachText": "A new position: White’s king came up to b6 and now defends the pawn.\n\nThis is the only danger: White’s rook is free to move, threatening to go to b8 and promote.\n\nCheck the king away.\n\nPlay Rb1+.",
+          "coachText": "A new position: White’s king came up to b6 and now defends the pawn.\n\nNow there is a real threat: with the pawn defended, White’s rook can go to b8 and the pawn promotes.\n\nCheck the king away.\n\nPlay Rb1+.",
           "visuals": {
             "arrows": [
               {
@@ -4177,7 +4177,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nWherever White’s king starts, check it as soon as it reaches b6 or b7, then go back behind the pawn.",
+      "completionText": "A draw.\n\nIt does not matter where White’s king is: when it reaches b6 or b7, check it away and return behind the pawn.",
       "sequenceId": "rook-seventh-1",
       "sequenceIndex": 5,
       "sequenceCount": 9,
@@ -4186,7 +4186,7 @@
     },
     {
       "id": "rook-seventh-6",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Experiment: with an extra white pawn on g6, ...Ra5+? lets Kb6 defend a7 and attack the rook at once; Rb8 follows.",
       "startFen": "R7/P5k1/6P1/2K5/8/8/8/r7 b - - 0 1",
@@ -4270,7 +4270,7 @@
     },
     {
       "id": "rook-seventh-7",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "The fix with the g-pawn: wait with ...Ra2, and answer Kb6 with ...Rb2+ and ...Ra2.",
       "startFen": "R7/P5k1/6P1/2K5/8/8/8/r7 b - - 0 1",
@@ -4378,7 +4378,7 @@
     },
     {
       "id": "rook-seventh-8",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "With the extra pawn on h6, h7 alone is enough: ...Rb2+ against Kb6, then back to a2.",
       "startFen": "R7/P6k/1K5P/8/8/8/r7/8 b - - 0 1",
@@ -4438,7 +4438,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nIf White ever gives up the a-pawn, you take it, and your king is already in front of the other pawn.",
+      "completionText": "A draw.\n\nIf White ever lets the a-pawn go, take it: your king already blocks the other pawn.",
       "sequenceId": "rook-seventh-1",
       "sequenceIndex": 8,
       "sequenceCount": 9,
@@ -4447,7 +4447,7 @@
     },
     {
       "id": "rook-seventh-9",
-      "name": "Pawn on the 7th Rank",
+      "name": "Rook Stuck in Front",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "An extra f-pawn wins: f4, f5 and f6+ leave Black’s king no safe square; ...Kf7 allows Rh8, ...Rxa7 and the Rh7+ skewer.",
       "startFen": "R7/P5k1/8/2K5/8/8/r4P2/8 w - - 0 1",
@@ -4473,7 +4473,7 @@
             "f2f3",
             "f2f4"
           ],
-          "coachText": "A new position: you are White, and your extra pawn is on f2.\n\nAn f-pawn is far enough from g7 and h7 to break Black’s defence.\n\nBlack’s rook cannot leave the a-file, so just push.\n\nPlay f4.",
+          "coachText": "A new position: you are White, and your extra pawn is on f2.\n\nAn f-pawn is far enough from g7 and h7 to break Black’s defence.\n\nBlack’s rook is tied to the a-file, so push the pawn.\n\nPlay f4.",
           "visuals": {
             "arrows": [
               {
@@ -4633,7 +4633,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win the rook.\n\nWith a g- or h-pawn, Black could wait forever; the f-pawn pushed the king off its safe squares.\n\nIf you can reach one of these winning setups, run the pawn all the way to the seventh rank.",
+      "completionText": "You win the rook.\n\nWith a g- or h-pawn, Black could wait forever; the f-pawn pushed the king off its safe squares.\n\nWhen one of these winning set-ups is available, push the pawn right up to the seventh.",
       "sequenceId": "rook-seventh-1",
       "sequenceIndex": 9,
       "sequenceCount": 9,
