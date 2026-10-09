@@ -4,10 +4,10 @@ import { continueAsGuest, showSignInModal } from '$lib/stores/auth';
 import { track } from '$lib/analytics';
 import type { GameKey } from '$lib/data/skills';
 
-// Guests get the same daily allowance as a free account (5 runs/mode/day),
+// Guests get the same daily allowance as a free account (3 runs/mode/day),
 // tracked client-side per mode since there's no user_id to key a server
 // counter on. UTC day so it lines up with the server-side quota's reset.
-const GUEST_DAILY_LIMIT = 5;
+const GUEST_DAILY_LIMIT = 3;
 const guestRunsInMemory = new Map<string, { day: string; count: number }>();
 
 function todayKey(): string { return new Date().toISOString().slice(0, 10); }
@@ -40,7 +40,7 @@ export interface ArcadeRunAccess {
 /**
  * Opens an arcade run without putting an auth wall in front of first value.
  *
- * A browser gets the same free-tier allowance (five runs per mode per UTC
+ * A browser gets the same free-tier allowance (three runs per mode per UTC
  * day) as a signed-in free account, tracked client-side since guests have no
  * user_id. This is an activation affordance, not an entitlement boundary:
  * localStorage can be cleared, but guest runs never receive a signed

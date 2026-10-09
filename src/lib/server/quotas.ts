@@ -65,7 +65,7 @@ export interface QuotaBlockedResult {
 
 export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
-    arcade_run: { kind: 'daily', limit: 5 },     // 5 runs per mode per UTC day
+    arcade_run: { kind: 'daily', limit: 3 },     // 3 runs per mode per UTC day
   },
   premium: {
     arcade_run: { kind: 'daily', limit: 9999 },  // effectively unlimited; abuse circuit-breaker only

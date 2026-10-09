@@ -23,7 +23,7 @@ export interface PackAccount {
 export type BuildStage = 'games' | 'scan' | 'site' | 'focus' | 'save';
 
 export class PackBuildError extends Error {
-  constructor(public code: 'user_not_found' | 'rate_limited' | 'fetch_failed' | 'save_failed' | 'empty') {
+  constructor(public code: 'user_not_found' | 'rate_limited' | 'fetch_failed' | 'save_failed' | 'empty' | 'premium_required') {
     super(code);
   }
 }
@@ -119,8 +119,7 @@ export async function scanGames(
 }
 
 /**
- * Build and store a new pack of up to `size` drills (FREE_PACK_SIZE for free
- * accounts). `account` is null when the player hasn't linked a username —
+ * Build and store a new pack of up to `size` drills. `account` is null when the player hasn't linked a username —
  * the pack is then site misses + focus drills only.
  */
 export async function buildPack(
@@ -159,6 +158,7 @@ export async function buildPack(
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...(account ?? {}), weakness, drills }),
   });
+  if (res.status === 403) throw new PackBuildError('premium_required');
   if (!res.ok) throw new PackBuildError('save_failed');
   clearScanProgress();
   return (await res.json()).pack;

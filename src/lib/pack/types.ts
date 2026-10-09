@@ -9,8 +9,7 @@ import type { Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 
 export const PACK_SIZE = 20;
-/** Free accounts get a smaller pack; the full PACK_SIZE is Premium. */
-export const FREE_PACK_SIZE = 5;
+/** Free accounts get one free week of packs, starting with their first. */
 /** At most this many drills from the player's own games. */
 export const PACK_GAME_SLOTS = 10;
 /** At most this many drills they missed on the site. */

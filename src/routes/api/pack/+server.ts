@@ -2,16 +2,19 @@
 // POST /api/pack { platform?, username?, speeds, weakness, drills } → { pack }
 //
 // The browser builds the drills (the game scan needs its engine); the server
-// checks their shape, trims a free account's pack to FREE_PACK_SIZE, and
-// stores them with a one-week expiry.
+// checks their shape and stores them with a one-week expiry.
+//
+// Free accounts get one free week: they can build (and rebuild, e.g. after
+// changing username) during the PACK_DAYS after their first pack, and those
+// packs expire when that week ends. After that a new pack needs Premium.
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireUser } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { latestPack, packsDb, PACK_COLUMNS, toPack } from '$lib/server/packs';
+import { firstPackCreatedAt, latestPack, packsDb, PACK_COLUMNS, toPack } from '$lib/server/packs';
 import { validatePackDrills } from '$lib/pack/validate';
-import { FREE_PACK_SIZE, PACK_DAYS } from '$lib/pack/types';
+import { PACK_DAYS } from '$lib/pack/types';
 import { getEffectiveTier } from '$lib/server/quotas';
 import { asEndgameCategory } from '$lib/endgame/categories';
 import { asPackSpeeds, USERNAME_RE } from '$lib/import';
@@ -28,21 +31,29 @@ export const POST: RequestHandler = async ({ request }) => {
   const body = await request.json().catch(() => null);
   const valid = validatePackDrills(body?.drills);
   if (!valid) throw error(400, 'invalid drills');
-  // The client builds a free-sized pack already; this keeps a stale or
-  // modified client from storing a full one.
-  const drills = (await getEffectiveTier(user.id)) === 'premium' ? valid : valid.slice(0, FREE_PACK_SIZE);
+  const drills = valid;
   const weakness = asEndgameCategory(body?.weakness);
   if (!weakness) throw error(400, 'invalid weakness');
   const platform = body?.platform === 'lichess' || body?.platform === 'chesscom' ? body.platform : null;
   const username = typeof body?.username === 'string' && USERNAME_RE.test(body.username) ? body.username : null;
 
   const now = new Date();
+  let expiresAt = new Date(now.getTime() + PACK_DAYS * 86_400_000);
+  if ((await getEffectiveTier(user.id)) !== 'premium') {
+    const first = await firstPackCreatedAt(user.id);
+    if (first) {
+      const freeWeekEnds = new Date(first.getTime() + PACK_DAYS * 86_400_000);
+      if (freeWeekEnds <= now) return json({ error: 'premium_required' }, { status: 403 });
+      expiresAt = freeWeekEnds;
+    }
+  }
+
   const { data, error: insertErr } = await packsDb
     .from('training_packs')
     .insert({
       user_id: user.id,
       created_at: now.toISOString(),
-      expires_at: new Date(now.getTime() + PACK_DAYS * 86_400_000).toISOString(),
+      expires_at: expiresAt.toISOString(),
       platform: username ? platform : null,
       username,
       speeds: asPackSpeeds(body?.speeds),

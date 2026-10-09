@@ -1,13 +1,26 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FREE_COURSE_IDS, isFreeCourse } from './entitlements';
+import { FREE_LESSONS_PER_TRACK, freeLessonKeys, isFreeLesson } from './entitlements';
+import type { TracksFile } from './types';
 
-describe('course entitlements', () => {
-  it('keeps the one shipped course free during the curriculum rebuild', () => {
-    expect(FREE_COURSE_IDS.size).toBe(1);
-    expect(isFreeCourse('basic-checkmates')).toBe(true);
+const tracks = JSON.parse(readFileSync('static/tracks.json', 'utf8')) as TracksFile;
+
+describe('lesson entitlements', () => {
+  const free = freeLessonKeys(tracks);
+
+  it('frees the first two lessons of every homepage section', () => {
+    expect(free.size).toBe(tracks.tracks.length * FREE_LESSONS_PER_TRACK);
+    for (const track of tracks.tracks) {
+      const lessons = track.courses.flatMap((c) => (c.available ? (c.levels ?? []).map((l) => [c.id, l.id] as const) : []));
+      lessons.forEach(([courseId, lineId], i) => {
+        expect(isFreeLesson(free, courseId, lineId)).toBe(i < FREE_LESSONS_PER_TRACK);
+      });
+    }
   });
 
-  it('locks the rest of the library', () => {
-    expect(isFreeCourse('rook-endgames')).toBe(false);
+  it('follows the section, not the course, when a section has several courses', () => {
+    expect(isFreeLesson(free, 'queen-vs-pawn-endgames', 'queen-pawn-1')).toBe(true);
+    expect(isFreeLesson(free, 'queen-vs-pawn-endgames', 'queen-rook-pawn-1')).toBe(true);
+    expect(isFreeLesson(free, 'rook-endgames', 'rook-passive-1')).toBe(false);
   });
 });

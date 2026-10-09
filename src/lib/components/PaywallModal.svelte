@@ -98,9 +98,9 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Every guided course and lesson as the library grows</li>
-            <li>Unguided course tests and technique-level recommendations</li>
-            <li>Unlimited pressure training against active defence</li>
+            <li>Every lesson and course test</li>
+            <li>A fresh training pack from your games every week</li>
+            <li>Unlimited runs in every practice mode</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>
           <p class="pw-fineprint">{displayedPrice} after the trial.</p>

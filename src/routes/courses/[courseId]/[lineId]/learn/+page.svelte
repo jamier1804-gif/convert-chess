@@ -17,7 +17,7 @@
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
-  import { isFreeCourse } from '$lib/courses/entitlements';
+  import { fetchIsFreeLesson } from '$lib/courses/entitlements';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { get } from 'svelte/store';
@@ -555,7 +555,7 @@
   onMount(async () => {
     try {
       void loadCopyOverrides();
-      if (!isFreeCourse(courseId)) {
+      if (!(await fetchIsFreeLesson(courseId, lineId))) {
         await waitForAuth();
         const user = get(currentUser);
         if (user && !get(tierState).loaded) await loadUserTier(user.id);
@@ -674,8 +674,8 @@
   {:else if phase === 'premium-locked'}
     <div class="wrap">
       <div class="empty">
-        <h1>Unlock this course</h1>
-        <p>Premium includes the complete guided course library, every final course test, detailed technique recommendations, and unlimited training modes.</p>
+        <h1>Unlock this lesson</h1>
+        <p>Premium includes every lesson and course test, a fresh training pack from your games every week, and unlimited practice runs.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>

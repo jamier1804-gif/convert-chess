@@ -8,7 +8,8 @@
   // ?platform=&username=&speeds= (from the homepage form) builds straight away.
   // Signed out, the same form runs just the game scan and shows what it found;
   // signing in then saves the pack from the cached scan without rescanning.
-  // Free accounts get FREE_PACK_SIZE drills, Premium PACK_SIZE.
+  // Free accounts get one free week (their first pack); after it ends, a
+  // new pack needs Premium and this page shows the upgrade screen instead.
   import { onMount } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
@@ -22,13 +23,13 @@
   import { KIND_LABEL } from '$lib/training/drills';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
-  import { describeWhen, isPackExpired, packProgress } from '$lib/pack/build';
+  import { describeWhen, isFreeWeekOver, isPackExpired, packProgress } from '$lib/pack/build';
   import { nextPackHref } from '$lib/pack/play';
   import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
-  import { FREE_PACK_SIZE, PACK_GAME_SLOTS, PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
+  import { PACK_GAME_SLOTS, PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
   import '$lib/styles/theme.css';
 
-  type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'error';
+  type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'locked' | 'error';
   let phase: Phase = 'loading';
 
   let pack: TrainingPack | null = null;
@@ -123,11 +124,16 @@
     scanTotal = 0;
     track('pack_build_started', { platform: account?.platform ?? null, speeds: account?.speeds ?? [] });
     try {
-      pack = await buildPack(account, pack, onBuildProgress, get(isPremium) ? PACK_SIZE : FREE_PACK_SIZE);
+      pack = await buildPack(account, pack, onBuildProgress, PACK_SIZE);
       const games = pack.drills.filter((d) => d.meta.source === 'game').length;
       track('pack_built', { drills: pack.drills.length, from_games: games, weakness: pack.weakness });
       phase = 'ready';
     } catch (e) {
+      if (e instanceof PackBuildError && e.code === 'premium_required') {
+        track('pack_free_week_over', { trigger: 'build' });
+        phase = 'locked';
+        return;
+      }
       errorText = errorMessage(e, account);
       track('pack_build_failed', { code: e instanceof PackBuildError ? e.code : 'unknown' });
       phase = account ? 'form' : 'error';
@@ -194,6 +200,11 @@
       return;
     }
 
+    if (isFreeWeekOver(pack, get(isPremium))) {
+      track('pack_free_week_over', { trigger: 'open' });
+      phase = 'locked';
+      return;
+    }
     if (params.get('change') === '1') {
       changeAccount();
       await goto('/pack', { replaceState: true, noScroll: true, keepFocus: true });
@@ -270,7 +281,6 @@
   }
 
   $: progress = pack ? packProgress(pack) : null;
-  $: previewOverFree = previewGames.length > FREE_PACK_SIZE && !$isPremium;
   $: fromGames = pack ? pack.drills.filter((d) => d.meta.source === 'game').length : 0;
   $: fromSite = pack ? pack.drills.filter((d) => d.meta.source === 'site').length : 0;
   $: focusCount = pack ? pack.drills.filter((d) => d.meta.source === 'focus').length : 0;
@@ -303,7 +313,7 @@
     <p class="lead">We look through your recent games for endgames you should have won or held.</p>
     <p class="lead">Each one becomes a drill, along with positions you missed here and practice on your weakest endgame type.</p>
     <p class="lead">
-      {#if $isPremium}You get {PACK_SIZE} drills a week.{:else}Free training packs have {FREE_PACK_SIZE} drills a week; Premium packs have {PACK_SIZE}.{/if}
+      {#if $isPremium}You get a fresh {PACK_SIZE}-drill pack every week.{:else}Your first week is free. Premium builds you a fresh {PACK_SIZE}-drill pack every week after that.{/if}
     </p>
 
     <form class="form" on:submit|preventDefault={submit}>
@@ -375,12 +385,6 @@
           </li>
         {/each}
       </ol>
-      {#if previewOverFree}
-        <p class="upsell">
-          Free training packs drill {FREE_PACK_SIZE} of these a week.
-          <a href="/pricing">Premium</a> drills up to {PACK_GAME_SLOTS} from your games in a {PACK_SIZE}-drill pack.
-        </p>
-      {/if}
     {:else}
       <h1 class="preview-title">No clear endgame mistakes in your recent games</h1>
       <p class="lead">
@@ -392,6 +396,16 @@
     {/if}
     <p class="lead preview-signin">Sign in to save your training pack and start the drills. It’s free.</p>
     <button class="cta" on:click={requestSignIn}>Sign in to start training →</button>
+
+  {:else if phase === 'locked'}
+    <span class="eyebrow">Weekly training pack</span>
+    <h1>Your free training week is over</h1>
+    {#if pack}
+      {@const last = packProgress(pack)}
+      <p class="lead">Last week you got {last.correct} of {last.total} drills right.</p>
+    {/if}
+    <p class="lead">Premium builds a fresh {PACK_SIZE}-drill pack from your latest games every week, so you keep working on the endgames you actually get wrong.</p>
+    <a class="cta" href="/pricing">Start 7-day free trial →</a>
 
   {:else if phase === 'error'}
     <h1>Couldn’t build your training pack</h1>
@@ -420,7 +434,7 @@
         {:else}
           <span class="pack-complete">✓ Training pack complete · {progress.correct} of {progress.total} correct</span>
         {/if}
-        <span class="pack-refresh">New pack {describeWhen(pack.expiresAt)}</span>
+        <span class="pack-refresh">{$isPremium ? 'New pack' : 'Free week ends'} {describeWhen(pack.expiresAt)}</span>
         <button type="button" class="account-link" on:click={changeAccount}>
           {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} · ${pack.username}` : 'Add your games'}
           <span>{pack.username ? 'Change username' : 'Connect username'}</span>
@@ -428,8 +442,8 @@
       </div>
       {#if !$isPremium}
         <p class="upsell">
-          Free training packs have {FREE_PACK_SIZE} drills a week.
-          <a href="/pricing">Premium packs have {PACK_SIZE}</a>, with up to {PACK_GAME_SLOTS} from your own games.
+          This is your free week.
+          <a href="/pricing">Premium</a> builds a fresh pack from your latest games every week.
         </p>
       {/if}
     </section>

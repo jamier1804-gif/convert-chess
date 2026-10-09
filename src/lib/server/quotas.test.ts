@@ -59,7 +59,7 @@ describe('LIMITS (tier configuration)', () => {
   // do each day — worth asserting the current policy explicitly so any
   // edit shows up as an intentional test change, not a surprise in prod.
   it('free tier gets 5 arcade runs per mode per day', () => {
-    expect(LIMITS.free.arcade_run).toEqual({ kind: 'daily', limit: 5 });
+    expect(LIMITS.free.arcade_run).toEqual({ kind: 'daily', limit: 3 });
   });
 
   it('premium is configured as a daily limit, not unlimited — the 9999 cap is an abuse circuit-breaker, not a real restriction', () => {

@@ -133,6 +133,15 @@ export function isPackExpired(pack: Pick<TrainingPack, 'expiresAt'>, now: Date =
   return Date.parse(pack.expiresAt) <= now.getTime();
 }
 
+/**
+ * A free account's free week has ended: it has had a pack and that pack has
+ * expired (a free account's packs all expire when its first week ends — see
+ * /api/pack). A new pack now needs Premium.
+ */
+export function isFreeWeekOver(pack: Pick<TrainingPack, 'expiresAt'> | null, premium: boolean, now: Date = new Date()): boolean {
+  return !premium && !!pack && isPackExpired(pack, now);
+}
+
 /** "today" / "tomorrow" / "in 5 days" for a future date. */
 export function describeWhen(at: string, now: Date = new Date()): string {
   const days = Math.ceil((Date.parse(at) - now.getTime()) / 86_400_000);

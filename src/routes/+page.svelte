@@ -8,7 +8,7 @@
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
   import { isPremium, tierState } from "$lib/stores/tier";
-  import { isFreeCourse } from "$lib/courses/entitlements";
+  import { freeLessonKeys, isFreeLesson } from "$lib/courses/entitlements";
   import {
     DEFAULT_COURSE_HREF,
     hasCourseProgress,
@@ -19,11 +19,11 @@
   import { goto } from "$app/navigation";
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
-  import { describeWhen, isPackExpired, packProgress } from "$lib/pack/build";
+  import { describeWhen, isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
   import { nextPackHref } from "$lib/pack/play";
   import { CATEGORY_LABEL } from "$lib/endgame/categories";
   import { unfinishedScan } from "$lib/pack/scanCache";
-  import { FREE_PACK_SIZE, PACK_SIZE, type TrainingPack } from "$lib/pack/types";
+  import { PACK_SIZE, type TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -38,6 +38,8 @@
     href: string;
     ctaLabel: string;
     comingSoon: boolean;
+    /** One of the section's free lessons. */
+    free?: boolean;
   }
   interface TrackSection {
     id: string;
@@ -84,18 +86,25 @@
   $: if ($currentUser && !packChecked && !packLoading) void loadPack();
   $: packStatus = pack ? packProgress(pack) : null;
   $: packExpired = pack ? isPackExpired(pack) : false;
-  $: packHref = pack && packStatus && !packExpired && !packStatus.finished ? nextPackHref(pack) : "/pack";
+  // Guests never load a tier, so they're gated as soon as auth settles.
+  $: lessonsGated = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
+  $: packLocked = $tierState.loaded && isFreeWeekOver(pack, $isPremium);
+  $: packHref = packLocked
+    ? "/pricing"
+    : pack && packStatus && !packExpired && !packStatus.finished ? nextPackHref(pack) : "/pack";
   $: packFromGames = pack ? pack.drills.filter((d) => d.meta.source === "game").length : 0;
   $: packDetail = !pack || !packStatus
     ? ""
-    : packExpired
+    : packLocked
+      ? "Your free week is over. Premium builds a fresh pack from your games every week."
+      : packExpired
       ? "Your new drills are ready to build."
       : packStatus.finished
-        ? `Done · ${packStatus.correct} of ${packStatus.total} correct · new pack ${describeWhen(pack.expiresAt)}`
+        ? `Done · ${packStatus.correct} of ${packStatus.total} correct · ${$isPremium ? "new pack" : "free week ends"} ${describeWhen(pack.expiresAt)}`
         : [
             packFromGames ? `${packFromGames} from your games` : null,
             `${CATEGORY_LABEL[pack.weakness]} focus`,
-            `new pack ${describeWhen(pack.expiresAt)}`,
+            `${$isPremium ? "new pack" : "free week ends"} ${describeWhen(pack.expiresAt)}`,
           ].filter(Boolean).join(" · ");
 
   function togglePackSpeed(speed: PackSpeed) {
@@ -151,6 +160,7 @@
       const res = await fetch("/tracks.json");
       if (!res.ok) throw new Error("tracks unavailable");
       const data: TracksFile = await res.json();
+      const freeLessons = freeLessonKeys(data);
       // The manifest carries only the metadata these cards need. Full lesson
       // files are fetched after a player opens a course, not on the homepage.
       const sections = data.tracks.map((t): TrackSection => {
@@ -179,12 +189,13 @@
             return {
               id: `${course.id}:${level.id}`,
               courseId: course.id,
+              free: isFreeLesson(freeLessons, course.id, level.id),
               title: level.title,
               description: level.description,
               startFen: level.startFen,
               completed,
               href: `/courses/${course.id}/${level.id}/learn`,
-              ctaLabel: completed ? "Review course" : "Start course",
+              ctaLabel: completed ? "Review lesson" : "Start lesson",
               comingSoon: false,
             };
           }).concat(planned(course.plannedLessons ?? []));
@@ -359,7 +370,7 @@
               <span class="pack-card-detail">{packDetail}</span>
             </span>
             <span class="pack-card-go"
-              >{packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
+              >{packLocked ? "Go Premium" : packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
               <span aria-hidden="true">→</span></span
             >
           </a>
@@ -369,9 +380,9 @@
         {:else}
           <form class="pack-form" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
-              <span class="pack-card-icon" aria-hidden="true">{$isPremium ? PACK_SIZE : FREE_PACK_SIZE}</span>
+              <span class="pack-card-icon" aria-hidden="true">{PACK_SIZE}</span>
               <div>
-                <span class="pack-form-kicker">Your weekly training pack</span>
+                <span class="pack-form-kicker">Your weekly training pack{$isPremium ? "" : " · first week free"}</span>
                 <p class="pack-form-title">
                   Build personal drills from the endgames you misplayed.
                 </p>
@@ -493,10 +504,7 @@
                   href={c.href}
                   ctaLabel={c.ctaLabel}
                   comingSoon={c.comingSoon}
-                  locked={!c.comingSoon &&
-                    !isFreeCourse(c.courseId) &&
-                    $tierState.loaded &&
-                    !$isPremium}
+                  locked={!c.comingSoon && !c.free && lessonsGated}
                 />
               {/each}
             </div>

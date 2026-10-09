@@ -6,13 +6,15 @@ import {
   describeWhen,
   gameDrillFrom,
   interleave,
+  isFreeWeekOver,
   isPackExpired,
   packProgress,
   pickWeakness,
 } from './build';
 import { validatePackDrills } from './validate';
-import { FREE_PACK_SIZE, PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
+import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
 
+const FREE_PACK_SIZE = 5; // any pack smaller than PACK_SIZE
 const FEN = '8/8/8/4k3/8/8/4P3/4K3 w - - 0 1';
 
 function drill(id: string, source: PackSource): PackDrill {
@@ -184,5 +186,18 @@ describe('describeWhen', () => {
     expect(describeWhen('2026-10-08T06:00:00.000Z', now)).toBe('today');
     expect(describeWhen('2026-10-09T12:00:00.000Z', now)).toBe('tomorrow');
     expect(describeWhen('2026-10-15T12:00:00.000Z', now)).toBe('in 7 days');
+  });
+});
+
+describe('isFreeWeekOver', () => {
+  const now = new Date('2026-10-10T12:00:00Z');
+  const pack = (expiresAt: string) => ({ expiresAt });
+  it('locks a free account once its pack has expired', () => {
+    expect(isFreeWeekOver(pack('2026-10-09T00:00:00Z'), false, now)).toBe(true);
+    expect(isFreeWeekOver(pack('2026-10-12T00:00:00Z'), false, now)).toBe(false);
+  });
+  it('never locks Premium, or an account without a pack yet', () => {
+    expect(isFreeWeekOver(pack('2026-10-09T00:00:00Z'), true, now)).toBe(false);
+    expect(isFreeWeekOver(null, false, now)).toBe(false);
   });
 });

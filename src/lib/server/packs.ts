@@ -39,3 +39,16 @@ export async function latestPack(userId: string): Promise<TrainingPack | null> {
   if (error) throw new Error(`pack read: ${error.message}`);
   return data ? toPack(data) : null;
 }
+
+/** When the user built their first pack — the start of a free account's free week. */
+export async function firstPackCreatedAt(userId: string): Promise<Date | null> {
+  const { data, error } = await packsDb
+    .from('training_packs')
+    .select('created_at')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw new Error(`pack read: ${error.message}`);
+  return data ? new Date(data.created_at) : null;
+}

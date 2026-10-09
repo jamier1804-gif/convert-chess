@@ -98,7 +98,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every guided course and course test as the library grows, plus detailed technique recommendations and unlimited pressure training. Try Premium free for 7 days.
+        Unlock every lesson and course test, a fresh training pack from your games every week, and unlimited practice runs. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

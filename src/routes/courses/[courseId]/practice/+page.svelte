@@ -14,7 +14,6 @@
   import { track } from '$lib/analytics';
   import { COURSE_PRACTICE_LINE_ID, courseLinesLearned, markLearnComplete } from '$lib/courses/progress';
   import type { Course, Line } from '$lib/courses/types';
-  import { isFreeCourse } from '$lib/courses/entitlements';
   import {
     loadReviewFlags,
     isLineAvailableInPractice,
@@ -207,12 +206,11 @@
   onMount(async () => {
     track('course_final_practice_opened', { courseId });
     try {
-      if (!isFreeCourse(courseId)) {
-        await waitForAuth();
-        const user = get(currentUser);
-        if (user && !get(tierState).loaded) await loadUserTier(user.id);
-        if (!get(isPremium)) { phase = 'premium-locked'; return; }
-      }
+      // Course tests cover every lesson in the course, so they're Premium.
+      await waitForAuth();
+      const user = get(currentUser);
+      if (user && !get(tierState).loaded) await loadUserTier(user.id);
+      if (!get(isPremium)) { phase = 'premium-locked'; return; }
       const res = await fetch(`/courses/${courseId}.json`);
       if (!res.ok) { phase = 'not-found'; return; }
       course = await res.json();
@@ -321,7 +319,7 @@
     <div class="wrap">
       <div class="empty">
         <h1>Unlock this course test</h1>
-        <p>Premium includes every guided course and its final mixed course test.</p>
+        <p>Course tests mix every lesson in the course together, and they're part of Premium.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>

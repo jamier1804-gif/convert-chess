@@ -7,7 +7,6 @@
   import { COURSE_PRACTICE_LINE_ID, readLineProgress } from '$lib/courses/progress';
   import type { Course, CourseListing, Line } from '$lib/courses/types';
   import { isPremium, tierState } from '$lib/stores/tier';
-  import { isFreeCourse } from '$lib/courses/entitlements';
   import { isLineUnderReview, type ReviewFlagsManifest } from '$lib/courses/reviewFlags';
   import { courseLearnLines } from '$lib/courses/learnLines';
 
@@ -32,7 +31,7 @@
     underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
   }));
   let practiceCompleted = false;
-  $: courseLocked = !isFreeCourse(courseId) && $tierState.loaded && !$isPremium;
+  $: courseLocked = $tierState.loaded && !$isPremium;
 
   onMount(async () => {
     try {
@@ -98,8 +97,6 @@
           <span>Preview the syllabus below, then start a 7-day trial to train every course.</span>
           <a href="/pricing">Unlock every course →</a>
         </div>
-      {:else if isFreeCourse(courseId)}
-        <span class="free-badge">Free starter course</span>
       {/if}
     </header>
 
@@ -165,7 +162,6 @@
     margin: 8px 0 10px; color: #f2f0ec;
   }
   .course-desc { color: #918e86; font-size: 0.95rem; line-height: 1.55; max-width: 65ch; margin: 0; }
-  .free-badge { display: inline-flex; margin-top: 14px; padding: 5px 10px; border-radius: 999px; background: #17351f; color: #72e294; font-size: 0.75rem; font-weight: 800; }
   .premium-notice { margin-top: 18px; padding: 16px 18px; border: 1px solid #334121; border-radius: 12px; background: #11170d; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: #aaa79f; }
   .premium-notice strong { color: #dcebb8; }
   .premium-notice a { margin-left: auto; color: #44cc44; font-weight: 800; text-decoration: none; }
