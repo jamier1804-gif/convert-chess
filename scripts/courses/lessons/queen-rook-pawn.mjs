@@ -25,19 +25,23 @@ export const queenRookPawnScenes = [
     coachText: {
       1: paragraphs(
         'A new position: now Black has a rook pawn, an a-pawn, one step from queening.',
-        'Rook pawns are a- and h-pawns, and like bishop pawns they are dangerous because of stalemate.',
+        'Rook pawns are a- and h-pawns, and the same ideas work for both.',
+        'You have just seen how queen and king beat a pawn, but against a rook pawn this often ends in a draw.',
         'Your king is far away on h8.',
         'Start with a check.',
         'Play Qb3+.',
       ),
       3: paragraphs(
-        'Black’s king went into the corner, its only move.',
-        'If it were Black’s turn now, Black would have no legal move: stalemate.',
-        'So you cannot spend a move bringing your king closer.',
+        'Black’s king did not go to c1, where you would take the pawn: it went into the corner.',
+        'Normally, when the king stands in front of its pawn, that is your moment to bring your king closer.',
+        'But here Black has no legal move, so any quiet move would be stalemate.',
         'Force the king out with a check.',
         'Play Qc3+.',
       ),
-      5: paragraphs('Black’s king came out to b1, but it can go straight back.', 'Play Qb3+.'),
+      5: paragraphs(
+        'Black’s king came out to b1, but it is happy to go straight back.',
+        'Play Qb3+.',
+      ),
     },
     visuals: {
       1: go('a3', 'b3', { squares: [{ square: 'a1', color: 'yellow' }], note: 'Yellow is a1, the corner Black’s king wants.' }),
@@ -47,7 +51,7 @@ export const queenRookPawnScenes = [
     completionText: paragraphs(
       'A draw.',
       'Black just shuttles between a1 and b1, and whenever the king is back on a1, you have no free move for your king.',
-      'With a rook pawn on the second rank and your king far away, the corner holds.',
+      'This was easily drawn because your king was too far away.',
     ),
   },
   {
@@ -58,23 +62,31 @@ export const queenRookPawnScenes = [
     coachText: {
       1: paragraphs(
         'A new position: your king is on e4.',
-        'With your king inside the small box from a4 to e4 and down to e1, this wins.',
+        'If your king is anywhere inside the small box from a4 to e4 and down to e1, this wins.',
+        'With your king this close, you can even let the pawn promote and then mate.',
         'First get Black’s king out of the stalemate.',
         'Play Qc3+.',
       ),
       3: paragraphs(
         'Black’s king had to go to b1.',
-        'Now bring your king closer, even though the pawn can queen.',
+        'Now bring your king closer.',
+        'You are allowing the pawn to queen, but mate on c2 is unstoppable.',
         'Play Kd3.',
       ),
-      5: paragraphs('Black made a queen, but your king guards c2.', 'Play Qc2#.'),
+      5: paragraphs(
+        'Black made a queen, but your king guards c2.',
+        'Play Qc2#.',
+      ),
     },
     visuals: {
       1: go('b3', 'c3'),
       3: go('e4', 'd3', { squares: [{ square: 'c2', color: 'red' }], note: 'Red is c2, your mating square.' }),
       5: go('c3', 'c2'),
     },
-    completionText: paragraphs('Checkmate.', 'With your king close enough, the promotion just walks into mate.'),
+    completionText: paragraphs(
+      'Checkmate.',
+      'With your king close enough, the promotion just walks into mate.',
+    ),
   },
   {
     id: 'queen-rook-pawn-3',
@@ -84,24 +96,38 @@ export const queenRookPawnScenes = [
     moves: ['b3c3', 'a1b1', 'c3e1', 'b1b2', 'e1d2', 'b2b1', 'd5c4', 'a2a1q', 'c4b3', 'a1e5', 'd2d1'],
     coachText: {
       1: paragraphs(
-        'A new position: your king is on d5, just outside the small box.',
-        'This still wins, but one square further, on e5, it would be a draw.',
-        'Check the king out of the corner.',
+        'A new position: your king is on d5, a little further away.',
+        'Anywhere in this bigger box, the idea you are about to see still wins, but not from e5: there, Black draws.',
+        'Because your king is further away, use a different method.',
+        'First let the king out of the stalemate.',
         'Play Qc3+.',
       ),
-      3: paragraphs('Keep checking, to drive the king back to the first rank.', 'Play Qe1+.'),
-      5: paragraphs('Black’s king stepped up to b2.', 'Check it back down.', 'Play Qd2+.'),
+      3: paragraphs(
+        'Black’s only move was to b1.',
+        'Check from e1 next.',
+        'Play Qe1+.',
+      ),
+      5: paragraphs(
+        'Black’s king stepped up to b2.',
+        'Check it back down to the first rank.',
+        'Play Qd2+.',
+      ),
       7: paragraphs(
-        'Black’s king is back on the first rank, and the pawn is not giving check when it queens.',
-        'Now you have time for a king move.',
+        'Black’s king is back on the first rank.',
+        'Now bring your king closer.',
         'Play Kc4.',
       ),
       9: paragraphs(
-        'Black made a queen, and it looks as if the defence has escaped.',
-        'But from b3, your king leaves the new queen stuck in the corner with no useful checks.',
+        'Black made a queen, and it looks as if the defence has survived.',
+        'But bring your king even closer: you threaten several mates.',
+        'From b3, your king leaves the new queen stuck on a1 with no useful checks.',
         'Play Kb3.',
       ),
-      11: paragraphs('Black’s queen moved away, and the back rank is open.', 'Play Qd1#.'),
+      11: paragraphs(
+        'Wherever Black’s queen goes, there is mate.',
+        'Here it went to e5.',
+        'Play Qd1#.',
+      ),
     },
     visuals: {
       1: go('b3', 'c3'),
@@ -113,8 +139,8 @@ export const queenRookPawnScenes = [
     },
     completionText: paragraphs(
       'Checkmate.',
-      'Even after Black queens, a close king builds a mating net.',
-      'Force the king out of the corner, bring your king, and do not fear the promotion.',
+      'Because your king was in the bigger box, you won.',
+      'With the pawn on the second rank and your king far away, these endings are a draw.',
     ),
   },
   {
@@ -124,12 +150,16 @@ export const queenRookPawnScenes = [
     moves: ['b8b4', 'a2a1', 'b4a3'],
     coachText: {
       1: paragraphs(
-        'A new position: the pawn is still on a3, so the corner shell has not formed yet.',
-        'You do not even need your king.',
-        'Attack the pawn.',
+        'A new position: the pawn has not reached the second rank yet.',
+        'Here you do not even need your king.',
+        'Just attack the pawn.',
         'Play Qb4.',
       ),
-      3: paragraphs('Black’s king had only one move, into the corner.', 'Take the pawn, with check.', 'Play Qxa3+.'),
+      3: paragraphs(
+        'Black’s king had only one move, into the corner.',
+        'Take the pawn, with check.',
+        'Play Qxa3+.',
+      ),
     },
     visuals: {
       1: go('b8', 'b4'),
@@ -137,8 +167,8 @@ export const queenRookPawnScenes = [
     },
     completionText: paragraphs(
       'You win: a queen against a bare king.',
-      'Take a rook pawn before it reaches the second rank.',
-      'And as the defender, play these endings out: make the stronger side prove it knows the technique.',
+      'You now know how to draw with a rook pawn against a queen, and how to win when your king is close enough.',
+      'If you are ever the side with the pawn, do not despair: play it out to the end and make your opponent prove they know how to win.',
     ),
   },
 ].map((scene, index, all) => ({

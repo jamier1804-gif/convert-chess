@@ -38,7 +38,7 @@
             "a8a3",
             "a8a1"
           ],
-          "coachText": "Welcome to Queen vs Pawn Endgames.\n\nA queen beats a lone pawn, even one on the second rank, but you need a method.\n\nHere Black’s king does not control d1, the queening square.\n\nSo the first goal is to get your queen in front of the pawn.\n\nStart by taking control of d1, and keep Black’s king off c2.\n\nPlay Qa4.",
+          "coachText": "Welcome to Queen vs Pawn Endgames.\n\nBlack’s pawn is one step from queening: if it were Black’s move, it would promote, and the game would be level.\n\nA pawn this far advanced is dangerous, even against a queen.\n\nThe best way to deal with it is to put your queen right in front of it.\n\nFrom a4, your queen controls d1, the queening square, and the whole diagonal, so Black’s king cannot use c2.\n\nPlay Qa4.",
           "visuals": {
             "arrows": [
               {
@@ -137,7 +137,7 @@
             "d1b1",
             "d1a1"
           ],
-          "coachText": "This is the ideal setup: the pawn cannot queen, and Black’s king can never attack your queen there.\n\nBut the queen alone cannot win the pawn.\n\nBring your king in.\n\nPlay Kf4.",
+          "coachText": "Your queen is in front of the pawn: Black’s king can never attack it there, and the pawn cannot promote.\n\nBlack’s king went back to defend the pawn.\n\nThe queen alone is not enough to win it, so bring in your king.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -181,7 +181,7 @@
             "d1b1",
             "d1a1"
           ],
-          "coachText": "Keep coming.\n\nPlay Kf3.",
+          "coachText": "Black’s king has to stay close to defend the pawn.\n\nBring your king even closer.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -224,7 +224,7 @@
             "d1b1",
             "d1a1"
           ],
-          "coachText": "One more step, and your king attacks the pawn.\n\nPlay Ke3.",
+          "coachText": "Black’s king is still guarding the pawn.\n\nNow attack the pawn with your king.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -269,7 +269,7 @@
             "d1g1",
             "d1h1"
           ],
-          "coachText": "Black’s king left the pawn.\n\nTake it, with check.\n\nPlay Qxd2+.",
+          "coachText": "Black’s king could not keep the pawn.\n\nScoop it up, with check.\n\nPlay Qxd2+.",
           "visuals": {
             "arrows": [
               {
@@ -282,7 +282,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win: a queen against a bare king is a simple mate.\n\nQueen in front of the pawn, then bring the king.",
+      "completionText": "You win: a queen and king against a bare king is a simple mate.\n\nOnce your queen gets in front of the pawn, the rest is easy: bring the king and take the pawn.",
       "sequenceId": "queen-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 2,
@@ -312,7 +312,7 @@
             "a8a6",
             "a8a2"
           ],
-          "coachText": "A new position: Black’s king is on e2 and controls d1, so your queen cannot get in front.\n\nYou need a different method: one question you ask every move.\n\nIs the pawn threatening to queen?\n\nIf not, bring your king closer.\n\nIf it is, use a forcing queen move: checking the king, attacking the pawn, or pinning it.\n\nHere it is threatening, so check.\n\nPlay Qe4+.",
+          "coachText": "A new position: Black’s king is on e2 and controls d1, so your queen cannot get in front of the pawn.\n\nUnlike before, going to a4 would just let the pawn promote.\n\nInstead, ask one question every move: is the pawn threatening to queen?\n\nIf not, bring your king closer.\n\nIf it is, use a forcing move: checking the king, attacking the pawn when it is undefended, or pinning it.\n\nHere it is threatening, so check.\n\nPlay Qe4+.",
           "visuals": {
             "arrows": [
               {
@@ -358,7 +358,7 @@
             "e4d4",
             "e4a4"
           ],
-          "coachText": "Black’s king stepped away from the pawn, to f2.\n\nThe king and pawn are separated, so attack the pawn from behind.\n\nPlay Qd3.",
+          "coachText": "Black could not promote while in check.\n\nIts king did not go to d1, which would block its own pawn, so it went to f2.\n\nNow the king and pawn are separated, so attack the pawn from right behind it.\n\nPlay Qd3.",
           "visuals": {
             "arrows": [
               {
@@ -390,7 +390,7 @@
             "d3g3",
             "d3c3"
           ],
-          "coachText": "Black’s king came back to defend the pawn, and it threatens to queen again.\n\nThis move checks the king and attacks the pawn at the same time.\n\nPlay Qe3+.",
+          "coachText": "Black had no other choice than to bring the king back to defend the pawn.\n\nNow the pawn threatens to queen again, and there is a very annoying check.\n\nIt checks the king and attacks the pawn at the same time.\n\nPlay Qe3+.",
           "visuals": {
             "arrows": [
               {
@@ -445,7 +445,7 @@
             "e3b3",
             "e3a3"
           ],
-          "coachText": "Black’s king had to go in front of its pawn, so the pawn cannot queen right now.\n\nNo threat, so bring your king closer.\n\nPlay Kf4.",
+          "coachText": "Black’s king could not go to f1, because you would take the pawn, so it had to step in front of it.\n\nThe pawn is no longer threatening to queen.\n\nSo bring your king closer.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -477,7 +477,7 @@
             "e3f2",
             "e3e2"
           ],
-          "coachText": "Black’s king went to c2.\n\nOn c1 instead, it would have left the pawn pinned.\n\nNow the pawn threatens to queen again.\n\nPin it.\n\nPlay Qe2.",
+          "coachText": "Black had two choices, c1 or c2.\n\nOn c1 the pawn would have stayed pinned, so the king went to c2, and the pawn threatens to queen again.\n\nYou have seen a check; this time, pin the pawn.\n\nPlay Qe2.",
           "visuals": {
             "arrows": [
               {
@@ -507,7 +507,7 @@
             "e2c4",
             "e2e3"
           ],
-          "coachText": "Black’s king stepped to c1, and the pawn threatens to queen once more.\n\nCheck it with a backwards queen move.\n\nPlay Qc4+.",
+          "coachText": "Black’s king stepped to c1, and the pawn threatens to queen once more.\n\nThis backwards queen move is very hard for Black to deal with.\n\nPlay Qc4+.",
           "visuals": {
             "arrows": [
               {
@@ -543,7 +543,7 @@
             "c4b4",
             "c4a4"
           ],
-          "coachText": "Black’s king stepped away to b2, leaving the pawn.\n\nAttack the pawn from behind again.\n\nPlay Qd3.",
+          "coachText": "Black’s king did not want d1, where it blocks the pawn, so it went to b2.\n\nKing and pawn are separated again: attack the pawn from right behind it.\n\nPlay Qd3.",
           "visuals": {
             "arrows": [
               {
@@ -575,7 +575,7 @@
             "d3c3",
             "d3a3"
           ],
-          "coachText": "Black’s king came back to c1 to defend it.\n\nCheck again: if Black’s king goes to b1, you take the pawn.\n\nPlay Qc3+.",
+          "coachText": "Black had to bring the king back to c1 to defend the pawn.\n\nCheck again: Black’s king cannot go to b1, because you would take the pawn.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -639,7 +639,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "Black’s king is in front of the pawn again, so there is no threat.\n\nBring your king closer.\n\nPlay Ke3.",
+          "coachText": "Black’s king is forced in front of the pawn again, so there is no threat.\n\nBring your king closer.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -687,7 +687,7 @@
             "e3f3",
             "e3d3"
           ],
-          "coachText": "Black’s king stepped aside, to e1.\n\nNow take the pawn, with check.\n\nPlay Qxd2+.",
+          "coachText": "Black’s only move was to e1.\n\nYou are two moves from mate: first take the pawn, with check.\n\nPlay Qxd2+.",
           "visuals": {
             "arrows": [
               {
@@ -797,7 +797,7 @@
             "a3h3",
             "a3a2"
           ],
-          "coachText": "A new position: now Black has a rook pawn, an a-pawn, one step from queening.\n\nRook pawns are a- and h-pawns, and like bishop pawns they are dangerous because of stalemate.\n\nYour king is far away on h8.\n\nStart with a check.\n\nPlay Qb3+.",
+          "coachText": "A new position: now Black has a rook pawn, an a-pawn, one step from queening.\n\nRook pawns are a- and h-pawns, and the same ideas work for both.\n\nYou have just seen how queen and king beat a pawn, but against a rook pawn this often ends in a draw.\n\nYour king is far away on h8.\n\nStart with a check.\n\nPlay Qb3+.",
           "visuals": {
             "arrows": [
               {
@@ -856,7 +856,7 @@
             "b3a2",
             "b3a3"
           ],
-          "coachText": "Black’s king went into the corner, its only move.\n\nIf it were Black’s turn now, Black would have no legal move: stalemate.\n\nSo you cannot spend a move bringing your king closer.\n\nForce the king out with a check.\n\nPlay Qc3+.",
+          "coachText": "Black’s king did not go to c1, where you would take the pawn: it went into the corner.\n\nNormally, when the king stands in front of its pawn, that is your moment to bring your king closer.\n\nBut here Black has no legal move, so any quiet move would be stalemate.\n\nForce the king out with a check.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -907,7 +907,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "Black’s king came out to b1, but it can go straight back.\n\nPlay Qb3+.",
+          "coachText": "Black’s king came out to b1, but it is happy to go straight back.\n\nPlay Qb3+.",
           "visuals": {
             "arrows": [
               {
@@ -928,7 +928,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nBlack just shuttles between a1 and b1, and whenever the king is back on a1, you have no free move for your king.\n\nWith a rook pawn on the second rank and your king far away, the corner holds.",
+      "completionText": "A draw.\n\nBlack just shuttles between a1 and b1, and whenever the king is back on a1, you have no free move for your king.\n\nThis was easily drawn because your king was too far away.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 4,
@@ -967,7 +967,7 @@
             "b3d1",
             "b3a3"
           ],
-          "coachText": "A new position: your king is on e4.\n\nWith your king inside the small box from a4 to e4 and down to e1, this wins.\n\nFirst get Black’s king out of the stalemate.\n\nPlay Qc3+.",
+          "coachText": "A new position: your king is on e4.\n\nIf your king is anywhere inside the small box from a4 to e4 and down to e1, this wins.\n\nWith your king this close, you can even let the pawn promote and then mate.\n\nFirst get Black’s king out of the stalemate.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -1000,7 +1000,7 @@
             "c3e1",
             "c3b3"
           ],
-          "coachText": "Black’s king had to go to b1.\n\nNow bring your king closer, even though the pawn can queen.\n\nPlay Kd3.",
+          "coachText": "Black’s king had to go to b1.\n\nNow bring your king closer.\n\nYou are allowing the pawn to queen, but mate on c2 is unstoppable.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -1084,7 +1084,7 @@
             "b3d1",
             "b3a3"
           ],
-          "coachText": "A new position: your king is on d5, just outside the small box.\n\nThis still wins, but one square further, on e5, it would be a draw.\n\nCheck the king out of the corner.\n\nPlay Qc3+.",
+          "coachText": "A new position: your king is on d5, a little further away.\n\nAnywhere in this bigger box, the idea you are about to see still wins, but not from e5: there, Black draws.\n\nBecause your king is further away, use a different method.\n\nFirst let the king out of the stalemate.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -1117,7 +1117,7 @@
             "c3e1",
             "c3b3"
           ],
-          "coachText": "Keep checking, to drive the king back to the first rank.\n\nPlay Qe1+.",
+          "coachText": "Black’s only move was to b1.\n\nCheck from e1 next.\n\nPlay Qe1+.",
           "visuals": {
             "arrows": [
               {
@@ -1151,7 +1151,7 @@
             "e1e5",
             "e1f2"
           ],
-          "coachText": "Black’s king stepped up to b2.\n\nCheck it back down.\n\nPlay Qd2+.",
+          "coachText": "Black’s king stepped up to b2.\n\nCheck it back down to the first rank.\n\nPlay Qd2+.",
           "visuals": {
             "arrows": [
               {
@@ -1184,7 +1184,7 @@
             "d2e1",
             "d2d1"
           ],
-          "coachText": "Black’s king is back on the first rank, and the pawn is not giving check when it queens.\n\nNow you have time for a king move.\n\nPlay Kc4.",
+          "coachText": "Black’s king is back on the first rank.\n\nNow bring your king closer.\n\nPlay Kc4.",
           "visuals": {
             "arrows": [
               {
@@ -1215,7 +1215,7 @@
             "d2d3",
             "d2d1"
           ],
-          "coachText": "Black made a queen, and it looks as if the defence has escaped.\n\nBut from b3, your king leaves the new queen stuck in the corner with no useful checks.\n\nPlay Kb3.",
+          "coachText": "Black made a queen, and it looks as if the defence has survived.\n\nBut bring your king even closer: you threaten several mates.\n\nFrom b3, your king leaves the new queen stuck on a1 with no useful checks.\n\nPlay Kb3.",
           "visuals": {
             "arrows": [
               {
@@ -1247,7 +1247,7 @@
             "d2c2",
             "d2a2"
           ],
-          "coachText": "Black’s queen moved away, and the back rank is open.\n\nPlay Qd1#.",
+          "coachText": "Wherever Black’s queen goes, there is mate.\n\nHere it went to e5.\n\nPlay Qd1#.",
           "visuals": {
             "arrows": [
               {
@@ -1260,7 +1260,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nEven after Black queens, a close king builds a mating net.\n\nForce the king out of the corner, bring your king, and do not fear the promotion.",
+      "completionText": "Checkmate.\n\nBecause your king was in the bigger box, you won.\n\nWith the pawn on the second rank and your king far away, these endings are a draw.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 3,
       "sequenceCount": 4,
@@ -1306,7 +1306,7 @@
             "h8g7",
             "h8g8"
           ],
-          "coachText": "A new position: the pawn is still on a3, so the corner shell has not formed yet.\n\nYou do not even need your king.\n\nAttack the pawn.\n\nPlay Qb4.",
+          "coachText": "A new position: the pawn has not reached the second rank yet.\n\nHere you do not even need your king.\n\nJust attack the pawn.\n\nPlay Qb4.",
           "visuals": {
             "arrows": [
               {
@@ -1355,7 +1355,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win: a queen against a bare king.\n\nTake a rook pawn before it reaches the second rank.\n\nAnd as the defender, play these endings out: make the stronger side prove it knows the technique.",
+      "completionText": "You win: a queen against a bare king.\n\nYou now know how to draw with a rook pawn against a queen, and how to win when your king is close enough.\n\nIf you are ever the side with the pawn, do not despair: play it out to the end and make your opponent prove they know how to win.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 4,
       "sequenceCount": 4,
