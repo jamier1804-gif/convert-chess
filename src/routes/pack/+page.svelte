@@ -231,6 +231,7 @@
       {/each}
     </ol>
     <p class="muted">The scan runs on your device and can take up to a minute.</p>
+    <p class="muted">If you leave, it carries on from here next time.</p>
 
   {:else if phase === 'error'}
     <h1>Couldn’t build your pack</h1>

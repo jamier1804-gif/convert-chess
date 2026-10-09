@@ -11,6 +11,7 @@ import type { EndgameSweepCandidate, Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 import { loadDrillsByContent, sampleDrills } from '$lib/training/drills';
 import { assembleDrills, carryOverDrills, gameDrillFrom, pickWeakness } from './build';
+import { accountKey, candidateId, clearScanProgress, loadScanProgress, saveScanProgress } from './scanCache';
 import { PACK_SIZE, type PackDrill, type PackResult, type SiteMiss, type TrainingPack } from './types';
 
 export interface PackAccount {
@@ -85,17 +86,36 @@ export async function buildPack(
   let candidates: EndgameSweepCandidate[] = [];
   let games: PackDrill[] = [];
   if (account) {
+    // Resume an interrupted build for the same account instead of starting over.
+    const key = accountKey(account.platform, account.username, account.speeds);
+    const progress = loadScanProgress(key) ?? { account: key, savedAt: Date.now(), candidates: [], scanned: {} };
     onProgress('games');
-    candidates = await importGames(account);
-    if (candidates.length) {
-      onProgress('scan', 0, candidates.length);
+    if (!progress.candidates.length) {
+      progress.candidates = await importGames(account);
+      saveScanProgress(progress);
+    }
+    candidates = progress.candidates;
+
+    const todo = candidates.filter((c) => !(candidateId(c) in progress.scanned));
+    const already = candidates.length - todo.length;
+    if (todo.length) {
+      onProgress('scan', already, candidates.length);
       const { client, ready } = getSharedStockfish();
       await ready;
-      const { replayable } = await sweepEndgames(candidates, client, {
-        onProgress: (done, total) => onProgress('scan', done, total),
+      await sweepEndgames(todo, client, {
+        onProgress: (done) => onProgress('scan', already + done, candidates.length),
+        onScanned: (i, found) => {
+          progress.scanned[candidateId(todo[i])] = found;
+          progress.savedAt = Date.now();
+          saveScanProgress(progress);
+        },
       });
-      games = replayable.map(gameDrillFrom).filter((d): d is PackDrill => !!d);
     }
+    games = candidates
+      .map((c) => progress.scanned[candidateId(c)])
+      .filter((r): r is NonNullable<typeof r> => !!r)
+      .map(gameDrillFrom)
+      .filter((d): d is PackDrill => !!d);
   }
 
   onProgress('site');
@@ -125,5 +145,6 @@ export async function buildPack(
     body: JSON.stringify({ ...(account ?? {}), weakness, drills }),
   });
   if (!res.ok) throw new PackBuildError('save_failed');
+  clearScanProgress();
   return (await res.json()).pack;
 }

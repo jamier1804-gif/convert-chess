@@ -1,0 +1,67 @@
+// Scan progress kept in the browser while a pack is being built, so leaving
+// the page mid-scan doesn't throw the work away: the fetched games and every
+// game already scanned are saved as they finish, and the next build for the
+// same account picks up from there. Cleared once the pack is saved.
+
+import type { EndgameSweepCandidate, ReplayableEndgame } from '$lib/import/types';
+
+const KEY = 'cc-pack-scan';
+/** Older progress is stale — they'll have played new games. */
+const MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+export interface ScanProgress {
+  account: string;
+  savedAt: number;
+  candidates: EndgameSweepCandidate[];
+  /** Candidate id → what the scan found (null: nothing to drill). */
+  scanned: Record<string, ReplayableEndgame | null>;
+}
+
+export function accountKey(platform: string, username: string, speeds: readonly string[]): string {
+  return `${platform}:${username.trim().toLowerCase()}:${[...speeds].sort().join(',')}`;
+}
+
+export function candidateId(c: EndgameSweepCandidate): string {
+  return `${c.game.url}#${c.entryPly}`;
+}
+
+export function loadScanProgress(account: string, now = Date.now()): ScanProgress | null {
+  try {
+    const raw = localStorage.getItem(KEY);
+    const saved = raw ? (JSON.parse(raw) as ScanProgress) : null;
+    if (!saved || saved.account !== account || now - saved.savedAt > MAX_AGE_MS) return null;
+    if (!Array.isArray(saved.candidates) || !saved.scanned || typeof saved.scanned !== 'object') return null;
+    return saved;
+  } catch {
+    return null;
+  }
+}
+
+export function saveScanProgress(progress: ScanProgress): void {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(progress));
+  } catch {
+    /* storage full or blocked: the build still works, it just can't resume */
+  }
+}
+
+export function clearScanProgress(): void {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* nothing to clear */
+  }
+}
+
+/** The account of an unfinished build, if there's one to pick back up. */
+export function unfinishedScan(now = Date.now()): { platform: string; username: string; speeds: string[] } | null {
+  try {
+    const raw = localStorage.getItem(KEY);
+    const saved = raw ? (JSON.parse(raw) as ScanProgress) : null;
+    if (!saved || now - saved.savedAt > MAX_AGE_MS) return null;
+    const [platform, username, speeds] = saved.account.split(':');
+    return platform && username ? { platform, username, speeds: (speeds ?? '').split(',').filter(Boolean) } : null;
+  } catch {
+    return null;
+  }
+}

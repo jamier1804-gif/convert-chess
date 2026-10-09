@@ -24,6 +24,7 @@
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
   import { isPackExpired, packProgress } from "$lib/pack/build";
+  import { unfinishedScan } from "$lib/pack/scanCache";
   import type { TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
 
@@ -72,8 +73,17 @@
   let packUsername = "";
   let packSpeeds: PackSpeed[] = ["blitz", "rapid"];
   let packFormError = "";
+  let resumeHref: string | null = null;
   async function loadPack() {
     packChecked = true;
+    const pending = unfinishedScan();
+    if (pending) {
+      resumeHref = `/pack?${new URLSearchParams({
+        platform: pending.platform,
+        username: pending.username,
+        speeds: pending.speeds.join(","),
+      })}`;
+    }
     try {
       pack = await fetchCurrentPack();
     } catch {
@@ -299,7 +309,12 @@
         Learn the techniques that decide real games, then prove you can convert
         wins and hold draws against an engine that fights back.
       </p>
-      {#if pack && packStatus}
+      {#if resumeHref && !(pack && packStatus && !packExpired)}
+        <a class="pack-card" href={resumeHref}>
+          <span><strong>Your pack is half built</strong> · pick up where the scan stopped</span>
+          <span class="pack-card-go">Finish it →</span>
+        </a>
+      {:else if pack && packStatus}
         <a class="pack-card" href="/pack">
           <span>
             <strong>This week’s pack</strong>

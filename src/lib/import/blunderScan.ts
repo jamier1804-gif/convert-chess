@@ -250,6 +250,9 @@ export interface SweepOpts {
   timeBudgetMs?: number;
   /** How many candidates to scan at once (shares one Stockfish worker). Default 3. */
   concurrency?: number;
+  /** Called as each candidate finishes scanning (not for ones the time budget
+   *  skipped), so a caller can save progress and resume later. */
+  onScanned?: (index: number, replayable: ReplayableEndgame | null) => void;
 }
 
 export interface SweepResult {
@@ -271,7 +274,7 @@ export async function sweepEndgames(
   engine: BestMoveEngine,
   opts: SweepOpts = {},
 ): Promise<SweepResult> {
-  const { onProgress, timeBudgetMs = 45_000, concurrency = 3 } = opts;
+  const { onProgress, onScanned, timeBudgetMs = 45_000, concurrency = 3 } = opts;
   const started = Date.now();
   const replayable: (ReplayableEndgame | null)[] = new Array(candidates.length).fill(null);
   const unexplained: (UnexplainedLoss | null)[] = new Array(candidates.length).fill(null);
@@ -294,8 +297,10 @@ export async function sweepEndgames(
         // No finding AND no real eval data at all (engine gave us nothing) —
         // we don't know what happened here, so say nothing rather than guess.
         else if (sawAnyEval) unexplained[i] = toUnexplained(cand, sawEdge);
+        onScanned?.(i, replayable[i]);
       } catch {
         /* skip this game — genuinely unknown, not worth a false claim */
+        onScanned?.(i, null);
       }
       done += 1;
       onProgress?.(done, candidates.length);
