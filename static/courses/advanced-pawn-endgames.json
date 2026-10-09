@@ -17205,7 +17205,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Welcome to the Réti Manoeuvre, a famous study.\n\nYour king looks too far from Black’s h-pawn, and Black’s king looks close enough to your c-pawn.\n\nYou are White. Test the obvious race first.\n\nPlay c7.",
+          "coachText": "Welcome to the Réti Manoeuvre, from Richard Réti’s famous 1921 study.\n\nAt first glance White loses both races.\n\nYour king is outside the square of Black’s h-pawn, so it cannot catch it.\n\nIt is also far from your own pawn, while Black’s king is right next to it.\n\nYet White can draw, with an idea that shows how strong the king is in an endgame.\n\nFirst, test the obvious pawn race.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -17240,7 +17240,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Black’s king is about to take the pawn.\n\nPlay Kg7.",
+          "coachText": "Black’s king steps to b7 and will take the pawn next move.\n\nTurn back and chase the h-pawn.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -17269,7 +17269,7 @@
           "acceptedMoves": [
             "g7g6"
           ],
-          "coachText": "The c-pawn is gone. Chase the h-pawn.\n\nPlay Kg6.",
+          "coachText": "The c-pawn is gone, so the race against the h-pawn is all that is left.\n\nPlay Kg6.",
           "visuals": {
             "arrows": [
               {
@@ -17304,7 +17304,7 @@
           "acceptedMoves": [
             "g6g5"
           ],
-          "coachText": "Play Kg5.",
+          "coachText": "Your king is still one step outside the pawn’s square.\n\nPlay Kg5.",
           "visuals": {
             "arrows": [
               {
@@ -17333,7 +17333,7 @@
           "acceptedMoves": [
             "g5g4"
           ],
-          "coachText": "Play Kg4.",
+          "coachText": "Still one step behind.\n\nPlay Kg4.",
           "visuals": {
             "arrows": [
               {
@@ -17362,7 +17362,7 @@
           "acceptedMoves": [
             "g4g3"
           ],
-          "coachText": "Too late.\n\nPlay Kg3.",
+          "coachText": "Too late: the pawn queens next move.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -17390,7 +17390,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nThe c-pawn could not save the position on its own: White needs two threats at once.",
+      "completionText": "Black queens and wins.\n\nThe direct push committed White to one task, and that task failed.\n\nYour king was one tempo short of catching the h-pawn.\n\nWhite needs one move that serves two plans.",
       "sequenceId": "reti-1",
       "sequenceIndex": 1,
       "sequenceCount": 7,
@@ -17417,7 +17417,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position.\n\nMove your king diagonally: each step gets closer to the h-pawn and closer to your c-pawn.\n\nThis is the only drawing move.\n\nPlay Kg7.",
+          "coachText": "Same position.\n\nDo not choose between the two pawns: move your king diagonally.\n\nEach diagonal step brings it closer to the h-pawn’s square and closer to your own pawn at the same time.\n\nYour king has two jobs: catch Black’s pawn, or get close enough to help yours queen.\n\nThis is the only drawing move.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -17458,7 +17458,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "Black raced the h-pawn.\n\nKeep going diagonally.\n\nPlay Kf6.",
+          "coachText": "Black pushed the h-pawn.\n\nKeep moving diagonally: from f6 your king can still turn toward either pawn.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -17488,7 +17488,7 @@
             "f6e7",
             "f6e6"
           ],
-          "coachText": "The h-pawn is too fast to catch now. Switch jobs and help your pawn.\n\nPlay Ke6.",
+          "coachText": "Black keeps racing, and now the h-pawn is too far ahead to catch.\n\nSo drop the first job and switch to the second: help your pawn.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -17517,7 +17517,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Push.\n\nPlay c7.",
+          "coachText": "Push your pawn now: your king will be in time to support it.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -17546,7 +17546,7 @@
           "acceptedMoves": [
             "e6d7"
           ],
-          "coachText": "Your king protects c8 and supports the pawn.\n\nPlay Kd7.",
+          "coachText": "Black’s king reached b7, attacking your pawn.\n\nStep next to it: from d7 your king protects the pawn and the queening square.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -17582,7 +17582,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "Black queened. So do you, with check.\n\nPlay c8=Q+.",
+          "coachText": "Black queened, and so do you, with check.\n\nPlay c8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -17595,7 +17595,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Both sides have a queen: a draw.\n\nThe king’s path h8, g7, f6, e6, d7 chased the h-pawn and supported the c-pawn at the same time.",
+      "completionText": "Both sides have a queen: a draw.\n\nYour king’s route kept both plans alive until Black committed, and then it took the plan that worked.",
       "sequenceId": "reti-1",
       "sequenceIndex": 2,
       "sequenceCount": 7,
@@ -17656,7 +17656,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "Keep going diagonally.\n\nPlay Kf6.",
+          "coachText": "Black pushed the h-pawn.\n\nKeep moving diagonally.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -17685,7 +17685,7 @@
           "acceptedMoves": [
             "f6e5"
           ],
-          "coachText": "Black brought the king toward your pawn.\n\nKeep both threats alive.\n\nPlay Ke5.",
+          "coachText": "This time Black’s king attacks your pawn from b6.\n\nNow comes the hero move.\n\nFrom e5, your king threatens two things at once: stepping into the h-pawn’s square on f4, or stepping next to your pawn on d6.\n\nBlack cannot stop both.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -17693,7 +17693,18 @@
                 "to": "e5",
                 "color": "green"
               }
-            ]
+            ],
+            "squares": [
+              {
+                "square": "f4",
+                "color": "blue"
+              },
+              {
+                "square": "d6",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows the two squares your king threatens to reach."
           }
         },
         {
@@ -17715,7 +17726,7 @@
             "e5f4",
             "e5e4"
           ],
-          "coachText": "Black took the c-pawn, but spent time doing it.\n\nSwitch jobs: catch the h-pawn.\n\nPlay Kf4.",
+          "coachText": "Black took your pawn, but spent a move doing it.\n\nNow the other plan works: your king steps into the h-pawn’s square.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -17751,7 +17762,7 @@
             "f4g3",
             "f4f3"
           ],
-          "coachText": "Play Kg3.",
+          "coachText": "You are inside the square now.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -17781,7 +17792,7 @@
             "g3h2",
             "g3g2"
           ],
-          "coachText": "Take it.\n\nPlay Kxh2.",
+          "coachText": "Take the last pawn.\n\nPlay Kxh2.",
           "visuals": {
             "arrows": [
               {
@@ -17794,7 +17805,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Bare kings: a draw.\n\nIf Black’s king chases the c-pawn, your king catches the h-pawn.",
+      "completionText": "Bare kings: a draw.\n\nTaking your pawn cost Black exactly the time your king needed to catch the h-pawn.",
       "sequenceId": "reti-1",
       "sequenceIndex": 3,
       "sequenceCount": 7,
@@ -17855,7 +17866,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "Play Kf6.",
+          "coachText": "Keep both plans alive.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -17884,7 +17895,7 @@
           "acceptedMoves": [
             "f6e5"
           ],
-          "coachText": "Black’s king came to b6.\n\nPlay Ke5.",
+          "coachText": "Black’s king came to b6 again.\n\nPlay the hero move: from e5 you threaten both pawns.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -17892,7 +17903,18 @@
                 "to": "e5",
                 "color": "green"
               }
-            ]
+            ],
+            "squares": [
+              {
+                "square": "f4",
+                "color": "blue"
+              },
+              {
+                "square": "d6",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows the two squares your king threatens to reach."
           }
         },
         {
@@ -17913,7 +17935,7 @@
           "acceptedMoves": [
             "e5d6"
           ],
-          "coachText": "Black went back to racing the h-pawn.\n\nSupport your pawn.\n\nPlay Kd6.",
+          "coachText": "This time Black raced the h-pawn instead of taking yours.\n\nSo take the other road: step next to your pawn.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -17942,7 +17964,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Push. Your king protects it.\n\nPlay c7.",
+          "coachText": "Your king protects c7, so push.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -17971,7 +17993,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "Cover c8.\n\nPlay Kd7.",
+          "coachText": "Black’s king came to b7.\n\nCover the queening square.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -18007,7 +18029,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "Black queened. So do you, with check.\n\nPlay c8=Q+.",
+          "coachText": "Black queened, and so do you, with check.\n\nPlay c8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -18020,7 +18042,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Both sides have a queen: a draw.\n\nBlack tried both plans, and your diagonal route had an answer to each.",
+      "completionText": "Both sides have a queen: a draw.\n\nFrom e5 your king had an answer to each of Black’s plans.",
       "sequenceId": "reti-1",
       "sequenceIndex": 4,
       "sequenceCount": 7,
@@ -18081,7 +18103,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "Black moved the king first.\n\nPlay Kf6.",
+          "coachText": "Black moved the king to b6 first, attacking your pawn.\n\nThe same logic applies: keep moving diagonally.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -18110,7 +18132,7 @@
           "acceptedMoves": [
             "f6e5"
           ],
-          "coachText": "Play Ke5.",
+          "coachText": "Black pushed the h-pawn.\n\nPlay the hero move again: from e5 you threaten both pawns.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -18118,7 +18140,18 @@
                 "to": "e5",
                 "color": "green"
               }
-            ]
+            ],
+            "squares": [
+              {
+                "square": "f4",
+                "color": "blue"
+              },
+              {
+                "square": "d6",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows the two squares your king threatens to reach."
           }
         },
         {
@@ -18139,7 +18172,7 @@
           "acceptedMoves": [
             "e5d6"
           ],
-          "coachText": "Get next to your pawn.\n\nPlay Kd6.",
+          "coachText": "Black kept racing.\n\nStep next to your pawn.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -18168,7 +18201,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Push. Black cannot take it: your king protects c7.\n\nPlay c7.",
+          "coachText": "Push.\n\nBlack cannot take the pawn on c7, because your king protects it.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -18197,7 +18230,7 @@
           "acceptedMoves": [
             "c7c8q"
           ],
-          "coachText": "Black queened. So do you.\n\nPlay c8=Q.",
+          "coachText": "Black queened, and so do you.\n\nPlay c8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -18210,7 +18243,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Both sides have a queen: a draw.\n\nMove the king diagonally toward both pawns, and make the opponent choose which threat to stop.",
+      "completionText": "Both sides have a queen: a draw.\n\nThat is the Réti manoeuvre: move the king diagonally, so one move keeps two threats alive.\n\nIn an endgame the king can make several threats and take several paths to the same goal.",
       "sequenceId": "reti-1",
       "sequenceIndex": 5,
       "sequenceCount": 7,

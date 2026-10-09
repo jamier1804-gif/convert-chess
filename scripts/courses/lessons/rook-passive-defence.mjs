@@ -28,14 +28,14 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1',
     moves: ['b8a8', 'b6a6', 'g8g6', 'h6g6'],
     coachText: {
-      1: paragraphs('Welcome to Rook Endgames: Passive Defence.', 'Your rook waits on the back rank, and the pawn’s file decides whether that holds.', 'You are Black. White pushed the rook pawn with check.', 'Go into the corner.', 'Play Ka8.'),
-      3: paragraphs('Your king has no moves left. Use that: offer your rook with check.', 'If White takes it, you are stalemated.', 'Play Rg6+.'),
+      1: paragraphs('Welcome to Rook Endgames: Passive Defence.', 'Normally a defending rook should be active, checking the enemy king.', 'Passive defence is different: your rook waits on the back rank, because leaving it would allow mate.', 'That sounds bad, but sometimes it is good enough, and the pawn’s file decides when.', 'You are Black, against a rook pawn, and White just pushed it with check.', 'Go into the corner.', 'Play Ka8.'),
+      3: paragraphs('White’s king came up to a6, and your king has no moves left.', 'Use that: offer your rook with check.', 'If White takes it, you have no legal move and are not in check: stalemate.', 'Play Rg6+.'),
     },
     visuals: {
       1: go('b8', 'a8'),
       3: go('g8', 'g6', { squares: [{ square: 'b7', color: 'yellow' }, { square: 'b8', color: 'yellow' }], note: 'Yellow shows your king’s only squares, both covered.' }),
     },
-    completionText: paragraphs('Stalemate: a draw.', 'Taking the rook left your king with no legal move. The edge of the board did the defending.'),
+    completionText: paragraphs('Stalemate: a draw.', 'With a rook pawn, the corner takes away the attacker’s space, and White has no useful way forward.', 'The edge of the board did the defending.'),
   },
   {
     id: 'rook-passive-2',
@@ -44,12 +44,12 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k4r1/1P5R/K7/8/8/8/8/8 b - - 0 1',
     moves: ['g8g6', 'a6b5'],
     coachText: {
-      1: paragraphs('A new position: now it is a b-pawn, and White pushed it to b7.', 'That left the sixth rank open. Check along it.', 'Play Rg6+.'),
+      1: paragraphs('A new position: now it is a knight pawn, on the b-file.', 'Passive defence is still good enough here.', 'White just pushed the pawn to b7, which looks dangerous.', 'But it left b6 empty, so the sixth rank is open.', 'Check along it, and White’s king is cut off from the pawn.', 'Play Rg6+.'),
     },
     visuals: {
       1: go('g8', 'g6', { squares: [{ square: 'b6', color: 'yellow' }], note: 'Yellow is b6, the square the pawn left empty.' }),
     },
-    completionText: paragraphs('A draw.', 'With a b-pawn, the defending rook has checks along the sixth rank.'),
+    completionText: paragraphs('A draw.', 'Your rook can stay on the sixth rank, or go behind the king and keep checking from there.', 'Against a knight pawn, White should accept the draw rather than overpress.'),
   },
   {
     id: 'rook-passive-3',
@@ -58,8 +58,8 @@ export const rookPassiveDefenceScenes = [
     startFen: B_PAWN,
     moves: ['h7b7', 'b8a8', 'b7a7', 'a8b8', 'b6b7', 'g8g6'],
     coachText: {
-      1: paragraphs('Same b-pawn, now you are White.', 'Try to improve with rook checks first.', 'Play Rb7+.'),
-      3: paragraphs('Check again.', 'Play Ra7+.'),
+      1: paragraphs('Same knight pawn, but now you are White, trying to win.', 'Try improving with rook checks before pushing.', 'Play Rb7+.'),
+      3: paragraphs('Check again, from the a-file.', 'Play Ra7+.'),
       5: paragraphs('Now push the pawn.', 'Play b7.'),
     },
     visuals: {
@@ -67,7 +67,7 @@ export const rookPassiveDefenceScenes = [
       3: go('b7', 'a7'),
       5: go('b6', 'b7', { arrows: [{ from: 'b6', to: 'b7', color: 'green' }, { from: 'g8', to: 'g6', color: 'red' }], note: 'Red shows the check this allows.' }),
     },
-    completionText: paragraphs('You lose.', 'Rg6+ drives your king off a6, and Black’s king takes your rook on a7.'),
+    completionText: paragraphs('You lose.', 'The check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.', 'Overpressing with the pawn turned the tables.'),
   },
   {
     id: 'rook-passive-4',
@@ -75,11 +75,11 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k4r1/7R/1KP5/8/8/8/8/8 w - - 0 1',
     moves: ['h7b7', 'b8a8', 'b7a7', 'a8b8', 'c6c7', 'b8c8', 'a7a8', 'c8d7', 'a8g8'],
     coachText: {
-      1: paragraphs('A new position: now it is a c-pawn.', 'Your pawn on c6 shields your king on b6 from checks along the sixth rank.', 'Play Rb7+.'),
-      3: paragraphs('Check again.', 'Play Ra7+.'),
-      5: paragraphs('Push with check.', 'Play c7+.'),
-      7: paragraphs('Check from the back rank.', 'Play Ra8+.'),
-      9: paragraphs('Black’s king had to leave the back rank. Take the rook.', 'Play Rxg8.'),
+      1: paragraphs('A new position: now it is a bishop pawn, on the c-file.', 'This changes everything.', 'Your pawn on c6 shields your king from checks along the sixth rank.', 'And there is now an extra file on the outside, the a-file, for your rook to check from.', 'Play Rb7+.'),
+      3: paragraphs('Swing to the outside file.', 'Play Ra7+.'),
+      5: paragraphs('Push with check, so Black has no time for counterplay.', 'Play c7+.'),
+      7: paragraphs('Black’s king had to go to c8.', 'Check from the back rank: the king must leave it, and Black’s rook on g8 is left alone.', 'Play Ra8+.'),
+      9: paragraphs('Black’s king left the back rank, and its rook has no defender.', 'Play Rxg8.'),
     },
     visuals: {
       1: go('h7', 'b7'),
@@ -88,7 +88,7 @@ export const rookPassiveDefenceScenes = [
       7: go('a7', 'a8', { arrows: [{ from: 'a7', to: 'a8', color: 'green' }, { from: 'a8', to: 'g8', color: 'red' }], note: 'Red shows the rook you are going to win.' }),
       9: go('a8', 'g8'),
     },
-    completionText: paragraphs('You win the rook.', 'With a c-pawn, the defender has no sixth-rank checks, and the rook falls.'),
+    completionText: paragraphs('You win the rook.', 'With a bishop pawn, the extra outside file gave your rook checks and mating threats, and the passive rook could not cope.', 'The same goes for centre pawns, so there the defender must get active much earlier.'),
   },
   {
     id: 'rook-passive-5',
@@ -96,10 +96,10 @@ export const rookPassiveDefenceScenes = [
     startFen: '2k3r1/5R2/1KP5/8/8/8/8/8 w - - 0 1',
     moves: ['f7a7', 'c8b8', 'c6c7', 'b8c8', 'a7a8', 'c8d7', 'a8g8'],
     coachText: {
-      1: paragraphs('Same idea from a different start.', 'Bring your rook to the a-file.', 'Play Ra7.'),
-      3: paragraphs('Push with check.', 'Play c7+.'),
+      1: paragraphs('A new position: the same bishop pawn, with Black’s king on c8 and your rook on f7.', 'The move order depends on where Black’s king stands.', 'Here no check is needed: go straight to the outside file.', 'Play Ra7.'),
+      3: paragraphs('Black’s king went back to b8.', 'Push with check.', 'Play c7+.'),
       5: paragraphs('Check from the back rank.', 'Play Ra8+.'),
-      7: paragraphs('Take the rook.', 'Play Rxg8.'),
+      7: paragraphs('Black’s rook has no defender.', 'Play Rxg8.'),
     },
     visuals: {
       1: go('f7', 'a7'),
@@ -107,7 +107,7 @@ export const rookPassiveDefenceScenes = [
       5: go('a7', 'a8', { arrows: [{ from: 'a7', to: 'a8', color: 'green' }, { from: 'a8', to: 'g8', color: 'red' }], note: 'Red shows the rook you are going to win.' }),
       7: go('a8', 'g8'),
     },
-    completionText: paragraphs('You win the rook.', 'The c-pawn changed the checking geometry.'),
+    completionText: paragraphs('You win the rook.', 'Different start, same pattern: the extra outside file decides.', 'Against a bishop pawn, passive defence fails.'),
   },
   {
     id: 'rook-passive-6',
@@ -116,8 +116,8 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k4r1/7R/KP6/8/8/8/1P6/8 w - - 0 1',
     moves: ['b2b4', 'g8f8', 'b4b5', 'f8g8', 'b6b7', 'g8g6', 'b5b6', 'g6b6', 'a6b6'],
     coachText: {
-      1: paragraphs('A new position: you have a second b-pawn, and this is a win.', 'Bring it up.', 'Play b4.'),
-      3: paragraphs('Keep coming.', 'Play b5.'),
+      1: paragraphs('A new position: you have a second b-pawn, and this should win.', 'The plan is to force a rook trade, so that one pawn is left to queen.', 'First bring the spare pawn up.', 'Play b4.'),
+      3: paragraphs('Black’s rook just waits on the back rank.', 'Keep coming.', 'Play b5.'),
       5: paragraphs('Test pushing the front pawn now.', 'Play b7.'),
       7: paragraphs('Black checked along the sixth rank. Block with your other pawn.', 'Play b6.'),
       9: paragraphs('Black gave up the rook. Take it.', 'Play Kxb6.'),
@@ -129,7 +129,7 @@ export const rookPassiveDefenceScenes = [
       7: go('b5', 'b6'),
       9: go('a6', 'b6'),
     },
-    completionText: paragraphs('Stalemate: a draw.', 'The extra pawn should have won. Pushing b7 too early gave Black the check and the stalemate trick.'),
+    completionText: paragraphs('Stalemate: a draw.', 'The extra pawn should have won.', 'Pushing too early gave Black the sixth-rank check and a stalemate trick.', 'Force the defender’s rook off the back rank only on your terms.'),
   },
   {
     id: 'rook-passive-7',
@@ -138,10 +138,10 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k3r2/8/KP5R/1P6/8/8/8/8 w - - 1 2',
     moves: ['b6b7', 'f8g8', 'h6c6', 'g8f8', 'c6c8', 'f8c8', 'b7c8r', 'b8c8', 'a6a7', 'c8c7', 'b5b6', 'c7c6', 'a7a6', 'c6d6', 'b6b7', 'd6c7', 'a6a7', 'c7d7', 'b7b8q'],
     coachText: {
-      1: paragraphs('A new position: your extra pawn is already on b5, and Black’s rook went to f8.', 'Now the front pawn can go.', 'Play b7.'),
-      3: paragraphs('Bring your rook round to the c-file.', 'Play Rc6.'),
-      5: paragraphs('Offer the rook exchange with check.', 'Play Rc8+.'),
-      7: paragraphs('Black took. Take back, with check.', 'Play bxc8=R+.'),
+      1: paragraphs('A new position: your spare pawn is already on b5, and Black’s rook went to f8.', 'Your rook on the sixth rank keeps Black’s rook tied to the back rank.', 'With the second pawn this close, the front pawn can go.', 'Play b7.'),
+      3: paragraphs('Bring your rook round to the c-file.', 'From c6 it heads for c8, to force the rook trade.', 'Play Rc6.'),
+      5: paragraphs('Offer the trade with check.', 'Play Rc8+.'),
+      7: paragraphs('Black took.', 'Take back with check: whatever you promote to, Black’s king takes it.', 'Play bxc8=R+.'),
       9: paragraphs('The rooks are gone, and your b5 pawn is still here: no stalemate.', 'Guard b8.', 'Play Ka7.'),
       11: paragraphs('Push with check.', 'Play b6+.'),
       13: paragraphs('Play Ka6.'),
@@ -161,7 +161,7 @@ export const rookPassiveDefenceScenes = [
       17: go('a6', 'a7', { squares: [{ square: 'b8', color: 'blue' }], note: 'Blue is the queening square your king covers.' }),
       19: go('b7', 'b8'),
     },
-    completionText: paragraphs('You win.', 'With the spare pawn far enough up, the rook exchange left a pawn ending you win.'),
+    completionText: paragraphs('You win.', 'One pawn paid for the rook trade, and the other queened.', 'The rule: passive defence is comfortable against rook and knight pawns, but against bishop and centre pawns the defender must get active much earlier.'),
   },
 ].map((scene, index, all) => ({
   name: 'Passive Defence',

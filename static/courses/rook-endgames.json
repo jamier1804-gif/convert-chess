@@ -28,7 +28,7 @@
           "acceptedMoves": [
             "b8a8"
           ],
-          "coachText": "Welcome to Rook Endgames: Passive Defence.\n\nYour rook waits on the back rank, and the pawn’s file decides whether that holds.\n\nYou are Black. White pushed the rook pawn with check.\n\nGo into the corner.\n\nPlay Ka8.",
+          "coachText": "Welcome to Rook Endgames: Passive Defence.\n\nNormally a defending rook should be active, checking the enemy king.\n\nPassive defence is different: your rook waits on the back rank, because leaving it would allow mate.\n\nThat sounds bad, but sometimes it is good enough, and the pawn’s file decides when.\n\nYou are Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nPlay Ka8.",
           "visuals": {
             "arrows": [
               {
@@ -61,7 +61,7 @@
             "g8d8",
             "g8c8"
           ],
-          "coachText": "Your king has no moves left. Use that: offer your rook with check.\n\nIf White takes it, you are stalemated.\n\nPlay Rg6+.",
+          "coachText": "White’s king came up to a6, and your king has no moves left.\n\nUse that: offer your rook with check.\n\nIf White takes it, you have no legal move and are not in check: stalemate.\n\nPlay Rg6+.",
           "visuals": {
             "arrows": [
               {
@@ -93,7 +93,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nTaking the rook left your king with no legal move. The edge of the board did the defending.",
+      "completionText": "Stalemate: a draw.\n\nWith a rook pawn, the corner takes away the attacker’s space, and White has no useful way forward.\n\nThe edge of the board did the defending.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 1,
       "sequenceCount": 7,
@@ -122,7 +122,7 @@
             "g8e8",
             "g8d8"
           ],
-          "coachText": "A new position: now it is a b-pawn, and White pushed it to b7.\n\nThat left the sixth rank open. Check along it.\n\nPlay Rg6+.",
+          "coachText": "A new position: now it is a knight pawn, on the b-file.\n\nPassive defence is still good enough here.\n\nWhite just pushed the pawn to b7, which looks dangerous.\n\nBut it left b6 empty, so the sixth rank is open.\n\nCheck along it, and White’s king is cut off from the pawn.\n\nPlay Rg6+.",
           "visuals": {
             "arrows": [
               {
@@ -150,7 +150,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nWith a b-pawn, the defending rook has checks along the sixth rank.",
+      "completionText": "A draw.\n\nYour rook can stay on the sixth rank, or go behind the king and keep checking from there.\n\nAgainst a knight pawn, White should accept the draw rather than overpress.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 2,
       "sequenceCount": 7,
@@ -176,7 +176,7 @@
           "acceptedMoves": [
             "h7b7"
           ],
-          "coachText": "Same b-pawn, now you are White.\n\nTry to improve with rook checks first.\n\nPlay Rb7+.",
+          "coachText": "Same knight pawn, but now you are White, trying to win.\n\nTry improving with rook checks before pushing.\n\nPlay Rb7+.",
           "visuals": {
             "arrows": [
               {
@@ -205,7 +205,7 @@
           "acceptedMoves": [
             "b7a7"
           ],
-          "coachText": "Check again.\n\nPlay Ra7+.",
+          "coachText": "Check again, from the a-file.\n\nPlay Ra7+.",
           "visuals": {
             "arrows": [
               {
@@ -261,7 +261,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You lose.\n\nRg6+ drives your king off a6, and Black’s king takes your rook on a7.",
+      "completionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nOverpressing with the pawn turned the tables.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 3,
       "sequenceCount": 7,
@@ -298,7 +298,7 @@
             "h7b7",
             "h7a7"
           ],
-          "coachText": "A new position: now it is a c-pawn.\n\nYour pawn on c6 shields your king on b6 from checks along the sixth rank.\n\nPlay Rb7+.",
+          "coachText": "A new position: now it is a bishop pawn, on the c-file.\n\nThis changes everything.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there is now an extra file on the outside, the a-file, for your rook to check from.\n\nPlay Rb7+.",
           "visuals": {
             "arrows": [
               {
@@ -332,7 +332,7 @@
             "b7h7",
             "b7a7"
           ],
-          "coachText": "Check again.\n\nPlay Ra7+.",
+          "coachText": "Swing to the outside file.\n\nPlay Ra7+.",
           "visuals": {
             "arrows": [
               {
@@ -366,7 +366,7 @@
             "a7h7",
             "c6c7"
           ],
-          "coachText": "Push with check.\n\nPlay c7+.",
+          "coachText": "Push with check, so Black has no time for counterplay.\n\nPlay c7+.",
           "visuals": {
             "arrows": [
               {
@@ -395,7 +395,7 @@
           "acceptedMoves": [
             "a7a8"
           ],
-          "coachText": "Check from the back rank.\n\nPlay Ra8+.",
+          "coachText": "Black’s king had to go to c8.\n\nCheck from the back rank: the king must leave it, and Black’s rook on g8 is left alone.\n\nPlay Ra8+.",
           "visuals": {
             "arrows": [
               {
@@ -435,7 +435,7 @@
             "a8a2",
             "a8a1"
           ],
-          "coachText": "Black’s king had to leave the back rank. Take the rook.\n\nPlay Rxg8.",
+          "coachText": "Black’s king left the back rank, and its rook has no defender.\n\nPlay Rxg8.",
           "visuals": {
             "arrows": [
               {
@@ -448,7 +448,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win the rook.\n\nWith a c-pawn, the defender has no sixth-rank checks, and the rook falls.",
+      "completionText": "You win the rook.\n\nWith a bishop pawn, the extra outside file gave your rook checks and mating threats, and the passive rook could not cope.\n\nThe same goes for centre pawns, so there the defender must get active much earlier.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 4,
       "sequenceCount": 7,
@@ -483,7 +483,7 @@
             "f7c7",
             "f7a7"
           ],
-          "coachText": "Same idea from a different start.\n\nBring your rook to the a-file.\n\nPlay Ra7.",
+          "coachText": "A new position: the same bishop pawn, with Black’s king on c8 and your rook on f7.\n\nThe move order depends on where Black’s king stands.\n\nHere no check is needed: go straight to the outside file.\n\nPlay Ra7.",
           "visuals": {
             "arrows": [
               {
@@ -517,7 +517,7 @@
             "a7h7",
             "c6c7"
           ],
-          "coachText": "Push with check.\n\nPlay c7+.",
+          "coachText": "Black’s king went back to b8.\n\nPush with check.\n\nPlay c7+.",
           "visuals": {
             "arrows": [
               {
@@ -586,7 +586,7 @@
             "a8a2",
             "a8a1"
           ],
-          "coachText": "Take the rook.\n\nPlay Rxg8.",
+          "coachText": "Black’s rook has no defender.\n\nPlay Rxg8.",
           "visuals": {
             "arrows": [
               {
@@ -599,7 +599,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win the rook.\n\nThe c-pawn changed the checking geometry.",
+      "completionText": "You win the rook.\n\nDifferent start, same pattern: the extra outside file decides.\n\nAgainst a bishop pawn, passive defence fails.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 5,
       "sequenceCount": 7,
@@ -625,7 +625,7 @@
           "acceptedMoves": [
             "b2b4"
           ],
-          "coachText": "A new position: you have a second b-pawn, and this is a win.\n\nBring it up.\n\nPlay b4.",
+          "coachText": "A new position: you have a second b-pawn, and this should win.\n\nThe plan is to force a rook trade, so that one pawn is left to queen.\n\nFirst bring the spare pawn up.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -654,7 +654,7 @@
           "acceptedMoves": [
             "b4b5"
           ],
-          "coachText": "Keep coming.\n\nPlay b5.",
+          "coachText": "Black’s rook just waits on the back rank.\n\nKeep coming.\n\nPlay b5.",
           "visuals": {
             "arrows": [
               {
@@ -754,7 +754,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nThe extra pawn should have won. Pushing b7 too early gave Black the check and the stalemate trick.",
+      "completionText": "Stalemate: a draw.\n\nThe extra pawn should have won.\n\nPushing too early gave Black the sixth-rank check and a stalemate trick.\n\nForce the defender’s rook off the back rank only on your terms.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 6,
       "sequenceCount": 7,
@@ -791,7 +791,7 @@
             "h6d6",
             "h6c6"
           ],
-          "coachText": "A new position: your extra pawn is already on b5, and Black’s rook went to f8.\n\nNow the front pawn can go.\n\nPlay b7.",
+          "coachText": "A new position: your spare pawn is already on b5, and Black’s rook went to f8.\n\nYour rook on the sixth rank keeps Black’s rook tied to the back rank.\n\nWith the second pawn this close, the front pawn can go.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -824,7 +824,7 @@
             "h6c6",
             "b5b6"
           ],
-          "coachText": "Bring your rook round to the c-file.\n\nPlay Rc6.",
+          "coachText": "Bring your rook round to the c-file.\n\nFrom c6 it heads for c8, to force the rook trade.\n\nPlay Rc6.",
           "visuals": {
             "arrows": [
               {
@@ -864,7 +864,7 @@
             "c6c1",
             "b5b6"
           ],
-          "coachText": "Offer the rook exchange with check.\n\nPlay Rc8+.",
+          "coachText": "Offer the trade with check.\n\nPlay Rc8+.",
           "visuals": {
             "arrows": [
               {
@@ -896,7 +896,7 @@
             "b7c8r",
             "b7c8q"
           ],
-          "coachText": "Black took. Take back, with check.\n\nPlay bxc8=R+.",
+          "coachText": "Black took.\n\nTake back with check: whatever you promote to, Black’s king takes it.\n\nPlay bxc8=R+.",
           "visuals": {
             "arrows": [
               {
@@ -1110,7 +1110,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nWith the spare pawn far enough up, the rook exchange left a pawn ending you win.",
+      "completionText": "You win.\n\nOne pawn paid for the rook trade, and the other queened.\n\nThe rule: passive defence is comfortable against rook and knight pawns, but against bishop and centre pawns the defender must get active much earlier.",
       "sequenceId": "rook-passive-1",
       "sequenceIndex": 7,
       "sequenceCount": 7,
@@ -1120,6 +1120,137 @@
     },
     {
       "id": "rook-lucena-1",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "What makes the Lucena: White’s king blocks its own seventh-rank pawn. Rd1+ drives Black’s king away; if it goes to c6, Kc8 frees the pawn and it queens.",
+      "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+          "fenAfter": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e1d1",
+            "e1c1",
+            "e1b1"
+          ],
+          "coachText": "Welcome to the Lucena Position, one of the most important rook endings of all.\n\nYou have a rook and a pawn against a rook, and your pawn is on the seventh rank with your king in front of it.\n\nAs long as it is not a rook pawn, this wins by force, if you know the technique.\n\nThe problem is your own king, which blocks the pawn.\n\nIf it steps aside, Black’s rook checks it from the side.\n\nSo first, drive Black’s king further away with a check.\n\nPlay Rd1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c8",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is c8, where your king wants to step out."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P6/2k5/8/8/8/r7/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1K6/1P6/2k5/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "2K5/1P6/2k5/8/8/8/r7/3R4 b - - 3 2",
+          "acceptedMoves": [
+            "b8c8",
+            "d1d3",
+            "d1d4",
+            "d1d8",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1b1"
+          ],
+          "coachText": "Black’s king went the wrong way, toward the queenside.\n\nNow your king can simply step out to c8, where it still guards the queening square.\n\nBlack’s king is too far away to help, and the rook alone cannot stop the pawn.\n\nPlay Kc8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Rb2",
+          "moveUci": "a2b2",
+          "fenBefore": "2K5/1P6/2k5/8/8/8/r7/3R4 b - - 3 2",
+          "fenAfter": "2K5/1P6/2k5/8/8/8/1r6/3R4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "2K5/1P6/2k5/8/8/8/1r6/3R4 w - - 4 3",
+          "fenAfter": "1QK5/8/2k5/8/8/8/1r6/3R4 b - - 0 3",
+          "acceptedMoves": [
+            "b7b8r",
+            "b7b8q",
+            "d1d2",
+            "d1d3",
+            "d1d7",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1a1"
+          ],
+          "coachText": "Black’s rook attacks the pawn, but it is too late.\n\nYour king on c8 protects b8.\n\nPlay b8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You win.\n\nIf Black’s king runs to the wrong side, your king just steps out and the pawn queens.\n\nSo Black’s serious defence is to keep the king close, on the e-file.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 8,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-2",
       "name": "Lucena Position",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "The problem: after Rd1+ Ke7, walking the king out at once lets Black’s rook check from the side again and again. White is still winning, but makes no progress.",
@@ -1145,7 +1276,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Welcome to the Lucena Position, the basic winning rook ending.\n\nYour king is in front of your pawn and has to step out of the way. First cut Black’s king off with a check.\n\nIf it goes to c6 instead, your king just steps to c8 and the pawn is free.\n\nPlay Rd1+.",
+          "coachText": "Same position.\n\nCheck the king away again.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -1153,14 +1284,7 @@
                 "to": "d1",
                 "color": "green"
               }
-            ],
-            "squares": [
-              {
-                "square": "c8",
-                "color": "yellow"
-              }
-            ],
-            "note": "Yellow is c8, where your king steps if Black goes the other way."
+            ]
           }
         },
         {
@@ -1191,7 +1315,7 @@
             "d1c1",
             "d1b1"
           ],
-          "coachText": "Black’s king went the other way.\n\nTry walking your king out straight away.\n\nPlay Kc7.",
+          "coachText": "This time Black keeps the king close, on e7: the serious defence.\n\nYour king still blocks the pawn.\n\nTest the natural idea: just walk the king out.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -1221,7 +1345,7 @@
             "c7b8",
             "c7b6"
           ],
-          "coachText": "Black checks from the side.\n\nPlay Kb6.",
+          "coachText": "Black’s rook checks from the side, exactly as feared.\n\nYour king has nowhere to hide.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -1253,7 +1377,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Another check.\n\nPlay Kc6.",
+          "coachText": "Another check, down the b-file this time.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -1284,7 +1408,7 @@
             "c6b5",
             "c6b6"
           ],
-          "coachText": "And another. Try coming up the board.\n\nPlay Kd5.",
+          "coachText": "And another.\n\nYour king keeps zigzagging, and the rook can follow it forever.\n\nTry running up the board.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -1315,7 +1439,7 @@
             "d1g1",
             "d1h1"
           ],
-          "coachText": "Black’s rook went behind your pawn. Go back to defend it.\n\nPlay Kc6.",
+          "coachText": "Black stopped checking and put the rook on b2.\n\nFrom there it attacks your pawn and covers b8, the queening square.\n\nGo back and defend the pawn.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -1323,7 +1447,14 @@
                 "to": "c6",
                 "color": "green"
               }
-            ]
+            ],
+            "squares": [
+              {
+                "square": "b8",
+                "color": "red"
+              }
+            ],
+            "note": "Red is b8, which Black’s rook now covers."
           }
         },
         {
@@ -1336,15 +1467,15 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "No progress: the checks just keep coming.\n\nYou lost nothing, but without a shield your king can never get away. Prepare the bridge first.",
+      "completionText": "No progress: the checks just start again.\n\nYou have lost nothing, and the position still wins, but you have not solved the checking problem.\n\nIf this happens in a game, walk your king back to b8 and start again with the right method.\n\nYour king needs a shield.",
       "sequenceId": "rook-lucena-1",
-      "sequenceIndex": 1,
-      "sequenceCount": 6,
+      "sequenceIndex": 2,
+      "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "rook-lucena-2",
+      "id": "rook-lucena-3",
       "name": "Lucena Position",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "The bridge: after Rd1+ Ke7, Rd4 puts the rook on the fourth rank first. The king walks out toward it, and Rb4 blocks the last check; if Black takes, Kxb4 and the pawn queens.",
@@ -1409,7 +1540,7 @@
             "d1c1",
             "d1b1"
           ],
-          "coachText": "This time, prepare before your king walks out: put your rook on the fourth rank.\n\nPlay Rd4.",
+          "coachText": "Black’s king stays close, on e7.\n\nBefore your king walks out, play a move that looks mysterious at first: lift your rook to the fourth rank.\n\nSoon it will become a shield against the side checks.\n\nThis is called building a bridge.\n\nPlay Rd4.",
           "visuals": {
             "arrows": [
               {
@@ -1455,7 +1586,7 @@
             "d4c4",
             "d4b4"
           ],
-          "coachText": "Now walk the king out.\n\nPlay Kc7.",
+          "coachText": "Black’s rook went to the far end of the first rank, to check from a distance.\n\nNow walk your king out.\n\nPlay Kc7.",
           "visuals": {
             "arrows": [
               {
@@ -1485,7 +1616,7 @@
             "c7b8",
             "c7b6"
           ],
-          "coachText": "Black checks. Head toward your rook.\n\nPlay Kb6.",
+          "coachText": "Black starts checking.\n\nWalk down the board, toward your rook.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -1517,7 +1648,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Keep coming.\n\nPlay Kc6.",
+          "coachText": "Another check.\n\nKeep heading for the rook.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -1548,7 +1679,7 @@
             "c6b5",
             "c6b6"
           ],
-          "coachText": "One more step toward the rook.\n\nPlay Kb5.",
+          "coachText": "Another check.\n\nOne more step brings your king just above your rook’s rank.\n\nPlay Kb5.",
           "visuals": {
             "arrows": [
               {
@@ -1579,7 +1710,7 @@
             "b5c6",
             "d4b4"
           ],
-          "coachText": "Now put your rook in the way of the check: this is the bridge.\n\nPlay Rb4.",
+          "coachText": "Black checks again on the b-file.\n\nNow the rook does its job: put it in the way of the check.\n\nThis is the bridge: your rook is a shield, and your king is safe behind it.\n\nPlay Rb4.",
           "visuals": {
             "arrows": [
               {
@@ -1608,7 +1739,7 @@
           "acceptedMoves": [
             "b5b4"
           ],
-          "coachText": "Black traded rooks. Take back.\n\nPlay Kxb4.",
+          "coachText": "Black traded rooks.\n\nTake back: Black’s king is too far away to catch the pawn.\n\nPlay Kxb4.",
           "visuals": {
             "arrows": [
               {
@@ -1638,7 +1769,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q+.",
+          "coachText": "Promote, with check.\n\nPlay b8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -1651,15 +1782,15 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nRook to the fourth, walk the king out, block the check, queen the pawn.",
+      "completionText": "You win.\n\nRook lift first, king walk second, then the rook blocks the last check.\n\nIf Black trades, the pawn queens; if not, the checks are over.",
       "sequenceId": "rook-lucena-1",
-      "sequenceIndex": 2,
-      "sequenceCount": 6,
+      "sequenceIndex": 3,
+      "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "rook-lucena-3",
+      "id": "rook-lucena-4",
       "name": "Lucena Position",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "If Black stops checking and puts the rook behind the pawn, White builds the bridge one rank higher: Rd5, Rc5 and Rb5.",
@@ -1793,7 +1924,7 @@
             "c7b8",
             "c7b6"
           ],
-          "coachText": "Play Kb6.",
+          "coachText": "Head toward your rook.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -1825,7 +1956,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Play Kc6.",
+          "coachText": "Keep coming.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -1865,7 +1996,7 @@
             "d4c4",
             "d4a4"
           ],
-          "coachText": "Black stopped checking and went behind your pawn.\n\nBuild the bridge one rank higher instead.\n\nPlay Rd5.",
+          "coachText": "Black stopped checking and put the rook behind your pawn.\n\nBuild the bridge one rank higher instead.\n\nYour rook is heading for b5, between Black’s rook and your pawn.\n\nPlay Rd5.",
           "visuals": {
             "arrows": [
               {
@@ -1903,7 +2034,7 @@
             "c6b6",
             "d5c5"
           ],
-          "coachText": "Black checked on the c-file. Block it.\n\nPlay Rc5.",
+          "coachText": "Black checks on the c-file.\n\nPut your rook in the way.\n\nPlay Rc5.",
           "visuals": {
             "arrows": [
               {
@@ -1942,7 +2073,7 @@
             "c5b5",
             "c5a5"
           ],
-          "coachText": "Now shield the b-file.\n\nPlay Rb5.",
+          "coachText": "Black’s rook went back behind the pawn.\n\nNow cut it off: on b5 your rook stands between Black’s rook and your pawn.\n\nPlay Rb5.",
           "visuals": {
             "arrows": [
               {
@@ -1973,7 +2104,7 @@
             "c6b6",
             "b5c5"
           ],
-          "coachText": "Step out of the check.\n\nPlay Kb6.",
+          "coachText": "Black checks on the c-file again.\n\nStep to b6: your rook on b5 shields you from the b-file.\n\nIf Black trades rooks, your king takes back and the pawn queens.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -2029,18 +2160,18 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nWhen Black stops checking, the same shelter works one rank higher.",
+      "completionText": "You win.\n\nWhen Black stops checking, the same shield works one rank higher.\n\nThe rook cuts Black’s rook off from the pawn, and whether the rooks come off or not, the pawn promotes.",
       "sequenceId": "rook-lucena-1",
-      "sequenceIndex": 3,
-      "sequenceCount": 6,
+      "sequenceIndex": 4,
+      "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "rook-lucena-4",
+      "id": "rook-lucena-5",
       "name": "Lucena Position",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
-      "distinctnessNote": "Experiment: after ...Ke6, building the fifth-rank bridge at once with Rd5 lets Black’s rook take b7: the win is gone.",
+      "distinctnessNote": "Experiment: after ...Ke6, building the fifth-rank bridge at once with Rd5 lets Black’s rook take b7: White’s king cannot take back without losing the rook on d5.",
       "startFen": "8/1P6/2K1k3/8/3R4/8/8/1r6 w - - 1 6",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -2055,7 +2186,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "A new position: Black’s king has come up to e6, near your pawn.\n\nTest building the bridge on the fifth rank straight away.\n\nPlay Rd5.",
+          "coachText": "A new position from the same line: your king is on c6, and Black’s king came up to e6 instead of waiting.\n\nThis is a clever defensive try.\n\nIt looks like the moment to build the fifth-rank bridge.\n\nTest it.\n\nPlay Rd5.",
           "visuals": {
             "arrows": [
               {
@@ -2082,16 +2213,16 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nYour rook left the fourth rank, and Black’s rook took the pawn.",
+      "completionText": "A draw: Black’s rook took your pawn.\n\nIf your king takes back on b7, Black’s king takes your rook on d5.\n\nYour king could not guard the pawn and the rook at once: it was overworked.",
       "sequenceId": "rook-lucena-1",
-      "sequenceIndex": 4,
-      "sequenceCount": 6,
+      "sequenceIndex": 5,
+      "sequenceCount": 8,
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "rook-lucena-5",
+      "id": "rook-lucena-6",
       "name": "Lucena Position",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
       "distinctnessNote": "The fix: check the king away with Rd6+ first. After ...Ke7, Rd5 is safe, the bridge goes up on b5, and the pawn queens.",
@@ -2119,7 +2250,7 @@
             "d4c4",
             "d4a4"
           ],
-          "coachText": "Same position.\n\nCheck the king away first, then build the bridge.\n\nPlay Rd6+.",
+          "coachText": "Same position.\n\nCheck the king away first.\n\nThen Black’s king can no longer reach your rook when it goes up to the fifth rank.\n\nPlay Rd6+.",
           "visuals": {
             "arrows": [
               {
@@ -2131,7 +2262,7 @@
           },
           "refutations": {
             "d4d5": {
-              "text": "You tested this already.\n\nBlack’s rook takes your pawn.",
+              "text": "You tested this already.\n\nBlack’s rook takes your pawn, and your king cannot take back without losing the rook.",
               "reply": "b1b7"
             }
           }
@@ -2161,7 +2292,7 @@
             "d6d2",
             "d6d1"
           ],
-          "coachText": "Now the fifth-rank bridge is safe.\n\nPlay Rd5.",
+          "coachText": "Black’s king stepped back to e7, too far from d5.\n\nNow build higher: the fifth-rank bridge is safe.\n\nPlay Rd5.",
           "visuals": {
             "arrows": [
               {
@@ -2209,7 +2340,7 @@
             "d5b5",
             "d5a5"
           ],
-          "coachText": "Shield the b-file.\n\nPlay Rb5.",
+          "coachText": "Black’s rook is behind your pawn on the b-file.\n\nPut your rook between it and the pawn.\n\nPlay Rb5.",
           "visuals": {
             "arrows": [
               {
@@ -2240,7 +2371,7 @@
             "c6b6",
             "b5c5"
           ],
-          "coachText": "Step out of the check.\n\nPlay Kb6.",
+          "coachText": "Black checks on the c-file.\n\nStep to b6: your rook on b5 shields you from the b-file.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -2286,7 +2417,7 @@
             "b5b1",
             "b5a5"
           ],
-          "coachText": "Promote.\n\nPlay b8=Q.",
+          "coachText": "Black’s rook has nothing left to check with.\n\nPromote.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -2299,19 +2430,179 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nWhen the defending king comes close to the pawn, check it away before you build the bridge.",
+      "completionText": "You win.\n\nCheck first, then build higher.\n\nWhen the defending king comes close, chase it away before you put your rook where it can be taken.",
       "sequenceId": "rook-lucena-1",
-      "sequenceIndex": 5,
-      "sequenceCount": 6,
+      "sequenceIndex": 6,
+      "sequenceCount": 8,
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "rook-lucena-6",
+      "id": "rook-lucena-7",
       "name": "Lucena Position",
       "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
-      "distinctnessNote": "If Black’s king comes toward the pawn instead of waiting, White keeps it cut off: Rd4, Rc4 and Rc1.",
+      "distinctnessNote": "Skipping the fourth-rank bridge: Rd5 at once lets Black’s king attack the rook. If White walks out anyway, Black takes the rook and White is left with queen against rook: still a win, but a hard one.",
+      "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Rd1+",
+          "moveUci": "e1d1",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+          "fenAfter": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "acceptedMoves": [
+            "e1e3",
+            "e1e4",
+            "e1e5",
+            "e1f1",
+            "e1g1",
+            "e1h1",
+            "e1d1",
+            "e1c1",
+            "e1b1"
+          ],
+          "coachText": "Same position.\n\nPlay Rd1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e1",
+                "to": "d1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ke7",
+          "moveUci": "d7e7",
+          "fenBefore": "1K6/1P1k4/8/8/8/8/r7/3R4 b - - 1 1",
+          "fenAfter": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Rd5",
+          "moveUci": "d1d5",
+          "fenBefore": "1K6/1P2k3/8/8/8/8/r7/3R4 w - - 2 2",
+          "fenAfter": "1K6/1P2k3/8/3R4/8/8/r7/8 b - - 3 2",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d1d3",
+            "d1d4",
+            "d1d5",
+            "d1e1",
+            "d1f1",
+            "d1g1",
+            "d1h1",
+            "d1c1",
+            "d1b1"
+          ],
+          "coachText": "Black’s king stays close, on e7.\n\nThe bridge normally starts on the fourth rank.\n\nTest skipping that and going straight to the fifth rank.\n\nPlay Rd5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d1",
+                "to": "d5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "e6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is e6, where Black’s king can attack the rook."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ke6",
+          "moveUci": "e7e6",
+          "fenBefore": "1K6/1P2k3/8/3R4/8/8/r7/8 b - - 3 2",
+          "fenAfter": "1K6/1P6/4k3/3R4/8/8/r7/8 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kc7",
+          "moveUci": "b8c7",
+          "fenBefore": "1K6/1P6/4k3/3R4/8/8/r7/8 w - - 4 3",
+          "fenAfter": "8/1PK5/4k3/3R4/8/8/r7/8 b - - 5 3",
+          "acceptedMoves": [
+            "b8c8",
+            "b8c7",
+            "d5d8",
+            "d5g5",
+            "d5h5",
+            "d5d4",
+            "d5d3",
+            "d5d1",
+            "d5c5",
+            "d5b5"
+          ],
+          "coachText": "Black’s king attacked your rook at once.\n\nTest ignoring it and walking your king out.\n\nPlay Kc7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kxd5",
+          "moveUci": "e6d5",
+          "fenBefore": "8/1PK5/4k3/3R4/8/8/r7/8 b - - 5 3",
+          "fenAfter": "8/1PK5/8/3k4/8/8/r7/8 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "b8=Q",
+          "moveUci": "b7b8q",
+          "fenBefore": "8/1PK5/8/3k4/8/8/r7/8 w - - 0 4",
+          "fenAfter": "1Q6/2K5/8/3k4/8/8/r7/8 b - - 0 4",
+          "acceptedMoves": [
+            "b7b8q"
+          ],
+          "coachText": "Black took your rook, but nothing can stop the pawn now.\n\nPromote.\n\nPlay b8=Q.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "You are still winning, but only with a queen against a rook.\n\nThat ending is technically won, but much harder to convert.\n\nThe bridge on the fourth rank wins simply and by force, so prefer it.",
+      "sequenceId": "rook-lucena-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 8,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "rook-lucena-8",
+      "name": "Lucena Position",
+      "techniqueSummary": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
+      "distinctnessNote": "If Black’s king comes toward the pawn after Rd1+ Ke6, White keeps it cut off with Rd4, Rc4 and Rc1; the king cannot reach the c-file, so White’s king steps to c8 and the pawn queens.",
       "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -2373,7 +2664,7 @@
             "d1c1",
             "d1b1"
           ],
-          "coachText": "Black’s king is heading for your pawn.\n\nPlay Rd4.",
+          "coachText": "Black’s king went to e6, heading for your pawn rather than waiting.\n\nBuild the bridge in the same way.\n\nPlay Rd4.",
           "visuals": {
             "arrows": [
               {
@@ -2411,7 +2702,7 @@
             "d4c4",
             "d4b4"
           ],
-          "coachText": "It came closer. Keep it cut off on the other side.\n\nPlay Rc4.",
+          "coachText": "Black’s king attacks your rook.\n\nMove it one file over: on the c-file it still keeps Black’s king away from your pawn.\n\nPlay Rc4.",
           "visuals": {
             "arrows": [
               {
@@ -2460,7 +2751,7 @@
             "c4c1",
             "c4b4"
           ],
-          "coachText": "Keep the c-file wall.\n\nPlay Rc1.",
+          "coachText": "Black’s king attacks the rook again.\n\nDrop back down the file: the wall stays up.\n\nPlay Rc1.",
           "visuals": {
             "arrows": [
               {
@@ -2470,13 +2761,99 @@
               }
             ]
           }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Kd6",
+          "moveUci": "d5d6",
+          "fenBefore": "1K6/1P6/8/3k4/8/8/r7/2R5 b - - 7 4",
+          "fenAfter": "1K6/1P6/3k4/8/8/8/r7/2R5 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Kc8",
+          "moveUci": "b8c8",
+          "fenBefore": "1K6/1P6/3k4/8/8/8/r7/2R5 w - - 8 5",
+          "fenAfter": "2K5/1P6/3k4/8/8/8/r7/2R5 b - - 9 5",
+          "acceptedMoves": [
+            "b8c8",
+            "c1c3",
+            "c1c4",
+            "c1c7",
+            "c1c8",
+            "c1d1",
+            "c1e1",
+            "c1f1",
+            "c1g1",
+            "c1h1",
+            "c1b1"
+          ],
+          "coachText": "Black’s king came to d6, but it cannot cross the c-file.\n\nThat leaves c7 and c8 free for your king.\n\nStep out of the pawn’s way.\n\nPlay Kc8.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c8",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c7",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is c7, which Black’s king cannot reach."
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Rb2",
+          "moveUci": "a2b2",
+          "fenBefore": "2K5/1P6/3k4/8/8/8/r7/2R5 b - - 9 5",
+          "fenAfter": "2K5/1P6/3k4/8/8/8/1r6/2R5 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "b8=Q+",
+          "moveUci": "b7b8q",
+          "fenBefore": "2K5/1P6/3k4/8/8/8/1r6/2R5 w - - 10 6",
+          "fenAfter": "1QK5/8/3k4/8/8/8/1r6/2R5 b - - 0 6",
+          "acceptedMoves": [
+            "c8b8",
+            "b7b8r",
+            "b7b8q",
+            "c1c3",
+            "c1c4",
+            "c1c7",
+            "c1d1",
+            "c1e1",
+            "c1f1",
+            "c1g1",
+            "c1h1",
+            "c1a1"
+          ],
+          "coachText": "Black’s rook attacks the pawn, but your king guards the queening square.\n\nPromote, with check.\n\nPlay b8=Q+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b7",
+                "to": "b8",
+                "color": "green"
+              }
+            ]
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Still winning.\n\nWhatever the defending king does, keep it cut off, prepare a shield, walk the king out, and promote.",
+      "completionText": "You win.\n\nThe bridge idea is flexible: your rook’s exact square changes, but its job does not.\n\nReach the Lucena and you have a guaranteed path to victory, so the defender must stop you getting there.\n\nThat is the next lesson: the Philidor Position.",
       "sequenceId": "rook-lucena-1",
-      "sequenceIndex": 6,
-      "sequenceCount": 6,
+      "sequenceIndex": 8,
+      "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase"
     },
