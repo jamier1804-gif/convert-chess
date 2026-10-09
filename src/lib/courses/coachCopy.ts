@@ -12,6 +12,33 @@ export function coachParagraphs(text: string | null | undefined): string[] {
     .filter(Boolean);
 }
 
+/** Split off a final "Play X." instruction so it can stay pinned on screen
+ * while the explanation above it is paged. */
+export function splitPlayLine(paragraphs: string[]): { body: string[]; play: string | null } {
+  const last = paragraphs.at(-1);
+  if (last && /^Play \S+\.?$/.test(last)) return { body: paragraphs.slice(0, -1), play: last };
+  return { body: paragraphs, play: null };
+}
+
+/** Group paragraphs into pages of about `maxChars` characters for small
+ * screens. Paragraphs are never split, and every page holds at least one. */
+export function coachPages(paragraphs: string[], maxChars: number): string[][] {
+  const pages: string[][] = [];
+  let current: string[] = [];
+  let length = 0;
+  for (const paragraph of paragraphs) {
+    if (current.length && length + paragraph.length > maxChars) {
+      pages.push(current);
+      current = [];
+      length = 0;
+    }
+    current.push(paragraph);
+    length += paragraph.length;
+  }
+  if (current.length) pages.push(current);
+  return pages;
+}
+
 function sentences(text: string): string[] {
   return (text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) ?? [])
     .map((sentence) => sentence.trim())

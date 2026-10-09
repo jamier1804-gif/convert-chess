@@ -15,7 +15,7 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
-  import { coachParagraphs, displayCoachText } from '$lib/courses/coachCopy';
+  import { coachPages, coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
@@ -612,6 +612,20 @@
 
   onDestroy(() => engine.destroy());
 
+  // On phones the coach box is a fixed size, so a long explanation becomes a
+  // short book: whole paragraphs grouped into pages, flipped with ‹ ›, with
+  // the "Play X." instruction pinned underneath. Wider screens show it all.
+  const PHONE_PAGE_CHARS = 210;
+  let isPhone = false;
+  let coachPageIndex = 0;
+  onMount(() => {
+    const query = window.matchMedia('(max-width: 640px)');
+    const update = () => { isPhone = query.matches; };
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  });
+
   // Deliberately NOT `$: step = currentStep()` — currentStep() reads
   // `line`/`stepIndex` through closure, which Svelte's compiler can't see
   // as reactive dependencies (only identifiers passed directly in the
@@ -630,6 +644,11 @@
         includeMovePrompt: !activeStepDraft && !activeCoachPrompt,
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
+  $: coachSplit = splitPlayLine(coachParagraphs(coachText));
+  $: coachBookPages = isPhone ? coachPages(coachSplit.body, PHONE_PAGE_CHARS) : [coachSplit.body];
+  // A new step always opens on its first page.
+  $: coachText, (coachPageIndex = 0);
+  $: coachPage = coachBookPages[Math.min(coachPageIndex, Math.max(coachBookPages.length - 1, 0))] ?? [];
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
@@ -891,9 +910,17 @@
               {:else if phase === 'auto'}
                 <p>Watching the defense…</p>
               {:else if coachText}
-                {#each coachParagraphs(coachText) as paragraph}
+                {#each coachPage as paragraph}
                   <p>{paragraph}</p>
                 {/each}
+                {#if coachBookPages.length > 1}
+                  <div class="coach-pager">
+                    <button class="coach-page-btn" aria-label="Previous page" disabled={coachPageIndex === 0} on:click={() => (coachPageIndex -= 1)}>‹</button>
+                    <span class="coach-page-count">{coachPageIndex + 1} / {coachBookPages.length}</span>
+                    <button class="coach-page-btn" aria-label="Next page" disabled={coachPageIndex >= coachBookPages.length - 1} on:click={() => (coachPageIndex += 1)}>›</button>
+                  </div>
+                {/if}
+                {#if coachSplit.play}<p class="coach-play">{coachSplit.play}</p>{/if}
                 {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
               {/if}
               {#if phase === 'prompt' && step?.hints}
@@ -1025,6 +1052,13 @@
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
+  .coach-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+  .coach-page-btn {
+    width: 34px; height: 30px; border-radius: 8px; border: 1px solid #3a3833;
+    background: #1c1b18; color: #d8d4cb; font-size: 1.15rem; line-height: 1; cursor: pointer;
+  }
+  .coach-page-btn:disabled { opacity: 0.35; cursor: default; }
+  .coach-page-count { color: #8f8c85; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }

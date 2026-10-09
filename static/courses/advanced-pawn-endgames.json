@@ -35,7 +35,7 @@
           "acceptedMoves": [
             "e2d1"
           ],
-          "coachText": "Welcome to Pawn Endgame Draws.\n\nAn extra pawn does not always win: if the defending king is in front of the pawn, the game should be a draw.\n\nYou are White, defending. Your king has to step back to the first rank.\n\nYou have three choices: d1, e1 and f1. Two lose and one draws.\n\nTest d1 first.\n\nPlay Kd1.",
+          "coachText": "Welcome to Pawn Endgame Draws.\n\nAn extra pawn does not always win.\n\nThe rule is: if the defending king is in front of the pawn, the endgame should end in a draw.\n\nYou are White, defending, and your king is in front of Black’s pawn.\n\nBut the pawn is about to push your king back to the first rank, and there the exact square matters.\n\nYou have three choices: d1, e1 and f1. Two of them lose.\n\nTest d1 first.\n\nPlay Kd1.",
           "visuals": {
             "arrows": [
               {
@@ -71,7 +71,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "Black’s king followed you to d3.\n\nGet back in front of the pawn.\n\nPlay Ke1.",
+          "coachText": "Black’s king followed you straight to d3.\n\nNow it stands beside its pawn, ready to support it.\n\nGet back in front of the pawn.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -107,7 +107,7 @@
           "acceptedMoves": [
             "e1f2"
           ],
-          "coachText": "Your king is in front of the pawn, but it is your move.\n\nYou have to step away.\n\nPlay Kf2.",
+          "coachText": "Here is the problem.\n\nThe kings are lined up with your king in front of the pawn, but it is your move.\n\nEvery square except f2 is covered, so your king has to step aside.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -143,7 +143,7 @@
           "acceptedMoves": [
             "f2g3"
           ],
-          "coachText": "Black’s king guards the queening square.\n\nPlay Kg3.",
+          "coachText": "Black’s king took d2, right beside the queening square.\n\nNothing can stop the pawn now.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -171,7 +171,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nAfter d1, Black’s king followed to d3, and when the kings lined up it was your move.",
+      "completionText": "Black queens and wins.\n\nAfter d1, Black’s king simply followed you to d3.\n\nWhen the kings lined up in front of the pawn, it was your move, so your king had to give way.\n\nIn this position, whoever has to move when the kings line up loses the fight.",
       "sequenceId": "pawn-draws-1",
       "sequenceIndex": 1,
       "sequenceCount": 6,
@@ -198,7 +198,7 @@
           "acceptedMoves": [
             "e2f1"
           ],
-          "coachText": "Same position.\n\nNow test the mirror move.\n\nPlay Kf1.",
+          "coachText": "Same position.\n\nGoing to f1 is the mirror image of d1.\n\nTest it to see the same problem on the other side.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -234,7 +234,7 @@
           "acceptedMoves": [
             "f1e1"
           ],
-          "coachText": "Black’s king followed you to f3.\n\nGet back in front of the pawn.\n\nPlay Ke1.",
+          "coachText": "Black’s king followed you to f3, on the same side.\n\nGet back in front of the pawn.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -270,7 +270,7 @@
           "acceptedMoves": [
             "e1d2"
           ],
-          "coachText": "Your move again, so you have to step away.\n\nPlay Kd2.",
+          "coachText": "The kings are lined up again, and again it is your move.\n\nEvery square except d2 is covered, so your king has to step aside.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -306,7 +306,7 @@
           "acceptedMoves": [
             "d2d3"
           ],
-          "coachText": "Black’s king guards the queening square.\n\nPlay Kd3.",
+          "coachText": "Black’s king took f2 and guards the queening square.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -334,7 +334,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black queens and wins.\n\nThe same thing on the other side: Black followed your king and left you to move.",
+      "completionText": "Black queens and wins.\n\nIt is the same story on the other side: Black followed your king and left you to move.\n\nSo the corner squares d1 and f1 both lose.\n\nThat leaves the centre.",
       "sequenceId": "pawn-draws-1",
       "sequenceIndex": 2,
       "sequenceCount": 6,
@@ -361,7 +361,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "Same position.\n\nGo to the centre square: from e1 you can meet Black’s king on whichever side it chooses.\n\nThis is the only drawing move.\n\nPlay Ke1.",
+          "coachText": "Same position.\n\nGo to the centre square, right in front of the pawn.\n\nFrom e1 you can meet Black’s king whichever side it chooses: d1 if it goes to d3, f1 if it goes to f3.\n\nYou always want to meet your opponent’s king, so it cannot get in front of the pawn and your own king does not get pushed.\n\nThis is the only drawing move.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -384,11 +384,11 @@
           },
           "refutations": {
             "e2d1": {
-              "text": "You tested this already.\n\nBlack’s king follows to d3, and you end up having to move.",
+              "text": "You tested this already.\n\nBlack’s king follows to d3, the kings line up with you to move, and your king gets pushed aside.",
               "reply": "e4d3"
             },
             "e2f1": {
-              "text": "You tested this already.\n\nBlack’s king follows to f3, and you end up having to move.",
+              "text": "You tested this already.\n\nBlack’s king follows to f3, the kings line up with you to move, and your king gets pushed aside.",
               "reply": "e4f3"
             }
           }
@@ -411,7 +411,7 @@
           "acceptedMoves": [
             "e1d1"
           ],
-          "coachText": "Black’s king went to d3.\n\nMeet it.\n\nPlay Kd1.",
+          "coachText": "Black’s king went to d3.\n\nMeet it: step across to d1, so the kings face each other.\n\nPlay Kd1.",
           "visuals": {
             "arrows": [
               {
@@ -440,7 +440,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "Black pushed with check.\n\nStep back in front of the pawn. This time it is Black who has to move.\n\nPlay Ke1.",
+          "coachText": "Black pushed with check.\n\nStep back in front of the pawn.\n\nThe kings are now lined up exactly as in the losing lines, but this time it is Black who has to move.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -461,7 +461,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king stayed with the pawn, and you have no legal move but are not in check.\n\nMeet the attacking king, and make the attacker be the one who has to move.",
+      "completionText": "Stalemate: a draw.\n\nTo keep its pawn, Black’s king had to stay beside it, and that left your king with no legal move, but not in check.\n\nMeet the attacking king, and make the attacker be the one who has to move when the kings line up.",
       "sequenceId": "pawn-draws-1",
       "sequenceIndex": 3,
       "sequenceCount": 6,
@@ -487,7 +487,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "Same position. This time Black will not commit straight away.\n\nPlay Ke1.",
+          "coachText": "Same position.\n\nThis time Black will not commit to a side straight away, so watch what it does.\n\nStart the same way.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -527,7 +527,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Black stepped back to d4.\n\nDo not stay stuck on the back rank: come back up.\n\nPlay Ke2.",
+          "coachText": "Black stepped back to d4 instead of choosing a side.\n\nDo not stay stuck on the back rank: when you have room, use it.\n\nCome back up to e2.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -556,7 +556,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "Back to the first position. Go to the centre square again.\n\nPlay Ke1.",
+          "coachText": "Back to the very first position.\n\nYou already know the answer: the centre square.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -596,7 +596,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Black stepped back again. Shuttle back up.\n\nPlay Ke2.",
+          "coachText": "Black stepped back again, this time to f4.\n\nShuttle back up and wait.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -625,7 +625,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "Same position again.\n\nPlay Ke1.",
+          "coachText": "The same position for the third time.\n\nYou could claim a draw by repetition here, but keep going to see Black’s last try.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -654,7 +654,7 @@
           "acceptedMoves": [
             "e1f1"
           ],
-          "coachText": "Black committed to f3.\n\nMeet it.\n\nPlay Kf1.",
+          "coachText": "Black finally committed: f3.\n\nMeet it on the same side.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -683,7 +683,7 @@
           "acceptedMoves": [
             "f1e1"
           ],
-          "coachText": "Black pushed with check.\n\nStep back in front of the pawn, with Black to move.\n\nPlay Ke1.",
+          "coachText": "Black pushed with check.\n\nStep back in front of the pawn: the kings line up with Black to move.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -704,7 +704,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate again: a draw.\n\nShuttle between e1 and e2 until Black’s king commits to d3 or f3, then meet it on d1 or f1.",
+      "completionText": "Stalemate again: a draw.\n\nShuttle between e1 and e2 while Black’s king makes up its mind.\n\nThe moment it commits to d3 or f3, meet it on d1 or f1.",
       "sequenceId": "pawn-draws-1",
       "sequenceIndex": 4,
       "sequenceCount": 6,
@@ -733,7 +733,7 @@
             "e3e2",
             "e3d2"
           ],
-          "coachText": "A new position: the pawn is one rank further back.\n\nYou have more room, so stay on the second rank: d2, e2 and f2 all hold.\n\nPlay Ke2.",
+          "coachText": "A new position: the pawn is one rank further back.\n\nYou are not on the back rank yet, so you have more room and the defence is easier.\n\nStay on the second rank: d2, e2 and f2 all hold.\n\nYour job is to stop Black’s king getting in front of its pawn.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -773,7 +773,7 @@
           "acceptedMoves": [
             "e2d2"
           ],
-          "coachText": "Black’s king went to d4.\n\nMeet it, so it cannot get in front of the pawn.\n\nPlay Kd2.",
+          "coachText": "Black’s king went to d4, heading for e3, in front of its pawn.\n\nMeet it on the same side, so it cannot get there.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -810,7 +810,7 @@
             "d2e2",
             "d2e1"
           ],
-          "coachText": "Black pushed with check.\n\nGet directly in front of the pawn.\n\nPlay Ke2.",
+          "coachText": "Black pushed the pawn with check.\n\nGet directly in front of it.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -839,7 +839,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "This is the first position again.\n\nYou know the answer: the centre square. This is the only drawing move.\n\nPlay Ke1.",
+          "coachText": "Black’s king came round to e4.\n\nThis is the first position of the course again.\n\nYou know the answer: not the corners, the centre square.\n\nThis is the only drawing move.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -908,7 +908,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "Back in front of the pawn, with Black to move.\n\nPlay Ke1.",
+          "coachText": "Black pushed with check.\n\nBack in front of the pawn, with Black to move.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -929,7 +929,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nWith the pawn further back, you used the second rank, then reached the first position and knew the answer.\n\nStay in front of the pawn, meet the king, and do not let the attacking king get in front.",
+      "completionText": "Stalemate: a draw.\n\nWith the pawn further back, the second rank gave you room.\n\nOnce you were pushed to the back rank, you were in the first position and used the centre square.\n\nStay in front of the pawn, meet the king, and do not let the attacking king get in front.",
       "sequenceId": "pawn-draws-1",
       "sequenceIndex": 5,
       "sequenceCount": 6,
@@ -956,7 +956,7 @@
           "acceptedMoves": [
             "f3g2"
           ],
-          "coachText": "A real game: Carlsen against Ding Liren, Norway Chess 2019.\n\nYou are Carlsen, with White. Black has the extra pawn.\n\nGet your king in front of the pawn. This is the only drawing move.\n\nPlay Kg2.",
+          "coachText": "A real game: Carlsen against Ding Liren, Norway Chess 2019.\n\nYou are Carlsen, with White, and Black has the extra g-pawn.\n\nFirst, the rule: get your king in front of the pawn.\n\nThis is the only drawing move.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -985,7 +985,7 @@
           "acceptedMoves": [
             "g2g1"
           ],
-          "coachText": "This is the first position of the course, moved over to the g-file.\n\nUse the centre square: from g1 you can meet Black’s king on either side. This is the only drawing move.\n\nPlay Kg1.",
+          "coachText": "This is the first position of the course, moved over to the g-file.\n\nUse the centre square, right in front of the pawn: from g1 you can meet Black’s king on either side, f1 if it goes to f3, h1 if it goes to h3.\n\nThis is the only drawing move.\n\nPlay Kg1.",
           "visuals": {
             "arrows": [
               {
@@ -1025,7 +1025,7 @@
           "acceptedMoves": [
             "g1h1"
           ],
-          "coachText": "Black’s king went to h3.\n\nMeet it. This is the only drawing move.\n\nPlay Kh1.",
+          "coachText": "Black’s king went to h3.\n\nMeet it on h1, so the kings face each other.\n\nThis is the only drawing move.\n\nPlay Kh1.",
           "visuals": {
             "arrows": [
               {
@@ -1054,7 +1054,7 @@
           "acceptedMoves": [
             "h1g1"
           ],
-          "coachText": "Black pushed with check.\n\nStep back in front of the pawn, with Black to move.\n\nPlay Kg1.",
+          "coachText": "Black pushed with check.\n\nStep back in front of the pawn: the kings line up with Black to move.\n\nPlay Kg1.",
           "visuals": {
             "arrows": [
               {
@@ -1075,7 +1075,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nIn the game, the players agreed a draw after Black’s pawn reached g2; this stalemate is why.\n\nCarlsen used the technique from this course: the centre square first, then meet the king.",
+      "completionText": "Stalemate: a draw.\n\nThe players agreed a draw after the pawn reached g2, because this stalemate was coming.\n\nCarlsen used exactly the method from this course: get in front of the pawn, take the centre square, and meet the king.",
       "sequenceId": "pawn-draws-1",
       "sequenceIndex": 6,
       "sequenceCount": 6,

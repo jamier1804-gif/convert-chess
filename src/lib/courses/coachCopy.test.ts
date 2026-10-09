@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coachParagraphs, displayCoachText } from './coachCopy';
+import { coachPages, coachParagraphs, displayCoachText, splitPlayLine } from './coachCopy';
 
 describe('coachParagraphs', () => {
   it('preserves blank-line-separated author paragraphs as distinct blocks', () => {
@@ -45,5 +45,22 @@ describe('displayCoachText', () => {
       'Ke2',
       { includeMovePrompt: false },
     )).toBe('Your King must lead the pawn.\n\nTake your time.\n\nThe whole explanation stays visible.');
+  });
+});
+
+describe('mobile coach pages', () => {
+  it('pins the final Play instruction and keeps the rest as the body', () => {
+    expect(splitPlayLine(['Why.', 'Because.', 'Play Ke1.'])).toEqual({ body: ['Why.', 'Because.'], play: 'Play Ke1.' });
+    expect(splitPlayLine(['Stalemate: a draw.'])).toEqual({ body: ['Stalemate: a draw.'], play: null });
+    expect(splitPlayLine(['Promote.', 'Play e8=Q+.']).play).toBe('Play e8=Q+.');
+  });
+
+  it('packs whole paragraphs into pages under the size budget', () => {
+    const a = 'a'.repeat(120);
+    const b = 'b'.repeat(120);
+    const c = 'c'.repeat(30);
+    expect(coachPages([a, b, c], 200)).toEqual([[a], [b, c]]);
+    expect(coachPages(['x'.repeat(500)], 200)).toEqual([['x'.repeat(500)]]);
+    expect(coachPages([], 200)).toEqual([]);
   });
 });

@@ -38,7 +38,9 @@ describe('course coach text', () => {
         expect(opening, `${course.id}/${line.id} has no White move`).toBeDefined();
         const copy = opening?.coachText ?? '';
         const wordCount = copy.trim().split(/\s+/).length;
-        expect(wordCount, `${course.id}/${line.id} opening coach text is too dense`).toBeLessThanOrEqual(70);
+        // Phones page long explanations (coachPages), so the caps allow the full
+        // reasoning for a move while still stopping walls of text.
+        expect(wordCount, `${course.id}/${line.id} opening coach text is too dense`).toBeLessThanOrEqual(120);
         expect(copy, `${course.id}/${line.id} restates the visible board position`).not.toMatch(/^White has\b.*;\s*Black has\b/i);
         expectMoveInstruction(course.id, line.id, opening?.ply ?? 0, copy, opening?.coachPrompt, opening?.moveSan ?? '');
         for (const pattern of BANNED_FILLER) {
@@ -58,7 +60,7 @@ describe('course coach text', () => {
           if (!seenWhite) { seenWhite = true; continue; }
           const copy = step.coachText ?? '';
           const wordCount = copy.trim().split(/\s+/).length;
-          expect(wordCount, `${course.id}/${line.id} ply ${step.ply} coach text is too dense`).toBeLessThanOrEqual(55);
+          expect(wordCount, `${course.id}/${line.id} ply ${step.ply} coach text is too dense`).toBeLessThanOrEqual(100);
           expectMoveInstruction(course.id, line.id, step.ply, copy, step.coachPrompt, step.moveSan);
           for (const pattern of BANNED_FILLER) {
             expect(copy, `${course.id}/${line.id} ply ${step.ply} still uses banned filler phrasing (${pattern})`).not.toMatch(pattern);
