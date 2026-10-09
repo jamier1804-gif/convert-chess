@@ -69,10 +69,12 @@ TABLEBASE_URL = "https://tablebase.lichess.ovh/standard"
 # large material gap) — overridden here on explicit instruction: even
 # queen-vs-rook gets capped like everything else now.
 MAX_CP_CEILING = 500
+# Floor of +2.0 everywhere (matches MIN_START_CP in convertIt.ts): below
+# that, real-game positions played like an even fight against Stockfish.
 BANDS = {
-    "rook-pawn-vs-rook": {"minCp": 50, "maxCp": 350},
-    "up-pawn-rook-endgame": {"minCp": 70, "maxCp": 300},
-    "up-exchange-pieces": {"minCp": 120, "maxCp": 380},
+    "rook-pawn-vs-rook": {"minCp": 200, "maxCp": 350},
+    "up-pawn-rook-endgame": {"minCp": 200, "maxCp": 300},
+    "up-exchange-pieces": {"minCp": 200, "maxCp": 380},
     "queen-vs-rook": {"minCp": 300, "maxCp": MAX_CP_CEILING},
 }
 MIN_DTZ, MAX_DTZ = 8, 45

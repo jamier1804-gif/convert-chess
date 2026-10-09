@@ -1,0 +1,1350 @@
+{
+  "id": "queen-vs-pawn-endgames",
+  "trackId": "piece-and-pawn-endgames",
+  "title": "Queen vs Pawn Endgames",
+  "description": "Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.",
+  "learnLineIds": [
+    "queen-bishop-pawn-1"
+  ],
+  "lines": [
+    {
+      "id": "queen-bishop-pawn-1",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "The basic draw: with White’s king far away, Qb3+ Ka1 and Qxc2 is stalemate. Black gives up the pawn to force the draw.",
+      "startFen": "7K/8/8/8/8/2Q5/2p5/1k6 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb3+",
+          "moveUci": "c3b3",
+          "fenBefore": "7K/8/8/8/8/2Q5/2p5/1k6 w - - 0 1",
+          "fenAfter": "7K/8/8/8/8/1Q6/2p5/1k6 b - - 1 1",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "c3b4",
+            "c3a5",
+            "c3c4",
+            "c3c5",
+            "c3c6",
+            "c3c7",
+            "c3c8",
+            "c3d4",
+            "c3e5",
+            "c3f6",
+            "c3g7",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3h3",
+            "c3d2",
+            "c3e1",
+            "c3c2",
+            "c3b3",
+            "c3a3"
+          ],
+          "coachText": "Welcome to Queen vs Bishop Pawn.\n\nA bishop pawn is a c-pawn or an f-pawn, and against a queen it is surprisingly tricky.\n\nBlack’s pawn is one step from queening, and your king is far away on h8.\n\nYour queen can stop the pawn, but stalemate ideas make it hard to win, just as against a rook pawn.\n\nStart by checking from b3.\n\nPlay Qb3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "b3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a1",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is a1, the corner Black’s king wants."
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b1a1",
+          "fenBefore": "7K/8/8/8/8/1Q6/2p5/1k6 b - - 1 1",
+          "fenAfter": "7K/8/8/8/8/1Q6/2p5/k7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qxc2",
+          "moveUci": "b3c2",
+          "fenBefore": "7K/8/8/8/8/1Q6/2p5/k7 w - - 2 2",
+          "fenAfter": "7K/8/8/8/8/8/2Q5/k7 b - - 0 2",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "b3a4",
+            "b3b4",
+            "b3b5",
+            "b3b6",
+            "b3b7",
+            "b3b8",
+            "b3c4",
+            "b3d5",
+            "b3e6",
+            "b3f7",
+            "b3g8",
+            "b3c3",
+            "b3d3",
+            "b3e3",
+            "b3f3",
+            "b3g3",
+            "b3h3",
+            "b3c2",
+            "b3a3"
+          ],
+          "coachText": "If Black’s king had stepped in front of the pawn, you would have had time to bring your king closer.\n\nInstead it went to the corner, and the pawn is ready to queen.\n\nBlack is happy here: if you take the pawn, Black has no legal move.\n\nTest it.\n\nPlay Qxc2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "c2",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a2",
+                "color": "red"
+              },
+              {
+                "square": "b1",
+                "color": "red"
+              },
+              {
+                "square": "b2",
+                "color": "red"
+              }
+            ],
+            "note": "Red shows the king’s squares your queen will cover from c2."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Stalemate: a draw.\n\nUnlike with a rook pawn, here Black gives up the pawn to force the draw.\n\nWith the pawn on the second rank and Black’s king on the short side, this is generally a draw, unless your king stands on one of the right squares.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 9,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-2",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "Experiment: with White’s king on b4, Qe2 Kb1 and the natural Kb3?? allows c1=N+, which checks the king and attacks the queen: a draw.",
+      "startFen": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qe2",
+          "moveUci": "e4e2",
+          "fenBefore": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/1K6/8/1kp1Q3/8 b - - 1 1",
+          "acceptedMoves": [
+            "e4e2"
+          ],
+          "coachText": "A new position: now your king is on b4.\n\nWith your king on a4, b4 or c4, this wins.\n\nStart by putting your queen on the second rank: the pawn then cannot move, because that would expose Black’s king.\n\nPlay Qe2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "e2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "b2b1",
+          "fenBefore": "8/8/8/8/1K6/8/1kp1Q3/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/1K6/8/2p1Q3/1k6 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "b4b3",
+          "fenBefore": "8/8/8/8/1K6/8/2p1Q3/1k6 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/1K6/2p1Q3/1k6 b - - 3 2",
+          "acceptedMoves": [
+            "b4b3"
+          ],
+          "coachText": "Black’s king stepped off the second rank, to b1.\n\nNow bring your king closer, but carefully.\n\nTest the most natural square.\n\nPlay Kb3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "b3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is c1, where the pawn promotes."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "c1=N+",
+          "moveUci": "c2c1n",
+          "fenBefore": "8/8/8/8/8/1K6/2p1Q3/1k6 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/1K6/4Q3/1kn5 w - - 0 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nBlack did not make a queen: the pawn became a knight, giving check and attacking your queen at the same time.\n\nYou lose the queen, and with just a knight left, nobody can win.\n\nRemember this knight trick, whichever side you are on.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 2,
+      "sequenceCount": 9,
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-3",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "The fix: Qe2 Kb1 Ka3! (a knight on c1 would not check there). After c1=Q+ Kb3, Black’s new queen has no checks; Ka1 allows Qa2#.",
+      "startFen": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qe2",
+          "moveUci": "e4e2",
+          "fenBefore": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/1K6/8/1kp1Q3/8 b - - 1 1",
+          "acceptedMoves": [
+            "e4e5",
+            "e4g2",
+            "e4e2",
+            "e4d4"
+          ],
+          "coachText": "Same position.\n\nQueen to the second rank again.\n\nPlay Qe2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "e2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "b2b1",
+          "fenBefore": "8/8/8/8/1K6/8/1kp1Q3/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/1K6/8/2p1Q3/1k6 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Ka3",
+          "moveUci": "b4a3",
+          "fenBefore": "8/8/8/8/1K6/8/2p1Q3/1k6 w - - 2 2",
+          "fenAfter": "8/8/8/8/8/K7/2p1Q3/1k6 b - - 3 2",
+          "acceptedMoves": [
+            "b4c4",
+            "b4c3",
+            "b4a3",
+            "b4a4",
+            "e2d3",
+            "e2e4"
+          ],
+          "coachText": "Black’s king stepped to b1 again.\n\nThis time, approach from a3.\n\nA knight on c1 would not give check there.\n\nPlay Ka3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "a3",
+                "color": "green"
+              }
+            ]
+          },
+          "refutations": {
+            "b4b3": {
+              "text": "You tested this already.\n\nThe pawn becomes a knight with check and attacks your queen.",
+              "reply": "c2c1n"
+            }
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "c1=Q+",
+          "moveUci": "c2c1q",
+          "fenBefore": "8/8/8/8/8/K7/2p1Q3/1k6 b - - 3 2",
+          "fenAfter": "8/8/8/8/8/K7/4Q3/1kq5 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kb3",
+          "moveUci": "a3b3",
+          "fenBefore": "8/8/8/8/8/K7/4Q3/1kq5 w - - 0 3",
+          "fenAfter": "8/8/8/8/8/1K6/4Q3/1kq5 b - - 1 3",
+          "acceptedMoves": [
+            "a3b3"
+          ],
+          "coachText": "Black made a queen, with check.\n\nMaterial is level, but now step up to b3.\n\nBlack’s new queen has no checks, and if it moves away, your queen mates on b2.\n\nPlay Kb3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a3",
+                "to": "b3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b2",
+                "color": "red"
+              }
+            ],
+            "note": "Red is b2, where your queen mates if Black’s queen moves away."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b1a1",
+          "fenBefore": "8/8/8/8/8/1K6/4Q3/1kq5 b - - 1 3",
+          "fenAfter": "8/8/8/8/8/1K6/4Q3/k1q5 w - - 2 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qa2#",
+          "moveUci": "e2a2",
+          "fenBefore": "8/8/8/8/8/1K6/4Q3/k1q5 w - - 2 4",
+          "fenAfter": "8/8/8/8/8/1K6/Q7/k1q5 b - - 3 4",
+          "acceptedMoves": [
+            "e2a6",
+            "e2e5",
+            "e2a2"
+          ],
+          "coachText": "Black’s king ran to the corner.\n\nPlay Qa2#.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e2",
+                "to": "a2",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Checkmate.\n\nBecause your king was so close, you could even let the pawn become a queen.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 3,
+      "sequenceCount": 9,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-4",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "Another winning zone: with the king on e2, Qb4+ Ka2 Kd2 simply brings the king up; Kxc2 and Qb2# follow.",
+      "startFen": "8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb4+",
+          "moveUci": "e4b4",
+          "fenBefore": "8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/1Q6/8/1kp1K3/8 b - - 1 1",
+          "acceptedMoves": [
+            "e4b7",
+            "e4e5",
+            "e4d4",
+            "e4b4"
+          ],
+          "coachText": "A new position: your king is on e2.\n\nWith your king on e1, e2 or e3, this wins too.\n\nCheck the king first.\n\nPlay Qb4+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka2",
+          "moveUci": "b2a2",
+          "fenBefore": "8/8/8/8/1Q6/8/1kp1K3/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/1Q6/8/k1p1K3/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd2",
+          "moveUci": "e2d2",
+          "fenBefore": "8/8/8/8/1Q6/8/k1p1K3/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/1Q6/8/k1pK4/8 b - - 3 2",
+          "acceptedMoves": [
+            "b4a5",
+            "b4c5",
+            "b4c4",
+            "b4f4",
+            "b4c3",
+            "b4d2",
+            "b4e1",
+            "b4a4",
+            "e2d2"
+          ],
+          "coachText": "Black’s king went to the side, to a2.\n\nNo fancy mate is needed: just bring your king closer.\n\nPlay Kd2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e2",
+                "to": "d2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "a2a1",
+          "fenBefore": "8/8/8/8/1Q6/8/k1pK4/8 b - - 3 2",
+          "fenAfter": "8/8/8/8/1Q6/8/2pK4/k7 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kxc2",
+          "moveUci": "d2c2",
+          "fenBefore": "8/8/8/8/1Q6/8/2pK4/k7 w - - 4 3",
+          "fenAfter": "8/8/8/8/1Q6/8/2K5/k7 b - - 0 3",
+          "acceptedMoves": [
+            "b4a5",
+            "b4b5",
+            "b4b6",
+            "b4b7",
+            "b4b8",
+            "b4c5",
+            "b4d6",
+            "b4e7",
+            "b4f8",
+            "b4c4",
+            "b4d4",
+            "b4e4",
+            "b4f4",
+            "b4g4",
+            "b4h4",
+            "b4c3",
+            "b4a3",
+            "b4a4",
+            "d2c1",
+            "d2c2"
+          ],
+          "coachText": "Take the pawn with the king.\n\nBlack’s king still has a square, so it is not stalemate.\n\nPlay Kxc2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d2",
+                "to": "c2",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a2",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is a2, the square Black’s king keeps."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka2",
+          "moveUci": "a1a2",
+          "fenBefore": "8/8/8/8/1Q6/8/2K5/k7 b - - 0 3",
+          "fenAfter": "8/8/8/8/1Q6/8/k1K5/8 w - - 1 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qb2#",
+          "moveUci": "b4b2",
+          "fenBefore": "8/8/8/8/1Q6/8/k1K5/8 w - - 1 4",
+          "fenAfter": "8/8/8/8/8/8/kQK5/8 b - - 2 4",
+          "acceptedMoves": [
+            "b4a5",
+            "b4b5",
+            "b4b6",
+            "b4b7",
+            "b4b8",
+            "b4c5",
+            "b4d6",
+            "b4e7",
+            "b4f8",
+            "b4c4",
+            "b4d4",
+            "b4e4",
+            "b4f4",
+            "b4g4",
+            "b4h4",
+            "b4d2",
+            "b4e1",
+            "b4b3",
+            "b4b2",
+            "b4b1",
+            "b4a4",
+            "c2c3",
+            "c2d3",
+            "c2d2",
+            "c2d1",
+            "c2c1"
+          ],
+          "coachText": "Play Qb2#.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "b2",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Checkmate.\n\nFrom e2 your king arrived in time to take the pawn.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 4,
+      "sequenceCount": 9,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-5",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "From e2, if Black answers Qb4+ with Kc1, it would be stalemated on its move; Kd3! gives back d1, and Kd1 Qd2# follows.",
+      "startFen": "8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb4+",
+          "moveUci": "e4b4",
+          "fenBefore": "8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/1Q6/8/1kp1K3/8 b - - 1 1",
+          "acceptedMoves": [
+            "e4b7",
+            "e4e5",
+            "e4d4",
+            "e4b4"
+          ],
+          "coachText": "Same position.\n\nPlay Qb4+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "b2c1",
+          "fenBefore": "8/8/8/8/1Q6/8/1kp1K3/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/1Q6/8/2p1K3/2k5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kd3",
+          "moveUci": "e2d3",
+          "fenBefore": "8/8/8/8/1Q6/8/2p1K3/2k5 w - - 2 2",
+          "fenAfter": "8/8/8/8/1Q6/3K4/2p5/2k5 b - - 3 2",
+          "acceptedMoves": [
+            "b4a5",
+            "b4c5",
+            "b4d6",
+            "b4e7",
+            "b4f8",
+            "b4c4",
+            "b4d4",
+            "b4e4",
+            "b4f4",
+            "b4g4",
+            "b4h4",
+            "b4c3",
+            "b4d2",
+            "b4e1",
+            "b4a3",
+            "b4a4",
+            "e2d3",
+            "e2e3",
+            "e2f3",
+            "e2f2",
+            "e2f1"
+          ],
+          "coachText": "This time Black’s king went in front of the pawn, to c1.\n\nIf it were Black’s turn now, Black would have no legal move: stalemate.\n\nSo give the king a square on purpose, by stepping your king back.\n\nPlay Kd3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e2",
+                "to": "d3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "d1",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is d1, the square you are giving back."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "c1d1",
+          "fenBefore": "8/8/8/8/1Q6/3K4/2p5/2k5 b - - 3 2",
+          "fenAfter": "8/8/8/8/1Q6/3K4/2p5/3k4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qd2#",
+          "moveUci": "b4d2",
+          "fenBefore": "8/8/8/8/1Q6/3K4/2p5/3k4 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/3K4/2pQ4/3k4 b - - 5 3",
+          "acceptedMoves": [
+            "b4a5",
+            "b4b5",
+            "b4b6",
+            "b4b7",
+            "b4c5",
+            "b4e7",
+            "b4f8",
+            "b4c4",
+            "b4d4",
+            "b4e4",
+            "b4f4",
+            "b4g4",
+            "b4h4",
+            "b4d2",
+            "b4b3",
+            "b4b2",
+            "b4a3",
+            "b4a4"
+          ],
+          "coachText": "Black had to take the square you gave it.\n\nPlay Qd2#.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "d2",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Checkmate.\n\nSometimes the winning move is a king retreat that removes stalemate.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 5,
+      "sequenceCount": 9,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-6",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "The wrong king square: from e4, Qb4+ Ka1 Qc3+ Kb1 Qb3+ Ka1 makes no progress. The king cannot reach the mating squares, and letting the pawn queen gives Black checks: a draw.",
+      "startFen": "8/8/8/8/2Q1K3/8/1kp5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb4+",
+          "moveUci": "c4b4",
+          "fenBefore": "8/8/8/8/2Q1K3/8/1kp5/8 w - - 0 1",
+          "fenAfter": "8/8/8/8/1Q2K3/8/1kp5/8 b - - 1 1",
+          "acceptedMoves": [
+            "c4b5",
+            "c4a6",
+            "c4c5",
+            "c4c6",
+            "c4c7",
+            "c4c8",
+            "c4d5",
+            "c4e6",
+            "c4f7",
+            "c4g8",
+            "c4d4",
+            "c4d3",
+            "c4e2",
+            "c4f1",
+            "c4c2",
+            "c4b4",
+            "c4a4",
+            "e4d5",
+            "e4e5",
+            "e4f5",
+            "e4f4",
+            "e4f3",
+            "e4e3",
+            "e4d3",
+            "e4d4"
+          ],
+          "coachText": "A new position: your king is on e4, outside the winning squares.\n\nTry the same method.\n\nPlay Qb4+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "b4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b2a1",
+          "fenBefore": "8/8/8/8/1Q2K3/8/1kp5/8 b - - 1 1",
+          "fenAfter": "8/8/8/8/1Q2K3/8/2p5/k7 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qc3+",
+          "moveUci": "b4c3",
+          "fenBefore": "8/8/8/8/1Q2K3/8/2p5/k7 w - - 2 2",
+          "fenAfter": "8/8/8/8/4K3/2Q5/2p5/k7 b - - 3 2",
+          "acceptedMoves": [
+            "b4a5",
+            "b4b5",
+            "b4b6",
+            "b4b7",
+            "b4b8",
+            "b4c5",
+            "b4d6",
+            "b4e7",
+            "b4f8",
+            "b4c4",
+            "b4d4",
+            "b4c3",
+            "b4d2",
+            "b4e1",
+            "b4b3",
+            "b4a3",
+            "b4a4",
+            "e4d5",
+            "e4e5",
+            "e4f5",
+            "e4f4",
+            "e4f3",
+            "e4e3",
+            "e4d3",
+            "e4d4"
+          ],
+          "coachText": "Black’s king went to the corner.\n\nKeep checking.\n\nPlay Qc3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b4",
+                "to": "c3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb1",
+          "moveUci": "a1b1",
+          "fenBefore": "8/8/8/8/4K3/2Q5/2p5/k7 b - - 3 2",
+          "fenAfter": "8/8/8/8/4K3/2Q5/2p5/1k6 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qb3+",
+          "moveUci": "c3b3",
+          "fenBefore": "8/8/8/8/4K3/2Q5/2p5/1k6 w - - 4 3",
+          "fenAfter": "8/8/8/8/4K3/1Q6/2p5/1k6 b - - 5 3",
+          "acceptedMoves": [
+            "e4d5",
+            "e4e5",
+            "e4f5",
+            "e4f4",
+            "e4f3",
+            "e4e3",
+            "e4d3",
+            "e4d4",
+            "c3b4",
+            "c3a5",
+            "c3c4",
+            "c3c5",
+            "c3c6",
+            "c3c7",
+            "c3c8",
+            "c3d4",
+            "c3e5",
+            "c3f6",
+            "c3g7",
+            "c3h8",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3h3",
+            "c3d2",
+            "c3e1",
+            "c3c2",
+            "c3b3",
+            "c3a3"
+          ],
+          "coachText": "Check again.\n\nPlay Qb3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "b3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Ka1",
+          "moveUci": "b1a1",
+          "fenBefore": "8/8/8/8/4K3/1Q6/2p5/1k6 b - - 5 3",
+          "fenAfter": "8/8/8/8/4K3/1Q6/2p5/k7 w - - 6 4"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nBlack is back on a1, and your king is too far away to reach the squares it needs.\n\nLetting the pawn queen does not help either: the new queen would start checking your exposed king.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 6,
+      "sequenceCount": 9,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-7",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "Black’s king on the long side: Qd3+ Kc1 gives White a free king move, but from h8 it is still too far; Kb2 reaches the shelter: a draw.",
+      "startFen": "7K/8/8/8/8/2Q5/2p5/3k4 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qd3+",
+          "moveUci": "c3d3",
+          "fenBefore": "7K/8/8/8/8/2Q5/2p5/3k4 w - - 0 1",
+          "fenAfter": "7K/8/8/8/8/3Q4/2p5/3k4 b - - 1 1",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "c3b4",
+            "c3a5",
+            "c3c4",
+            "c3c5",
+            "c3c6",
+            "c3c7",
+            "c3c8",
+            "c3d4",
+            "c3e5",
+            "c3f6",
+            "c3g7",
+            "c3d3",
+            "c3e3",
+            "c3f3",
+            "c3g3",
+            "c3h3",
+            "c3c2",
+            "c3b2",
+            "c3a1",
+            "c3b3",
+            "c3a3"
+          ],
+          "coachText": "A new position: Black’s king is on the other side of the pawn, on d1.\n\nYour king is far away again.\n\nCheck the king.\n\nPlay Qd3+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "d3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kc1",
+          "moveUci": "d1c1",
+          "fenBefore": "7K/8/8/8/8/3Q4/2p5/3k4 b - - 1 1",
+          "fenAfter": "7K/8/8/8/8/3Q4/2p5/2k5 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7K/8/8/8/8/3Q4/2p5/2k5 w - - 2 2",
+          "fenAfter": "8/6K1/8/8/8/3Q4/2p5/2k5 b - - 3 2",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "d3c4",
+            "d3b5",
+            "d3a6",
+            "d3d4",
+            "d3d5",
+            "d3d6",
+            "d3d7",
+            "d3d8",
+            "d3e4",
+            "d3f5",
+            "d3g6",
+            "d3h7",
+            "d3e3",
+            "d3f3",
+            "d3g3",
+            "d3h3",
+            "d3e2",
+            "d3f1",
+            "d3c2",
+            "d3c3",
+            "d3b3",
+            "d3a3"
+          ],
+          "coachText": "Black’s king could not go to e1, because you would take the pawn, so it went to c1.\n\nNow the pawn is blocked by its own king, so you have a free move.\n\nBring your king closer.\n\nPlay Kg7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "g7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b2",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is b2, where Black’s king wants to go."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kb2",
+          "moveUci": "c1b2",
+          "fenBefore": "8/6K1/8/8/8/3Q4/2p5/2k5 b - - 3 2",
+          "fenAfter": "8/6K1/8/8/8/3Q4/1kp5/8 w - - 4 3"
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw.\n\nBlack’s king reached b2, where it wants to be, and can keep hiding on a1.\n\nYour king started too far away.\n\nIf it could reach a4, b4 or c4 in time, this would win, because Black loses a move getting to b2.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 7,
+      "sequenceCount": 9,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-8",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "With the king on g4 (g1-g4 or closer), White pins with Qb3 and Qb2, ignores the promotion with Kf3, and mates with Qe2 after c1=Q.",
+      "startFen": "8/8/8/8/6K1/2Q5/2p5/3k4 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qb3",
+          "moveUci": "c3b3",
+          "fenBefore": "8/8/8/8/6K1/2Q5/2p5/3k4 w - - 0 1",
+          "fenAfter": "8/8/8/8/6K1/1Q6/2p5/3k4 b - - 1 1",
+          "acceptedMoves": [
+            "c3d4",
+            "c3d3",
+            "c3f3",
+            "c3b3"
+          ],
+          "coachText": "A new position: the same setup, but your king is on g4.\n\nWith your king anywhere from g1 to g4, or closer, this wins.\n\nYour king is on this side, so do not let Black’s king run to the short side.\n\nLine your queen up with the pawn and Black’s king, so the pawn cannot move.\n\nPlay Qb3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c3",
+                "to": "b3",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kd2",
+          "moveUci": "d1d2",
+          "fenBefore": "8/8/8/8/6K1/1Q6/2p5/3k4 b - - 1 1",
+          "fenAfter": "8/8/8/8/6K1/1Q6/2pk4/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Qb2",
+          "moveUci": "b3b2",
+          "fenBefore": "8/8/8/8/6K1/1Q6/2pk4/8 w - - 2 2",
+          "fenAfter": "8/8/8/8/6K1/8/1Qpk4/8 b - - 3 2",
+          "acceptedMoves": [
+            "b3b4",
+            "b3d5",
+            "b3b2",
+            "b3a2"
+          ],
+          "coachText": "Black’s king stepped to d2.\n\nDo the same along the second rank.\n\nPlay Qb2.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b3",
+                "to": "b2",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "Kd1",
+          "moveUci": "d2d1",
+          "fenBefore": "8/8/8/8/6K1/8/1Qpk4/8 b - - 3 2",
+          "fenAfter": "8/8/8/8/6K1/8/1Qp5/3k4 w - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Kf3",
+          "moveUci": "g4f3",
+          "fenBefore": "8/8/8/8/6K1/8/1Qp5/3k4 w - - 4 3",
+          "fenAfter": "8/8/8/8/8/5K2/1Qp5/3k4 b - - 5 3",
+          "acceptedMoves": [
+            "g4f3",
+            "b2b3",
+            "b2d4"
+          ],
+          "coachText": "Black’s king went back to d1, and the pawn threatens to queen.\n\nIgnore it, and bring your king closer.\n\nPlay Kf3.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g4",
+                "to": "f3",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "e2",
+                "color": "red"
+              }
+            ],
+            "note": "Red is e2, your mating square."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "c1=Q",
+          "moveUci": "c2c1q",
+          "fenBefore": "8/8/8/8/8/5K2/1Qp5/3k4 b - - 5 3",
+          "fenAfter": "8/8/8/8/8/5K2/1Q6/2qk4 w - - 0 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qe2#",
+          "moveUci": "b2e2",
+          "fenBefore": "8/8/8/8/8/5K2/1Q6/2qk4 w - - 0 4",
+          "fenAfter": "8/8/8/8/8/5K2/4Q3/2qk4 b - - 1 4",
+          "acceptedMoves": [
+            "b2e2"
+          ],
+          "coachText": "Black made a queen.\n\nPlay Qe2#.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b2",
+                "to": "e2",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "Checkmate.\n\nAgain, a close king turned the promotion into a mating net.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 8,
+      "sequenceCount": 9,
+      "practiceEligible": true,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "queen-bishop-pawn-9",
+      "name": "Queen vs Bishop Pawn",
+      "techniqueSummary": "Against a bishop pawn on the second rank, taking the pawn can be stalemate: you win only when your king is close enough to break the stalemate or build a mating net.",
+      "distinctnessNote": "With the pawn still on c3, White has time: Qd4 Kb3 Kg7 c2 Qa1 Kc4 Qc1, the dream position with the queen in front of the pawn.",
+      "startFen": "3Q3K/8/8/8/8/2p5/2k5/8 w - - 0 1",
+      "sideToMove": "white",
+      "expectedResult": "win",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "white",
+          "moveSan": "Qd4",
+          "moveUci": "d8d4",
+          "fenBefore": "3Q3K/8/8/8/8/2p5/2k5/8 w - - 0 1",
+          "fenAfter": "7K/8/8/8/3Q4/2p5/2k5/8 b - - 1 1",
+          "acceptedMoves": [
+            "d8e8",
+            "d8f8",
+            "d8g8",
+            "d8e7",
+            "d8f6",
+            "d8g5",
+            "d8h4",
+            "d8d6",
+            "d8d5",
+            "d8d4",
+            "d8c7",
+            "d8b6",
+            "d8a5",
+            "d8c8",
+            "d8b8",
+            "d8a8",
+            "h8h7",
+            "h8g7",
+            "h8g8"
+          ],
+          "coachText": "A new position: the pawn is still on the third rank, so you have more time.\n\nAttack it.\n\nPlay Qd4.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d8",
+                "to": "d4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "black",
+          "moveSan": "Kb3",
+          "moveUci": "c2b3",
+          "fenBefore": "7K/8/8/8/3Q4/2p5/2k5/8 b - - 1 1",
+          "fenAfter": "7K/8/8/8/3Q4/1kp5/8/8 w - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "white",
+          "moveSan": "Kg7",
+          "moveUci": "h8g7",
+          "fenBefore": "7K/8/8/8/3Q4/1kp5/8/8 w - - 2 2",
+          "fenAfter": "8/6K1/8/8/3Q4/1kp5/8/8 b - - 3 2",
+          "acceptedMoves": [
+            "h8h7",
+            "h8g7",
+            "h8g8",
+            "d4b6",
+            "d4a7",
+            "d4d5",
+            "d4e5",
+            "d4f6",
+            "d4g7",
+            "d4f4",
+            "d4e3",
+            "d4g1",
+            "d4d3",
+            "d4d1"
+          ],
+          "coachText": "Black’s king stepped to b3, still next to its pawn.\n\nUse the spare move to bring your king closer.\n\nPlay Kg7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "g7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "black",
+          "moveSan": "c2",
+          "moveUci": "c3c2",
+          "fenBefore": "8/6K1/8/8/3Q4/1kp5/8/8 b - - 3 2",
+          "fenAfter": "8/6K1/8/8/3Q4/1k6/2p5/8 w - - 0 3"
+        },
+        {
+          "ply": 5,
+          "mover": "white",
+          "moveSan": "Qa1",
+          "moveUci": "d4a1",
+          "fenBefore": "8/6K1/8/8/3Q4/1k6/2p5/8 w - - 0 3",
+          "fenAfter": "8/6K1/8/8/8/1k6/2p5/Q7 b - - 1 3",
+          "acceptedMoves": [
+            "d4a1"
+          ],
+          "coachText": "The pawn moved to c2.\n\nTake control of the queening square from the corner.\n\nPlay Qa1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "a1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "c1",
+                "color": "blue"
+              },
+              {
+                "square": "b1",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue shows squares your queen controls on the first rank."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Kc4",
+          "moveUci": "b3c4",
+          "fenBefore": "8/6K1/8/8/8/1k6/2p5/Q7 b - - 1 3",
+          "fenAfter": "8/6K1/8/8/2k5/8/2p5/Q7 w - - 2 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qc1",
+          "moveUci": "a1c1",
+          "fenBefore": "8/6K1/8/8/2k5/8/2p5/Q7 w - - 2 4",
+          "fenAfter": "8/6K1/8/8/2k5/8/2p5/2Q5 b - - 3 4",
+          "acceptedMoves": [
+            "g7f8",
+            "g7g8",
+            "g7h8",
+            "g7h7",
+            "g7h6",
+            "g7g6",
+            "g7f6",
+            "g7f7",
+            "a1a3",
+            "a1a5",
+            "a1b2",
+            "a1e5",
+            "a1f6",
+            "a1c1",
+            "a1e1",
+            "a1f1",
+            "a1g1",
+            "a1h1"
+          ],
+          "coachText": "Black’s king cannot get any closer, so it stepped away to c4.\n\nNow put your queen directly in front of the pawn.\n\nPlay Qc1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a1",
+                "to": "c1",
+                "color": "green"
+              }
+            ]
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "This is the dream position.\n\nYour queen stands in front of the pawn, and Black’s king can never attack it there.\n\nNow you bring your king closer, move by move, and take the pawn.\n\nAs the defender, look for stalemate and the knight promotion; as the attacker, get your king close enough first.",
+      "sequenceId": "queen-bishop-pawn-1",
+      "sequenceIndex": 9,
+      "sequenceCount": 9,
+      "variants": [],
+      "verified": "tablebase"
+    }
+  ]
+}

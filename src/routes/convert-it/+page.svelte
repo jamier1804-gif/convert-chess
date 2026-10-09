@@ -177,6 +177,14 @@
   let moveAnnotations: (MoveAnnotation | null)[] = [];
   let annotationsReady = false;
   let annotationToken = 0;
+  // Eval of the round's final position when the game itself ended there
+  // (mate, stalemate, repetition, 50-move), read off the live game in
+  // finishRound. Stockfish can't score these: with no legal moves it
+  // answers "bestmove (none)" with no score, which used to leave the move
+  // that caused it — usually a capture, e.g. taking a desperado rook into
+  // stalemate — with no badge at all. A FEN-only search also can't see a
+  // repetition, so it would grade the drawing move as still winning.
+  let roundEndCp: number | null = null;
 
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let isSuccess = false;
@@ -445,6 +453,11 @@
     const bestUcis: (string | null)[] = [];
     for (const [positionIndex, posFen] of roundHistoryFens.entries()) {
       if (token !== annotationToken) return;
+      if (positionIndex === roundHistoryFens.length - 1 && roundEndCp !== null) {
+        cps.push(roundEndCp);
+        bestUcis.push(null);
+        continue;
+      }
       try {
         const ev = await evalPosition(posFen, stockfish, { movetimeMs: 350 });
         if (token !== annotationToken) return;
@@ -470,6 +483,11 @@
       const origin = move.uci.slice(0, 2);
       const dest = move.uci.slice(2, 4);
       if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const, bestUci: bestUcis[i] };
+      // Still a forced win (mate score or tablebase win) after the move:
+      // never a mistake. Those numbers are sentinels scaled by distance-to-
+      // zeroing, not pawns — a capture resets that distance, so winning the
+      // rook could otherwise read as a 2-pawn "blunder".
+      if (after * sign >= SENTINEL_CP_FLOOR) return { origin, dest, quality: 'good' as const, bestUci: bestUcis[i] };
       const swing = (after - before) * sign;
       if (swing <= -200) return { origin, dest, quality: 'blunder' as const, bestUci: bestUcis[i] };
       if (swing <= -100) return { origin, dest, quality: 'mistake' as const, bestUci: bestUcis[i] };
@@ -718,6 +736,10 @@
     ) : 0;
     roundOutcome = outcome;
     lastRoundScore = score;
+    roundEndCp = engine.getFen() !== roundHistoryFens[roundHistoryFens.length - 1] ? null
+      : engine.isCheckmate() ? (engine.getFen().split(' ')[1] === 'w' ? -100000 : 100000)
+      : engine.isStalemate() || engine.isDraw() ? 0
+      : null;
     roundResults = [...roundResults, { type: currentType!, outcome, score }];
     totalScore += score;
 

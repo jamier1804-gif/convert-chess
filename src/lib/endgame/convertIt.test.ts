@@ -16,6 +16,7 @@ import {
   CONVERT_TYPE_POOL,
   pickRoundOrder,
   pickFromPool,
+  MIN_START_CP,
   type ConvertType,
   type ConvertPoolEntry,
 } from './convertIt';
@@ -95,6 +96,19 @@ describe('pickFromPool', () => {
   it('returns null on an empty pool', () => {
     expect(pickFromPool('queen-vs-rook', [])).toBeNull();
   });
+
+  it('skips entries that start below MIN_START_CP', () => {
+    const mixed: ConvertPoolEntry[] = [
+      { ...fakePool[0], id: 'low', fen: 'FEN_LOW', startCp: MIN_START_CP - 1, difficulty: 1 },
+      { ...fakePool[0], id: 'ok', fen: 'FEN_OK', startCp: MIN_START_CP, difficulty: 0 },
+    ];
+    for (let i = 0; i < 20; i++) expect(pickFromPool('queen-vs-rook', mixed)!.fen).toBe('FEN_OK');
+  });
+
+  it('still returns something when every entry of a type is below MIN_START_CP', () => {
+    const low: ConvertPoolEntry[] = [{ ...fakePool[0], startCp: 120 }];
+    expect(pickFromPool('queen-vs-rook', low)).not.toBeNull();
+  });
 });
 
 // Sanity-checks the actual shipped pool, not just pickFromPool's own
@@ -120,6 +134,13 @@ describe('static/convert-it-pool.json (the shipped pool)', () => {
     for (const type of CONVERT_TYPE_POOL) {
       const count = pool.filter((e) => e.type === type).length;
       expect(count, `expected at least 1 entry for ${type}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('every archetype has enough entries at or above MIN_START_CP', () => {
+    for (const type of CONVERT_TYPE_POOL) {
+      const count = pool.filter((e) => e.type === type && (e.startCp === null || e.startCp >= MIN_START_CP)).length;
+      expect(count, `expected at least 10 comfortable entries for ${type}`).toBeGreaterThanOrEqual(10);
     }
   });
 

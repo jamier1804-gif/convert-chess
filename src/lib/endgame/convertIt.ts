@@ -169,6 +169,12 @@ export interface ValidatedConvertPosition extends GeneratedConvertPosition {
   moveCap: number;
 }
 
+// The player always starts at least +2.0 up. Real-game positions at +1 to
+// +2 were technically winning but played like an even game against
+// Stockfish — too hard to be fun. Tablebase wins sit on the ±100000 scale
+// and always clear this.
+export const MIN_START_CP = 200;
+
 // Even the easiest accepted entry for an archetype still gets picked
 // sometimes — "occasional easy ones sprinkled in," not zero — just far
 // less often than a hard one. At difficulty 0 an entry's weight is this
@@ -193,8 +199,12 @@ function pickWeightedByDifficulty(entries: ConvertPoolEntry[]): ConvertPoolEntry
 // verified entries — but a static JSON file is still an external input,
 // not a guarantee).
 export function pickFromPool(type: ConvertType, pool: ConvertPoolEntry[]): ValidatedConvertPosition | null {
-  const matches = pool.filter((e) => e.type === type);
-  if (matches.length === 0) return null;
+  const ofType = pool.filter((e) => e.type === type);
+  if (ofType.length === 0) return null;
+  // Below MIN_START_CP is a fair fight more than a conversion — skip those
+  // unless the archetype has nothing else left.
+  const comfortable = ofType.filter((e) => e.startCp === null || e.startCp >= MIN_START_CP);
+  const matches = comfortable.length ? comfortable : ofType;
   const entry = pickWeightedByDifficulty(matches);
   return {
     id: entry.id, fen: entry.fen, playerColor: 'white', preFen: entry.preFen, startCp: entry.startCp,
