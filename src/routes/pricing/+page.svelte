@@ -80,7 +80,7 @@
   });
 
   const FEATURES = [
-    'Every lesson and course test, including new ones as they come out',
+    'Every lesson, including new ones as they come out',
     'A fresh 20-drill training pack from your own games every week',
     'Unlimited runs in all five practice modes',
     'Cancel anytime — no charge in the first 7 days',
@@ -92,7 +92,6 @@
   // src/lib/courses/entitlements.ts and the free week in /api/pack.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in each section', premium: 'Every lesson' },
-    { feature: 'Course tests', free: '—', premium: 'Every course' },
     { feature: 'Weekly training pack', free: 'First week only', premium: 'New pack every week' },
     { feature: 'Practice mode runs', free: '3 a day in each mode', premium: 'Unlimited' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
@@ -199,8 +198,8 @@
     <h3>Why we charge for Premium</h3>
     <p>
       Knowing an endgame rule is not the same as being able to play it. Premium
-      unlocks every lesson and course test, a fresh training pack built from your
-      games every week, and unlimited practice against an engine that fights back.
+      unlocks every lesson, a fresh training pack built from your games every
+      week, and unlimited practice against an engine that fights back.
     </p>
     <p>
       Free accounts get the first two lessons in every section, one free week of

@@ -202,9 +202,7 @@
         markLearnComplete(courseId, progressLineId);
         const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
-        rememberCourseHref(followingLine
-          ? `/courses/${courseId}/${followingLine.id}/learn`
-          : `/courses/${courseId}/practice`);
+        if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
       }
@@ -615,11 +613,9 @@
   // example, so resolve through sequenceId rather than line.id directly.
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
   $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
-  $: nextHref = nextLine
-    ? `/courses/${courseId}/${nextLine.id}/learn`
-    : `/courses/${courseId}/practice`;
   $: courseLibraryHref = course?.trackId ? `/#${course.trackId}` : '/#courses';
-  $: nextLabel = nextLine ? 'Next lesson' : 'Start course test';
+  $: nextHref = nextLine ? `/courses/${courseId}/${nextLine.id}/learn` : courseLibraryHref;
+  $: nextLabel = nextLine ? 'Next lesson' : 'Back to courses';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
   $: hintStageCount = step?.hints?.length ?? 0;
@@ -675,7 +671,7 @@
     <div class="wrap">
       <div class="empty">
         <h1>Unlock this lesson</h1>
-        <p>Premium includes every lesson and course test, a fresh training pack from your games every week, and unlimited practice runs.</p>
+        <p>Premium includes every lesson, a fresh training pack from your games every week, and unlimited practice runs.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>

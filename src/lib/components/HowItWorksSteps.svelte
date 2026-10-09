@@ -18,7 +18,7 @@
     {
       n: '03',
       title: 'Your profile',
-      body: "Every lesson, course test, and training run feeds your profile. It shows which technique needs work and builds a training pack to practise it.",
+      body: "Every lesson and training run feeds your profile. It shows which technique needs work and builds a training pack to practise it.",
       href: '/profile',
       linkLabel: 'See your profile',
     },

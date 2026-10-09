@@ -1,8 +1,8 @@
 // Which lessons a free account can open.
 //
 // The first FREE_LESSONS_PER_TRACK lessons of every homepage section are
-// free, so a free player can try each kind of endgame. Everything else,
-// course tests included, is Premium. "First" follows the homepage order in
+// free, so a free player can try each kind of endgame. Everything else is
+// Premium. "First" follows the homepage order in
 // tracks.json, so reordering a section moves its free lessons with it.
 
 import type { TracksFile } from './types';

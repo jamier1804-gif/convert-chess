@@ -27,8 +27,6 @@ interface CourseResume {
 
 export type CourseProgressMap = Record<string, LineProgress>; // key = `${courseId}.${lineId}`
 
-export const COURSE_PRACTICE_LINE_ID = 'course-practice';
-
 // One-time rename from the pre-track-model course/line ids. Remove once
 // nobody's local storage still has the old keys (there's no way to know
 // that for certain, so this just stays — it's a no-op once migrated).
@@ -84,16 +82,16 @@ export function markLearnComplete(courseId: string, lineId: string): void {
   writeAll(all);
 }
 
-/** Remember the exact lesson/practice destination a learner should resume. */
+/** Remember the exact lesson a learner should resume. */
 export function rememberCourseHref(href: string): void {
   if (!browser) return;
-  if (!/^\/courses\/[^/]+\/(?:[^/]+\/learn|practice)$/.test(href)) return;
+  if (!/^\/courses\/[^/]+\/[^/]+\/learn$/.test(href)) return;
   const resume: CourseResume = { href, at: new Date().toISOString() };
   try { localStorage.setItem(LAST_COURSE_HREF_KEY, JSON.stringify(resume)); } catch { return; }
   import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* ignore */ });
 }
 
-/** Whether this browser has ever started a lesson/practice — drives the
+/** Whether this browser has ever started a lesson — drives the
  *  homepage's "Start Course" vs "Continue Course" label. Deliberately looser
  *  than readLastCourseHref's format check: even a stale/legacy value still
  *  means "not a first-time visitor." */
@@ -114,23 +112,8 @@ export function readLastCourseHref(): string {
     // gained a timestamp for cross-device conflict resolution.
     let href = raw;
     try { href = (JSON.parse(raw) as CourseResume)?.href ?? raw; } catch { /* legacy string */ }
-    return /^\/courses\/[^/]+\/(?:[^/]+\/learn|practice)$/.test(href) ? href : DEFAULT_COURSE_HREF;
+    return /^\/courses\/[^/]+\/[^/]+\/learn$/.test(href) ? href : DEFAULT_COURSE_HREF;
   } catch {
     return DEFAULT_COURSE_HREF;
   }
-}
-
-/** Lines learned (Learn completed) out of `lineIds.length` for one course. */
-export function courseLinesLearned(courseId: string, lineIds: string[]): number {
-  const all = readAll();
-  return lineIds.filter((id) => all[lineProgressKey(courseId, id)]?.learnCompletedAt).length;
-}
-
-export function isCoursePracticeUnlocked(courseId: string, lineIds: string[]): boolean {
-  return courseLinesLearned(courseId, lineIds) === lineIds.length;
-}
-
-export function isCourseComplete(courseId: string, lineIds: string[]): boolean {
-  return isCoursePracticeUnlocked(courseId, lineIds)
-    && !!readLineProgress(courseId, COURSE_PRACTICE_LINE_ID).learnCompletedAt;
 }

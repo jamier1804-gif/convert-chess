@@ -98,7 +98,7 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Every lesson and course test</li>
+            <li>Every lesson</li>
             <li>A fresh training pack from your games every week</li>
             <li>Unlimited runs in every practice mode</li>
           </ul>

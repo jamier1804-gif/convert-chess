@@ -4,7 +4,7 @@
   import '$lib/styles/theme.css';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
-  import { COURSE_PRACTICE_LINE_ID, readLineProgress } from '$lib/courses/progress';
+  import { readLineProgress } from '$lib/courses/progress';
   import type { Course, CourseListing, Line } from '$lib/courses/types';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { isLineUnderReview, type ReviewFlagsManifest } from '$lib/courses/reviewFlags';
@@ -30,7 +30,6 @@
     completed: false,
     underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
   }));
-  let practiceCompleted = false;
   $: courseLocked = $tierState.loaded && !$isPremium;
 
   onMount(async () => {
@@ -46,7 +45,6 @@
           underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
         };
       });
-      practiceCompleted = !!readLineProgress(course.id, COURSE_PRACTICE_LINE_ID).learnCompletedAt;
       phase = 'ready';
     } catch {
       phase = 'not-found';
@@ -127,18 +125,6 @@
           </a>
         {/if}
       {/each}
-
-      <a class="line-row practice-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/practice`} data-sveltekit-reload>
-        <div class="line-board"><MiniBoard fen={course.lines[0]?.startFen ?? 'start'} size={92} /></div>
-        <div class="line-info">
-          <div class="line-name-row">
-            <span class="line-name">Course Test</span>
-            {#if practiceCompleted}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
-          </div>
-          <p class="line-desc">Face every lesson position without guidance. Reveal a hint only when you need one.</p>
-        </div>
-        <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
-      </a>
     </div>
   {/if}
 </div>
@@ -200,7 +186,6 @@
     background: #3a2f14; color: #e0b862; font-size: 0.7rem; font-weight: 800;
     letter-spacing: 0.02em; text-transform: uppercase;
   }
-  .practice-row { border-color: rgba(67,199,106,0.28); }
   .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
   .line-info { min-width: 0; flex: 1; }
   .line-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }

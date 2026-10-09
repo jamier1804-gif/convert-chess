@@ -1,8 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { practiceLines } from './practice';
-import { courseLearnLines } from './learnLines';
 import type { Course, Line } from './types';
 
 const courseDir = resolve(process.cwd(), 'static/courses');
@@ -28,29 +26,6 @@ describe('tablebase lesson gate', () => {
         // scene with a role or practice flag must be verified.
         if (!line.sceneRole && !line.practiceEligible) continue;
         expect(line.verified, `${course.id}/${line.id} uses lesson features but was not tablebase-verified`).toBe('tablebase');
-      }
-    }
-  });
-
-  it('never offers a failed experiment as a practice position', () => {
-    for (const course of courses) {
-      for (const line of course.lines) {
-        if (line.sceneRole === 'experiment') {
-          expect(line.practiceEligible, `${course.id}/${line.id} is an experiment but practice-eligible`).not.toBe(true);
-        }
-      }
-    }
-  });
-
-  it('practises the marked transfer scenes instead of the first demonstration', () => {
-    for (const course of courses) {
-      const guided = courseLearnLines(course);
-      const practised = practiceLines(course, guided);
-      for (const row of guided) {
-        const eligible = course.lines.filter((line) => line.sequenceId === row.sequenceId && line.practiceEligible);
-        if (!row.sequenceId || !eligible.length) continue;
-        for (const line of eligible) expect(practised).toContain(line);
-        if (!row.practiceEligible) expect(practised).not.toContain(row);
       }
     }
   });
