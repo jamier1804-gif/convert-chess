@@ -25,7 +25,6 @@
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
-  import { authedFetch } from '$lib/authedFetch';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { courseLearnLines } from '$lib/courses/learnLines';
   import '$lib/chessground.base.css';
@@ -40,31 +39,26 @@
   // without a route change, when the current Line is one example of a
   // multi-example custom level (see Line.sequenceId in $lib/courses/types).
   let lineId = $page.params.lineId as string;
-  // Temporary authoring mode while the coaching copy is rewritten across
-  // the full catalog. The controls are currently visible to visitors, but
-  // autosave requests are authenticated and restricted to the configured
-  // admin allowlist. Edits autosave to Supabase via
-  // /api/course-copy-overrides (see supabase/20261002_course_copy_overrides.sql
-  // for the schema and the removal plan). When the wording pass is done:
-  // run `node scripts/courses/apply-copy-overrides.mjs <courseId>` to fold
-  // the edits into static/courses/<courseId>.json, then delete this editor
-  // block, the API route, and drop the table.
-  const copyEditMode = true;
 
-  interface StepCopyDraft {
+  // Coaching-copy edits saved earlier through the (now removed) in-page
+  // editor live in Supabase and are layered over the course JSON at load
+  // time. To retire them: run `node scripts/courses/apply-copy-overrides.mjs
+  // <courseId>` to fold them into static/courses/<courseId>.json, then delete
+  // loadCopyOverrides(), the API route, and drop the table.
+  interface StepCopyOverride {
     coachText: string;
     coachPrompt: string;
   }
 
-  interface LineCopyDraft {
-    steps: Record<string, StepCopyDraft>;
+  interface LineCopyOverride {
+    steps: Record<string, StepCopyOverride>;
     completionText?: string;
   }
 
-  interface CourseCopyDraft {
+  interface CourseCopyOverrides {
     version: 1;
     courseId: string;
-    lines: Record<string, LineCopyDraft>;
+    lines: Record<string, LineCopyOverride>;
   }
 
   type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'stage-break' | 'example-complete' | 'complete';
@@ -113,7 +107,7 @@
   let hintLevel = 0;
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
-  let copyDraft: CourseCopyDraft = { version: 1, courseId, lines: {} };
+  let copyOverrides: CourseCopyOverrides = { version: 1, courseId, lines: {} };
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -444,19 +438,12 @@
     showSignInModal();
   }
 
-  // Live, cross-device autosave to Supabase (see onMount's doc comment on
-  // copyEditMode for the full removal plan). One debounce timer per
-  // (line, ply, field) so fast edits to two different boxes never clobber
-  // each other's pending save.
-  const COMPLETION_PLY = 0;
-  const saveTimers = new Map<string, ReturnType<typeof setTimeout>>();
-
-  async function loadCopyDraft() {
+  async function loadCopyOverrides() {
     try {
       const res = await fetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}`);
       if (!res.ok) return;
       const body = await res.json() as { overrides: { lineId: string; ply: number; field: string; value: string }[] };
-      const lines: Record<string, LineCopyDraft> = {};
+      const lines: Record<string, LineCopyOverride> = {};
       for (const row of body.overrides) {
         const existingLine = lines[row.lineId] ?? { steps: {} };
         if (row.field === 'completionText') {
@@ -469,81 +456,15 @@
               [String(row.ply)]: {
                 ...existingLine.steps[String(row.ply)],
                 [row.field]: row.value,
-              } as StepCopyDraft,
+              } as StepCopyOverride,
             },
           };
         }
       }
-      copyDraft = { version: 1, courseId, lines };
-    } catch { /* Offline or the editor API is unreachable — start blank. */ }
+      copyOverrides = { version: 1, courseId, lines };
+    } catch { /* Offline or unreachable — fall back to the course JSON as shipped. */ }
   }
 
-  function saveOverride(targetLineId: string, ply: number, field: string, value: string) {
-    const key = `${targetLineId}:${ply}:${field}`;
-    const existing = saveTimers.get(key);
-    if (existing) clearTimeout(existing);
-    saveTimers.set(key, setTimeout(async () => {
-      saveTimers.delete(key);
-      try {
-        await authedFetch('/api/course-copy-overrides', {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ courseId, lineId: targetLineId, ply, field, value }),
-        });
-      } catch { /* Best-effort — the in-memory draft already holds the edit. */ }
-    }, 1200));
-  }
-
-  function updateStepCopy(field: keyof StepCopyDraft, value: string, targetStep: MainLineStep | null = step) {
-    if (!line || !targetStep) return;
-    const existingLine = copyDraft.lines[line.id] ?? { steps: {} };
-    const existingStep = existingLine.steps[String(targetStep.ply)] ?? {
-      coachText: targetStep.coachText ?? '',
-      coachPrompt: targetStep.coachPrompt ?? '',
-    };
-    copyDraft = {
-      ...copyDraft,
-      lines: {
-        ...copyDraft.lines,
-        [line.id]: {
-          ...existingLine,
-          steps: {
-            ...existingLine.steps,
-            [String(targetStep.ply)]: { ...existingStep, [field]: value },
-          },
-        },
-      },
-    };
-    saveOverride(line.id, targetStep.ply, field, value);
-  }
-
-  function updateCompletionCopy(value: string) {
-    if (!line) return;
-    const existingLine = copyDraft.lines[line.id] ?? { steps: {} };
-    copyDraft = {
-      ...copyDraft,
-      lines: {
-        ...copyDraft.lines,
-        [line.id]: { ...existingLine, completionText: value },
-      },
-    };
-    saveOverride(line.id, COMPLETION_PLY, 'completionText', value);
-  }
-
-  function downloadCopyDraft() {
-    const payload = {
-      ...copyDraft,
-      exportedAt: new Date().toISOString(),
-      guidedLineIds: learnLines.map((candidate) => candidate.id),
-    };
-    const blob = new Blob([`${JSON.stringify(payload, null, 2)}\n`], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = `${courseId}-coaching-copy.json`;
-    anchor.click();
-    URL.revokeObjectURL(url);
-  }
 
   // Loads a Line into the board and starts it. Shared by the initial mount
   // and by continueSequence() (below), which advances to the next example
@@ -612,7 +533,7 @@
 
   onMount(async () => {
     try {
-      void loadCopyDraft();
+      void loadCopyOverrides();
       if (!isFreeCourse(courseId)) {
         await waitForAuth();
         const user = get(currentUser);
@@ -657,15 +578,15 @@
   // ever evaluates once and then goes stale forever. Passing them as
   // visible arguments restores proper reactivity.
   $: step = line?.mainLine[stepIndex] ?? null;
-  $: activeStepDraft = line && step ? copyDraft.lines[line.id]?.steps[String(step.ply)] : undefined;
-  $: activeCoachText = activeStepDraft?.coachText ?? step?.coachText ?? '';
-  $: activeCoachPrompt = activeStepDraft?.coachPrompt ?? step?.coachPrompt ?? '';
-  $: completionCopy = line ? copyDraft.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
+  $: activeStepOverride = line && step ? copyOverrides.lines[line.id]?.steps[String(step.ply)] : undefined;
+  $: activeCoachText = activeStepOverride?.coachText ?? step?.coachText ?? '';
+  $: activeCoachPrompt = activeStepOverride?.coachPrompt ?? step?.coachPrompt ?? '';
+  $: completionCopy = line ? copyOverrides.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
   $: coachText = activeCoachText && step
       ? displayCoachText(activeCoachText, step.moveSan, {
         isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === (line?.sideToMove ?? 'white')),
         isCheckpoint: !!step.checkpointId,
-        includeMovePrompt: !activeStepDraft && !activeCoachPrompt,
+        includeMovePrompt: !activeStepOverride && !activeCoachPrompt,
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
@@ -700,16 +621,16 @@
   $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === (line?.sideToMove ?? 'white')
     ? line.mainLine[reviewIndex]
     : null;
-  $: reviewedStepDraft = line && reviewedPromptStep
-    ? copyDraft.lines[line.id]?.steps[String(reviewedPromptStep.ply)]
+  $: reviewedStepOverride = line && reviewedPromptStep
+    ? copyOverrides.lines[line.id]?.steps[String(reviewedPromptStep.ply)]
     : undefined;
-  $: reviewedCoachTextRaw = reviewedStepDraft?.coachText ?? reviewedPromptStep?.coachText ?? '';
-  $: reviewedCoachPrompt = reviewedStepDraft?.coachPrompt ?? reviewedPromptStep?.coachPrompt ?? '';
+  $: reviewedCoachTextRaw = reviewedStepOverride?.coachText ?? reviewedPromptStep?.coachText ?? '';
+  $: reviewedCoachPrompt = reviewedStepOverride?.coachPrompt ?? reviewedPromptStep?.coachPrompt ?? '';
   $: reviewedCoachText = reviewedCoachTextRaw && reviewedPromptStep
     ? displayCoachText(reviewedCoachTextRaw, reviewedPromptStep.moveSan, {
       isOpeningMove: reviewedPromptStep === line?.mainLine.find((candidate) => candidate.mover === (line?.sideToMove ?? 'white')),
       isCheckpoint: !!reviewedPromptStep.checkpointId,
-      includeMovePrompt: !reviewedStepDraft && !reviewedCoachPrompt,
+      includeMovePrompt: !reviewedStepOverride && !reviewedCoachPrompt,
     })
     : null;
   $: reviewedSlideNumber = line && reviewedPromptStep
@@ -801,7 +722,6 @@
       <div
         class="arena-panel"
         class:arena-panel-active={phase !== 'complete'}
-        class:copy-edit-panel={copyEditMode}
         bind:this={panelEl}
       >
         <div class="lesson-head">
@@ -810,9 +730,6 @@
             {#if line?.sequenceCount}Example {line.sequenceIndex}/{line.sequenceCount} · {/if}{#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
           </span>
         </div>
-        {#if copyEditMode}
-          <span class="copy-mode-badge">Copy edit mode · autosaving live for everyone</span>
-        {/if}
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
           <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
@@ -831,30 +748,6 @@
               {#if reviewedCoachPrompt}<p class="coach-prompt"><strong>{reviewedCoachPrompt}</strong></p>{/if}
             </div>
           </div>
-          {#if copyEditMode && reviewedPromptStep}
-            <div class="copy-editor">
-              <div class="copy-editor-head">
-                <strong>Editing slide {reviewedSlideNumber}</strong>
-                <span>Autosaved</span>
-              </div>
-              <label>
-                <span>Explanation</span>
-                <textarea
-                  rows="6"
-                  value={reviewedCoachTextRaw}
-                  on:input={(event) => updateStepCopy('coachText', event.currentTarget.value, reviewedPromptStep)}
-                ></textarea>
-              </label>
-              <label>
-                <span>Bold instruction</span>
-                <textarea
-                  rows="2"
-                  value={reviewedCoachPrompt}
-                  on:input={(event) => updateStepCopy('coachPrompt', event.currentTarget.value, reviewedPromptStep)}
-                ></textarea>
-              </label>
-            </div>
-          {/if}
         {:else if phase === 'example-complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
@@ -864,22 +757,6 @@
               {/each}
             </div>
           </div>
-          {#if copyEditMode}
-            <div class="copy-editor">
-              <div class="copy-editor-head">
-                <strong>Edit completion message</strong>
-                <span>Autosaved</span>
-              </div>
-              <label>
-                <span>Completion text</span>
-                <textarea
-                  rows="5"
-                  value={completionCopy}
-                  on:input={(event) => updateCompletionCopy(event.currentTarget.value)}
-                ></textarea>
-              </label>
-            </div>
-          {/if}
           <div class="lesson-footer-actions">
             <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
           </div>
@@ -892,25 +769,6 @@
               {/each}
             </div>
           </div>
-          {#if copyEditMode}
-            <div class="copy-editor">
-              <div class="copy-editor-head">
-                <strong>Edit completion message</strong>
-                <span>Autosaved</span>
-              </div>
-              <label>
-                <span>Completion text</span>
-                <textarea
-                  rows="5"
-                  value={completionCopy}
-                  on:input={(event) => updateCompletionCopy(event.currentTarget.value)}
-                ></textarea>
-              </label>
-            </div>
-            {#if !nextLine}
-              <button class="btn btn-primary copy-download-btn" on:click={downloadCopyDraft}>Download all coaching edits</button>
-            {/if}
-          {/if}
           <div class="lesson-footer-actions">
             {#if !$currentUser}
               <button class="btn btn-primary" on:click={promptSaveProgress}>Save progress →</button>
@@ -970,31 +828,6 @@
               {/if}
             </div>
           </div>
-
-          {#if copyEditMode && phase === 'prompt' && step}
-            <div class="copy-editor">
-              <div class="copy-editor-head">
-                <strong>Editing slide {userStepNumber + 1}</strong>
-                <span>Autosaved</span>
-              </div>
-              <label>
-                <span>Explanation</span>
-                <textarea
-                  rows="6"
-                  value={activeCoachText}
-                  on:input={(event) => updateStepCopy('coachText', event.currentTarget.value)}
-                ></textarea>
-              </label>
-              <label>
-                <span>Bold instruction</span>
-                <textarea
-                  rows="2"
-                  value={activeCoachPrompt}
-                  on:input={(event) => updateStepCopy('coachPrompt', event.currentTarget.value)}
-                ></textarea>
-              </label>
-            </div>
-          {/if}
 
           {#if phase === 'refuted'}
             <div class="lesson-footer-actions">
@@ -1066,7 +899,6 @@
   .promotion-cancel { font: 400 2rem/1 'Inter', sans-serif; }
 
   .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; font-family: 'Inter', sans-serif; }
-  .arena-panel.copy-edit-panel { max-height: 85vh; overflow-y: auto; }
 
   .lesson-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; min-width: 0; }
   /* min-width: 0 + overflow-wrap: a flex child's default min-width is its
@@ -1079,11 +911,6 @@
      reads as shifted left on longer-named levels. */
   .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; min-width: 0; overflow-wrap: anywhere; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
-  .copy-mode-badge {
-    align-self: flex-start; color: #e8c85b; background: rgba(232,200,91,0.09);
-    border: 1px solid rgba(232,200,91,0.3); border-radius: 999px; padding: 4px 9px;
-    font-size: 0.62rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase;
-  }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
   .move-nav { display: flex; align-items: center; justify-content: center; gap: 10px; }
@@ -1125,22 +952,6 @@
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-hint strong { color: #e6e3db; }
-
-  .copy-editor {
-    display: flex; flex-direction: column; gap: 10px; padding: 12px;
-    border: 1px solid rgba(232,200,91,0.28); border-radius: 12px; background: #1b1a17;
-  }
-  .copy-editor-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .copy-editor-head strong { color: #f1ede4; font-size: 0.82rem; }
-  .copy-editor-head span { color: #8f8c85; font-size: 0.68rem; }
-  .copy-editor label { display: flex; flex-direction: column; gap: 5px; }
-  .copy-editor label > span { color: #b7b4ac; font-size: 0.7rem; font-weight: 800; }
-  .copy-editor textarea {
-    box-sizing: border-box; width: 100%; resize: vertical; padding: 9px 10px;
-    border: 1px solid #3a3833; border-radius: 8px; outline: none;
-    background: #11110f; color: #f0ede6; font: inherit; font-size: 0.82rem; line-height: 1.45;
-  }
-  .copy-editor textarea:focus { border-color: rgba(232,200,91,0.75); box-shadow: 0 0 0 2px rgba(232,200,91,0.1); }
 
   .hint-btn { align-self: flex-start; }
 
@@ -1192,7 +1003,6 @@
        bubble's bottom edge. */
     .arena-panel:not(.arena-panel-active) { height: auto; min-height: var(--mobile-panel-height); }
     .arena-panel-active { overflow-y: hidden; }
-    .arena-panel-active.copy-edit-panel { overflow-y: auto; }
     .arena-panel-active .lesson-head {
       min-height: 28px; flex-shrink: 0; justify-content: flex-end;
       padding-left: 82px;
@@ -1204,7 +1014,6 @@
       flex: 1 1 auto; min-height: 0; overflow-y: auto;
       overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
-    .arena-panel-active.copy-edit-panel .bubble { flex: 0 0 auto; overflow-y: visible; }
     .arena-panel-active .hint-btn {
       position: absolute; z-index: 1; top: 8px; left: 16px;
       width: auto; padding: 7px 12px;
@@ -1228,9 +1037,7 @@
       overflow: visible;
     }
     .arena-panel,
-    .arena-panel.copy-edit-panel,
     .arena-panel-active,
-    .arena-panel-active.copy-edit-panel,
     .arena-panel:not(.arena-panel-active) {
       height: auto;
       min-height: 0;
@@ -1240,9 +1047,7 @@
       background: #0a0a09;
     }
     .arena-panel,
-    .arena-panel.copy-edit-panel,
     .arena-panel-active,
-    .arena-panel-active.copy-edit-panel,
     .arena-panel:not(.arena-panel-active) { padding-bottom: 68px; }
     .arena-panel .lesson-head {
       min-height: 34px;
@@ -1252,8 +1057,6 @@
     }
     .arena-panel .lesson-name { display: none; }
     .lesson-progress { font-size: 0.82rem; color: #96939c; }
-    .copy-mode-badge,
-    .copy-editor,
     .move-nav { display: none; }
     .lesson-track {
       height: 7px;
@@ -1270,8 +1073,7 @@
       margin-left: 0;
     }
     .bubble,
-    .arena-panel-active .bubble,
-    .arena-panel-active.copy-edit-panel .bubble {
+    .arena-panel-active .bubble {
       display: block;
       flex: none;
       box-sizing: border-box;
@@ -1313,6 +1115,5 @@
       gap: 8px;
     }
     .lesson-footer-actions .btn { width: auto; margin-left: 0; padding: 10px 8px; }
-    .copy-download-btn { display: none; }
   }
 </style>
