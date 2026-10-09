@@ -5,7 +5,7 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
-  import { getDefenderMove, isEngineTopMove, evalPosition } from '$lib/engine/convertDefense';
+  import { getDefenderMove, isEngineTopMove, evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
@@ -185,6 +185,14 @@
   // stalemate — with no badge at all. A FEN-only search also can't see a
   // repetition, so it would grade the drawing move as still winning.
   let roundEndCp: number | null = null;
+  // Evals of positions reached this round, keyed by FEN, filled while the
+  // round is still being played so the review badges are mostly ready the
+  // moment analysis opens: the defender's own search scores every position
+  // after a player move, and the engine evaluates each position the player
+  // has to move from while they think (the worker is idle then anyway).
+  let evalCache = new Map<string, PositionEvalResult>();
+  let prefetchToken = 0;
+  let prefetchFen: string | null = null;
 
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let isSuccess = false;
@@ -389,10 +397,12 @@
     // fails (see enterAnalysisMode).
     roundHistory = [];
     roundHistoryFens = [engine.getFen()];
+    evalCache = new Map();
 
     awaitingOpeningMove = false;
     boardLocked = false;
     engine.enableUserMoves();
+    prefetchPlayerEval();
     roundStartMs = Date.now();
     liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
   }
@@ -439,63 +449,91 @@
     engine.setAutoArrows([]);
   }
 
-  // Evaluate every position the player actually reached (roundHistoryFens)
-  // once, then diff consecutive evals to grade each of the player's own
-  // moves. whiteCp is always from White's perspective, so a Black player's
-  // "good" move shows up as whiteCp getting MORE negative — flip the sign
-  // for a Black round before comparing against the (White-framed) thresholds.
+  // Grade each of the player's own moves by diffing the evals of the
+  // positions before and after it. Most evals are already in evalCache from
+  // the round itself; the rest are searched newest-first, since the move
+  // that lost the win is usually near the end, and each badge appears as
+  // soon as both of its evals are known. whiteCp is always from White's
+  // perspective, so a Black player's "good" move shows up as whiteCp getting
+  // MORE negative — flip the sign for a Black round before comparing
+  // against the (White-framed) thresholds.
   async function classifyRoundMoves() {
     const token = ++annotationToken;
     annotationsReady = false;
     if (!stockfish || roundHistory.length === 0) { moveAnnotations = []; annotationsReady = true; return; }
 
-    const cps: (number | null)[] = [];
-    const bestUcis: (string | null)[] = [];
-    for (const [positionIndex, posFen] of roundHistoryFens.entries()) {
-      if (token !== annotationToken) return;
-      if (positionIndex === roundHistoryFens.length - 1 && roundEndCp !== null) {
-        cps.push(roundEndCp);
-        bestUcis.push(null);
-        continue;
+    const lastIndex = roundHistoryFens.length - 1;
+    const cps: (number | null)[] = roundHistoryFens.map(() => null);
+    const bestUcis: (string | null)[] = roundHistoryFens.map(() => null);
+    const known: boolean[] = roundHistoryFens.map(() => false);
+    moveAnnotations = roundHistory.map(() => null);
+
+    const record = (positionIndex: number, ev: PositionEvalResult | null) => {
+      known[positionIndex] = true;
+      cps[positionIndex] = ev?.whiteCp ?? null;
+      bestUcis[positionIndex] = ev?.uci ?? null;
+      if (positionIndex === 0 && ev) {
+        roundStartMateInN = ev.mateInN;
+        if (analysisIndex === 0) analysisMateInN = ev.mateInN;
       }
-      try {
-        const ev = await evalPosition(posFen, stockfish, { movetimeMs: 350 });
-        if (token !== annotationToken) return;
-        cps.push(ev.whiteCp);
-        bestUcis.push(ev.uci);
-        if (positionIndex === 0) {
-          roundStartMateInN = ev.mateInN;
-          if (analysisIndex === 0) analysisMateInN = ev.mateInN;
-        }
-      } catch {
-        cps.push(null);
-        bestUcis.push(null);
+    };
+
+    // Player moves sit on even plies; ply i is graded from positions i, i+1.
+    const gradeReady = () => {
+      let changed = false;
+      for (let i = 0; i < roundHistory.length; i += 2) {
+        if (moveAnnotations[i] || !known[i] || !known[i + 1]) continue;
+        const annotation = gradeMove(roundHistory[i].uci, cps[i], cps[i + 1], bestUcis[i]);
+        if (annotation) { moveAnnotations[i] = annotation; changed = true; }
+      }
+      if (changed) {
+        moveAnnotations = moveAnnotations;
+        applyMoveAnnotationForIndex(analysisIndex);
+      }
+    };
+
+    const pending: number[] = [];
+    for (const [positionIndex, posFen] of roundHistoryFens.entries()) {
+      if (positionIndex === lastIndex && roundEndCp !== null) {
+        record(positionIndex, { uci: null, whiteCp: roundEndCp, exact: true, dtz: null, mateInN: null });
+      } else if (evalCache.has(posFen)) {
+        record(positionIndex, evalCache.get(posFen)!);
+      } else {
+        pending.push(positionIndex);
       }
     }
-    if (token !== annotationToken) return;
+    gradeReady();
 
-    const sign = roundPlayerColor === 'black' ? -1 : 1;
-    moveAnnotations = roundHistory.map((move, i) => {
-      if (i % 2 !== 0) return null; // odd plies are the defender's automated replies
-      const before = cps[i];
-      const after = cps[i + 1];
-      if (before === null || after === null) return null;
-      const origin = move.uci.slice(0, 2);
-      const dest = move.uci.slice(2, 4);
-      if (move.uci === bestUcis[i]) return { origin, dest, quality: 'best' as const, bestUci: bestUcis[i] };
-      // Still a forced win (mate score or tablebase win) after the move:
-      // never a mistake. Those numbers are sentinels scaled by distance-to-
-      // zeroing, not pawns — a capture resets that distance, so winning the
-      // rook could otherwise read as a 2-pawn "blunder".
-      if (after * sign >= SENTINEL_CP_FLOOR) return { origin, dest, quality: 'good' as const, bestUci: bestUcis[i] };
-      const swing = (after - before) * sign;
-      if (swing <= -200) return { origin, dest, quality: 'blunder' as const, bestUci: bestUcis[i] };
-      if (swing <= -100) return { origin, dest, quality: 'mistake' as const, bestUci: bestUcis[i] };
-      if (swing <= -50) return { origin, dest, quality: 'inaccuracy' as const, bestUci: bestUcis[i] };
-      return { origin, dest, quality: 'good' as const, bestUci: bestUcis[i] };
-    });
+    for (const positionIndex of pending.reverse()) {
+      if (token !== annotationToken) return;
+      let ev: PositionEvalResult | null = null;
+      try {
+        ev = await evalPosition(roundHistoryFens[positionIndex], stockfish, { movetimeMs: 350 });
+      } catch { /* no eval → that move just goes unbadged */ }
+      if (token !== annotationToken) return;
+      if (ev) evalCache.set(roundHistoryFens[positionIndex], ev);
+      record(positionIndex, ev);
+      gradeReady();
+    }
     annotationsReady = true;
-    applyMoveAnnotationForIndex(analysisIndex);
+  }
+
+  function gradeMove(uci: string, before: number | null, after: number | null, bestUci: string | null): MoveAnnotation | null {
+    if (before === null || after === null) return null;
+    const sign = roundPlayerColor === 'black' ? -1 : 1;
+    const origin = uci.slice(0, 2);
+    const dest = uci.slice(2, 4);
+    if (uci === bestUci) return { origin, dest, quality: 'best', bestUci };
+    // Still a forced win (mate score or tablebase win) after the move:
+    // never a mistake. Those numbers are sentinels scaled by distance-to-
+    // zeroing, not pawns — a capture resets that distance, so winning the
+    // rook could otherwise read as a 2-pawn "blunder".
+    if (after * sign >= SENTINEL_CP_FLOOR) return { origin, dest, quality: 'good', bestUci };
+    const swing = (after - before) * sign;
+    if (swing <= -200) return { origin, dest, quality: 'blunder', bestUci };
+    if (swing <= -100) return { origin, dest, quality: 'mistake', bestUci };
+    if (swing <= -50) return { origin, dest, quality: 'inaccuracy', bestUci };
+    return { origin, dest, quality: 'good', bestUci };
   }
 
   // The move that reaches analysisIndex is roundHistory[analysisIndex - 1]
@@ -547,7 +585,10 @@
       analysisEvalPending = false;
       return;
     }
-    stockfish.stop();
+    // Interrupting a review-badge search would cache a cut-short eval, so
+    // only stop once grading is done — until then this request waits behind
+    // at most one 350ms search.
+    if (annotationsReady) stockfish.stop();
 
     // The starting position's eval is already known — it's roundStartCp,
     // the same number the header pill shows, verified offline by the pool
@@ -563,10 +604,15 @@
     if (analysisIndex === 0 && roundStartCp !== null) {
       analysisEvalCp = roundStartCp;
       analysisMateInN = roundStartMateInN;
+    } else if (evalCache.has(fen)) {
+      const ev = evalCache.get(fen)!;
+      analysisEvalCp = ev.whiteCp;
+      analysisMateInN = ev.mateInN;
     } else {
       try {
         const ev = await evalPosition(fen, stockfish, { movetimeMs: 500 });
-        if (token !== analysisEvalToken) return; // superseded by a newer request
+        if (token !== analysisEvalToken) return; // superseded (and maybe cut short by stop())
+        evalCache.set(fen, ev);
         analysisEvalCp = ev.whiteCp;
         analysisMateInN = ev.mateInN;
       } catch {
@@ -643,6 +689,7 @@
     boardLocked = true;
     engine.lockBoard();
     clearLiveTimer();
+    cancelPrefetch();
     playDefenderMove();
   }
 
@@ -661,7 +708,11 @@
     const fenAtRequest = engine.getFen();
     let result;
     try {
-      result = await getDefenderMove(fenAtRequest, stockfish, { movetimeMs: 700 });
+      // evalPosition rather than getDefenderMove (the same search, renamed)
+      // so the full result can be kept for the review badges.
+      const ev = await evalPosition(fenAtRequest, stockfish, { movetimeMs: 700 });
+      evalCache.set(fenAtRequest, ev);
+      result = { uci: ev.uci, attackerCp: ev.whiteCp };
     } catch {
       if (phase === 'playing') { boardLocked = false; engine.enableUserMoves(); resumeClock(); }
       return;
@@ -726,6 +777,32 @@
     boardLocked = false;
     engine.enableUserMoves();
     resumeClock();
+    prefetchPlayerEval();
+  }
+
+  // Grades the position the player is about to move from while they think,
+  // with the same 350ms search classifyRoundMoves would run later. When the
+  // player moves first, cancelPrefetch stops the search so the defender's
+  // reply isn't left queued behind it — a cut-short search is discarded,
+  // never cached, and that position is simply evaluated during review.
+  async function prefetchPlayerEval() {
+    if (!stockfish) return;
+    const fen = engine.getFen();
+    if (evalCache.has(fen)) return;
+    const token = ++prefetchToken;
+    prefetchFen = fen;
+    try {
+      const ev = await evalPosition(fen, stockfish, { movetimeMs: 350 });
+      if (token === prefetchToken) evalCache.set(fen, ev);
+    } catch { /* evaluated during review instead */ }
+    if (token === prefetchToken) prefetchFen = null;
+  }
+
+  function cancelPrefetch() {
+    if (prefetchFen === null) return;
+    prefetchToken += 1;
+    prefetchFen = null;
+    stockfish?.stop();
   }
 
   function finishRound(outcome: RoundOutcome) {

@@ -10,7 +10,7 @@
 // mastery bar (see mastery.ts) instead of each mode's own scoring.
 
 import { classifyEndgame, ENDGAME_CATEGORIES, type EndgameCategory } from '$lib/endgame/categories';
-import { CONVERT_TYPES_BY_CATEGORY, type ConvertType } from '$lib/endgame/convertIt';
+import { CONVERT_TYPES_BY_CATEGORY, MIN_START_CP, type ConvertType } from '$lib/endgame/convertIt';
 import { HOLD_TYPES_BY_CATEGORY, type HoldType } from '$lib/endgame/holdTheDraw';
 import {
   CONVERT_CONCEPT,
@@ -200,7 +200,8 @@ async function loadConvert(category: EndgameCategory): Promise<ConvertDrill[]> {
     extraTypes.length ? loadJson('/pools/convert-extra-pool.json') : Promise.resolve([]),
   ]);
   return [
-    ...main.filter((e) => types.includes(e.type)),
+    // Same +2.0 floor as the Convert It mode (see MIN_START_CP).
+    ...main.filter((e) => types.includes(e.type) && (e.startCp == null || e.startCp >= MIN_START_CP)),
     ...extra.filter((e) => extraTypes.includes(e.type)),
   ].map(toConvertDrill);
 }
