@@ -15,8 +15,6 @@ export interface EmailInput {
   subject: string;
   html: string;
   text: string;
-  /** Extra headers, e.g. List-Unsubscribe on engagement email. */
-  headers?: Record<string, string>;
 }
 
 export interface SendResult {
@@ -42,14 +40,7 @@ export async function sendEmail(input: EmailInput): Promise<SendResult> {
     const res = await fetch(RESEND_API_URL, {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        from,
-        to: input.to,
-        subject: input.subject,
-        html: input.html,
-        text: input.text,
-        ...(input.headers ? { headers: input.headers } : {}),
-      }),
+      body: JSON.stringify({ from, to: input.to, subject: input.subject, html: input.html, text: input.text }),
     });
     if (!res.ok) {
       const body = await res.text().catch(() => '');

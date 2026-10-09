@@ -84,22 +84,6 @@ export function markLearnComplete(courseId: string, lineId: string): void {
   writeAll(all);
 }
 
-export interface CompletedLesson {
-  courseId: string;
-  lessonId: string;
-  completedAt: string;
-}
-
-/** Every finished guided lesson (not the final course-practice run). */
-export function completedLessons(): CompletedLesson[] {
-  return Object.entries(readAll()).flatMap(([key, progress]) => {
-    const dot = key.indexOf('.');
-    const lessonId = key.slice(dot + 1);
-    if (dot <= 0 || !progress?.learnCompletedAt || lessonId === COURSE_PRACTICE_LINE_ID) return [];
-    return [{ courseId: key.slice(0, dot), lessonId, completedAt: progress.learnCompletedAt }];
-  });
-}
-
 /** Remember the exact lesson/practice destination a learner should resume. */
 export function rememberCourseHref(href: string): void {
   if (!browser) return;

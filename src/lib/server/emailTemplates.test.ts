@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { trialEndingEmail, abandonedCheckoutEmail, cancellationFeedbackEmail, reviewsDueEmail } from './emailTemplates';
+import { trialEndingEmail, abandonedCheckoutEmail, cancellationFeedbackEmail } from './emailTemplates';
 
 describe('trialEndingEmail', () => {
   it('says "tomorrow" for one day left, not "in 1 days"', () => {
@@ -40,19 +40,5 @@ describe('cancellationFeedbackEmail', () => {
     const email = cancellationFeedbackEmail({ supportEmail: 'help@example.com' });
     expect(email.html).toContain('help@example.com');
     expect(email.text).toContain('help@example.com');
-  });
-});
-
-describe('reviewsDueEmail', () => {
-  it('names the count, links to /review, and always carries the opt-out', () => {
-    const unsubscribeUrl = 'https://convertchess.com/api/reviews/reminders/unsubscribe?u=x&t=y';
-    const one = reviewsDueEmail({ dueCount: 1, unsubscribeUrl });
-    expect(one.subject).toBe('1 lesson is due for review');
-    const many = reviewsDueEmail({ dueCount: 4, unsubscribeUrl });
-    expect(many.subject).toBe('4 lessons are due for review');
-    for (const part of [many.html, many.text]) {
-      expect(part).toContain('/review');
-      expect(part).toContain(unsubscribeUrl);
-    }
   });
 });

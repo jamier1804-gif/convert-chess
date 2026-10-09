@@ -15,7 +15,6 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
-  import { enrollLessonForReview } from '$lib/reviews/client';
   import { coachParagraphs, displayCoachText } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { isFreeCourse } from '$lib/courses/entitlements';
@@ -186,7 +185,6 @@
         // even while the player is actually sitting on the last example.
         const progressLineId = line.sequenceId ?? lineId;
         markLearnComplete(courseId, progressLineId);
-        enrollLessonForReview(courseId, progressLineId);
         const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         rememberCourseHref(followingLine

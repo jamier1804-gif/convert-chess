@@ -3,6 +3,7 @@ import type { ReplayableEndgame } from '$lib/import/types';
 import {
   assembleDrills,
   carryOverDrills,
+  describeWhen,
   gameDrillFrom,
   interleave,
   isPackExpired,
@@ -144,5 +145,14 @@ describe('progress and expiry', () => {
     const now = new Date('2026-10-09T12:00:00Z');
     expect(isPackExpired({ expiresAt: '2026-10-09T11:00:00Z' }, now)).toBe(true);
     expect(isPackExpired({ expiresAt: '2026-10-10T11:00:00Z' }, now)).toBe(false);
+  });
+});
+
+describe('describeWhen', () => {
+  const now = new Date('2026-10-08T12:00:00.000Z');
+  it('words the gap in days', () => {
+    expect(describeWhen('2026-10-08T06:00:00.000Z', now)).toBe('today');
+    expect(describeWhen('2026-10-09T12:00:00.000Z', now)).toBe('tomorrow');
+    expect(describeWhen('2026-10-15T12:00:00.000Z', now)).toBe('in 7 days');
   });
 });

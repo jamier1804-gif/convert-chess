@@ -69,9 +69,6 @@
     {:else if showStreakAndProfile}
       {#if !inGame}
         <a href="/" class="nav-link home-link" class:active={$page.url.pathname === '/'} aria-current={$page.url.pathname === '/' ? 'page' : undefined}>Home</a>
-        {#if $currentUser}
-          <a href="/review" class="nav-link" class:active={$page.url.pathname === '/review'} aria-current={$page.url.pathname === '/review' ? 'page' : undefined}>Review</a>
-        {/if}
         {#if !$currentUser}
           <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
         {/if}

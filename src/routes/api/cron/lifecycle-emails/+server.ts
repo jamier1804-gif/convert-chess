@@ -1,7 +1,6 @@
 // POST /api/cron/lifecycle-emails — runs the administrative trial-ending
-// reminder and the opt-in "reviews due" reminder (which carries a signed
-// one-click unsubscribe). Other marketing lifecycle sends stay disabled
-// unless a compliant opt-in/unsubscribe system is added for them.
+// reminder. Marketing lifecycle sends stay disabled unless a compliant
+// opt-in/unsubscribe system is added.
 //
 // This app has no paid Render cron add-on, so a free GitHub Actions
 // schedule pings this endpoint every few hours instead (see
@@ -11,7 +10,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
-import { runReviewDueScan, runTrialEndingScan } from '$lib/server/lifecycleEmails';
+import { runTrialEndingScan } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -20,11 +19,5 @@ export const POST: RequestHandler = async ({ request }) => {
   if (request.headers.get('x-cron-secret') !== secret) throw error(401, 'Invalid cron secret');
 
   const trialEnding = await runTrialEndingScan();
-  // Isolated so a reminders problem (e.g. its tables not migrated yet)
-  // can't hide that the trial scan already ran.
-  const reviewsDue = await runReviewDueScan().catch((e: unknown) => {
-    console.error('[cron] review reminder scan failed:', e);
-    return { error: e instanceof Error ? e.message : String(e) };
-  });
-  return json({ ok: true, trialEnding, reviewsDue });
+  return json({ ok: true, trialEnding });
 };

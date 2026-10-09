@@ -34,9 +34,8 @@
   import { REVIEW_PACK_SIZE, recordReviewPackOutcome } from '$lib/training/spacedRepetition';
   import { celebratePersonalBest } from '$lib/confetti';
   import { fetchCurrentPack, recordPackResult } from '$lib/pack/client';
-  import { packProgress } from '$lib/pack/build';
+  import { describeWhen, packProgress } from '$lib/pack/build';
   import type { PackDrill, TrainingPack } from '$lib/pack/types';
-  import { describeDue } from '$lib/reviews/schedule';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -728,7 +727,7 @@
           <div class="mastered-note">
             <strong>Pack finished.</strong>
             {packDone?.correct ?? 0} of {packDone?.total ?? 0} right.
-            {#if pack}Your next pack is ready {describeDue(pack.expiresAt)}.{/if}
+            {#if pack}Your next pack is ready {describeWhen(pack.expiresAt)}.{/if}
           </div>
           <a class="btn btn-primary" href="/pack">See your pack →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>

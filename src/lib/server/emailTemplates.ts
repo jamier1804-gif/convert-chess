@@ -89,24 +89,3 @@ export function cancellationFeedbackEmail(input: { supportEmail: string }): Emai
     ),
   };
 }
-
-export function reviewsDueEmail(input: { dueCount: number; unsubscribeUrl: string }): EmailContent {
-  const reviewUrl = `${SITE_URL}/review`;
-  const lessons = input.dueCount === 1 ? '1 lesson is' : `${input.dueCount} lessons are`;
-  const minutes = Math.max(1, Math.round(input.dueCount * 0.75));
-  return {
-    subject: `${lessons} due for review`,
-    text: `${lessons} due for review on ConvertChess — about ${minutes} min.\n\nA quick review now is what keeps an endgame technique in your games, not just in the lesson.\n\nStart your review: ${reviewUrl}\n\nYou're getting this because you turned on review reminders. Turn them off: ${input.unsubscribeUrl}`,
-    html: wrap(
-      `${lessons} due for review — about ${minutes} min.`,
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">${lessons} due for review</td></tr>
-       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">
-         About ${minutes} min. A quick review now is what keeps an endgame technique in your games, not just in the lesson.
-       </td></tr>
-       <tr><td style="padding-bottom:16px;">${button('Start review', reviewUrl)}</td></tr>
-       <tr><td style="color:#77746d;font-size:0.78rem;line-height:1.5;">
-         You're getting this because you turned on review reminders. <a href="${input.unsubscribeUrl}" style="color:#8a8a83;">Turn them off</a>.
-       </td></tr>`,
-    ),
-  };
-}

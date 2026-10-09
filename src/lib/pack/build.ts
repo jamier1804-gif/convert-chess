@@ -128,3 +128,11 @@ export function packProgress(pack: Pick<TrainingPack, 'drills' | 'results'>) {
 export function isPackExpired(pack: Pick<TrainingPack, 'expiresAt'>, now: Date = new Date()): boolean {
   return Date.parse(pack.expiresAt) <= now.getTime();
 }
+
+/** "today" / "tomorrow" / "in 5 days" for a future date. */
+export function describeWhen(at: string, now: Date = new Date()): string {
+  const days = Math.ceil((Date.parse(at) - now.getTime()) / 86_400_000);
+  if (days <= 0) return 'today';
+  if (days === 1) return 'tomorrow';
+  return `in ${days} days`;
+}

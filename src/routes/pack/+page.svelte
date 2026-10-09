@@ -17,10 +17,9 @@
   import { KIND_LABEL } from '$lib/training/drills';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
-  import { isPackExpired, packProgress } from '$lib/pack/build';
+  import { describeWhen, isPackExpired, packProgress } from '$lib/pack/build';
   import { buildPack, fetchCurrentPack, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
   import { PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
-  import { describeDue } from '$lib/reviews/schedule';
   import '$lib/styles/theme.css';
 
   type Phase = 'loading' | 'form' | 'building' | 'ready' | 'error';
@@ -245,9 +244,9 @@
     </p>
     <p class="lead">
       {#if progress.finished}
-        Done. {progress.correct} of {progress.total} right. Your next pack is ready {describeDue(pack.expiresAt)}.
+        Done. {progress.correct} of {progress.total} right. Your next pack is ready {describeWhen(pack.expiresAt)}.
       {:else}
-        {progress.done} of {progress.total} done. Your next pack is ready {describeDue(pack.expiresAt)}.
+        {progress.done} of {progress.total} done. Your next pack is ready {describeWhen(pack.expiresAt)}.
       {/if}
     </p>
 
