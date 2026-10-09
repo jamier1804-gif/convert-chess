@@ -62,11 +62,11 @@ export const queenBishopPawnScenes = [
       1: paragraphs(
         'A new position: now your king is on b4.',
         'With your king on a4, b4 or c4, this wins.',
-        'Start by putting your queen on the second rank: the pawn then cannot move, because that would expose Black’s king.',
+        'Start by pinning the pawn to Black’s king.',
         'Play Qe2.',
       ),
       3: paragraphs(
-        'Black’s king stepped off the second rank, to b1.',
+        'Black’s king stepped out of the pin, to b1.',
         'Now bring your king closer, but carefully.',
         'Test the most natural square.',
         'Play Kb3.',
@@ -90,7 +90,7 @@ export const queenBishopPawnScenes = [
     startFen: KB4,
     moves: ['e4e2', 'b2b1', 'b4a3', 'c2c1q', 'a3b3', 'b1a1', 'e2a2'],
     coachText: {
-      1: paragraphs('Same position.', 'Queen to the second rank again.', 'Play Qe2.'),
+      1: paragraphs('Same position.', 'Pin the pawn again.', 'Play Qe2.'),
       3: paragraphs(
         'Black’s king stepped to b1 again.',
         'This time, approach from a3.',
@@ -241,10 +241,10 @@ export const queenBishopPawnScenes = [
         'A new position: the same setup, but your king is on g4.',
         'With your king anywhere from g1 to g4, or closer, this wins.',
         'Your king is on this side, so do not let Black’s king run to the short side.',
-        'Line your queen up with the pawn and Black’s king, so the pawn cannot move.',
+        'Pin the pawn.',
         'Play Qb3.',
       ),
-      3: paragraphs('Black’s king stepped to d2.', 'Do the same along the second rank.', 'Play Qb2.'),
+      3: paragraphs('Black’s king stepped to d2.', 'Pin it again, along the second rank.', 'Play Qb2.'),
       5: paragraphs(
         'Black’s king went back to d1, and the pawn threatens to queen.',
         'Ignore it, and bring your king closer.',
@@ -272,7 +272,7 @@ export const queenBishopPawnScenes = [
         'Play Qd4.',
       ),
       3: paragraphs(
-        'Black’s king stepped to b3, still next to its pawn.',
+        'On b2, Black’s king would have left the pawn pinned, so it went to b3 instead.',
         'Use the spare move to bring your king closer.',
         'Play Kg7.',
       ),

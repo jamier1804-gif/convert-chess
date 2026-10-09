@@ -160,7 +160,7 @@
           "acceptedMoves": [
             "e4e2"
           ],
-          "coachText": "A new position: now your king is on b4.\n\nWith your king on a4, b4 or c4, this wins.\n\nStart by putting your queen on the second rank: the pawn then cannot move, because that would expose Black’s king.\n\nPlay Qe2.",
+          "coachText": "A new position: now your king is on b4.\n\nWith your king on a4, b4 or c4, this wins.\n\nStart by pinning the pawn to Black’s king.\n\nPlay Qe2.",
           "visuals": {
             "arrows": [
               {
@@ -189,7 +189,7 @@
           "acceptedMoves": [
             "b4b3"
           ],
-          "coachText": "Black’s king stepped off the second rank, to b1.\n\nNow bring your king closer, but carefully.\n\nTest the most natural square.\n\nPlay Kb3.",
+          "coachText": "Black’s king stepped out of the pin, to b1.\n\nNow bring your king closer, but carefully.\n\nTest the most natural square.\n\nPlay Kb3.",
           "visuals": {
             "arrows": [
               {
@@ -247,7 +247,7 @@
             "e4e2",
             "e4d4"
           ],
-          "coachText": "Same position.\n\nQueen to the second rank again.\n\nPlay Qe2.",
+          "coachText": "Same position.\n\nPin the pawn again.\n\nPlay Qe2.",
           "visuals": {
             "arrows": [
               {
@@ -1041,7 +1041,7 @@
             "c3f3",
             "c3b3"
           ],
-          "coachText": "A new position: the same setup, but your king is on g4.\n\nWith your king anywhere from g1 to g4, or closer, this wins.\n\nYour king is on this side, so do not let Black’s king run to the short side.\n\nLine your queen up with the pawn and Black’s king, so the pawn cannot move.\n\nPlay Qb3.",
+          "coachText": "A new position: the same setup, but your king is on g4.\n\nWith your king anywhere from g1 to g4, or closer, this wins.\n\nYour king is on this side, so do not let Black’s king run to the short side.\n\nPin the pawn.\n\nPlay Qb3.",
           "visuals": {
             "arrows": [
               {
@@ -1073,7 +1073,7 @@
             "b3b2",
             "b3a2"
           ],
-          "coachText": "Black’s king stepped to d2.\n\nDo the same along the second rank.\n\nPlay Qb2.",
+          "coachText": "Black’s king stepped to d2.\n\nPin it again, along the second rank.\n\nPlay Qb2.",
           "visuals": {
             "arrows": [
               {
@@ -1240,7 +1240,7 @@
             "d4d3",
             "d4d1"
           ],
-          "coachText": "Black’s king stepped to b3, still next to its pawn.\n\nUse the spare move to bring your king closer.\n\nPlay Kg7.",
+          "coachText": "On b2, Black’s king would have left the pawn pinned, so it went to b3 instead.\n\nUse the spare move to bring your king closer.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {

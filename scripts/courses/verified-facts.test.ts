@@ -47,4 +47,23 @@ describe('verified course facts', () => {
       fact,
     )).toEqual({ ok: true });
   });
+
+  it('recognises a pin created by the move and accepts the word', () => {
+    const [fact] = buildFacts([{
+      ply: 1, mover: 'white', san: 'Qe2', uci: 'e4e2',
+      fenBefore: '8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1',
+      fenAfter: '8/8/8/8/1K6/8/1kp1Q3/8 b - - 1 1', alternatives: [],
+    }], 'win');
+    expect(fact.move.tactic).toEqual({ type: 'pin', kingSquare: 'b2', pinnedPiece: 'pawn', rearPieceSquare: 'c2' });
+    expect(verifyCoachText('Pin the pawn to the king. Play Qe2.', fact)).toEqual({ ok: true });
+  });
+
+  it('still rejects a pin claim when the move pins nothing', () => {
+    const [fact] = buildFacts([{
+      ply: 1, mover: 'white', san: 'Qb4+', uci: 'e4b4',
+      fenBefore: '8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1',
+      fenAfter: '8/8/8/8/1Q6/8/1kp1K3/8 b - - 1 1', alternatives: [],
+    }], 'win');
+    expect(verifyCoachText('Pin the pawn. Play Qb4+.', fact).issues).toContain('unverified tactic mentioned: "pin"');
+  });
 });

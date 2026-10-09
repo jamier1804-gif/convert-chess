@@ -78,6 +78,39 @@ function skewerAfterMove(game, move) {
   return null;
 }
 
+// The moved line piece pins an enemy piece to its own king: along one of the
+// mover's lines, the first piece met is an enemy non-king and the next is the
+// enemy king.
+function pinAfterMove(game, move) {
+  const lines = { r: [[1, 0], [-1, 0], [0, 1], [0, -1]], b: [[1, 1], [1, -1], [-1, 1], [-1, -1]] };
+  const directions = move.piece === 'q' ? [...lines.r, ...lines.b] : lines[move.piece];
+  if (!directions) return null;
+  const enemyColor = move.color === 'w' ? 'black' : 'white';
+  for (const [df, dr] of directions) {
+    let pinned = null;
+    let file = fileIndex(move.to) + df;
+    let rank = Number(move.to[1]) + dr;
+    while (file >= 0 && file <= 7 && rank >= 1 && rank <= 8) {
+      const target = pieceAt(game, boardSquare(file, rank));
+      if (target) {
+        if (target.color !== enemyColor) break;
+        if (!pinned) {
+          if (target.type === 'king') break;
+          pinned = target;
+        } else {
+          if (target.type === 'king') {
+            return { type: 'pin', kingSquare: target.square, pinnedPiece: pinned.type, rearPieceSquare: pinned.square };
+          }
+          break;
+        }
+      }
+      file += df;
+      rank += dr;
+    }
+  }
+  return null;
+}
+
 function responseKind(previous, current) {
   if (!previous?.move.givesCheck) return null;
   if (current.move.piece === 'king') return 'king-move';
@@ -99,7 +132,7 @@ function buildMoveFact(step) {
     promotedTo: move.promotion ? PIECE_NAMES[move.promotion] : null,
     givesCheck: game.inCheck(),
     givesCheckmate: game.isCheckmate(),
-    tactic: skewerAfterMove(game, move),
+    tactic: skewerAfterMove(game, move) ?? pinAfterMove(game, move),
   };
 }
 
