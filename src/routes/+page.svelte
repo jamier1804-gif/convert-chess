@@ -15,11 +15,6 @@
     readLineProgress,
   } from "$lib/courses/progress";
   import type { TracksFile } from "$lib/courses/types";
-  import { dailyReviewQueue } from "$lib/reviews/schedule";
-  import {
-    enrollCompletedLessons,
-    fetchReviewItems,
-  } from "$lib/reviews/client";
   import { goto } from "$app/navigation";
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
@@ -52,18 +47,6 @@
   let expandedTracks = new Set<string>();
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
-
-  // Signed-in learners with lessons due see a review prompt above the hero
-  // actions. Checked once per visit, after auth settles.
-  let reviewsDue = 0;
-  let reviewsChecked = false;
-  async function loadReviewsDue() {
-    reviewsChecked = true;
-    await enrollCompletedLessons();
-    const items = await fetchReviewItems();
-    reviewsDue = items ? dailyReviewQueue(items).length : 0;
-  }
-  $: if ($currentUser && !reviewsChecked) void loadReviewsDue();
 
   // The weekly pack: a username form in the hero, or the current pack's
   // status once there is one.
@@ -374,46 +357,29 @@
           {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
         </form>
       {/if}
-      {#if reviewsDue > 0}
+      <p class="hero-links">
         <a
-          class="review-due"
-          href="/review"
-          on:click={() => track("review_prompt_clicked", { due: reviewsDue })}
-        >
-          <span
-            ><strong
-              >{reviewsDue}
-              {reviewsDue === 1 ? "lesson" : "lessons"} due for review</strong
-            > · about {Math.max(1, Math.round(reviewsDue * 0.75))} min</span
-          >
-          <span class="review-due-go">Start review →</span>
-        </a>
-      {/if}
-      <div class="hero-actions">
-        <a
-          class="hero-cta"
-          href={continueLearningHref}
+          href={startedCourse ? continueLearningHref : "#courses"}
           on:click={() =>
             track("primary_cta_clicked", {
-              cta: startedCourse ? "continue_course" : "start_course",
-              href: continueLearningHref,
-            })}>{startedCourse ? "Continue Course" : "Start Course"}</a
+              cta: startedCourse ? "continue_course" : "browse_courses",
+            })}>{startedCourse ? "Continue your course" : "Browse courses"}</a
         >
+        <span aria-hidden="true">·</span>
         <a
-          class="hero-secondary"
           href="#practice"
           on:click={() =>
             track("primary_cta_clicked", { cta: "start_training" })}
-          >Start Training</a
+          >Practice modes</a
         >
+        <span aria-hidden="true">·</span>
         <a
-          class="hero-tertiary"
           href="/how-it-works"
           on:click={() =>
             track("secondary_cta_clicked", { cta: "how_it_works" })}
-          >How It Works</a
+          >How it works</a
         >
-      </div>
+      </p>
     </div>
   </section>
 
@@ -716,69 +682,23 @@
       margin-left: 0;
     }
   }
-  .review-due {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    max-width: 520px;
-    margin: 20px auto 0;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    background: rgba(167, 139, 250, 0.1);
-    color: #e6e3db;
-    font-size: 0.9rem;
-    text-decoration: none;
-  }
-  .review-due strong {
-    color: #f2f0ec;
-  }
-  .review-due-go {
-    color: #c4b5fd;
-    font-weight: 850;
-  }
-  .review-due:hover {
-    border-color: rgba(167, 139, 250, 0.6);
-  }
-  .hero-actions {
+  .hero-links {
     display: flex;
     justify-content: center;
-    gap: 12px;
-    margin-top: 20px;
     flex-wrap: wrap;
-  }
-  .hero-cta,
-  .hero-secondary,
-  .hero-tertiary {
-    padding: 13px 18px;
-    border-radius: 11px;
+    gap: 6px 10px;
+    margin: 18px 0 0;
+    color: #5c5a55;
     font-size: 0.9rem;
-    font-weight: 850;
+  }
+  .hero-links a {
+    color: #9a978f;
+    font-weight: 700;
     text-decoration: none;
   }
-  .hero-cta {
-    color: #071009;
-    background: #44cc44;
-  }
-  .hero-secondary {
-    color: #1a0d02;
-    border: 1px solid #ffad55;
-    background: #fb923c;
-  }
-  .hero-secondary:hover {
-    background: #ffa353;
-    border-color: #ffb66c;
-  }
-  .hero-tertiary {
-    color: #d8d5cd;
-    border: 1px solid #34312c;
-    background: transparent;
-  }
-  .hero-tertiary:hover {
-    border-color: #4a4640;
-    color: #fff;
+  .hero-links a:hover {
+    color: #f2f0ec;
+    text-decoration: underline;
   }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
