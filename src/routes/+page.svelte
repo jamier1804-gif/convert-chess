@@ -94,6 +94,11 @@
     cachedFor = null;
     if (!packChecked) pack = null;
   }
+  // Set on mount from the pre-paint flag in app.html. Guests have no pack,
+  // so they get the form at once instead of waiting on auth.
+  let mounted = false;
+  let sessionHint = false;
+  $: showPackSkeleton = !packShown && (($authLoading && sessionHint) || ($currentUser && !packChecked));
   $: packShown = packChecked || (cachedFor !== null && ($authLoading || $currentUser?.id === cachedFor));
   $: packStatus = pack ? packProgress(pack) : null;
   $: packExpired = pack ? isPackExpired(pack) : false;
@@ -281,6 +286,8 @@
 
   onMount(() => {
     track("home_viewed");
+    sessionHint = document.documentElement.classList.contains("cc-session");
+    mounted = true;
     const saved = cachedPack();
     if (saved && !packChecked) {
       cachedFor = saved.userId;
@@ -318,6 +325,8 @@
 </script>
 
 <svelte:head>
+  <!-- Start the course manifest download with the page, not after hydration. -->
+  <link rel="preload" href="/tracks.json" as="fetch" crossorigin="anonymous" />
   <title>ConvertChess — Stop throwing away winning endgames</title>
   <meta
     name="description"
@@ -341,54 +350,21 @@
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
       <p>
-        Learn the techniques that decide real games, then prove you can convert
-        wins and hold draws against an engine that fights back.
+        Build your weekly endgame training pack, learn the techniques that
+        matter, and practise turning winning positions into actual wins.
       </p>
       <div class="hero-dashboard">
-        {#if !packShown && ($authLoading || ($currentUser && !packChecked))}
-          <div class="pack-card pack-card-loading" aria-live="polite" aria-label="Loading your training pack">
+        {#snippet packSkeleton(only = "")}
+          <div class="pack-card pack-card-loading {only}" aria-live="polite" aria-label="Loading your training pack">
             <span class="pack-card-content">
               <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
               <span class="pack-loading-line pack-loading-line-detail" aria-hidden="true"></span>
             </span>
             <span class="pack-loading-action pack-loading-block" aria-hidden="true"></span>
           </div>
-        {:else if resumeHref && !(pack && packStatus && !packExpired)}
-          <a class="pack-card" href={resumeHref}>
-            <span class="pack-card-icon" aria-hidden="true">↻</span>
-            <span class="pack-card-content">
-              <span class="pack-card-head">
-                <strong>Finish building your training pack</strong>
-                <span class="pack-card-count">Paused</span>
-              </span>
-              <span class="pack-card-detail">Pick up where your game scan stopped.</span>
-            </span>
-            <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
-          </a>
-        {:else if pack && packStatus}
-          <div class="pack-card">
-            <span class="pack-card-content">
-              <span class="pack-card-head">
-                <a class="pack-card-title" href="/pack">Weekly Training Pack</a>
-                {#if !packNote}
-                  <span class="pack-card-count">{packStatus.done}/{packStatus.total}</span>
-                {/if}
-              </span>
-              {#if packNote}
-                <span class="pack-card-detail">{packNote}</span>
-              {:else}
-                <span class="pack-progress" aria-hidden="true">
-                  <span style={`width: ${packStatus.total ? (packStatus.done / packStatus.total) * 100 : 0}%`}></span>
-                </span>
-              {/if}
-            </span>
-            <a class="pack-card-go" href={packHref}
-              >{packLocked ? "Go Premium" : packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
-              <span aria-hidden="true">→</span></a
-            >
-          </div>
-        {:else}
-          <form class="pack-form" on:submit|preventDefault={submitPackForm}>
+        {/snippet}
+        {#snippet packForm(only = "")}
+          <form class="pack-form {only}" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
               <span class="pack-card-icon" aria-hidden="true">{PACK_SIZE}</span>
               <div>
@@ -440,6 +416,50 @@
             </div>
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
           </form>
+        {/snippet}
+        <!-- Before hydration, whether the visitor is signed in is unknown: the
+             app.html flag (a stored session) picks the skeleton or the form. -->
+        {#if !mounted}
+          {@render packSkeleton("session-only")}
+          {@render packForm("guest-only")}
+        {:else if showPackSkeleton}
+          {@render packSkeleton()}
+        {:else if resumeHref && !(pack && packStatus && !packExpired)}
+          <a class="pack-card" href={resumeHref}>
+            <span class="pack-card-icon" aria-hidden="true">↻</span>
+            <span class="pack-card-content">
+              <span class="pack-card-head">
+                <strong>Finish building your training pack</strong>
+                <span class="pack-card-count">Paused</span>
+              </span>
+              <span class="pack-card-detail">Pick up where your game scan stopped.</span>
+            </span>
+            <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
+          </a>
+        {:else if pack && packStatus}
+          <div class="pack-card">
+            <span class="pack-card-content">
+              <span class="pack-card-head">
+                <a class="pack-card-title" href="/pack">Weekly Training Pack</a>
+                {#if !packNote}
+                  <span class="pack-card-count">{packStatus.done}/{packStatus.total}</span>
+                {/if}
+              </span>
+              {#if packNote}
+                <span class="pack-card-detail">{packNote}</span>
+              {:else}
+                <span class="pack-progress" aria-hidden="true">
+                  <span style={`width: ${packStatus.total ? (packStatus.done / packStatus.total) * 100 : 0}%`}></span>
+                </span>
+              {/if}
+            </span>
+            <a class="pack-card-go" href={packHref}
+              >{packLocked ? "Go Premium" : packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
+              <span aria-hidden="true">→</span></a
+            >
+          </div>
+        {:else}
+          {@render packForm()}
         {/if}
       </div>
       <nav class="hero-links" aria-label="Homepage shortcuts">
@@ -820,6 +840,10 @@
     box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
     color: #b1aea6;
   }
+  /* Pre-hydration pair: see the cc-session flag in app.html. */
+  .session-only { display: none; }
+  :global(html.cc-session) .session-only { display: flex; }
+  :global(html.cc-session) .guest-only { display: none; }
   .pack-card-loading {
     min-height: 70px;
     pointer-events: none;
@@ -1173,6 +1197,16 @@
     }
     .course-loading-card:nth-child(2) {
       display: none;
+    }
+  }
+  @media (max-width: 560px) {
+    .courses-grid {
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .course-loading-card {
+      min-height: 110px;
+      border-radius: 14px;
     }
   }
 

@@ -232,12 +232,68 @@
     color: #62db84;
   }
 
+  /* Phones: a compact row (thumbnail beside the text) so a whole track fits
+     in a couple of screens instead of one tall card per screen. */
   @media (max-width: 560px) {
     .course-card {
-      flex-direction: column;
+      gap: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      align-items: center;
     }
     .cc-board {
-      align-self: flex-start;
+      border-radius: 6px;
+    }
+    .cc-board :global(.mini-board),
+    .cc-placeholder {
+      width: 84px !important;
+      height: 84px !important;
+    }
+    .cc-placeholder {
+      background-size: 21px 21px;
+      background-position:
+        0 0,
+        10.5px 10.5px;
+    }
+    .cc-body {
+      gap: 4px;
+    }
+    .cc-head {
+      gap: 6px;
+    }
+    .cc-title {
+      font-size: 1rem;
+      line-height: 1.25;
+    }
+    .cc-complete {
+      width: 20px;
+      height: 20px;
+    }
+    .cc-complete svg {
+      width: 13px;
+      height: 13px;
+    }
+    .cc-desc {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .cc-foot {
+      flex-direction: row;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+    .cc-lines,
+    .cc-bar {
+      display: none;
+    }
+    .cc-cta {
+      font-size: 0.82rem;
     }
   }
 </style>

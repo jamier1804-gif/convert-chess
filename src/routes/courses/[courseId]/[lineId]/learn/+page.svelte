@@ -601,6 +601,11 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
+  // Mirrors the bubble's branches: the plain coach copy is the only one
+  // that renders the pinned 'Play X.' line.
+  $: showPlayLine = Boolean(coachText && coachSplit.play)
+    && phase !== 'wrong' && phase !== 'alternative' && phase !== 'auto'
+    && !(phase === 'refuted' && refutedText);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}:${hintLevel}`;
   $: coachScrollKey, void resetCoachScroll();
   $: checkpointLabel = step?.checkpointId
@@ -617,6 +622,13 @@
   $: nextHref = nextLine ? `/courses/${courseId}/${nextLine.id}/learn` : courseLibraryHref;
   $: nextLabel = nextLine ? 'Next lesson' : 'Back to courses';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
+  // Each count names itself: which example of the lesson, and how many of
+  // this example's moves are played.
+  $: progressLabel = [
+    line?.sequenceCount ? `Example ${line.sequenceIndex} of ${line.sequenceCount}` : null,
+    stageProgress.totalStages > 1 ? `Stage ${stageProgress.currentStage} of ${stageProgress.totalStages}` : null,
+    `Moves ${userStepNumber}/${userSteps.length}`,
+  ].filter(Boolean).join(' · ');
   $: isReviewing = reviewIndex !== stepIndex;
   $: hintStageCount = step?.hints?.length ?? 0;
   $: hintButtonLabel = hintLevel < hintStageCount
@@ -735,7 +747,7 @@
         <div class="lesson-head">
           <span class="lesson-name">{line?.name}</span>
           <span class="lesson-progress">
-            {#if line?.sequenceCount}Example {line.sequenceIndex}/{line.sequenceCount} · {/if}{#if stageProgress.totalStages > 1}Stage {stageProgress.currentStage}/{stageProgress.totalStages} · {/if}{userStepNumber} / {userSteps.length}
+            {progressLabel}
           </span>
         </div>
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
@@ -798,7 +810,7 @@
             <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
           </div>
         {:else}
-          <div class="coach-bubble-wrap">
+          <div class="coach-bubble-wrap" class:has-play={showPlayLine}>
             <div
               class="bubble"
               class:bubble-wrong={phase === 'wrong'}
@@ -1150,5 +1162,41 @@
       gap: 8px;
     }
     .lesson-footer-actions .btn { width: auto; margin-left: 0; padding: 10px 8px; }
+
+    /* Board first: the position is what the player acts on, so it sits
+       right under the navbar. During play the coach panel takes exactly the
+       height left below the board and scrolls inside, so nothing is pushed
+       off-screen and there's no dead gap between text and board. */
+    .arena-board-container { order: 1; }
+    .arena-panel { order: 2; }
+    .arena-panel-active {
+      height: max(200px, calc(100vh - var(--mobile-nav-height) - min(100vw, 480px) - max(10px, env(safe-area-inset-bottom, 0px))));
+      height: max(200px, calc(100svh - var(--mobile-nav-height) - min(100vw, 480px) - max(10px, env(safe-area-inset-bottom, 0px))));
+      padding-bottom: 0;
+      gap: 8px;
+    }
+    .arena-panel-active .lesson-track { margin-bottom: 2px; }
+    .arena-panel-active > .bubble,
+    .arena-panel-active .coach-bubble-wrap {
+      flex: 1 1 auto; height: auto; min-height: 0;
+      width: auto; margin: 0 16px;
+    }
+    .arena-panel-active > .bubble { min-height: 0; }
+    .arena-panel-active .coach-bubble-wrap .bubble { min-height: 0; }
+    .arena-panel-active .lesson-footer-actions {
+      position: static; flex-shrink: 0; margin: 0 16px 10px;
+    }
+    /* The instruction stays in view at the foot of the bubble while the
+       explanation above it scrolls, so a short panel never hides what to
+       play. Negative margins cancel the bubble's own padding. */
+    .arena-panel-active .bubble-text p.coach-play {
+      position: sticky; bottom: -16px; z-index: 3;
+      margin: 10px -18px -16px; padding: 10px 18px 12px;
+      background: #1b1a18; border-top: 1px solid #34322e;
+      font-weight: 700;
+    }
+    .coach-bubble-wrap.has-play .coach-scroll-cue {
+      bottom: 46px; height: 40px; padding-top: 16px; border-radius: 0;
+    }
   }
 </style>
