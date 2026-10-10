@@ -11,6 +11,7 @@ import type { EndgameSweepCandidate, Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 import { loadDrillsByContent, sampleDrills } from '$lib/training/drills';
 import { assembleDrills, carryOverDrills, gameDrillFrom, pickWeakness } from './build';
+import { cacheResults } from './cache';
 import { accountKey, candidateId, clearScanProgress, loadScanProgress, saveScanProgress } from './scanCache';
 import { PACK_SIZE, type PackDrill, type PackResult, type SiteMiss, type TrainingPack } from './types';
 
@@ -41,7 +42,10 @@ export async function recordPackResult(packId: string, drillId: string, correct:
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ packId, drillId, correct }),
     });
-    return res.ok ? (await res.json()).results : null;
+    if (!res.ok) return null;
+    const results: Record<string, PackResult> = (await res.json()).results;
+    if (results) cacheResults(packId, results);
+    return results ?? null;
   } catch {
     return null;
   }

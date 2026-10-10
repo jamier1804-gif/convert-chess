@@ -1,5 +1,6 @@
 import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
+import { clearCachedPack } from '$lib/pack/cache';
 import { supabase } from '$lib/supabase';
 import type { User } from '@supabase/supabase-js';
 
@@ -52,6 +53,7 @@ export function showSignInModal(reason: AuthPromptReason = 'default'): void {
 
 export async function signOut(): Promise<void> {
   await supabase.auth.signOut();
+  clearCachedPack();
   localStorage.removeItem('guestMode');
   isGuest.set(false);
   authModalRequested.set(false);

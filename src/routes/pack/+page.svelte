@@ -26,6 +26,7 @@
   import type { Platform } from '$lib/import/types';
   import { describeWhen, isFreeWeekOver, isPackExpired, packProgress } from '$lib/pack/build';
   import { nextPackHref } from '$lib/pack/play';
+  import { cachePack } from '$lib/pack/cache';
   import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
   import { PACK_GAME_SLOTS, PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
   import '$lib/styles/theme.css';
@@ -126,6 +127,8 @@
     track('pack_build_started', { platform: account?.platform ?? null, speeds: account?.speeds ?? [] });
     try {
       pack = await buildPack(account, pack, onBuildProgress, PACK_SIZE);
+      const builder = get(currentUser);
+      if (builder) cachePack(builder.id, pack);
       const games = pack.drills.filter((d) => d.meta.source === 'game').length;
       track('pack_built', { drills: pack.drills.length, from_games: games, weakness: pack.weakness });
       phase = 'ready';
@@ -195,6 +198,7 @@
 
     try {
       pack = await fetchCurrentPack();
+      cachePack(user.id, pack);
     } catch {
       errorText = 'We couldn’t load your training pack. Reload the page to try again.';
       phase = 'error';

@@ -23,6 +23,7 @@
   import { isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
   import { nextPackHref } from "$lib/pack/play";
   import { unfinishedScan } from "$lib/pack/scanCache";
+  import { cachePack, cachedPack } from "$lib/pack/cache";
   import { PACK_SIZE, type TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
 
@@ -63,6 +64,9 @@
   let packSpeeds: PackSpeed[] = ["blitz", "rapid"];
   let packFormError = "";
   let resumeHref: string | null = null;
+  // Whose pack is showing from the browser cache while /api/pack loads, so a
+  // return visit draws the card at once instead of a placeholder.
+  let cachedFor: string | null = null;
   async function loadPack() {
     if (packLoading || packChecked) return;
     packLoading = true;
@@ -74,16 +78,24 @@
         speeds: pending.speeds.join(","),
       })}`;
     }
+    const userId = $currentUser?.id;
     try {
       pack = await fetchCurrentPack();
+      if (userId) cachePack(userId, pack);
     } catch {
-      pack = null;
+      if (cachedFor !== userId) pack = null;
     } finally {
       packChecked = true;
       packLoading = false;
     }
   }
   $: if ($currentUser && !packChecked && !packLoading) void loadPack();
+  // Signed out, or someone else's cache: drop it.
+  $: if (!$authLoading && cachedFor && $currentUser?.id !== cachedFor) {
+    cachedFor = null;
+    if (!packChecked) pack = null;
+  }
+  $: packShown = packChecked || (cachedFor !== null && ($authLoading || $currentUser?.id === cachedFor));
   $: packStatus = pack ? packProgress(pack) : null;
   $: packExpired = pack ? isPackExpired(pack) : false;
   // Guests never load a tier, so they're gated as soon as auth settles.
@@ -271,6 +283,11 @@
 
   onMount(() => {
     track("home_viewed");
+    const saved = cachedPack();
+    if (saved && !packChecked) {
+      cachedFor = saved.userId;
+      pack = saved.pack;
+    }
     continueLearningHref = readLastCourseHref();
     startedCourse = hasCourseProgress();
     const refreshContinueHref = () => {
@@ -330,7 +347,7 @@
         wins and hold draws against an engine that fights back.
       </p>
       <div class="hero-dashboard">
-        {#if $authLoading || ($currentUser && !packChecked)}
+        {#if !packShown && ($authLoading || ($currentUser && !packChecked))}
           <div class="pack-card pack-card-loading" aria-live="polite" aria-label="Loading your training pack">
             <span class="pack-card-content">
               <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
