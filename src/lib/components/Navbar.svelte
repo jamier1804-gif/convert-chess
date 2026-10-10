@@ -293,7 +293,6 @@
 
   @media (max-width: 640px) {
     .navbar { padding: 0 16px; height: 56px; }
-    .nav-right { gap: 10px; }
     /* "Home" is redundant on the homepage and expendable elsewhere when the
        logo already provides the same destination. Keeping it was forcing the
        entire 390px layout wider than the viewport. */
@@ -302,7 +301,22 @@
     .logo-frame { width: 32px; height: 32px; }
     .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
+    /* Free accounts get an extra Upgrade pill; full size it pushed the right
+       side under the wordmark on phone widths. */
+    .nav-right { gap: 8px; }
+    .brand-link { gap: 8px; }
+    .upgrade-pill { padding: 7px 11px; font-size: 0.78rem; }
+    .upgrade-pill svg { display: none; }
     .navbar.navbar-has-compact { display: none; }
     .navbar-compact-mobile { display: flex; }
+  }
+  @media (max-width: 400px) {
+    .brand-text { font-size: 1.12rem; }
+    .logo-frame { width: 28px; height: 28px; }
+    .brand-link { gap: 4px; }
+    .upgrade-pill { padding: 7px 10px; }
+  }
+  @media (max-width: 340px) {
+    .lb-btn { display: none; }
   }
 </style>
