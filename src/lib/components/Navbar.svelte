@@ -125,14 +125,16 @@
     background: #161512;
     border-bottom: 1px solid #2a2a2a;
     flex-shrink: 0;
+    /* Pinned, not inherited: many pages wrap the nav in an Inter container,
+       which changed the wordmark from page to page. This is the homepage's. */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
+  /* Same colour as the normal bar, so the nav looks identical on every page;
+     sticky only changes whether it stays on screen while scrolling. */
   .navbar-sticky {
     position: sticky;
     top: 0;
-    background: rgba(10, 10, 9, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom-color: #1a1917;
     z-index: 10;
   }
 
