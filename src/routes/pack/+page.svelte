@@ -275,27 +275,9 @@
     return `${month} ${day}${suffix}`;
   }
 
-  function sourceLabel(d: PackDrill): string {
-    if (d.meta.source === 'game') return 'From your game';
-    if (d.meta.source === 'site') return 'Retry';
-    return 'Focus drill';
-  }
-
   $: progress = pack ? packProgress(pack) : null;
-  $: fromGames = pack ? pack.drills.filter((d) => d.meta.source === 'game').length : 0;
-  $: fromSite = pack ? pack.drills.filter((d) => d.meta.source === 'site').length : 0;
-  $: focusCount = pack ? pack.drills.filter((d) => d.meta.source === 'focus').length : 0;
-  // "1 from your games, 4 you missed here and 15 on rook endings."
-  $: mixParts = pack
-    ? [
-        fromGames ? `${fromGames} from your own games` : null,
-        fromSite ? `${fromSite} you missed here` : null,
-        focusCount ? `${focusCount} on ${CATEGORY_LABEL[pack.weakness].toLowerCase()}, your weakest endgame type` : null,
-      ].filter((p): p is string => !!p)
-    : [];
-  $: mixText = mixParts.length > 1
-    ? `${mixParts.slice(0, -1).join(', ')} and ${mixParts[mixParts.length - 1]}`
-    : mixParts[0] ?? '';
+  $: nextIndex = pack ? pack.drills.findIndex((d) => !pack?.results[d.id]) : -1;
+  let showDrills = false;
 </script>
 
 <svelte:head>
@@ -415,32 +397,32 @@
 
   {:else if phase === 'ready' && pack && progress}
     <section class="pack-hero">
-      <span class="eyebrow">Weekly training pack</span>
-      <div class="pack-title-row">
-        <div>
-          <h1>This week’s training pack</h1>
-          <p class="pack-summary">{progress.total} drills picked for you: {mixText}.</p>
-        </div>
-        <div class="progress-count">
-          <strong>{progress.done}</strong><span>/ {progress.total}</span>
-          <small>complete</small>
-        </div>
+      <h1>This week’s training pack</h1>
+      <div class="big-count" aria-label={`${progress.done} of ${progress.total} drills done`}>
+        <strong>{progress.done}</strong><span>/ {progress.total}</span>
       </div>
-      <div class="progress-track" aria-label={`${progress.done} of ${progress.total} drills complete`}>
-        <span style={`width: ${progress.total ? (progress.done / progress.total) * 100 : 0}%`}></span>
-      </div>
-      <div class="pack-actions">
-        {#if !progress.finished}
-          <a class="cta" href={nextPackHref(pack)}>{progress.done ? 'Continue' : 'Start'} drill {progress.done + 1} <span aria-hidden="true">→</span></a>
-        {:else}
-          <span class="pack-complete">✓ Training pack complete · {progress.correct} of {progress.total} correct</span>
-        {/if}
-        <span class="pack-refresh">{$isPremium ? 'New pack' : 'Free week ends'} {describeWhen(pack.expiresAt)}</span>
-        <button type="button" class="account-link" on:click={changeAccount}>
-          {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} · ${pack.username}` : 'Add your games'}
-          <span>{pack.username ? 'Change username' : 'Connect username'}</span>
+      <ol class="dots" style={`--n: ${pack.drills.length}`} aria-hidden="true">
+        {#each pack.drills as d, i (d.id)}
+          {@const result = pack.results[d.id]}
+          <li class:ok={result?.correct} class:bad={result && !result.correct} class:next={!result && i === nextIndex}></li>
+        {/each}
+      </ol>
+      {#if !progress.finished}
+        <a class="cta" href={nextPackHref(pack)}>{progress.done ? 'Continue' : 'Start'} <span aria-hidden="true">→</span></a>
+      {:else}
+        <p class="pack-complete">Done · {progress.correct} of {progress.total} correct</p>
+      {/if}
+      <p class="pack-meta">
+        <span>{$isPremium ? 'New pack' : 'Free week ends'} {describeWhen(pack.expiresAt)}</span>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="meta-link" on:click={changeAccount}>
+          {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}: ${pack.username}` : 'Add your games'}
         </button>
-      </div>
+        <span aria-hidden="true">·</span>
+        <button type="button" class="meta-link" aria-expanded={showDrills} on:click={() => (showDrills = !showDrills)}>
+          {showDrills ? 'Hide drills' : 'See drills'}
+        </button>
+      </p>
       {#if !$isPremium}
         <p class="upsell">
           This is your free week.
@@ -449,24 +431,14 @@
       {/if}
     </section>
 
-    <details class="drill-details">
-      <summary>
-        <span>
-          <strong>Your {progress.total}-drill lineup</strong>
-          <small>See the modes and where each position came from</small>
-        </span>
-        <span class="details-action">View all <span aria-hidden="true">↓</span></span>
-      </summary>
-      <ol class="drills">
+    {#if showDrills}
+      <ol class="drills drill-list">
         {#each pack.drills as d, i (d.id)}
           {@const result = pack.results[d.id]}
           <li data-kind={d.kind} class:completed={!!result}>
             <span class="drill-num">{i + 1}</span>
             <span class="drill-text">
-              <span class="drill-topline">
-                <strong>{KIND_LABEL[d.kind]}</strong>
-                <span class="source-pill" class:game-source={d.meta.source === 'game'}>{sourceLabel(d)}</span>
-              </span>
+              <strong>{KIND_LABEL[d.kind]}</strong>
               <span class="muted">{sourceText(d)}</span>
             </span>
             <span class="drill-mark" class:ok={result?.correct} class:bad={result && !result.correct}>
@@ -475,7 +447,7 @@
           </li>
         {/each}
       </ol>
-    </details>
+    {/if}
   {/if}
 </main>
 
@@ -582,19 +554,6 @@
   .stages li.done .stage-mark { border-color: #43c76a; color: #43c76a; }
   .stages li.current .stage-mark { border-color: #f2f0ec; }
 
-  .pack-hero {
-    position: relative;
-    overflow: hidden;
-    padding: 28px;
-    border: 1px solid #2c2b27;
-    border-radius: 20px;
-    background:
-      radial-gradient(circle at 92% 0%, rgba(68, 204, 68, 0.11), transparent 33%),
-      linear-gradient(145deg, #191815, #11110f);
-    box-shadow:
-      0 22px 60px rgba(0, 0, 0, 0.24),
-      inset 0 1px rgba(255, 255, 255, 0.025);
-  }
   .eyebrow {
     display: block;
     color: #65f58c;
@@ -604,117 +563,66 @@
     text-transform: uppercase;
     text-shadow: 0 0 12px rgba(68, 204, 68, 0.38);
   }
-  .pack-title-row {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    margin-top: 9px;
+  .pack-hero {
+    box-sizing: border-box;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 36px 28px 30px;
+    border: 1px solid #2c2b27;
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(68, 204, 68, 0.1), transparent 45%),
+      linear-gradient(145deg, #191815, #11110f);
+    text-align: center;
   }
-  .pack-title-row h1 { margin-bottom: 7px; font-size: clamp(2rem, 5vw, 2.7rem); }
-  .pack-summary { max-width: 54ch; margin: 0; color: #a8a49c; font-size: 0.95rem; line-height: 1.5; }
-  .progress-count {
-    flex: 0 0 auto;
+  .pack-hero h1 { margin: 0; font-size: 1.35rem; }
+  .big-count { margin-top: 18px; color: #f5f3ee; line-height: 1; }
+  .big-count strong { font-size: 4.2rem; font-weight: 900; letter-spacing: -0.04em; }
+  .big-count span { margin-left: 6px; color: #77746d; font-size: 1.4rem; font-weight: 800; }
+  .dots {
     display: grid;
-    grid-template-columns: auto auto;
-    align-items: baseline;
-    column-gap: 4px;
-    text-align: right;
-  }
-  .progress-count strong { color: #f5f3ee; font-size: 2rem; line-height: 1; }
-  .progress-count > span { color: #77746d; font-size: 0.9rem; font-weight: 800; }
-  .progress-count small {
-    grid-column: 1 / -1;
-    margin-top: 4px;
-    color: #77746d;
-    font-size: 0.63rem;
-    font-weight: 800;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-  .progress-track {
-    height: 7px;
-    margin-top: 24px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #292823;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
-  }
-  .progress-track span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #43c76a, #72f495);
-    box-shadow: 0 0 12px rgba(68, 204, 68, 0.7);
-    transition: width 0.3s ease;
-  }
-  .pack-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 16px;
-    margin-top: 22px;
-  }
-  .pack-actions .cta {
-    margin: 0;
-    border: 1px solid #65f58c;
-    background: #57e07c;
-    box-shadow: 0 0 18px rgba(68, 204, 68, 0.2);
-  }
-  .pack-actions .cta:hover {
-    background: #72f495;
-    box-shadow: 0 0 22px rgba(68, 204, 68, 0.34);
-  }
-  .pack-complete { color: #72f495; font-size: 0.88rem; font-weight: 800; }
-  .pack-refresh { color: #77746d; font-size: 0.8rem; font-weight: 700; }
-  .account-link {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 8px 10px;
-    border: 0;
-    border-radius: 9px;
-    background: transparent;
-    color: #85827a;
-    font: inherit;
-    font-size: 0.75rem;
-    cursor: pointer;
-  }
-  .account-link span { color: #b8b5ae; font-weight: 800; }
-  .account-link:hover { background: #22211e; color: #aaa79f; }
-  .drill-details {
-    margin-top: 24px;
-    border: 1px solid #292824;
-    border-radius: 14px;
-    background: #131210;
-    overflow: hidden;
-  }
-  .drill-details summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 16px 18px;
-    cursor: pointer;
+    grid-template-columns: repeat(var(--n), minmax(0, 14px));
+    justify-content: center;
+    gap: 6px;
+    margin: 22px 0 26px;
+    padding: 0;
     list-style: none;
   }
-  .drill-details summary::-webkit-details-marker { display: none; }
-  .drill-details summary > span:first-child { display: flex; flex-direction: column; gap: 3px; }
-  .drill-details summary strong { color: #e6e3db; font-size: 0.9rem; }
-  .drill-details summary small { color: #77746d; font-size: 0.72rem; }
-  .details-action {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    color: #72f495;
-    font-size: 0.75rem;
-    font-weight: 850;
-    white-space: nowrap;
+  .dots li { aspect-ratio: 1; border-radius: 50%; background: #2e2d29; }
+  .dots li.ok { background: #57e07c; box-shadow: 0 0 8px rgba(68, 204, 68, 0.45); }
+  .dots li.bad { background: #f87171; }
+  .dots li.next { background: transparent; box-shadow: inset 0 0 0 2px #e6e3db; }
+  .pack-hero .cta {
+    margin: 0;
+    min-width: 220px;
+    padding: 15px 28px;
+    font-size: 1.05rem;
+    box-shadow: 0 0 18px rgba(68, 204, 68, 0.2);
   }
-  .details-action span { display: inline-block; transition: transform 0.16s ease; }
-  .drill-details[open] .details-action span { transform: rotate(180deg); }
+  .pack-complete { margin: 0; color: #72f495; font-size: 1rem; font-weight: 800; }
+  .pack-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    margin: 20px 0 0;
+    color: #77746d;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .meta-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #a8a49c;
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .meta-link:hover { color: #e6e3db; }
+  .pack-hero .upsell { margin-top: 16px; }
+  .drills.drill-list { max-width: 560px; margin: 16px auto 0; padding: 0; }
   .drills {
     display: grid;
     grid-template-columns: 1fr;
@@ -783,14 +691,10 @@
 
   @media (max-width: 700px) {
     .wrap { padding: 30px 16px 56px; }
-    .pack-hero { padding: 21px; }
-    .pack-title-row { gap: 14px; }
-    .pack-actions { align-items: flex-start; flex-direction: column; }
+    .pack-hero { padding: 28px 18px 24px; }
     .drills { grid-template-columns: 1fr; }
   }
   @media (max-width: 430px) {
-    .pack-title-row { flex-direction: column; }
-    .progress-count { text-align: left; }
-    .pack-actions .cta { width: 100%; box-sizing: border-box; text-align: center; }
+    .pack-hero .cta { width: 100%; box-sizing: border-box; min-width: 0; }
   }
 </style>

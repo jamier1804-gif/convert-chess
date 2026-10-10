@@ -20,9 +20,8 @@
   import { goto } from "$app/navigation";
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
-  import { describeWhen, isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
+  import { isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
   import { nextPackHref } from "$lib/pack/play";
-  import { CATEGORY_LABEL } from "$lib/endgame/categories";
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { PACK_SIZE, type TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
@@ -93,20 +92,17 @@
   $: packHref = packLocked
     ? "/pricing"
     : pack && packStatus && !packExpired && !packStatus.finished ? nextPackHref(pack) : "/pack";
-  $: packFromGames = pack ? pack.drills.filter((d) => d.meta.source === "game").length : 0;
-  $: packDetail = !pack || !packStatus
+  // The card is just progress + one button; a short note replaces the
+  // progress bar only when there's no pack in progress to show.
+  $: packNote = !pack || !packStatus
     ? ""
     : packLocked
-      ? "Your free week is over. Premium builds a fresh pack from your games every week."
+      ? "Your free week is over."
       : packExpired
-      ? "Your new drills are ready to build."
-      : packStatus.finished
-        ? `Done · ${packStatus.correct} of ${packStatus.total} correct · ${$isPremium ? "new pack" : "free week ends"} ${describeWhen(pack.expiresAt)}`
-        : [
-            packFromGames ? `${packFromGames} from your games` : null,
-            `${CATEGORY_LABEL[pack.weakness]} focus`,
-            `${$isPremium ? "new pack" : "free week ends"} ${describeWhen(pack.expiresAt)}`,
-          ].filter(Boolean).join(" · ");
+        ? "Your new pack is ready."
+        : packStatus.finished
+          ? `Done · ${packStatus.correct} of ${packStatus.total} correct`
+          : "";
 
   function togglePackSpeed(speed: PackSpeed) {
     packSpeeds = packSpeeds.includes(speed)
@@ -355,29 +351,27 @@
             <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
           </a>
         {:else if pack && packStatus}
-          <a class="pack-card" href={packHref}>
+          <div class="pack-card">
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <strong>This week’s training pack</strong>
-                {#if !packExpired}
-                  <span class="pack-card-count">{packStatus.done} / {packStatus.total}</span>
+                <a class="pack-card-title" href="/pack">Weekly pack</a>
+                {#if !packNote}
+                  <span class="pack-card-count">{packStatus.done} of {packStatus.total} done</span>
                 {/if}
               </span>
-              {#if !packExpired}
+              {#if packNote}
+                <span class="pack-card-detail">{packNote}</span>
+              {:else}
                 <span class="pack-progress" aria-hidden="true">
                   <span style={`width: ${packStatus.total ? (packStatus.done / packStatus.total) * 100 : 0}%`}></span>
                 </span>
               {/if}
-              <span class="pack-card-detail">{packDetail}</span>
             </span>
-            <span class="pack-card-go"
+            <a class="pack-card-go" href={packHref}
               >{packLocked ? "Go Premium" : packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
-              <span aria-hidden="true">→</span></span
+              <span aria-hidden="true">→</span></a
             >
-          </a>
-          {#if !packExpired && !packStatus.finished}
-            <a class="pack-overview-link" href="/pack">See this week’s drills</a>
-          {/if}
+          </div>
         {:else}
           <form class="pack-form" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
@@ -810,11 +804,6 @@
       linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
     box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
     color: #b1aea6;
-    text-decoration: none;
-    transition:
-      border-color 0.16s ease,
-      background 0.16s ease,
-      transform 0.16s ease;
   }
   .pack-card-loading {
     min-height: 70px;
@@ -878,17 +867,20 @@
     align-items: center;
     gap: 10px;
   }
-  .pack-card-head strong {
+  .pack-card-title {
     color: #f2f0ec;
     font-size: 1.02rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .pack-card-title:hover {
+    color: #72f495;
   }
   .pack-card-count {
-    padding: 3px 7px;
-    border-radius: 999px;
-    background: #23231f;
+    margin-left: auto;
     color: #aaa79f;
-    font-size: 0.67rem;
-    font-weight: 800;
+    font-size: 0.8rem;
+    font-weight: 700;
     white-space: nowrap;
   }
   .pack-card-detail {
@@ -898,7 +890,7 @@
   }
   .pack-progress {
     width: 100%;
-    height: 3px;
+    height: 5px;
     margin-top: 2px;
     overflow: hidden;
     border-radius: 999px;
@@ -922,22 +914,11 @@
     font-size: 0.88rem;
     font-weight: 850;
     white-space: nowrap;
-  }
-  .pack-card:hover {
-    border-color: rgba(101, 245, 140, 0.45);
-    background: rgba(13, 16, 12, 0.76);
-    transform: translateY(-1px);
-  }
-  .pack-overview-link {
-    display: inline-block;
-    margin-top: 10px;
-    color: #8f8c85;
-    font-size: 0.78rem;
-    font-weight: 700;
     text-decoration: none;
+    transition: background 0.16s ease;
   }
-  .pack-overview-link:hover {
-    color: #72f495;
+  .pack-card-go:hover {
+    background: #72f495;
   }
   @media (max-width: 520px) {
     .pack-submit {
