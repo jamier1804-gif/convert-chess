@@ -3,6 +3,7 @@
   import GameCard from "$lib/components/GameCard.svelte";
   import CourseCard from "$lib/components/CourseCard.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
+  import Footer from "$lib/components/Footer.svelte";
   import SpeedIcon from "$lib/components/SpeedIcon.svelte";
   import { authLoading, currentUser } from "$lib/stores/auth";
   import { track } from "$lib/analytics";
@@ -554,14 +555,7 @@
     </div>
   </section>
 
-  <footer class="app-footer">
-    <div class="footer-links">
-      <a href="/privacy">Privacy Policy</a>
-      <a href="/terms">Terms of Service</a>
-      <a href="/support">Support</a>
-    </div>
-    <div class="footer-copy">© 2026 ConvertChess. All rights reserved.</div>
-  </footer>
+  <Footer />
 </div>
 
 <style>
@@ -1272,28 +1266,6 @@
     color: #e6e3db;
   }
 
-  .app-footer {
-    border-top: 1px solid #1a1917;
-    padding: 26px 4px;
-    margin-top: 44px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: #747169;
-    font-size: 0.8rem;
-    font-weight: 500;
-  }
-  .footer-links {
-    display: flex;
-    gap: 24px;
-  }
-  .footer-links a {
-    color: inherit;
-    text-decoration: none;
-  }
-  .footer-links a:hover {
-    color: #8f8c85;
-  }
 
   @media (max-width: 640px) {
     .page-root {
@@ -1307,16 +1279,6 @@
     }
     .arcade-grid {
       gap: 14px;
-    }
-    .app-footer {
-      flex-direction: column;
-      gap: 18px;
-      text-align: center;
-    }
-    .footer-links {
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 16px;
     }
   }
 </style>

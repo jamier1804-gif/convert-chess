@@ -2,6 +2,7 @@
   import { page } from '$app/stores';
   import { browser } from '$app/environment';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { readGameStats, type GameStatDetail } from '$lib/skill/gameStats';
   import '$lib/styles/theme.css';
@@ -152,6 +153,7 @@
       {/if}
     {/if}
   </main>
+  <Footer />
 </div>
 
 <style>

@@ -3,6 +3,7 @@
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import { userId as myUserId } from '$lib/stores/progress';
   import { GAMES } from '$lib/data/skills';
   import '$lib/styles/theme.css';
@@ -123,6 +124,7 @@
       </section>
     {/if}
   </main>
+  <Footer />
 </div>
 
 <style>

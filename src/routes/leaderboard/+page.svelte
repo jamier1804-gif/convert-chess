@@ -4,6 +4,7 @@
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import { userId, userName, avatarPiece, customAvatarUrl } from '$lib/stores/progress';
   import { GAMES } from '$lib/data/skills';
   import '$lib/styles/theme.css';
@@ -390,6 +391,7 @@
     </div>
 
   </main>
+  <Footer />
 </div>
 
 <style>

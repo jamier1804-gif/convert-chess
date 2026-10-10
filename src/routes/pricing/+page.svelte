@@ -4,6 +4,7 @@
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import { onMount } from 'svelte';
   import { track, anonymousId } from '$lib/analytics';
   import { getAnalyticsConsent } from '$lib/consent';
@@ -221,6 +222,7 @@
       <dd>Yes — you keep Premium access until the end of the period you've paid for, then drop back to Free.</dd>
     </dl>
   </section>
+  <Footer />
 </div>
 
 <style>

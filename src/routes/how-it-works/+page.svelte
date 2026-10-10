@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import HowItWorksSteps from '$lib/components/HowItWorksSteps.svelte';
   import { track } from '$lib/analytics';
   import '$lib/styles/theme.css';
@@ -45,6 +46,7 @@
       on:click={() => track('primary_cta_clicked', { cta: 'start_training', source: 'how_it_works' })}
     >Start training free →</a>
   </section>
+  <Footer />
 </div>
 
 <style>

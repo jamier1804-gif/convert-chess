@@ -15,6 +15,7 @@
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
@@ -477,6 +478,8 @@
     </details>
   {/if}
 </main>
+
+<Footer />
 
 <style>
   .wrap {

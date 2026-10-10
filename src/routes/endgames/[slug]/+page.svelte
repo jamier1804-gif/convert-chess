@@ -1,5 +1,6 @@
 <script lang="ts">
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { track } from '$lib/analytics';
   import { onMount } from 'svelte';
@@ -54,6 +55,7 @@
       <a href={p.relatedTraining.href}>{p.relatedTraining.label}</a>
     </div>
   </section>
+  <Footer />
 </div>
 
 <style>

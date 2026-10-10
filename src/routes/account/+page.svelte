@@ -6,6 +6,7 @@
   import { onMount } from 'svelte';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import { currentUser, authLoading, signOut } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
@@ -115,6 +116,7 @@
       <p class="muted">Loading…</p>
     {/if}
   </main>
+  <Footer />
 </div>
 
 <style>

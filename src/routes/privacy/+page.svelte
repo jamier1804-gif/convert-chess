@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import { getAnalyticsConsent, setAnalyticsConsent, type ConsentState } from '$lib/consent';
   import '$lib/styles/theme.css';
 
@@ -175,6 +176,7 @@
       <p>Questions or requests: <a href="mailto:support@convertchess.com">support@convertchess.com</a></p>
     </section>
   </main>
+  <Footer />
 </div>
 
 <style>

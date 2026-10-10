@@ -3,6 +3,7 @@
   import { page } from '$app/stores';
   import '$lib/styles/theme.css';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { readLineProgress } from '$lib/courses/progress';
   import type { Course, CourseListing, Line } from '$lib/courses/types';
@@ -127,6 +128,7 @@
       {/each}
     </div>
   {/if}
+  <Footer />
 </div>
 
 <style>
