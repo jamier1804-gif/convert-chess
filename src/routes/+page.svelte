@@ -101,6 +101,9 @@
   $: showPackSkeleton = !packShown && (($authLoading && sessionHint) || ($currentUser && !packChecked));
   $: packShown = packChecked || (cachedFor !== null && ($authLoading || $currentUser?.id === cachedFor));
   $: packStatus = pack ? packProgress(pack) : null;
+  // The homepage's first free lesson; the course list until the manifest loads.
+  $: firstFreeHref =
+    trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)?.href ?? "#courses";
   $: packExpired = pack ? isPackExpired(pack) : false;
   // Guests never load a tier, so they're gated as soon as auth settles.
   $: lessonsGated = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
@@ -415,6 +418,11 @@
               <button class="pack-submit" type="submit">Build my training pack →</button>
             </div>
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
+            <p class="pack-how">
+              Just your username: no password, nothing to connect. We scan your
+              recent public games (up to 100) for endgames that went wrong and build this
+              week’s {PACK_SIZE} drills around them.
+            </p>
           </form>
         {/snippet}
         <!-- Before hydration, whether the visitor is signed in is unknown: the
@@ -465,11 +473,11 @@
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
-          href={startedCourse ? continueLearningHref : "#courses"}
+          href={startedCourse ? continueLearningHref : firstFreeHref}
           on:click={() =>
             track("primary_cta_clicked", {
-              cta: startedCourse ? "continue_course" : "browse_courses",
-            })}>{startedCourse ? "Continue your course" : "Browse courses"}</a
+              cta: startedCourse ? "continue_course" : "free_lesson",
+            })}>{startedCourse ? "Continue your course" : "Try a free lesson"}</a
         >
         <a
           class="hero-link hero-link-practice"
@@ -821,6 +829,12 @@
     background: #72f495;
     box-shadow: 0 0 18px rgba(68, 204, 68, 0.34);
     transform: translateY(-1px);
+  }
+  .pack-how {
+    margin: 12px 0 0;
+    color: #8f8c85;
+    font-size: 0.82rem;
+    line-height: 1.45;
   }
   .pack-form-error {
     margin: 10px 0 0;

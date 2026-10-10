@@ -238,6 +238,12 @@
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let isSuccess = false;
   let isFailed = false;
+  // Retry from the slip: after a blunder the player can rewind to the
+  // position before the losing move and play on. The round's first result
+  // already stands (score, stats, pack grade, leaderboard); a retry is
+  // practice only and never adds points.
+  let slipFen: string | null = null;
+  let retrying = false;
   // True only for the brief window where the opponent's opening move is
   // being played before the player gets control — distinct from boardLocked
   // during normal defender replies, so the UI can say "Black moves first"
@@ -412,6 +418,8 @@
     pendingPlayerUci = null;
     pendingFenBefore = null;
     elapsedMs = 0;
+    slipFen = null;
+    retrying = false;
 
     // Open with the opponent's own move already played, so the position the
     // player first sees is one where black has just moved — which side is
@@ -872,6 +880,21 @@
 
   function finishRound(outcome: RoundOutcome) {
     clearLiveTimer();
+    // The losing move is the player's last one: still pending if it ended
+    // the game itself (stalemate), otherwise already in the log.
+    slipFen = outcome === 'blundered' ? pendingFenBefore ?? moveLog[moveLog.length - 1]?.fenBefore ?? null : null;
+
+    if (retrying) {
+      roundOutcome = outcome;
+      lastRoundScore = 0;
+      playSound(outcome === 'converted' ? 'success' : 'fail');
+      isSuccess = outcome === 'converted';
+      isFailed = outcome !== 'converted';
+      phase = 'round-end';
+      if (outcome === 'converted') engine.lockBoard();
+      else enterAnalysisMode();
+      return;
+    }
 
     const score = currentConfig ? computeConvertRoundScore(
       outcome === 'converted' ? 'converted' : 'failed', elapsedMs, moveCount, currentTimeLimitSecs, currentMoveCap,
@@ -917,6 +940,35 @@
     } else {
       enterAnalysisMode();
     }
+  }
+
+  function retryFromSlip() {
+    const at = slipFen ? roundHistoryFens.lastIndexOf(slipFen) : -1;
+    if (at < 0 || at % 2 !== 0) return;
+    exitAnalysisMode();
+    // History alternates player/defender from index 0, so the position
+    // before the slip (player to move) sits at an even index.
+    roundHistory = roundHistory.slice(0, at);
+    roundHistoryFens = roundHistoryFens.slice(0, at + 1);
+    moveLog = moveLog.slice(0, at / 2);
+    moveCount = at / 2;
+    pendingPlayerSan = null;
+    pendingPlayerUci = null;
+    pendingFenBefore = null;
+    roundOutcome = null;
+    isSuccess = false;
+    isFailed = false;
+    retrying = true;
+    track('convert_it_retry_from_slip', { move: moveCount + 1 });
+    engine.loadFen(roundHistoryFens[at]);
+    engine.syncBoard();
+    phase = 'playing';
+    boardLocked = false;
+    engine.enableUserMoves();
+    // The clock carries on from where the round stopped.
+    roundStartMs = Date.now() - elapsedMs;
+    resumeClock();
+    prefetchPlayerEval();
   }
 
   function nextRound() {
@@ -1138,11 +1190,17 @@
           against real Stockfish inside the move and time budget. Throw the
           advantage away and the round ends right there.
         </p>
+        <p class="ci-intro">
+          The number by the board is your starting advantage in pawns:
+          +4.9 means about five pawns up. A converted round scores 50 points,
+          plus up to 100 more for finishing fast and in few moves. Let the win
+          slip and you can retry from just before the mistake, for practice.
+        </p>
 
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if roundReady}
           <div class="ci-tag-row">
-            <div class="ci-type-tag" title={currentConfig?.label ?? ''}>
+            <div class="ci-type-tag" title={roundStartCp !== null ? "Your starting advantage, in pawns, by the engine's count" : currentConfig?.label ?? ''}>
               {#if roundStartCp !== null}
                 {#if phase === 'round-end' && analysisMode}
                   <!-- The live eval bar next to the board tracks whatever
@@ -1152,9 +1210,9 @@
                        reads as a bug (an inconsistent eval) rather than
                        what it is: the round's starting advantage vs the
                        current line's eval. -->
-                  Started {formatStartedEval(roundStartCp * povSign, roundStartMateInN === null ? null : roundStartMateInN * povSign)}
+                  Started at {formatStartedEval(roundStartCp * povSign, roundStartMateInN === null ? null : roundStartMateInN * povSign)}
                 {:else}
-                  {formatEvalBarCp(roundStartCp * povSign)}
+                  Advantage {formatEvalBarCp(roundStartCp * povSign)}
                 {/if}
               {:else}
                 {currentConfig?.label ?? "You're winning"}
@@ -1221,8 +1279,17 @@
           {#if packPlay && packGameMoveNote(packPlay.drill)}
             <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
           {/if}
-          {#if !packPlay}
-            <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+          {#if retrying}
+            <p class="ci-round-note">{roundOutcome === 'converted' ? 'Converted on the retry.' : ''} Retries are practice: no points.</p>
+          {:else if !packPlay}
+            {#if roundOutcome === 'converted'}
+              <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
+            {:else}
+              <p class="ci-round-note">No points: only converted rounds score.</p>
+            {/if}
+          {/if}
+          {#if roundOutcome === 'blundered' && slipFen && timeRemainingSecs > 0}
+            <button class="ci-secondary" on:click={retryFromSlip}>Retry from before the slip</button>
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
@@ -1347,6 +1414,9 @@
   }
   .ci-lichess:hover { border-color: #5a5852; color: #fff; }
 
+  .ci-round-note { text-align: center; font-size: 0.8rem; color: #9a978f; margin: 8px 0 0; }
+  .ci-secondary { margin-top: 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid #fb923c66; background: none; color: #fdba74; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+  .ci-secondary:hover { background: #fb923c14; }
   .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #fb923c; margin-top: 8px; }
   .ci-round-score span { font-size: 0.9rem; color: #9a978f; }
   .ci-spacer { flex: 1; min-height: 8px; }
@@ -1428,6 +1498,8 @@
     .round-end-panel .ci-round-score { font-size: 1.3rem; line-height: 1; margin-top: 1px; }
     .round-end-panel .ci-spacer { display: none; }
     .round-end-panel .ci-primary { padding: 8px 12px; font-size: 0.82rem; }
+    .round-end-panel .ci-secondary { margin-top: 4px; padding: 7px 10px; font-size: 0.78rem; }
+    .round-end-panel .ci-round-note { font-size: 0.72rem; margin: 2px 0 0; }
   }
 
   @media (max-width: 640px) {

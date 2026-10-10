@@ -130,14 +130,14 @@
         class="toggle-btn"
         class:active={billing === 'monthly'}
         onclick={() => chooseBilling('monthly')}
-      >Monthly</button>
+      >Monthly <span class="toggle-price">{price.monthly.amount}</span></button>
       <button
         role="tab"
         aria-selected={billing === 'yearly'}
         class="toggle-btn"
         class:active={billing === 'yearly'}
         onclick={() => chooseBilling('yearly')}
-      >Yearly <span class="save-pill">save {yearlySavings}%</span></button>
+      >Yearly <span class="toggle-price">{price.yearly.amount}</span> <span class="save-pill">save {yearlySavings}%</span></button>
     </div>
   </header>
 
@@ -146,9 +146,10 @@
       <h2>Premium</h2>
       {#if billing === 'monthly'}
         <p class="price"><span class="amount">{price.monthly.amount}</span><span class="cadence">/month</span></p>
+        <p class="effective">or {price.yearly.amount}/year — save {yearlySavings}%</p>
       {:else}
         <p class="price"><span class="amount">{price.yearly.amount}</span><span class="cadence">/year</span></p>
-        <p class="effective">{price.yearly.effective}</p>
+        <p class="effective">{price.yearly.effective} · or {price.monthly.amount} billed monthly</p>
       {/if}
     </div>
 
@@ -170,10 +171,13 @@
       class="cta"
       disabled={loading}
       onclick={() => startTrial(billing)}
-    >{loading ? 'Starting…' : 'Start free trial'}</button>
+    >{loading ? 'Starting…' : 'Start 7-day free trial'}</button>
 
     <p class="fineprint">
-      Card required for trial. You won't be charged until day 8 — cancel any time before then for free.
+      You won't be charged until day 8 — cancel any time before then for free. The trial asks for a card.
+    </p>
+    <p class="free-alt">
+      Not ready to add a card? <a href="/">Start on the free plan</a>: no card, no time limit.
     </p>
   </section>
 
@@ -249,6 +253,12 @@
     transition: all 120ms;
   }
   .toggle-btn.active { background: #1c2a10; color: #c8d8a0; }
+  .toggle-price { font-weight: 800; color: inherit; }
+  .free-alt {
+    text-align: center; color: #9a9a93;
+    font-size: 0.88rem; margin: 10px 0 0;
+  }
+  .free-alt a { color: #c8d8a0; font-weight: 700; }
   .save-pill {
     background: #44cc44; color: #0a0a09;
     font-size: 0.7rem; font-weight: 800; padding: 2px 7px;
