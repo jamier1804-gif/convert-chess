@@ -6,8 +6,11 @@
   import { createEventDispatcher } from 'svelte';
   import type { GameDef } from '$lib/data/skills';
 
-  export let game: GameDef;
+  export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
+  export let rulesTitle = 'How to play';
+  /** Tighter spacing on phones, for intros with more to say than a mode's. */
+  export let compact = false;
   export let bestLabel: string | null = null;
   export let bestSubLabel = 'Best score';
   export let playLabel = 'Play';
@@ -27,7 +30,7 @@
 </script>
 
 <div class="intro" style="--accent: {game.accent}">
-  <div class="intro-card">
+  <div class="intro-card" class:compact>
     <div class="intro-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         {@html game.icon}
@@ -39,7 +42,7 @@
 
     {#if rules.length}
       <div class="intro-rules">
-        <span class="intro-rules-title">How to play</span>
+        <span class="intro-rules-title">{rulesTitle}</span>
         <ul>
           {#each rules as r}
             <li><span class="bullet" aria-hidden="true"></span>{r}</li>
@@ -85,6 +88,8 @@
     border-radius: 22px; padding: 34px 30px 26px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
   }
+  /* The card scrolls when content runs long; nothing in it should squash. */
+  .intro-card > * { flex-shrink: 0; }
   .intro-icon {
     width: 74px; height: 74px; border-radius: 19px; margin-bottom: 16px;
     display: flex; align-items: center; justify-content: center; color: var(--accent);
@@ -135,5 +140,16 @@
     .intro { padding: 16px; }
     .intro-card { max-height: calc(100dvh - 32px); padding: 26px 20px 22px; }
     .intro-name { font-size: 1.7rem; }
+    .compact { padding: 20px 18px 16px; }
+    .compact .intro-icon { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 10px; }
+    .compact .intro-icon svg { width: 26px; height: 26px; }
+    .compact .intro-name { font-size: 1.45rem; }
+    .compact .intro-obj { font-size: 0.88rem; margin-bottom: 14px; }
+    .compact .intro-rules { margin-bottom: 14px; }
+    .compact .intro-rules ul { gap: 7px; }
+    .compact .intro-rules li { font-size: 0.85rem; line-height: 1.4; }
+    .compact .intro-controls { margin-bottom: 14px; }
+    .compact .intro-play { padding: 14px; }
+    .compact .intro-back { margin-top: 10px; }
   }
 </style>

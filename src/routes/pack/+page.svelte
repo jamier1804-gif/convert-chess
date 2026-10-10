@@ -17,10 +17,11 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
+  import GameIntro from '$lib/components/GameIntro.svelte';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
-  import { CATEGORY_LABEL } from '$lib/endgame/categories';
+  import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
   import { KIND_LABEL } from '$lib/training/drills';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
@@ -280,6 +281,65 @@
   }
 
   $: progress = pack ? packProgress(pack) : null;
+  // The start screen shown each time the pack opens, like a practice mode's.
+  let showIntro = true;
+  const PACK_INTRO = {
+    name: 'Weekly Training Pack',
+    accent: '#43c76a',
+    icon: '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    objective: `${PACK_SIZE} drills built around the endgames you get wrong.`,
+  };
+
+  const capitalise = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+  function weaknessName(category: EndgameCategory): string {
+    return category === 'other' ? 'mixed-material endings' : CATEGORY_LABEL[category].toLowerCase();
+  }
+
+  function introRules(p: TrainingPack, premium: boolean): string[] {
+    const onWeakness = p.drills.filter((d) => d.meta.category === p.weakness).length;
+    const games = p.drills.filter((d) => d.meta.source === 'game').length;
+    const site = p.drills.filter((d) => d.meta.source === 'site').length;
+    const total = p.drills.length;
+    const share = onWeakness === total ? ' Every drill here works on it.' : onWeakness ? ` ${onWeakness} of these ${total} drills work on it.` : '';
+    const rules = [
+      `Your biggest weakness last week was ${weaknessName(p.weakness)}, across your games and the practice modes.${share}`,
+    ];
+    const mix = [
+      games ? `${games} ${games === 1 ? 'comes' : 'come'} from your own games, where a win or draw slipped away.` : null,
+      site ? `${site} ${site === 1 ? 'is a position' : 'are positions'} you missed in the practice modes.` : null,
+    ].filter((line): line is string => !!line);
+    if (mix.length) rules.push(mix.join(' '));
+    rules.push(
+      games
+        ? 'Only your first try counts. Miss one from your games and it comes back next week.'
+        : 'Only your first try counts.',
+    );
+    const when = describeWhen(p.expiresAt);
+    rules.push(
+      premium
+        ? `${capitalise(when)} we rescan your games and practice-mode runs and build next week’s pack around what’s costing you most.`
+        : `Your free week ends ${when}. Premium rescans your games and practice-mode runs every week for a fresh pack.`,
+    );
+    return rules;
+  }
+
+  function startFromIntro() {
+    if (!pack || !progress) return;
+    if (progress.finished) {
+      showIntro = false;
+      showDrills = true;
+      return;
+    }
+    track('pack_intro_started', { done: progress.done });
+    void goto(nextPackHref(pack));
+  }
+
+  function seeDrills() {
+    showIntro = false;
+    showDrills = true;
+  }
+
   $: nextIndex = pack ? pack.drills.findIndex((d) => !pack?.results[d.id]) : -1;
   let showDrills = false;
 </script>
@@ -400,6 +460,36 @@
     <button class="cta" on:click={() => location.reload()}>Try again</button>
 
   {:else if phase === 'ready' && pack && progress}
+    {#if showIntro}
+      <GameIntro
+        game={PACK_INTRO}
+        rules={introRules(pack, $isPremium)}
+        rulesTitle="This week"
+        compact
+        playLabel={progress.finished ? 'See your drills' : progress.done ? 'Continue' : 'Start'}
+        backHref="/"
+        backLabel="Back to home"
+        on:start={startFromIntro}
+      >
+        <p class="intro-count">
+          {#if progress.finished}<strong>{progress.correct}/{progress.total}</strong> correct
+          {:else}<strong>{progress.done}/{progress.total}</strong> done{/if}
+        </p>
+        <ol class="dots intro-dots" style={`--n: ${pack.drills.length}`} aria-hidden="true">
+          {#each pack.drills as d, i (d.id)}
+            {@const result = pack.results[d.id]}
+            <li class:ok={result?.correct} class:bad={result && !result.correct} class:next={!result && i === nextIndex}></li>
+          {/each}
+        </ol>
+        <p class="pack-meta intro-meta">
+          <button type="button" class="meta-link" on:click={changeAccount}>
+            {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}: ${pack.username}` : 'Add your games'}
+          </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="meta-link" on:click={seeDrills}>See all drills</button>
+        </p>
+      </GameIntro>
+    {/if}
     <section class="pack-hero">
       <h1>This week’s training pack</h1>
       <div class="big-count" aria-label={`${progress.done} of ${progress.total} drills done`}>
@@ -626,6 +716,10 @@
   }
   .meta-link:hover { color: #e6e3db; }
   .pack-hero .upsell { margin-top: 16px; }
+  .intro-count { margin: 0 0 10px; color: #8f8c85; font-size: 0.85rem; font-weight: 700; }
+  .intro-count strong { color: #72f495; font-size: 1.15rem; font-weight: 900; }
+  .intro-dots { margin: 0 0 12px; grid-template-columns: repeat(var(--n), minmax(0, 12px)); gap: 5px; }
+  .intro-meta { margin: 0; }
   .drills.drill-list { max-width: 560px; margin: 16px auto 0; padding: 0; }
   .drills {
     display: grid;

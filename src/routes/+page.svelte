@@ -21,7 +21,6 @@
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
   import { isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
-  import { nextPackHref } from "$lib/pack/play";
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { cachePack, cachedPack } from "$lib/pack/cache";
   import { PACK_SIZE, type TrainingPack } from "$lib/pack/types";
@@ -101,9 +100,8 @@
   // Guests never load a tier, so they're gated as soon as auth settles.
   $: lessonsGated = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
   $: packLocked = $tierState.loaded && isFreeWeekOver(pack, $isPremium);
-  $: packHref = packLocked
-    ? "/pricing"
-    : pack && packStatus && !packExpired && !packStatus.finished ? nextPackHref(pack) : "/pack";
+  // Always via /pack, whose intro box explains the week before the first drill.
+  $: packHref = packLocked ? "/pricing" : "/pack";
   // The card is just progress + one button; a short note replaces the
   // progress bar only when there's no pack in progress to show.
   $: packNote = !pack || !packStatus
@@ -371,9 +369,9 @@
           <div class="pack-card">
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <a class="pack-card-title" href="/pack">Weekly pack</a>
+                <a class="pack-card-title" href="/pack">Weekly Training Pack</a>
                 {#if !packNote}
-                  <span class="pack-card-count">{packStatus.done} of {packStatus.total} done</span>
+                  <span class="pack-card-count">{packStatus.done}/{packStatus.total}</span>
                 {/if}
               </span>
               {#if packNote}
