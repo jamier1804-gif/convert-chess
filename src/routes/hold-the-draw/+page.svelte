@@ -1126,7 +1126,7 @@
     /* Was a bare 85vh — on a narrow, tall phone that renders far wider
        than the actual viewport ("zoomed in"). Fill the real width instead. */
     .arena-board-container {
-      width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
+      width: 100%; height: auto; aspect-ratio: 1; padding: 8px;
       order: 2; min-width: 0; touch-action: none; overflow-anchor: none;
     }
     .ci-board-row { height: auto; }

@@ -1390,7 +1390,7 @@
        ("zoomed in"). width:100%/aspect-ratio lets it fill the actual
        available width instead. */
     .arena-board-container {
-      width: 100%; height: auto; aspect-ratio: 1; padding: 12px;
+      width: 100%; height: auto; aspect-ratio: 1; padding: 8px;
       order: 2; min-width: 0; touch-action: none; overflow-anchor: none;
     }
     .ci-board-row { height: auto; gap: 8px; }

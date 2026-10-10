@@ -1837,6 +1837,9 @@
       touch-action: none;
       overflow-anchor: none;
     }
+    /* Same 8px frame as the other modes; the desktop 20/24px made this
+       board visibly smaller on phones. */
+    .board-wrapper { padding: 8px; }
     .arena-panel {
       height: var(--mobile-panel-height);
       max-height: var(--mobile-panel-height);

@@ -1069,14 +1069,14 @@
     .arena-panel:not(.arena-panel-active) {
       height: auto;
       min-height: 0;
-      padding: 12px 0 10px;
+      padding: 8px 0 10px;
       gap: 10px;
       overflow: visible;
       background: #0a0a09;
     }
     .arena-panel,
     .arena-panel-active,
-    .arena-panel:not(.arena-panel-active) { padding-bottom: 68px; }
+    .arena-panel:not(.arena-panel-active) { padding-bottom: 58px; }
     .arena-panel .lesson-head {
       min-height: 34px;
       padding: 0 16px 0 104px;
@@ -1088,11 +1088,11 @@
     .move-nav { display: none; }
     .lesson-track {
       height: 7px;
-      margin: 0 16px 12px;
+      margin: 0 16px 10px;
       background: #2b2b2e;
     }
     .arena-panel-active .hint-btn {
-      top: 10px;
+      top: 6px;
       left: 16px;
       padding: 7px 14px;
       border-color: #343438;

@@ -566,11 +566,12 @@
             <span class="mr-chip mr-chip-defender">+ defending {DEFENDER_PIECE_LABEL[currentDefenderPiece]}</span>
           {/if}
         </div>
-        <div class="mr-timer">{(elapsedMs / 1000).toFixed(1)}s</div>
-        <div class="mr-moves">Move {moveCount} / {currentConfig.moveCap}</div>
-        {#if boardLocked}
-          <div class="mr-thinking">Bot is thinking…</div>
-        {/if}
+        <div class="mr-clock">
+          <div class="mr-timer">{(elapsedMs / 1000).toFixed(1)}s</div>
+          <div class="mr-moves">Move {moveCount} / {currentConfig.moveCap}</div>
+          <!-- Always rendered so the clock doesn't shift each bot move. -->
+          <div class="mr-thinking" class:hidden={!boardLocked}>Bot is thinking…</div>
+        </div>
 
       {:else if phase === 'round-end' && currentConfig}
         <div class="mr-outcome" class:good={roundOutcome === 'mated'} class:bad={roundOutcome !== 'mated'}>
@@ -652,7 +653,9 @@
     font-variant-numeric: tabular-nums; text-align: center; margin-top: 8px;
   }
   .mr-moves { font-size: 0.85rem; color: #9a978f; text-align: center; }
+  .mr-clock { display: flex; flex-direction: column; gap: 14px; }
   .mr-thinking { font-size: 0.8rem; color: #7a776f; text-align: center; font-style: italic; }
+  .mr-thinking.hidden { visibility: hidden; }
 
   .mr-primary {
     border: none; background: #fb7185; color: #0a0a09;
@@ -720,7 +723,7 @@
       margin: 0 auto; overflow-anchor: none;
     }
     .arena-board-container {
-      width: 100%; height: auto; aspect-ratio: 1; order: 2;
+      width: 100%; height: auto; aspect-ratio: 1; padding: 8px; order: 2;
       min-width: 0; touch-action: none; overflow-anchor: none;
     }
     .arena-panel {
@@ -737,6 +740,10 @@
     .arena-panel:not(.round-end-panel) .mr-chip { padding: 2px 8px; font-size: 0.66rem; }
     .arena-panel:not(.round-end-panel) .mr-timer { font-size: 2.3rem; margin-top: 1px; }
     .arena-panel:not(.round-end-panel) .mr-moves { font-size: 0.72rem; }
+    /* Centre the clock in the space under the chips instead of pinning it to the top. */
+    .arena-panel:not(.round-end-panel) .mr-clock { margin: auto 0; gap: 6px; }
+    .arena-panel:not(.round-end-panel) .mr-clock { position: relative; }
+    .arena-panel:not(.round-end-panel) .mr-thinking { position: absolute; top: calc(100% + 6px); left: 0; right: 0; }
     .arena-panel.round-end-panel {
       padding: 9px 12px;
       gap: 5px;
