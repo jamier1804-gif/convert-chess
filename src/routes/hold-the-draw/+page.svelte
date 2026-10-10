@@ -44,6 +44,7 @@
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
+  import { lichessAnalysisUrl } from '$lib/chess/lichess';
 
   const htdGame = GAME_BY_KEY['hold-the-draw'];
 
@@ -145,6 +146,14 @@
   interface HistoryMove { san: string; uci: string; }
   let roundHistory: HistoryMove[] = [];
   let roundHistoryFens: string[] = [];
+  // The round exactly as played (not any sandbox line tried afterwards),
+  // opened on a Lichess analysis board from the post-round panel.
+  $: lichessUrl = roundHistoryFens.length
+    ? lichessAnalysisUrl(roundHistoryFens[0], roundHistory.map((m) => m.san), {
+      event: 'ConvertChess · Hold the Draw',
+      orientation: roundPlayerColor,
+    })
+    : null;
 
   // ── analysis sandbox (ported from Convert It — engine-agnostic) ────────
   let analysisMode = false;
@@ -961,6 +970,9 @@
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
               <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
+              {#if lichessUrl}
+                <a class="ci-lichess" href={lichessUrl} target="_blank" rel="noopener">Analyse on Lichess ↗</a>
+              {/if}
             </div>
           {/if}
           {#if packPlay && packGameMoveNote(packPlay.drill)}
@@ -1069,6 +1081,11 @@
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
   .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
+  .ci-lichess {
+    align-self: center; padding: 7px 12px; border: 1px solid #34322e; border-radius: 8px;
+    color: #d8d4cb; font-size: 0.78rem; font-weight: 800; text-decoration: none;
+  }
+  .ci-lichess:hover { border-color: #5a5852; color: #fff; }
 
   .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #60a5fa; margin-top: 8px; }
   .ci-round-score span { font-size: 0.9rem; color: #9a978f; }
