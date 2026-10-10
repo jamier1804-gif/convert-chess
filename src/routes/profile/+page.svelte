@@ -1,17 +1,14 @@
 <script lang="ts">
   import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
-  import { reviewSchedule, dueConcepts, isDue } from '$lib/training/spacedRepetition';
-  import { CONCEPT_INFO, asEndgameConcept } from '$lib/endgame/concepts';
   import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium } from '$lib/stores/tier';
   import { onMount } from 'svelte';
-  import { authedFetch } from '$lib/authedFetch';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
-  import { readLocalDiagnostics } from '$lib/skill/diagnostics';
   import { validateProfileName } from '$lib/profile/namePolicy';
   import '$lib/styles/theme.css';
 
@@ -21,58 +18,9 @@
       // without requiring a hard reload.
       if (u?.id) loadUserTier(u.id);
       gameCards = buildGameCards(); // refresh arcade stats from localStorage
-      if (u?.id) void loadEndgameStats();
-      else loadLocalEndgameStats();
     });
     return unsub;
   });
-
-  // ── ENDGAME ACCURACY BY TECHNIQUE ────────────────────────────────────────
-  // Server-side, cross-mode: first-exposure accuracy bucketed by a named,
-  // course-linked technique such as triangulation or the Philidor defence.
-  interface TechniqueStat {
-    concept: string; label: string; attempts: number; correct: number;
-    accuracy: number | null; trend: 'up' | 'down' | 'flat' | null;
-    enoughData: boolean; lastAttemptAt: string | null;
-    courseId: string | null; courseTitle: string | null; reason: string;
-  }
-  let endgameStats: TechniqueStat[] = [];
-  let endgameWeakest: string | null = null;
-  let endgameLoaded = false;
-
-  $: endgameWeakestStat = endgameStats.find((c) => c.concept === endgameWeakest) ?? null;
-  $: due = dueConcepts($reviewSchedule);
-
-  function joinWithAnd(labels: string[]): string {
-    if (labels.length <= 1) return labels[0] ?? '';
-    if (labels.length === 2) return `${labels[0]} and ${labels[1]}`;
-    return `${labels.slice(0, -1).join(', ')}, and ${labels[labels.length - 1]}`;
-  }
-
-  function reviewPackCompleted(concept: string): boolean {
-    const key = asEndgameConcept(concept);
-    if (!key) return false;
-    const schedule = $reviewSchedule[key];
-    return !!schedule?.lastPackCompletedAt && !isDue(schedule);
-  }
-
-  function loadLocalEndgameStats() {
-    const d = readLocalDiagnostics();
-    endgameStats = d.concepts;
-    endgameWeakest = d.weakestConcept;
-    endgameLoaded = true;
-  }
-
-  async function loadEndgameStats() {
-    try {
-      const res = await authedFetch('/api/skill-attempts?range=all');
-      if (!res.ok) { endgameLoaded = true; return; }
-      const d = await res.json();
-      endgameStats = Array.isArray(d?.concepts) ? d.concepts : [];
-      endgameWeakest = d?.weakestConcept ?? null;
-    } catch { /* offline — leave empty */ }
-    endgameLoaded = true;
-  }
 
   // ── PER-GAME ARCADE STATS ─────────────────────────────────────────────────
   // One uniform stat card per minigame, built from each game's localStorage
@@ -479,57 +427,6 @@
         </section>
       </div>
 
-    <!-- ── ENDGAME ACCURACY BY TECHNIQUE ──────────────────────────────────── -->
-    {#if endgameLoaded}
-      <section class="eg-stats card">
-        <h2 class="gs-title">Your endgame weaknesses</h2>
-
-        {#if due.length}
-          <div class="eg-callout">
-            <span class="eg-callout-v">
-              Practise <strong>{joinWithAnd(due.map((c) => CONCEPT_INFO[c].label))}</strong>
-              with a personalised training pack.
-            </span>
-            <a class="eg-course-cta" href="/train?concepts={due.join(',')}">Start training pack →</a>
-            <div class="eg-course-links">
-              {#each due as c (c)}
-                {#if CONCEPT_INFO[c].courseId && CONCEPT_INFO[c].courseTitle}
-                  <a href="/courses/{CONCEPT_INFO[c].courseId}">{CONCEPT_INFO[c].courseTitle} course →</a>
-                {/if}
-              {/each}
-            </div>
-          </div>
-        {:else if !endgameWeakestStat}
-          <p class="eg-summary eg-summary-muted">Not enough data yet — keep playing to surface your weakest skill.</p>
-        {:else if $isPremium}
-          <div class="eg-callout">
-            {#if reviewPackCompleted(endgameWeakestStat.concept)}
-              <div class="eg-completed">
-                <span class="eg-completed-check" aria-hidden="true">✓</span>
-                <span><strong>{endgameWeakestStat.label}</strong> training pack completed</span>
-              </div>
-            {:else}
-              <span class="eg-callout-v">
-                Practise <strong>{endgameWeakestStat.label}</strong> with a personalised training pack.
-              </span>
-              <a class="eg-course-cta" href="/train?concepts={endgameWeakestStat.concept}">Start training pack →</a>
-            {/if}
-            <div class="eg-course-links">
-              {#if endgameWeakestStat.courseId && endgameWeakestStat.courseTitle}
-                <a href="/courses/{endgameWeakestStat.courseId}">{endgameWeakestStat.courseTitle} course →</a>
-              {/if}
-            </div>
-          </div>
-        {:else}
-          <div class="eg-locked">
-            <span class="eg-locked-text">Your weakest endgame skill has been diagnosed.</span>
-            <a class="eg-locked-cta" href="/pricing">Unlock with Premium →</a>
-          </div>
-        {/if}
-      </section>
-    {/if}
-    </div>
-
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <section class="game-stats">
       <h2 class="gs-title">Game Stats</h2>
@@ -563,6 +460,7 @@
         {/each}
       </div>
     </section>
+    </div>
 
   </main>
 
@@ -574,6 +472,7 @@
     />
   {/if}
 
+  <Footer />
 </div>
 
 <style>
@@ -886,59 +785,9 @@
   .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 12px; }
 
   /* ── GAME STATS (one card per minigame) ───────────────────────────────────── */
-  .game-stats { margin-bottom: 24px; }
+  .game-stats { margin: 0; }
   .gs-title { font-size: 1.4rem; font-weight: 900; color: #fff; margin: 0 0 16px; letter-spacing: -0.4px; }
 
-  /* Endgame accuracy by type */
-  .eg-stats { margin: 0; }
-  .eg-stats .gs-title { margin-bottom: 14px; }
-
-  .eg-callout {
-    display: flex; flex-direction: column; align-items: stretch; gap: 12px;
-    padding: 14px 16px; border-radius: 12px;
-    background: #161512; border: 1px solid #2a2926;
-  }
-  .eg-callout-v { font-size: 0.9rem; font-weight: 700; color: #e9e9ee; line-height: 1.55; }
-  .eg-callout-v strong { color: #fff; }
-  .eg-completed {
-    display: flex; align-items: center; gap: 10px; color: #dff8e5;
-    padding: 12px 14px; border-radius: 10px;
-    background: rgba(67,199,106,0.09); border: 1px solid rgba(67,199,106,0.32);
-    font-size: 0.86rem;
-  }
-  .eg-completed-check {
-    display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 24px;
-    border-radius: 50%; background: #43c76a; color: #06140a; font-weight: 950;
-  }
-  .eg-course-cta {
-    text-align: center; padding: 10px 13px; border-radius: 9px; text-decoration: none;
-    background: #fb923c; color: #1a0f00; font-size: 0.82rem; font-weight: 900;
-  }
-  .eg-course-cta:hover { background: #ffab63; }
-  .eg-course-links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .eg-course-links a {
-    text-align: center; padding: 9px 13px; border-radius: 9px; text-decoration: none;
-    background: #43c76a; color: #06140a; font-size: 0.78rem; font-weight: 900;
-  }
-  .eg-course-links a:hover { background: #56d67d; }
-
-  .eg-summary { margin: 0; font-size: 0.9rem; color: #cfcfd4; line-height: 1.6; }
-  .eg-summary-muted { color: #8a8a92; }
-
-  .eg-locked {
-    display: flex; align-items: center; justify-content: space-between; gap: 18px;
-    padding: 16px 18px; border: 1px solid #303b22; border-radius: 14px; background: #10150d;
-  }
-  .eg-locked-text { color: #8d8a82; font-size: 0.85rem; line-height: 1.5; }
-  .eg-locked-cta {
-    flex-shrink: 0; color: #06140a; background: #43c76a; font-size: 0.8rem; font-weight: 900;
-    text-decoration: none; padding: 9px 13px; border-radius: 9px; white-space: nowrap;
-  }
-  .eg-locked-cta:hover { background: #56d67d; }
-  @media (max-width: 560px) {
-    .eg-locked { align-items: stretch; flex-direction: column; }
-    .eg-locked-cta { text-align: center; }
-  }
   .gs-intro { margin: -10px 0 18px; color: #8f8c85; font-size: 0.86rem; }
   .gs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
   .gs-card {
