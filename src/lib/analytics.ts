@@ -43,6 +43,15 @@ const SESSION_TTL_MS = 30 * 60 * 1000;
 
 let authedUserId: string | null = null;
 
+// Where this visit entered the site, captured when the app first loads.
+// Held in memory only — nothing is stored or sent unless analytics consent
+// is given — so a visitor who opts in on their second page is still
+// attributed to the URL (and utm_* tags) they actually landed on.
+const ENTRY = typeof window === 'undefined'
+  ? { path: '', search: '', referrer: '' }
+  : { path: location.pathname, search: location.search, referrer: document.referrer || '' };
+const LANDED_KEY = 'cc_landed';
+
 function uuid(): string {
   try {
     if (crypto?.randomUUID) return crypto.randomUUID();
@@ -80,18 +89,26 @@ function sessionId(): string {
   }
 }
 
-// First-touch acquisition: capture utm_* / referrer once, then reuse.
+/** utm_* tags (source, medium, campaign, term, content) from a query string. */
+export function utmFromSearch(search: string): Record<string, string> {
+  const p = new URLSearchParams(search);
+  const utm: Record<string, string> = {};
+  for (const k of ['source', 'medium', 'campaign', 'term', 'content']) {
+    const v = p.get('utm_' + k);
+    if (v) utm[k] = v.slice(0, 128);
+  }
+  return utm;
+}
+
+// First-touch acquisition: capture utm_* / referrer once, then reuse. Read
+// from the entry URL, not the current one, so in-site navigation before
+// consent doesn't lose the campaign tags.
 function acquisition(): Record<string, string> | null {
   try {
     const cached = localStorage.getItem(ACQ_KEY);
     if (cached) return JSON.parse(cached);
-    const p = new URLSearchParams(location.search);
-    const acq: Record<string, string> = {};
-    for (const k of ['source', 'medium', 'campaign', 'term', 'content']) {
-      const v = p.get('utm_' + k);
-      if (v) acq[k] = v.slice(0, 128);
-    }
-    if (document.referrer) acq.referrer = document.referrer.slice(0, 256);
+    const acq: Record<string, string> = utmFromSearch(ENTRY.search);
+    if (ENTRY.referrer) acq.referrer = ENTRY.referrer.slice(0, 256);
     if (Object.keys(acq).length === 0) return null;
     localStorage.setItem(ACQ_KEY, JSON.stringify(acq));
     return acq;
@@ -198,12 +215,15 @@ export function track(event: string, props: Props = {}): void {
       props,
     };
 
-    // Local inspection (works in every environment, including dev):
-    // GTM-style queue + a session ring buffer + a dev console line.
+    // Local inspection (works in every environment, including dev): an
+    // in-page list + a session ring buffer + a dev console line. Deliberately
+    // NOT window.dataLayer, which is Google Analytics' queue — these events
+    // carry ids that must never reach Google.
     try {
-      const w = window as unknown as { dataLayer?: unknown[] };
-      w.dataLayer = w.dataLayer || [];
-      w.dataLayer.push(enriched);
+      const w = window as unknown as { __ccAnalyticsEvents?: unknown[] };
+      w.__ccAnalyticsEvents = w.__ccAnalyticsEvents || [];
+      w.__ccAnalyticsEvents.push(enriched);
+      if (w.__ccAnalyticsEvents.length > 100) w.__ccAnalyticsEvents.splice(0, w.__ccAnalyticsEvents.length - 100);
       const buf: unknown[] = JSON.parse(sessionStorage.getItem('cc-analytics-debug') || '[]');
       buf.push(enriched);
       if (buf.length > 100) buf.splice(0, buf.length - 100);
@@ -228,4 +248,29 @@ export function identify(user: { id: string } | null | undefined): void {
   if (!user?.id) return;
   authedUserId = user.id;
   track('identity_stitched', { linked_user_id: user.id });
+}
+
+/**
+ * Records where this visit entered the site — any page, not just the
+ * homepage — once per browser session. Called on app start and again when
+ * analytics consent is given, so a visitor who opts in mid-visit still gets
+ * their entry page and campaign tags. No-op without consent.
+ */
+export function trackLanding(): void {
+  if (typeof window === 'undefined' || getAnalyticsConsent() !== 'accepted') return;
+  try {
+    if (sessionStorage.getItem(LANDED_KEY)) return;
+    sessionStorage.setItem(LANDED_KEY, '1');
+  } catch { /* no session storage: still record it once for this page load */ }
+  let referrerHost: string | null = null;
+  try { referrerHost = ENTRY.referrer ? new URL(ENTRY.referrer).hostname : null; } catch { /* malformed */ }
+  track('landing_page_view', {
+    landing_path: ENTRY.path,
+    utm: utmFromSearch(ENTRY.search),
+    referrer_host: referrerHost,
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('cc:analytics-granted', () => trackLanding());
 }

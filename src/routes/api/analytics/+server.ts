@@ -15,6 +15,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { env } from '$env/dynamic/private';
 import { getUserFromRequest } from '$lib/server/auth';
+import { isNewAccount } from '$lib/server/funnel';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -25,6 +26,10 @@ const MAX_EVENT_LEN = 64;
 const MAX_PROPS_BYTES = 8_000;
 const ALLOWED_ENVIRONMENTS = new Set(['production', 'preview', 'development']);
 const ALLOWED_DEVICES = new Set(['mobile', 'tablet', 'desktop']);
+// Clients may never send these: they are recorded by the server only.
+const SERVER_ONLY_EVENTS = new Set(['sign_up', 'trial_started', 'first_payment', 'recurring_payment', 'checkout_paid', 'payment_refunded', 'payment_failed']);
+// Accounts already given their sign_up row by this server process.
+const signUpRecorded = new Set<string>();
 
 function clampStr(v: unknown, max = 512): string | null {
   if (typeof v !== 'string') return null;
@@ -47,7 +52,7 @@ export const POST: RequestHandler = async ({ request }) => {
     const event = clampStr(raw?.event, MAX_EVENT_LEN);
     const anonymous_id = clampStr(raw?.anonymous_id, 64);
     // Drop malformed / bot-ish events (no event name or no anonymous id).
-    if (!event || !anonymous_id) return [];
+    if (!event || !anonymous_id || SERVER_ONLY_EVENTS.has(event)) return [];
 
     let props = raw?.props;
     if (props == null || typeof props !== 'object' || Array.isArray(props)) props = {};
@@ -83,6 +88,28 @@ export const POST: RequestHandler = async ({ request }) => {
     // Analytics must never break the caller — log server-side, return 200.
     console.warn('[analytics] insert failed:', insErr.message);
     return json({ ok: false, inserted: 0 });
+  }
+
+  // A new account's first consented analytics records one server-confirmed
+  // sign_up, attributed to this browser. Returning sign-ins never qualify,
+  // and a unique index (supabase/20261012_funnel_billing_events.sql) stops a
+  // second one for the same account.
+  if (user && !signUpRecorded.has(user.id) && isNewAccount(user.createdAt, Date.now())) {
+    signUpRecorded.add(user.id);
+    const first = rows[0];
+    const { error: signUpErr } = await supabase.from('analytics_events').insert({
+      event: 'sign_up',
+      anonymous_id: first.anonymous_id,
+      session_id: first.session_id,
+      user_id: user.id,
+      environment: first.environment,
+      path: first.path,
+      referrer: first.referrer,
+      acquisition: first.acquisition,
+      device: first.device,
+      props: { account_created_at: user.createdAt },
+    });
+    if (signUpErr && signUpErr.code !== '23505') console.warn('[analytics] sign_up insert failed:', signUpErr.message);
   }
   return json({ ok: true, inserted: rows.length });
 };

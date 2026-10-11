@@ -13,7 +13,7 @@
   import { syncXpAndCelebrate, computeLoginStreak } from '$lib/utils/xpSync';
   import { pushToast } from '$lib/stores/toast';
   import { get as getStore } from 'svelte/store';
-  import { track, identify } from '$lib/analytics';
+  import { track, identify, trackLanding } from '$lib/analytics';
   import { initGoogleAnalytics } from '$lib/googleAnalytics';
   import '$lib/styles/theme.css';
 
@@ -23,6 +23,7 @@
 
   onMount(() => {
     initGoogleAnalytics();
+    trackLanding();
 
     // Daily streak toast — once per calendar day, only once there's an
     // actual streak (2+) worth calling out. loginDates already includes

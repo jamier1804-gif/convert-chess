@@ -20,6 +20,8 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 export interface AuthedUser {
   id:    string;
   email: string | null;
+  /** When the account was created (ISO), from Supabase Auth. */
+  createdAt?: string | null;
 }
 
 // Returns the authenticated user, or null when there's no valid bearer
@@ -56,5 +58,5 @@ export async function requireUser(request: Request): Promise<AuthedUser> {
 }
 
 function userFrom(u: User): AuthedUser {
-  return { id: u.id, email: u.email ?? null };
+  return { id: u.id, email: u.email ?? null, createdAt: u.created_at ?? null };
 }

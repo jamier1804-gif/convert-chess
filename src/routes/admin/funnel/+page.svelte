@@ -5,16 +5,28 @@
   import { authedFetch } from '$lib/authedFetch';
   import '$lib/styles/theme.css';
 
-  interface Step {
-    key: string;
-    label: string;
-    count: number;
-    pctOfFirst: number;
-    pctOfPrev: number | null;
+  interface Step { key: string; label: string; hint: string; count: number; pctOfCohort: number; pctOfPrev: number | null }
+  interface SourceRow { source: string; medium: string; campaign: string; landed: number; accounts: number; paying: number }
+  interface Money { [currency: string]: number }
+  interface Billing {
+    newPayingCustomers: number; newCustomerRevenue: Money;
+    recurringPayments: number; recurringRevenue: Money;
+    trialsStarted: number; refunds: number; refundedAmount: Money; failedPayments: number;
+  }
+  interface Report {
+    days: number;
+    source: string | null;
+    sourceOptions: string[];
+    journey: { cohort: number; steps: Step[]; sources: SourceRow[] };
+    accounts: { allNewAccounts: number | null; trackedSignUps: number; returningSignIns: number };
+    billingAvailable: boolean;
+    billing: Billing | null;
   }
 
   let days = 30;
-  let steps: Step[] = [];
+  let source = '';
+  let includeTest = false;
+  let report: Report | null = null;
   let loading = true;
   let errorMessage = '';
 
@@ -22,12 +34,14 @@
     loading = true;
     errorMessage = '';
     try {
-      const res = await authedFetch(`/api/admin/funnel?days=${days}`);
+      const params = new URLSearchParams({ days: String(days) });
+      if (source) params.set('source', source);
+      if (includeTest) params.set('includeTest', '1');
+      const res = await authedFetch(`/api/admin/funnel?${params}`);
       if (res.status === 401) { errorMessage = 'Sign in with an admin account to view this.'; return; }
       if (res.status === 403) { errorMessage = 'This account does not have admin access.'; return; }
       if (!res.ok) { errorMessage = `Failed to load (${res.status}).`; return; }
-      const body = await res.json();
-      steps = body.steps;
+      report = await res.json();
     } catch (e: any) {
       errorMessage = e?.message ?? 'Failed to load';
     } finally {
@@ -35,11 +49,25 @@
     }
   }
 
+  function filterTo(s: string) {
+    source = s;
+    load();
+  }
+
+  function money(m: Money | undefined): string {
+    const parts = Object.entries(m ?? {}).map(([currency, cents]) => {
+      try { return new Intl.NumberFormat('en-GB', { style: 'currency', currency }).format(cents / 100); }
+      catch { return `${(cents / 100).toFixed(2)} ${currency}`; }
+    });
+    return parts.length ? parts.join(' + ') : '—';
+  }
+
   onMount(() => {
     const unsub = currentUser.subscribe((u) => { if (u) load(); else loading = false; });
     return unsub;
   });
 
+  $: steps = report?.journey.steps ?? [];
   $: maxCount = Math.max(1, ...steps.map((s) => s.count));
 </script>
 
@@ -50,69 +78,161 @@
 <main class="page">
   <header>
     <h1>Sales funnel</h1>
-    <p class="sub">Landing → first value → account → pricing → paid, by distinct visitor.</p>
+    <p class="sub">How visitors become accounts and paying customers, and where they came from.</p>
     <div class="controls">
-      <label for="days">Window</label>
-      <select id="days" bind:value={days} on:change={load}>
-        <option value={7}>Last 7 days</option>
-        <option value={30}>Last 30 days</option>
-        <option value={90}>Last 90 days</option>
-      </select>
+      <label>
+        <span>Window</span>
+        <select bind:value={days} on:change={load}>
+          <option value={7}>Last 7 days</option>
+          <option value={30}>Last 30 days</option>
+          <option value={90}>Last 90 days</option>
+        </select>
+      </label>
+      <label>
+        <span>Traffic source</span>
+        <select bind:value={source} on:change={load}>
+          <option value="">All sources</option>
+          {#each report?.sourceOptions ?? [] as s}<option value={s}>{s}</option>{/each}
+          {#if source && !(report?.sourceOptions ?? []).includes(source)}<option value={source}>{source}</option>{/if}
+        </select>
+      </label>
     </div>
   </header>
 
   {#if !$currentUser}
     <p class="msg">Sign in with an admin account to view this.</p>
-  {:else if loading}
+  {:else if loading && !report}
     <p class="msg">Loading…</p>
   {:else if errorMessage}
     <p class="msg error">{errorMessage}</p>
-  {:else}
-    <ol class="funnel">
-      {#each steps as step, i}
-        <li>
-          <div class="row-head">
-            <span class="label">{step.label}</span>
-            <span class="count">{step.count.toLocaleString()}</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" style="width: {maxCount ? (step.count / maxCount) * 100 : 0}%"></div>
-          </div>
-          <div class="row-foot">
-            <span>{step.pctOfFirst}% of step 1</span>
-            {#if i > 0}
-              <span class:drop={step.pctOfPrev !== null && step.pctOfPrev < 50}>
-                {step.pctOfPrev === null ? '—' : `${step.pctOfPrev}% of previous step`}
+  {:else if report}
+    <section>
+      <div class="section-head">
+        <h2>Revenue</h2>
+        <label class="check"><input type="checkbox" bind:checked={includeTest} on:change={load} /> Include test-mode payments</label>
+      </div>
+      <p class="note">Every customer, from Lemon Squeezy billing records{report.source ? ' (not filtered by source)' : ''}. Each webhook is counted once.</p>
+      {#if !report.billingAvailable || !report.billing}
+        <p class="msg">Billing records aren't set up yet — run <code>supabase/20261012_funnel_billing_events.sql</code>.</p>
+      {:else}
+        <div class="cards">
+          <div class="card"><span class="num">{report.billing.newPayingCustomers}</span><span class="lbl">New paying customers</span><span class="sub2">{money(report.billing.newCustomerRevenue)}</span></div>
+          <div class="card"><span class="num">{report.billing.recurringPayments}</span><span class="lbl">Renewal payments</span><span class="sub2">{money(report.billing.recurringRevenue)}</span></div>
+          <div class="card"><span class="num">{report.billing.trialsStarted}</span><span class="lbl">Free trials started</span></div>
+          <div class="card"><span class="num">{report.billing.refunds}</span><span class="lbl">Refunds</span><span class="sub2">{money(report.billing.refundedAmount)}</span></div>
+          <div class="card"><span class="num">{report.billing.failedPayments}</span><span class="lbl">Failed payments</span></div>
+        </div>
+      {/if}
+    </section>
+
+    <section>
+      <h2>Accounts</h2>
+      <div class="cards">
+        <div class="card"><span class="num">{report.accounts.allNewAccounts ?? '—'}</span><span class="lbl">New accounts</span><span class="sub2">Everyone, from sign-in records</span></div>
+        <div class="card"><span class="num">{report.accounts.trackedSignUps}</span><span class="lbl">Tracked sign-ups</span><span class="sub2">New accounts with analytics on</span></div>
+        <div class="card"><span class="num">{report.accounts.returningSignIns}</span><span class="lbl">Returning sign-ins</span><span class="sub2">Existing accounts, analytics on</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Visitor journey{report.source ? ` — ${report.source}` : ''}</h2>
+      <p class="note">
+        The {report.journey.cohort.toLocaleString()} visitors who landed on any page in the last {report.days} days, followed through each step after landing.
+        “Of previous step” is the share of people who reached the step above and also did this one.
+      </p>
+      <ol class="funnel">
+        {#each steps as step, i}
+          <li>
+            <div class="row-head">
+              <span class="label">{step.label}</span>
+              <span class="count">{step.count.toLocaleString()}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width: {(step.count / maxCount) * 100}%"></div></div>
+            <div class="row-foot">
+              <span>{step.hint}</span>
+              <span>
+                {step.pctOfCohort}% of visitors{#if i > 0} · <span class:drop={step.pctOfPrev !== null && step.pctOfPrev < 50}>{step.pctOfPrev === null ? '—' : `${step.pctOfPrev}% of previous step`}</span>{/if}
               </span>
-            {/if}
-          </div>
-        </li>
-      {/each}
-    </ol>
+            </div>
+          </li>
+        {/each}
+      </ol>
+    </section>
+
+    <section>
+      <h2>Where they came from</h2>
+      <p class="note">From each visitor's landing URL (utm_source / utm_medium / utm_campaign), else the referring site. Click a source to filter the journey.</p>
+      {#if report.journey.sources.length}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Source</th><th>Medium</th><th>Campaign</th><th>Visitors</th><th>Accounts</th><th>Paying</th></tr></thead>
+            <tbody>
+              {#each report.journey.sources as row}
+                <tr>
+                  <td><button class="link" on:click={() => filterTo(row.source)}>{row.source}</button></td>
+                  <td>{row.medium}</td>
+                  <td>{row.campaign}</td>
+                  <td>{row.landed}</td>
+                  <td>{row.accounts}</td>
+                  <td>{row.paying}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {:else}
+        <p class="msg">No visitors in this window.</p>
+      {/if}
+    </section>
+
+    <p class="footnote">
+      Visitor journey, accounts tracked and sources only include people who turned analytics on in the cookie banner; revenue and “New accounts” include everyone.
+      Tag Reddit ads with <code>?utm_source=reddit&amp;utm_medium=paid&amp;utm_campaign=…</code> on the ad's landing URL.
+    </p>
   {/if}
 </main>
 
 <style>
-  .page { max-width: 640px; margin: 0 auto; padding: 40px 24px 80px; color: #e8e8e6; }
+  .page { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; color: #e8e8e6; }
   header { margin-bottom: 28px; }
   h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+  h2 { font-size: 1.1rem; font-weight: 800; margin: 0 0 6px; }
+  section { margin-bottom: 34px; }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   .sub { color: #9a9a93; margin: 0 0 16px; font-size: 0.92rem; }
-  .controls { display: flex; align-items: center; gap: 10px; }
-  .controls label { color: #8a8a83; font-size: 0.82rem; }
+  .note { color: #8a8a83; font-size: 0.84rem; margin: 0 0 14px; line-height: 1.45; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .controls label { display: flex; align-items: center; gap: 8px; color: #8a8a83; font-size: 0.82rem; }
   .controls select {
     background: #141412; border: 1px solid #2a2a26; color: #e8e8e6;
     border-radius: 8px; padding: 6px 10px; font-size: 0.85rem;
   }
+  .check { color: #8a8a83; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; }
   .msg { color: #9a9a93; font-size: 0.95rem; }
   .msg.error { color: #e08a8a; }
+  code { background: #1f1f1c; padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }
 
-  .funnel { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
-  .funnel li { background: #141412; border: 1px solid #2a2a26; border-radius: 12px; padding: 14px 16px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .card { background: #141412; border: 1px solid #2a2a26; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .num { font-size: 1.6rem; font-weight: 900; color: #c8d8a0; font-variant-numeric: tabular-nums; }
+  .lbl { font-weight: 700; font-size: 0.86rem; }
+  .sub2 { color: #77746d; font-size: 0.76rem; }
+
+  .funnel { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .funnel li { background: #141412; border: 1px solid #2a2a26; border-radius: 12px; padding: 12px 16px; }
   .row-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
   .label { font-weight: 700; color: #e8e8e6; font-size: 0.94rem; }
   .count { font-variant-numeric: tabular-nums; color: #c8d8a0; font-weight: 800; }
   .bar-track { background: #1f1f1c; border-radius: 999px; height: 8px; overflow: hidden; }
   .bar-fill { background: #44cc44; height: 100%; border-radius: 999px; transition: width 200ms; }
-  .row-foot { display: flex; justify-content: space-between; margin-top: 8px; color: #77746d; font-size: 0.76rem; }
-  .row-foot .drop { color: #e0a44a; font-weight: 700; }
+  .row-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; color: #77746d; font-size: 0.76rem; }
+  .drop { color: #e0a44a; font-weight: 700; }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #22221f; white-space: nowrap; }
+  th { color: #8a8a83; font-weight: 700; font-size: 0.76rem; }
+  td:nth-child(n+4), th:nth-child(n+4) { text-align: right; font-variant-numeric: tabular-nums; }
+  .link { background: none; border: none; padding: 0; color: #9ad06a; font: inherit; cursor: pointer; text-decoration: underline; }
+  .footnote { color: #6d6a63; font-size: 0.78rem; line-height: 1.5; }
 </style>

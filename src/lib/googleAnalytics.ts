@@ -11,6 +11,11 @@
 //
 // Withdrawing consent disables the tag for the rest of the visit and clears
 // Google's _ga cookies.
+//
+// No personal data goes to Google: no user id is ever set, our own analytics
+// events stay off window.dataLayer (see analytics.ts), and the first page
+// view of a visit — the one that can carry sign-in or checkout parameters —
+// is sent with every query parameter except utm_* removed.
 
 import { getAnalyticsConsent } from './consent';
 
@@ -46,12 +51,32 @@ function load(): void {
   w.gtag('config', GA_MEASUREMENT_ID, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    send_page_view: false,
+  });
+  w.gtag('event', 'page_view', {
+    page_location: sanitizePageUrl(location.href),
+    page_title: document.title,
   });
 
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
   document.head.appendChild(script);
+}
+
+/** The URL with its fragment and every query parameter except utm_* removed. */
+export function sanitizePageUrl(href: string): string {
+  try {
+    const url = new URL(href);
+    const kept = new URLSearchParams();
+    for (const [key, value] of url.searchParams) {
+      if (key.startsWith('utm_')) kept.append(key, value);
+    }
+    const query = kept.toString();
+    return `${url.origin}${url.pathname}${query ? `?${query}` : ''}`;
+  } catch {
+    return '';
+  }
 }
 
 function clearGoogleCookies(): void {

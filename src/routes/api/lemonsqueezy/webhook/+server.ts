@@ -15,6 +15,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { verifyWebhookSignature } from '$lib/server/lemonsqueezy';
 import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
+import { billingRowFromWebhook, isFirstPaidPayment, recordBillingEvent, revenueAnalyticsEvent } from '$lib/server/billing';
 import type { RequestHandler } from './$types';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
@@ -140,10 +141,6 @@ export const POST: RequestHandler = async ({ request }) => {
         throw error(500, 'Profile sync failed');
       }
 
-      if (eventName === 'subscription_created') {
-        await recordRevenueEvent(attrs.status === 'on_trial' ? 'trial_started' : 'checkout_paid', userId, customData, event);
-      }
-
       break;
     }
 
@@ -155,19 +152,9 @@ export const POST: RequestHandler = async ({ request }) => {
       break;
 
     case 'subscription_payment_success':
-      await recordRevenueEvent('checkout_paid', userId, customData, event);
-      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
-      break;
     case 'subscription_payment_failed':
-      await recordRevenueEvent('payment_failed', userId, customData, event);
-      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
-      break;
     case 'subscription_payment_recovered':
-      await recordRevenueEvent('payment_recovered', userId, customData, event);
-      console.log('[ls-webhook] payment event:', eventName, 'user:', userId);
-      break;
     case 'subscription_payment_refunded':
-      await recordRevenueEvent('payment_refunded', userId, customData, event);
       // Invoice events, not subscription-state events — see the comment
       // above the switch. subscription_created/updated already cover the
       // actual state change; these are purely informational here.
@@ -177,6 +164,15 @@ export const POST: RequestHandler = async ({ request }) => {
     default:
       console.log('[ls-webhook] unhandled event:', eventName);
   }
+
+  // Reporting only, after the profile is in sync: nothing below affects
+  // access. A delivery seen twice is recorded once, and only a newly
+  // recorded one produces a (consent-gated) funnel event.
+  const billingRow = billingRowFromWebhook(event, userId);
+  const billing = await recordBillingEvent(billingRow);
+  const firstPaid = billing === 'inserted' && billingRow?.kind === 'payment' ? await isFirstPaidPayment(billingRow) : false;
+  const funnelEvent = revenueAnalyticsEvent(billingRow, billing, firstPaid);
+  if (funnelEvent) await recordRevenueEvent(funnelEvent, userId, customData, event);
 
   return json({ ok: true });
 };

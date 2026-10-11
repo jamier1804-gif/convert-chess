@@ -28,9 +28,11 @@ export function setAnalyticsConsent(state: 'accepted' | 'declined'): void {
       localStorage.removeItem('cc_acq');
       sessionStorage.removeItem('cc_session');
       sessionStorage.removeItem('cc-analytics-debug');
+      sessionStorage.removeItem('cc_landed');
       try {
-        const w = window as unknown as { dataLayer?: unknown[] };
+        const w = window as unknown as { dataLayer?: unknown[]; __ccAnalyticsEvents?: unknown[] };
         if (Array.isArray(w.dataLayer)) w.dataLayer.length = 0;
+        if (Array.isArray(w.__ccAnalyticsEvents)) w.__ccAnalyticsEvents.length = 0;
       } catch { /* not running in a browser */ }
       try { window.dispatchEvent(new CustomEvent('cc:analytics-withdrawn')); }
       catch { /* not running in a browser */ }
