@@ -138,7 +138,7 @@
   .lb-rank { font-size: 0.8rem; font-weight: 900; color: #888; text-align: center; font-variant-numeric: tabular-nums; }
   .lb-av { font-size: 1rem; line-height: 1; text-align: center; color: #eee; }
   .lb-name { font-size: 0.82rem; font-weight: 700; color: #e8e8e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lb-score { font-size: 0.92rem; font-weight: 900; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .lb-score { font-size: 0.92rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; }
 
   .lb-you { margin-top: 2px; padding-top: 6px; border-top: 1px dashed #26241f; }
   .lb-msg { font-size: 0.78rem; color: #777; padding: 10px 4px; text-align: center; }

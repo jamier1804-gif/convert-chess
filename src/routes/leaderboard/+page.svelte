@@ -23,17 +23,13 @@
   const LIVE = new Set(['safe-or-blunder', 'countdown', 'mate-rush', 'convert-it', 'hold-the-draw']);
 
   // Per-mode presentation: unit, subtitle, and which extra columns are
-  // actually meaningful. Every mode submits a score; accuracy and combo are
-  // optional per-mode fields (see the submitScore calls in each mode's
-  // +page.svelte) — showing a column that's always null for a mode (e.g.
-  // Accuracy on Mate Rush/Convert It, which never send it) just reads as
-  // broken, and omitting one that IS sent (Safe or Blunder's combo,
-  // Endgame Puzzle Rush's streak) hides a real, earned stat.
+  // shown. Every mode submits a score; accuracy and combo are optional
+  // per-mode fields (see the submitScore calls in each mode's +page.svelte).
   const META: Record<string, { unit: string; sub: string; showAccuracy: boolean; comboLabel: string | null }> = {
-    'safe-or-blunder': { unit: 'pts', sub: 'Highest Safe or Blunder runs', showAccuracy: true, comboLabel: 'Best combo' },
-    'countdown': { unit: 'solved', sub: 'Most puzzles cleared before the clock', showAccuracy: true, comboLabel: 'Best streak' },
-    'mate-rush': { unit: 'pts', sub: 'Fastest checkmates', showAccuracy: false, comboLabel: null },
-    'convert-it': { unit: 'pts', sub: 'Cleanest conversions', showAccuracy: false, comboLabel: null },
+    'safe-or-blunder': { unit: 'pts', sub: 'Highest Safe or Blunder runs', showAccuracy: true, comboLabel: null },
+    'countdown': { unit: 'solved', sub: 'Most puzzles cleared before the clock', showAccuracy: true, comboLabel: null },
+    'mate-rush': { unit: 'pts', sub: 'Fastest checkmates', showAccuracy: true, comboLabel: null },
+    'convert-it': { unit: 'pts', sub: 'Cleanest conversions', showAccuracy: true, comboLabel: null },
     'hold-the-draw': { unit: 'pts', sub: 'Best held draws', showAccuracy: true, comboLabel: null },
   };
 
@@ -255,7 +251,7 @@
                 </svg>
               </div>
               <div class="pod-name" class:pod-you={isMe(entries[1].user_id)}>{entries[1].username}{isMe(entries[1].user_id) ? ' (you)' : ''}</div>
-              <div class="pod-score" style="color:#94a3b8">{entries[1].score}</div>
+              <div class="pod-score">{entries[1].score}</div>
               <div class="pod-label">{current.unit}</div>
             </svelte:element>
 
@@ -281,7 +277,7 @@
                 </svg>
               </div>
               <div class="pod-name" class:pod-you={isMe(entries[0].user_id)}>{entries[0].username}{isMe(entries[0].user_id) ? ' (you)' : ''}</div>
-              <div class="pod-score" style="color:#fbbf24">{entries[0].score}</div>
+              <div class="pod-score">{entries[0].score}</div>
               <div class="pod-label">{current.unit}</div>
             </svelte:element>
 
@@ -300,7 +296,7 @@
                 </svg>
               </div>
               <div class="pod-name" class:pod-you={isMe(entries[2].user_id)}>{entries[2].username}{isMe(entries[2].user_id) ? ' (you)' : ''}</div>
-              <div class="pod-score" style="color:#cd7c4c">{entries[2].score}</div>
+              <div class="pod-score">{entries[2].score}</div>
               <div class="pod-label">{current.unit}</div>
             </svelte:element>
           </div>
@@ -355,12 +351,12 @@
                   </div>
                 </td>
                 <td class="col-score">
-                  <span class="score-val" class:gold={e.rank === 1} class:silver={e.rank === 2} class:bronze={e.rank === 3}>{e.score}</span>
+                  <span class="score-val">{e.score}</span>
                 </td>
                 {#if current.showAccuracy}
                   <td class="col-accuracy">
                     {#if e.accuracy != null}
-                      <span class="stat-val" class:acc-high={e.accuracy >= 80} class:acc-mid={e.accuracy >= 60 && e.accuracy < 80} class:acc-low={e.accuracy < 60}>{e.accuracy}%</span>
+                      <span class="stat-val" class:acc-high={e.accuracy > 70} class:acc-mid={e.accuracy >= 50 && e.accuracy <= 70} class:acc-low={e.accuracy < 50}>{e.accuracy}%</span>
                     {:else}
                       <span class="stat-empty">—</span>
                     {/if}
@@ -479,7 +475,7 @@
   .pod-medal { line-height: 1; filter: drop-shadow(0 0 5px currentColor); }
   .pod-name { font-size: 0.8rem; font-weight: 800; color: #aaa; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pod-name.pod-you { color: var(--accent); }
-  .pod-score { font-size: 2rem; font-weight: 900; letter-spacing: -1px; line-height: 1; margin-top: 4px; }
+  .pod-score { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1; margin-top: 4px; }
   .pod-label { font-size: 0.6rem; font-weight: 700; color: #444; text-transform: uppercase; letter-spacing: 1px; }
   .divider { height: 1px; background: #1a1917; margin-bottom: 28px; }
 
@@ -505,7 +501,7 @@
   .lb-table th.col-combo, .lb-table td.col-combo { text-align: center; }
   .stat-val { font-size: 0.82rem; font-weight: 700; color: #888; }
   .stat-val.acc-high { color: #44cc44; }
-  .stat-val.acc-mid { color: #f97316; }
+  .stat-val.acc-mid { color: #facc15; }
   .stat-val.acc-low { color: #ef4444; }
   .stat-empty { font-size: 0.82rem; color: #2a2a28; }
   .table-medal { display: block; filter: drop-shadow(0 0 3px currentColor); }
@@ -520,10 +516,7 @@
   .player-name.me-name { color: var(--accent); }
 
   .you-tag { display: inline-block; font-size: 0.6rem; font-weight: 800; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 6px; padding: 1px 7px; margin-left: 4px; text-transform: uppercase; letter-spacing: 0.5px; vertical-align: middle; }
-  .score-val { font-size: 1rem; font-weight: 900; color: var(--accent); }
-  .score-val.gold { color: #fbbf24; }
-  .score-val.silver { color: #94a3b8; }
-  .score-val.bronze { color: #cd7c4c; }
+  .score-val { font-size: 1rem; font-weight: 900; color: #fff; }
 
   .lb-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px solid #1a1917; flex-wrap: wrap; gap: 8px; }
   .lb-total { font-size: 0.72rem; color: #444; font-weight: 600; }
