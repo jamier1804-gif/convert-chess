@@ -140,6 +140,8 @@
   $: convertedCount = roundResults.filter((r) => r.outcome === 'converted').length;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
+  let focusAutoPending = !!focusCategory && !packDrillId;
+  let focusAutoStarted = false;
   let reloadKey = 0;
 
   let currentType: ConvertType | null = null;
@@ -359,15 +361,15 @@
     } catch { return null; }
   }
 
-  async function startRun() {
-    if (!readyToPlay) return;
+  async function startRun(): Promise<boolean> {
+    if (!readyToPlay) return false;
     unlockAudio();
     sessionToken = null;
 
     startingRun = true;
     try {
       const access = await requestArcadeRun('convert-it');
-      if (!access.allowed) return;
+      if (!access.allowed) return false;
       sessionToken = access.token;
     } finally {
       startingRun = false;
@@ -380,7 +382,15 @@
     phase = 'playing';
     await tick();
     startRound();
+    return true;
   }
+
+  async function startFocusRun() {
+    focusAutoStarted = true;
+    if (!(await startRun())) focusAutoPending = false;
+  }
+
+  $: if (focusAutoPending && readyToPlay && !focusAutoStarted && phase === 'lobby') void startFocusRun();
 
   // Bumped every round so a stale opening move can tell it's been overtaken.
   let roundSeq = 0;
@@ -1086,7 +1096,7 @@
           username: get(userName),
           avatarPiece: get(avatarPiece),
           score: totalScore,
-          accuracy: null,
+          accuracy: Math.round((convertedCount / ROUNDS) * 100),
           bestCombo: null,
           sessionToken,
         }),
@@ -1121,7 +1131,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby' && !packDrillId}
+  {#if phase === 'lobby' && !packDrillId && !focusAutoPending}
     <GameIntro
       game={ciGame}
       rules={ciGame.rules}

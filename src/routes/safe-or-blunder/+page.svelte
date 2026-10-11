@@ -165,7 +165,9 @@
   const packDrillId = packDrillIdFrom(get(page).url);
   let packPlay: LoadedPackDrill | null = null;
   let packSaved = false;
-  let started = !!packDrillId;   // show the intro/start screen until the player begins
+  // Adaptive-focus links are an instruction to train now, so skip the
+  // standalone mode explainer. Pack drills likewise open directly.
+  let started = !!packDrillId || !!focusCategory;
   const packRowCache = new Map<string, Promise<SobRow | null>>();
 
   function loadPackRow(drillId: string): Promise<SobRow | null> {
@@ -878,7 +880,7 @@
   // intro if blocked — otherwise a capped user on their very first attempt
   // would land on neither the intro nor a results screen.
   async function begin() {
-    if (await startRun()) started = true;
+    started = await startRun();
   }
 
   // ── Weekly pack ──────────────────────────────────────────────────
@@ -921,6 +923,7 @@
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
     if (packDrillId) { void showPackDrill(packDrillId); return; }
+    if (focusCategory) { await begin(); return; }
     // Wait on the intro screen — the run starts from begin().
 
   });

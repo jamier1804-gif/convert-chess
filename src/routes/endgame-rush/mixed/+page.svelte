@@ -70,6 +70,7 @@
       backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
       nextHref={focusNextHref}
       nextLabel="Continue to Convert It"
+      autoStart={!!focusCategory}
     />
   {:else if failed}
     <div class="cd-loading">Couldn't load the puzzle pool. Please refresh.</div>

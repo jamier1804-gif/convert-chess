@@ -90,6 +90,8 @@
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
+  let focusAutoPending = !!focusCategory;
+  let focusAutoStarted = false;
   let reloadKey = 0;
 
   let currentType: EndgameType | null = null;
@@ -143,15 +145,15 @@
     liveTimer = undefined;
   }
 
-  async function startRun() {
-    if (!engineReady) return;
+  async function startRun(): Promise<boolean> {
+    if (!engineReady) return false;
     unlockAudio();
     sessionToken = null;
 
     startingRun = true;
     try {
       const access = await requestArcadeRun('mate-rush');
-      if (!access.allowed) return;
+      if (!access.allowed) return false;
       sessionToken = access.token;
     } finally {
       startingRun = false;
@@ -164,7 +166,15 @@
     phase = 'playing';
     await tick();
     startRound();
+    return true;
   }
+
+  async function startFocusRun() {
+    focusAutoStarted = true;
+    if (!(await startRun())) focusAutoPending = false;
+  }
+
+  $: if (focusAutoPending && engineReady && !focusAutoStarted && phase === 'lobby') void startFocusRun();
 
   function startRound() {
     clearLiveTimer();
@@ -477,7 +487,7 @@
           username: get(userName),
           avatarPiece: get(avatarPiece),
           score: totalScore,
-          accuracy: null,
+          accuracy: Math.round((matedCount / ROUNDS) * 100),
           bestCombo: null,
           sessionToken,
         }),
@@ -694,7 +704,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby'}
+  {#if phase === 'lobby' && !focusAutoPending}
     <GameIntro
       game={mrGame}
       rules={mrGame.rules}

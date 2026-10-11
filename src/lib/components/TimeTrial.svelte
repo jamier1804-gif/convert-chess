@@ -31,6 +31,8 @@
   /** Optional adaptive-focus handoff; otherwise the primary action replays. */
   export let nextHref: string | null = null;
   export let nextLabel = 'Continue focus';
+  /** Focus training is already an explicit start action, so enter play directly. */
+  export let autoStart = false;
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
@@ -47,6 +49,7 @@
   let selectedTime = initialTime;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on beginCountdown() is in flight
+  let autoStartPending = autoStart;
 
   let timeLeft = selectedTime;
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -144,7 +147,7 @@
 
   let drillQueue: Drill[] = [];
 
-  async function beginCountdown() {
+  async function beginCountdown(): Promise<boolean> {
     unlockAudio();
     loadPersonalBest();
     sessionToken = null;
@@ -152,13 +155,14 @@
 
     try {
       const access = await requestArcadeRun('countdown');
-      if (!access.allowed) return;
+      if (!access.allowed) return false;
       sessionToken = access.token;
     } finally {
       startingRun = false;
     }
 
     startGame();
+    return true;
   }
 
   function startGame() {
@@ -534,6 +538,7 @@
       if (phase === 'playing' && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) togglePause();
     };
     window.addEventListener('keydown', _keydownHandler);
+    if (autoStart && !(await beginCountdown())) autoStartPending = false;
   });
 
   onDestroy(() => {
@@ -734,7 +739,7 @@
   {/if}
   </div>
 
-  {#if phase === 'lobby' && game}
+  {#if phase === 'lobby' && game && !autoStartPending}
     <GameIntro
       {backLabel}
       backHref={resolvedBackHref}
