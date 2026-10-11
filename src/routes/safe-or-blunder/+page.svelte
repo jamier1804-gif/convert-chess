@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
@@ -1209,15 +1210,7 @@
             {/if}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-          <a
-            class="btn-lichess"
-            href={analysisUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg width="14" height="14" viewBox="0 0 50 50" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M25 2C12.3 2 2 12.3 2 25s10.3 23 23 23 23-10.3 23-23S37.7 2 25 2zm0 4c10.5 0 19 8.5 19 19S35.5 44 25 44 6 35.5 6 25 14.5 6 25 6zm-1 6v14H12l13 16 13-16H26V12h-2z"/></svg>
-            Analyse on Lichess
-          </a>
+          <div class="lichess-row"><LichessButton href={analysisUrl} /></div>
         {/if}
 
         <!-- Stats footer -->
@@ -1765,26 +1758,7 @@
     transform: translateY(-1px);
   }
 
-  /* Tucked at the bottom, out of the way — most players won't use it. */
-  .btn-lichess {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 10px;
-    padding: 4px;
-    background: transparent;
-    color: #555;
-    border: none;
-    font-size: 0.76rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-decoration: none;
-    transition: color 0.15s;
-  }
-  .btn-lichess:hover {
-    color: #999;
-  }
+  .lichess-row { display: flex; justify-content: center; margin-top: 10px; }
 
   /* ── Stats footer ───────────────────────────────────────────────── */
   .stats-footer {

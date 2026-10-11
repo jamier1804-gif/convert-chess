@@ -1059,72 +1059,83 @@
     .btn { padding: 10px 12px; }
   }
 
-  /* Phones: read the explanation, see the instruction, make the move. The
-     coach copy sits above the board at its natural height (no inner scroll
-     box); the board is sized to leave room for it, and a long explanation
-     simply scrolls the page. */
+  /* Phones: the board has the same size and position as in the practice
+     modes (convert-it etc.) — the same --mobile-arena-size formula, an 8px
+     frame, and a fixed-height panel above it so the board never moves
+     between steps. Coach copy longer than the panel scrolls inside it. */
   @media (max-width: 640px) {
     .page {
       --mobile-nav-height: 48px;
-      --lesson-board: min(calc(100vw - 48px), 360px);
-      padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-board-lift: 26px;
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 48px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100vh - 48px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 48px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 48px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      padding: 12px 0 var(--mobile-bottom-space);
     }
     .arena-grid {
-      width: 100%;
+      width: min(100%, var(--mobile-arena-size));
       max-width: 480px;
+      margin: 0 auto;
       background: #0a0a09;
       border-radius: 0;
       overflow: visible;
     }
-    .arena-panel,
-    .arena-panel-active,
-    .arena-panel:not(.arena-panel-active) {
+    .arena-panel {
       order: 1;
-      height: auto;
-      min-height: 0;
-      padding: 10px 16px 12px;
+      padding: 10px 12px;
       gap: 8px;
-      overflow: visible;
       background: #0a0a09;
+    }
+    .arena-panel-active {
+      height: var(--mobile-panel-height);
+      min-height: 0;
+      overflow: hidden;
+    }
+    .arena-panel:not(.arena-panel-active) {
+      height: auto;
+      min-height: var(--mobile-panel-height);
+      overflow: visible;
     }
     .arena-panel .lesson-head {
       min-height: 32px;
       padding: 0 0 0 84px;
       align-items: center;
       justify-content: flex-end;
+      flex-shrink: 0;
     }
     .arena-panel .lesson-name { display: none; }
     .lesson-progress { font-size: 0.8rem; color: #96939c; }
     .move-nav { display: none; }
-    .lesson-track { height: 6px; margin: 0; background: #2b2b2e; }
+    .lesson-track { height: 6px; margin: 0; background: #2b2b2e; flex-shrink: 0; }
     .arena-panel-active .hint-btn {
       position: absolute; z-index: 1;
-      top: 10px; left: 16px;
+      top: 10px; left: 12px;
       width: auto; min-height: 32px;
       margin: 0; padding: 5px 14px;
       border-color: #343438; border-radius: 999px;
       color: #d2cfd6; font-size: 0.85rem;
     }
-    .bubble,
-    .arena-panel-active .bubble,
     .arena-panel-active > .bubble,
-    .arena-panel-active .coach-bubble-wrap,
+    .arena-panel-active .coach-bubble-wrap {
+      flex: 1 1 auto; min-height: 0; margin: 0;
+    }
+    .arena-panel-active > .bubble,
     .arena-panel-active .coach-bubble-wrap .bubble {
-      display: block;
-      flex: none;
-      height: auto;
-      min-height: 0;
-      margin: 0;
-      overflow: visible;
+      height: 100%; overflow-y: auto;
+      overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     }
     .bubble {
+      display: block;
       box-sizing: border-box;
+      min-height: 0;
       padding: 12px 14px;
       border: 1px solid #34322e;
       border-radius: 12px;
       background: #1b1a18;
     }
-    .coach-scroll-cue { display: none; }
+    .coach-scroll-cue { border-radius: 0 0 11px 11px; }
     .bubble.bubble-wrong { background: #241718; border-color: #5c292c; }
     .bubble.bubble-complete,
     .bubble.bubble-stage-break { background: #172119; border-color: #2f5938; }
@@ -1144,9 +1155,11 @@
     .bubble-checkpoint { color: #7ee29a; background: #1e3825; border-color: #356b43; }
     .arena-board-container {
       order: 2;
-      width: var(--lesson-board);
-      margin: 0 auto;
-      padding: 0;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      margin: 0;
+      padding: 8px;
       background: #0a0a09;
     }
     .lesson-footer-actions {
@@ -1154,6 +1167,7 @@
       display: flex;
       gap: 8px;
       margin: 0;
+      flex-shrink: 0;
     }
     .btn { margin: 0; width: auto; min-height: 44px; padding: 10px 12px; }
     .lesson-footer-actions .btn { flex: 1; }

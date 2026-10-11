@@ -1,4 +1,5 @@
 <script lang="ts">
+  import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
@@ -971,7 +972,7 @@
               </div>
               <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
               {#if lichessUrl}
-                <a class="ci-lichess" href={lichessUrl} target="_blank" rel="noopener">Analyse on Lichess ↗</a>
+                <LichessButton href={lichessUrl} />
               {/if}
             </div>
           {/if}
@@ -1081,11 +1082,6 @@
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
   .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
-  .ci-lichess {
-    align-self: center; padding: 7px 12px; border: 1px solid #34322e; border-radius: 8px;
-    color: #d8d4cb; font-size: 0.78rem; font-weight: 800; text-decoration: none;
-  }
-  .ci-lichess:hover { border-color: #5a5852; color: #fff; }
 
   .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #60a5fa; margin-top: 8px; }
   .ci-round-score span { font-size: 0.9rem; color: #9a978f; }
