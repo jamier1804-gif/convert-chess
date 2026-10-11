@@ -81,7 +81,6 @@
   let packStarted = false;
   // Positions from the player's own games have no pool budget; these sit
   // in the middle of the pool's range.
-  const GAME_DRILL_MOVE_CAP = 40;
   const GAME_DRILL_TIME_SECS = 100;
 
   // Everything a round needs, whether it came from the pool or the pack.
@@ -94,14 +93,13 @@
     playerColor: 'white' | 'black';
     startCp: number | null;
     timeLimitSecs: number;
-    moveCap: number;
     contentId: string | null;
     type: ConvertType | null;
   }
   let packRound: RoundSpec | null = null;
   let extraPool: (Omit<ConvertPoolEntry, 'type'> & { type: string })[] = [];
 
-  type RoundOutcome = 'converted' | 'blundered' | 'timeout' | 'moveCap' | 'mated';
+  type RoundOutcome = 'converted' | 'blundered' | 'timeout' | 'mated';
   interface RoundResult { type: ConvertType; outcome: RoundOutcome; score: number; }
   interface LoggedMove {
     san: string; uci: string; fenBefore: string;
@@ -143,7 +141,6 @@
   // Difficulty-scaled per the picked pool entry, not a static per-
   // archetype value — see convertIt.ts's ConvertPoolEntry/pickFromPool.
   let currentTimeLimitSecs = 0;
-  let currentMoveCap = 0;
   let moveCount = 0;
   let roundStartMs = 0;
   let elapsedMs = 0;
@@ -395,7 +392,7 @@
     const picked = packRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.type, pool);
     const round: RoundSpec | null = packRound ?? (picked && {
       fen: picked.fen, preFen: picked.preFen, openingUci: null, playerColor: picked.playerColor,
-      startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs, moveCap: picked.moveCap,
+      startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
       contentId: picked.id, type: currentType,
     });
     if (!round) return; // pool is empty — nothing playable, bail out of the round
@@ -404,7 +401,6 @@
     roundStartCp = round.startCp;
     roundStartMateInN = null;
     currentTimeLimitSecs = round.timeLimitSecs;
-    currentMoveCap = round.moveCap;
     roundContentId = round.contentId;
     roundCategory = classifyEndgame(fen);
 
@@ -756,7 +752,6 @@
 
     if (engine.isCheckmate()) { finishRound('converted'); return; }
     if (engine.isStalemate() || engine.isDraw()) { finishRound('blundered'); return; }
-    if (moveCount >= currentMoveCap) { finishRound('moveCap'); return; }
 
     boardLocked = true;
     engine.lockBoard();
@@ -898,7 +893,7 @@
     }
 
     const score = currentConfig ? computeConvertRoundScore(
-      outcome === 'converted' ? 'converted' : 'failed', elapsedMs, moveCount, currentTimeLimitSecs, currentMoveCap,
+      outcome === 'converted' ? 'converted' : 'failed', elapsedMs, currentTimeLimitSecs,
     ) : 0;
     roundOutcome = outcome;
     lastRoundScore = score;
@@ -933,7 +928,7 @@
 
     phase = 'round-end';
     // Any failure gets a free analysis board (see enterAnalysisMode) —
-    // timeout/moveCap included, since "still winning, just ran out of
+    // timeouts included, since "still winning, just ran out of
     // time/moves" is exactly the kind of thing worth looking at too, not
     // just outright blunders/mates.
     if (outcome === 'converted') {
@@ -1009,7 +1004,6 @@
       playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
       startCp,
       timeLimitSecs: entry?.timeLimitSecs ?? GAME_DRILL_TIME_SECS,
-      moveCap: entry?.moveCap ?? GAME_DRILL_MOVE_CAP,
       contentId: entry ? poolId : null,
       type: entry && entry.type in CONVERT_CONFIGS ? (entry.type as ConvertType) : null,
     };
@@ -1100,8 +1094,7 @@
     if (o === 'converted') return 'Converted!';
     if (o === 'blundered') return 'The win slipped away';
     if (o === 'mated') return 'Checkmated';
-    if (o === 'timeout') return 'Out of time';
-    return 'Out of moves';
+    return 'Out of time';
   }
 
 
@@ -1185,17 +1178,8 @@
         <p class="ci-intro">{loadFailed ? 'Failed to load. Reload the page to try again.' : 'Loading your drill…'}</p>
       {:else if phase === 'lobby'}
         <p class="ci-intro">
-          You're winning — but not by a landslide. Real positions, not
-          generated ones: queen vs rook, rook &amp; pawn endings, up a pawn
-          in a rook ending, and the exchange with pieces on. Convert it
-          against real Stockfish inside the move and time budget. Throw the
-          advantage away and the round ends right there.
-        </p>
-        <p class="ci-intro">
-          The number by the board is your starting advantage in pawns:
-          +4.9 means about five pawns up. A converted round scores 50 points,
-          plus up to 100 more for finishing fast and in few moves. Let the win
-          slip and you can retry from just before the mistake, for practice.
+          You're winning. Convert it against Stockfish before the clock runs
+          out. The number by the board is your advantage in pawns.
         </p>
 
       {:else if phase === 'playing' || phase === 'round-end'}
@@ -1219,7 +1203,7 @@
                 {currentConfig?.label ?? "You're winning"}
               {/if}
             </div>
-            <span class="ci-move-count">Move {moveCount} / {currentMoveCap}</span>
+            <span class="ci-move-count">Move {moveCount}</span>
           </div>
         {/if}
 
@@ -1251,12 +1235,10 @@
           </div>
           {#if roundOutcome === 'timeout'}
             <p class="ci-slip">Still winning, just didn't finish in time.</p>
-          {:else if roundOutcome === 'moveCap'}
-            <p class="ci-slip">Still winning, just took too many moves to finish.</p>
           {:else if roundOutcome === 'mated'}
             <p class="ci-slip">The defender turned it around. Step back through the game to find the moment.</p>
           {:else if roundOutcome === 'blundered'}
-            <p class="ci-slip">One move let the advantage go. Step back to find it — the badges show which.</p>
+            <p class="ci-slip">You let the advantage go. See why here.</p>
           {/if}
           {#if analysisMode}
             <div class="ci-seq-controls">
@@ -1290,7 +1272,7 @@
             {/if}
           {/if}
           {#if roundOutcome === 'blundered' && slipFen && timeRemainingSecs > 0}
-            <button class="ci-secondary" on:click={retryFromSlip}>Retry from before the slip</button>
+            <button class="ci-secondary" on:click={retryFromSlip}>Retry</button>
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>

@@ -913,11 +913,7 @@
         <p class="ci-intro">{loadFailed ? 'Failed to load. Reload the page to try again.' : 'Loading your drill…'}</p>
       {:else if phase === 'lobby'}
         <p class="ci-intro">
-          Every position is objectively a draw, verified by the endgame
-          tablebase. You're the defending side against Stockfish, and its
-          replies stay inside the drawing line while making your defence as
-          difficult as possible. Usually only a handful of moves hold. Find
-          them.
+          It looks lost, but it's a draw. Hold it against Stockfish.
         </p>
 
       {:else if phase === 'playing' || phase === 'round-end'}

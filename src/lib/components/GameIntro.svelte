@@ -131,8 +131,15 @@
   .intro-play:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-2px); }
   .intro-play:disabled { opacity: 0.5; cursor: default; }
   .intro-note { margin: 12px 0 0; font-size: 0.78rem; color: #9a9a9a; line-height: 1.4; }
-  .intro-back { margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: #888; text-decoration: none; }
-  .intro-back:hover { color: #ccc; }
+  /* Grey secondary button, same look as the results screen's. */
+  .intro-back {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; box-sizing: border-box; min-height: 44px; margin-top: 10px; padding: 11px 15px;
+    border-radius: 13px; background: #232019; border: 1px solid #34312b;
+    color: #d9d6cf; font-size: 0.9rem; font-weight: 800; text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .intro-back:hover { background: #2b2822; color: #fff; }
 
   /* Phones: every intro uses the compact proportions (about a quarter
      shorter) — smaller icon, tighter rules, 48px start button. */
@@ -152,6 +159,6 @@
     .intro-best-val { font-size: 1.4rem; }
     .intro-controls { margin-bottom: 12px; }
     .intro-play { min-height: 48px; padding: 12px; font-size: 1rem; }
-    .intro-back { margin-top: 10px; }
+    .intro-back { margin-top: 8px; }
   }
 </style>

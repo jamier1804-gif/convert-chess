@@ -197,8 +197,14 @@
   }
   .result-primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
   .result-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
-  .result-back { margin-top: 6px; font-size: 0.82rem; font-weight: 700; color: #888; text-decoration: none; }
-  .result-back:hover { color: #ccc; }
+  .result-back {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; box-sizing: border-box; min-height: 44px; padding: 11px 15px;
+    border-radius: 13px; background: #232019; border: 1px solid #34312b;
+    color: #d9d6cf; font-size: 0.9rem; font-weight: 800; text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .result-back:hover { background: #2b2822; color: #fff; }
 
   /* Slotted mode-specific actions (e.g. "Next round", "Review drills") keep the
      parent's scope, so expose a shared look they can opt into with this class. */
@@ -227,6 +233,5 @@
     .result-actions { margin-top: 14px; gap: 8px; }
     .result-primary { min-height: 48px; padding: 12px; font-size: 1rem; }
     .result-actions :global(.result-secondary) { min-height: 44px; padding: 11px 14px; }
-    .result-back { margin-top: 2px; }
   }
 </style>

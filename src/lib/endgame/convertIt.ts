@@ -212,9 +212,10 @@ export function pickFromPool(type: ConvertType, pool: ConvertPoolEntry[]): Valid
   };
 }
 
-export function computeConvertRoundScore(outcome: 'converted' | 'failed', elapsedMs: number, moveCount: number, timeLimitSecs: number, moveCap: number): number {
+// Timer only: 50 for converting, plus up to 100 for the time left. Same
+// 150-per-round ceiling as before, so the leaderboard cap still holds.
+export function computeConvertRoundScore(outcome: 'converted' | 'failed', elapsedMs: number, timeLimitSecs: number): number {
   if (outcome !== 'converted') return 0;
-  const timeBonus = Math.max(0, Math.round((1 - elapsedMs / (timeLimitSecs * 1000)) * 50));
-  const moveBonus = Math.max(0, Math.round((1 - moveCount / moveCap) * 50));
-  return 50 + timeBonus + moveBonus;
+  const timeBonus = Math.max(0, Math.round((1 - elapsedMs / (timeLimitSecs * 1000)) * 100));
+  return 50 + timeBonus;
 }

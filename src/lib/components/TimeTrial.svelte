@@ -14,6 +14,7 @@
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
+  import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
   import { requestArcadeRun } from '$lib/arcadeSession';
@@ -77,6 +78,8 @@
 
   let personalBest: number | null = null;
   let isNewBest = false;
+  let showLeaderboard = false;
+  let leaderboardKey = 0;
 
   // Drill review tracking
   type HintDetail = { moveIndex: number; from: string; to: string };
@@ -166,6 +169,7 @@
     recentResults = [];
     endedManually = false;
     isNewBest = false;
+    showLeaderboard = false;
     drillHistory = [];
     currentDrillWrongMoves = 0;
     currentDrillSolved = false;
@@ -357,12 +361,6 @@
     if (timeLeft <= 0) endGame(false);
   }
 
-  function skipDrill() {
-    if (phase !== 'playing' || !currentDrill) return;
-    currentStreak = 0;
-    loadNextPuzzle();
-  }
-
   function endGame(manual: boolean) {
     clearTimer();
     clearOpponentTimer();
@@ -422,6 +420,7 @@
           sessionToken,
         }),
       });
+      leaderboardKey += 1;
       void checkRankUpAndNotify('countdown');
     } catch {
       // fail silently — leaderboard submission should never break the game
@@ -710,9 +709,6 @@
               <svg class="icon-hint" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5.5" r="3.5" stroke="#f97316" stroke-width="1.5"/><path d="M5.5 10.5H8.5M6 12H8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/></svg> Hint <span class="hint-cost">−3s</span>
             </button>
           {/if}
-          <button class="skip-btn" on:click={skipDrill} title="Skip this puzzle (no penalty)">
-            Skip →
-          </button>
           <button class="give-up-btn" on:click={() => endGame(true)}>
             End Early
           </button>
@@ -758,15 +754,25 @@
       stats={[
         { label: 'Score', value: String(score), sub: 'puzzles solved' },
         { label: 'Accuracy', value: `${accuracy}%`, sub: `${correctMoves}/${totalAttempts} moves` },
-        { label: 'Best streak', value: String(bestStreak), sub: 'in a row' },
-        { label: 'Avg time', value: `${avgTime}s`, sub: 'per puzzle' },
+        { label: 'Best score', value: String(personalBest ?? score), sub: 'personal best' },
+        { label: 'Avg time', value: score > 0 ? `${avgTime}s` : '—', sub: 'per puzzle' },
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
       backHref={resolvedBackHref}
       on:primary={beginCountdown}
     >
+      <svelte:fragment slot="extra">
+        {#if showLeaderboard && courseId === 'mixed'}
+          <ArcadeLeaderboard mode="countdown" accent={game.accent} reloadKey={leaderboardKey} />
+        {/if}
+      </svelte:fragment>
       <svelte:fragment slot="actions">
+        {#if courseId === 'mixed'}
+          <button class="result-secondary" on:click={() => (showLeaderboard = !showLeaderboard)}>
+            {showLeaderboard ? 'Hide leaderboard' : 'View leaderboard'}
+          </button>
+        {/if}
         {#if drillHistory.length > 0}
           <button class="result-secondary" on:click={enterReview}>
             Review drills ({drillHistory.length})
@@ -1110,25 +1116,7 @@
     background: rgba(239, 68, 68, 0.08);
   }
 
-  .skip-btn {
-    background: #1a1917;
-    border: 1px solid #3a3835;
-    color: #9ca3af;
-    padding: 14px;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.2s;
-    letter-spacing: 0.5px;
-    width: 100%;
-  }
 
-  .skip-btn:hover {
-    border-color: #6b7280;
-    color: #d1d5db;
-    background: rgba(107, 114, 128, 0.1);
-  }
 
   /* Neon SVG icons */
   .icon-flame {
@@ -1397,14 +1385,12 @@
     .arena-panel:not(.review-panel) .recent-results { display: none; }
     .arena-panel:not(.review-panel) .panel-action-row { gap: 5px; }
     .arena-panel:not(.review-panel) .hint-btn-panel,
-    .arena-panel:not(.review-panel) .skip-btn,
     .arena-panel:not(.review-panel) .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
     .arena-panel.hint-visible .panel-action-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
     .arena-panel.hint-visible .hint-btn-panel,
-    .arena-panel.hint-visible .skip-btn { width: 100%; min-width: 0; }
     .arena-panel.hint-visible .give-up-btn { grid-column: 1 / -1; }
     .arena-panel.review-panel {
       padding: 8px 10px;
@@ -1423,8 +1409,7 @@
     .review-panel .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
 
     .give-up-btn { padding: 12px; font-size: 0.85rem; }
-    .skip-btn { padding: 12px; font-size: 0.85rem; }
-    .hint-btn-panel { padding: 12px; font-size: 0.85rem; justify-content: center; }
+      .hint-btn-panel { padding: 12px; font-size: 0.85rem; justify-content: center; }
 
   }
 
