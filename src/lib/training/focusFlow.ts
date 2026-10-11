@@ -1,13 +1,12 @@
 import { asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
 
-export type FocusMode = 'safe-or-blunder' | 'endgame-rush' | 'convert-it' | 'hold-the-draw' | 'mate-rush';
+export type FocusMode = 'safe-or-blunder' | 'endgame-rush' | 'convert-it' | 'hold-the-draw';
 
 const FOCUS_MODES: { id: FocusMode; href: string }[] = [
   { id: 'safe-or-blunder', href: '/safe-or-blunder' },
   { id: 'endgame-rush', href: '/endgame-rush/mixed' },
   { id: 'convert-it', href: '/convert-it' },
   { id: 'hold-the-draw', href: '/hold-the-draw' },
-  { id: 'mate-rush', href: '/mate-rush' },
 ];
 
 export function focusCategoryFromUrl(url: URL): EndgameCategory | null {
@@ -19,8 +18,11 @@ export function focusModeHref(category: EndgameCategory, mode: FocusMode = 'safe
   return `${item.href}?focus=${encodeURIComponent(category)}`;
 }
 
-/** The five real practice modes form a loop; every mode keeps its full UI. */
+/** Four category-aware modes, followed by one combined focus-session summary. */
 export function nextFocusModeHref(category: EndgameCategory, current: FocusMode): string {
   const index = FOCUS_MODES.findIndex((mode) => mode.id === current);
-  return focusModeHref(category, FOCUS_MODES[(index + 1 + FOCUS_MODES.length) % FOCUS_MODES.length].id);
+  if (index < 0 || index === FOCUS_MODES.length - 1) {
+    return `/focus-summary?focus=${encodeURIComponent(category)}`;
+  }
+  return focusModeHref(category, FOCUS_MODES[index + 1].id);
 }

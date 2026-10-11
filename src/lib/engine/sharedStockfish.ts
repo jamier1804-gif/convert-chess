@@ -1,5 +1,5 @@
 // A single Stockfish worker shared across every route that needs one
-// (currently Mate Rush), instead of each page spawning + tearing down its
+// (Convert It, Hold the Draw, and Mate Rush), instead of each page spawning + tearing down its
 // own on mount/unmount. The WASM fetch+compile is the slow part
 // (real, unavoidable cost — a few hundred ms to a couple seconds
 // depending on device/cache), so the fix is to pay it once, as early as

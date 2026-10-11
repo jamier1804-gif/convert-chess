@@ -21,6 +21,7 @@
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
+  import { loadFocusJson, recordFocusModeResult } from '$lib/training/focusSession';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -319,8 +320,7 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
 
-    fetch('/convert-it-pool.json')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch failed: ${r.status}`))))
+    loadFocusJson<ConvertPoolEntry[]>('/convert-it-pool.json')
       .then((data: ConvertPoolEntry[]) => {
         if (!data.length) throw new Error('pool fetch succeeded but returned no entries');
         pool = focusTypes.length ? data.filter((entry) => focusTypes.includes(entry.type)) : data;
@@ -1045,6 +1045,11 @@
 
   function endRun() {
     finalizeRun();
+    if (focusCategory) {
+      recordFocusModeResult(focusCategory, {
+        mode: 'convert-it', correct: convertedCount, attempted: roundResults.length, score: totalScore,
+      });
+    }
     track('activation_completed', { kind: 'arcade', mode: 'convert-it', score: totalScore });
     phase = 'results';
   }

@@ -363,7 +363,7 @@
       <span class="eyebrow">Your current focus</span>
       <h1>{capitalise(weaknessName(pack.weakness))}</h1>
       <p class="focus-copy">{pack.diagnosis?.reason ?? focusSummary(pack)}</p>
-      <p class="lead">Train it through all five complete practice modes: Safe or Blunder, Endgame Rush, Convert It, Hold the Draw, and Mate Rush.</p>
+      <p class="lead">Train it with five positions in each of four complete modes: Safe or Blunder, Endgame Rush, Convert It, and Hold the Draw. Then see one combined summary.</p>
       <a class="cta" href={trainHref(pack)}>Start training <span aria-hidden="true">→</span></a>
       <p class="pack-meta">
         <span>{$isPremium ? `Rescans ${describeWhen(pack.expiresAt)}` : 'First diagnosis saved'}</span>

@@ -20,6 +20,8 @@
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
   import { goto } from '$app/navigation';
+  import type { EndgameCategory } from '$lib/endgame/categories';
+  import { FOCUS_ROUNDS_PER_MODE, recordFocusModeResult } from '$lib/training/focusSession';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -33,6 +35,7 @@
   export let nextLabel = 'Continue focus';
   /** Focus training is already an explicit start action, so enter play directly. */
   export let autoStart = false;
+  export let focusCategory: EndgameCategory | null = null;
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
@@ -342,7 +345,10 @@
       panelFlash = 'success';
       showScorePopup = true;
       setTimeout(() => { isFlashing = null; scoreBounce = false; panelFlash = null; showScorePopup = false; }, 500);
-      setTimeout(() => loadNextPuzzle(), 500);
+      setTimeout(() => {
+        if (focusCategory && score >= FOCUS_ROUNDS_PER_MODE) endGame(false);
+        else loadNextPuzzle();
+      }, 500);
     } else {
       engine.disableUserMoves();
       playOpponent();
@@ -384,6 +390,12 @@
     // Record the current drill (not yet recorded by loadNextPuzzle)
     if (currentDrill !== null) {
       drillHistory = [...drillHistory, { drill: currentDrill, solved: currentDrillSolved, wrongMoves: currentDrillWrongMoves, hints: currentDrillHints, hintDetails: currentDrillHintDetails, orientation: playerColor }];
+    }
+    if (focusCategory) {
+      const firstTry = drillHistory.filter((entry) => entry.solved && entry.wrongMoves === 0 && entry.hints === 0).length;
+      recordFocusModeResult(focusCategory, {
+        mode: 'endgame-rush', correct: firstTry, attempted: drillHistory.length, score,
+      });
     }
     phase = 'results';
     if (score > 0) submitScore(score);

@@ -11,11 +11,10 @@ describe('adaptive focus mode flow', () => {
     expect(focusModeHref('rook')).toBe('/safe-or-blunder?focus=rook');
   });
 
-  it('cycles through all five full modes and back to the start', () => {
+  it('runs four category-aware modes and then shows the combined summary', () => {
     expect(nextFocusModeHref('rook', 'safe-or-blunder')).toBe('/endgame-rush/mixed?focus=rook');
     expect(nextFocusModeHref('rook', 'endgame-rush')).toBe('/convert-it?focus=rook');
     expect(nextFocusModeHref('rook', 'convert-it')).toBe('/hold-the-draw?focus=rook');
-    expect(nextFocusModeHref('rook', 'hold-the-draw')).toBe('/mate-rush?focus=rook');
-    expect(nextFocusModeHref('rook', 'mate-rush')).toBe('/safe-or-blunder?focus=rook');
+    expect(nextFocusModeHref('rook', 'hold-the-draw')).toBe('/focus-summary?focus=rook');
   });
 });

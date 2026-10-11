@@ -1,8 +1,6 @@
 <script lang="ts">
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
-  import { page } from '$app/stores';
-  import { goto } from '$app/navigation';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
@@ -22,7 +20,6 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
-  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -42,8 +39,6 @@
   import '$lib/styles/board-theme.css';
 
   const mrGame = GAME_BY_KEY['mate-rush'];
-  const focusCategory = focusCategoryFromUrl(get(page).url);
-  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'mate-rush') : null;
 
   const ROUNDS = 10;
   // Stockfish is only the fallback when the online tablebase is unavailable.
@@ -90,8 +85,6 @@
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
-  let focusAutoPending = !!focusCategory;
-  let focusAutoStarted = false;
   let reloadKey = 0;
 
   let currentType: EndgameType | null = null;
@@ -168,13 +161,6 @@
     startRound();
     return true;
   }
-
-  async function startFocusRun() {
-    focusAutoStarted = true;
-    if (!(await startRun())) focusAutoPending = false;
-  }
-
-  $: if (focusAutoPending && engineReady && !focusAutoStarted && phase === 'lobby') void startFocusRun();
 
   function startRound() {
     clearLiveTimer();
@@ -704,7 +690,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby' && !focusAutoPending}
+  {#if phase === 'lobby'}
     <GameIntro
       game={mrGame}
       rules={mrGame.rules}
@@ -729,13 +715,13 @@
         { label: 'Score', value: String(totalScore), sub: 'total points' },
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
       ]}
-      primaryLabel={focusNextHref ? 'Continue to Safe or Blunder' : 'Play again'}
-      primaryLoading={focusNextHref ? false : startingRun}
-      backHref={focusCategory ? '/pack' : '/#practice'}
-      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
+      primaryLabel="Play again"
+      primaryLoading={startingRun}
+      backHref="/#practice"
+      backLabel="Back to training area"
       shareText={`I mated ${matedCount}/${ROUNDS} in Mate Rush on ConvertChess — ${totalScore} points. Beat it:`}
       sharePath="/mate-rush"
-      on:primary={() => focusNextHref ? goto(focusNextHref) : startRun()}
+      on:primary={startRun}
     >
       <svelte:fragment slot="extra">
         <p class="mr-review-tip">Tap a round to replay it with engine analysis.</p>

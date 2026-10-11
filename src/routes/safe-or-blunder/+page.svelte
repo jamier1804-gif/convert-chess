@@ -25,6 +25,7 @@
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
+  import { beginFocusSession, FOCUS_ROUNDS_PER_MODE, recordFocusModeResult, warmFocusTraining } from '$lib/training/focusSession';
   import '$lib/styles/theme.css';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -791,7 +792,7 @@
   function nextDrill() {
     clearAutoAdvance();
     if (packPlay) { void nextPackStep(); return; }
-    if (lives <= 0) { endRun(); return; }
+    if (focusCategory ? totalCount >= FOCUS_ROUNDS_PER_MODE : lives <= 0) { endRun(); return; }
     if (currentIndex + 1 >= drills.length) {
       loadDrills();
     } else {
@@ -845,6 +846,11 @@
       try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
     }
     recordModeScore('safe-or-blunder', runScore);
+    if (focusCategory) {
+      recordFocusModeResult(focusCategory, {
+        mode: 'safe-or-blunder', correct: correctCount, attempted: totalCount, score: runScore,
+      });
+    }
     track('activation_completed', { kind: 'arcade', mode: 'safe-or-blunder', score: runScore });
     if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
     void submitRunScore();
@@ -864,7 +870,7 @@
 
     clearAutoAdvance();
     runScore = 0;
-    lives = MAX_LIVES;
+    lives = focusCategory ? FOCUS_ROUNDS_PER_MODE : MAX_LIVES;
     streak = 0;
     longestCombo = 0;
     correctCount = 0;
@@ -872,6 +878,10 @@
     runLog = [];
     runOver = false;
     reviewing = false;
+    if (focusCategory) {
+      beginFocusSession(focusCategory);
+      warmFocusTraining();
+    }
     loadDrills();
     return true;
   }
@@ -1234,7 +1244,7 @@
             {#if packPlay}
               {nextPackDrill(packPlay.pack) ? 'Next position' : 'Finish plan'}
             {:else}
-              {lives <= 0 ? 'See results' : 'Next position'}
+              {focusCategory ? (totalCount >= FOCUS_ROUNDS_PER_MODE ? 'See results' : 'Next position') : (lives <= 0 ? 'See results' : 'Next position')}
             {/if}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>

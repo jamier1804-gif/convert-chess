@@ -8,6 +8,7 @@
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { classifyEndgame } from '$lib/endgame/categories';
   import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
+  import { loadFocusJson } from '$lib/training/focusSession';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -31,14 +32,11 @@
 
   onMount(async () => {
     try {
-      const res = await fetch('/endgame-rush-pool.json');
-      if (res.ok) {
-        const pool = await res.json();
-        if (Array.isArray(pool) && pool.length > 0) {
-          drills = focusCategory
-            ? (pool as Drill[]).filter((drill: any) => classifyEndgame(drill.fen, drill.themes ?? []) === focusCategory)
-            : pool as Drill[];
-        }
+      const pool = await loadFocusJson<Drill[]>('/endgame-rush-pool.json');
+      if (Array.isArray(pool) && pool.length > 0) {
+        drills = focusCategory
+          ? pool.filter((drill: any) => classifyEndgame(drill.fen, drill.themes ?? []) === focusCategory)
+          : pool;
       }
     } catch {
       /* offline / missing file */
@@ -71,6 +69,7 @@
       nextHref={focusNextHref}
       nextLabel="Continue to Convert It"
       autoStart={!!focusCategory}
+      {focusCategory}
     />
   {:else if failed}
     <div class="cd-loading">Couldn't load the puzzle pool. Please refresh.</div>

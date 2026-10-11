@@ -23,6 +23,7 @@
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
+  import { loadFocusJson, recordFocusModeResult } from '$lib/training/focusSession';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -229,8 +230,7 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
 
-    fetch('/pools/hold-the-draw-pool.json')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch failed: ${r.status}`))))
+    loadFocusJson<HoldPoolEntry[]>('/pools/hold-the-draw-pool.json')
       .then((data: HoldPoolEntry[]) => {
         if (!Array.isArray(data) || !data.length) throw new Error('pool empty');
         pool = focusTypes.length ? data.filter((entry) => focusTypes.includes(entry.archetype)) : data;
@@ -757,6 +757,11 @@
 
   function endRun() {
     finalizeRun();
+    if (focusCategory) {
+      recordFocusModeResult(focusCategory, {
+        mode: 'hold-the-draw', correct: heldCount, attempted: roundResults.length, score: totalScore,
+      });
+    }
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
     phase = 'results';
   }
@@ -988,7 +993,7 @@
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
         { label: 'Held', value: `${heldCount}/${ROUNDS}`, sub: 'rounds' },
       ]}
-      primaryLabel={focusNextHref ? 'Continue to Mate Rush' : 'Play again'}
+      primaryLabel={focusNextHref ? 'See training summary' : 'Play again'}
       primaryLoading={focusNextHref ? false : startingRun}
       backHref={focusCategory ? '/pack' : '/#practice'}
       backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
