@@ -116,9 +116,15 @@ export const POST: RequestHandler = async ({ request }) => {
         ? 'premium'
         : tier;
 
+      // Upsert, not update: a profiles row only exists once the player has
+      // saved a profile field, so a buyer who never did has none. An update
+      // matched zero rows without an error and left them on Free after
+      // paying. On conflict only these columns change; name, avatar and the
+      // rest are left alone (new rows take the column defaults).
       const { error: dbErr } = await supabase
         .from('profiles')
-        .update({
+        .upsert({
+          user_id:                       userId,
           tier:                          effectiveTier,
           trial_ends_at:                 trialEndsAt,
           subscription_renews_at:        renewsAt,
@@ -126,8 +132,7 @@ export const POST: RequestHandler = async ({ request }) => {
           subscription_ends_at:          endsAt,
           lemonsqueezy_customer_id:      customerId,
           lemonsqueezy_subscription_id:  subscriptionId,
-        })
-        .eq('user_id', userId);
+        }, { onConflict: 'user_id' });
 
       if (dbErr) {
         console.error('[ls-webhook] profile update failed:', dbErr.message);
