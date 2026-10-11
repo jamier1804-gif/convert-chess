@@ -80,10 +80,6 @@
   let runGamePosition: GamePosition | null = null;
   /** The position the current round is playing, when it's from their games. */
   let gameRound: GamePosition | null = null;
-  // Positions from the player's own games have no pool budget; this sits
-  // in the middle of the pool's range.
-  const GAME_ROUND_TIME_SECS = 110;
-
   // Everything a round needs, whether it came from the pool or their games.
   interface RoundSpec {
     id: string | null;
@@ -93,7 +89,6 @@
     openingMove: string | null;
     playerColor: 'white' | 'black';
     savingMoves: string[];
-    timeLimitSecs: number;
     moveCap: number;
     difficulty: number;
   }
@@ -129,7 +124,6 @@
   let reloadKey = 0;
 
   let currentType: HoldType | null = null;
-  let currentTimeLimitSecs = 0;
   let currentMoveCap = 0;
   let roundDifficulty = 0.5;
   // Cross-mode endgame-category stats (see /api/skill-attempts): pool entry id
@@ -181,7 +175,6 @@
   let annotationsReady = false;
   let annotationToken = 0;
 
-  let liveTimer: ReturnType<typeof setInterval> | undefined;
   let awaitingOpeningMove = false;
 
   async function resetPanelScroll() {
@@ -195,9 +188,9 @@
   // A round from the player's own game has no archetype, so "is a round
   // set up" can't hang off currentConfig alone.
   $: roundReady = !!currentConfig || !!gameRound;
-  $: timeRemainingSecs = roundReady ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
-  $: clockPct = roundReady && currentTimeLimitSecs > 0
-    ? Math.max(0, Math.min(100, (timeRemainingSecs / currentTimeLimitSecs) * 100)) : 100;
+  // No clock: the round is won by surviving currentMoveCap of your moves.
+  $: movesToGo = roundReady ? Math.max(0, currentMoveCap - moveCount) : 0;
+  $: survivedPct = roundReady && currentMoveCap > 0 ? Math.min(100, (moveCount / currentMoveCap) * 100) : 0;
 
   $: evalBarBlackHeightPct = analysisEvalCp === null ? 50 : Math.max(5, Math.min(95, 50 - analysisEvalCp / 20));
   $: evalBarLabel = analysisEvalCp === null ? (analysisEvalPending ? '…' : '—') : formatEval(analysisEvalCp, analysisMateInN);
@@ -244,12 +237,9 @@
   });
 
   onDestroy(() => {
-    clearLiveTimer();
     if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
-
-  function clearLiveTimer() { if (liveTimer) clearInterval(liveTimer); liveTimer = undefined; }
 
   function playUciOnScratch(fen: string, uci: string): { san: string; fen: string } | null {
     try {
@@ -299,7 +289,6 @@
   let roundSeq = 0;
 
   async function startRound() {
-    clearLiveTimer();
     gameRound = runGamePosition && roundIdx === ROUNDS - 1 ? runGamePosition : null;
     currentType = gameRound ? null : roundOrder[roundIdx];
     const roundToken = ++roundSeq;
@@ -312,7 +301,6 @@
     roundContentId = round.id;
     roundCategory = classifyEndgame(fen);
     liveSavingMoves = savingMoves;
-    currentTimeLimitSecs = round.timeLimitSecs;
     currentMoveCap = round.moveCap;
     roundDifficulty = round.difficulty;
 
@@ -367,7 +355,6 @@
     boardLocked = false;
     engine.enableUserMoves();
     roundStartMs = Date.now();
-    liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
   }
 
   function enterAnalysisMode() {
@@ -532,19 +519,7 @@
 
     boardLocked = true;
     engine.lockBoard();
-    clearLiveTimer();
     judgeAndReply(fenBeforeMove, san);
-  }
-
-  function resumeClock() {
-    liveTimer = setInterval(() => {
-      elapsedMs = Date.now() - roundStartMs;
-      if (roundReady && elapsedMs >= currentTimeLimitSecs * 1000) {
-        clearLiveTimer();
-        // Ran out the clock with the draw still intact — that's a hold.
-        finishRound('timeout');
-      }
-    }, 100);
   }
 
   async function judgeAndReply(fenBeforePlayerMove: string, playerSan: string) {
@@ -645,7 +620,6 @@
   function unlockForPlayer() {
     boardLocked = false;
     engine.enableUserMoves();
-    resumeClock();
   }
 
   // `heldUcis` must be the saving moves for THIS EXACT fenBeforePlayerMove
@@ -659,7 +633,8 @@
   }
 
   function finishRound(outcome: HoldOutcome) {
-    clearLiveTimer();
+    // Only for the run log: the server checks rounds against its own clock.
+    elapsedMs = Date.now() - roundStartMs;
     const score = computeHoldRoundScore(outcome, roundDifficulty);
     roundOutcome = outcome;
     lastRoundScore = score;
@@ -719,7 +694,6 @@
       openingMove: d.openingUci,
       playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
       savingMoves: [],
-      timeLimitSecs: GAME_ROUND_TIME_SECS,
       moveCap: HOLD_SURVIVE_MOVES,
       difficulty: 0.5,
     };
@@ -787,7 +761,6 @@
   function outcomeLabel(o: HoldOutcome): string {
     if (o === 'held') return 'Held the draw!';
     if (o === 'cracked') return 'Draw slipped';
-    if (o === 'timeout') return 'Held on the clock';
     return 'Held to the move cap';
   }
 
@@ -866,21 +839,19 @@
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if roundReady}
           <div class="ci-tag-row">
-            <span class="ci-move-count">{gameRound ? 'Survive' : 'Move'} {moveCount} / {currentMoveCap}</span>
+            <span class="ci-move-count">Survived {moveCount} / {currentMoveCap}</span>
           </div>
         {/if}
 
         {#if phase === 'playing'}
           <div class="ci-clock-hero">
-            <svg class="ci-clock-icon" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3.2 3.2" />
+            <svg class="ci-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
             </svg>
-            <div class="ci-clock-time" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8}>
-              {timeRemainingSecs}s
-            </div>
+            <div class="ci-clock-time">{movesToGo}</div>
+            <div class="ci-clock-label">{movesToGo === 1 ? 'move' : 'moves'} to survive</div>
             <div class="ci-clock-track">
-              <div class="ci-clock-fill" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} style="width: {clockPct}%"></div>
+              <div class="ci-clock-fill" style="width: {survivedPct}%"></div>
             </div>
             {#if boardLocked}
               <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Stockfish is pressing…'}</div>
@@ -905,10 +876,8 @@
                 {' '}Held instead: <strong>{crackHeldSans.join(', ')}</strong>.
               {/if}
             </p>
-          {:else if roundOutcome === 'timeout'}
-            <p class="ci-slip">Clock ran out with the draw intact — that counts.</p>
           {:else if roundOutcome === 'moveCap'}
-            <p class="ci-slip">Survived the whole move budget without cracking.</p>
+            <p class="ci-slip">Survived all {currentMoveCap} moves without cracking.</p>
           {/if}
 
           {#if analysisMode}
@@ -1006,10 +975,7 @@
   .ci-clock-time { font-size: 4.6rem; font-weight: 900; color: #e8e6df; font-variant-numeric: tabular-nums; line-height: 1; transition: color 0.2s; }
   .ci-clock-track { width: 78%; height: 8px; border-radius: 999px; background: #1e1e1c; overflow: hidden; flex-shrink: 0; }
   .ci-clock-fill { height: 100%; width: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.2s linear, background 0.2s; }
-  .ci-clock-icon.ci-timer-warning, .ci-clock-time.ci-timer-warning { color: #f5c542; }
-  .ci-clock-icon.ci-timer-critical, .ci-clock-time.ci-timer-critical { color: #ef4444; }
-  .ci-clock-fill.ci-timer-warning { background: #f5c542; }
-  .ci-clock-fill.ci-timer-critical { background: #ef4444; }
+  .ci-clock-label { margin-top: -8px; color: #9a978f; font-size: 0.9rem; font-weight: 700; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
 
   .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }

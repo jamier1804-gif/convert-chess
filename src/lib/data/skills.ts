@@ -180,7 +180,7 @@ export const GAMES: GameDef[] = [
     rules: [
       "It looks lost, but it's a draw. Hold it against Stockfish.",
       'One losing move ends the round, and you see the move that held.',
-      'Survive the move and time limit to bank the round.',
+      'Survive the set number of moves to bank the round. No clock.',
     ],
     accent: ACCENT.blue,
     icon: ICONS.shield,

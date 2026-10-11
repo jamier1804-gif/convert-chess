@@ -186,7 +186,7 @@ export interface ValidatedHoldPosition {
   savingMoves: string[];
   drawnBy: 'tablebase' | 'deep_search';
   minAccurateMoves: number;
-  timeLimitSecs: number;
+  /** Moves the player must survive — see surviveTarget. */
   moveCap: number;
   difficulty: number;
 }
@@ -221,8 +221,7 @@ export function pickFromPool(type: HoldType, pool: HoldPoolEntry[]): ValidatedHo
     savingMoves: entry.saving_moves,
     drawnBy: entry.drawn_by,
     minAccurateMoves: entry.min_accurate_moves,
-    timeLimitSecs: entry.timeLimitSecs,
-    moveCap: entry.moveCap,
+    moveCap: surviveTarget(entry),
     difficulty: entry.difficulty,
   };
 }
@@ -273,7 +272,19 @@ export function availableTypes(pool: HoldPoolEntry[]): HoldType[] {
   return ALL_HOLD_TYPES.filter((t) => present.has(t));
 }
 
-export type HoldOutcome = 'held' | 'cracked' | 'timeout' | 'moveCap';
+export type HoldOutcome = 'held' | 'cracked' | 'moveCap';
+
+// A round is won by surviving this many of your own moves with the draw
+// intact (or by reaching a dead draw sooner). There's no clock: a timer let
+// a player hold by not moving at all. The target covers the moves that need
+// real accuracy (min_accurate_moves, from the pool generator) plus a little
+// margin, and never drops below the 10 used for positions from your games.
+export const MIN_SURVIVE_MOVES = 10;
+const SURVIVE_MARGIN = 2;
+
+export function surviveTarget(entry: Pick<HoldPoolEntry, 'min_accurate_moves'>): number {
+  return Math.max(MIN_SURVIVE_MOVES, (entry.min_accurate_moves ?? 0) + SURVIVE_MARGIN);
+}
 
 // Held rounds score on result: a full-marks hold is the difficulty-
 // scaled base (HELD_BASE_MIN at the easiest accepted entry, HELD_BASE_MAX
@@ -284,9 +295,9 @@ export type HoldOutcome = 'held' | 'cracked' | 'timeout' | 'moveCap';
 // a quality ranking and therefore must not create an "inaccuracy" penalty.
 // A cracked round — the objective result left the drawing bounds — is a
 // flat zero, same "no grinding a position you've already lost" rule
-// Convert It uses. Rounds are played out in full, so surviving the move or
-// time budget with the draw intact is the normal way to win and scores the
-// same as any other hold.
+// Convert It uses. Rounds are played out in full, so surviving the move
+// target with the draw intact is the normal way to win and scores the same
+// as any other hold.
 export const HELD_BASE_MIN = 70;
 export const HELD_BASE_MAX = 130;
 

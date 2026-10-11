@@ -140,7 +140,7 @@ describe('verifyRun: hold-the-draw', () => {
   const round = (moves: string[], over = {}) => ({ fen: HOLD_START, moves, elapsedMs: 20_000, poolId: 'h1', gamePositionId: null, ...over });
   const held = computeHoldRoundScore('held', 0.5);
 
-  it('scores a hold that reached the move cap with the draw intact', async () => {
+  it('scores a hold the tablebase confirms is still drawn', async () => {
     const res = await verifyRun('hold-the-draw', { rounds: [round(firstMoves(HOLD_START, 5))] }, ctx({ tablebase: flatTablebase('draw', 'draw') }));
     expect(res).toMatchObject({ ok: true, score: held, accuracy: 20 });
   });
@@ -152,6 +152,11 @@ describe('verifyRun: hold-the-draw', () => {
 
   it('scores nothing for an early end it cannot confirm', async () => {
     const res = await verifyRun('hold-the-draw', { rounds: [round(firstMoves(HOLD_START, 1))] }, ctx());
+    expect(res).toMatchObject({ ok: true, score: 0 });
+  });
+
+  it('does not count a long wait as a hold — only surviving the move target', async () => {
+    const res = await verifyRun('hold-the-draw', { rounds: [round([], { elapsedMs: 300_000 })] }, ctx());
     expect(res).toMatchObject({ ok: true, score: 0 });
   });
 

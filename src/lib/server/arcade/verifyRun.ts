@@ -29,7 +29,7 @@
 import { Chess } from 'chess.js';
 import { ENDGAME_CONFIGS, computeRoundScore, hasMateInOne, type EndgameType } from '$lib/endgame/generate';
 import { computeConvertRoundScore, type ConvertPoolEntry } from '$lib/endgame/convertIt';
-import { computeHoldRoundScore, positionKey, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
+import { computeHoldRoundScore, positionKey, surviveTarget, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
 import { CONVERT_KEEP_MOVES, HOLD_SURVIVE_MOVES, type GamePosition } from '$lib/myGames/types';
 import {
   DIFFICULTY_FLOOR,
@@ -83,7 +83,6 @@ export const CONVERT_ROUNDS = 5;
 export const HOLD_ROUNDS = 5;
 // Same as the games' own constants (see the mode pages).
 const CONVERT_GAME_ROUND_TIME_SECS = 100;
-const HOLD_GAME_ROUND_TIME_SECS = 110;
 const HOLD_GAME_ROUND_DIFFICULTY = 0.5;
 export const COUNTDOWN_TIME_SECS = 120;
 const MAX_SOB_ANSWERS = 400;
@@ -305,7 +304,7 @@ async function roundSpecs(
       specs.push({
         fen: position!.fen,
         preFen: position!.preFen,
-        timeLimitSecs: kind === 'convert' ? CONVERT_GAME_ROUND_TIME_SECS : HOLD_GAME_ROUND_TIME_SECS,
+        timeLimitSecs: CONVERT_GAME_ROUND_TIME_SECS, // Hold the Draw has no clock
         moveCap: kind === 'convert' ? CONVERT_KEEP_MOVES : HOLD_SURVIVE_MOVES,
         difficulty: HOLD_GAME_ROUND_DIFFICULTY,
         fromGame: true,
@@ -320,7 +319,8 @@ async function roundSpecs(
       fen: entry!.fen,
       preFen: entry!.preFen,
       timeLimitSecs: entry!.timeLimitSecs,
-      moveCap: entry!.moveCap,
+      // Hold the Draw is won by surviving a number of moves, not a clock.
+      moveCap: kind === 'hold' ? surviveTarget(entry as HoldPoolEntry) : entry!.moveCap,
       difficulty: entry!.difficulty,
       fromGame: false,
     });
@@ -404,16 +404,16 @@ async function verifyHoldTheDraw(log: { rounds?: unknown }, ctx: VerifyContext):
     } else if (chess.isDraw()) {
       held = true;
     } else {
-      // Otherwise the round ended on the move cap, the clock, or because
-      // the attacker could no longer win. Whenever the tablebase covers the
+      // Otherwise the round ended on the survival target, or because the
+      // attacker could no longer win. Whenever the tablebase covers the
       // final position, it has to agree the draw is still there.
       const final = fens[fens.length - 1];
       const tb = pieceCount(final) <= 7 ? await ctx.tablebase(final) : null;
       const attackerToMove = chess.turn() !== player;
       const known = !!tb && tb.category !== 'unknown';
       const attackerWins = known && (attackerToMove ? WIN_CATEGORIES.has(tb!.category) : LOSS_CATEGORIES.has(tb!.category));
-      const ranOut = playerMoves >= spec.moveCap || elapsed >= spec.timeLimitSecs * 1000;
-      held = !attackerWins && (ranOut || known);
+      const survived = playerMoves >= spec.moveCap;
+      held = !attackerWins && (survived || known);
     }
     const score = held ? computeHoldRoundScore('held', spec.difficulty) : 0;
     scores.push(score);

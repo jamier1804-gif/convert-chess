@@ -18,6 +18,8 @@ import {
   positionKey,
   computeHoldRoundScore,
   computeRatingDelta,
+  surviveTarget,
+  MIN_SURVIVE_MOVES,
   HELD_BASE_MIN,
   HELD_BASE_MAX,
   type HoldType,
@@ -117,9 +119,20 @@ describe('computeHoldRoundScore', () => {
     expect(computeHoldRoundScore('held', 0.9)).toBeGreaterThan(computeHoldRoundScore('held', 0.1));
   });
 
-  it('surviving the time or move budget scores the same as any other hold', () => {
-    expect(computeHoldRoundScore('timeout', 0.5)).toBe(computeHoldRoundScore('held', 0.5));
+  it('surviving the move target scores the same as any other hold', () => {
     expect(computeHoldRoundScore('moveCap', 0.5)).toBe(computeHoldRoundScore('held', 0.5));
+  });
+});
+
+describe('surviveTarget', () => {
+  it('covers the accurate moves plus a margin, never below the floor', () => {
+    expect(surviveTarget({ min_accurate_moves: 6 })).toBe(MIN_SURVIVE_MOVES);
+    expect(surviveTarget({ min_accurate_moves: 16 })).toBe(18);
+  });
+
+  it('is what pickFromPool hands the round', () => {
+    const entry = { ...mkEntry('t', ALL_HOLD_TYPES[0], 0.5), min_accurate_moves: 14 };
+    expect(pickFromPool(entry.archetype, [entry])?.moveCap).toBe(16);
   });
 });
 
