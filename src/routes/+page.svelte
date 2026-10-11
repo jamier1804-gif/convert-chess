@@ -281,6 +281,13 @@
             })}>{startedCourse ? "Continue your course" : "Try a free lesson"}</a
         >
         <a
+          class="hero-link hero-link-practice"
+          href="#practice"
+          on:click={() =>
+            track("primary_cta_clicked", { cta: "practice_modes" })}
+          >Practice modes</a
+        >
+        <a
           class="hero-link hero-link-info"
           href="/how-it-works"
           on:click={() =>
@@ -476,7 +483,7 @@
     }
   }
   .hero-links {
-    width: min(100%, 420px);
+    width: min(100%, 620px);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -524,6 +531,22 @@
     box-shadow:
       inset 0 0 14px rgba(68, 204, 68, 0.12),
       0 0 16px rgba(68, 204, 68, 0.36);
+  }
+  .hero-link-practice {
+    color: #ff9e4a;
+    border-color: rgba(251, 146, 60, 0.62);
+    background: rgba(251, 146, 60, 0.09);
+    box-shadow:
+      inset 0 0 12px rgba(251, 146, 60, 0.07),
+      0 0 10px rgba(251, 146, 60, 0.2);
+  }
+  .hero-link-practice:hover {
+    color: #ffc28a;
+    border-color: #ff9e4a;
+    background: rgba(251, 146, 60, 0.15);
+    box-shadow:
+      inset 0 0 14px rgba(251, 146, 60, 0.12),
+      0 0 16px rgba(251, 146, 60, 0.36);
   }
   .hero-link-info {
     color: #c6c4bf;
