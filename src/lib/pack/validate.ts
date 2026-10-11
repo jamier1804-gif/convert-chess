@@ -8,6 +8,7 @@ import { PACK_SIZE, type PackDiagnosis, type PackDrill } from './types';
 
 const KINDS = new Set(['judge', 'solve', 'convert', 'hold']);
 const SOURCES = new Set(['game', 'site', 'focus']);
+const STAGES = new Set(['replay', 'pattern', 'test']);
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 export const MAX_PACK_BYTES = 200_000;
 
@@ -27,7 +28,8 @@ const isOptUci = (v: unknown) => v == null || (typeof v === 'string' && UCI.test
 function validDrill(d: any): boolean {
   if (!d || typeof d !== 'object' || !KINDS.has(d.kind) || !isStr(d.id) || !isFen(d.fen)) return false;
   const meta = d.meta;
-  if (!meta || !SOURCES.has(meta.source) || !asEndgameCategory(meta.category)) return false;
+  if (!meta || !SOURCES.has(meta.source) || !asEndgameCategory(meta.category)
+      || (meta.stage != null && !STAGES.has(meta.stage))) return false;
   switch (d.kind) {
     case 'judge':
       return isStr(d.uci, 5) && UCI.test(d.uci) && isStr(d.san, 12) && typeof d.isSafe === 'boolean'

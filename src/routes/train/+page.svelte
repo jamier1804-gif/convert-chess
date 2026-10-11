@@ -35,7 +35,7 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { fetchCurrentPack, recordPackResult } from '$lib/pack/client';
   import { describeWhen, packProgress } from '$lib/pack/build';
-  import { packDrillHref } from '$lib/pack/play';
+  import { packDrillChapter, packDrillHref } from '$lib/pack/play';
   import type { PackDrill, TrainingPack } from '$lib/pack/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -698,7 +698,7 @@
         {#if isPack}
           <div class="mastery">
             <div class="m-top">
-              <span class="m-label">This week's pack</span>
+              <span class="m-label">{drill && isPack ? packDrillChapter(drill as PackDrill) : "This week's plan"}</span>
               <span class="m-count">{packDone?.done ?? 0} / {packDone?.total ?? 0}</span>
             </div>
             <div class="m-track">
@@ -752,16 +752,16 @@
 
         {#if phase === 'loading'}
           <p class="prompt">
-            {#if isPack}Loading your pack…{:else if isReview}Loading your review session…{:else}Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…{/if}
+            {#if isPack}Loading your next position…{:else if isReview}Loading your review session…{:else}Loading your {CATEGORY_LABEL[category].toLowerCase()} drills…{/if}
           </p>
 
         {:else if phase === 'pack-done'}
           <div class="mastered-note">
-            <strong>Pack finished.</strong>
+            <strong>Plan complete.</strong>
             {packDone?.correct ?? 0} of {packDone?.total ?? 0} right.
-            {#if pack}Your next pack is ready {describeWhen(pack.expiresAt)}.{/if}
+            {#if pack}Your next plan is ready {describeWhen(pack.expiresAt)}.{/if}
           </div>
-          <a class="btn btn-primary" href="/pack">See your pack →</a>
+          <a class="btn btn-primary" href="/pack">See your plan →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>
 
         {:else if phase === 'verdict' || phase === 'mastered'}
@@ -784,7 +784,7 @@
             <button class="btn btn-primary" on:click={nextDrill}>
               {isReview && sessionAttempts >= REVIEW_PACK_SIZE
                 ? 'Finish review →'
-                : isPack && packDone?.finished ? 'Finish pack →' : 'Next drill →'}
+                : isPack && packDone?.finished ? 'Finish plan →' : 'Next position →'}
             </button>
             <p class="kbd-hint">or press Enter</p>
           {/if}

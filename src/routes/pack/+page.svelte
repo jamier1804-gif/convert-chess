@@ -17,7 +17,6 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
-  import GameIntro from '$lib/components/GameIntro.svelte';
   import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
@@ -281,117 +280,52 @@
   }
 
   $: progress = pack ? packProgress(pack) : null;
-  // The start screen shown each time the pack opens, like a practice mode's.
-  let showIntro = true;
-  const PACK_INTRO = {
-    name: 'This Week’s Plan',
-    accent: '#43c76a',
-    icon: '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
-    objective: `Three short sessions built around the endgames costing you points.`,
-  };
-
   const capitalise = (text: string) => text[0].toUpperCase() + text.slice(1);
 
   function weaknessName(category: EndgameCategory): string {
     return category === 'other' ? 'mixed-material endings' : CATEGORY_LABEL[category].toLowerCase();
   }
 
-  function introRules(p: TrainingPack, premium: boolean): string[] {
-    const onWeakness = p.drills.filter((d) => d.meta.category === p.weakness).length;
-    const games = p.drills.filter((d) => d.meta.source === 'game').length;
-    const site = p.drills.filter((d) => d.meta.source === 'site').length;
-    const total = p.drills.length;
-    const share = onWeakness === total ? ' Every drill here works on it.' : onWeakness ? ` ${onWeakness} of these ${total} drills work on it.` : '';
-    const rules = [p.diagnosis?.reason
-      ? `${p.diagnosis.reason}${share}`
-      : `Your main focus this week is ${weaknessName(p.weakness)}, based on the problems that appeared most often in your games and practice.${share}`];
-    const mix = [
-      games ? `${games} ${games === 1 ? 'comes' : 'come'} from your own games, where a win or draw slipped away.` : null,
-      site ? `${site} ${site === 1 ? 'is a position' : 'are positions'} you missed in the practice modes.` : null,
-    ].filter((line): line is string => !!line);
-    if (mix.length) rules.push(mix.join(' '));
-    rules.push(
-      games
-        ? 'Only your first try counts. Miss one from your games and it comes back next week.'
-        : 'Only your first try counts.',
-    );
-    const when = describeWhen(p.expiresAt);
-    rules.push(
-      premium
-        ? `${capitalise(when)} we rescan your games and practice-mode runs and build next week’s pack around what’s costing you most.`
-        : `Your free week ends ${when}. Premium rescans your games and practice-mode runs every week for a fresh plan.`,
-    );
-    return rules;
-  }
-
-  function startFromIntro() {
-    if (!pack || !progress) return;
-    if (progress.finished) {
-      showIntro = false;
-      showDrills = true;
-      return;
-    }
-    track('pack_intro_started', { done: progress.done });
-    void goto(nextPackHref(pack));
-  }
-
-  function seeDrills() {
-    showIntro = false;
-    showDrills = true;
-  }
-
-  $: nextIndex = pack ? pack.drills.findIndex((d) => !pack?.results[d.id]) : -1;
-
   type PlanSession = {
     name: string;
     description: string;
-    start: number;
-    end: number;
     done: number;
     correct: number;
     total: number;
     finished: boolean;
   };
 
-  const SESSION_COPY = [
-    ['Replay the evidence', 'Start with the positions that exposed the problem.'],
-    ['Build the pattern', 'Repeat the key decisions until they feel familiar.'],
-    ['Prove it sticks', 'Finish with a mixed test under pressure.'],
-  ] as const;
-
   function planSessions(p: TrainingPack): PlanSession[] {
-    const base = Math.floor(p.drills.length / SESSION_COPY.length);
-    const extra = p.drills.length % SESSION_COPY.length;
-    let start = 0;
-    return SESSION_COPY.map(([name, description], index) => {
-      const total = base + (index < extra ? 1 : 0);
-      const end = start + total;
-      const slice = p.drills.slice(start, end);
+    const copy = [
+      ['Replay your mistakes', 'Positions from your games and missed practice.'],
+      [`${capitalise(weaknessName(p.weakness))} pattern reps`, 'Four related positions. Same problem, repeated.'],
+      ['Final test', 'A short mixed test with no second tries.'],
+    ] as const;
+    const stageNames = ['replay', 'pattern', 'test'] as const;
+    const hasChapters = p.drills.every((drill) => !!drill.meta.stage);
+    const fallbackSize = Math.ceil(p.drills.length / 3);
+    return copy.map(([name, description], index) => {
+      const slice = hasChapters
+        ? p.drills.filter((drill) => drill.meta.stage === stageNames[index])
+        : p.drills.slice(index * fallbackSize, (index + 1) * fallbackSize);
+      const total = slice.length;
       const done = slice.filter((d) => p.results[d.id]).length;
       const correct = slice.filter((d) => p.results[d.id]?.correct).length;
-      const session = { name, description, start, end, done, correct, total, finished: total > 0 && done >= total };
-      start = end;
-      return session;
+      return { name, description, done, correct, total, finished: total > 0 && done >= total };
     }).filter((session) => session.total > 0);
   }
 
-  function confidenceLabel(p: TrainingPack): string {
-    if (p.diagnosis?.confidence === 'high') return 'Strong signal';
-    if (p.diagnosis?.confidence === 'medium') return 'Clear signal';
-    return 'Early signal';
-  }
-
-  function evidenceLabels(p: TrainingPack): string[] {
+  function focusSummary(p: TrainingPack): string {
     const d = p.diagnosis;
-    if (!d) return [];
-    return [
+    if (!d) return 'Your strongest signal from recent games and practice.';
+    const signals = [
       d.carryOvers ? `${d.carryOvers} returning` : null,
-      d.gameMistakes ? `${d.gameMistakes} from your games` : null,
+      d.gameMistakes ? `${d.gameMistakes} game ${d.gameMistakes === 1 ? 'mistake' : 'mistakes'}` : null,
       d.siteMisses ? `${d.siteMisses} practice ${d.siteMisses === 1 ? 'miss' : 'misses'}` : null,
-      !d.carryOvers && !d.gameMistakes && !d.siteMisses && d.candidateEndgames
-        ? `Seen in ${d.candidateEndgames} recent ${d.candidateEndgames === 1 ? 'game' : 'games'}`
-        : null,
-    ].filter((label): label is string => !!label);
+    ].filter((signal): signal is string => !!signal);
+    if (signals.length) return `${signals.join(' · ')}. Let’s fix the pattern.`;
+    if (d.candidateEndgames) return `Seen in ${d.candidateEndgames} recent ${d.candidateEndgames === 1 ? 'game' : 'games'}. Let’s test the pattern.`;
+    return 'A short baseline to find what needs work.';
   }
 
   $: sessions = pack ? planSessions(pack) : [];
@@ -526,43 +460,10 @@
     <button class="cta" on:click={() => location.reload()}>Try again</button>
 
   {:else if phase === 'ready' && pack && progress}
-    {#if showIntro}
-      <GameIntro
-        game={PACK_INTRO}
-        rules={introRules(pack, $isPremium)}
-        rulesTitle="This week"
-        playLabel={progress.finished ? 'See your drills' : progress.done ? 'Continue' : 'Start'}
-        backHref="/"
-        backLabel="Back to home"
-        on:start={startFromIntro}
-      >
-        <p class="intro-count">
-          {#if progress.finished}<strong>{progress.correct}/{progress.total}</strong> correct
-          {:else}<strong>{progress.done}/{progress.total}</strong> done{/if}
-        </p>
-        <ol class="dots intro-dots" style={`--n: ${pack.drills.length}`} aria-hidden="true">
-          {#each pack.drills as d, i (d.id)}
-            {@const result = pack.results[d.id]}
-            <li class:ok={result?.correct} class:bad={result && !result.correct} class:next={!result && i === nextIndex}></li>
-          {/each}
-        </ol>
-        <p class="pack-meta intro-meta">
-          <button type="button" class="meta-link" on:click={changeAccount}>
-            {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}: ${pack.username}` : 'Add your games'}
-          </button>
-          <span aria-hidden="true">·</span>
-          <button type="button" class="meta-link" on:click={seeDrills}>See all drills</button>
-        </p>
-      </GameIntro>
-    {/if}
     <section class="pack-hero">
-      <span class="eyebrow">This week’s focus</span>
+      <span class="eyebrow">This week</span>
       <h1>{capitalise(weaknessName(pack.weakness))}</h1>
-      <p class="focus-copy">{pack.diagnosis?.reason ?? 'This pattern appeared most often across your recent games and practice.'}</p>
-      <div class="diagnosis-evidence" aria-label="Evidence behind this focus">
-        <span class="confidence" data-confidence={pack.diagnosis?.confidence ?? 'low'}>{confidenceLabel(pack)}</span>
-        {#each evidenceLabels(pack) as label}<span>{label}</span>{/each}
-      </div>
+      <p class="focus-copy">{focusSummary(pack)}</p>
       <div class="session-summary"><strong>{completedSessions}/{sessions.length}</strong> sessions complete</div>
       {#if !progress.finished}
         <a class="cta" href={nextPackHref(pack)}>{progress.done ? `Continue session ${activeSessionIndex + 1}` : 'Start session 1'} <span aria-hidden="true">→</span></a>
@@ -786,30 +687,8 @@
   .pack-hero .eyebrow { margin-bottom: 8px; }
   .pack-hero h1 { margin: 0; font-size: 2rem; }
   .focus-copy { max-width: 430px; margin: 10px auto 0; color: #a8a49c; font-size: 0.92rem; line-height: 1.55; }
-  .diagnosis-evidence { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
-  .diagnosis-evidence span {
-    padding: 5px 9px; border: 1px solid #34322e; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.025); color: #9e9a92; font-size: 0.68rem; font-weight: 800;
-  }
-  .diagnosis-evidence .confidence[data-confidence='medium'],
-  .diagnosis-evidence .confidence[data-confidence='high'] {
-    border-color: rgba(101, 245, 140, 0.3); background: rgba(68, 204, 68, 0.09); color: #72f495;
-  }
   .session-summary { margin: 22px 0 18px; color: #8f8c85; font-size: 0.86rem; font-weight: 700; }
   .session-summary strong { color: #72f495; font-size: 1.25rem; font-weight: 900; }
-  .dots {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 14px));
-    justify-content: center;
-    gap: 6px;
-    margin: 22px 0 26px;
-    padding: 0;
-    list-style: none;
-  }
-  .dots li { aspect-ratio: 1; border-radius: 50%; background: #2e2d29; }
-  .dots li.ok { background: #57e07c; box-shadow: 0 0 8px rgba(68, 204, 68, 0.45); }
-  .dots li.bad { background: #f87171; }
-  .dots li.next { background: transparent; box-shadow: inset 0 0 0 2px #e6e3db; }
   .pack-hero .cta {
     margin: 0;
     min-width: 220px;
@@ -840,10 +719,6 @@
   }
   .meta-link:hover { color: #e6e3db; }
   .pack-hero .upsell { margin-top: 16px; }
-  .intro-count { margin: 0 0 10px; color: #8f8c85; font-size: 0.85rem; font-weight: 700; }
-  .intro-count strong { color: #72f495; font-size: 1.15rem; font-weight: 900; }
-  .intro-dots { margin: 0 0 12px; grid-template-columns: repeat(var(--n), minmax(0, 12px)); gap: 5px; }
-  .intro-meta { margin: 0; }
   .sessions {
     display: flex; flex-direction: column; gap: 8px; max-width: 560px;
     margin: 14px auto 0; padding: 0; list-style: none;

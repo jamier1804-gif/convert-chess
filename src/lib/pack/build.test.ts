@@ -104,6 +104,9 @@ describe('assembleDrills', () => {
     expect(out).toHaveLength(PACK_SIZE);
     expect(out.filter((d) => d.meta.source === 'game')).toHaveLength(PACK_GAME_SLOTS);
     expect(out.filter((d) => d.meta.source === 'site')).toHaveLength(PACK_SITE_SLOTS);
+    expect(out.filter((d) => d.meta.stage === 'replay')).toHaveLength(4);
+    expect(out.filter((d) => d.meta.stage === 'pattern')).toHaveLength(4);
+    expect(out.filter((d) => d.meta.stage === 'test')).toHaveLength(4);
   });
 
   it('fills with focus drills when there are no games', () => {
@@ -118,24 +121,26 @@ describe('assembleDrills', () => {
     const ids = out.map((d) => d.id);
     expect(ids).toContain('old');
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).not.toContain('g9'); // 10 game slots: old + g0..g8
+    expect(ids).not.toContain('g4'); // four game slots: old + g0..g2
   });
 
-  it('fills a free-sized pack from games first', () => {
+  it('keeps a smaller pack chaptered while prioritising personal evidence', () => {
     const out = assembleDrills(
       { carryOver: [], games: many('g', 'game', 12), site: many('s', 'site', 3), focus: many('f', 'focus', 30) },
       FREE_PACK_SIZE,
     );
     expect(out).toHaveLength(FREE_PACK_SIZE);
-    expect(out.every((d) => d.meta.source === 'game')).toBe(true);
+    expect(out.filter((d) => d.meta.source === 'game')).toHaveLength(3);
+    expect(out.map((d) => d.meta.stage)).toEqual(['replay', 'replay', 'pattern', 'pattern', 'test']);
   });
 
-  it('tops up a free-sized pack with site misses, then focus drills', () => {
+  it('reserves pattern repetition even when more personal misses are available', () => {
     const out = assembleDrills(
       { carryOver: [], games: many('g', 'game', 2), site: many('s', 'site', 2), focus: many('f', 'focus', 30) },
       FREE_PACK_SIZE,
     );
-    expect(out.map((d) => d.meta.source).sort()).toEqual(['focus', 'game', 'game', 'site', 'site']);
+    expect(out.map((d) => d.meta.source).sort()).toEqual(['focus', 'focus', 'game', 'game', 'site']);
+    expect(out.filter((d) => d.meta.stage === 'pattern')).toHaveLength(2);
   });
 });
 
@@ -217,6 +222,7 @@ describe('validatePackDrills', () => {
   it('rejects junk, duplicates and oversize packs', () => {
     expect(validatePackDrills([])).toBeNull();
     expect(validatePackDrills([{ ...drill('a', 'game'), fen: 'not a fen' }])).toBeNull();
+    expect(validatePackDrills([{ ...drill('a', 'game'), meta: { source: 'game', category: 'pawn', stage: 'warmup' } }])).toBeNull();
     expect(validatePackDrills([drill('a', 'game'), drill('a', 'game')])).toBeNull();
     expect(validatePackDrills(many('x', 'focus', PACK_SIZE + 1))).toBeNull();
     expect(validatePackDrills([{ ...drill('a', 'game'), openingUci: 'zz' }])).toBeNull();

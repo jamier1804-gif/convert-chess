@@ -6,6 +6,7 @@
 // /train: the mode itself is a timed rush, which has no one-drill form.
 
 import { CATEGORY_LABEL } from '$lib/endgame/categories';
+import { preloadCode } from '$app/navigation';
 import type { DrillKind } from '$lib/training/drills';
 import { fetchCurrentPack, recordPackResult } from './client';
 import type { PackDrill, TrainingPack } from './types';
@@ -65,7 +66,10 @@ export async function loadPackDrill(drillId: string): Promise<LoadedPackDrill | 
 export function savePackDrillResult(pack: TrainingPack, drillId: string, correct: boolean): TrainingPack {
   if (pack.results[drillId]) return pack;
   void recordPackResult(pack.id, drillId, correct);
-  return { ...pack, results: { ...pack.results, [drillId]: { correct, at: new Date().toISOString() } } };
+  const updated = { ...pack, results: { ...pack.results, [drillId]: { correct, at: new Date().toISOString() } } };
+  const next = nextPackDrill(updated);
+  if (next) void preloadCode(DRILL_ROUTE[next.kind]);
+  return updated;
 }
 
 /** One line on where a drill came from, for the mode page's panel. */
@@ -76,7 +80,16 @@ export function packDrillSource(drill: PackDrill): { text: string; gameUrl: stri
     return { text: `From your ${speed}game${m.opponent ? ` against ${m.opponent}` : ''}.`, gameUrl: m.gameUrl ?? null };
   }
   if (m.source === 'site') return { text: `You missed this in ${m.mode ?? 'a training mode'}.`, gameUrl: null };
-  return { text: `${CATEGORY_LABEL[m.category]}, your weakest endgame type.`, gameUrl: null };
+  return { text: `${CATEGORY_LABEL[m.category]}, this week’s pattern.`, gameUrl: null };
+}
+
+/** Short chapter label kept visible while playing so the sequence feels like
+ * a deliberate plan rather than an unrelated stream of modes. */
+export function packDrillChapter(drill: PackDrill): string {
+  if (drill.meta.stage === 'replay') return 'Replay your mistakes';
+  if (drill.meta.stage === 'pattern') return `${CATEGORY_LABEL[drill.meta.category]} pattern reps`;
+  if (drill.meta.stage === 'test') return 'Final test';
+  return "This week's plan";
 }
 
 /** "In your game you played Rd1, and Kf2 kept it." — for a game drill's result. */

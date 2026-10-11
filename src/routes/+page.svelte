@@ -418,11 +418,6 @@
               <button class="pack-submit" type="submit">Build my plan →</button>
             </div>
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
-            <p class="pack-how">
-              Just your username: no password, nothing to connect. We scan your
-              recent public games (up to 100) for endgames that went wrong and organise the
-              work into three short sessions.
-            </p>
           </form>
         {/snippet}
         <!-- Before hydration, whether the visitor is signed in is unknown: the
@@ -829,12 +824,6 @@
     background: #72f495;
     box-shadow: 0 0 18px rgba(68, 204, 68, 0.34);
     transform: translateY(-1px);
-  }
-  .pack-how {
-    margin: 12px 0 0;
-    color: #8f8c85;
-    font-size: 0.82rem;
-    line-height: 1.45;
   }
   .pack-form-error {
     margin: 10px 0 0;
@@ -1340,10 +1329,6 @@
     }
     .pack-form {
       padding: 14px;
-    }
-    .pack-how {
-      margin-top: 10px;
-      font-size: 0.78rem;
     }
     .hero-links {
       margin-top: 14px;

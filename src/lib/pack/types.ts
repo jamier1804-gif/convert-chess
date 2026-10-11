@@ -8,18 +8,22 @@ import type { Drill } from '$lib/training/drills';
 import type { Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 
-export const PACK_SIZE = 20;
+/** Three focused sessions of four positions each. */
+export const PACK_SIZE = 12;
 /** Free accounts get one free week of packs, starting with their first. */
 /** At most this many drills from the player's own games. */
-export const PACK_GAME_SLOTS = 10;
+export const PACK_GAME_SLOTS = 4;
 /** At most this many drills they missed on the site. */
-export const PACK_SITE_SLOTS = 5;
+export const PACK_SITE_SLOTS = 3;
 export const PACK_DAYS = 7;
 
 export type PackSource = 'game' | 'site' | 'focus';
+export type PackStage = 'replay' | 'pattern' | 'test';
 
 export interface PackDrillMeta {
   source: PackSource;
+  /** The deliberate chapter this position belongs to in the weekly plan. */
+  stage?: PackStage;
   category: EndgameCategory;
   /** game: where it came from and what happened. */
   gameUrl?: string;

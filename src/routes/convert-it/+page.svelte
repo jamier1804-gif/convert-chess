@@ -3,7 +3,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
-  import { goto } from '$app/navigation';
+  import { goto, replaceState } from '$app/navigation';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -25,7 +25,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
   import type { ConvertDrill } from '$lib/training/drills';
   import {
     CONVERT_CONFIGS,
@@ -1022,7 +1022,7 @@
     const next = nextPackDrill(packPlay.pack);
     const href = nextPackHref(packPlay.pack);
     if (next?.kind !== 'convert') { await goto(href); return; }
-    await goto(href, { replaceState: true, noScroll: true, keepFocus: true });
+    replaceState(href, {});
     packPlay = { pack: packPlay.pack, drill: next, number: packPlay.pack.drills.indexOf(next) + 1 };
     await playPackRound();
   }
@@ -1158,7 +1158,7 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{packDrillId ? "This week's pack · Convert It" : 'Convert It'}</span>
+        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Convert It` : packDrillId ? "This week's plan · Convert It" : 'Convert It'}</span>
         {#if packPlay && (phase === 'playing' || phase === 'round-end')}
           <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if phase === 'playing' || phase === 'round-end'}
@@ -1277,7 +1277,7 @@
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
             {#if packPlay}
-              {nextPackDrill(packPlay.pack) ? 'Next drill →' : 'Finish pack →'}
+              {nextPackDrill(packPlay.pack) ? 'Next position →' : 'Finish plan →'}
             {:else}
               {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
             {/if}

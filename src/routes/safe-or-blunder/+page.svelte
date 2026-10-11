@@ -19,8 +19,8 @@
   import { track } from '$lib/analytics';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
-  import { goto } from '$app/navigation';
-  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillHref, packDrillIdFrom, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import { goto, replaceState } from '$app/navigation';
+  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
@@ -163,6 +163,28 @@
   let packPlay: LoadedPackDrill | null = null;
   let packSaved = false;
   let started = !!packDrillId;   // show the intro/start screen until the player begins
+  const packRowCache = new Map<string, Promise<SobRow | null>>();
+
+  function loadPackRow(drillId: string): Promise<SobRow | null> {
+    const cached = packRowCache.get(drillId);
+    if (cached) return cached;
+    const request = (async () => {
+      const { data, error } = await supabase
+        .from('safe_or_blunder_drills')
+        .select('*')
+        .eq('id', Number(drillId.replace('judge-', '')))
+        .maybeSingle();
+      return error || !data ? null : data as SobRow;
+    })();
+    packRowCache.set(drillId, request);
+    return request;
+  }
+
+  function preloadFollowingPackRow(loaded: LoadedPackDrill) {
+    const index = loaded.pack.drills.findIndex((candidate) => candidate.id === loaded.drill.id);
+    const next = loaded.pack.drills.slice(index + 1).find((candidate) => !loaded.pack.results[candidate.id]);
+    if (next?.kind === 'judge') void loadPackRow(next.id);
+  }
 
   let runScore = 0;
   let lives = MAX_LIVES;
@@ -871,13 +893,10 @@
       : await loadPackDrill(drillId);
     if (!loaded || loaded.drill.kind !== 'judge') { await goto(loaded ? packDrillHref(loaded.drill) : '/pack', { replaceState: true }); return; }
     packPlay = loaded;
-    const { data, error } = await supabase
-      .from('safe_or_blunder_drills')
-      .select('*')
-      .eq('id', Number(loaded.drill.id.replace('judge-', '')))
-      .maybeSingle();
-    if (error || !data) { loadError = 'Failed to load this drill.'; loading = false; return; }
-    drills = [data];
+    preloadFollowingPackRow(loaded);
+    const row = await loadPackRow(loaded.drill.id);
+    if (!row) { loadError = 'Failed to load this drill.'; loading = false; return; }
+    drills = [row];
     currentIndex = 0;
     loading = false;
     showDrill(0);
@@ -889,7 +908,7 @@
     const next = nextPackDrill(packPlay.pack);
     const href = nextPackHref(packPlay.pack);
     if (next?.kind !== 'judge') { await goto(href); return; }
-    await goto(href, { replaceState: true, noScroll: true, keepFocus: true });
+    replaceState(href, {});
     await showPackDrill(next.id);
   }
 
@@ -1019,7 +1038,7 @@
       class:reviewing-phase={reviewing}
     >
       <div class="panel-top">
-        <span class="header-label">{packDrillId ? "This week's pack · Safe or Blunder?" : 'Safe or Blunder?'}</span>
+        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Safe or Blunder?` : packDrillId ? "This week's plan · Safe or Blunder?" : 'Safe or Blunder?'}</span>
         {#if packPlay}
           <span class="pack-drill-count">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if started && !runOver && !loading && !loadError && !packDrillId}
@@ -1204,7 +1223,7 @@
           {/if}
           <button class="btn-next" on:click={nextDrill}>
             {#if packPlay}
-              {nextPackDrill(packPlay.pack) ? 'Next drill' : 'Finish pack'}
+              {nextPackDrill(packPlay.pack) ? 'Next position' : 'Finish plan'}
             {:else}
               {lives <= 0 ? 'See results' : 'Next position'}
             {/if}

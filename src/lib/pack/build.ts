@@ -5,7 +5,7 @@
 import { Chess } from 'chess.js';
 import { CATEGORY_LABEL, ENDGAME_CATEGORIES, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
 import type { EndgameSweepCandidate, ReplayableEndgame } from '$lib/import/types';
-import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDiagnosis, type PackDrill, type PackSource, type TrainingPack } from './types';
+import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDiagnosis, type PackDrill, type PackSource, type PackStage, type TrainingPack } from './types';
 
 /** Engine drills from games use the same tight cap as /train sessions. */
 const GAME_MOVE_CAP = 24;
@@ -226,16 +226,51 @@ export interface PackInputs {
   focus: PackDrill[];
 }
 
+const KIND_ORDER = ['convert', 'hold', 'solve', 'judge'] as const;
+
+function groupByKind(drills: PackDrill[]): PackDrill[] {
+  return [...drills].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+}
+
+function withStage(drills: PackDrill[], stage: PackStage): PackDrill[] {
+  return groupByKind(drills).map((drill) => ({ ...drill, meta: { ...drill.meta, stage } }));
+}
+
 /**
- * The week's drills: up to 10 game, up to 5 site, focus drills to fill
- * `size` (20 for Premium). A smaller free pack fills from games first.
+ * Build a deliberate three-chapter plan instead of a shuffled bag of drills:
+ * replay personal evidence, repeat one mechanic to build the pattern, then
+ * finish with a short mixed test. Grouping mechanics also keeps consecutive
+ * positions inside the same runner, avoiding needless route reloads.
  */
 export function assembleDrills({ carryOver, games, site, focus }: PackInputs, size: number = PACK_SIZE): PackDrill[] {
   const taken = new Set<string>();
   const gamePick = uniqueById([...carryOver, ...games], taken, Math.min(PACK_GAME_SLOTS, size));
   const sitePick = uniqueById(site, taken, Math.min(PACK_SITE_SLOTS, size - gamePick.length));
-  const focusPick = uniqueById(focus, taken, size - gamePick.length - sitePick.length);
-  return interleave({ game: gamePick, site: sitePick, focus: focusPick });
+  // Re-select chapters from a clean set; the picks above only enforce source caps.
+  taken.clear();
+  const replayTarget = Math.ceil(size / 3);
+  const patternTarget = Math.ceil((size - replayTarget) / 2);
+  const testTarget = size - replayTarget - patternTarget;
+
+  const replay = uniqueById([...gamePick, ...sitePick, ...focus], taken, replayTarget);
+  const remainingFocus = focus.filter((d) => !taken.has(d.id));
+  const bestKind = KIND_ORDER.reduce((best, kind) => {
+    const count = remainingFocus.filter((d) => d.kind === kind).length;
+    const bestCount = remainingFocus.filter((d) => d.kind === best).length;
+    return count > bestCount ? kind : best;
+  }, KIND_ORDER[0]);
+  const pattern = uniqueById(
+    [...remainingFocus.filter((d) => d.kind === bestKind), ...remainingFocus],
+    taken,
+    patternTarget,
+  );
+  const test = uniqueById([...gamePick, ...sitePick, ...focus], taken, testTarget);
+
+  return [
+    ...withStage(replay, 'replay'),
+    ...withStage(pattern, 'pattern'),
+    ...withStage(test, 'test'),
+  ];
 }
 
 export function packProgress(pack: Pick<TrainingPack, 'drills' | 'results'>) {
