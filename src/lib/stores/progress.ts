@@ -5,7 +5,8 @@ export type PieceSet = 'cburnett' | 'custom';
 export const pieceSet = writable<PieceSet>('cburnett');
 
 export type BoardTheme = 'green' | 'brown' | 'blue' | 'pink';
-export const boardTheme = writable<BoardTheme>('green');
+// Brown for new players; anyone who already has a theme stored keeps it.
+export const boardTheme = writable<BoardTheme>('brown');
 
 export const boardSize = writable<number>(560);
 
@@ -70,7 +71,7 @@ if (browser) {
 
   // --- BOARD THEME ---
   const storedBoardTheme = localStorage.getItem('boardTheme');
-  if (storedBoardTheme === 'brown' || storedBoardTheme === 'blue' || storedBoardTheme === 'pink') boardTheme.set(storedBoardTheme);
+  if (storedBoardTheme === 'green' || storedBoardTheme === 'brown' || storedBoardTheme === 'blue' || storedBoardTheme === 'pink') boardTheme.set(storedBoardTheme);
   boardTheme.subscribe(val => localStorage.setItem('boardTheme', val));
 
   // --- BOARD SIZE ---
