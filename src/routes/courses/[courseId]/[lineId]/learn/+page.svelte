@@ -2,8 +2,8 @@
   // Learn mode: walk the verified main line step by step. The defender's
   // replies (mainLine steps where mover === 'black') play automatically;
   // the player supplies every White (attacking) move. A wrong move gets a
-  // gentle nudge and a retry; the hint button reveals the target square
-  // first, then the move itself on a second ask.
+  // gentle nudge and a retry. Every prompt shows a green arrow for the
+  // move to play (see lessonVisuals), so there's no hint button.
   import { onMount, onDestroy, tick } from 'svelte';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -106,8 +106,6 @@
   let coachHasOverflow = false;
   let coachScrolledToEnd = true;
   const engine = createTrainerEngine();
-  // Each tap reveals one more: the step's authored hints, then the arrow, then the move.
-  let hintLevel = 0;
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
   let copyOverrides: CourseCopyOverrides = { version: 1, courseId, lines: {} };
@@ -221,7 +219,6 @@
       });
       return;
     }
-    hintLevel = 0;
     wrongAttempts = 0;
     correctAlternativeSan = null;
     const lineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
@@ -400,17 +397,8 @@
       ? [reviewedMove.slice(0, 2) as any, reviewedMove.slice(2, 4) as any]
       : undefined);
     if (bounded === stepIndex && phase === 'prompt') {
-      const liveStep = currentStep();
-      if (liveStep && hintLevel > (liveStep.hints?.length ?? 0)) {
-        engine.setAutoArrowsAndSquares([{
-          orig: liveStep.moveUci.slice(0, 2),
-          dest: liveStep.moveUci.slice(2, 4),
-          brush: 'g',
-        }], []);
-      } else {
-        const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
-        engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
-      }
+      const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
+      engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
       engine.enableUserMoves();
     } else {
       engine.disableUserMoves();
@@ -432,18 +420,6 @@
       .map((candidate, index) => candidate.mover === (line?.sideToMove ?? 'white') ? index : -1)
       .find((index) => index > reviewIndex && index <= stepIndex);
     showReviewPosition(nextSlide ?? stepIndex);
-  }
-
-  function showHint() {
-    const step = currentStep();
-    if (!step || step.mover !== (line?.sideToMove ?? 'white')) return;
-    const stages = step.hints?.length ?? 0;
-    hintLevel = Math.min(stages + 2, hintLevel + 1);
-    if (hintLevel <= stages) return;
-    const from = step.moveUci.slice(0, 2);
-    const to = step.moveUci.slice(2, 4);
-    engine.setAutoArrowsAndSquares([{ orig: from, dest: to, brush: 'g' }], []);
-    engine.syncBoard();
   }
 
   async function continueStage() {
@@ -514,7 +490,6 @@
     stepIndex = 0;
     reviewIndex = 0;
     userStepNumber = 0;
-    hintLevel = 0;
     wrongAttempts = 0;
     correctAlternativeSan = null;
     lastStageBreakAt = 0;
@@ -601,7 +576,7 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
-  $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}:${hintLevel}`;
+  $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}`;
   $: coachScrollKey, void resetCoachScroll();
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
@@ -625,14 +600,6 @@
     `Moves ${userStepNumber}/${userSteps.length}`,
   ].filter(Boolean).join(' · ');
   $: isReviewing = reviewIndex !== stepIndex;
-  $: hintStageCount = step?.hints?.length ?? 0;
-  $: hintButtonLabel = hintLevel < hintStageCount
-    ? (hintLevel === 0 ? 'Hint' : 'Another hint')
-    : hintLevel === hintStageCount
-      ? (hintStageCount === 0 ? 'Hint' : 'Show the arrow')
-      : hintLevel === hintStageCount + 1
-        ? 'Show the move'
-        : 'Hint shown';
   $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === (line?.sideToMove ?? 'white')
     ? line.mainLine[reviewIndex]
     : null;
@@ -832,14 +799,6 @@
                   {#if coachSplit.play}<p class="coach-play">{coachSplit.play}</p>{/if}
                   {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
                 {/if}
-                {#if phase === 'prompt' && step?.hints}
-                  {#each step.hints.slice(0, hintLevel) as hint}
-                    <p class="bubble-hint">{hint}</p>
-                  {/each}
-                {/if}
-                {#if step && hintLevel >= (step.hints?.length ?? 0) + 2}
-                  <p class="bubble-hint">It's <strong>{step.moveSan}</strong>.</p>
-                {/if}
               </div>
             </div>
             {#if coachHasOverflow && !coachScrolledToEnd}
@@ -854,11 +813,6 @@
             <div class="lesson-footer-actions">
               <button class="btn btn-primary" on:click={retryAfterRefutation}>Try again</button>
             </div>
-          {/if}
-          {#if phase === 'prompt'}
-            <button class="btn btn-ghost hint-btn" on:click={showHint}>
-              {hintButtonLabel}
-            </button>
           {/if}
         {/if}
       </div>
@@ -967,9 +921,7 @@
   .bubble-text p.coach-prompt { margin-top: 8px; }
   .bubble-text strong { font-size: 1.08rem; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
-  .bubble-hint strong { color: #e6e3db; }
 
-  .hint-btn { align-self: flex-start; }
 
   .lesson-footer-actions { display: flex; gap: 8px; }
   .lesson-footer-actions .btn { flex: 1; }
@@ -1010,7 +962,7 @@
       overscroll-behavior: contain; overflow-anchor: none;
     }
     /* The compact navbar already names the lesson. During play, reuse that
-       duplicated title row for Hint + progress so the coach bubble gets the
+       duplicated title row for progress so the coach bubble gets the
        space instead, without changing the panel or board position. */
     /* Non-active panels (currently just 'complete') show static, often
        multi-paragraph copy with no board interaction to protect — let the
@@ -1049,10 +1001,6 @@
       letter-spacing: 0.02em; pointer-events: none;
     }
     .coach-scroll-arrow { color: #62db84; font-size: 0.9rem; line-height: 1; }
-    .arena-panel-active .hint-btn {
-      position: absolute; z-index: 1; top: 8px; left: 16px;
-      width: auto; padding: 7px 12px;
-    }
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
     .bubble-text p { font-size: 0.95rem; line-height: 1.42; }
@@ -1100,7 +1048,7 @@
     }
     .arena-panel .lesson-head {
       min-height: 32px;
-      padding: 0 0 0 84px;
+      padding: 0;
       align-items: center;
       justify-content: flex-end;
       flex-shrink: 0;
@@ -1109,14 +1057,6 @@
     .lesson-progress { font-size: 0.8rem; color: #96939c; }
     .move-nav { display: none; }
     .lesson-track { height: 6px; margin: 0; background: #2b2b2e; flex-shrink: 0; }
-    .arena-panel-active .hint-btn {
-      position: absolute; z-index: 1;
-      top: 10px; left: 12px;
-      width: auto; min-height: 32px;
-      margin: 0; padding: 5px 14px;
-      border-color: #343438; border-radius: 999px;
-      color: #d2cfd6; font-size: 0.85rem;
-    }
     .arena-panel-active > .bubble,
     .arena-panel-active .coach-bubble-wrap {
       flex: 1 1 auto; min-height: 0; margin: 0;
@@ -1151,7 +1091,6 @@
     .bubble-text p.coach-play { margin-top: 10px; font-weight: 800; color: #fff; }
     .bubble-text strong { color: #fff; font-size: 1em; }
     .bubble-hint { color: #aaa69d !important; font-size: 0.86rem !important; }
-    .bubble-hint strong { color: #f0ede6; }
     .bubble-checkpoint { color: #7ee29a; background: #1e3825; border-color: #356b43; }
     .arena-board-container {
       order: 2;
