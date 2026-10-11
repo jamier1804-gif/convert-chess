@@ -1,0 +1,159 @@
+// Browser side of positions from the player's games: API calls, and the
+// scan itself — pull the linked account's recent games, check their
+// endgames with the local engine, and save the slips that were found.
+
+import { get } from 'svelte/store';
+import { authedFetch } from '$lib/authedFetch';
+import { currentUser } from '$lib/stores/auth';
+import { getSharedStockfish } from '$lib/engine/sharedStockfish';
+import { sweepEndgames } from '$lib/import/blunderScan';
+import type { EndgameSweepCandidate } from '$lib/import/types';
+import { gamePositionFrom, mergeResult, selectPositions, unbeatenPositions } from './build';
+import { accountKey, candidateId, clearScanProgress, loadScanProgress, saveScanProgress } from './scanCache';
+import type { GamePosition, LinkedAccount, MyGames } from './types';
+
+export class ScanError extends Error {
+  constructor(public code: 'user_not_found' | 'rate_limited' | 'fetch_failed' | 'save_failed' | 'premium_required') {
+    super(code);
+  }
+}
+
+export interface MyGamesState {
+  games: MyGames | null;
+  /** False for a free account that has already used its scan. */
+  canScan: boolean;
+}
+
+// One fetch per signed-in user, shared by every caller; replaced when the
+// positions change.
+let current: Promise<MyGamesState> | null = null;
+let currentFor: string | null = null;
+
+/** The linked account, its positions, and whether a (re)scan is allowed. */
+export function fetchMyGamesState(): Promise<MyGamesState> {
+  const userId = get(currentUser)?.id ?? null;
+  if (!userId) return Promise.resolve({ games: null, canScan: false });
+  if (currentFor !== userId) { current = null; currentFor = userId; }
+  current ??= authedFetch('/api/my-games')
+    .then(async (res) => {
+      if (!res.ok) return { games: null, canScan: false };
+      const body = await res.json();
+      return { games: body.games ?? null, canScan: !!body.canScan };
+    })
+    .catch(() => {
+      current = null;
+      return { games: null, canScan: false };
+    });
+  return current;
+}
+
+/** The player's linked account and positions, or null if none is linked. */
+export async function fetchMyGames(): Promise<MyGames | null> {
+  return (await fetchMyGamesState()).games;
+}
+
+async function setCurrent(games: MyGames | null): Promise<void> {
+  const previous = current ? await current : null;
+  current = Promise.resolve({ games, canScan: previous?.canScan ?? false });
+}
+
+/** Record a run's attempt at one position. Updates the local copy at once. */
+export async function recordGameResult(games: MyGames, positionId: string, correct: boolean): Promise<MyGames> {
+  const updated = { ...games, results: { ...games.results, [positionId]: mergeResult(games.results[positionId], correct) } };
+  void setCurrent(updated);
+  try {
+    await authedFetch('/api/my-games/result', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: games.id, positionId, correct }),
+    });
+  } catch {
+    /* the local copy still moves on; the server copy catches up next attempt */
+  }
+  return updated;
+}
+
+/** Forget the linked account and every position found in it. */
+export async function disconnectGames(): Promise<boolean> {
+  const res = await authedFetch('/api/my-games', { method: 'DELETE' }).catch(() => null);
+  if (!res?.ok) return false;
+  await setCurrent(null);
+  clearScanProgress();
+  return true;
+}
+
+async function importGames(account: LinkedAccount): Promise<EndgameSweepCandidate[]> {
+  const res = await authedFetch('/api/import/games', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(account),
+  });
+  if (!res.ok) {
+    const code = (await res.json().catch(() => null))?.error;
+    throw new ScanError(code === 'user_not_found' || code === 'rate_limited' ? code : 'fetch_failed');
+  }
+  return (await res.json()).candidates ?? [];
+}
+
+export type ScanStage = 'games' | 'scan' | 'save';
+type OnProgress = (stage: ScanStage, done?: number, total?: number) => void;
+
+/**
+ * Scan the account's recent games and save what was found, keeping any
+ * unbeaten positions from the previous scan. Progress is cached in the
+ * browser, so leaving the page mid-scan picks up where it stopped.
+ */
+export async function scanMyGames(
+  account: LinkedAccount,
+  previous: MyGames | null,
+  onProgress: OnProgress = () => {},
+): Promise<{ games: MyGames; found: number; endgames: number }> {
+  const key = accountKey(account.platform, account.username, account.speeds);
+  const progress = loadScanProgress(key) ?? { account: key, savedAt: Date.now(), candidates: [], scanned: {} };
+  onProgress('games');
+  if (!progress.candidates.length) {
+    progress.candidates = await importGames(account);
+    saveScanProgress(progress);
+  }
+  const candidates = progress.candidates;
+
+  const todo = candidates.filter((c) => !(candidateId(c) in progress.scanned));
+  const already = candidates.length - todo.length;
+  if (todo.length) {
+    onProgress('scan', already, candidates.length);
+    const { client, ready } = getSharedStockfish();
+    await ready;
+    await sweepEndgames(todo, client, {
+      onProgress: (done) => onProgress('scan', already + done, candidates.length),
+      onScanned: (i, found) => {
+        progress.scanned[candidateId(todo[i])] = found;
+        progress.savedAt = Date.now();
+        saveScanProgress(progress);
+      },
+    });
+  }
+  const found = candidates
+    .map((c) => progress.scanned[candidateId(c)])
+    .filter((r): r is NonNullable<typeof r> => !!r)
+    .map(gamePositionFrom)
+    .filter((d): d is GamePosition => !!d);
+  // A different account's positions don't carry over.
+  const sameAccount = previous?.account
+    && previous.account.platform === account.platform
+    && previous.account.username.toLowerCase() === account.username.toLowerCase();
+  const positions = selectPositions(sameAccount ? unbeatenPositions(previous) : [], found);
+
+  onProgress('save');
+  const res = await authedFetch('/api/my-games', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...account, positions }),
+  });
+  if (res.status === 403) throw new ScanError('premium_required');
+  if (!res.ok) throw new ScanError('save_failed');
+  clearScanProgress();
+  const games: MyGames = (await res.json()).games;
+  // Refetched on next use: a free account's one scan is now spent.
+  current = null;
+  return { games, found: found.length, endgames: candidates.length };
+}

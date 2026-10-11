@@ -1,7 +1,7 @@
 // Per-level course progress, kept in
 // localStorage alongside the other arcade progress and synced cross-device
-// via $lib/stores/progressSync — same convention as skill/history.ts and
-// training/mastery.ts: read/write localStorage directly (works signed-out
+// via $lib/stores/progressSync — same convention as skill/history.ts:
+// read/write localStorage directly (works signed-out
 // too), push a debounced sync after every write (no-op until signed in and
 // pulled at least once).
 //

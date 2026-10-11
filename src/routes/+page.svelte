@@ -4,11 +4,10 @@
   import CourseCard from "$lib/components/CourseCard.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
   import Footer from "$lib/components/Footer.svelte";
-  import SpeedIcon from "$lib/components/SpeedIcon.svelte";
   import { authLoading, currentUser } from "$lib/stores/auth";
+  import { isPremium, tierState } from "$lib/stores/tier";
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
-  import { isPremium, tierState } from "$lib/stores/tier";
   import { freeLessonKeys, isFreeLesson } from "$lib/courses/entitlements";
   import {
     DEFAULT_COURSE_HREF,
@@ -17,16 +16,6 @@
     readLineProgress,
   } from "$lib/courses/progress";
   import type { TracksFile } from "$lib/courses/types";
-  import { goto } from "$app/navigation";
-  import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
-  import { fetchFocus } from "$lib/pack/client";
-  import { describeAgo, formatPoints, isFreeRefreshLocked, isPackExpired, isRematch, ledgerFor, pointsAtStake, rematchStatus } from "$lib/pack/build";
-  import { checkNewGames, freshRematch } from "$lib/pack/fresh";
-  import { rematchWarmupHref } from "$lib/pack/play";
-  import { unfinishedScan } from "$lib/pack/scanCache";
-  import { cachePack, cachedPack } from "$lib/pack/cache";
-  import type { PointsLedger, TrainingPack } from "$lib/pack/types";
-  import { focusModeHref } from "$lib/training/focusFlow";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -56,122 +45,30 @@
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
 
-  // Adaptive focus: a username form in the hero, or the current diagnosis
-  // once the player's public games have been scanned.
-  let pack: TrainingPack | null = null;
-  let packChecked = false;
-  let packLoading = false;
-  let packPlatform: "lichess" | "chesscom" = "lichess";
-  let packUsername = "";
-  let packSpeeds: PackSpeed[] = ["blitz", "rapid"];
-  let packFormError = "";
-  let resumeHref: string | null = null;
-  // Whose pack is showing from the browser cache while /api/pack loads, so a
-  // return visit draws the card at once instead of a placeholder.
-  let cachedFor: string | null = null;
-  let ledger: PointsLedger | null = null;
-  async function loadPack() {
-    if (packLoading || packChecked) return;
-    packLoading = true;
-    const pending = unfinishedScan();
-    if (pending) {
-      resumeHref = `/pack?${new URLSearchParams({
-        platform: pending.platform,
-        username: pending.username,
-        speeds: pending.speeds.join(","),
-      })}`;
-    }
-    const userId = $currentUser?.id;
-    try {
-      ({ pack, ledger } = await fetchFocus());
-      if (userId) cachePack(userId, pack);
-    } catch {
-      if (cachedFor !== userId) pack = null;
-    } finally {
-      packChecked = true;
-      packLoading = false;
-    }
-  }
-  $: if ($currentUser && !packChecked && !packLoading) void loadPack();
-  // Premium: slips from games played since the scan become rematches now.
-  // Waits for both the server copy of the focus and the tier to load.
-  let freshChecked = false;
-  $: if (!freshChecked && packChecked && pack && $currentUser && $isPremium) {
-    freshChecked = true;
-    void checkNewGames(pack, $currentUser.id).then((updated) => {
-      if (!updated || updated.id !== pack?.id) return;
-      pack = updated;
-      void fetchFocus().then((f) => { ledger = f.ledger; }).catch(() => undefined);
-    });
-  }
-  // Signed out, or someone else's cache: drop it.
-  $: if (!$authLoading && cachedFor && $currentUser?.id !== cachedFor) {
-    cachedFor = null;
-    if (!packChecked) pack = null;
-  }
-  // Set on mount from the pre-paint flag in app.html. Guests have no pack,
-  // so they get the form at once instead of waiting on auth.
-  let mounted = false;
-  let sessionHint = false;
-  $: showPackSkeleton = !packShown && (($authLoading && sessionHint) || ($currentUser && !packChecked));
-  $: packShown = packChecked || (cachedFor !== null && ($authLoading || $currentUser?.id === cachedFor));
   // The homepage's first free lesson; the course list until the manifest loads.
   $: firstFreeHref =
     trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)?.href ?? "#courses";
-  $: packExpired = pack ? isPackExpired(pack) : false;
+  // Practice nudge: positions from the player's own games. Guests and
+  // unconnected players are asked to connect; connected players see how many
+  // are waiting. Loaded lazily so the scan code stays off the homepage bundle.
+  let gamesState: "unknown" | "unlinked" | "linked" = "unknown";
+  let gamesWaiting = 0;
+  let gamesCheckedFor: string | null = null;
+  $: if (!$authLoading && !$currentUser) gamesState = "unlinked";
+  $: if ($currentUser && gamesCheckedFor !== $currentUser.id) {
+    gamesCheckedFor = $currentUser.id;
+    gamesState = "unknown";
+    void Promise.all([import("$lib/myGames/client"), import("$lib/myGames/build")]).then(
+      async ([{ fetchMyGames }, { positionState }]) => {
+        const games = await fetchMyGames();
+        gamesWaiting = games?.positions.filter((p) => positionState(games.results[p.id]) === "open").length ?? 0;
+        gamesState = games ? "linked" : "unlinked";
+      },
+    );
+  }
+
   // Guests never load a tier, so they're gated as soon as auth settles.
   $: lessonsGated = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
-  $: packLocked = $tierState.loaded && isFreeRefreshLocked(pack, $isPremium);
-  $: packHref = pack
-    ? packExpired && $isPremium
-      ? "/pack"
-      : focusModeHref(pack.weakness)
-    : "/pack";
-  // "Win back your points": the card leads with the ledger and the next rematch.
-  $: rematchRows = pack ? pack.drills.filter(isRematch) : [];
-  $: points = ledger && ledger.lost > 0 ? ledger : pack ? ledgerFor(pack) : null;
-  $: freshDrill = pack ? freshRematch(pack) : null;
-  $: nextRematchDrill = freshDrill
-    ?? (pack ? rematchRows.find((d) => rematchStatus(pack?.results[d.id]).state === "open") ?? null : null);
-  $: showLedgerCard = !!pack && (rematchRows.length > 0 || (points?.lost ?? 0) > 0);
-  $: ledgerNote = freshDrill
-    ? `Rematch ready: you let a ${freshDrill.kind === "convert" ? "win" : "draw"} slip${freshDrill.meta.opponent ? ` vs ${freshDrill.meta.opponent}` : ""} ${freshDrill.meta.playedAt ? describeAgo(freshDrill.meta.playedAt) : "recently"}.`
-    : nextRematchDrill
-      ? `Next rematch${nextRematchDrill.meta.opponent ? ` vs ${nextRematchDrill.meta.opponent}` : ""}, worth ${formatPoints(pointsAtStake(nextRematchDrill))}.`
-      : "Nothing left to win back right now. New rematches arrive as you play.";
-  $: packNote = !pack
-    ? ""
-    : packExpired
-      ? packLocked
-        ? "Keep training this focus, or upgrade to rescan your new games."
-        : "Your latest games are ready to rescan."
-      : pack.diagnosis?.reason ?? "Your adaptive endgame focus.";
-
-  function togglePackSpeed(speed: PackSpeed) {
-    packSpeeds = packSpeeds.includes(speed)
-      ? packSpeeds.filter((s) => s !== speed)
-      : [...packSpeeds, speed];
-  }
-
-  function submitPackForm() {
-    const name = packUsername.trim();
-    if (!USERNAME_RE.test(name)) {
-      packFormError = "That doesn’t look like a username.";
-      return;
-    }
-    if (!packSpeeds.length) {
-      packFormError = "Pick at least one time control.";
-      return;
-    }
-    packFormError = "";
-    track("primary_cta_clicked", { cta: "find_focus", platform: packPlatform });
-    const params = new URLSearchParams({
-      platform: packPlatform,
-      username: name,
-      speeds: PACK_SPEEDS.filter((s) => packSpeeds.includes(s)).join(","),
-    });
-    void goto(`/pack?${params}`);
-  }
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -314,13 +211,6 @@
 
   onMount(() => {
     track("home_viewed");
-    sessionHint = document.documentElement.classList.contains("cc-session");
-    mounted = true;
-    const saved = cachedPack();
-    if (saved && !packChecked) {
-      cachedFor = saved.userId;
-      pack = saved.pack;
-    }
     continueLearningHref = readLastCourseHref();
     startedCourse = hasCourseProgress();
     const refreshContinueHref = () => {
@@ -378,126 +268,9 @@
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
       <p>
-        Follow a plan built from your own mistakes, learn the techniques that
-        matter, and practise turning winning positions into actual wins.
+        Learn the techniques that matter, then practise turning winning
+        positions into actual wins against an engine that fights back.
       </p>
-      <div class="hero-dashboard">
-        {#snippet packSkeleton(only = "")}
-          <div class="pack-card pack-card-loading {only}" aria-live="polite" aria-label="Loading your endgame focus">
-            <span class="pack-card-content">
-              <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
-              <span class="pack-loading-line pack-loading-line-detail" aria-hidden="true"></span>
-            </span>
-            <span class="pack-loading-action pack-loading-block" aria-hidden="true"></span>
-          </div>
-        {/snippet}
-        {#snippet packForm(only = "")}
-          <form class="pack-form {only}" on:submit|preventDefault={submitPackForm}>
-            <div class="pack-form-head">
-              <div>
-                <span class="pack-form-kicker">Find your focus{$isPremium ? "" : " · first diagnosis free"}</span>
-                <p class="pack-form-title">
-                  We analyse your recent games, find the endgame weakness costing you most, and train it until it sticks.
-                </p>
-              </div>
-            </div>
-            <div class="pack-form-row">
-              <div class="pack-seg" role="radiogroup" aria-label="Site">
-                <button
-                  type="button"
-                  class:active={packPlatform === "lichess"}
-                  on:click={() => (packPlatform = "lichess")}>Lichess</button
-                >
-                <button
-                  type="button"
-                  class:active={packPlatform === "chesscom"}
-                  on:click={() => (packPlatform = "chesscom")}>Chess.com</button
-                >
-              </div>
-              <input
-                class="pack-input"
-                type="text"
-                aria-label={`${packPlatform === "lichess" ? "Lichess" : "Chess.com"} username`}
-                placeholder="Your username"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                bind:value={packUsername}
-              />
-            </div>
-            <div class="pack-form-row">
-              {#each PACK_SPEEDS as speed}
-                <label class="pack-speed">
-                  <input
-                    type="checkbox"
-                    checked={packSpeeds.includes(speed)}
-                    on:change={() => togglePackSpeed(speed)}
-                  />
-                  <span class="speed-checkbox" aria-hidden="true">
-                    <svg viewBox="0 0 16 16"><path d="m3.2 8.2 3 3 6.6-6.7" /></svg>
-                  </span>
-                  <SpeedIcon {speed} />
-                  <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
-                </label>
-              {/each}
-              <button class="pack-submit" type="submit">Find my focus →</button>
-            </div>
-            <p class="pack-trust">
-              Public games only. No password or account connection required.
-            </p>
-            {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
-          </form>
-        {/snippet}
-        <!-- Before hydration, whether the visitor is signed in is unknown: the
-             app.html flag (a stored session) picks the skeleton or the form. -->
-        {#if !mounted}
-          {@render packSkeleton("session-only")}
-          {@render packForm("guest-only")}
-        {:else if showPackSkeleton}
-          {@render packSkeleton()}
-        {:else if resumeHref && !(pack && !packExpired)}
-          <a class="pack-card" href={resumeHref}>
-            <span class="pack-card-icon" aria-hidden="true">↻</span>
-            <span class="pack-card-content">
-              <span class="pack-card-head">
-                <strong>Finish finding your endgame focus</strong>
-                <span class="pack-card-count">Paused</span>
-              </span>
-              <span class="pack-card-detail">Pick up where your game scan stopped.</span>
-            </span>
-            <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
-          </a>
-        {:else if pack && showLedgerCard && points}
-          <div class="pack-card" class:pack-card-fresh={!!freshDrill}>
-            <span class="pack-card-content">
-              <span class="pack-card-head">
-                <a class="pack-card-title" href="/pack">Endgame points won back</a>
-                <span class="pack-card-count">{formatPoints(points.reclaimed)} / {formatPoints(points.lost)}</span>
-              </span>
-              <span class="pack-card-detail">{ledgerNote}</span>
-            </span>
-            <a class="pack-card-go" href={nextRematchDrill ? rematchWarmupHref(nextRematchDrill) : focusModeHref(pack.weakness)}
-              >{nextRematchDrill ? "Rematch" : "Practise"}
-              <span aria-hidden="true">→</span></a
-            >
-          </div>
-        {:else if pack}
-          <div class="pack-card">
-            <span class="pack-card-content">
-              <span class="pack-card-head">
-                <a class="pack-card-title" href="/pack">Your focus · {pack.weakness === "other" ? "Mixed endings" : `${pack.weakness[0].toUpperCase()}${pack.weakness.slice(1)} endings`}</a>
-              </span>
-              <span class="pack-card-detail">{packNote}</span>
-            </span>
-            <a class="pack-card-go" href={packHref}
-              >{packExpired && $isPremium ? "Rescan" : "Train now"}
-              <span aria-hidden="true">→</span></a
-            >
-          </div>
-        {:else}
-          {@render packForm()}
-        {/if}
-      </div>
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
@@ -606,6 +379,20 @@
         <a class="progress-link" href="/profile">Your stats →</a>
       {/if}
     </div>
+    {#if gamesState === "unlinked"}
+      <a class="games-nudge" href="/profile#your-games" on:click={() => track("my_games_promo_clicked", { source: "home" })}>
+        <span>
+          <strong>Replay the endgames you let slip.</strong>
+          Connect your Lichess or Chess.com account and they turn up here as rounds to win back.
+        </span>
+        <span class="games-nudge-go">Connect →</span>
+      </a>
+    {:else if gamesState === "linked" && gamesWaiting > 0}
+      <p class="games-waiting">
+        <strong>{gamesWaiting} {gamesWaiting === 1 ? "endgame" : "endgames"} from your games</strong>
+        {gamesWaiting === 1 ? "is" : "are"} waiting as the last round of Convert It and Hold the Draw.
+      </p>
+    {/if}
     <div class="arcade-grid">
       {#each GAMES as game (game.key)}
         <GameCard {game} stat={statByGame[game.key]} />
@@ -683,337 +470,7 @@
     font-size: 1rem;
     line-height: 1.55;
   }
-  .hero-dashboard {
-    width: min(100%, 600px);
-    margin: 26px auto 0;
-  }
-  .pack-form {
-    padding: 18px;
-    border: 1px solid #2a2928;
-    border-radius: 16px;
-    background:
-      radial-gradient(circle at 12% 0%, rgba(68, 204, 68, 0.07), transparent 36%),
-      linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
-    text-align: left;
-  }
-  .pack-form-head {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .pack-form-kicker {
-    display: block;
-    margin-bottom: 3px;
-    color: #65f58c;
-    font-size: 0.66rem;
-    font-weight: 900;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-  }
-  .pack-form-title {
-    margin: 0;
-    color: #e6e3db;
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
-  .pack-form-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 16px;
-  }
-  .pack-form-row + .pack-form-row {
-    margin-top: 12px;
-  }
-  .pack-form-head + .pack-form-row {
-    margin-top: 16px;
-  }
-  .pack-seg {
-    display: inline-flex;
-    background: #1a1917;
-    border: 1px solid #2a2928;
-    border-radius: 10px;
-    padding: 3px;
-  }
-  .pack-seg button {
-    border: none;
-    background: none;
-    color: #9a978f;
-    font: inherit;
-    font-size: 0.85rem;
-    font-weight: 800;
-    padding: 7px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .pack-seg button.active {
-    background: #2c2a26;
-    color: #f2f0ec;
-  }
-  .pack-input {
-    flex: 1 1 180px;
-    min-width: 0;
-    padding: 10px 12px;
-    border-radius: 10px;
-    border: 1px solid #2a2928;
-    background: #1a1917;
-    color: #f2f0ec;
-    font: inherit;
-    font-size: 0.95rem;
-  }
-  .pack-input:focus {
-    outline: none;
-    border-color: #44cc44;
-  }
-  .pack-speed {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: #d8d5cd;
-    font-size: 0.9rem;
-    cursor: pointer;
-  }
-  .pack-speed input {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    clip-path: inset(50%);
-    white-space: nowrap;
-    border: 0;
-  }
-  .speed-checkbox {
-    width: 17px;
-    height: 17px;
-    flex: 0 0 17px;
-    display: grid;
-    place-items: center;
-    border: 1px solid #4a4842;
-    border-radius: 5px;
-    background: #11110f;
-    transition:
-      border-color 0.15s ease,
-      background 0.15s ease,
-      box-shadow 0.15s ease;
-  }
-  .speed-checkbox svg {
-    width: 13px;
-    height: 13px;
-    fill: none;
-    stroke: #72f495;
-    stroke-width: 2.2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    opacity: 0;
-    transform: scale(0.65);
-    transition:
-      opacity 0.15s ease,
-      transform 0.15s ease;
-  }
-  .pack-speed input:checked + .speed-checkbox {
-    border-color: #65f58c;
-    background: rgba(68, 204, 68, 0.1);
-    box-shadow:
-      inset 0 0 7px rgba(68, 204, 68, 0.1),
-      0 0 7px rgba(68, 204, 68, 0.48);
-  }
-  .pack-speed input:checked + .speed-checkbox svg {
-    opacity: 1;
-    transform: scale(1);
-    filter: drop-shadow(0 0 3px rgba(101, 245, 140, 0.9));
-  }
-  .pack-speed input:focus-visible + .speed-checkbox {
-    outline: 2px solid #65f58c;
-    outline-offset: 2px;
-  }
-  .pack-submit {
-    margin-left: auto;
-    padding: 10px 16px;
-    border: 1px solid #65f58c;
-    border-radius: 10px;
-    background: #57e07c;
-    color: #071009;
-    font: inherit;
-    font-size: 0.9rem;
-    font-weight: 850;
-    cursor: pointer;
-    box-shadow: 0 0 14px rgba(68, 204, 68, 0.2);
-    transition:
-      background 0.16s ease,
-      box-shadow 0.16s ease,
-      transform 0.16s ease;
-  }
-  .pack-submit:hover {
-    background: #72f495;
-    box-shadow: 0 0 18px rgba(68, 204, 68, 0.34);
-    transform: translateY(-1px);
-  }
-  .pack-form-error {
-    margin: 10px 0 0;
-    color: #f87171;
-    font-size: 0.85rem;
-  }
-  .pack-trust {
-    margin: 12px 0 0;
-    color: #77746d;
-    font-size: 0.76rem;
-    line-height: 1.35;
-    text-align: center;
-  }
-  .pack-card {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 20px;
-    border-radius: 16px;
-    border: 1px solid rgba(101, 245, 140, 0.28);
-    background:
-      radial-gradient(circle at 10% 0%, rgba(68, 204, 68, 0.1), transparent 45%),
-      linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
-    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
-    color: #b1aea6;
-  }
-  /* Pre-hydration pair: see the cc-session flag in app.html. */
-  .session-only { display: none; }
-  :global(html.cc-session) .session-only { display: flex; }
-  :global(html.cc-session) .guest-only { display: none; }
-  .pack-card-loading {
-    min-height: 70px;
-    pointer-events: none;
-  }
-  .pack-loading-block,
-  .pack-loading-line,
-  .pack-loading-action {
-    background: linear-gradient(90deg, #22221e 25%, #2d2d28 50%, #22221e 75%);
-    background-size: 200% 100%;
-    animation: pack-loading-shimmer 1.25s ease-in-out infinite;
-  }
-  .pack-loading-line {
-    display: block;
-    height: 10px;
-    border-radius: 999px;
-  }
-  .pack-loading-line-title { width: min(72%, 260px); }
-  .pack-loading-line-detail { width: min(90%, 360px); height: 8px; }
-  .pack-loading-action {
-    width: 82px;
-    height: 34px;
-    flex: 0 0 82px;
-    border-radius: 9px;
-  }
-  @keyframes pack-loading-shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pack-loading-block,
-    .pack-loading-line,
-    .pack-loading-action { animation: none; }
-  }
-  .pack-card-icon {
-    width: 38px;
-    height: 38px;
-    flex: 0 0 38px;
-    display: grid;
-    place-items: center;
-    border: 1px solid rgba(101, 245, 140, 0.5);
-    border-radius: 11px;
-    background: rgba(68, 204, 68, 0.09);
-    color: #72f495;
-    font-size: 0.76rem;
-    font-weight: 950;
-    box-shadow:
-      inset 0 0 10px rgba(68, 204, 68, 0.08),
-      0 0 12px rgba(68, 204, 68, 0.14);
-  }
-  .pack-card-content {
-    min-width: 0;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    text-align: left;
-  }
-  .pack-card-head {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pack-card-title {
-    color: #f2f0ec;
-    font-size: 1.02rem;
-    font-weight: 800;
-    text-decoration: none;
-  }
-  .pack-card-title:hover {
-    color: #72f495;
-  }
-  .pack-card-fresh {
-    border-color: rgba(248, 113, 113, 0.45) !important;
-  }
-  .pack-card-count {
-    margin-left: auto;
-    color: #aaa79f;
-    font-size: 0.8rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .pack-card-detail {
-    color: #8f8c85;
-    font-size: 0.78rem;
-    line-height: 1.35;
-  }
-  .pack-progress {
-    width: 100%;
-    height: 5px;
-    margin-top: 2px;
-    overflow: hidden;
-    border-radius: 999px;
-    background: #292823;
-  }
-  .pack-progress > span {
-    display: block;
-    height: 100%;
-    border-radius: inherit;
-    background: #65f58c;
-    box-shadow: 0 0 8px rgba(68, 204, 68, 0.7);
-  }
-  .pack-card-go {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 16px;
-    border-radius: 10px;
-    background: #57e07c;
-    color: #071009;
-    font-size: 0.88rem;
-    font-weight: 850;
-    white-space: nowrap;
-    text-decoration: none;
-    transition: background 0.16s ease;
-  }
-  .pack-card-go:hover {
-    background: #72f495;
-  }
   @media (max-width: 520px) {
-    .pack-submit {
-      width: 100%;
-      margin-left: 0;
-    }
-    .pack-card {
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-    .pack-card-content {
-      flex-basis: 100%;
-    }
-    .pack-card-go {
-      width: 100%;
-      justify-content: center;
-    }
     .hero-link {
       flex-basis: 100%;
     }
@@ -1325,10 +782,55 @@
   .progress-link:hover {
     color: #e6e3db;
   }
+  .games-nudge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    border: 1px solid #2a2928;
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
+    color: #b5b1a8;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    text-decoration: none;
+    transition: border-color 0.16s ease;
+  }
+  .games-nudge:hover {
+    border-color: rgba(68, 204, 68, 0.45);
+  }
+  .games-nudge strong {
+    color: #f2f0ec;
+  }
+  .games-nudge-go {
+    margin-left: auto;
+    color: #65f58c;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .games-waiting {
+    margin: 0 0 18px;
+    color: #b5b1a8;
+    font-size: 0.88rem;
+  }
+  .games-waiting strong {
+    color: #72f495;
+  }
+  @media (max-width: 560px) {
+    .games-nudge {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .games-nudge-go {
+      margin-left: 0;
+    }
+  }
 
 
-  /* Phones: tighter spacing everywhere, but the headline and the pack form
-     stay the biggest things on the first screen. */
+  /* Phones: tighter spacing everywhere, but the headline stays the
+     biggest thing on the first screen. */
   @media (max-width: 640px) {
     .page-root {
       padding: 0 16px;
@@ -1343,12 +845,6 @@
       margin-top: 10px;
       font-size: 0.92rem;
       line-height: 1.45;
-    }
-    .hero-dashboard {
-      margin-top: 16px;
-    }
-    .pack-form {
-      padding: 14px;
     }
     .hero-links {
       margin-top: 14px;

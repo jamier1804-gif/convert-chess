@@ -2,8 +2,6 @@
   import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
-  import { page } from '$app/stores';
-  import { goto, replaceState } from '$app/navigation';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -22,21 +20,18 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
-  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
-  import { loadFocusJson, recordFocusModeResult } from '$lib/training/focusSession';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
-  import { formatPoints, isRematch, pointsAtStake } from '$lib/pack/build';
-  import { REMATCH_HOLD_MOVES } from '$lib/pack/types';
-  import RematchVerdict from '$lib/components/RematchVerdict.svelte';
-  import type { HoldDrill } from '$lib/training/drills';
+  import { currentUser } from '$lib/stores/auth';
+  import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
+  import { nextGamePosition, positionSource } from '$lib/myGames/build';
+  import { HOLD_SURVIVE_MOVES, type GamePosition, type MyGames } from '$lib/myGames/types';
+  import GameRoundVerdict from '$lib/components/GameRoundVerdict.svelte';
   import {
     HOLD_CONFIGS,
-    HOLD_TYPES_BY_CATEGORY,
     pickRoundOrder,
     pickFromPool,
     availableTypes,
@@ -73,22 +68,21 @@
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
 
-  // ?pack=current&drill=id — one drill from the weekly pack, played as a
-  // single round of this mode: same board, clock, attacker and analysis,
-  // minus the run's scoring, stats and leaderboard.
-  const packDrillId = packDrillIdFrom(get(page).url);
-  const focusCategory = focusCategoryFromUrl(get(page).url);
-  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'hold-the-draw') : null;
-  const focusTypes = focusCategory ? (HOLD_TYPES_BY_CATEGORY[focusCategory] ?? []) : [];
-  let packPlay: LoadedPackDrill | null = null;
-  $: rematch = !!packPlay && isRematch(packPlay.drill);
-  let packStarted = false;
-  // Positions from the player's own games have no pool budget; these sit
+  // A signed-in player who linked their account on /profile gets one draw
+  // they let slip in their own games as the run's last round, won back by
+  // surviving the critical stretch after the slip (HOLD_SURVIVE_MOVES), not
+  // a full 40-move grind.
+  let myGames: MyGames | null = null;
+  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
+  /** Picked at run start; played as the last round. */
+  let runGamePosition: GamePosition | null = null;
+  /** The position the current round is playing, when it's from their games. */
+  let gameRound: GamePosition | null = null;
+  // Positions from the player's own games have no pool budget; this sits
   // in the middle of the pool's range.
-  const GAME_DRILL_MOVE_CAP = 40;
-  const GAME_DRILL_TIME_SECS = 110;
+  const GAME_ROUND_TIME_SECS = 110;
 
-  // Everything a round needs, whether it came from the pool or the pack.
+  // Everything a round needs, whether it came from the pool or their games.
   interface RoundSpec {
     id: string | null;
     type: HoldType | null;
@@ -101,12 +95,12 @@
     moveCap: number;
     difficulty: number;
   }
-  let packRound: RoundSpec | null = null;
   // Pool positions always have White defending; one from the player's own
   // game can have them defending with Black.
   let roundPlayerColor: 'white' | 'black' = 'white';
 
-  interface RoundResult { type: HoldType; outcome: HoldOutcome; score: number; }
+  // type is null for a round from the player's own game.
+  interface RoundResult { type: HoldType | null; outcome: HoldOutcome; score: number; }
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
@@ -128,8 +122,6 @@
   $: heldCount = roundResults.filter((r) => r.outcome !== 'cracked').length;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
-  let focusAutoPending = !!focusCategory && !packDrillId;
-  let focusAutoStarted = false;
   let reloadKey = 0;
 
   let currentType: HoldType | null = null;
@@ -196,9 +188,9 @@
   $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? HOLD_CONFIGS[currentType] : null;
-  // A pack drill from the player's own game has no archetype, so "is a round
+  // A round from the player's own game has no archetype, so "is a round
   // set up" can't hang off currentConfig alone.
-  $: roundReady = !!currentConfig || !!packRound;
+  $: roundReady = !!currentConfig || !!gameRound;
   $: timeRemainingSecs = roundReady ? Math.max(0, currentTimeLimitSecs - Math.floor(elapsedMs / 1000)) : 0;
   $: clockPct = roundReady && currentTimeLimitSecs > 0
     ? Math.max(0, Math.min(100, (timeRemainingSecs / currentTimeLimitSecs) * 100)) : 100;
@@ -234,11 +226,11 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
 
-    loadFocusJson<HoldPoolEntry[]>('/pools/hold-the-draw-pool.json')
+    fetch('/pools/hold-the-draw-pool.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch ${r.status}`))))
       .then((data: HoldPoolEntry[]) => {
         if (!Array.isArray(data) || !data.length) throw new Error('pool empty');
-        pool = focusTypes.length ? data.filter((entry) => focusTypes.includes(entry.archetype)) : data;
-        if (!pool.length) pool = data;
+        pool = data;
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
@@ -249,7 +241,7 @@
 
   onDestroy(() => {
     clearLiveTimer();
-    if (!packDrillId && (phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
+    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
 
@@ -289,6 +281,7 @@
 
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
+    runGamePosition = nextGamePosition(myGames, 'hold');
     roundResults = [];
     totalScore = 0;
     phase = 'playing';
@@ -297,23 +290,17 @@
     return true;
   }
 
-  async function startFocusRun() {
-    focusAutoStarted = true;
-    if (!(await startRun())) focusAutoPending = false;
-  }
-
-  $: if (focusAutoPending && readyToPlay && !focusAutoStarted && phase === 'lobby') void startFocusRun();
-
   // Bumped every round so a stale opening move can tell it's been overtaken.
   let roundSeq = 0;
 
   async function startRound() {
     clearLiveTimer();
-    currentType = packRound ? packRound.type : roundOrder[roundIdx];
+    gameRound = runGamePosition && roundIdx === ROUNDS - 1 ? runGamePosition : null;
+    currentType = gameRound ? null : roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
-    const picked = packRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
-    const round: RoundSpec | null = packRound ?? (picked && { ...picked, type: currentType });
+    const picked = gameRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
+    const round: RoundSpec | null = gameRound ? gameRoundSpec(gameRound) : (picked && { ...picked, type: currentType });
     if (!round) return;
     const { fen, preFen, openingMove, savingMoves } = round;
     roundPlayerColor = round.playerColor;
@@ -671,15 +658,16 @@
     const score = computeHoldRoundScore(outcome, roundDifficulty);
     roundOutcome = outcome;
     lastRoundScore = score;
-    roundResults = [...roundResults, { type: currentType!, outcome, score }];
+    roundResults = [...roundResults, { type: currentType, outcome, score }];
     totalScore += score;
 
     const held = outcome !== 'cracked';
     playSound(held ? 'success' : 'fail');
-    if (packPlay) {
-      packPlay = { ...packPlay, pack: savePackDrillResult(packPlay.pack, packPlay.drill.id, held) };
-      track('pack_drill_graded', { kind: 'hold', correct: held });
-    } else if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
+    if (gameRound && myGames) {
+      void recordGameResult(myGames, gameRound.id, held).then((g) => { myGames = g; });
+      track('game_round_graded', { mode: 'hold-the-draw', won: held });
+    }
+    if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
 
     // Cross-mode endgame-category signal: did the player hold this round?
     // Client-graded — server stamps user_id + dedupes per pool entry.
@@ -703,71 +691,30 @@
   }
 
   function nextRound() {
-    if (packPlay) { void nextPackStep(); return; }
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
     startRound();
   }
-  // ── Weekly pack ──────────────────────────────────────────────────
-  $: if (packDrillId && readyToPlay && !packStarted) void startPackDrill(packDrillId);
 
-  async function startPackDrill(drillId: string) {
-    packStarted = true;
-    const loaded = await loadPackDrill(drillId);
-    if (!loaded || loaded.drill.kind !== 'hold') { await goto(loaded ? packDrillHref(loaded.drill) : '/pack', { replaceState: true }); return; }
-    packPlay = loaded;
-    await playPackRound();
-  }
-
-  async function playPackRound() {
-    if (!packPlay) return;
-    const d = packPlay.drill as HoldDrill;
-    // Pool drills keep their pool entry's own budget and verified opening;
-    // the pack's copy only carries the tighter /train cap.
-    const poolId = d.id.startsWith('hold-') ? d.id.slice('hold-'.length) : null;
-    const entry = poolId ? pool.find((e) => String(e.id) === poolId) : undefined;
-    packRound = {
-      id: entry ? entry.id : null,
-      type: entry && entry.archetype in HOLD_CONFIGS ? entry.archetype : null,
+  /** A round from the player's own game: the opponent's real move opens it. */
+  function gameRoundSpec(d: GamePosition): RoundSpec {
+    return {
+      id: null,
+      type: null,
       fen: d.fen,
-      preFen: entry ? entry.preFen : d.preFen ?? null,
-      openingMove: entry ? entry.opening_move : d.openingUci ?? null,
+      preFen: d.preFen,
+      openingMove: d.openingUci,
       playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
-      savingMoves: entry?.saving_moves ?? [],
-      timeLimitSecs: entry?.timeLimitSecs ?? GAME_DRILL_TIME_SECS,
-      // A rematch from the player's own game is won back by surviving the
-      // critical stretch after the slip, not a full 40-move grind.
-      moveCap: entry?.moveCap ?? (isRematch(packPlay.drill) ? REMATCH_HOLD_MOVES : GAME_DRILL_MOVE_CAP),
-      difficulty: entry?.difficulty ?? 0.5,
+      savingMoves: [],
+      timeLimitSecs: GAME_ROUND_TIME_SECS,
+      moveCap: HOLD_SURVIVE_MOVES,
+      difficulty: 0.5,
     };
-    unlockAudio();
-    roundIdx = 0;
-    roundResults = [];
-    totalScore = 0;
-    phase = 'playing';
-    await tick();
-    startRound();
-  }
-
-  /** Next pack drill: in place when it's another Hold the Draw drill, else its own mode. */
-  async function nextPackStep() {
-    if (!packPlay) return;
-    const next = nextPackDrill(packPlay.pack);
-    const href = nextPackHref(packPlay.pack);
-    if (next?.kind !== 'hold') { await goto(href); return; }
-    replaceState(href, {});
-    packPlay = { pack: packPlay.pack, drill: next, number: packPlay.pack.drills.indexOf(next) + 1 };
-    await playPackRound();
   }
 
   function endRun() {
     finalizeRun();
-    if (focusCategory) {
-      recordFocusModeResult(focusCategory, {
-        mode: 'hold-the-draw', correct: heldCount, attempted: roundResults.length, score: totalScore,
-      });
-    }
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
     phase = 'results';
   }
@@ -791,6 +738,7 @@
     st.heldCount = (st.heldCount ?? 0) + heldRounds;
     st.byType = st.byType ?? {};
     for (const r of roundResults) {
+      if (!r.type) continue;
       const bucket = st.byType[r.type] ?? { held: 0, total: 0 };
       bucket.total += 1;
       if (r.outcome !== 'cracked') bucket.held += 1;
@@ -846,7 +794,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby' && !packDrillId && !focusAutoPending}
+  {#if phase === 'lobby'}
     <GameIntro
       game={htdGame}
       rules={htdGame.rules}
@@ -889,27 +837,20 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Hold the Draw` : packDrillId ? 'Your focus · Hold the Draw' : 'Hold the Draw'}</span>
-        {#if packPlay && rematch && (phase === 'playing' || phase === 'round-end')}
-          <span class="ci-round-tag">+{formatPoints(pointsAtStake(packPlay.drill))} at stake</span>
-        {:else if packPlay && (phase === 'playing' || phase === 'round-end')}
-          <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
-        {:else if phase === 'playing' || phase === 'round-end'}
+        <span class="header-label">{gameRound ? 'From your game · Hold the Draw' : 'Hold the Draw'}</span>
+        {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
         {/if}
       </div>
 
-      {#if packPlay && (phase === 'playing' || phase === 'round-end')}
-        {@const source = packDrillSource(packPlay.drill)}
-        <p class="pack-source" class:pack-source-playing={phase === 'playing'}>
-          {source.text}
-          {#if source.gameUrl}<a href={source.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
+      {#if gameRound && (phase === 'playing' || phase === 'round-end')}
+        <p class="game-source">
+          {positionSource(gameRound)} This was a draw and you let it go. Survive {HOLD_SURVIVE_MOVES} moves to win it back.
+          {#if gameRound.meta.gameUrl}<a href={gameRound.meta.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
         </p>
       {/if}
 
-      {#if phase === 'lobby' && packDrillId}
-        <p class="ci-intro">{loadFailed ? 'Failed to load. Reload the page to try again.' : 'Loading your drill…'}</p>
-      {:else if phase === 'lobby'}
+      {#if phase === 'lobby'}
         <p class="ci-intro">
           It looks lost, but it's a draw. Hold it against Stockfish.
         </p>
@@ -917,7 +858,7 @@
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if roundReady}
           <div class="ci-tag-row">
-            <span class="ci-move-count">{rematch ? 'Survive' : 'Move'} {moveCount} / {currentMoveCap}</span>
+            <span class="ci-move-count">{gameRound ? 'Survive' : 'Move'} {moveCount} / {currentMoveCap}</span>
           </div>
         {/if}
 
@@ -938,14 +879,14 @@
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
-          {#if rematch && packPlay}
-            <RematchVerdict drill={packPlay.drill} won={roundOutcome !== 'cracked'} firstSan={roundHistory[0]?.san ?? null} />
+          {#if gameRound}
+            <GameRoundVerdict position={gameRound} won={roundOutcome !== 'cracked'} firstSan={roundHistory[0]?.san ?? null} />
           {:else}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
           {/if}
-          {#if rematch}
+          {#if gameRound}
             {#if roundOutcome === 'cracked' && crackHeldSans.length}
               <p class="ci-slip">Held instead: <strong>{crackHeldSans.join(', ')}</strong>.</p>
             {/if}
@@ -978,21 +919,10 @@
               {/if}
             </div>
           {/if}
-          {#if packPlay && !rematch && packGameMoveNote(packPlay.drill)}
-            <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
-          {/if}
-          {#if !packPlay}
-            <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
-          {/if}
+          <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {#if packPlay && rematch}
-              {nextPackDrill(packPlay.pack) ? 'Next rematch →' : 'See your points →'}
-            {:else if packPlay}
-              {nextPackDrill(packPlay.pack) ? 'Next position →' : 'Finish plan →'}
-            {:else}
-              {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
-            {/if}
+            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
           </button>
         {/if}
 
@@ -1011,20 +941,20 @@
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
         { label: 'Held', value: `${heldCount}/${ROUNDS}`, sub: 'rounds' },
       ]}
-      primaryLabel={focusNextHref ? 'See training summary' : 'Play again'}
-      primaryLoading={focusNextHref ? false : startingRun}
-      backHref={focusCategory ? '/pack' : '/#practice'}
-      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
+      primaryLabel="Play again"
+      primaryLoading={startingRun}
+      backHref="/#practice"
+      backLabel="Back to training area"
       shareText={`I held ${heldCount}/${ROUNDS} draws in Hold the Draw on ConvertChess. Beat it:`}
       sharePath="/hold-the-draw"
-      on:primary={() => focusNextHref ? goto(focusNextHref) : startRun()}
+      on:primary={startRun}
     >
       <svelte:fragment slot="extra">
         <div class="ci-result-table">
           {#each roundResults as r, i}
             <div class="ci-result-row">
               <span class="ci-rr-idx">{i + 1}</span>
-              <span class="ci-rr-type">{HOLD_CONFIGS[r.type].label}</span>
+              <span class="ci-rr-type">{r.type ? HOLD_CONFIGS[r.type].label : 'Your game'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome !== 'cracked'} class:bad={r.outcome === 'cracked'}>
                 {outcomeLabel(r.outcome)}
               </span>
@@ -1176,9 +1106,8 @@
       min-height: calc(100dvh - 48px);
     }
   }
-  .pack-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
-  .pack-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
-  .pack-source a:hover { text-decoration: underline; }
+  .game-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
+  .game-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
+  .game-source a:hover { text-decoration: underline; }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
-  @media (max-width: 640px) { .pack-source-playing { display: none; } }
 </style>

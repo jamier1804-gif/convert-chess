@@ -82,18 +82,17 @@
 
   const FEATURES = [
     'Every lesson, including new ones as they come out',
-    'An adaptive focus updated from your own games every three days',
+    'Rescan your own games any time, so every new slip becomes a round to replay',
     'Unlimited runs in all five practice modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
   // Side-by-side comparison rows. Keep in sync with the free run cap in
-  // src/lib/server/quotas.ts (LIMITS.free.arcade_run) and the pack sizes in
-  // src/lib/pack/types.ts (PACK_SIZE), the free lessons in
-  // src/lib/courses/entitlements.ts and the free week in /api/pack.
+  // src/lib/server/quotas.ts (LIMITS.free.arcade_run), the free lessons in
+  // src/lib/courses/entitlements.ts and the one free scan in /api/my-games.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in each section', premium: 'Every lesson' },
-    { feature: 'Personal endgame diagnosis', free: 'First diagnosis', premium: 'Updated every 3 days' },
+    { feature: 'Endgames from your own games', free: 'One scan', premium: 'Rescan any time' },
     { feature: 'Practice mode runs', free: '3 a day in each mode', premium: 'Unlimited' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
@@ -111,9 +110,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Master practical chess endgames with a focused course path, engine tests, and technique-level progress. 7 days free." />
+  <meta name="description" content="Learn practical chess endgames, prove them against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="A focused, growing path for mastering practical chess endgames." />
+  <meta property="og:description" content="Learn the endgames that decide games, then replay the ones you let slip." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -121,7 +120,7 @@
 <div class="page">
   <header class="header">
     <h1>Master the endgames that decide your games.</h1>
-    <p class="sub">Follow a focused learning path, prove each technique without guidance, and always know what to train next. 7 days free.</p>
+    <p class="sub">Learn each technique, prove it against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free.</p>
 
     <div class="toggle" role="tablist">
       <button
@@ -203,12 +202,12 @@
     <h3>Why we charge for Premium</h3>
     <p>
       Knowing an endgame rule is not the same as being able to play it. Premium
-      unlocks every lesson, an adaptive focus updated from your games every three
-      days, and unlimited practice against an engine that fights back.
+      unlocks every lesson, fresh endgames from your own games whenever you
+      rescan, and unlimited practice against an engine that fights back.
     </p>
     <p>
       Free accounts get the first two lessons in every section, their first
-      personal diagnosis, synced progress, and three runs a day in each practice
+      scan of their own games, synced progress, and three runs a day in each practice
       mode, so you can judge the teaching before paying.
     </p>
   </section>
@@ -217,10 +216,13 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every section, your first personal endgame diagnosis, three runs a day in each practice mode, synced progress, and your stats.</dd>
+      <dd>The first two lessons in every section, one scan of your own games for endgames to replay, three runs a day in each practice mode, synced progress, and your stats.</dd>
+
+      <dt>How do my own games get in?</dt>
+      <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Free accounts get one scan. Premium rescans whenever you've played new games.</dd>
 
       <dt>What happens after the 7 days?</dt>
-      <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>
+      <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from Account settings before then to avoid the charge.</dd>
 
       <dt>Can I cancel after I'm charged?</dt>
       <dd>Yes — you keep Premium access until the end of the period you've paid for, then drop back to Free.</dd>

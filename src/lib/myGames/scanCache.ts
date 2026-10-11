@@ -1,7 +1,7 @@
-// Scan progress kept in the browser while a pack is being built, so leaving
-// the page mid-scan doesn't throw the work away: the fetched games and every
-// game already scanned are saved as they finish, and the next build for the
-// same account picks up from there. Cleared once the pack is saved.
+// Scan progress kept in the browser while the player's games are scanned,
+// so leaving the page mid-scan doesn't throw the work away: the fetched games
+// and every game already scanned are saved as they finish, and the next scan
+// of the same account picks up from there. Cleared once the scan is saved.
 
 import type { EndgameSweepCandidate, ReplayableEndgame } from '$lib/import/types';
 
@@ -53,7 +53,7 @@ export function clearScanProgress(): void {
   }
 }
 
-/** The account of an unfinished build, if there's one to pick back up. */
+/** The account of an unfinished scan, if there's one to pick back up. */
 export function unfinishedScan(now = Date.now()): { platform: string; username: string; speeds: string[] } | null {
   try {
     const raw = localStorage.getItem(KEY);

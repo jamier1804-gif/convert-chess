@@ -20,22 +20,22 @@
   <header class="intro">
     <span class="connect-eyebrow">How it works</span>
     <h1>Knowing a technique isn't the same as being able to play it.</h1>
-    <p>You learn the technique through the courses, practise it under pressure in the training games, then your profile tells you exactly what to work on next.</p>
+    <p>You learn the technique through the courses, practise it under pressure in the training games, then replay the endgames you let slip in your own games.</p>
   </header>
 
   <HowItWorksSteps />
 
-  <!-- ── Weakness diagnosis promo ──────────────────────────────────────── -->
+  <!-- ── Your own games promo ──────────────────────────────────────────── -->
   <section class="weakness">
     <div class="weakness-copy">
-      <span class="connect-eyebrow">Personalised training</span>
-      <h2>Train what you're actually bad at.</h2>
-      <p>Your games and pressure-mode runs reveal the problems that keep returning. ConvertChess turns that evidence into three short sessions: replay the mistakes, repair the pattern, then prove it sticks.</p>
+      <span class="connect-eyebrow">Your own games</span>
+      <h2>Replay the endgames you let slip.</h2>
+      <p>Connect your Lichess or Chess.com account on your profile. We find the endgames where you were winning, or holding a draw, and let it go. Each one comes back as a round in Convert It or Hold the Draw, from the moment it went wrong.</p>
       <a
         class="weakness-cta"
         href="/profile"
-        on:click={() => track('recommendation_viewed', { source: 'how_it_works' })}
-      >See what to train next →</a>
+        on:click={() => track('my_games_promo_clicked', { source: 'how_it_works' })}
+      >Connect your games →</a>
     </div>
   </section>
 
@@ -59,7 +59,7 @@
   .intro h1 { margin: 0 0 10px; color: #f5f3ee; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 950; }
   .intro p { margin: 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
 
-  /* ── Weakness diagnosis promo ────────────────────────────────────────── */
+  /* ── Your own games promo ────────────────────────────────────────────── */
   .weakness { width: 100%; margin: 32px 0 8px; }
   .weakness-copy {
     max-width: 640px; margin: 0 auto; text-align: center; padding: 32px 28px;

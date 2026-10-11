@@ -1,23 +1,20 @@
 <script lang="ts">
-  // The end of a rematch: a position from the player's own game, replayed
-  // from the moment it went wrong. Winning it back is the payoff of the whole
-  // focus page, so it gets the big number; losing it says what happened in
-  // the game and when it comes back.
+  // The end of a round from the player's own game, replayed from the moment
+  // it went wrong: did they keep it this time, and what did they play in the
+  // real game next to what they played now.
   import { onMount } from 'svelte';
   import { triggerWinConfetti } from '$lib/confetti';
-  import { formatPoints, pointsAtStake } from '$lib/pack/build';
-  import { REMATCH_RETRY_HOURS, type PackDrill } from '$lib/pack/types';
+  import type { GamePosition } from '$lib/myGames/types';
 
-  export let drill: PackDrill;
+  export let position: GamePosition;
   export let won: boolean;
   /** The player's first move this time, the one that replaced the game's slip. */
   export let firstSan: string | null = null;
   /** True when this result came from "Retry" after a slip: practice only. */
   export let practice = false;
 
-  $: points = pointsAtStake(drill);
-  $: gameSan = drill.meta.playedSan ?? null;
-  $: comesBack = REMATCH_RETRY_HOURS <= 24 ? 'tomorrow' : `in ${Math.round(REMATCH_RETRY_HOURS / 24)} days`;
+  $: gameSan = position.meta.playedSan ?? null;
+  $: what = position.kind === 'hold' ? 'draw' : 'win';
 
   onMount(() => {
     if (won && !practice) triggerWinConfetti();
@@ -26,18 +23,14 @@
 
 <div class="verdict" class:won class:lost={!won}>
   {#if won && !practice}
-    <span class="verdict-eyebrow">Won back</span>
-    <div class="verdict-points">+{formatPoints(points)}</div>
-    <p class="verdict-line">{points === 1 ? 'point' : 'points'} back on the board</p>
+    <span class="verdict-eyebrow">Won it back</span>
+    <p class="verdict-line">You kept the {what} you let slip in the game. That one’s done.</p>
   {:else if won}
-    <span class="verdict-eyebrow">Held on the retry</span>
-    <p class="verdict-line">Practice only. Play the rematch clean to win the points back.</p>
+    <span class="verdict-eyebrow">Kept it on the retry</span>
+    <p class="verdict-line">Practice only. It comes back in a later run for a clean try.</p>
   {:else}
-    <span class="verdict-eyebrow">Not this time</span>
-    <p class="verdict-line">
-      {drill.kind === 'hold' ? 'The draw slipped again.' : 'The win slipped again.'}
-      It comes back {comesBack}.
-    </p>
+    <span class="verdict-eyebrow">Slipped again</span>
+    <p class="verdict-line">The {what} got away again. It comes back tomorrow.</p>
   {/if}
 
   {#if gameSan}
@@ -46,8 +39,8 @@
       {#if firstSan}
         <span><em>This time</em><strong class:good={won} class:bad={!won && firstSan === gameSan}>{firstSan}</strong></span>
       {/if}
-      {#if !won && drill.meta.bestSan && drill.meta.bestSan !== gameSan}
-        <span><em>Kept it</em><strong class="good">{drill.meta.bestSan}</strong></span>
+      {#if !won && position.meta.bestSan && position.meta.bestSan !== gameSan}
+        <span><em>Kept it</em><strong class="good">{position.meta.bestSan}</strong></span>
       {/if}
     </div>
   {/if}
@@ -67,11 +60,6 @@
     letter-spacing: 0.16em; text-transform: uppercase;
   }
   .won .verdict-eyebrow { color: #65f58c; }
-  .verdict-points {
-    margin-top: 4px; color: #72f495; font-size: 3.4rem; font-weight: 900; line-height: 1;
-    text-shadow: 0 0 24px rgba(68, 204, 68, 0.45);
-    animation: verdict-pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
-  }
   .verdict-line { margin: 8px 0 0; color: #c9c5bc; font-size: 0.9rem; line-height: 1.45; }
   .verdict-moves { display: flex; justify-content: center; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
   .verdict-moves span {
@@ -82,6 +70,4 @@
   .verdict-moves strong { color: #f2f0ec; font-size: 1.05rem; }
   .verdict-moves .bad { color: #f87171; }
   .verdict-moves .good { color: #72f495; }
-  @keyframes verdict-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  @media (prefers-reduced-motion: reduce) { .verdict-points { animation: none; } }
 </style>

@@ -77,8 +77,6 @@
   // no build step here to generate one from this list automatically.
   const PUBLIC_ROUTES = new Set([
     '/',
-    '/train',
-    '/pack',
     '/pricing',
     '/privacy',
     '/terms',

@@ -2,8 +2,6 @@
   import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
-  import { page } from '$app/stores';
-  import { goto, replaceState } from '$app/navigation';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -20,21 +18,18 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
-  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
-  import { loadFocusJson, recordFocusModeResult } from '$lib/training/focusSession';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
-  import { formatPoints, isRematch, pointsAtStake } from '$lib/pack/build';
-  import { REMATCH_CONVERT_MOVES } from '$lib/pack/types';
-  import RematchVerdict from '$lib/components/RematchVerdict.svelte';
-  import type { ConvertDrill } from '$lib/training/drills';
+  import { currentUser } from '$lib/stores/auth';
+  import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
+  import { nextGamePosition, positionSource } from '$lib/myGames/build';
+  import { CONVERT_KEEP_MOVES, type GamePosition, type MyGames } from '$lib/myGames/types';
+  import GameRoundVerdict from '$lib/components/GameRoundVerdict.svelte';
   import {
     CONVERT_CONFIGS,
-    CONVERT_TYPES_BY_CATEGORY,
     pickRoundOrder,
     pickFromPool,
     computeConvertRoundScore,
@@ -79,23 +74,21 @@
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
 
-  // ?pack=current&drill=id — one drill from the weekly pack, played as a
-  // single round of this mode: same board, clock, defender and analysis,
-  // minus the run's scoring, stats and leaderboard.
-  const packDrillId = packDrillIdFrom(get(page).url);
-  const focusCategory = focusCategoryFromUrl(get(page).url);
-  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'convert-it') : null;
-  const focusTypes = focusCategory ? (CONVERT_TYPES_BY_CATEGORY[focusCategory] ?? []) : [];
-  let packPlay: LoadedPackDrill | null = null;
-  // A position from the player's own game: won back by keeping the win for
-  // REMATCH_CONVERT_MOVES moves past the slip, not by mating inside the clock.
-  $: rematch = !!packPlay && isRematch(packPlay.drill);
-  let packStarted = false;
+  // A signed-in player who linked their account on /profile gets one
+  // endgame they let slip in their own games as the run's last round. It's
+  // won back by keeping the win for CONVERT_KEEP_MOVES moves past the slip,
+  // not by mating inside the clock.
+  let myGames: MyGames | null = null;
+  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
+  /** Picked at run start; played as the last round. */
+  let runGamePosition: GamePosition | null = null;
+  /** The position the current round is playing, when it's from their games. */
+  let gameRound: GamePosition | null = null;
   // Positions from the player's own games have no pool budget; these sit
   // in the middle of the pool's range.
-  const GAME_DRILL_TIME_SECS = 100;
+  const GAME_ROUND_TIME_SECS = 100;
 
-  // Everything a round needs, whether it came from the pool or the pack.
+  // Everything a round needs, whether it came from the pool or their games.
   interface RoundSpec {
     fen: string;
     preFen: string | null;
@@ -108,11 +101,10 @@
     contentId: string | null;
     type: ConvertType | null;
   }
-  let packRound: RoundSpec | null = null;
-  let extraPool: (Omit<ConvertPoolEntry, 'type'> & { type: string })[] = [];
 
   type RoundOutcome = 'converted' | 'blundered' | 'timeout' | 'mated';
-  interface RoundResult { type: ConvertType; outcome: RoundOutcome; score: number; }
+  // type is null for a round from the player's own game.
+  interface RoundResult { type: ConvertType | null; outcome: RoundOutcome; score: number; }
   interface LoggedMove {
     san: string; uci: string; fenBefore: string;
     // Memoized per move the first time it's checked, since isEngineTopMove
@@ -147,8 +139,6 @@
   $: convertedCount = roundResults.filter((r) => r.outcome === 'converted').length;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
-  let focusAutoPending = !!focusCategory && !packDrillId;
-  let focusAutoStarted = false;
   let reloadKey = 0;
 
   let currentType: ConvertType | null = null;
@@ -252,7 +242,7 @@
   let isFailed = false;
   // Retry from the slip: after a blunder the player can rewind to the
   // position before the losing move and play on. The round's first result
-  // already stands (score, stats, pack grade, leaderboard); a retry is
+  // already stands (score, stats, leaderboard); a retry is
   // practice only and never adds points.
   let slipFen: string | null = null;
   let retrying = false;
@@ -270,9 +260,9 @@
   $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? CONVERT_CONFIGS[currentType] : null;
-  // A pack drill from the player's own game has no archetype, so "is a round
+  // A round from the player's own game has no archetype, so "is a round
   // set up" can't hang off currentConfig alone.
-  $: roundReady = !!currentConfig || !!packRound;
+  $: roundReady = !!currentConfig || !!gameRound;
   // The starting-eval pill reads from the player's side: a Black player who
   // is winning sees "+3.0", not White's "-3.0".
   $: povSign = roundPlayerColor === 'black' ? -1 : 1;
@@ -326,20 +316,14 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
 
-    loadFocusJson<ConvertPoolEntry[]>('/convert-it-pool.json')
+    fetch('/convert-it-pool.json')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch ${r.status}`))))
       .then((data: ConvertPoolEntry[]) => {
         if (!data.length) throw new Error('pool fetch succeeded but returned no entries');
-        pool = focusTypes.length ? data.filter((entry) => focusTypes.includes(entry.type)) : data;
-        if (!pool.length) pool = data;
+        pool = data;
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
-    if (packDrillId) {
-      fetch('/pools/convert-extra-pool.json')
-        .then((r) => (r.ok ? r.json() : []))
-        .then((data) => { extraPool = Array.isArray(data) ? data : []; })
-        .catch(() => { extraPool = []; });
-    }
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
@@ -347,7 +331,7 @@
 
   onDestroy(() => {
     clearLiveTimer();
-    if (!packDrillId && (phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
+    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
 
@@ -382,7 +366,8 @@
     }
 
     roundIdx = 0;
-    roundOrder = pickRoundOrder(ROUNDS, focusTypes.length ? focusTypes : undefined);
+    roundOrder = pickRoundOrder(ROUNDS);
+    runGamePosition = nextGamePosition(myGames, 'convert');
     roundResults = [];
     totalScore = 0;
     phase = 'playing';
@@ -391,19 +376,13 @@
     return true;
   }
 
-  async function startFocusRun() {
-    focusAutoStarted = true;
-    if (!(await startRun())) focusAutoPending = false;
-  }
-
-  $: if (focusAutoPending && readyToPlay && !focusAutoStarted && phase === 'lobby') void startFocusRun();
-
   // Bumped every round so a stale opening move can tell it's been overtaken.
   let roundSeq = 0;
 
   async function startRound() {
     clearLiveTimer();
-    currentType = packRound ? packRound.type : roundOrder[roundIdx];
+    gameRound = runGamePosition && roundIdx === ROUNDS - 1 ? runGamePosition : null;
+    currentType = gameRound ? null : roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
     // Positions come from the static pool (see convertIt.ts's file-level
@@ -411,12 +390,13 @@
     // needed. pickFromPool only returns null if the pool genuinely has no
     // entries for this type at all, which shouldn't happen with the
     // shipped pool; fall back to any entry rather than getting stuck.
-    const picked = packRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.type, pool);
-    const round: RoundSpec | null = packRound ?? (picked && {
+    const picked = gameRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.type, pool);
+    const round: RoundSpec | null = gameRound ? await gameRoundSpec(gameRound) : (picked && {
       fen: picked.fen, preFen: picked.preFen, openingUci: null, playerColor: picked.playerColor,
       startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
       contentId: picked.id, type: currentType,
     });
+    if (roundSeq !== roundToken) return;
     if (!round) return; // pool is empty — nothing playable, bail out of the round
     const { fen, playerColor, preFen } = round;
     roundPlayerColor = playerColor;
@@ -846,9 +826,9 @@
       }
     }
 
-    // Rematch: past the moment the game went wrong and still clearly winning
-    // for long enough — the points are back. Playing on to mate isn't the test.
-    if (rematch && moveCount >= REMATCH_CONVERT_MOVES && result.attackerCp !== null && result.attackerCp >= STILL_WINNING_CP) {
+    // From their game: past the moment it went wrong and still clearly
+    // winning for long enough — it's won back. Playing on to mate isn't the test.
+    if (gameRound && moveCount >= CONVERT_KEEP_MOVES && result.attackerCp !== null && result.attackerCp >= STILL_WINNING_CP) {
       finishRound('converted');
       return;
     }
@@ -921,7 +901,7 @@
       return;
     }
 
-    const score = currentConfig ? computeConvertRoundScore(
+    const score = roundReady ? computeConvertRoundScore(
       outcome === 'converted' ? 'converted' : 'failed', elapsedMs, currentTimeLimitSecs,
     ) : 0;
     roundOutcome = outcome;
@@ -930,7 +910,7 @@
       : engine.isCheckmate() ? (engine.getFen().split(' ')[1] === 'w' ? -100000 : 100000)
       : engine.isStalemate() || engine.isDraw() ? 0
       : null;
-    roundResults = [...roundResults, { type: currentType!, outcome, score }];
+    roundResults = [...roundResults, { type: currentType, outcome, score }];
     totalScore += score;
 
     // Cross-mode endgame-category signal: did the player convert this round?
@@ -948,10 +928,11 @@
     }
 
     playSound(outcome === 'converted' ? 'success' : 'fail');
-    if (packPlay) {
-      packPlay = { ...packPlay, pack: savePackDrillResult(packPlay.pack, packPlay.drill.id, outcome === 'converted') };
-      track('pack_drill_graded', { kind: 'convert', correct: outcome === 'converted' });
-    } else if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
+    if (gameRound && myGames) {
+      void recordGameResult(myGames, gameRound.id, outcome === 'converted').then((g) => { myGames = g; });
+      track('game_round_graded', { mode: 'convert-it', won: outcome === 'converted' });
+    }
+    if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
 
@@ -997,72 +978,32 @@
   }
 
   function nextRound() {
-    if (packPlay) { void nextPackStep(); return; }
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
     startRound();
   }
 
-  // ── Weekly pack ──────────────────────────────────────────────────
-  $: if (packDrillId && readyToPlay && !packStarted) void startPackDrill(packDrillId);
-
-  async function startPackDrill(drillId: string) {
-    packStarted = true;
-    const loaded = await loadPackDrill(drillId);
-    if (!loaded || loaded.drill.kind !== 'convert') { await goto(loaded ? packDrillHref(loaded.drill) : '/pack', { replaceState: true }); return; }
-    packPlay = loaded;
-    await playPackRound();
-  }
-
-  async function playPackRound() {
-    if (!packPlay) return;
-    const d = packPlay.drill as ConvertDrill;
-    // Pool drills keep their pool entry's own budget; the pack's copy only
-    // carries the tighter /train cap.
-    const poolId = d.id.startsWith('convert-') ? d.id.slice('convert-'.length) : null;
-    const entry = poolId ? [...pool, ...extraPool].find((e) => String(e.id) === poolId) : undefined;
-    let startCp = entry?.startCp ?? null;
-    if (!entry && stockfish) {
+  /** A round from the player's own game: the opponent's real move opens it. */
+  async function gameRoundSpec(d: GamePosition): Promise<RoundSpec> {
+    let startCp: number | null = null;
+    if (stockfish) {
       try { startCp = (await evalPosition(d.fen, stockfish, { movetimeMs: 400 })).whiteCp; } catch { /* no eval pill */ }
     }
-    packRound = {
+    return {
       fen: d.fen,
-      preFen: d.preFen ?? null,
-      openingUci: d.openingUci ?? null,
+      preFen: d.preFen,
+      openingUci: d.openingUci,
       playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
       startCp,
-      timeLimitSecs: entry?.timeLimitSecs ?? GAME_DRILL_TIME_SECS,
-      contentId: entry ? poolId : null,
-      type: entry && entry.type in CONVERT_CONFIGS ? (entry.type as ConvertType) : null,
+      timeLimitSecs: GAME_ROUND_TIME_SECS,
+      contentId: null,
+      type: null,
     };
-    unlockAudio();
-    roundIdx = 0;
-    roundResults = [];
-    totalScore = 0;
-    phase = 'playing';
-    await tick();
-    startRound();
-  }
-
-  /** Next pack drill: in place when it's another Convert It drill, else its own mode. */
-  async function nextPackStep() {
-    if (!packPlay) return;
-    const next = nextPackDrill(packPlay.pack);
-    const href = nextPackHref(packPlay.pack);
-    if (next?.kind !== 'convert') { await goto(href); return; }
-    replaceState(href, {});
-    packPlay = { pack: packPlay.pack, drill: next, number: packPlay.pack.drills.indexOf(next) + 1 };
-    await playPackRound();
   }
 
   function endRun() {
     finalizeRun();
-    if (focusCategory) {
-      recordFocusModeResult(focusCategory, {
-        mode: 'convert-it', correct: convertedCount, attempted: roundResults.length, score: totalScore,
-      });
-    }
     track('activation_completed', { kind: 'arcade', mode: 'convert-it', score: totalScore });
     phase = 'results';
   }
@@ -1088,6 +1029,7 @@
     st.convertedCount = (st.convertedCount ?? 0) + roundResults.filter((r) => r.outcome === 'converted').length;
     st.byType = st.byType ?? {};
     for (const r of roundResults) {
+      if (!r.type) continue;
       const bucket = st.byType[r.type] ?? { converted: 0, total: 0 };
       bucket.total += 1;
       if (r.outcome === 'converted') bucket.converted += 1;
@@ -1149,7 +1091,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby' && !packDrillId && !focusAutoPending}
+  {#if phase === 'lobby'}
     <GameIntro
       game={ciGame}
       rules={ciGame.rules}
@@ -1192,27 +1134,20 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Convert It` : packDrillId ? 'Your focus · Convert It' : 'Convert It'}</span>
-        {#if packPlay && rematch && (phase === 'playing' || phase === 'round-end')}
-          <span class="ci-round-tag">+{formatPoints(pointsAtStake(packPlay.drill))} at stake</span>
-        {:else if packPlay && (phase === 'playing' || phase === 'round-end')}
-          <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
-        {:else if phase === 'playing' || phase === 'round-end'}
+        <span class="header-label">{gameRound ? 'From your game · Convert It' : 'Convert It'}</span>
+        {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
         {/if}
       </div>
 
-      {#if packPlay && (phase === 'playing' || phase === 'round-end')}
-        {@const source = packDrillSource(packPlay.drill)}
-        <p class="pack-source" class:pack-source-playing={phase === 'playing'}>
-          {source.text}
-          {#if source.gameUrl}<a href={source.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
+      {#if gameRound && (phase === 'playing' || phase === 'round-end')}
+        <p class="game-source">
+          {positionSource(gameRound)} You let this win slip. Keep it for {CONVERT_KEEP_MOVES} moves to win it back.
+          {#if gameRound.meta.gameUrl}<a href={gameRound.meta.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
         </p>
       {/if}
 
-      {#if phase === 'lobby' && packDrillId}
-        <p class="ci-intro">{loadFailed ? 'Failed to load. Reload the page to try again.' : 'Loading your drill…'}</p>
-      {:else if phase === 'lobby'}
+      {#if phase === 'lobby'}
         <p class="ci-intro">
           You're winning. Convert it against Stockfish before the clock runs
           out. The number by the board is your advantage in pawns.
@@ -1239,7 +1174,7 @@
                 {currentConfig?.label ?? "You're winning"}
               {/if}
             </div>
-            <span class="ci-move-count">{rematch ? `Keep the win: ${Math.min(moveCount, REMATCH_CONVERT_MOVES)} / ${REMATCH_CONVERT_MOVES}` : `Move ${moveCount}`}</span>
+            <span class="ci-move-count">{gameRound ? `Keep the win: ${Math.min(moveCount, CONVERT_KEEP_MOVES)} / ${CONVERT_KEEP_MOVES}` : `Move ${moveCount}`}</span>
           </div>
         {/if}
 
@@ -1266,15 +1201,15 @@
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
-          {#if rematch && packPlay}
-            <RematchVerdict drill={packPlay.drill} won={roundOutcome === 'converted'} firstSan={roundHistory[0]?.san ?? null} practice={retrying} />
+          {#if gameRound}
+            <GameRoundVerdict position={gameRound} won={roundOutcome === 'converted'} firstSan={roundHistory[0]?.san ?? null} practice={retrying} />
           {:else}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
           {/if}
-          {#if rematch}
-            <!-- RematchVerdict says what happened. -->
+          {#if gameRound}
+            <!-- GameRoundVerdict says what happened. -->
           {:else if roundOutcome === 'timeout'}
             <p class="ci-slip">Still winning, just didn't finish in time.</p>
           {:else if roundOutcome === 'mated'}
@@ -1301,12 +1236,9 @@
               {/if}
             </div>
           {/if}
-          {#if packPlay && !rematch && packGameMoveNote(packPlay.drill)}
-            <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
-          {/if}
-          {#if retrying && !rematch}
+          {#if retrying && !gameRound}
             <p class="ci-round-note">{roundOutcome === 'converted' ? 'Converted on the retry.' : ''} Retries are practice: no points.</p>
-          {:else if !packPlay}
+          {:else if !retrying}
             {#if roundOutcome === 'converted'}
               <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
             {:else}
@@ -1318,13 +1250,7 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {#if packPlay && rematch}
-              {nextPackDrill(packPlay.pack) ? 'Next rematch →' : 'See your points →'}
-            {:else if packPlay}
-              {nextPackDrill(packPlay.pack) ? 'Next position →' : 'Finish plan →'}
-            {:else}
-              {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
-            {/if}
+            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
           </button>
         {/if}
 
@@ -1344,20 +1270,20 @@
         { label: 'Converted', value: `${convertedCount}/${ROUNDS}`, sub: 'rounds' },
         { label: 'Rounds', value: String(roundResults.length), sub: 'played' },
       ]}
-      primaryLabel={focusNextHref ? 'Continue to Hold the Draw' : 'Play again'}
-      primaryLoading={focusNextHref ? false : startingRun}
-      backHref={focusCategory ? '/pack' : '/#practice'}
-      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
+      primaryLabel="Play again"
+      primaryLoading={startingRun}
+      backHref="/#practice"
+      backLabel="Back to training area"
       shareText={`I converted ${convertedCount}/${ROUNDS} in Convert It on ConvertChess — ${totalScore} points. Beat it:`}
       sharePath="/convert-it"
-      on:primary={() => focusNextHref ? goto(focusNextHref) : startRun()}
+      on:primary={startRun}
     >
       <svelte:fragment slot="extra">
         <div class="ci-result-table">
           {#each roundResults as r, i}
             <div class="ci-result-row">
               <span class="ci-rr-idx">{i + 1}</span>
-              <span class="ci-rr-type">{CONVERT_CONFIGS[r.type].label}</span>
+              <span class="ci-rr-type">{r.type ? CONVERT_CONFIGS[r.type].label : 'Your game'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome === 'converted'} class:bad={r.outcome !== 'converted'}>
                 {outcomeLabel(r.outcome)}
               </span>
@@ -1536,9 +1462,8 @@
       min-height: calc(100dvh - 48px);
     }
   }
-  .pack-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
-  .pack-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
-  .pack-source a:hover { text-decoration: underline; }
+  .game-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
+  .game-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
+  .game-source a:hover { text-decoration: underline; }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
-  @media (max-width: 640px) { .pack-source-playing { display: none; } }
 </style>

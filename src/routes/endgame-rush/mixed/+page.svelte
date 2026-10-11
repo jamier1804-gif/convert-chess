@@ -6,9 +6,6 @@
   import TimeTrial from '$lib/components/TimeTrial.svelte';
   import type { Drill } from '$lib/types';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { classifyEndgame } from '$lib/endgame/categories';
-  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
-  import { loadFocusJson } from '$lib/training/focusSession';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -19,24 +16,21 @@
   // scripts/generate-endgame-rush-pool.mjs — `npm run generate-endgame-rush-pool`).
   // Fetched at runtime so it never bloats the JS bundle.
   //
-  // Training-pack mode: ?category=<cat> locks the pool to one endgame type
-  // (via the puzzle's Lichess theme tags), ?time=<secs> sets the clock, and
-  // finishing a run records the pack station as done.
+  // ?time=<secs> sets the clock.
   let drills: Drill[] = [];
   let ready = false;
   let failed = false;
 
   const initialTime = Number(get(page).url.searchParams.get('time')) || 120;
-  const focusCategory = focusCategoryFromUrl(get(page).url);
-  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'endgame-rush') : null;
 
   onMount(async () => {
     try {
-      const pool = await loadFocusJson<Drill[]>('/endgame-rush-pool.json');
-      if (Array.isArray(pool) && pool.length > 0) {
-        drills = focusCategory
-          ? pool.filter((drill: any) => classifyEndgame(drill.fen, drill.themes ?? []) === focusCategory)
-          : pool;
+      const res = await fetch('/endgame-rush-pool.json');
+      if (res.ok) {
+        const pool = await res.json();
+        if (Array.isArray(pool) && pool.length > 0) {
+          drills = pool as Drill[];
+        }
       }
     } catch {
       /* offline / missing file */
@@ -64,12 +58,7 @@
       game={GAME_BY_KEY['countdown']}
       courseId="mixed"
       levelId="mixed"
-      backHref={focusCategory ? '/pack' : '/#practice'}
-      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
-      nextHref={focusNextHref}
-      nextLabel="Continue to Convert It"
-      autoStart={!!focusCategory}
-      {focusCategory}
+      backHref="/#practice"
     />
   {:else if failed}
     <div class="cd-loading">Couldn't load the puzzle pool. Please refresh.</div>

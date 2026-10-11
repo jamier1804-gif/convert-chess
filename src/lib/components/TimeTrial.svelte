@@ -19,9 +19,6 @@
   import type { Drill } from '$lib/types';
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
-  import { goto } from '$app/navigation';
-  import type { EndgameCategory } from '$lib/endgame/categories';
-  import { FOCUS_ROUNDS_PER_MODE, recordFocusModeResult } from '$lib/training/focusSession';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -30,12 +27,6 @@
   export let backHref: string | undefined = undefined;
   /** Label for the back link on the intro / results screens. */
   export let backLabel = 'Back to training area';
-  /** Optional adaptive-focus handoff; otherwise the primary action replays. */
-  export let nextHref: string | null = null;
-  export let nextLabel = 'Continue focus';
-  /** Focus training is already an explicit start action, so enter play directly. */
-  export let autoStart = false;
-  export let focusCategory: EndgameCategory | null = null;
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
@@ -52,7 +43,6 @@
   let selectedTime = initialTime;
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on beginCountdown() is in flight
-  let autoStartPending = autoStart;
 
   let timeLeft = selectedTime;
   let timer: ReturnType<typeof setInterval> | undefined;
@@ -150,7 +140,7 @@
 
   let drillQueue: Drill[] = [];
 
-  async function beginCountdown(): Promise<boolean> {
+  async function beginCountdown() {
     unlockAudio();
     loadPersonalBest();
     sessionToken = null;
@@ -158,14 +148,13 @@
 
     try {
       const access = await requestArcadeRun('countdown');
-      if (!access.allowed) return false;
+      if (!access.allowed) return;
       sessionToken = access.token;
     } finally {
       startingRun = false;
     }
 
     startGame();
-    return true;
   }
 
   function startGame() {
@@ -345,10 +334,7 @@
       panelFlash = 'success';
       showScorePopup = true;
       setTimeout(() => { isFlashing = null; scoreBounce = false; panelFlash = null; showScorePopup = false; }, 500);
-      setTimeout(() => {
-        if (focusCategory && score >= FOCUS_ROUNDS_PER_MODE) endGame(false);
-        else loadNextPuzzle();
-      }, 500);
+      setTimeout(() => loadNextPuzzle(), 500);
     } else {
       engine.disableUserMoves();
       playOpponent();
@@ -390,12 +376,6 @@
     // Record the current drill (not yet recorded by loadNextPuzzle)
     if (currentDrill !== null) {
       drillHistory = [...drillHistory, { drill: currentDrill, solved: currentDrillSolved, wrongMoves: currentDrillWrongMoves, hints: currentDrillHints, hintDetails: currentDrillHintDetails, orientation: playerColor }];
-    }
-    if (focusCategory) {
-      const firstTry = drillHistory.filter((entry) => entry.solved && entry.wrongMoves === 0 && entry.hints === 0).length;
-      recordFocusModeResult(focusCategory, {
-        mode: 'endgame-rush', correct: firstTry, attempted: drillHistory.length, score,
-      });
     }
     phase = 'results';
     if (score > 0) submitScore(score);
@@ -550,7 +530,6 @@
       if (phase === 'playing' && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) togglePause();
     };
     window.addEventListener('keydown', _keydownHandler);
-    if (autoStart && !(await beginCountdown())) autoStartPending = false;
   });
 
   onDestroy(() => {
@@ -751,7 +730,7 @@
   {/if}
   </div>
 
-  {#if phase === 'lobby' && game && !autoStartPending}
+  {#if phase === 'lobby' && game}
     <GameIntro
       {backLabel}
       backHref={resolvedBackHref}
@@ -778,10 +757,10 @@
         { label: 'Best score', value: String(personalBest ?? score), sub: 'personal best' },
         { label: 'Avg time', value: score > 0 ? `${avgTime}s` : '—', sub: 'per puzzle' },
       ]}
-      primaryLabel={nextHref ? nextLabel : 'Play again'}
-      primaryLoading={nextHref ? false : startingRun}
+      primaryLabel="Play again"
+      primaryLoading={startingRun}
       backHref={resolvedBackHref}
-      on:primary={() => nextHref ? goto(nextHref) : beginCountdown()}
+      on:primary={beginCountdown}
     >
       <svelte:fragment slot="extra">
         {#if showLeaderboard && courseId === 'mixed'}

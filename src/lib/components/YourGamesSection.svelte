@@ -1,0 +1,353 @@
+<script lang="ts">
+  // Profile section: link a Lichess or Chess.com account so endgames the
+  // player let slip turn up as rounds in Convert It and Hold the Draw.
+  import { onMount } from 'svelte';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { track } from '$lib/analytics';
+  import SpeedIcon from '$lib/components/SpeedIcon.svelte';
+  import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
+  import { describeAgo, positionSource, positionState } from '$lib/myGames/build';
+  import { disconnectGames, fetchMyGamesState, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
+  import { unfinishedScan } from '$lib/myGames/scanCache';
+  import type { MyGames } from '$lib/myGames/types';
+
+  let loaded = false;
+  let games: MyGames | null = null;
+  let canScan = false;
+
+  let platform: 'lichess' | 'chesscom' = 'lichess';
+  let username = '';
+  let speeds: PackSpeed[] = ['blitz', 'rapid'];
+  let formError = '';
+
+  let scanning = false;
+  let stage: ScanStage = 'games';
+  let scanDone = 0;
+  let scanTotal = 0;
+  /** What the last scan found, shown once it finishes. */
+  let lastScan: { found: number; endgames: number } | null = null;
+  let confirmDisconnect = false;
+
+  async function load() {
+    ({ games, canScan } = await fetchMyGamesState());
+    loaded = true;
+  }
+
+  let loadedFor: string | null = null;
+  $: if ($currentUser && loadedFor !== $currentUser.id) {
+    loadedFor = $currentUser.id;
+    void load();
+  }
+
+  onMount(() => {
+    // A scan cut short last time: offer the same account again.
+    const unfinished = unfinishedScan();
+    if (unfinished) {
+      platform = unfinished.platform === 'chesscom' ? 'chesscom' : 'lichess';
+      username = unfinished.username;
+      const saved = PACK_SPEEDS.filter((s) => unfinished.speeds.includes(s));
+      if (saved.length) speeds = saved;
+    }
+  });
+
+  $: convertCount = games?.positions.filter((p) => p.kind === 'convert').length ?? 0;
+  $: holdCount = games?.positions.filter((p) => p.kind === 'hold').length ?? 0;
+  $: beatenCount = games?.positions.filter((p) => positionState(games?.results[p.id]) === 'beaten').length ?? 0;
+  $: openOf = (kind: 'convert' | 'hold') =>
+    games?.positions.filter((p) => p.kind === kind && positionState(games?.results[p.id]) !== 'beaten').length ?? 0;
+  $: countLine = [
+    openOf('convert') ? `${openOf('convert')} to win back` : '',
+    openOf('hold') ? `${openOf('hold')} to hold` : '',
+    beatenCount ? `${beatenCount} beaten` : '',
+  ].filter(Boolean).join(' · ');
+  $: stageLabel = stage === 'games'
+    ? 'Fetching your recent games…'
+    : stage === 'scan'
+      ? `Checking your endgames… ${scanDone} / ${scanTotal}`
+      : 'Saving…';
+  $: scanPct = stage === 'scan' && scanTotal ? Math.round((scanDone / scanTotal) * 100) : stage === 'save' ? 100 : 4;
+
+  function toggleSpeed(speed: PackSpeed) {
+    speeds = speeds.includes(speed) ? speeds.filter((s) => s !== speed) : [...speeds, speed];
+  }
+
+  const ERRORS: Record<ScanError['code'], string> = {
+    user_not_found: 'We couldn’t find that account. Check the spelling and the site.',
+    rate_limited: 'Too many scans just now. Try again in a few minutes.',
+    fetch_failed: 'We couldn’t reach the site to fetch your games. Try again in a moment.',
+    save_failed: 'The scan finished but couldn’t be saved. Try again.',
+    premium_required: 'Rescanning is part of Premium.',
+  };
+
+  async function scan(account = { platform, username: username.trim(), speeds }) {
+    if (!$currentUser) { showSignInModal(); return; }
+    if (!USERNAME_RE.test(account.username)) { formError = 'That doesn’t look like a username.'; return; }
+    if (!account.speeds.length) { formError = 'Pick at least one time control.'; return; }
+    formError = '';
+    scanning = true;
+    lastScan = null;
+    stage = 'games';
+    track('my_games_scan_started', { platform: account.platform, rescan: !!games });
+    try {
+      const result = await scanMyGames(
+        { platform: account.platform, username: account.username, speeds: PACK_SPEEDS.filter((s) => account.speeds.includes(s)) },
+        games,
+        (s, done = 0, total = 0) => { stage = s; scanDone = done; scanTotal = total; },
+      );
+      lastScan = { found: result.found, endgames: result.endgames };
+      track('my_games_scan_finished', { found: result.found, endgames: result.endgames });
+      await load();
+    } catch (e) {
+      formError = e instanceof ScanError ? ERRORS[e.code] : 'Something went wrong during the scan. Try again.';
+    } finally {
+      scanning = false;
+    }
+  }
+
+  async function disconnect() {
+    confirmDisconnect = false;
+    if (await disconnectGames()) {
+      track('my_games_disconnected');
+      games = null;
+      lastScan = null;
+    } else {
+      formError = 'Couldn’t disconnect just now. Try again.';
+    }
+  }
+</script>
+
+<section class="yg card" id="your-games">
+  <div class="yg-head">
+    <span class="yg-kicker">Your games</span>
+    <h2>Replay the endgames you let slip</h2>
+  </div>
+
+  {#if !games || scanning}
+    <div class="yg-why">
+      <p>Every endgame you threw away is a lesson you already paid for.</p>
+      <p>Connect your account and we’ll find the endgames where you were winning, or holding a draw, and let it go.</p>
+      <p>Each one comes back as a round in Convert It or Hold the Draw, starting from the moment it went wrong, against an engine that defends like your opponent should have.</p>
+      <p>Beat it and it’s gone. Slip again and it comes back the next day.</p>
+    </div>
+  {/if}
+
+  {#if scanning}
+    <div class="yg-progress" aria-live="polite">
+      <div class="yg-bar"><span style="width: {scanPct}%"></span></div>
+      <p>{stageLabel}</p>
+      <p class="yg-note">Takes about a minute. If you leave, the scan picks up where it stopped next time.</p>
+    </div>
+  {:else if !$currentUser}
+    <button class="yg-submit" on:click={() => showSignInModal()}>Create a free account to connect →</button>
+  {:else if !loaded}
+    <div class="yg-loading" aria-label="Loading your games"></div>
+  {:else if !games}
+    {#if !canScan}
+      <p class="yg-note">You’ve used your free scan. <a href="/pricing">Premium</a> rescans your games any time.</p>
+    {:else}
+      <form class="yg-form" on:submit|preventDefault={() => scan()}>
+        <div class="yg-row">
+          <div class="yg-seg" role="radiogroup" aria-label="Site">
+            <button type="button" class:active={platform === 'lichess'} on:click={() => (platform = 'lichess')}>Lichess</button>
+            <button type="button" class:active={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
+          </div>
+          <input
+            class="yg-input"
+            type="text"
+            aria-label={`${platform === 'lichess' ? 'Lichess' : 'Chess.com'} username`}
+            placeholder="Your username"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            bind:value={username}
+          />
+        </div>
+        <div class="yg-row">
+          {#each PACK_SPEEDS as speed}
+            <label class="yg-speed">
+              <input type="checkbox" checked={speeds.includes(speed)} on:change={() => toggleSpeed(speed)} />
+              <span class="speed-checkbox" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.2 8.2 3 3 6.6-6.7" /></svg></span>
+              <SpeedIcon {speed} />
+              <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
+            </label>
+          {/each}
+          <button class="yg-submit" type="submit">Find my endgames →</button>
+        </div>
+        <p class="yg-note">Public games only. No password, and nothing is ever posted to your account.</p>
+      </form>
+    {/if}
+  {:else}
+    <div class="yg-linked">
+      <p class="yg-account">
+        <strong>{games.account?.username}</strong> on {games.account?.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}
+        · {games.account?.speeds.join(', ')} · scanned {describeAgo(games.scannedAt)}
+      </p>
+
+      {#if lastScan}
+        <p class="yg-result">
+          {#if lastScan.found}
+            Found {lastScan.found} {lastScan.found === 1 ? 'endgame' : 'endgames'} you let slip, out of {lastScan.endgames} you didn’t win.
+          {:else if lastScan.endgames}
+            Checked {lastScan.endgames} endgames you didn’t win, and none of them were thrown away. They were already lost or drawn when the endgame started.
+          {:else}
+            No lost or drawn endgames in your recent games. Play a few more and rescan.
+          {/if}
+        </p>
+      {/if}
+
+      {#if games.positions.length}
+        <p class="yg-summary">
+          {countLine}. They turn up as the last round of your
+          {#if convertCount}<a href="/convert-it">Convert It</a>{/if}
+          {#if convertCount && holdCount}and{/if}
+          {#if holdCount}<a href="/hold-the-draw">Hold the Draw</a>{/if}
+          runs.
+        </p>
+        <ul class="yg-list">
+          {#each games.positions as p (p.id)}
+            {@const state = positionState(games.results[p.id])}
+            <li>
+              <span class="yg-kind" class:hold={p.kind === 'hold'}>{p.kind === 'convert' ? 'Win' : 'Hold'}</span>
+              <span class="yg-src">
+                {positionSource(p)}
+                {#if p.meta.gameUrl}<a href={p.meta.gameUrl} target="_blank" rel="noopener noreferrer">View game</a>{/if}
+              </span>
+              <span class="yg-state {state}">{state === 'beaten' ? 'Beaten' : state === 'resting' ? 'Back tomorrow' : 'Ready'}</span>
+            </li>
+          {/each}
+        </ul>
+      {:else if !lastScan}
+        <p class="yg-summary">Nothing to replay right now. Rescan after you’ve played some more games.</p>
+      {/if}
+
+      <div class="yg-actions">
+        {#if canScan}
+          <button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Rescan my games</button>
+        {:else}
+          <a class="yg-secondary" href="/pricing">Rescan with Premium</a>
+        {/if}
+        {#if confirmDisconnect}
+          <span class="yg-confirm">
+            Remove the account and its positions?
+            <button class="yg-link danger" on:click={disconnect}>Remove</button>
+            <button class="yg-link" on:click={() => (confirmDisconnect = false)}>Keep</button>
+          </span>
+        {:else}
+          <button class="yg-link" on:click={() => (confirmDisconnect = true)}>Disconnect</button>
+        {/if}
+      </div>
+    </div>
+  {/if}
+
+  {#if formError}<p class="yg-error">{formError}</p>{/if}
+</section>
+
+<style>
+  .yg {
+    background: #0d0d0c;
+    border: 1px solid #1e1e1c;
+    border-radius: 20px;
+    padding: 32px;
+  }
+  .yg-kicker {
+    display: block;
+    margin-bottom: 4px;
+    color: #65f58c;
+    font-size: 0.66rem;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .yg-head h2 { margin: 0; color: #fff; font-size: 1.4rem; font-weight: 900; letter-spacing: -0.4px; }
+  .yg-why { margin-top: 14px; max-width: 640px; }
+  .yg-why p { margin: 0 0 8px; color: #c9c5bc; font-size: 0.92rem; line-height: 1.5; }
+
+  .yg-form { margin-top: 18px; }
+  .yg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+  .yg-row + .yg-row { margin-top: 12px; }
+  .yg-seg { display: inline-flex; background: #1a1917; border: 1px solid #2a2928; border-radius: 10px; padding: 3px; }
+  .yg-seg button {
+    border: none; background: none; color: #9a978f; font: inherit; font-size: 0.85rem; font-weight: 800;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .yg-seg button.active { background: #2c2a26; color: #f2f0ec; }
+  .yg-input {
+    flex: 1 1 180px; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid #2a2928;
+    background: #1a1917; color: #f2f0ec; font: inherit; font-size: 0.95rem;
+  }
+  .yg-input:focus { outline: none; border-color: #44cc44; }
+  .yg-speed { display: flex; align-items: center; gap: 7px; color: #d8d5cd; font-size: 0.9rem; cursor: pointer; }
+  .yg-speed input {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .speed-checkbox {
+    width: 17px; height: 17px; flex: 0 0 17px; display: grid; place-items: center;
+    border: 1px solid #4a4842; border-radius: 5px; background: #11110f;
+    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+  .speed-checkbox svg {
+    width: 13px; height: 13px; fill: none; stroke: #72f495; stroke-width: 2.2; stroke-linecap: round;
+    stroke-linejoin: round; opacity: 0; transform: scale(0.65); transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .yg-speed input:checked + .speed-checkbox {
+    border-color: #65f58c; background: rgba(68, 204, 68, 0.1);
+    box-shadow: inset 0 0 7px rgba(68, 204, 68, 0.1), 0 0 7px rgba(68, 204, 68, 0.48);
+  }
+  .yg-speed input:checked + .speed-checkbox svg { opacity: 1; transform: scale(1); }
+  .yg-speed input:focus-visible + .speed-checkbox { outline: 2px solid #65f58c; outline-offset: 2px; }
+
+  .yg-submit {
+    margin-left: auto; padding: 10px 16px; border: 1px solid #65f58c; border-radius: 10px; background: #57e07c;
+    color: #071009; font: inherit; font-size: 0.9rem; font-weight: 850; cursor: pointer;
+  }
+  .yg > .yg-submit { margin: 18px 0 0; }
+  .yg-submit:hover { background: #72f495; }
+  .yg-note { margin: 12px 0 0; color: #77746d; font-size: 0.78rem; line-height: 1.4; }
+  .yg-note a { color: #72f495; }
+  .yg-error { margin: 12px 0 0; color: #f87171; font-size: 0.85rem; }
+
+  .yg-progress { margin-top: 18px; }
+  .yg-progress p { margin: 10px 0 0; color: #d8d5cd; font-size: 0.88rem; }
+  .yg-bar { height: 8px; border-radius: 999px; background: #1f1e1b; overflow: hidden; }
+  .yg-bar span { display: block; height: 100%; background: #57e07c; transition: width 0.3s ease; }
+  .yg-loading { margin-top: 18px; height: 60px; border-radius: 12px; background: #161513; }
+
+  .yg-linked { margin-top: 14px; }
+  .yg-account { margin: 0; color: #9a978f; font-size: 0.85rem; }
+  .yg-account strong { color: #f2f0ec; }
+  .yg-result { margin: 12px 0 0; color: #72f495; font-size: 0.9rem; font-weight: 700; }
+  .yg-summary { margin: 12px 0 0; color: #c9c5bc; font-size: 0.9rem; line-height: 1.5; }
+  .yg-summary a { color: #72f495; font-weight: 700; text-decoration: none; }
+  .yg-summary a:hover { text-decoration: underline; }
+  .yg-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .yg-list li {
+    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
+    background: #151412; border: 1px solid #22211e; font-size: 0.85rem;
+  }
+  .yg-kind {
+    flex: 0 0 auto; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #72f495; background: rgba(68, 204, 68, 0.1);
+  }
+  .yg-kind.hold { color: #7cc4ff; background: rgba(80, 160, 255, 0.1); }
+  .yg-src { flex: 1; min-width: 0; color: #d8d5cd; }
+  .yg-src a { margin-left: 6px; color: #8f8c85; }
+  .yg-state { flex: 0 0 auto; color: #8f8c85; font-size: 0.78rem; font-weight: 700; }
+  .yg-state.beaten { color: #72f495; }
+
+  .yg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
+  .yg-secondary {
+    padding: 9px 14px; border-radius: 10px; border: 1px solid #2f2e2a; background: #1a1917; color: #f2f0ec;
+    font: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-decoration: none;
+  }
+  .yg-secondary:hover { border-color: #44cc44; }
+  .yg-link { border: none; background: none; padding: 0; color: #8f8c85; font: inherit; font-size: 0.84rem; cursor: pointer; text-decoration: underline; }
+  .yg-link.danger { color: #f87171; }
+  .yg-confirm { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; color: #c9c5bc; font-size: 0.84rem; }
+
+  @media (max-width: 640px) {
+    .yg { padding: 20px; }
+    .yg-submit { margin-left: 0; width: 100%; }
+    .yg-list li { flex-wrap: wrap; }
+  }
+</style>
