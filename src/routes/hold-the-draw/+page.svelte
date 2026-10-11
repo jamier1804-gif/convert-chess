@@ -26,6 +26,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
   import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
   import { nextGamePosition, positionSource } from '$lib/myGames/build';
   import { HOLD_SURVIVE_MOVES, type GamePosition, type MyGames } from '$lib/myGames/types';
@@ -73,7 +74,8 @@
   // surviving the critical stretch after the slip (HOLD_SURVIVE_MOVES), not
   // a full 40-move grind.
   let myGames: MyGames | null = null;
-  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
+  // Premium only.
+  $: if ($currentUser && $isPremium) void fetchMyGames().then((g) => { myGames = g; });
   /** Picked at run start; played as the last round. */
   let runGamePosition: GamePosition | null = null;
   /** The position the current round is playing, when it's from their games. */
@@ -281,7 +283,7 @@
 
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
-    runGamePosition = nextGamePosition(myGames, 'hold');
+    runGamePosition = $isPremium ? nextGamePosition(myGames, 'hold') : null;
     roundResults = [];
     totalScore = 0;
     phase = 'playing';

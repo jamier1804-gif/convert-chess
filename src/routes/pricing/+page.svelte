@@ -82,17 +82,18 @@
 
   const FEATURES = [
     'Every lesson, including new ones as they come out',
-    'Rescan your own games any time, so every new slip becomes a round to replay',
+    'Endgames you let slip in your own games, rescanned every 3 days, as rounds to win back',
     'Unlimited runs in all five practice modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
   // Side-by-side comparison rows. Keep in sync with the free run cap in
   // src/lib/server/quotas.ts (LIMITS.free.arcade_run), the free lessons in
-  // src/lib/courses/entitlements.ts and the one free scan in /api/my-games.
+  // src/lib/courses/entitlements.ts, the Premium-only scan in /api/my-games and
+  // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in each section', premium: 'Every lesson' },
-    { feature: 'Endgames from your own games', free: 'One scan', premium: 'Rescan any time' },
+    { feature: 'Endgames from your own games', free: '—', premium: 'Rescanned every 3 days' },
     { feature: 'Practice mode runs', free: '3 a day in each mode', premium: 'Unlimited' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
@@ -202,13 +203,14 @@
     <h3>Why we charge for Premium</h3>
     <p>
       Knowing an endgame rule is not the same as being able to play it. Premium
-      unlocks every lesson, fresh endgames from your own games whenever you
-      rescan, and unlimited practice against an engine that fights back.
+      unlocks every lesson, the endgames you let slip in your own games
+      (rescanned every three days), and unlimited practice against an engine
+      that fights back.
     </p>
     <p>
-      Free accounts get the first two lessons in every section, their first
-      scan of their own games, synced progress, and three runs a day in each practice
-      mode, so you can judge the teaching before paying.
+      Free accounts get the first two lessons in every section, synced progress,
+      and three runs a day in each practice mode, so you can judge the teaching
+      before paying.
     </p>
   </section>
 
@@ -216,10 +218,10 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every section, one scan of your own games for endgames to replay, three runs a day in each practice mode, synced progress, and your stats.</dd>
+      <dd>The first two lessons in every section, three runs a day in each practice mode, synced progress, and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
-      <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Free accounts get one scan. Premium rescans whenever you've played new games.</dd>
+      <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. This is part of Premium.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from Account settings before then to avoid the charge.</dd>

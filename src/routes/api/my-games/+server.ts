@@ -1,12 +1,10 @@
 // GET    /api/my-games → { games: MyGames | null, canScan }   linked account + positions
 // POST   /api/my-games { platform, username, speeds, positions } → { games }
 // DELETE /api/my-games → { ok }   forget the account and its positions
-//   (the rows stay, emptied, so a free account can't disconnect to rescan)
 //
 // The browser scans the games (the scan needs its engine); the server checks
-// the positions' shape and stores them as a new scan.
-//
-// Free accounts get their first scan. Premium accounts can rescan any time.
+// the positions' shape and stores them as a new scan. Premium only: Premium
+// browsers also rescan on their own every AUTO_RESCAN_DAYS.
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -21,12 +19,13 @@ import { asPackSpeeds, USERNAME_RE } from '$lib/import';
 export const GET: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
   const games = await latestMyGames(user.id);
-  const canScan = !games || (await getEffectiveTier(user.id)) === 'premium';
+  const canScan = (await getEffectiveTier(user.id)) === 'premium';
   return json({ games: games?.account ? games : null, canScan });
 };
 
 export const POST: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
+  if ((await getEffectiveTier(user.id)) !== 'premium') return json({ error: 'premium_required' }, { status: 403 });
   if (!checkRateLimit(`my-games:${user.id}`, 10, 60 * 60 * 1000)) throw error(429, 'Too many scans — try again later.');
 
   const body = await request.json().catch(() => null);
@@ -38,9 +37,6 @@ export const POST: RequestHandler = async ({ request }) => {
   if (!platform || !username || !speeds.length) throw error(400, 'account required');
 
   const previous = await latestMyGames(user.id);
-  if (previous && (await getEffectiveTier(user.id)) !== 'premium') {
-    return json({ error: 'premium_required' }, { status: 403 });
-  }
 
   // Results for positions carried over from the last scan come with them.
   const kept = new Set(positions.map((p) => p.id));

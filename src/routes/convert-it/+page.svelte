@@ -24,6 +24,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
   import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
   import { nextGamePosition, positionSource } from '$lib/myGames/build';
   import { CONVERT_KEEP_MOVES, type GamePosition, type MyGames } from '$lib/myGames/types';
@@ -79,7 +80,8 @@
   // won back by keeping the win for CONVERT_KEEP_MOVES moves past the slip,
   // not by mating inside the clock.
   let myGames: MyGames | null = null;
-  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
+  // Premium only.
+  $: if ($currentUser && $isPremium) void fetchMyGames().then((g) => { myGames = g; });
   /** Picked at run start; played as the last round. */
   let runGamePosition: GamePosition | null = null;
   /** The position the current round is playing, when it's from their games. */
@@ -367,7 +369,7 @@
 
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS);
-    runGamePosition = nextGamePosition(myGames, 'convert');
+    runGamePosition = $isPremium ? nextGamePosition(myGames, 'convert') : null;
     roundResults = [];
     totalScore = 0;
     phase = 'playing';

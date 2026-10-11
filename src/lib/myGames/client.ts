@@ -6,11 +6,12 @@ import { get } from 'svelte/store';
 import { authedFetch } from '$lib/authedFetch';
 import { currentUser } from '$lib/stores/auth';
 import { getSharedStockfish } from '$lib/engine/sharedStockfish';
+import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
 import { sweepEndgames } from '$lib/import/blunderScan';
 import type { EndgameSweepCandidate } from '$lib/import/types';
 import { gamePositionFrom, mergeResult, selectPositions, unbeatenPositions } from './build';
 import { accountKey, candidateId, clearScanProgress, loadScanProgress, saveScanProgress } from './scanCache';
-import type { GamePosition, LinkedAccount, MyGames } from './types';
+import { AUTO_RESCAN_DAYS, type GamePosition, type LinkedAccount, type MyGames } from './types';
 
 export class ScanError extends Error {
   constructor(public code: 'user_not_found' | 'rate_limited' | 'fetch_failed' | 'save_failed' | 'premium_required') {
@@ -20,7 +21,7 @@ export class ScanError extends Error {
 
 export interface MyGamesState {
   games: MyGames | null;
-  /** False for a free account that has already used its scan. */
+  /** Scanning is part of Premium. */
   canScan: boolean;
 }
 
@@ -107,6 +108,7 @@ export async function scanMyGames(
   account: LinkedAccount,
   previous: MyGames | null,
   onProgress: OnProgress = () => {},
+  engine?: StockfishClient,
 ): Promise<{ games: MyGames; found: number; endgames: number }> {
   const key = accountKey(account.platform, account.username, account.speeds);
   const progress = loadScanProgress(key) ?? { account: key, savedAt: Date.now(), candidates: [], scanned: {} };
@@ -121,8 +123,12 @@ export async function scanMyGames(
   const already = candidates.length - todo.length;
   if (todo.length) {
     onProgress('scan', already, candidates.length);
-    const { client, ready } = getSharedStockfish();
-    await ready;
+    let client = engine;
+    if (!client) {
+      const shared = getSharedStockfish();
+      await shared.ready;
+      client = shared.client;
+    }
     await sweepEndgames(todo, client, {
       onProgress: (done) => onProgress('scan', already + done, candidates.length),
       onScanned: (i, found) => {
@@ -141,7 +147,9 @@ export async function scanMyGames(
   const sameAccount = previous?.account
     && previous.account.platform === account.platform
     && previous.account.username.toLowerCase() === account.username.toLowerCase();
-  const positions = selectPositions(sameAccount ? unbeatenPositions(previous) : [], found);
+  // Positions already beaten don't come back when a rescan finds them again.
+  const beaten = new Set(sameAccount ? Object.entries(previous.results).filter(([, r]) => r.correct).map(([id]) => id) : []);
+  const positions = selectPositions(sameAccount ? unbeatenPositions(previous) : [], found.filter((d) => !beaten.has(d.id)));
 
   onProgress('save');
   const res = await authedFetch('/api/my-games', {
@@ -153,7 +161,36 @@ export async function scanMyGames(
   if (!res.ok) throw new ScanError('save_failed');
   clearScanProgress();
   const games: MyGames = (await res.json()).games;
-  // Refetched on next use: a free account's one scan is now spent.
-  current = null;
+  await setCurrent(games);
   return { games, found: found.length, endgames: candidates.length };
+}
+
+/** True once the last scan is old enough for the automatic rescan. */
+export function rescanDue(games: Pick<MyGames, 'scannedAt'>, now: Date = new Date()): boolean {
+  return now.getTime() - Date.parse(games.scannedAt) >= AUTO_RESCAN_DAYS * 86_400_000;
+}
+
+let autoRun: Promise<MyGames | null> | null = null;
+
+/**
+ * Premium: rescan the linked account in the background once the last scan
+ * is AUTO_RESCAN_DAYS old, so the positions are always recent mistakes. Runs
+ * on the player's own device with its own engine, so it never queues behind
+ * a game they're playing. Resolves to the new scan, or null. Never throws.
+ */
+export function autoRescan(): Promise<MyGames | null> {
+  autoRun ??= (async () => {
+    const { games, canScan } = await fetchMyGamesState();
+    if (!games?.account || !canScan || !rescanDue(games)) return null;
+    const engine = createStockfishClient();
+    try {
+      await engine.init();
+      return (await scanMyGames(games.account, games, () => {}, engine)).games;
+    } catch {
+      return null;
+    } finally {
+      engine.destroy();
+    }
+  })().finally(() => { autoRun = null; });
+  return autoRun;
 }

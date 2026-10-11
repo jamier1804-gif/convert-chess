@@ -18,6 +18,8 @@ export const CONVERT_KEEP_MOVES = 6;
 export const HOLD_SURVIVE_MOVES = 10;
 /** A position that slipped again comes back after this long. */
 export const RETRY_HOURS = 20;
+/** Premium accounts are rescanned automatically once the last scan is this old. */
+export const AUTO_RESCAN_DAYS = 3;
 
 export interface GamePositionMeta {
   source: 'game';

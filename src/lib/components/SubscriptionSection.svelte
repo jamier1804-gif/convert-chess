@@ -98,7 +98,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every lesson, rescans of your own games for new endgames to replay, and unlimited practice runs. Try Premium free for 7 days.
+        Unlock every lesson, the endgames you let slip in your own games (rescanned every 3 days), and unlimited practice runs. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

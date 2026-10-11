@@ -48,21 +48,28 @@
   // The homepage's first free lesson; the course list until the manifest loads.
   $: firstFreeHref =
     trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)?.href ?? "#courses";
-  // Practice nudge: positions from the player's own games. Guests and
-  // unconnected players are asked to connect; connected players see how many
-  // are waiting. Loaded lazily so the scan code stays off the homepage bundle.
+  // Practice nudge: positions from the player's own games (Premium). Guests,
+  // free and unconnected players are asked to connect; connected players see
+  // how many are waiting, and a scan older than AUTO_RESCAN_DAYS is redone
+  // quietly in the background. Loaded lazily so the scan code stays off the
+  // homepage bundle.
   let gamesState: "unknown" | "unlinked" | "linked" = "unknown";
   let gamesWaiting = 0;
   let gamesCheckedFor: string | null = null;
   $: if (!$authLoading && !$currentUser) gamesState = "unlinked";
-  $: if ($currentUser && gamesCheckedFor !== $currentUser.id) {
+  $: if ($currentUser && $tierState.loaded && !$isPremium) gamesState = "unlinked";
+  $: if ($currentUser && $isPremium && gamesCheckedFor !== $currentUser.id) {
     gamesCheckedFor = $currentUser.id;
     gamesState = "unknown";
     void Promise.all([import("$lib/myGames/client"), import("$lib/myGames/build")]).then(
-      async ([{ fetchMyGames }, { positionState }]) => {
-        const games = await fetchMyGames();
-        gamesWaiting = games?.positions.filter((p) => positionState(games.results[p.id]) === "open").length ?? 0;
-        gamesState = games ? "linked" : "unlinked";
+      async ([{ fetchMyGames, autoRescan }, { positionState }]) => {
+        const show = (games: Awaited<ReturnType<typeof fetchMyGames>>) => {
+          gamesWaiting = games?.positions.filter((p) => positionState(games.results[p.id]) === "open").length ?? 0;
+          gamesState = games ? "linked" : "unlinked";
+        };
+        show(await fetchMyGames());
+        const rescanned = await autoRescan();
+        if (rescanned) show(rescanned);
       },
     );
   }
@@ -390,7 +397,8 @@
       <a class="games-nudge" href="/profile#your-games" on:click={() => track("my_games_promo_clicked", { source: "home" })}>
         <span>
           <strong>Replay the endgames you let slip.</strong>
-          Connect your Lichess or Chess.com account and they turn up here as rounds to win back.
+          Connect your Lichess or Chess.com account and they turn up here as rounds to win back, rescanned every 3 days.
+          {#if !$isPremium}<span class="games-nudge-tag">Premium</span>{/if}
         </span>
         <span class="games-nudge-go">Connect →</span>
       </a>
@@ -825,6 +833,18 @@
   }
   .games-nudge strong {
     color: #f2f0ec;
+  }
+  .games-nudge-tag {
+    margin-left: 6px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(251, 146, 60, 0.12);
+    color: #ff9e4a;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
   .games-nudge-go {
     margin-left: auto;

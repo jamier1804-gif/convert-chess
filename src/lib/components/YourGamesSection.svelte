@@ -1,15 +1,17 @@
 <script lang="ts">
   // Profile section: link a Lichess or Chess.com account so endgames the
   // player let slip turn up as rounds in Convert It and Hold the Draw.
+  // Premium only; Premium accounts are rescanned every AUTO_RESCAN_DAYS.
   import { onMount } from 'svelte';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { isPremium, tierState } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import { describeAgo, positionSource, positionState } from '$lib/myGames/build';
-  import { disconnectGames, fetchMyGamesState, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
+  import { disconnectGames, fetchMyGamesState, rescanDue, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
   import { unfinishedScan } from '$lib/myGames/scanCache';
-  import type { MyGames } from '$lib/myGames/types';
+  import { AUTO_RESCAN_DAYS, type MyGames } from '$lib/myGames/types';
 
   let loaded = false;
   let games: MyGames | null = null;
@@ -32,6 +34,20 @@
     ({ games, canScan } = await fetchMyGamesState());
     loaded = true;
   }
+
+  // Due for the automatic rescan: run it here, in view, rather than in the
+  // background (the homepage does that one).
+  let autoChecked = false;
+  $: if (loaded && !autoChecked && !scanning && games?.account && canScan) {
+    autoChecked = true;
+    if (rescanDue(games)) void scan(games.account);
+  }
+  $: nextScanIn = games
+    ? Math.max(0, Math.ceil((Date.parse(games.scannedAt) + AUTO_RESCAN_DAYS * 86_400_000 - Date.now()) / 86_400_000))
+    : 0;
+  // Whether to show Premium content: guests and free accounts get the pitch.
+  $: premium = !!$currentUser && $isPremium;
+  $: tierKnown = !$currentUser || $tierState.loaded;
 
   let loadedFor: string | null = null;
   $: if ($currentUser && loadedFor !== $currentUser.id) {
@@ -76,7 +92,7 @@
     rate_limited: 'Too many scans just now. Try again in a few minutes.',
     fetch_failed: 'We couldn’t reach the site to fetch your games. Try again in a moment.',
     save_failed: 'The scan finished but couldn’t be saved. Try again.',
-    premium_required: 'Rescanning is part of Premium.',
+    premium_required: 'Scanning your games is part of Premium.',
   };
 
   async function scan(account = { platform, username: username.trim(), speeds }) {
@@ -118,16 +134,17 @@
 
 <section class="yg card" id="your-games">
   <div class="yg-head">
-    <span class="yg-kicker">Your games</span>
+    <span class="yg-kicker">Your games · Premium</span>
     <h2>Replay the endgames you let slip</h2>
   </div>
 
-  {#if !games || scanning}
+  {#if !games || scanning || !premium}
     <div class="yg-why">
       <p>Every endgame you threw away is a lesson you already paid for.</p>
       <p>Connect your account and we’ll find the endgames where you were winning, or holding a draw, and let it go.</p>
       <p>Each one comes back as a round in Convert It or Hold the Draw, starting from the moment it went wrong, against an engine that defends like your opponent should have.</p>
       <p>Beat it and it’s gone. Slip again and it comes back the next day.</p>
+      <p>We rescan your games every {AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.</p>
     </div>
   {/if}
 
@@ -137,14 +154,12 @@
       <p>{stageLabel}</p>
       <p class="yg-note">Takes about a minute. If you leave, the scan picks up where it stopped next time.</p>
     </div>
-  {:else if !$currentUser}
-    <button class="yg-submit" on:click={() => showSignInModal()}>Create a free account to connect →</button>
-  {:else if !loaded}
+  {:else if !tierKnown || ($currentUser && !loaded)}
     <div class="yg-loading" aria-label="Loading your games"></div>
+  {:else if !premium}
+    <a class="yg-submit yg-cta" href="/pricing" on:click={() => track('my_games_upgrade_clicked')}>Start your 7-day free trial →</a>
+    <p class="yg-note">Part of Premium. Cancel any time in the first 7 days for no charge.</p>
   {:else if !games}
-    {#if !canScan}
-      <p class="yg-note">You’ve used your free scan. <a href="/pricing">Premium</a> rescans your games any time.</p>
-    {:else}
       <form class="yg-form" on:submit|preventDefault={() => scan()}>
         <div class="yg-row">
           <div class="yg-seg" role="radiogroup" aria-label="Site">
@@ -175,12 +190,12 @@
         </div>
         <p class="yg-note">Public games only. No password, and nothing is ever posted to your account.</p>
       </form>
-    {/if}
   {:else}
     <div class="yg-linked">
       <p class="yg-account">
         <strong>{games.account?.username}</strong> on {games.account?.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}
         · {games.account?.speeds.join(', ')} · scanned {describeAgo(games.scannedAt)}
+        · next scan {nextScanIn <= 1 ? 'tomorrow' : `in ${nextScanIn} days`}
       </p>
 
       {#if lastScan}
@@ -221,11 +236,7 @@
       {/if}
 
       <div class="yg-actions">
-        {#if canScan}
-          <button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Rescan my games</button>
-        {:else}
-          <a class="yg-secondary" href="/pricing">Rescan with Premium</a>
-        {/if}
+        <button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Rescan now</button>
         {#if confirmDisconnect}
           <span class="yg-confirm">
             Remove the account and its positions?
@@ -302,9 +313,9 @@
     color: #071009; font: inherit; font-size: 0.9rem; font-weight: 850; cursor: pointer;
   }
   .yg > .yg-submit { margin: 18px 0 0; }
+  .yg-cta { display: inline-block; text-decoration: none; }
   .yg-submit:hover { background: #72f495; }
   .yg-note { margin: 12px 0 0; color: #77746d; font-size: 0.78rem; line-height: 1.4; }
-  .yg-note a { color: #72f495; }
   .yg-error { margin: 12px 0 0; color: #f87171; font-size: 0.85rem; }
 
   .yg-progress { margin-top: 18px; }

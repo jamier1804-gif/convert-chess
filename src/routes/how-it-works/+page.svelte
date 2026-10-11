@@ -28,9 +28,9 @@
   <!-- ── Your own games promo ──────────────────────────────────────────── -->
   <section class="weakness">
     <div class="weakness-copy">
-      <span class="connect-eyebrow">Your own games</span>
+      <span class="connect-eyebrow">Your own games · Premium</span>
       <h2>Replay the endgames you let slip.</h2>
-      <p>Connect your Lichess or Chess.com account on your profile. We find the endgames where you were winning, or holding a draw, and let it go. Each one comes back as a round in Convert It or Hold the Draw, from the moment it went wrong.</p>
+      <p>Connect your Lichess or Chess.com account on your profile. We find the endgames where you were winning, or holding a draw, and let it go. Each one comes back as a round in Convert It or Hold the Draw, from the moment it went wrong. We rescan every three days, so it's always your latest mistakes.</p>
       <a
         class="weakness-cta"
         href="/profile"
