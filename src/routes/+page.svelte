@@ -1294,9 +1294,16 @@
     }
   }
   @media (max-width: 560px) {
+    .arcade .arcade-grid {
+      gap: 10px;
+    }
     .arcade-grid > :global(*) {
       flex-basis: 100%;
       max-width: 100%;
+    }
+    .arcade-grid > :global(.game-card) {
+      min-height: 0;
+      padding: 12px 14px;
     }
   }
 
@@ -1311,15 +1318,54 @@
   }
 
 
+  /* Phones: tighter spacing everywhere, but the headline and the pack form
+     stay the biggest things on the first screen. */
   @media (max-width: 640px) {
     .page-root {
       padding: 0 16px;
     }
     .hero {
-      padding-top: 28px;
+      padding: 20px 0 16px;
     }
     .hero-copy h1 {
-      font-size: clamp(2.35rem, 13vw, 3.5rem);
+      font-size: clamp(2.1rem, 11.5vw, 3.1rem);
+    }
+    .hero-copy > p {
+      margin-top: 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+    .hero-dashboard {
+      margin-top: 16px;
+    }
+    .pack-form {
+      padding: 14px;
+    }
+    .pack-how {
+      margin-top: 10px;
+      font-size: 0.78rem;
+    }
+    .hero-links {
+      margin-top: 14px;
+      gap: 6px;
+    }
+    .hero-link {
+      min-height: 44px;
+      padding: 0 8px;
+      font-size: 0.8rem;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .courses,
+    .arcade {
+      padding-top: 12px;
+    }
+    .track-head {
+      margin-bottom: 12px;
+      padding: 10px 2px;
+    }
+    .track-title {
+      font-size: 1.2rem;
     }
     .arcade-grid {
       gap: 14px;

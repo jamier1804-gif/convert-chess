@@ -9,8 +9,6 @@
   export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
   export let rulesTitle = 'How to play';
-  /** Tighter spacing on phones, for intros with more to say than a mode's. */
-  export let compact = false;
   export let bestLabel: string | null = null;
   export let bestSubLabel = 'Best score';
   export let playLabel = 'Play';
@@ -30,7 +28,7 @@
 </script>
 
 <div class="intro" style="--accent: {game.accent}">
-  <div class="intro-card" class:compact>
+  <div class="intro-card">
     <div class="intro-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         {@html game.icon}
@@ -136,20 +134,24 @@
   .intro-back { margin-top: 14px; font-size: 0.82rem; font-weight: 700; color: #888; text-decoration: none; }
   .intro-back:hover { color: #ccc; }
 
+  /* Phones: every intro uses the compact proportions (about a quarter
+     shorter) — smaller icon, tighter rules, 48px start button. */
   @media (max-width: 480px) {
-    .intro { padding: 16px; }
-    .intro-card { max-height: calc(100dvh - 32px); padding: 26px 20px 22px; }
-    .intro-name { font-size: 1.7rem; }
-    .compact { padding: 20px 18px 16px; }
-    .compact .intro-icon { width: 48px; height: 48px; border-radius: 14px; margin-bottom: 10px; }
-    .compact .intro-icon svg { width: 26px; height: 26px; }
-    .compact .intro-name { font-size: 1.45rem; }
-    .compact .intro-obj { font-size: 0.88rem; margin-bottom: 14px; }
-    .compact .intro-rules { margin-bottom: 14px; }
-    .compact .intro-rules ul { gap: 7px; }
-    .compact .intro-rules li { font-size: 0.85rem; line-height: 1.4; }
-    .compact .intro-controls { margin-bottom: 14px; }
-    .compact .intro-play { padding: 14px; }
-    .compact .intro-back { margin-top: 10px; }
+    .intro { padding: 12px; }
+    .intro-card { max-height: calc(100dvh - 24px); padding: 18px 16px 14px; border-radius: 18px; }
+    .intro-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
+    .intro-icon svg { width: 24px; height: 24px; }
+    .intro-name { font-size: 1.4rem; margin-bottom: 4px; }
+    .intro-obj { font-size: 0.86rem; line-height: 1.42; margin-bottom: 12px; }
+    .intro-rules { margin-bottom: 12px; }
+    .intro-rules-title { margin-bottom: 6px; }
+    .intro-rules ul { gap: 6px; }
+    .intro-rules li { font-size: 0.84rem; line-height: 1.38; }
+    .intro-rules .bullet { margin-top: 6px; }
+    .intro-best { margin-bottom: 12px; padding: 8px 20px; }
+    .intro-best-val { font-size: 1.4rem; }
+    .intro-controls { margin-bottom: 12px; }
+    .intro-play { min-height: 48px; padding: 12px; font-size: 1rem; }
+    .intro-back { margin-top: 10px; }
   }
 </style>

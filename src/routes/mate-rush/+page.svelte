@@ -766,12 +766,12 @@
 
   @media (max-width: 640px) {
     .page-container {
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 300px)));
-      --mobile-panel-height: max(266px, min(300px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 300px)));
-      --mobile-panel-height: max(266px, min(300px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
-      min-height: calc(100vh - 56px);
-      min-height: calc(100dvh - 56px);
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 48px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100vh - 48px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 48px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 48px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      min-height: calc(100vh - 48px);
+      min-height: calc(100dvh - 48px);
     }
   }
 </style>

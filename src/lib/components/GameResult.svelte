@@ -210,9 +210,23 @@
   }
   .result-actions :global(.result-secondary:hover) { background: #2b2822; }
 
+  /* Phones: same proportions as the mode intros — the result stays the
+     biggest thing, with stats and actions grouped tightly under it. */
   @media (max-width: 480px) {
-    .result-card { padding: 26px 20px 22px; }
-    .result-title { font-size: 1.55rem; }
-    .result-stats { grid-template-columns: 1fr 1fr; }
+    .result { padding: 12px; }
+    .result-card { padding: 18px 16px 14px; border-radius: 18px; }
+    .result-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
+    .result-icon svg { width: 24px; height: 24px; }
+    .result-title { font-size: 1.4rem; margin-bottom: 4px; }
+    .result-sub { font-size: 0.86rem; line-height: 1.42; }
+    .result-badge { margin-top: 8px; }
+    .result-stats { grid-template-columns: 1fr 1fr; margin-top: 14px; gap: 8px; }
+    .result-stat { padding: 10px 8px; border-radius: 12px; }
+    .rs-value { font-size: 1.4rem; }
+    .result-extra { margin-top: 12px; }
+    .result-actions { margin-top: 14px; gap: 8px; }
+    .result-primary { min-height: 48px; padding: 12px; font-size: 1rem; }
+    .result-actions :global(.result-secondary) { min-height: 44px; padding: 11px 14px; }
+    .result-back { margin-top: 2px; }
   }
 </style>

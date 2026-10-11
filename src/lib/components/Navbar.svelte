@@ -294,7 +294,7 @@
   .navbar-compact-mobile .back-btn { padding: 8px 10px; }
 
   @media (max-width: 640px) {
-    .navbar { padding: 0 16px; height: 56px; }
+    .navbar { padding: 0 16px; height: 48px; }
     /* "Home" is redundant on the homepage and expendable elsewhere when the
        logo already provides the same destination. Keeping it was forcing the
        entire 390px layout wider than the viewport. */

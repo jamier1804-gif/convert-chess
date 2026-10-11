@@ -178,4 +178,31 @@
   @media (prefers-reduced-motion: reduce) {
     .game-card, .game-card:hover, .icon-wrap, .play-arrow { transition: none; transform: none; }
   }
+
+  /* Phones: a compact row like the course cards — icon on the left, the
+     name/score/description/CTA stacked beside it. */
+  @media (max-width: 560px) {
+    .game-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) auto;
+      grid-template-areas:
+        "icon name stat"
+        "icon desc desc"
+        "icon play play";
+      column-gap: 14px;
+      row-gap: 2px;
+      align-items: center;
+      min-height: 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+    }
+    .game-card:hover { transform: none; }
+    .card-top { display: contents; }
+    .icon-wrap { grid-area: icon; align-self: start; width: 44px; height: 44px; border-radius: 12px; }
+    .icon-wrap svg { width: 22px; height: 22px; }
+    .stat { grid-area: stat; padding: 3px 8px; font-size: 0.6rem; }
+    .name { grid-area: name; margin: 0; font-size: 1rem; }
+    .desc { grid-area: desc; font-size: 0.82rem; line-height: 1.4; }
+    .play { grid-area: play; margin-top: 4px; padding-top: 0; font-size: 0.8rem; }
+  }
 </style>

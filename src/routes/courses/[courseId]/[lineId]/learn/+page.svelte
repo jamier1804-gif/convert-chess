@@ -601,11 +601,6 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
-  // Mirrors the bubble's branches: the plain coach copy is the only one
-  // that renders the pinned 'Play X.' line.
-  $: showPlayLine = Boolean(coachText && coachSplit.play)
-    && phase !== 'wrong' && phase !== 'alternative' && phase !== 'auto'
-    && !(phase === 'refuted' && refutedText);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}:${hintLevel}`;
   $: coachScrollKey, void resetCoachScroll();
   $: checkpointLabel = step?.checkpointId
@@ -810,7 +805,7 @@
             <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
           </div>
         {:else}
-          <div class="coach-bubble-wrap" class:has-play={showPlayLine}>
+          <div class="coach-bubble-wrap">
             <div
               class="bubble"
               class:bubble-wrong={phase === 'wrong'}
@@ -1064,10 +1059,15 @@
     .btn { padding: 10px 12px; }
   }
 
+  /* Phones: read the explanation, see the instruction, make the move. The
+     coach copy sits above the board at its natural height (no inner scroll
+     box); the board is sized to leave room for it, and a long explanation
+     simply scrolls the page. */
   @media (max-width: 640px) {
     .page {
-      --mobile-nav-height: 56px;
-      padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+      --mobile-nav-height: 48px;
+      --lesson-board: min(calc(100vw - 48px), 360px);
+      padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
     }
     .arena-grid {
       width: 100%;
@@ -1079,124 +1079,83 @@
     .arena-panel,
     .arena-panel-active,
     .arena-panel:not(.arena-panel-active) {
+      order: 1;
       height: auto;
       min-height: 0;
-      padding: 8px 0 10px;
-      gap: 10px;
+      padding: 10px 16px 12px;
+      gap: 8px;
       overflow: visible;
       background: #0a0a09;
     }
-    .arena-panel,
-    .arena-panel-active,
-    .arena-panel:not(.arena-panel-active) { padding-bottom: 58px; }
     .arena-panel .lesson-head {
-      min-height: 34px;
-      padding: 0 16px 0 104px;
+      min-height: 32px;
+      padding: 0 0 0 84px;
       align-items: center;
       justify-content: flex-end;
     }
     .arena-panel .lesson-name { display: none; }
-    .lesson-progress { font-size: 0.82rem; color: #96939c; }
+    .lesson-progress { font-size: 0.8rem; color: #96939c; }
     .move-nav { display: none; }
-    .lesson-track {
-      height: 7px;
-      margin: 0 16px 10px;
-      background: #2b2b2e;
-    }
+    .lesson-track { height: 6px; margin: 0; background: #2b2b2e; }
     .arena-panel-active .hint-btn {
-      top: 6px;
-      left: 16px;
-      padding: 7px 14px;
-      border-color: #343438;
-      border-radius: 999px;
-      color: #d2cfd6;
-      margin-left: 0;
+      position: absolute; z-index: 1;
+      top: 10px; left: 16px;
+      width: auto; min-height: 32px;
+      margin: 0; padding: 5px 14px;
+      border-color: #343438; border-radius: 999px;
+      color: #d2cfd6; font-size: 0.85rem;
     }
     .bubble,
-    .arena-panel-active .bubble {
+    .arena-panel-active .bubble,
+    .arena-panel-active > .bubble,
+    .arena-panel-active .coach-bubble-wrap,
+    .arena-panel-active .coach-bubble-wrap .bubble {
       display: block;
       flex: none;
-      box-sizing: border-box;
-      height: clamp(190px, 24svh, 220px);
-      min-height: 190px;
+      height: auto;
+      min-height: 0;
       margin: 0;
-      padding: 15px 18px 16px;
+      overflow: visible;
+    }
+    .bubble {
+      box-sizing: border-box;
+      padding: 12px 14px;
       border: 1px solid #34322e;
-      border-radius: 13px;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
       background: #1b1a18;
     }
-    .arena-panel-active .coach-bubble-wrap {
-      flex: none;
-      height: clamp(190px, 24svh, 220px);
-    }
-    .arena-panel-active .coach-bubble-wrap .bubble {
-      height: 100%; min-height: 0;
-    }
+    .coach-scroll-cue { display: none; }
     .bubble.bubble-wrong { background: #241718; border-color: #5c292c; }
     .bubble.bubble-complete,
     .bubble.bubble-stage-break { background: #172119; border-color: #2f5938; }
     .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
       color: #f0ede6;
-      font-size: 1rem;
-      line-height: 1.34;
+      font-size: 0.94rem;
+      line-height: 1.38;
       overflow-wrap: normal;
     }
-    .bubble-text p + p { margin-top: 10px; }
-    .bubble-text p.coach-prompt { margin-top: 10px; }
-    .bubble-text strong { color: #fff; font-size: 1.02rem; }
-    .bubble-hint { color: #aaa69d !important; font-size: 0.9rem !important; }
+    .bubble-text p + p { margin-top: 6px; }
+    .bubble-text p.coach-prompt { margin-top: 8px; }
+    .bubble-text p.coach-play { margin-top: 10px; font-weight: 800; color: #fff; }
+    .bubble-text strong { color: #fff; font-size: 1em; }
+    .bubble-hint { color: #aaa69d !important; font-size: 0.86rem !important; }
     .bubble-hint strong { color: #f0ede6; }
     .bubble-checkpoint { color: #7ee29a; background: #1e3825; border-color: #356b43; }
-    .arena-board-container { padding: 0; background: #0a0a09; }
-    .btn { margin-left: 16px; width: calc(100% - 32px); }
+    .arena-board-container {
+      order: 2;
+      width: var(--lesson-board);
+      margin: 0 auto;
+      padding: 0;
+      background: #0a0a09;
+    }
     .lesson-footer-actions {
-      position: absolute;
-      z-index: 2;
-      left: 16px;
-      right: 16px;
-      bottom: 10px;
+      position: static;
+      display: flex;
       gap: 8px;
+      margin: 0;
     }
-    .lesson-footer-actions .btn { width: auto; margin-left: 0; padding: 10px 8px; }
-
-    /* Board first: the position is what the player acts on, so it sits
-       right under the navbar. During play the coach panel takes exactly the
-       height left below the board and scrolls inside, so nothing is pushed
-       off-screen and there's no dead gap between text and board. */
-    .arena-board-container { order: 1; }
-    .arena-panel { order: 2; }
-    .arena-panel-active {
-      height: max(200px, calc(100vh - var(--mobile-nav-height) - min(100vw, 480px) - max(10px, env(safe-area-inset-bottom, 0px))));
-      height: max(200px, calc(100svh - var(--mobile-nav-height) - min(100vw, 480px) - max(10px, env(safe-area-inset-bottom, 0px))));
-      padding-bottom: 0;
-      gap: 8px;
-    }
-    .arena-panel-active .lesson-track { margin-bottom: 2px; }
-    .arena-panel-active > .bubble,
-    .arena-panel-active .coach-bubble-wrap {
-      flex: 1 1 auto; height: auto; min-height: 0;
-      width: auto; margin: 0 16px;
-    }
-    .arena-panel-active > .bubble { min-height: 0; }
-    .arena-panel-active .coach-bubble-wrap .bubble { min-height: 0; }
-    .arena-panel-active .lesson-footer-actions {
-      position: static; flex-shrink: 0; margin: 0 16px 10px;
-    }
-    /* The instruction stays in view at the foot of the bubble while the
-       explanation above it scrolls, so a short panel never hides what to
-       play. Negative margins cancel the bubble's own padding. */
-    .arena-panel-active .bubble-text p.coach-play {
-      position: sticky; bottom: -16px; z-index: 3;
-      margin: 10px -18px -16px; padding: 10px 18px 12px;
-      background: #1b1a18; border-top: 1px solid #34322e;
-      font-weight: 700;
-    }
-    .coach-bubble-wrap.has-play .coach-scroll-cue {
-      bottom: 46px; height: 40px; padding-top: 16px; border-radius: 0;
-    }
+    .btn { margin: 0; width: auto; min-height: 44px; padding: 10px 12px; }
+    .lesson-footer-actions .btn { flex: 1; }
   }
 </style>

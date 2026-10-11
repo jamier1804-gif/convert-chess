@@ -465,7 +465,6 @@
         game={PACK_INTRO}
         rules={introRules(pack, $isPremium)}
         rulesTitle="This week"
-        compact
         playLabel={progress.finished ? 'See your drills' : progress.done ? 'Continue' : 'Start'}
         backHref="/"
         backLabel="Back to home"
