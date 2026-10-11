@@ -154,7 +154,7 @@ describe('lessonVisuals', () => {
     expect(visual?.note).toContain('passed pawn on b5');
   });
 
-  it('returns no overlay for a Breakthrough king move that does not touch a pawn', () => {
+  it('shows only the move arrow for a Breakthrough king move that does not touch a pawn', () => {
     const kingMove = line({
       id: 'no-pawn-move',
       startFen: '8/8/2k5/2pp4/1PPP4/8/8/7K w - - 0 1',
@@ -169,7 +169,11 @@ describe('lessonVisuals', () => {
         },
       ],
     });
-    expect(lessonVisuals('breakthrough', kingMove, 0, 0)).toBeNull();
+    expect(lessonVisuals('breakthrough', kingMove, 0, 0)).toEqual({
+      arrows: [{ orig: 'h1', dest: 'g2', brush: 'g' }],
+      squares: [],
+      note: '',
+    });
   });
 
   it('reads key squares back from the coachText itself, never from geometry', () => {
@@ -364,7 +368,11 @@ describe('lessonVisuals', () => {
     });
     expect(visual?.squares).toHaveLength(7);
     expect(visual?.note).toContain('short side');
-    expect(lessonVisuals('short-side-defense', shortSide, 0, 1)).toBeNull();
+    expect(lessonVisuals('short-side-defense', shortSide, 0, 1)).toEqual({
+      arrows: [{ orig: 'f1', dest: 'g1', brush: 'g' }],
+      squares: [],
+      note: '',
+    });
   });
 
   it('draws a skewer only when a checking slider has an enemy piece behind the king', () => {
@@ -394,6 +402,24 @@ describe('lessonVisuals', () => {
   // squares only, never on the square the green arrow already points to, and
   // at most three per step. The rule-of-the-square box is the one zone that
   // is itself the concept.
+  it('arrows the move to play on every learner prompt of every shipped course', () => {
+    const dir = resolve(process.cwd(), 'static/courses');
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+      const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { id: string; lines: Line[] };
+      for (const [lineIndex, lesson] of course.lines.entries()) {
+        for (const [stepIndex, step] of lesson.mainLine.entries()) {
+          const visual = lessonVisuals(course.id, lesson, stepIndex, lineIndex);
+          if (step.mover !== lesson.sideToMove) {
+            expect(visual).toBeNull();
+            continue;
+          }
+          const [orig, dest] = [step.moveUci.slice(0, 2), step.moveUci.slice(2, 4)];
+          expect(visual?.arrows, `${course.id}/${lesson.id} ply ${step.ply}`).toContainEqual(expect.objectContaining({ orig, dest, brush: 'g' }));
+        }
+      }
+    }
+  });
+
   it('follows the highlight rules on every step of every shipped course', () => {
     const dir = resolve(process.cwd(), 'static/courses');
     for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {

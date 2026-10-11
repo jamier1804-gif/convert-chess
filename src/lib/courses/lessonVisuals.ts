@@ -483,10 +483,28 @@ function authoredVisuals(visuals: StepVisuals): LessonVisuals {
 }
 
 /**
+ * What the board shows while the learner is asked to move: the course's
+ * teaching overlay (if any), plus a green arrow for the move to play on
+ * every prompt. Null on the opponent's moves.
+ */
+export function lessonVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
+  const step = line.mainLine[stepIndex];
+  if (!step || step.mover !== line.sideToMove) return null;
+  const teaching = teachingVisuals(courseId, line, stepIndex, lineIndex) ?? { arrows: [], squares: [], note: '' };
+  const orig = step.moveUci.slice(0, 2);
+  const dest = step.moveUci.slice(2, 4);
+  const hasMoveArrow = teaching.arrows.some((arrow) => arrow.orig === orig && arrow.dest === dest);
+  return {
+    ...teaching,
+    arrows: hasMoveArrow ? teaching.arrows : [...teaching.arrows, { orig, dest, brush: 'g' }],
+  };
+}
+
+/**
  * Selective teaching overlays. A diagram is returned only when a concrete,
  * mechanically verified board relationship explains the lesson text.
  */
-export function lessonVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
+function teachingVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
   const firstUserStep = line.mainLine.findIndex((step) => step.mover === line.sideToMove);
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== line.sideToMove) return null;

@@ -30,7 +30,7 @@ export const creatingPassedPawnScenes = [
     },
     visuals: {
       1: { arrows: [{ from: 'g2', to: 'g3', color: 'green' }] },
-      3: { squares: [{ square: 'h3', color: 'yellow' }], arrows: [{ from: 'g4', to: 'h3', color: 'red' }], note: 'Red shows the g4 blocker attacking h3, in yellow.' },
+      3: { arrows: [{ from: 'g4', to: 'h3', color: 'red' }], note: 'Red shows the g4 blocker attacking h3.' },
     },
     completionText: paragraphs('The majority is frozen, and Black’s pawn has broken through instead.', 'g3 already gave away the win: Black’s reply blocked g3 and attacked h3 at the same time.', 'A majority only works if you keep the flexibility to create a lever later.'),
   },

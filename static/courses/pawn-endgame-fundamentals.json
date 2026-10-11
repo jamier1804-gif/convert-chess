@@ -2074,12 +2074,6 @@
           ],
           "coachText": "Black answered by pushing to g4.\n\nThat one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.\n\nTest whether the h-pawn can break through anyway.\n\nPlay h3.",
           "visuals": {
-            "squares": [
-              {
-                "square": "h3",
-                "color": "yellow"
-              }
-            ],
             "arrows": [
               {
                 "from": "g4",
@@ -2087,7 +2081,7 @@
                 "color": "red"
               }
             ],
-            "note": "Red shows the g4 blocker attacking h3, in yellow."
+            "note": "Red shows the g4 blocker attacking h3."
           }
         },
         {
