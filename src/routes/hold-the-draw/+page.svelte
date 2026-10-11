@@ -3,7 +3,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
-  import { goto } from '$app/navigation';
+  import { goto, replaceState } from '$app/navigation';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -27,7 +27,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
   import type { HoldDrill } from '$lib/training/drills';
   import {
     HOLD_CONFIGS,
@@ -56,12 +56,11 @@
   // exact verdict, so fall back to a centipawn bound: worse than -1.4 for
   // the defender is "the draw is gone".
   const DEEP_LOSE_CP = -140;
-  // A tablebase-drawn position with this few pieces (or fewer) is a
-  // trivial, settled draw — surviving to here is a hold.
-  const TRIVIAL_PIECE_COUNT = 4;
-  // Or: this many defender replies now hold the draw — it's no longer a
-  // real test, count it held.
-  const TRIVIAL_SAVER_COUNT = 6;
+  // No "settled draw" shortcut: a round is played out like Convert It,
+  // ending only when the draw cracks, the game itself ends drawn, or the
+  // defender survives the move/time budget. (A 4-piece cutoff used to end
+  // most rounds after one move, since 61 of 109 pool positions start with
+  // 4 pieces — wrong-bishop and stalemate defences that need many moves.)
 
   let roundOrder: HoldType[] = [];
 
@@ -359,19 +358,6 @@
     liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
   }
 
-  // How many legal defender moves hold the draw, from a defender-to-move
-  // FEN. -1 when the tablebase can't say (position over 7 pieces / API
-  // failure) — callers treat that as "unknown, don't grade on it".
-  async function countSavers(fen: string): Promise<number> {
-    try {
-      const tb = await getTablebaseAll(fen);
-      if (!tb || tb.category == null) return -1;
-      return tb.moves.filter((m) => m.category === 'draw').length;
-    } catch {
-      return -1;
-    }
-  }
-
   function enterAnalysisMode() {
     analysisMode = true;
     analysisFens = [...roundHistoryFens];
@@ -578,11 +564,6 @@
         finishRound('cracked');
         return;
       }
-      // Trivial-draw hold: nothing left to test.
-      if (pieceCount(fenAfterPlayer) <= TRIVIAL_PIECE_COUNT || savers.length >= TRIVIAL_SAVER_COUNT) {
-        finishRound('held');
-        return;
-      }
     } else {
       // No tablebase verdict for the pre-move position — fall back to a
       // deep-ish engine eval of the resulting position.
@@ -646,14 +627,6 @@
     if (engine.isCheckmate()) { recordCrack(fenBeforePlayerMove, playerSan, drawSaverUcis); finishRound('cracked'); return; }
     if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
 
-    // Player is to move again. If the engine's reply has left a bare,
-    // settled draw, bank the hold now rather than grinding on.
-    const fenForPlayer = engine.getFen();
-    if (pieceCount(fenForPlayer) <= TRIVIAL_PIECE_COUNT) {
-      const saversNow = await countSavers(fenForPlayer);
-      if (saversNow >= TRIVIAL_SAVER_COUNT) { finishRound('held'); return; }
-    }
-
     unlockForPlayer();
   }
 
@@ -671,10 +644,6 @@
   function recordCrack(fenBeforePlayerMove: string, playerSan: string, heldUcis: string[] = []) {
     crackMoveSan = playerSan || null;
     crackHeldSans = sansForUcis(fenBeforePlayerMove, heldUcis).slice(0, 3);
-  }
-
-  function pieceCount(fen: string): number {
-    return (fen.split(' ')[0].match(/[a-zA-Z]/g) || []).length;
   }
 
   function finishRound(outcome: HoldOutcome) {
@@ -765,7 +734,7 @@
     const next = nextPackDrill(packPlay.pack);
     const href = nextPackHref(packPlay.pack);
     if (next?.kind !== 'hold') { await goto(href); return; }
-    await goto(href, { replaceState: true, noScroll: true, keepFocus: true });
+    replaceState(href, {});
     packPlay = { pack: packPlay.pack, drill: next, number: packPlay.pack.drills.indexOf(next) + 1 };
     await playPackRound();
   }
@@ -893,7 +862,7 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{packDrillId ? "This week's pack · Hold the Draw" : 'Hold the Draw'}</span>
+        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Hold the Draw` : packDrillId ? "This week's plan · Hold the Draw" : 'Hold the Draw'}</span>
         {#if packPlay && (phase === 'playing' || phase === 'round-end')}
           <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if phase === 'playing' || phase === 'round-end'}
@@ -981,7 +950,7 @@
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
             {#if packPlay}
-              {nextPackDrill(packPlay.pack) ? 'Next drill →' : 'Finish pack →'}
+              {nextPackDrill(packPlay.pack) ? 'Next position →' : 'Finish plan →'}
             {:else}
               {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
             {/if}

@@ -284,18 +284,15 @@ export type HoldOutcome = 'held' | 'cracked' | 'timeout' | 'moveCap';
 // a quality ranking and therefore must not create an "inaccuracy" penalty.
 // A cracked round — the objective result left the drawing bounds — is a
 // flat zero, same "no grinding a position you've already lost" rule
-// Convert It uses. timeout / moveCap with the draw still intact score as
-// a (slightly discounted) hold: surviving the budget IS the win condition.
+// Convert It uses. Rounds are played out in full, so surviving the move or
+// time budget with the draw intact is the normal way to win and scores the
+// same as any other hold.
 export const HELD_BASE_MIN = 70;
 export const HELD_BASE_MAX = 130;
-export const HELD_FLOOR = 40;
-const BUDGET_EXPIRY_DISCOUNT = 15;
 
 export function computeHoldRoundScore(outcome: HoldOutcome, difficulty: number): number {
   if (outcome === 'cracked') return 0;
-  const base = HELD_BASE_MIN + Math.max(0, Math.min(1, difficulty)) * (HELD_BASE_MAX - HELD_BASE_MIN);
-  const discount = outcome === 'held' ? 0 : BUDGET_EXPIRY_DISCOUNT;
-  return Math.max(HELD_FLOOR, Math.round(base - discount));
+  return Math.round(HELD_BASE_MIN + Math.max(0, Math.min(1, difficulty)) * (HELD_BASE_MAX - HELD_BASE_MIN));
 }
 
 // Signed rating delta for a completed 5-round run. Must be able to go

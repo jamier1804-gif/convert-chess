@@ -20,7 +20,6 @@ import {
   computeRatingDelta,
   HELD_BASE_MIN,
   HELD_BASE_MAX,
-  HELD_FLOOR,
   type HoldType,
   type HoldPoolEntry,
 } from './holdTheDraw';
@@ -118,9 +117,9 @@ describe('computeHoldRoundScore', () => {
     expect(computeHoldRoundScore('held', 0.9)).toBeGreaterThan(computeHoldRoundScore('held', 0.1));
   });
 
-  it('timeout / moveCap holds score below a clean hold but above the floor gap', () => {
-    expect(computeHoldRoundScore('timeout', 0.5)).toBeLessThan(computeHoldRoundScore('held', 0.5));
-    expect(computeHoldRoundScore('moveCap', 0.5)).toBeGreaterThanOrEqual(HELD_FLOOR);
+  it('surviving the time or move budget scores the same as any other hold', () => {
+    expect(computeHoldRoundScore('timeout', 0.5)).toBe(computeHoldRoundScore('held', 0.5));
+    expect(computeHoldRoundScore('moveCap', 0.5)).toBe(computeHoldRoundScore('held', 0.5));
   });
 });
 
