@@ -1,18 +1,18 @@
 <script lang="ts">
   import { onMount, onDestroy, tick } from 'svelte';
-  import { get } from 'svelte/store';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getTablebaseAll, type TablebaseCategory } from '$lib/engine/tablebase';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { Chess } from 'chess.js';
-  import { userName, avatarPiece, boardTheme, pieceSet } from '$lib/stores/progress';
+  import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { lichessAnalysisUrl } from '$lib/chess/lichess';
   import LichessButton from '$lib/components/LichessButton.svelte';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
+  import type { MateRushLog } from '$lib/arcade/runLog';
   import { track } from '$lib/analytics';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
@@ -470,12 +470,10 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'mate-rush',
-          username: get(userName),
-          avatarPiece: get(avatarPiece),
-          score: totalScore,
-          accuracy: Math.round((matedCount / ROUNDS) * 100),
-          bestCombo: null,
           sessionToken,
+          log: {
+            rounds: roundResults.map((r) => ({ fen: r.fens[0], moves: r.history.map((m) => m.uci), elapsedMs: r.elapsedMs })),
+          } satisfies MateRushLog,
         }),
       });
       reloadKey += 1;

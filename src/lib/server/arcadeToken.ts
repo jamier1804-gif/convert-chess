@@ -11,12 +11,13 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 // client) to open its leaderboard — the table + endpoints are generic.
 export const VALID_ARCADE_MODES = new Set(['safe-or-blunder', 'countdown', 'mate-rush', 'convert-it', 'hold-the-draw']);
 
-// Generous ceiling per mode — high enough never to reject a legit run, low
-// enough to reject absurd fabricated values. Tune per mode as needed.
+// Last-resort ceiling per mode. Scores are computed server-side from the
+// run log (see $lib/server/arcade/verifyRun.ts); this only guards against a
+// scoring bug ever publishing something absurd.
 export const MODE_MAX_SCORE: Record<string, number> = {
   'safe-or-blunder': 10000,
   'countdown': 2000, // puzzles solved in one run
-  'mate-rush': 700, // 5 rounds x 100 base points + margin
+  'mate-rush': 1000, // 10 rounds x 100 max points — a perfect run hits this exactly
   'convert-it': 750, // 5 rounds x 150 max points, no margin — a perfect run hits this exactly
   'hold-the-draw': 700, // 5 rounds x 130 max (difficulty-scaled base) + margin
 };

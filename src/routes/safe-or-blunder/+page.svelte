@@ -11,7 +11,7 @@
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { pieceSet, boardTheme, playerRating, addRatingGain, userName, avatarPiece } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, playerRating, addRatingGain } from '$lib/stores/progress';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, asEndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
@@ -25,6 +25,16 @@
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
+  import {
+    MAX_LIVES,
+    QUESTION_TIME,
+    DIFFICULTY_FLOOR,
+    buildRefutationLine,
+    comboMultiplier,
+    refutationPoints,
+    solvePoints,
+  } from '$lib/arcade/sobScoring';
+  import type { SobAnswerLog } from '$lib/arcade/runLog';
 
   interface SobRow {
     id: number;
@@ -75,6 +85,8 @@
     drill: SobRow; // full drill so it can be replayed on the board in review
   }
   let runLog: RunEntry[] = [];
+  // Every call and refutation move this run, for the leaderboard server to re-score.
+  let answerLog: SobAnswerLog[] = [];
 
   const PATTERN_LABEL: Record<string, string> = {
     fork: 'Fork', hangingPiece: 'Hanging piece', pin: 'Pin', skewer: 'Skewer',
@@ -115,41 +127,9 @@
   }
 
   // ── Survival run ────────────────────────────────────────────────
-  const MAX_LIVES = 3;
-  const QUESTION_TIME = 15;    // seconds to make the call
-  // Pool was regenerated at 1200–2200 (scripts/generate_safe_or_blunder.py,
-  // 1500 blunder + 800 safe, median ~1661). 1150 sits just under the floor so
-  // the in-run ramp spans the full new range while excluding nothing meaningful.
-  const DIFFICULTY_FLOOR = 1150;
+  // Scoring rules live in $lib/arcade/sobScoring so the leaderboard server
+  // scores the run log by exactly the same rules.
   const POOL_SIZE = 60; // total drills fetched per run, split between blunder/safe
-  // The call alone (safe or blunder) only proves you sensed something was
-  // off, not that you saw why — so it's worth little. Actually punishing the
-  // blunder is worth much more, scaled by the same streak multiplier as the
-  // call, so the score mostly reflects "found the refutation," not "guessed
-  // right." A pure coin-flipper's lucky "safe" calls stay cheap either way.
-  const BASE_POINTS = 2;         // per correct call
-  const SPEED_MAX = 3;           // bonus for an instant answer
-  const REFUTATION_BASE = 15;    // nailing the refutation first try, before streak mult
-  // The drill's own difficulty rating (same field the pool is filtered/
-  // ramped by, see DIFFICULTY_FLOOR above) used to scale the whole round's
-  // points — otherwise an easy 1200-rated drill and a brutal 2200-rated one
-  // paid identically, so two equally-skilled players could land on very
-  // different leaderboard scores purely off which drills they happened to
-  // draw. Modest range (0.8x-1.25x) on purpose: it rewards difficulty
-  // without swamping the streak/speed mechanics that already carry the game.
-  const DIFFICULTY_RATING_MIN = DIFFICULTY_FLOOR;
-  const DIFFICULTY_RATING_MAX = 2200; // observed pool ceiling, see the note above
-  const DIFFICULTY_SCORE_MIN = 0.8;
-  const DIFFICULTY_SCORE_MAX = 1.25;
-  function difficultyFactor(rating: number): number {
-    const norm = Math.max(0, Math.min(1, (rating - DIFFICULTY_RATING_MIN) / (DIFFICULTY_RATING_MAX - DIFFICULTY_RATING_MIN)));
-    return DIFFICULTY_SCORE_MIN + norm * (DIFFICULTY_SCORE_MAX - DIFFICULTY_SCORE_MIN);
-  }
-  // Cap how much of a forcing line the player must play. Hard puzzles can have
-  // very long continuations (up to ~9 of the player's moves); the punishment is
-  // established in the first few, and grinding out a 9-move mop-up (one slip =
-  // fail) feels miserable. 4 covers ~99% of lines untouched.
-  const MAX_REFUTATION_USER_MOVES = 4;
 
   const sobGame = GAME_BY_KEY['safe-or-blunder'];
   let started = false;
@@ -164,7 +144,7 @@
   let timerId: ReturnType<typeof setInterval> | null = null;
 
   // Combo multiplier grows every 3 correct in a row (x1 → x5).
-  $: comboMult = streak >= 1 ? Math.min(5, 1 + Math.floor((streak - 1) / 3)) : 1;
+  $: comboMult = comboMultiplier(streak);
 
   function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
   function startTimer() {
@@ -432,9 +412,8 @@
     correctCount++;
     streak++;
     longestCombo = Math.max(longestCombo, streak);
-    const mult = Math.min(5, 1 + Math.floor((streak - 1) / 3));
-    const speedBonus = Math.round((timeLeft / QUESTION_TIME) * SPEED_MAX);
-    const gained = Math.round((BASE_POINTS + speedBonus) * mult * difficultyFactor(drill.difficulty));
+    const mult = comboMultiplier(streak);
+    const gained = solvePoints(streak, timeLeft, drill.difficulty);
     runScore += gained;
     popScore(`+${gained}`, { color: '#44cc44', big: mult >= 2 });
     if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
@@ -445,6 +424,12 @@
     if (!drill || phase !== 'question') return;
     stopTimer();
     totalCount++;
+    answerLog = [...answerLog, {
+      drillId: drill.id,
+      call: guessedSafe === null ? null : guessedSafe ? 'safe' : 'blunder',
+      timeLeft,
+      refutation: [],
+    }];
 
     const timedOut = guessedSafe === null;
     const correct = !timedOut && guessedSafe === drill.is_safe;
@@ -508,31 +493,9 @@
       return;
     }
 
-    // Replay from the position AFTER the blunder to derive the full line's SAN
-    // and split it into the player's moves (even) and opponent replies (odd).
-    const chess = new Chess(drill.fen);
-    const bl: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
-    if (drill.proposed_move_uci.length > 4) bl.promotion = drill.proposed_move_uci[4];
-    chess.move(bl);
-
-    let uciList: string[] = [];
-    try { uciList = drill.continuation_moves_uci ? JSON.parse(drill.continuation_moves_uci) : []; } catch { uciList = []; }
-    if (!uciList.length && drill.refutation_move_uci) uciList = [drill.refutation_move_uci];
-
-    refutationLine = [];
-    for (let i = 0; i < uciList.length; i++) {
-      const uci = uciList[i];
-      const args: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
-      if (uci.length > 4) args.promotion = uci[4];
-      const mv = chess.move(args);
-      if (!mv) break;
-      refutationLine.push({ uci, san: mv.san, isUser: i % 2 === 0 });
-    }
-    // Trim over-long forcing lines, ending on one of the player's moves so the
-    // phase completes cleanly (no dangling opponent auto-reply).
-    const maxPlies = MAX_REFUTATION_USER_MOVES * 2 - 1;
-    if (refutationLine.length > maxPlies) refutationLine = refutationLine.slice(0, maxPlies);
-    while (refutationLine.length && !refutationLine[refutationLine.length - 1].isUser) refutationLine.pop();
+    // The player's moves (even) and the forced replies (odd), trimmed to end
+    // on one of the player's moves — same line the leaderboard server checks.
+    refutationLine = buildRefutationLine(drill) ?? [];
     refIdx = 0;
 
     // No usable line → treat the correct call as complete and score it.
@@ -550,6 +513,8 @@
     if (phase !== 'refutation' || refIdx >= refutationLine.length) return;
 
     const expected = refutationLine[refIdx];
+    const answer = answerLog[answerLog.length - 1];
+    if (answer) answer.refutation = [...answer.refutation, orig + dest];
     const { ok } = engine.tryUserMove(orig, dest, { move: expected.san, uci: expected.uci });
 
     if (!ok) {
@@ -602,8 +567,7 @@
       scoreSolve();
       // Same streak multiplier as the call itself — the refutation is the
       // part that's actually supposed to carry the score.
-      const refMult = Math.min(5, 1 + Math.floor((streak - 1) / 3));
-      const refBonus = Math.round(REFUTATION_BASE * refMult * difficultyFactor(drill?.difficulty ?? DIFFICULTY_RATING_MIN));
+      const refBonus = drill ? refutationPoints(streak, drill.difficulty) : 0;
       runScore += refBonus;
       popScore(`+${refBonus} refutation!`, { big: true, color: '#f5c542' });
       logRun('correct');
@@ -779,12 +743,8 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'safe-or-blunder',
-          username: $userName,
-          avatarPiece: $avatarPiece,
-          score: runScore,
-          accuracy,
-          bestCombo: longestCombo,
           sessionToken: sobSessionToken,
+          log: { answers: answerLog },
         }),
       });
       void checkRankUpAndNotify('safe-or-blunder');
@@ -827,6 +787,7 @@
     correctCount = 0;
     totalCount = 0;
     runLog = [];
+    answerLog = [];
     runOver = false;
     reviewing = false;
     loadDrills();

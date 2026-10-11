@@ -1,9 +1,9 @@
 <script lang="ts">
+  import type { CountdownRunLog } from '$lib/arcade/runLog';
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { get } from 'svelte/store';
-  import { pieceSet, boardTheme, userName, avatarPiece, addRatingGain } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, addRatingGain } from '$lib/stores/progress';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { recordModeScore } from '$lib/skill/history';
@@ -48,6 +48,8 @@
   let timer: ReturnType<typeof setInterval> | undefined;
 
   let score = 0;
+  // Pool ids solved this run, for the leaderboard server to re-score.
+  let solvedIds: string[] = [];
   let totalAttempts = 0;
   let correctMoves = 0;
   let bestStreak = 0;
@@ -161,6 +163,7 @@
     phase = 'playing';
     timeLeft = selectedTime;
     score = 0;
+    solvedIds = [];
     totalAttempts = 0;
     correctMoves = 0;
     bestStreak = 0;
@@ -309,6 +312,7 @@
     if (isComplete) {
       currentDrillSolved = true;
       score++;
+      solvedIds = [...solvedIds, currentDrill.id];
       popScore('+1', { color: '#44cc44' });
       totalSolveTime += (Date.now() - puzzleStartTime) / 1000;
 
@@ -405,19 +409,14 @@
     // per-course practice runs aren't comparable and stay off the board.
     if (!sessionToken || courseId !== 'mixed') return;
     try {
-      const acc = totalAttempts > 0 ? Math.round((correctMoves / totalAttempts) * 100) : null;
       const { authedFetch } = await import('$lib/authedFetch');
       await authedFetch('/api/arcade/score', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'countdown',
-          username: get(userName),
-          avatarPiece: get(avatarPiece),
-          score: s,
-          accuracy: acc,
-          bestCombo: bestStreak,
           sessionToken,
+          log: { timeSecs: selectedTime, solved: solvedIds, wrongMoves: totalAttempts - correctMoves } satisfies CountdownRunLog,
         }),
       });
       leaderboardKey += 1;

@@ -1,7 +1,7 @@
 <script lang="ts">
+  import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
   import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
-  import { get } from 'svelte/store';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -10,7 +10,7 @@
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
@@ -118,6 +118,8 @@
 
   let roundIdx = 0;
   let roundResults: RoundResult[] = [];
+  // Each scored round as played, for the leaderboard server to re-score.
+  let roundLogs: PoolRoundLog[] = [];
   let totalScore = 0;
   let bestScore = 0;
   let isNewBest = false;
@@ -285,6 +287,7 @@
     roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
     runGamePosition = $isPremium ? nextGamePosition(myGames, 'hold') : null;
     roundResults = [];
+    roundLogs = [];
     totalScore = 0;
     phase = 'playing';
     await tick();
@@ -661,6 +664,13 @@
     roundOutcome = outcome;
     lastRoundScore = score;
     roundResults = [...roundResults, { type: currentType, outcome, score }];
+    roundLogs = [...roundLogs, {
+      fen: roundHistoryFens[0],
+      moves: roundHistory.map((m) => m.uci),
+      elapsedMs,
+      poolId: gameRound ? null : roundContentId,
+      gamePositionId: gameRound?.id ?? null,
+    }];
     totalScore += score;
 
     const held = outcome !== 'cracked';
@@ -765,12 +775,8 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'hold-the-draw',
-          username: get(userName),
-          avatarPiece: get(avatarPiece),
-          score: totalScore,
-          accuracy: Math.round((roundResults.filter((r) => r.outcome !== 'cracked').length / ROUNDS) * 100),
-          bestCombo: null,
           sessionToken,
+          log: { rounds: roundLogs } satisfies PoolRunLog,
         }),
       });
       reloadKey += 1;

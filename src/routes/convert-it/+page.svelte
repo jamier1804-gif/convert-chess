@@ -1,14 +1,14 @@
 <script lang="ts">
+  import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
   import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
-  import { get } from 'svelte/store';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getDefenderMove, isEngineTopMove, evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
@@ -135,6 +135,8 @@
 
   let roundIdx = 0;
   let roundResults: RoundResult[] = [];
+  // Each scored round as played, for the leaderboard server to re-score.
+  let roundLogs: PoolRoundLog[] = [];
   let totalScore = 0;
   let bestScore = 0;
   let isNewBest = false;
@@ -371,6 +373,7 @@
     roundOrder = pickRoundOrder(ROUNDS);
     runGamePosition = $isPremium ? nextGamePosition(myGames, 'convert') : null;
     roundResults = [];
+    roundLogs = [];
     totalScore = 0;
     phase = 'playing';
     await tick();
@@ -913,6 +916,13 @@
       : engine.isStalemate() || engine.isDraw() ? 0
       : null;
     roundResults = [...roundResults, { type: currentType, outcome, score }];
+    roundLogs = [...roundLogs, {
+      fen: roundHistoryFens[0],
+      moves: roundHistory.map((m) => m.uci),
+      elapsedMs,
+      poolId: gameRound ? null : roundContentId,
+      gamePositionId: gameRound?.id ?? null,
+    }];
     totalScore += score;
 
     // Cross-mode endgame-category signal: did the player convert this round?
@@ -1055,12 +1065,8 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           mode: 'convert-it',
-          username: get(userName),
-          avatarPiece: get(avatarPiece),
-          score: totalScore,
-          accuracy: Math.round((convertedCount / ROUNDS) * 100),
-          bestCombo: null,
           sessionToken,
+          log: { rounds: roundLogs } satisfies PoolRunLog,
         }),
       });
       reloadKey += 1;
