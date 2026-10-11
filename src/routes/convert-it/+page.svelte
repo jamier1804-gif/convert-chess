@@ -20,6 +20,7 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
+  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -29,6 +30,7 @@
   import type { ConvertDrill } from '$lib/training/drills';
   import {
     CONVERT_CONFIGS,
+    CONVERT_TYPES_BY_CATEGORY,
     pickRoundOrder,
     pickFromPool,
     computeConvertRoundScore,
@@ -77,6 +79,9 @@
   // single round of this mode: same board, clock, defender and analysis,
   // minus the run's scoring, stats and leaderboard.
   const packDrillId = packDrillIdFrom(get(page).url);
+  const focusCategory = focusCategoryFromUrl(get(page).url);
+  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'convert-it') : null;
+  const focusTypes = focusCategory ? (CONVERT_TYPES_BY_CATEGORY[focusCategory] ?? []) : [];
   let packPlay: LoadedPackDrill | null = null;
   let packStarted = false;
   // Positions from the player's own games have no pool budget; these sit
@@ -316,7 +321,8 @@
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch failed: ${r.status}`))))
       .then((data: ConvertPoolEntry[]) => {
         if (!data.length) throw new Error('pool fetch succeeded but returned no entries');
-        pool = data;
+        pool = focusTypes.length ? data.filter((entry) => focusTypes.includes(entry.type)) : data;
+        if (!pool.length) pool = data;
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
@@ -368,7 +374,7 @@
     }
 
     roundIdx = 0;
-    roundOrder = pickRoundOrder(ROUNDS);
+    roundOrder = pickRoundOrder(ROUNDS, focusTypes.length ? focusTypes : undefined);
     roundResults = [];
     totalScore = 0;
     phase = 'playing';
@@ -1300,11 +1306,13 @@
         { label: 'Converted', value: `${convertedCount}/${ROUNDS}`, sub: 'rounds' },
         { label: 'Rounds', value: String(roundResults.length), sub: 'played' },
       ]}
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
+      primaryLabel={focusNextHref ? 'Continue to Hold the Draw' : 'Play again'}
+      primaryLoading={focusNextHref ? false : startingRun}
+      backHref={focusCategory ? '/pack' : '/#practice'}
+      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
       shareText={`I converted ${convertedCount}/${ROUNDS} in Convert It on ConvertChess — ${totalScore} points. Beat it:`}
       sharePath="/convert-it"
-      on:primary={startRun}
+      on:primary={() => focusNextHref ? goto(focusNextHref) : startRun()}
     >
       <svelte:fragment slot="extra">
         <div class="ci-result-table">

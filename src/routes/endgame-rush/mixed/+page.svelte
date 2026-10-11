@@ -6,6 +6,8 @@
   import TimeTrial from '$lib/components/TimeTrial.svelte';
   import type { Drill } from '$lib/types';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { classifyEndgame } from '$lib/endgame/categories';
+  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -24,6 +26,8 @@
   let failed = false;
 
   const initialTime = Number(get(page).url.searchParams.get('time')) || 120;
+  const focusCategory = focusCategoryFromUrl(get(page).url);
+  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'endgame-rush') : null;
 
   onMount(async () => {
     try {
@@ -31,7 +35,9 @@
       if (res.ok) {
         const pool = await res.json();
         if (Array.isArray(pool) && pool.length > 0) {
-          drills = pool as Drill[];
+          drills = focusCategory
+            ? (pool as Drill[]).filter((drill: any) => classifyEndgame(drill.fen, drill.themes ?? []) === focusCategory)
+            : pool as Drill[];
         }
       }
     } catch {
@@ -60,7 +66,10 @@
       game={GAME_BY_KEY['countdown']}
       courseId="mixed"
       levelId="mixed"
-      backHref="/#practice"
+      backHref={focusCategory ? '/pack' : '/#practice'}
+      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
+      nextHref={focusNextHref}
+      nextLabel="Continue to Convert It"
     />
   {:else if failed}
     <div class="cd-loading">Couldn't load the puzzle pool. Please refresh.</div>

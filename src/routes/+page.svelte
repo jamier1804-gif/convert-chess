@@ -24,6 +24,7 @@
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { cachePack, cachedPack } from "$lib/pack/cache";
   import type { TrainingPack } from "$lib/pack/types";
+  import { focusModeHref } from "$lib/training/focusFlow";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -110,7 +111,7 @@
   $: packHref = pack
     ? packExpired && $isPremium
       ? "/pack"
-      : `/train?category=${encodeURIComponent(pack.weakness)}`
+      : focusModeHref(pack.weakness)
     : "/pack";
   $: packNote = !pack
     ? ""
@@ -367,7 +368,6 @@
         {#snippet packForm(only = "")}
           <form class="pack-form {only}" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
-              <span class="pack-card-icon" aria-hidden="true">3</span>
               <div>
                 <span class="pack-form-kicker">Find your focus{$isPremium ? "" : " · first diagnosis free"}</span>
                 <p class="pack-form-title">

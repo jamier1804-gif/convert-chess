@@ -24,6 +24,7 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
+  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
   import '$lib/styles/theme.css';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -49,6 +50,8 @@
   let currentIndex = 0;
   let loading = true;
   let loadError = '';
+  const focusCategory = focusCategoryFromUrl(get(page).url);
+  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'safe-or-blunder') : null;
 
   // phase: 'question' | 'refutation' | 'result'
   type Phase = 'question' | 'refutation' | 'result';
@@ -301,9 +304,10 @@
     loading = true;
     loadError = '';
 
+    const withFocus = (query: any) => focusCategory ? query.eq('endgame_category', focusCategory) : query;
     const [blunderCountRes, safeCountRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR),
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR),
+      withFocus(supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR)),
+      withFocus(supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR)),
     ]);
 
     const blunderTotal = blunderCountRes.count ?? 0;
@@ -320,8 +324,8 @@
     const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - safeCount));
 
     const [blunderRes, safeRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
-      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
+      withFocus(supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR)).range(blunderOffset, blunderOffset + blunderCount - 1),
+      withFocus(supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR)).range(safeOffset, safeOffset + safeCount - 1),
     ]);
 
     if (blunderRes.error || safeRes.error) {
@@ -964,11 +968,13 @@
         { label: 'Best streak', value: String(longestCombo), sub: 'in a row' },
         { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
       ]}
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
+      primaryLabel={focusNextHref ? 'Continue to Endgame Rush' : 'Play again'}
+      primaryLoading={focusNextHref ? false : startingRun}
+      backHref={focusCategory ? '/pack' : '/#practice'}
+      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
       shareText={`I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
       sharePath="/safe-or-blunder"
-      on:primary={startRun}
+      on:primary={() => focusNextHref ? goto(focusNextHref) : startRun()}
     >
       <svelte:fragment slot="actions">
         <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>

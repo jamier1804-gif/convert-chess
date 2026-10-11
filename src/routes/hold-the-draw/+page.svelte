@@ -22,6 +22,7 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
+  import { focusCategoryFromUrl, nextFocusModeHref } from '$lib/training/focusFlow';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -31,6 +32,7 @@
   import type { HoldDrill } from '$lib/training/drills';
   import {
     HOLD_CONFIGS,
+    HOLD_TYPES_BY_CATEGORY,
     pickRoundOrder,
     pickFromPool,
     availableTypes,
@@ -71,6 +73,9 @@
   // single round of this mode: same board, clock, attacker and analysis,
   // minus the run's scoring, stats and leaderboard.
   const packDrillId = packDrillIdFrom(get(page).url);
+  const focusCategory = focusCategoryFromUrl(get(page).url);
+  const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'hold-the-draw') : null;
+  const focusTypes = focusCategory ? (HOLD_TYPES_BY_CATEGORY[focusCategory] ?? []) : [];
   let packPlay: LoadedPackDrill | null = null;
   let packStarted = false;
   // Positions from the player's own games have no pool budget; these sit
@@ -226,7 +231,8 @@
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch failed: ${r.status}`))))
       .then((data: HoldPoolEntry[]) => {
         if (!Array.isArray(data) || !data.length) throw new Error('pool empty');
-        pool = data;
+        pool = focusTypes.length ? data.filter((entry) => focusTypes.includes(entry.archetype)) : data;
+        if (!pool.length) pool = data;
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
@@ -972,11 +978,13 @@
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
         { label: 'Held', value: `${heldCount}/${ROUNDS}`, sub: 'rounds' },
       ]}
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
+      primaryLabel={focusNextHref ? 'Continue to Mate Rush' : 'Play again'}
+      primaryLoading={focusNextHref ? false : startingRun}
+      backHref={focusCategory ? '/pack' : '/#practice'}
+      backLabel={focusCategory ? 'Back to your focus' : 'Back to training area'}
       shareText={`I held ${heldCount}/${ROUNDS} draws in Hold the Draw on ConvertChess. Beat it:`}
       sharePath="/hold-the-draw"
-      on:primary={startRun}
+      on:primary={() => focusNextHref ? goto(focusNextHref) : startRun()}
     >
       <svelte:fragment slot="extra">
         <div class="ci-result-table">

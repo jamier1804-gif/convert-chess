@@ -24,6 +24,7 @@
   import { cachePack } from '$lib/pack/cache';
   import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
   import { PACK_SIZE, type PackDiagnosis, type PackDrill, type TrainingPack } from '$lib/pack/types';
+  import { focusModeHref } from '$lib/training/focusFlow';
   import '$lib/styles/theme.css';
 
   type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'locked' | 'error';
@@ -257,7 +258,7 @@
   }
 
   function trainHref(p: TrainingPack): string {
-    return `/train?category=${encodeURIComponent(p.weakness)}`;
+    return focusModeHref(p.weakness);
   }
 </script>
 
@@ -320,7 +321,7 @@
           <span class="stage-mark">{STAGES.indexOf(stage) > i ? '✓' : i + 1}</span>
           <span>
             {STAGE_TEXT[s]}
-            {#if s === 'scan' && stage === 'scan' && scanTotal}<span class="muted"> {scanDone} of {scanTotal} games</span>{/if}
+            {#if s === 'scan' && stage === 'scan' && scanTotal}<span class="muted"> {scanDone} of {scanTotal} endgame positions</span>{/if}
           </span>
         </li>
       {/each}
@@ -362,7 +363,7 @@
       <span class="eyebrow">Your current focus</span>
       <h1>{capitalise(weaknessName(pack.weakness))}</h1>
       <p class="focus-copy">{pack.diagnosis?.reason ?? focusSummary(pack)}</p>
-      <p class="lead">Train it through a changing mix of Safe or Blunder, Puzzle Rush, Convert It, and Hold the Draw positions.</p>
+      <p class="lead">Train it through all five complete practice modes: Safe or Blunder, Endgame Rush, Convert It, Hold the Draw, and Mate Rush.</p>
       <a class="cta" href={trainHref(pack)}>Start training <span aria-hidden="true">→</span></a>
       <p class="pack-meta">
         <span>{$isPremium ? `Rescans ${describeWhen(pack.expiresAt)}` : 'First diagnosis saved'}</span>

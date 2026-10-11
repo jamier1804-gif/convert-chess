@@ -19,6 +19,7 @@
   import type { Drill } from '$lib/types';
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
+  import { goto } from '$app/navigation';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -27,6 +28,9 @@
   export let backHref: string | undefined = undefined;
   /** Label for the back link on the intro / results screens. */
   export let backLabel = 'Back to training area';
+  /** Optional adaptive-focus handoff; otherwise the primary action replays. */
+  export let nextHref: string | null = null;
+  export let nextLabel = 'Continue focus';
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
@@ -757,10 +761,10 @@
         { label: 'Best score', value: String(personalBest ?? score), sub: 'personal best' },
         { label: 'Avg time', value: score > 0 ? `${avgTime}s` : '—', sub: 'per puzzle' },
       ]}
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
+      primaryLabel={nextHref ? nextLabel : 'Play again'}
+      primaryLoading={nextHref ? false : startingRun}
       backHref={resolvedBackHref}
-      on:primary={beginCountdown}
+      on:primary={() => nextHref ? goto(nextHref) : beginCountdown()}
     >
       <svelte:fragment slot="extra">
         {#if showLeaderboard && courseId === 'mixed'}
