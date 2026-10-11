@@ -7,7 +7,7 @@ import {
   describeWhen,
   gameDrillFrom,
   interleave,
-  isFreeWeekOver,
+  isFreeRefreshLocked,
   isPackExpired,
   packProgress,
   pickWeakness,
@@ -272,15 +272,15 @@ describe('describeWhen', () => {
   });
 });
 
-describe('isFreeWeekOver', () => {
+describe('isFreeRefreshLocked', () => {
   const now = new Date('2026-10-10T12:00:00Z');
   const pack = (expiresAt: string) => ({ expiresAt });
   it('locks a free account once its pack has expired', () => {
-    expect(isFreeWeekOver(pack('2026-10-09T00:00:00Z'), false, now)).toBe(true);
-    expect(isFreeWeekOver(pack('2026-10-12T00:00:00Z'), false, now)).toBe(false);
+    expect(isFreeRefreshLocked(pack('2026-10-09T00:00:00Z'), false, now)).toBe(true);
+    expect(isFreeRefreshLocked(pack('2026-10-12T00:00:00Z'), false, now)).toBe(false);
   });
   it('never locks Premium, or an account without a pack yet', () => {
-    expect(isFreeWeekOver(pack('2026-10-09T00:00:00Z'), true, now)).toBe(false);
-    expect(isFreeWeekOver(null, false, now)).toBe(false);
+    expect(isFreeRefreshLocked(pack('2026-10-09T00:00:00Z'), true, now)).toBe(false);
+    expect(isFreeRefreshLocked(null, false, now)).toBe(false);
   });
 });

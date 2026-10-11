@@ -1,4 +1,4 @@
-// Shared types for the game-import pipeline behind the weekly training pack:
+// Shared types for the game-import pipeline behind adaptive endgame focus:
 // pull a player's recent games (server, $lib/import/lichess + chesscom), cut
 // out the endgame portion of the ones they didn't win (endgame.ts), and let
 // the browser's engine find the move where it went wrong (blunderScan.ts).

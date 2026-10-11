@@ -82,7 +82,7 @@
 
   const FEATURES = [
     'Every lesson, including new ones as they come out',
-    'A three-session plan rebuilt from your own games every week',
+    'An adaptive focus updated from your own games every three days',
     'Unlimited runs in all five practice modes',
     'Cancel anytime — no charge in the first 7 days',
   ];
@@ -93,7 +93,7 @@
   // src/lib/courses/entitlements.ts and the free week in /api/pack.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in each section', premium: 'Every lesson' },
-    { feature: 'Personal training plan', free: 'First plan', premium: 'New plan every week' },
+    { feature: 'Personal endgame diagnosis', free: 'First diagnosis', premium: 'Updated every 3 days' },
     { feature: 'Practice mode runs', free: '3 a day in each mode', premium: 'Unlimited' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
@@ -203,12 +203,12 @@
     <h3>Why we charge for Premium</h3>
     <p>
       Knowing an endgame rule is not the same as being able to play it. Premium
-      unlocks every lesson, a fresh three-session plan built from your games every
-      week, and unlimited practice against an engine that fights back.
+      unlocks every lesson, an adaptive focus updated from your games every three
+      days, and unlimited practice against an engine that fights back.
     </p>
     <p>
-      Free accounts get the first two lessons in every section, one free week of
-      personal training, synced progress, and three runs a day in each practice
+      Free accounts get the first two lessons in every section, their first
+      personal diagnosis, synced progress, and three runs a day in each practice
       mode, so you can judge the teaching before paying.
     </p>
   </section>
@@ -217,7 +217,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every section, your first personal training plan, three runs a day in each practice mode, synced progress, and your stats.</dd>
+      <dd>The first two lessons in every section, your first personal endgame diagnosis, three runs a day in each practice mode, synced progress, and your stats.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from your Profile page before then to avoid the charge.</dd>

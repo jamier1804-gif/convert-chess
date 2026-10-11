@@ -20,7 +20,7 @@
   import { goto } from "$app/navigation";
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
   import { fetchCurrentPack } from "$lib/pack/client";
-  import { isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
+  import { isFreeRefreshLocked, isPackExpired } from "$lib/pack/build";
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { cachePack, cachedPack } from "$lib/pack/cache";
   import type { TrainingPack } from "$lib/pack/types";
@@ -53,8 +53,8 @@
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
 
-  // The weekly pack: a username form in the hero, or the current pack's
-  // status once there is one.
+  // Adaptive focus: a username form in the hero, or the current diagnosis
+  // once the player's public games have been scanned.
   let pack: TrainingPack | null = null;
   let packChecked = false;
   let packLoading = false;
@@ -100,27 +100,25 @@
   let sessionHint = false;
   $: showPackSkeleton = !packShown && (($authLoading && sessionHint) || ($currentUser && !packChecked));
   $: packShown = packChecked || (cachedFor !== null && ($authLoading || $currentUser?.id === cachedFor));
-  $: packStatus = pack ? packProgress(pack) : null;
   // The homepage's first free lesson; the course list until the manifest loads.
   $: firstFreeHref =
     trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)?.href ?? "#courses";
   $: packExpired = pack ? isPackExpired(pack) : false;
   // Guests never load a tier, so they're gated as soon as auth settles.
   $: lessonsGated = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
-  $: packLocked = $tierState.loaded && isFreeWeekOver(pack, $isPremium);
-  // Always via /pack, whose intro box explains the week before the first drill.
-  $: packHref = packLocked ? "/pricing" : "/pack";
-  // The card is just progress + one button; a short note replaces the
-  // progress bar only when there's no pack in progress to show.
-  $: packNote = !pack || !packStatus
+  $: packLocked = $tierState.loaded && isFreeRefreshLocked(pack, $isPremium);
+  $: packHref = pack
+    ? packExpired && $isPremium
+      ? "/pack"
+      : `/train?category=${encodeURIComponent(pack.weakness)}`
+    : "/pack";
+  $: packNote = !pack
     ? ""
-    : packLocked
-      ? "Your free week is over."
-      : packExpired
-        ? "Your new plan is ready."
-        : packStatus.finished
-          ? `Done · ${packStatus.correct} of ${packStatus.total} correct`
-          : "";
+    : packExpired
+      ? packLocked
+        ? "Keep training this focus, or upgrade to rescan your new games."
+        : "Your latest games are ready to rescan."
+      : pack.diagnosis?.reason ?? "Your adaptive endgame focus.";
 
   function togglePackSpeed(speed: PackSpeed) {
     packSpeeds = packSpeeds.includes(speed)
@@ -139,7 +137,7 @@
       return;
     }
     packFormError = "";
-    track("primary_cta_clicked", { cta: "build_pack", platform: packPlatform });
+    track("primary_cta_clicked", { cta: "find_focus", platform: packPlatform });
     const params = new URLSearchParams({
       platform: packPlatform,
       username: name,
@@ -358,7 +356,7 @@
       </p>
       <div class="hero-dashboard">
         {#snippet packSkeleton(only = "")}
-          <div class="pack-card pack-card-loading {only}" aria-live="polite" aria-label="Loading this week’s plan">
+          <div class="pack-card pack-card-loading {only}" aria-live="polite" aria-label="Loading your endgame focus">
             <span class="pack-card-content">
               <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
               <span class="pack-loading-line pack-loading-line-detail" aria-hidden="true"></span>
@@ -371,9 +369,9 @@
             <div class="pack-form-head">
               <span class="pack-card-icon" aria-hidden="true">3</span>
               <div>
-                <span class="pack-form-kicker">This week’s plan{$isPremium ? "" : " · first week free"}</span>
+                <span class="pack-form-kicker">Find your focus{$isPremium ? "" : " · first diagnosis free"}</span>
                 <p class="pack-form-title">
-                  Find the endgames costing you points and train them in three short sessions.
+                  We analyse your recent games, find the endgame weakness costing you most, and train it until it sticks.
                 </p>
               </div>
             </div>
@@ -393,6 +391,7 @@
               <input
                 class="pack-input"
                 type="text"
+                aria-label={`${packPlatform === "lichess" ? "Lichess" : "Chess.com"} username`}
                 placeholder="Your username"
                 autocomplete="off"
                 autocapitalize="off"
@@ -415,8 +414,11 @@
                   <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
                 </label>
               {/each}
-              <button class="pack-submit" type="submit">Build my plan →</button>
+              <button class="pack-submit" type="submit">Find my focus →</button>
             </div>
+            <p class="pack-trust">
+              Public games only. No password or account connection required.
+            </p>
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
           </form>
         {/snippet}
@@ -427,37 +429,28 @@
           {@render packForm("guest-only")}
         {:else if showPackSkeleton}
           {@render packSkeleton()}
-        {:else if resumeHref && !(pack && packStatus && !packExpired)}
+        {:else if resumeHref && !(pack && !packExpired)}
           <a class="pack-card" href={resumeHref}>
             <span class="pack-card-icon" aria-hidden="true">↻</span>
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <strong>Finish building this week’s plan</strong>
+                <strong>Finish finding your endgame focus</strong>
                 <span class="pack-card-count">Paused</span>
               </span>
               <span class="pack-card-detail">Pick up where your game scan stopped.</span>
             </span>
             <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
           </a>
-        {:else if pack && packStatus}
+        {:else if pack}
           <div class="pack-card">
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <a class="pack-card-title" href="/pack">This Week’s Plan</a>
-                {#if !packNote}
-                  <span class="pack-card-count">{packStatus.done}/{packStatus.total}</span>
-                {/if}
+                <a class="pack-card-title" href="/pack">Your focus · {pack.weakness === "other" ? "Mixed endings" : `${pack.weakness[0].toUpperCase()}${pack.weakness.slice(1)} endings`}</a>
               </span>
-              {#if packNote}
-                <span class="pack-card-detail">{packNote}</span>
-              {:else}
-                <span class="pack-progress" aria-hidden="true">
-                  <span style={`width: ${packStatus.total ? (packStatus.done / packStatus.total) * 100 : 0}%`}></span>
-                </span>
-              {/if}
+              <span class="pack-card-detail">{packNote}</span>
             </span>
             <a class="pack-card-go" href={packHref}
-              >{packLocked ? "Go Premium" : packExpired ? "Build it" : packStatus.finished ? "See results" : packStatus.done ? "Continue" : "Start"}
+              >{packExpired && $isPremium ? "Rescan" : "Train now"}
               <span aria-hidden="true">→</span></a
             >
           </div>
@@ -473,13 +466,6 @@
             track("primary_cta_clicked", {
               cta: startedCourse ? "continue_course" : "free_lesson",
             })}>{startedCourse ? "Continue your course" : "Try a free lesson"}</a
-        >
-        <a
-          class="hero-link hero-link-practice"
-          href="#practice"
-          on:click={() =>
-            track("primary_cta_clicked", { cta: "start_training" })}
-          >Practice modes</a
         >
         <a
           class="hero-link hero-link-info"
@@ -830,6 +816,13 @@
     color: #f87171;
     font-size: 0.85rem;
   }
+  .pack-trust {
+    margin: 12px 0 0;
+    color: #77746d;
+    font-size: 0.76rem;
+    line-height: 1.35;
+    text-align: center;
+  }
   .pack-card {
     display: flex;
     align-items: center;
@@ -983,7 +976,7 @@
     }
   }
   .hero-links {
-    width: min(100%, 600px);
+    width: min(100%, 420px);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -1031,22 +1024,6 @@
     box-shadow:
       inset 0 0 14px rgba(68, 204, 68, 0.12),
       0 0 16px rgba(68, 204, 68, 0.36);
-  }
-  .hero-link-practice {
-    color: #ffad66;
-    border-color: rgba(251, 146, 60, 0.62);
-    background: rgba(251, 146, 60, 0.09);
-    box-shadow:
-      inset 0 0 12px rgba(251, 146, 60, 0.07),
-      0 0 10px rgba(251, 146, 60, 0.2);
-  }
-  .hero-link-practice:hover {
-    color: #ffc18a;
-    border-color: #ff9e4a;
-    background: rgba(251, 146, 60, 0.15);
-    box-shadow:
-      inset 0 0 14px rgba(251, 146, 60, 0.12),
-      0 0 16px rgba(251, 146, 60, 0.36);
   }
   .hero-link-info {
     color: #c6c4bf;

@@ -80,7 +80,7 @@ export function packDrillSource(drill: PackDrill): { text: string; gameUrl: stri
     return { text: `From your ${speed}game${m.opponent ? ` against ${m.opponent}` : ''}.`, gameUrl: m.gameUrl ?? null };
   }
   if (m.source === 'site') return { text: `You missed this in ${m.mode ?? 'a training mode'}.`, gameUrl: null };
-  return { text: `${CATEGORY_LABEL[m.category]}, this week’s pattern.`, gameUrl: null };
+  return { text: `${CATEGORY_LABEL[m.category]}, your current focus.`, gameUrl: null };
 }
 
 /** Short chapter label kept visible while playing so the sequence feels like
@@ -89,7 +89,7 @@ export function packDrillChapter(drill: PackDrill): string {
   if (drill.meta.stage === 'replay') return 'Replay your mistakes';
   if (drill.meta.stage === 'pattern') return `${CATEGORY_LABEL[drill.meta.category]} pattern reps`;
   if (drill.meta.stage === 'test') return 'Final test';
-  return "This week's plan";
+  return 'Your focus';
 }
 
 /** "In your game you played Rd1, and Kf2 kept it." — for a game drill's result. */

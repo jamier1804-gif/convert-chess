@@ -1,6 +1,5 @@
-// Pure pack assembly: given drills from each source, pick the week's fixed
-// set and order it. No fetching, no engine — see $lib/pack/assemble.ts for
-// where the inputs come from.
+// Pure focus assembly: diagnose the priority category and retain a small
+// compatible drill sample. Fetching and engine work live in assemble.ts.
 
 import { Chess } from 'chess.js';
 import { CATEGORY_LABEL, ENDGAME_CATEGORIES, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
@@ -116,15 +115,15 @@ export function diagnoseFocus({
 
   const label = CATEGORY_LABEL[category].toLowerCase();
   const facts = [
-    picked.carryOvers ? `${picked.carryOvers} unresolved ${picked.carryOvers === 1 ? 'position' : 'positions'} from last week` : null,
+    picked.carryOvers ? `${picked.carryOvers} unresolved ${picked.carryOvers === 1 ? 'position' : 'positions'} from your previous scan` : null,
     picked.gameMistakes ? `${picked.gameMistakes} replayable ${picked.gameMistakes === 1 ? 'mistake' : 'mistakes'} from your games` : null,
     picked.siteMisses ? `${picked.siteMisses} recent practice ${picked.siteMisses === 1 ? 'miss' : 'misses'}` : null,
   ].filter((fact): fact is string => !!fact);
   const reason = facts.length
-    ? `${CATEGORY_LABEL[category]} are this week’s focus because we found ${facts.join(', ')}.`
+    ? `${CATEGORY_LABEL[category]} are your current focus because we found ${facts.join(', ')}.`
     : picked.candidateEndgames
-      ? `${CATEGORY_LABEL[category]} appeared in ${picked.candidateEndgames} recent ${picked.candidateEndgames === 1 ? 'game' : 'games'} you did not win, so this plan tests whether the pattern needs work.`
-      : `There is not enough recent evidence for a firm diagnosis yet, so this plan establishes a ${label} baseline.`;
+      ? `${CATEGORY_LABEL[category]} appeared in ${picked.candidateEndgames} recent ${picked.candidateEndgames === 1 ? 'game' : 'games'} you did not win, so training starts there.`
+      : `There is not enough recent evidence for a firm diagnosis yet, so training starts with a ${label} baseline.`;
 
   return {
     category,
@@ -176,7 +175,7 @@ export function gameDrillFrom(r: ReplayableEndgame): PackDrill | null {
   return r.target === 'win' ? { kind: 'convert', ...base } : { kind: 'hold', ...base };
 }
 
-/** Game drills from last week that weren't passed come back first. */
+/** Unresolved game drills from the previous scan carry extra diagnostic weight. */
 export function carryOverDrills(previous: TrainingPack | null): PackDrill[] {
   if (!previous) return [];
   return previous.drills.filter((d) => d.meta.source === 'game' && previous.results[d.id]?.correct !== true);
@@ -285,10 +284,10 @@ export function isPackExpired(pack: Pick<TrainingPack, 'expiresAt'>, now: Date =
 
 /**
  * A free account's free week has ended: it has had a pack and that pack has
- * expired (a free account's packs all expire when its first week ends — see
- * /api/pack). A new pack now needs Premium.
+ * expired (a free account's focus expires after its initial three-day window
+ * — see /api/pack). A fresh diagnosis then needs Premium.
  */
-export function isFreeWeekOver(pack: Pick<TrainingPack, 'expiresAt'> | null, premium: boolean, now: Date = new Date()): boolean {
+export function isFreeRefreshLocked(pack: Pick<TrainingPack, 'expiresAt'> | null, premium: boolean, now: Date = new Date()): boolean {
   return !premium && !!pack && isPackExpired(pack, now);
 }
 

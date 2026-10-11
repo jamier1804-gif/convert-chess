@@ -1,15 +1,12 @@
 <script lang="ts">
-  // /pack — the weekly training pack. Link a Lichess or Chess.com account and
-  // pick time controls; we scan the games, find the endgames that went wrong,
-  // and build a fixed set of drills from them, the player's site misses and
-  // their weakest endgame type. A pack lasts a week; the next one is built
-  // when they come back after that.
+  // /pack — the adaptive-focus setup. Link a Lichess or Chess.com username,
+  // scan recent public games, explain the clearest endgame weakness, then send
+  // the player into the endless mixed-mechanic stream for that category.
   //
   // ?platform=&username=&speeds= (from the homepage form) builds straight away.
   // Signed out, the same form runs just the game scan and shows what it found;
-  // signing in then saves the pack from the cached scan without rescanning.
-  // Free accounts get one free week (their first pack); after it ends, a
-  // new pack needs Premium and this page shows the upgrade screen instead.
+  // signing in then saves the focus from the cached scan without rescanning.
+  // The first diagnosis is free; Premium refreshes it from new games.
   import { onMount } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
@@ -21,14 +18,12 @@
   import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
   import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
-  import { KIND_LABEL } from '$lib/training/drills';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
-  import { describeWhen, isFreeWeekOver, isPackExpired, packProgress } from '$lib/pack/build';
-  import { nextPackHref } from '$lib/pack/play';
+  import { describeWhen, diagnoseFocus, isFreeRefreshLocked, isPackExpired } from '$lib/pack/build';
   import { cachePack } from '$lib/pack/cache';
   import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
-  import { PACK_GAME_SLOTS, PACK_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
+  import { PACK_SIZE, type PackDiagnosis, type PackDrill, type TrainingPack } from '$lib/pack/types';
   import '$lib/styles/theme.css';
 
   type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'locked' | 'error';
@@ -47,13 +42,14 @@
   // Signed-out scan result: the game drills it found and how many endgames it checked.
   let previewGames: PackDrill[] = [];
   let previewEndgames = 0;
+  let previewDiagnosis: PackDiagnosis | null = null;
 
   const STAGE_TEXT: Record<BuildStage, string> = {
     games: 'Getting your games',
     scan: 'Finding the endgames that went wrong',
     site: 'Adding drills you missed here',
     focus: 'Building practice around the pattern',
-    save: 'Saving this week’s plan',
+    save: 'Saving your focus',
   };
   const STAGES: BuildStage[] = ['games', 'scan', 'site', 'focus', 'save'];
   const GUEST_STAGES: BuildStage[] = ['games', 'scan'];
@@ -85,8 +81,8 @@
       return `We couldn’t find ${account.username} on ${account.platform === 'lichess' ? 'Lichess' : 'Chess.com'}.`;
     }
     if (code === 'rate_limited') return 'Too many scans in a row. Try again in a few minutes.';
-    if (code === 'empty') return 'We couldn’t find enough positions to build your plan yet.';
-    return 'Something went wrong building your plan. Try again.';
+    if (code === 'empty') return 'We couldn’t find enough positions to choose a focus yet.';
+    return 'Something went wrong choosing your focus. Try again.';
   }
 
   function onBuildProgress(s: BuildStage, done?: number, total?: number) {
@@ -104,6 +100,7 @@
       const { candidates, games } = await scanGames(account, onBuildProgress);
       previewGames = games;
       previewEndgames = candidates.length;
+      previewDiagnosis = diagnoseFocus({ carryOver: [], games, site: [], candidates });
       track('pack_preview_shown', { endgames: candidates.length, from_games: games.length });
       phase = 'preview';
     } catch (e) {
@@ -156,11 +153,6 @@
     void preview(account);
   }
 
-  function buildWithoutGames() {
-    if (get(currentUser)) void build(null);
-    else requestSignIn();
-  }
-
   /** Fill the form from ?platform=&username=&speeds=; true if a username was given. */
   function fillFormFromParams(params: URLSearchParams): boolean {
     const name = params.get('username');
@@ -200,12 +192,12 @@
       pack = await fetchCurrentPack();
       cachePack(user.id, pack);
     } catch {
-      errorText = 'We couldn’t load this week’s plan. Reload the page to try again.';
+      errorText = 'We couldn’t load your current focus. Reload the page to try again.';
       phase = 'error';
       return;
     }
 
-    if (isFreeWeekOver(pack, get(isPremium))) {
+    if (isFreeRefreshLocked(pack, get(isPremium))) {
       track('pack_free_week_over', { trigger: 'open' });
       phase = 'locked';
       return;
@@ -223,7 +215,7 @@
 
     if (!pack) { phase = 'form'; return; }
     if (isPackExpired(pack)) {
-      // A week is up: build the next one from the same account.
+      // Three days are up: rescan the same public account.
       const account = pack.username && pack.platform
         ? { platform: pack.platform, username: pack.username, speeds: pack.speeds.length ? pack.speeds : speeds }
         : null;
@@ -245,74 +237,10 @@
     void start();
   }
 
-  function sourceText(d: PackDrill): string {
-    if (d.meta.source === 'game') {
-      const speed = d.meta.speed
-        ? `${d.meta.speed[0].toUpperCase()}${d.meta.speed.slice(1)} `
-        : '';
-      const date = formatGameDate(d.meta.playedAt);
-      let detail = `Your ${speed}game`;
-      if (date) detail += ` on ${date}`;
-      if (d.meta.opponent) detail += ` against ${d.meta.opponent}`;
-      return detail;
-    }
-    if (d.meta.source === 'site') return `Missed in ${d.meta.mode ?? 'training'}`;
-    return `${CATEGORY_LABEL[d.meta.category]} practice`;
-  }
-
-  function formatGameDate(value: string | null | undefined): string | null {
-    if (!value) return null;
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return null;
-    const day = date.getUTCDate();
-    const mod100 = day % 100;
-    const suffix = mod100 >= 11 && mod100 <= 13
-      ? 'th'
-      : day % 10 === 1
-        ? 'st'
-        : day % 10 === 2
-          ? 'nd'
-          : day % 10 === 3
-            ? 'rd'
-            : 'th';
-    const month = date.toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
-    return `${month} ${day}${suffix}`;
-  }
-
-  $: progress = pack ? packProgress(pack) : null;
   const capitalise = (text: string) => text[0].toUpperCase() + text.slice(1);
 
   function weaknessName(category: EndgameCategory): string {
     return category === 'other' ? 'mixed-material endings' : CATEGORY_LABEL[category].toLowerCase();
-  }
-
-  type PlanSession = {
-    name: string;
-    description: string;
-    done: number;
-    correct: number;
-    total: number;
-    finished: boolean;
-  };
-
-  function planSessions(p: TrainingPack): PlanSession[] {
-    const copy = [
-      ['Replay your mistakes', 'Positions from your games and missed practice.'],
-      [`${capitalise(weaknessName(p.weakness))} pattern reps`, 'Four related positions. Same problem, repeated.'],
-      ['Final test', 'A short mixed test with no second tries.'],
-    ] as const;
-    const stageNames = ['replay', 'pattern', 'test'] as const;
-    const hasChapters = p.drills.every((drill) => !!drill.meta.stage);
-    const fallbackSize = Math.ceil(p.drills.length / 3);
-    return copy.map(([name, description], index) => {
-      const slice = hasChapters
-        ? p.drills.filter((drill) => drill.meta.stage === stageNames[index])
-        : p.drills.slice(index * fallbackSize, (index + 1) * fallbackSize);
-      const total = slice.length;
-      const done = slice.filter((d) => p.results[d.id]).length;
-      const correct = slice.filter((d) => p.results[d.id]?.correct).length;
-      return { name, description, done, correct, total, finished: total > 0 && done >= total };
-    }).filter((session) => session.total > 0);
   }
 
   function focusSummary(p: TrainingPack): string {
@@ -328,15 +256,14 @@
     return 'A short baseline to find what needs work.';
   }
 
-  $: sessions = pack ? planSessions(pack) : [];
-  $: activeSessionIndex = Math.max(0, sessions.findIndex((session) => !session.finished));
-  $: completedSessions = sessions.filter((session) => session.finished).length;
-  let showDrills = false;
+  function trainHref(p: TrainingPack): string {
+    return `/train?category=${encodeURIComponent(p.weakness)}`;
+  }
 </script>
 
 <svelte:head>
-  <title>This week’s plan — ConvertChess</title>
-  <meta name="description" content="A weekly set of drills built from the endgames you misplayed in your own games." />
+  <title>Your endgame focus — ConvertChess</title>
+  <meta name="description" content="Find the endgame weakness costing you points, then train it with an adaptive mix of practical drills." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -346,16 +273,11 @@
     <p class="muted">Loading…</p>
 
   {:else if phase === 'form'}
-    <span class="eyebrow">Personal training</span>
-    <h1 class="form-title">Build this week’s plan</h1>
-    <p class="lead form-lead">We find the endgames that cost you points, turn them into playable positions, and organise the work into three short sessions.</p>
-    <div class="plan-preview" aria-label="What your plan includes">
-      <span><strong>1</strong> Replay your mistakes</span>
-      <span><strong>2</strong> Repair the pattern</span>
-      <span><strong>3</strong> Prove it sticks</span>
-    </div>
+    <span class="eyebrow">Personal endgame coach</span>
+    <h1 class="form-title">Find your biggest endgame opportunity</h1>
+    <p class="lead form-lead">Enter your public chess username. We’ll analyse the endgames costing you points, choose one focus, and keep mixing practical drills until it becomes a strength.</p>
     <p class="lead">
-      {#if $isPremium}Your plan refreshes from your latest games every week.{:else}Your first plan is free. Premium rebuilds it from your latest games every week after that.{/if}
+      {#if $isPremium}Your focus updates from your latest games every three days.{:else}Your first diagnosis is free. Premium keeps it updated from new games every three days.{/if}
     </p>
 
     <form class="form" on:submit|preventDefault={submit}>
@@ -386,13 +308,12 @@
         {/each}
       </fieldset>
       {#if formError}<p class="form-error">{formError}</p>{/if}
-      <button class="cta" type="submit">Find what’s costing me points →</button>
+      <button class="cta" type="submit">Find my focus →</button>
     </form>
-    <button class="link" on:click={buildWithoutGames}>Create a plan without scanning my games</button>
 
   {:else if phase === 'building'}
-    <span class="eyebrow">Building your plan</span>
-    <h1>{$currentUser ? 'Turning your mistakes into training' : 'Finding the endgames that cost you points'}</h1>
+    <span class="eyebrow">Analysing your endgames</span>
+    <h1>{$currentUser ? 'Choosing the focus that will help most' : 'Finding the endgames that cost you points'}</h1>
     <ol class="stages">
       {#each $currentUser ? STAGES : GUEST_STAGES as s, i}
         <li class:done={STAGES.indexOf(stage) > i} class:current={stage === s}>
@@ -411,116 +332,52 @@
       <span>The analysis runs on your device and can take up to a minute. If you leave, it carries on next time.</span>
     </div>
 
-  {:else if phase === 'preview'}
-    <span class="eyebrow">Scan complete</span>
-    {#if previewGames.length}
-      <h1 class="preview-title">
-        We found {previewGames.length} {previewGames.length === 1 ? 'endgame' : 'endgames'} worth replaying
-      </h1>
-      <p class="lead">These are real positions where a win or draw slipped away. Your plan starts by giving you another chance against the engine.</p>
-      <ol class="drills preview-drills">
-        {#each previewGames.slice(0, PACK_GAME_SLOTS) as d, i (d.id)}
-          <li data-kind={d.kind}>
-            <span class="drill-num">{i + 1}</span>
-            <span class="drill-text">
-              <span class="drill-topline">
-                <strong>{KIND_LABEL[d.kind]}</strong>
-                <span class="source-pill game-source">{CATEGORY_LABEL[d.meta.category]}</span>
-              </span>
-              <span class="muted">{sourceText(d)}</span>
-            </span>
-          </li>
-        {/each}
-      </ol>
-    {:else}
-      <h1 class="preview-title">No clear endgame mistakes in your recent games</h1>
-      <p class="lead">
-        {previewEndgames
-          ? `We checked ${previewEndgames} ${previewEndgames === 1 ? 'endgame' : 'endgames'} from games you didn’t win and didn’t find one move that threw it away.`
-          : 'None of your recent games that you didn’t win reached an endgame.'}
-      </p>
-      <p class="lead">Your plan will establish a baseline across the endgame types instead.</p>
-    {/if}
-    <p class="lead preview-signin">Sign in to save your three-session plan and start with the first position. It’s free.</p>
-    <button class="cta" on:click={requestSignIn}>Save my plan and start →</button>
+  {:else if phase === 'preview' && previewDiagnosis}
+    <span class="eyebrow">Your biggest opportunity</span>
+    <h1 class="preview-title">{capitalise(weaknessName(previewDiagnosis.category))}</h1>
+    <p class="lead">{previewDiagnosis.reason}</p>
+    <p class="lead">We checked {previewEndgames} recent {previewEndgames === 1 ? 'endgame' : 'endgames'} and found {previewGames.length} replayable {previewGames.length === 1 ? 'mistake' : 'mistakes'}.</p>
+    <div class="plan-preview" aria-label="How training works">
+      <span><strong>1</strong> One clear focus</span>
+      <span><strong>2</strong> Mixed practice modes</span>
+      <span><strong>3</strong> Updated every 3 days</span>
+    </div>
+    <p class="lead preview-signin">Sign in to save this focus and start training. It’s free.</p>
+    <button class="cta" on:click={requestSignIn}>Save my focus and train →</button>
 
   {:else if phase === 'locked'}
-    <span class="eyebrow">This week’s plan</span>
-    <h1>Your first training plan is complete</h1>
-    {#if pack}
-      {@const last = packProgress(pack)}
-      <p class="lead">Last week you got {last.correct} of {last.total} drills right.</p>
-    {/if}
-    <p class="lead">Premium checks your latest games every week and builds the next three-session plan around the problems that keep returning.</p>
-    <a class="cta" href="/pricing">Start 7-day free trial →</a>
+    <span class="eyebrow">Focus ready to update</span>
+    <h1>{pack ? capitalise(weaknessName(pack.weakness)) : 'Keep improving'}</h1>
+    <p class="lead">You can keep training your current focus. Premium checks your new games every three days and changes focus only when the evidence is stronger.</p>
+    {#if pack}<a class="cta" href={trainHref(pack)}>Keep training →</a>{/if}
+    <a class="link" href="/pricing">Unlock automatic rescans</a>
 
   {:else if phase === 'error'}
-    <h1>Couldn’t build your plan</h1>
+    <h1>Couldn’t choose your focus</h1>
     <p class="lead">{errorText}</p>
     <button class="cta" on:click={() => location.reload()}>Try again</button>
 
-  {:else if phase === 'ready' && pack && progress}
+  {:else if phase === 'ready' && pack}
     <section class="pack-hero">
-      <span class="eyebrow">This week</span>
+      <span class="eyebrow">Your current focus</span>
       <h1>{capitalise(weaknessName(pack.weakness))}</h1>
-      <p class="focus-copy">{focusSummary(pack)}</p>
-      <div class="session-summary"><strong>{completedSessions}/{sessions.length}</strong> sessions complete</div>
-      {#if !progress.finished}
-        <a class="cta" href={nextPackHref(pack)}>{progress.done ? `Continue session ${activeSessionIndex + 1}` : 'Start session 1'} <span aria-hidden="true">→</span></a>
-      {:else}
-        <p class="pack-complete">Plan complete · {progress.correct} of {progress.total} correct</p>
-      {/if}
+      <p class="focus-copy">{pack.diagnosis?.reason ?? focusSummary(pack)}</p>
+      <p class="lead">Train it through a changing mix of Safe or Blunder, Puzzle Rush, Convert It, and Hold the Draw positions.</p>
+      <a class="cta" href={trainHref(pack)}>Start training <span aria-hidden="true">→</span></a>
       <p class="pack-meta">
-        <span>{$isPremium ? 'New pack' : 'Free week ends'} {describeWhen(pack.expiresAt)}</span>
+        <span>{$isPremium ? `Rescans ${describeWhen(pack.expiresAt)}` : 'First diagnosis saved'}</span>
         <span aria-hidden="true">·</span>
         <button type="button" class="meta-link" on:click={changeAccount}>
           {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}: ${pack.username}` : 'Add your games'}
         </button>
-        <span aria-hidden="true">·</span>
-        <button type="button" class="meta-link" aria-expanded={showDrills} on:click={() => (showDrills = !showDrills)}>
-          {showDrills ? 'Hide positions' : 'See all positions'}
-        </button>
       </p>
       {#if !$isPremium}
         <p class="upsell">
-          This is your free week.
-          <a href="/pricing">Premium</a> builds a fresh plan from your latest games every week.
+          Keep training this focus for free.
+          <a href="/pricing">Premium</a> checks your latest games and updates it every three days.
         </p>
       {/if}
     </section>
-
-    <ol class="sessions" aria-label="This week's sessions">
-      {#each sessions as session, i}
-        <li class:finished={session.finished} class:active={!progress.finished && i === activeSessionIndex}>
-          <span class="session-number">{session.finished ? '✓' : i + 1}</span>
-          <span class="session-copy">
-            <strong>{session.name}</strong>
-            <span>{session.description}</span>
-          </span>
-          <span class="session-progress">
-            {#if session.finished}{session.correct}/{session.total} correct{:else}{session.done}/{session.total}{/if}
-          </span>
-        </li>
-      {/each}
-    </ol>
-
-    {#if showDrills}
-      <ol class="drills drill-list">
-        {#each pack.drills as d, i (d.id)}
-          {@const result = pack.results[d.id]}
-          <li data-kind={d.kind} class:completed={!!result}>
-            <span class="drill-num">{i + 1}</span>
-            <span class="drill-text">
-              <strong>{KIND_LABEL[d.kind]}</strong>
-              <span class="muted">{sourceText(d)}</span>
-            </span>
-            <span class="drill-mark" class:ok={result?.correct} class:bad={result && !result.correct}>
-              {result ? (result.correct ? '✓' : '✕') : ''}
-            </span>
-          </li>
-        {/each}
-      </ol>
-    {/if}
   {/if}
 </main>
 
@@ -616,7 +473,6 @@
   .form-error { color: #f87171; font-size: 0.9rem; margin: 0; }
 
   .preview-title { margin-top: 9px; }
-  .drills.preview-drills { margin: 22px 0; padding: 0; }
   .preview-signin { margin-top: 20px; color: #e6e3db; }
   .upsell { margin: 18px 0 0; color: #a8a49c; font-size: 0.88rem; line-height: 1.5; }
   .upsell a { color: #72f495; font-weight: 800; }
@@ -687,8 +543,6 @@
   .pack-hero .eyebrow { margin-bottom: 8px; }
   .pack-hero h1 { margin: 0; font-size: 2rem; }
   .focus-copy { max-width: 430px; margin: 10px auto 0; color: #a8a49c; font-size: 0.92rem; line-height: 1.55; }
-  .session-summary { margin: 22px 0 18px; color: #8f8c85; font-size: 0.86rem; font-weight: 700; }
-  .session-summary strong { color: #72f495; font-size: 1.25rem; font-weight: 900; }
   .pack-hero .cta {
     margin: 0;
     min-width: 220px;
@@ -696,7 +550,6 @@
     font-size: 1.05rem;
     box-shadow: 0 0 18px rgba(68, 204, 68, 0.2);
   }
-  .pack-complete { margin: 0; color: #72f495; font-size: 1rem; font-weight: 800; }
   .pack-meta {
     display: flex;
     flex-wrap: wrap;
@@ -719,103 +572,11 @@
   }
   .meta-link:hover { color: #e6e3db; }
   .pack-hero .upsell { margin-top: 16px; }
-  .sessions {
-    display: flex; flex-direction: column; gap: 8px; max-width: 560px;
-    margin: 14px auto 0; padding: 0; list-style: none;
-  }
-  .sessions li {
-    display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center;
-    padding: 14px 16px; border: 1px solid #292824; border-radius: 14px;
-    background: linear-gradient(145deg, #181714, #12110f); color: #8f8c85;
-  }
-  .sessions li.active { border-color: rgba(101, 245, 140, 0.38); box-shadow: inset 3px 0 #43c76a; }
-  .sessions li.finished { opacity: 0.72; }
-  .session-number {
-    display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-    background: #22211e; color: #b8b4ab; font-size: 0.78rem; font-weight: 900;
-  }
-  .sessions li.active .session-number, .sessions li.finished .session-number {
-    background: rgba(68, 204, 68, 0.12); color: #72f495;
-  }
-  .session-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .session-copy strong { color: #e6e3db; font-size: 0.92rem; }
-  .session-copy span { font-size: 0.8rem; line-height: 1.35; }
-  .session-progress { white-space: nowrap; color: #77746d; font-size: 0.75rem; font-weight: 800; }
-  .drills.drill-list { max-width: 560px; margin: 16px auto 0; padding: 0; }
-  .drills {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    padding: 0 12px 12px;
-    list-style: none;
-    margin: 0;
-  }
-  .drills li {
-    --drill-accent: #8f8c85;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 68px;
-    padding: 14px;
-    border: 1px solid #292824;
-    border-radius: 14px;
-    background: linear-gradient(145deg, #181714, #12110f);
-    box-shadow: inset 3px 0 var(--drill-accent);
-  }
-  .drills li[data-kind='judge'] { --drill-accent: #f5c542; }
-  .drills li[data-kind='solve'] { --drill-accent: #44cc44; }
-  .drills li[data-kind='convert'] { --drill-accent: #fb923c; }
-  .drills li[data-kind='hold'] { --drill-accent: #60a5fa; }
-  .drills li.completed { opacity: 0.72; }
-  .drill-num {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 30px;
-    display: grid;
-    place-items: center;
-    border: 1px solid #34322e;
-    border-radius: 9px;
-    color: #77746d;
-    font-size: 0.74rem;
-    font-weight: 900;
-  }
-  .drill-text { display: flex; flex: 1; flex-direction: column; gap: 5px; min-width: 0; font-size: 0.9rem; }
-  .drill-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-  .drill-text strong { color: #ece9e2; }
-  .drill-text .muted { color: #88857d; font-size: 0.78rem; line-height: 1.35; overflow-wrap: anywhere; }
-  .source-pill {
-    padding: 3px 6px;
-    border-radius: 999px;
-    background: #292824;
-    color: #8f8c85;
-    font-size: 0.58rem;
-    font-weight: 850;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .source-pill.game-source { background: rgba(68, 204, 68, 0.1); color: #72f495; }
-  .drill-mark {
-    margin-left: auto;
-    width: 24px;
-    height: 24px;
-    flex: 0 0 24px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    font-size: 0.75rem;
-    font-weight: 900;
-  }
-  .drill-mark.ok { border: 1px solid #62db84; color: #62db84; box-shadow: 0 0 8px rgba(68, 204, 68, 0.2); }
-  .drill-mark.bad { border: 1px solid #f87171; color: #f87171; }
-
   @media (max-width: 700px) {
     .wrap { padding: 30px 16px 56px; }
     .plan-preview { grid-template-columns: 1fr; gap: 7px; margin-top: 18px; }
     .plan-preview span { min-height: 44px; }
     .pack-hero { padding: 28px 18px 24px; }
-    .sessions li { grid-template-columns: 34px minmax(0, 1fr); padding: 12px; }
-    .session-progress { grid-column: 2; }
-    .drills { grid-template-columns: 1fr; }
   }
   @media (max-width: 430px) {
     .pack-hero .cta { width: 100%; box-sizing: border-box; min-width: 0; }

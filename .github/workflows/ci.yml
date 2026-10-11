@@ -1,0 +1,33 @@
+name: Application quality gate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-build-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PUBLIC_SUPABASE_URL: https://example.supabase.co
+      PUBLIC_SUPABASE_ANON_KEY: ci-anon-key
+      SUPABASE_SERVICE_ROLE_KEY: ci-service-role-key
+      SCORE_SESSION_SECRET: ci-score-session-secret-at-least-32-characters
+      SENTRY_DSN: ""
+      PUBLIC_SENTRY_DSN: ""
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npx svelte-check --tsconfig ./tsconfig.json
+      - run: npm run build

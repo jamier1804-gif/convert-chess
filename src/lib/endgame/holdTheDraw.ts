@@ -81,7 +81,7 @@ export const HOLD_CONFIGS: Record<HoldType, HoldConfig> = {
 export const ALL_HOLD_TYPES: HoldType[] = Object.keys(HOLD_CONFIGS) as HoldType[];
 
 // Which defensive archetypes belong to a coarse endgame category — used by the
-// training pack to run a category-locked Hold the Draw. Queen endings have no
+// adaptive trainer to run a category-locked Hold the Draw. Queen endings have no
 // clean fortress archetype here, so there's no `queen` entry.
 export const HOLD_TYPES_BY_CATEGORY: Partial<Record<'pawn' | 'rook' | 'minor' | 'queen' | 'other', HoldType[]>> = {
   rook: ['philidor_rook_defence', 'passive_vs_active_rook'],

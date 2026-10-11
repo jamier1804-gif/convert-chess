@@ -1158,7 +1158,7 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Convert It` : packDrillId ? "This week's plan · Convert It" : 'Convert It'}</span>
+        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Convert It` : packDrillId ? 'Your focus · Convert It' : 'Convert It'}</span>
         {#if packPlay && (phase === 'playing' || phase === 'round-end')}
           <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if phase === 'playing' || phase === 'round-end'}

@@ -1,28 +1,28 @@
-// The weekly training pack: a fixed set of drills built from the player's own
-// mistakes — endgames they misplayed in their recent games, drills they
-// missed on this site — topped up with drills on their weakest endgame type.
-// Played through /train?pack=current; refreshed when it's a week old.
+// The persisted adaptive focus: the account scan and evidence explaining the
+// player's highest-priority endgame category. The existing drill payload is
+// retained for backwards compatibility with packs already stored in Supabase;
+// new product surfaces send players to the endless category stream instead.
 
 import type { EndgameCategory } from '$lib/endgame/categories';
 import type { Drill } from '$lib/training/drills';
 import type { Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 
-/** Three focused sessions of four positions each. */
+/** Legacy persisted sample size; the live trainer itself is endless. */
 export const PACK_SIZE = 12;
-/** Free accounts get one free week of packs, starting with their first. */
 /** At most this many drills from the player's own games. */
 export const PACK_GAME_SLOTS = 4;
 /** At most this many drills they missed on the site. */
 export const PACK_SITE_SLOTS = 3;
-export const PACK_DAYS = 7;
+/** Re-check the linked public profile after three days. */
+export const FOCUS_REFRESH_DAYS = 3;
 
 export type PackSource = 'game' | 'site' | 'focus';
 export type PackStage = 'replay' | 'pattern' | 'test';
 
 export interface PackDrillMeta {
   source: PackSource;
-  /** The deliberate chapter this position belongs to in the weekly plan. */
+  /** Legacy chapter metadata retained for already-saved drill results. */
   stage?: PackStage;
   category: EndgameCategory;
   /** game: where it came from and what happened. */
@@ -46,7 +46,7 @@ export interface PackResult {
 
 export type PackDiagnosisConfidence = 'low' | 'medium' | 'high';
 
-/** The evidence behind the week's focus, stored with the pack so the product
+/** The evidence behind the current focus, stored with the pack so the product
  * can explain the recommendation instead of presenting an opaque label. */
 export interface PackDiagnosis {
   category: EndgameCategory;

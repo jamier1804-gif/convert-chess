@@ -22,13 +22,10 @@
 		<!-- Flags a likely signed-in visitor (a stored Supabase session, or an
 		     auth redirect in progress) before first paint, so server-rendered
 		     pages can show guests real content instead of a loading skeleton. -->
-		<script>
-			try {
-				var cc = /access_token=/.test(location.hash) || /[?&]code=/.test(location.search);
-				for (var i = 0; !cc && i < localStorage.length; i++) cc = /^sb-.+-auth-token$/.test(localStorage.key(i) || '');
-				if (cc) document.documentElement.classList.add('cc-session');
-			} catch (e) {}
-		</script>
+		<!-- Keep this external: the nonce-based CSP correctly blocks handwritten
+		     inline scripts. It is deliberately synchronous because the class must
+		     be present before the first body paint. -->
+		<script src="/session-hint.js"></script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

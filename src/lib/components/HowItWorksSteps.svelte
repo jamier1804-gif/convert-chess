@@ -18,7 +18,7 @@
     {
       n: '03',
       title: 'Your profile',
-      body: "Your games and training runs feed one weekly plan: replay the mistakes, repair the pattern, then prove it sticks.",
+      body: "Your games reveal the endgame topic costing you most. Train it through a changing mix of drills, then rescan as you play new games.",
       href: '/profile',
       linkLabel: 'See your profile',
     },

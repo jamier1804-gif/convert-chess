@@ -651,7 +651,7 @@
 
 <svelte:head>
   {#if isPack}
-    <title>This week’s plan — ConvertChess</title>
+    <title>Your endgame focus — ConvertChess</title>
   {:else if isReview}
     <title>Review: {reviewLabel} — ConvertChess</title>
     <meta name="description" content="A short review session for concepts you've been missing: {reviewLabel}." />
@@ -698,7 +698,7 @@
         {#if isPack}
           <div class="mastery">
             <div class="m-top">
-              <span class="m-label">{drill && isPack ? packDrillChapter(drill as PackDrill) : "This week's plan"}</span>
+              <span class="m-label">{drill && isPack ? packDrillChapter(drill as PackDrill) : "Your focus"}</span>
               <span class="m-count">{packDone?.done ?? 0} / {packDone?.total ?? 0}</span>
             </div>
             <div class="m-track">
@@ -744,7 +744,7 @@
               {:else if packMeta.source === 'site'}
                 You missed this in {packMeta.mode ?? 'a training mode'}.
               {:else}
-                {CATEGORY_LABEL[packMeta.category]}, this week’s main focus.
+                {CATEGORY_LABEL[packMeta.category]}, your current focus.
               {/if}
             </p>
           {/if}
@@ -757,9 +757,9 @@
 
         {:else if phase === 'pack-done'}
           <div class="mastered-note">
-            <strong>Plan complete.</strong>
+            <strong>Focus session complete.</strong>
             {packDone?.correct ?? 0} of {packDone?.total ?? 0} right.
-            {#if pack}Your next plan is ready {describeWhen(pack.expiresAt)}.{/if}
+            {#if pack}Your focus is checked again {describeWhen(pack.expiresAt)}.{/if}
           </div>
           <a class="btn btn-primary" href="/pack">See your plan →</a>
           <a class="btn btn-ghost" href="/">Back to home</a>

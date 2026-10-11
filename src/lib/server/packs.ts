@@ -1,4 +1,4 @@
-// Training pack storage, shared by the /api/pack endpoints.
+// Adaptive-focus storage, shared by the legacy-named /api/pack endpoints.
 
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';

@@ -2,11 +2,10 @@
 // POST /api/pack { platform?, username?, speeds, weakness, drills } → { pack }
 //
 // The browser builds the drills (the game scan needs its engine); the server
-// checks their shape and stores them with a one-week expiry.
+// checks their shape and stores them with a three-day rescan timestamp.
 //
-// Free accounts get one free week: they can build (and rebuild, e.g. after
-// changing username) during the PACK_DAYS after their first pack, and those
-// packs expire when that week ends. After that a new pack needs Premium.
+// Free accounts get their first diagnosis. Premium accounts can rebuild it
+// from their latest public games every three days.
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -14,7 +13,7 @@ import { requireUser } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { firstPackCreatedAt, latestPack, packsDb, PACK_COLUMNS, toPack } from '$lib/server/packs';
 import { validatePackDiagnosis, validatePackDrills } from '$lib/pack/validate';
-import { PACK_DAYS } from '$lib/pack/types';
+import { FOCUS_REFRESH_DAYS } from '$lib/pack/types';
 import { getEffectiveTier } from '$lib/server/quotas';
 import { asEndgameCategory } from '$lib/endgame/categories';
 import { asPackSpeeds, USERNAME_RE } from '$lib/import';
@@ -26,7 +25,7 @@ export const GET: RequestHandler = async ({ request }) => {
 
 export const POST: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
-  if (!checkRateLimit(`pack:${user.id}`, 10, 60 * 60 * 1000)) throw error(429, 'Too many new packs — try again later.');
+  if (!checkRateLimit(`pack:${user.id}`, 10, 60 * 60 * 1000)) throw error(429, 'Too many focus scans — try again later.');
 
   const body = await request.json().catch(() => null);
   const valid = validatePackDrills(body?.drills);
@@ -40,13 +39,13 @@ export const POST: RequestHandler = async ({ request }) => {
   const username = typeof body?.username === 'string' && USERNAME_RE.test(body.username) ? body.username : null;
 
   const now = new Date();
-  let expiresAt = new Date(now.getTime() + PACK_DAYS * 86_400_000);
+  let expiresAt = new Date(now.getTime() + FOCUS_REFRESH_DAYS * 86_400_000);
   if ((await getEffectiveTier(user.id)) !== 'premium') {
     const first = await firstPackCreatedAt(user.id);
     if (first) {
-      const freeWeekEnds = new Date(first.getTime() + PACK_DAYS * 86_400_000);
-      if (freeWeekEnds <= now) return json({ error: 'premium_required' }, { status: 403 });
-      expiresAt = freeWeekEnds;
+      const freeRefreshEnds = new Date(first.getTime() + FOCUS_REFRESH_DAYS * 86_400_000);
+      if (freeRefreshEnds <= now) return json({ error: 'premium_required' }, { status: 403 });
+      expiresAt = freeRefreshEnds;
     }
   }
 

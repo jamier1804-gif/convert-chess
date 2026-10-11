@@ -58,7 +58,8 @@ over time*, not as an authoritative apply order.
 | `20261008_review_items.sql` | Spaced-repetition review schedule (one row per finished lesson / imported position). |
 | `20261008_email_preferences.sql` | Opt-in email preferences (review reminders). |
 | `20261009_drop_lesson_reviews.sql` | Drops `review_items` and `email_preferences` (lesson reviews removed). |
-| `20261009_training_packs.sql` | Weekly personal training pack (drills from the player's games and site misses). |
+| `20261009_training_packs.sql` | Stores each player's game-derived endgame focus and compatible drill evidence. |
+| `20261011143000_training_focus_refresh.sql` | Moves existing focus refresh timestamps to the three-day cadence. |
 
 ## Going forward
 

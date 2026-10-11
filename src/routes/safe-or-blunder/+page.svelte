@@ -1038,7 +1038,7 @@
       class:reviewing-phase={reviewing}
     >
       <div class="panel-top">
-        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Safe or Blunder?` : packDrillId ? "This week's plan · Safe or Blunder?" : 'Safe or Blunder?'}</span>
+        <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Safe or Blunder?` : packDrillId ? 'Your focus · Safe or Blunder?' : 'Safe or Blunder?'}</span>
         {#if packPlay}
           <span class="pack-drill-count">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if started && !runOver && !loading && !loadError && !packDrillId}

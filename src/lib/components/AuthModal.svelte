@@ -61,8 +61,11 @@
       <div class="divider"><span>or</span></div>
 
       <div class="email-group">
+        <label class="sr-only" for="auth-email">Email address</label>
         <input
+          id="auth-email"
           type="email"
+          autocomplete="email"
           placeholder="your@email.com"
           bind:value={email}
           class="email-input"
@@ -184,6 +187,18 @@
     flex-direction: column;
     gap: 8px;
     margin-bottom: 16px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
   .email-input {
