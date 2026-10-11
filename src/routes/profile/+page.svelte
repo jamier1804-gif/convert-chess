@@ -6,7 +6,7 @@
   import YourGamesSection from '$lib/components/YourGamesSection.svelte';
   import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
-  import { loadUserTier, isPremium } from '$lib/stores/tier';
+  import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
   import { onMount } from 'svelte';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
@@ -200,7 +200,9 @@
          Free users still see the upgrade pitch here (primary conversion
          surface). Premium users get their management strip on /account
          instead, so the profile stays clean for happy paying customers. -->
-    {#if !$isPremium}
+    <!-- Wait for the tier to load: before that everyone reads as Free, so
+         Premium users saw the upgrade card flash up and vanish. -->
+    {#if $tierState.loaded && !$isPremium}
       <SubscriptionSection />
     {/if}
 
