@@ -157,6 +157,11 @@ function squaresToFen(pieces: { square: string; piece: string; color: 'w' | 'b' 
   return `${ranks.join('/')} ${turn} - - 0 1`;
 }
 
+/** True when the side to move has a move that checkmates at once. */
+export function hasMateInOne(game: Chess): boolean {
+  return game.moves({ verbose: true }).some((m) => m.san.endsWith('#'));
+}
+
 export function generateEndgamePosition(
   type: EndgameType,
   defenderPiece: DefenderPiece | null = null,
@@ -255,6 +260,10 @@ export function generateEndgamePosition(
     // too — legal, but a jarring way to start a round the player is meant
     // to be the aggressor in. Reject and retry.
     if (game.isCheckmate() || game.isStalemate() || game.inCheck()) continue;
+
+    // A mate in one isn't a round, it's a gift. Reject any position where
+    // one of White's first moves already mates.
+    if (hasMateInOne(game)) continue;
 
     // A defender piece that spawns capturable for free on move one isn't
     // defending anything — it just hands White a free trade and makes the

@@ -94,10 +94,9 @@ export const GAMES: GameDef[] = [
     objective: 'Checkmate the lone king as fast as you can.',
     format: '10 rounds · speed run',
     rules: [
-      'You have king + queen and/or rook(s); the lone king defends optimally, so you have to actually know the technique.',
-      'Checkmate it as fast as possible — the clock and your move count both count.',
-      'Ten rounds, no two alike — queen, rook, two rooks, or rook and queen together.',
-      'From round 6 the lone king gets a knight, bishop, or rook of its own to hide behind. Blow the move cap and the round scores zero.',
+      'Checkmate the king. Faster and in fewer moves scores more.',
+      'Ten rounds with a queen, rook, or both.',
+      'From round 6 the king has a piece to defend with.',
     ],
     accent: ACCENT.crimson,
     icon: ICONS.crown,

@@ -20,7 +20,9 @@
     best_combo: number | null;
   }
 
-  let period: 'weekly' | 'alltime' = 'weekly';
+  // All-time only, like /leaderboard: a weekly view looks empty with a small
+  // player base. The API still accepts 'weekly'/'daily'.
+  const period = 'alltime';
   let entries: Entry[] = [];
   let userRank: number | null = null;
   let userBest: number | null = null;
@@ -56,12 +58,6 @@
     }
   }
 
-  function setPeriod(p: 'weekly' | 'alltime') {
-    if (p === period) return;
-    period = p;
-    load();
-  }
-
   // Reload on mount and whenever the parent bumps reloadKey.
   onMount(load);
   let firstRun = true;
@@ -76,10 +72,7 @@
 <div class="lb" style="--accent: {accent}">
   <div class="lb-head">
     <span class="lb-title">Leaderboard</span>
-    <div class="lb-toggle">
-      <button class:on={period === 'weekly'} on:click={() => setPeriod('weekly')}>Weekly</button>
-      <button class:on={period === 'alltime'} on:click={() => setPeriod('alltime')}>All-time</button>
-    </div>
+    <span class="lb-period">All-time</span>
   </div>
 
   {#if loading}
@@ -129,13 +122,8 @@
 <style>
   .lb { width: 100%; display: flex; flex-direction: column; gap: 8px; text-align: left; }
   .lb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .lb-period { font-size: 0.7rem; font-weight: 700; color: #8f8c85; }
   .lb-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; }
-  .lb-toggle { display: flex; gap: 2px; background: #121110; border: 1px solid #232220; border-radius: 8px; padding: 2px; }
-  .lb-toggle button {
-    font-size: 0.66rem; font-weight: 800; color: #888; background: transparent; border: none;
-    padding: 4px 9px; border-radius: 6px; cursor: pointer; transition: background 0.15s, color 0.15s;
-  }
-  .lb-toggle button.on { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 
   .lb-list { display: flex; flex-direction: column; gap: 3px; }
   .lb-row {

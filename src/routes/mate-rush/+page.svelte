@@ -6,7 +6,11 @@
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getTablebaseAll, type TablebaseCategory } from '$lib/engine/tablebase';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { userName, avatarPiece, boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
+  import { Chess } from 'chess.js';
+  import { userName, avatarPiece, boardTheme, pieceSet } from '$lib/stores/progress';
+  import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
+  import { lichessAnalysisUrl } from '$lib/chess/lichess';
+  import LichessButton from '$lib/components/LichessButton.svelte';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
@@ -42,7 +46,7 @@
   const BOT_MOVETIME_MS = 100;
   const DEFENDER_PIECE_LABEL: Record<DefenderPiece, string> = { n: 'knight', b: 'bishop', r: 'rook' };
 
-  type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
+  type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
 
   interface RoundResult {
@@ -52,7 +56,12 @@
     elapsedMs: number;
     moveCount: number;
     score: number;
+    // The round as played, for the review board: fens[0] is the start,
+    // fens[i + 1] the position after history[i].
+    history: HistoryMove[];
+    fens: string[];
   }
+  interface HistoryMove { san: string; uci: string; }
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
@@ -72,7 +81,6 @@
   let roundResults: RoundResult[] = [];
   let totalScore = 0;
   let bestScore = 0;
-  let lastGain = 0;
   let isNewBest = false;
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
   let sessionToken: string | null = null;
@@ -87,6 +95,8 @@
   let boardLocked = false;
   let roundOutcome: RoundOutcome | null = null;
   let lastRoundScore = 0;
+  let roundHistory: HistoryMove[] = [];
+  let roundFens: string[] = [];
   let roundContentId = '';
   let roundCategory: EndgameCategory | null = null;
 
@@ -169,21 +179,31 @@
 
     moveCount = 0;
     roundOutcome = null;
+    roundHistory = [];
+    roundFens = [engine.getFen()];
     boardLocked = false;
     roundStartMs = Date.now();
     elapsedMs = 0;
     liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
   }
 
+  function sanFor(fen: string, from: string, to: string): string {
+    try { return new Chess(fen).move({ from, to, promotion: 'q' })?.san ?? ''; } catch { return ''; }
+  }
+
   function onUserMove(orig: string, dest: string) {
+    if (phase === 'review') { onAnalysisMove(orig, dest); return; }
     if (phase !== 'playing' || boardLocked || !currentConfig) return;
 
     const fenBefore = engine.getFen();
+    const san = sanFor(fenBefore, orig, dest);
     const ok = engine.applyMoveToGame(orig, dest);
     if (!ok) return;
     engine.syncBoard([orig as any, dest as any]);
     playMoveSound(fenBefore, orig, dest);
     moveCount += 1;
+    roundHistory = [...roundHistory, { san, uci: orig + dest }];
+    roundFens = [...roundFens, engine.getFen()];
 
     if (engine.isCheckmate()) {
       finishRound('mated');
@@ -255,6 +275,19 @@
       ? playerStillHasForcedWin(tablebase.category, false)
       : null;
     if (beforeBotVerdict === false || !whiteHasMatingPiece(fenAtRequest)) {
+      // The round ends before the reply is played, but the review should
+      // still show the move that punishes the slip — record it off-board.
+      const reply = tablebase?.moves?.[0]?.uci;
+      if (reply) {
+        const scratch = new Chess(fenAtRequest);
+        try {
+          const mv = scratch.move({ from: reply.slice(0, 2), to: reply.slice(2, 4), promotion: reply[4] ?? 'q' });
+          if (mv) {
+            roundHistory = [...roundHistory, { san: mv.san, uci: reply }];
+            roundFens = [...roundFens, scratch.fen()];
+          }
+        } catch { /* review just ends on the player's move */ }
+      }
       resumeClockAfterBotThink();
       finishRound('drawn');
       return;
@@ -292,6 +325,7 @@
     const from = uci.slice(0, 2);
     const to = uci.slice(2, 4);
     const fenBefore = engine.getFen();
+    const botSan = sanFor(fenBefore, from, to);
     const applied = engine.applyMoveToGame(from, to);
     if (!applied) {
       // A malformed/stale engine reply should never leave the board
@@ -303,6 +337,8 @@
     }
     engine.syncBoard([from as any, to as any]);
     playMoveSound(fenBefore, from, to);
+    roundHistory = [...roundHistory, { san: botSan, uci }];
+    roundFens = [...roundFens, engine.getFen()];
 
     // The bot's best defensive move may be to grab an undefended piece —
     // a completely legitimate escape if it kills the forced win. The child
@@ -348,7 +384,10 @@
     lastRoundScore = score;
     roundResults = [
       ...roundResults,
-      { type: currentType!, defenderPiece: currentDefenderPiece, outcome, elapsedMs: finalElapsed, moveCount, score },
+      {
+        type: currentType!, defenderPiece: currentDefenderPiece, outcome, elapsedMs: finalElapsed, moveCount, score,
+        history: roundHistory, fens: roundFens,
+      },
     ];
     totalScore += score;
 
@@ -389,8 +428,6 @@
   // progress hasn't finished, so it never contributed), so this never
   // credits an unfinished round.
   function finalizeRun() {
-    lastGain = Math.min(45, Math.round(totalScore / 24));
-    if (lastGain > 0) addRatingGain(lastGain);
     saveStat();
     if (totalScore > 0) submitScore();
   }
@@ -447,6 +484,194 @@
     }
   }
 
+  // ── Review: step through a finished round with engine analysis ──────
+  // Same idea as Convert It's analysis board: the real game as played, an
+  // eval for every position, badges on your moves, and both sides movable
+  // to try other lines. Every position here is winning, so moves are graded
+  // by how much longer they make the mate, not by a pawn score.
+  type MoveQuality = 'blunder' | 'mistake' | 'inaccuracy' | 'good' | 'best';
+  interface MoveAnnotation { origin: string; dest: string; quality: MoveQuality; bestUci: string | null }
+  const QUALITY_LABEL: Record<MoveQuality, string> = {
+    best: 'Best move',
+    good: 'Good move',
+    inaccuracy: 'Inaccuracy: a slower mate',
+    mistake: 'Mistake: a much slower mate',
+    blunder: 'Blunder: the mate is gone',
+  };
+
+  let reviewIdx: number | null = null;
+  let reviewRound: RoundResult | null = null;
+  let analysisFens: string[] = [];
+  let analysisSans: string[] = [];
+  let analysisIndex = 0;
+  let analysisEval: PositionEvalResult | null = null;
+  let analysisEvalPending = false;
+  let analysisEvalToken = 0;
+  let moveAnnotations: (MoveAnnotation | null)[] = [];
+  let annotationToken = 0;
+  const evalCache = new Map<string, PositionEvalResult>();
+
+  $: reviewLichessUrl = reviewRound
+    ? lichessAnalysisUrl(reviewRound.fens[0], reviewRound.history.map((m) => m.san), { event: 'ConvertChess · Mate Rush', orientation: 'white' })
+    : null;
+  $: currentAnnotation = phase === 'review' ? annotationAt(analysisIndex, moveAnnotations, analysisSans) : null;
+  $: if (phase === 'review') showAnnotation(currentAnnotation);
+  $: evalBarBlackHeightPct = analysisEval?.whiteCp == null ? 50 : Math.max(5, Math.min(95, 50 - analysisEval.whiteCp / 20));
+  $: evalLabel = describeEval(analysisEval, analysisEvalPending);
+  $: evalBarLabel = shortEval(analysisEval, analysisEvalPending);
+
+  function describeEval(ev: PositionEvalResult | null, pending: boolean): string {
+    if (pending) return 'Analysing…';
+    if (!ev) return 'No evaluation';
+    if (ev.mateInN === 0) return 'Checkmate';
+    if (ev.mateInN != null) return ev.mateInN > 0 ? `White mates in ${ev.mateInN}` : `Black mates in ${-ev.mateInN}`;
+    if (ev.exact && ev.whiteCp === 0) return 'Draw';
+    if (ev.whiteCp == null) return 'No evaluation';
+    return `${ev.whiteCp > 0 ? '+' : ''}${(ev.whiteCp / 100).toFixed(1)}`;
+  }
+
+  function shortEval(ev: PositionEvalResult | null, pending: boolean): string {
+    if (pending) return '…';
+    if (!ev) return '—';
+    if (ev.mateInN === 0) return '#';
+    if (ev.mateInN != null) return `${ev.mateInN < 0 ? '-' : ''}M${Math.abs(ev.mateInN)}`;
+    if (ev.whiteCp == null) return '—';
+    if (Math.abs(ev.whiteCp) >= 2000) return ev.whiteCp > 0 ? 'M' : '-M';
+    return `${ev.whiteCp > 0 ? '+' : ''}${(ev.whiteCp / 100).toFixed(1)}`;
+  }
+
+  // Game-over positions have no engine move to ask about.
+  async function evalFor(fen: string, movetimeMs: number): Promise<PositionEvalResult | null> {
+    const game = new Chess(fen);
+    if (game.isCheckmate()) return { uci: null, whiteCp: game.turn() === 'b' ? 100000 : -100000, exact: true, dtz: null, mateInN: 0 };
+    if (game.isDraw() || game.isStalemate()) return { uci: null, whiteCp: 0, exact: true, dtz: null, mateInN: null };
+    const cached = evalCache.get(fen);
+    if (cached) return cached;
+    if (!stockfish) return null;
+    const ev = await evalPosition(fen, stockfish, { movetimeMs });
+    evalCache.set(fen, ev);
+    return ev;
+  }
+
+  function stillWinning(ev: PositionEvalResult): boolean {
+    return ev.mateInN != null ? ev.mateInN >= 0 : (ev.whiteCp ?? 0) >= 300;
+  }
+
+  function gradeMove(uci: string, before: PositionEvalResult | null, after: PositionEvalResult | null): MoveAnnotation | null {
+    if (!before || !after) return null;
+    const origin = uci.slice(0, 2);
+    const dest = uci.slice(2, 4);
+    const bestUci = before.uci;
+    if (!stillWinning(after)) return { origin, dest, quality: 'blunder', bestUci };
+    if (uci === bestUci) return { origin, dest, quality: 'best', bestUci };
+    if (before.mateInN != null && before.mateInN > 0 && after.mateInN != null) {
+      // A perfect move takes the mate from N to N - 1.
+      const slower = after.mateInN - (before.mateInN - 1);
+      if (slower <= 0) return { origin, dest, quality: 'best', bestUci };
+      if (slower <= 1) return { origin, dest, quality: 'good', bestUci };
+      if (slower <= 3) return { origin, dest, quality: 'inaccuracy', bestUci };
+      return { origin, dest, quality: 'mistake', bestUci };
+    }
+    return { origin, dest, quality: 'good', bestUci };
+  }
+
+  // Grades the player's moves (even plies), newest first so the end of the
+  // round, where most slips happen, fills in first.
+  async function classifyRound(round: RoundResult) {
+    const token = ++annotationToken;
+    moveAnnotations = round.history.map(() => null);
+    const evals: (PositionEvalResult | null | undefined)[] = round.fens.map(() => undefined);
+    const tryGrade = () => {
+      let changed = false;
+      for (let i = 0; i < round.history.length; i += 2) {
+        if (moveAnnotations[i] || evals[i] === undefined || evals[i + 1] === undefined) continue;
+        const a = gradeMove(round.history[i].uci, evals[i] ?? null, evals[i + 1] ?? null);
+        if (a) { moveAnnotations[i] = a; changed = true; }
+      }
+      if (changed) moveAnnotations = moveAnnotations;
+    };
+    for (let i = round.fens.length - 1; i >= 0; i--) {
+      if (token !== annotationToken) return;
+      try { evals[i] = await evalFor(round.fens[i], 350); } catch { evals[i] = null; }
+      if (token !== annotationToken) return;
+      tryGrade();
+    }
+  }
+
+  function annotationAt(index: number, annotations: (MoveAnnotation | null)[], sans: string[]): MoveAnnotation | null {
+    const ply = index - 1;
+    const history = reviewRound?.history ?? [];
+    if (ply < 0 || ply >= history.length || sans[ply] !== history[ply].san) return null;
+    return annotations[ply] ?? null;
+  }
+
+  function showAnnotation(a: MoveAnnotation | null) {
+    engine.setMoveAnnotation(a?.origin ?? null, a?.dest ?? null, a?.quality ?? null);
+    const best = a && a.bestUci && ['blunder', 'mistake', 'inaccuracy'].includes(a.quality) ? a.bestUci : null;
+    engine.setAutoArrows(best ? [{ orig: best.slice(0, 2), dest: best.slice(2, 4), brush: 'g' }] as any : []);
+  }
+
+  async function refreshEval(fen: string) {
+    const token = ++analysisEvalToken;
+    analysisEvalPending = true;
+    let ev: PositionEvalResult | null = null;
+    try { ev = await evalFor(fen, 500); } catch { ev = null; }
+    if (token !== analysisEvalToken) return;
+    analysisEval = ev;
+    analysisEvalPending = false;
+  }
+
+  function loadAnalysisPosition(index: number) {
+    analysisIndex = Math.max(0, Math.min(index, analysisFens.length - 1));
+    const fen = analysisFens[analysisIndex];
+    engine.loadFen(fen);
+    engine.syncBoard();
+    void refreshEval(fen);
+  }
+
+  function onAnalysisMove(orig: string, dest: string) {
+    const fenBefore = engine.getFen();
+    const san = sanFor(fenBefore, orig, dest);
+    if (!san || !engine.applyMoveToGame(orig, dest)) return;
+    engine.syncBoard([orig as any, dest as any]);
+    playMoveSound(fenBefore, orig, dest);
+    const fen = engine.getFen();
+    analysisFens = [...analysisFens.slice(0, analysisIndex + 1), fen];
+    analysisSans = [...analysisSans.slice(0, analysisIndex), san];
+    analysisIndex += 1;
+    void refreshEval(fen);
+  }
+
+  async function openReview(i: number) {
+    const round = roundResults[i];
+    if (!round || round.fens.length === 0) return;
+    reviewIdx = i;
+    reviewRound = round;
+    phase = 'review';
+    await tick();
+    analysisFens = [...round.fens];
+    analysisSans = round.history.map((m) => m.san);
+    engine.cancelPremove();
+    engine.setOrientation('white');
+    engine.setAnalysisMode(true);
+    loadAnalysisPosition(analysisFens.length - 1);
+    void classifyRound(round);
+  }
+
+  function closeReview() {
+    annotationToken += 1;
+    analysisEvalToken += 1;
+    stockfish?.stop();
+    engine.setAnalysisMode(false);
+    engine.setMoveAnnotation(null, null, null);
+    engine.setAutoArrows([]);
+    engine.lockBoard();
+    reviewIdx = null;
+    reviewRound = null;
+    analysisEval = null;
+    phase = 'results';
+  }
+
   function outcomeLabel(o: RoundOutcome): string {
     if (o === 'mated') return 'Checkmate!';
     if (o === 'capped') return 'Too slow';
@@ -483,13 +708,11 @@
     <GameResult
       game={mrGame}
       title="{matedCount} of {ROUNDS} mated"
-      subtitle="{totalScore} total points{lastGain > 0 ? ` · +${lastGain} rating` : ''}"
+      subtitle="{totalScore} total points"
       newBest={isNewBest}
       stats={[
         { label: 'Score', value: String(totalScore), sub: 'total points' },
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
-        { label: 'Mated', value: `${matedCount}/${ROUNDS}`, sub: 'rounds' },
-        { label: 'Rating', value: lastGain > 0 ? `+${lastGain}` : '—', sub: 'this run' },
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
@@ -498,9 +721,10 @@
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">
+        <p class="mr-review-tip">Tap a round to replay it with engine analysis.</p>
         <div class="mr-result-table">
           {#each roundResults as r, i}
-            <div class="mr-result-row">
+            <button type="button" class="mr-result-row" on:click={() => openReview(i)} aria-label="Review round {i + 1}">
               <span class="mr-rr-idx">{i + 1}</span>
               <span class="mr-rr-type">
                 {ENDGAME_CONFIGS[r.type].label}{r.defenderPiece ? ` + ${DEFENDER_PIECE_LABEL[r.defenderPiece]}` : ''}
@@ -509,7 +733,8 @@
                 {outcomeLabel(r.outcome)}
               </span>
               <span class="mr-rr-score">+{r.score}</span>
-            </div>
+              <span class="mr-rr-go" aria-hidden="true">›</span>
+            </button>
           {/each}
         </div>
         <ArcadeLeaderboard mode="mate-rush" accent={mrGame.accent} {reloadKey} />
@@ -521,7 +746,16 @@
 
   <div class="arena-grid">
     <div class="arena-board-container">
-      <div class="board-wrapper">
+      {#if phase === 'review'}
+        <div class="mr-eval-bar-wrap">
+          <div class="mr-eval-bar-track">
+            <div class="mr-eval-bar-mid"></div>
+            <div class="mr-eval-bar-fill-black" style="height: {evalBarBlackHeightPct}%"></div>
+          </div>
+          <div class="mr-eval-bar-cp">{evalBarLabel}</div>
+        </div>
+      {/if}
+      <div class="board-wrapper" class:reviewing={phase === 'review'}>
         <div
           class="board-square"
           class:pieces-custom={$pieceSet === 'custom'}
@@ -539,17 +773,15 @@
         <span class="header-label">Mate Rush</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="mr-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+        {:else if phase === 'review' && reviewIdx !== null}
+          <span class="mr-round-tag">Reviewing round {reviewIdx + 1}</span>
         {/if}
       </div>
 
       {#if phase === 'lobby'}
         <p class="mr-intro">
-          Checkmate the lone king as fast as you can. Ten rounds, no two
-          alike — queen, rook, two rooks, or rook and queen together.
-          Rounds 1-5 it's just the lone king; from round 6 it isn't alone
-          anymore — a knight, bishop, or rook of its own to hide behind and
-          block checks with. Dawdle past the move cap and the round scores
-          zero.
+          Checkmate the king as fast as you can. Ten rounds; from round 6 it
+          has a piece to defend with.
         </p>
         {#if bestScore > 0}
           <div class="mr-best-row">Best run <strong>{bestScore}</strong></div>
@@ -590,6 +822,33 @@
         <button class="mr-primary" on:click={nextRound}>
           {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
         </button>
+
+      {:else if phase === 'review' && reviewRound}
+        <div class="mr-outcome" class:good={reviewRound.outcome === 'mated'} class:bad={reviewRound.outcome !== 'mated'}>
+          {outcomeLabel(reviewRound.outcome)}
+        </div>
+        <p class="mr-review-type">
+          {ENDGAME_CONFIGS[reviewRound.type].label}{reviewRound.defenderPiece ? ` + ${DEFENDER_PIECE_LABEL[reviewRound.defenderPiece]}` : ''}
+        </p>
+        <div class="mr-eval-readout">{evalLabel}</div>
+        {#if currentAnnotation}
+          <p class="mr-quality mr-q-{currentAnnotation.quality}">{QUALITY_LABEL[currentAnnotation.quality]}</p>
+        {/if}
+        <div class="mr-seq-nav">
+          <button class="mr-seq-btn" on:click={() => loadAnalysisPosition(analysisIndex - 1)} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>
+          <span class="mr-seq-label">
+            {#if analysisIndex === 0}
+              Starting position
+            {:else}
+              Move {analysisIndex}/{analysisSans.length}: <strong>{analysisSans[analysisIndex - 1]}</strong>
+            {/if}
+          </span>
+          <button class="mr-seq-btn" on:click={() => loadAnalysisPosition(analysisIndex + 1)} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
+        </div>
+        <p class="mr-analysis-hint">Move either side to test another line.</p>
+        {#if reviewLichessUrl}<LichessButton href={reviewLichessUrl} />{/if}
+        <div class="mr-spacer"></div>
+        <button class="mr-primary" on:click={closeReview}>Back to results</button>
       {/if}
     </div>
   </div>
@@ -615,6 +874,9 @@
   .board-wrapper { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; min-height: 0; }
   .board-square { height: 100%; aspect-ratio: 1 / 1; position: relative; }
   .board-el { position: absolute; inset: 0; }
+  /* With the eval bar beside it, the board sizes by width so the pair fits. */
+  .board-wrapper.reviewing { min-width: 0; }
+  .board-wrapper.reviewing .board-square { height: auto; width: 100%; max-height: 100%; }
   .arena-panel {
     background: #161512; display: flex; flex-direction: column;
     padding: 20px; gap: 14px; overflow-y: auto; height: 85vh;
@@ -690,10 +952,58 @@
 
   .mr-result-table { display: flex; flex-direction: column; gap: 4px; }
   .mr-result-row {
-    display: grid; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center;
+    display: grid; grid-template-columns: 20px 1fr auto auto 12px; gap: 8px; align-items: center;
+    width: 100%; text-align: left; font-family: inherit; cursor: pointer;
     background: #100f0d; border: 1px solid #26241f; border-radius: 8px; padding: 8px 10px;
-    font-size: 0.8rem;
+    font-size: 0.8rem; transition: border-color 0.15s, background 0.15s;
   }
+  .mr-result-row:hover, .mr-result-row:focus-visible {
+    outline: none; border-color: #fb718566; background: #17130f;
+  }
+  .mr-rr-go { color: #fb7185; font-size: 1rem; font-weight: 800; line-height: 1; }
+  .mr-review-tip { margin: 0 0 8px; color: #9a978f; font-size: 0.78rem; text-align: center; }
+
+  /* Review mode */
+  .mr-review-type { margin: -4px 0 0; color: #9a978f; font-size: 0.82rem; text-align: center; }
+  .mr-eval-readout {
+    align-self: center; padding: 6px 14px; border-radius: 999px;
+    background: #100f0d; border: 1px solid #2c2a25;
+    color: #f2f0ec; font-size: 0.95rem; font-weight: 800;
+  }
+  .mr-quality { margin: 0; text-align: center; font-size: 0.85rem; font-weight: 800; }
+  .mr-q-best, .mr-q-good { color: #6fce4f; }
+  .mr-q-inaccuracy { color: #f5c542; }
+  .mr-q-mistake { color: #fb923c; }
+  .mr-q-blunder { color: #ef4444; }
+  .mr-seq-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px; border-radius: 10px; background: #100f0d; border: 1px solid #26241f;
+  }
+  .mr-seq-btn {
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid #34322e;
+    background: #1d1b18; color: #e6e3db; font-size: 1.2rem; cursor: pointer;
+  }
+  .mr-seq-btn:disabled { opacity: 0.35; cursor: default; }
+  .mr-seq-label { color: #b5b1a8; font-size: 0.85rem; text-align: center; }
+  .mr-seq-label strong { color: #fff; }
+  .mr-analysis-hint { margin: 0; color: #7d7a73; font-size: 0.76rem; text-align: center; }
+
+  /* Eval bar beside the board while reviewing (same look as Convert It). */
+  .mr-eval-bar-wrap {
+    flex-shrink: 0; align-self: stretch; display: flex; flex-direction: column; align-items: center;
+    gap: 6px; width: 42px; padding: 4px 0; margin-right: 14px;
+  }
+  .mr-eval-bar-track {
+    flex: 1; width: 100%; background: #f0ede8; border-radius: 4px; overflow: hidden;
+    display: flex; flex-direction: column; position: relative; border: 1px solid #5a574c;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.4);
+  }
+  .mr-eval-bar-fill-black { background: #2b2a26; width: 100%; transition: height 0.5s cubic-bezier(0.4,0,0.2,1); }
+  .mr-eval-bar-mid {
+    position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+    background: rgba(251,113,133,0.6); z-index: 1; pointer-events: none;
+  }
+  .mr-eval-bar-cp { font-size: 0.72rem; font-weight: 800; color: #d8d6cf; white-space: nowrap; text-align: center; }
   .mr-rr-idx { color: #7a776f; font-weight: 700; }
   .mr-rr-type { color: #cfc9bb; }
   .mr-rr-outcome.good { color: #6fce4f; }
@@ -762,6 +1072,10 @@
     .round-end-panel .mr-round-score { font-size: 1.3rem; line-height: 1; }
     .round-end-panel .mr-spacer { display: none; }
     .round-end-panel .mr-primary { padding: 8px 12px; font-size: 0.82rem; }
+    .mr-eval-bar-wrap { width: 26px; gap: 4px; margin-right: 8px; }
+    .mr-eval-bar-cp { font-size: 0.62rem; }
+    .mr-analysis-hint { display: none; }
+    .mr-seq-btn { width: 32px; height: 32px; }
   }
 
   @media (max-width: 640px) {
