@@ -18,6 +18,12 @@ const parseUci = (uci?: string) => {
 
 export function createTrainerEngine() {
   const game = new Chess();
+  // Until a mode loads its position, the board is drawn empty. Chess.js and
+  // Chessground both default to the starting position, which flashed all 32
+  // pieces while a drill was loading.
+  let positionLoaded = false;
+  const EMPTY_FEN = '8/8/8/8/8/8/8/8';
+  const boardFen = () => (positionLoaded ? game.fen() : EMPTY_FEN);
   let cg: Api | null = null;
   let mounted = false;
 
@@ -104,6 +110,7 @@ export function createTrainerEngine() {
     onSelect?: (square: string) => void,
   ) {
     cg = Chessground(el, {
+      fen: boardFen(),
       orientation: userColor,
       animation: { enabled: true, duration: 200 },
       draggable: {
@@ -178,6 +185,7 @@ export function createTrainerEngine() {
 
   function loadFen(fen: string) {
   game.load(fen);
+  positionLoaded = true;
   if (cg) cg.set({ lastMove: [] });
   // Don't call syncBoard here - caller is responsible
 }
@@ -279,7 +287,7 @@ export function createTrainerEngine() {
   function syncBoard(lastMove?: [Key, Key]) {
     if (!cg) return;
     cg.set({
-      fen: game.fen(),
+      fen: boardFen(),
       turnColor: game.turn() === 'w' ? 'white' : 'black',
       check: game.inCheck() ? (game.turn() === 'w' ? 'white' : 'black') : false,
       movable: {
