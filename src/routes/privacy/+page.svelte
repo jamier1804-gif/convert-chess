@@ -25,7 +25,7 @@
   <main class="content">
     <header class="page-head">
       <h1>Privacy Policy</h1>
-      <p class="page-sub">Last updated 27 September 2026</p>
+      <p class="page-sub">Last updated 12 October 2026</p>
     </header>
 
     <section class="card">
@@ -86,6 +86,12 @@
         queued events from this browser, and leaves essential storage untouched. We do not use
         advertising networks or sell this information.
       </p>
+      <p>
+        With analytics on, we also use Google Analytics to measure visits and page views. It sets
+        Google’s <code>_ga</code> cookies and sends usage data to Google. Advertising features and
+        Google signals are turned off, and nothing from Google loads until you choose analytics
+        “on”. Turning analytics off stops Google Analytics and clears its cookies.
+      </p>
       <div class="consent-toggle">
         {#if consent === 'accepted'}
           <span class="consent-status">Analytics: <strong>on</strong>.</span>
@@ -101,7 +107,7 @@
       <h2>Who we share it with</h2>
       <ul>
         <li><strong>Supabase</strong> — database, authentication, file storage and account data.</li>
-        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”.</li>
+        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and Google Analytics, only if you turn analytics on.</li>
         <li><strong>Render and Cloudflare</strong> — application hosting, delivery, security and network logs.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
         <li><strong>Resend</strong> — administrative and account emails.</li>

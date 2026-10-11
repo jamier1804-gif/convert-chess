@@ -14,6 +14,7 @@
   import { pushToast } from '$lib/stores/toast';
   import { get as getStore } from 'svelte/store';
   import { track, identify } from '$lib/analytics';
+  import { initGoogleAnalytics } from '$lib/googleAnalytics';
   import '$lib/styles/theme.css';
 
   let { children } = $props();
@@ -21,6 +22,8 @@
   let unsubscribeAuth = () => {};
 
   onMount(() => {
+    initGoogleAnalytics();
+
     // Daily streak toast — once per calendar day, only once there's an
     // actual streak (2+) worth calling out. loginDates already includes
     // today by the time this runs (progress.ts records it at import time).

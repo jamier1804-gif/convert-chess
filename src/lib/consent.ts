@@ -34,6 +34,10 @@ export function setAnalyticsConsent(state: 'accepted' | 'declined'): void {
       } catch { /* not running in a browser */ }
       try { window.dispatchEvent(new CustomEvent('cc:analytics-withdrawn')); }
       catch { /* not running in a browser */ }
+    } else {
+      // Lets Google Analytics load mid-visit ($lib/googleAnalytics.ts).
+      try { window.dispatchEvent(new CustomEvent('cc:analytics-granted')); }
+      catch { /* not running in a browser */ }
     }
   } catch {
     // storage disabled — the banner will just keep reappearing, which is

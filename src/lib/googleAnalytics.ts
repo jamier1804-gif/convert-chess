@@ -1,0 +1,78 @@
+// Google Analytics 4, loaded only for visitors who turn analytics on.
+//
+// Nothing from Google is requested until consent is 'accepted' (see
+// $lib/consent.ts). The tag is injected from this bundled module rather than
+// an inline snippet in app.html, because the site's CSP only allows scripts
+// from 'self' and www.googletagmanager.com (see svelte.config.js).
+//
+// Page views: SvelteKit navigates without full reloads, so GA4's enhanced
+// measurement option "Page changes based on browser history events" must
+// stay on in the GA data stream settings — it records each route change.
+//
+// Withdrawing consent disables the tag for the rest of the visit and clears
+// Google's _ga cookies.
+
+import { getAnalyticsConsent } from './consent';
+
+export const GA_MEASUREMENT_ID = 'G-WK1Q3VXZ8V';
+
+type GtagWindow = Window & {
+  dataLayer?: unknown[];
+  gtag?: (...args: unknown[]) => void;
+  [key: `ga-disable-${string}`]: boolean | undefined;
+};
+
+let loaded = false;
+
+function load(): void {
+  const w = window as unknown as GtagWindow;
+  w[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+  if (loaded) return;
+  loaded = true;
+
+  w.dataLayer = w.dataLayer || [];
+  // gtag must push the real `arguments` object, not an array copy.
+  w.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    w.dataLayer!.push(arguments);
+  };
+  w.gtag('consent', 'default', {
+    analytics_storage: 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  w.gtag('js', new Date());
+  w.gtag('config', GA_MEASUREMENT_ID, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  document.head.appendChild(script);
+}
+
+function clearGoogleCookies(): void {
+  const host = location.hostname;
+  const domains = ['', host, `.${host}`, `.${host.replace(/^www\./, '')}`];
+  for (const raw of document.cookie.split(';')) {
+    const name = raw.split('=')[0].trim();
+    if (name !== '_ga' && !name.startsWith('_ga_')) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+    }
+  }
+}
+
+/** Call once on app start. Loads GA now if consent is already given, and follows later changes. */
+export function initGoogleAnalytics(): void {
+  if (import.meta.env.DEV) return;
+  if (getAnalyticsConsent() === 'accepted') load();
+  window.addEventListener('cc:analytics-granted', load);
+  window.addEventListener('cc:analytics-withdrawn', () => {
+    (window as unknown as GtagWindow)[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+    clearGoogleCookies();
+  });
+}
