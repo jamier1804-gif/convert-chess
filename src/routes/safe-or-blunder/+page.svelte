@@ -1173,10 +1173,10 @@
   .heart { width: 20px; height: 20px; fill: #ef4444; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); transition: fill 0.2s, opacity 0.2s; }
   .heart.lost { fill: #333; filter: none; opacity: 0.6; }
 
-  /* Put the decision before the run summary while a question is active. */
+  /* Score, lives and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
-  .question-phase .question-section { order: 1; }
-  .question-phase .run-hud { order: 2; }
+  .question-phase .run-hud { order: 1; }
+  .question-phase .question-section { order: 2; }
   .question-phase .stats-footer { order: 3; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
@@ -1721,7 +1721,9 @@
     .arena-panel.refutation-phase { padding: 9px 10px; gap: 5px; overflow-y: auto; }
     .question-phase .panel-top,
     .refutation-phase .panel-top { padding-bottom: 5px; }
-    .question-phase .question-section { flex: 0; gap: 5px; }
+    /* The panel sits above the board here: push the question to the panel's
+       bottom so the Safe/Blunder buttons land right on top of the board. */
+    .question-phase .question-section { flex: 0; gap: 5px; margin-top: auto; }
     .question-phase .timer-bar { margin-bottom: 4px; }
     .question-phase .question-heading { font-size: 1.05rem; }
     .question-phase .answer-buttons { gap: 6px; margin-top: 0; }
