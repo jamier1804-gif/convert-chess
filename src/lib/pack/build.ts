@@ -3,9 +3,9 @@
 // where the inputs come from.
 
 import { Chess } from 'chess.js';
-import { ENDGAME_CATEGORIES, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
-import type { ReplayableEndgame } from '$lib/import/types';
-import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
+import { CATEGORY_LABEL, ENDGAME_CATEGORIES, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
+import type { EndgameSweepCandidate, ReplayableEndgame } from '$lib/import/types';
+import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDiagnosis, type PackDrill, type PackSource, type TrainingPack } from './types';
 
 /** Engine drills from games use the same tight cap as /train sessions. */
 const GAME_MOVE_CAP = 24;
@@ -20,6 +20,121 @@ export function pickWeakness(categories: readonly EndgameCategory[], fallback: E
     if (n > 0 && (best === null || n > (counts.get(best) ?? 0))) best = c;
   }
   return best ?? fallback;
+}
+
+interface FocusEvidence {
+  carryOver: readonly PackDrill[];
+  games: readonly PackDrill[];
+  site: readonly PackDrill[];
+  candidates: readonly EndgameSweepCandidate[];
+  fallback?: EndgameCategory;
+  now?: Date;
+}
+
+interface CategoryEvidence {
+  score: number;
+  gameMistakes: number;
+  siteMisses: number;
+  carryOvers: number;
+  candidateEndgames: number;
+}
+
+function recencyWeight(value: string | null | undefined, now: Date): number {
+  if (!value) return 1;
+  const at = Date.parse(value);
+  if (!Number.isFinite(at)) return 0.9;
+  const ageDays = Math.max(0, (now.getTime() - at) / 86_400_000);
+  if (ageDays <= 7) return 1.25;
+  if (ageDays <= 14) return 1.1;
+  if (ageDays <= 30) return 1;
+  if (ageDays <= 90) return 0.8;
+  return 0.6;
+}
+
+/**
+ * Choose a focus from direct failure evidence, rather than treating the most
+ * frequently encountered ending as the player's "weakest" one.
+ *
+ * Unresolved carry-overs are strongest, replayable mistakes from real games
+ * come next, then recent practice misses. Merely reaching an ending in a game
+ * the player did not win is weak supporting context, not a diagnosis by itself.
+ */
+export function diagnoseFocus({
+  carryOver,
+  games,
+  site,
+  candidates,
+  fallback = 'rook',
+  now = new Date(),
+}: FocusEvidence): PackDiagnosis {
+  const evidence = new Map<EndgameCategory, CategoryEvidence>();
+  for (const category of ENDGAME_CATEGORIES) {
+    evidence.set(category, { score: 0, gameMistakes: 0, siteMisses: 0, carryOvers: 0, candidateEndgames: 0 });
+  }
+
+  // A carried position can also be rediscovered in the new game scan. Count
+  // it once, at the stronger carry-over weight.
+  const carriedIds = new Set(carryOver.map((d) => d.id));
+  for (const drill of carryOver) {
+    const bucket = evidence.get(drill.meta.category)!;
+    bucket.carryOvers += 1;
+    bucket.score += 5;
+  }
+  for (const drill of games) {
+    if (carriedIds.has(drill.id)) continue;
+    const bucket = evidence.get(drill.meta.category)!;
+    bucket.gameMistakes += 1;
+    bucket.score += 4 * recencyWeight(drill.meta.playedAt, now);
+  }
+  for (const drill of site) {
+    const bucket = evidence.get(drill.meta.category)!;
+    bucket.siteMisses += 1;
+    bucket.score += 2.5 * recencyWeight(drill.meta.missedAt, now);
+  }
+  for (const candidate of candidates) {
+    const bucket = evidence.get(candidate.category)!;
+    bucket.candidateEndgames += 1;
+    bucket.score += 0.35 * recencyWeight(candidate.game.playedAt, now);
+  }
+
+  const category = ENDGAME_CATEGORIES.reduce((best, current) => {
+    const a = evidence.get(best)!;
+    const b = evidence.get(current)!;
+    if (b.score !== a.score) return b.score > a.score ? current : best;
+    const aDirect = a.carryOvers + a.gameMistakes + a.siteMisses;
+    const bDirect = b.carryOvers + b.gameMistakes + b.siteMisses;
+    return bDirect > aDirect ? current : best;
+  }, fallback);
+  const picked = evidence.get(category)!;
+  const direct = picked.carryOvers + picked.gameMistakes + picked.siteMisses;
+  const sources = Number(picked.carryOvers > 0) + Number(picked.gameMistakes > 0) + Number(picked.siteMisses > 0);
+  const confidence = direct >= 5 || (direct >= 3 && sources >= 2)
+    ? 'high'
+    : direct >= 2 || (direct >= 1 && picked.candidateEndgames >= 2)
+      ? 'medium'
+      : 'low';
+
+  const label = CATEGORY_LABEL[category].toLowerCase();
+  const facts = [
+    picked.carryOvers ? `${picked.carryOvers} unresolved ${picked.carryOvers === 1 ? 'position' : 'positions'} from last week` : null,
+    picked.gameMistakes ? `${picked.gameMistakes} replayable ${picked.gameMistakes === 1 ? 'mistake' : 'mistakes'} from your games` : null,
+    picked.siteMisses ? `${picked.siteMisses} recent practice ${picked.siteMisses === 1 ? 'miss' : 'misses'}` : null,
+  ].filter((fact): fact is string => !!fact);
+  const reason = facts.length
+    ? `${CATEGORY_LABEL[category]} are this week’s focus because we found ${facts.join(', ')}.`
+    : picked.candidateEndgames
+      ? `${CATEGORY_LABEL[category]} appeared in ${picked.candidateEndgames} recent ${picked.candidateEndgames === 1 ? 'game' : 'games'} you did not win, so this plan tests whether the pattern needs work.`
+      : `There is not enough recent evidence for a firm diagnosis yet, so this plan establishes a ${label} baseline.`;
+
+  return {
+    category,
+    confidence,
+    gameMistakes: picked.gameMistakes,
+    siteMisses: picked.siteMisses,
+    carryOvers: picked.carryOvers,
+    candidateEndgames: picked.candidateEndgames,
+    reason,
+  };
 }
 
 function sanFor(fen: string, uci: string): string | null {

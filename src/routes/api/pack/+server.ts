@@ -13,7 +13,7 @@ import type { RequestHandler } from './$types';
 import { requireUser } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { firstPackCreatedAt, latestPack, packsDb, PACK_COLUMNS, toPack } from '$lib/server/packs';
-import { validatePackDrills } from '$lib/pack/validate';
+import { validatePackDiagnosis, validatePackDrills } from '$lib/pack/validate';
 import { PACK_DAYS } from '$lib/pack/types';
 import { getEffectiveTier } from '$lib/server/quotas';
 import { asEndgameCategory } from '$lib/endgame/categories';
@@ -34,6 +34,8 @@ export const POST: RequestHandler = async ({ request }) => {
   const drills = valid;
   const weakness = asEndgameCategory(body?.weakness);
   if (!weakness) throw error(400, 'invalid weakness');
+  const diagnosis = validatePackDiagnosis(body?.diagnosis);
+  if (!diagnosis || diagnosis.category !== weakness) throw error(400, 'invalid diagnosis');
   const platform = body?.platform === 'lichess' || body?.platform === 'chesscom' ? body.platform : null;
   const username = typeof body?.username === 'string' && USERNAME_RE.test(body.username) ? body.username : null;
 
@@ -58,6 +60,7 @@ export const POST: RequestHandler = async ({ request }) => {
       username,
       speeds: asPackSpeeds(body?.speeds),
       weakness,
+      diagnosis,
       drills,
     })
     .select(PACK_COLUMNS)

@@ -10,7 +10,7 @@ import { sweepEndgames } from '$lib/import/blunderScan';
 import type { EndgameSweepCandidate, Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 import { loadDrillsByContent, sampleDrills } from '$lib/training/drills';
-import { assembleDrills, carryOverDrills, gameDrillFrom, pickWeakness } from './build';
+import { assembleDrills, carryOverDrills, diagnoseFocus, gameDrillFrom } from './build';
 import { cacheResults } from './cache';
 import { accountKey, candidateId, clearScanProgress, loadScanProgress, saveScanProgress } from './scanCache';
 import { PACK_SIZE, type PackDrill, type PackResult, type SiteMiss, type TrainingPack } from './types';
@@ -74,6 +74,7 @@ async function siteMissDrills(): Promise<PackDrill[]> {
       source: 'site',
       category: ref.category ?? classifyEndgame(drill.fen),
       mode: GAME_BY_KEY[ref.gameKey as GameKey]?.name,
+      missedAt: ref.missedAt ?? null,
     },
   }));
 }
@@ -143,11 +144,14 @@ export async function buildPack(
   const carryOver = carryOverDrills(previous);
   // Where they actually go wrong: misplayed game positions, lost endgames
   // the scan couldn't pin to one move, and drills missed here.
-  const weakness = pickWeakness(
-    [...games, ...carryOver, ...site].map((d) => d.meta.category)
-      .concat(candidates.map((c) => c.category)),
-    previous?.weakness ?? 'rook',
-  );
+  const diagnosis = diagnoseFocus({
+    carryOver,
+    games,
+    site,
+    candidates,
+    fallback: previous?.weakness ?? 'rook',
+  });
+  const weakness = diagnosis.category;
   const focus: PackDrill[] = (await sampleDrills(weakness, size)).map((d) => ({
     ...d,
     meta: { source: 'focus', category: weakness },
@@ -160,7 +164,7 @@ export async function buildPack(
   const res = await authedFetch('/api/pack', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...(account ?? {}), weakness, drills }),
+    body: JSON.stringify({ ...(account ?? {}), weakness, diagnosis, drills }),
   });
   if (res.status === 403) throw new PackBuildError('premium_required');
   if (!res.ok) throw new PackBuildError('save_failed');

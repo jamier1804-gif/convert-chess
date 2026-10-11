@@ -6,12 +6,13 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { asEndgameCategory } from '$lib/endgame/categories';
 import { asPackSpeeds } from '$lib/import';
 import type { TrainingPack } from '$lib/pack/types';
+import { validatePackDiagnosis } from '$lib/pack/validate';
 
 export const packsDb = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-export const PACK_COLUMNS = 'id, created_at, expires_at, platform, username, speeds, weakness, drills, results';
+export const PACK_COLUMNS = 'id, created_at, expires_at, platform, username, speeds, weakness, diagnosis, drills, results';
 
 export function toPack(row: any): TrainingPack {
   return {
@@ -22,6 +23,7 @@ export function toPack(row: any): TrainingPack {
     username: row.username ?? null,
     speeds: asPackSpeeds(row.speeds),
     weakness: asEndgameCategory(row.weakness) ?? 'rook',
+    diagnosis: validatePackDiagnosis(row.diagnosis),
     drills: Array.isArray(row.drills) ? row.drills : [],
     results: row.results && typeof row.results === 'object' ? row.results : {},
   };

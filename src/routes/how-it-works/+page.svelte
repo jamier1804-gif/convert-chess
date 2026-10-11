@@ -30,12 +30,12 @@
     <div class="weakness-copy">
       <span class="connect-eyebrow">Personalised training</span>
       <h2>Train what you're actually bad at.</h2>
-      <p>Every test and pressure-mode run feeds your profile. ConvertChess tracks your accuracy across pawn, rook, minor-piece and queen endings, finds your weakest technique, and builds a training pack to fix it — no guessing about what to practise next.</p>
+      <p>Your games and pressure-mode runs reveal the problems that keep returning. ConvertChess turns that evidence into three short sessions: replay the mistakes, repair the pattern, then prove it sticks.</p>
       <a
         class="weakness-cta"
         href="/profile"
         on:click={() => track('recommendation_viewed', { source: 'how_it_works' })}
-      >See your weakest endgame →</a>
+      >See what to train next →</a>
     </div>
   </section>
 

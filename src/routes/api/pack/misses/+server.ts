@@ -20,7 +20,7 @@ export const GET: RequestHandler = async ({ request }) => {
   const since = new Date(Date.now() - LOOKBACK_DAYS * 86_400_000).toISOString();
   const { data, error: readErr } = await packsDb
     .from('skill_attempts')
-    .select('game_key, content_id, correct, category')
+    .select('game_key, content_id, correct, category, occurred_at')
     .eq('user_id', user.id)
     .in('game_key', GAME_KEYS)
     .gte('occurred_at', since)
@@ -36,7 +36,12 @@ export const GET: RequestHandler = async ({ request }) => {
     if (seen.has(key)) continue;
     seen.add(key);
     if (row.correct) continue;
-    misses.push({ gameKey: row.game_key, contentId: String(row.content_id), category: asEndgameCategory(row.category) });
+    misses.push({
+      gameKey: row.game_key,
+      contentId: String(row.content_id),
+      category: asEndgameCategory(row.category),
+      missedAt: typeof row.occurred_at === 'string' ? row.occurred_at : null,
+    });
     if (misses.length >= MAX_MISSES) break;
   }
   return json({ misses });

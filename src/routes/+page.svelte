@@ -23,7 +23,7 @@
   import { isFreeWeekOver, isPackExpired, packProgress } from "$lib/pack/build";
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { cachePack, cachedPack } from "$lib/pack/cache";
-  import { PACK_SIZE, type TrainingPack } from "$lib/pack/types";
+  import type { TrainingPack } from "$lib/pack/types";
   import "$lib/styles/theme.css";
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
@@ -117,7 +117,7 @@
     : packLocked
       ? "Your free week is over."
       : packExpired
-        ? "Your new pack is ready."
+        ? "Your new plan is ready."
         : packStatus.finished
           ? `Done · ${packStatus.correct} of ${packStatus.total} correct`
           : "";
@@ -353,12 +353,12 @@
       <span class="connect-eyebrow">Endgames, actually explained</span>
       <h1>Stop throwing away winning endgames.</h1>
       <p>
-        Build your weekly endgame training pack, learn the techniques that
+        Follow a plan built from your own mistakes, learn the techniques that
         matter, and practise turning winning positions into actual wins.
       </p>
       <div class="hero-dashboard">
         {#snippet packSkeleton(only = "")}
-          <div class="pack-card pack-card-loading {only}" aria-live="polite" aria-label="Loading your training pack">
+          <div class="pack-card pack-card-loading {only}" aria-live="polite" aria-label="Loading this week’s plan">
             <span class="pack-card-content">
               <span class="pack-loading-line pack-loading-line-title" aria-hidden="true"></span>
               <span class="pack-loading-line pack-loading-line-detail" aria-hidden="true"></span>
@@ -369,11 +369,11 @@
         {#snippet packForm(only = "")}
           <form class="pack-form {only}" on:submit|preventDefault={submitPackForm}>
             <div class="pack-form-head">
-              <span class="pack-card-icon" aria-hidden="true">{PACK_SIZE}</span>
+              <span class="pack-card-icon" aria-hidden="true">3</span>
               <div>
-                <span class="pack-form-kicker">Your weekly training pack{$isPremium ? "" : " · first week free"}</span>
+                <span class="pack-form-kicker">This week’s plan{$isPremium ? "" : " · first week free"}</span>
                 <p class="pack-form-title">
-                  Build personal drills from the endgames you misplayed.
+                  Find the endgames costing you points and train them in three short sessions.
                 </p>
               </div>
             </div>
@@ -415,13 +415,13 @@
                   <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
                 </label>
               {/each}
-              <button class="pack-submit" type="submit">Build my training pack →</button>
+              <button class="pack-submit" type="submit">Build my plan →</button>
             </div>
             {#if packFormError}<p class="pack-form-error">{packFormError}</p>{/if}
             <p class="pack-how">
               Just your username: no password, nothing to connect. We scan your
-              recent public games (up to 100) for endgames that went wrong and build this
-              week’s {PACK_SIZE} drills around them.
+              recent public games (up to 100) for endgames that went wrong and organise the
+              work into three short sessions.
             </p>
           </form>
         {/snippet}
@@ -437,7 +437,7 @@
             <span class="pack-card-icon" aria-hidden="true">↻</span>
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <strong>Finish building your training pack</strong>
+                <strong>Finish building this week’s plan</strong>
                 <span class="pack-card-count">Paused</span>
               </span>
               <span class="pack-card-detail">Pick up where your game scan stopped.</span>
@@ -448,7 +448,7 @@
           <div class="pack-card">
             <span class="pack-card-content">
               <span class="pack-card-head">
-                <a class="pack-card-title" href="/pack">Weekly Training Pack</a>
+                <a class="pack-card-title" href="/pack">This Week’s Plan</a>
                 {#if !packNote}
                   <span class="pack-card-count">{packStatus.done}/{packStatus.total}</span>
                 {/if}

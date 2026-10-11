@@ -99,7 +99,7 @@
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
             <li>Every lesson</li>
-            <li>A fresh training pack from your games every week</li>
+            <li>A fresh three-session plan from your games every week</li>
             <li>Unlimited runs in every practice mode</li>
           </ul>
           <button class="pw-cta" onclick={startTrial}>Start free trial</button>

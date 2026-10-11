@@ -651,7 +651,7 @@
 
 <svelte:head>
   {#if isPack}
-    <title>Your training pack — ConvertChess</title>
+    <title>This week’s plan — ConvertChess</title>
   {:else if isReview}
     <title>Review: {reviewLabel} — ConvertChess</title>
     <meta name="description" content="A short review session for concepts you've been missing: {reviewLabel}." />
@@ -744,7 +744,7 @@
               {:else if packMeta.source === 'site'}
                 You missed this in {packMeta.mode ?? 'a training mode'}.
               {:else}
-                {CATEGORY_LABEL[packMeta.category]}, your weakest endgame type.
+                {CATEGORY_LABEL[packMeta.category]}, this week’s main focus.
               {/if}
             </p>
           {/if}

@@ -678,7 +678,7 @@
     <div class="wrap">
       <div class="empty">
         <h1>Unlock this lesson</h1>
-        <p>Premium includes every lesson, a fresh training pack from your games every week, and unlimited practice runs.</p>
+        <p>Premium includes every lesson, a fresh three-session plan from your games every week, and unlimited practice runs.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>

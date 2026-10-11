@@ -4,7 +4,7 @@
 
 import { Chess } from 'chess.js';
 import { asEndgameCategory } from '$lib/endgame/categories';
-import { PACK_SIZE, type PackDrill } from './types';
+import { PACK_SIZE, type PackDiagnosis, type PackDrill } from './types';
 
 const KINDS = new Set(['judge', 'solve', 'convert', 'hold']);
 const SOURCES = new Set(['game', 'site', 'focus']);
@@ -51,4 +51,24 @@ export function validatePackDrills(value: unknown, maxSize: number = PACK_SIZE):
     ids.add(d.id);
   }
   return value as PackDrill[];
+}
+
+/** Validate the compact explanation stored beside a pack's selected focus. */
+export function validatePackDiagnosis(value: unknown): PackDiagnosis | null {
+  if (!value || typeof value !== 'object') return null;
+  const d = value as Record<string, unknown>;
+  const category = asEndgameCategory(d.category);
+  if (!category || !['low', 'medium', 'high'].includes(String(d.confidence))) return null;
+  const counts = ['gameMistakes', 'siteMisses', 'carryOvers', 'candidateEndgames'] as const;
+  if (counts.some((key) => !Number.isInteger(d[key]) || Number(d[key]) < 0 || Number(d[key]) > 500)) return null;
+  if (typeof d.reason !== 'string' || d.reason.length < 1 || d.reason.length > 500) return null;
+  return {
+    category,
+    confidence: d.confidence as PackDiagnosis['confidence'],
+    gameMistakes: Number(d.gameMistakes),
+    siteMisses: Number(d.siteMisses),
+    carryOvers: Number(d.carryOvers),
+    candidateEndgames: Number(d.candidateEndgames),
+    reason: d.reason,
+  };
 }

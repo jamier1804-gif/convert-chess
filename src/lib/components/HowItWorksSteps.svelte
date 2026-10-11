@@ -18,7 +18,7 @@
     {
       n: '03',
       title: 'Your profile',
-      body: "Every lesson and training run feeds your profile. It shows which technique needs work and builds a training pack to practise it.",
+      body: "Your games and training runs feed one weekly plan: replay the mistakes, repair the pattern, then prove it sticks.",
       href: '/profile',
       linkLabel: 'See your profile',
     },

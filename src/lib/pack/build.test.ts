@@ -3,6 +3,7 @@ import type { ReplayableEndgame } from '$lib/import/types';
 import {
   assembleDrills,
   carryOverDrills,
+  diagnoseFocus,
   describeWhen,
   gameDrillFrom,
   interleave,
@@ -11,14 +12,17 @@ import {
   packProgress,
   pickWeakness,
 } from './build';
-import { validatePackDrills } from './validate';
+import { validatePackDiagnosis, validatePackDrills } from './validate';
 import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
 
 const FREE_PACK_SIZE = 5; // any pack smaller than PACK_SIZE
 const FEN = '8/8/8/4k3/8/8/4P3/4K3 w - - 0 1';
 
-function drill(id: string, source: PackSource): PackDrill {
-  return { kind: 'convert', id, fen: FEN, preFen: null, moveCap: 24, meta: { source, category: 'pawn' } };
+function drill(id: string, source: PackSource, category: PackDrill['meta']['category'] = 'pawn', at?: string): PackDrill {
+  return {
+    kind: 'convert', id, fen: FEN, preFen: null, moveCap: 24,
+    meta: { source, category, ...(source === 'game' ? { playedAt: at } : { missedAt: at }) },
+  };
 }
 const many = (prefix: string, source: PackSource, n: number) =>
   Array.from({ length: n }, (_, i) => drill(`${prefix}${i}`, source));
@@ -28,6 +32,64 @@ describe('pickWeakness', () => {
     expect(pickWeakness(['rook', 'pawn', 'rook'])).toBe('rook');
     expect(pickWeakness(['rook', 'pawn'])).toBe('pawn');
     expect(pickWeakness([], 'minor')).toBe('minor');
+  });
+});
+
+describe('diagnoseFocus', () => {
+  const now = new Date('2026-10-11T12:00:00Z');
+  const candidate = (category: PackDrill['meta']['category'], playedAt = '2026-10-10T12:00:00Z') => ({
+    category,
+    game: { url: `https://lichess.org/${category}`, platform: 'lichess' as const, speed: 'blitz' as const, playedAt },
+    playerColor: 'white' as const,
+    playerResult: 'loss' as const,
+    entryPly: 60,
+    line: [],
+  });
+
+  it('prioritises unresolved and direct mistakes over mere category frequency', () => {
+    const diagnosis = diagnoseFocus({
+      carryOver: [drill('old-rook', 'game', 'rook')],
+      games: [],
+      site: [],
+      candidates: Array.from({ length: 8 }, () => candidate('pawn')),
+      now,
+    });
+    expect(diagnosis.category).toBe('rook');
+    expect(diagnosis.carryOvers).toBe(1);
+    expect(diagnosis.confidence).toBe('low');
+  });
+
+  it('weights recent evidence more strongly and explains the selected focus', () => {
+    const diagnosis = diagnoseFocus({
+      carryOver: [],
+      games: [
+        drill('recent', 'game', 'rook', '2026-10-10T12:00:00Z'),
+        drill('old', 'game', 'pawn', '2026-05-01T12:00:00Z'),
+      ],
+      site: [],
+      candidates: [],
+      now,
+    });
+    expect(diagnosis.category).toBe('rook');
+    expect(diagnosis.reason).toContain('1 replayable mistake from your games');
+  });
+
+  it('reports high confidence when several direct signals agree', () => {
+    const diagnosis = diagnoseFocus({
+      carryOver: [drill('carry', 'game', 'minor')],
+      games: [drill('game-1', 'game', 'minor'), drill('game-2', 'game', 'minor')],
+      site: [drill('site-1', 'site', 'minor')],
+      candidates: [],
+      now,
+    });
+    expect(diagnosis).toMatchObject({ category: 'minor', confidence: 'high', carryOvers: 1, gameMistakes: 2, siteMisses: 1 });
+  });
+
+  it('uses a low-confidence baseline when there is no evidence', () => {
+    expect(diagnoseFocus({ carryOver: [], games: [], site: [], candidates: [], fallback: 'queen', now })).toMatchObject({
+      category: 'queen',
+      confidence: 'low',
+    });
   });
 });
 
@@ -164,6 +226,21 @@ describe('validatePackDrills', () => {
   it('honours a smaller max size', () => {
     expect(validatePackDrills(many('x', 'focus', FREE_PACK_SIZE + 1), FREE_PACK_SIZE)).toBeNull();
     expect(validatePackDrills(many('x', 'focus', FREE_PACK_SIZE), FREE_PACK_SIZE)).toHaveLength(FREE_PACK_SIZE);
+  });
+});
+
+describe('validatePackDiagnosis', () => {
+  const valid = {
+    category: 'rook', confidence: 'medium', gameMistakes: 2, siteMisses: 1,
+    carryOvers: 0, candidateEndgames: 4, reason: 'Rook endings kept returning.',
+  };
+  it('accepts a bounded evidence summary', () => {
+    expect(validatePackDiagnosis(valid)).toEqual(valid);
+  });
+  it('rejects malformed or unbounded summaries', () => {
+    expect(validatePackDiagnosis({ ...valid, confidence: 'certain' })).toBeNull();
+    expect(validatePackDiagnosis({ ...valid, gameMistakes: -1 })).toBeNull();
+    expect(validatePackDiagnosis({ ...valid, reason: '' })).toBeNull();
   });
 });
 

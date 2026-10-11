@@ -30,6 +30,7 @@ export interface PackDrillMeta {
   bestSan?: string | null;
   /** site: which mode it was missed in. */
   mode?: string;
+  missedAt?: string | null;
 }
 
 export type PackDrill = Drill & { meta: PackDrillMeta };
@@ -37,6 +38,20 @@ export type PackDrill = Drill & { meta: PackDrillMeta };
 export interface PackResult {
   correct: boolean;
   at: string;
+}
+
+export type PackDiagnosisConfidence = 'low' | 'medium' | 'high';
+
+/** The evidence behind the week's focus, stored with the pack so the product
+ * can explain the recommendation instead of presenting an opaque label. */
+export interface PackDiagnosis {
+  category: EndgameCategory;
+  confidence: PackDiagnosisConfidence;
+  gameMistakes: number;
+  siteMisses: number;
+  carryOvers: number;
+  candidateEndgames: number;
+  reason: string;
 }
 
 export interface TrainingPack {
@@ -47,6 +62,7 @@ export interface TrainingPack {
   username: string | null;
   speeds: PackSpeed[];
   weakness: EndgameCategory;
+  diagnosis: PackDiagnosis | null;
   drills: PackDrill[];
   results: Record<string, PackResult>;
 }
@@ -56,4 +72,5 @@ export interface SiteMiss {
   gameKey: string;
   contentId: string;
   category: EndgameCategory | null;
+  missedAt?: string | null;
 }
