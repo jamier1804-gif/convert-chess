@@ -308,7 +308,7 @@
     engine.setOrientation(blunderSide);
     engine.loadFen(d.fen);
     engine.setAutoArrowsAndSquares(
-      [{ orig: d.proposed_move_uci.slice(0, 2), dest: d.proposed_move_uci.slice(2, 4), brush: 'y' }],
+      [{ orig: d.proposed_move_uci.slice(0, 2), dest: d.proposed_move_uci.slice(2, 4), brush: 'g' }],
       []
     );
     engine.disableUserMoves();
@@ -348,7 +348,7 @@
     engine.loadFen(drill.fen);
     engine.setOrientation(blunderSide);
     engine.setAutoArrowsAndSquares(
-      [{ orig: drill.proposed_move_uci.slice(0, 2), dest: drill.proposed_move_uci.slice(2, 4), brush: 'y' }],
+      [{ orig: drill.proposed_move_uci.slice(0, 2), dest: drill.proposed_move_uci.slice(2, 4), brush: 'g' }],
       []
     );
     engine.disableUserMoves();
@@ -363,7 +363,7 @@
     sequenceStep = 0;
     engine.loadFen(sequenceFens[0]);
     engine.setAutoArrowsAndSquares(
-      [{ orig: drill!.proposed_move_uci.slice(0, 2), dest: drill!.proposed_move_uci.slice(2, 4), brush: 'y' }],
+      [{ orig: drill!.proposed_move_uci.slice(0, 2), dest: drill!.proposed_move_uci.slice(2, 4), brush: 'g' }],
       []
     );
     engine.syncBoard();
@@ -396,7 +396,7 @@
     engine.loadFen(sequenceFens[sequenceStep]);
     engine.setAutoArrowsAndSquares(
       sequenceStep === 0
-        ? [{ orig: drill!.proposed_move_uci.slice(0, 2), dest: drill!.proposed_move_uci.slice(2, 4), brush: 'y' }]
+        ? [{ orig: drill!.proposed_move_uci.slice(0, 2), dest: drill!.proposed_move_uci.slice(2, 4), brush: 'g' }]
         : [],
       []
     );
@@ -647,7 +647,7 @@
     engine.setOrientation(side);
     engine.loadFen(entry.drill.fen);
     engine.setAutoArrowsAndSquares(
-      [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'y' }],
+      [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'g' }],
       []
     );
     engine.disableUserMoves();
@@ -661,7 +661,7 @@
     revStep = 0;
     engine.loadFen(revFens[0]);
     engine.setAutoArrowsAndSquares(
-      [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'y' }],
+      [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'g' }],
       []
     );
     engine.syncBoard();
@@ -691,7 +691,7 @@
     revStep--;
     engine.loadFen(revFens[revStep]);
     engine.setAutoArrowsAndSquares(
-      revStep === 0 ? [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'y' }] : [],
+      revStep === 0 ? [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'g' }] : [],
       []
     );
     engine.syncBoard();
