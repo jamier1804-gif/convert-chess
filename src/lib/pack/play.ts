@@ -9,6 +9,7 @@ import { CATEGORY_LABEL } from '$lib/endgame/categories';
 import { preloadCode } from '$app/navigation';
 import type { DrillKind } from '$lib/training/drills';
 import { fetchCurrentPack, recordPackResult } from './client';
+import { describeAgo, isRematch, mergeResult, rematchStatus } from './build';
 import type { PackDrill, TrainingPack } from './types';
 
 const DRILL_ROUTE: Record<DrillKind, string> = {
@@ -23,15 +24,31 @@ export function packDrillHref(drill: Pick<PackDrill, 'kind' | 'id'>): string {
   return `${DRILL_ROUTE[drill.kind]}?pack=current&drill=${encodeURIComponent(drill.id)}`;
 }
 
-/** The first drill in pack order without a result yet. */
-export function nextPackDrill(pack: Pick<TrainingPack, 'drills' | 'results'>): PackDrill | null {
-  return pack.drills.find((d) => !pack.results[d.id]) ?? null;
+/** The next playable drill in pack order: an open rematch, or (in packs
+ * saved before rematches) a drill without a result yet. */
+export function nextPackDrill(pack: Pick<TrainingPack, 'drills' | 'results'>, now: Date = new Date()): PackDrill | null {
+  return pack.drills.find((d) => isRematch(d)
+    ? rematchStatus(pack.results[d.id], now).state === 'open'
+    : !pack.results[d.id]) ?? null;
 }
 
-/** Where "continue" goes: the next unplayed drill, or the pack's finish screen. */
+/** Where "continue" goes: the next open drill, or back to the focus page. */
 export function nextPackHref(pack: Pick<TrainingPack, 'drills' | 'results'>): string {
   const next = nextPackDrill(pack);
-  return next ? packDrillHref(next) : '/train?pack=current';
+  return next ? packDrillHref(next) : '/pack';
+}
+
+/** A short warm-up on /train in the rematch's ending, which then opens the rematch. */
+export function rematchWarmupHref(drill: Pick<PackDrill, 'kind' | 'id' | 'meta'>): string {
+  return `/train?category=${encodeURIComponent(drill.meta.category)}&warmup=${encodeURIComponent(packDrillHref(drill))}`;
+}
+
+const WARMUP_TARGET = /^\/(convert-it|hold-the-draw)\?pack=current&drill=[^&]+$/;
+
+/** Where a warm-up session hands over to: only ever a rematch page. */
+export function warmupTargetFrom(url: URL): string | null {
+  const target = url.searchParams.get('warmup');
+  return target && WARMUP_TARGET.test(target) ? target : null;
 }
 
 /** The drill id a mode page was opened with, when it's playing a pack drill. */
@@ -60,13 +77,16 @@ export async function loadPackDrill(drillId: string): Promise<LoadedPackDrill | 
 
 /**
  * Save a drill's result and return the pack with it applied locally, so the
- * caller can work out the next drill without waiting for the server. A drill
- * keeps its first result; replaying it doesn't change the score.
+ * caller can work out the next drill without waiting for the server. See
+ * mergeResult for how repeat attempts count.
  */
 export function savePackDrillResult(pack: TrainingPack, drillId: string, correct: boolean): TrainingPack {
-  if (pack.results[drillId]) return pack;
+  const drill = pack.drills.find((d) => d.id === drillId);
+  const previous = pack.results[drillId];
+  const merged = mergeResult(previous, correct, !!drill && isRematch(drill));
+  if (merged === previous) return pack;
   void recordPackResult(pack.id, drillId, correct);
-  const updated = { ...pack, results: { ...pack.results, [drillId]: { correct, at: new Date().toISOString() } } };
+  const updated = { ...pack, results: { ...pack.results, [drillId]: merged } };
   const next = nextPackDrill(updated);
   if (next) void preloadCode(DRILL_ROUTE[next.kind]);
   return updated;
@@ -77,7 +97,8 @@ export function packDrillSource(drill: PackDrill): { text: string; gameUrl: stri
   const m = drill.meta;
   if (m.source === 'game') {
     const speed = m.speed ? `${m.speed} ` : '';
-    return { text: `From your ${speed}game${m.opponent ? ` against ${m.opponent}` : ''}.`, gameUrl: m.gameUrl ?? null };
+    const when = m.playedAt ? `, ${describeAgo(m.playedAt)}` : '';
+    return { text: `Your ${speed}game${m.opponent ? ` vs ${m.opponent}` : ''}${when}.`, gameUrl: m.gameUrl ?? null };
   }
   if (m.source === 'site') return { text: `You missed this in ${m.mode ?? 'a training mode'}.`, gameUrl: null };
   return { text: `${CATEGORY_LABEL[m.category]}, your current focus.`, gameUrl: null };
@@ -86,6 +107,7 @@ export function packDrillSource(drill: PackDrill): { text: string; gameUrl: stri
 /** Short chapter label kept visible while playing so the sequence feels like
  * a deliberate plan rather than an unrelated stream of modes. */
 export function packDrillChapter(drill: PackDrill): string {
+  if (isRematch(drill)) return 'Rematch';
   if (drill.meta.stage === 'replay') return 'Replay your mistakes';
   if (drill.meta.stage === 'pattern') return `${CATEGORY_LABEL[drill.meta.category]} pattern reps`;
   if (drill.meta.stage === 'test') return 'Final test';

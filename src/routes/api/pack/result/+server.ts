@@ -1,12 +1,14 @@
 // POST /api/pack/result { packId, drillId, correct } → { results }
 //
-// Records the first attempt at one drill in the pack. Later attempts at the
-// same drill don't overwrite it.
+// Records an attempt at one drill in the pack. A rematch (a position from
+// the player's own game) can be replayed until it is won back; every other
+// drill keeps its first result. See mergeResult.
 
 import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireUser } from '$lib/server/auth';
 import { packsDb } from '$lib/server/packs';
+import { isRematch, mergeResult } from '$lib/pack/build';
 
 export const POST: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
@@ -24,11 +26,13 @@ export const POST: RequestHandler = async ({ request }) => {
     .maybeSingle();
   if (readErr) throw error(500, `pack read: ${readErr.message}`);
   if (!row) throw error(404, 'pack not found');
-  if (!Array.isArray(row.drills) || !row.drills.some((d: any) => d?.id === drillId)) throw error(404, 'drill not in pack');
+  const drill = Array.isArray(row.drills) ? row.drills.find((d: any) => d?.id === drillId) : null;
+  if (!drill?.meta) throw error(404, 'drill not in pack');
 
   const results = { ...(row.results ?? {}) };
-  if (results[drillId]) return json({ results });
-  results[drillId] = { correct, at: new Date().toISOString() };
+  const merged = mergeResult(results[drillId], correct, isRematch(drill));
+  if (merged === results[drillId]) return json({ results });
+  results[drillId] = merged;
 
   const { error: upErr } = await packsDb
     .from('training_packs')

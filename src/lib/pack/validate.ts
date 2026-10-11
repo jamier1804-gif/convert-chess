@@ -9,6 +9,7 @@ import { PACK_SIZE, type PackDiagnosis, type PackDrill } from './types';
 const KINDS = new Set(['judge', 'solve', 'convert', 'hold']);
 const SOURCES = new Set(['game', 'site', 'focus']);
 const STAGES = new Set(['replay', 'pattern', 'test']);
+const RESULTS = new Set(['win', 'draw', 'loss']);
 const UCI = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
 export const MAX_PACK_BYTES = 200_000;
 
@@ -29,7 +30,8 @@ function validDrill(d: any): boolean {
   if (!d || typeof d !== 'object' || !KINDS.has(d.kind) || !isStr(d.id) || !isFen(d.fen)) return false;
   const meta = d.meta;
   if (!meta || !SOURCES.has(meta.source) || !asEndgameCategory(meta.category)
-      || (meta.stage != null && !STAGES.has(meta.stage))) return false;
+      || (meta.stage != null && !STAGES.has(meta.stage))
+      || (meta.originalResult != null && !RESULTS.has(meta.originalResult))) return false;
   switch (d.kind) {
     case 'judge':
       return isStr(d.uci, 5) && UCI.test(d.uci) && isStr(d.san, 12) && typeof d.isSafe === 'boolean'
@@ -43,9 +45,10 @@ function validDrill(d: any): boolean {
   }
 }
 
-/** The drills, if the whole list is a valid pack; otherwise null. */
+/** The drills, if the whole list is a valid pack; otherwise null. A focus
+ * with no rematches (no lost endgames found) stores an empty list. */
 export function validatePackDrills(value: unknown, maxSize: number = PACK_SIZE): PackDrill[] | null {
-  if (!Array.isArray(value) || value.length === 0 || value.length > maxSize) return null;
+  if (!Array.isArray(value) || value.length > maxSize) return null;
   if (JSON.stringify(value).length > MAX_PACK_BYTES) return null;
   const ids = new Set<string>();
   for (const d of value) {

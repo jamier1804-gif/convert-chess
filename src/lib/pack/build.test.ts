@@ -1,19 +1,24 @@
 import { describe, it, expect } from 'vitest';
 import type { ReplayableEndgame } from '$lib/import/types';
 import {
-  assembleDrills,
   carryOverDrills,
   diagnoseFocus,
   describeWhen,
+  formatPoints,
+  freshRematch,
   gameDrillFrom,
-  interleave,
   isFreeRefreshLocked,
   isPackExpired,
+  ledgerFor,
+  mergeResult,
   packProgress,
   pickWeakness,
+  pointsAtStake,
+  rematchStatus,
+  selectRematches,
 } from './build';
 import { validatePackDiagnosis, validatePackDrills } from './validate';
-import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDrill, type PackSource, type TrainingPack } from './types';
+import { PACK_SIZE, REMATCH_RETRY_HOURS, REMATCH_SLOTS, type PackDrill, type PackSource, type TrainingPack } from './types';
 
 const FREE_PACK_SIZE = 5; // any pack smaller than PACK_SIZE
 const FEN = '8/8/8/4k3/8/8/4P3/4K3 w - - 0 1';
@@ -71,7 +76,7 @@ describe('diagnoseFocus', () => {
       now,
     });
     expect(diagnosis.category).toBe('rook');
-    expect(diagnosis.reason).toContain('1 replayable mistake from your games');
+    expect(diagnosis.reason).toBe('Rook endings are your focus: you went wrong in 1 of your recent games.');
   });
 
   it('reports high confidence when several direct signals agree', () => {
@@ -93,68 +98,93 @@ describe('diagnoseFocus', () => {
   });
 });
 
-describe('assembleDrills', () => {
-  it('always fills to the pack size, capping games and site misses', () => {
-    const out = assembleDrills({
-      carryOver: [],
-      games: many('g', 'game', 15),
-      site: many('s', 'site', 9),
-      focus: many('f', 'focus', 30),
-    });
-    expect(out).toHaveLength(PACK_SIZE);
-    expect(out.filter((d) => d.meta.source === 'game')).toHaveLength(PACK_GAME_SLOTS);
-    expect(out.filter((d) => d.meta.source === 'site')).toHaveLength(PACK_SITE_SLOTS);
-    expect(out.filter((d) => d.meta.stage === 'replay')).toHaveLength(4);
-    expect(out.filter((d) => d.meta.stage === 'pattern')).toHaveLength(4);
-    expect(out.filter((d) => d.meta.stage === 'test')).toHaveLength(4);
+function rematch(id: string, kind: 'convert' | 'hold', originalResult: 'win' | 'draw' | 'loss' | null, playedAt?: string): PackDrill {
+  const base = drill(id, 'game', 'rook', playedAt);
+  return { ...base, kind, meta: { ...base.meta, originalResult } } as PackDrill;
+}
+
+describe('pointsAtStake', () => {
+  it('counts what the slip cost in the real game', () => {
+    expect(pointsAtStake(rematch('a', 'convert', 'loss'))).toBe(1);
+    expect(pointsAtStake(rematch('b', 'convert', 'draw'))).toBe(0.5);
+    expect(pointsAtStake(rematch('c', 'hold', 'loss'))).toBe(0.5);
+    expect(pointsAtStake(rematch('d', 'convert', 'win'))).toBe(0);
+    expect(pointsAtStake(rematch('e', 'convert', null))).toBe(0.5);
+    expect(pointsAtStake(drill('f', 'focus'))).toBe(0);
   });
 
-  it('fills with focus drills when there are no games', () => {
-    const out = assembleDrills({ carryOver: [], games: [], site: many('s', 'site', 2), focus: many('f', 'focus', 30) });
-    expect(out).toHaveLength(PACK_SIZE);
-    expect(out.filter((d) => d.meta.source === 'focus')).toHaveLength(PACK_SIZE - 2);
-  });
-
-  it('puts carried-over game drills ahead of new ones and never repeats an id', () => {
-    const carry = [drill('g0', 'game'), drill('old', 'game')];
-    const out = assembleDrills({ carryOver: carry, games: many('g', 'game', 12), site: [], focus: many('f', 'focus', 30) });
-    const ids = out.map((d) => d.id);
-    expect(ids).toContain('old');
-    expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).not.toContain('g4'); // four game slots: old + g0..g2
-  });
-
-  it('keeps a smaller pack chaptered while prioritising personal evidence', () => {
-    const out = assembleDrills(
-      { carryOver: [], games: many('g', 'game', 12), site: many('s', 'site', 3), focus: many('f', 'focus', 30) },
-      FREE_PACK_SIZE,
-    );
-    expect(out).toHaveLength(FREE_PACK_SIZE);
-    expect(out.filter((d) => d.meta.source === 'game')).toHaveLength(3);
-    expect(out.map((d) => d.meta.stage)).toEqual(['replay', 'replay', 'pattern', 'pattern', 'test']);
-  });
-
-  it('reserves pattern repetition even when more personal misses are available', () => {
-    const out = assembleDrills(
-      { carryOver: [], games: many('g', 'game', 2), site: many('s', 'site', 2), focus: many('f', 'focus', 30) },
-      FREE_PACK_SIZE,
-    );
-    expect(out.map((d) => d.meta.source).sort()).toEqual(['focus', 'focus', 'game', 'game', 'site']);
-    expect(out.filter((d) => d.meta.stage === 'pattern')).toHaveLength(2);
+  it('formats whole and half points', () => {
+    expect(formatPoints(0)).toBe('0');
+    expect(formatPoints(0.5)).toBe('½');
+    expect(formatPoints(9.5)).toBe('9½');
+    expect(formatPoints(3)).toBe('3');
   });
 });
 
-describe('interleave', () => {
-  it('spreads sources out instead of grouping them', () => {
-    const out = interleave({ game: many('g', 'game', 4), site: many('s', 'site', 2), focus: many('f', 'focus', 4) });
-    expect(out).toHaveLength(10);
-    for (let i = 1; i < out.length; i++) {
-      if (out[i].meta.source === out[i - 1].meta.source) {
-        // Only allowed once the other sources have run out.
-        const rest = out.slice(i).map((d) => d.meta.source);
-        expect(new Set(rest).size).toBe(1);
-      }
-    }
+describe('selectRematches', () => {
+  it('ranks the costliest slips first, then the newest, without repeats', () => {
+    const out = selectRematches(
+      [rematch('carried', 'hold', 'loss', '2026-10-01T00:00:00Z')],
+      [
+        rematch('draw', 'convert', 'draw', '2026-10-10T00:00:00Z'),
+        rematch('old-loss', 'convert', 'loss', '2026-09-01T00:00:00Z'),
+        rematch('new-loss', 'convert', 'loss', '2026-10-09T00:00:00Z'),
+        rematch('carried', 'hold', 'loss', '2026-10-01T00:00:00Z'),
+        drill('not-a-game', 'site'),
+      ],
+    );
+    expect(out.map((d) => d.id)).toEqual(['new-loss', 'old-loss', 'draw', 'carried']);
+  });
+
+  it('caps the queue', () => {
+    expect(selectRematches([], many('g', 'game', REMATCH_SLOTS + 5))).toHaveLength(REMATCH_SLOTS);
+  });
+});
+
+describe('rematch results', () => {
+  const now = new Date('2026-10-11T12:00:00Z');
+
+  it('lets a rematch be replayed until it is won, then keeps the win', () => {
+    const lost = mergeResult(undefined, false, true, now);
+    expect(lost).toMatchObject({ correct: false, attempts: 1 });
+    const won = mergeResult(lost, true, true, now);
+    expect(won).toMatchObject({ correct: true, attempts: 2 });
+    expect(mergeResult(won, false, true, now)).toBe(won);
+  });
+
+  it('keeps the first result for other drills', () => {
+    const first = mergeResult(undefined, false, false, now);
+    expect(mergeResult(first, true, false, now)).toBe(first);
+  });
+
+  it('rests a lost rematch, then reopens it', () => {
+    const at = now.toISOString();
+    expect(rematchStatus(undefined, now)).toEqual({ state: 'open' });
+    expect(rematchStatus({ correct: true, at }, now)).toEqual({ state: 'reclaimed' });
+    expect(rematchStatus({ correct: false, at }, now).state).toBe('resting');
+    const later = new Date(now.getTime() + REMATCH_RETRY_HOURS * 3_600_000);
+    expect(rematchStatus({ correct: false, at }, later)).toEqual({ state: 'open' });
+  });
+
+  it('leads with an unplayed slip from the last two days', () => {
+    const pack = {
+      drills: [
+        rematch('old', 'convert', 'loss', '2026-10-01T12:00:00Z'),
+        rematch('yesterday', 'convert', 'draw', '2026-10-10T12:00:00Z'),
+        rematch('today-played', 'convert', 'loss', '2026-10-11T09:00:00Z'),
+      ],
+      results: { 'today-played': { correct: false, at: '2026-10-11T10:00:00Z' } },
+    };
+    expect(freshRematch(pack, now)?.id).toBe('yesterday');
+    expect(freshRematch({ ...pack, drills: [pack.drills[0]] }, now)).toBeNull();
+  });
+
+  it('totals points lost and won back', () => {
+    const pack = {
+      drills: [rematch('a', 'convert', 'loss'), rematch('b', 'hold', 'loss'), drill('f', 'focus')],
+      results: { a: { correct: true, at: '' }, b: { correct: false, at: '' } },
+    };
+    expect(ledgerFor(pack)).toEqual({ lost: 1.5, reclaimed: 1 });
   });
 });
 
@@ -219,8 +249,9 @@ describe('gameDrillFrom', () => {
 });
 
 describe('validatePackDrills', () => {
-  it('rejects junk, duplicates and oversize packs', () => {
-    expect(validatePackDrills([])).toBeNull();
+  it('accepts an empty focus, rejects junk, duplicates and oversize packs', () => {
+    expect(validatePackDrills([])).toEqual([]);
+    expect(validatePackDrills([{ ...drill('a', 'game'), meta: { source: 'game', category: 'pawn', originalResult: 'resigned' } }])).toBeNull();
     expect(validatePackDrills([{ ...drill('a', 'game'), fen: 'not a fen' }])).toBeNull();
     expect(validatePackDrills([{ ...drill('a', 'game'), meta: { source: 'game', category: 'pawn', stage: 'warmup' } }])).toBeNull();
     expect(validatePackDrills([drill('a', 'game'), drill('a', 'game')])).toBeNull();

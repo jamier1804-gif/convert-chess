@@ -5,7 +5,8 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { asEndgameCategory } from '$lib/endgame/categories';
 import { asPackSpeeds } from '$lib/import';
-import type { TrainingPack } from '$lib/pack/types';
+import type { PackDrill, PointsLedger, TrainingPack } from '$lib/pack/types';
+import { pointsAtStake } from '$lib/pack/build';
 import { validatePackDiagnosis } from '$lib/pack/validate';
 
 export const packsDb = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
@@ -53,4 +54,41 @@ export async function firstPackCreatedAt(userId: string): Promise<Date | null> {
     .maybeSingle();
   if (error) throw new Error(`pack read: ${error.message}`);
   return data ? new Date(data.created_at) : null;
+}
+
+/** How many past scans the lifetime points ledger reads. */
+const LEDGER_PACKS = 30;
+
+/**
+ * Endgame points lost in the player's games and won back in rematches, across
+ * their recent scans. A position carried from one scan to the next is counted
+ * once, and counts as won back if any scan recorded the win.
+ */
+export async function pointsLedger(userId: string): Promise<PointsLedger> {
+  const { data, error } = await packsDb
+    .from('training_packs')
+    .select('drills, results')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+    .limit(LEDGER_PACKS);
+  if (error) throw new Error(`pack read: ${error.message}`);
+  const points = new Map<string, number>();
+  const won = new Set<string>();
+  for (const row of data ?? []) {
+    const results = row.results && typeof row.results === 'object' ? row.results : {};
+    for (const drill of (Array.isArray(row.drills) ? row.drills : []) as PackDrill[]) {
+      if (!drill?.meta) continue;
+      const value = pointsAtStake(drill);
+      if (!value) continue;
+      points.set(drill.id, value);
+      if (results[drill.id]?.correct) won.add(drill.id);
+    }
+  }
+  let lost = 0;
+  let reclaimed = 0;
+  for (const [id, value] of points) {
+    lost += value;
+    if (won.has(id)) reclaimed += value;
+  }
+  return { lost, reclaimed };
 }

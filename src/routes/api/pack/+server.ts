@@ -1,4 +1,4 @@
-// GET  /api/pack → { pack: TrainingPack | null }   the signed-in user's newest pack
+// GET  /api/pack → { pack: TrainingPack | null, ledger: PointsLedger }   newest pack + lifetime points
 // POST /api/pack { platform?, username?, speeds, weakness, drills } → { pack }
 //
 // The browser builds the drills (the game scan needs its engine); the server
@@ -11,7 +11,7 @@ import { json, error } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { requireUser } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { firstPackCreatedAt, latestPack, packsDb, PACK_COLUMNS, toPack } from '$lib/server/packs';
+import { firstPackCreatedAt, latestPack, packsDb, PACK_COLUMNS, pointsLedger, toPack } from '$lib/server/packs';
 import { validatePackDiagnosis, validatePackDrills } from '$lib/pack/validate';
 import { FOCUS_REFRESH_DAYS } from '$lib/pack/types';
 import { getEffectiveTier } from '$lib/server/quotas';
@@ -20,7 +20,8 @@ import { asPackSpeeds, USERNAME_RE } from '$lib/import';
 
 export const GET: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
-  return json({ pack: await latestPack(user.id) });
+  const [pack, ledger] = await Promise.all([latestPack(user.id), pointsLedger(user.id)]);
+  return json({ pack, ledger });
 };
 
 export const POST: RequestHandler = async ({ request }) => {

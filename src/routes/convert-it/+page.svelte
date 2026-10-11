@@ -28,6 +28,9 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import { formatPoints, isRematch, pointsAtStake } from '$lib/pack/build';
+  import { REMATCH_CONVERT_MOVES } from '$lib/pack/types';
+  import RematchVerdict from '$lib/components/RematchVerdict.svelte';
   import type { ConvertDrill } from '$lib/training/drills';
   import {
     CONVERT_CONFIGS,
@@ -84,6 +87,9 @@
   const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'convert-it') : null;
   const focusTypes = focusCategory ? (CONVERT_TYPES_BY_CATEGORY[focusCategory] ?? []) : [];
   let packPlay: LoadedPackDrill | null = null;
+  // A position from the player's own game: won back by keeping the win for
+  // REMATCH_CONVERT_MOVES moves past the slip, not by mating inside the clock.
+  $: rematch = !!packPlay && isRematch(packPlay.drill);
   let packStarted = false;
   // Positions from the player's own games have no pool budget; these sit
   // in the middle of the pool's range.
@@ -840,6 +846,13 @@
       }
     }
 
+    // Rematch: past the moment the game went wrong and still clearly winning
+    // for long enough — the points are back. Playing on to mate isn't the test.
+    if (rematch && moveCount >= REMATCH_CONVERT_MOVES && result.attackerCp !== null && result.attackerCp >= STILL_WINNING_CP) {
+      finishRound('converted');
+      return;
+    }
+
     if (!result.uci) { boardLocked = false; engine.enableUserMoves(); resumeClock(); return; }
     const from = result.uci.slice(0, 2);
     const to = result.uci.slice(2, 4);
@@ -1180,7 +1193,9 @@
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
         <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Convert It` : packDrillId ? 'Your focus · Convert It' : 'Convert It'}</span>
-        {#if packPlay && (phase === 'playing' || phase === 'round-end')}
+        {#if packPlay && rematch && (phase === 'playing' || phase === 'round-end')}
+          <span class="ci-round-tag">+{formatPoints(pointsAtStake(packPlay.drill))} at stake</span>
+        {:else if packPlay && (phase === 'playing' || phase === 'round-end')}
           <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
@@ -1224,7 +1239,7 @@
                 {currentConfig?.label ?? "You're winning"}
               {/if}
             </div>
-            <span class="ci-move-count">Move {moveCount}</span>
+            <span class="ci-move-count">{rematch ? `Keep the win: ${Math.min(moveCount, REMATCH_CONVERT_MOVES)} / ${REMATCH_CONVERT_MOVES}` : `Move ${moveCount}`}</span>
           </div>
         {/if}
 
@@ -1251,10 +1266,16 @@
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
+          {#if rematch && packPlay}
+            <RematchVerdict drill={packPlay.drill} won={roundOutcome === 'converted'} firstSan={roundHistory[0]?.san ?? null} practice={retrying} />
+          {:else}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if roundOutcome === 'timeout'}
+          {/if}
+          {#if rematch}
+            <!-- RematchVerdict says what happened. -->
+          {:else if roundOutcome === 'timeout'}
             <p class="ci-slip">Still winning, just didn't finish in time.</p>
           {:else if roundOutcome === 'mated'}
             <p class="ci-slip">The defender turned it around. Step back through the game to find the moment.</p>
@@ -1280,10 +1301,10 @@
               {/if}
             </div>
           {/if}
-          {#if packPlay && packGameMoveNote(packPlay.drill)}
+          {#if packPlay && !rematch && packGameMoveNote(packPlay.drill)}
             <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
           {/if}
-          {#if retrying}
+          {#if retrying && !rematch}
             <p class="ci-round-note">{roundOutcome === 'converted' ? 'Converted on the retry.' : ''} Retries are practice: no points.</p>
           {:else if !packPlay}
             {#if roundOutcome === 'converted'}
@@ -1297,7 +1318,9 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {#if packPlay}
+            {#if packPlay && rematch}
+              {nextPackDrill(packPlay.pack) ? 'Next rematch →' : 'See your points →'}
+            {:else if packPlay}
               {nextPackDrill(packPlay.pack) ? 'Next position →' : 'Finish plan →'}
             {:else}
               {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}

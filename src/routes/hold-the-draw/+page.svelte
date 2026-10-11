@@ -30,6 +30,9 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { loadPackDrill, nextPackDrill, nextPackHref, packDrillChapter, packDrillHref, packDrillIdFrom, packDrillSource, packGameMoveNote, savePackDrillResult, type LoadedPackDrill } from '$lib/pack/play';
+  import { formatPoints, isRematch, pointsAtStake } from '$lib/pack/build';
+  import { REMATCH_HOLD_MOVES } from '$lib/pack/types';
+  import RematchVerdict from '$lib/components/RematchVerdict.svelte';
   import type { HoldDrill } from '$lib/training/drills';
   import {
     HOLD_CONFIGS,
@@ -78,6 +81,7 @@
   const focusNextHref = focusCategory ? nextFocusModeHref(focusCategory, 'hold-the-draw') : null;
   const focusTypes = focusCategory ? (HOLD_TYPES_BY_CATEGORY[focusCategory] ?? []) : [];
   let packPlay: LoadedPackDrill | null = null;
+  $: rematch = !!packPlay && isRematch(packPlay.drill);
   let packStarted = false;
   // Positions from the player's own games have no pool budget; these sit
   // in the middle of the pool's range.
@@ -732,7 +736,9 @@
       playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
       savingMoves: entry?.saving_moves ?? [],
       timeLimitSecs: entry?.timeLimitSecs ?? GAME_DRILL_TIME_SECS,
-      moveCap: entry?.moveCap ?? GAME_DRILL_MOVE_CAP,
+      // A rematch from the player's own game is won back by surviving the
+      // critical stretch after the slip, not a full 40-move grind.
+      moveCap: entry?.moveCap ?? (isRematch(packPlay.drill) ? REMATCH_HOLD_MOVES : GAME_DRILL_MOVE_CAP),
       difficulty: entry?.difficulty ?? 0.5,
     };
     unlockAudio();
@@ -884,7 +890,9 @@
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
         <span class="header-label">{packPlay ? `${packDrillChapter(packPlay.drill)} · Hold the Draw` : packDrillId ? 'Your focus · Hold the Draw' : 'Hold the Draw'}</span>
-        {#if packPlay && (phase === 'playing' || phase === 'round-end')}
+        {#if packPlay && rematch && (phase === 'playing' || phase === 'round-end')}
+          <span class="ci-round-tag">+{formatPoints(pointsAtStake(packPlay.drill))} at stake</span>
+        {:else if packPlay && (phase === 'playing' || phase === 'round-end')}
           <span class="ci-round-tag">Drill {packPlay.number} / {packPlay.pack.drills.length}</span>
         {:else if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
@@ -909,7 +917,7 @@
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if roundReady}
           <div class="ci-tag-row">
-            <span class="ci-move-count">Move {moveCount} / {currentMoveCap}</span>
+            <span class="ci-move-count">{rematch ? 'Survive' : 'Move'} {moveCount} / {currentMoveCap}</span>
           </div>
         {/if}
 
@@ -930,10 +938,18 @@
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
+          {#if rematch && packPlay}
+            <RematchVerdict drill={packPlay.drill} won={roundOutcome !== 'cracked'} firstSan={roundHistory[0]?.san ?? null} />
+          {:else}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if roundOutcome === 'cracked'}
+          {/if}
+          {#if rematch}
+            {#if roundOutcome === 'cracked' && crackHeldSans.length}
+              <p class="ci-slip">Held instead: <strong>{crackHeldSans.join(', ')}</strong>.</p>
+            {/if}
+          {:else if roundOutcome === 'cracked'}
             <p class="ci-slip">
               {#if crackMoveSan}<strong>{crackMoveSan}</strong> let the win in.{/if}
               {#if crackHeldSans.length}
@@ -962,7 +978,7 @@
               {/if}
             </div>
           {/if}
-          {#if packPlay && packGameMoveNote(packPlay.drill)}
+          {#if packPlay && !rematch && packGameMoveNote(packPlay.drill)}
             <p class="ci-slip">{packGameMoveNote(packPlay.drill)}</p>
           {/if}
           {#if !packPlay}
@@ -970,7 +986,9 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {#if packPlay}
+            {#if packPlay && rematch}
+              {nextPackDrill(packPlay.pack) ? 'Next rematch →' : 'See your points →'}
+            {:else if packPlay}
               {nextPackDrill(packPlay.pack) ? 'Next position →' : 'Finish plan →'}
             {:else}
               {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}

@@ -1,7 +1,10 @@
 <script lang="ts">
-  // /pack — the adaptive-focus setup. Link a Lichess or Chess.com username,
-  // scan recent public games, explain the clearest endgame weakness, then send
-  // the player into the endless mixed-mechanic stream for that category.
+  // /pack — "win back your points". Link a Lichess or Chess.com username,
+  // scan recent public games for endgames that slipped (wins that became
+  // draws or losses, draws that became losses), and queue each one as a
+  // rematch from the moment it went wrong. The running total of points lost
+  // vs. won back is the headline; the diagnosed focus category drives the
+  // four-mode practice session underneath.
   //
   // ?platform=&username=&speeds= (from the homepage form) builds straight away.
   // Signed out, the same form runs just the game scan and shows what it found;
@@ -20,17 +23,38 @@
   import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import type { Platform } from '$lib/import/types';
-  import { describeWhen, diagnoseFocus, isFreeRefreshLocked, isPackExpired } from '$lib/pack/build';
+  import { describeAgo, describeWhen, diagnoseFocus, formatPoints, isFreeRefreshLocked, isPackExpired, isRematch, ledgerFor, pointsAtStake, rematchStatus, selectRematches, type RematchStatus } from '$lib/pack/build';
   import { cachePack } from '$lib/pack/cache';
-  import { buildPack, fetchCurrentPack, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
-  import { PACK_SIZE, type PackDiagnosis, type PackDrill, type TrainingPack } from '$lib/pack/types';
+  import { buildPack, fetchFocus, scanGames, PackBuildError, type BuildStage, type PackAccount } from '$lib/pack/client';
+  import { packDrillHref, rematchWarmupHref } from '$lib/pack/play';
+  import { checkNewGames, freshRematch } from '$lib/pack/fresh';
+  import type { PackDiagnosis, PackDrill, PointsLedger, TrainingPack } from '$lib/pack/types';
   import { focusModeHref } from '$lib/training/focusFlow';
   import '$lib/styles/theme.css';
 
-  type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'locked' | 'error';
+  type Phase = 'loading' | 'form' | 'building' | 'preview' | 'ready' | 'error';
   let phase: Phase = 'loading';
 
   let pack: TrainingPack | null = null;
+  /** Lifetime points across every scan; null until loaded. */
+  let ledger: PointsLedger | null = null;
+  /** A free account's rescan has run out: the rematches stay playable. */
+  let refreshLocked = false;
+  /** Looking through games played since the scan for new rematches. */
+  let checkingGames = false;
+
+  /** Premium: turn slips from games played since the scan into rematches now. */
+  async function lookForNewRematches() {
+    const user = get(currentUser);
+    if (!pack || !user || !get(isPremium)) return;
+    checkingGames = true;
+    const updated = await checkNewGames(pack, user.id);
+    checkingGames = false;
+    if (!updated || updated.id !== pack?.id) return;
+    pack = updated;
+    track('rematch_fresh_found', { rematches: updated.drills.filter(isRematch).length });
+    void fetchFocus().then((f) => { ledger = f.ledger; }).catch(() => undefined);
+  }
   let platform: Platform = 'lichess';
   let username = '';
   let speeds: PackSpeed[] = ['blitz', 'rapid'];
@@ -49,7 +73,7 @@
     games: 'Getting your games',
     scan: 'Finding the endgames that went wrong',
     site: 'Adding drills you missed here',
-    focus: 'Building practice around the pattern',
+    focus: 'Lining up your rematches',
     save: 'Saving your focus',
   };
   const STAGES: BuildStage[] = ['games', 'scan', 'site', 'focus', 'save'];
@@ -124,16 +148,19 @@
     scanTotal = 0;
     track('pack_build_started', { platform: account?.platform ?? null, speeds: account?.speeds ?? [] });
     try {
-      pack = await buildPack(account, pack, onBuildProgress, PACK_SIZE);
+      pack = await buildPack(account, pack, onBuildProgress);
       const builder = get(currentUser);
       if (builder) cachePack(builder.id, pack);
-      const games = pack.drills.filter((d) => d.meta.source === 'game').length;
-      track('pack_built', { drills: pack.drills.length, from_games: games, weakness: pack.weakness });
+      track('pack_built', { drills: pack.drills.length, from_games: pack.drills.filter(isRematch).length, weakness: pack.weakness });
+      ledger = null;
+      freshChecked = true; // just scanned: nothing newer to look for
+      void fetchFocus().then((f) => { ledger = f.ledger; }).catch(() => undefined);
       phase = 'ready';
     } catch (e) {
       if (e instanceof PackBuildError && e.code === 'premium_required') {
         track('pack_free_week_over', { trigger: 'build' });
-        phase = 'locked';
+        refreshLocked = true;
+        phase = pack ? 'ready' : 'form';
         return;
       }
       errorText = errorMessage(e, account);
@@ -190,7 +217,7 @@
     if (!get(tierState).loaded) await loadUserTier(user.id);
 
     try {
-      pack = await fetchCurrentPack();
+      ({ pack, ledger } = await fetchFocus());
       cachePack(user.id, pack);
     } catch {
       errorText = 'We couldn’t load your current focus. Reload the page to try again.';
@@ -198,24 +225,21 @@
       return;
     }
 
-    if (isFreeRefreshLocked(pack, get(isPremium))) {
-      track('pack_free_week_over', { trigger: 'open' });
-      phase = 'locked';
-      return;
-    }
-    if (params.get('change') === '1') {
+    refreshLocked = isFreeRefreshLocked(pack, get(isPremium));
+    if (refreshLocked) track('pack_free_week_over', { trigger: 'open' });
+    if (params.get('change') === '1' && !refreshLocked) {
       changeAccount();
       await goto('/pack', { replaceState: true, noScroll: true, keepFocus: true });
       return;
     }
-    if (fillFormFromParams(params)) {
+    if (!refreshLocked && fillFormFromParams(params)) {
       await goto('/pack', { replaceState: true, noScroll: true, keepFocus: true });
       submit();
       return;
     }
 
     if (!pack) { phase = 'form'; return; }
-    if (isPackExpired(pack)) {
+    if (!refreshLocked && isPackExpired(pack)) {
       // Three days are up: rescan the same public account.
       const account = pack.username && pack.platform
         ? { platform: pack.platform, username: pack.username, speeds: pack.speeds.length ? pack.speeds : speeds }
@@ -224,6 +248,14 @@
       return;
     }
     phase = 'ready';
+  }
+
+  // Premium: once the focus is showing and the tier is known, look for new
+  // rematches in games played since the scan.
+  let freshChecked = false;
+  $: if (!freshChecked && phase === 'ready' && pack && $isPremium) {
+    freshChecked = true;
+    void lookForNewRematches();
   }
 
   onMount(() => {
@@ -244,22 +276,52 @@
     return category === 'other' ? 'mixed-material endings' : CATEGORY_LABEL[category].toLowerCase();
   }
 
-  function focusSummary(p: TrainingPack): string {
-    const d = p.diagnosis;
-    if (!d) return 'Your strongest signal from recent games and practice.';
-    const signals = [
-      d.carryOvers ? `${d.carryOvers} returning` : null,
-      d.gameMistakes ? `${d.gameMistakes} game ${d.gameMistakes === 1 ? 'mistake' : 'mistakes'}` : null,
-      d.siteMisses ? `${d.siteMisses} practice ${d.siteMisses === 1 ? 'miss' : 'misses'}` : null,
-    ].filter((signal): signal is string => !!signal);
-    if (signals.length) return `${signals.join(' · ')}. Let’s fix the pattern.`;
-    if (d.candidateEndgames) return `Seen in ${d.candidateEndgames} recent ${d.candidateEndgames === 1 ? 'game' : 'games'}. Let’s test the pattern.`;
-    return 'A short baseline to find what needs work.';
-  }
-
   function trainHref(p: TrainingPack): string {
     return focusModeHref(p.weakness);
   }
+
+  interface RematchRow {
+    drill: PackDrill;
+    points: number;
+    status: RematchStatus;
+  }
+
+  $: rematches = pack
+    ? pack.drills.filter(isRematch).map((drill): RematchRow => ({
+      drill, points: pointsAtStake(drill), status: rematchStatus(pack?.results[drill.id]),
+    }))
+    : [];
+  $: fresh = pack ? freshRematch(pack) : null;
+  // A slip from a game played in the last two days leads; then the queue order.
+  $: nextRematch = rematches.find((r) => r.drill.id === fresh?.id)
+    ?? rematches.find((r) => r.status.state === 'open') ?? null;
+  $: resting = rematches.filter((r) => r.status.state === 'resting');
+  $: soonest = resting
+    .map((r) => (r.status.state === 'resting' ? r.status.availableAt : ''))
+    .sort()[0] ?? null;
+  // Lifetime numbers when loaded; this focus alone until then.
+  $: shown = ledger && ledger.lost > 0 ? ledger : pack ? ledgerFor(pack) : { lost: 0, reclaimed: 0 };
+  $: reclaimedPct = shown.lost ? Math.round((shown.reclaimed / shown.lost) * 100) : 0;
+
+  $: previewRematches = selectRematches([], previewGames);
+  $: previewPoints = previewRematches.reduce((sum, d) => sum + pointsAtStake(d), 0);
+
+  function rematchTitle(drill: PackDrill): string {
+    const lost = drill.meta.originalResult === 'loss' ? 'lost' : drill.meta.originalResult === 'draw' ? 'drew' : null;
+    const start = drill.kind === 'convert' ? 'Winning' : 'Drawn';
+    return lost ? `${start}, then you ${lost}` : `${start} position`;
+  }
+
+  function rematchDetail(drill: PackDrill): string {
+    const m = drill.meta;
+    return [
+      m.opponent ? `vs ${m.opponent}` : null,
+      m.speed ? capitalise(m.speed) : null,
+      m.playedAt ? describeAgo(m.playedAt) : null,
+    ].filter(Boolean).join(' · ');
+  }
+
+  const pointsLabel = (points: number) => `${formatPoints(points)} ${points === 1 ? 'point' : 'points'}`;
 </script>
 
 <svelte:head>
@@ -274,11 +336,11 @@
     <p class="muted">Loading…</p>
 
   {:else if phase === 'form'}
-    <span class="eyebrow">Personal endgame coach</span>
-    <h1 class="form-title">Find your biggest endgame opportunity</h1>
-    <p class="lead form-lead">Enter your public chess username. We’ll analyse the endgames costing you points, choose one focus, and keep mixing practical drills until it becomes a strength.</p>
+    <span class="eyebrow">Win back your points</span>
+    <h1 class="form-title">How many points did your endgames cost you?</h1>
+    <p class="lead form-lead">Enter your public chess username. We’ll find every endgame where you had a win or a draw and let it slip, and turn each one into a rematch from the moment it went wrong.</p>
     <p class="lead">
-      {#if $isPremium}Your focus updates from your latest games every three days.{:else}Your first diagnosis is free. Premium keeps it updated from new games every three days.{/if}
+      {#if $isPremium}New rematches arrive from your latest games every three days.{:else}Your first scan is free. Premium adds new rematches from your latest games every three days.{/if}
     </p>
 
     <form class="form" on:submit|preventDefault={submit}>
@@ -309,7 +371,7 @@
         {/each}
       </fieldset>
       {#if formError}<p class="form-error">{formError}</p>{/if}
-      <button class="cta" type="submit">Find my focus →</button>
+      <button class="cta" type="submit">Count my points →</button>
     </form>
 
   {:else if phase === 'building'}
@@ -334,24 +396,18 @@
     </div>
 
   {:else if phase === 'preview' && previewDiagnosis}
-    <span class="eyebrow">Your biggest opportunity</span>
-    <h1 class="preview-title">{capitalise(weaknessName(previewDiagnosis.category))}</h1>
-    <p class="lead">{previewDiagnosis.reason}</p>
-    <p class="lead">We checked {previewEndgames} recent {previewEndgames === 1 ? 'endgame' : 'endgames'} and found {previewGames.length} replayable {previewGames.length === 1 ? 'mistake' : 'mistakes'}.</p>
-    <div class="plan-preview" aria-label="How training works">
-      <span><strong>1</strong> One clear focus</span>
-      <span><strong>2</strong> Mixed practice modes</span>
-      <span><strong>3</strong> Updated every 3 days</span>
-    </div>
-    <p class="lead preview-signin">Sign in to save this focus and start training. It’s free.</p>
-    <button class="cta" on:click={requestSignIn}>Save my focus and train →</button>
-
-  {:else if phase === 'locked'}
-    <span class="eyebrow">Focus ready to update</span>
-    <h1>{pack ? capitalise(weaknessName(pack.weakness)) : 'Keep improving'}</h1>
-    <p class="lead">You can keep training your current focus. Premium checks your new games every three days and changes focus only when the evidence is stronger.</p>
-    {#if pack}<a class="cta" href={trainHref(pack)}>Keep training →</a>{/if}
-    <a class="link" href="/pricing">Unlock automatic rescans</a>
+    {#if previewPoints > 0}
+      <span class="eyebrow">What your endgames cost you</span>
+      <h1 class="preview-title">You threw away {pointsLabel(previewPoints)}</h1>
+      <p class="lead">We checked {previewEndgames} recent {previewEndgames === 1 ? 'endgame' : 'endgames'}. In {previewRematches.length} of them you had a win or a draw and let it slip.</p>
+      <p class="lead">Each one becomes a rematch: the same position, the same moment, against Stockfish. Get it right this time and you win the points back.</p>
+    {:else}
+      <span class="eyebrow">Your biggest opportunity</span>
+      <h1 class="preview-title">{capitalise(weaknessName(previewDiagnosis.category))}</h1>
+      <p class="lead">{previewDiagnosis.reason}</p>
+    {/if}
+    <p class="lead preview-signin">Sign in to save your rematches. It’s free.</p>
+    <button class="cta" on:click={requestSignIn}>{previewPoints > 0 ? 'Win them back →' : 'Save my focus and train →'}</button>
 
   {:else if phase === 'error'}
     <h1>Couldn’t choose your focus</h1>
@@ -359,26 +415,98 @@
     <button class="cta" on:click={() => location.reload()}>Try again</button>
 
   {:else if phase === 'ready' && pack}
-    <section class="pack-hero">
-      <span class="eyebrow">Your current focus</span>
-      <h1>{capitalise(weaknessName(pack.weakness))}</h1>
-      <p class="focus-copy">{pack.diagnosis?.reason ?? focusSummary(pack)}</p>
-      <p class="lead">Train it with five positions in each of four complete modes: Safe or Blunder, Endgame Rush, Convert It, and Hold the Draw. Then see one combined summary.</p>
-      <a class="cta" href={trainHref(pack)}>Start training <span aria-hidden="true">→</span></a>
-      <p class="pack-meta">
-        <span>{$isPremium ? `Rescans ${describeWhen(pack.expiresAt)}` : 'First diagnosis saved'}</span>
+    {#if rematches.length || shown.lost > 0}
+      {#if fresh && nextRematch}
+        <a class="fresh-banner" href={rematchWarmupHref(nextRematch.drill)}>
+          <span class="fresh-dot" aria-hidden="true"></span>
+          <span>
+            <strong>Rematch ready.</strong>
+            {fresh.kind === 'convert' ? 'You let a win slip' : 'You let a draw slip'}{fresh.meta.opponent ? ` vs ${fresh.meta.opponent}` : ''} {fresh.meta.playedAt ? describeAgo(fresh.meta.playedAt) : 'recently'}. Win it back while it still stings.
+          </span>
+        </a>
+      {/if}
+      <section class="pack-hero">
+        <span class="eyebrow">Endgame points</span>
+        <h1 class="ledger">
+          <span class="ledger-won">{formatPoints(shown.reclaimed)}</span>
+          <span class="ledger-of">/ {formatPoints(shown.lost)}</span>
+        </h1>
+        <p class="ledger-caption">won back of the points you threw away in endgames</p>
+        <div class="ledger-bar" role="progressbar" aria-valuenow={reclaimedPct} aria-valuemin={0} aria-valuemax={100} aria-label="Points won back">
+          <span style="width: {reclaimedPct}%"></span>
+        </div>
+        {#if nextRematch}
+          <a class="cta" href={rematchWarmupHref(nextRematch.drill)}>
+            Rematch{nextRematch.drill.meta.opponent ? ` vs ${nextRematch.drill.meta.opponent}` : ''} <span aria-hidden="true">→</span>
+          </a>
+          <p class="cta-note">
+            Worth {pointsLabel(nextRematch.points)}. A quick warm-up, then the same position, same moment.
+            <a class="skip" href={packDrillHref(nextRematch.drill)}>Skip the warm-up</a>
+          </p>
+        {:else if soonest}
+          <p class="cta-note rest-note">Your next rematch is back {describeWhen(soonest)}.</p>
+          <a class="cta" href={trainHref(pack)}>Practise {weaknessName(pack.weakness)} <span aria-hidden="true">→</span></a>
+        {:else}
+          <p class="cta-note rest-note">Every rematch won back. New ones arrive as you play.</p>
+          <a class="cta" href={trainHref(pack)}>Practise {weaknessName(pack.weakness)} <span aria-hidden="true">→</span></a>
+        {/if}
+      </section>
+
+      {#if rematches.length}
+        <section class="rematches" aria-label="Your rematches">
+          <h2>Your rematches</h2>
+          <ul>
+            {#each rematches as row (row.drill.id)}
+              <li class="rematch" class:won={row.status.state === 'reclaimed'}>
+                <span class="rematch-points">{row.status.state === 'reclaimed' ? '✓' : `+${formatPoints(row.points)}`}</span>
+                <span class="rematch-text">
+                  <strong>{rematchTitle(row.drill)}</strong>
+                  <span>{rematchDetail(row.drill)}</span>
+                </span>
+                {#if row.status.state === 'reclaimed'}
+                  <span class="rematch-state won-state">Won back</span>
+                {:else if row.status.state === 'resting'}
+                  <span class="rematch-state">Back {describeWhen(row.status.availableAt)}</span>
+                {:else}
+                  <a class="rematch-go" href={packDrillHref(row.drill)}>Rematch</a>
+                {/if}
+              </li>
+            {/each}
+          </ul>
+        </section>
+      {/if}
+
+      <section class="practice">
+        <span class="eyebrow">Your weakest ending</span>
+        <h2>{capitalise(weaknessName(pack.weakness))}</h2>
+        {#if pack.diagnosis?.reason}<p class="focus-copy">{pack.diagnosis.reason}</p>{/if}
+        <p class="practice-copy">Practise the pattern: five positions in each of Safe or Blunder, Endgame Rush, Convert It and Hold the Draw.</p>
+        <a class="secondary-cta" href={trainHref(pack)}>Practise {weaknessName(pack.weakness)} →</a>
+      </section>
+    {:else}
+      <section class="pack-hero">
+        <span class="eyebrow">Your current focus</span>
+        <h1>{capitalise(weaknessName(pack.weakness))}</h1>
+        {#if pack.diagnosis?.reason}<p class="focus-copy">{pack.diagnosis.reason}</p>{/if}
+        <p class="focus-copy">No slipped endgames in your recent games, so there's nothing to win back yet. When a win or a draw gets away from you, it shows up here as a rematch.</p>
+        <a class="cta" href={trainHref(pack)}>Practise {weaknessName(pack.weakness)} <span aria-hidden="true">→</span></a>
+      </section>
+    {/if}
+
+    <p class="pack-meta">
+      {#if refreshLocked}
+        <span><a href="/pricing">Premium</a> rescans your new games every three days for fresh rematches.</span>
+      {:else}
+        <span>{checkingGames ? 'Checking your latest games…' : $isPremium ? 'New games are checked each visit' : 'First scan saved'}</span>
         <span aria-hidden="true">·</span>
         <button type="button" class="meta-link" on:click={changeAccount}>
           {pack.username ? `${pack.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}: ${pack.username}` : 'Add your games'}
         </button>
-      </p>
-      {#if !$isPremium}
-        <p class="upsell">
-          Keep training this focus for free.
-          <a href="/pricing">Premium</a> checks your latest games and updates it every three days.
-        </p>
       {/if}
-    </section>
+    </p>
+    {#if !$isPremium && !refreshLocked}
+      <p class="upsell">Your rematches stay free. <a href="/pricing">Premium</a> rescans your latest games every three days for new ones.</p>
+    {/if}
   {/if}
 </main>
 
@@ -395,20 +523,6 @@
 
   .form-title { margin-top: 8px; font-size: clamp(2rem, 4vw, 2.8rem); }
   .form-lead { max-width: 700px; font-size: 1.06rem; }
-  .plan-preview {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-    max-width: 760px; margin: 24px 0 18px;
-  }
-  .plan-preview span {
-    display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 14px;
-    border: 1px solid #292824; border-radius: 12px; background: linear-gradient(145deg, #181714, #12110f);
-    color: #cbc7be; font-size: 0.86rem; font-weight: 750;
-  }
-  .plan-preview strong {
-    display: grid; place-items: center; width: 26px; height: 26px; flex: 0 0 26px;
-    border-radius: 50%; color: #72f495; background: rgba(68, 204, 68, 0.11);
-    border: 1px solid rgba(101, 245, 140, 0.3); font-size: 0.76rem;
-  }
 
   .form { max-width: 560px; display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
   .seg { display: inline-flex; align-self: flex-start; background: #151412; border: 1px solid #2a2928; border-radius: 12px; padding: 3px; }
@@ -484,11 +598,6 @@
     text-decoration: none; cursor: pointer;
   }
   .cta:hover { background: #56d67d; }
-  .link {
-    display: block; margin-top: 18px; padding: 0; border: none; background: none;
-    color: #8f8c85; font: inherit; font-size: 0.88rem; text-decoration: underline; cursor: pointer;
-  }
-  .link:hover { color: #d8d4cb; }
 
   .stages { list-style: none; padding: 0; margin: 20px 0; display: flex; flex-direction: column; gap: 12px; }
   .stages li { display: flex; align-items: center; gap: 12px; color: #6f6c66; font-size: 0.95rem; }
@@ -572,11 +681,71 @@
     cursor: pointer;
   }
   .meta-link:hover { color: #e6e3db; }
-  .pack-hero .upsell { margin-top: 16px; }
+  .ledger { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 4px 0 0; }
+  .ledger-won { font-size: 3.6rem; line-height: 1; color: #72f495; text-shadow: 0 0 22px rgba(68, 204, 68, 0.35); }
+  .ledger-of { font-size: 1.7rem; color: #77746d; }
+  .ledger-caption { margin: 8px 0 0; color: #a8a49c; font-size: 0.9rem; }
+  .ledger-bar { height: 8px; margin: 16px auto 24px; max-width: 360px; border-radius: 999px; background: #24231f; overflow: hidden; }
+  .ledger-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #319b50, #72f495); transition: width 0.6s ease; }
+  .cta-note { margin: 10px 0 0; color: #8f8c85; font-size: 0.82rem; line-height: 1.5; }
+  .cta-note .skip { margin-left: 4px; color: #a8a49c; text-underline-offset: 3px; }
+  .fresh-banner {
+    box-sizing: border-box; display: flex; align-items: flex-start; gap: 12px; max-width: 560px;
+    margin: 0 auto 14px; padding: 14px 16px; border-radius: 14px; text-decoration: none;
+    border: 1px solid rgba(248, 113, 113, 0.4); background: rgba(248, 113, 113, 0.08);
+    color: #e6e3db; font-size: 0.9rem; line-height: 1.45;
+  }
+  .fresh-banner strong { color: #fca5a5; }
+  .fresh-banner:hover { border-color: rgba(248, 113, 113, 0.7); }
+  .fresh-dot {
+    flex: 0 0 10px; height: 10px; margin-top: 5px; border-radius: 50%; background: #f87171;
+    box-shadow: 0 0 10px rgba(248, 113, 113, 0.8); animation: fresh-pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes fresh-pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .fresh-dot { animation: none; } }
+  .rest-note { margin: 0 0 14px; color: #c9c5bc; font-size: 0.92rem; }
+
+  .rematches, .practice { max-width: 560px; margin: 22px auto 0; }
+  .rematches h2 { margin: 0 0 10px; color: #c9c5bc; font-size: 0.8rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; }
+  .rematches ul { list-style: none; margin: 0; padding: 0; border: 1px solid #2a2928; border-radius: 14px; overflow: hidden; }
+  .rematch { display: flex; align-items: center; gap: 14px; padding: 13px 16px; background: #151412; }
+  .rematch + .rematch { border-top: 1px solid #262521; }
+  .rematch.won { opacity: 0.6; }
+  .rematch-points {
+    flex: 0 0 44px; height: 44px; display: grid; place-items: center; border-radius: 12px;
+    color: #72f495; background: rgba(68, 204, 68, 0.1); border: 1px solid rgba(101, 245, 140, 0.25);
+    font-size: 0.95rem; font-weight: 900;
+  }
+  .rematch-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .rematch-text strong { color: #f2f0ec; font-size: 0.93rem; }
+  .rematch-text span { color: #8f8c85; font-size: 0.8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rematch-go {
+    flex: 0 0 auto; padding: 9px 14px; border-radius: 10px; background: #43c76a; color: #06140a;
+    font-size: 0.85rem; font-weight: 850; text-decoration: none;
+  }
+  .rematch-go:hover { background: #56d67d; }
+  .rematch-state { flex: 0 0 auto; color: #8f8c85; font-size: 0.8rem; font-weight: 700; }
+  .won-state { color: #72f495; }
+
+  .practice {
+    box-sizing: border-box; padding: 22px 22px 20px; border: 1px solid #2a2928; border-radius: 16px;
+    background: #131210; text-align: left;
+  }
+  .practice h2 { margin: 6px 0 0; color: #f2f0ec; font-size: 1.3rem; font-weight: 900; }
+  .practice .focus-copy { margin: 8px 0 0; max-width: none; }
+  .practice-copy { margin: 8px 0 14px; color: #8f8c85; font-size: 0.86rem; line-height: 1.5; }
+  .secondary-cta {
+    display: inline-block; padding: 11px 16px; border-radius: 11px; border: 1px solid #3a3833;
+    background: #1d1c19; color: #e6e3db; font-size: 0.9rem; font-weight: 800; text-decoration: none;
+  }
+  .secondary-cta:hover { border-color: #43c76a; }
+  .wrap > .pack-meta, .wrap > .upsell { max-width: 560px; margin-left: auto; margin-right: auto; text-align: center; justify-content: center; }
+  .pack-meta a { color: #72f495; font-weight: 800; }
+
   @media (max-width: 700px) {
     .wrap { padding: 30px 16px 56px; }
-    .plan-preview { grid-template-columns: 1fr; gap: 7px; margin-top: 18px; }
-    .plan-preview span { min-height: 44px; }
+    .ledger-won { font-size: 3rem; }
+    .rematch { padding: 12px; gap: 10px; }
     .pack-hero { padding: 28px 18px 24px; }
   }
   @media (max-width: 430px) {

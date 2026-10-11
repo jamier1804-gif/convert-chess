@@ -19,11 +19,13 @@
   import type { TracksFile } from "$lib/courses/types";
   import { goto } from "$app/navigation";
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from "$lib/import";
-  import { fetchCurrentPack } from "$lib/pack/client";
-  import { isFreeRefreshLocked, isPackExpired } from "$lib/pack/build";
+  import { fetchFocus } from "$lib/pack/client";
+  import { describeAgo, formatPoints, isFreeRefreshLocked, isPackExpired, isRematch, ledgerFor, pointsAtStake, rematchStatus } from "$lib/pack/build";
+  import { checkNewGames, freshRematch } from "$lib/pack/fresh";
+  import { rematchWarmupHref } from "$lib/pack/play";
   import { unfinishedScan } from "$lib/pack/scanCache";
   import { cachePack, cachedPack } from "$lib/pack/cache";
-  import type { TrainingPack } from "$lib/pack/types";
+  import type { PointsLedger, TrainingPack } from "$lib/pack/types";
   import { focusModeHref } from "$lib/training/focusFlow";
   import "$lib/styles/theme.css";
 
@@ -67,6 +69,7 @@
   // Whose pack is showing from the browser cache while /api/pack loads, so a
   // return visit draws the card at once instead of a placeholder.
   let cachedFor: string | null = null;
+  let ledger: PointsLedger | null = null;
   async function loadPack() {
     if (packLoading || packChecked) return;
     packLoading = true;
@@ -80,7 +83,7 @@
     }
     const userId = $currentUser?.id;
     try {
-      pack = await fetchCurrentPack();
+      ({ pack, ledger } = await fetchFocus());
       if (userId) cachePack(userId, pack);
     } catch {
       if (cachedFor !== userId) pack = null;
@@ -90,6 +93,17 @@
     }
   }
   $: if ($currentUser && !packChecked && !packLoading) void loadPack();
+  // Premium: slips from games played since the scan become rematches now.
+  // Waits for both the server copy of the focus and the tier to load.
+  let freshChecked = false;
+  $: if (!freshChecked && packChecked && pack && $currentUser && $isPremium) {
+    freshChecked = true;
+    void checkNewGames(pack, $currentUser.id).then((updated) => {
+      if (!updated || updated.id !== pack?.id) return;
+      pack = updated;
+      void fetchFocus().then((f) => { ledger = f.ledger; }).catch(() => undefined);
+    });
+  }
   // Signed out, or someone else's cache: drop it.
   $: if (!$authLoading && cachedFor && $currentUser?.id !== cachedFor) {
     cachedFor = null;
@@ -113,6 +127,18 @@
       ? "/pack"
       : focusModeHref(pack.weakness)
     : "/pack";
+  // "Win back your points": the card leads with the ledger and the next rematch.
+  $: rematchRows = pack ? pack.drills.filter(isRematch) : [];
+  $: points = ledger && ledger.lost > 0 ? ledger : pack ? ledgerFor(pack) : null;
+  $: freshDrill = pack ? freshRematch(pack) : null;
+  $: nextRematchDrill = freshDrill
+    ?? (pack ? rematchRows.find((d) => rematchStatus(pack?.results[d.id]).state === "open") ?? null : null);
+  $: showLedgerCard = !!pack && (rematchRows.length > 0 || (points?.lost ?? 0) > 0);
+  $: ledgerNote = freshDrill
+    ? `Rematch ready: you let a ${freshDrill.kind === "convert" ? "win" : "draw"} slip${freshDrill.meta.opponent ? ` vs ${freshDrill.meta.opponent}` : ""} ${freshDrill.meta.playedAt ? describeAgo(freshDrill.meta.playedAt) : "recently"}.`
+    : nextRematchDrill
+      ? `Next rematch${nextRematchDrill.meta.opponent ? ` vs ${nextRematchDrill.meta.opponent}` : ""}, worth ${formatPoints(pointsAtStake(nextRematchDrill))}.`
+      : "Nothing left to win back right now. New rematches arrive as you play.";
   $: packNote = !pack
     ? ""
     : packExpired
@@ -441,6 +467,20 @@
             </span>
             <span class="pack-card-go">Finish it <span aria-hidden="true">→</span></span>
           </a>
+        {:else if pack && showLedgerCard && points}
+          <div class="pack-card" class:pack-card-fresh={!!freshDrill}>
+            <span class="pack-card-content">
+              <span class="pack-card-head">
+                <a class="pack-card-title" href="/pack">Endgame points won back</a>
+                <span class="pack-card-count">{formatPoints(points.reclaimed)} / {formatPoints(points.lost)}</span>
+              </span>
+              <span class="pack-card-detail">{ledgerNote}</span>
+            </span>
+            <a class="pack-card-go" href={nextRematchDrill ? rematchWarmupHref(nextRematchDrill) : focusModeHref(pack.weakness)}
+              >{nextRematchDrill ? "Rematch" : "Practise"}
+              <span aria-hidden="true">→</span></a
+            >
+          </div>
         {:else if pack}
           <div class="pack-card">
             <span class="pack-card-content">
@@ -910,6 +950,9 @@
   }
   .pack-card-title:hover {
     color: #72f495;
+  }
+  .pack-card-fresh {
+    border-color: rgba(248, 113, 113, 0.45) !important;
   }
   .pack-card-count {
     margin-left: auto;

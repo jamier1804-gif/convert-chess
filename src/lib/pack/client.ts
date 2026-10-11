@@ -1,6 +1,6 @@
-// Browser side of the weekly pack: API calls, and building a new pack —
-// pull the player's games, scan them with the local engine, gather their
-// site misses, top up with their weakest endgame type, store it.
+// Browser side of the focus: API calls, and building a new one — pull the
+// player's games, scan them with the local engine, gather their site misses,
+// diagnose the focus, and queue the lost endgames as rematches.
 
 import { authedFetch } from '$lib/authedFetch';
 import { classifyEndgame } from '$lib/endgame/categories';
@@ -9,11 +9,11 @@ import { getSharedStockfish } from '$lib/engine/sharedStockfish';
 import { sweepEndgames } from '$lib/import/blunderScan';
 import type { EndgameSweepCandidate, Platform } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
-import { loadDrillsByContent, sampleDrills } from '$lib/training/drills';
-import { assembleDrills, carryOverDrills, diagnoseFocus, gameDrillFrom } from './build';
+import { loadDrillsByContent } from '$lib/training/drills';
+import { carryOverDrills, diagnoseFocus, gameDrillFrom, selectRematches } from './build';
 import { cacheResults } from './cache';
 import { accountKey, candidateId, clearScanProgress, loadScanProgress, saveScanProgress } from './scanCache';
-import { PACK_SIZE, type PackDrill, type PackResult, type SiteMiss, type TrainingPack } from './types';
+import type { PackDrill, PackResult, PointsLedger, SiteMiss, TrainingPack } from './types';
 
 export interface PackAccount {
   platform: Platform;
@@ -30,9 +30,15 @@ export class PackBuildError extends Error {
 }
 
 export async function fetchCurrentPack(): Promise<TrainingPack | null> {
+  return (await fetchFocus()).pack;
+}
+
+/** The current focus plus the lifetime points ledger. */
+export async function fetchFocus(): Promise<{ pack: TrainingPack | null; ledger: PointsLedger }> {
   const res = await authedFetch('/api/pack');
   if (!res.ok) throw new Error(`pack load failed (${res.status})`);
-  return (await res.json()).pack ?? null;
+  const body = await res.json();
+  return { pack: body.pack ?? null, ledger: body.ledger ?? { lost: 0, reclaimed: 0 } };
 }
 
 export async function recordPackResult(packId: string, drillId: string, correct: boolean): Promise<Record<string, PackResult> | null> {
@@ -51,7 +57,7 @@ export async function recordPackResult(packId: string, drillId: string, correct:
   }
 }
 
-async function importGames(account: PackAccount): Promise<EndgameSweepCandidate[]> {
+export async function importGames(account: PackAccount): Promise<EndgameSweepCandidate[]> {
   const res = await authedFetch('/api/import/games', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -124,14 +130,14 @@ export async function scanGames(
 }
 
 /**
- * Build and store a new pack of up to `size` drills. `account` is null when the player hasn't linked a username —
- * the pack is then site misses + focus drills only.
+ * Build and store a new focus. `account` is null when the player hasn't
+ * linked a username — the focus then comes from site misses alone and has no
+ * rematches beyond unresolved ones carried from the previous focus.
  */
 export async function buildPack(
   account: PackAccount | null,
   previous: TrainingPack | null,
   onProgress: OnProgress = () => {},
-  size: number = PACK_SIZE,
 ): Promise<TrainingPack> {
   let candidates: EndgameSweepCandidate[] = [];
   let games: PackDrill[] = [];
@@ -152,13 +158,7 @@ export async function buildPack(
     fallback: previous?.weakness ?? 'rook',
   });
   const weakness = diagnosis.category;
-  const focus: PackDrill[] = (await sampleDrills(weakness, size)).map((d) => ({
-    ...d,
-    meta: { source: 'focus', category: weakness },
-  }));
-
-  const drills = assembleDrills({ carryOver, games, site, focus }, size);
-  if (!drills.length) throw new PackBuildError('empty');
+  const drills = selectRematches(carryOver, games);
 
   onProgress('save');
   const res = await authedFetch('/api/pack', {

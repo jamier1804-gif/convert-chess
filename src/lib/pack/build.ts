@@ -1,10 +1,10 @@
-// Pure focus assembly: diagnose the priority category and retain a small
-// compatible drill sample. Fetching and engine work live in assemble.ts.
+// Pure focus assembly: diagnose the priority category and queue the player's
+// own lost endgames as rematches. Fetching and engine work live in client.ts.
 
 import { Chess } from 'chess.js';
 import { CATEGORY_LABEL, ENDGAME_CATEGORIES, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
 import type { EndgameSweepCandidate, ReplayableEndgame } from '$lib/import/types';
-import { PACK_GAME_SLOTS, PACK_SITE_SLOTS, PACK_SIZE, type PackDiagnosis, type PackDrill, type PackSource, type PackStage, type TrainingPack } from './types';
+import { REMATCH_RETRY_HOURS, REMATCH_SLOTS, type PackDiagnosis, type PackDrill, type PackResult, type PointsLedger, type TrainingPack } from './types';
 
 /** Engine drills from games use the same tight cap as /train sessions. */
 const GAME_MOVE_CAP = 24;
@@ -115,12 +115,13 @@ export function diagnoseFocus({
 
   const label = CATEGORY_LABEL[category].toLowerCase();
   const facts = [
-    picked.carryOvers ? `${picked.carryOvers} unresolved ${picked.carryOvers === 1 ? 'position' : 'positions'} from your previous scan` : null,
-    picked.gameMistakes ? `${picked.gameMistakes} replayable ${picked.gameMistakes === 1 ? 'mistake' : 'mistakes'} from your games` : null,
-    picked.siteMisses ? `${picked.siteMisses} recent practice ${picked.siteMisses === 1 ? 'miss' : 'misses'}` : null,
+    picked.carryOvers ? `still have ${picked.carryOvers} unsolved from your last focus` : null,
+    picked.gameMistakes ? `went wrong in ${picked.gameMistakes} of your recent games` : null,
+    picked.siteMisses ? `missed ${picked.siteMisses} in practice here lately` : null,
   ].filter((fact): fact is string => !!fact);
+  const factList = facts.length > 1 ? `${facts.slice(0, -1).join(', ')} and ${facts[facts.length - 1]}` : facts[0];
   const reason = facts.length
-    ? `${CATEGORY_LABEL[category]} are your current focus because we found ${facts.join(', ')}.`
+    ? `${CATEGORY_LABEL[category]} are your focus: you ${factList}.`
     : picked.candidateEndgames
       ? `${CATEGORY_LABEL[category]} appeared in ${picked.candidateEndgames} recent ${picked.candidateEndgames === 1 ? 'game' : 'games'} you did not win, so training starts there.`
       : `There is not enough recent evidence for a firm diagnosis yet, so training starts with a ${label} baseline.`;
@@ -162,6 +163,7 @@ export function gameDrillFrom(r: ReplayableEndgame): PackDrill | null {
     opponent: r.opponent,
     playedSan: r.blunderSan,
     bestSan: r.bestMoveSan ?? null,
+    originalResult: r.originalResult ?? null,
   };
   const base = {
     id,
@@ -193,83 +195,99 @@ function uniqueById(drills: readonly PackDrill[], taken: Set<string>, limit: num
 }
 
 /**
- * Spread sources through the pack instead of grouping them: each slot goes to
- * the source that is furthest behind its fair share, never the same source
- * twice running while another has drills left.
+ * The game points a rematch is worth: what the slip actually cost in the real
+ * game. A won position that ended in a loss threw away a whole point, one that
+ * ended drawn half a point; a held draw that was lost cost half a point.
+ * Drills saved before the result was stored count the minimum (half a point).
  */
-export function interleave(groups: Record<PackSource, PackDrill[]>): PackDrill[] {
-  const sources = (Object.keys(groups) as PackSource[]).filter((s) => groups[s].length);
-  const total = sources.reduce((n, s) => n + groups[s].length, 0);
-  const used: Record<PackSource, number> = { game: 0, site: 0, focus: 0 };
-  const out: PackDrill[] = [];
-  let last: PackSource | null = null;
-  while (out.length < total) {
-    const open = sources.filter((s) => used[s] < groups[s].length);
-    const choices = open.length > 1 ? open.filter((s) => s !== last) : open;
-    // Behind-ness: how far this source is from where an even spread would put it.
-    const pick = choices.reduce((a, b) => {
-      const lagA = groups[a].length / total * (out.length + 1) - used[a];
-      const lagB = groups[b].length / total * (out.length + 1) - used[b];
-      return lagB > lagA ? b : a;
-    });
-    out.push(groups[pick][used[pick]++]);
-    last = pick;
-  }
-  return out;
+export function pointsAtStake(drill: Pick<PackDrill, 'kind' | 'meta'>): number {
+  const m = drill.meta;
+  if (m.source !== 'game') return 0;
+  if (m.originalResult == null) return 0.5;
+  if (drill.kind === 'convert') return m.originalResult === 'loss' ? 1 : m.originalResult === 'draw' ? 0.5 : 0;
+  if (drill.kind === 'hold') return m.originalResult === 'loss' ? 0.5 : 0;
+  return 0;
 }
 
-export interface PackInputs {
-  carryOver: PackDrill[];
-  games: PackDrill[];
-  site: PackDrill[];
-  focus: PackDrill[];
-}
-
-const KIND_ORDER = ['convert', 'hold', 'solve', 'judge'] as const;
-
-function groupByKind(drills: PackDrill[]): PackDrill[] {
-  return [...drills].sort((a, b) => KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
-}
-
-function withStage(drills: PackDrill[], stage: PackStage): PackDrill[] {
-  return groupByKind(drills).map((drill) => ({ ...drill, meta: { ...drill.meta, stage } }));
+function playedTime(drill: PackDrill): number {
+  const at = Date.parse(drill.meta.playedAt ?? '');
+  return Number.isFinite(at) ? at : 0;
 }
 
 /**
- * Build a deliberate three-chapter plan instead of a shuffled bag of drills:
- * replay personal evidence, repeat one mechanic to build the pattern, then
- * finish with a short mixed test. Grouping mechanics also keeps consecutive
- * positions inside the same runner, avoiding needless route reloads.
+ * The rematch queue: unresolved positions from the last focus plus the new
+ * scan's, one per position, the most expensive slips first and then the most
+ * recent games.
  */
-export function assembleDrills({ carryOver, games, site, focus }: PackInputs, size: number = PACK_SIZE): PackDrill[] {
-  const taken = new Set<string>();
-  const gamePick = uniqueById([...carryOver, ...games], taken, Math.min(PACK_GAME_SLOTS, size));
-  const sitePick = uniqueById(site, taken, Math.min(PACK_SITE_SLOTS, size - gamePick.length));
-  // Re-select chapters from a clean set; the picks above only enforce source caps.
-  taken.clear();
-  const replayTarget = Math.ceil(size / 3);
-  const patternTarget = Math.ceil((size - replayTarget) / 2);
-  const testTarget = size - replayTarget - patternTarget;
+export function selectRematches(carryOver: readonly PackDrill[], games: readonly PackDrill[], limit: number = REMATCH_SLOTS): PackDrill[] {
+  const ranked = [...carryOver, ...games]
+    .filter((d) => d.meta.source === 'game' && (d.kind === 'convert' || d.kind === 'hold'))
+    .sort((a, b) => pointsAtStake(b) - pointsAtStake(a) || playedTime(b) - playedTime(a));
+  return uniqueById(ranked, new Set(), limit);
+}
 
-  const replay = uniqueById([...gamePick, ...sitePick, ...focus], taken, replayTarget);
-  const remainingFocus = focus.filter((d) => !taken.has(d.id));
-  const bestKind = KIND_ORDER.reduce((best, kind) => {
-    const count = remainingFocus.filter((d) => d.kind === kind).length;
-    const bestCount = remainingFocus.filter((d) => d.kind === best).length;
-    return count > bestCount ? kind : best;
-  }, KIND_ORDER[0]);
-  const pattern = uniqueById(
-    [...remainingFocus.filter((d) => d.kind === bestKind), ...remainingFocus],
-    taken,
-    patternTarget,
-  );
-  const test = uniqueById([...gamePick, ...sitePick, ...focus], taken, testTarget);
+export function isRematch(drill: Pick<PackDrill, 'kind' | 'meta'>): boolean {
+  return drill.meta.source === 'game' && (drill.kind === 'convert' || drill.kind === 'hold');
+}
 
-  return [
-    ...withStage(replay, 'replay'),
-    ...withStage(pattern, 'pattern'),
-    ...withStage(test, 'test'),
-  ];
+/**
+ * Apply one attempt to a drill's stored result. A rematch can be replayed
+ * until it is won back, and stays won once it is; every other drill keeps its
+ * first result, so replaying it doesn't change the score.
+ */
+export function mergeResult(previous: PackResult | undefined, correct: boolean, rematch: boolean, now: Date = new Date()): PackResult {
+  if (!rematch) return previous ?? { correct, at: now.toISOString() };
+  if (previous?.correct) return previous;
+  return { correct, at: now.toISOString(), attempts: (previous?.attempts ?? 0) + 1 };
+}
+
+export type RematchStatus =
+  | { state: 'open' }
+  | { state: 'reclaimed' }
+  /** Lost recently; it comes back at `availableAt`. */
+  | { state: 'resting'; availableAt: string };
+
+export function rematchStatus(result: PackResult | undefined, now: Date = new Date()): RematchStatus {
+  if (!result) return { state: 'open' };
+  if (result.correct) return { state: 'reclaimed' };
+  const availableAt = Date.parse(result.at) + REMATCH_RETRY_HOURS * 3_600_000;
+  if (!Number.isFinite(availableAt) || availableAt <= now.getTime()) return { state: 'open' };
+  return { state: 'resting', availableAt: new Date(availableAt).toISOString() };
+}
+
+/** A rematch from a game this recent is "fresh": the focus page and the
+ * homepage lead with it. */
+export const FRESH_HOURS = 48;
+
+/** The newest open rematch from a game in the last FRESH_HOURS, if any. */
+export function freshRematch(pack: Pick<TrainingPack, 'drills' | 'results'>, now: Date = new Date()): PackDrill | null {
+  const cutoff = now.getTime() - FRESH_HOURS * 3_600_000;
+  return pack.drills
+    .filter((d) => isRematch(d)
+      && rematchStatus(pack.results[d.id], now).state === 'open'
+      && !pack.results[d.id]
+      && Date.parse(d.meta.playedAt ?? '') >= cutoff)
+    .sort((a, b) => Date.parse(b.meta.playedAt!) - Date.parse(a.meta.playedAt!))[0] ?? null;
+}
+
+/** Points lost and won back across one focus's rematches. */
+export function ledgerFor(pack: Pick<TrainingPack, 'drills' | 'results'>): PointsLedger {
+  let lost = 0;
+  let reclaimed = 0;
+  for (const drill of pack.drills) {
+    const points = pointsAtStake(drill);
+    lost += points;
+    if (pack.results[drill.id]?.correct) reclaimed += points;
+  }
+  return { lost, reclaimed };
+}
+
+/** "9½" — game points are always whole or half. */
+export function formatPoints(points: number): string {
+  const whole = Math.floor(points);
+  const half = points - whole >= 0.5;
+  if (!half) return String(whole);
+  return whole ? `${whole}½` : '½';
 }
 
 export function packProgress(pack: Pick<TrainingPack, 'drills' | 'results'>) {
@@ -289,6 +307,14 @@ export function isPackExpired(pack: Pick<TrainingPack, 'expiresAt'>, now: Date =
  */
 export function isFreeRefreshLocked(pack: Pick<TrainingPack, 'expiresAt'> | null, premium: boolean, now: Date = new Date()): boolean {
   return !premium && !!pack && isPackExpired(pack, now);
+}
+
+/** "today" / "yesterday" / "5 days ago" for a past date. */
+export function describeAgo(at: string, now: Date = new Date()): string {
+  const days = Math.floor((now.getTime() - Date.parse(at)) / 86_400_000);
+  if (!Number.isFinite(days) || days <= 0) return 'today';
+  if (days === 1) return 'yesterday';
+  return `${days} days ago`;
 }
 
 /** "today" / "tomorrow" / "in 5 days" for a future date. */

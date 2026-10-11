@@ -35,8 +35,8 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { fetchCurrentPack, recordPackResult } from '$lib/pack/client';
   import { describeWhen, packProgress } from '$lib/pack/build';
-  import { packDrillChapter, packDrillHref } from '$lib/pack/play';
-  import type { PackDrill, TrainingPack } from '$lib/pack/types';
+  import { packDrillChapter, packDrillHref, warmupTargetFrom } from '$lib/pack/play';
+  import { WARMUP_SIZE, type PackDrill, type TrainingPack } from '$lib/pack/types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -70,6 +70,18 @@
   $: packDone = pack ? packProgress(pack) : null;
   $: packMeta = isPack && drill ? (drill as PackDrill).meta ?? null : null;
   const reviewLabel = reviewConcepts.map((c) => CONCEPT_INFO[c].label).join(', ');
+
+  // ?category=rook&warmup=<rematch page> — a few quick drills in the same
+  // ending before a rematch from the player's own game, then straight into
+  // it. Quick kinds only (judge, solve), so the warm-up stays a minute long.
+  const warmupTarget = isPack || isReview ? null : warmupTargetFrom(get(page).url);
+  const isWarmup = !!warmupTarget;
+  $: warmupDone = isWarmup && sessionAttempts >= WARMUP_SIZE;
+
+  function startRematch() {
+    track('rematch_warmup_finished', { category, attempts: sessionAttempts, correct: sessionCorrect });
+    if (warmupTarget) void goto(warmupTarget);
+  }
 
   let phase: Phase = 'loading';
 
@@ -142,6 +154,7 @@
       void finishReviewPack();
       return;
     }
+    if (isWarmup && sessionAttempts >= WARMUP_SIZE) { startRematch(); return; }
     const s = ++seq;
     const d = stream?.next() ?? null;
     if (!d) { phase = 'empty'; return; }
@@ -264,7 +277,7 @@
 
     // Review and pack sessions span every category and aren't scored
     // against any single category's mastery bar.
-    const scoresBar = !isReview && !isPack;
+    const scoresBar = !isReview && !isPack && !isWarmup;
     const wasMastered = scoresBar && isMastered(bar);
     const next = scoresBar ? recordDrill(category, since, correct) : bar;
     if (isPack && pack && drill) savePackResult(pack.id, drill.id, correct);
@@ -626,14 +639,16 @@
       return;
     }
     const pools = isReview ? await loadPoolsForConcepts(reviewConcepts) : await loadPools(category);
-    stream = createStream(pools);
+    stream = isWarmup ? createStream(pools, ['judge', 'solve']) : createStream(pools);
+    if (isWarmup && !stream.size) stream = createStream(pools);
     poolSize = stream.size;
+    if (!poolSize && warmupTarget) { await goto(warmupTarget, { replaceState: true }); return; }
     if (!poolSize) { phase = 'empty'; return; }
     nextDrill();
   }
 
   onMount(async () => {
-    track(isPack ? 'pack_session_opened' : isReview ? 'train_review_session_opened' : 'train_session_opened', { category, reviewConcepts });
+    track(isPack ? 'pack_session_opened' : isReview ? 'train_review_session_opened' : isWarmup ? 'rematch_warmup_opened' : 'train_session_opened', { category, reviewConcepts });
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
@@ -652,6 +667,8 @@
 <svelte:head>
   {#if isPack}
     <title>Your endgame focus — ConvertChess</title>
+  {:else if isWarmup}
+    <title>Rematch warm-up — ConvertChess</title>
   {:else if isReview}
     <title>Review: {reviewLabel} — ConvertChess</title>
     <meta name="description" content="A short review session for concepts you've been missing: {reviewLabel}." />
@@ -704,6 +721,18 @@
             <div class="m-track">
               <span class="m-fill" style="width: {packDone?.total ? Math.round((packDone.done / packDone.total) * 100) : 0}%"></span>
             </div>
+          </div>
+        {:else if isWarmup}
+          <div class="mastery">
+            <div class="m-top">
+              <span class="m-label">Rematch warm-up</span>
+              <span class="m-count">{Math.min(sessionAttempts, WARMUP_SIZE)} / {WARMUP_SIZE}</span>
+            </div>
+            <div class="m-track"><span class="m-fill" style="width: {Math.round((Math.min(sessionAttempts, WARMUP_SIZE) / WARMUP_SIZE) * 100)}%"></span></div>
+            <p class="m-hint">
+              {CATEGORY_LABEL[category]}, like your game. Then the real thing.
+              <button type="button" class="skip-link" on:click={startRematch}>Skip to the rematch</button>
+            </p>
           </div>
         {:else if isReview}
           <div class="mastery">
@@ -782,7 +811,9 @@
             <button class="btn btn-ghost" on:click={nextDrill}>Keep drilling</button>
           {:else}
             <button class="btn btn-primary" on:click={nextDrill}>
-              {isReview && sessionAttempts >= REVIEW_PACK_SIZE
+              {warmupDone
+                ? 'Start the rematch →'
+                : isReview && sessionAttempts >= REVIEW_PACK_SIZE
                 ? 'Finish review →'
                 : isPack && packDone?.finished ? 'Finish plan →' : 'Next position →'}
             </button>
@@ -987,4 +1018,9 @@
       min-height: calc(100dvh - 48px);
     }
   }
+  .skip-link {
+    margin-left: 6px; padding: 0; border: 0; background: none; color: #a8a49c;
+    font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+  }
+  .skip-link:hover { color: #e6e3db; }
 </style>
