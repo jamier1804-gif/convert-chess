@@ -1082,8 +1082,8 @@
     .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
       color: #f0ede6;
-      font-size: 0.94rem;
-      line-height: 1.38;
+      font-size: 1rem;
+      line-height: 1.42;
       overflow-wrap: normal;
     }
     .bubble-text p + p { margin-top: 6px; }
