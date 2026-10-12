@@ -96,22 +96,19 @@
   $: firstFreeHref =
     trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)?.href ?? "#courses";
   // Practice nudge: positions from the player's own games (Premium). Guests,
-  // free and unconnected players are asked to connect; connected players see
-  // how many are waiting, and a scan older than AUTO_RESCAN_DAYS is redone
-  // quietly in the background. Loaded lazily so the scan code stays off the
-  // homepage bundle.
+  // free and unconnected players are asked to connect; a scan older than
+  // AUTO_RESCAN_DAYS is redone quietly in the background. Loaded lazily so the
+  // scan code stays off the homepage bundle.
   let gamesState: "unknown" | "unlinked" | "linked" = "unknown";
-  let gamesWaiting = 0;
   let gamesCheckedFor: string | null = null;
   $: if (!$authLoading && !$currentUser) gamesState = "unlinked";
   $: if ($currentUser && $tierState.loaded && !$isPremium) gamesState = "unlinked";
   $: if ($currentUser && $isPremium && gamesCheckedFor !== $currentUser.id) {
     gamesCheckedFor = $currentUser.id;
     gamesState = "unknown";
-    void Promise.all([import("$lib/myGames/client"), import("$lib/myGames/build")]).then(
-      async ([{ fetchMyGames, autoRescan }, { positionState }]) => {
+    void import("$lib/myGames/client").then(
+      async ({ fetchMyGames, autoRescan }) => {
         const show = (games: Awaited<ReturnType<typeof fetchMyGames>>) => {
-          gamesWaiting = games?.positions.filter((p) => positionState(games.results[p.id]) === "open").length ?? 0;
           gamesState = games ? "linked" : "unlinked";
         };
         show(await fetchMyGames());
@@ -407,11 +404,6 @@
         </span>
         <span class="games-nudge-go">Connect →</span>
       </a>
-    {:else if gamesState === "linked" && gamesWaiting > 0}
-      <p class="games-waiting">
-        <strong>{gamesWaiting} {gamesWaiting === 1 ? "endgame" : "endgames"} from your games</strong>
-        {gamesWaiting === 1 ? "is" : "are"} waiting as the last round of Convert It and Hold the Draw.
-      </p>
     {/if}
     <div class="arcade-grid">
       {#each GAMES as game (game.key)}
@@ -511,71 +503,48 @@
     min-height: 40px;
     padding: 0 14px;
     border: 1px solid;
-    border-radius: 10px;
+    border-radius: 7px;
     font-size: 0.88rem;
     font-weight: 800;
     text-decoration: none;
     transition:
       color 0.16s ease,
       border-color 0.16s ease,
-      background 0.16s ease,
-      box-shadow 0.16s ease,
-      transform 0.16s ease;
-  }
-  .hero-link:hover {
-    transform: translateY(-1px);
+      background 0.16s ease;
   }
   .hero-link:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
   .hero-link-course {
-    color: #72f495;
-    border-color: rgba(101, 245, 140, 0.62);
-    background: rgba(68, 204, 68, 0.09);
-    box-shadow:
-      inset 0 0 12px rgba(68, 204, 68, 0.07),
-      0 0 10px rgba(68, 204, 68, 0.2);
+    color: #e5f8e9;
+    border-color: #326a40;
+    background: #17241a;
   }
   .hero-link-course:hover {
-    color: #a1ffb9;
-    border-color: #65f58c;
-    background: rgba(68, 204, 68, 0.15);
-    box-shadow:
-      inset 0 0 14px rgba(68, 204, 68, 0.12),
-      0 0 16px rgba(68, 204, 68, 0.36);
+    color: #ffffff;
+    border-color: #4f965f;
+    background: #1d3021;
   }
   .hero-link-practice {
-    color: #ff9e4a;
-    border-color: rgba(251, 146, 60, 0.62);
-    background: rgba(251, 146, 60, 0.09);
-    box-shadow:
-      inset 0 0 12px rgba(251, 146, 60, 0.07),
-      0 0 10px rgba(251, 146, 60, 0.2);
+    color: #f7e4d3;
+    border-color: #805027;
+    background: #291d14;
   }
   .hero-link-practice:hover {
-    color: #ffc28a;
-    border-color: #ff9e4a;
-    background: rgba(251, 146, 60, 0.15);
-    box-shadow:
-      inset 0 0 14px rgba(251, 146, 60, 0.12),
-      0 0 16px rgba(251, 146, 60, 0.36);
+    color: #ffffff;
+    border-color: #a66b36;
+    background: #362419;
   }
   .hero-link-info {
-    color: #c6c4bf;
-    border-color: rgba(184, 181, 174, 0.5);
-    background: rgba(184, 181, 174, 0.07);
-    box-shadow:
-      inset 0 0 12px rgba(220, 218, 212, 0.05),
-      0 0 10px rgba(184, 181, 174, 0.12);
+    color: #d0cec8;
+    border-color: #454640;
+    background: #181916;
   }
   .hero-link-info:hover {
     color: #f2f0ec;
-    border-color: #aaa7a0;
-    background: rgba(184, 181, 174, 0.12);
-    box-shadow:
-      inset 0 0 14px rgba(220, 218, 212, 0.08),
-      0 0 16px rgba(184, 181, 174, 0.24);
+    border-color: #666760;
+    background: #20211e;
   }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
@@ -756,22 +725,25 @@
     min-width: 0;
   }
   .arcade-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
     font-size: 0.88rem;
     font-weight: 900;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
+  .arcade-label::before {
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    content: "";
+  }
   #courses .arcade-label {
     color: #65f58c;
-    text-shadow:
-      0 0 8px rgba(68, 204, 68, 0.72),
-      0 0 20px rgba(68, 204, 68, 0.34);
   }
   #practice .arcade-label {
     color: #ff9e4a;
-    text-shadow:
-      0 0 8px rgba(251, 146, 60, 0.72),
-      0 0 20px rgba(251, 146, 60, 0.34);
   }
   .arcade-sub {
     font-size: 0.86rem;
@@ -863,14 +835,6 @@
     color: #65f58c;
     font-weight: 800;
     white-space: nowrap;
-  }
-  .games-waiting {
-    margin: 0 0 18px;
-    color: #b5b1a8;
-    font-size: 0.88rem;
-  }
-  .games-waiting strong {
-    color: #72f495;
   }
   @media (max-width: 560px) {
     .games-nudge {
