@@ -8,7 +8,7 @@
 // The public interface is deliberately tiny and provider-agnostic:
 //     track(event, props?)   — record an event
 //     identify(user)          — stitch the anonymous visitor to a user at login
-// Swapping the backend later (PostHog, etc.) means changing only `flush()`.
+// Swapping the backend later (PostHog, etc.) means changing only `send()`.
 //
 // Guarantees: never throws, never blocks the UI, no-ops during SSR.
 
@@ -16,6 +16,9 @@ import { supabase } from './supabase';
 import { env as pubEnv } from '$env/dynamic/public';
 import { INTRO_SET_VERSION } from './data/introTest';
 import { getAnalyticsConsent } from './consent';
+import { ENTRY, utmFromSearch } from './entryUrl';
+
+export { utmFromSearch };
 
 const EXPERIENCE_VERSION = 'cold_open_v1';
 
@@ -43,13 +46,6 @@ const SESSION_TTL_MS = 30 * 60 * 1000;
 
 let authedUserId: string | null = null;
 
-// Where this visit entered the site, captured when the app first loads.
-// Held in memory only — nothing is stored or sent unless analytics consent
-// is given — so a visitor who opts in on their second page is still
-// attributed to the URL (and utm_* tags) they actually landed on.
-const ENTRY = typeof window === 'undefined'
-  ? { path: '', search: '', referrer: '' }
-  : { path: location.pathname, search: location.search, referrer: document.referrer || '' };
 const LANDED_KEY = 'cc_landed';
 
 function uuid(): string {
@@ -89,17 +85,6 @@ function sessionId(): string {
   }
 }
 
-/** utm_* tags (source, medium, campaign, term, content) from a query string. */
-export function utmFromSearch(search: string): Record<string, string> {
-  const p = new URLSearchParams(search);
-  const utm: Record<string, string> = {};
-  for (const k of ['source', 'medium', 'campaign', 'term', 'content']) {
-    const v = p.get('utm_' + k);
-    if (v) utm[k] = v.slice(0, 128);
-  }
-  return utm;
-}
-
 // First-touch acquisition: capture utm_* / referrer once, then reuse. Read
 // from the entry URL, not the current one, so in-site navigation before
 // consent doesn't lose the campaign tags.
@@ -131,62 +116,116 @@ function deviceCategory(): 'mobile' | 'tablet' | 'desktop' {
 /* ─────────────────────────────── transport ────────────────────────────── */
 
 type Enriched = Record<string, unknown>;
+interface Queued { event: Enriched; attempts: number }
 
-const queue: Enriched[] = [];
+const queue: Queued[] = [];
+const MAX_BATCH = 20; // keeps each keepalive body far below the browser's 64 KB cap
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAYS_MS = [2_000, 10_000];
+const TOKEN_WAIT_MS = 1_500;
 let flushTimer: ReturnType<typeof setTimeout> | null = null;
 let listenersBound = false;
 
-if (typeof window !== 'undefined') {
-  window.addEventListener('cc:analytics-withdrawn', () => {
-    queue.length = 0;
-    if (flushTimer) clearTimeout(flushTimer);
-    flushTimer = null;
-  });
+// The signed-in user's access token, kept current by Supabase's auth events
+// (initial session, sign-in, refresh, sign-out) so that sending never has to
+// wait on an auth call. A page that is closing can't finish one, and its
+// events used to be lost with it. Only started after consent (see track()).
+let accessToken: string | undefined;
+let tokenKnown = false;
+let tokenReady: Promise<void> | null = null;
+
+function watchToken(): Promise<void> {
+  if (!tokenReady) {
+    tokenReady = new Promise((resolve) => {
+      try {
+        supabase.auth.onAuthStateChange((_event, session) => {
+          accessToken = session?.access_token;
+          tokenKnown = true;
+          resolve();
+        });
+      } catch {
+        tokenKnown = true;
+        resolve();
+      }
+    });
+  }
+  return tokenReady;
 }
 
-function scheduleFlush() {
+function clearQueue() {
+  queue.length = 0;
+  if (flushTimer) clearTimeout(flushTimer);
+  flushTimer = null;
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('cc:analytics-withdrawn', clearQueue);
+}
+
+function scheduleFlush(delay = 900) {
   if (queue.length >= 10) { void flush(); return; }
   if (flushTimer) return;
-  flushTimer = setTimeout(() => { flushTimer = null; void flush(); }, 900);
+  flushTimer = setTimeout(() => { flushTimer = null; void flush(); }, delay);
 }
 
-async function flush(): Promise<void> {
+/**
+ * Sends everything queued. `unloading` is for pagehide / the tab being
+ * hidden: nothing is awaited before fetch(), so the request reaches the
+ * browser before the page can be torn down. Otherwise a sign-in still being
+ * restored gets a moment to finish, so the batch can carry the user's token.
+ */
+async function flush(unloading = false): Promise<void> {
   // Consent can be withdrawn after an event is queued but before its timer or
   // pagehide flush fires. In that case discard the queue immediately.
-  if (getAnalyticsConsent() !== 'accepted') {
-    queue.length = 0;
-    return;
-  }
+  if (getAnalyticsConsent() !== 'accepted') { clearQueue(); return; }
   if (!NETWORK_ENABLED || queue.length === 0) return;
-  const batch = queue.splice(0, queue.length);
+  if (!unloading && !tokenKnown) {
+    await Promise.race([watchToken(), new Promise((r) => setTimeout(r, TOKEN_WAIT_MS))]);
+    if (getAnalyticsConsent() !== 'accepted') { clearQueue(); return; }
+  }
+  while (queue.length) send(queue.splice(0, MAX_BATCH));
+}
+
+function send(batch: Queued[]): void {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+  // Lets the server stamp the authoritative user_id; it verifies the token.
+  if (accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
+  let request: Promise<Response>;
   try {
-    // Attach the Supabase JWT (if signed in) so the server can stamp user_id.
-    let token: string | undefined;
-    try {
-      const { data } = await supabase.auth.getSession();
-      token = data.session?.access_token;
-    } catch { /* anonymous */ }
-
-    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-
-    await fetch('/api/analytics', {
+    request = fetch('/api/analytics', {
       method: 'POST',
       headers,
-      body: JSON.stringify({ events: batch }),
+      credentials: 'same-origin',
+      body: JSON.stringify({ events: batch.map((q) => q.event) }),
       keepalive: true, // survive page unload for small payloads
     });
   } catch {
-    // Best-effort: drop this batch rather than risk duplicate/infinite retries.
+    retry(batch);
+    return;
   }
+  request.then(
+    (res) => { if (res.status >= 500 || res.status === 429) retry(batch); },
+    () => retry(batch),
+  );
+}
+
+// A batch that failed (network error, or the server couldn't store it) is
+// sent again a couple of times. Every event carries an event_id the server
+// ignores on repeat, so a batch that was stored but whose response was lost
+// isn't counted twice.
+function retry(batch: Queued[]): void {
+  const again = batch.filter((q) => ++q.attempts < MAX_ATTEMPTS);
+  if (again.length === 0 || getAnalyticsConsent() !== 'accepted') return;
+  queue.unshift(...again);
+  scheduleFlush(RETRY_DELAYS_MS[Math.min(again[0].attempts, RETRY_DELAYS_MS.length) - 1]);
 }
 
 function bindUnloadFlush() {
   if (listenersBound || typeof window === 'undefined') return;
   listenersBound = true;
-  const onHide = () => { if (document.visibilityState === 'hidden') void flush(); };
+  const onHide = () => { if (document.visibilityState === 'hidden') void flush(true); };
   document.addEventListener('visibilitychange', onHide);
-  window.addEventListener('pagehide', () => void flush());
+  window.addEventListener('pagehide', () => void flush(true));
 }
 
 /* ─────────────────────────────── public API ───────────────────────────── */
@@ -198,9 +237,11 @@ export function track(event: string, props: Props = {}): void {
   // gate — nothing above this point in the file runs for an unconsenting
   // visitor. See $lib/consent.ts.
   if (getAnalyticsConsent() !== 'accepted') return;
+  void watchToken();
   try {
     const enriched: Enriched = {
       event,
+      event_id: uuid(), // lets the server drop a retried duplicate
       anonymous_id: anonymousId(),
       session_id: sessionId(),
       user_id: authedUserId, // optimistic; server overwrites from token authoritatively
@@ -233,7 +274,7 @@ export function track(event: string, props: Props = {}): void {
 
     // Network ingest (skipped in dev unless PUBLIC_ANALYTICS_FORCE_SEND=1).
     bindUnloadFlush();
-    queue.push(enriched);
+    queue.push({ event: enriched, attempts: 0 });
     scheduleFlush();
   } catch {
     // analytics must never throw
@@ -269,6 +310,9 @@ export function trackLanding(): void {
     utm: utmFromSearch(ENTRY.search),
     referrer_host: referrerHost,
   });
+  // Send it now rather than on the batching timer: this is the event a quick
+  // bounce must not lose.
+  void flush();
 }
 
 if (typeof window !== 'undefined') {

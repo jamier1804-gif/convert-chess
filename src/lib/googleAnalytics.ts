@@ -16,8 +16,15 @@
 // events stay off window.dataLayer (see analytics.ts), and the first page
 // view of a visit — the one that can carry sign-in or checkout parameters —
 // is sent with every query parameter except utm_* removed.
+//
+// Campaign tags: GA attributes a session to the utm_* tags on its first page
+// view. When a visitor turns analytics on after moving to another page, that
+// page's URL has lost the tags, so the landing URL's tags are carried over
+// (see firstPageLocation). Nothing new is collected: these are the same tags
+// GA would have read had the visitor accepted on the page they landed on.
 
 import { getAnalyticsConsent } from './consent';
+import { ENTRY } from './entryUrl';
 
 export const GA_MEASUREMENT_ID = 'G-WK1Q3VXZ8V';
 
@@ -54,7 +61,7 @@ function load(): void {
     send_page_view: false,
   });
   w.gtag('event', 'page_view', {
-    page_location: sanitizePageUrl(location.href),
+    page_location: firstPageLocation(location.href, ENTRY.search),
     page_title: document.title,
   });
 
@@ -77,6 +84,23 @@ export function sanitizePageUrl(href: string): string {
   } catch {
     return '';
   }
+}
+
+/**
+ * The first page view's URL: sanitised, and given the landing URL's utm_*
+ * tags when the current URL has none of its own.
+ */
+export function firstPageLocation(currentHref: string, entrySearch: string): string {
+  const sanitized = sanitizePageUrl(currentHref);
+  if (!sanitized) return sanitized;
+  const url = new URL(sanitized);
+  if ([...url.searchParams.keys()].some((key) => key.startsWith('utm_'))) return sanitized;
+  const extra = new URLSearchParams();
+  for (const [key, value] of new URLSearchParams(entrySearch)) {
+    if (key.startsWith('utm_')) extra.append(key, value);
+  }
+  const query = extra.toString();
+  return query ? `${sanitized}?${query}` : sanitized;
 }
 
 function clearGoogleCookies(): void {

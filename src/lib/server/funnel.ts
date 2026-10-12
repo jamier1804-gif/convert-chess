@@ -48,6 +48,34 @@ export const FUNNEL_EVENT_NAMES = [
 
 const NEW_ACCOUNT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
+// ── Reporting periods ─────────────────────────────────────────────────────
+// Analytics data isn't comparable across these two changes, so reports never
+// run across them. Nothing before them is deleted; it is just not counted.
+
+/** 2026-09-25 10:11 BST: analytics started waiting for the visitor's consent.
+ *  Rows before this were recorded without asking (and include a crawler burst
+ *  on 2026-09-21), so they are never counted as consented visitors. */
+export const CONSENT_GATE_AT = Date.parse('2026-09-25T09:11:29Z');
+
+/** 2026-10-12 01:00 BST: landing-page tracking, landing-URL utm capture and the
+ *  consent banner fix on game pages were all live. Before this, a visitor's
+ *  entry and campaign could go unrecorded, so this is the default start of
+ *  every report. */
+export const REPORTING_BASELINE_AT = Date.parse('2026-10-12T00:00:00Z');
+
+export type StartClip = 'baseline' | 'consent_gate' | null;
+
+/**
+ * Where a report actually starts: the requested window, but never before the
+ * reporting baseline — or, when older data is asked for, never before the
+ * consent gate.
+ */
+export function reportingStart(windowStart: number, includePreBaseline = false): { start: number; clippedTo: StartClip } {
+  const floor = includePreBaseline ? CONSENT_GATE_AT : REPORTING_BASELINE_AT;
+  if (windowStart >= floor) return { start: windowStart, clippedTo: null };
+  return { start: floor, clippedTo: includePreBaseline ? 'consent_gate' : 'baseline' };
+}
+
 /** Was this account created recently enough that its first analytics is its sign-up? */
 export function isNewAccount(createdAt: string | null | undefined, now: number): boolean {
   if (!createdAt) return false;
@@ -75,7 +103,26 @@ function text(v: unknown): string | null {
 
 function hostOf(url: unknown): string | null {
   if (typeof url !== 'string' || !url) return null;
-  try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return null; }
+  try { return new URL(url).hostname || null; } catch { return null; }
+}
+
+// Reddit reaches us as reddit.com on the web (www., old., new., out., m. …),
+// redd.it short links, and on Android as the app's own referrer,
+// android-app://com.reddit.frontpage/ (iOS app clicks usually carry none).
+const REDDIT_HOSTS = ['reddit.com', 'redd.it'];
+const REDDIT_APP_IDS = ['com.reddit.frontpage'];
+
+/**
+ * One name per traffic source, whether it came from a utm_source tag or a
+ * referrer host: lower-cased, without "www.", and every Reddit variant as
+ * "reddit". Whether it was a paid campaign or an organic link stays in the
+ * medium (utm_medium, or "referral"), which this doesn't touch.
+ */
+export function normalizeSource(raw: string): string {
+  const s = raw.trim().toLowerCase().replace(/^www\./, '');
+  if (s === 'reddit' || REDDIT_APP_IDS.includes(s)) return 'reddit';
+  if (REDDIT_HOSTS.some((h) => s === h || s.endsWith(`.${h}`))) return 'reddit';
+  return s;
 }
 
 /** Where a visitor's entry came from: this visit's utm tags, else its referrer, else direct. */
@@ -86,11 +133,30 @@ export function attributionOf(entry: FunnelEventRow): Attribution {
   const tags = utm && Object.keys(utm).length ? utm : acq;
   const source = text(tags?.source);
   if (source) {
-    return { source, medium: text(tags?.medium) ?? '(none)', campaign: text(tags?.campaign) ?? '(none)' };
+    return { source: normalizeSource(source), medium: text(tags?.medium) ?? '(none)', campaign: text(tags?.campaign) ?? '(none)' };
   }
-  const referrer = text(props.referrer_host) ?? hostOf(acq?.referrer);
-  if (referrer && !isInternalReferrer(referrer)) return { source: referrer, medium: 'referral', campaign: '(none)' };
+  const host = text(props.referrer_host) ?? hostOf(acq?.referrer);
+  const referrer = host ? host.replace(/^www\./, '') : null;
+  if (referrer && !isInternalReferrer(referrer)) return { source: normalizeSource(referrer), medium: 'referral', campaign: '(none)' };
   return DIRECT;
+}
+
+// ── Admin activity ────────────────────────────────────────────────────────
+
+export interface ActivityRow { anonymous_id: string; user_id: string | null; path: string | null }
+
+/**
+ * Browsers that belong to us, not customers: any browser that was signed in
+ * as an admin account, or that opened an /admin page. All of their events are
+ * left out of the visitor journey.
+ */
+export function adminVisitorIds(rows: ActivityRow[], adminUserIds: ReadonlySet<string>): Set<string> {
+  const ids = new Set<string>();
+  for (const r of rows) {
+    if (!r.anonymous_id) continue;
+    if ((r.user_id && adminUserIds.has(r.user_id)) || r.path === '/admin' || r.path?.startsWith('/admin/')) ids.add(r.anonymous_id);
+  }
+  return ids;
 }
 
 // ── Visitor journey ───────────────────────────────────────────────────────
@@ -143,15 +209,24 @@ function firstPaidAt(billing: BillingReportRow[]): Map<string, number> {
   return first;
 }
 
+export interface JourneyOptions {
+  start: number;
+  source?: string | null;
+  medium?: string | null;
+  /** Browsers to leave out entirely (admin activity — see the API route). */
+  excludeVisitors?: ReadonlySet<string>;
+}
+
 export function buildJourney(
   events: FunnelEventRow[],
   billing: BillingReportRow[],
-  opts: { start: number; source?: string | null },
+  opts: JourneyOptions,
 ): Journey {
   const byVisitor = new Map<string, FunnelEventRow[]>();
   for (const e of events) {
     // Rows the webhook wrote for a buyer with no browser id aren't visitors.
     if (!e.anonymous_id || e.anonymous_id.startsWith('user:')) continue;
+    if (opts.excludeVisitors?.has(e.anonymous_id)) continue;
     const list = byVisitor.get(e.anonymous_id) ?? [];
     list.push(e);
     byVisitor.set(e.anonymous_id, list);
@@ -168,7 +243,8 @@ export function buildJourney(
 
   const sets = new Map<string, Set<string>>(STAGES.map((s) => [s.key, new Set<string>()]));
   const sources = new Map<string, SourceRow>();
-  const wantSource = opts.source ? opts.source.toLowerCase() : null;
+  const wantSource = opts.source ? normalizeSource(opts.source) : null;
+  const wantMedium = opts.medium ? opts.medium.trim().toLowerCase() : null;
 
   for (const [visitor, list] of byVisitor) {
     list.sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
@@ -179,6 +255,7 @@ export function buildJourney(
     if (!entry) continue;
     const attribution = attributionOf(entry);
     if (wantSource && attribution.source !== wantSource) continue;
+    if (wantMedium && attribution.medium !== wantMedium) continue;
 
     const t0 = Date.parse(entry.created_at);
     const after = list.filter((e) => Date.parse(e.created_at) >= t0);
@@ -235,11 +312,11 @@ export interface AccountsSummary {
   returningSignIns: number;
 }
 
-export function summarizeAccounts(events: FunnelEventRow[], start: number): AccountsSummary {
+export function summarizeAccounts(events: FunnelEventRow[], start: number, excludeUsers?: ReadonlySet<string>): AccountsSummary {
   const signedUp = new Set<string>();
   const signedIn = new Set<string>();
   for (const e of events) {
-    if (!e.user_id || Date.parse(e.created_at) < start) continue;
+    if (!e.user_id || Date.parse(e.created_at) < start || excludeUsers?.has(e.user_id)) continue;
     if (e.event === 'sign_up') signedUp.add(e.user_id);
     if (e.event === 'authentication_completed') {
       if (e.props?.is_likely_new_account === true) signedUp.add(e.user_id);

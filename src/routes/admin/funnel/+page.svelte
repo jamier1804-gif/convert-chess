@@ -15,7 +15,12 @@
   }
   interface Report {
     days: number;
+    since: string;
+    clippedTo: 'baseline' | 'consent_gate' | null;
+    preBaseline: boolean;
     source: string | null;
+    medium: string | null;
+    excluded: { adminVisitors: number };
     sourceOptions: string[];
     journey: { cohort: number; steps: Step[]; sources: SourceRow[] };
     accounts: { allNewAccounts: number | null; trackedSignUps: number; returningSignIns: number };
@@ -25,6 +30,8 @@
 
   let days = 30;
   let source = '';
+  let medium = '';
+  let preBaseline = false;
   let includeTest = false;
   let report: Report | null = null;
   let loading = true;
@@ -36,6 +43,8 @@
     try {
       const params = new URLSearchParams({ days: String(days) });
       if (source) params.set('source', source);
+      if (medium) params.set('medium', medium);
+      if (preBaseline) params.set('preBaseline', '1');
       if (includeTest) params.set('includeTest', '1');
       const res = await authedFetch(`/api/admin/funnel?${params}`);
       if (res.status === 401) { errorMessage = 'Sign in with an admin account to view this.'; return; }
@@ -49,9 +58,14 @@
     }
   }
 
-  function filterTo(s: string) {
+  function filterTo(s: string, m = '') {
     source = s;
+    medium = m;
     load();
+  }
+
+  function when(iso: string): string {
+    return new Date(iso).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/London' });
   }
 
   function money(m: Money | undefined): string {
@@ -90,12 +104,16 @@
       </label>
       <label>
         <span>Traffic source</span>
-        <select bind:value={source} on:change={load}>
+        <select bind:value={source} on:change={() => filterTo(source)}>
           <option value="">All sources</option>
           {#each report?.sourceOptions ?? [] as s}<option value={s}>{s}</option>{/each}
           {#if source && !(report?.sourceOptions ?? []).includes(source)}<option value={source}>{source}</option>{/if}
         </select>
       </label>
+      {#if medium}
+        <button class="chip" on:click={() => filterTo(source)}>Medium: {medium} ✕</button>
+      {/if}
+      <label class="check"><input type="checkbox" bind:checked={preBaseline} on:change={load} /> Include data from before 12 Oct 2026</label>
     </div>
   </header>
 
@@ -127,6 +145,7 @@
 
     <section>
       <h2>Accounts</h2>
+      <p class="note">Since {when(report.since)}, the same period as the visitor journey. Admin accounts are left out.</p>
       <div class="cards">
         <div class="card"><span class="num">{report.accounts.allNewAccounts ?? '—'}</span><span class="lbl">New accounts</span><span class="sub2">Everyone, from sign-in records</span></div>
         <div class="card"><span class="num">{report.accounts.trackedSignUps}</span><span class="lbl">Tracked sign-ups</span><span class="sub2">New accounts with analytics on</span></div>
@@ -135,11 +154,25 @@
     </section>
 
     <section>
-      <h2>Visitor journey{report.source ? ` — ${report.source}` : ''}</h2>
+      <h2>Visitor journey{report.source ? ` — ${report.source}` : ''}{report.medium ? ` / ${report.medium}` : ''}</h2>
       <p class="note">
-        The {report.journey.cohort.toLocaleString()} visitors who landed on any page in the last {report.days} days, followed through each step after landing.
+        The {report.journey.cohort.toLocaleString()} visitors with analytics on who landed on any page since {when(report.since)}, followed through each step after landing.
         “Of previous step” is the share of people who reached the step above and also did this one.
       </p>
+      {#if report.clippedTo === 'baseline'}
+        <p class="note period">
+          Starts at the reporting baseline (12 Oct 2026, 01:00 BST), not {report.days} days ago. Before then, landings and campaign tags weren't reliably recorded and the cookie banner couldn't be used on game pages, so earlier numbers aren't comparable.
+        </p>
+      {:else if report.clippedTo === 'consent_gate'}
+        <p class="note period">
+          Starts when analytics began asking for consent (25 Sep 2026). Data from before 12 Oct 2026, 01:00 BST undercounts landings and campaigns: use it for trends, not for judging a campaign.
+        </p>
+      {:else if report.preBaseline}
+        <p class="note period">Data from before 12 Oct 2026, 01:00 BST undercounts landings and campaigns.</p>
+      {/if}
+      {#if report.excluded.adminVisitors}
+        <p class="note">Left out: {report.excluded.adminVisitors} admin {report.excluded.adminVisitors === 1 ? 'browser' : 'browsers'} (signed in as an admin, or opened an admin page).</p>
+      {/if}
       <ol class="funnel">
         {#each steps as step, i}
           <li>
@@ -161,7 +194,10 @@
 
     <section>
       <h2>Where they came from</h2>
-      <p class="note">From each visitor's landing URL (utm_source / utm_medium / utm_campaign), else the referring site. Click a source to filter the journey.</p>
+      <p class="note">
+        From each visitor's landing URL (utm_source / utm_medium / utm_campaign), else the referring site. Reddit's websites and apps all count as “reddit”; the medium keeps paid campaigns (e.g. “paid”) apart from organic links (“referral”).
+        Click a source to filter the journey to it, or a medium to filter to that source and medium.
+      </p>
       {#if report.journey.sources.length}
         <div class="table-wrap">
           <table>
@@ -170,7 +206,7 @@
               {#each report.journey.sources as row}
                 <tr>
                   <td><button class="link" on:click={() => filterTo(row.source)}>{row.source}</button></td>
-                  <td>{row.medium}</td>
+                  <td><button class="link" on:click={() => filterTo(row.source, row.medium)}>{row.medium}</button></td>
                   <td>{row.campaign}</td>
                   <td>{row.landed}</td>
                   <td>{row.accounts}</td>
@@ -186,7 +222,7 @@
     </section>
 
     <p class="footnote">
-      Visitor journey, accounts tracked and sources only include people who turned analytics on in the cookie banner; revenue and “New accounts” include everyone.
+      Visitor journey, tracked sign-ups and sources only include people who turned analytics on in the cookie banner; revenue and “New accounts” include everyone. Revenue covers the full window selected; the other sections start at the date shown.
       Tag Reddit ads with <code>?utm_source=reddit&amp;utm_medium=paid&amp;utm_campaign=…</code> on the ad's landing URL.
     </p>
   {/if}
@@ -208,6 +244,11 @@
     border-radius: 8px; padding: 6px 10px; font-size: 0.85rem;
   }
   .check { color: #8a8a83; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; }
+  .chip {
+    background: #1f1f1c; border: 1px solid #2a2a26; color: #c8d8a0;
+    border-radius: 999px; padding: 4px 10px; font-size: 0.8rem; cursor: pointer;
+  }
+  .note.period { color: #c9a35a; }
   .msg { color: #9a9a93; font-size: 0.95rem; }
   .msg.error { color: #e08a8a; }
   code { background: #1f1f1c; padding: 1px 5px; border-radius: 4px; font-size: 0.82em; }

@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CONSENT_GATE_AT,
+  REPORTING_BASELINE_AT,
+  adminVisitorIds,
   attributionOf,
   buildJourney,
   isNewAccount,
+  normalizeSource,
+  reportingStart,
   summarizeAccounts,
   summarizeBilling,
   type BillingReportRow,
@@ -45,7 +50,7 @@ describe('attributionOf', () => {
     expect(attributionOf(land('a', 1, '/safe-or-blunder', { source: 'Reddit', medium: 'paid', campaign: 'oct' })))
       .toEqual({ source: 'reddit', medium: 'paid', campaign: 'oct' });
     expect(attributionOf(ev('b', 'landing_page_view', 1, { props: { utm: {}, referrer_host: 'www.reddit.com' } })))
-      .toMatchObject({ source: 'www.reddit.com', medium: 'referral' });
+      .toMatchObject({ source: 'reddit', medium: 'referral' });
     expect(attributionOf(land('c', 1, '/'))).toMatchObject({ source: '(direct)' });
   });
 
@@ -53,6 +58,25 @@ describe('attributionOf', () => {
     for (const host of ['convertchess.onrender.com', 'accounts.google.com', 'abc.supabase.co', 'convertchess.lemonsqueezy.com']) {
       expect(attributionOf(ev('e', 'landing_page_view', 1, { props: { utm: {}, referrer_host: host } })).source).toBe('(direct)');
     }
+  });
+
+  it('names every Reddit website and app "reddit", keeping paid apart from organic', () => {
+    const referral = (host: string) => attributionOf(ev('r', 'landing_page_view', 1, { props: { utm: {}, referrer_host: host } }));
+    for (const host of ['www.reddit.com', 'reddit.com', 'old.reddit.com', 'out.reddit.com', 'm.reddit.com', 'redd.it', 'com.reddit.frontpage']) {
+      expect(referral(host)).toEqual({ source: 'reddit', medium: 'referral', campaign: '(none)' });
+    }
+    expect(attributionOf(land('p', 1, '/safe-or-blunder', { source: 'reddit.com', medium: 'paid', campaign: 'c1' })))
+      .toEqual({ source: 'reddit', medium: 'paid', campaign: 'c1' });
+    // Older rows: referrer only in first-touch acquisition, incl. the Android app's.
+    expect(attributionOf(ev('o', 'home_viewed', 1, { acquisition: { referrer: 'android-app://com.reddit.frontpage/' } })))
+      .toMatchObject({ source: 'reddit', medium: 'referral' });
+    expect(attributionOf(ev('g', 'landing_page_view', 1, { props: { utm: {}, referrer_host: 'www.google.com' } })).source).toBe('google.com');
+  });
+
+  it('does not merge look-alike domains into reddit', () => {
+    expect(normalizeSource('notreddit.com')).toBe('notreddit.com');
+    expect(normalizeSource('reddit.com.evil.example')).toBe('reddit.com.evil.example');
+    expect(normalizeSource('Reddit')).toBe('reddit');
   });
 
   it('falls back to first-touch acquisition for older data without a landing event', () => {
@@ -128,6 +152,34 @@ describe('buildJourney', () => {
     expect(all.sources.find((s) => s.campaign === 'oct')).toMatchObject({ source: 'reddit', landed: 1, accounts: 1 });
   });
 
+  it('filters Reddit by medium, so the paid campaign is measured on its own', () => {
+    const events = [
+      land('paid1', 1, '/safe-or-blunder', { source: 'reddit', medium: 'paid', campaign: 'c1' }),
+      land('paid2', 1, '/safe-or-blunder', { source: 'Reddit', medium: 'paid', campaign: 'c1' }),
+      ev('organic', 'landing_page_view', 1, { props: { utm: {}, referrer_host: 'www.reddit.com' } }),
+      ev('app', 'landing_page_view', 1, { props: { utm: {}, referrer_host: 'com.reddit.frontpage' } }),
+    ];
+    expect(buildJourney(events, [], { start: START, source: 'reddit' }).cohort).toBe(4);
+    expect(buildJourney(events, [], { start: START, source: 'www.reddit.com' }).cohort).toBe(4);
+    expect(buildJourney(events, [], { start: START, source: 'reddit', medium: 'paid' }).cohort).toBe(2);
+    expect(buildJourney(events, [], { start: START, source: 'reddit', medium: 'referral' }).cohort).toBe(2);
+    const sources = buildJourney(events, [], { start: START }).sources;
+    expect(sources).toHaveLength(2);
+    expect(sources.find((r) => r.medium === 'paid')).toMatchObject({ source: 'reddit', campaign: 'c1', landed: 2 });
+  });
+
+  it('counts a single-event, zero-second visit like any other visitor', () => {
+    const events = [land('bounce', 1, '/safe-or-blunder', { source: 'reddit', medium: 'paid' })];
+    expect(buildJourney(events, [], { start: START }).cohort).toBe(1);
+  });
+
+  it('leaves out every event of an excluded (admin) browser', () => {
+    const events = [land('admin', 1, '/'), ev('admin', 'pricing_viewed', 1), land('visitor', 1, '/')];
+    const journey = buildJourney(events, [], { start: START, excludeVisitors: new Set(['admin']) });
+    expect(journey.cohort).toBe(1);
+    expect(stepCounts(journey).pricing).toBe(0);
+  });
+
   it('skips webhook rows that have no browser id', () => {
     const events = [ev('user:ua', 'first_payment', 1, { user_id: 'ua' })];
     expect(buildJourney(events, [], { start: START }).cohort).toBe(0);
@@ -143,6 +195,11 @@ describe('summarizeAccounts', () => {
       ev('b', 'authentication_completed', 3, { user_id: 'old', props: { is_likely_new_account: false } }),
     ];
     expect(summarizeAccounts(events, START)).toEqual({ trackedSignUps: 1, returningSignIns: 1 });
+  });
+
+  it('leaves admin accounts out', () => {
+    const events = [ev('b', 'authentication_completed', 2, { user_id: 'admin', props: { is_likely_new_account: false } })];
+    expect(summarizeAccounts(events, START, new Set(['admin']))).toEqual({ trackedSignUps: 0, returningSignIns: 0 });
   });
 });
 
@@ -168,5 +225,34 @@ describe('summarizeBilling', () => {
 
   it('leaves test-mode payments out unless asked', () => {
     expect(summarizeBilling(rows, START, true).newPayingCustomers).toBe(2);
+  });
+});
+
+describe('reportingStart', () => {
+  it('starts at the reporting baseline (12 Oct 2026, 01:00 BST) by default', () => {
+    expect(new Date(REPORTING_BASELINE_AT).toISOString()).toBe('2026-10-12T00:00:00.000Z');
+    expect(reportingStart(Date.parse('2026-09-12T00:00:00Z'))).toEqual({ start: REPORTING_BASELINE_AT, clippedTo: 'baseline' });
+    const later = Date.parse('2026-11-01T00:00:00Z');
+    expect(reportingStart(later)).toEqual({ start: later, clippedTo: null });
+  });
+
+  it('never reaches back past the consent gate, even when older data is asked for', () => {
+    expect(reportingStart(Date.parse('2026-09-12T00:00:00Z'), true)).toEqual({ start: CONSENT_GATE_AT, clippedTo: 'consent_gate' });
+    // The 2026-09-21 crawler burst was before the gate, so it is never counted.
+    expect(Date.parse('2026-09-21T23:59:59Z')).toBeLessThan(CONSENT_GATE_AT);
+    const withinLegacy = Date.parse('2026-10-01T00:00:00Z');
+    expect(reportingStart(withinLegacy, true)).toEqual({ start: withinLegacy, clippedTo: null });
+  });
+});
+
+describe('adminVisitorIds', () => {
+  it('flags browsers signed in as an admin or that opened an admin page', () => {
+    const ids = adminVisitorIds([
+      { anonymous_id: 'a', user_id: 'admin-user', path: '/' },
+      { anonymous_id: 'b', user_id: null, path: '/admin/funnel' },
+      { anonymous_id: 'c', user_id: null, path: '/administrator-tips' },
+      { anonymous_id: 'd', user_id: 'customer', path: '/pricing' },
+    ], new Set(['admin-user']));
+    expect([...ids].sort()).toEqual(['a', 'b']);
   });
 });

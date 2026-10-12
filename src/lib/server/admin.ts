@@ -17,8 +17,12 @@ function adminEmails(): Set<string> {
   );
 }
 
+export function isAdminEmail(email: string | null | undefined): boolean {
+  return !!email && adminEmails().has(email.toLowerCase());
+}
+
 export function isAdmin(user: AuthedUser | null): boolean {
-  return !!user?.email && adminEmails().has(user.email.toLowerCase());
+  return isAdminEmail(user?.email);
 }
 
 /** Throws 401 if unauthenticated, 403 if authenticated but not an admin. */

@@ -1,12 +1,17 @@
 // First-party analytics ingest.
 //
-// POST /api/analytics  { events: EnrichedEvent[] }  → { ok: true, inserted: n }
+// POST /api/analytics  { events: EnrichedEvent[] }  → { ok: true, accepted: n }
 //
 // Anonymous-friendly: no auth required. If a valid bearer token is present we
 // stamp the AUTHORITATIVE user_id from it (never trusting a user_id in the
 // body). Environment is likewise stamped server-side when ANALYTICS_ENV is set,
 // so a production deploy can't be polluted by a mislabelled client. Events are
 // written with the service role into `analytics_events` (see supabase/analytics_events.sql).
+//
+// Responses: 200 when stored (or deliberately ignored), 4xx for requests that
+// will never be accepted, 500 when the database write failed — the client
+// retries those, and the per-event event_id makes a retry safe: an event
+// already stored is skipped, not stored twice.
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
@@ -16,6 +21,7 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { env } from '$env/dynamic/private';
 import { getUserFromRequest } from '$lib/server/auth';
 import { isNewAccount } from '$lib/server/funnel';
+import { isDeclaredCrawler, validEventId } from '$lib/server/analyticsIngest';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -36,11 +42,43 @@ function clampStr(v: unknown, max = 512): string | null {
   return v.slice(0, max);
 }
 
+// Postgres / PostgREST errors meaning "event_id isn't set up yet"
+// (supabase/20261013_analytics_event_id.sql hasn't run).
+const MISSING_EVENT_ID_SUPPORT = new Set(['42703', 'PGRST204', '42P10']);
+
+type Row = Record<string, unknown>;
+
+async function store(rows: Row[]): Promise<{ message: string; code?: string } | null> {
+  const { error } = await supabase
+    .from('analytics_events')
+    .upsert(rows, { onConflict: 'event_id', ignoreDuplicates: true });
+  if (!error || !MISSING_EVENT_ID_SUPPORT.has(error.code ?? '')) return error;
+  console.warn('[analytics] event_id not available yet, storing without de-duplication:', error.message);
+  const { error: plainErr } = await supabase
+    .from('analytics_events')
+    .insert(rows.map(({ event_id: _drop, ...rest }) => rest));
+  return plainErr;
+}
+
 export const POST: RequestHandler = async ({ request }) => {
-  const user = await getUserFromRequest(request); // null when anonymous — that's fine
-  const body = await request.json().catch(() => null);
+  // Our pages send this same-origin. A browser marks a post from another
+  // site 'cross-site'; refuse it so other pages can't inject events.
+  if (request.headers.get('sec-fetch-site') === 'cross-site') {
+    return json({ ok: false, error: 'cross_site' }, { status: 403 });
+  }
+
+  const body = await request.json().catch(() => undefined);
+  if (body === undefined) return json({ ok: false, error: 'invalid_json' }, { status: 400 });
   const rawEvents: unknown[] = Array.isArray(body?.events) ? body.events : [];
-  if (rawEvents.length === 0) return json({ ok: true, inserted: 0 });
+  if (rawEvents.length === 0) return json({ ok: true, accepted: 0 });
+
+  // Self-declared crawlers and headless tools rendering our pages. Checked
+  // against the request header only; the user agent is never stored.
+  if (isDeclaredCrawler(request.headers.get('user-agent'))) {
+    return json({ ok: true, accepted: 0, ignored: rawEvents.length });
+  }
+
+  const user = await getUserFromRequest(request); // null when anonymous — that's fine
 
   // Environment is authoritative server-side when configured, else trust the
   // client's self-report (so preview/dev deployments can label themselves).
@@ -66,6 +104,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
     return [{
       event,
+      event_id: validEventId(raw?.event_id),
       anonymous_id,
       session_id: clampStr(raw?.session_id, 64),
       user_id: user?.id ?? null, // AUTHORITATIVE — from token, never from body
@@ -81,13 +120,14 @@ export const POST: RequestHandler = async ({ request }) => {
     }];
   });
 
-  if (rows.length === 0) return json({ ok: true, inserted: 0 });
+  if (rows.length === 0) return json({ ok: true, accepted: 0 });
 
-  const { error: insErr } = await supabase.from('analytics_events').insert(rows);
+  const insErr = await store(rows);
   if (insErr) {
-    // Analytics must never break the caller — log server-side, return 200.
-    console.warn('[analytics] insert failed:', insErr.message);
-    return json({ ok: false, inserted: 0 });
+    // Reported as a failure so the client retries and the error is visible
+    // in the server logs; the page itself never depends on this response.
+    console.error('[analytics] insert failed:', insErr.code ?? '', insErr.message);
+    return json({ ok: false, accepted: 0, error: 'store_failed' }, { status: 500 });
   }
 
   // A new account's first consented analytics records one server-confirmed
@@ -111,5 +151,5 @@ export const POST: RequestHandler = async ({ request }) => {
     });
     if (signUpErr && signUpErr.code !== '23505') console.warn('[analytics] sign_up insert failed:', signUpErr.message);
   }
-  return json({ ok: true, inserted: rows.length });
+  return json({ ok: true, accepted: rows.length });
 };
