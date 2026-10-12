@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates static/course-review-flags.json from the LIVE static/courses/*.json
+"""Generates static/course-review-flags.json from the LIVE content/courses/*.json
 (never content/legacy/, which is a frozen historical snapshot the running app
 doesn't serve).
 
@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checker import check_fen
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-COURSES_DIR = REPO_ROOT / "static" / "courses"
+COURSES_DIR = REPO_ROOT / "content" / "courses"
 OUT_PATH = REPO_ROOT / "static" / "course-review-flags.json"
 
 _PYTHON_CHESS_DERIVED_CODES = {

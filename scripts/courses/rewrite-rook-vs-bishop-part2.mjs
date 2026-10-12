@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/rook-vs-bishop.json,
+ * Hand-written coachText rewrite for content/courses/rook-vs-bishop.json,
  * PART 2: Level 10 (the mislabelled "draw" — see Part 1's header comment
  * for the Stockfish-confirmed mate-in-3 finding) plus Levels 11-14, the
  * genuine "win" set.
@@ -20,7 +20,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-vs-bishop.json';
+const PATH = 'content/courses/rook-vs-bishop.json';
 
 const REWRITES = {
   'draw-defending-king-in-the-h8-corner-bishop-g-10': {

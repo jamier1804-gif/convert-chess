@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Fixes leftover old-template coachText on Black's final move (ply 20,
- * where each of these lines is truncated) in static/courses/stalemate-perpetual.json.
+ * where each of these lines is truncated) in content/courses/stalemate-perpetual.json.
  * The automated test only checks White moves, but the /learn page renders
  * coachText regardless of mover — these were still visible, sharing one
  * of two identical boilerplate sentences across 11 different lines.
@@ -10,7 +10,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/stalemate-perpetual.json';
+const PATH = 'content/courses/stalemate-perpetual.json';
 
 const REWRITES = {
   'white-king-a1-rook-a2-vs-queen-c2-king-c-2': { 20: "With everything traded off, there's nothing left for either side to make progress with. Play Kf3." },

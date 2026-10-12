@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-vs-pawn-7th.json,
+ * Hand-written coachText rewrite for content/courses/queen-vs-pawn-7th.json,
  * PART 2: Levels 11-18 — the "draw" set (rook pawn on a2). Traced every
  * line's actual moves: in Levels 11-17 the White king simply starts too
  * far away, and Black's own king escorts the pawn to promotion before
@@ -17,7 +17,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/queen-vs-pawn-7th.json';
+const PATH = 'content/courses/queen-vs-pawn-7th.json';
 
 const REWRITES = {
   'draw-a2-pawn-defending-king-a1-white-king-a7--3': {

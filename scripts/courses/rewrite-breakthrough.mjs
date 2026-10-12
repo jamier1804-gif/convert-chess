@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/breakthrough.json.
+ * Hand-written coachText rewrite for content/courses/breakthrough.json.
  *
  * The recipe behind every level: two connected pawns face a single enemy
  * pawn blocking directly in front of one of them. Pushing straight ahead
@@ -20,7 +20,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/breakthrough.json';
+const PATH = 'content/courses/breakthrough.json';
 
 const REWRITES = {
   'b-c6-pawns-vs-c7-blocker-breakthrough-sa-3': {

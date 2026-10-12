@@ -36,5 +36,5 @@ const course = {
   lines,
 };
 
-writeCourseJson('static/courses/advanced-pawn-endgames.json', course);
+writeCourseJson('content/courses/advanced-pawn-endgames.json', course);
 process.stdout.write(`wrote ${lines.length} Advanced Pawn Endgames scenes (${course.learnLineIds.length} course rows)\n`);

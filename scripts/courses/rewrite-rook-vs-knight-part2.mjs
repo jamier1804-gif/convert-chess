@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/rook-vs-knight.json,
+ * Hand-written coachText rewrite for content/courses/rook-vs-knight.json,
  * PART 2: Levels 11-20 — the "cutoff" win set. The knight starts far
  * from its own king in every line, so it's undefended and simply gets
  * captured (sometimes directly, sometimes after a deflecting check),
@@ -13,7 +13,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-vs-knight.json';
+const PATH = 'content/courses/rook-vs-knight.json';
 
 const REWRITES = {
   'win-king-d5-knight-h5-white-king-d8-rook-b1--8': {

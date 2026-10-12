@@ -10,7 +10,7 @@
 --
 -- Once the wording pass is done: pull every row out with
 -- `scripts/courses/apply-copy-overrides.mjs <courseId>` to fold the edits
--- into static/courses/<courseId>.json, then remove the edit UI from the
+-- into content/courses/<courseId>.json, then remove the edit UI from the
 -- Learn page and `DROP TABLE course_copy_overrides;`.
 --
 -- One row per edited field. `ply = 0` is the sentinel for a line's

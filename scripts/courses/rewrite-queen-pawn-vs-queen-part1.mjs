@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-pawn-vs-queen.json,
+ * Hand-written coachText rewrite for content/courses/queen-pawn-vs-queen.json,
  * PART 1: Levels 1-10 — the "draw" set. Traced every line's full move
  * sequence (including Black's replies) and found real variety, not one
  * mechanism:
@@ -23,7 +23,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/queen-pawn-vs-queen.json';
+const PATH = 'content/courses/queen-pawn-vs-queen.json';
 
 const REWRITES = {
   'draw-c5-pawn-queens-a5-c7-draw-1': {

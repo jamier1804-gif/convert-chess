@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
-const courseDir = 'static/courses';
+const courseDir = 'content/courses';
 let trimmed = 0;
 let removed = 0;
 

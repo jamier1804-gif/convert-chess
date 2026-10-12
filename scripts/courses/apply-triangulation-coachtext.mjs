@@ -10,7 +10,7 @@ import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 // after a full regeneration (2026-09-30, mainline.mjs completion-guard fix)
 // changed every line's moves, which would otherwise have left the other 13
 // lines' coachText silently mismatched against their new positions.
-const path = 'static/courses/triangulation.json';
+const path = 'content/courses/triangulation.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 
 const allLineIds = course.lines.map((line) => line.id);

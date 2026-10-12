@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-vs-pawn-7th.json,
+ * Hand-written coachText rewrite for content/courses/queen-vs-pawn-7th.json,
  * PART 1: Levels 1-10 — the "win" set. Standard technique: use checks to
  * gain tempo and force the enemy king back toward (or onto) its own
  * pawn, marching your own king closer with each cycle, until the pawn
@@ -14,7 +14,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/queen-vs-pawn-7th.json';
+const PATH = 'content/courses/queen-vs-pawn-7th.json';
 
 const REWRITES = {
   'win-e2-pawn-defending-king-e1-white-king-e7--6': {

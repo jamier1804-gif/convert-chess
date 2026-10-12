@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-vs-pawn-7th.json,
+ * Hand-written coachText rewrite for content/courses/queen-vs-pawn-7th.json,
  * PART 4: fixes leftover old-template coachText on Black's moves. The
  * courseCoachText.test.ts contract only checks White moves, but the
  * /learn page renders coachText regardless of mover (see
@@ -11,7 +11,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/queen-vs-pawn-7th.json';
+const PATH = 'content/courses/queen-vs-pawn-7th.json';
 
 const REWRITES = {
   'win-b2-pawn-defending-king-b1-white-king-b7--1': { 30: "Black shuffles the king, but with the pawn gone there's nothing left to defend." },

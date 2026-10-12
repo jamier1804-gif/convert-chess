@@ -276,7 +276,7 @@ async function main() {
     line.completionText = completionTexts[index].join('\n\n');
   });
 
-  const outPath = 'static/courses/rook-pawn-exception.json';
+  const outPath = 'content/courses/rook-pawn-exception.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

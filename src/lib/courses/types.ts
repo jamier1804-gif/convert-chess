@@ -1,5 +1,5 @@
 // Course data shape — matches the JSON scripts/courses/*.mjs generates into
-// static/tracks.json and static/courses/*.json exactly. No hand-authored
+// static/lesson-catalog.json and content/courses/*.json exactly. No hand-authored
 // course JSON; this type exists so the app and the generator agree on the
 // contract.
 //
@@ -17,7 +17,7 @@ export type Side = "white" | "black";
 // the learner deliberately tests a move that throws the result away.
 export type LineResult = "win" | "draw" | "loss";
 
-// static/tracks.json: the full track registry the homepage reads.
+// static/lesson-catalog.json: the full track registry the homepage reads.
 export interface TracksFile {
   tracks: Track[];
 }

@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { applyBishopKnightPedagogy } from './lib/bishopKnightPedagogy.mjs';
 
-const path = 'static/courses/bishop-knight-mate.json';
+const path = 'content/courses/bishop-knight-mate.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 applyBishopKnightPedagogy(course);
 writeFileSync(path, JSON.stringify(course, null, 2) + '\n');

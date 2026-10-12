@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/minor-piece-pawn-vs-minor.json,
+ * Hand-written coachText rewrite for content/courses/minor-piece-pawn-vs-minor.json,
  * PART 4: Levels 19-26 — bishop + pawn vs bishop (same colour), the
  * "draw" set. Black's bishop is properly placed from the start and
  * holds a genuine blockade throughout, same idea as the knight-draw set
@@ -15,7 +15,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/minor-piece-pawn-vs-minor.json';
+const PATH = 'content/courses/minor-piece-pawn-vs-minor.json';
 
 const REWRITES = {
   'bishop-draw-b4-pawn-bishops-on-b2-b6-draw-1': {

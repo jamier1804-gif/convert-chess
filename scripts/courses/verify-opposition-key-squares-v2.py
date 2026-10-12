@@ -15,7 +15,7 @@ drift, wrongly-claimed "only move", or coach-text contract violation raises and
 aborts the whole build -- nothing partial is written.
 
 Output goes to proposals/opposition-key-squares-v2.proposal.json. This script
-NEVER writes to static/courses/ -- publishing is a separate, owner-approved step.
+NEVER writes to content/courses/ -- publishing is a separate, owner-approved step.
 """
 
 from __future__ import annotations

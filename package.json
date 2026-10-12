@@ -16,6 +16,8 @@
 		"generate-lucena-course": "node scripts/courses/build-lucena.mjs",
 		"generate-basic-checkmates-course": "node scripts/courses/build-basic-checkmates.mjs",
 		"generate-pawn-endgame-fundamentals-course": "node scripts/courses/build-pawn-endgame-fundamentals.mjs",
+		"build-lesson-challenges": "node scripts/challenges/build-lesson-challenges.mjs",
+		"check-lesson-challenge-gate": "node scripts/challenges/gate-selftest.mjs",
 		"sync-course-summaries": "node scripts/courses/sync-track-summaries.mjs",
 		"trim-terminal-course-lines": "node scripts/courses/trim-terminal-continuations.mjs",
 		"eval:chat": "npx tsx scripts/eval-chat.ts",

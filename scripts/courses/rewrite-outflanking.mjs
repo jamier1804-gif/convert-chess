@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/outflanking.json.
+ * Hand-written coachText rewrite for content/courses/outflanking.json.
  *
  * Detected every level's actual sidestep moves programmatically first: a
  * White king move that keeps the same rank but changes file, which is the
@@ -17,7 +17,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/outflanking.json';
+const PATH = 'content/courses/outflanking.json';
 
 const REWRITES = {
   'd3-pawn-king-d4-vs-king-e6-outflanking-r-16': {

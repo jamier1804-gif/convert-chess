@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/minor-piece-pawn-vs-minor.json,
+ * Hand-written coachText rewrite for content/courses/minor-piece-pawn-vs-minor.json,
  * PART 1: Levels 1-7 — knight + pawn vs knight, the "win" set. Every
  * level's opening move captures the defending knight outright (it starts
  * undefended), collapsing the position into a simple king + knight +
@@ -14,7 +14,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/minor-piece-pawn-vs-minor.json';
+const PATH = 'content/courses/minor-piece-pawn-vs-minor.json';
 
 const REWRITES = {
   'knight-win-b5-pawn-knights-on-d5-c7-win-4': {

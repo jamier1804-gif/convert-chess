@@ -126,7 +126,7 @@ async function main() {
     description: 'Winning the rook against a lone king and rook — one of the longest basic techniques in chess.',
     lines: shipped.map((r) => buildLineJson(r)),
   }));
-  writeCourseJson('static/courses/queen-vs-rook.json', courseJson);
+  writeCourseJson('content/courses/queen-vs-rook.json', courseJson);
   writeCourseReviewReport('scripts/courses/reports/queen-vs-rook-review.md', { title: 'Queen vs Rook', lineReports });
 
   process.stderr.write(`\n=== Queen vs Rook: ${shipped.length} shipped, ${dropped.length} dropped ===\n`);

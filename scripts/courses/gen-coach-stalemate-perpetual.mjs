@@ -13,7 +13,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
-const course = JSON.parse(readFileSync('static/courses/stalemate-perpetual.json', 'utf-8'));
+const course = JSON.parse(readFileSync('content/courses/stalemate-perpetual.json', 'utf-8'));
 const out = {};
 
 for (const line of course.lines) {

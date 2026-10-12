@@ -7,7 +7,7 @@
 #      IMPOSSIBLE_DOUBLE_CHECK and PROMOTION_BUDGET_EXCEEDED are
 #      implemented — see reports/T003-position-guard.md).
 #   2. static/course-review-flags.json, regenerated fresh from the live
-#      static/courses/*.json (startFen AND every variant, since T003b), must
+#      content/courses/*.json (startFen AND every variant, since T003b), must
 #      match what's committed. Fix locally with:
 #        python3 verify/legality/generate_review_flags.py
 #   3. verify/legality/differential_dataset.json (every unique shipped FEN +
@@ -26,7 +26,7 @@ on:
     branches: [master]
   pull_request:
     paths:
-      - 'static/courses/**'
+      - 'content/courses/**'
       - 'static/course-review-flags.json'
       - 'verify/legality/**'
       - 'verify/fixtures/**'

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/minor-piece-pawn-vs-minor.json,
+ * Hand-written coachText rewrite for content/courses/minor-piece-pawn-vs-minor.json,
  * PART 2: Levels 8-15 — knight + pawn vs knight, the "draw" set. Unlike
  * Part 1, Black's knight here is properly placed and defended from the
  * start, and holds a genuine blockade of the pawn's path throughout.
@@ -15,7 +15,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/minor-piece-pawn-vs-minor.json';
+const PATH = 'content/courses/minor-piece-pawn-vs-minor.json';
 
 const REWRITES = {
   'knight-draw-b4-pawn-knights-on-b2-b6-draw-1': {

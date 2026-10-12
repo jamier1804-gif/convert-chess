@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * Fixes leftover old-template coachText on Black's final move (ply 24,
- * where each of these lines is truncated) in static/courses/rook-vs-bishop.json.
+ * where each of these lines is truncated) in content/courses/rook-vs-bishop.json.
  * The automated test only checks White moves, but the /learn page renders
  * coachText regardless of mover — all ten of these shared one identical
  * boilerplate sentence.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-vs-bishop.json';
+const PATH = 'content/courses/rook-vs-bishop.json';
 
 const REWRITES = {
   'draw-defending-king-in-the-a8-corner-bishop-a-1': { 24: "The king stays tucked in the safe corner, same defensive idea as always. Play Kb8." },

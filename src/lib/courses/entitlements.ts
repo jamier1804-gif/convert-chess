@@ -3,7 +3,7 @@
 // The first FREE_LESSONS_PER_TRACK lessons of every homepage section are
 // free, so a free player can try each kind of endgame. Everything else is
 // Premium. "First" follows the homepage order in
-// tracks.json, so reordering a section moves its free lessons with it.
+// lesson-catalog.json, so reordering a section moves its free lessons with it.
 
 import type { TracksFile } from './types';
 
@@ -30,7 +30,7 @@ export function isFreeLesson(free: Set<string>, courseId: string, lineId: string
 /** Fetches the manifest and checks one lesson. False if the manifest can't load. */
 export async function fetchIsFreeLesson(courseId: string, lineId: string, fetcher: typeof fetch = fetch): Promise<boolean> {
   try {
-    const res = await fetcher('/tracks.json');
+    const res = await fetcher('/lesson-catalog.json');
     if (!res.ok) return false;
     return isFreeLesson(freeLessonKeys(await res.json()), courseId, lineId);
   } catch {

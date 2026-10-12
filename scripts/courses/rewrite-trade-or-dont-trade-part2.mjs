@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/trade-or-dont-trade.json,
+ * Hand-written coachText rewrite for content/courses/trade-or-dont-trade.json,
  * PART 2: Levels 11-20 (the "f5/f6 pawn, rooks on the h-file — trading
  * throws it away" group).
  *
@@ -32,7 +32,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/trade-or-dont-trade.json';
+const PATH = 'content/courses/trade-or-dont-trade.json';
 
 const REWRITES = {
   'f6-pawn-rooks-on-the-h-file-trading-thro-10': {

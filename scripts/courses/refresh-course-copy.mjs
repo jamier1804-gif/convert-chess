@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { conciseCoachText, openingCoachText, uniqueLevelNamesFor } from './copy.mjs';
 import { levelNameFor } from './output.mjs';
 
-const coursesDir = new URL('../../static/courses/', import.meta.url);
+const coursesDir = new URL('../../content/courses/', import.meta.url);
 let courseCount = 0;
 let renamedCount = 0;
 let shortenedCount = 0;

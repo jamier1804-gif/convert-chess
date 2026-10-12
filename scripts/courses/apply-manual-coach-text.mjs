@@ -4,7 +4,7 @@
  *
  * Merges hand-written coach text (scripts/courses/.coach-text-manual/
  * <courseId>.json, shape { lineId: { ply: text } }) into
- * static/courses/<courseId>.json — written by Claude directly instead
+ * content/courses/<courseId>.json — written by Claude directly instead
  * of through the Anthropic API (out of credits), but held to the exact
  * same verification gate as the automated path: verify.mjs's
  * verifyCoachText() re-checks that every move token mentioned is either
@@ -22,7 +22,7 @@ import { verifyCoachText } from './verify.mjs';
 const courseId = process.argv[2];
 if (!courseId) { console.error('usage: node apply-manual-coach-text.mjs <courseId>'); process.exit(1); }
 
-const coursePath = `static/courses/${courseId}.json`;
+const coursePath = `content/courses/${courseId}.json`;
 const manualPath = `scripts/courses/.coach-text-manual/${courseId}.json`;
 
 const course = JSON.parse(readFileSync(coursePath, 'utf-8'));

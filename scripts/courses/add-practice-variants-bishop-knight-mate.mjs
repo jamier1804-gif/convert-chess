@@ -19,7 +19,7 @@ import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
 setTablebaseBackend('remote');
 
-const path = 'static/courses/bishop-knight-mate.json';
+const path = 'content/courses/bishop-knight-mate.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 
 async function main() {

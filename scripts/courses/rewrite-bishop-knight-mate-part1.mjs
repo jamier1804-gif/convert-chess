@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/bishop-knight-mate.json,
+ * Hand-written coachText rewrite for content/courses/bishop-knight-mate.json,
  * PART 1: Levels 1-6, the light-squared bishop (mates on h1 every time).
  *
  * Core theory (verified against every line's actual final combination,
@@ -24,7 +24,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/bishop-knight-mate.json';
+const PATH = 'content/courses/bishop-knight-mate.json';
 
 const REWRITES = {
   'light-squared-bishop-king-h1': {

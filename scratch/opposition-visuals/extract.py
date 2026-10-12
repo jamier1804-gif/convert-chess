@@ -1,6 +1,6 @@
 import json, re
 
-d = json.load(open('/Users/999jammy/convert-chess/static/courses/opposition-key-squares.json'))
+d = json.load(open('/Users/999jammy/convert-chess/content/courses/opposition-key-squares.json'))
 
 sq_re = re.compile(r'\b[a-h][1-8]\b')
 

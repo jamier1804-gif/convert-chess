@@ -157,7 +157,7 @@ async function main() {
 
   generateOppositeBishopsCoachText(course);
 
-  const outPath = 'static/courses/opposite-bishops.json';
+  const outPath = 'content/courses/opposite-bishops.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

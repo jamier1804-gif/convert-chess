@@ -27,11 +27,11 @@ import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
-const path = 'static/courses/bishop-knight-mate.json';
+const path = 'content/courses/bishop-knight-mate.json';
 // Read from the original 12-level corpus at HEAD, not the working tree —
 // an earlier run of this same script already pruned the working-tree file
 // down to 4 levels, which no longer contains the other 8 original lines.
-const course = JSON.parse(execSync('git show HEAD:static/courses/bishop-knight-mate.json', { maxBuffer: 1024 * 1024 * 50 }).toString());
+const course = JSON.parse(execSync('git show HEAD:content/courses/bishop-knight-mate.json', { maxBuffer: 1024 * 1024 * 50 }).toString());
 
 const KEEP_IDS = [
   'light-squared-bishop-king-h1',

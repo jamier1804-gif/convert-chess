@@ -2,7 +2,7 @@
 /**
  * scripts/courses/apply-lucena-coach-text.mjs
  *
- * Patches static/courses/lucena-position.json's techniqueSummary and
+ * Patches content/courses/lucena-position.json's techniqueSummary and
  * coachText in place using the hand-written content in
  * lib/lucenaCoachText.mjs, WITHOUT re-running build-lucena.mjs's
  * generate-course.mjs search. That search calls into Stockfish for
@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { applyLucenaCoachText } from './lib/lucenaCoachText.mjs';
 import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
-const PATH = 'static/courses/lucena-position.json';
+const PATH = 'content/courses/lucena-position.json';
 const course = JSON.parse(readFileSync(PATH, 'utf8'));
 applyLucenaCoachText(course);
 writeFileSync(PATH, `${stringifyAsciiJson(course)}\n`);

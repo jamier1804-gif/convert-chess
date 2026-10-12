@@ -8,7 +8,7 @@ import { makeRanker } from './lib/stockfish.mjs';
 import { quitTablebase, setTablebaseBackend, tablebase } from './lib/tablebase.mjs';
 import { sideToMoveFromFen, validateGeneratedPosition } from './lib/positionLegality.mjs';
 
-const COURSE_DIR = 'static/courses';
+const COURSE_DIR = 'content/courses';
 const FILES = 'abcdefgh';
 
 setTablebaseBackend('local');

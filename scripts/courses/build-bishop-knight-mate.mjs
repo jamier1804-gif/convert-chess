@@ -126,7 +126,7 @@ async function main() {
     description: 'The classic hardest-to-learn basic checkmate — driving the lone king to the corner the bishop controls.',
     lines: shipped.map((r) => buildLineJson(r)),
   }));
-  writeCourseJson('static/courses/bishop-knight-mate.json', courseJson);
+  writeCourseJson('content/courses/bishop-knight-mate.json', courseJson);
   writeCourseReviewReport('scripts/courses/reports/bishop-knight-mate-review.md', { title: 'Bishop and Knight Mate', lineReports });
 
   process.stderr.write(`\n=== Bishop and Knight Mate: ${shipped.length} shipped, ${dropped.length} dropped ===\n`);

@@ -258,7 +258,7 @@ async function main() {
     line.completionText = completionTexts[index].join('\n\n');
   });
 
-  const outPath = 'static/courses/breakthrough.json';
+  const outPath = 'content/courses/breakthrough.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

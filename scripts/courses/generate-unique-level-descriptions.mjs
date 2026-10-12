@@ -11,7 +11,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
-const COURSE_DIR = 'static/courses';
+const COURSE_DIR = 'content/courses';
 
 const PIECE_NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
 

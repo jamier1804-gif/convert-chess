@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/rook-vs-bishop.json,
+ * Hand-written coachText rewrite for content/courses/rook-vs-bishop.json,
  * PART 1: Levels 1-9 — the fortress draw. When the defending king is
  * stuck in a corner the wrong colour for its own bishop, the bishop can
  * always find a shelter square right next to the king along its
@@ -22,7 +22,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-vs-bishop.json';
+const PATH = 'content/courses/rook-vs-bishop.json';
 
 const REWRITES = {
   'draw-defending-king-in-the-a8-corner-bishop-a-1': {

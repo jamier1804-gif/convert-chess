@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
-const tracksUrl = new URL("../../static/tracks.json", import.meta.url);
-const coursesUrl = new URL("../../static/courses/", import.meta.url);
+const tracksUrl = new URL("../../static/lesson-catalog.json", import.meta.url);
+const coursesUrl = new URL("../../content/courses/", import.meta.url);
 
 const tracks = JSON.parse(await readFile(tracksUrl, "utf8"));
 
@@ -49,4 +49,4 @@ for (const track of tracks.tracks) {
 }
 
 await writeFile(tracksUrl, `${JSON.stringify(tracks, null, 2)}\n`);
-console.log("Synced homepage summaries in static/tracks.json");
+console.log("Synced homepage summaries in static/lesson-catalog.json");

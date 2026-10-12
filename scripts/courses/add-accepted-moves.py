@@ -10,7 +10,7 @@ import chess
 import chess.syzygy
 
 ROOT = Path(__file__).resolve().parents[2]
-COURSES = ROOT / "static" / "courses"
+COURSES = ROOT / "content" / "courses"
 SYZYGY = Path.home() / "syzygy" / "3-4-5-wdl"
 
 

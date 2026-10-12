@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/opposite-bishops.json,
+ * Hand-written coachText rewrite for content/courses/opposite-bishops.json,
  * PART 2: Levels 13-20 — the contrast set showing the fortress breaking.
  * Two distinct, verified failure modes for the defence:
  *  - Levels 13-16: White's king already stands right beside the pawn at
@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/opposite-bishops.json';
+const PATH = 'content/courses/opposite-bishops.json';
 
 const REWRITES = {
   'win-c5-pawn-bishops-b1-a1-kings-d6-d8-win-7': {

@@ -40,7 +40,7 @@ function keySquareVisuals(line, stepIndex) {
 }
 
 // --- Load published course ---
-const course = JSON.parse(readFileSync('static/courses/opposition-key-squares.json', 'utf8'));
+const course = JSON.parse(readFileSync('content/courses/opposition-key-squares.json', 'utf8'));
 
 let checkedA = 0, checkedB = 0, failuresA = [], failuresB = [];
 

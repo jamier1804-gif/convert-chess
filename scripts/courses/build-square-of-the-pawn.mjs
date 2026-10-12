@@ -317,7 +317,7 @@ async function main() {
     'Know the result.',
   ].join('\n\n');
 
-  const outPath = 'static/courses/square-of-the-pawn.json';
+  const outPath = 'content/courses/square-of-the-pawn.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated lines.\n`);
 

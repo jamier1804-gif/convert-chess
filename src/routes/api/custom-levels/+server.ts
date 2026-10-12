@@ -1,7 +1,7 @@
 // Temporary backing store for the "paste your own PGN"
 // level builder (src/routes/courses/[courseId]/add-level/+page.svelte).
-// Reads stay public because course pages merge these levels at request time;
-// writes and deletes are restricted to the configured admin allowlist. See
+// Reads, writes and deletes are restricted to the configured admin allowlist.
+// Public lesson delivery comes only from the entitlement-checked lesson API. See
 // supabase/20261004_custom_levels.sql for the removal plan once you're done
 // adding levels this way.
 //
@@ -62,7 +62,8 @@ function validStep(s: unknown): s is IncomingStep {
   return true;
 }
 
-export const GET: RequestHandler = async ({ url }) => {
+export const GET: RequestHandler = async ({ request, url }) => {
+  await requireAdmin(request);
   const courseId = url.searchParams.get('courseId') ?? '';
   if (!ID_RE.test(courseId)) throw error(400, 'courseId required');
 

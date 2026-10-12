@@ -1,19 +1,29 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { Course } from '$lib/courses/types';
-import { courseLearnLines } from '$lib/courses/learnLines';
+import { findCatalogCourse, findCatalogLesson } from '$lib/server/lessonCatalog';
 
-export const load: PageServerLoad = async ({ fetch, params, setHeaders }) => {
+export const load: PageServerLoad = async ({ params, setHeaders }) => {
   setHeaders({ 'cache-control': 'no-store' });
 
-  const response = await fetch(`/courses/${encodeURIComponent(params.courseId)}.json`);
-  if (!response.ok) throw error(404, 'Course not found');
+  const catalogCourse = findCatalogCourse(params.courseId);
+  if (!catalogCourse) throw error(404, 'Course not found');
 
-  const course = (await response.json()) as Course;
-  const lineStillExists = courseLearnLines(course).some((line) => line.id === params.lineId);
-  if (!lineStillExists) {
-    throw redirect(307, `/#${encodeURIComponent(course.trackId)}`);
-  }
+  const found = findCatalogLesson(params.courseId, params.lineId);
+  if (!found) throw redirect(307, `/#${encodeURIComponent(catalogCourse.track.id)}`);
 
-  return { course };
+  // Only intentionally public catalogue fields are serialized into HTML.
+  // Playable moves and coaching copy arrive later from the entitlement-
+  // checked /api/lessons endpoint.
+  return {
+    course: {
+      id: found.course.id,
+      trackId: found.track.id,
+      title: found.course.title,
+      description: found.course.description,
+      levels: found.course.levels ?? [],
+    },
+    lesson: found.lesson,
+    lessonIndex: found.lessonIndex,
+    nextLesson: found.nextLesson,
+  };
 };

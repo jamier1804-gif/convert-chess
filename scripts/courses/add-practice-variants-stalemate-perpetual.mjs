@@ -17,7 +17,7 @@ import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
 setTablebaseBackend('remote');
 
-const path = 'static/courses/stalemate-perpetual.json';
+const path = 'content/courses/stalemate-perpetual.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 
 async function main() {

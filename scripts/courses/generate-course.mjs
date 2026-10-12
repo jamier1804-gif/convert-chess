@@ -32,7 +32,7 @@ function saveCoachCache(cache) {
  */
 export async function runCourse(courseSpec, options = {}) {
   const {
-    outPath = `static/courses/${courseSpec.id}.json`,
+    outPath = `content/courses/${courseSpec.id}.json`,
     reportPath = `scripts/courses/reports/${courseSpec.id}-review.md`,
     model = process.env.COURSE_COACH_MODEL || 'claude-sonnet-4-6',
     sfPath = '/opt/homebrew/bin/stockfish',

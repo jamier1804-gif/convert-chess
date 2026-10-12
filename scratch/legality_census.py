@@ -2,7 +2,7 @@
 """Throwaway legality census for T001 — NOT part of the real verification
 pipeline (see AGENTS.md: this directory is never imported by real code).
 
-For every level (line) in every static/courses/*.json course file, checks:
+For every level (line) in every content/courses/*.json course file, checks:
   - position_index 0: the line's startFen
   - position_index 1..N: the fenAfter of each successive mainLine step, in
     ply order (i.e. every position actually reached by playing the line's
@@ -26,7 +26,7 @@ import os
 import chess
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-COURSES_DIR = os.path.join(REPO_ROOT, "static", "courses")
+COURSES_DIR = os.path.join(REPO_ROOT, "content", "courses")
 OUT_PATH = os.path.join(REPO_ROOT, "reports", "T001-legality-census.csv")
 
 STATUS_FLAG_NAMES = [

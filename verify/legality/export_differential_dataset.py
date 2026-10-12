@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """T003b step 6 support: computes the Python checker's result for every
-unique FEN across the live course catalogue (census v2's positions) and the
-T002 legality fixture corpus, and writes them to a JSON file the Vitest
+unique FEN across the live course catalogue (census v2's positions), the
+Lesson Challenge positions and the T002 legality fixture corpus, and writes them to a JSON file the Vitest
 differential test reads (src/lib/trainer/validatePosition.differential.test.ts).
 
 Vitest can't shell out to Python per-FEN at any reasonable speed (23k+
@@ -27,7 +27,8 @@ from checker import check_fen
 from fixtures import load_legality_fixtures
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-COURSES_DIR = REPO_ROOT / "static" / "courses"
+COURSES_DIR = REPO_ROOT / "content" / "courses"
+CHALLENGES_DIR = REPO_ROOT / "content" / "challenges"
 OUT_PATH = REPO_ROOT / "verify" / "legality" / "differential_dataset.json"
 
 
@@ -46,6 +47,15 @@ def all_shipped_fens() -> set[str]:
             for variant in line.get("variants", []):
                 if variant.get("fen"):
                     fens.add(variant["fen"])
+    # Lesson Challenge positions reach the same board, so they get the same
+    # cross-check (content/challenges/*.json, built by
+    # scripts/challenges/build-lesson-challenges.mjs).
+    for path in sorted(CHALLENGES_DIR.glob("*.json")):
+        challenge_file = json.loads(path.read_text(encoding="utf-8"))
+        for challenge in challenge_file.get("challenges", {}).values():
+            for item in challenge.get("items", []):
+                if item.get("fen"):
+                    fens.add(item["fen"])
     return fens
 
 

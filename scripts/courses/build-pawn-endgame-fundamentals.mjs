@@ -540,5 +540,5 @@ await verifyScenes(specs
   .filter(({ spec }) => spec.gate));
 saveTbCache();
 
-writeCourseJson('static/courses/pawn-endgame-fundamentals.json', course);
+writeCourseJson('content/courses/pawn-endgame-fundamentals.json', course);
 process.stdout.write(`wrote ${course.lines.length} Pawn Endgame Fundamentals lines (${course.learnLineIds.length} course rows)\n`);

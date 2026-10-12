@@ -101,7 +101,7 @@
   async function loadTracks() {
     tracksState = "loading";
     try {
-      const res = await fetch("/tracks.json");
+      const res = await fetch("/lesson-catalog.json");
       if (!res.ok) throw new Error("tracks unavailable");
       const data: TracksFile = await res.json();
       const freeLessons = freeLessonKeys(data);
@@ -251,7 +251,7 @@
 
 <svelte:head>
   <!-- Start the course manifest download with the page, not after hydration. -->
-  <link rel="preload" href="/tracks.json" as="fetch" crossorigin="anonymous" />
+  <link rel="preload" href="/lesson-catalog.json" as="fetch" crossorigin="anonymous" />
   <title>ConvertChess — Stop throwing away winning endgames</title>
   <meta
     name="description"

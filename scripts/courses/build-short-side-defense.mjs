@@ -21,7 +21,7 @@ import { quitTablebase, setTablebaseBackend, tablebase } from './lib/tablebase.m
 
 setTablebaseBackend('local');
 
-const COURSE_PATH = 'static/courses/short-side-defense.json';
+const COURSE_PATH = 'content/courses/short-side-defense.json';
 const REVIEW_PATH = 'scripts/courses/reports/short-side-defense-review.md';
 
 const lessons = [

@@ -23,5 +23,5 @@ const course = {
   lines,
 };
 
-writeCourseJson('static/courses/rook-endgames.json', course);
+writeCourseJson('content/courses/rook-endgames.json', course);
 process.stdout.write(`wrote ${lines.length} Rook Endgames scenes (${course.learnLineIds.length} course rows)\n`);

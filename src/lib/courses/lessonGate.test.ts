@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Course, Line } from './types';
 
-const courseDir = resolve(process.cwd(), 'static/courses');
+const courseDir = resolve(process.cwd(), 'content/courses');
 const courses: Course[] = readdirSync(courseDir)
   .filter((file) => file.endsWith('.json'))
   .map((file) => JSON.parse(readFileSync(resolve(courseDir, file), 'utf8')) as Course);

@@ -183,7 +183,7 @@ async function main() {
 
   generateRookBehindCoachText(course);
 
-  const outPath = 'static/courses/rook-behind-the-passed-pawn.json';
+  const outPath = 'content/courses/rook-behind-the-passed-pawn.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

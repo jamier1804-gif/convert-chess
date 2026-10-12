@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/bishop-vs-knight.json.
+ * Hand-written coachText rewrite for content/courses/bishop-vs-knight.json.
  *
  * Small course (5 levels), but a genuinely clean theoretical point once
  * decoded: every level's opening move captures the defending minor piece
@@ -21,7 +21,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/bishop-vs-knight.json';
+const PATH = 'content/courses/bishop-vs-knight.json';
 
 const REWRITES = {
   'a4-pawn-with-a-knight-this-wins-with-a-b-4': {

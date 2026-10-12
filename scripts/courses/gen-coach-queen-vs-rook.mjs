@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const course = JSON.parse(readFileSync('static/courses/queen-vs-rook.json', 'utf-8'));
+const course = JSON.parse(readFileSync('content/courses/queen-vs-rook.json', 'utf-8'));
 const out = {};
 
 for (const line of course.lines) {

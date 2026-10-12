@@ -280,7 +280,7 @@ async function main() {
     description: 'Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.',
     lines: shipped.map((report) => report.line),
   });
-  writeCourseJson('static/courses/basic-checkmates.json', course);
+  writeCourseJson('content/courses/basic-checkmates.json', course);
   writeCourseReviewReport('scripts/courses/reports/basic-checkmates-review.md', {
     title: 'Basic Checkmating Techniques',
     lineReports: orderedReports,

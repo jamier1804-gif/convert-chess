@@ -19,7 +19,7 @@ describe('paywall copy', () => {
   });
 
   it('keeps unlimited practice first and the lesson claim aligned with the library', () => {
-    const courseDir = resolve(process.cwd(), 'static/courses');
+    const courseDir = resolve(process.cwd(), 'content/courses');
     const lessonCount = readdirSync(courseDir)
       .filter((name) => name.endsWith('.json'))
       .map((name) => JSON.parse(readFileSync(resolve(courseDir, name), 'utf8')))

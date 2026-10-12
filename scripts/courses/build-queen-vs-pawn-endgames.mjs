@@ -22,5 +22,5 @@ const course = {
   lines,
 };
 
-writeCourseJson('static/courses/queen-vs-pawn-endgames.json', course);
+writeCourseJson('content/courses/queen-vs-pawn-endgames.json', course);
 process.stdout.write(`wrote ${lines.length} Queen Against Pawns scenes (${course.learnLineIds.length} course rows)\n`);

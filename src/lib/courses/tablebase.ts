@@ -44,7 +44,7 @@ function enqueue<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 /** Looks up a position's WDL and every legal move's resulting WDL. Cached
- * per FEN for the lifetime of the page; returns null on a lookup failure
+ * per FEN for the lifetime of the page (failures are not cached); returns null on a lookup failure
  * (network error, timeout) — callers should show a "couldn't verify, try
  * again" state rather than silently failing the user. */
 export function lookupPosition(fen: string, timeoutMs = 3000): Promise<TablebaseLookup | null> {
@@ -54,7 +54,8 @@ export function lookupPosition(fen: string, timeoutMs = 3000): Promise<Tablebase
 
   const p = enqueue(async () => {
     const res = await getTablebaseAll(fen, timeoutMs);
-    if (!res) return null;
+    // Don't remember a failure: "try again" must make a fresh request.
+    if (!res) { cache.delete(key); return null; }
     return {
       verdict: normalizeCategory(res.category),
       moves: res.moves.map((m) => ({ uci: m.uci, verdict: normalizeCategory(m.category) })),

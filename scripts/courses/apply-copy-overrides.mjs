@@ -5,10 +5,10 @@
  * Pulls every live-edited coachText/coachPrompt/completionText override out
  * of the temporary `course_copy_overrides` Supabase table (see
  * supabase/20261002_course_copy_overrides.sql) and folds them into
- * static/courses/<courseId>.json in place.
+ * content/courses/<courseId>.json in place.
  *
  * Run this once the wording pass on a course is done, then:
- *   1. Review the diff (git diff static/courses/<courseId>.json).
+ *   1. Review the diff (git diff content/courses/<courseId>.json).
  *   2. Remove the "copy edit mode" block from
  *      src/routes/courses/[courseId]/[lineId]/learn/+page.svelte and the
  *      /api/course-copy-overrides route.
@@ -38,7 +38,7 @@ if (!url || !key) {
 
 const supabase = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
 
-const coursePath = resolve(process.cwd(), `static/courses/${courseId}.json`);
+const coursePath = resolve(process.cwd(), `content/courses/${courseId}.json`);
 const course = JSON.parse(readFileSync(coursePath, 'utf8'));
 
 const { data: rows, error } = await supabase

@@ -75,7 +75,7 @@ describe('lessonVisuals', () => {
   });
 
   it('keeps the gold box visible on every learner move in both shipped Rule of the Square levels', () => {
-    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/pawn-endgame-fundamentals.json'), 'utf8')) as { lines: Line[] };
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'content/courses/pawn-endgame-fundamentals.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
       if (!lesson.id.startsWith('rule-of-the-square-')) continue;
       lesson.mainLine.forEach((step, stepIndex) => {
@@ -302,7 +302,7 @@ describe('lessonVisuals', () => {
   });
 
   it('shows a move arrow and a note, without painting pieces, on every basic-checkmate move', () => {
-    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'static/courses/basic-checkmates.json'), 'utf8')) as { lines: Line[] };
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'content/courses/basic-checkmates.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
       for (const [stepIndex, step] of lesson.mainLine.entries()) {
         if (step.mover !== 'white') continue;
@@ -403,7 +403,7 @@ describe('lessonVisuals', () => {
   // at most three per step. The rule-of-the-square box is the one zone that
   // is itself the concept.
   it('arrows the move to play on every learner prompt of every shipped course', () => {
-    const dir = resolve(process.cwd(), 'static/courses');
+    const dir = resolve(process.cwd(), 'content/courses');
     for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
       const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { id: string; lines: Line[] };
       for (const [lineIndex, lesson] of course.lines.entries()) {
@@ -421,7 +421,7 @@ describe('lessonVisuals', () => {
   });
 
   it('follows the highlight rules on every step of every shipped course', () => {
-    const dir = resolve(process.cwd(), 'static/courses');
+    const dir = resolve(process.cwd(), 'content/courses');
     for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
       const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { id: string; lines: Line[] };
       for (const [lineIndex, lesson] of course.lines.entries()) {

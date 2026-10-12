@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/rook-behind-the-passed-pawn.json.
+ * Hand-written coachText rewrite for content/courses/rook-behind-the-passed-pawn.json.
  *
  * The Tarrasch rule: a rook belongs behind its own passed pawn, not in
  * front of or beside it. From behind, every pawn push is free — the rook
@@ -20,7 +20,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-behind-the-passed-pawn.json';
+const PATH = 'content/courses/rook-behind-the-passed-pawn.json';
 
 const REWRITES = {
   'escort-to-promotion': {

@@ -2,7 +2,7 @@ import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 const STOCKFISH = process.env.STOCKFISH_PATH || '/opt/homebrew/bin/stockfish';
-const tracks = JSON.parse(readFileSync('static/tracks.json', 'utf8'));
+const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8'));
 const excludedTrack = 'pawn-endgame-foundations';
 const courseIds = tracks.tracks
   .filter((track) => track.id !== excludedTrack)
@@ -61,7 +61,7 @@ await waitFor((line) => line === 'readyok');
 
 const summaries = [];
 for (const courseId of courseIds) {
-  const course = JSON.parse(readFileSync(`static/courses/${courseId}.json`, 'utf8'));
+  const course = JSON.parse(readFileSync(`content/courses/${courseId}.json`, 'utf8'));
   const anomalies = [];
   let checked = 0;
   let exactBest = 0;

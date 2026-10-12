@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-vs-rook.json.
+ * Hand-written coachText rewrite for content/courses/queen-vs-rook.json.
  *
  * The classic, famously long "Queen vs Rook" technique: the queen gives
  * repeated checks and restricting moves to gradually separate the rook
@@ -21,7 +21,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { applyQueenRookPedagogy } from './lib/queenRookPedagogy.mjs';
 
-const PATH = 'static/courses/queen-vs-rook.json';
+const PATH = 'content/courses/queen-vs-rook.json';
 
 const REWRITES = {
   'rook-cut-off-from-its-king': {

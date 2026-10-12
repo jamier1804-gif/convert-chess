@@ -176,7 +176,7 @@ async function main() {
 
   generateKnightVsPawnsCoachText(course);
 
-  const outPath = 'static/courses/knight-vs-pawns.json';
+  const outPath = 'content/courses/knight-vs-pawns.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

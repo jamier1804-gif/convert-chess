@@ -175,7 +175,7 @@ async function main() {
 
   generateWrongBishopCoachText(course);
 
-  const outPath = 'static/courses/wrong-bishop.json';
+  const outPath = 'content/courses/wrong-bishop.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

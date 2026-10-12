@@ -8,7 +8,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
-const COURSE_DIR = 'static/courses';
+const COURSE_DIR = 'content/courses';
 const KEEP_AS_AUTHORED = new Set([
   'basic-checkmates',
   'bishop-knight-mate',

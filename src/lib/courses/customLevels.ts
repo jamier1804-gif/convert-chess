@@ -1,6 +1,6 @@
 // Merges rows from the temporary custom_levels table (see
 // supabase/20261004_custom_levels.sql and src/routes/api/custom-levels)
-// into a course loaded from the static static/courses/<id>.json, so
+// into a course loaded from the static content/courses/<id>.json, so
 // pasted-PGN levels built on /courses/<id>/add-level show up everywhere a
 // normal course Line would: the course listing page and the Learn page.
 //

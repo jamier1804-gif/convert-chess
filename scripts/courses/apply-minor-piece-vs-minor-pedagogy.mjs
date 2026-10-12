@@ -4,7 +4,7 @@ import { applyMinorPieceVsMinorPedagogy } from './lib/minorPieceVsMinorPedagogy.
 import { generateMinorPieceVsMinorCoachText } from './lib/minorPieceVsMinorCoachText.mjs';
 import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
-const path = 'static/courses/minor-piece-pawn-vs-minor.json';
+const path = 'content/courses/minor-piece-pawn-vs-minor.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 
 applyMinorPieceVsMinorPedagogy(course);

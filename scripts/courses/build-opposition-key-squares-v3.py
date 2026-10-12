@@ -24,7 +24,7 @@ Run with: verify/legality/.venv/bin/python scripts/courses/build-opposition-key-
 Fails closed on: an invalid/game-over start position, a wrong root result,
 an illegal move, a move that changes the declared result, a falsely-claimed
 "only move", or a coach-text word-budget violation. Writes to
-static/courses/opposition-key-squares.json only when
+content/courses/opposition-key-squares.json only when
 run without --evidence-only.
 """
 from __future__ import annotations
@@ -40,7 +40,7 @@ import chess
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-COURSE_OUTPUT = ROOT / "static" / "courses" / "opposition-key-squares.json"
+COURSE_OUTPUT = ROOT / "content" / "courses" / "opposition-key-squares.json"
 CACHE_PATH = ROOT / "scratch" / "opposition-v3" / "tablebase-cache.json"
 TABLEBASE_URL = "https://tablebase.lichess.ovh/standard?fen="
 _thresholds = yaml.safe_load((ROOT / "config" / "thresholds.yaml").read_text())

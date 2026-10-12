@@ -15,7 +15,7 @@ type Step = {
 type Line = { id: string; startFen: string; expectedResult: 'win' | 'draw'; mainLine: Step[] };
 type Course = { id: string; lines: Line[] };
 
-const courseDir = resolve(process.cwd(), 'static/courses');
+const courseDir = resolve(process.cwd(), 'content/courses');
 const courses: Course[] = readdirSync(courseDir)
   .filter((filename) => filename.endsWith('.json'))
   .sort()

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/rook-pawn-exception.json.
+ * Hand-written coachText rewrite for content/courses/rook-pawn-exception.json.
  *
  * The theory: a rook pawn queens in the corner, and the corner is a
  * stalemate trap. Every other pawn lets the attacking king go around the
@@ -25,7 +25,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-pawn-exception.json';
+const PATH = 'content/courses/rook-pawn-exception.json';
 
 const REWRITES = {
   'draw-a2-pawn-king-a1-vs-king-a3-white-to-move-1': {

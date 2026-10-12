@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Fixes leftover old-template coachText on Black's final move (ply 24,
- * where each of these lines is truncated) in static/courses/rook-vs-knight.json.
+ * where each of these lines is truncated) in content/courses/rook-vs-knight.json.
  * The automated test only checks White moves, but the /learn page renders
  * coachText regardless of mover — these were still visible with either
  * an exact-duplicate template (draw set, all 10 identical) or completely
@@ -9,7 +9,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-vs-knight.json';
+const PATH = 'content/courses/rook-vs-knight.json';
 
 const REWRITES = {
   'draw-king-d5-knight-e5-white-king-g5-rook-f1--1': { 24: "The knight stays tucked right beside its own king — that safe distance is the whole reason this holds as a draw. Play Nd8." },

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Re-runs T001's legality census through the real checker (checker.py)
 instead of T001's throwaway scratch/legality_census.py, against the frozen
-content/legacy/static/courses/*.json — never the live static/courses/ (that's
+content/legacy/static/courses/*.json — never the live content/courses/ (that's
 what generate_review_flags.py is for).
 
 Writes reports/T003-legacy-legality.csv with the same columns T001 used

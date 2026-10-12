@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/bishop-vs-pawns.json,
+ * Hand-written coachText rewrite for content/courses/bishop-vs-pawns.json,
  * PART 2: Levels 13-22 — the contrast set. Roles flip: White has the
  * pawn, Black has the defending bishop, and it queens anyway.
  *
@@ -24,7 +24,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/bishop-vs-pawns.json';
+const PATH = 'content/courses/bishop-vs-pawns.json';
 
 const REWRITES = {
   'fails-white-c5-pawn-queens-despite-the-defendi-7': {

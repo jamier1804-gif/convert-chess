@@ -8,7 +8,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
-const course = JSON.parse(readFileSync('static/courses/queen-pawn-vs-queen.json', 'utf-8'));
+const course = JSON.parse(readFileSync('content/courses/queen-pawn-vs-queen.json', 'utf-8'));
 const out = {};
 
 for (const line of course.lines) {

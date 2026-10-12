@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-vs-pawn-7th.json,
+ * Hand-written coachText rewrite for content/courses/queen-vs-pawn-7th.json,
  * PART 3: Levels 19-20 — the "bishop-pawn draw" set, one move each. The
  * White king starts so far from the action that even the single best
  * queen move can't stop the pawn queening on the very next move.
@@ -11,7 +11,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/queen-vs-pawn-7th.json';
+const PATH = 'content/courses/queen-vs-pawn-7th.json';
 
 const REWRITES = {
   'bishop-pawn-draw-1': {

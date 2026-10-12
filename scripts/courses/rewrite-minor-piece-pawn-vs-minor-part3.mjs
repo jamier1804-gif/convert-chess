@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/minor-piece-pawn-vs-minor.json,
+ * Hand-written coachText rewrite for content/courses/minor-piece-pawn-vs-minor.json,
  * PART 3: Levels 16-18 — bishop + pawn vs bishop (same colour), the
  * "win" set. Same mechanism as the knight-win set: the defending bishop
  * starts undefended and is captured outright on the first move.
@@ -12,7 +12,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/minor-piece-pawn-vs-minor.json';
+const PATH = 'content/courses/minor-piece-pawn-vs-minor.json';
 
 const REWRITES = {
   'bishop-win-b4-pawn-bishops-on-d4-b6-win-2': {

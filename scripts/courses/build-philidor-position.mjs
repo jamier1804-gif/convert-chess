@@ -192,7 +192,7 @@ async function main() {
 
   generatePhilidorCoachText(course);
 
-  const outPath = 'static/courses/philidor-position.json';
+  const outPath = 'content/courses/philidor-position.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

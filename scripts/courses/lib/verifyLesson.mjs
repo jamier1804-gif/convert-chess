@@ -34,7 +34,7 @@ function pieceCount(fen) {
 }
 
 // Result with best play, from the learner's point of view.
-async function resultOf(fen, learnerSide) {
+export async function resultOf(fen, learnerSide) {
   const game = new Chess(fen);
   const toMove = game.turn() === 'w' ? 'white' : 'black';
   if (game.isCheckmate()) return toMove === learnerSide ? 'loss' : 'win';
@@ -47,7 +47,7 @@ async function resultOf(fen, learnerSide) {
 }
 
 // Result after each legal move from fen, from the learner's point of view.
-async function moveResults(fen, learnerSide) {
+export async function moveResults(fen, learnerSide) {
   const game = new Chess(fen);
   const results = new Map();
   for (const move of game.moves({ verbose: true })) {

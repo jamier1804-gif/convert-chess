@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/wrong-bishop.json,
+ * Hand-written coachText rewrite for content/courses/wrong-bishop.json,
  * PART 1: Levels 1-8 — the fortress draw. White has an extra bishop and
  * rook pawn, but the bishop is dark-squared while the pawn queens on the
  * light square a8, so it can never actually help. Verified each level's
@@ -17,7 +17,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/wrong-bishop.json';
+const PATH = 'content/courses/wrong-bishop.json';
 
 const REWRITES = {
   'draw-a3-pawn-king-a1-vs-king-a8-dark-squared--1': {

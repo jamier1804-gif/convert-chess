@@ -20,7 +20,7 @@ import { stringifyAsciiJson } from './lib/asciiJson.mjs';
 
 setTablebaseBackend('remote');
 
-const path = 'static/courses/short-side-defense.json';
+const path = 'content/courses/short-side-defense.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 
 async function main() {

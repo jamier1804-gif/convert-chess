@@ -4,7 +4,7 @@
  *
  * Dumps the "key moments" (opening move, checkpoint-achieving moves,
  * final move) for every line in a course JSON, from data already in
- * static/courses/<id>.json — no need to regenerate facts/alternatives.
+ * content/courses/<id>.json — no need to regenerate facts/alternatives.
  * Coach text will be written by hand (Claude, in-conversation) instead
  * of via the Anthropic API, which is out of credits — this just gives
  * a compact manifest to write against and a matching merge target.
@@ -15,7 +15,7 @@
 const courseId = process.argv[2];
 if (!courseId) { console.error('usage: node dump-key-moments.mjs <courseId>'); process.exit(1); }
 
-const course = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(`static/courses/${courseId}.json`, 'utf-8')));
+const course = JSON.parse(await import('node:fs').then((fs) => fs.readFileSync(`content/courses/${courseId}.json`, 'utf-8')));
 
 const CHECKPOINT_LABEL = {
   'king-to-queening-square': 'King to the queening square',

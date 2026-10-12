@@ -173,7 +173,7 @@ async function main() {
 
   generateStalemateperpetualCoachText(course);
 
-  const outPath = 'static/courses/stalemate-perpetual.json';
+  const outPath = 'content/courses/stalemate-perpetual.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

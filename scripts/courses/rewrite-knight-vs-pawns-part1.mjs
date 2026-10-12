@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/knight-vs-pawns.json,
+ * Hand-written coachText rewrite for content/courses/knight-vs-pawns.json,
  * PART 1: Levels 1-12 — a lone knight (plus its king) holding a draw
  * against Black's advanced a-pawn (a rook pawn).
  *
@@ -24,7 +24,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/knight-vs-pawns.json';
+const PATH = 'content/courses/knight-vs-pawns.json';
 
 const REWRITES = {
   'holds-black-a2-pawn-white-knight-on-b2-draw-fo-7': {

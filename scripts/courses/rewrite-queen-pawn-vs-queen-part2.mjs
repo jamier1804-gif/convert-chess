@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/queen-pawn-vs-queen.json,
+ * Hand-written coachText rewrite for content/courses/queen-pawn-vs-queen.json,
  * PART 2: Levels 11-20 — the "win" set. Traced every line: in every one,
  * Black's queen starts undefended and is captured outright (sometimes
  * directly, sometimes after a check or two repositions the king first),
@@ -14,7 +14,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/queen-pawn-vs-queen.json';
+const PATH = 'content/courses/queen-pawn-vs-queen.json';
 
 const REWRITES = {
   'win-c5-pawn-queens-a5-a7-win-1': {

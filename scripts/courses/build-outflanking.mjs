@@ -244,7 +244,7 @@ async function main() {
   applyOutflankingPedagogy(course);
   generateOutflankingCoachText(course);
 
-  const outPath = 'static/courses/outflanking.json';
+  const outPath = 'content/courses/outflanking.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

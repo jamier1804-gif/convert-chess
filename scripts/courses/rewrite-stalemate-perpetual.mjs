@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/stalemate-perpetual.json.
+ * Hand-written coachText rewrite for content/courses/stalemate-perpetual.json.
  *
  * Traced every line's full move sequence (including Black's replies) to
  * get this right — there are three genuinely different saving resources
@@ -26,7 +26,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/stalemate-perpetual.json';
+const PATH = 'content/courses/stalemate-perpetual.json';
 
 const REWRITES = {
   'white-king-a1-rook-a2-vs-queen-c2-king-c-2': {

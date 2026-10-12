@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/trade-or-dont-trade.json,
+ * Hand-written coachText rewrite for content/courses/trade-or-dont-trade.json,
  * PART 1: Levels 1-10 (the "b3 pawn, rooks on the a-file — trading wins" group).
  *
  * In every one of these, Black's rook sits on an open file facing White's,
@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/trade-or-dont-trade.json';
+const PATH = 'content/courses/trade-or-dont-trade.json';
 
 const REWRITES = {
   'b3-pawn-rooks-on-the-a-file-trading-wins-1': {

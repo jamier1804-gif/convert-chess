@@ -5,7 +5,7 @@ import { LEARN_MOVES_PER_STAGE, lessonStageBreakMoves } from './lessonStages';
 import { displayCoachText } from './coachCopy';
 import type { Course } from './types';
 
-const courseDir = resolve(process.cwd(), 'static/courses');
+const courseDir = resolve(process.cwd(), 'content/courses');
 const courses: Course[] = readdirSync(courseDir)
   .filter((filename) => filename.endsWith('.json'))
   .sort()

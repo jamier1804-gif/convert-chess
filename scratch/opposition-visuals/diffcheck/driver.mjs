@@ -12,7 +12,7 @@ async function run(implPath) {
   const { lessonVisuals } = await import(implPath);
   const out = {};
   for (const courseId of courses) {
-    const course = JSON.parse(readFileSync(`static/courses/${courseId}.json`, 'utf8'));
+    const course = JSON.parse(readFileSync(`content/courses/${courseId}.json`, 'utf8'));
     out[courseId] = [];
     course.lines.forEach((line, lineIndex) => {
       line.mainLine.forEach((_, stepIndex) => {

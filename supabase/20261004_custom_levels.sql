@@ -13,7 +13,7 @@
 -- `+page.ts` loaders that call it).
 --
 -- Once done adding levels this way: pull the finished ones into the real
--- static/courses/<courseId>.json (hand-copy the `main_line` JSON into a
+-- content/courses/<courseId>.json (hand-copy the `main_line` JSON into a
 -- proper Line entry, add the id to `learnLineIds`), remove the admin route
 -- and the merge-in code from the two loaders, and `DROP TABLE custom_levels;`
 -- Same disposable pattern as course_copy_overrides

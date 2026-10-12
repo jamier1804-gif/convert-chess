@@ -389,7 +389,7 @@ function writeReport(accepted, rejected, tried) {
 
 function loadBaselineFens() {
   try {
-    const course = JSON.parse(readFileSync('static/courses/lucena-position.json', 'utf-8'));
+    const course = JSON.parse(readFileSync('content/courses/lucena-position.json', 'utf-8'));
     return course.lines.map((l) => l.startFen);
   } catch {
     return [];

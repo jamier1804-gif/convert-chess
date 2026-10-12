@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/opposite-bishops.json,
+ * Hand-written coachText rewrite for content/courses/opposite-bishops.json,
  * PART 1: Levels 1-12 — the classic opposite-coloured-bishops fortress
  * draw. White (light-squared bishop) is up a pawn, but Black's
  * dark-squared bishop can simply sit on a dark square directly in front
@@ -18,7 +18,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/opposite-bishops.json';
+const PATH = 'content/courses/opposite-bishops.json';
 
 const REWRITES = {
   'draw-c4-pawn-bishops-b1-a1-kings-a3-c6-draw-1': {

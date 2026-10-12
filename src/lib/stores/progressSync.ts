@@ -27,7 +27,7 @@ const COUNTDOWN_PREFIX = 'countdown-best-';
 const MODE_HISTORY_KEY = 'cc-mode-history';
 const MODE_HISTORY_CAP = 60;
 // Per-line course progress (src/lib/courses/progress.ts) — a flat
-// `{ "<courseId>.<lineId>": { learnCompletedAt? } }`
+// `{ "<courseId>.<lineId>": { learnCompletedAt?, challengeCompletedAt?, challengeBestFirstTry? } }`
 // object. Scalar ISO-timestamp leaves merge fine through the generic
 // mergeProgress() below (once set, a completion timestamp never needs to
 // move backwards, and "prefer server" on a rare same-tick race is harmless).

@@ -80,7 +80,7 @@
   async function loadExisting() {
     loadingExisting = true;
     try {
-      const res = await fetch(`/api/custom-levels?courseId=${encodeURIComponent(courseId)}`);
+      const res = await authedFetch(`/api/custom-levels?courseId=${encodeURIComponent(courseId)}`);
       if (res.ok) existingLevels = (await res.json()).levels ?? [];
     } finally {
       loadingExisting = false;

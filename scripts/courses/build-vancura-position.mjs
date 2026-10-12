@@ -161,7 +161,7 @@ async function main() {
 
   generateVancuraCoachText(course);
 
-  const outPath = 'static/courses/vancura-position.json';
+  const outPath = 'content/courses/vancura-position.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

@@ -17,22 +17,24 @@
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
-  import { fetchIsFreeLesson } from '$lib/courses/entitlements';
-  import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
-  import { isPremium, tierState, loadUserTier } from '$lib/stores/tier';
-  import { get } from 'svelte/store';
+  import { authedFetch } from '$lib/authedFetch';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
-  import type { Course, Line, MainLineStep } from '$lib/courses/types';
+  import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
-  import { courseLearnLines } from '$lib/courses/learnLines';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
 
-  export let data: { course: Course };
+  export let data: {
+    course: { id: string; trackId: string; title: string; description: string; levels: CourseLevelListing[] };
+    lesson: CourseLevelListing;
+    lessonIndex: number;
+    nextLesson: CourseLevelListing | null;
+  };
 
   const courseId = $page.params.courseId as string;
   // Mutable: continueSequence() below advances this (and `line`) in place,
@@ -43,7 +45,7 @@
   // Coaching-copy edits saved earlier through the (now removed) in-page
   // editor live in Supabase and are layered over the course JSON at load
   // time. To retire them: run `node scripts/courses/apply-copy-overrides.mjs
-  // <courseId>` to fold them into static/courses/<courseId>.json, then delete
+  // <courseId>` to fold them into content/courses/<courseId>.json, then delete
   // loadCopyOverrides(), the API route, and drop the table.
   interface StepCopyOverride {
     coachText: string;
@@ -79,8 +81,8 @@
   }
   let phase: Phase = 'loading';
 
-  let course: Course | null = data.course;
-  let learnLines: Line[] = course ? courseLearnLines(course) : [];
+  let course: Course | null = null;
+  const learnLines = data.course.levels;
   let line: Line | null = null;
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
@@ -109,6 +111,9 @@
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
   let copyOverrides: CourseCopyOverrides = { version: 1, courseId, lines: {} };
+  // Set when this lesson has a Lesson Challenge; the completion screen then
+  // offers it as an optional extra next to the usual next-lesson button.
+  let practiceHref: string | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -133,15 +138,6 @@
     coachBubbleEl.scrollTop = 0;
     updateCoachScrollState();
     requestAnimationFrame(updateCoachScrollState);
-  }
-
-  function waitForAuth(): Promise<void> {
-    if (!get(authLoading)) return Promise.resolve();
-    return new Promise((resolve) => {
-      const unsubscribe = authLoading.subscribe((loading) => {
-        if (!loading) { unsubscribe(); resolve(); }
-      });
-    });
   }
 
   function currentStep(): MainLineStep | null {
@@ -203,6 +199,7 @@
         if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
+        if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
       }
       return;
     }
@@ -221,7 +218,7 @@
     }
     wrongAttempts = 0;
     correctAlternativeSan = null;
-    const lineIndex = course && line ? course.lines.findIndex((candidate) => candidate.id === line!.id) : -1;
+    const lineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
     const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
     engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
     engine.enableUserMoves();
@@ -382,7 +379,7 @@
     engine.cancelPremove();
     engine.loadFen(fen);
     const reviewedMove = bounded > 0 ? line.mainLine[bounded - 1].moveUci : null;
-    const lineIndex = course?.lines.findIndex((candidate) => candidate.id === line!.id) ?? -1;
+    const lineIndex = learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id));
     const reviewVisuals = lessonVisuals(courseId, line, bounded, lineIndex);
     engine.setAutoArrowsAndSquares(reviewVisuals?.arrows ?? [], reviewVisuals?.squares ?? []);
     // syncBoard turns dragging back on whenever it's White's turn in
@@ -435,7 +432,7 @@
 
   async function loadCopyOverrides() {
     try {
-      const res = await fetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}`);
+      const res = await authedFetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent($page.params.lineId as string)}`);
       if (!res.ok) return;
       const body = await res.json() as { overrides: { lineId: string; ply: number; field: string; value: string }[] };
       const lines: Record<string, LineCopyOverride> = {};
@@ -527,13 +524,14 @@
 
   onMount(async () => {
     try {
+      const requestedLineId = lineId;
+      const response = await authedFetch(`/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent(requestedLineId)}`);
+      if (response.status === 403) { phase = 'premium-locked'; return; }
+      if (!response.ok) { phase = 'not-found'; return; }
+      const payload = await response.json() as { course: Course; hasChallenge: boolean };
+      course = payload.course;
+      if (payload.hasChallenge) practiceHref = `/courses/${courseId}/${requestedLineId}/practice`;
       void loadCopyOverrides();
-      if (!(await fetchIsFreeLesson(courseId, lineId))) {
-        await waitForAuth();
-        const user = get(currentUser);
-        if (user && !get(tierState).loaded) await loadUserTier(user.id);
-        if (!get(isPremium)) { phase = 'premium-locked'; return; }
-      }
       const initialLine = course?.lines.find((l) => l.id === lineId) ?? null;
       if (!initialLine) {
         // A deployed course rewrite can remove old line ids while Safari's
@@ -581,14 +579,13 @@
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
-  $: learnLines = course ? courseLearnLines(course) : [];
   // A multi-example custom level is only ever listed under its first
   // example's id (see customLevels.ts) — "Level N Complete!" and "Next
   // level" need that entry id even while `line` is sitting on the last
   // example, so resolve through sequenceId rather than line.id directly.
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
   $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
-  $: courseLibraryHref = course?.trackId ? `/#${course.trackId}` : '/#courses';
+  $: courseLibraryHref = data.course.trackId ? `/#${data.course.trackId}` : '/#courses';
   $: nextHref = nextLine ? `/courses/${courseId}/${nextLine.id}/learn` : courseLibraryHref;
   $: nextLabel = nextLine ? 'Next lesson' : 'Back to courses';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
@@ -627,7 +624,7 @@
 <div class="page">
   <Navbar
     showStreakAndProfile={true}
-    mobileTitle={line?.name ?? course?.title ?? null}
+    mobileTitle={line?.name ?? data.lesson.title}
     mobileBackHref={courseLibraryHref}
   />
 
@@ -751,6 +748,9 @@
               {/each}
             </div>
           </div>
+          {#if practiceHref}
+            <a class="btn btn-practice" href={practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Practice what you learned →</a>
+          {/if}
           <div class="lesson-footer-actions">
             {#if !$currentUser}
               <button class="btn btn-primary" on:click={promptSaveProgress}>Save progress →</button>
@@ -935,6 +935,8 @@
   .btn-primary:hover { background: #56d67d; }
   .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
   .btn-ghost:hover { color: #d8d4cb; }
+  .btn-practice { background: rgba(68,204,68,0.08); color: #7ee29a; border: 1px solid rgba(68,204,68,0.4); }
+  .btn-practice:hover { background: rgba(68,204,68,0.14); color: #9eedb4; }
 
   @media (max-width: 1000px) {
     .page {

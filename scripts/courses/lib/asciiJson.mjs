@@ -1,4 +1,4 @@
-// static/courses/triangulation.json was last serialized by a Python script
+// content/courses/triangulation.json was last serialized by a Python script
 // (add-accepted-moves.py, json.dumps' ensure_ascii default), so every
 // non-ASCII character (em dashes, curly quotes) in the file is stored as a
 // \uXXXX escape rather than a raw UTF-8 byte. Node's JSON.stringify does not

@@ -35,12 +35,12 @@ await buildFromReport({
   maxPlies: 24,
 });
 
-// buildFromReport writes static/courses/minor-piece-pawn-vs-minor.json
+// buildFromReport writes content/courses/minor-piece-pawn-vs-minor.json
 // itself and doesn't hand the JSON back, so re-read it here to layer the
 // checkpoint/phase machinery and patched coachText on top — keeps a full
 // regeneration from silently reverting to the flat, repetitive filler this
 // course shipped with before the phase-aware rewrite.
-const outPath = 'static/courses/minor-piece-pawn-vs-minor.json';
+const outPath = 'content/courses/minor-piece-pawn-vs-minor.json';
 const course = JSON.parse(readFileSync(outPath, 'utf8'));
 applyMinorPieceVsMinorPedagogy(course);
 generateMinorPieceVsMinorCoachText(course, course.lines.map((line) => line.id));

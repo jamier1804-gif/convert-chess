@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/rook-vs-knight.json,
+ * Hand-written coachText rewrite for content/courses/rook-vs-knight.json,
  * PART 1: Levels 1-10 — the draw set. As long as the knight stays right
  * next to its own king, any square the rook attacks it from is also
  * defended by the king, so the rook can never actually win it. All ten
@@ -14,7 +14,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/rook-vs-knight.json';
+const PATH = 'content/courses/rook-vs-knight.json';
 
 const REWRITES = {
   'draw-king-d5-knight-e5-white-king-g5-rook-f1--1': {

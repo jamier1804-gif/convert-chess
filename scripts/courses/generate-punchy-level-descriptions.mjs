@@ -21,7 +21,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { Chess } from 'chess.js';
 
-const COURSE_DIR = 'static/courses';
+const COURSE_DIR = 'content/courses';
 const PRESERVE_AUTHORED = new Set(['opposition-key-squares', 'short-side-defense', 'square-of-the-pawn']);
 
 // ── Hand-written overrides for the 3 custom-named courses ──────────────────

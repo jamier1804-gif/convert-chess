@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/wrong-bishop.json,
+ * Hand-written coachText rewrite for content/courses/wrong-bishop.json,
  * PART 2: Levels 9-16 — the contrast set. Same a-pawn and king setups as
  * Part 1, but here the bishop is light-squared, matching a8 (light), so
  * the extra material is genuinely winning. Verified all eight levels'
@@ -13,7 +13,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/wrong-bishop.json';
+const PATH = 'content/courses/wrong-bishop.json';
 
 const REWRITES = {
   'win-a3-pawn-king-a1-vs-king-a8-light-squared-1': {

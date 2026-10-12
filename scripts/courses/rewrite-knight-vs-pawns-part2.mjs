@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/knight-vs-pawns.json,
+ * Hand-written coachText rewrite for content/courses/knight-vs-pawns.json,
  * PART 2: Levels 13-16 — a genuine checkmate, not just a blockade.
  *
  * Verified: every one of these lines ends in real checkmate (Nb3#). The
@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/knight-vs-pawns.json';
+const PATH = 'content/courses/knight-vs-pawns.json';
 
 const REWRITES = {
   'wins-black-a3-pawn-white-knight-on-d3-win-for-4': {

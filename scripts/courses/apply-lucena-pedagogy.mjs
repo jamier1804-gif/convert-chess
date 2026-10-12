@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { applyLucenaPedagogy } from './lib/lucenaPedagogy.mjs';
 
-const path = 'static/courses/lucena-position.json';
+const path = 'content/courses/lucena-position.json';
 const course = JSON.parse(readFileSync(path, 'utf8'));
 applyLucenaPedagogy(course);
 writeFileSync(path, JSON.stringify(course, null, 2) + '\n');

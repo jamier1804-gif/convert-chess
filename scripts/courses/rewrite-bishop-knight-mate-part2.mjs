@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/bishop-knight-mate.json,
+ * Hand-written coachText rewrite for content/courses/bishop-knight-mate.json,
  * PART 2: Levels 7-12, the dark-squared bishop.
  *
  * Same core theory as Part 1, mirrored: a dark-squared bishop can only
@@ -19,7 +19,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/bishop-knight-mate.json';
+const PATH = 'content/courses/bishop-knight-mate.json';
 
 const REWRITES = {
   'dark-squared-bishop-king-g8': {

@@ -18,6 +18,11 @@ export const DEFAULT_COURSE_HREF = '/courses/basic-checkmates/queen-shrink-the-b
 
 export interface LineProgress {
   learnCompletedAt?: string;
+  // Lesson Challenge: when it was first completed, and the most items ever
+  // solved on the first try in one go. The sync merge keeps the larger
+  // number, so a better score on another device is never lost.
+  challengeCompletedAt?: string;
+  challengeBestFirstTry?: number;
 }
 
 interface CourseResume {
@@ -79,6 +84,18 @@ export function markLearnComplete(courseId: string, lineId: string): void {
   const key = lineProgressKey(courseId, lineId);
   if (all[key]?.learnCompletedAt) return; // already recorded — keep the original timestamp
   all[key] = { ...all[key], learnCompletedAt: new Date().toISOString() };
+  writeAll(all);
+}
+
+export function markChallengeComplete(courseId: string, lineId: string, firstTry: number): void {
+  const all = readAll();
+  const key = lineProgressKey(courseId, lineId);
+  const current = all[key] ?? {};
+  all[key] = {
+    ...current,
+    challengeCompletedAt: current.challengeCompletedAt ?? new Date().toISOString(),
+    challengeBestFirstTry: Math.max(current.challengeBestFirstTry ?? 0, firstTry),
+  };
   writeAll(all);
 }
 

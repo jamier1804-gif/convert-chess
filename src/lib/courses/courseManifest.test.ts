@@ -5,7 +5,7 @@ import type { Course, TracksFile } from "./types";
 
 const root = process.cwd();
 const tracks = JSON.parse(
-  readFileSync(resolve(root, "static/tracks.json"), "utf8"),
+  readFileSync(resolve(root, "static/lesson-catalog.json"), "utf8"),
 ) as TracksFile;
 
 describe("homepage course summaries", () => {
@@ -17,7 +17,7 @@ describe("homepage course summaries", () => {
           .map((course) => course.id),
       )
       .sort();
-    const shipped = readdirSync(resolve(root, "static/courses"))
+    const shipped = readdirSync(resolve(root, "content/courses"))
       .filter((filename) => filename.endsWith(".json"))
       .map((filename) => filename.replace(/\.json$/, ""))
       .sort();
@@ -54,7 +54,7 @@ describe("homepage course summaries", () => {
       it(`matches the full ${listing.id} course`, () => {
         const course = JSON.parse(
           readFileSync(
-            resolve(root, `static/courses/${listing.id}.json`),
+            resolve(root, `content/courses/${listing.id}.json`),
             "utf8",
           ),
         ) as Course;

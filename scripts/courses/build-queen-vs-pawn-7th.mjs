@@ -166,7 +166,7 @@ async function main() {
 
   generateQueenVsPawnCoachText(course);
 
-  const outPath = 'static/courses/queen-vs-pawn-7th.json';
+  const outPath = 'content/courses/queen-vs-pawn-7th.json';
   writeFileSync(outPath, `${stringifyAsciiJson(course)}\n`);
   process.stderr.write(`wrote ${outPath} with ${course.lines.length} curated levels.\n`);
 

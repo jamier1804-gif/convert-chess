@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { FREE_LESSONS_PER_TRACK, freeLessonKeys, isFreeLesson } from './entitlements';
 import type { TracksFile } from './types';
 
-const tracks = JSON.parse(readFileSync('static/tracks.json', 'utf8')) as TracksFile;
+const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8')) as TracksFile;
 
 describe('lesson entitlements', () => {
   const free = freeLessonKeys(tracks);

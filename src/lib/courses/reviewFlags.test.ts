@@ -45,7 +45,7 @@ describe('reviewFlags', () => {
   it('every flagged lineId actually exists in its course JSON', () => {
     for (const [courseId, lines] of Object.entries(manifest.flagged)) {
       const course = JSON.parse(
-        readFileSync(resolve(root, `static/courses/${courseId}.json`), 'utf8'),
+        readFileSync(resolve(root, `content/courses/${courseId}.json`), 'utf8'),
       ) as Course;
       const realIds = new Set(course.lines.map((l) => l.id));
       for (const { lineId } of lines) {
@@ -57,7 +57,7 @@ describe('reviewFlags', () => {
   it('every blockedVariantIndices entry is a real index into that line\'s variants', () => {
     for (const [courseId, lines] of Object.entries(manifest.flagged)) {
       const course = JSON.parse(
-        readFileSync(resolve(root, `static/courses/${courseId}.json`), 'utf8'),
+        readFileSync(resolve(root, `content/courses/${courseId}.json`), 'utf8'),
       ) as Course;
       for (const flagged of lines) {
         const line = course.lines.find((l) => l.id === flagged.lineId)!;

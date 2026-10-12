@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/bishop-vs-pawns.json,
+ * Hand-written coachText rewrite for content/courses/bishop-vs-pawns.json,
  * PART 1: Levels 1-12 — a lone bishop holding a draw against Black's
  * advanced a-pawn (a rook pawn, queening on the dark square a1).
  *
@@ -28,7 +28,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/bishop-vs-pawns.json';
+const PATH = 'content/courses/bishop-vs-pawns.json';
 
 const REWRITES = {
   'holds-black-a2-pawn-white-bishop-on-b6-draw-fo-10': {

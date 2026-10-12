@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T003b step 3: census v2, over LIVE static/courses/*.json (the running
+"""T003b step 3: census v2, over LIVE content/courses/*.json (the running
 app's real content, same source generate_review_flags.py uses — NOT
 content/legacy/, which is a frozen historical snapshot).
 
@@ -35,7 +35,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from checker import check_fen
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-COURSES_DIR = REPO_ROOT / "static" / "courses"
+COURSES_DIR = REPO_ROOT / "content" / "courses"
 OUT_CSV = REPO_ROOT / "reports" / "T003-census-v2.csv"
 
 

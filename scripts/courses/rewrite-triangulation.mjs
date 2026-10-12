@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/triangulation.json.
+ * Hand-written coachText rewrite for content/courses/triangulation.json.
  *
  * Before writing anything, detected every level's actual triangulation
  * moment programmatically: the exact 3 plies where White's king leaves a
@@ -21,7 +21,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/triangulation.json';
+const PATH = 'content/courses/triangulation.json';
 
 const REWRITES = {
   'c4-pawn-king-b7-vs-king-c8-triangulation-11': {

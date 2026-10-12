@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/cutting-off-the-king.json.
+ * Hand-written coachText rewrite for content/courses/cutting-off-the-king.json.
  *
  * The mechanism: a rook placed on a file (or, in the rank-cutoff levels,
  * a rank) creates a wall the enemy king can never cross, because doing so
@@ -23,7 +23,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/cutting-off-the-king.json';
+const PATH = 'content/courses/cutting-off-the-king.json';
 
 const REWRITES = {
   'file-cutoff-f-file-pawn-on-rank-3-gap-2--9': {

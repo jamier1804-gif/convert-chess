@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Hand-written coachText rewrite for static/courses/vancura-position.json.
+ * Hand-written coachText rewrite for content/courses/vancura-position.json.
  *
  * The mechanism: down a pawn, the defending rook attacks it from the SIDE
  * — sitting on the same rank as the pawn, a few files away — rather than
@@ -18,7 +18,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PATH = 'static/courses/vancura-position.json';
+const PATH = 'content/courses/vancura-position.json';
 
 const REWRITES = {
   'e-file-pawn-on-the-6th-typical-attacking-1': {
