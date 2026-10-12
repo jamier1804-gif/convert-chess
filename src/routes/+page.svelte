@@ -726,19 +726,10 @@
     min-width: 0;
   }
   .arcade-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
     font-size: 0.88rem;
     font-weight: 900;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-  }
-  .arcade-label::before {
-    width: 18px;
-    height: 2px;
-    background: currentColor;
-    content: "";
   }
   #courses .arcade-label {
     color: #65f58c;
