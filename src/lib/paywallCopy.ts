@@ -1,0 +1,36 @@
+export const ENDGAME_LESSON_COUNT = 28;
+
+export const PREMIUM_BENEFITS = [
+  'Unlimited runs in every practice mode',
+  `Access to all ${ENDGAME_LESSON_COUNT} endgame lessons`,
+  'Personalised training based on your games',
+] as const;
+
+const PRACTICE_MODE_LABEL: Record<string, string> = {
+  'safe-or-blunder': 'Safe or Blunder',
+  countdown: 'Endgame Puzzle Rush',
+  'mate-rush': 'Mate Rush',
+  'convert-it': 'Convert It',
+  'hold-the-draw': 'Hold the Draw',
+};
+
+export function practiceModeName(endpoint: string): string | null {
+  if (!endpoint.startsWith('arcade_run:')) return null;
+  const mode = endpoint.slice('arcade_run:'.length);
+  return PRACTICE_MODE_LABEL[mode] ?? mode;
+}
+
+export function approximateRemainingTime(resetAt: string | null, now = Date.now()): string | null {
+  if (!resetAt) return null;
+  const remainingMs = Date.parse(resetAt) - now;
+  if (!Number.isFinite(remainingMs) || remainingMs <= 0) return 'a few moments';
+
+  const minutes = Math.ceil(remainingMs / 60_000);
+  if (minutes < 60) return `${minutes} minute${minutes === 1 ? '' : 's'}`;
+
+  const hours = Math.ceil(remainingMs / 3_600_000);
+  if (hours < 48) return `${hours} hour${hours === 1 ? '' : 's'}`;
+
+  const days = Math.ceil(hours / 24);
+  return `${days} day${days === 1 ? '' : 's'}`;
+}

@@ -7,6 +7,7 @@
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
   import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
+  import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
 
   const displayedPrice = priceSummary(pricingVariant());
 
@@ -27,24 +28,15 @@
     arcade_run: 'arcade runs',
   };
 
-  // Per-mode display names for the `arcade_run:<mode>` endpoint key.
-  const MODE_LABEL: Record<string, string> = {
-    'safe-or-blunder': 'Safe or Blunder',
-    countdown:         'Endgame Puzzle Rush',
-    'mate-rush':       'Mate Rush',
-    'convert-it':      'Convert It',
-    'hold-the-draw':   'Hold the Draw',
-  };
-
   // When the server says used=0 limit=0, we're gating a Premium-only feature,
   // not exhausting a quota. Different copy reads better.
   let featureLocked = $derived(!!payload && payload.used === 0 && payload.limit === 0);
+  let practiceMode = $derived(payload ? practiceModeName(payload.endpoint) : null);
+  let resetRemaining = $derived(payload ? approximateRemainingTime(payload.reset_at) : null);
 
   function endpointLabel(ep: string): string {
-    if (ep.startsWith('arcade_run:')) {
-      const mode = ep.slice('arcade_run:'.length);
-      return `${MODE_LABEL[mode] ?? mode} runs`;
-    }
+    const mode = practiceModeName(ep);
+    if (mode) return `${mode} runs`;
     return ENDPOINT_LABEL[ep] ?? ep;
   }
 
@@ -58,18 +50,7 @@
     }
   }
 
-  function resetLabel(iso: string | null): string {
-    if (!iso) return '';
-    const t = new Date(iso).getTime();
-    const ms = t - Date.now();
-    if (ms <= 0) return 'shortly';
-    const hours = Math.ceil(ms / 3_600_000);
-    if (hours < 24) return `in ~${hours}h`;
-    const days = Math.ceil(hours / 24);
-    return days === 1 ? 'tomorrow' : `in ${days} days`;
-  }
-
-  function startTrial() {
+  function viewPremiumPlans() {
     track('paywall_upgrade_clicked', { endpoint: payload?.endpoint ?? null });
     dismissPaywall();
     goto('/pricing');
@@ -82,15 +63,18 @@
       <button class="pw-close" aria-label="Close" onclick={dismissPaywall}>×</button>
 
       {#if payload.tier === 'free'}
-        {#if featureLocked}
+        {#if practiceMode && !featureLocked}
+          <h2 class="pw-title">Enjoying {practiceMode}?</h2>
+          <p class="pw-description">You've completed your {payload.limit} free runs today. Unlock Premium to keep improving without waiting.</p>
+        {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
         {:else}
           <h2 class="pw-title">You've used {periodLabel(payload.limit_kind)} {endpointLabel(payload.endpoint)}.</h2>
           <p class="pw-sub">
             {payload.used} of {payload.limit} used.
-            {#if payload.reset_at}
-              Resets {resetLabel(payload.reset_at)}.
+            {#if resetRemaining}
+              Resets in approximately {resetRemaining}.
             {/if}
           </p>
         {/if}
@@ -98,21 +82,25 @@
         <div class="pw-cta-block">
           <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
           <ul class="pw-features">
-            <li>Every lesson</li>
-            <li>An adaptive focus updated from your games every three days</li>
-            <li>Unlimited runs in every practice mode</li>
+            {#each PREMIUM_BENEFITS as benefit, index}
+              <li class:pw-feature-primary={index === 0}>{benefit}</li>
+            {/each}
           </ul>
-          <button class="pw-cta" onclick={startTrial}>Start free trial</button>
-          <p class="pw-fineprint">{displayedPrice} after the trial.</p>
+          <button class="pw-cta" onclick={viewPremiumPlans}>View Premium plans →</button>
+          <p class="pw-fineprint">{displayedPrice} after your trial.</p>
+          <p class="pw-disclosure">Card required. Cancel before the trial ends to avoid a charge.</p>
         </div>
 
         <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>
+        {#if practiceMode && resetRemaining}
+          <p class="pw-reset">Free runs reset in approximately {resetRemaining}.</p>
+        {/if}
       {:else}
         <h2 class="pw-title">You've hit {periodLabel(payload.limit_kind)} limit for {endpointLabel(payload.endpoint)}.</h2>
         <p class="pw-sub">
           {payload.used} of {payload.limit} used this {payload.limit_kind === 'daily' ? 'day' : 'month'}.
-          {#if payload.reset_at}
-            Resets {resetLabel(payload.reset_at)}.
+          {#if resetRemaining}
+            Resets in approximately {resetRemaining}.
           {/if}
         </p>
         <p class="pw-explanation">
@@ -158,9 +146,16 @@
     padding: 4px 10px;
   }
   .pw-close:hover { color: #e8e8e6; }
+  .pw-close:focus-visible,
+  .pw-cta:focus-visible,
+  .pw-secondary:focus-visible { outline: 2px solid #7ee29a; outline-offset: 2px; }
   .pw-title {
-    font-size: 1.35rem; font-weight: 700; margin: 0 0 8px;
+    font-size: 1.35rem; font-weight: 750; margin: 0 0 8px;
     color: #f0f0ec; line-height: 1.3;
+  }
+  .pw-description {
+    font-size: 0.94rem; line-height: 1.5; color: #b5b5ae;
+    margin: 0 0 18px;
   }
   .pw-sub {
     font-size: 0.92rem; color: #9a9a93; margin: 0 0 20px;
@@ -186,6 +181,8 @@
   .pw-features li::before {
     content: '✓'; position: absolute; left: 0; color: #6a8d3d; font-weight: 700;
   }
+  .pw-features li.pw-feature-primary { color: #f0f5e8; font-weight: 800; }
+  .pw-features li.pw-feature-primary::before { color: #7fbd48; }
   .pw-cta {
     display: block; width: 100%;
     background: #44cc44; color: #0a0a09;
@@ -199,6 +196,9 @@
   .pw-fineprint {
     margin: 10px 0 0; font-size: 0.78rem; color: #6a7d4d; text-align: center;
   }
+  .pw-disclosure {
+    margin: 6px 0 0; font-size: 0.74rem; line-height: 1.4; color: #83906f; text-align: center;
+  }
   .pw-secondary {
     display: block; width: 100%;
     background: none; border: 1px solid #2a2a26;
@@ -208,9 +208,24 @@
     margin-top: 6px;
   }
   .pw-secondary:hover { background: #1a1a18; color: #c8c8c0; }
+  .pw-reset {
+    margin: 12px 0 0; color: #77776f; font-size: 0.78rem; line-height: 1.4; text-align: center;
+  }
   .pw-explanation {
     font-size: 0.9rem; color: #b0b0a8; line-height: 1.55;
     margin: 0 0 18px;
   }
   .pw-explanation a { color: #c8d8a0; }
+
+  @media (max-width: 520px) {
+    .pw-backdrop { padding: 14px; }
+    .pw-modal { padding: 27px 20px 20px; border-radius: 14px; }
+    .pw-title { padding-right: 22px; font-size: 1.23rem; }
+    .pw-description { font-size: 0.9rem; margin-bottom: 15px; }
+    .pw-cta-block { padding: 17px 16px; }
+    .pw-cta-title { font-size: 1.02rem; }
+    .pw-features { font-size: 0.9rem; line-height: 1.55; margin-bottom: 15px; }
+    .pw-features li + li { margin-top: 5px; }
+    .pw-cta { padding: 13px 10px; }
+  }
 </style>
