@@ -30,7 +30,9 @@
 
 <style>
   .consent-banner {
-    position: fixed; right: 16px; bottom: 16px; z-index: 60;
+    /* Above the full-screen game intro/result overlays (z-index 500), below
+       the sign-in (1000) and paywall (9999) modals. */
+    position: fixed; right: 16px; bottom: 16px; z-index: 600;
     width: min(360px, calc(100vw - 32px));
     display: flex; flex-direction: column; gap: 12px;
     padding: 14px 18px; border-radius: 14px;
