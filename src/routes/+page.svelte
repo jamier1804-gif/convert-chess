@@ -639,6 +639,10 @@
     gap: 22px;
     margin-bottom: 26px;
   }
+  .courses-grid[hidden],
+  .course-landing-links[hidden] {
+    display: none;
+  }
   .courses-grid > :global(.course-card) {
     flex: 1 1 calc(50% - 11px);
     max-width: calc(50% - 11px);
