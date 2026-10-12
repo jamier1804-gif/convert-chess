@@ -251,18 +251,18 @@
 <svelte:head>
   <!-- Start the course manifest download with the page, not after hydration. -->
   <link rel="preload" href="/lesson-catalog.json" as="fetch" crossorigin="anonymous" />
-  <title>ConvertChess — Stop throwing away winning endgames</title>
+  <title>Interactive Chess Endgame Training | ConvertChess</title>
   <meta
     name="description"
-    content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back."
+    content="Study essential chess endgame techniques in interactive lessons, then practise converting wins against an engine and judging whether moves are safe or blunders."
   />
   <meta
     property="og:title"
-    content="ConvertChess — Stop throwing away winning endgames"
+    content="Interactive Chess Endgame Training | ConvertChess"
   />
   <meta
     property="og:description"
-    content="Learn the endgame techniques that decide real games, then prove you can convert wins and hold draws against an engine that fights back."
+    content="Study essential chess endgame techniques in interactive lessons, then practise converting wins against an engine and judging whether moves are safe or blunders."
   />
 </svelte:head>
 
@@ -272,10 +272,11 @@
   <section class="hero">
     <div class="hero-copy">
       <span class="connect-eyebrow">Endgames, actually explained</span>
-      <h1>Stop throwing away winning endgames.</h1>
+      <h1>Learn chess endgames by actually playing them.</h1>
       <p>
-        Learn the techniques that matter, then practise turning winning
-        positions into actual wins against an engine that fights back.
+        Study essential techniques in interactive lessons, then practise
+        converting wins against an engine and judging whether moves are safe or
+        blunders.
       </p>
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
