@@ -1,0 +1,67 @@
+import type { RequestHandler } from './$types';
+import { lessonCatalog } from '$lib/server/lessonCatalog';
+import { ENDGAME_PAGES } from '$lib/data/endgamePages';
+import { SITE_URL } from '$lib/siteUrl';
+
+interface SitemapEntry {
+  path: string;
+  changefreq: 'weekly' | 'monthly' | 'yearly';
+  priority: string;
+}
+
+const CORE_PAGES: SitemapEntry[] = [
+  { path: '/', changefreq: 'weekly', priority: '1.0' },
+  { path: '/pricing', changefreq: 'monthly', priority: '0.8' },
+  { path: '/how-it-works', changefreq: 'monthly', priority: '0.7' },
+  { path: '/mate-rush', changefreq: 'monthly', priority: '0.8' },
+  { path: '/endgame-rush/mixed', changefreq: 'monthly', priority: '0.8' },
+  { path: '/convert-it', changefreq: 'monthly', priority: '0.8' },
+  { path: '/hold-the-draw', changefreq: 'monthly', priority: '0.8' },
+  { path: '/safe-or-blunder', changefreq: 'monthly', priority: '0.8' },
+  { path: '/support', changefreq: 'monthly', priority: '0.3' },
+  { path: '/privacy', changefreq: 'yearly', priority: '0.1' },
+  { path: '/terms', changefreq: 'yearly', priority: '0.1' },
+];
+
+function xmlEscape(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+export const GET: RequestHandler = () => {
+  const coursePages: SitemapEntry[] = lessonCatalog().tracks.flatMap((track) =>
+    track.courses.filter((course) => course.available).map((course) => ({
+      path: `/courses/${course.id}`,
+      changefreq: 'monthly' as const,
+      priority: '0.8',
+    })),
+  );
+  const lessonPages: SitemapEntry[] = lessonCatalog().tracks.flatMap((track) =>
+    track.courses.flatMap((course) => course.available
+      ? (course.levels ?? []).map((lesson) => ({
+          path: `/courses/${course.id}/${lesson.id}/learn`,
+          changefreq: 'monthly' as const,
+          priority: '0.7',
+        }))
+      : []),
+  );
+  const endgamePages: SitemapEntry[] = ENDGAME_PAGES.map((page) => ({
+    path: `/endgames/${page.slug}`,
+    changefreq: 'monthly',
+    priority: '0.7',
+  }));
+  const entries = [...CORE_PAGES, ...endgamePages, ...coursePages, ...lessonPages];
+  const urls = entries.map(({ path, changefreq, priority }) => [
+    '  <url>',
+    `    <loc>${xmlEscape(`${SITE_URL}${path}`)}</loc>`,
+    `    <changefreq>${changefreq}</changefreq>`,
+    `    <priority>${priority}</priority>`,
+    '  </url>',
+  ].join('\n')).join('\n');
+
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, {
+    headers: {
+      'content-type': 'application/xml; charset=utf-8',
+      'cache-control': 'public, max-age=0, s-maxage=3600',
+    },
+  });
+};

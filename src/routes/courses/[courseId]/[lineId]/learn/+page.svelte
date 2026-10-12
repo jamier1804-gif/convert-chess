@@ -6,6 +6,8 @@
   // move to play (see lessonVisuals), so there's no hint button.
   import { onMount, onDestroy, tick } from 'svelte';
   import { page } from '$app/stores';
+  import { SITE_URL } from '$lib/siteUrl';
+  import type { PublicLessonGuide } from '$lib/content/publicLessonGuides';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
@@ -33,7 +35,14 @@
     course: { id: string; trackId: string; title: string; description: string; levels: CourseLevelListing[] };
     lesson: CourseLevelListing;
     lessonIndex: number;
+    previousLesson: CourseLevelListing | null;
     nextLesson: CourseLevelListing | null;
+    trackTitle: string;
+    trackDescription: string;
+    isFree: boolean;
+    seoTitle: string;
+    metaDescription: string;
+    guide: PublicLessonGuide | null;
   };
 
   const courseId = $page.params.courseId as string;
@@ -615,10 +624,50 @@
   $: reviewedSlideNumber = line && reviewedPromptStep
     ? line.mainLine.slice(0, reviewIndex + 1).filter((candidate) => candidate.mover === (line?.sideToMove ?? 'white')).length
     : 0;
+  $: canonicalUrl = `${SITE_URL}/courses/${encodeURIComponent(courseId)}/${encodeURIComponent($page.params.lineId as string)}/learn`;
+  $: lessonStructuredData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'LearningResource',
+        '@id': `${canonicalUrl}#lesson`,
+        name: data.lesson.title,
+        description: data.metaDescription,
+        url: canonicalUrl,
+        inLanguage: 'en-GB',
+        learningResourceType: 'Interactive lesson',
+        educationalUse: 'Practice',
+        teaches: data.lesson.title,
+        isAccessibleForFree: data.isFree,
+        isPartOf: {
+          '@type': 'Course',
+          name: data.course.title,
+          description: data.course.description,
+          provider: { '@type': 'Organization', name: 'ConvertChess', url: SITE_URL },
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Interactive chess endgame lessons', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: data.trackTitle, item: `${SITE_URL}/#${data.course.trackId}` },
+          { '@type': 'ListItem', position: 3, name: data.course.title, item: `${SITE_URL}/courses/${data.course.id}` },
+          { '@type': 'ListItem', position: 4, name: data.lesson.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  }).replace(/</g, '\\u003c');
+  $: lessonStructuredDataTag = '<script type="application/ld+json">' + lessonStructuredData + '</scr' + 'ipt>';
 </script>
 
 <svelte:head>
-  <title>{line ? `Learn: ${line.name}` : 'Learn'} — ConvertChess</title>
+  <title>{data.seoTitle}</title>
+  <meta name="description" content={data.metaDescription} />
+  <meta property="og:title" content={data.seoTitle} />
+  <meta property="og:description" content={data.metaDescription} />
+  <meta name="twitter:title" content={data.seoTitle} />
+  <meta name="twitter:description" content={data.metaDescription} />
+  {@html lessonStructuredDataTag}
 </svelte:head>
 
 <div class="page">
@@ -633,7 +682,7 @@
   {:else if phase === 'not-found'}
     <div class="wrap">
       <div class="empty">
-        <h1>Couldn't load this lesson</h1>
+        <h2>Couldn't load this lesson</h2>
         <p>It may have moved after a course update.</p>
         <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
@@ -641,7 +690,7 @@
   {:else if phase === 'premium-locked'}
     <div class="wrap">
       <div class="empty">
-        <h1>Unlock this lesson</h1>
+        <h2>Unlock this lesson</h2>
         <p>Premium includes every lesson, an adaptive focus updated from your games every three days, and unlimited practice runs.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
@@ -649,7 +698,7 @@
   {:else if phase === 'under-review'}
     <div class="wrap">
       <div class="empty">
-        <h1>This course is under review</h1>
+        <h2>This course is under review</h2>
         <p>We found an issue with this position and pulled it while we check it. Nothing is lost — it'll come back once it's verified.</p>
         <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
@@ -657,7 +706,7 @@
   {:else if phase === 'guard-failed'}
     <div class="wrap">
       <div class="empty">
-        <h1>This lesson is temporarily unavailable while we check it.</h1>
+        <h2>This lesson is temporarily unavailable while we check it.</h2>
         <a class="empty-cta" href={courseLibraryHref}>Back to courses →</a>
       </div>
     </div>
@@ -820,6 +869,50 @@
   {/if}
 </div>
 
+<section class="lesson-overview" aria-labelledby="lesson-overview-title">
+  <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Chess endgame lessons</a>
+    <span aria-hidden="true">›</span>
+    <a href={`/#${data.course.trackId}`}>{data.trackTitle}</a>
+    <span aria-hidden="true">›</span>
+    <a href={`/courses/${data.course.id}`}>{data.course.title}</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">{data.lesson.title}</span>
+  </nav>
+  <p class="lesson-overview-label">Interactive chess endgame lesson</p>
+  <h1 id="lesson-overview-title">Learn {data.lesson.title}</h1>
+  <p class="lesson-overview-summary">{data.lesson.description}</p>
+  {#if data.guide}
+    <div class="lesson-guide">
+      <h2>Understanding {data.lesson.title}</h2>
+      <p>{data.guide.overview}</p>
+      <h3>Key ideas to remember</h3>
+      <ul>
+        {#each data.guide.keyIdeas as idea}
+          <li>{idea}</li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
+  <p class="lesson-overview-course">
+    Part of <strong>{data.course.title}</strong>. {data.course.description}
+  </p>
+  <p class="lesson-access-note">
+    {data.isFree
+      ? 'This complete interactive lesson is available free, with no account required.'
+      : 'The introduction is public. Premium members can open the complete interactive lesson.'}
+  </p>
+  <nav class="lesson-related" aria-label="Related lessons and practice">
+    {#if data.previousLesson}
+      <a href={`/courses/${courseId}/${data.previousLesson.id}/learn`} data-sveltekit-reload>← {data.previousLesson.title}</a>
+    {/if}
+    <a href="/#practice">Practice endgames</a>
+    {#if data.nextLesson}
+      <a href={`/courses/${courseId}/${data.nextLesson.id}/learn`} data-sveltekit-reload>{data.nextLesson.title} →</a>
+    {/if}
+  </nav>
+</section>
+
 <style>
   /* dvh after vh (not instead of) — iOS Safari's vh is the LARGEST possible
      viewport (toolbar hidden), so 100vh reserves more height than is
@@ -832,9 +925,30 @@
   }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
   .loading-text { color: #9a978f; }
-  .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
+  .empty h2 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
   .empty p { color: #9a978f; margin: 0 0 20px; }
   .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
+
+  .lesson-overview {
+    box-sizing: border-box; width: min(760px, calc(100% - 32px)); margin: 0 auto;
+    padding: 48px 0 64px; font-family: 'Inter', sans-serif; color: #d8d4cb;
+  }
+  .lesson-breadcrumbs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; color: #77736c; font-size: 0.78rem; }
+  .lesson-breadcrumbs a, .lesson-related a { color: #9d9990; text-decoration: none; }
+  .lesson-breadcrumbs a:hover, .lesson-related a:hover { color: #7ee29a; }
+  .lesson-overview-label { margin: 0 0 8px; color: #62db84; font-size: 0.72rem; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+  .lesson-overview h1 { margin: 0 0 14px; color: #f5f3ee; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -0.025em; }
+  .lesson-overview-summary { margin: 0; color: #d0ccc3; font-size: 1.06rem; line-height: 1.65; }
+  .lesson-guide { margin-top: 28px; padding: 24px; border: 1px solid #292722; border-radius: 16px; background: #171613; }
+  .lesson-guide h2 { margin: 0 0 12px; color: #f0eee8; font-size: 1.3rem; }
+  .lesson-guide h3 { margin: 22px 0 10px; color: #d8d4cb; font-size: 0.95rem; }
+  .lesson-guide p { margin: 0; color: #b9b5ac; line-height: 1.7; }
+  .lesson-guide ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: #aaa69d; line-height: 1.55; }
+  .lesson-guide li::marker { color: #62db84; }
+  .lesson-overview-course { margin: 20px 0 0; color: #aaa69d; font-size: 0.94rem; line-height: 1.65; }
+  .lesson-overview-course strong { color: #d8d4cb; }
+  .lesson-access-note { margin: 14px 0 0; color: #8f8c85; font-size: 0.86rem; line-height: 1.55; }
+  .lesson-related { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 22px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #24221f; font-size: 0.86rem; font-weight: 750; }
 
   .arena-grid {
     margin: auto; display: grid; grid-template-columns: auto 410px;

@@ -1,207 +1,191 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
   import '$lib/styles/theme.css';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { readLineProgress } from '$lib/courses/progress';
-  import type { Course, CourseListing, Line } from '$lib/courses/types';
-  import { isPremium, tierState } from '$lib/stores/tier';
-  import { isLineUnderReview, type ReviewFlagsManifest } from '$lib/courses/reviewFlags';
-  import { courseLearnLines } from '$lib/courses/learnLines';
+  import type { CourseLevelListing, CourseListing } from '$lib/courses/types';
+  import { SITE_URL } from '$lib/siteUrl';
 
-  export let data: { course: Course | null; listing: CourseListing | null; reviewFlags: ReviewFlagsManifest | null };
-
-  const courseId = $page.params.courseId as string;
-
-  type Phase = 'loading' | 'not-found' | 'ready';
-  let phase: Phase = data.course || data.listing ? 'ready' : 'loading';
-  let course: Course | null = data.course ?? null;
-  const plannedCourse = data.listing;
-
-  interface LineRow {
-    line: Line;
-    completed: boolean;
-    underReview: boolean;
+  interface PublicCourseLesson extends CourseLevelListing {
+    isFree: boolean;
   }
-  let learnLines = data.course ? courseLearnLines(data.course) : [];
-  let rows: LineRow[] = learnLines.map((line) => ({
-    line,
-    completed: false,
-    underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
-  }));
-  $: courseLocked = $tierState.loaded && !$isPremium;
 
-  onMount(async () => {
-    try {
-      if (plannedCourse) { phase = 'ready'; return; }
-      if (!course) { phase = 'not-found'; return; }
-      learnLines = courseLearnLines(course);
-      rows = learnLines.map((line) => {
-        const p = readLineProgress(course!.id, line.id);
-        return {
-          line,
-          completed: !!p.learnCompletedAt,
-          underReview: isLineUnderReview(data.reviewFlags, courseId, line.id),
-        };
-      });
-      phase = 'ready';
-    } catch {
-      phase = 'not-found';
-    }
+  export let data: {
+    track: { id: string; title: string; description: string };
+    course: CourseListing;
+    lessons: PublicCourseLesson[];
+    seoTitle: string;
+    metaDescription: string;
+  };
+
+  let completedLessonIds = new Set<string>();
+
+  onMount(() => {
+    completedLessonIds = new Set(
+      data.lessons
+        .filter((lesson) => readLineProgress(data.course.id, lesson.id).learnCompletedAt)
+        .map((lesson) => lesson.id),
+    );
   });
+
+  $: canonicalUrl = `${SITE_URL}/courses/${encodeURIComponent(data.course.id)}`;
+  $: structuredData = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Course',
+        '@id': `${canonicalUrl}#course`,
+        name: data.course.title,
+        description: data.metaDescription,
+        url: canonicalUrl,
+        inLanguage: 'en-GB',
+        provider: { '@type': 'Organization', name: 'ConvertChess', url: SITE_URL },
+        hasPart: data.lessons.map((lesson) => ({
+          '@type': 'LearningResource',
+          name: lesson.title,
+          description: lesson.description,
+          url: `${canonicalUrl}/${encodeURIComponent(lesson.id)}/learn`,
+          isAccessibleForFree: lesson.isFree,
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Interactive chess endgame lessons', item: SITE_URL },
+          { '@type': 'ListItem', position: 2, name: data.track.title, item: `${SITE_URL}/#${data.track.id}` },
+          { '@type': 'ListItem', position: 3, name: data.course.title, item: canonicalUrl },
+        ],
+      },
+    ],
+  }).replace(/</g, '\\u003c');
+  $: structuredDataTag = '<script type="application/ld+json">' + structuredData + '</scr' + 'ipt>';
 </script>
 
 <svelte:head>
-  <title>{course?.title ?? plannedCourse?.title ?? 'Course'} — ConvertChess</title>
-  <meta name="description" content={course?.description ?? plannedCourse?.description ?? 'Learn a practical chess endgame technique with interactive, step-by-step training.'} />
+  <title>{data.seoTitle}</title>
+  <meta name="description" content={data.metaDescription} />
+  <meta property="og:title" content={data.seoTitle} />
+  <meta property="og:description" content={data.metaDescription} />
+  <meta name="twitter:title" content={data.seoTitle} />
+  <meta name="twitter:description" content={data.metaDescription} />
+  {@html structuredDataTag}
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} backHref="/" backLabel="Home" />
 
-<div class="page-root">
-  {#if phase === 'loading'}
-    <p class="loading-text">Loading…</p>
-  {:else if phase === 'not-found'}
-    <div class="empty">
-      <h1>Couldn't find that course</h1>
-      <a class="empty-cta" href="/">Back to home →</a>
-    </div>
-  {:else if plannedCourse}
-    <header class="course-head planned-head">
-      <span class="course-label">Course roadmap</span>
-      <h1 class="course-title">{plannedCourse.title}</h1>
-      <p class="course-desc">{plannedCourse.description}</p>
-      <span class="planned-badge">Coming soon</span>
-    </header>
+<main class="page-root">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Chess endgame lessons</a>
+    <span aria-hidden="true">›</span>
+    <a href={`/#${data.track.id}`}>{data.track.title}</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">{data.course.title}</span>
+  </nav>
 
+  <header class="course-head">
+    <span class="course-label">Interactive chess course</span>
+    <h1 class="course-title">{data.course.title}</h1>
+    <p class="course-desc">{data.course.description}</p>
+    <p class="track-context">Part of <strong>{data.track.title}</strong>. {data.track.description}</p>
+  </header>
+
+  {#if data.course.available}
+    <section class="syllabus" aria-labelledby="syllabus-title">
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">Course syllabus</p>
+          <h2 id="syllabus-title">Learn the technique step by step</h2>
+        </div>
+        <span>{data.lessons.length} {data.lessons.length === 1 ? 'lesson' : 'lessons'}</span>
+      </div>
+
+      <div class="lines-list">
+        {#each data.lessons as lesson, index (lesson.id)}
+          <a class="line-row" href={`/courses/${data.course.id}/${lesson.id}/learn`} data-sveltekit-reload>
+            <div class="line-board"><MiniBoard fen={lesson.startFen} size={92} /></div>
+            <span class="lesson-number" aria-hidden="true">{index + 1}</span>
+            <div class="line-info">
+              <div class="line-name-row">
+                <h3>{lesson.title}</h3>
+                {#if lesson.isFree}<span class="access-badge free">Free</span>{:else}<span class="access-badge">Premium</span>{/if}
+                {#if completedLessonIds.has(lesson.id)}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
+              </div>
+              <p>{lesson.description}</p>
+            </div>
+            <span class="line-arrow" aria-hidden="true">›</span>
+          </a>
+        {/each}
+      </div>
+    </section>
+
+    <aside class="practice-callout">
+      <div>
+        <h2>Practise beyond the lesson</h2>
+        <p>Use ConvertChess practice modes to test calculation, conversion and defensive decision-making in fresh positions.</p>
+      </div>
+      <a href="/#practice">Explore practice modes →</a>
+    </aside>
+  {:else}
     <section class="planned-syllabus" aria-labelledby="planned-syllabus-title">
+      <span class="planned-badge">Coming soon</span>
       <h2 id="planned-syllabus-title">Planned lessons</h2>
       <ol>
-        {#each plannedCourse.lessons ?? [] as lesson, index}
+        {#each data.course.lessons ?? [] as lesson, index}
           <li><span>{index + 1}</span>{lesson}</li>
         {/each}
       </ol>
       <p>Positions and interactive exercises have not been generated yet.</p>
     </section>
-  {:else if course}
-    <header class="course-head">
-      <span class="course-label">Course</span>
-      <h1 class="course-title">{course.title}</h1>
-      <p class="course-desc">{course.description}</p>
-      {#if courseLocked}
-        <div class="premium-notice">
-          <strong>Premium course</strong>
-          <span>Preview the syllabus below, then start a 7-day trial to train every course.</span>
-          <a href="/pricing">Unlock every course →</a>
-        </div>
-      {/if}
-    </header>
-
-    <div class="lines-list">
-      {#each rows as row (row.line.id)}
-        {#if row.underReview}
-          <div class="line-row line-under-review" aria-disabled="true">
-            <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
-            <div class="line-info">
-              <div class="line-name-row">
-                <span class="line-name">{row.line.name}</span>
-                <span class="review-badge">Under review</span>
-              </div>
-              <p class="line-desc">This course is temporarily unavailable while we check it. Nothing is lost — it'll return once it's verified.</p>
-            </div>
-          </div>
-        {:else}
-          <a class="line-row" class:line-locked={courseLocked} href={courseLocked ? '/pricing' : `/courses/${course.id}/${row.line.id}/learn`} data-sveltekit-reload>
-            <div class="line-board"><MiniBoard fen={row.line.startFen} size={92} /></div>
-            <div class="line-info">
-              <div class="line-name-row">
-                <span class="line-name">{row.line.name}</span>
-                {#if row.completed}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
-              </div>
-              <p class="line-desc">{row.line.techniqueSummary}</p>
-            </div>
-            <span class="line-arrow" aria-hidden="true">{courseLocked ? '🔒' : '›'}</span>
-          </a>
-        {/if}
-      {/each}
-    </div>
   {/if}
+
   <Footer />
-</div>
+</main>
 
 <style>
-  .page-root {
-    max-width: 900px; margin: 0 auto; padding: 32px 40px 60px;
-    font-family: 'Inter', sans-serif; min-height: 100vh;
-  }
-  .loading-text { color: #9a978f; text-align: center; margin-top: 20vh; }
-  .empty { max-width: 44ch; margin: 15vh auto 0; text-align: center; }
-  .empty h1 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 16px; }
-  .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
-
-  .course-head { margin: 8px 0 28px; }
-  .course-label {
-    font-size: 0.7rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: #62db84;
-  }
-  .course-title {
-    font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 900; letter-spacing: -0.03em;
-    margin: 8px 0 10px; color: #f2f0ec;
-  }
-  .course-desc { color: #918e86; font-size: 0.95rem; line-height: 1.55; max-width: 65ch; margin: 0; }
-  .premium-notice { margin-top: 18px; padding: 16px 18px; border: 1px solid #334121; border-radius: 12px; background: #11170d; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; color: #aaa79f; }
-  .premium-notice strong { color: #dcebb8; }
-  .premium-notice a { margin-left: auto; color: #44cc44; font-weight: 800; text-decoration: none; }
-
-  .planned-head { max-width: 70ch; }
-  .planned-badge {
-    display: inline-flex; margin-top: 16px; padding: 6px 11px; border-radius: 999px;
-    background: #17351f; color: #72e294; font-size: 0.75rem; font-weight: 800;
-  }
-  .planned-syllabus {
-    max-width: 720px; padding: 24px; border-radius: 16px;
-    border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310);
-  }
+  .page-root { max-width: 900px; margin: 0 auto; padding: 32px 40px 60px; font-family: 'Inter', sans-serif; min-height: 100vh; }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 28px; color: #77736c; font-size: 0.78rem; }
+  .breadcrumbs a { color: #9d9990; text-decoration: none; }
+  .breadcrumbs a:hover { color: #7ee29a; }
+  .course-head { max-width: 72ch; margin-bottom: 38px; }
+  .course-label, .section-kicker { margin: 0; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #62db84; }
+  .course-title { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.035em; margin: 9px 0 14px; color: #f2f0ec; }
+  .course-desc { color: #c4c0b7; font-size: 1.08rem; line-height: 1.7; margin: 0; }
+  .track-context { color: #8f8c84; font-size: 0.9rem; line-height: 1.6; margin: 18px 0 0; }
+  .track-context strong { color: #b8b4ab; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 18px; }
+  .section-head h2 { margin: 7px 0 0; color: #f2f0ec; font-size: 1.35rem; }
+  .section-head > span { color: #77736c; font-size: 0.82rem; }
+  .lines-list { display: flex; flex-direction: column; gap: 14px; }
+  .line-row { display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 16px; border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310); color: inherit; text-decoration: none; transition: border-color 0.18s ease, transform 0.18s ease; }
+  .line-row:hover { border-color: rgba(67,199,106,0.55); transform: translateY(-1px); }
+  .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
+  .lesson-number { width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #26241f; color: #8e8a82; font-size: 0.75rem; font-weight: 800; }
+  .line-info { min-width: 0; flex: 1; }
+  .line-name-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  .line-name-row h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: #f2f0ec; }
+  .line-info p { margin: 6px 0 0; color: #aeaba2; font-size: 0.92rem; line-height: 1.55; }
+  .access-badge { padding: 3px 8px; border-radius: 999px; background: #2b281d; color: #cfc389; font-size: 0.66rem; font-weight: 850; text-transform: uppercase; letter-spacing: 0.04em; }
+  .access-badge.free { background: #16331e; color: #7ee29a; }
+  .completion-tick { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #06140a; background: #43c76a; font-size: 0.78rem; font-weight: 1000; }
+  .line-arrow { color: #6f6c66; font-size: 1.8rem; }
+  .practice-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 34px; padding: 24px; border: 1px solid #263824; border-radius: 16px; background: #11170d; }
+  .practice-callout h2 { margin: 0 0 7px; color: #e7e4dd; font-size: 1.1rem; }
+  .practice-callout p { max-width: 58ch; margin: 0; color: #99958d; font-size: 0.88rem; line-height: 1.55; }
+  .practice-callout a { flex-shrink: 0; color: #62db84; font-weight: 800; text-decoration: none; }
+  .planned-syllabus { max-width: 720px; padding: 24px; border-radius: 16px; border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310); }
+  .planned-badge { display: inline-flex; margin-bottom: 14px; padding: 6px 11px; border-radius: 999px; background: #17351f; color: #72e294; font-size: 0.75rem; font-weight: 800; }
   .planned-syllabus h2 { margin: 0 0 16px; color: #f2f0ec; font-size: 1.15rem; }
   .planned-syllabus ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
   .planned-syllabus li { display: flex; align-items: center; gap: 12px; color: #c3c0b8; }
-  .planned-syllabus li span {
-    width: 26px; height: 26px; display: grid; place-items: center; flex-shrink: 0;
-    border-radius: 50%; background: #26241f; color: #77736b; font-size: 0.75rem; font-weight: 800;
-  }
+  .planned-syllabus li span { width: 26px; height: 26px; display: grid; place-items: center; flex-shrink: 0; border-radius: 50%; background: #26241f; color: #77736b; font-size: 0.75rem; font-weight: 800; }
   .planned-syllabus p { margin: 18px 0 0; color: #77736b; font-size: 0.82rem; }
-
-  .lines-list { display: flex; flex-direction: column; gap: 14px; }
-  .line-row {
-    display: flex; align-items: center; gap: 20px; padding: 18px 22px;
-    border-radius: 16px; border: 1px solid #2b2925;
-    background: linear-gradient(158deg, #1d1c19, #151310);
-    color: inherit; text-decoration: none;
-    transition: border-color 0.18s ease, transform 0.18s ease;
-  }
-  .line-row:hover { border-color: rgba(67,199,106,0.55); transform: translateY(-1px); }
-  .line-row.line-locked { opacity: 0.72; }
-  .line-row.line-under-review { opacity: 0.6; cursor: default; }
-  .review-badge {
-    display: inline-flex; padding: 3px 9px; border-radius: 999px;
-    background: #3a2f14; color: #e0b862; font-size: 0.7rem; font-weight: 800;
-    letter-spacing: 0.02em; text-transform: uppercase;
-  }
-  .line-board { flex-shrink: 0; border-radius: 8px; overflow: hidden; }
-  .line-info { min-width: 0; flex: 1; }
-  .line-name-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-  .line-name { font-size: 1.15rem; font-weight: 800; color: #f2f0ec; }
-  .completion-tick {
-    width: 23px; height: 23px; flex-shrink: 0; display: grid; place-items: center;
-    border-radius: 50%; color: #06140a; background: #43c76a; font-size: 0.82rem; font-weight: 1000;
-  }
-  .line-desc { margin: 6px 0 0; color: #aeaba2; font-size: 0.92rem; line-height: 1.55; }
-  .line-arrow { flex-shrink: 0; color: #6f6c66; font-size: 1.8rem; line-height: 1; }
-
   @media (max-width: 640px) {
     .page-root { padding: 24px 16px 48px; }
-    .line-row { gap: 14px; padding: 14px; }
+    .line-row { gap: 12px; padding: 14px; }
     .line-board { display: none; }
+    .lesson-number { width: 25px; height: 25px; }
+    .practice-callout { align-items: flex-start; flex-direction: column; }
   }
 </style>

@@ -1,9 +1,13 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { findCatalogCourse, findCatalogLesson } from '$lib/server/lessonCatalog';
+import { lessonMetaDescription, lessonSeoTitle } from '$lib/seo/lessonSeo';
+import { publicLessonGuide } from '$lib/content/publicLessonGuides';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
-  setHeaders({ 'cache-control': 'no-store' });
+  // This response contains only the intentionally public catalogue. The
+  // protected move tree is fetched separately after server authorization.
+  setHeaders({ 'cache-control': 'public, max-age=0, s-maxage=3600' });
 
   const catalogCourse = findCatalogCourse(params.courseId);
   if (!catalogCourse) throw error(404, 'Course not found');
@@ -24,6 +28,13 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
     },
     lesson: found.lesson,
     lessonIndex: found.lessonIndex,
+    previousLesson: found.course.levels?.[found.lessonIndex - 1] ?? null,
     nextLesson: found.nextLesson,
+    trackTitle: found.track.title,
+    trackDescription: found.track.description,
+    isFree: found.isFree,
+    seoTitle: lessonSeoTitle(found.lesson),
+    metaDescription: lessonMetaDescription(found.lesson),
+    guide: publicLessonGuide(params.courseId, params.lineId),
   };
 };

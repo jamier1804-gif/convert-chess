@@ -18,6 +18,8 @@
   import type { TracksFile } from "$lib/courses/types";
   import "$lib/styles/theme.css";
 
+  export let data: { catalog: TracksFile };
+
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
 
   interface CourseCardData {
@@ -38,10 +40,55 @@
     title: string;
     description: string;
     courses: CourseCardData[];
+    courseLinks: { id: string; title: string }[];
   }
-  let trackSections: TrackSection[] = [];
-  let tracksState: "loading" | "loaded" | "error" = "loading";
-  let expandedTracks = new Set<string>();
+  function buildTrackSections(catalog: TracksFile, includeProgress = false): TrackSection[] {
+    const freeLessons = freeLessonKeys(catalog);
+    return catalog.tracks.map((track): TrackSection => {
+      const loaded = track.courses.flatMap((course): CourseCardData[] => {
+        const planned = (lessons: string[]): CourseCardData[] =>
+          lessons.map((lesson, index) => ({
+            id: `${course.id}-planned-${index}`,
+            courseId: course.id,
+            title: lesson,
+            description: course.description,
+            startFen: null,
+            completed: false,
+            href: "",
+            ctaLabel: "Coming soon",
+            comingSoon: true,
+          }));
+        if (!course.available) return planned(course.lessons ?? []);
+        if (!course.levels?.length) return [];
+        return course.levels.map((level): CourseCardData => {
+          const completed = includeProgress && Boolean(readLineProgress(course.id, level.id).learnCompletedAt);
+          return {
+            id: `${course.id}:${level.id}`,
+            courseId: course.id,
+            free: isFreeLesson(freeLessons, course.id, level.id),
+            title: level.title,
+            description: level.description,
+            startFen: level.startFen,
+            completed,
+            href: `/courses/${course.id}/${level.id}/learn`,
+            ctaLabel: completed ? "Review lesson" : "Start lesson",
+            comingSoon: false,
+          };
+        }).concat(planned(course.plannedLessons ?? []));
+      });
+      return {
+        id: track.id,
+        title: track.title,
+        description: track.description,
+        courses: loaded,
+        courseLinks: track.courses.filter((course) => course.available).map((course) => ({ id: course.id, title: course.title })),
+      };
+    });
+  }
+
+  let trackSections: TrackSection[] = buildTrackSections(data.catalog);
+  let tracksState: "loading" | "loaded" | "error" = "loaded";
+  let expandedTracks = new Set(data.catalog.tracks[0] ? [data.catalog.tracks[0].id] : []);
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
 
@@ -103,54 +150,8 @@
     try {
       const res = await fetch("/lesson-catalog.json");
       if (!res.ok) throw new Error("tracks unavailable");
-      const data: TracksFile = await res.json();
-      const freeLessons = freeLessonKeys(data);
-      // The manifest carries only the metadata these cards need. Full lesson
-      // files are fetched after a player opens a course, not on the homepage.
-      const sections = data.tracks.map((t): TrackSection => {
-        const loaded = t.courses.flatMap((course): CourseCardData[] => {
-          // Planned lessons render as "coming soon" cards: every lesson of an
-          // unavailable course, and the not-yet-built ones of a live course.
-          const planned = (lessons: string[]): CourseCardData[] =>
-            lessons.map((lesson, index) => ({
-              id: `${course.id}-planned-${index}`,
-              courseId: course.id,
-              title: lesson,
-              description: course.description,
-              startFen: null,
-              completed: false,
-              href: "",
-              ctaLabel: "Coming soon",
-              comingSoon: true,
-            }));
-          if (!course.available) return planned(course.lessons ?? []);
-          if (!course.levels?.length)
-            throw new Error(`Level summaries missing for ${course.id}`);
-          return course.levels.map((level): CourseCardData => {
-            const completed = Boolean(
-              readLineProgress(course.id, level.id).learnCompletedAt,
-            );
-            return {
-              id: `${course.id}:${level.id}`,
-              courseId: course.id,
-              free: isFreeLesson(freeLessons, course.id, level.id),
-              title: level.title,
-              description: level.description,
-              startFen: level.startFen,
-              completed,
-              href: `/courses/${course.id}/${level.id}/learn`,
-              ctaLabel: completed ? "Review lesson" : "Start lesson",
-              comingSoon: false,
-            };
-          }).concat(planned(course.plannedLessons ?? []));
-        });
-        return {
-          id: t.id,
-          title: t.title,
-          description: t.description,
-          courses: loaded,
-        };
-      });
+      const catalog = await res.json() as TracksFile;
+      const sections = buildTrackSections(catalog, true);
       trackSections = sections;
       // Collapsed by default, except the first track. A lesson's back link
       // targets its track id, so also reopen that track before scrolling.
@@ -243,7 +244,8 @@
     const map: Record<string, string | null> = {};
     for (const g of GAMES) map[g.key] = bestFor(g.key);
     statByGame = map;
-    void loadTracks();
+    trackSections = buildTrackSections(data.catalog, true);
+    void restoreHomeAnchor();
     return () =>
       window.removeEventListener("cc-progress-synced", refreshContinueHref);
   });
@@ -332,8 +334,7 @@
               >{totalLessons} {totalLessons === 1 ? "lesson" : "lessons"}</span
             >
           </button>
-          {#if expanded}
-            <div class="courses-grid">
+          <div class="courses-grid" hidden={!expanded}>
               {#each t.courses as c (c.id)}
                 <CourseCard
                   title={c.title}
@@ -353,8 +354,12 @@
                   locked={!c.comingSoon && !c.free && lessonsGated}
                 />
               {/each}
-            </div>
-          {/if}
+          </div>
+          <nav class="course-landing-links" aria-label={`${t.title} course pages`} hidden={!expanded}>
+            {#each t.courseLinks as course}
+              <a href={`/courses/${course.id}`}>View {course.title} course →</a>
+            {/each}
+          </nav>
         </div>
       {/each}
     {:else if tracksState === "loading"}
@@ -638,6 +643,9 @@
     flex: 1 1 calc(50% - 11px);
     max-width: calc(50% - 11px);
   }
+  .course-landing-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: -12px 0 28px; }
+  .course-landing-links a { color: #8f8b83; font-size: 0.82rem; font-weight: 750; text-decoration: none; }
+  .course-landing-links a:hover { color: #7ee29a; }
   .course-loading {
     min-height: 330px;
   }
