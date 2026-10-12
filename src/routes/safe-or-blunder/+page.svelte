@@ -216,6 +216,21 @@
 
   const engine = createTrainerEngine();
 
+  // Safe or Blunder is a verdict game, not a free-move board. syncBoard()
+  // derives legal destinations from the current FEN, so always lock again
+  // after syncing a question or review position. The refutation phase uses
+  // enableUserMoves() explicitly when the player is meant to move.
+  function syncReadOnlyBoard(lastMove?: Parameters<typeof engine.syncBoard>[0]) {
+    engine.syncBoard(lastMove);
+    engine.disableUserMoves();
+  }
+
+  function playReadOnlyStep(step: SequenceMove) {
+    const result = engine.playStep({ move: step.san, uci: step.uci });
+    engine.disableUserMoves();
+    return result;
+  }
+
   $: drill = drills[currentIndex] ?? null;
 
   // Lichess "analyse" link → the position currently on the board. For a safe
@@ -311,8 +326,7 @@
       [{ orig: d.proposed_move_uci.slice(0, 2), dest: d.proposed_move_uci.slice(2, 4), brush: 'g' }],
       []
     );
-    engine.disableUserMoves();
-    engine.syncBoard();
+    syncReadOnlyBoard();
     startTimer();
   }
 
@@ -351,8 +365,7 @@
       [{ orig: drill.proposed_move_uci.slice(0, 2), dest: drill.proposed_move_uci.slice(2, 4), brush: 'g' }],
       []
     );
-    engine.disableUserMoves();
-    engine.syncBoard();
+    syncReadOnlyBoard();
 
   }
 
@@ -366,14 +379,14 @@
       [{ orig: drill!.proposed_move_uci.slice(0, 2), dest: drill!.proposed_move_uci.slice(2, 4), brush: 'g' }],
       []
     );
-    engine.syncBoard();
+    syncReadOnlyBoard();
     await new Promise<void>(r => setTimeout(r, 600));
     // Step through all moves
     for (let i = 0; i < sequenceMoves.length; i++) {
       engine.loadFen(sequenceFens[i]);
       engine.setAutoArrowsAndSquares([], []);
-      engine.syncBoard();
-      engine.playStep({ move: sequenceMoves[i].san, uci: sequenceMoves[i].uci });
+      syncReadOnlyBoard();
+      playReadOnlyStep(sequenceMoves[i]);
       sequenceStep = i + 1;
       await new Promise<void>(r => setTimeout(r, 800));
     }
@@ -384,9 +397,9 @@
     if (sequenceStep >= sequenceMoves.length) return;
     engine.loadFen(sequenceFens[sequenceStep]);
     engine.setAutoArrowsAndSquares([], []);
-    engine.syncBoard();
+    syncReadOnlyBoard();
     const m = sequenceMoves[sequenceStep];
-    engine.playStep({ move: m.san, uci: m.uci });
+    playReadOnlyStep(m);
     sequenceStep++;
   }
 
@@ -400,7 +413,7 @@
         : [],
       []
     );
-    engine.syncBoard();
+    syncReadOnlyBoard();
   }
 
   // Award the points/streak for a solved drill. For safe moves this fires on
@@ -650,8 +663,7 @@
       [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'g' }],
       []
     );
-    engine.disableUserMoves();
-    engine.syncBoard();
+    syncReadOnlyBoard();
   }
 
   let revPlayingThrough = false;
@@ -664,13 +676,13 @@
       [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'g' }],
       []
     );
-    engine.syncBoard();
+    syncReadOnlyBoard();
     await new Promise<void>(r => setTimeout(r, 600));
     for (let i = 0; i < revMoves.length; i++) {
       engine.loadFen(revFens[i]);
       engine.setAutoArrowsAndSquares([], []);
-      engine.syncBoard();
-      engine.playStep({ move: revMoves[i].san, uci: revMoves[i].uci });
+      syncReadOnlyBoard();
+      playReadOnlyStep(revMoves[i]);
       revStep = i + 1;
       await new Promise<void>(r => setTimeout(r, 800));
     }
@@ -681,9 +693,9 @@
     if (revStep >= revMoves.length) return;
     engine.loadFen(revFens[revStep]);
     engine.setAutoArrowsAndSquares([], []);
-    engine.syncBoard();
+    syncReadOnlyBoard();
     const m = revMoves[revStep];
-    engine.playStep({ move: m.san, uci: m.uci });
+    playReadOnlyStep(m);
     revStep++;
   }
   function revBack() {
@@ -694,7 +706,7 @@
       revStep === 0 ? [{ orig: revProposedUci.slice(0, 2), dest: revProposedUci.slice(2, 4), brush: 'g' }] : [],
       []
     );
-    engine.syncBoard();
+    syncReadOnlyBoard();
   }
   function reviewPrev() { if (reviewIdx > 0) openReview(reviewIdx - 1); }
   function reviewNext() { if (reviewIdx < runLog.length - 1) openReview(reviewIdx + 1); }
