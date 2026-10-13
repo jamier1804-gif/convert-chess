@@ -115,6 +115,26 @@ function clearGoogleCookies(): void {
   }
 }
 
+/**
+ * Send only a narrowly defined, consented GA4 conversion. The calling code
+ * supplies no email, Supabase user ID, billing customer ID or ad click ID.
+ * Purchase events can include a non-identifying invoice transaction key and
+ * amount so GA4 can deduplicate genuine revenue.
+ *
+ * Google Ads conversions still require configuring these events as GA4 key
+ * events and importing them into Google Ads — this function does not do that.
+ */
+export function trackGA4Conversion(
+  name: 'sign_up' | 'start_trial' | 'purchase',
+  params: Record<string, unknown>,
+): boolean {
+  if (typeof window === 'undefined' || import.meta.env.DEV) return false;
+  if (getAnalyticsConsent() !== 'accepted') return false;
+  load();
+  (window as unknown as GtagWindow).gtag?.('event', name, params);
+  return true;
+}
+
 /** Call once on app start. Loads GA now if consent is already given, and follows later changes. */
 export function initGoogleAnalytics(): void {
   if (import.meta.env.DEV) return;
