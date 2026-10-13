@@ -25,6 +25,9 @@
       quota/session check on replay) — shows a spinner instead of leaving the
       button looking frozen/unresponsive for the ~1-2s round trip. */
   export let primaryLoading = false;
+  /** Hide the shared guest prompt when a mode provides a more relevant,
+      contextual account invitation in its own result content. */
+  export let showGuestNudge = true;
   export let backHref = '/#practice';
   export let backLabel = 'Back to training area';
   /** When set, shows a "Share result" button. Web Share API on mobile/supported
@@ -77,7 +80,7 @@
       </span>
     {/if}
 
-    {#if $isGuest}
+    {#if $isGuest && showGuestNudge}
       <div class="result-guest-nudge">
         <span>This browser keeps your local result.</span>
         <button type="button" on:click={() => showSignInModal()}>Sign up to sync it and join the leaderboard →</button>

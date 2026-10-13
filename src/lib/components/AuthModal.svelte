@@ -6,6 +6,22 @@
   let emailError = $state('');
   let emailLoading = $state(false);
 
+  const promptTitle = () => {
+    if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
+    if ($authPromptReason === 'training-continue') return 'Keep your training going';
+    return 'Save your progress';
+  };
+
+  const promptDescription = () => {
+    if ($authPromptReason === 'profile-edit') {
+      return 'Sign in to change your display name or profile picture and keep it synced across devices.';
+    }
+    if ($authPromptReason === 'training-continue') {
+      return 'Create a free account to save your progress, explore all five practice modes, and begin your interactive lessons.';
+    }
+    return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
+  };
+
   async function handleEmail() {
     const trimmed = email.trim();
     if (!trimmed || !trimmed.includes('@')) {
@@ -30,14 +46,8 @@
       <span class="logo-cg">Convert</span><span class="logo-cw">Chess</span>
     </div>
 
-    <h2 class="modal-title">
-      {$authPromptReason === 'profile-edit' ? 'Create an account to customise your profile' : 'Save your progress'}
-    </h2>
-    <p class="modal-sub">
-      {$authPromptReason === 'profile-edit'
-        ? 'Sign in to change your display name or profile picture and keep it synced across devices.'
-        : 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.'}
-    </p>
+    <h2 class="modal-title">{promptTitle()}</h2>
+    <p class="modal-sub">{promptDescription()}</p>
 
     {#if emailSent}
       <div class="email-sent">
