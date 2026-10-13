@@ -87,12 +87,16 @@
         advertising networks or sell this information.
       </p>
       <p>
-        With analytics on, we also use Google Analytics to measure visits and page views. It sets
-        Google’s <code>_ga</code> cookies and sends usage data to Google. We don’t use analytics
-        data for personalised advertising or session replay, and we never sell it: Google’s
-        advertising features and Google signals are turned off. Nothing from Google loads until
-        you choose analytics “on”, and turning analytics off stops Google Analytics and clears its
-        cookies.
+        With analytics on, we also use Google Analytics to measure visits, page views and
+        conversions (new account signups, verified free trial starts and subscription payments).
+        These events may include the sign-in method, the type of subscription event, the price,
+        currency and a transaction reference for payment de-duplication. We do not send names,
+        email addresses or Supabase account IDs to Google Analytics. Google sets its
+        <code>_ga</code> cookies and receives these analytics events only after you opt in.
+        The event data may be used to measure which Google Ads campaigns lead to trials or
+        subscribers, but not for personalised advertising or session replay; advertising
+        personalisation and Google signals remain turned off. You can withdraw your analytics
+        consent at any time to stop future collection and clear Google Analytics cookies.
       </p>
       <div class="consent-toggle">
         {#if consent === 'accepted'}
