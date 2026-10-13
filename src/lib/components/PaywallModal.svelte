@@ -55,6 +55,11 @@
     dismissPaywall();
     goto('/pricing');
   }
+
+  function exploreFreeModes() {
+    dismissPaywall();
+    goto('/#practice');
+  }
 </script>
 
 {#if payload}
@@ -91,9 +96,16 @@
           <p class="pw-disclosure">Card required. Cancel before the trial ends to avoid a charge.</p>
         </div>
 
-        <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>
-        {#if practiceMode && resetRemaining}
-          <p class="pw-reset">Free runs reset in approximately {resetRemaining}.</p>
+        {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}
+          <button class="pw-secondary" onclick={exploreFreeModes}>Try another free mode →</button>
+          <p class="pw-reset">
+            You can still try other practice modes for free — each has its own {payload.limit} runs per day.
+            {#if resetRemaining}
+              {practiceMode} runs reset in approximately {resetRemaining}.
+            {/if}
+          </p>
+        {:else}
+          <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>
         {/if}
       {:else}
         <h2 class="pw-title">You've hit {periodLabel(payload.limit_kind)} limit for {endpointLabel(payload.endpoint)}.</h2>
