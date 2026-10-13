@@ -2,7 +2,7 @@
   import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
-  import { syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
+  import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -830,10 +830,10 @@
   onDestroy(() => {
     stopTimer();
     clearAutoAdvance();
-    // Leaving mid-run (without hitting "End run" or running out of lives)
-    // shouldn't lose drills already answered — bank them now. Guarded by
-    // runOver so a run that already ended never double-saves.
-    if (started && !runOver && totalCount > 0) endRun();
+    // Per-answer stats are already persisted by saveSobStat(). An abandoned
+    // run must not be recorded as completed, submitted as a leaderboard run,
+    // or trigger a personal-best/achievement celebration on the next page.
+    cancelXpCelebrationThrottle();
     engine.destroy();
   });
 </script>

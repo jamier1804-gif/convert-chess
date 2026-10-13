@@ -23,35 +23,30 @@
     gap: 7px;
     min-height: 36px;
     padding: 0 14px;
-    border: 1px solid rgba(101, 245, 140, 0.45);
+    border: 1px solid #464642;
     border-radius: 999px;
-    background: rgba(68, 204, 68, 0.07);
-    color: #65f58c;
+    background: #1b1b19;
+    color: #b8b8b2;
     font-family: inherit;
     font-size: 0.8rem;
     font-weight: 800;
     letter-spacing: 0.01em;
     text-decoration: none;
-    text-shadow: 0 0 8px rgba(101, 245, 140, 0.45);
-    box-shadow:
-      0 0 12px rgba(68, 204, 68, 0.18),
-      inset 0 0 10px rgba(101, 245, 140, 0.06);
-    transition: color 0.15s, border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
   .lichess-btn svg {
     width: 16px;
     height: 16px;
     flex-shrink: 0;
-    filter: drop-shadow(0 0 3px rgba(101, 245, 140, 0.7));
   }
   .lichess-btn:hover,
   .lichess-btn:focus-visible {
-    outline: none;
-    color: #8dffab;
-    border-color: rgba(141, 255, 171, 0.75);
-    background: rgba(68, 204, 68, 0.12);
-    box-shadow:
-      0 0 18px rgba(68, 204, 68, 0.35),
-      inset 0 0 12px rgba(101, 245, 140, 0.1);
+    color: #e2e2dc;
+    border-color: #686862;
+    background: #242421;
+  }
+  .lichess-btn:focus-visible {
+    outline: 2px solid #8b8b84;
+    outline-offset: 2px;
   }
 </style>

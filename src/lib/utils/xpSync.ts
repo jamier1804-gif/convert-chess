@@ -89,7 +89,10 @@ function buildXpSnapshot() {
  * @param opts.silent  Set/refresh the baseline WITHOUT celebrating — used on app
  *                     load so pre-existing progress isn't re-celebrated.
  */
-export async function syncXpAndCelebrate(opts: { silent?: boolean } = {}): Promise<unknown | null> {
+export async function syncXpAndCelebrate(opts: {
+  silent?: boolean;
+  shouldCelebrate?: () => boolean;
+} = {}): Promise<unknown | null> {
   if (typeof window === 'undefined') return null;
 
   let xpData: any;
@@ -114,8 +117,10 @@ export async function syncXpAndCelebrate(opts: { silent?: boolean } = {}): Promi
   const earnedIds: string[] = earned.map((a: any) => a.id);
   const baseline = readJson<Baseline>(BASELINE_KEY);
 
-  // No baseline yet, or an explicit silent sync → just record where we are.
-  if (!baseline || opts.silent) {
+  // No baseline, an explicit silent sync, or a caller that has since been
+  // destroyed → record where we are without surfacing a celebration on a
+  // different page.
+  if (!baseline || opts.silent || (opts.shouldCelebrate && !opts.shouldCelebrate())) {
     writeBaseline({ earnedIds });
     return xpData;
   }
@@ -138,19 +143,33 @@ export async function syncXpAndCelebrate(opts: { silent?: boolean } = {}): Promi
 // prompt feedback without firing an /api/xp request per move.
 let throttleTimer: ReturnType<typeof setTimeout> | null = null;
 let lastRun = 0;
+let throttleGeneration = 0;
 const THROTTLE_MS = 8000;
+
+function runThrottledSync(generation: number): void {
+  void syncXpAndCelebrate({ shouldCelebrate: () => generation === throttleGeneration });
+}
 
 export function syncXpAndCelebrateThrottled(): void {
   if (typeof window === 'undefined') return;
   const elapsed = Date.now() - lastRun;
   if (elapsed >= THROTTLE_MS) {
     lastRun = Date.now();
-    void syncXpAndCelebrate();
+    runThrottledSync(throttleGeneration);
   } else if (!throttleTimer) {
+    const generation = throttleGeneration;
     throttleTimer = setTimeout(() => {
       throttleTimer = null;
       lastRun = Date.now();
-      void syncXpAndCelebrate();
+      runThrottledSync(generation);
     }, THROTTLE_MS - elapsed);
   }
+}
+
+/** Cancel trailing/in-flight celebration work when its game page is left. */
+export function cancelXpCelebrationThrottle(): void {
+  throttleGeneration++;
+  if (throttleTimer) clearTimeout(throttleTimer);
+  throttleTimer = null;
+  lastRun = 0;
 }
