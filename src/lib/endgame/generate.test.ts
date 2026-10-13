@@ -15,7 +15,9 @@ describe('generateEndgamePosition', () => {
         }
       }
     }
-  });
+  // 320 random generations: well under a second locally, but CI runners
+  // have taken 5-6s, so the default 5s timeout made this flaky.
+  }, 30_000);
 });
 
 describe('hasMateInOne', () => {
