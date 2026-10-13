@@ -46,6 +46,7 @@
   };
 
   const courseId = $page.params.courseId as string;
+  const initialLessonUrl = `/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent($page.params.lineId as string)}`;
   // Mutable: continueSequence() below advances this (and `line`) in place,
   // without a route change, when the current Line is one example of a
   // multi-example custom level (see Line.sequenceId in $lib/courses/types).
@@ -534,7 +535,13 @@
   onMount(async () => {
     try {
       const requestedLineId = lineId;
-      const response = await authedFetch(`/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent(requestedLineId)}`);
+      const lessonUrl = requestedLineId === ($page.params.lineId as string)
+        ? initialLessonUrl
+        : `/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent(requestedLineId)}`;
+      // Free lesson content is intentionally public and edge-cacheable. Avoid
+      // attaching a session header so browsers/CDNs can reuse that response;
+      // Premium lessons still go through the authenticated server check.
+      const response = data.isFree ? await fetch(lessonUrl) : await authedFetch(lessonUrl);
       if (response.status === 403) { phase = 'premium-locked'; return; }
       if (!response.ok) { phase = 'not-found'; return; }
       const payload = await response.json() as { course: Course; hasChallenge: boolean };
@@ -667,6 +674,9 @@
   <meta property="og:description" content={data.metaDescription} />
   <meta name="twitter:title" content={data.seoTitle} />
   <meta name="twitter:description" content={data.metaDescription} />
+  {#if data.isFree}
+    <link rel="preload" href={initialLessonUrl} as="fetch" type="application/json" crossorigin="anonymous" />
+  {/if}
   {@html lessonStructuredDataTag}
 </svelte:head>
 

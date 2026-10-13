@@ -1096,6 +1096,8 @@
   <meta name="description" content="You're up material in a won endgame. Convert it cleanly against Stockfish before the moves run out." />
   <meta property="og:title" content="Convert It — ConvertChess" />
   <meta property="og:description" content="You're up material in a won endgame. Convert it cleanly against Stockfish." />
+  <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
+  <link rel="preload" href="/convert-it-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="page-container">

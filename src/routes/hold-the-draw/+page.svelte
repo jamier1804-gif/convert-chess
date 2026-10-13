@@ -772,6 +772,8 @@
   <meta name="description" content="Defend a tablebase-verified draw against Stockfish without cracking." />
   <meta property="og:title" content="Hold the Draw — ConvertChess" />
   <meta property="og:description" content="Defend a tablebase-verified draw against Stockfish without cracking." />
+  <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
+  <link rel="preload" href="/pools/hold-the-draw-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="page-container">

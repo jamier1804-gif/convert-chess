@@ -685,6 +685,7 @@
   <meta name="description" content="Force mate against a random defending king before the clock runs out. Ten rounds, one shot each." />
   <meta property="og:title" content="Mate Rush — ConvertChess" />
   <meta property="og:description" content="Force mate against a random defending king before the clock runs out." />
+  <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="page-container">

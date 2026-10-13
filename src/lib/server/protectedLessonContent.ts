@@ -1,27 +1,38 @@
 import type { ChallengeFile, LessonChallenge } from '$lib/challenges/types';
 import type { Course, Line } from '$lib/courses/types';
 
-// Vite eagerly bundles these JSON files into server output. They are outside
-// static/, so adapter-node never copies them to a public URL, and importing
-// this module from client code is forbidden by SvelteKit's $lib/server guard.
+// Keep protected JSON outside static/ and split it into server-only chunks.
+// Loading every course and challenge eagerly made the first lesson request
+// parse the entire paid catalogue. These lazy loaders fetch only the requested
+// course/challenge while preserving SvelteKit's $lib/server boundary.
 const courseModules = import.meta.glob('../../../content/courses/*.json', {
-  eager: true,
   import: 'default',
-}) as Record<string, Course>;
+}) as Record<string, () => Promise<Course>>;
 
 const challengeModules = import.meta.glob('../../../content/challenges/*.json', {
-  eager: true,
   import: 'default',
-}) as Record<string, ChallengeFile>;
+}) as Record<string, () => Promise<ChallengeFile>>;
 
-const courses = new Map<string, Course>();
-for (const course of Object.values(courseModules)) courses.set(course.id, course);
+function contentId(path: string): string {
+  return path.slice(path.lastIndexOf('/') + 1, -'.json'.length);
+}
 
-const challenges = new Map<string, ChallengeFile>();
-for (const file of Object.values(challengeModules)) challenges.set(file.courseId, file);
+const courseLoaders = new Map(
+  Object.entries(courseModules).map(([path, load]) => [contentId(path), load]),
+);
+const challengeLoaders = new Map(
+  Object.entries(challengeModules).map(([path, load]) => [contentId(path), load]),
+);
+const courseCache = new Map<string, Promise<Course | null>>();
+const challengeCache = new Map<string, Promise<ChallengeFile | null>>();
 
-export function protectedCourse(courseId: string): Course | null {
-  return courses.get(courseId) ?? null;
+export function protectedCourse(courseId: string): Promise<Course | null> {
+  const cached = courseCache.get(courseId);
+  if (cached) return cached;
+  const load = courseLoaders.get(courseId);
+  const pending = load ? load().then((course) => course ?? null) : Promise.resolve(null);
+  courseCache.set(courseId, pending);
+  return pending;
 }
 
 function lessonLines(course: Course, lessonId: string): Line[] {
@@ -37,22 +48,31 @@ function lessonLines(course: Course, lessonId: string): Line[] {
 }
 
 /** A course-shaped payload containing only the one authorized lesson. */
-export function protectedLessonCourse(courseId: string, lessonId: string): Course | null {
-  const course = protectedCourse(courseId);
+export async function protectedLessonCourse(courseId: string, lessonId: string): Promise<Course | null> {
+  const course = await protectedCourse(courseId);
   if (!course) return null;
   const lines = lessonLines(course, lessonId);
   if (!lines.length) return null;
   return { ...course, learnLineIds: [lessonId], lines };
 }
 
-export function protectedLessonLineIds(courseId: string, lessonId: string): string[] {
-  return protectedLessonCourse(courseId, lessonId)?.lines.map((line) => line.id) ?? [];
+export async function protectedLessonLineIds(courseId: string, lessonId: string): Promise<string[]> {
+  return (await protectedLessonCourse(courseId, lessonId))?.lines.map((line) => line.id) ?? [];
 }
 
-export function protectedLessonChallenge(courseId: string, lessonId: string): LessonChallenge | null {
-  return challenges.get(courseId)?.challenges?.[lessonId] ?? null;
+async function protectedChallenges(courseId: string): Promise<ChallengeFile | null> {
+  const cached = challengeCache.get(courseId);
+  if (cached) return cached;
+  const load = challengeLoaders.get(courseId);
+  const pending = load ? load().then((file) => file ?? null) : Promise.resolve(null);
+  challengeCache.set(courseId, pending);
+  return pending;
 }
 
-export function hasProtectedLessonChallenge(courseId: string, lessonId: string): boolean {
-  return protectedLessonChallenge(courseId, lessonId) !== null;
+export async function protectedLessonChallenge(courseId: string, lessonId: string): Promise<LessonChallenge | null> {
+  return (await protectedChallenges(courseId))?.challenges?.[lessonId] ?? null;
+}
+
+export async function hasProtectedLessonChallenge(courseId: string, lessonId: string): Promise<boolean> {
+  return (await protectedLessonChallenge(courseId, lessonId)) !== null;
 }

@@ -46,6 +46,7 @@
   <meta name="description" content="Solve as many endgame puzzles as you can before the clock runs out." />
   <meta property="og:title" content="Endgame Rush — ConvertChess" />
   <meta property="og:description" content="Solve as many endgame puzzles as you can before the clock runs out." />
+  <link rel="preload" href="/endgame-rush-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="page">

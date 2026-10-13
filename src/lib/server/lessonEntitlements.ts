@@ -46,3 +46,12 @@ export const PRIVATE_LESSON_HEADERS = {
   'cache-control': 'private, no-store, max-age=0',
   'vary': 'Authorization',
 } as const;
+
+// Free lesson payloads are intentionally public. Let the browser and edge
+// cache them so repeat visitors do not pay another Render + database round
+// trip. Premium payloads must continue using PRIVATE_LESSON_HEADERS.
+export const PUBLIC_LESSON_HEADERS = {
+  // Keep the shared TTL short: if catalogue ordering ever changes which
+  // lessons are free, an old public response must age out promptly.
+  'cache-control': 'public, max-age=60, s-maxage=300, must-revalidate',
+} as const;

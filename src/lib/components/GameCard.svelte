@@ -23,6 +23,7 @@
   href={game.route}
   class="game-card"
   style="--accent: {game.accent}"
+  data-sveltekit-preload-data="hover"
   on:click={onStart}
 >
   <div class="card-top">

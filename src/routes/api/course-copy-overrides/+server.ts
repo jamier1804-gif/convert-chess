@@ -36,7 +36,7 @@ export const GET: RequestHandler = async ({ request, url, setHeaders }) => {
   const access = await authorizeLessonRequest(request, catalogLesson.isFree);
   if (!access.allowed) throw error(403, 'Premium required');
 
-  const allowedLineIds = protectedLessonLineIds(courseId, lineId);
+  const allowedLineIds = await protectedLessonLineIds(courseId, lineId);
   if (!allowedLineIds.length) throw error(404, 'Lesson content not found');
 
   const { data, error: readErr } = await supabase

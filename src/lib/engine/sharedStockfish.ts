@@ -3,8 +3,8 @@
 // own on mount/unmount. The WASM fetch+compile is the slow part
 // (real, unavoidable cost — a few hundred ms to a couple seconds
 // depending on device/cache), so the fix is to pay it once, as early as
-// possible (kicked off from the root layout on first app load), rather
-// than making every single game page pay it again on every visit.
+// possible (the engine routes preload the WASM from their initial HTML),
+// rather than making every single game page pay it again on every visit.
 import { createStockfishClient, type StockfishClient } from './stockfishClient';
 
 let client: StockfishClient | null = null;

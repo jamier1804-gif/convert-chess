@@ -23,6 +23,7 @@
   class:coming-soon={comingSoon}
   href={comingSoon ? undefined : locked ? "/pricing" : href}
   aria-disabled={comingSoon}
+  data-sveltekit-preload-data="hover"
 >
   <div class="cc-board">
     {#if startFen}

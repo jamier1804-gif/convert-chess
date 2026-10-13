@@ -2,7 +2,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import type { AuthedUser } from './auth';
-import { authorizeLessonRequest, mayReadLesson } from './lessonEntitlements';
+import {
+  authorizeLessonRequest,
+  mayReadLesson,
+  PRIVATE_LESSON_HEADERS,
+  PUBLIC_LESSON_HEADERS,
+} from './lessonEntitlements';
 import { findCatalogLesson } from './lessonCatalog';
 import { protectedLessonCourse } from './protectedLessonContent';
 
@@ -46,10 +51,18 @@ describe('Premium lesson authorization', () => {
   });
 });
 
+describe('lesson response caching', () => {
+  it('allows shared caching only for intentionally free lesson payloads', () => {
+    expect(PUBLIC_LESSON_HEADERS['cache-control']).toContain('public');
+    expect(PRIVATE_LESSON_HEADERS['cache-control']).toContain('no-store');
+    expect(PRIVATE_LESSON_HEADERS.vary).toBe('Authorization');
+  });
+});
+
 describe('protected lesson payload boundaries', () => {
-  it('returns only the requested lesson rather than its whole paid course', () => {
+  it('returns only the requested lesson rather than its whole paid course', async () => {
     const requested = 'distant-opposition-1';
-    const course = protectedLessonCourse('pawn-endgame-fundamentals', requested);
+    const course = await protectedLessonCourse('pawn-endgame-fundamentals', requested);
 
     expect(course).not.toBeNull();
     expect(course?.learnLineIds).toEqual([requested]);

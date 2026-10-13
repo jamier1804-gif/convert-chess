@@ -11,7 +11,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 
   // Only lessons with a challenge have a practice page; any other link
   // goes back to the lesson itself.
-  if (!hasProtectedLessonChallenge(params.courseId, params.lineId)) {
+  if (!(await hasProtectedLessonChallenge(params.courseId, params.lineId))) {
     throw redirect(307, `/courses/${encodeURIComponent(params.courseId)}/${encodeURIComponent(params.lineId)}/learn`);
   }
 

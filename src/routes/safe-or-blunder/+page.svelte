@@ -45,7 +45,6 @@
     refutation_move_uci: string | null;
     refutation_move_san: string | null;
     pattern_tag: string;
-    explanation: string;
     difficulty: number;
     continuation_moves_uci: string | null;
     endgame_category: string | null;
@@ -282,8 +281,8 @@
     const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - safeCount));
 
     const [blunderRes, safeRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
-      supabase.from('safe_or_blunder_drills').select('*').eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
+      supabase.from('safe_or_blunder_drills').select('id,fen,proposed_move_uci,proposed_move_san,is_safe,refutation_move_uci,refutation_move_san,pattern_tag,difficulty,continuation_moves_uci,endgame_category').eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
+      supabase.from('safe_or_blunder_drills').select('id,fen,proposed_move_uci,proposed_move_san,is_safe,refutation_move_uci,refutation_move_san,pattern_tag,difficulty,continuation_moves_uci,endgame_category').eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
     ]);
 
     if (blunderRes.error || safeRes.error) {
@@ -736,6 +735,10 @@
   // ── Leaderboard (anti-cheat session token + submit) ──────────────
   let sobSessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
+  // Warm the first drill set while the player reads the intro. Starting a run
+  // then waits only for whichever of the quota check or data fetch is slower,
+  // instead of doing both sequentially after the button click.
+  let prefetchedDrills: Promise<void> | null = null;
 
   // Returns true when play should be blocked. The shared helper grants one
   // guest run, then opens auth; signed-in users keep the server quota path.
@@ -787,7 +790,9 @@
   // separately-gated runs. Returns true if the run actually started.
   async function startRun(): Promise<boolean> {
     startingRun = true;
-    const blocked = await fetchLeaderboardSession();
+    const drillsReady = prefetchedDrills ?? loadDrills();
+    prefetchedDrills = null;
+    const [blocked] = await Promise.all([fetchLeaderboardSession(), drillsReady]);
     startingRun = false;
     if (blocked) return false;
 
@@ -802,7 +807,6 @@
     answerLog = [];
     runOver = false;
     reviewing = false;
-    loadDrills();
     return true;
   }
 
@@ -817,7 +821,9 @@
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
-    // Wait on the intro screen — the run starts from begin().
+    // Wait on the intro screen — the run starts from begin(), but its data can
+    // arrive in parallel while the player reads the rules.
+    prefetchedDrills = loadDrills();
 
   });
 
