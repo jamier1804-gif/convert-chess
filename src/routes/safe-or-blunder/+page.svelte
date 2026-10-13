@@ -996,7 +996,9 @@
       showGuestNudge={!(isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS)}
       backHref="/#practice"
       backLabel="Back to training area"
-      shareText={isOnboarding
+      shareText={isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS
+        ? null
+        : isOnboarding
         ? `I got ${correctCount}/${runLog.length} in my Safe or Blunder check-up on ConvertChess:`
         : `I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
       sharePath="/safe-or-blunder"
@@ -1012,18 +1014,9 @@
       <svelte:fragment slot="extra">
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           <div class="platform-reveal">
-            <span class="platform-reveal-label">Your complete training toolkit</span>
-            <strong>Safe or Blunder is one of five practice modes.</strong>
-            <p>Build the technique first, then practise using it under pressure.</p>
-            <div class="platform-benefits" aria-label="What ConvertChess includes">
-              <span><b>28</b> interactive lessons</span>
-              <span><b>5</b> practice modes</span>
-              <span><b>Your games</b> turned into training</span>
-            </div>
-            <div class="platform-links">
-              <a href={onboardingNextStep.href}>Try your recommended free lesson: {onboardingNextStep.title} →</a>
-              <a class="platform-explore" href="/#courses" on:click={() => track('secondary_cta_clicked', { cta: 'explore_training_from_checkup' })}>Explore all lessons and modes</a>
-            </div>
+            <strong>There's more to ConvertChess</strong>
+            <p>28 lessons, 5 practice modes and training built from your own games.</p>
+            <a href={onboardingNextStep.href}>Start with a free lesson: {onboardingNextStep.title} →</a>
           </div>
         {/if}
       </svelte:fragment>
@@ -1364,26 +1357,13 @@
 
   /* ── End-of-run review list ────────────────────────────────────── */
   .platform-reveal {
-    padding: 14px 15px; margin: 2px 0 12px; text-align: left;
-    border: 1px solid #32452a; border-radius: 12px; background: #172014;
+    padding: 14px 16px; margin: 2px 0 4px; text-align: left;
+    border: 1px solid #2c2a24; border-radius: 12px; background: #1a1915;
   }
-  .platform-reveal-label {
-    display: block; margin-bottom: 5px; color: #82b95d;
-    font-size: 0.64rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
-  }
-  .platform-reveal > strong { display: block; color: #f0f0ec; font-size: 0.94rem; }
-  .platform-reveal > p { margin: 5px 0 11px; color: #aaa9a2; font-size: 0.78rem; line-height: 1.45; }
-  .platform-benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 11px; }
-  .platform-benefits span {
-    min-width: 0; padding: 7px 8px; border: 1px solid #304329; border-radius: 8px;
-    color: #b9b8b1; background: #131a11; font-size: 0.68rem; line-height: 1.3;
-  }
-  .platform-benefits span:last-child { grid-column: 1 / -1; }
-  .platform-benefits b { color: #f0f0ec; }
-  .platform-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .platform-links a { color: #77d45f; font-size: 0.78rem; font-weight: 800; text-decoration: none; line-height: 1.35; }
-  .platform-links a:hover { text-decoration: underline; text-underline-offset: 2px; }
-  .platform-links .platform-explore { color: #aaa9a2; font-weight: 700; }
+  .platform-reveal strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
+  .platform-reveal p { margin: 4px 0 10px; color: #a8a69e; font-size: 0.8rem; line-height: 1.45; }
+  .platform-reveal a { color: var(--accent, #f5c542); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+  .platform-reveal a:hover { text-decoration: underline; text-underline-offset: 2px; }
   .ro-review { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
   .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; text-align: left; }
   .ro-review-list { display: flex; flex-direction: column; gap: 5px; max-height: 34vh; overflow-y: auto; }
