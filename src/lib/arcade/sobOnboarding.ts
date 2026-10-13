@@ -10,8 +10,31 @@ export interface OnboardingDrill {
 }
 
 /**
- * Build a predictable first run from the easiest available positions while
- * alternating verdicts. The normal game keeps its larger random pool.
+ * The first-visit check-up, hand-picked from safe_or_blunder_drills and
+ * Stockfish-verified (2026-10-14). Each blunder loses material to one
+ * checking tactic the player can see and play; each safe move keeps the
+ * evaluation. One position per endgame type (rook twice) so the reported
+ * weak spot varies between players. Picking by `difficulty` instead served
+ * deep pawn races that 0/7 real players judged correctly.
+ */
+export const CHECKUP_DRILL_IDS = [
+  2169, // rook, safe: Kd2
+  327, // queen, blunder: Ka4?? Qe4+ forks king and rook
+  1967, // pawn, safe: h5 (the only move that holds)
+  1128, // minor, blunder: Ke4?? Bf5+ skewers king and bishop
+  721, // rook, blunder: Kf5?? Rh5+ skewers king and rook
+] as const;
+
+/** Check-up rows in CHECKUP_DRILL_IDS order, or null if any are missing. */
+export function orderCheckupDrills<T extends { id: number }>(rows: readonly T[]): T[] | null {
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const ordered = CHECKUP_DRILL_IDS.map((id) => byId.get(id));
+  return ordered.every(Boolean) ? (ordered as T[]) : null;
+}
+
+/**
+ * Fallback check-up if the hand-picked rows are ever missing: the lowest
+ * `difficulty` positions, alternating verdicts.
  */
 export function selectOnboardingDrills<T extends OnboardingDrill>(
   safe: readonly T[],

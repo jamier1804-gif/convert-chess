@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   SOB_ONBOARDING_POSITIONS,
   nextStepForCategory,
+  CHECKUP_DRILL_IDS,
+  orderCheckupDrills,
   checkupWeakSpot,
   premiumCourseForCategory,
   selectOnboardingDrills,
@@ -85,5 +87,15 @@ describe("Safe or Blunder first-run onboarding", () => {
   it("only offers a Premium course where one exists", () => {
     expect(premiumCourseForCategory("rook")?.href).toBe("/courses/rook-endgames");
     expect(premiumCourseForCategory("pawn")).toBeNull();
+  });
+
+  it("serves the hand-picked check-up in its fixed order", () => {
+    const rows = [...CHECKUP_DRILL_IDS].reverse().map((id) => ({ id }));
+    expect(orderCheckupDrills(rows)?.map((r) => r.id)).toEqual([...CHECKUP_DRILL_IDS]);
+    expect(CHECKUP_DRILL_IDS).toHaveLength(SOB_ONBOARDING_POSITIONS);
+  });
+
+  it("falls back when a hand-picked position is missing", () => {
+    expect(orderCheckupDrills([{ id: CHECKUP_DRILL_IDS[0] }])).toBeNull();
   });
 });

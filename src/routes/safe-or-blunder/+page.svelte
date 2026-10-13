@@ -38,11 +38,13 @@
   } from '$lib/arcade/sobScoring';
   import type { SobAnswerLog } from '$lib/arcade/runLog';
   import {
+    CHECKUP_DRILL_IDS,
     SOB_ONBOARDING_POSITIONS,
     SOB_ONBOARDING_STORAGE_KEY,
     SOB_ONBOARDING_TIME,
     checkupWeakSpot,
     nextStepForCategory,
+    orderCheckupDrills,
     premiumCourseForCategory,
     selectOnboardingDrills,
     shouldFinishSobRun,
@@ -302,6 +304,16 @@
     const fields = 'id,fen,proposed_move_uci,proposed_move_san,is_safe,refutation_move_uci,refutation_move_san,pattern_tag,difficulty,continuation_moves_uci,endgame_category';
 
     if (isOnboarding) {
+      const { data: checkupRows } = await supabase
+        .from('safe_or_blunder_drills').select(fields).in('id', [...CHECKUP_DRILL_IDS]);
+      const checkup = orderCheckupDrills(checkupRows ?? []);
+      if (checkup) {
+        drills = checkup;
+        currentIndex = 0;
+        loading = false;
+        showDrill(0);
+        return;
+      }
       const [blunderRes, safeRes] = await Promise.all([
         supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', false).order('difficulty', { ascending: true }).limit(12),
         supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', true).order('difficulty', { ascending: true }).limit(12),
