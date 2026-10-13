@@ -4,6 +4,7 @@
   import CourseCard from "$lib/components/CourseCard.svelte";
   import Navbar from "$lib/components/Navbar.svelte";
   import Footer from "$lib/components/Footer.svelte";
+  import TestimonialSection from "$lib/components/TestimonialSection.svelte";
   import { authLoading, currentUser } from "$lib/stores/auth";
   import { isPremium, tierState } from "$lib/stores/tier";
   import { track } from "$lib/analytics";
@@ -413,6 +414,7 @@
     </div>
   </section>
 
+  <TestimonialSection />
   <Footer />
 </div>
 

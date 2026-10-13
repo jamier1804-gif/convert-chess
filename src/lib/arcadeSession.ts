@@ -47,7 +47,10 @@ export interface ArcadeRunAccess {
  * leaderboard token or write a public score. Authenticated quotas remain
  * server-authoritative.
  */
-export async function requestArcadeRun(mode: GameKey): Promise<ArcadeRunAccess> {
+export async function requestArcadeRun(
+  mode: GameKey,
+  analyticsProps: Record<string, unknown> = {},
+): Promise<ArcadeRunAccess> {
   let authenticated = false;
   try {
     const { data } = await supabase.auth.getSession();
@@ -65,7 +68,7 @@ export async function requestArcadeRun(mode: GameKey): Promise<ArcadeRunAccess> 
 
     writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
     continueAsGuest();
-    track('activation_started', { kind: 'arcade', mode, access: 'guest' });
+    track('activation_started', { ...analyticsProps, kind: 'arcade', mode, access: 'guest' });
     return { allowed: true, token: null, access: 'guest' };
   }
 
@@ -78,7 +81,7 @@ export async function requestArcadeRun(mode: GameKey): Promise<ArcadeRunAccess> 
     if (!res.ok) return { allowed: false, token: null, access: 'blocked' };
     const body = await res.json();
     if (!body?.token) return { allowed: false, token: null, access: 'blocked' };
-    track('activation_started', { kind: 'arcade', mode, access: 'authenticated' });
+    track('activation_started', { ...analyticsProps, kind: 'arcade', mode, access: 'authenticated' });
     return { allowed: true, token: body.token, access: 'authenticated' };
   } catch {
     return { allowed: false, token: null, access: 'blocked' };

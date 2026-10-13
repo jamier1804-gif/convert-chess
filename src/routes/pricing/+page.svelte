@@ -181,6 +181,24 @@
     </p>
   </section>
 
+  <section class="premium-preview" aria-labelledby="premium-preview-title">
+    <div class="preview-copy">
+      <span class="preview-kicker">What Premium changes</span>
+      <h3 id="premium-preview-title">Your own missed endgames become training rounds.</h3>
+      <p>
+        ConvertChess reads your public games, finds the moment a winning or
+        drawable endgame slipped, and gives you the position back against an
+        engine that fights back.
+      </p>
+      <p class="preview-note">No chess-site password needed. Nothing is posted to your account.</p>
+    </div>
+    <ol class="preview-steps">
+      <li><span>1</span><div><strong>Connect a public profile</strong><small>Lichess or Chess.com username</small></div></li>
+      <li><span>2</span><div><strong>We find the turning point</strong><small>The position where the result changed</small></div></li>
+      <li><span>3</span><div><strong>Play it again</strong><small>Convert the win or hold the draw</small></div></li>
+    </ol>
+  </section>
+
   <section class="compare">
     <h3>Free vs Premium</h3>
     <div class="cmp-table">
@@ -324,6 +342,43 @@
     font-size: 0.82rem; margin: 14px 0 0;
   }
 
+  .premium-preview {
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;
+    padding: 26px; margin: 0 0 32px;
+    border: 1px solid #2a2a26; border-radius: 16px;
+    background: #10100e;
+  }
+  .preview-kicker {
+    display: block; margin-bottom: 8px; color: #79b64c;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+  .premium-preview h3 {
+    margin: 0 0 10px; color: #f0f0ec; font-size: 1.22rem;
+    line-height: 1.25;
+  }
+  .preview-copy > p {
+    margin: 0; color: #aaa9a2; font-size: 0.9rem; line-height: 1.58;
+  }
+  .preview-copy .preview-note {
+    margin-top: 12px; color: #77776f; font-size: 0.78rem;
+  }
+  .preview-steps {
+    list-style: none; margin: 0; padding: 0; display: grid; gap: 10px;
+  }
+  .preview-steps li {
+    display: flex; align-items: center; gap: 10px; padding: 10px;
+    border: 1px solid #282824; border-radius: 10px; background: #171714;
+  }
+  .preview-steps li > span {
+    display: grid; place-items: center; flex: 0 0 28px; height: 28px;
+    border-radius: 50%; background: #213019; color: #8dcc5c;
+    font-size: 0.78rem; font-weight: 800;
+  }
+  .preview-steps div { display: grid; gap: 2px; }
+  .preview-steps strong { color: #e8e8e3; font-size: 0.82rem; }
+  .preview-steps small { color: #85857e; font-size: 0.72rem; line-height: 1.35; }
+
   .compare { margin: 0 0 40px; }
   .compare h3, .why h3, .faq h3 {
     font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;
@@ -382,6 +437,7 @@
   }
   @media (max-width: 560px) {
     .page { padding: 28px 16px 60px; }
+    .premium-preview { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
     .cmp-cell { padding: 10px 8px; font-size: 0.8rem; }
   }
 </style>

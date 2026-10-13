@@ -17,6 +17,7 @@
 
 import { get, writable } from 'svelte/store';
 import { loginDates } from '$lib/stores/progress';
+import { currentUser } from '$lib/stores/auth';
 import { pushProgress } from '$lib/stores/progressSync';
 
 // Best Endgame Rush ("mixed" Countdown) score across the three time limits,
@@ -94,6 +95,10 @@ export async function syncXpAndCelebrate(opts: {
   shouldCelebrate?: () => boolean;
 } = {}): Promise<unknown | null> {
   if (typeof window === 'undefined') return null;
+  // Guest progress is local. Avoid calling an authenticated endpoint because
+  // authedFetch deliberately opens the sign-in modal on a 401, which would
+  // otherwise interrupt the first game after a correct answer.
+  if (!get(currentUser)) return null;
 
   let xpData: any;
   try {

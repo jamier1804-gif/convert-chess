@@ -35,6 +35,14 @@
     solvePoints,
   } from '$lib/arcade/sobScoring';
   import type { SobAnswerLog } from '$lib/arcade/runLog';
+  import {
+    SOB_ONBOARDING_POSITIONS,
+    SOB_ONBOARDING_STORAGE_KEY,
+    SOB_ONBOARDING_TIME,
+    nextStepForCategory,
+    selectOnboardingDrills,
+    shouldFinishSobRun,
+  } from '$lib/arcade/sobOnboarding';
 
   interface SobRow {
     id: number;
@@ -84,6 +92,11 @@
     drill: SobRow; // full drill so it can be replayed on the board in review
   }
   let runLog: RunEntry[] = [];
+  $: onboardingCategory = asEndgameCategory(
+    runLog.find((entry) => entry.outcome !== 'correct')?.drill.endgame_category
+      ?? runLog[0]?.drill.endgame_category,
+  ) ?? 'other';
+  $: onboardingNextStep = nextStepForCategory(onboardingCategory);
   // Every call and refutation move this run, for the leaderboard server to re-score.
   let answerLog: SobAnswerLog[] = [];
 
@@ -132,6 +145,7 @@
 
   const sobGame = GAME_BY_KEY['safe-or-blunder'];
   let started = false;
+  let isOnboarding = false;
 
   let runScore = 0;
   let lives = MAX_LIVES;
@@ -141,6 +155,21 @@
   let bestRunScore = 0;
   let timeLeft = QUESTION_TIME;
   let timerId: ReturnType<typeof setInterval> | null = null;
+  $: questionTime = isOnboarding ? SOB_ONBOARDING_TIME : QUESTION_TIME;
+  $: introGame = isOnboarding
+    ? {
+        ...sobGame,
+        name: 'Your first check-up',
+        objective: 'Judge five endgame moves at a relaxed pace. It takes about 90 seconds and helps you learn how the mode works.',
+      }
+    : sobGame;
+  $: introRules = isOnboarding
+    ? [
+        'Five positions, with 25 seconds for each decision.',
+        'Call the shown move safe or a blunder.',
+        'If it is a blunder, try the refutation — no lives are lost in this check-up.',
+      ]
+    : sobGame.rules;
 
   // Combo multiplier grows every 3 correct in a row (x1 → x5).
   $: comboMult = comboMultiplier(streak);
@@ -148,7 +177,7 @@
   function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
   function startTimer() {
     stopTimer();
-    timeLeft = QUESTION_TIME;
+    timeLeft = questionTime;
     timerId = setInterval(() => {
       timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
       if (timeLeft <= 0) { stopTimer(); onAnswer(null); }
@@ -262,6 +291,30 @@
     loading = true;
     loadError = '';
 
+    const fields = 'id,fen,proposed_move_uci,proposed_move_san,is_safe,refutation_move_uci,refutation_move_san,pattern_tag,difficulty,continuation_moves_uci,endgame_category';
+
+    if (isOnboarding) {
+      const [blunderRes, safeRes] = await Promise.all([
+        supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', false).order('difficulty', { ascending: true }).limit(12),
+        supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', true).order('difficulty', { ascending: true }).limit(12),
+      ]);
+      if (blunderRes.error || safeRes.error) {
+        loadError = 'Failed to load drills.';
+        loading = false;
+        return;
+      }
+      drills = selectOnboardingDrills(safeRes.data ?? [], blunderRes.data ?? []);
+      if (!drills.length) {
+        loadError = 'Failed to load drills.';
+        loading = false;
+        return;
+      }
+      currentIndex = 0;
+      loading = false;
+      showDrill(0);
+      return;
+    }
+
     const [blunderCountRes, safeCountRes] = await Promise.all([
       supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR),
       supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR),
@@ -281,8 +334,8 @@
     const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - safeCount));
 
     const [blunderRes, safeRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('id,fen,proposed_move_uci,proposed_move_san,is_safe,refutation_move_uci,refutation_move_san,pattern_tag,difficulty,continuation_moves_uci,endgame_category').eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
-      supabase.from('safe_or_blunder_drills').select('id,fen,proposed_move_uci,proposed_move_san,is_safe,refutation_move_uci,refutation_move_san,pattern_tag,difficulty,continuation_moves_uci,endgame_category').eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
+      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
+      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
     ]);
 
     if (blunderRes.error || safeRes.error) {
@@ -475,7 +528,7 @@
         logRun('correct');
       }
     } else {
-      lives = Math.max(0, lives - 1);
+      if (!isOnboarding) lives = Math.max(0, lives - 1);
       streak = 0;
       wasCorrect = false;
       popScore(timedOut ? '⏱ Time!' : '✗ Wrong', { color: '#ef4444' });
@@ -530,12 +583,16 @@
     const { ok } = engine.tryUserMove(orig, dest, { move: expected.san, uci: expected.uci });
 
     if (!ok) {
-      // One shot: a single wrong refutation move ends the drill and costs a life.
+      // In the first check-up, correctly spotting the blunder still counts even
+      // when the follow-up move is missed. The full challenge keeps the life cost.
       autoFailedRefutation = true;
-      lives = Math.max(0, lives - 1);
-      streak = 0;
+      if (isOnboarding) scoreSolve();
+      else {
+        lives = Math.max(0, lives - 1);
+        streak = 0;
+      }
       awardRating(-1);
-      if (drill) saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
+      if (drill && !isOnboarding) saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
       await unlockAudio();
       playSound('fail');
       moveEffect = { dest, type: 'error', id: Date.now() };
@@ -723,7 +780,7 @@
 
   function nextDrill() {
     clearAutoAdvance();
-    if (lives <= 0) { endRun(); return; }
+    if (shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount, lives })) { endRun(); return; }
     if (currentIndex + 1 >= drills.length) {
       loadDrills();
     } else {
@@ -744,7 +801,7 @@
   // guest run, then opens auth; signed-in users keep the server quota path.
   async function fetchLeaderboardSession(): Promise<boolean> {
     sobSessionToken = null;
-    const access = await requestArcadeRun('safe-or-blunder');
+    const access = await requestArcadeRun('safe-or-blunder', { onboarding: isOnboarding });
     sobSessionToken = access.token;
     return !access.allowed;
   }
@@ -770,16 +827,27 @@
     stopTimer();
     clearAutoAdvance();
     runOver = true;
-    const prevBest = bestRunScore;
-    isNewBest = runScore > prevBest && runScore > 0;
-    if (runScore > bestRunScore) {
-      bestRunScore = runScore;
-      try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
+    const completedOnboarding = isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS;
+    if (completedOnboarding) {
+      try { localStorage.setItem(SOB_ONBOARDING_STORAGE_KEY, '1'); } catch { /* storage unavailable */ }
     }
-    recordModeScore('safe-or-blunder', runScore);
-    track('activation_completed', { kind: 'arcade', mode: 'safe-or-blunder', score: runScore });
-    if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
-    void submitRunScore();
+    if (!isOnboarding) {
+      const prevBest = bestRunScore;
+      isNewBest = runScore > prevBest && runScore > 0;
+      if (runScore > bestRunScore) {
+        bestRunScore = runScore;
+        try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
+      }
+      recordModeScore('safe-or-blunder', runScore);
+      if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
+      void submitRunScore();
+    } else {
+      isNewBest = false;
+    }
+    track('activation_completed', {
+      kind: 'arcade', mode: 'safe-or-blunder', score: runScore,
+      onboarding: isOnboarding, positions_answered: totalCount,
+    });
   }
 
   // Must await the session/quota check before starting: it's also where
@@ -817,10 +885,21 @@
     started = await startRun();
   }
 
+  async function startFullRun() {
+    isOnboarding = false;
+    await startRun();
+  }
+
+  async function handleResultPrimary() {
+    if (isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS) await startFullRun();
+    else await startRun();
+  }
+
   onMount(async () => {
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
+    try { isOnboarding = localStorage.getItem(SOB_ONBOARDING_STORAGE_KEY) !== '1'; } catch { isOnboarding = true; }
     // Wait on the intro screen — the run starts from begin(), but its data can
     // arrive in parallel while the player reads the rules.
     prefetchedDrills = loadDrills();
@@ -848,11 +927,12 @@
 <div class="page-container">
   {#if !started}
     <GameIntro
-      game={sobGame}
-      rules={sobGame.rules}
-      bestLabel={bestRunScore > 0 ? bestRunScore.toLocaleString() : null}
+      game={introGame}
+      rules={introRules}
+      rulesTitle={isOnboarding ? 'Your check-up' : 'How to play'}
+      bestLabel={!isOnboarding && bestRunScore > 0 ? bestRunScore.toLocaleString() : null}
       bestSubLabel="Best score"
-      playLabel="Start"
+      playLabel={isOnboarding ? 'Start check-up' : 'Start'}
       loading={startingRun}
       on:start={begin}
     />
@@ -861,27 +941,50 @@
   {#if runOver && !reviewing}
     <GameResult
       game={sobGame}
-      title="Game over"
-      subtitle="{correctCount}/{runLog.length} calls right · {runScore} points"
-      newBest={isNewBest}
-      stats={[
-        { label: 'Score', value: runScore.toLocaleString(), sub: 'this run' },
-        { label: 'Best', value: bestRunScore.toLocaleString(), sub: 'personal best' },
-        { label: 'Best streak', value: String(longestCombo), sub: 'in a row' },
-        { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
-      ]}
-      primaryLabel="Play again"
+      title={isOnboarding
+        ? (totalCount >= SOB_ONBOARDING_POSITIONS ? 'Check-up complete' : 'Check-up paused')
+        : 'Game over'}
+      subtitle={isOnboarding
+        ? `${correctCount}/${runLog.length} calls right`
+        : `${correctCount}/${runLog.length} calls right · ${runScore} points`}
+      newBest={!isOnboarding && isNewBest}
+      stats={isOnboarding
+        ? [
+            { label: 'Calls right', value: `${correctCount}/${runLog.length}`, sub: 'positions' },
+            { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
+          ]
+        : [
+            { label: 'Score', value: runScore.toLocaleString(), sub: 'this run' },
+            { label: 'Best', value: bestRunScore.toLocaleString(), sub: 'personal best' },
+            { label: 'Best streak', value: String(longestCombo), sub: 'in a row' },
+            { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
+          ]}
+      primaryLabel={isOnboarding
+        ? (totalCount >= SOB_ONBOARDING_POSITIONS ? 'Try the full challenge' : 'Retry the check-up')
+        : 'Play again'}
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
-      shareText={`I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
+      shareText={isOnboarding
+        ? `I got ${correctCount}/${runLog.length} in my Safe or Blunder check-up on ConvertChess:`
+        : `I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
       sharePath="/safe-or-blunder"
-      on:primary={startRun}
+      on:primary={handleResultPrimary}
     >
       <svelte:fragment slot="actions">
-        <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>
+        {#if !isOnboarding}
+          <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>
+        {/if}
       </svelte:fragment>
       <svelte:fragment slot="extra">
+        {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
+          <div class="onboarding-next">
+            <span class="onboarding-next-label">Recommended next</span>
+            <strong>{onboardingNextStep.title}</strong>
+            <p>{onboardingNextStep.body}</p>
+            <a href={onboardingNextStep.href}>Try the free lesson →</a>
+          </div>
+        {/if}
         {#if runLog.length}
           <div class="ro-review">
             <span class="ro-review-title">This run · {correctCount}/{runLog.length} solved · tap to review</span>
@@ -959,12 +1062,17 @@
           <span class="hud-lbl">score</span>
         </div>
         <div class="hud-cell">
-          <div class="hud-lives">
-            {#each Array(MAX_LIVES) as _, i}
-              <svg class="heart" class:lost={i >= lives} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2 5.5 5.5 5.5c2 0 3.3 1.2 4.5 2.6 1.2-1.4 2.5-2.6 4.5-2.6C21.5 5.5 23 9 21.5 12.5 19 16.5 12 21 12 21z"/></svg>
-            {/each}
-          </div>
-          <span class="hud-lbl">lives</span>
+          {#if isOnboarding}
+            <span class="hud-val">{Math.min(totalCount + 1, SOB_ONBOARDING_POSITIONS)}/{SOB_ONBOARDING_POSITIONS}</span>
+            <span class="hud-lbl">position</span>
+          {:else}
+            <div class="hud-lives">
+              {#each Array(MAX_LIVES) as _, i}
+                <svg class="heart" class:lost={i >= lives} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2 5.5 5.5 5.5c2 0 3.3 1.2 4.5 2.6 1.2-1.4 2.5-2.6 4.5-2.6C21.5 5.5 23 9 21.5 12.5 19 16.5 12 21 12 21z"/></svg>
+              {/each}
+            </div>
+            <span class="hud-lbl">lives</span>
+          {/if}
         </div>
         <div class="hud-cell">
           <span class="hud-val hud-combo" class:on={comboMult > 1}>{streak}{#if comboMult > 1}<span class="hud-combo-mult"> ×{comboMult}</span>{/if}</span>
@@ -1025,7 +1133,7 @@
         <!-- Phase: question -->
         {#if phase === 'question'}
           <div class="question-section">
-            <div class="timer-bar"><div class="timer-fill" class:low={timeLeft <= 5} style="width: {(timeLeft / QUESTION_TIME) * 100}%"></div></div>
+            <div class="timer-bar"><div class="timer-fill" class:low={timeLeft <= 5} style="width: {(timeLeft / questionTime) * 100}%"></div></div>
             <p class="question-side">{blunderSide === 'white' ? 'White' : 'Black'} plays <strong>{drill.proposed_move_san}</strong></p>
             <p class="question-heading">Is this move safe?</p>
             <div class="answer-buttons">
@@ -1060,7 +1168,7 @@
             {#if refUserTotal > 1}
               <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
-            <p class="refutation-warn">One wrong move costs a life.</p>
+            <p class="refutation-warn">{isOnboarding ? 'Give it a try — your original judgement still counts.' : 'One wrong move costs a life.'}</p>
           </div>
 
         <!-- Phase: result -->
@@ -1128,7 +1236,7 @@
             </div>
           {/if}
           <button class="btn-next" on:click={nextDrill}>
-            {lives <= 0 ? 'See results' : 'Next position'}
+            {shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount, lives }) ? 'See results' : 'Next position'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <div class="lichess-row"><LichessButton href={analysisUrl} /></div>
@@ -1212,6 +1320,17 @@
   .btn-end-run:hover { color: #ef4444; border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.08); }
 
   /* ── End-of-run review list ────────────────────────────────────── */
+  .onboarding-next {
+    padding: 14px 15px; margin: 2px 0 12px; text-align: left;
+    border: 1px solid #32452a; border-radius: 12px; background: #172014;
+  }
+  .onboarding-next-label {
+    display: block; margin-bottom: 5px; color: #82b95d;
+    font-size: 0.64rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase;
+  }
+  .onboarding-next strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
+  .onboarding-next p { margin: 5px 0 9px; color: #aaa9a2; font-size: 0.78rem; line-height: 1.45; }
+  .onboarding-next a { color: #77d45f; font-size: 0.8rem; font-weight: 800; text-decoration: none; }
   .ro-review { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
   .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; text-align: left; }
   .ro-review-list { display: flex; flex-direction: column; gap: 5px; max-height: 34vh; overflow-y: auto; }

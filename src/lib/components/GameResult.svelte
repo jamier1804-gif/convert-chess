@@ -75,15 +75,13 @@
         <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><polygon points="8,1 9.9,5.8 15,5.8 10.9,8.9 12.5,13.9 8,10.8 3.5,13.9 5.1,8.9 1,5.8 6.1,5.8" /></svg>
         {newBestLabel}
       </span>
-      {#if $isGuest}
-        <!-- The best conversion moment there is: they just did something worth
-             saving, and — as a guest — it silently isn't (no leaderboard
-             submission, no cross-device sync). Say so, right here. -->
-        <div class="result-guest-nudge">
-          <span>Playing as a guest — this isn't saved anywhere.</span>
-          <button type="button" on:click={() => showSignInModal()}>Sign up free to keep it →</button>
-        </div>
-      {/if}
+    {/if}
+
+    {#if $isGuest}
+      <div class="result-guest-nudge">
+        <span>This browser keeps your local result.</span>
+        <button type="button" on:click={() => showSignInModal()}>Sign up to sync it and join the leaderboard →</button>
+      </div>
     {/if}
 
     {#if stats.length}

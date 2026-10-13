@@ -36,7 +36,7 @@
     <p class="modal-sub">
       {$authPromptReason === 'profile-edit'
         ? 'Sign in to change your display name or profile picture and keep it synced across devices.'
-        : 'Sign in to sync your drills and scores across devices.'}
+        : 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.'}
     </p>
 
     {#if emailSent}
