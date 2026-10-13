@@ -9,6 +9,8 @@ import type { GameKey } from '$lib/data/skills';
 // counter on. UTC day so it lines up with the server-side quota's reset.
 const GUEST_DAILY_LIMIT = 3;
 const guestRunsInMemory = new Map<string, { day: string; count: number }>();
+// Guest runs granted with chargeOnPlay that haven't been played yet.
+const unchargedGuestRuns = new Set<GameKey>();
 
 function todayKey(): string { return new Date().toISOString().slice(0, 10); }
 function guestRunsStorageKey(mode: GameKey): string { return `cc_guest_arcade_runs:${mode}`; }
@@ -37,6 +39,23 @@ export interface ArcadeRunAccess {
   access: 'guest' | 'authenticated' | 'blocked';
 }
 
+export interface ArcadeRunOptions {
+  /** A practice run that uses no allowance and gets no leaderboard token
+      (e.g. the Safe or Blunder first-visit check-up). */
+  free?: boolean;
+  /** Guests: only use up a daily run once markArcadeRunPlayed() is called,
+      so a reload or an immediate bounce doesn't burn the allowance. */
+  chargeOnPlay?: boolean;
+}
+
+/** Counts a chargeOnPlay guest run against today's allowance. Safe to call on
+    every answer: only the first call after a granted run charges it. */
+export function markArcadeRunPlayed(mode: GameKey): void {
+  if (!unchargedGuestRuns.delete(mode)) return;
+  const state = readGuestRunState(mode);
+  writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
+}
+
 /**
  * Opens an arcade run without putting an auth wall in front of first value.
  *
@@ -50,12 +69,22 @@ export interface ArcadeRunAccess {
 export async function requestArcadeRun(
   mode: GameKey,
   analyticsProps: Record<string, unknown> = {},
+  options: ArcadeRunOptions = {},
 ): Promise<ArcadeRunAccess> {
   let authenticated = false;
   try {
     const { data } = await supabase.auth.getSession();
     authenticated = !!data.session?.access_token;
   } catch { /* offline/failed auth lookup behaves as a guest experience */ }
+
+  unchargedGuestRuns.delete(mode);
+
+  if (options.free) {
+    if (!authenticated) continueAsGuest();
+    const access = authenticated ? 'authenticated' : 'guest';
+    track('activation_started', { ...analyticsProps, kind: 'arcade', mode, access });
+    return { allowed: true, token: null, access };
+  }
 
   if (!authenticated) {
     const state = readGuestRunState(mode);
@@ -66,7 +95,8 @@ export async function requestArcadeRun(
       return { allowed: false, token: null, access: 'blocked' };
     }
 
-    writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
+    if (options.chargeOnPlay) unchargedGuestRuns.add(mode);
+    else writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
     continueAsGuest();
     track('activation_started', { ...analyticsProps, kind: 'arcade', mode, access: 'guest' });
     return { allowed: true, token: null, access: 'guest' };

@@ -15,7 +15,7 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, asEndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
-  import { requestArcadeRun } from '$lib/arcadeSession';
+  import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { celebratePersonalBest } from '$lib/confetti';
@@ -489,6 +489,7 @@
   function onAnswer(guessedSafe: boolean | null) {
     if (!drill || phase !== 'question') return;
     stopTimer();
+    markArcadeRunPlayed('safe-or-blunder');
     totalCount++;
     answerLog = [...answerLog, {
       drillId: drill.id,
@@ -812,7 +813,11 @@
   // guest run, then opens auth; signed-in users keep the server quota path.
   async function fetchLeaderboardSession(): Promise<boolean> {
     sobSessionToken = null;
-    const access = await requestArcadeRun('safe-or-blunder', { onboarding: isOnboarding });
+    const access = await requestArcadeRun(
+      'safe-or-blunder',
+      { onboarding: isOnboarding },
+      { free: isOnboarding, chargeOnPlay: true },
+    );
     sobSessionToken = access.token;
     return !access.allowed;
   }
