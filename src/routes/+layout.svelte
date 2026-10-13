@@ -15,14 +15,17 @@
   import { get as getStore } from 'svelte/store';
   import { track, identify, trackLanding } from '$lib/analytics';
   import { initGoogleAnalytics } from '$lib/googleAnalytics';
+  import { initGA4Conversions } from '$lib/googleConversions';
   import '$lib/styles/theme.css';
 
   let { children } = $props();
 
   let unsubscribeAuth = () => {};
+  let unsubscribeGA4Conversions = () => {};
 
   onMount(() => {
     initGoogleAnalytics();
+    unsubscribeGA4Conversions = initGA4Conversions();
     trackLanding();
 
     // Daily streak toast — once per calendar day, only once there's an
@@ -67,6 +70,7 @@
 
   onDestroy(() => {
     unsubscribeAuth();
+    unsubscribeGA4Conversions();
   });
 
   // Routes a signed-out visitor should be able to read/browse without an
