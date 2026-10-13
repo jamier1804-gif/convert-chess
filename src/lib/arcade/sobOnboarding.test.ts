@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   SOB_ONBOARDING_POSITIONS,
   nextStepForCategory,
+  checkupWeakSpot,
+  premiumCourseForCategory,
   selectOnboardingDrills,
   shouldFinishSobRun,
 } from "./sobOnboarding";
@@ -52,5 +54,36 @@ describe("Safe or Blunder first-run onboarding", () => {
       "rule-of-the-square-box",
     );
     expect(nextStepForCategory("queen").href).toContain("queen-pawn-1");
+  });
+
+  it("picks the endgame type with the lowest check-up accuracy", () => {
+    expect(
+      checkupWeakSpot([
+        { category: "pawn", correct: true },
+        { category: "rook", correct: false },
+        { category: "pawn", correct: false },
+        { category: "rook", correct: false },
+        { category: "queen", correct: true },
+      ]),
+    ).toEqual({ category: "rook", correct: 0, total: 2 });
+  });
+
+  it("breaks accuracy ties by number of misses", () => {
+    expect(
+      checkupWeakSpot([
+        { category: "minor", correct: false },
+        { category: "pawn", correct: false },
+        { category: "pawn", correct: false },
+      ])?.category,
+    ).toBe("pawn");
+  });
+
+  it("reports no weak spot on a perfect check-up", () => {
+    expect(checkupWeakSpot([{ category: "pawn", correct: true }])).toBeNull();
+  });
+
+  it("only offers a Premium course where one exists", () => {
+    expect(premiumCourseForCategory("rook")?.href).toBe("/courses/rook-endgames");
+    expect(premiumCourseForCategory("pawn")).toBeNull();
   });
 });

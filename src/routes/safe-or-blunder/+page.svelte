@@ -13,11 +13,12 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme, playerRating, addRatingGain } from '$lib/stores/progress';
   import { recordSkillAttempt } from '$lib/skill/record';
-  import { classifyEndgame, asEndgameCategory } from '$lib/endgame/categories';
+  import { CATEGORY_LABEL, classifyEndgame, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
@@ -40,7 +41,9 @@
     SOB_ONBOARDING_POSITIONS,
     SOB_ONBOARDING_STORAGE_KEY,
     SOB_ONBOARDING_TIME,
+    checkupWeakSpot,
     nextStepForCategory,
+    premiumCourseForCategory,
     selectOnboardingDrills,
     shouldFinishSobRun,
   } from '$lib/arcade/sobOnboarding';
@@ -93,11 +96,15 @@
     drill: SobRow; // full drill so it can be replayed on the board in review
   }
   let runLog: RunEntry[] = [];
-  $: onboardingCategory = asEndgameCategory(
-    runLog.find((entry) => entry.outcome !== 'correct')?.drill.endgame_category
-      ?? runLog[0]?.drill.endgame_category,
-  ) ?? 'other';
-  $: onboardingNextStep = nextStepForCategory(onboardingCategory);
+  const entryCategory = (entry: RunEntry): EndgameCategory =>
+    asEndgameCategory(entry.drill.endgame_category) ?? classifyEndgame(entry.drill.fen);
+  $: weakSpot = checkupWeakSpot(
+    runLog.map((entry) => ({ category: entryCategory(entry), correct: entry.outcome === 'correct' })),
+  );
+  $: weakSpotCourse = weakSpot ? premiumCourseForCategory(weakSpot.category) : null;
+  $: onboardingNextStep = nextStepForCategory(
+    weakSpot?.category ?? (runLog[0] ? entryCategory(runLog[0]) : 'other'),
+  );
   // Every call and refutation move this run, for the leaderboard server to re-score.
   let answerLog: SobAnswerLog[] = [];
 
@@ -994,7 +1001,7 @@
           ]}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
-            ? ($currentUser ? 'Try the full challenge' : 'Create a free account to continue')
+            ? ($currentUser ? 'Try the full challenge' : 'Save my results for free')
             : 'Retry the check-up')
         : 'Play again'}
       primaryLoading={startingRun}
@@ -1019,9 +1026,22 @@
       <svelte:fragment slot="extra">
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           <div class="platform-reveal">
-            <strong>There's more to ConvertChess</strong>
-            <p>28 lessons, 5 practice modes and training built from your own games.</p>
-            <a href={onboardingNextStep.href}>Start with a free lesson: {onboardingNextStep.title} →</a>
+            {#if weakSpot}
+              <strong>Weak spot: {CATEGORY_LABEL[weakSpot.category]} ({weakSpot.correct}/{weakSpot.total} right)</strong>
+            {:else}
+              <strong>No weak spots this time</strong>
+            {/if}
+            {#if weakSpotCourse}
+              <p>{weakSpotCourse.body}</p>
+              <a
+                href={weakSpotCourse.href}
+                on:click={() => track('premium_upsell_clicked', { source: 'checkup_weak_spot', category: weakSpot?.category })}
+              >See the {weakSpotCourse.title} course →</a>
+              {#if !$isPremium}<span class="premium-tag">Premium</span>{/if}
+            {:else}
+              <p>ConvertChess has 28 lessons and 5 practice modes{weakSpot ? ' to fix it' : ' to keep you sharp'}.</p>
+              <a href={onboardingNextStep.href}>Start with a free lesson: {onboardingNextStep.title} →</a>
+            {/if}
           </div>
         {/if}
       </svelte:fragment>
@@ -1368,6 +1388,11 @@
   .platform-reveal strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
   .platform-reveal p { margin: 4px 0 10px; color: #a8a69e; font-size: 0.8rem; line-height: 1.45; }
   .platform-reveal a { color: var(--accent, #f5c542); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+  .premium-tag {
+    margin-left: 6px; padding: 2px 6px; border-radius: 5px; vertical-align: 1px;
+    color: #f5c542; background: rgba(245, 197, 66, 0.12);
+    font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  }
   .platform-reveal a:hover { text-decoration: underline; text-underline-offset: 2px; }
   .ro-review { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
   .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; text-align: left; }

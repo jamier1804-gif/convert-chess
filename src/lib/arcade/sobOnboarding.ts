@@ -83,3 +83,50 @@ const NEXT_STEP: Record<EndgameCategory, SobNextStep> = {
 export function nextStepForCategory(category: EndgameCategory): SobNextStep {
   return NEXT_STEP[category];
 }
+
+export interface CheckupWeakSpot {
+  category: EndgameCategory;
+  correct: number;
+  total: number;
+}
+
+/**
+ * The endgame type the player did worst on in the check-up: lowest accuracy,
+ * ties broken by more misses. Null when nothing was missed.
+ */
+export function checkupWeakSpot(
+  answers: readonly { category: EndgameCategory; correct: boolean }[],
+): CheckupWeakSpot | null {
+  const byCategory = new Map<EndgameCategory, CheckupWeakSpot>();
+  for (const { category, correct } of answers) {
+    const row = byCategory.get(category) ?? { category, correct: 0, total: 0 };
+    row.total++;
+    if (correct) row.correct++;
+    byCategory.set(category, row);
+  }
+  const missed = [...byCategory.values()].filter((r) => r.correct < r.total);
+  if (!missed.length) return null;
+  return missed.sort(
+    (a, b) =>
+      a.correct / a.total - b.correct / b.total ||
+      (b.total - b.correct) - (a.total - a.correct),
+  )[0];
+}
+
+/**
+ * Premium courses that teach a check-up weak spot directly. Categories
+ * without one fall back to the free lesson from nextStepForCategory().
+ */
+const PREMIUM_COURSE: Partial<Record<EndgameCategory, SobNextStep>> = {
+  rook: {
+    title: "Rook Endgames",
+    body: "The Rook Endgames course covers the key techniques: Lucena, Philidor, the seventh rank and passive defence.",
+    href: "/courses/rook-endgames",
+  },
+};
+
+export function premiumCourseForCategory(
+  category: EndgameCategory,
+): SobNextStep | null {
+  return PREMIUM_COURSE[category] ?? null;
+}

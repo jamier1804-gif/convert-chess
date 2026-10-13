@@ -8,7 +8,7 @@
 
   const promptTitle = () => {
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
-    if ($authPromptReason === 'training-continue') return 'Keep your training going';
+    if ($authPromptReason === 'training-continue') return 'Save your results';
     return 'Save your progress';
   };
 
@@ -17,7 +17,7 @@
       return 'Sign in to change your display name or profile picture and keep it synced across devices.';
     }
     if ($authPromptReason === 'training-continue') {
-      return 'Create a free account to save your progress, explore all five practice modes, and begin your interactive lessons.';
+      return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
     }
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };
