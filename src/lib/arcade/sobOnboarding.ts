@@ -54,27 +54,27 @@ export interface SobNextStep {
 
 const NEXT_STEP: Record<EndgameCategory, SobNextStep> = {
   pawn: {
-    title: "Build your pawn-ending foundation",
+    title: "Rule of the Square",
     body: "Learn the Rule of the Square, then come back and spot these decisions faster.",
     href: "/courses/pawn-endgame-fundamentals/rule-of-the-square-box/learn",
   },
   rook: {
-    title: "Make the board easier to read",
-    body: "Start with a guided free lesson, then apply the same calculation process here.",
+    title: "Rule of the Square",
+    body: "Most rook endings are decided by whether a passed pawn can be caught. Learn to count that in seconds.",
     href: "/courses/pawn-endgame-fundamentals/rule-of-the-square-box/learn",
   },
   minor: {
-    title: "Make the board easier to read",
-    body: "Start with a guided free lesson, then apply the same calculation process here.",
+    title: "Rule of the Square",
+    body: "Once the pieces come off, it is a pawn race. Learn to judge it in seconds.",
     href: "/courses/pawn-endgame-fundamentals/rule-of-the-square-box/learn",
   },
   queen: {
-    title: "Practise queen-versus-pawn decisions",
+    title: "Queen against a pawn",
     body: "Try a guided free lesson on stopping a runaway pawn with the queen.",
     href: "/courses/queen-vs-pawn-endgames/queen-pawn-1/learn",
   },
   other: {
-    title: "Turn the pattern into a technique",
+    title: "Rule of the Square",
     body: "Try a guided free lesson, then return and use the idea under pressure.",
     href: "/courses/pawn-endgame-fundamentals/rule-of-the-square-box/learn",
   },

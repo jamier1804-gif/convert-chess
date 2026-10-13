@@ -115,6 +115,12 @@
       {#if $$slots.actions}<slot name="actions" />{/if}
       <a class="result-back" href={backHref}>{backLabel}</a>
     </div>
+
+    <!-- Secondary detail (e.g. a per-drill review list) that shouldn't push
+         the actions below the fold on a phone. -->
+    {#if $$slots.after}
+      <div class="result-after"><slot name="after" /></div>
+    {/if}
   </div>
 </div>
 
@@ -134,6 +140,7 @@
     border-radius: 22px; padding: 34px 30px 26px;
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
   }
+  .result-after { width: 100%; margin-top: 16px; }
   .result-icon {
     width: 68px; height: 68px; border-radius: 18px; margin-bottom: 14px;
     display: flex; align-items: center; justify-content: center; color: var(--accent);

@@ -660,6 +660,16 @@
       outcome,
       drill,
     }];
+    // One row per position so drop-off inside a run can be located.
+    track('sob_answer', {
+      onboarding: isOnboarding,
+      position: runLog.length,
+      outcome,
+      is_safe: drill.is_safe,
+      category: drill.endgame_category ?? null,
+      difficulty: drill.difficulty ?? null,
+      time_left: timeLeft,
+    });
   }
 
   // ── End-of-run review: replay any logged drill on the board ──────
@@ -891,6 +901,11 @@
     await startRun();
   }
 
+  async function continueAsGuestFromCheckup() {
+    track('secondary_cta_clicked', { cta: 'guest_continue_from_checkup' });
+    await startFullRun();
+  }
+
   async function handleResultPrimary() {
     if (isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS) {
       if (!$currentUser) {
@@ -912,6 +927,7 @@
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
     try { isOnboarding = localStorage.getItem(SOB_ONBOARDING_STORAGE_KEY) !== '1'; } catch { isOnboarding = true; }
+    track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
     // Wait on the intro screen — the run starts from begin(), but its data can
     // arrive in parallel while the player reads the rules.
     prefetchedDrills = loadDrills();
@@ -989,6 +1005,8 @@
       <svelte:fragment slot="actions">
         {#if !isOnboarding}
           <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>
+        {:else if totalCount >= SOB_ONBOARDING_POSITIONS && !$currentUser}
+          <button type="button" class="result-secondary" disabled={startingRun} on:click={continueAsGuestFromCheckup}>Keep playing as a guest</button>
         {/if}
       </svelte:fragment>
       <svelte:fragment slot="extra">
@@ -1008,6 +1026,8 @@
             </div>
           </div>
         {/if}
+      </svelte:fragment>
+      <svelte:fragment slot="after">
         {#if runLog.length}
           <div class="ro-review">
             <span class="ro-review-title">This run · {correctCount}/{runLog.length} solved · tap to review</span>
