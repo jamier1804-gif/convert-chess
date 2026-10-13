@@ -33,13 +33,17 @@ describe('lesson challenge data', () => {
     for (const [lessonId, challenge] of Object.entries(file.challenges)) {
       describe(`${file.courseId}/${lessonId}`, () => {
         it('belongs to a real lesson, was verified, and uses the agreed modes', () => {
-          expect(course.learnLineIds).toContain(lessonId);
+          const lessonIds = course.learnLineIds?.length ? course.learnLineIds : course.lines.map((line) => line.id);
+          expect(lessonIds).toContain(lessonId);
           expect(challenge.lessonId).toBe(lessonId);
           expect(challenge.verified).toBe('tablebase');
           expect(challenge.items).toHaveLength(3);
           const modes = challenge.items.map((item) => item.kind);
           expect(modes).toContain('safe-or-blunder');
-          expect(modes).toContain('convert-it');
+          // At least one drill is played out against an opponent: Convert It,
+          // Mate Rush for checkmates, or Hold the Draw for lessons about
+          // defending.
+          expect(modes.some((kind) => kind === 'convert-it' || kind === 'mate-rush' || kind === 'hold-the-draw')).toBe(true);
           for (const kind of modes) expect(GAME_BY_KEY[kind]).toBeDefined();
           expect(new Set(challenge.items.map((item) => item.id)).size).toBe(challenge.items.length);
         });
@@ -59,6 +63,11 @@ describe('lesson challenge data', () => {
               }
               const after = new Chess(item.fen);
               after.move({ from: item.proposedMove.slice(0, 2), to: item.proposedMove.slice(2, 4), promotion: item.proposedMove[4] });
+              // A blunder that ends the game (stalemate) has nothing to punish.
+              if (after.isGameOver()) {
+                expect(item.refutation).toBeNull();
+                return;
+              }
               const replies = legalUcis(after.fen());
               expect(item.refutation).not.toBeNull();
               expect(item.refutation!.accepted.length).toBeGreaterThan(0);
@@ -69,12 +78,12 @@ describe('lesson challenge data', () => {
               return;
             }
             expect(toMove(item.fen)).toBe(item.learnerSide);
-            if (item.kind === 'convert-it') {
-              expect(item.result).toBe('win');
-              expect(item.maxLearnerMoves).toBeGreaterThan(0);
-            } else {
+            if (item.kind === 'hold-the-draw') {
               expect(item.result).toBe('draw');
               expect(item.surviveMoves).toBeGreaterThan(0);
+            } else {
+              expect(item.result).toBe('win');
+              expect(item.maxLearnerMoves).toBeGreaterThan(0);
             }
           });
         }

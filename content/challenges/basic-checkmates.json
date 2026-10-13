@@ -1,0 +1,187 @@
+{
+  "courseId": "basic-checkmates",
+  "challenges": {
+    "queen-rook-ladder": {
+      "lessonId": "queen-rook-ladder",
+      "title": "Queen and Rook — The Fast Ladder",
+      "intro": "Three drills on the queen and rook ladder.\nClimb fast, and never leave the king without a move.",
+      "items": [
+        {
+          "id": "qr-stalemate",
+          "kind": "safe-or-blunder",
+          "fen": "7k/8/6Q1/8/8/8/8/R6K w - - 0 1",
+          "prompt": "White plays Ra7, taking the seventh rank.\nSafe or blunder?",
+          "explanation": "Ra7 is stalemate: Black’s king has no square and is not in check.\nRa8 was mate straight away.",
+          "failText": "After Ra7, does Black have a legal move?\nIf not, and it isn’t check, it’s stalemate.",
+          "moverSide": "white",
+          "proposedMove": "a1a7",
+          "verdict": "blunder",
+          "refutation": null
+        },
+        {
+          "id": "qr-ladder-step",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/3k4/8/2R5/8/Q6K w - - 0 1",
+          "prompt": "White plays Qa4.\nSafe or blunder?",
+          "explanation": "Qa4 is a ladder step.\nThe queen takes the fourth rank and the rook guards the third, so Black’s king is pushed toward the edge.",
+          "failText": "Look at the queen and rook after Qa4.\nThey cover two ranks next to each other: that is the ladder.",
+          "moverSide": "white",
+          "proposedMove": "a1a4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "qr-mate-rush",
+          "kind": "mate-rush",
+          "fen": "8/8/8/3k4/8/8/2R5/Q6K w - - 0 1",
+          "prompt": "Mate the king with your queen and rook.\nClimb the ladder: one piece holds a rank while the other steps past it.",
+          "explanation": "Queen and rook took turns stepping up the board, so Black’s king was driven to the edge and mated.",
+          "failText": "That let the win slip, or stalemated Black’s king.\nKeep the ladder going and make sure Black always has a move.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "checkmate",
+          "maxLearnerMoves": 12
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "two-rook-ladder": {
+      "lessonId": "two-rook-ladder",
+      "title": "Two Rooks — The Ladder Mate",
+      "intro": "Three drills on the two-rook ladder.\nOne rook holds, the other climbs.",
+      "items": [
+        {
+          "id": "rr-stalemate",
+          "kind": "safe-or-blunder",
+          "fen": "7k/5R2/8/8/8/8/8/R6K w - - 0 1",
+          "prompt": "White plays Rg1, cutting off the g-file.\nSafe or blunder?",
+          "explanation": "Rg1 is stalemate: Black’s king has no square and is not in check.\nRa8 was mate straight away.",
+          "failText": "After Rg1, does Black have a legal move?\nIf not, and it isn’t check, it’s stalemate.",
+          "moverSide": "white",
+          "proposedMove": "a1g1",
+          "verdict": "blunder",
+          "refutation": null
+        },
+        {
+          "id": "rr-ladder-step",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/3k4/8/2R5/8/R6K w - - 0 1",
+          "prompt": "White plays Ra4.\nSafe or blunder?",
+          "explanation": "Ra4 is a ladder step.\nThe rooks now hold the third and fourth ranks, and Black’s king has to give ground.",
+          "failText": "Look at the two rooks after Ra4.\nThey cover two ranks next to each other: that is the ladder.",
+          "moverSide": "white",
+          "proposedMove": "a1a4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "rr-mate-rush",
+          "kind": "mate-rush",
+          "fen": "8/8/8/3k4/8/8/2R5/R6K w - - 0 1",
+          "prompt": "Mate the king with your two rooks.\nOne rook holds a rank while the other climbs past it.",
+          "explanation": "The rooks took turns climbing, one rank at a time, until Black’s king ran out of room.",
+          "failText": "That let the win slip, or stalemated Black’s king.\nKeep the rooks working together, out of reach of Black’s king.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "checkmate",
+          "maxLearnerMoves": 14
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "queen-shrink-the-box": {
+      "lessonId": "queen-shrink-the-box",
+      "title": "Queen Mate — Build the Box",
+      "intro": "Three drills on mating with the queen.\nShrink the box, then bring your king.",
+      "items": [
+        {
+          "id": "q-stalemate",
+          "kind": "safe-or-blunder",
+          "fen": "k7/8/1K6/8/8/8/8/2Q5 w - - 0 1",
+          "prompt": "White plays Qc7, shrinking the box to the corner.\nSafe or blunder?",
+          "explanation": "Qc7 is stalemate: Black’s king has no square and is not in check.\nQc8 was mate straight away.",
+          "failText": "After Qc7, does Black have a legal move?\nIf not, and it isn’t check, it’s stalemate.",
+          "moverSide": "white",
+          "proposedMove": "c1c7",
+          "verdict": "blunder",
+          "refutation": null
+        },
+        {
+          "id": "q-knight-away",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/4k3/8/8/8/8/3Q3K w - - 0 1",
+          "prompt": "White plays Qd4.\nSafe or blunder?",
+          "explanation": "Qd4 builds the box: the queen stands a knight’s move from Black’s king.\nFrom there it fences the king in without coming close enough to be taken.",
+          "failText": "Where does the queen stand after Qd4, compared with Black’s king?\nA knight’s move away is the box.",
+          "moverSide": "white",
+          "proposedMove": "d1d4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "q-mate-rush",
+          "kind": "mate-rush",
+          "fen": "8/8/8/2k5/8/8/6Q1/7K w - - 0 1",
+          "prompt": "Mate the king with your queen.\nShrink the box, then bring your king up to help.",
+          "explanation": "Your queen shrank the box, your king came up, and together they mated.",
+          "failText": "That let the win slip, or stalemated Black’s king.\nKeep the queen a knight’s move away, and bring your king before the final squeeze.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "checkmate",
+          "maxLearnerMoves": 20
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "rook-build-the-barrier": {
+      "lessonId": "rook-build-the-barrier",
+      "title": "Rook Mate — Build the Box",
+      "intro": "Three drills on mating with the rook.\nHold the barrier and walk your king forward.",
+      "items": [
+        {
+          "id": "r-hangs",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/4k3/2R5/3K4/8/8/8 w - - 0 1",
+          "prompt": "White plays Rf5.\nSafe or blunder?",
+          "explanation": "Rf5 puts the rook next to Black’s king with nothing guarding it: Kxf5, and it is a draw.\nKeep the rook away from the king, or guarded by your own king.",
+          "failText": "After Rf5, can Black’s king take the rook?\nWho protects it?",
+          "moverSide": "white",
+          "proposedMove": "c5f5",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "e6f5"
+            ],
+            "solution": "e6f5",
+            "failText": "The rook is unguarded: take it with Kxf5."
+          }
+        },
+        {
+          "id": "r-barrier",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/2k5/4R3/3K4/8/8/8 w - - 0 1",
+          "prompt": "White plays Rd5.\nSafe or blunder?",
+          "explanation": "Rd5 keeps the barrier: the rook still holds the fifth rank between the kings, and your king guards it.\nBlack’s king cannot cross.",
+          "failText": "After Rd5, can Black’s king cross the fifth rank?\nThe rook’s line between the kings is the barrier.",
+          "moverSide": "white",
+          "proposedMove": "e5d5",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "r-mate-rush",
+          "kind": "mate-rush",
+          "fen": "8/8/8/3k4/8/8/8/R3K3 w - - 0 1",
+          "prompt": "Mate the king with your rook.\nHold the barrier, bring your king forward, and squeeze one rank at a time.",
+          "explanation": "Your rook held the barrier while your king pushed, and the box shrank to the edge.",
+          "failText": "That let the win slip, or lost the rook.\nKeep the barrier, and use your king to push.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "checkmate",
+          "maxLearnerMoves": 40
+        }
+      ],
+      "verified": "tablebase"
+    }
+  }
+}

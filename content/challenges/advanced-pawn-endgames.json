@@ -1,0 +1,508 @@
+{
+  "courseId": "advanced-pawn-endgames",
+  "challenges": {
+    "pawn-draws-1": {
+      "lessonId": "pawn-draws-1",
+      "title": "Drawing King and Pawn Endings",
+      "intro": "Three drills on holding a king and pawn ending.\nGet in front of the pawn, and stay there.",
+      "items": [
+        {
+          "id": "off-the-file",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/8/3k4/3p4/3K4/8 w - - 0 1",
+          "prompt": "White plays Kc1.\nSafe or blunder?",
+          "explanation": "Kc1 steps off the pawn’s file.\nBlack answers Kc3, takes the opposition, and the pawn gets through.\nKd1, straight in front of the pawn, was the only move that held.",
+          "failText": "After Kc1, can Black’s king take the opposition?\nThe defending king belongs right in front of the pawn.",
+          "moverSide": "white",
+          "proposedMove": "d2c1",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "d4e3",
+              "d4c3"
+            ],
+            "solution": "d4c3",
+            "failText": "Take the opposition with Kc3.\nThen White’s king has to give way, and the pawn gets through."
+          }
+        },
+        {
+          "id": "in-front",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/8/5k2/5p2/8/6K1 w - - 0 1",
+          "prompt": "White plays Kf1, in front of the pawn.\nSafe or blunder?",
+          "explanation": "Kf1 holds the draw.\nFrom right in front of the pawn, White’s king can meet Black’s king whichever side it goes.\nKf2 holds too; the other moves lose.",
+          "failText": "The defending king belongs right in front of the pawn.\nThat is exactly where Kf1 goes.",
+          "moverSide": "white",
+          "proposedMove": "g1f1",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "get-in-front",
+          "kind": "hold-the-draw",
+          "fen": "8/8/8/8/2pk4/8/8/1K6 w - - 0 1",
+          "prompt": "You’re White, and it’s a draw.\nGet in front of the pawn and hold it.",
+          "explanation": "Kc2 got your king in front of the pawn.\nAfter that you met Black’s king with the opposition, and the pawn never got through.",
+          "failText": "That let Black’s king get in front of its pawn.\nKeep your king in front of the pawn, and face Black’s king when it comes forward.",
+          "learnerSide": "white",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "outflank-round-1": {
+      "lessonId": "outflank-round-1",
+      "title": "Going Round the King",
+      "intro": "Three drills on going round the enemy king.\nHead for the target, not for the king.",
+      "items": [
+        {
+          "id": "blocking-is-too-slow",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/1p6/1P1K4/8/2k5/8/8 w - - 0 1",
+          "prompt": "White plays Ke5, stepping back to block Black’s king.\nSafe or blunder?",
+          "explanation": "Ke5 blocks nothing: Black’s king walks to b4 and takes the b5 pawn.\nKc6 was the only win: go round Black’s king and win the b6 pawn first.",
+          "failText": "Look at what Black’s king is heading for.\nBlocking its path is too slow; going round wins.",
+          "moverSide": "white",
+          "proposedMove": "d5e5",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "c3b4",
+              "c3c4",
+              "c3b3"
+            ],
+            "solution": "c3b4",
+            "failText": "Go after White’s pawn.\nKb4 attacks b5."
+          }
+        },
+        {
+          "id": "round-the-other-side",
+          "kind": "safe-or-blunder",
+          "fen": "2K5/8/1p1k4/1P6/8/8/8/8 w - - 0 1",
+          "prompt": "White plays Kb7.\nSafe or blunder?",
+          "explanation": "Kb7 is the only winning move.\nIt goes round Black’s king and attacks b6 from the other side.",
+          "failText": "Kb7 heads for the target, not for Black’s king.\nThat is exactly what going round means.",
+          "moverSide": "white",
+          "proposedMove": "c8b7",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "go-round-and-win",
+          "kind": "convert-it",
+          "fen": "8/8/1p3k2/1P6/4K3/8/8/8 w - - 0 1",
+          "prompt": "You’re winning.\nGo round Black’s king, win the b6 pawn, then promote.",
+          "explanation": "Kd5 headed round to the queenside instead of facing Black’s king.\nOnce b6 fell, your king led the b-pawn home.",
+          "failText": "That let Black’s king get back to defend.\nGo round it, toward the pawn, not straight at it.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 40
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "triangulation-tempo-1": {
+      "lessonId": "triangulation-tempo-1",
+      "title": "Triangulation",
+      "intro": "Three drills on triangulation.\nSometimes the long way round hands the move to your opponent.",
+      "items": [
+        {
+          "id": "right-square-wrong-time",
+          "kind": "safe-or-blunder",
+          "fen": "8/5k2/8/4P3/4P3/5K2/8/8 w - - 0 1",
+          "prompt": "White plays Kf4.\nSafe or blunder?",
+          "explanation": "Kf4 goes straight to the right square at the wrong moment: Black answers Ke6 and holds.\nWhite needed to lose a move first: Kg4, Kg3 and Kf3 bring back the same position with Black to move.",
+          "failText": "Kf4 looks like progress.\nAsk whether Black has a reply that holds.",
+          "moverSide": "white",
+          "proposedMove": "f3f4",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "f7e6"
+            ],
+            "solution": "f7e6",
+            "failText": "Only one move holds: Ke6, right in front of the pawns."
+          }
+        },
+        {
+          "id": "long-way-round",
+          "kind": "safe-or-blunder",
+          "fen": "8/2k5/8/3P4/3P4/2K5/8/8 w - - 0 1",
+          "prompt": "White plays Kb4, a sidestep instead of heading straight up the board.\nSafe or blunder?",
+          "explanation": "Kb4 wins.\nIt starts a triangle: after Kb4, Kc4 and Kc3, White’s king can be back where it started with Black to move.",
+          "failText": "Count the moves, not just the squares.\nThe long way round can hand the move to your opponent.",
+          "moverSide": "white",
+          "proposedMove": "c3b4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "lose-a-move",
+          "kind": "convert-it",
+          "fen": "8/8/6p1/8/5P2/4k1K1/6P1/8 w - - 0 1",
+          "prompt": "You’re winning, but only if you lose a move.\nUse your king to hand Black the move, then win.",
+          "explanation": "Kg4 started the triangle: your king could come back to g3 with Black to move.\nFrom then on Black had to give way, and your pawns went through.",
+          "failText": "That let the win slip.\nThere are no pawn moves to spare here: lose the move with your king.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 40
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "king-sixth-1": {
+      "lessonId": "king-sixth-1",
+      "title": "The Sixth-Rank Rule",
+      "intro": "Three drills on the sixth-rank rule.\nKing on the sixth, ahead of its pawn, wins.",
+      "items": [
+        {
+          "id": "push-too-soon",
+          "kind": "safe-or-blunder",
+          "fen": "8/4k3/8/2K5/3P4/8/8/8 w - - 0 1",
+          "prompt": "White plays d5.\nSafe or blunder?",
+          "explanation": "d5 pushes too soon: Black’s king gets in front of the pawn and draws.\nKc6 was the only win: with the king on the sixth rank ahead of the pawn, White wins whoever is to move.",
+          "failText": "Where does White’s king belong: ahead of the pawn or behind it?",
+          "moverSide": "white",
+          "proposedMove": "d4d5",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "e7d7"
+            ],
+            "solution": "e7d7",
+            "failText": "Get your king in front of the pawn with Kd7."
+          }
+        },
+        {
+          "id": "back-to-the-sixth",
+          "kind": "safe-or-blunder",
+          "fen": "8/6K1/4k3/8/8/5P2/8/8 w - - 0 1",
+          "prompt": "White plays Kg6, stepping back down the board.\nSafe or blunder?",
+          "explanation": "Kg6 is the only winning move.\nOn the sixth rank, beside the f-pawn’s path, White’s king wins whoever is to move.",
+          "failText": "Stepping back can be progress.\nWhere is the king on the sixth rank, ahead of its pawn?",
+          "moverSide": "white",
+          "proposedMove": "g7g6",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "sixth-and-home",
+          "kind": "convert-it",
+          "fen": "8/3K4/6k1/8/8/5P2/8/8 w - - 0 1",
+          "prompt": "You’re winning.\nGet your king to the sixth rank ahead of the pawn, and the rest follows.",
+          "explanation": "Ke6 put the king on the sixth rank ahead of the pawn.\nFrom there it wins whoever is to move, and the pawn walked home.",
+          "failText": "That let Black’s king get in front of the pawn.\nThe king belongs on the sixth rank, ahead of the pawn.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 30
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "corresponding-squares-1": {
+      "lessonId": "corresponding-squares-1",
+      "title": "Related Squares",
+      "intro": "Three drills on related squares.\nTake your square at the moment your opponent has to move.",
+      "items": [
+        {
+          "id": "wrong-side",
+          "kind": "safe-or-blunder",
+          "fen": "8/4K3/4p3/3kP3/8/8/8/8 w - - 0 1",
+          "prompt": "White plays Kd7, attacking e6 from the other side.\nSafe or blunder?",
+          "explanation": "Kd7 attacks e6 but leaves e5 unguarded: Black takes it and wins.\nKf6 was the only win: from f6 the king guards e5 and attacks e6, and Black, on the related square d5, has to move and give way.",
+          "failText": "Look at e5 after Kd7.\nWho guards it?",
+          "moverSide": "white",
+          "proposedMove": "e7d7",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "d5e5"
+            ],
+            "solution": "d5e5",
+            "failText": "White’s e5 pawn has no defender now.\nTake it with Kxe5."
+          }
+        },
+        {
+          "id": "take-your-square",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/2K1p3/4Pk2/8/8/8/8 w - - 0 1",
+          "prompt": "White plays Kd6.\nSafe or blunder?",
+          "explanation": "Kd6 is the only winning move.\nIt attacks e6 and guards e5, and Black’s king on f5 is on the related square: it has to move and give way.",
+          "failText": "After Kd6, Black is the one who has to move.\nCan Black’s king keep guarding e6?",
+          "moverSide": "white",
+          "proposedMove": "c6d6",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "related-and-home",
+          "kind": "convert-it",
+          "fen": "8/1k6/4p3/4P3/1K6/8/8/8 w - - 0 1",
+          "prompt": "You’re winning.\nWin the fight for the key squares, take e6, then promote.",
+          "explanation": "Kb5 took the right square with Black to move.\nEach time Black had to give way, your king stepped closer to e6, and the e-pawn went through.",
+          "failText": "That let Black’s king take its related square first.\nMove to your square when it leaves Black to move.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 40
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "shoulder-check-1": {
+      "lessonId": "shoulder-check-1",
+      "title": "Body-Checking the King",
+      "intro": "Three drills on body-checking.\nPut your king in the other king’s way.",
+      "items": [
+        {
+          "id": "push-and-get-caught",
+          "kind": "safe-or-blunder",
+          "fen": "8/5K2/8/8/2P2k2/8/8/8 w - - 0 1",
+          "prompt": "White plays c5.\nSafe or blunder?",
+          "explanation": "c5 lets Black’s king run straight to the pawn: it is inside the square.\nKe6 was the only win: it stands in the king’s path, and the detour costs Black the race.",
+          "failText": "Black’s king is inside the pawn’s square.\nThe only way to win is to get in its way.",
+          "moverSide": "white",
+          "proposedMove": "c4c5",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "f4e5"
+            ],
+            "solution": "f4e5",
+            "failText": "Head straight for the pawn.\nKe5 is on the way to catching it."
+          }
+        },
+        {
+          "id": "step-in-the-way",
+          "kind": "safe-or-blunder",
+          "fen": "8/6K1/8/8/2P3k1/8/8/8 w - - 0 1",
+          "prompt": "White plays Kf6, instead of pushing the pawn.\nSafe or blunder?",
+          "explanation": "Kf6 is the only winning move.\nBlack’s king is inside the pawn’s square, but Kf6 blocks its path, and the detour is too slow.",
+          "failText": "Black’s king is inside the square, so pushing does not win.\nWhat does Kf6 do to its path?",
+          "moverSide": "white",
+          "proposedMove": "g7f6",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "shoulder-and-run",
+          "kind": "convert-it",
+          "fen": "8/4K3/8/8/2P1k3/8/8/8 w - - 0 1",
+          "prompt": "You’re winning, even though Black’s king is inside the square.\nGet in its way, then promote.",
+          "explanation": "Kd6 stood in Black’s path, so its king had to go round.\nThat detour gave your pawn the time it needed.",
+          "failText": "That let Black’s king walk straight to the pawn.\nKeep your king between Black’s king and the pawn’s path.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 20
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "connected-pawns-1": {
+      "lessonId": "connected-pawns-1",
+      "title": "Pawns That Guard Each Other",
+      "intro": "Three drills on connected passed pawns.\nThey guard each other, so your king is free.",
+      "items": [
+        {
+          "id": "out-of-the-pair",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/p7/5kP1/5P2/5K2/8/8 w - - 0 1",
+          "prompt": "White plays g6.\nSafe or blunder?",
+          "explanation": "g6 steps out of the pair: the f4 pawn no longer guards it, and Black’s king takes it.\nAs a pair, the pawns guarded each other, and White’s king was free to stop the a-pawn.",
+          "failText": "Which white pawn guards g6?\nConnected pawns only guard each other while they stay a pair.",
+          "moverSide": "white",
+          "proposedMove": "g5g6",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "f5g6"
+            ],
+            "solution": "f5g6",
+            "failText": "Nothing guards the pawn on g6.\nTake it with Kxg6."
+          }
+        },
+        {
+          "id": "leave-them",
+          "kind": "safe-or-blunder",
+          "fen": "8/4K3/p5k1/6P1/5P2/8/8/8 w - - 0 1",
+          "prompt": "White plays Kd6, leaving the pawns next to Black’s king.\nSafe or blunder?",
+          "explanation": "Kd6 wins.\nBlack’s king cannot take g5, because the f4 pawn guards it, so the pawns look after themselves.\nWhite’s king is free to go after the a-pawn.",
+          "failText": "Can Black’s king take g5?\nLook at which pawn guards it.",
+          "moverSide": "white",
+          "proposedMove": "e7d6",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "king-goes-shopping",
+          "kind": "convert-it",
+          "fen": "8/8/p7/5kP1/5P2/4K3/8/8 w - - 0 1",
+          "prompt": "You’re winning.\nYour pawns guard each other, so use your king: stop the a-pawn, then promote.",
+          "explanation": "Your pawns guarded each other the whole time.\nThat left your king free to deal with the a-pawn, and then the pawns went through.",
+          "failText": "That let the win slip.\nKeep the pawns as a pair, and let your king do the other job.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 40
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "rook-pawn-draws-1": {
+      "lessonId": "rook-pawn-draws-1",
+      "title": "The Rook-Pawn Corner",
+      "intro": "Three drills against a rook pawn.\nHead for the corner in front of it.",
+      "items": [
+        {
+          "id": "wrong-way",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/8/6kp/3K4/8/8 w - - 0 1",
+          "prompt": "White plays Ke3, facing Black’s king.\nSafe or blunder?",
+          "explanation": "Ke3 does not head for the corner.\nBlack answers Kg3, gets there first, and the h-pawn runs through.\nKe2, toward f1 and the corner, was the only move that held.",
+          "failText": "Against a rook pawn, the defending king wants the corner.\nDoes Ke3 get there in time?",
+          "moverSide": "white",
+          "proposedMove": "d3e3",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "g4g3"
+            ],
+            "solution": "g4g3",
+            "failText": "Race for the corner first.\nKg3 keeps White’s king out of g1 and h1."
+          }
+        },
+        {
+          "id": "toward-the-corner",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/7k/3K3p/8/8/8 w - - 0 1",
+          "prompt": "White plays Ke3.\nSafe or blunder?",
+          "explanation": "Ke3 is the only move that holds.\nIt heads for f2 and the corner, where White’s king cannot be driven out of the h-pawn’s way.",
+          "failText": "Against a rook pawn, the defending king wants the corner.\nKe3 is the fastest way there.",
+          "moverSide": "white",
+          "proposedMove": "d4e3",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "race-to-the-corner",
+          "kind": "hold-the-draw",
+          "fen": "8/8/8/8/5k1p/3K4/8/8 w - - 0 1",
+          "prompt": "You’re White, and it’s a draw.\nGet to the corner in front of the h-pawn and stay there.",
+          "explanation": "Ke2 headed straight for the corner.\nOnce your king reached it, Black could never drive it out, and the h-pawn never got through.",
+          "failText": "That let Black’s king get between yours and the corner.\nHead for f1, g1 and h1 by the shortest route.",
+          "learnerSide": "white",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "reti-1": {
+      "lessonId": "reti-1",
+      "title": "Réti’s Double Threat",
+      "intro": "Three drills on Réti’s idea.\nMove the king so every step chases both goals.",
+      "items": [
+        {
+          "id": "run-and-lose",
+          "kind": "safe-or-blunder",
+          "fen": "K7/8/5P1k/p7/8/8/8/8 w - - 0 1",
+          "prompt": "White plays f7, racing the pawn.\nSafe or blunder?",
+          "explanation": "f7 runs into Kg7, and Black’s a-pawn then promotes.\nKb7 was the only draw: it heads for Black’s pawn and for f8 at the same time, so Black cannot stop both.",
+          "failText": "Black’s king is close enough to stop the f-pawn.\nThe saving idea uses White’s king, not the pawn.",
+          "moverSide": "white",
+          "proposedMove": "f6f7",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "h6g7"
+            ],
+            "solution": "h6g7",
+            "failText": "Stop the f-pawn first.\nKg7 guards f8 and takes the pawn next."
+          }
+        },
+        {
+          "id": "both-at-once",
+          "kind": "safe-or-blunder",
+          "fen": "8/1k6/3P4/p7/8/6K1/8/8 w - - 0 1",
+          "prompt": "White plays Kf4.\nSafe or blunder?",
+          "explanation": "Kf4 is the only move that draws.\nIt gets closer to Black’s a-pawn and closer to supporting the d-pawn at the same time.",
+          "failText": "Count both races: can one king move help in both?",
+          "moverSide": "white",
+          "proposedMove": "g3f4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "keep-both-threats",
+          "kind": "hold-the-draw",
+          "fen": "2k5/8/3P4/p5K1/8/8/8/8 w - - 0 1",
+          "prompt": "You’re White, and it’s a draw.\nUse your king to chase Black’s pawn and support yours at the same time.",
+          "explanation": "Kf6 headed for both goals at once.\nBlack could not stop your d-pawn and save the a-pawn, so the draw held.",
+          "failText": "That let one of the threats go.\nKeep moving your king toward both pawns at once.",
+          "learnerSide": "white",
+          "result": "draw",
+          "surviveMoves": 8,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "outside-passer-1": {
+      "lessonId": "outside-passer-1",
+      "title": "The Distant Passer",
+      "intro": "Three drills on the distant passer.\nUse it as a decoy, then win on the other side.",
+      "items": [
+        {
+          "id": "too-early",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/2K5/2p3p1/P1k3P1/8/8/8 w - - 0 1",
+          "prompt": "White plays Kd6, heading for the g-pawn.\nSafe or blunder?",
+          "explanation": "Kd6 leaves the a-pawn behind: Black’s king takes it with Kb4.\na5 was the only win: push the distant passer first, so Black’s king has to chase it.",
+          "failText": "What happens to the a-pawn if White’s king walks away?\nThe distant passer is a decoy: use it first.",
+          "moverSide": "white",
+          "proposedMove": "c6d6",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "c4b4"
+            ],
+            "solution": "c4b4",
+            "failText": "Take the a-pawn: Kb4 goes straight for it."
+          }
+        },
+        {
+          "id": "push-the-decoy",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/2K5/2p2p2/P1k2P2/8/8/8 w - - 0 1",
+          "prompt": "White plays a5.\nSafe or blunder?",
+          "explanation": "a5 is the only winning move.\nBlack’s king has to chase the pawn, and while it does, White’s king has time to win the pawns on the other side.",
+          "failText": "The a-pawn is far from everything else.\nPushing it makes Black’s king choose: chase it, or defend.",
+          "moverSide": "white",
+          "proposedMove": "a4a5",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "decoy-then-win",
+          "kind": "convert-it",
+          "fen": "8/8/2K5/2p4p/P1k4P/8/8/8 w - - 0 1",
+          "prompt": "You’re winning.\nUse the a-pawn as a decoy, win the pawns on the other side, then promote.",
+          "explanation": "a5 sent Black’s king after the a-pawn.\nYour king used that time to win Black’s pawns, and a new passed pawn went through.",
+          "failText": "That let the win slip.\nPush the distant passer first; your king works while Black chases it.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 40
+        }
+      ],
+      "verified": "tablebase"
+    }
+  }
+}

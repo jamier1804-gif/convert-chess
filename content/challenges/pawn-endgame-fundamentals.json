@@ -104,6 +104,261 @@
         }
       ],
       "verified": "tablebase"
+    },
+    "distant-opposition-1": {
+      "lessonId": "distant-opposition-1",
+      "title": "Distant Opposition",
+      "intro": "Three drills on the distant opposition.\nCount the squares between the kings.",
+      "items": [
+        {
+          "id": "in-front-is-not-enough",
+          "kind": "safe-or-blunder",
+          "fen": "8/2k5/8/8/8/2PK4/8/8 b - - 0 1",
+          "prompt": "Black plays Kc6.\nSafe or blunder?",
+          "explanation": "Kc6 stands in front of the pawn, so it looks solid.\nBut White answers Kc4, taking the opposition, and Black has to give way.\nKd7 was the only move that held: it keeps the distant opposition, with three squares between the kings.",
+          "failText": "Count the squares between the kings after Kc6.\nWhite’s king can step straight into the opposition.",
+          "moverSide": "black",
+          "proposedMove": "c7c6",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "d3c4"
+            ],
+            "solution": "d3c4",
+            "failText": "That gives Black’s king time to take the opposition back.\nStep in front of it with Kc4, and Black has to give way."
+          }
+        },
+        {
+          "id": "take-it-from-afar",
+          "kind": "convert-it",
+          "fen": "8/2k5/8/8/8/8/1K2P3/8 w - - 0 1",
+          "prompt": "You’re winning.\nTake the distant opposition first, then bring the pawn home.",
+          "explanation": "Kc3 took the distant opposition: three squares between the kings, with Black to move.\nFrom then on, your king kept Black’s king out and escorted the pawn.",
+          "failText": "That let Black’s king take the opposition, and the win slipped away.\nWhen the kings face each other, leave Black to move with an odd number of squares between them.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 40
+        },
+        {
+          "id": "hold-from-afar",
+          "kind": "hold-the-draw",
+          "fen": "8/8/6k1/8/8/8/3P1K2/8 b - - 0 1",
+          "prompt": "You’re Black, and it’s a draw.\nHold it: take the distant opposition before White’s king comes closer.",
+          "explanation": "Kf6 took the distant opposition, three squares from White’s king.\nAfter that, you met every step White’s king took, so it never got through.",
+          "failText": "That let White’s king get past.\nWhen the kings face each other, keep an odd number of squares between them, with White to move.",
+          "learnerSide": "black",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "pawn-breakthroughs": {
+      "lessonId": "pawn-breakthroughs",
+      "title": "Pawn Breakthroughs",
+      "intro": "Three drills on breaking through.\nSometimes giving a pawn away is the only way to win.",
+      "items": [
+        {
+          "id": "locked-instead",
+          "kind": "safe-or-blunder",
+          "fen": "3k4/6p1/8/6PP/8/8/8/K7 w - - 0 1",
+          "prompt": "White plays g6.\nSafe or blunder?",
+          "explanation": "g6 locks the pawns instead of breaking through.\nBlack’s king has time to walk over and round them up.\nh6 was the win: after gxh6, gxh6 leaves White a passed h-pawn that Black’s king cannot catch.",
+          "failText": "After g6, neither white pawn is passed.\nAsk whether Black’s king can get there in time.",
+          "moverSide": "white",
+          "proposedMove": "g5g6",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "d8e8",
+              "d8e7"
+            ],
+            "solution": "d8e7",
+            "failText": "Your king needs to head for the pawns.\nThey are locked, so it has time to round them up."
+          }
+        },
+        {
+          "id": "right-sacrifice",
+          "kind": "safe-or-blunder",
+          "fen": "8/6p1/3k4/6PP/8/8/8/K7 w - - 0 1",
+          "prompt": "White plays h6, giving a pawn away.\nSafe or blunder?",
+          "explanation": "h6 is the only winning move.\nAfter gxh6, gxh6 leaves White a passed h-pawn, and Black’s king is too far away to catch it.\nIf Black doesn’t take and plays g6, h7 runs through instead.",
+          "failText": "Count what happens after gxh6 and gxh6.\nWhite’s new h-pawn is passed. Can Black’s king catch it?",
+          "moverSide": "white",
+          "proposedMove": "h5h6",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "break-through",
+          "kind": "convert-it",
+          "fen": "8/4p3/8/3PP3/4k3/8/8/K7 w - - 0 1",
+          "prompt": "You’re winning, even with Black’s king next to your pawns.\nBreak through and promote.",
+          "explanation": "d6 broke through: whichever way Black took, one of your pawns was left passed.\nBlack’s king could not deal with it in time.",
+          "failText": "That gave Black’s king time to win your pawns.\nOffer one pawn to clear a path for the other.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 15
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "creating-passed-pawn-1": {
+      "lessonId": "creating-passed-pawn-1",
+      "title": "Creating a Passed Pawn",
+      "intro": "Three drills on turning two pawns against one into a passed pawn.\nDon’t let one pawn freeze two.",
+      "items": [
+        {
+          "id": "frozen",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/k7/2p5/8/8/1PP5/K7 w - - 0 1",
+          "prompt": "White plays c3.\nSafe or blunder?",
+          "explanation": "c3 lets Black play c4, and one black pawn now freezes both of White’s.\nb3 was the only winning move: it guards c4 first, so Black’s pawn can never get there.",
+          "failText": "After c3, where can Black’s c-pawn go?\nOne advanced pawn can hold back two if you let it.",
+          "moverSide": "white",
+          "proposedMove": "c2c3",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "a6b6",
+              "a6b5",
+              "c5c4"
+            ],
+            "solution": "c5c4",
+            "failText": "Freeze White’s pawns with c4.\nThen one black pawn holds back two white ones."
+          }
+        },
+        {
+          "id": "guard-first",
+          "kind": "convert-it",
+          "fen": "8/8/7k/5p2/8/8/5PP1/7K w - - 0 1",
+          "prompt": "You’re winning.\nTurn your two pawns against one into a passed pawn, then promote it.",
+          "explanation": "g3 guarded f4 first, so Black’s pawn could never freeze yours.\nAfter that you could make contact and create a passed pawn.",
+          "failText": "That let Black’s f-pawn freeze your pawns, or swap one of them off.\nGuard the square in front of Black’s pawn before you push.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 50
+        },
+        {
+          "id": "freeze-them",
+          "kind": "hold-the-draw",
+          "fen": "8/2k5/8/4p3/8/4P3/3P4/2K5 b - - 0 1",
+          "prompt": "You’re Black, and it’s a draw.\nOne pawn against two: don’t let White create a passed pawn.",
+          "explanation": "e4 froze White’s pawns: one black pawn holds back two.\nAfter that, your king only had to stay close to them.",
+          "failText": "That gave White time to create a passed pawn.\nPush to e4, where your pawn holds back both of White’s.",
+          "learnerSide": "black",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "promoting-passed-pawn-1": {
+      "lessonId": "promoting-passed-pawn-1",
+      "title": "Promoting a Passed Pawn",
+      "intro": "Three drills on promoting a passed pawn.\nKing first, pawn second.",
+      "items": [
+        {
+          "id": "runs-too-early",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/1k1P4/8/2K5/8/8 w - - 0 1",
+          "prompt": "White plays d6.\nSafe or blunder?",
+          "explanation": "d6 runs too early.\nBlack’s king reaches c6 and gets in front of the pawn, and White’s king is too far back to help.\nKd4, king first, was the only winning move.",
+          "failText": "After d6, can Black’s king get in front of the pawn?\nA pawn that runs alone gets caught.",
+          "moverSide": "white",
+          "proposedMove": "d5d6",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "b5b6",
+              "b5c6"
+            ],
+            "solution": "b5c6",
+            "failText": "Your king can get in front of the pawn.\nStep across with Kc6."
+          }
+        },
+        {
+          "id": "king-leads",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/3P1k2/8/K7/8/8 w - - 0 1",
+          "prompt": "White plays Kb4 instead of pushing the pawn.\nSafe or blunder?",
+          "explanation": "Kb4 is the only winning move.\nPushing d6 at once lets Black’s king reach e6, right beside the pawn’s path.\nWith White’s king coming up, the pawn can advance later with an escort.",
+          "failText": "Try the push in your head: after d6, Black’s king reaches e6.\nThe king has to come first.",
+          "moverSide": "white",
+          "proposedMove": "a3b4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "escort",
+          "kind": "convert-it",
+          "fen": "8/8/8/8/1k3P2/8/8/3K4 w - - 0 1",
+          "prompt": "You’re winning.\nGet your king ready before the pawn runs, then promote it.",
+          "explanation": "Ke2 brought the king toward the pawn first.\nWith the king escorting it, Black’s king could not stop the pawn.",
+          "failText": "That let Black’s king catch the pawn.\nThe king leads, and the pawn follows.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 30
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "pawn-race-1": {
+      "lessonId": "pawn-race-1",
+      "title": "Pawn Race",
+      "intro": "Three drills on pawn races.\nCount the whole race: whose queen comes first, and with check?",
+      "items": [
+        {
+          "id": "chasing",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/1k3P2/4K3/8/p7/8/8 b - - 0 1",
+          "prompt": "Black plays Kc7, going after the f-pawn.\nSafe or blunder?",
+          "explanation": "Kc7 throws Black’s win away.\nRacing with a2 wins: Black queens first, and a1=Q comes with check to White’s king on e5.\nAfter Kc7, White races too and is in time.",
+          "failText": "Count the race before chasing.\nIf Black pushes now, whose queen arrives first, and does it come with check?",
+          "moverSide": "black",
+          "proposedMove": "b6c7",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "f6f7",
+              "e5e6"
+            ],
+            "solution": "f6f7",
+            "failText": "Race your own pawn.\nf7 gets your queen there in time."
+          }
+        },
+        {
+          "id": "queen-with-check",
+          "kind": "convert-it",
+          "fen": "8/8/8/1P6/5kp1/8/8/K7 w - - 0 1",
+          "prompt": "You’re winning the race.\nCount it, push, and promote.",
+          "explanation": "Pushing at once won the race.\nIf Black races too, b8=Q comes with check to the king on f4, and Black never gets to promote.",
+          "failText": "That gave Black’s pawn the extra move it needed.\nIn a race, every move counts: push.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 8
+        },
+        {
+          "id": "race-in-time",
+          "kind": "hold-the-draw",
+          "fen": "8/8/2P2k2/8/8/7p/8/K7 w - - 0 1",
+          "prompt": "You’re White, and it’s a draw, but only if you race now.\nPush, and get your queen in time.",
+          "explanation": "c7 raced at once, so your queen arrived in time to hold the draw.\nAny king move would have let Black’s pawn queen first.",
+          "failText": "That gave Black’s pawn a free move, and it queens first.\nIn a race, push.",
+          "learnerSide": "white",
+          "result": "draw",
+          "surviveMoves": 2,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
     }
   }
 }

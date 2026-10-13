@@ -35,21 +35,27 @@ export interface SafeOrBlunderItem extends ItemBase {
   // Computed by the build: does the proposed move change the result?
   verdict: 'safe' | 'blunder';
   // Only for a blunder: the refuting side's moves that punish it (all of
-  // them, computed by the build) and the one "Show me" draws.
+  // them, computed by the build) and the one "Show me" draws. Null for a
+  // safe move, and for a blunder that ends the game outright (stalemate).
   refutation: { accepted: string[]; solution: string; failText: string } | null;
 }
 
 // Convert It: you're winning — play it out against a perfect defender. One
 // move that lets the win slip ends the attempt; retry from just before it.
+// Mate Rush is the same mechanic for the checkmate lessons: mate a lone king
+// that defends as long as possible (goal is always 'checkmate'), within a
+// move cap that only efficient technique fits.
 export interface ConvertItem extends ItemBase {
-  kind: 'convert-it';
+  kind: 'convert-it' | 'mate-rush';
   learnerSide: Side;
   // Always 'win'. Computed by the build.
   result: ChallengeResult;
-  // promote — promote with the win intact (the lesson's goal for pawn
-  //           endings; mating with the new queen is another lesson's skill)
+  // promote   — promote with the win intact (the lesson's goal for pawn
+  //             endings; mating with the new queen is another lesson's skill)
+  // bare-king — win the opponent's last pawn or piece with the win intact
+  //             (queen against pawn: the mate itself is another lesson)
   // checkmate — deliver mate, as in the arcade mode
-  goal: 'promote' | 'checkmate';
+  goal: 'promote' | 'bare-king' | 'checkmate';
   // Safety cap: reaching it without the goal means no progress was made.
   maxLearnerMoves: number;
 }

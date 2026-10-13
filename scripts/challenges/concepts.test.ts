@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   squareVerdict,
   kingsInDirectOpposition,
+  kingsInDistantOpposition,
   withOtherSideToMove,
   attackerKingFarAwayCandidates,
   fenAfter,
@@ -43,6 +44,14 @@ describe('opposition geometry', () => {
     expect(kingsInDirectOpposition('8/8/8/2k1K3/8/8/4P3/8 b - - 0 1')).toBe(true);
     expect(kingsInDirectOpposition('8/8/3k4/8/2K5/3P4/8/8 w - - 0 1')).toBe(false);
     expect(kingsInDirectOpposition('3k4/8/8/8/3K4/3P4/8/8 b - - 0 1')).toBe(false);
+  });
+
+  it('recognises distant opposition: three or five squares between', () => {
+    expect(kingsInDistantOpposition('8/3k4/8/8/8/2PK4/8/8 w - - 0 1')).toBe(true); // d7-d3
+    expect(kingsInDistantOpposition('8/3k4/8/8/8/8/2P5/3K4 w - - 0 1')).toBe(true); // d7-d1: five between
+    expect(kingsInDistantOpposition('3k4/8/8/8/8/8/2P5/3K4 w - - 0 1')).toBe(false); // d8-d1: six between
+    expect(kingsInDistantOpposition('8/8/4k3/8/4K3/4P3/8/8 b - - 0 1')).toBe(false); // direct
+    expect(kingsInDistantOpposition('8/2k5/8/8/8/2PK4/8/8 b - - 0 1')).toBe(false); // not on a line
   });
 
   it('flips the side to move and plays moves without throwing', () => {

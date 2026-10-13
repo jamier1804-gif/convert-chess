@@ -54,3 +54,6 @@ scripts/courses/.coachcache.json
 # and committed; the venv itself is local, throwaway, and platform-specific.
 verify/legality/.venv/
 __pycache__/
+
+# Lesson Challenge position-search scratch tools (not part of the build)
+scripts/challenges/.*.mjs

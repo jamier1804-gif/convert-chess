@@ -80,6 +80,9 @@ describe('play grading', () => {
     expect(convertGoalReached({ goal: 'checkmate' }, '3Q4/8/3k4/8/8/2K5/8/8 b - - 0 1', true)).toBe(false);
     expect(convertGoalReached({ goal: 'checkmate' }, 'k1Q5/8/1K6/8/8/8/8/8 b - - 0 1', false)).toBe(true);
     expect(convertGoalReached({ goal: 'promote' }, '8/3P4/3k4/8/8/2K5/8/8 b - - 0 1', false)).toBe(false);
+    // Queen against pawn: winning the pawn leaves a bare king.
+    expect(convertGoalReached({ goal: 'bare-king' }, '8/8/8/8/8/2k5/2Q5/K7 b - - 0 1', false)).toBe(true);
+    expect(convertGoalReached({ goal: 'bare-king' }, '8/8/8/8/8/2k5/3p4/K1Q5 b - - 0 1', false)).toBe(false);
   });
 
   it('opponent only plays moves that keep its best result', () => {

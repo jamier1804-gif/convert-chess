@@ -1,0 +1,221 @@
+{
+  "courseId": "rook-endgames",
+  "challenges": {
+    "rook-philidor-1": {
+      "lessonId": "rook-philidor-1",
+      "title": "Philidor: The Third-Rank Wall",
+      "intro": "Three drills on Philidor’s defence.\nRook on the third rank, then behind the pawn.",
+      "items": [
+        {
+          "id": "wall-too-long",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/8/4k3/R2p4/7r/3K4 w - - 0 1",
+          "prompt": "White plays Rb3, keeping the rook on the third rank.\nSafe or blunder?",
+          "explanation": "The pawn has already stepped onto the third rank, so the wall has done its job.\nAfter Rb3, Black’s king comes forward with Ke3 and wins.\nThe rook had to go far away, to the fifth rank or beyond, ready to check from behind.",
+          "failText": "Look where Black’s pawn stands.\nOnce it reaches your third rank, the plan changes.",
+          "moverSide": "white",
+          "proposedMove": "a3b3",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "e4e3",
+              "h2h1"
+            ],
+            "solution": "e4e3",
+            "failText": "Bring the king forward: Ke3 shelters behind the pawn."
+          }
+        },
+        {
+          "id": "hold-the-wall",
+          "kind": "safe-or-blunder",
+          "fen": "8/8/8/8/3kp3/5R2/r7/4K3 w - - 0 1",
+          "prompt": "Black’s pawn attacks the rook. White plays Rh3.\nSafe or blunder?",
+          "explanation": "Rh3 holds.\nThe rook stays on the third rank, so Black’s king still cannot come forward in front of its pawn.",
+          "failText": "Where does the rook belong while the pawn is still behind the third rank?",
+          "moverSide": "white",
+          "proposedMove": "f3h3",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "philidor-draw",
+          "kind": "hold-the-draw",
+          "fen": "8/8/8/8/4pk2/3R4/r7/4K3 w - - 0 1",
+          "prompt": "You’re White, and it’s a draw.\nKeep the rook on the third rank; when the pawn steps onto it, go far away and check from behind.",
+          "explanation": "Your rook held the third rank until the pawn stepped onto it, then switched to checking from behind.\nBlack’s king never found shelter.",
+          "failText": "That let Black’s king come forward or find shelter.\nThird rank first; once the pawn arrives, the rook goes far away to check from behind.",
+          "learnerSide": "white",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "rook-seventh-1": {
+      "lessonId": "rook-seventh-1",
+      "title": "Rook Stuck in Front",
+      "intro": "Three drills on the rook stuck in front of its pawn.\nWatch for the rook move with check.",
+      "items": [
+        {
+          "id": "wrong-square",
+          "kind": "safe-or-blunder",
+          "fen": "7R/1k5P/8/8/8/8/1K6/7r b - - 0 1",
+          "prompt": "Black plays Kc7.\nSafe or blunder?",
+          "explanation": "Kc7 walks onto the wrong square: White answers Ra8, and if Black takes on h7, Ra7+ wins the rook with a skewer.\nKa7, on the edge, was the safe square.",
+          "failText": "On c7, can White’s rook leave h8 with a threat?\nThe safe squares are the ones where no rook move comes with check or a skewer.",
+          "moverSide": "black",
+          "proposedMove": "b7c7",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "h8a8"
+            ],
+            "solution": "h8a8",
+            "failText": "Move the rook off h8: Ra8 threatens Ra7+ if Black ever takes the pawn."
+          }
+        },
+        {
+          "id": "shuffle",
+          "kind": "hold-the-draw",
+          "fen": "R7/P6k/8/8/8/3K4/8/r7 b - - 0 1",
+          "prompt": "You’re Black, and it’s a draw.\nKeep your rook behind the pawn and shuffle your king between g7 and h7.",
+          "explanation": "Your rook stayed behind the pawn and your king stayed on g7 and h7.\nWhite’s rook could never leave a8 with check, so the pawn stayed stuck.",
+          "failText": "That gave White’s rook a way off a8 with check, or let your rook leave the pawn.\nRook behind the pawn, king on g7 or h7.",
+          "learnerSide": "black",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        },
+        {
+          "id": "skewer",
+          "kind": "convert-it",
+          "fen": "7R/7P/4k3/8/8/8/1K6/7r w - - 0 1",
+          "prompt": "You’re winning: Black’s king is on the wrong square.\nGet your rook off h8 with check, then promote.",
+          "explanation": "Re8+ moved the rook off the promotion square with check.\nBlack had no time to deal with the pawn, and it queened.",
+          "failText": "That let Black reorganise.\nThe rook must leave h8 with check, before Black’s king finds a safe square.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 15
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "rook-passive-1": {
+      "lessonId": "rook-passive-1",
+      "title": "Waiting on the Back Rank",
+      "intro": "Three drills on the passive back-rank defence.\nThe pawn’s file decides whether it holds.",
+      "items": [
+        {
+          "id": "into-the-corner",
+          "kind": "safe-or-blunder",
+          "fen": "1k2r3/P7/1K1R4/8/8/8/8/8 b - - 0 1",
+          "prompt": "Black plays Kc8.\nSafe or blunder?",
+          "explanation": "Kc8 leaves the corner, and the pawn queens.\nKa8 was the only move: in the corner, against a rook pawn, Black’s king is close to stalemate, and that saves the game.",
+          "failText": "Against a rook pawn, the corner is the defender’s friend.\nWhat does Kc8 give up?",
+          "moverSide": "black",
+          "proposedMove": "b8c8",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "a7a8b",
+              "a7a8r",
+              "a7a8q",
+              "b6c6",
+              "b6a6",
+              "d6d8",
+              "d6f6",
+              "d6g6",
+              "d6h6",
+              "d6c6"
+            ],
+            "solution": "a7a8q",
+            "failText": "Black’s king has left the pawn’s path: queen it with a8=Q."
+          }
+        },
+        {
+          "id": "passive-holds",
+          "kind": "hold-the-draw",
+          "fen": "1k3r2/1P2R3/K7/8/8/8/8/8 b - - 0 1",
+          "prompt": "You’re Black, and with a knight pawn it’s a draw.\nWait on the back rank, and check when White’s king comes close.",
+          "explanation": "Against a knight pawn, the passive defence holds: White’s king has no shelter from your checks and no room to go round.\nWith a bishop pawn, the same set-up would lose.",
+          "failText": "That let White’s king find shelter or the pawn advance.\nKeep your rook on the back rank, and check when the king comes close.",
+          "learnerSide": "black",
+          "result": "draw",
+          "surviveMoves": 10,
+          "attacker": "trickiest"
+        },
+        {
+          "id": "bishop-pawn-wins",
+          "kind": "convert-it",
+          "fen": "1r4k1/R7/5PK1/8/8/8/8/8 w - - 0 1",
+          "prompt": "You’re winning: with a bishop pawn, the passive defence fails.\nUse your rook and king to get the pawn through.",
+          "explanation": "With a bishop pawn, your king had shelter and room to go round, so Black’s back-rank defence could not hold.",
+          "failText": "That let Black’s rook or king get back in the way.\nKeep your rook active, and use the pawn to shield your king from checks.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 30
+        }
+      ],
+      "verified": "tablebase"
+    },
+    "rook-lucena-1": {
+      "lessonId": "rook-lucena-1",
+      "title": "Lucena: Building the Bridge",
+      "intro": "Three drills on the Lucena position.\nCut the king off, build the bridge, and block the last check.",
+      "items": [
+        {
+          "id": "wrong-way",
+          "kind": "safe-or-blunder",
+          "fen": "8/3k2P1/8/6K1/4R3/8/8/6r1 w - - 0 1",
+          "prompt": "White plays Kf4, stepping away from the checks.\nSafe or blunder?",
+          "explanation": "Kf4 walks away from the pawn, and Black simply takes it with Rxg7.\nRg4 was the bridge: the rook blocks the check, and the pawn queens.",
+          "failText": "Look at the g7 pawn after Kf4.\nWho protects it?",
+          "moverSide": "white",
+          "proposedMove": "g5f4",
+          "verdict": "blunder",
+          "refutation": {
+            "accepted": [
+              "d7d8",
+              "d7d6",
+              "d7c6",
+              "d7c7",
+              "g1g2",
+              "g1g6",
+              "g1g7"
+            ],
+            "solution": "g1g7",
+            "failText": "The pawn has lost its guard: take it with Rxg7."
+          }
+        },
+        {
+          "id": "build-the-bridge",
+          "kind": "safe-or-blunder",
+          "fen": "6K1/3k2P1/8/8/8/8/7r/4R3 w - - 0 1",
+          "prompt": "White plays Re4, a quiet rook move to the fourth rank.\nSafe or blunder?",
+          "explanation": "Re4 wins: it builds the bridge.\nWhen White’s king walks out and Black starts checking from the side, the rook can block on g4.",
+          "failText": "Why would the rook want to stand on the fourth rank?\nThink about the checks that come once the king walks out.",
+          "moverSide": "white",
+          "proposedMove": "e1e4",
+          "verdict": "safe",
+          "refutation": null
+        },
+        {
+          "id": "lucena-win",
+          "kind": "convert-it",
+          "fen": "2K5/2P2k2/8/8/8/8/1r6/4R3 w - - 0 1",
+          "prompt": "You’re winning: this is the Lucena position.\nKeep Black’s king cut off, build the bridge, walk your king out, and promote.",
+          "explanation": "Your rook kept Black’s king cut off, and the bridge stopped the side checks.\nThe pawn queened.",
+          "failText": "That let Black’s king back toward the pawn, or left your king with no shelter from checks.\nCut off, bridge on the fourth rank, then walk the king out.",
+          "learnerSide": "white",
+          "result": "win",
+          "goal": "promote",
+          "maxLearnerMoves": 30
+        }
+      ],
+      "verified": "tablebase"
+    }
+  }
+}

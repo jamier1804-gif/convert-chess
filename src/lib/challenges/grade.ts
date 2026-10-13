@@ -73,11 +73,18 @@ export function learnerResultAfterMove(
 }
 
 /** Whether the learner's move that reached `fenAfter` converts the win.
- *  Checkmate always does; 'promote' also accepts a promotion with the win
- *  intact (the caller has already checked the result). */
+ *  Checkmate always does; 'promote' also accepts a promotion and 'bare-king'
+ *  leaving the opponent nothing but its king (the caller has already checked
+ *  the result is still a win). */
 export function convertGoalReached(item: Pick<ConvertItem, 'goal'>, fenAfter: string, wasPromotion: boolean): boolean {
-  if (new Chess(fenAfter).isCheckmate()) return true;
-  return item.goal === 'promote' && wasPromotion;
+  const game = new Chess(fenAfter);
+  if (game.isCheckmate()) return true;
+  if (item.goal === 'promote') return wasPromotion;
+  if (item.goal === 'bare-king') {
+    const opponent = game.turn();
+    return game.board().flat().every((p) => !p || p.color !== opponent || p.type === 'k');
+  }
+  return false;
 }
 
 /** The opponent's moves that keep its best result — the only moves it

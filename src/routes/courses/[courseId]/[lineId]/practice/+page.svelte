@@ -6,6 +6,7 @@
   //   Safe or Blunder — call the proposed move; punish a blunder
   //   Convert It      — win a won position against a perfect defender
   //   Hold the Draw   — survive a drawn position against a tricky attacker
+  //   Mate Rush       — mate a lone king efficiently (checkmate lessons)
   // No clocks, lives or scores: retries are unlimited and the result is how
   // many drills were solved first time. Same access rule as the lesson, no
   // arcade session, no daily run quota, and nothing written to mode stats.
@@ -239,6 +240,16 @@
       return;
     }
     if (drill.verdict === 'safe') { succeed(); return; }
+    if (!drill.refutation) {
+      // A blunder that ends the game on the spot (e.g. stalemate): show it,
+      // and the call is the whole drill.
+      itemPhase = 'busy';
+      engine.setAutoArrowsAndSquares([], []);
+      applyMove(drill.proposedMove.slice(0, 2), drill.proposedMove.slice(2, 4), drill.proposedMove[4]);
+      await delay(350);
+      if (phase === 'item') succeed();
+      return;
+    }
 
     // Blunder spotted: play it, turn the board to the refuting side, and
     // have the learner prove it. The call only counts once the refutation is
@@ -326,10 +337,11 @@
     else await handlePlayMove(item, orig, dest, promotion);
   }
 
-  // The opponent never throws its result away; Convert It's defender plays
-  // the tablebase's most stubborn move, Hold the Draw's attacker the trickiest.
+  // The opponent never throws its result away; the Convert It and Mate Rush
+  // defender plays the tablebase's most stubborn move, Hold the Draw's
+  // attacker the trickiest.
   async function opponentMove(drill: PlayItem, fen: string, lookup: TablebaseLookup): Promise<string | null> {
-    if (drill.kind === 'convert-it') return bestMoves(lookup)[0] ?? null;
+    if (drill.kind !== 'hold-the-draw') return bestMoves(lookup)[0] ?? null;
     if (drill.attacker === 'prefer-pawn-push') return preferPawnPush(fen, lookup);
     return chooseTrickiestMove(fen, lookup, drill.result, lookupPosition);
   }
@@ -375,7 +387,7 @@
     }
 
     learnerMoves += 1;
-    if (drill.kind === 'convert-it') {
+    if (drill.kind !== 'hold-the-draw') {
       if (convertGoalReached(drill, fenAfter, !!promotion)) { showMoveEffect(dest, true); succeed(); return; }
       if (learnerMoves >= drill.maxLearnerMoves) {
         retryFen = drill.fen;
