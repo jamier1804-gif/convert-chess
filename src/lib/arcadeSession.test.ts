@@ -96,10 +96,10 @@ describe('signed-in deferred arcade allowance', () => {
 
   it('shows remaining guest runs based on the UTC day and per-mode counter', async () => {
     vi.mocked(supabase.auth.getSession).mockResolvedValue({ data: { session: null } } as any);
-    expect(getGuestRunsRemaining('safe-or-blunder')).toBe(3);
-    expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(true);
-    expect(getGuestRunsRemaining('safe-or-blunder')).toBe(3);
-    await markArcadeRunPlayed('safe-or-blunder');
-    expect(getGuestRunsRemaining('safe-or-blunder')).toBe(2);
+    expect(getGuestRunsRemaining('convert-it')).toBe(3);
+    expect((await requestArcadeRun('convert-it', {}, { chargeOnPlay: true })).allowed).toBe(true);
+    expect(getGuestRunsRemaining('convert-it')).toBe(3);
+    await markArcadeRunPlayed('convert-it');
+    expect(getGuestRunsRemaining('convert-it')).toBe(2);
   });
 });
