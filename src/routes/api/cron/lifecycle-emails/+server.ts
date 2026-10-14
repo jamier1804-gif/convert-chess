@@ -1,6 +1,8 @@
 // POST /api/cron/lifecycle-emails — runs the administrative trial-ending
-// reminder. Marketing lifecycle sends stay disabled unless a compliant
-// opt-in/unsubscribe system is added.
+// reminder plus the free-account training emails (welcome + one come-back
+// nudge), which are soft opt-in with a signed one-click unsubscribe — see
+// $lib/server/trainingEmails.ts. Abandoned-checkout emails stay disabled.
+// Each scan is isolated so one failing can't block the others.
 //
 // This app has no paid Render cron add-on, so a free GitHub Actions
 // schedule pings this endpoint every few hours instead (see
@@ -10,7 +12,7 @@
 
 import { json, error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
-import { runTrialEndingScan } from '$lib/server/lifecycleEmails';
+import { runComeBackScan, runTrialEndingScan, runWelcomeScan } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -18,6 +20,11 @@ export const POST: RequestHandler = async ({ request }) => {
   if (!secret) throw error(503, 'Lifecycle cron not configured');
   if (request.headers.get('x-cron-secret') !== secret) throw error(401, 'Invalid cron secret');
 
-  const trialEnding = await runTrialEndingScan();
-  return json({ ok: true, trialEnding });
+  const run = async <T>(scan: () => Promise<T>): Promise<T | { error: string }> => {
+    try { return await scan(); } catch (e: any) { console.error('[lifecycle]', e?.message ?? e); return { error: String(e?.message ?? e) }; }
+  };
+  const trialEnding = await run(runTrialEndingScan);
+  const welcome = await run(runWelcomeScan);
+  const comeBack = await run(runComeBackScan);
+  return json({ ok: true, trialEnding, welcome, comeBack });
 };

@@ -18,7 +18,23 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { env } from '$env/dynamic/private';
 import { sendEmail } from './email';
-import { trialEndingEmail, abandonedCheckoutEmail, cancellationFeedbackEmail } from './emailTemplates';
+import {
+  trialEndingEmail,
+  abandonedCheckoutEmail,
+  cancellationFeedbackEmail,
+  welcomeEmail,
+  comeBackEmail,
+} from './emailTemplates';
+import {
+  TRAINING_EMAIL_NOTICE_AT,
+  comeBackDedupeKey,
+  isComeBackDue,
+  isWelcomeDue,
+  unsubscribeUrl,
+  weakestCategory,
+  welcomeDedupeKey,
+} from './trainingEmails';
+import type { EndgameCategory } from '$lib/endgame/categories';
 
 const supabase: SupabaseClient = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -214,4 +230,111 @@ export async function sendCancellationFeedback(userId: string, subscriptionId: s
   const content = cancellationFeedbackEmail({ supportEmail: SUPPORT_EMAIL });
   const result = await sendEmail({ to: email, ...content });
   await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
+}
+
+// ── Training emails (free accounts) ─────────────────────────────────────
+
+/** Accounts created at or after `since`, newest first. */
+async function usersCreatedSince(since: Date): Promise<{ id: string; email: string; created_at: string }[]> {
+  const out: { id: string; email: string; created_at: string }[] = [];
+  for (let page = 1; page <= 50; page++) {
+    const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error) throw new Error(`user listing failed: ${error.message}`);
+    for (const u of data.users) {
+      if (u.email && u.created_at && Date.parse(u.created_at) >= since.getTime()) {
+        out.push({ id: u.id, email: u.email, created_at: u.created_at });
+      }
+    }
+    if (data.users.length < 1000) break;
+  }
+  return out;
+}
+
+/** No row means the default (on); a failed read fails closed. */
+async function trainingEmailsAllowed(userId: string): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('email_preferences')
+    .select('training_emails')
+    .eq('user_id', userId)
+    .maybeSingle();
+  if (error) return false;
+  return data?.training_emails !== false;
+}
+
+async function progressFor(userId: string): Promise<{ category: EndgameCategory | null; updatedAt: string | null }> {
+  const { data } = await supabase.from('user_progress').select('data, updated_at').eq('user_id', userId).maybeSingle();
+  const stats = (data?.data as { stats?: Record<string, unknown> } | null)?.stats;
+  return { category: weakestCategory(stats?.['sob-stats']), updatedAt: data?.updated_at ?? null };
+}
+
+async function sendTrainingEmail(input: {
+  userId: string;
+  email: string;
+  kind: 'training_welcome' | 'training_come_back';
+  dedupeKey: string;
+  build: (args: { category: EndgameCategory | null; unsubscribeUrl: string }) => { subject: string; html: string; text: string };
+  category: EndgameCategory | null;
+}): Promise<boolean> {
+  const unsubscribe = unsubscribeUrl(input.userId);
+  if (!unsubscribe) return false; // never send marketing without a working unsubscribe link
+  if (!await trainingEmailsAllowed(input.userId)) return false;
+  if (!await reserveSend({ userId: input.userId, kind: input.kind, dedupeKey: input.dedupeKey, meta: { category: input.category } })) return false;
+  const content = input.build({ category: input.category, unsubscribeUrl: unsubscribe });
+  const result = await sendEmail({
+    to: input.email,
+    ...content,
+    headers: {
+      'List-Unsubscribe': `<${unsubscribe}>`,
+      'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+    },
+  });
+  await finishSend({ dedupeKey: input.dedupeKey, sent: result.sent, resendId: result.id });
+  return result.sent;
+}
+
+const notBefore = (d: Date) => new Date(Math.max(d.getTime(), Date.parse(TRAINING_EMAIL_NOTICE_AT)));
+
+/** Welcome email for accounts created in the last few days. */
+export async function runWelcomeScan(now: Date = new Date()): Promise<ScanResult> {
+  const users = await usersCreatedSince(notBefore(new Date(now.getTime() - 3 * 86_400_000)));
+  let sent = 0, skipped = 0;
+  for (const u of users) {
+    if (!isWelcomeDue(u.created_at, now)) { skipped++; continue; }
+    const { category } = await progressFor(u.id);
+    const ok = await sendTrainingEmail({
+      userId: u.id, email: u.email, kind: 'training_welcome', dedupeKey: welcomeDedupeKey(u.id),
+      build: welcomeEmail, category,
+    });
+    if (ok) sent++; else skipped++;
+  }
+  return { scanned: users.length, sent, skipped };
+}
+
+/** One reminder for free accounts that haven't been back since their first day. */
+export async function runComeBackScan(now: Date = new Date()): Promise<ScanResult> {
+  const users = await usersCreatedSince(notBefore(new Date(now.getTime() - 7 * 86_400_000)));
+  let sent = 0, skipped = 0;
+  for (const u of users) {
+    const { category, updatedAt } = await progressFor(u.id);
+    if (!isComeBackDue({ createdAt: u.created_at, lastActiveAt: updatedAt }, now)) { skipped++; continue; }
+    const { data: profile } = await supabase.from('profiles').select('tier').eq('user_id', u.id).maybeSingle();
+    if (profile?.tier === 'premium') { skipped++; continue; }
+    const ok = await sendTrainingEmail({
+      userId: u.id, email: u.email, kind: 'training_come_back', dedupeKey: comeBackDedupeKey(u.id),
+      build: comeBackEmail, category,
+    });
+    if (ok) sent++; else skipped++;
+  }
+  return { scanned: users.length, sent, skipped };
+}
+
+/** Unsubscribe from training emails (signed link or one-click POST). */
+export async function setTrainingEmails(userId: string, enabled: boolean): Promise<void> {
+  const { error } = await supabase
+    .from('email_preferences')
+    .upsert(
+      { user_id: userId, training_emails: enabled, updated_at: new Date().toISOString() },
+      { onConflict: 'user_id' },
+    );
+  if (error) throw new Error(`email preferences write: ${error.message}`);
 }

@@ -7,6 +7,8 @@
 // itself, and these emails shouldn't either.
 
 import { SITE_URL } from '$lib/siteUrl';
+import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
+import { nextStepForCategory } from '$lib/arcade/sobOnboarding';
 
 export interface EmailContent {
   subject: string;
@@ -86,6 +88,68 @@ export function cancellationFeedbackEmail(input: { supportEmail: string }): Emai
        </td></tr>
        <tr><td>${button('Reply with feedback', feedbackMailto)}</td></tr>
        <tr><td style="color:#77746d;font-size:0.78rem;padding-top:16px;">${input.supportEmail}</td></tr>`,
+    ),
+  };
+}
+
+// ── Training emails (free accounts; see trainingEmails.ts) ──────────────
+
+function unsubscribeFooter(url: string): string {
+  return `<tr><td style="color:#77746d;font-size:0.78rem;line-height:1.5;padding-top:8px;">
+         You're getting this because you created a ConvertChess account. <a href="${url}" style="color:#8a8a83;">Unsubscribe</a>.
+       </td></tr>`;
+}
+
+export function welcomeEmail(input: { category: EndgameCategory | null; unsubscribeUrl: string }): EmailContent {
+  const lesson = nextStepForCategory(input.category ?? 'pawn');
+  const lessonUrl = `${SITE_URL}${lesson.href}`;
+  const weak = input.category ? CATEGORY_LABEL[input.category].toLowerCase() : null;
+  const intro = weak
+    ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free ${lesson.title} lesson. It takes about five minutes.`
+    : `A good first step is the free ${lesson.title} lesson. It takes about five minutes.`;
+  const allowance = 'Your free account includes 3 games a day in each practice mode and the first two lessons in every section, and your stats are saved on any device.';
+  return {
+    subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
+    text: `Thanks for signing up to ConvertChess.
+
+${intro}
+
+Start the lesson: ${lessonUrl}
+
+${allowance}
+
+You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
+    html: wrap(
+      intro,
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Thanks for signing up</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${intro}</td></tr>
+       <tr><td style="padding-bottom:20px;">${button(`Start ${lesson.title}`, lessonUrl)}</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.9rem;line-height:1.6;padding-bottom:16px;">${allowance}</td></tr>
+       ${unsubscribeFooter(input.unsubscribeUrl)}`,
+    ),
+  };
+}
+
+export function comeBackEmail(input: { category: EndgameCategory | null; unsubscribeUrl: string }): EmailContent {
+  const lesson = nextStepForCategory(input.category ?? 'pawn');
+  const lessonUrl = `${SITE_URL}${lesson.href}`;
+  const playUrl = `${SITE_URL}/safe-or-blunder`;
+  const body = `Endgames are won with technique you've practised, not just seen once. Five minutes today is enough: try the free ${lesson.title} lesson, or play a round of Safe or Blunder. Your 3 free games a day are there whenever you want them.`;
+  return {
+    subject: 'Five minutes of endgame practice?',
+    text: `${body}
+
+Start the lesson: ${lessonUrl}
+Play Safe or Blunder: ${playUrl}
+
+You're getting this because you created a ConvertChess account. This is the only reminder we'll send. Unsubscribe: ${input.unsubscribeUrl}`,
+    html: wrap(
+      'Five minutes today is enough.',
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Five minutes of endgame practice?</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
+       <tr><td style="padding-bottom:12px;">${button(`Start ${lesson.title}`, lessonUrl)}</td></tr>
+       <tr><td style="padding-bottom:16px;"><a href="${playUrl}" style="color:#c8d8a0;font-size:0.9rem;">Or play Safe or Blunder →</a></td></tr>
+       ${unsubscribeFooter(input.unsubscribeUrl)}`,
     ),
   };
 }

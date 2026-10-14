@@ -66,7 +66,8 @@
         <li><strong>Providing the service</strong> — authentication, saved progress, recommendations, subscriptions and features you request. Legal basis: performance of our contract with you, or steps requested before entering it.</li>
         <li><strong>Product analytics</strong> — understanding usage so we can improve the product. Legal basis: your consent, which you give or decline separately from these terms (see "Cookies and similar technologies" below) and can change at any time.</li>
         <li><strong>Security and reliability</strong> — preventing abuse, enforcing limits and fixing faults. Legal basis: our legitimate interests in securing and operating ConvertChess. We balance those interests against your rights and minimise what is collected.</li>
-        <li><strong>Administrative emails</strong> — magic links, support replies and billing/trial notices. Legal basis: contract performance. We do not send abandoned-checkout or promotional lifecycle emails without the consent or soft-opt-in required by law.</li>
+        <li><strong>Administrative emails</strong> — magic links, support replies and billing/trial notices. Legal basis: contract performance.</li>
+        <li><strong>Training emails</strong> — when you create an account we send one welcome email (with your check-up weak spot and a free lesson) and, if you haven't been back after a few days, one practice reminder. We tell you about this when you sign up, and every one of these emails has a one-click unsubscribe link. Legal basis: our legitimate interests in helping you use the service, under the "soft opt-in" rules for electronic marketing (PECR). We do not send abandoned-checkout emails.</li>
         <li><strong>Legal and accounting duties</strong> — responding to lawful requests and retaining records where required. Legal basis: legal obligation.</li>
       </ul>
       <p>We don't use your data for advertising, and we don't sell it.</p>

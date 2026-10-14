@@ -11,7 +11,7 @@ name: Lifecycle emails
 
 on:
   schedule:
-    - cron: '0 */6 * * *' # every 6 hours
+    - cron: '17 * * * *' # hourly, so welcome emails arrive soon after sign-up
   workflow_dispatch: {} # manual "Run workflow" button for testing
 
 jobs:
