@@ -70,7 +70,7 @@
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">Enjoying {practiceMode}?</h2>
-          <p class="pw-description">You've completed your {payload.limit} free runs today. Unlock Premium to keep improving without waiting.</p>
+          <p class="pw-description">Your {payload.limit} free {practiceMode} runs reset tomorrow.{#if resetRemaining} Next free runs in approximately {resetRemaining}.{/if} Unlock Premium to keep improving without waiting.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
@@ -100,9 +100,7 @@
           <button class="pw-secondary" onclick={exploreFreeModes}>Try another free mode →</button>
           <p class="pw-reset">
             You can still try other practice modes for free — each has its own {payload.limit} runs per day.
-            {#if resetRemaining}
-              {practiceMode} runs reset in approximately {resetRemaining}.
-            {/if}
+            Your {practiceMode} runs reset every day (midnight UTC).
           </p>
         {:else}
           <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>
