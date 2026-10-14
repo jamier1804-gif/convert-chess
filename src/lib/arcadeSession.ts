@@ -91,7 +91,7 @@ export async function requestArcadeRun(
 
     if (state.count >= GUEST_DAILY_LIMIT) {
       track('authentication_prompted', { trigger: 'guest_arcade_replay', mode });
-      showSignInModal();
+      showSignInModal('guest-limit');
       return { allowed: false, token: null, access: 'blocked' };
     }
 

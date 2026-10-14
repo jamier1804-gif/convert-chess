@@ -11,7 +11,7 @@ export const isGuest = writable<boolean>(false);
 // from the automatic route guard. Public routes suppress the latter, but must
 // still be able to open auth when the visitor asks for an account-bound action.
 export const authModalRequested = writable<boolean>(false);
-export type AuthPromptReason = 'default' | 'profile-edit' | 'training-continue';
+export type AuthPromptReason = 'default' | 'profile-edit' | 'training-continue' | 'guest-limit';
 export const authPromptReason = writable<AuthPromptReason>('default');
 
 // Return the user to wherever they triggered sign-in from (e.g. /pricing),

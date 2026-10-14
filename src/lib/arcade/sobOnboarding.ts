@@ -19,10 +19,10 @@ export interface OnboardingDrill {
  */
 export const CHECKUP_DRILL_IDS = [
   2169, // rook, safe: Kd2
-  327, // queen, blunder: Ka4?? Qe4+ forks king and rook
+  721, // rook, blunder: Kf5?? Rh5+ skewers king and rook (65% right)
   1967, // pawn, safe: h5 (the only move that holds)
   1128, // minor, blunder: Ke4?? Bf5+ skewers king and bishop
-  721, // rook, blunder: Kf5?? Rh5+ skewers king and rook
+  327, // queen, blunder: Ka4?? Qe4+ forks king and rook (29% right, so last)
 ] as const;
 
 /** Check-up rows in CHECKUP_DRILL_IDS order, or null if any are missing. */
