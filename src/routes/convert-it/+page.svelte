@@ -1104,6 +1104,7 @@
   {#if phase === 'lobby'}
     <GameIntro
       game={ciGame}
+      freeRunsMode="convert-it"
       rules={ciGame.rules}
       bestLabel={bestScore > 0 ? String(bestScore) : null}
       bestSubLabel="Best score"
