@@ -8,7 +8,7 @@
   import { track } from '$lib/analytics';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
-  import { describeAgo, positionSource, positionState } from '$lib/myGames/build';
+  import { describeAgo, positionState } from '$lib/myGames/build';
   import { disconnectGames, fetchMyGamesState, rescanDue, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
   import { unfinishedScan } from '$lib/myGames/scanCache';
   import { AUTO_RESCAN_DAYS, type MyGames } from '$lib/myGames/types';
@@ -82,6 +82,10 @@
       ? `Checking your endgames… ${scanDone} / ${scanTotal}`
       : 'Saving…';
   $: scanPct = stage === 'scan' && scanTotal ? Math.round((scanDone / scanTotal) * 100) : stage === 'save' ? 100 : 4;
+
+  function titleCase(value: string): string {
+    return value ? value[0].toUpperCase() + value.slice(1) : value;
+  }
 
   function toggleSpeed(speed: PackSpeed) {
     speeds = speeds.includes(speed) ? speeds.filter((s) => s !== speed) : [...speeds, speed];
@@ -192,11 +196,22 @@
       </form>
   {:else}
     <div class="yg-linked">
-      <p class="yg-account">
-        <strong>{games.account?.username}</strong> on {games.account?.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}
-        · {games.account?.speeds.join(', ')} · scanned {describeAgo(games.scannedAt)}
-        · next scan {nextScanIn <= 1 ? 'tomorrow' : `in ${nextScanIn} days`}
-      </p>
+      <div class="yg-account">
+        <div class="yg-account-main">
+          <span class="yg-connected-dot" aria-hidden="true"></span>
+          <div>
+            <strong>{games.account?.username}</strong>
+            <span>
+              {games.account?.platform === 'chesscom' ? 'Chess.com' : 'Lichess'}
+              {#if games.account?.speeds.length} · {games.account.speeds.map(titleCase).join(' + ')}{/if}
+            </span>
+          </div>
+        </div>
+        <div class="yg-scan-times">
+          <span>Scanned {describeAgo(games.scannedAt)}</span>
+          <span>Next scan {nextScanIn <= 1 ? 'tomorrow' : `in ${nextScanIn} days`}</span>
+        </div>
+      </div>
 
       {#if lastScan}
         <p class="yg-result">
@@ -211,23 +226,32 @@
       {/if}
 
       {#if games.positions.length}
-        <p class="yg-summary">
-          {countLine}. They turn up as the last round of your
-          {#if convertCount}<a href="/convert-it">Convert It</a>{/if}
-          {#if convertCount && holdCount}and{/if}
-          {#if holdCount}<a href="/hold-the-draw">Hold the Draw</a>{/if}
-          runs.
-        </p>
+        <div class="yg-summary">
+          <strong>{countLine}</strong>
+          <span>
+            Added to
+            {#if convertCount}<a href="/convert-it">Convert It</a>{/if}
+            {#if convertCount && holdCount}and{/if}
+            {#if holdCount}<a href="/hold-the-draw">Hold the Draw</a>{/if}
+          </span>
+        </div>
         <ul class="yg-list">
           {#each games.positions as p (p.id)}
             {@const state = positionState(games.results[p.id])}
             <li>
               <span class="yg-kind" class:hold={p.kind === 'hold'}>{p.kind === 'convert' ? 'Win' : 'Hold'}</span>
               <span class="yg-src">
-                {positionSource(p)}
-                {#if p.meta.gameUrl}<a href={p.meta.gameUrl} target="_blank" rel="noopener noreferrer">View game</a>{/if}
+                <strong>{p.meta.opponent ? `vs ${p.meta.opponent}` : 'Imported game'}</strong>
+                <span>
+                  {#if p.meta.speed}{titleCase(p.meta.speed)}{/if}
+                  {#if p.meta.speed && p.meta.playedAt}<span aria-hidden="true"> · </span>{/if}
+                  {#if p.meta.playedAt}{describeAgo(p.meta.playedAt)}{/if}
+                  {#if p.meta.gameUrl}
+                    <span aria-hidden="true"> · </span><a href={p.meta.gameUrl} target="_blank" rel="noopener noreferrer">View original ↗</a>
+                  {/if}
+                </span>
               </span>
-              <span class="yg-state {state}">{state === 'beaten' ? 'Beaten' : state === 'resting' ? 'Back tomorrow' : 'Ready'}</span>
+              <span class="yg-state {state}"><i aria-hidden="true"></i>{state === 'beaten' ? 'Beaten' : state === 'resting' ? 'Back tomorrow' : 'Ready'}</span>
             </li>
           {/each}
         </ul>
@@ -236,7 +260,7 @@
       {/if}
 
       <div class="yg-actions">
-        <button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Rescan now</button>
+        <button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Scan again</button>
         {#if confirmDisconnect}
           <span class="yg-confirm">
             Remove the account and its positions?
@@ -244,7 +268,7 @@
             <button class="yg-link" on:click={() => (confirmDisconnect = false)}>Keep</button>
           </span>
         {:else}
-          <button class="yg-link" on:click={() => (confirmDisconnect = true)}>Disconnect</button>
+          <button class="yg-link" on:click={() => (confirmDisconnect = true)}>Disconnect account</button>
         {/if}
       </div>
     </div>
@@ -324,29 +348,54 @@
   .yg-bar span { display: block; height: 100%; background: #57e07c; transition: width 0.3s ease; }
   .yg-loading { margin-top: 18px; height: 60px; border-radius: 12px; background: #161513; }
 
-  .yg-linked { margin-top: 14px; }
-  .yg-account { margin: 0; color: #9a978f; font-size: 0.85rem; }
-  .yg-account strong { color: #f2f0ec; }
+  .yg-linked { margin-top: 18px; }
+  .yg-account {
+    display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    padding: 13px 14px; border: 1px solid #24231f; border-radius: 12px; background: #121210;
+  }
+  .yg-account-main { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .yg-account-main div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+  .yg-account-main strong { color: #f2f0ec; font-size: 0.9rem; }
+  .yg-account-main span:not(.yg-connected-dot) { color: #817e77; font-size: 0.76rem; }
+  .yg-connected-dot {
+    width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: #65f58c;
+    box-shadow: 0 0 0 3px rgba(101, 245, 140, 0.1);
+  }
+  .yg-scan-times { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex: 0 0 auto; color: #77746d; font-size: 0.72rem; }
   .yg-result { margin: 12px 0 0; color: #72f495; font-size: 0.9rem; font-weight: 700; }
-  .yg-summary { margin: 12px 0 0; color: #c9c5bc; font-size: 0.9rem; line-height: 1.5; }
+  .yg-summary {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+    margin: 18px 2px 0; color: #c9c5bc; font-size: 0.82rem; line-height: 1.4;
+  }
+  .yg-summary strong { color: #f2f0ec; font-size: 0.92rem; }
+  .yg-summary > span { color: #77746d; }
   .yg-summary a { color: #72f495; font-weight: 700; text-decoration: none; }
   .yg-summary a:hover { text-decoration: underline; }
-  .yg-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .yg-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .yg-list li {
-    display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px;
-    background: #151412; border: 1px solid #22211e; font-size: 0.85rem;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: 11px; background: #151412; border: 1px solid #22211e;
   }
   .yg-kind {
     flex: 0 0 auto; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 900;
     text-transform: uppercase; letter-spacing: 0.08em; color: #72f495; background: rgba(68, 204, 68, 0.1);
   }
   .yg-kind.hold { color: #7cc4ff; background: rgba(80, 160, 255, 0.1); }
-  .yg-src { flex: 1; min-width: 0; color: #d8d5cd; }
-  .yg-src a { margin-left: 6px; color: #8f8c85; }
-  .yg-state { flex: 0 0 auto; color: #8f8c85; font-size: 0.78rem; font-weight: 700; }
+  .yg-src { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .yg-src strong { overflow: hidden; color: #dedbd4; font-size: 0.84rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+  .yg-src > span { color: #77746d; font-size: 0.73rem; }
+  .yg-src a { color: #9a978f; text-decoration: none; }
+  .yg-src a:hover { color: #d8d5cd; text-decoration: underline; }
+  .yg-state { display: inline-flex; align-items: center; gap: 6px; color: #9a978f; font-size: 0.73rem; font-weight: 750; }
+  .yg-state i { width: 6px; height: 6px; border-radius: 50%; background: #65f58c; }
+  .yg-state.resting i { background: #d4a84e; }
   .yg-state.beaten { color: #72f495; }
+  .yg-state.beaten i { background: #65f58c; }
 
-  .yg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; }
+  .yg-actions {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid #1d1c19;
+  }
   .yg-secondary {
     padding: 9px 14px; border-radius: 10px; border: 1px solid #2f2e2a; background: #1a1917; color: #f2f0ec;
     font: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-decoration: none;
@@ -359,6 +408,10 @@
   @media (max-width: 640px) {
     .yg { padding: 20px; }
     .yg-submit { margin-left: 0; width: 100%; }
-    .yg-list li { flex-wrap: wrap; }
+    .yg-account { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .yg-scan-times { align-items: flex-start; }
+    .yg-summary { align-items: flex-start; flex-direction: column; gap: 3px; }
+    .yg-list li { grid-template-columns: auto minmax(0, 1fr); }
+    .yg-state { grid-column: 2; }
   }
 </style>
