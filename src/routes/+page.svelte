@@ -319,6 +319,7 @@
       {#each trackSections as t (t.id)}
         {@const expanded = expandedTracks.has(t.id)}
         {@const totalLessons = t.courses.length}
+        {@const freeCount = t.courses.filter((c) => c.free && !c.comingSoon).length}
         <div class="track-section" id={t.id}>
           <button
             type="button"
@@ -329,7 +330,7 @@
             <span class="track-chevron" class:open={expanded}>›</span>
             <h2 class="track-title">{t.title}</h2>
             <span class="track-count"
-              >{totalLessons} {totalLessons === 1 ? "lesson" : "lessons"}</span
+              >{totalLessons} {totalLessons === 1 ? "lesson" : "lessons"}{#if lessonsGated && freeCount}<span class="track-free">{" · "}{freeCount} free</span>{/if}</span
             >
           </button>
           <div class="courses-grid" hidden={!expanded}>
@@ -603,6 +604,7 @@
     font-weight: 700;
     color: #6f6c66;
   }
+  .track-free { color: #77d45f; font-weight: 700; }
   .courses-grid {
     display: flex;
     flex-wrap: wrap;

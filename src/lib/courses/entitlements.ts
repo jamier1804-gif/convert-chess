@@ -27,6 +27,42 @@ export function isFreeLesson(free: Set<string>, courseId: string, lineId: string
   return free.has(lessonKey(courseId, lineId));
 }
 
+export interface FreeLessonRef {
+  courseId: string;
+  lineId: string;
+  title: string;
+  href: string;
+}
+
+/** Every free lesson, in homepage order. */
+export function freeLessonsInOrder(tracks: TracksFile): FreeLessonRef[] {
+  const out: FreeLessonRef[] = [];
+  for (const track of tracks.tracks) {
+    const lessons = track.courses.flatMap((course) =>
+      course.available ? (course.levels ?? []).map((level) => ({ courseId: course.id, lineId: level.id, title: level.title })) : [],
+    );
+    for (const l of lessons.slice(0, FREE_LESSONS_PER_TRACK)) {
+      out.push({ ...l, href: `/courses/${l.courseId}/${l.lineId}/learn` });
+    }
+  }
+  return out;
+}
+
+/**
+ * Free lessons the learner hasn't finished (excluding the one just
+ * finished), so a lesson's end can point at a free next step instead of
+ * only at locked Premium lessons.
+ */
+export function remainingFreeLessons(
+  tracks: TracksFile,
+  isDone: (courseId: string, lineId: string) => boolean,
+  current: { courseId: string; lineId: string },
+): FreeLessonRef[] {
+  return freeLessonsInOrder(tracks).filter((l) =>
+    !(l.courseId === current.courseId && l.lineId === current.lineId) && !isDone(l.courseId, l.lineId),
+  );
+}
+
 /** Fetches the manifest and checks one lesson. False if the manifest can't load. */
 export async function fetchIsFreeLesson(courseId: string, lineId: string, fetcher: typeof fetch = fetch): Promise<boolean> {
   try {

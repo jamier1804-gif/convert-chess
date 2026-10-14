@@ -17,7 +17,8 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
+  import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
+  import { freeLessonKeys, isFreeLesson, remainingFreeLessons, type FreeLessonRef } from '$lib/courses/entitlements';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
@@ -214,7 +215,10 @@
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
         if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
-        if (showPremiumOffer) track('premium_offer_viewed', { source: 'lesson_complete', course_id: courseId, line_id: progressLineId });
+        if (showPremiumOffer) {
+          track('premium_offer_viewed', { source: 'lesson_complete', course_id: courseId, line_id: progressLineId });
+          void loadFreeNextStep(progressLineId, followingLine?.id ?? null);
+        }
       }
       return;
     }
@@ -443,6 +447,30 @@
   // Finishing a free lesson is when a learner is most likely to want the rest:
   // offer Premium here, next to the free save-progress path (not instead of it).
   $: showPremiumOffer = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
+
+  // Free learners otherwise only ever see locked lessons after the first
+  // section's two free ones — point them at the free lessons they have left.
+  let nextFree: FreeLessonRef | null = null;
+  let freeLeft = 0;
+  let nextLineLocked = false;
+
+  async function loadFreeNextStep(finishedLineId: string, followingLineId: string | null) {
+    try {
+      const res = await fetch('/lesson-catalog.json');
+      if (!res.ok) return;
+      const tracks = await res.json();
+      const left = remainingFreeLessons(
+        tracks,
+        (c, l) => !!readLineProgress(c, l).learnCompletedAt,
+        { courseId, lineId: finishedLineId },
+      );
+      nextFree = left[0] ?? null;
+      freeLeft = left.length;
+      nextLineLocked = !!followingLineId && !isFreeLesson(freeLessonKeys(tracks), courseId, followingLineId);
+    } catch { /* keep the default next-lesson link */ }
+  }
+
+  $: freeContinue = showPremiumOffer && nextLineLocked && nextFree ? nextFree : null;
 
   function premiumOfferClicked() {
     countStep('premium_offer_clicked');
@@ -831,14 +859,20 @@
               <strong>Unlock every lesson</strong>
               <p>Premium includes all 28 lessons, practice built from your own games and unlimited practice runs.</p>
               <a class="btn btn-primary" href="/pricing?from=lesson-complete" on:click={premiumOfferClicked}>Start my 7-day free trial →</a>
+              {#if nextFree}
+                <p class="free-left">
+                  You still have {freeLeft} free lesson{freeLeft === 1 ? '' : 's'} to try.
+                  Next up: <a href={nextFree.href} data-sveltekit-reload>{nextFree.title} →</a>
+                </p>
+              {/if}
             </div>
           {/if}
           <div class="lesson-footer-actions">
             {#if !$currentUser}
               <button class="btn {showPremiumOffer ? 'btn-ghost' : 'btn-primary'}" on:click={promptSaveProgress}>Save my progress for free</button>
-              <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>Keep learning</a>
+              <a class="btn btn-ghost" href={freeContinue?.href ?? nextHref} data-sveltekit-reload>{freeContinue ? 'Next free lesson' : 'Keep learning'}</a>
             {:else if showPremiumOffer}
-              <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
+              <a class="btn btn-ghost" href={freeContinue?.href ?? nextHref} data-sveltekit-reload>{freeContinue ? 'Next free lesson' : nextLabel} →</a>
             {:else}
             <!-- The next lesson uses the same dynamic route component. Force a
                  fresh mount so its captured line id and chess engine reset. -->
@@ -1079,6 +1113,8 @@
   .premium-offer strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
   .premium-offer p { margin: 4px 0 10px; color: #a8a69e; font-size: 0.8rem; line-height: 1.45; }
   .premium-offer .btn { display: block; width: 100%; text-align: center; }
+  .premium-offer .free-left { margin: 10px 0 0; }
+  .premium-offer .free-left a { color: #d8d4cb; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .lesson-footer-actions .btn { flex: 1; }
 
   .btn {
