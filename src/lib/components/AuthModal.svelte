@@ -9,7 +9,7 @@
   const promptTitle = () => {
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
-    if ($authPromptReason === 'guest-limit') return "That's today's 3 free guest games";
+    if ($authPromptReason === 'guest-limit') return "Today's 3 free guest runs are used";
     return 'Save your progress';
   };
 
@@ -19,7 +19,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return 'Create a free account to play 3 more today. It takes a few seconds, and your stats are saved too.';
+      return 'Your guest runs reset tomorrow (midnight UTC) — this is not a permanent limit. Create a free account to play 3 more today and save your stats.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
