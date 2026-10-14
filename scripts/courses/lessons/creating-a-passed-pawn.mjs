@@ -182,7 +182,7 @@ export const creatingPassedPawnScenes = [
     startFen: '8/4K1k1/7p/8/6PP/8/8/8 w - - 1 60',
     moves: ['h4h5', 'g7g8', 'e7f6', 'g8h7', 'f6f7', 'h7h8', 'f7g6', 'h8g8', 'g6h6'],
     coachText: {
-      1: paragraphs('A real game: Kramnik against Topalov, Las Vegas 1999. You are White.', 'Pushing g5 lets Black take on g5, and the win is gone.', 'Kramnik played h5. It fixes Black’s pawn on h6, where his king can win it.', 'Play h5.'),
+      1: paragraphs('You are White. Pushing g5 lets Black take on g5, and the win is gone.', 'Kramnik played h5. It fixes Black’s pawn on h6, where his king can win it.', 'Play h5.'),
       3: paragraphs('Topalov resigned here. The rest shows why.', 'Black’s h6-pawn cannot move, so your king simply walks over to it.', 'Play Kf6.'),
       5: paragraphs('Keep Black’s king pushed into the corner.', 'Play Kf7.'),
       7: paragraphs('Your king is one step from the h6-pawn.', 'Play Kg6.'),
@@ -209,7 +209,7 @@ export const creatingPassedPawnScenes = [
     startFen: '8/8/7p/1p6/5kPP/7K/1P6/8 w - - 0 50',
     moves: ['b2b4', 'f4e5', 'h3g3', 'e5e4', 'g4g5', 'e4d3', 'g5h6'],
     coachText: {
-      1: paragraphs('A real game: Kramnik against Aronian, Monaco 2007, played blindfold. You are White.', 'You have two kingside pawns against one, and a pawn on the queenside to look after.', 'Pushing g5 now lets Black take on g5 and hold.', 'Kramnik first played b4, fixing Black’s b-pawn so it can never run.', 'Play b4.'),
+      1: paragraphs('You are White, with two kingside pawns against one and a queenside pawn to protect.', 'Pushing g5 now lets Black take on g5 and hold.', 'Kramnik first played b4, fixing Black’s b-pawn so it can never run.', 'Play b4.'),
       3: paragraphs('Bring your king closer to the kingside pawns.', 'Play Kg3.'),
       5: paragraphs('Black’s king is heading for your queenside pawn, away from the kingside.', 'Now make contact on the kingside.', 'Play g5.'),
       7: paragraphs('Black did not take on g5.', 'Take on h6, and your h-pawns are passed, with Black’s king far away.', 'Play gxh6.'),

@@ -260,7 +260,7 @@ export const shoulderingScenes = [
     startFen: '8/8/8/5P2/7p/7k/8/4K3 b - - 0 76',
     moves: ['h3g2', 'f5f6', 'h4h3', 'f6f7', 'h3h2', 'f7f8q', 'h2h1q'],
     coachText: {
-      1: paragraphs('A real game: Smirin against Anand, PCA Grand Prix 1994, a rapid event. You are Black.', 'White’s f-pawn will queen, so your h-pawn has to queen too.', 'White’s king wants to reach f1 or f2 to stop your pawn.', 'Kg2 covers both squares and clears the way for your pawn. This is the only drawing move.', 'Play Kg2.'),
+      1: paragraphs('You are Black. White’s f-pawn will queen, so your h-pawn has to queen too.', 'White’s king wants to reach f1 or f2 to stop your pawn.', 'Kg2 covers both squares and clears the way for your pawn. This is the only drawing move.', 'Play Kg2.'),
       3: paragraphs('White’s king cannot get near your pawn.', 'Play h3.'),
       5: paragraphs(
         'White’s pawn is about to queen, and yours is one step behind.',

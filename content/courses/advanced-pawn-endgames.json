@@ -4139,7 +4139,7 @@
           "acceptedMoves": [
             "f3e3"
           ],
-          "coachText": "A real game: Anand against Mariotti, Thessaloniki Olympiad 1988. You are White.\n\nYour target is the d5 pawn.\n\nTaking the opposition from g4 only draws.\n\nGo round the other way, toward d4. This is the only winning move.\n\nPlay Ke3.",
+          "coachText": "Your target is the d5 pawn.\n\nTaking the opposition from g4 only draws.\n\nGo round the other way, toward d4. This is the only winning move.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -10876,7 +10876,7 @@
           "acceptedMoves": [
             "h3g2"
           ],
-          "coachText": "A real game: Smirin against Anand, PCA Grand Prix 1994, a rapid event. You are Black.\n\nWhite’s f-pawn will queen, so your h-pawn has to queen too.\n\nWhite’s king wants to reach f1 or f2 to stop your pawn.\n\nKg2 covers both squares and clears the way for your pawn. This is the only drawing move.\n\nPlay Kg2.",
+          "coachText": "You are Black. White’s f-pawn will queen, so your h-pawn has to queen too.\n\nWhite’s king wants to reach f1 or f2 to stop your pawn.\n\nKg2 covers both squares and clears the way for your pawn. This is the only drawing move.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -11017,7 +11017,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Welcome to Connected Passed Pawns: connected passed pawns, on next-door files.\n\nTheir great strength is that they protect each other, even when their king is far away.\n\nYour f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.\n\nBlack took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.\n\nPlay g6.",
+          "coachText": "Welcome to Connected Passed Pawns: pawns on neighbouring files that protect each other.\n\nTheir great strength is that they protect each other, even when their king is far away.\n\nYour f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.\n\nBlack took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -15523,7 +15523,7 @@
             "g4f3",
             "g4f4"
           ],
-          "coachText": "A real game: Rubinstein against Duras, San Sebastian 1911. You are White.\n\nYour h-pawn is the bait, and the a6 pawn is the target.\n\nPushing h6 with check would just give the pawn away.\n\nBring your king toward the queenside.\n\nPlay Kg5.",
+          "coachText": "You are White. Your h-pawn is the bait, and the a6 pawn is the target.\n\nPushing h6 with check would just give the pawn away.\n\nBring your king toward the queenside.\n\nPlay Kg5.",
           "visuals": {
             "arrows": [
               {
@@ -16992,7 +16992,7 @@
             "f8e7",
             "f8e8"
           ],
-          "coachText": "A real game: Polgar against Anand, M-Tel Masters 2005. You are White, defending.\n\nBlack has a passed a-pawn. Your king must get to its corner, in front of it.\n\nPlay Ke7.",
+          "coachText": "You are White, defending against a passed a-pawn.\n\nYour king must get to its corner, in front of it.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {
@@ -18487,7 +18487,7 @@
           "acceptedMoves": [
             "b1b2"
           ],
-          "coachText": "A real game: Yates against Marshall, 1929. You are Black.\n\nYour a-pawn will fall. What matters is where your king goes next.\n\nKb2 heads toward the f-pawn along the diagonal. This is the only drawing move.\n\nPlay Kb2.",
+          "coachText": "You are Black. Your a-pawn will fall; what matters is where your king goes next.\n\nKb2 heads toward the f-pawn along the diagonal. This is the only drawing move.\n\nPlay Kb2.",
           "visuals": {
             "arrows": [
               {

@@ -542,7 +542,7 @@ export const outflankingScenes = [
     startFen: '8/6p1/6k1/3pP3/5P2/5K2/8/8 w - - 0 57',
     moves: ['f3e3', 'g6f5', 'e3d4', 'f5f4', 'd4d5', 'f4f5', 'e5e6', 'f5f6', 'd5d6', 'g7g5', 'e6e7', 'g5g4', 'e7e8q'],
     coachText: {
-      1: paragraphs('A real game: Anand against Mariotti, Thessaloniki Olympiad 1988. You are White.', 'Your target is the d5 pawn.', 'Taking the opposition from g4 only draws.', 'Go round the other way, toward d4. This is the only winning move.', 'Play Ke3.'),
+      1: paragraphs('Your target is the d5 pawn.', 'Taking the opposition from g4 only draws.', 'Go round the other way, toward d4. This is the only winning move.', 'Play Ke3.'),
       3: paragraphs('Black attacks f4. Let it go: the d5 pawn matters more.', 'Play Kd4.'),
       5: paragraphs('Black took f4. Take d5, and your e-pawn is free.', 'Play Kxd5.'),
       7: paragraphs('Run with the pawn. Your king supports it.', 'Play e6.'),

@@ -181,7 +181,7 @@ export const promotingPassedPawnScenes = [
     startFen: '8/7p/8/4P1k1/3K4/8/8/8 w - - 0 52',
     moves: ["d4d5","g5f5","e5e6","f5f6","d5d6","f6g6","e6e7","g6f7","d6d7","f7f6","e7e8q"],
     coachText: {
-      1: paragraphs("A real game: Smyslov against Ivkov, 1962. You are White.", "Pushing e6 now only draws.", "Smyslov played Kd5, bringing his king up to guard e6 first.", "Play Kd5."),
+      1: paragraphs("You are White. Pushing e6 now only draws.", "Smyslov played Kd5, bringing his king up to guard e6 first.", "Play Kd5."),
       3: paragraphs("Ivkov resigned here. The rest shows the plan.", "Your king on d5 guards e6, so the pawn can advance.", "Play e6."),
       5: paragraphs("Bring the king up beside the pawn again.", "Play Kd6."),
       7: paragraphs("Your king on d6 guards e7.", "Play e7."),
@@ -209,7 +209,7 @@ export const promotingPassedPawnScenes = [
     startFen: '8/8/6p1/8/5k2/8/4K3/8 b - - 3 64',
     moves: ["f4g3","e2e3","g6g5","e3e2","g5g4","e2f1","g3h2","f1f2","g4g3","f2f3","g3g2","f3f2","g2g1q"],
     coachText: {
-      1: paragraphs("A real game: Burn against Rubinstein, 1912. You are Black.", "Pushing g5 only draws.", "Rubinstein played Kg3, taking his king ahead of the pawn.", "Play Kg3."),
+      1: paragraphs("You are Black. Pushing g5 only draws.", "Rubinstein played Kg3, taking his king ahead of the pawn.", "Play Kg3."),
       3: paragraphs("Burn resigned here. The rest shows why.", "Your king is in front, so the pawn can follow it.", "Play g5."),
       5: paragraphs("Keep pushing while your king covers the pawn’s path.", "Play g4."),
       7: paragraphs("Your king takes h2, guarding g1, the promotion square.", "Play Kh2."),

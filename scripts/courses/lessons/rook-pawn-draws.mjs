@@ -202,7 +202,7 @@ export const rookPawnDrawScenes = [
     startFen: '5K2/8/8/p7/5k2/1P6/8/8 w - - 1 65',
     moves: ['f8e7', 'f4e5', 'e7d7', 'e5d5', 'd7c7', 'd5c5', 'c7b7', 'c5b4', 'b7a6', 'a5a4', 'b3a4', 'b4a4'],
     coachText: {
-      1: paragraphs('A real game: Polgar against Anand, M-Tel Masters 2005. You are White, defending.', 'Black has a passed a-pawn. Your king must get to its corner, in front of it.', 'Play Ke7.'),
+      1: paragraphs('You are White, defending against a passed a-pawn.', 'Your king must get to its corner, in front of it.', 'Play Ke7.'),
       3: paragraphs(
         'Black’s king is shadowing yours.',
         'Keep walking toward the queenside.',

@@ -3051,7 +3051,7 @@
             "e7d7",
             "h4h5"
           ],
-          "coachText": "A real game: Kramnik against Topalov, Las Vegas 1999. You are White.\n\nPushing g5 lets Black take on g5, and the win is gone.\n\nKramnik played h5. It fixes Black’s pawn on h6, where his king can win it.\n\nPlay h5.",
+          "coachText": "You are White. Pushing g5 lets Black take on g5, and the win is gone.\n\nKramnik played h5. It fixes Black’s pawn on h6, where his king can win it.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -3231,7 +3231,7 @@
             "b2b3",
             "b2b4"
           ],
-          "coachText": "A real game: Kramnik against Aronian, Monaco 2007, played blindfold. You are White.\n\nYou have two kingside pawns against one, and a pawn on the queenside to look after.\n\nPushing g5 now lets Black take on g5 and hold.\n\nKramnik first played b4, fixing Black’s b-pawn so it can never run.\n\nPlay b4.",
+          "coachText": "You are White, with two kingside pawns against one and a queenside pawn to protect.\n\nPushing g5 now lets Black take on g5 and hold.\n\nKramnik first played b4, fixing Black’s b-pawn so it can never run.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -4725,7 +4725,7 @@
             "d4c5",
             "d4d5"
           ],
-          "coachText": "A real game: Smyslov against Ivkov, 1962. You are White.\n\nPushing e6 now only draws.\n\nSmyslov played Kd5, bringing his king up to guard e6 first.\n\nPlay Kd5.",
+          "coachText": "You are White. Pushing e6 now only draws.\n\nSmyslov played Kd5, bringing his king up to guard e6 first.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -4960,7 +4960,7 @@
             "f4g3",
             "f4e4"
           ],
-          "coachText": "A real game: Burn against Rubinstein, 1912. You are Black.\n\nPushing g5 only draws.\n\nRubinstein played Kg3, taking his king ahead of the pawn.\n\nPlay Kg3.",
+          "coachText": "You are Black. Pushing g5 only draws.\n\nRubinstein played Kg3, taking his king ahead of the pawn.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {

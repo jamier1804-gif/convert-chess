@@ -197,7 +197,7 @@ export const retiScenes = [
     startFen: '8/8/8/8/pK6/8/5P2/1k6 b - - 0 60',
     moves: ['b1b2', 'b4a4', 'b2c3', 'f2f4', 'c3d4', 'f4f5', 'd4e5', 'f5f6', 'e5f6'],
     coachText: {
-      1: paragraphs('A real game: Yates against Marshall, 1929. You are Black.', 'Your a-pawn will fall. What matters is where your king goes next.', 'Kb2 heads toward the f-pawn along the diagonal. This is the only drawing move.', 'Play Kb2.'),
+      1: paragraphs('You are Black. Your a-pawn will fall; what matters is where your king goes next.', 'Kb2 heads toward the f-pawn along the diagonal. This is the only drawing move.', 'Play Kb2.'),
       3: paragraphs('White took the a-pawn.', 'Keep heading for the f-pawn.', 'Play Kc3.'),
       5: paragraphs(
         'The f-pawn is running, but your king is closing in on the diagonal.',

@@ -493,7 +493,7 @@ export const outsidePassedPawnScenes = [
     startFen: '8/6k1/p7/P6P/6K1/8/8/8 w - - 1 71',
     moves: ['g4g5', 'g7h7', 'g5f6', 'h7h6', 'f6e6', 'h6h5', 'e6d6', 'h5g5', 'd6c6', 'g5f5', 'c6b6', 'f5e6', 'b6a6', 'e6d7', 'a6b7', 'd7d6', 'a5a6', 'd6c5', 'a6a7', 'c5b5', 'a7a8q'],
     coachText: {
-      1: paragraphs('A real game: Rubinstein against Duras, San Sebastian 1911. You are White.', 'Your h-pawn is the bait, and the a6 pawn is the target.', 'Pushing h6 with check would just give the pawn away.', 'Bring your king toward the queenside.', 'Play Kg5.'),
+      1: paragraphs('You are White. Your h-pawn is the bait, and the a6 pawn is the target.', 'Pushing h6 with check would just give the pawn away.', 'Bring your king toward the queenside.', 'Play Kg5.'),
       3: paragraphs('Black’s king guards the h-pawn’s path.', 'Keep walking.', 'Play Kf6.'),
       5: paragraphs('Black’s king is going for the bait.', 'Play Ke6.'),
       7: paragraphs('Black took the h-pawn, far from the queenside.', 'Play Kd6.'),
