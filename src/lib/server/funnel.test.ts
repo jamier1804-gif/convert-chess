@@ -91,6 +91,7 @@ describe('buildJourney', () => {
       land('a', 1, '/safe-or-blunder', { source: 'reddit', medium: 'paid', campaign: 'oct' }),
       ev('a', 'activation_started', 1),
       ev('a', 'activation_completed', 1),
+      ev('a', 'premium_offer_clicked', 1),
       ev('a', 'sign_up', 2, { user_id: 'ua' }),
       ev('a', 'pricing_viewed', 2, { user_id: 'ua' }),
       ev('a', 'checkout_created', 2, { user_id: 'ua' }),
@@ -104,7 +105,7 @@ describe('buildJourney', () => {
     ];
     const journey = buildJourney(events, billing, { start: START });
     expect(journey.cohort).toBe(3);
-    expect(stepCounts(journey)).toEqual({ landed: 3, started: 2, completed: 1, account: 1, pricing: 1, checkout: 1, trial: 1, paying: 1 });
+    expect(stepCounts(journey)).toEqual({ landed: 3, started: 2, completed: 1, offer: 1, account: 1, pricing: 1, checkout: 1, trial: 1, paying: 1 });
     const started = journey.steps.find((s) => s.key === 'started')!;
     expect(started.pctOfCohort).toBe(67);
     expect(journey.steps.find((s) => s.key === 'completed')!.pctOfPrev).toBe(50);

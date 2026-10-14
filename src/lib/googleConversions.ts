@@ -10,9 +10,11 @@ import { currentUser } from '$lib/stores/auth';
 import { authedFetch } from '$lib/authedFetch';
 import { getAnalyticsConsent } from '$lib/consent';
 import { trackGA4Conversion } from '$lib/googleAnalytics';
+import { trackRedditEvent } from '$lib/redditPixel';
 import { isRecentSignup, type GA4BillingConversion } from '$lib/ga4ConversionRules';
 
 const REPORTED_PREFIX = 'cc_ga4_conversion:';
+const REDDIT_REPORTED_PREFIX = 'cc_reddit_conversion:';
 const MIN_SYNC_INTERVAL_MS = 60_000;
 const CHECKOUT_RETRIES_MS = [2_000, 5_000, 12_000, 25_000];
 const reportedInMemory = new Set<string>();
@@ -29,16 +31,31 @@ function reportOnce(key: string, name: 'sign_up' | 'start_trial' | 'purchase', p
   try { localStorage.setItem(storageKey, '1'); } catch { /* memory-only fallback */ }
 }
 
+function reportRedditOnce(key: string, event: 'SignUp' | 'Purchase' | 'Custom', params?: Record<string, unknown>): void {
+  if (getAnalyticsConsent() !== 'accepted') return;
+  const storageKey = REDDIT_REPORTED_PREFIX + key;
+  if (reportedInMemory.has(storageKey)) return;
+  try { if (localStorage.getItem(storageKey)) return; } catch { /* memory-only fallback */ }
+  if (!trackRedditEvent(event, params)) return;
+  reportedInMemory.add(storageKey);
+  try { localStorage.setItem(storageKey, '1'); } catch { /* memory-only fallback */ }
+}
+
 function reportRecentSignUp(user: User): void {
   if (!isRecentSignup(user.created_at)) return;
   const rawProvider = user.app_metadata?.provider;
   const method = rawProvider === 'google' ? 'Google' : rawProvider === 'email' ? 'Email' : 'Other';
   reportOnce(`signup:${user.id}`, 'sign_up', { method });
+  reportRedditOnce(`signup:${user.id}`, 'SignUp');
 }
 
 function reportBillingEvent(event: GA4BillingConversion): void {
   if (event.name === 'start_trial') {
     reportOnce(`billing:${event.event_key}`, 'start_trial', { plan: 'ConvertChess Premium' });
+    reportRedditOnce(`billing:${event.event_key}`, 'Custom', {
+      customEventName: 'StartTrial',
+      conversionId: event.event_key,
+    });
     return;
   }
   reportOnce(`billing:${event.event_key}`, 'purchase', {
@@ -51,6 +68,11 @@ function reportBillingEvent(event: GA4BillingConversion): void {
       price: event.value,
       quantity: 1,
     }],
+  });
+  reportRedditOnce(`billing:${event.event_key}`, 'Purchase', {
+    conversionId: event.transaction_id,
+    currency: event.currency,
+    value: event.value,
   });
 }
 

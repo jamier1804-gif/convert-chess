@@ -23,6 +23,7 @@
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
     if ($authPromptReason === 'guest-limit') return "Today's 3 free guest runs are used";
+    if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
     return 'Save your progress';
   };
 
@@ -36,6 +37,9 @@
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
+    }
+    if ($authPromptReason === 'premium-trial') {
+      return 'Choose Google or email, then we’ll return you here and continue securely to checkout. You won’t be charged until day 8.';
     }
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };

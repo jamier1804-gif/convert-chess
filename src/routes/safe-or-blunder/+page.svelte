@@ -1,5 +1,6 @@
 <script lang="ts">
   import LichessButton from '$lib/components/LichessButton.svelte';
+  import { goto } from '$app/navigation';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
@@ -17,6 +18,7 @@
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
+  import { trackRedditEvent } from '$lib/redditPixel';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { celebratePersonalBest } from '$lib/confetti';
@@ -45,7 +47,6 @@
     checkupWeakSpot,
     nextStepForCategory,
     orderCheckupDrills,
-    premiumCourseForCategory,
     selectOnboardingDrills,
     shouldFinishSobRun,
   } from '$lib/arcade/sobOnboarding';
@@ -103,7 +104,6 @@
   $: weakSpot = checkupWeakSpot(
     runLog.map((entry) => ({ category: entryCategory(entry), correct: entry.outcome === 'correct' })),
   );
-  $: weakSpotCourse = weakSpot ? premiumCourseForCategory(weakSpot.category) : null;
   $: onboardingNextStep = nextStepForCategory(
     weakSpot?.category ?? (runLog[0] ? entryCategory(runLog[0]) : 'other'),
   );
@@ -898,6 +898,15 @@
       kind: 'arcade', mode: 'safe-or-blunder', score: runScore,
       onboarding: isOnboarding, positions_answered: totalCount,
     });
+    if (completedOnboarding) {
+      track('premium_offer_viewed', {
+        source: 'checkup_result',
+        weak_spot: weakSpot?.category ?? null,
+        authenticated: !!$currentUser,
+        premium: $isPremium,
+      });
+      trackRedditEvent('Custom', { customEventName: 'CheckupComplete' });
+    }
   }
 
   // Must await the session/quota check before starting: it's also where
@@ -940,22 +949,35 @@
     await startRun();
   }
 
-  async function continueAsGuestFromCheckup() {
-    track('secondary_cta_clicked', { cta: 'guest_continue_from_checkup' });
+  // Free account: keeps the check-up, and is the way into the welcome/reminder
+  // training emails. Sits beside the Premium offer rather than being replaced by it.
+  function saveResultsFromCheckup() {
+    track('authentication_prompted', { trigger: 'onboarding_platform_reveal', mode: 'safe-or-blunder' });
+    showSignInModal('training-continue');
+  }
+
+  async function continueFreeFromCheckup() {
+    track('secondary_cta_clicked', {
+      cta: 'continue_free_from_checkup',
+      authenticated: !!$currentUser,
+    });
     await startFullRun();
   }
 
   async function handleResultPrimary() {
     if (isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS) {
-      if (!$currentUser) {
-        track('authentication_prompted', {
-          trigger: 'onboarding_platform_reveal',
-          mode: 'safe-or-blunder',
-        });
-        showSignInModal('training-continue');
+      if ($isPremium) {
+        track('my_games_promo_clicked', { source: 'checkup_result' });
+        await goto('/profile#your-games');
         return;
       }
-      await startFullRun();
+      track('premium_offer_clicked', {
+        source: 'checkup_result',
+        weak_spot: weakSpot?.category ?? null,
+        authenticated: !!$currentUser,
+      });
+      trackRedditEvent('Custom', { customEventName: 'PremiumOfferClick' });
+      await goto('/pricing?from=safe-or-blunder-checkup');
       return;
     }
     await startRun();
@@ -1029,7 +1051,7 @@
           ]}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
-            ? ($currentUser ? 'Try the full challenge' : 'Save my results for free')
+            ? ($isPremium ? 'Train from my games' : 'Start my 7-day Premium trial')
             : 'Retry the check-up')
         : 'Play again'}
       primaryLoading={startingRun}
@@ -1047,8 +1069,15 @@
       <svelte:fragment slot="actions">
         {#if !isOnboarding}
           <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>
-        {:else if totalCount >= SOB_ONBOARDING_POSITIONS && !$currentUser}
-          <button type="button" class="result-secondary" disabled={startingRun} on:click={continueAsGuestFromCheckup}>Keep playing as a guest</button>
+        {:else if totalCount >= SOB_ONBOARDING_POSITIONS}
+          {#if !$currentUser}
+            <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Save my results for free</button>
+            <button type="button" class="guest-link" disabled={startingRun} on:click={continueFreeFromCheckup}>Keep playing as a guest</button>
+          {:else}
+            <button type="button" class="result-secondary" disabled={startingRun} on:click={continueFreeFromCheckup}>
+              {$isPremium ? 'Play the full challenge' : 'Continue with the free plan'}
+            </button>
+          {/if}
         {/if}
       </svelte:fragment>
       <svelte:fragment slot="extra">
@@ -1059,16 +1088,12 @@
             {:else}
               <strong>No weak spots this time</strong>
             {/if}
-            {#if weakSpotCourse}
-              <p>{weakSpotCourse.body}</p>
-              <a
-                href={weakSpotCourse.href}
-                on:click={() => track('premium_upsell_clicked', { source: 'checkup_weak_spot', category: weakSpot?.category })}
-              >See the {weakSpotCourse.title} course →</a>
-              {#if !$isPremium}<span class="premium-tag">Premium</span>{/if}
+            {#if $isPremium}
+              <p>Connect your Lichess or Chess.com account. ConvertChess finds the winning and drawn endgames you let slip and turns them into positions to replay.</p>
             {:else}
-              <p>ConvertChess has 28 lessons and 5 practice modes{weakSpot ? ' to fix it' : ' to keep you sharp'}.</p>
-              <a href={onboardingNextStep.href}>Start with a free lesson: {onboardingNextStep.title} →</a>
+              <p><strong class="offer-title">Train the endgames that are costing you games.</strong> Connect your Lichess or Chess.com account and turn the winning and drawn endgames you let slip into positions to replay.</p>
+              <span class="premium-tag">Premium · 7 days free</span>
+              <a class="free-lesson" href={onboardingNextStep.href}>Or start with a free lesson: {onboardingNextStep.title} →</a>
             {/if}
           </div>
         {/if}
@@ -1414,14 +1439,23 @@
     border: 1px solid #2c2a24; border-radius: 12px; background: #1a1915;
   }
   .platform-reveal strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
+  .platform-reveal .offer-title { margin-bottom: 4px; color: #f0f0ec; font-size: 0.84rem; }
   .platform-reveal p { margin: 4px 0 10px; color: #a8a69e; font-size: 0.8rem; line-height: 1.45; }
-  .platform-reveal a { color: var(--accent, #f5c542); font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+  .free-lesson {
+    display: block; margin-top: 10px; color: var(--accent, #f5c542);
+    font-size: 0.8rem; font-weight: 700; text-decoration: none;
+  }
+  .free-lesson:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .guest-link {
+    padding: 6px; border: none; background: none; cursor: pointer;
+    color: #8a8a83; font: inherit; font-size: 0.82rem; font-weight: 600;
+  }
+  .guest-link:hover { color: #c8c6be; text-decoration: underline; text-underline-offset: 2px; }
   .premium-tag {
-    margin-left: 6px; padding: 2px 6px; border-radius: 5px; vertical-align: 1px;
+    display: inline-block; padding: 2px 6px; border-radius: 5px; vertical-align: 1px;
     color: #f5c542; background: rgba(245, 197, 66, 0.12);
     font-size: 0.6rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
   }
-  .platform-reveal a:hover { text-decoration: underline; text-underline-offset: 2px; }
   .ro-review { width: 100%; display: flex; flex-direction: column; gap: 8px; margin: 6px 0 4px; }
   .ro-review-title { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #777; text-align: left; }
   .ro-review-list { display: flex; flex-direction: column; gap: 5px; max-height: 34vh; overflow-y: auto; }

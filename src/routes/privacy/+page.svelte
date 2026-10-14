@@ -54,7 +54,7 @@
         <li><strong>Training activity.</strong> Course progress, attempts, scores, streaks, accuracy, recommendations and arcade results.</li>
         <li><strong>Public information you choose to share.</strong> Leaderboard sharing is off by default. If you turn it on, your display name, chess-piece avatar, membership month and arcade results can appear publicly. Do not use your real name if you want to remain private. Turning sharing off hides your profile and scores.</li>
         <li><strong>Billing records.</strong> Lemon Squeezy is the merchant of record. We receive customer and subscription identifiers, plan, status, trial, renewal and cancellation dates, but not full card details.</li>
-        <li><strong>Optional product analytics.</strong> If you consent, we record page paths, events, referrer and campaign information, device category, timestamps and stable browser/session identifiers. After sign-in these can be linked to your account, so they are pseudonymous rather than anonymous.</li>
+        <li><strong>Optional product and advertising analytics.</strong> If you consent, we record page paths, events, referrer and campaign information, device category, timestamps and stable browser/session identifiers. After sign-in these can be linked to your account, so they are pseudonymous rather than anonymous. When configured, Google Analytics and the Reddit Pixel also receive limited visit and conversion events.</li>
         <li><strong>Service and security information.</strong> Request, quota and anti-abuse records, and minimised crash reports such as a stack trace, page, browser/device details and IP information processed by our infrastructure. We do not use session replay.</li>
         <li><strong>Email records.</strong> Administrative message type, time, delivery status and provider message ID.</li>
       </ul>
@@ -64,19 +64,19 @@
       <h2>Why we collect it, and our legal basis</h2>
       <ul>
         <li><strong>Providing the service</strong> — authentication, saved progress, recommendations, subscriptions and features you request. Legal basis: performance of our contract with you, or steps requested before entering it.</li>
-        <li><strong>Product analytics</strong> — understanding usage so we can improve the product. Legal basis: your consent, which you give or decline separately from these terms (see "Cookies and similar technologies" below) and can change at any time.</li>
+        <li><strong>Product and advertising analytics</strong> — understanding usage, measuring which campaigns lead to meaningful product activity, and improving the product and campaign delivery. Legal basis: your consent, which you give or decline separately from these terms (see "Cookies and similar technologies" below) and can change at any time.</li>
         <li><strong>Security and reliability</strong> — preventing abuse, enforcing limits and fixing faults. Legal basis: our legitimate interests in securing and operating ConvertChess. We balance those interests against your rights and minimise what is collected.</li>
         <li><strong>Administrative emails</strong> — magic links, support replies and billing/trial notices. Legal basis: contract performance.</li>
         <li><strong>Training emails</strong> — when you create an account we send one welcome email (with your check-up weak spot and a free lesson) and, if you haven't been back after a few days, one practice reminder. We tell you about this when you sign up, and every one of these emails has a one-click unsubscribe link. Legal basis: our legitimate interests in helping you use the service, under the "soft opt-in" rules for electronic marketing (PECR). We do not send abandoned-checkout emails.</li>
         <li><strong>Legal and accounting duties</strong> — responding to lawful requests and retaining records where required. Legal basis: legal obligation.</li>
       </ul>
-      <p>We don't use your data for advertising, and we don't sell it.</p>
+      <p>We use optional, consented events to measure advertising performance. We do not sell personal data, send advertising providers your email address or account ID, or use session replay.</p>
     </section>
 
     <section class="card">
       <h2>Cookies and similar technologies</h2>
       <p>
-        ConvertChess does not use advertising cookies. It uses browser local/session storage for
+        Before you turn analytics on, ConvertChess does not load analytics or advertising-measurement cookies. It uses browser local/session storage for
         sign-in, security, your privacy choice, game progress and preferences such as board theme.
         These are needed to provide the features you request or remember your settings.
       </p>
@@ -88,7 +88,7 @@
         advertising networks or sell this information.
       </p>
       <p>
-        With analytics on, we also use Google Analytics to measure visits, page views and
+        With analytics on, we use Google Analytics to measure visits, page views and
         conversions (new account signups, verified free trial starts and subscription payments).
         These events may include the sign-in method, the type of subscription event, the price,
         currency and a transaction reference for payment de-duplication. We do not send names,
@@ -98,6 +98,15 @@
         subscribers, but not for personalised advertising or session replay; advertising
         personalisation and Google signals remain turned off. You can withdraw your analytics
         consent at any time to stop future collection and clear Google Analytics cookies.
+      </p>
+      <p>
+        When a Reddit Pixel ID is configured, turning analytics on also loads the Reddit Pixel.
+        We send page visits, check-up completion, Premium-offer clicks, new account signups,
+        verified trial starts and verified payments so Reddit can attribute and optimise our ads.
+        Purchase events may include price, currency and a transaction reference for
+        de-duplication. We do not send Reddit names, email addresses, phone numbers or Supabase
+        account IDs, and we do not enable automated advanced matching in our code. Turning
+        analytics off stops future Reddit Pixel events from ConvertChess.
       </p>
       <div class="consent-toggle">
         {#if consent === 'accepted'}
@@ -115,6 +124,7 @@
       <ul>
         <li><strong>Supabase</strong> — database, authentication, file storage and account data.</li>
         <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and Google Analytics, only if you turn analytics on.</li>
+        <li><strong>Reddit</strong> — ad visit and conversion measurement, only if the Reddit Pixel is configured and you turn analytics on.</li>
         <li><strong>Render and Cloudflare</strong> — application hosting, delivery, security and network logs.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
         <li><strong>Resend</strong> — administrative and account emails.</li>

@@ -17,7 +17,7 @@
 {#if visible}
   <div class="consent-banner" role="region" aria-label="Analytics consent">
     <p>
-      Optional analytics (our own and Google Analytics) helps us understand how people use ConvertChess. We don't use this analytics data for personalised advertising or session replay, and we never sell it.
+      Optional analytics (our own, Google Analytics and Reddit ad measurement when configured) helps us understand how people find and use ConvertChess. We don't send email addresses or account IDs to these analytics tools, use session replay, or sell this data.
       If you are under 13, ask a parent or guardian to make this choice.
       <a href="/privacy">Privacy Policy</a>
     </p>

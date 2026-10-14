@@ -1,5 +1,6 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
   import { SITE_URL } from '$lib/siteUrl';
   import AuthModal from '$lib/components/AuthModal.svelte';
   import PaywallModal from '$lib/components/PaywallModal.svelte';
@@ -16,15 +17,22 @@
   import { track, identify, trackLanding } from '$lib/analytics';
   import { initGoogleAnalytics } from '$lib/googleAnalytics';
   import { initGA4Conversions } from '$lib/googleConversions';
+  import { initRedditPixel, trackRedditPageVisit } from '$lib/redditPixel';
   import '$lib/styles/theme.css';
 
   let { children } = $props();
 
   let unsubscribeAuth = () => {};
   let unsubscribeGA4Conversions = () => {};
+  let unsubscribeRedditPixel = () => {};
+
+  // Reddit's tag does not automatically see SvelteKit client-side route
+  // changes. The helper de-duplicates the initial navigation.
+  afterNavigate(() => trackRedditPageVisit());
 
   onMount(() => {
     initGoogleAnalytics();
+    unsubscribeRedditPixel = initRedditPixel();
     unsubscribeGA4Conversions = initGA4Conversions();
     trackLanding();
 
@@ -71,6 +79,7 @@
   onDestroy(() => {
     unsubscribeAuth();
     unsubscribeGA4Conversions();
+    unsubscribeRedditPixel();
   });
 
   // Routes a signed-out visitor should be able to read/browse without an

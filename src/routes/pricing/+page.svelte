@@ -7,6 +7,7 @@
   import Footer from '$lib/components/Footer.svelte';
   import { onMount } from 'svelte';
   import { track, anonymousId } from '$lib/analytics';
+  import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
   import '$lib/styles/theme.css';
@@ -22,6 +23,7 @@
   let errorMessage = $state('');
   let resumeStarted = $state(false);
   let returnTo = $derived('/profile');
+  let funnelSource = $derived(page.url.searchParams.get('from'));
 
   async function startTrial(variant: 'monthly' | 'yearly', resumed = false) {
     errorMessage = '';
@@ -29,6 +31,7 @@
       variant,
       authenticated: !!$currentUser,
       return_to: returnTo,
+      source: funnelSource,
       price_variant: priceVariant,
     });
     if (!$currentUser) {
@@ -40,7 +43,7 @@
       await goto(`/pricing?${params.toString()}`);
       // ?signin=1 alone doesn't open the modal for someone who earlier chose
       // "Skip for now" (guest mode) — the button would silently do nothing.
-      showSignInModal();
+      showSignInModal('premium-trial');
       return;
     }
     loading = true;
@@ -98,10 +101,14 @@
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
 
-  onMount(() => track('pricing_viewed', {
-    default_billing: billing,
-    price_variant: priceVariant,
-  }));
+  onMount(() => {
+    track('pricing_viewed', {
+      default_billing: billing,
+      price_variant: priceVariant,
+      source: funnelSource,
+    });
+    trackRedditEvent('ViewContent');
+  });
 
   function chooseBilling(value: 'monthly' | 'yearly') {
     billing = value;

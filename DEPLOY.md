@@ -35,6 +35,7 @@ work with `git push`.
    - `PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY`
    - `PUBLIC_SENTRY_DSN`
+   - `PUBLIC_REDDIT_PIXEL_ID` — optional; see `docs/reddit-ads-conversions.md`
    - `SENTRY_DSN`
    - `SCORE_SESSION_SECRET`
    - `LEMONSQUEEZY_API_KEY`
