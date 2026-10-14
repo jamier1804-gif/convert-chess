@@ -21,11 +21,21 @@ function currentPath(): string {
   return `${window.location.origin}${window.location.pathname}${window.location.search}`;
 }
 
-export async function signInWithGoogle(): Promise<void> {
-  await supabase.auth.signInWithOAuth({
-    provider: 'google',
-    options: { redirectTo: currentPath() },
-  });
+// If the auth service is slow (e.g. a stale session's refresh is hanging and
+// holding supabase-js's auth lock), the redirect never starts and the button
+// would look dead. Give up after this long so the modal can say so.
+const GOOGLE_REDIRECT_TIMEOUT_MS = 8000;
+
+/** Starts the Google redirect; resolves with an error message if it can't. */
+export async function signInWithGoogle(): Promise<{ error: string | null }> {
+  const attempt = supabase.auth
+    .signInWithOAuth({ provider: 'google', options: { redirectTo: currentPath() } })
+    .then(({ error }) => ({ error: error?.message ?? null }))
+    .catch((e: unknown) => ({ error: e instanceof Error ? e.message : 'sign_in_failed' }));
+  const timeout = new Promise<{ error: string }>((resolve) =>
+    setTimeout(() => resolve({ error: 'timeout' }), GOOGLE_REDIRECT_TIMEOUT_MS),
+  );
+  return Promise.race([attempt, timeout]);
 }
 
 export async function signInWithEmail(email: string): Promise<{ error: string | null }> {
@@ -86,5 +96,14 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
     }
   );
 
-  return () => subscription.unsubscribe();
+  // onAuthStateChange only fires once any stored session has been checked,
+  // which needs the auth service when that session must be refreshed. If the
+  // service is slow, don't leave the sign-in modal blocked behind it: treat
+  // the visitor as signed out until a session actually arrives.
+  const loadingFallback = setTimeout(() => {
+    currentUser.update((u) => (u === undefined ? null : u));
+    authLoading.set(false);
+  }, 4000);
+
+  return () => { clearTimeout(loadingFallback); subscription.unsubscribe(); };
 }
