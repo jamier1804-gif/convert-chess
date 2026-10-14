@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('$lib/supabase', () => ({
-  supabase: { auth: { getSession: async () => ({ data: { session: null } }) } },
+  supabase: { auth: { getSession: vi.fn(async () => ({ data: { session: null } })) } },
 }));
 vi.mock('$lib/authedFetch', () => ({ authedFetch: vi.fn() }));
 vi.mock('$lib/stores/auth', () => ({ continueAsGuest: vi.fn(), showSignInModal: vi.fn() }));
