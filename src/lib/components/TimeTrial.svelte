@@ -734,6 +734,7 @@
       {backLabel}
       backHref={resolvedBackHref}
       {game}
+      freeRunsMode={game.key}
       rules={game.rules}
       bestLabel={personalBest !== null ? String(personalBest) : null}
       bestSubLabel="Best score"
