@@ -10,6 +10,7 @@
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme, playerRating, addRatingGain } from '$lib/stores/progress';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -39,6 +40,12 @@
     solvePoints,
   } from '$lib/arcade/sobScoring';
   import type { SobAnswerLog } from '$lib/arcade/runLog';
+  import {
+    buildReplaySequence,
+    hasPromotionReadyPawn,
+    promotionEpilogue,
+    type ReplayMove,
+  } from '$lib/arcade/sobReplay';
   import {
     CHECKUP_DRILL_IDS,
     SOB_ONBOARDING_POSITIONS,
@@ -200,11 +207,14 @@
   let ratingAnimDir: 'up' | 'down' = 'up';
 
   // Sequence navigation
-  interface SequenceMove { san: string; uci: string; }
+  type SequenceMove = ReplayMove;
   let sequenceMoves: SequenceMove[] = [];
   let sequenceFens: string[] = [];
   let sequenceStep = 0; // 0 = at original position, k = after k moves
   let playingThrough = false;
+  let sequencePreparing = false;
+  let sequenceBuildToken = 0;
+  let sequenceExtension: Promise<void> = Promise.resolve();
 
   function awardRating(delta: number) {
     addRatingGain(delta);
@@ -362,6 +372,8 @@
     sequenceMoves = [];
     sequenceFens = [];
     sequenceStep = 0;
+    sequencePreparing = false;
+    sequenceBuildToken++;
     const chess = new Chess(d.fen);
     blunderSide = chess.turn() === 'w' ? 'white' : 'black';
     currentOrientation = blunderSide;
@@ -376,34 +388,42 @@
     startTimer();
   }
 
-  // Build the move sequence for manual step-through in the result phase.
-  // Resets board to original FEN and kicks off the eval bar animation.
+  async function extendToPromotion(
+    finalFen: string,
+    apply: (moves: SequenceMove[], fensAfterMoves: string[]) => void,
+  ) {
+    if (!hasPromotionReadyPawn(finalFen)) return;
+    const shared = getSharedStockfish();
+    await shared.ready;
+    const [line] = await shared.client.analyze(finalFen, { movetimeMs: 500, multipv: 1 });
+    const extension = promotionEpilogue(finalFen, line?.pv ?? [], 6);
+    if (extension.moves.length) apply(extension.moves, extension.fens.slice(1));
+  }
+
+  // Build the saved line immediately, then add a short engine-verified ending
+  // when it stops just before a promotion becomes visible on the board.
   function buildSequence() {
     if (!drill) return;
-    const chess = new Chess(drill.fen);
-    const moves: SequenceMove[] = [];
-    const fens: string[] = [drill.fen];
-
-    const blunderArgs: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
-    if (drill.proposed_move_uci.length > 4) blunderArgs.promotion = drill.proposed_move_uci[4];
-    chess.move(blunderArgs);
-    moves.push({ san: drill.proposed_move_san, uci: drill.proposed_move_uci });
-    fens.push(chess.fen());
-
-    const cont: string[] = drill.continuation_moves_uci ? JSON.parse(drill.continuation_moves_uci) : [];
-    for (const uci of cont) {
-      const moveArgs: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
-      if (uci.length > 4) moveArgs.promotion = uci[4];
-      const result = chess.move(moveArgs);
-      if (!result) break;
-      moves.push({ san: result.san, uci });
-      fens.push(chess.fen());
-    }
+    const drillId = drill.id;
+    const token = ++sequenceBuildToken;
+    const { moves, fens } = buildReplaySequence(drill);
 
     // Assign at end so Svelte picks up the reactivity in one shot
     sequenceMoves = moves;
     sequenceFens = fens;
     sequenceStep = 0;
+
+    const finalFen = fens[fens.length - 1];
+    sequencePreparing = hasPromotionReadyPawn(finalFen);
+    sequenceExtension = extendToPromotion(finalFen, (extraMoves, extraFens) => {
+      if (token !== sequenceBuildToken || drill?.id !== drillId) return;
+      sequenceMoves = [...sequenceMoves, ...extraMoves];
+      sequenceFens = [...sequenceFens, ...extraFens];
+    }).catch(() => {
+      // The stored replay remains usable if the optional browser engine fails.
+    }).finally(() => {
+      if (token === sequenceBuildToken) sequencePreparing = false;
+    });
 
     engine.loadFen(drill.fen);
     engine.setOrientation(blunderSide);
@@ -417,6 +437,8 @@
 
   async function playThrough() {
     if (playingThrough || sequenceMoves.length === 0) return;
+    await sequenceExtension;
+    if (playingThrough || sequenceMoves.length === 0 || phase !== 'result') return;
     playingThrough = true;
     // Reset to start
     sequenceStep = 0;
@@ -698,34 +720,21 @@
   let revStep = 0;
   let revSide: 'white' | 'black' = 'white';
   let revProposedUci = '';
+  let revPreparing = false;
+  let revBuildToken = 0;
+  let revExtension: Promise<void> = Promise.resolve();
 
   function computeSeq(d: SobRow): { moves: SequenceMove[]; fens: string[]; side: 'white' | 'black' } {
     const chess = new Chess(d.fen);
     const side: 'white' | 'black' = chess.turn() === 'w' ? 'white' : 'black';
-    const moves: SequenceMove[] = [];
-    const fens: string[] = [d.fen];
-    const pm: any = { from: d.proposed_move_uci.slice(0, 2), to: d.proposed_move_uci.slice(2, 4) };
-    if (d.proposed_move_uci.length > 4) pm.promotion = d.proposed_move_uci[4];
-    if (chess.move(pm)) {
-      moves.push({ san: d.proposed_move_san, uci: d.proposed_move_uci });
-      fens.push(chess.fen());
-      let cont: string[] = [];
-      try { cont = d.continuation_moves_uci ? JSON.parse(d.continuation_moves_uci) : []; } catch { cont = []; }
-      for (const uci of cont) {
-        const a: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
-        if (uci.length > 4) a.promotion = uci[4];
-        const r = chess.move(a);
-        if (!r) break;
-        moves.push({ san: r.san, uci });
-        fens.push(chess.fen());
-      }
-    }
+    const { moves, fens } = buildReplaySequence(d);
     return { moves, fens, side };
   }
 
   function openReview(i: number) {
     const entry = runLog[i];
     if (!entry) return;
+    const token = ++revBuildToken;
     clearAutoAdvance();
     reviewing = true;
     reviewIdx = i;
@@ -740,11 +749,24 @@
       []
     );
     syncReadOnlyBoard();
+    const finalFen = fens[fens.length - 1];
+    revPreparing = hasPromotionReadyPawn(finalFen);
+    revExtension = extendToPromotion(finalFen, (extraMoves, extraFens) => {
+      if (token !== revBuildToken || !reviewing || reviewIdx !== i) return;
+      revMoves = [...revMoves, ...extraMoves];
+      revFens = [...revFens, ...extraFens];
+    }).catch(() => {
+      // Keep the stored line available if the optional extension fails.
+    }).finally(() => {
+      if (token === revBuildToken) revPreparing = false;
+    });
   }
 
   let revPlayingThrough = false;
   async function revPlayThrough() {
     if (revPlayingThrough || revMoves.length === 0) return;
+    await revExtension;
+    if (revPlayingThrough || revMoves.length === 0 || !reviewing) return;
     revPlayingThrough = true;
     revStep = 0;
     engine.loadFen(revFens[0]);
@@ -1189,16 +1211,16 @@
           </div>
 
           <div class="rv-steps">
-            <button class="rv-step" on:click={revBack} disabled={revStep <= 0 || revPlayingThrough} aria-label="Previous move">
+            <button class="rv-step" on:click={revBack} disabled={revStep <= 0 || revPlayingThrough || revPreparing} aria-label="Previous move">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
             <span class="rv-step-count">Move {revStep} / {revMoves.length}</span>
-            <button class="rv-step" on:click={revForward} disabled={revStep >= revMoves.length || revPlayingThrough} aria-label="Next move">
+            <button class="rv-step" on:click={revForward} disabled={revStep >= revMoves.length || revPlayingThrough || revPreparing} aria-label="Next move">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" width="16" height="16"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
-          <button class="btn-play-through" on:click={revPlayThrough} disabled={revPlayingThrough}>
-            {revPlayingThrough ? '▶ Playing…' : '▶ Watch it play out'}
+          <button class="btn-play-through" on:click={revPlayThrough} disabled={revPlayingThrough || revPreparing}>
+            {revPreparing ? 'Preparing replay…' : revPlayingThrough ? '▶ Playing…' : '▶ Watch it play out'}
           </button>
 
           <div class="rv-nav">
@@ -1303,7 +1325,7 @@
           {#if drill && !drill.is_safe && sequenceMoves.length > 0}
             <div class="seq-controls">
               <div class="seq-nav">
-                <button class="seq-btn" aria-label="Previous move" on:click={stepBackward} disabled={sequenceStep <= 0 || playingThrough}>
+                <button class="seq-btn" aria-label="Previous move" on:click={stepBackward} disabled={sequenceStep <= 0 || playingThrough || sequencePreparing}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
                 <span class="seq-label">
@@ -1313,12 +1335,12 @@
                     Move {sequenceStep}/{sequenceMoves.length}: <strong>{sequenceMoves[sequenceStep - 1].san}</strong>
                   {/if}
                 </span>
-                <button class="seq-btn" aria-label="Next move" on:click={stepForward} disabled={sequenceStep >= sequenceMoves.length || playingThrough}>
+                <button class="seq-btn" aria-label="Next move" on:click={stepForward} disabled={sequenceStep >= sequenceMoves.length || playingThrough || sequencePreparing}>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
               </div>
-              <button class="btn-play-through" on:click={playThrough} disabled={playingThrough}>
-                {playingThrough ? '▶ Playing…' : '▶ Watch it play out'}
+              <button class="btn-play-through" on:click={playThrough} disabled={playingThrough || sequencePreparing}>
+                {sequencePreparing ? 'Preparing replay…' : playingThrough ? '▶ Playing…' : '▶ Watch it play out'}
               </button>
             </div>
           {/if}
