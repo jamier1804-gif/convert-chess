@@ -714,8 +714,6 @@
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
-      shareText={`I mated ${matedCount}/${ROUNDS} in Mate Rush on ConvertChess — ${totalScore} points. Beat it:`}
-      sharePath="/mate-rush"
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">

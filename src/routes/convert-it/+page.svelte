@@ -43,10 +43,17 @@
   const ciGame = GAME_BY_KEY['convert-it'];
 
   const ROUNDS = 5;
+  // Keep roughly eight runs out of the random pool's immediate rotation.
+  // The smallest eligible archetype has 16 positions, so a global history
+  // of 40 still leaves plenty of choices in every category. If it ever
+  // covers a whole category, pickFromPool safely relaxes the exclusion.
+  const RECENT_POOL_KEY = 'convert-it-recent-pool-v1';
+  const RECENT_POOL_LIMIT = 40;
   // Order picked by pickRoundOrder (convertIt.ts) — 4 archetypes for 5
   // rounds, so one repeats each run (randomized which, never back-to-back),
   // sorted into an ascending difficulty curve rather than fully shuffled.
   let roundOrder: ConvertType[] = [];
+  let recentPoolIds: string[] = [];
   // Still-winning floor, White's (the player's) POV. Below this the round
   // ends immediately as a failed conversion — "eval slipping below a
   // threshold... ends the round" per spec, so a round can't limp on for
@@ -330,6 +337,23 @@
 
   function clearLiveTimer() { if (liveTimer) clearInterval(liveTimer); liveTimer = undefined; }
 
+  function loadRecentPoolIds(): string[] {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RECENT_POOL_KEY) || '[]');
+      const currentIds = new Set(pool.map((entry) => entry.id));
+      return Array.isArray(saved)
+        ? saved.filter((id): id is string => typeof id === 'string' && currentIds.has(id)).slice(0, RECENT_POOL_LIMIT)
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function rememberPoolPosition(id: string) {
+    recentPoolIds = [id, ...recentPoolIds.filter((seen) => seen !== id)].slice(0, RECENT_POOL_LIMIT);
+    try { localStorage.setItem(RECENT_POOL_KEY, JSON.stringify(recentPoolIds)); } catch { /* private mode / storage unavailable */ }
+  }
+
   // SAN + resulting FEN for a UCI move against a given position, computed
   // on a scratch instance so it never touches the live board — used both
   // for history logging and for recording the defender's punishing reply
@@ -360,6 +384,7 @@
 
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS);
+    recentPoolIds = loadRecentPoolIds();
     runGamePosition = $isPremium ? nextGamePosition(myGames, 'convert') : null;
     roundResults = [];
     roundLogs = [];
@@ -384,7 +409,10 @@
     // needed. pickFromPool only returns null if the pool genuinely has no
     // entries for this type at all, which shouldn't happen with the
     // shipped pool; fall back to any entry rather than getting stuck.
-    const picked = gameRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.type, pool);
+    const excludedPoolIds = new Set(recentPoolIds);
+    const picked = gameRound || !currentType
+      ? null
+      : pickFromPool(currentType, pool, excludedPoolIds) ?? pickFromPool(pool[0]?.type, pool, excludedPoolIds);
     const round: RoundSpec | null = gameRound ? await gameRoundSpec(gameRound) : (picked && {
       fen: picked.fen, preFen: picked.preFen, openingUci: null, playerColor: picked.playerColor,
       startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
@@ -392,6 +420,7 @@
     });
     if (roundSeq !== roundToken) return;
     if (!round) return; // pool is empty — nothing playable, bail out of the round
+    if (picked) rememberPoolPosition(picked.id);
     const { fen, playerColor, preFen } = round;
     roundPlayerColor = playerColor;
     roundStartCp = round.startCp;
@@ -1271,8 +1300,6 @@
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
-      shareText={`I converted ${convertedCount}/${ROUNDS} in Convert It on ConvertChess — ${totalScore} points. Beat it:`}
-      sharePath="/convert-it"
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">

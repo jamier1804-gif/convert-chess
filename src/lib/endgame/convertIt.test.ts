@@ -109,6 +109,17 @@ describe('pickFromPool', () => {
     const low: ConvertPoolEntry[] = [{ ...fakePool[0], startCp: 120 }];
     expect(pickFromPool('queen-vs-rook', low)).not.toBeNull();
   });
+
+  it('excludes recently played entries when another eligible position exists', () => {
+    for (let i = 0; i < 20; i++) {
+      expect(pickFromPool('queen-vs-rook', fakePool, new Set(['a']))?.id).toBe('b');
+    }
+  });
+
+  it('relaxes recent-position exclusions when they cover the whole archetype', () => {
+    const result = pickFromPool('queen-vs-rook', fakePool, new Set(['a', 'b']));
+    expect(['a', 'b']).toContain(result?.id);
+  });
 });
 
 // Sanity-checks the actual shipped pool, not just pickFromPool's own

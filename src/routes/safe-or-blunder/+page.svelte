@@ -1037,12 +1037,6 @@
       showGuestNudge={!(isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS)}
       backHref="/#practice"
       backLabel="Back to training area"
-      shareText={isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS
-        ? null
-        : isOnboarding
-        ? `I got ${correctCount}/${runLog.length} in my Safe or Blunder check-up on ConvertChess:`
-        : `I went ${correctCount}/${runLog.length} on Safe or Blunder — ${runScore} points on ConvertChess. Beat it:`}
-      sharePath="/safe-or-blunder"
       on:primary={handleResultPrimary}
     >
       <svelte:fragment slot="actions">

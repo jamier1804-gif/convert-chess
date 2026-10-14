@@ -193,19 +193,24 @@ function pickWeightedByDifficulty(entries: ConvertPoolEntry[]): ConvertPoolEntry
 }
 
 // Picks a pool entry matching `type`, weighted toward harder entries
-// rather than a flat uniform pick (see pickWeightedByDifficulty). Returns
-// null if the pool has no entries for that type at all (shouldn't happen
-// with the shipped pool — every archetype has at least a handful of
-// verified entries — but a static JSON file is still an external input,
-// not a guarantee).
-export function pickFromPool(type: ConvertType, pool: ConvertPoolEntry[]): ValidatedConvertPosition | null {
+// rather than a flat uniform pick (see pickWeightedByDifficulty). Recent
+// ids may be excluded so consecutive runs rotate through the pool. If a
+// caller has already seen every eligible entry, the exclusion is relaxed
+// rather than making the mode unplayable. Returns null only if the pool has
+// no entries for that type at all.
+export function pickFromPool(
+  type: ConvertType,
+  pool: ConvertPoolEntry[],
+  excludedIds: ReadonlySet<string> = new Set(),
+): ValidatedConvertPosition | null {
   const ofType = pool.filter((e) => e.type === type);
   if (ofType.length === 0) return null;
   // Below MIN_START_CP is a fair fight more than a conversion — skip those
   // unless the archetype has nothing else left.
   const comfortable = ofType.filter((e) => e.startCp === null || e.startCp >= MIN_START_CP);
   const matches = comfortable.length ? comfortable : ofType;
-  const entry = pickWeightedByDifficulty(matches);
+  const unseen = matches.filter((e) => !excludedIds.has(e.id));
+  const entry = pickWeightedByDifficulty(unseen.length ? unseen : matches);
   return {
     id: entry.id, fen: entry.fen, playerColor: 'white', preFen: entry.preFen, startCp: entry.startCp,
     timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,

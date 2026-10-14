@@ -30,37 +30,7 @@
   export let showGuestNudge = true;
   export let backHref = '/#practice';
   export let backLabel = 'Back to training area';
-  /** When set, shows a "Share result" button. Web Share API on mobile/supported
-      browsers, clipboard copy (text + link) as the fallback everywhere else. */
-  export let shareText: string | null = null;
-  /** Where the share link should point — an absolute URL, or a site-relative
-      path like "/mate-rush" (resolved against location.origin at click time). */
-  export let sharePath: string | null = null;
-
   const dispatch = createEventDispatcher();
-
-  let shareState: 'idle' | 'copied' = 'idle';
-  async function share() {
-    if (!shareText) return;
-    const origin = typeof location !== 'undefined' ? location.origin : 'https://convertchess.com';
-    const url = !sharePath ? origin : sharePath.startsWith('http') ? sharePath : `${origin}${sharePath}`;
-    if (typeof navigator !== 'undefined' && navigator.share) {
-      try {
-        await navigator.share({ text: shareText, url });
-      } catch {
-        // User cancelled the share sheet — not an error, do nothing.
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(`${shareText}\n${url}`);
-      shareState = 'copied';
-      setTimeout(() => { shareState = 'idle'; }, 2000);
-    } catch {
-      // Clipboard denied (rare, non-secure context) — silently give up rather
-      // than show a broken share button.
-    }
-  }
 </script>
 
 <div class="result" style="--accent: {game.accent}">
@@ -107,11 +77,6 @@
       <button class="result-primary" disabled={primaryLoading} on:click={() => dispatch('primary')}>
         {primaryLoading ? 'Starting…' : `${primaryLabel} →`}
       </button>
-      {#if shareText}
-        <button type="button" class="result-secondary" on:click={share}>
-          {shareState === 'copied' ? 'Copied to clipboard ✓' : 'Share result'}
-        </button>
-      {/if}
       {#if $$slots.actions}<slot name="actions" />{/if}
       <a class="result-back" href={backHref}>{backLabel}</a>
     </div>

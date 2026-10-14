@@ -911,8 +911,6 @@
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
-      shareText={`I held ${heldCount}/${ROUNDS} draws in Hold the Draw on ConvertChess. Beat it:`}
-      sharePath="/hold-the-draw"
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">
