@@ -780,6 +780,7 @@
   {#if phase === 'lobby'}
     <GameIntro
       game={htdGame}
+      freeRunsMode="hold-the-draw"
       rules={htdGame.rules}
       bestLabel={bestScore > 0 ? String(bestScore) : null}
       bestSubLabel="Best score"

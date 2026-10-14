@@ -505,10 +505,25 @@
     saveSobStat(true, drill.is_safe, drill.pattern_tag, streak, drill.endgame_category ?? undefined);
   }
 
-  function onAnswer(guessedSafe: boolean | null) {
-    if (!drill || phase !== 'question') return;
+  let answerPending = false;
+
+  async function onAnswer(guessedSafe: boolean | null) {
+    if (!drill || phase !== 'question' || answerPending) return;
+    answerPending = true;
     stopTimer();
-    markArcadeRunPlayed('safe-or-blunder');
+    // The first real answer, not opening the board, spends one free run.
+    // Recheck the server-authoritative quota before recording the decision;
+    // another tab may have spent the last run since preflight.
+    if (guessedSafe !== null) {
+      const activation = await markArcadeRunPlayed('safe-or-blunder');
+      if (!activation.allowed) {
+        answerPending = false;
+        runOver = true; // The 429 has already opened the shared paywall.
+        return;
+      }
+      if (activation.token) sobSessionToken = activation.token;
+    }
+    answerPending = false;
     totalCount++;
     answerLog = [...answerLog, {
       drillId: drill.id,
@@ -982,6 +997,7 @@
       game={introGame}
       rules={introRules}
       rulesTitle={isOnboarding ? 'Your check-up' : 'How to play'}
+      freeRunsMode={isOnboarding ? null : 'safe-or-blunder'}
       bestLabel={!isOnboarding && bestRunScore > 0 ? bestRunScore.toLocaleString() : null}
       bestSubLabel="Best score"
       playLabel={isOnboarding ? 'Start check-up' : 'Start'}

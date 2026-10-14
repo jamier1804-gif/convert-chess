@@ -3,8 +3,11 @@
   // how-to-play rules and the player's personal best. Dispatches `start` when
   // the play button is pressed. Rendered as a full-page overlay so it drops
   // into any game with no layout changes.
-  import { createEventDispatcher } from 'svelte';
-  import type { GameDef } from '$lib/data/skills';
+  import { createEventDispatcher, onMount } from 'svelte';
+  import type { GameDef, GameKey } from '$lib/data/skills';
+  import { currentUser } from '$lib/stores/auth';
+  import { authedFetch } from '$lib/authedFetch';
+  import { getGuestRunsRemaining } from '$lib/arcadeSession';
 
   export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
@@ -19,6 +22,47 @@
       loading): loading also disables the button, but swaps the label. */
   export let loading = false;
   export let note: string | null = null;
+  /** Optional free allowance shown before starting an actual charged run.
+      The free first-visit check-up deliberately passes null. */
+  export let freeRunsMode: GameKey | null = null;
+
+  let freeRunsRemaining: number | null = null;
+  let freeRunsLimit = 3;
+  let premiumRuns = false;
+
+  onMount(() => {
+    if (!freeRunsMode) return;
+    let active = true;
+    let requestId = 0;
+
+    const unsubscribe = currentUser.subscribe((user) => {
+      const id = ++requestId;
+      if (user === undefined) return; // Supabase is still restoring sign-in.
+      if (!user) {
+        premiumRuns = false;
+        freeRunsLimit = 3;
+        freeRunsRemaining = getGuestRunsRemaining(freeRunsMode!);
+        return;
+      }
+
+      // Only the service-role API can read the authenticated user's actual
+      // per-mode counter; never guess from browser storage.
+      freeRunsRemaining = null;
+      void (async () => {
+        try {
+          const res = await authedFetch(`/api/arcade/session?mode=${encodeURIComponent(freeRunsMode!)}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const state = await res.json();
+          if (!active || id !== requestId) return;
+          premiumRuns = state.tier === 'premium';
+          freeRunsLimit = typeof state.limit === 'number' ? state.limit : 3;
+          freeRunsRemaining = typeof state.remaining === 'number' ? state.remaining : null;
+        } catch { /* Optional allowance display must never prevent starting. */ }
+      })();
+    });
+
+    return () => { active = false; unsubscribe(); };
+  });
   /** Where the back link goes, and what it says. */
   export let backHref = '/#practice';
   export let backLabel = 'Back to training area';
@@ -58,6 +102,16 @@
 
     {#if $$slots.default}
       <div class="intro-controls"><slot /></div>
+    {/if}
+
+    {#if freeRunsMode && (premiumRuns || freeRunsRemaining !== null)}
+      <p class="intro-allowance">
+        {#if premiumRuns}
+          Unlimited Premium runs
+        {:else}
+          <strong>{freeRunsRemaining} of {freeRunsLimit}</strong> free runs remaining today · Resets daily
+        {/if}
+      </p>
     {/if}
 
     <button class="intro-play" disabled={disabled || loading} on:click={() => dispatch('start')}>
@@ -122,6 +176,11 @@
 
   .intro-controls { width: 100%; margin-bottom: 20px; }
 
+  .intro-allowance {
+    width: 100%; margin: 0 0 12px; color: #b9c6af;
+    font-size: 0.84rem; line-height: 1.4;
+  }
+  .intro-allowance strong { color: #ecf6df; }
   .intro-play {
     width: 100%; padding: 16px; border: none; border-radius: 14px; cursor: pointer;
     background: var(--accent); color: #0a0a09; font-size: 1.1rem; font-weight: 900; letter-spacing: -0.2px;
