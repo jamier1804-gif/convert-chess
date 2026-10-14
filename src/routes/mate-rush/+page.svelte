@@ -692,6 +692,7 @@
   {#if phase === 'lobby'}
     <GameIntro
       game={mrGame}
+      freeRunsMode="mate-rush"
       rules={mrGame.rules}
       bestLabel={bestScore > 0 ? String(bestScore) : null}
       bestSubLabel="Best score"
