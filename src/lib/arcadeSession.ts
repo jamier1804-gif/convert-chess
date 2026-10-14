@@ -11,6 +11,11 @@ const GUEST_DAILY_LIMIT = 3;
 const guestRunsInMemory = new Map<string, { day: string; count: number }>();
 // Guest runs granted with chargeOnPlay that haven't been played yet.
 const unchargedGuestRuns = new Set<GameKey>();
+// Signed-in Safe or Blunder runs are preflighted at Start and charged only
+// when the first real answer is submitted. The server still atomically
+// enforces the daily cap when issuing the score token.
+const unchargedAuthenticatedRuns = new Set<GameKey>();
+const activatingAuthenticatedRuns = new Map<GameKey, Promise<ArcadeRunAccess>>();
 
 function todayKey(): string { return new Date().toISOString().slice(0, 10); }
 function guestRunsStorageKey(mode: GameKey): string { return `cc_guest_arcade_runs:${mode}`; }
@@ -43,17 +48,55 @@ export interface ArcadeRunOptions {
   /** A practice run that uses no allowance and gets no leaderboard token
       (e.g. the Safe or Blunder first-visit check-up). */
   free?: boolean;
-  /** Guests: only use up a daily run once markArcadeRunPlayed() is called,
-      so a reload or an immediate bounce doesn't burn the allowance. */
+  /** Charge when the first real answer is made, not simply when a run starts.
+      Supported for guests and signed-in users; the signed-in charge is still
+      enforced by the server before the game records its first answer. */
   chargeOnPlay?: boolean;
 }
 
-/** Counts a chargeOnPlay guest run against today's allowance. Safe to call on
-    every answer: only the first call after a granted run charges it. */
-export function markArcadeRunPlayed(mode: GameKey): void {
-  if (!unchargedGuestRuns.delete(mode)) return;
-  const state = readGuestRunState(mode);
-  writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
+/** Guest count for the shared pre-game allowance display (UTC day reset). */
+export function getGuestRunsRemaining(mode: GameKey): number {
+  return Math.max(0, GUEST_DAILY_LIMIT - readGuestRunState(mode).count);
+}
+
+/**
+ * First real answer for a chargeOnPlay run. No-op after the first charge.
+ * Authenticated activation issues a fresh signed leaderboard token only after
+ * an atomic quota increment. All callers must await the result before scoring
+ * the answer; the server may reject it if another tab used the last free run.
+ */
+export async function markArcadeRunPlayed(mode: GameKey): Promise<ArcadeRunAccess> {
+  if (unchargedGuestRuns.delete(mode)) {
+    const state = readGuestRunState(mode);
+    writeGuestRunState(mode, { day: state.day, count: state.count + 1 });
+    return { allowed: true, token: null, access: 'guest' };
+  }
+  if (unchargedAuthenticatedRuns.has(mode)) {
+    const inFlight = activatingAuthenticatedRuns.get(mode);
+    if (inFlight) return inFlight;
+
+    const activation = (async (): Promise<ArcadeRunAccess> => {
+      try {
+        const res = await authedFetch('/api/arcade/session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode }),
+        });
+        if (!res.ok) return { allowed: false, token: null, access: 'blocked' };
+        const body = await res.json();
+        if (!body?.token) return { allowed: false, token: null, access: 'blocked' };
+        unchargedAuthenticatedRuns.delete(mode);
+        return { allowed: true, token: body.token, access: 'authenticated' };
+      } catch {
+        return { allowed: false, token: null, access: 'blocked' };
+      } finally {
+        activatingAuthenticatedRuns.delete(mode);
+      }
+    })();
+    activatingAuthenticatedRuns.set(mode, activation);
+    return activation;
+  }
+  return { allowed: true, token: null, access: 'guest' };
 }
 
 /**
@@ -78,6 +121,7 @@ export async function requestArcadeRun(
   } catch { /* offline/failed auth lookup behaves as a guest experience */ }
 
   unchargedGuestRuns.delete(mode);
+  unchargedAuthenticatedRuns.delete(mode);
 
   if (options.free) {
     if (!authenticated) continueAsGuest();
@@ -106,13 +150,18 @@ export async function requestArcadeRun(
     const res = await authedFetch('/api/arcade/session', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode }),
+      body: JSON.stringify({ mode, preflight: options.chargeOnPlay === true }),
     });
     if (!res.ok) return { allowed: false, token: null, access: 'blocked' };
     const body = await res.json();
-    if (!body?.token) return { allowed: false, token: null, access: 'blocked' };
+    if (options.chargeOnPlay) {
+      if (body?.deferred !== true || body?.allowed !== true) return { allowed: false, token: null, access: 'blocked' };
+      unchargedAuthenticatedRuns.add(mode);
+    } else if (!body?.token) {
+      return { allowed: false, token: null, access: 'blocked' };
+    }
     track('activation_started', { ...analyticsProps, kind: 'arcade', mode, access: 'authenticated' });
-    return { allowed: true, token: body.token, access: 'authenticated' };
+    return { allowed: true, token: body?.token ?? null, access: 'authenticated' };
   } catch {
     return { allowed: false, token: null, access: 'blocked' };
   }
