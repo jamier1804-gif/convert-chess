@@ -31,7 +31,7 @@ export const connectedPassedPawnScenes = [
     startFen: '8/8/8/6P1/5k2/8/8/K7 w - - 0 2',
     moves: ['g5g6', 'f4e5', 'g6g7', 'e5f6', 'g7g8q'],
     coachText: {
-      1: paragraphs('Welcome to Pawns That Guard Each Other: connected passed pawns, on next-door files.', 'Their great strength is that they protect each other, even when their king is far away.', 'Your f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.', 'Black took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.', 'Play g6.'),
+      1: paragraphs('Welcome to Connected Passed Pawns: pawns on neighbouring files that protect each other.', 'Their great strength is that they protect each other, even when their king is far away.', 'Your f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.', 'Black took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.', 'Play g6.'),
       3: paragraphs(
         'Black’s king is behind your g-pawn and cannot catch it.',
         'Push again.',
@@ -343,7 +343,7 @@ export const connectedPassedPawnScenes = [
     completionText: paragraphs('Smyslov played b4 and c3, and White resigned.', 'The pawns took turns: the rear pawn caught up, then the front pawn stepped onto a protected square.', 'White’s king cannot take either pawn, and Black wins.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Pawns That Guard Each Other',
+  name: 'Connected Passed Pawns',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'connected-pawns-1',

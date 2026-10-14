@@ -162,7 +162,7 @@ export const queenPawnScenes = [
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Queen Against a Runaway Pawn',
+  name: 'Queen vs. an Advanced Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'queen-pawn-1',

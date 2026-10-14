@@ -30,7 +30,7 @@ export const outflankingScenes = [
     startFen: '4k3/8/8/4PK2/8/8/8/8 w - - 0 1',
     moves: ['f5e6', 'e8d8', 'e6f7', 'd8d7', 'e5e6', 'd7d6', 'e6e7', 'd6d7', 'e7e8q'],
     coachText: {
-      1: paragraphs('Welcome to Going Round the King.', 'Outflanking comes after the opposition: once the enemy king steps aside, your king walks round it, on the other side, to the key squares.', 'So: take the opposition first, and when the king gives way to one side, go round on the other.', 'You are White. First put your king in front of the pawn and take the opposition.', 'Play Ke6.'),
+      1: paragraphs('Welcome to Outflanking the King.', 'Outflanking comes after the opposition: once the enemy king steps aside, your king walks round it, on the other side, to the key squares.', 'So: take the opposition first, and when the king gives way to one side, go round on the other.', 'You are White. First put your king in front of the pawn and take the opposition.', 'Play Ke6.'),
       3: paragraphs('You hold the opposition: one square separates the kings, and it was Black who had to move.', 'Black’s king gave way to d8.', 'So go round the other way.', 'Play Kf7.'),
       5: paragraphs('Your king now controls e6, e7 and e8, the pawn’s key squares.', 'Black’s king cannot get back in front of the pawn, so it simply walks up.', 'Push with check.', 'Play e6+.'),
       7: paragraphs('Your king guards e7 and e8, so the pawn is safe all the way.', 'Play e7.'),
@@ -575,7 +575,7 @@ export const outflankingScenes = [
     completionText: paragraphs('Mariotti resigned after Ke3.', 'Anand turned away from Black’s king and went round to the pawn that mattered.', 'Find the target first. Then take the route the defender cannot cover.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Going Round the King',
+  name: 'Outflanking the King',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'outflank-round-1',

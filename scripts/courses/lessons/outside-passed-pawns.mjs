@@ -547,7 +547,7 @@ export const outsidePassedPawnScenes = [
     completionText: paragraphs('You win. Duras resigned when Rubinstein played Kf6.', 'The h-pawn kept Black’s king busy on the kingside while your king took a6.'),
   },
 ].map((scene, index, all) => ({
-  name: 'The Distant Passer',
+  name: 'The Outside Passed Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'outside-passer-1',

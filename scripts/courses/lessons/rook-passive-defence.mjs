@@ -28,7 +28,7 @@ export const rookPassiveDefenceScenes = [
     startFen: '1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1',
     moves: ['b8a8', 'b6a6', 'g8g6', 'h6g6'],
     coachText: {
-      1: paragraphs('Welcome to Rook Endgames: Waiting on the Back Rank.', 'Normally a defending rook should be active, checking the enemy king.', 'In passive defence your rook stays on the back rank instead, because if it left, you would be mated.', 'That sounds bad, but sometimes it is good enough, and the pawn’s file decides when.', 'You are Black, against a rook pawn, and White just pushed it with check.', 'Go into the corner.', 'Play Ka8.'),
+      1: paragraphs('Welcome to Rook Endgames: Passive Rook Defence.', 'Normally a defending rook should be active, checking the enemy king.', 'In passive defence your rook stays on the back rank instead, because if it left, you would be mated.', 'That sounds bad, but sometimes it is good enough, and the pawn’s file decides when.', 'You are Black, against a rook pawn, and White just pushed it with check.', 'Go into the corner.', 'Play Ka8.'),
       3: paragraphs('White’s king came up to a6, and your king has no moves left.', 'Use that: offer your rook with check.', 'If White takes it, you have no legal move and are not in check: stalemate.', 'Play Rg6+.'),
     },
     visuals: {
@@ -180,7 +180,7 @@ export const rookPassiveDefenceScenes = [
     completionText: paragraphs('You win.', 'One pawn paid for the rook trade, and the other queened.', 'In short: waiting on the back rank holds against rook and knight pawns, but against bishop and centre pawns you must activate the rook much sooner.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Waiting on the Back Rank',
+  name: 'Passive Rook Defence',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-passive-1',

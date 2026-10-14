@@ -224,7 +224,7 @@ export const rookPawnDrawScenes = [
     completionText: paragraphs('Bare kings: a draw. Polgar played exactly this.', 'Her king reached the a-pawn’s corner in time, so the extra pawn was worth nothing.'),
   },
 ].map((scene, index, all) => ({
-  name: 'The Rook-Pawn Corner',
+  name: 'Drawing with a Rook Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-pawn-draws-1',

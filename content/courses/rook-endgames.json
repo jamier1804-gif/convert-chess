@@ -12,7 +12,7 @@
   "lines": [
     {
       "id": "rook-passive-1",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The a-pawn: Black’s rook waits on g8. After a7+ Ka8 Ka6, Rg6+ offers the rook, and Rxg6 is stalemate.",
       "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
@@ -29,7 +29,7 @@
           "acceptedMoves": [
             "b8a8"
           ],
-          "coachText": "Welcome to Rook Endgames: Waiting on the Back Rank.\n\nNormally a defending rook should be active, checking the enemy king.\n\nIn passive defence your rook stays on the back rank instead, because if it left, you would be mated.\n\nThat sounds bad, but sometimes it is good enough, and the pawn’s file decides when.\n\nYou are Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nPlay Ka8.",
+          "coachText": "Welcome to Rook Endgames: Passive Rook Defence.\n\nNormally a defending rook should be active, checking the enemy king.\n\nIn passive defence your rook stays on the back rank instead, because if it left, you would be mated.\n\nThat sounds bad, but sometimes it is good enough, and the pawn’s file decides when.\n\nYou are Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nPlay Ka8.",
           "visuals": {
             "arrows": [
               {
@@ -103,7 +103,7 @@
     },
     {
       "id": "rook-passive-2",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The b-pawn: once it moves to b7, b6 is empty and Black’s rook checks along the sixth rank with Rg6+.",
       "startFen": "1k4r1/1P5R/K7/8/8/8/8/8 b - - 0 1",
@@ -160,7 +160,7 @@
     },
     {
       "id": "rook-passive-3",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "Experiment: White checks first with Rb7+ and Ra7+, then pushes b7. Rg6+ drives the king off a6 and Black takes the rook on a7: White loses.",
       "startFen": "1k4r1/7R/KP6/8/8/8/8/8 w - - 0 1",
@@ -272,7 +272,7 @@
     },
     {
       "id": "rook-passive-4",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The c-pawn: with the pawn on c6, White’s king on b6 is shielded from sixth-rank checks. Rook checks and c7+ drive Black’s king away, and Rxg8 wins the rook.",
       "startFen": "1k4r1/7R/1KP5/8/8/8/8/8 w - - 0 1",
@@ -458,7 +458,7 @@
     },
     {
       "id": "rook-passive-5",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The c-pawn again, with White’s rook on f7 and Black’s king on c8: Ra7, c7+, Ra8+ and Rxg8 win the rook the same way.",
       "startFen": "2k3r1/5R2/1KP5/8/8/8/8/8 w - - 0 1",
@@ -609,7 +609,7 @@
     },
     {
       "id": "rook-passive-6",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "Experiment: with a second b-pawn, White is winning, but pushing b7 too early lets Black check, sacrifice the rook on b6, and Kxb6 is stalemate.",
       "startFen": "1k4r1/7R/KP6/8/8/8/1P6/8 w - - 0 1",
@@ -765,7 +765,7 @@
     },
     {
       "id": "rook-passive-7",
-      "name": "Waiting on the Back Rank",
+      "name": "Passive Rook Defence",
       "techniqueSummary": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
       "distinctnessNote": "The fix: with the extra pawn already on b5, White pushes b7, brings the rook to c6 and c8, and after the rooks come off the b5 pawn survives and queens.",
       "startFen": "1k3r2/8/KP5R/1P6/8/8/8/8 w - - 1 2",
@@ -3734,7 +3734,7 @@
     },
     {
       "id": "rook-seventh-1",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Black’s rook beside the pawn on b7: Rf8+ clears a8 with check, the pawn queens with check and the queen takes b7.",
       "startFen": "R7/Pr3k2/8/8/8/8/6K1/8 w - - 0 1",
@@ -3760,7 +3760,7 @@
             "g2f1",
             "g2f2"
           ],
-          "coachText": "Welcome to Rook Stuck in Front.\n\nIn rook endings, the best place for your rook is usually behind a passed pawn.\n\nSometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.\n\nYour rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.\n\nMove your rook away with check, clearing a8.\n\nPlay Rf8+.",
+          "coachText": "Welcome to Rook in Front of the Pawn.\n\nIn rook endings, the best place for your rook is usually behind a passed pawn.\n\nSometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.\n\nYour rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.\n\nMove your rook away with check, clearing a8.\n\nPlay Rf8+.",
           "visuals": {
             "arrows": [
               {
@@ -3857,7 +3857,7 @@
     },
     {
       "id": "rook-seventh-2",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Experiment: with Black’s rook correctly on a1, ...Kf6? leaves the seventh rank and Rf8+ clears a8 with check.",
       "startFen": "R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1",
@@ -3912,7 +3912,7 @@
     },
     {
       "id": "rook-seventh-3",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Experiment: ...Kf7? stays on the seventh rank but walks into Rh8!, and after ...Rxa7, Rh7+ skewers king and rook.",
       "startFen": "R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1",
@@ -3996,7 +3996,7 @@
     },
     {
       "id": "rook-seventh-4",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "The draw: Black simply waits, shuffling the king between g7 and h7 with the rook behind the pawn.",
       "startFen": "R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1",
@@ -4110,7 +4110,7 @@
     },
     {
       "id": "rook-seventh-5",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "White’s king came to b6 to defend the pawn and free its rook: ...Rb1+ Kc5 ...Ra1 restores the setup.",
       "startFen": "R7/P5k1/1K6/8/8/8/8/r7 b - - 0 1",
@@ -4186,7 +4186,7 @@
     },
     {
       "id": "rook-seventh-6",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "Experiment: with an extra white pawn on g6, ...Ra5+? lets Kb6 defend a7 and attack the rook at once; Rb8 follows.",
       "startFen": "R7/P5k1/6P1/2K5/8/8/8/r7 b - - 0 1",
@@ -4270,7 +4270,7 @@
     },
     {
       "id": "rook-seventh-7",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "The fix with the g-pawn: wait with ...Ra2, and answer Kb6 with ...Rb2+ and ...Ra2.",
       "startFen": "R7/P5k1/6P1/2K5/8/8/8/r7 b - - 0 1",
@@ -4378,7 +4378,7 @@
     },
     {
       "id": "rook-seventh-8",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "With the extra pawn on h6, h7 alone is enough: ...Rb2+ against Kb6, then back to a2.",
       "startFen": "R7/P6k/1K5P/8/8/8/r7/8 b - - 0 1",
@@ -4447,7 +4447,7 @@
     },
     {
       "id": "rook-seventh-9",
-      "name": "Rook Stuck in Front",
+      "name": "Rook in Front of the Pawn",
       "techniqueSummary": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
       "distinctnessNote": "An extra f-pawn wins: f4, f5 and f6+ leave Black’s king no safe square; ...Kf7 allows Rh8, ...Rxa7 and the Rh7+ skewer.",
       "startFen": "R7/P5k1/8/2K5/8/8/r4P2/8 w - - 0 1",

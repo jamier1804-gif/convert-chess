@@ -8,7 +8,7 @@ export default {
   challenges: [
     {
       lessonId: 'queen-pawn-1',
-      title: 'Queen Against a Runaway Pawn',
+      title: 'Queen vs. an Advanced Pawn',
       intro: 'Three drills on stopping a pawn with the queen.\nEvery move, ask: does the pawn threaten to queen?',
       items: [
         {
@@ -58,7 +58,7 @@ export default {
     },
     {
       lessonId: 'queen-rook-pawn-1',
-      title: 'Queen Against an a- or h-Pawn',
+      title: 'Queen vs. a Rook Pawn',
       intro: 'Three drills against a rook pawn.\nWatch for stalemate, and count how close your king is.',
       items: [
         {
@@ -106,7 +106,7 @@ export default {
     },
     {
       lessonId: 'queen-bishop-pawn-1',
-      title: 'Queen Against a c- or f-Pawn',
+      title: 'Queen vs. a Bishop Pawn',
       intro: 'Three drills against a bishop pawn.\nBring your king closer, but watch for tricks.',
       items: [
         {

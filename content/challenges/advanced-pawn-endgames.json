@@ -54,7 +54,7 @@
     },
     "outflank-round-1": {
       "lessonId": "outflank-round-1",
-      "title": "Going Round the King",
+      "title": "Outflanking the King",
       "intro": "Three drills on going round the enemy king.\nHead for the target, not for the king.",
       "items": [
         {
@@ -206,7 +206,7 @@
     },
     "corresponding-squares-1": {
       "lessonId": "corresponding-squares-1",
-      "title": "Related Squares",
+      "title": "Corresponding Squares",
       "intro": "Three drills on related squares.\nTake your square at the moment your opponent has to move.",
       "items": [
         {
@@ -256,7 +256,7 @@
     },
     "shoulder-check-1": {
       "lessonId": "shoulder-check-1",
-      "title": "Body-Checking the King",
+      "title": "Shouldering the Enemy King",
       "intro": "Three drills on body-checking.\nPut your king in the other king’s way.",
       "items": [
         {
@@ -306,7 +306,7 @@
     },
     "connected-pawns-1": {
       "lessonId": "connected-pawns-1",
-      "title": "Pawns That Guard Each Other",
+      "title": "Connected Passed Pawns",
       "intro": "Three drills on connected passed pawns.\nThey guard each other, so your king is free.",
       "items": [
         {
@@ -356,7 +356,7 @@
     },
     "rook-pawn-draws-1": {
       "lessonId": "rook-pawn-draws-1",
-      "title": "The Rook-Pawn Corner",
+      "title": "Drawing with a Rook Pawn",
       "intro": "Three drills against a rook pawn.\nHead for the corner in front of it.",
       "items": [
         {
@@ -456,7 +456,7 @@
     },
     "outside-passer-1": {
       "lessonId": "outside-passer-1",
-      "title": "The Distant Passer",
+      "title": "The Outside Passed Pawn",
       "intro": "Three drills on the distant passer.\nUse it as a decoy, then win on the other side.",
       "items": [
         {

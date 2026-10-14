@@ -26,7 +26,7 @@ export const shoulderingScenes = [
     startFen: '8/8/4k3/1K6/P7/8/8/8 w - - 0 1',
     moves: ['b5c6', 'e6f5', 'c6c7', 'f5e6', 'a4a5', 'e6d5', 'a5a6', 'd5c5', 'a6a7', 'c5b5', 'a7a8q'],
     coachText: {
-      1: paragraphs('Welcome to Body-Checking the King.', 'Body-checking, often called shouldering, means using your king to block the enemy king’s path, forcing it to take a longer route.', 'The benefit is time: while the enemy king walks round, you gain a tempo.', 'You are White. Do not push the pawn yet, or Black’s king walks over to the corner in front of it.', 'Put your king in the way first, to stop Black’s king crossing toward c8.', 'Play Kc6.'),
+      1: paragraphs('Welcome to Shouldering the Enemy King.', 'Body-checking, often called shouldering, means using your king to block the enemy king’s path, forcing it to take a longer route.', 'The benefit is time: while the enemy king walks round, you gain a tempo.', 'You are White. Do not push the pawn yet, or Black’s king walks over to the corner in front of it.', 'Put your king in the way first, to stop Black’s king crossing toward c8.', 'Play Kc6.'),
       3: paragraphs('Reinforce the barrier, so Black’s king cannot get near b8 or c8.', 'Play Kc7.'),
       5: paragraphs('Black’s king is shut out of the corner. Now push.', 'Play a5.'),
       7: paragraphs('Keep pushing: your king guards the pawn’s path.', 'Play a6.'),
@@ -278,7 +278,7 @@ export const shoulderingScenes = [
     completionText: paragraphs('Both sides have a queen, and it is a draw.', 'Anand did not chase the f-pawn. He blocked White’s king and let his own pawn run.'),
   },
 ].map((scene, index, all) => ({
-  name: 'Body-Checking the King',
+  name: 'Shouldering the Enemy King',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'shoulder-check-1',

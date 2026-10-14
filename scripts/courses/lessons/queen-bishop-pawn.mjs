@@ -27,7 +27,7 @@ export const queenBishopPawnScenes = [
     moves: ['c3b3', 'b1a1', 'b3c2'],
     coachText: {
       1: paragraphs(
-        'Welcome to Queen Against a c- or f-Pawn.',
+        'Welcome to Queen vs. a Bishop Pawn.',
         'A bishop pawn is a c-pawn or an f-pawn, and against a queen it is surprisingly tricky.',
         'Black’s pawn is one step from queening, and your king is far away on h8.',
         'Your queen can stop the pawn; the trouble, as with a rook pawn, is stalemate.',
@@ -301,7 +301,7 @@ export const queenBishopPawnScenes = [
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Queen Against a c- or f-Pawn',
+  name: 'Queen vs. a Bishop Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'queen-bishop-pawn-1',

@@ -26,7 +26,7 @@ export const rookSeventhRankScenes = [
     moves: ['a8f8', 'f7f8', 'a7a8q', 'f8e7', 'a8b7'],
     coachText: {
       1: paragraphs(
-        'Welcome to Rook Stuck in Front.',
+        'Welcome to Rook in Front of the Pawn.',
         'In rook endings, the best place for your rook is usually behind a passed pawn.',
         'Sometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.',
         'Your rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.',
@@ -272,7 +272,7 @@ export const rookSeventhRankScenes = [
     ),
   },
 ].map((scene, index, all) => ({
-  name: 'Rook Stuck in Front',
+  name: 'Rook in Front of the Pawn',
   techniqueSummary: SUMMARY,
   learnerSide: 'white',
   sequenceId: 'rook-seventh-1',

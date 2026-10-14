@@ -1084,7 +1084,7 @@
     },
     {
       "id": "outflank-round-1",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 1: Ke6 puts the king in front of the pawn and takes the opposition; after ...Kd8, Kf7 outflanks and the pawn queens.",
       "startFen": "4k3/8/8/4PK2/8/8/8/8 w - - 0 1",
@@ -1102,7 +1102,7 @@
             "f5e6",
             "f5f6"
           ],
-          "coachText": "Welcome to Going Round the King.\n\nOutflanking comes after the opposition: once the enemy king steps aside, your king walks round it, on the other side, to the key squares.\n\nSo: take the opposition first, and when the king gives way to one side, go round on the other.\n\nYou are White. First put your king in front of the pawn and take the opposition.\n\nPlay Ke6.",
+          "coachText": "Welcome to Outflanking the King.\n\nOutflanking comes after the opposition: once the enemy king steps aside, your king walks round it, on the other side, to the key squares.\n\nSo: take the opposition first, and when the king gives way to one side, go round on the other.\n\nYou are White. First put your king in front of the pawn and take the opposition.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -1282,7 +1282,7 @@
     },
     {
       "id": "outflank-round-2",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 2: Ke5 takes the diagonal opposition, Kd5 the direct one. The b5 pawn takes c6 from Black’s king, so White goes round with Ke6, wins b6 and promotes.",
       "startFen": "8/2k5/1p6/1P6/5K2/8/8/8 w - - 0 1",
@@ -1672,7 +1672,7 @@
     },
     {
       "id": "outflank-round-3",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 3, Black to move: White has the opposition and Black is in zugzwang. Black goes to f6, White invades on the other side with Kd5 and wins the queenside pawns.",
       "startFen": "8/8/1p3k2/1Pp3p1/2P1K1P1/8/8/8 w - - 1 2",
@@ -1896,7 +1896,7 @@
     },
     {
       "id": "outflank-round-4",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 3, White to move: Ke3 walks into ...Ke5, and White has to give up the opposition. Black outflanks with ...Kf4, wins the pawns and queens.",
       "startFen": "8/8/1p2k3/1Pp3p1/2P1K1P1/8/8/8 w - - 0 1",
@@ -2314,7 +2314,7 @@
     },
     {
       "id": "outflank-round-5",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 3, the correct idea: anticipate ...Ke5. Kd3 lets White meet it with Ke3, restoring the opposition, and the position repeats.",
       "startFen": "8/8/1p2k3/1Pp3p1/2P1K1P1/8/8/8 w - - 0 1",
@@ -2458,7 +2458,7 @@
     },
     {
       "id": "outflank-round-6",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 4: the h4 pawn is attacked. h5 passes the move, so Black is in zugzwang; after ...Kf6, Kd5 invades and White promotes.",
       "startFen": "8/8/1p2k2p/1Pp3p1/2P1K1PP/8/8/8 w - - 0 1",
@@ -2718,7 +2718,7 @@
     },
     {
       "id": "outflank-round-7",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Example 5: the h-pawn starts on h2, a reserve tempo. h3 passes the move, Black gives way with ...Kf6, and Kd5 wins the queenside pawns.",
       "startFen": "8/8/1p2k2p/1Pp3p1/2P1K1P1/8/7P/8 w - - 0 1",
@@ -2972,7 +2972,7 @@
     },
     {
       "id": "outflank-round-8",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Final example: White looks winning, but walking straight in with Kd6 and c7+ ends in stalemate on Kc6.",
       "startFen": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
@@ -3070,7 +3070,7 @@
     },
     {
       "id": "outflank-round-9",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Final example: entering from the side with Ke6 and Ke7 makes no progress; Black shuffles between c7 and c8, and it ends in the same stalemate.",
       "startFen": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
@@ -3226,7 +3226,7 @@
     },
     {
       "id": "outflank-round-10",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "The solution: c7 gets rid of the pawn that blocks the king. After ...Kxc7 it is Example 2 again: Ke6, round to b6, Ka6 rather than Kc6, and promote.",
       "startFen": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
@@ -3610,7 +3610,7 @@
     },
     {
       "id": "outflank-4",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Real game: Botvinnik–Flohr, USSR Championship 1944. Facing the king with Kf5 or Ke5 draws; heading round to b6 wins.",
       "startFen": "8/8/1p6/4K2k/1p6/1P6/8/8 w - - 0 58",
@@ -4122,7 +4122,7 @@
     },
     {
       "id": "outflank-5",
-      "name": "Going Round the King",
+      "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
       "distinctnessNote": "Real game: Anand–Mariotti, Thessaloniki Olympiad 1988. Kg4 takes the opposition and draws; Ke3 goes round to the d5 pawn and wins.",
       "startFen": "8/6p1/6k1/3pP3/5P2/5K2/8/8 w - - 0 57",
@@ -6836,7 +6836,7 @@
     },
     {
       "id": "corresponding-squares-1",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Mutual zugzwang, White to move: White has to leave f6 with Kg5, Black takes e5 and queens.",
       "startFen": "8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1",
@@ -6854,7 +6854,7 @@
             "d5e5",
             "d5e4"
           ],
-          "coachText": "Welcome to Related Squares.\n\nRelated squares, often called corresponding squares, are squares of mutual zugzwang: positions where whoever has to move loses.\n\nWhite’s king was on f6 and yours on d5, each defending its own pawn and attacking the other.\n\nThis is a clear example of a mutual zugzwang: neither side wants it to be their turn.\n\nWhite had to move, stepped away to g5, and left e5 undefended. You are Black.\n\nPlay Kxe5.",
+          "coachText": "Welcome to Corresponding Squares.\n\nRelated squares, often called corresponding squares, are squares of mutual zugzwang: positions where whoever has to move loses.\n\nWhite’s king was on f6 and yours on d5, each defending its own pawn and attacking the other.\n\nThis is a clear example of a mutual zugzwang: neither side wants it to be their turn.\n\nWhite had to move, stepped away to g5, and left e5 undefended. You are Black.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -7163,7 +7163,7 @@
     },
     {
       "id": "corresponding-squares-2",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "The same mutual zugzwang with Black to move: Black has to leave d5 with Kc6, White takes e6 and queens.",
       "startFen": "8/8/2k1pK2/4P3/8/8/8/8 w - - 1 2",
@@ -7355,7 +7355,7 @@
     },
     {
       "id": "corresponding-squares-3",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Kings on g6 and c5, White to move. f6 and d5 correspond: White attacks e6 from f7, forces Black onto d5, and only then steps onto f6.",
       "startFen": "8/8/4p1K1/2k1P3/8/8/8/8 w - - 0 1",
@@ -7616,7 +7616,7 @@
     },
     {
       "id": "corresponding-squares-4",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Same kings, Black to move: the same idea in reverse. Kd4 attacks e5 and forces White onto f6, then Kd5.",
       "startFen": "8/8/4p1K1/2k1P3/8/8/8/8 b - - 0 1",
@@ -8013,7 +8013,7 @@
     },
     {
       "id": "corresponding-squares-5",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Second example, e3 <-> d5. Ke3 looks like an improvement, but Kd5 leaves White to move in mutual zugzwang; d4 falls and Black queens.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
@@ -8272,7 +8272,7 @@
     },
     {
       "id": "corresponding-squares-6",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Kd2 waits on the second rank with access to e3. Black plays Kd5 too early; Ke3 reverses the zugzwang, White wins e4 and queens.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
@@ -8582,7 +8582,7 @@
     },
     {
       "id": "corresponding-squares-7",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "After Kd2, Black goes to f6: a huge mistake. After Ke3 Black can no longer reach d5, so e4 falls.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
@@ -8899,7 +8899,7 @@
     },
     {
       "id": "corresponding-squares-8",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Correct play from both sides: Kd2 Kd6! Ke2! Ke6, and the kings repeat. Neither side steps onto its square first; draw by threefold repetition.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
@@ -9058,7 +9058,7 @@
     },
     {
       "id": "corresponding-squares-9",
-      "name": "Related Squares",
+      "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
       "distinctnessNote": "Real game, Rösch–Mast 1995: Kf2 is the only draw, then White answers Black’s king two files to the right on the same rank, every move the only draw.",
       "startFen": "8/8/8/5p2/4k3/7p/4K2P/8 w - - 0 1",
@@ -9286,7 +9286,7 @@
     },
     {
       "id": "shoulder-check-1",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "Scene 1: instead of pushing the a-pawn, Kc6 and Kc7 block Black’s king from the promotion corner, and the pawn walks home.",
       "startFen": "8/8/4k3/1K6/P7/8/8/8 w - - 0 1",
@@ -9305,7 +9305,7 @@
             "b5b6",
             "b5c6"
           ],
-          "coachText": "Welcome to Body-Checking the King.\n\nBody-checking, often called shouldering, means using your king to block the enemy king’s path, forcing it to take a longer route.\n\nThe benefit is time: while the enemy king walks round, you gain a tempo.\n\nYou are White. Do not push the pawn yet, or Black’s king walks over to the corner in front of it.\n\nPut your king in the way first, to stop Black’s king crossing toward c8.\n\nPlay Kc6.",
+          "coachText": "Welcome to Shouldering the Enemy King.\n\nBody-checking, often called shouldering, means using your king to block the enemy king’s path, forcing it to take a longer route.\n\nThe benefit is time: while the enemy king walks round, you gain a tempo.\n\nYou are White. Do not push the pawn yet, or Black’s king walks over to the corner in front of it.\n\nPut your king in the way first, to stop Black’s king crossing toward c8.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -9526,7 +9526,7 @@
     },
     {
       "id": "shoulder-check-2",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "Experiment: Kd7 reaches a7 in four moves, but Black’s king gets to c7 and it ends in stalemate.",
       "startFen": "8/p7/P3K3/8/8/2k5/8/8 w - - 0 1",
@@ -9731,7 +9731,7 @@
     },
     {
       "id": "shoulder-check-3",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "Experiment: Kd6 is another four-move route, but Black goes round through e5 and again reaches c7.",
       "startFen": "8/p7/P3K3/8/8/2k5/8/8 w - - 0 1",
@@ -9885,7 +9885,7 @@
     },
     {
       "id": "shoulder-check-4",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "The fix: Kd5 is also four moves from a7, but it blocks Black’s shortcut through d4 and e5. White takes a7, guards it from b8 and queens.",
       "startFen": "8/p7/P3K3/8/8/2k5/8/8 w - - 0 1",
@@ -10128,7 +10128,7 @@
     },
     {
       "id": "shoulder-check-5",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "Experiment: the direct Kc3 lets Black’s king come round through e4 and e5 and attack b2 while White attacks b7.",
       "startFen": "8/1p6/8/8/8/5k2/1PK5/8 w - - 0 1",
@@ -10269,7 +10269,7 @@
     },
     {
       "id": "shoulder-check-6",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "The fix: Kd3 takes e4 from Black’s king, and Kd5 later takes e6. White wins the race by a tempo and queens the b-pawn.",
       "startFen": "8/1p6/8/8/8/5k2/1PK5/8 w - - 0 1",
@@ -10671,7 +10671,7 @@
     },
     {
       "id": "shoulder-5",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "Real game: Westerinen–Smyslov, Szolnok 1975. Grabbing g3 lets Black’s king through; Ke3 blocks the route and the game ends in stalemate.",
       "startFen": "8/8/8/4p3/8/2k3p1/4K1P1/8 w - - 10 63",
@@ -10859,7 +10859,7 @@
     },
     {
       "id": "shoulder-6",
-      "name": "Body-Checking the King",
+      "name": "Shouldering the Enemy King",
       "techniqueSummary": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
       "distinctnessNote": "Real game: Smirin–Anand, PCA Grand Prix 1994 (rapid). Kg2 blocks White’s king from f1 and f2 while the h-pawn runs.",
       "startFen": "8/8/8/5P2/7p/7k/8/4K3 b - - 0 76",
@@ -11000,7 +11000,7 @@
     },
     {
       "id": "connected-pawns-1",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 1: f4 protects g5, and g5 protects f4 indirectly. Black took f4, so g5 runs and queens: Black’s king is outside its square.",
       "startFen": "8/8/8/6P1/5k2/8/8/K7 w - - 0 2",
@@ -11017,7 +11017,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Welcome to Pawns That Guard Each Other: connected passed pawns, on next-door files.\n\nTheir great strength is that they protect each other, even when their king is far away.\n\nYour f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.\n\nBlack took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.\n\nPlay g6.",
+          "coachText": "Welcome to Connected Passed Pawns: connected passed pawns, on next-door files.\n\nTheir great strength is that they protect each other, even when their king is far away.\n\nYour f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs.\n\nBlack took f4 anyway, and now its king is behind your g-pawn and outside its square. You are White.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -11111,7 +11111,7 @@
     },
     {
       "id": "connected-pawns-2",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 1, the better defence: Black stays in the square, but cannot take either pawn, so White’s king walks all the way up and the pawns queen.",
       "startFen": "8/8/6k1/6P1/5P2/8/8/K7 w - - 1 2",
@@ -11482,7 +11482,7 @@
     },
     {
       "id": "connected-pawns-3",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 2: Black also has an a-pawn, but still cannot take the connected pawns. White’s king leaves them, takes a7, walks back and queens.",
       "startFen": "8/p7/8/5kP1/5P2/2K5/8/8 w - - 0 1",
@@ -11963,7 +11963,7 @@
     },
     {
       "id": "connected-pawns-4",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 3: both sides have connected passers. Neither king can take a front pawn without releasing its partner, so both shuffle: a draw.",
       "startFen": "8/8/8/1p3kP1/2p2P2/2K5/8/8 w - - 0 1",
@@ -12044,7 +12044,7 @@
     },
     {
       "id": "connected-pawns-5",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 4, experiment: the natural king approach Ke6, ...Kh8, Kf7 stalemates Black.",
       "startFen": "8/6kP/6P1/4K3/8/8/8/8 w - - 0 1",
@@ -12120,7 +12120,7 @@
     },
     {
       "id": "connected-pawns-6",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 4, the fix: give up the rook pawn with h8=Q+. After ...Kxh8, the g-pawn and king win with no stalemate tricks.",
       "startFen": "8/6kP/6P1/4K3/8/8/8/8 w - - 0 1",
@@ -12296,7 +12296,7 @@
     },
     {
       "id": "connected-pawns-7",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 5: Black’s c-pawn is about to queen, but Kf6 and Kf7 build a mating net with the connected pawns, and Qg6 is mate.",
       "startFen": "7k/8/6PP/5K2/8/2p5/8/8 w - - 0 1",
@@ -12465,7 +12465,7 @@
     },
     {
       "id": "connected-pawns-8",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 6, experiment: b6 lets the bishop blockade on b7, and Black’s king can come back. The win is gone.",
       "startFen": "2b5/8/8/1PP5/7k/8/7K/8 w - - 0 1",
@@ -12520,7 +12520,7 @@
     },
     {
       "id": "connected-pawns-9",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 6, the fix: c6 takes the light squares from the bishop. The b-pawn queens on b8, a dark square the bishop can never cover.",
       "startFen": "2b5/8/8/1PP5/7k/8/7K/8 w - - 0 1",
@@ -12706,7 +12706,7 @@
     },
     {
       "id": "connected-pawns-10",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Example 7: with both kings far away, a pair of connected pawns on the sixth rank is stronger than a rook. After c6, Rb8 and c7, the rook takes b6 and c8=Q follows.",
       "startFen": "7r/8/1P6/2P5/7k/8/7K/8 w - - 0 1",
@@ -12812,7 +12812,7 @@
     },
     {
       "id": "connected-pawns-11",
-      "name": "Pawns That Guard Each Other",
+      "name": "Connected Passed Pawns",
       "techniqueSummary": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
       "distinctnessNote": "Real game: Janata–Smyslov, Lugano Olympiad 1968. The b- and c-pawns leapfrog: b4, c3, b3, c2+, each pawn moving only onto a protected square.",
       "startFen": "8/8/4k3/1pp5/2p1PP2/8/3K4/8 b - - 1 39",
@@ -13008,7 +13008,7 @@
     },
     {
       "id": "outside-passer-1",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Example 1: White already has an outside a-pawn. Pushing it drags Black’s king to the queenside, and White’s king takes e5 and g6 and queens the g-pawn.",
       "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1",
@@ -13296,7 +13296,7 @@
     },
     {
       "id": "outside-passer-2",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Example 2: b5 forces axb5, and axb5 leaves White with an outside b-pawn. It drags Black’s king to b6 while White wins e5 and g6.",
       "startFen": "8/8/p3k1p1/4p1Pp/PP2K2P/8/8/8 w - - 0 1",
@@ -13601,7 +13601,7 @@
     },
     {
       "id": "outside-passer-3",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Example 3, experiment: a3 lets Black answer a4, fixing the queenside. White cannot create the passer, and Black’s king invades the kingside and queens.",
       "startFen": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
@@ -14094,7 +14094,7 @@
     },
     {
       "id": "outside-passer-4",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Example 3, the fix: b3 first, so ...a4 no longer fixes both pawns. Then a3 and b4 create the outside passer, and White wins.",
       "startFen": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
@@ -14470,7 +14470,7 @@
     },
     {
       "id": "outside-passer-5",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Example 4: c5+ sacrifices a pawn to deflect b6. White’s king takes c5 and c6, the a-pawn drags Black’s king to a5, and White wins the kingside race.",
       "startFen": "8/8/1ppk2p1/6Pp/P1PK3P/8/8/8 w - - 0 1",
@@ -14868,7 +14868,7 @@
     },
     {
       "id": "outside-passer-6",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Real game: Burn–Rubinstein, 1912. Escorting the a-pawn draws; Kc5 heads for the centre, the a-pawn drags White’s king away, and Black wins d5 and g5.",
       "startFen": "8/8/p5p1/3P2P1/1k6/3K4/8/8 b - - 0 55",
@@ -15500,7 +15500,7 @@
     },
     {
       "id": "outside-passer-7",
-      "name": "The Distant Passer",
+      "name": "The Outside Passed Pawn",
       "techniqueSummary": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
       "distinctnessNote": "Real game: Rubinstein–Duras, San Sebastian 1911. h6+ throws the bait away; the king walks to a6 while Black’s king takes the h-pawn.",
       "startFen": "8/6k1/p7/P6P/6K1/8/8/8 w - - 1 71",
@@ -15884,7 +15884,7 @@
     },
     {
       "id": "rook-pawn-draws-1",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Example 1: White’s king is already in front of the h-pawn. It shuffles between h1 and g1, and the game ends in stalemate.",
       "startFen": "8/8/8/8/7k/7p/7K/8 w - - 0 1",
@@ -15997,7 +15997,7 @@
     },
     {
       "id": "rook-pawn-draws-2",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Example 2: Black’s king is in front of its pawn, but White follows it with Kf2 and Kf1 and keeps it boxed in; ...h2 ends in stalemate.",
       "startFen": "8/8/8/8/8/4K2p/7k/8 w - - 0 1",
@@ -16169,7 +16169,7 @@
     },
     {
       "id": "rook-pawn-draws-3",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Example 3, experiment: after ...h3, Kf3 steps the wrong way. Black’s king reaches g1, beside the promotion square, and the pawn queens.",
       "startFen": "8/8/8/8/5K1p/7k/8/8 w - - 0 1",
@@ -16347,7 +16347,7 @@
     },
     {
       "id": "rook-pawn-draws-4",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Example 3, the fix: Kf1 keeps g1 and the road to the corner. After ...Kg3, Kg1 and Kh1 reach the corner and the game ends in stalemate.",
       "startFen": "8/8/8/8/5K1p/7k/8/8 w - - 0 1",
@@ -16523,7 +16523,7 @@
     },
     {
       "id": "rook-pawn-draws-5",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Example 4: White’s king starts far away. It races for g1 and h1, not for the pawn, and gets to g1 just in time.",
       "startFen": "8/7p/4k3/2K5/8/8/8/8 w - - 0 1",
@@ -16673,7 +16673,7 @@
     },
     {
       "id": "rook-pawn-draws-6",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Real game, Svidler–Carlsen 2018: Carlsen’s Kf5, Kf6, Kf7, Kg7 reaches the h8 corner; White cannot drive the king out and the game ends in stalemate.",
       "startFen": "8/8/8/p3k2K/P6P/8/8/8 b - - 0 50",
@@ -16974,7 +16974,7 @@
     },
     {
       "id": "rook-pawn-draws-7",
-      "name": "The Rook-Pawn Corner",
+      "name": "Drawing with a Rook Pawn",
       "techniqueSummary": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
       "distinctnessNote": "Real game: Polgar–Anand, M-Tel Masters 2005. White’s king races to the a-pawn’s corner and then trades the b-pawn for it.",
       "startFen": "5K2/8/8/p7/5k2/1P6/8/8 w - - 1 65",

@@ -11,7 +11,7 @@
   "lines": [
     {
       "id": "queen-pawn-1",
-      "name": "Queen Against a Runaway Pawn",
+      "name": "Queen vs. an Advanced Pawn",
       "techniqueSummary": "Every move, ask whether the pawn threatens to queen: if not, bring your king closer; if it does, check, attack the pawn, or pin it.",
       "distinctnessNote": "Black’s king does not control d1: Qa4 covers d1 and c2, Qd1 puts the queen in front of the pawn, and White’s king walks in to win it.",
       "startFen": "Q7/8/8/6K1/8/2k5/3p4/8 w - - 0 1",
@@ -291,7 +291,7 @@
     },
     {
       "id": "queen-pawn-2",
-      "name": "Queen Against a Runaway Pawn",
+      "name": "Queen vs. an Advanced Pawn",
       "techniqueSummary": "Every move, ask whether the pawn threatens to queen: if not, bring your king closer; if it does, check, attack the pawn, or pin it.",
       "distinctnessNote": "Black’s king controls d1, so White uses the every-move rule: checks, attacks from behind and a pin whenever the pawn threatens to queen, king moves whenever it does not, ending Qxd2+ and Qf2#.",
       "startFen": "Q7/8/8/6K1/8/8/3pk3/8 w - - 0 1",
@@ -760,7 +760,7 @@
     },
     {
       "id": "queen-rook-pawn-1",
-      "name": "Queen Against an a- or h-Pawn",
+      "name": "Queen vs. a Rook Pawn",
       "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
       "distinctnessNote": "The corner shell: with White’s king on h8, Qb3+ Ka1 leaves Black stalemated on any quiet move, so White can only check (Qc3+ Kb1 Qb3+ Ka1): a draw.",
       "startFen": "7K/8/8/8/8/Q7/p7/1k6 w - - 0 1",
@@ -937,7 +937,7 @@
     },
     {
       "id": "queen-rook-pawn-2",
-      "name": "Queen Against an a- or h-Pawn",
+      "name": "Queen vs. a Rook Pawn",
       "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
       "distinctnessNote": "The small box: with the king on e4, Qc3+ Kb1 Kd3! lets the pawn queen, and Qc2# follows because the king guards c2.",
       "startFen": "8/8/8/8/4K3/1Q6/p7/k7 w - - 0 1",
@@ -1058,7 +1058,7 @@
     },
     {
       "id": "queen-rook-pawn-3",
-      "name": "Queen Against an a- or h-Pawn",
+      "name": "Queen vs. a Rook Pawn",
       "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
       "distinctnessNote": "A bigger zone: from d5, checks drive Black’s king back to the first rank, Kc4 and Kb3 follow, and even after a1=Q the new queen is dominated; Qd1# after ...Qe5. From e5 it would be a draw.",
       "startFen": "8/8/8/3K4/8/1Q6/p7/k7 w - - 0 1",
@@ -1270,7 +1270,7 @@
     },
     {
       "id": "queen-rook-pawn-4",
-      "name": "Queen Against an a- or h-Pawn",
+      "name": "Queen vs. a Rook Pawn",
       "techniqueSummary": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
       "distinctnessNote": "With the pawn still on a3, the corner shell has not formed: Qb4 Ka1 Qxa3+ wins the pawn without the king.",
       "startFen": "1Q5K/8/8/8/8/p7/k7/8 w - - 0 1",
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "queen-bishop-pawn-1",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "The basic draw: with White’s king far away, Qb3+ Ka1 and Qxc2 is stalemate. Black gives up the pawn to force the draw.",
       "startFen": "7K/8/8/8/8/2Q5/2p5/1k6 w - - 0 1",
@@ -1404,7 +1404,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "Welcome to Queen Against a c- or f-Pawn.\n\nA bishop pawn is a c-pawn or an f-pawn, and against a queen it is surprisingly tricky.\n\nBlack’s pawn is one step from queening, and your king is far away on h8.\n\nYour queen can stop the pawn; the trouble, as with a rook pawn, is stalemate.\n\nStart by checking from b3.\n\nPlay Qb3+.",
+          "coachText": "Welcome to Queen vs. a Bishop Pawn.\n\nA bishop pawn is a c-pawn or an f-pawn, and against a queen it is surprisingly tricky.\n\nBlack’s pawn is one step from queening, and your king is far away on h8.\n\nYour queen can stop the pawn; the trouble, as with a rook pawn, is stalemate.\n\nStart by checking from b3.\n\nPlay Qb3+.",
           "visuals": {
             "arrows": [
               {
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "queen-bishop-pawn-2",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "Experiment: with White’s king on b4, Qe2 Kb1 and the natural Kb3?? allows c1=N+, which checks the king and attacks the queen: a draw.",
       "startFen": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
@@ -1582,7 +1582,7 @@
     },
     {
       "id": "queen-bishop-pawn-3",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "The fix: Qe2 Kb1 Ka3! (a knight on c1 would not check there). After c1=Q+ Kb3, Black’s new queen has no checks; Ka1 allows Qa2#.",
       "startFen": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
@@ -1732,7 +1732,7 @@
     },
     {
       "id": "queen-bishop-pawn-4",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "Another winning zone: with the king on e2, Qb4+ Ka2 Kd2 simply brings the king up; Kxc2 and Qb2# follow.",
       "startFen": "8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1",
@@ -1920,7 +1920,7 @@
     },
     {
       "id": "queen-bishop-pawn-5",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "From e2, if Black answers Qb4+ with Kc1, it would be stalemated on its move; Kd3! gives back d1, and Kd1 Qd2# follows.",
       "startFen": "8/8/8/8/4Q3/8/1kp1K3/8 w - - 0 1",
@@ -2064,7 +2064,7 @@
     },
     {
       "id": "queen-bishop-pawn-6",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "The wrong king square: from e4, Qb4+ Ka1 Qc3+ Kb1 Qb3+ Ka1 makes no progress. The king cannot reach the mating squares, and letting the pawn queen gives Black checks: a draw.",
       "startFen": "8/8/8/8/2Q1K3/8/1kp5/8 w - - 0 1",
@@ -2246,7 +2246,7 @@
     },
     {
       "id": "queen-bishop-pawn-7",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "Black’s king on the long side: Qd3+ Kc1 gives White a free king move, but from h8 it is still too far; Kb2 reaches the shelter: a draw.",
       "startFen": "7K/8/8/8/8/2Q5/2p5/3k4 w - - 0 1",
@@ -2376,7 +2376,7 @@
     },
     {
       "id": "queen-bishop-pawn-8",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "With the king on g4 (g1-g4 or closer), White pins with Qb3 and Qb2, ignores the promotion with Kf3, and mates with Qe2 after c1=Q.",
       "startFen": "8/8/8/8/6K1/2Q5/2p5/3k4 w - - 0 1",
@@ -2518,7 +2518,7 @@
     },
     {
       "id": "queen-bishop-pawn-9",
-      "name": "Queen Against a c- or f-Pawn",
+      "name": "Queen vs. a Bishop Pawn",
       "techniqueSummary": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
       "distinctnessNote": "With the pawn still on c3, White has time: Qd4 Kb3 Kg7 c2 Qa1 Kc4 Qc1, the dream position with the queen in front of the pawn.",
       "startFen": "3Q3K/8/8/8/8/2p5/2k5/8 w - - 0 1",

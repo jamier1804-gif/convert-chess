@@ -55,7 +55,7 @@ export default {
     },
     {
       lessonId: 'rook-seventh-1',
-      title: 'Rook Stuck in Front',
+      title: 'Rook in Front of the Pawn',
       intro: 'Three drills on the rook stuck in front of its pawn.\nWatch for the rook move with check.',
       items: [
         {
@@ -107,7 +107,7 @@ export default {
     },
     {
       lessonId: 'rook-passive-1',
-      title: 'Waiting on the Back Rank',
+      title: 'Passive Rook Defence',
       intro: 'Three drills on the passive back-rank defence.\nThe pawn’s file decides whether it holds.',
       items: [
         {
