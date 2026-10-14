@@ -20,7 +20,9 @@
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
-  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
+  import { isPremium, tierState } from '$lib/stores/tier';
+  import { trackRedditEvent } from '$lib/redditPixel';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
@@ -210,6 +212,7 @@
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
         if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
+        if (showPremiumOffer) track('premium_offer_viewed', { source: 'lesson_complete', course_id: courseId, line_id: progressLineId });
       }
       return;
     }
@@ -433,6 +436,15 @@
     if (phase !== 'stage-break') return;
     phase = 'auto';
     await playAutoSteps();
+  }
+
+  // Finishing a free lesson is when a learner is most likely to want the rest:
+  // offer Premium here, next to the free save-progress path (not instead of it).
+  $: showPremiumOffer = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
+
+  function premiumOfferClicked() {
+    track('premium_offer_clicked', { source: 'lesson_complete', course_id: courseId, line_id: line?.sequenceId ?? lineId, authenticated: !!$currentUser });
+    trackRedditEvent('Custom', { customEventName: 'PremiumOfferClick' });
   }
 
   function promptSaveProgress() {
@@ -810,10 +822,19 @@
           {#if practiceHref}
             <a class="btn btn-practice" href={practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Practice what you learned →</a>
           {/if}
+          {#if showPremiumOffer}
+            <div class="premium-offer">
+              <strong>Unlock every lesson</strong>
+              <p>Premium includes all 28 lessons, practice built from your own games and unlimited practice runs.</p>
+              <a class="btn btn-primary" href="/pricing?from=lesson-complete" on:click={premiumOfferClicked}>Start my 7-day free trial →</a>
+            </div>
+          {/if}
           <div class="lesson-footer-actions">
             {#if !$currentUser}
-              <button class="btn btn-primary" on:click={promptSaveProgress}>Save progress →</button>
+              <button class="btn {showPremiumOffer ? 'btn-ghost' : 'btn-primary'}" on:click={promptSaveProgress}>Save my progress for free</button>
               <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>Keep learning</a>
+            {:else if showPremiumOffer}
+              <a class="btn btn-ghost" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
             {:else}
             <!-- The next lesson uses the same dynamic route component. Force a
                  fresh mount so its captured line id and chess engine reset. -->
@@ -1048,6 +1069,12 @@
 
 
   .lesson-footer-actions { display: flex; gap: 8px; }
+  .premium-offer {
+    margin: 0 0 10px; padding: 12px 14px; border: 1px solid #2f2d29; border-radius: 12px; background: #1a1915;
+  }
+  .premium-offer strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
+  .premium-offer p { margin: 4px 0 10px; color: #a8a69e; font-size: 0.8rem; line-height: 1.45; }
+  .premium-offer .btn { display: block; width: 100%; text-align: center; }
   .lesson-footer-actions .btn { flex: 1; }
 
   .btn {
