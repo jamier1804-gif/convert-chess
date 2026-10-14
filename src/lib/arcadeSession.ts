@@ -2,12 +2,22 @@ import { supabase } from '$lib/supabase';
 import { authedFetch } from '$lib/authedFetch';
 import { continueAsGuest, showSignInModal } from '$lib/stores/auth';
 import { track } from '$lib/analytics';
+import { countStep } from '$lib/funnelCount';
 import type { GameKey } from '$lib/data/skills';
 
 // Guests get the same daily allowance as a free account (3 runs/mode/day),
 // tracked client-side per mode since there's no user_id to key a server
 // counter on. UTC day so it lines up with the server-side quota's reset.
 const GUEST_DAILY_LIMIT = 3;
+// Safe or Blunder is the ad landing: guests get the free check-up plus one
+// full game, then a free account (3 a day, server-enforced). Sign-ups are how
+// visitors reach the welcome/reminder emails, the only way to bring them back.
+const GUEST_LIMIT_BY_MODE: Partial<Record<GameKey, number>> = { 'safe-or-blunder': 1 };
+
+/** Daily guest allowance for a mode. */
+export function guestDailyLimit(mode: GameKey): number {
+  return GUEST_LIMIT_BY_MODE[mode] ?? GUEST_DAILY_LIMIT;
+}
 const guestRunsInMemory = new Map<string, { day: string; count: number }>();
 // Guest runs granted with chargeOnPlay that haven't been played yet.
 const unchargedGuestRuns = new Set<GameKey>();
@@ -56,7 +66,7 @@ export interface ArcadeRunOptions {
 
 /** Guest count for the shared pre-game allowance display (UTC day reset). */
 export function getGuestRunsRemaining(mode: GameKey): number {
-  return Math.max(0, GUEST_DAILY_LIMIT - readGuestRunState(mode).count);
+  return Math.max(0, guestDailyLimit(mode) - readGuestRunState(mode).count);
 }
 
 /**
@@ -133,7 +143,8 @@ export async function requestArcadeRun(
   if (!authenticated) {
     const state = readGuestRunState(mode);
 
-    if (state.count >= GUEST_DAILY_LIMIT) {
+    if (state.count >= guestDailyLimit(mode)) {
+      countStep('guest_limit_hit');
       track('authentication_prompted', { trigger: 'guest_arcade_replay', mode });
       showSignInModal('guest-limit');
       return { allowed: false, token: null, access: 'blocked' };

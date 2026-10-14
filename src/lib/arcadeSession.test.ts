@@ -14,7 +14,7 @@ vi.stubGlobal('localStorage', {
   removeItem: (k: string) => { store.delete(k); },
 });
 
-const { requestArcadeRun, markArcadeRunPlayed, getGuestRunsRemaining } = await import('./arcadeSession');
+const { requestArcadeRun, markArcadeRunPlayed, getGuestRunsRemaining, guestDailyLimit } = await import('./arcadeSession');
 const { supabase } = await import('$lib/supabase');
 const { authedFetch } = await import('$lib/authedFetch');
 
@@ -39,13 +39,17 @@ describe('guest arcade allowance', () => {
     for (let i = 0; i < 5; i++) {
       expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(true);
     }
-    // Three played runs use the allowance; repeat marks within a run count once.
-    for (let i = 0; i < 3; i++) {
-      expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(true);
-      markArcadeRunPlayed('safe-or-blunder');
-      markArcadeRunPlayed('safe-or-blunder');
-    }
+    // Safe or Blunder guests get one played game (after the free check-up);
+    // repeat marks within a run count once.
+    expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(true);
+    await markArcadeRunPlayed('safe-or-blunder');
+    await markArcadeRunPlayed('safe-or-blunder');
     expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(false);
+  });
+
+  it('keeps the three-game guest allowance in other modes', async () => {
+    expect(guestDailyLimit('safe-or-blunder')).toBe(1);
+    expect(guestDailyLimit('convert-it')).toBe(3);
   });
 
   it('still charges at start for modes that do not opt in', async () => {

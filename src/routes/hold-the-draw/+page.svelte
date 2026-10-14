@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
-  import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
@@ -47,7 +46,6 @@
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
-  import { lichessAnalysisUrl } from '$lib/chess/lichess';
 
   const htdGame = GAME_BY_KEY['hold-the-draw'];
 
@@ -148,15 +146,6 @@
   interface HistoryMove { san: string; uci: string; }
   let roundHistory: HistoryMove[] = [];
   let roundHistoryFens: string[] = [];
-  // The round exactly as played (not any sandbox line tried afterwards),
-  // opened on a Lichess analysis board from the post-round panel.
-  $: lichessUrl = roundHistoryFens.length
-    ? lichessAnalysisUrl(roundHistoryFens[0], roundHistory.map((m) => m.san), {
-      event: 'ConvertChess · Hold the Draw',
-      orientation: roundPlayerColor,
-    })
-    : null;
-
   // ── analysis sandbox (ported from Convert It — engine-agnostic) ────────
   let analysisMode = false;
   let analysisFens: string[] = [];
@@ -894,9 +883,6 @@
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
               <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
-              {#if lichessUrl}
-                <LichessButton href={lichessUrl} />
-              {/if}
             </div>
           {/if}
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>

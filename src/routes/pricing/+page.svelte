@@ -7,6 +7,7 @@
   import Footer from '$lib/components/Footer.svelte';
   import { onMount } from 'svelte';
   import { track, anonymousId } from '$lib/analytics';
+  import { countStep } from '$lib/funnelCount';
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
@@ -27,6 +28,7 @@
 
   async function startTrial(variant: 'monthly' | 'yearly', resumed = false) {
     errorMessage = '';
+    if (!resumed) countStep('trial_cta_clicked');
     track(resumed ? 'checkout_resumed_after_auth' : 'trial_cta_clicked', {
       variant,
       authenticated: !!$currentUser,
@@ -102,6 +104,7 @@
   ];
 
   onMount(() => {
+    countStep('pricing_viewed');
     track('pricing_viewed', {
       default_billing: billing,
       price_variant: priceVariant,

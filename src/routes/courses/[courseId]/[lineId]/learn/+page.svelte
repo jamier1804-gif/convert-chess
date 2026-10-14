@@ -16,6 +16,7 @@
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
+  import { countStep } from '$lib/funnelCount';
   import { markLearnComplete, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
@@ -209,6 +210,7 @@
         const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
+        countStep('lesson_completed');
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
         if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
@@ -443,11 +445,13 @@
   $: showPremiumOffer = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
 
   function premiumOfferClicked() {
+    countStep('premium_offer_clicked');
     track('premium_offer_clicked', { source: 'lesson_complete', course_id: courseId, line_id: line?.sequenceId ?? lineId, authenticated: !!$currentUser });
     trackRedditEvent('Custom', { customEventName: 'PremiumOfferClick' });
   }
 
   function promptSaveProgress() {
+    countStep('save_free_clicked');
     track('authentication_prompted', { trigger: 'course_completion', course_id: courseId, line_id: lineId });
     showSignInModal();
   }
@@ -713,7 +717,7 @@
     <div class="wrap">
       <div class="empty">
         <h2>Unlock this lesson</h2>
-        <p>Premium includes every lesson, an adaptive focus updated from your games every three days, and unlimited practice runs.</p>
+        <p>Premium includes every lesson, the endgames you let slip in your own games (rescanned every three days), and unlimited practice runs.</p>
         <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
       </div>
     </div>

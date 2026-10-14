@@ -1,6 +1,5 @@
 <script lang="ts">
   import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
-  import LichessButton from '$lib/components/LichessButton.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
@@ -40,7 +39,6 @@
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
-  import { lichessAnalysisUrl } from '$lib/chess/lichess';
 
   const ciGame = GAME_BY_KEY['convert-it'];
 
@@ -182,15 +180,6 @@
   interface HistoryMove { san: string; uci: string; }
   let roundHistory: HistoryMove[] = [];
   let roundHistoryFens: string[] = [];
-  // The round exactly as played (not any sandbox line tried afterwards),
-  // opened on a Lichess analysis board from the post-round panel.
-  $: lichessUrl = roundHistoryFens.length
-    ? lichessAnalysisUrl(roundHistoryFens[0], roundHistory.map((m) => m.san), {
-      event: 'ConvertChess · Convert It',
-      orientation: roundPlayerColor,
-    })
-    : null;
-
   // Free-form post-round analysis: both sides are draggable (see
   // engine.setAnalysisMode), the eval bar tracks whatever position is
   // currently loaded (not a fixed per-move value), and playing a move
@@ -1242,9 +1231,6 @@
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
               <p class="ci-analysis-hint">Move either side to test another line.</p>
-              {#if lichessUrl}
-                <LichessButton href={lichessUrl} />
-              {/if}
             </div>
           {/if}
           {#if retrying && !gameRound}

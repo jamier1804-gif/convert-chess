@@ -7,7 +7,7 @@
   import type { GameDef, GameKey } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
-  import { getGuestRunsRemaining } from '$lib/arcadeSession';
+  import { getGuestRunsRemaining, guestDailyLimit } from '$lib/arcadeSession';
 
   export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
@@ -40,7 +40,7 @@
       if (user === undefined) return; // Supabase is still restoring sign-in.
       if (!user) {
         premiumRuns = false;
-        freeRunsLimit = 3;
+        freeRunsLimit = guestDailyLimit(freeRunsMode!);
         freeRunsRemaining = getGuestRunsRemaining(freeRunsMode!);
         return;
       }

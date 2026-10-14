@@ -15,6 +15,7 @@
   import { pushToast } from '$lib/stores/toast';
   import { get as getStore } from 'svelte/store';
   import { track, identify, trackLanding } from '$lib/analytics';
+  import { countStep } from '$lib/funnelCount';
   import { initGoogleAnalytics } from '$lib/googleAnalytics';
   import { initGA4Conversions } from '$lib/googleConversions';
   import { initRedditPixel, trackRedditPageVisit } from '$lib/redditPixel';
@@ -35,6 +36,7 @@
     unsubscribeRedditPixel = initRedditPixel();
     unsubscribeGA4Conversions = initGA4Conversions();
     trackLanding();
+    countStep('landing');
 
     // Daily streak toast — once per calendar day, only once there's an
     // actual streak (2+) worth calling out. loginDates already includes

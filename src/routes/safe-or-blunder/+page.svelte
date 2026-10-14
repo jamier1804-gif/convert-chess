@@ -1,5 +1,4 @@
 <script lang="ts">
-  import LichessButton from '$lib/components/LichessButton.svelte';
   import { goto } from '$app/navigation';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
@@ -18,6 +17,7 @@
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
+  import { countStep } from '$lib/funnelCount';
   import { trackRedditEvent } from '$lib/redditPixel';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
@@ -270,32 +270,6 @@
   }
 
   $: drill = drills[currentIndex] ?? null;
-
-  // Lichess "analyse" link → the position currently on the board. For a safe
-  // verdict that's the original FEN; for a blunder it's after the proposed move
-  // and its punishing line. Formatted the way Lichess expects (spaces → "_",
-  // slashes kept), not URL-encoded (which breaks its parser).
-  $: analysisFen = (() => {
-    if (!drill) return '';
-    if (drill.is_safe) return drill.fen;
-    try {
-      const chess = new Chess(drill.fen);
-      const pm: any = { from: drill.proposed_move_uci.slice(0, 2), to: drill.proposed_move_uci.slice(2, 4) };
-      if (drill.proposed_move_uci.length > 4) pm.promotion = drill.proposed_move_uci[4];
-      if (!chess.move(pm)) return drill.fen;
-      let cont: string[] = [];
-      try { cont = drill.continuation_moves_uci ? JSON.parse(drill.continuation_moves_uci) : []; } catch { cont = []; }
-      for (const uci of cont) {
-        const a: any = { from: uci.slice(0, 2), to: uci.slice(2, 4) };
-        if (uci.length > 4) a.promotion = uci[4];
-        if (!chess.move(a)) break;
-      }
-      return chess.fen();
-    } catch { return drill.fen; }
-  })();
-  $: analysisUrl = analysisFen
-    ? `https://lichess.org/analysis/${analysisFen.replace(/ /g, '_')}`
-    : 'https://lichess.org/analysis';
 
   async function loadDrills() {
     loading = true;
@@ -880,6 +854,7 @@
     const completedOnboarding = isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS;
     if (completedOnboarding) {
       try { localStorage.setItem(SOB_ONBOARDING_STORAGE_KEY, '1'); } catch { /* storage unavailable */ }
+      countStep('checkup_completed');
     }
     if (!isOnboarding) {
       const prevBest = bestRunScore;
@@ -942,6 +917,7 @@
   // would land on neither the intro nor a results screen.
   async function begin() {
     started = await startRun();
+    if (started && isOnboarding) countStep('checkup_started');
   }
 
   async function startFullRun() {
@@ -952,11 +928,13 @@
   // Free account: keeps the check-up, and is the way into the welcome/reminder
   // training emails. Sits beside the Premium offer rather than being replaced by it.
   function saveResultsFromCheckup() {
+    countStep('save_free_clicked');
     track('authentication_prompted', { trigger: 'onboarding_platform_reveal', mode: 'safe-or-blunder' });
     showSignInModal('training-continue');
   }
 
   async function continueFreeFromCheckup() {
+    if (!$currentUser) countStep('guest_continue');
     track('secondary_cta_clicked', {
       cta: 'continue_free_from_checkup',
       authenticated: !!$currentUser,
@@ -971,6 +949,7 @@
         await goto('/profile#your-games');
         return;
       }
+      countStep('premium_offer_clicked');
       track('premium_offer_clicked', {
         source: 'checkup_result',
         weak_spot: weakSpot?.category ?? null,
@@ -1353,7 +1332,6 @@
             {shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount, lives }) ? 'See results' : 'Next position'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-          <div class="lichess-row"><LichessButton href={analysisUrl} /></div>
         {/if}
 
         <!-- Stats footer -->
@@ -1915,7 +1893,6 @@
     transform: translateY(-1px);
   }
 
-  .lichess-row { display: flex; justify-content: center; margin-top: 10px; }
 
   /* ── Stats footer ───────────────────────────────────────────────── */
   .stats-footer {

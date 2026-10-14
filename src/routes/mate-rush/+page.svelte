@@ -8,8 +8,6 @@
   import { Chess } from 'chess.js';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
-  import { lichessAnalysisUrl } from '$lib/chess/lichess';
-  import LichessButton from '$lib/components/LichessButton.svelte';
   import { recordModeScore } from '$lib/skill/history';
   import { requestArcadeRun } from '$lib/arcadeSession';
   import type { MateRushLog } from '$lib/arcade/runLog';
@@ -510,9 +508,6 @@
   let annotationToken = 0;
   const evalCache = new Map<string, PositionEvalResult>();
 
-  $: reviewLichessUrl = reviewRound
-    ? lichessAnalysisUrl(reviewRound.fens[0], reviewRound.history.map((m) => m.san), { event: 'ConvertChess · Mate Rush', orientation: 'white' })
-    : null;
   $: currentAnnotation = phase === 'review' ? annotationAt(analysisIndex, moveAnnotations, analysisSans) : null;
   $: if (phase === 'review') showAnnotation(currentAnnotation);
   $: evalBarBlackHeightPct = analysisEval?.whiteCp == null ? 50 : Math.max(5, Math.min(95, 50 - analysisEval.whiteCp / 20));
@@ -849,7 +844,6 @@
           <button class="mr-seq-btn" on:click={() => loadAnalysisPosition(analysisIndex + 1)} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
         </div>
         <p class="mr-analysis-hint">Move either side to test another line.</p>
-        {#if reviewLichessUrl}<LichessButton href={reviewLichessUrl} />{/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={closeReview}>Back to results</button>
       {/if}
