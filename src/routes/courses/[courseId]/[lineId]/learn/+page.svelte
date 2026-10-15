@@ -638,6 +638,7 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
+  $: showPinnedPlay = !!coachText && !!coachSplit.play && !['wrong', 'refuted', 'alternative', 'auto'].includes(phase);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}`;
   $: coachScrollKey, void resetCoachScroll();
   $: checkpointLabel = step?.checkpointId
@@ -918,7 +919,6 @@
                   {#each coachSplit.body as paragraph}
                     <p>{paragraph}</p>
                   {/each}
-                  {#if coachSplit.play}<p class="coach-play">{coachSplit.play}</p>{/if}
                   {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
                 {/if}
               </div>
@@ -930,6 +930,11 @@
               </div>
             {/if}
           </div>
+          <!-- The move to make, outside the scrolling explanation so it's the
+               first thing a visitor sees (ad visitors never scrolled to it). -->
+          {#if showPinnedPlay}
+            <p class="coach-play-pinned"><span aria-hidden="true">→</span> {coachSplit.play}</p>
+          {/if}
 
           {#if phase === 'refuted'}
             <div class="lesson-footer-actions">
@@ -1285,7 +1290,6 @@
     }
     .bubble-text p + p { margin-top: 6px; }
     .bubble-text p.coach-prompt { margin-top: 8px; }
-    .bubble-text p.coach-play { margin-top: 10px; font-weight: 800; color: #fff; }
     .bubble-text strong { color: #fff; font-size: 1em; }
     .bubble-hint { color: #aaa69d !important; font-size: 0.86rem !important; }
     .bubble-checkpoint { color: #7ee29a; background: #1e3825; border-color: #356b43; }
@@ -1308,4 +1312,10 @@
     .btn { margin: 0; width: auto; min-height: 44px; padding: 10px 12px; }
     .lesson-footer-actions .btn { flex: 1; }
   }
+  .coach-play-pinned {
+    margin: 8px 0 10px; padding: 10px 14px; border-radius: 10px;
+    border: 1px solid rgba(67, 199, 106, 0.45); background: rgba(67, 199, 106, 0.12);
+    color: #e9f6ec; font-size: 1rem; font-weight: 800;
+  }
+  .coach-play-pinned span { color: #43c76a; }
 </style>
