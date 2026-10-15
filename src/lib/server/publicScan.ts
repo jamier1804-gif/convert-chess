@@ -142,6 +142,7 @@ export async function buildPublicScanReport(
   evalForPlayer?: (color: 'white' | 'black') => EvalFen,
   id = crypto.randomUUID(),
   now = new Date(),
+  signal?: AbortSignal,
 ): Promise<PublicScanReport> {
   const candidates = games
     .map((game) => endgameLine(game, username))
@@ -156,6 +157,7 @@ export async function buildPublicScanReport(
   let lookupCount = 0;
   const lookupCache = new Map<string, Promise<TbResult | null>>();
   const boundedLookup = (fen: string): Promise<TbResult | null> => {
+    if (signal?.aborted) return Promise.resolve(null);
     const cached = lookupCache.get(fen);
     if (cached) return cached;
     if (Date.now() - launchedAt >= MAX_EVALUATION_MS || lookupCount >= MAX_TABLEBASE_LOOKUPS) {
@@ -171,11 +173,13 @@ export async function buildPublicScanReport(
   let next = 0;
   async function worker() {
     while (next < candidates.length) {
+      if (signal?.aborted) throw new Error('scan_timeout');
       const candidate = candidates[next++];
       analyses.push({ candidate, ...(await analyseCandidate(candidate, forPlayer(candidate.playerColor))) });
     }
   }
   await Promise.all(Array.from({ length: Math.min(SCAN_WORKERS, candidates.length) }, () => worker()));
+  if (signal?.aborted) throw new Error('scan_timeout');
 
   const categories = new Map<EndgameCategory, { winning: number; missed: number }>();
   const worst: PublicScanWorst[] = [];
@@ -203,11 +207,14 @@ export async function buildPublicScanReport(
   };
 }
 
-export async function createPublicScan(platform: Platform, username: string): Promise<PublicScanReport> {
+export async function createPublicScan(platform: Platform, username: string, signal?: AbortSignal): Promise<PublicScanReport> {
+  if (signal?.aborted) throw new Error('scan_timeout');
   const cached = await cachedPublicScan(platform, username);
   if (cached) return cached;
-  const games = await fetchRecentGames(username, platform, [...SPEEDS]);
-  const report = await buildPublicScanReport(platform, username, games);
+  const games = await fetchRecentGames(username, platform, [...SPEEDS], signal);
+  if (signal?.aborted) throw new Error('scan_timeout');
+  const report = await buildPublicScanReport(platform, username, games, undefined, undefined, undefined, signal);
+  if (signal?.aborted) throw new Error('scan_timeout');
   const cacheKey = `${CACHE_PREFIX}:${platform}:${username.trim().toLowerCase()}`;
   const { error } = await db.from(TABLE).insert({
     id: report.id,
