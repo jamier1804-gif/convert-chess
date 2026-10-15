@@ -91,6 +91,41 @@
   let expandedTracks = new Set(data.catalog.tracks[0] ? [data.catalog.tracks[0].id] : []);
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
+  let scanPlatform: 'lichess' | 'chesscom' = 'lichess';
+  let scanUsername = '';
+  let scanLoading = false;
+  let scanError = '';
+
+  async function startPublicScan() {
+    scanError = '';
+    const username = scanUsername.trim();
+    if (!/^[a-zA-Z0-9_-]{2,30}$/.test(username)) {
+      scanError = 'Enter a valid public username.';
+      return;
+    }
+    scanLoading = true;
+    track('scan_started', { platform: scanPlatform });
+    try {
+      const response = await fetch('/api/public-scan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ platform: scanPlatform, username }),
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        scanError = body.error === 'user_not_found' ? 'We could not find that public profile.'
+          : body.error === 'rate_limited' ? 'Too many scans from this connection. Try again later.'
+          : 'We could not finish this scan. Please try again.';
+        return;
+      }
+      track('scan_completed', { platform: scanPlatform });
+      location.href = body.url;
+    } catch {
+      scanError = 'We could not finish this scan. Please try again.';
+    } finally {
+      scanLoading = false;
+    }
+  }
 
   // The homepage's first free lesson; the course list until the manifest loads.
   $: firstFreeHref =
@@ -278,13 +313,26 @@
         converting wins against an engine and judging whether moves are safe or
         blunders.
       </p>
+      <form class="scan-form" on:submit|preventDefault={startPublicScan}>
+        <div class="scan-platform" role="radiogroup" aria-label="Chess platform">
+          <button type="button" class:active={scanPlatform === 'lichess'} aria-pressed={scanPlatform === 'lichess'} on:click={() => scanPlatform = 'lichess'}>Lichess</button>
+          <button type="button" class:active={scanPlatform === 'chesscom'} aria-pressed={scanPlatform === 'chesscom'} on:click={() => scanPlatform = 'chesscom'}>Chess.com</button>
+        </div>
+        <label for="scan-username">See the won endgames you threw away</label>
+        <div class="scan-row">
+          <input id="scan-username" bind:value={scanUsername} autocomplete="off" placeholder="Your public username" aria-describedby="scan-trust scan-error" />
+          <button type="submit" disabled={scanLoading}>{scanLoading ? 'Scanning…' : 'Scan my games'}</button>
+        </div>
+        <p id="scan-trust" class="scan-trust">No sign-up. We scan up to 100 recent public games and only report verified results.</p>
+        {#if scanError}<p id="scan-error" class="scan-error" role="alert">{scanError}</p>{/if}
+      </form>
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
-          href={startedCourse ? continueLearningHref : "/onboarding"}
+          href={startedCourse ? continueLearningHref : firstFreeHref}
           on:click={() =>
             track("primary_cta_clicked", {
-              cta: startedCourse ? "continue_course" : "start_for_free",
+              cta: startedCourse ? "continue_course" : "free_lesson",
             })}>{startedCourse ? "Continue your course" : "Start for free"}</a
         >
         <a
@@ -302,7 +350,7 @@
           >How it works</a
         >
       </nav>
-      {#if !startedCourse}<p class="hero-trust">No card. Takes about a minute.</p>{/if}
+      {#if !startedCourse}<p class="hero-trust">No card required.</p>{/if}
     </div>
   </section>
 
@@ -485,7 +533,21 @@
     font-size: 1rem;
     line-height: 1.55;
   }
+  .scan-form { width:min(100%,650px); margin:22px auto 0; padding:16px; text-align:left; border:1px solid #315a39; border-radius:14px; background:#111812; box-sizing:border-box; }
+  .scan-form label { display:block; margin:10px 0 7px; color:#e9f5eb; font-size:.82rem; font-weight:850; }
+  .scan-platform { display:inline-flex; gap:3px; padding:3px; border:1px solid #343832; border-radius:9px; background:#0c0e0c; }
+  .scan-platform button { border:0; border-radius:6px; padding:7px 12px; color:#989b94; background:transparent; font:inherit; font-size:.78rem; font-weight:800; cursor:pointer; }
+  .scan-platform button.active { color:#07140a; background:#62db84; }
+  .scan-row { display:flex; gap:8px; }
+  .scan-row input { min-width:0; flex:1; border:1px solid #41453e; border-radius:9px; padding:12px; color:#fff; background:#090b09; font:inherit; }
+  .scan-row input:focus { outline:2px solid #62db84; outline-offset:1px; }
+  .scan-row button { flex:0 0 auto; border:0; border-radius:9px; padding:0 17px; color:#07140a; background:#62db84; font:inherit; font-weight:900; cursor:pointer; }
+  .scan-row button:disabled { opacity:.6; cursor:wait; }
+  .scan-trust,.scan-error { margin:9px 0 0!important; font-size:.75rem!important; line-height:1.4!important; }
+  .scan-trust { color:#81867e!important; }.scan-error { color:#ff9c9c!important; }
   @media (max-width: 520px) {
+    .scan-row { flex-direction:column; }
+    .scan-row button { min-height:46px; }
     .hero-link {
       flex-basis: 100%;
     }
