@@ -1198,6 +1198,10 @@
       </div>
       {/if}
 
+      {#if !reviewing && started && !runOver && !isOnboarding && phase === 'question'}
+        <p class="lives-explainer">Full challenge: 3 lives. A wrong call or missed refutation loses one. The free 5-position check-up had no lives.</p>
+      {/if}
+
       {#if runOver && reviewing}
         {@const e = runLog[reviewIdx]}
         <div class="review-view">
@@ -1420,8 +1424,10 @@
   /* Score, lives and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
   .question-phase .run-hud { order: 1; }
-  .question-phase .question-section { order: 2; }
-  .question-phase .stats-footer { order: 3; }
+  .lives-explainer { margin: 0 14px 5px; color: #b5b2a9; font-size: .72rem; line-height: 1.45; }
+  .question-phase .lives-explainer { order: 2; }
+  .question-phase .question-section { order: 3; }
+  .question-phase .stats-footer { order: 4; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
   .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
