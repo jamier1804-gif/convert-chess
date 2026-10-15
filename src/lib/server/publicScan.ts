@@ -44,7 +44,10 @@ function categoryForSide(result: TbResult | null, playerToMove: boolean): 'win' 
   return null;
 }
 
-export function tablebaseEval(lookup: (fen: string) => Promise<TbResult | null> = lichessTablebase): EvalFen {
+export function tablebaseEval(
+  playerColor: 'white' | 'black',
+  lookup: (fen: string) => Promise<TbResult | null> = lichessTablebase,
+): EvalFen {
   const cache = new Map<string, Promise<ReturnType<EvalFen> extends Promise<infer T> ? T : never>>();
   return (fen) => {
     let pending = cache.get(fen);
@@ -52,7 +55,11 @@ export function tablebaseEval(lookup: (fen: string) => Promise<TbResult | null> 
       pending = (async () => {
         if (pieceCount(fen) > 7) return { cp: null, exact: false, uci: null };
         const tb = await lookup(fen);
-        const outcome = categoryForSide(tb, true);
+        // Lichess's WDL result is for the side to move, but walkCandidate
+        // compares consecutive positions from a FIXED player's perspective.
+        // Without this inversion, every move swaps the meaning of 'win'.
+        const sideToMove = fen.split(' ')[1] === 'b' ? 'black' : 'white';
+        const outcome = categoryForSide(tb, sideToMove === playerColor);
         const cp = outcome === 'win' ? 100_000 : outcome === 'loss' ? -100_000 : outcome === 'draw' ? 0 : null;
         return { cp, exact: cp !== null, uci: tb?.moves?.[0]?.uci ?? null };
       })();
@@ -64,18 +71,27 @@ export function tablebaseEval(lookup: (fen: string) => Promise<TbResult | null> 
 
 async function analyseCandidate(candidate: EndgameSweepCandidate, evalFen: EvalFen) {
   let reachedWinning = false;
+  let checked = false;
   for (const move of candidate.line) {
     if (!move.byPlayer || pieceCount(move.fen) > 7) continue;
     const result = await evalFen(move.fen);
+    if (result.exact) checked = true;
     if (result.exact && result.cp !== null && result.cp > 90_000) { reachedWinning = true; break; }
   }
-  if (!reachedWinning) return { reachedWinning: false, worst: null as PublicScanWorst | null };
-  if (candidate.playerResult === 'win') return { reachedWinning: true, worst: null as PublicScanWorst | null };
+  if (!reachedWinning) return { checked, reachedWinning: false, worst: null as PublicScanWorst | null };
+  if (candidate.playerResult === 'win') return { checked, reachedWinning: true, worst: null as PublicScanWorst | null };
 
-  const walked = await walkCandidate(candidate, evalFen, evalFen);
+  // The generic sweep stops after 20 PLAYER moves. Begin that budget at the
+  // first exactly-verifiable player turn rather than waste it on >7 pieces.
+  const firstExact = candidate.line.findIndex((move) => move.byPlayer && pieceCount(move.fen) <= 7);
+  const tablebaseCandidate = firstExact >= 0
+    ? { ...candidate, line: candidate.line.slice(firstExact) }
+    : candidate;
+  const walked = await walkCandidate(tablebaseCandidate, evalFen, evalFen);
   const finding = walked.finding;
-  if (!finding || finding.bandBefore !== 'winning') return { reachedWinning: true, worst: null as PublicScanWorst | null };
+  if (!finding || finding.bandBefore !== 'winning') return { checked, reachedWinning: true, worst: null as PublicScanWorst | null };
   return {
+    checked,
     reachedWinning: true,
     worst: {
       fen: finding.fen,
@@ -101,13 +117,15 @@ export async function buildPublicScanReport(
   platform: Platform,
   username: string,
   games: RawGame[],
-  evalFen: EvalFen = tablebaseEval(),
+  evalForPlayer: (color: 'white' | 'black') => EvalFen = (color) => tablebaseEval(color),
   id = crypto.randomUUID(),
   now = new Date(),
 ): Promise<PublicScanReport> {
   const candidates = games.map((game) => endgameLine(game, username)).filter((x): x is EndgameSweepCandidate => !!x);
   const analyses = [];
-  for (const candidate of candidates) analyses.push({ candidate, ...(await analyseCandidate(candidate, evalFen)) });
+  for (const candidate of candidates) analyses.push({
+    candidate, ...(await analyseCandidate(candidate, evalForPlayer(candidate.playerColor))),
+  });
 
   const categories = new Map<EndgameCategory, { winning: number; missed: number }>();
   const worst: PublicScanWorst[] = [];
@@ -125,7 +143,9 @@ export async function buildPublicScanReport(
   const missedWins = breakdown.reduce((sum, x) => sum + x.missed, 0);
   return {
     id, platform, username, scannedAt: now.toISOString(), gamesScanned: games.length,
-    exactEndgamesChecked: candidates.filter((candidate) => candidate.line.some((move) => pieceCount(move.fen) <= 7)).length,
+    // Only count games for which the tablebase actually RETURNED an exact
+    // verdict, not those merely having <=7 pieces (lookups can fail).
+    exactEndgamesChecked: analyses.filter((analysis) => analysis.checked).length,
     winningEndgames, missedWins, breakdown, worst: worst.sort(newestFirst)[0] ?? null,
   };
 }
