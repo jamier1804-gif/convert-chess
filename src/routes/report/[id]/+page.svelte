@@ -11,7 +11,7 @@
   export let data: { report: PublicScanReport };
   const report = data.report;
   const reportUrl = `${SITE_URL}/report/${report.id}`;
-  const shareText = `I threw away ${report.missedWins} won ${report.missedWins === 1 ? 'game' : 'games'} — ConvertChess`;
+  const shareText = `At least ${report.missedWins} verified missed ${report.missedWins === 1 ? 'win' : 'wins'} in my recent games — ConvertChess`;
   let copied = false;
 
   async function copyLink() {
@@ -23,6 +23,7 @@
   async function share() {
     if (navigator.share) {
       await navigator.share({ title: shareText, text: shareText, url: reportUrl }).catch(() => {});
+      // Native shares may be cancelled; only record a successful share.
       track('report_shared', { method: 'native' });
     } else await copyLink();
   }
@@ -35,6 +36,8 @@
   <meta property="og:description" content={`Verified from ${report.gamesScanned} recent public games. No estimates.`} />
   <meta property="og:image" content={`${SITE_URL}/report/${report.id}/og.svg`} />
   <meta property="og:url" content={reportUrl} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={shareText} />
   <meta name="twitter:description" content={`Verified from ${report.gamesScanned} recent public games.`} />
   <meta name="twitter:image" content={`${SITE_URL}/report/${report.id}/og.svg`} />
@@ -45,23 +48,23 @@
   <header>
     <p class="eyebrow">Verified public-game scan</p>
     <h1>{report.username}'s endgame report</h1>
-    <p>We scanned {report.gamesScanned} recent {report.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games. Only exact tablebase-confirmed wins are counted.</p>
+    <p>We scanned {report.gamesScanned} recent {report.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games. Only exact tablebase-confirmed wins are counted. This is a conservative lower bound, not a full engine review of every position.</p>
     <div class="share"><button on:click={copyLink}>{copied ? 'Copied' : 'Copy link'}</button><button on:click={share}>Share report</button></div>
   </header>
 
   <section class="summary" aria-label="Scan summary">
-    <article><strong>{report.winningEndgames}</strong><span>games reached a verified winning endgame</span></article>
-    <article class:danger={report.missedWins > 0}><strong>{report.missedWins}</strong><span>of those were not won</span></article>
-    <article><strong>{report.exactEndgamesChecked}</strong><span>endgames reached exact tablebase range</span></article>
+    <article><strong>{report.winningEndgames}</strong><span>at least this many games reached a verified winning endgame</span></article>
+    <article class:danger={report.missedWins > 0}><strong>{report.missedWins}</strong><span>verified winning endgames that were not won (minimum)</span></article>
+    <article><strong>{report.exactEndgamesChecked}</strong><span>endgames with a successful exact tablebase check</span></article>
   </section>
 
   {#if report.winningEndgames === 0}
-    <section class="plain"><h2>Not enough verified data yet</h2><p>None of these recent games reached a position where we could prove you were winning. We won't estimate or invent a number.</p></section>
+    <section class="plain"><h2>Not enough verified data yet</h2><p>We couldn't verify a winning endgame from the positions checked. That doesn't mean you had none — some games and positions may be unverified. We won't guess.</p></section>
   {:else}
     <section class="breakdown"><h2>Where the wins slipped</h2>
       {#each report.breakdown as row}
         <article>
-          <div><h3>{CATEGORY_LABEL[row.category]}</h3><p>{row.missed} not won out of {row.winning} verified winning {row.winning === 1 ? 'endgame' : 'endgames'}.</p></div>
+          <div><h3>{CATEGORY_LABEL[row.category]}</h3><p>At least {row.missed} not won out of {row.winning} verified winning {row.winning === 1 ? 'endgame' : 'endgames'} checked.</p></div>
           <nav aria-label={`Training for ${CATEGORY_LABEL[row.category]}`}>
             {#each TRAINING_BY_CATEGORY[row.category] as link}<a href={link.href}>{link.label} →</a>{/each}
           </nav>
