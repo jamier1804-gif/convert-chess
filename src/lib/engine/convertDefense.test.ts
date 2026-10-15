@@ -122,7 +122,7 @@ describe('getDefenderMove — tablebase path, one case per category', () => {
   });
 
   // The bug this guards against: 'unknown'/'maybe-*' silently fell back to
-  // attackerCp = 0, which is below STILL_WINNING_CP (150) — so "we don't
+  // attackerCp = 0, which is below Convert It's still-winning floor — so "we don't
   // know" instantly read as "you threw away the whole win." Each of these
   // must fall through to the engine instead of fabricating a verdict.
   for (const category of ['unknown', 'maybe-win', 'maybe-loss']) {

@@ -175,6 +175,24 @@ export interface ValidatedConvertPosition extends GeneratedConvertPosition {
 // and always clear this.
 export const MIN_START_CP = 200;
 
+/**
+ * Whether one move can fairly be said to have lost the winning advantage.
+ *
+ * A shallow live eval can fall below the clear-win floor even after the
+ * engine's own best move. Once that has happened, a later move at the same
+ * evaluation must not be blamed merely because it is still below the floor.
+ * It only loses the win if it crosses the floor itself, or turns a remaining
+ * positive edge into equality/a disadvantage.
+ */
+export function moveLostWinningAdvantage(
+  beforeCp: number | null,
+  afterCp: number | null,
+  winningFloorCp = 100,
+): boolean {
+  if (beforeCp === null || afterCp === null || afterCp >= winningFloorCp) return false;
+  return beforeCp >= winningFloorCp || (beforeCp > 0 && afterCp <= 0);
+}
+
 // Even the easiest accepted entry for an archetype still gets picked
 // sometimes — "occasional easy ones sprinkled in," not zero — just far
 // less often than a hard one. At difficulty 0 an entry's weight is this

@@ -34,6 +34,7 @@
     pickRoundOrder,
     pickFromPool,
     computeConvertRoundScore,
+    moveLostWinningAdvantage,
     type ConvertType,
     type ConvertPoolEntry,
   } from '$lib/endgame/convertIt';
@@ -59,7 +60,7 @@
   // ends immediately as a failed conversion — "eval slipping below a
   // threshold... ends the round" per spec, so a round can't limp on for
   // dozens more moves after the advantage is already gone.
-  const STILL_WINNING_CP = 150;
+  const STILL_WINNING_CP = 100;
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
   // the cp axis with real centipawns but aren't real material — dividing
   // one by 100 and calling it "pawns" is the same mistake as the tablebase
@@ -533,6 +534,22 @@
     return v;
   }
 
+  async function playerEvalForFen(fen: string): Promise<number | null> {
+    if (!stockfish || !fen) return null;
+    let ev = evalCache.get(fen);
+    if (!ev) {
+      try {
+        ev = await evalPosition(fen, stockfish, { movetimeMs: 500 });
+        evalCache.set(fen, ev);
+      } catch {
+        return null;
+      }
+    }
+    return ev.whiteCp === null
+      ? null
+      : roundPlayerColor === 'white' ? ev.whiteCp : -ev.whiteCp;
+  }
+
   // Entered automatically whenever a round doesn't convert (see
   // finishRound) — a free analysis sandbox seeded with the real game as
   // played, not a scripted replay. Both sides become draggable
@@ -846,15 +863,19 @@
       pendingFenBefore = null;
     }
 
-    // The player's own last move already dropped the position out of a
-    // clear win — end the round now instead of playing on hopelessly.
+    // End only when THIS move dropped the position out of a clear win.
+    // A best move can make a shallow live estimate settle below the static
+    // pool's deeper start eval; a later move that leaves that estimate
+    // unchanged did not cause the slip and must not be blamed for it.
     // Exempt the engine's own top move: it can never correctly be graded
     // as a mistake, so if it ever looks like one here, the check is wrong,
     // not the move (see isEngineTopMove).
     if (result.attackerCp !== null && result.attackerCp < STILL_WINNING_CP) {
       const last = moveLog[moveLog.length - 1];
-      const wasSound = last ? await checkWasTopMove(last) : false;
-      if (!wasSound) {
+      const beforeCp = last ? await playerEvalForFen(last.fenBefore) : null;
+      const lostWin = moveLostWinningAdvantage(beforeCp, result.attackerCp, STILL_WINNING_CP);
+      const wasSound = lostWin && last ? await checkWasTopMove(last) : false;
+      if (lostWin && !wasSound) {
         // The defender's punishing reply never gets played on the live
         // board here (the round's already over) — but analysis mode needs
         // it to actually show why the move lost, so record it into the

@@ -17,9 +17,32 @@ import {
   pickRoundOrder,
   pickFromPool,
   MIN_START_CP,
+  moveLostWinningAdvantage,
   type ConvertType,
   type ConvertPoolEntry,
 } from './convertIt';
+
+describe('moveLostWinningAdvantage', () => {
+  it('flags a move that crosses the clear-win floor', () => {
+    expect(moveLostWinningAdvantage(230, 80)).toBe(true);
+    expect(moveLostWinningAdvantage(110, 99)).toBe(true);
+  });
+
+  it('does not blame a later move when the live eval was already below the floor', () => {
+    expect(moveLostWinningAdvantage(80, 80)).toBe(false);
+    expect(moveLostWinningAdvantage(80, 70)).toBe(false);
+  });
+
+  it('still flags losing the remaining positive edge', () => {
+    expect(moveLostWinningAdvantage(80, 0)).toBe(true);
+    expect(moveLostWinningAdvantage(80, -20)).toBe(true);
+  });
+
+  it('does not invent a failure when either evaluation is unavailable', () => {
+    expect(moveLostWinningAdvantage(null, 0)).toBe(false);
+    expect(moveLostWinningAdvantage(230, null)).toBe(false);
+  });
+});
 
 describe('CONVERT_CONFIGS', () => {
   it('has an entry for every type in CONVERT_TYPE_POOL', () => {

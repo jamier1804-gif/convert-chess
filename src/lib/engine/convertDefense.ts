@@ -144,7 +144,7 @@ export async function evalPosition(
     // offline pool generator's difficulty band) both treat it as a plain
     // magnitude, so it's normalized here rather than at every call site.
     // Currently inert for the live app (whiteCp's magnitude only ever
-    // gets compared against STILL_WINNING_CP=150, and real dtz values are
+    // gets compared against Convert It's still-winning floor, and real dtz values are
     // dwarfed by the ±100000 scale either way), but a 'loss'-category dtz
     // left signed pushes whiteCp's magnitude past the documented ±100000
     // ceiling and inverts the "longer win = smaller magnitude" relationship
