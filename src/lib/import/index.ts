@@ -25,10 +25,10 @@ export function asPackSpeeds(value: unknown): PackSpeed[] {
   return PACK_SPEEDS.filter((speed) => value.includes(speed));
 }
 
-export async function fetchRecentGames(username: string, platform: Platform, speeds: Speed[]): Promise<RawGame[]> {
+export async function fetchRecentGames(username: string, platform: Platform, speeds: Speed[], signal?: AbortSignal): Promise<RawGame[]> {
   return platform === 'chesscom'
-    ? fetchChesscomGames(username, { max: MAX_GAMES, speeds, maxArchives: 3 })
-    : fetchLichessGames(username, { max: MAX_GAMES, speeds });
+    ? fetchChesscomGames(username, { max: MAX_GAMES, speeds, maxArchives: 3, signal })
+    : fetchLichessGames(username, { max: MAX_GAMES, speeds, signal });
 }
 
 export interface ImportedGames {
