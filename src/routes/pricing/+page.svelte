@@ -408,7 +408,7 @@
   .cmp-row.cmp-head {
     background: #1a1a17;
     font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase;
-    color: #8a8a83; font-weight: 700;
+    color: #c5c5bd; font-weight: 700;
   }
   .cmp-cell {
     padding: 12px 14px;
