@@ -7,6 +7,7 @@
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
+  import { authedFetch } from '$lib/authedFetch';
   import SpeedIcon from '$lib/components/SpeedIcon.svelte';
   import { PACK_SPEEDS, USERNAME_RE, type PackSpeed } from '$lib/import';
   import { describeAgo, positionState } from '$lib/myGames/build';
@@ -18,6 +19,7 @@
   let games: MyGames | null = null;
   let canScan = false;
   let additionalCount = 0;
+  let savedReports: Array<{ id: string; username: string; platform: 'lichess' | 'chesscom'; missedWins: number }> = [];
 
   let platform: 'lichess' | 'chesscom' = 'lichess';
   let username = '';
@@ -34,6 +36,11 @@
 
   async function load() {
     ({ games, canScan, additionalCount } = await fetchMyGamesState());
+    const res = await authedFetch('/api/public-scan/save', { cache: 'no-store' }).catch(() => null);
+    if (res?.ok) {
+      const payload = await res.json();
+      savedReports = Array.isArray(payload.reports) ? payload.reports : [];
+    }
     loaded = true;
   }
 
@@ -143,6 +150,17 @@
     <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 position free'}</span>
     <h2>Replay the endgames you let slip</h2>
   </div>
+
+  {#if savedReports.length}
+    <div class="yg-saved-scans">
+      <strong>Your saved game {savedReports.length === 1 ? 'report' : 'reports'}</strong>
+      {#each savedReports as report (report.id)}
+        <a href={`/report/${report.id}`}>
+          {report.username} · {report.missedWins} verified missed {report.missedWins === 1 ? 'win' : 'wins'} → 
+        </a>
+      {/each}
+    </div>
+  {/if}
 
   {#if !games || scanning || !premium}
     <div class="yg-why">
@@ -311,6 +329,8 @@
   .yg-why { margin-top: 14px; max-width: 640px; }
   .yg-why p { margin: 0 0 8px; color: #c9c5bc; font-size: 0.92rem; line-height: 1.5; }
 
+  .yg-saved-scans { display: grid; gap: 8px; margin-top: 18px; padding: 14px; background: #152118; border: 1px solid #315a39; border-radius: 12px; color: #e3f6e7; font-size: .9rem; }
+  .yg-saved-scans a { color: #72f495; text-decoration: underline; text-underline-offset: 3px; }
   .yg-form { margin-top: 18px; }
   .yg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
   .yg-row + .yg-row { margin-top: 12px; }
