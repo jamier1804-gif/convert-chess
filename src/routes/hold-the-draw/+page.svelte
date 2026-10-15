@@ -295,6 +295,10 @@
     // The server already limits Free accounts to one saved personal position.
     // Let that free sample appear as a real final round too.
     runGamePosition = nextGamePosition(myGames, 'hold');
+    savedRoundCount = 0;
+    runStatStarted = false;
+    historyPointSaved = false;
+    bestRunWasImproved = false;
     roundResults = [];
     roundLogs = [];
     totalScore = 0;
@@ -667,6 +671,7 @@
       gamePositionId: gameRound?.id ?? null,
     }];
     totalScore += score;
+    saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
 
     const held = outcome !== 'cracked';
     playSound(held ? 'success' : 'fail');
@@ -724,26 +729,39 @@
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
     phase = 'results';
   }
-  function finalizeRun() { saveStat(); if (totalScore > 0) submitScore(); }
+  function finalizeRun() { saveStat(true); if (totalScore > 0) submitScore(); }
 
-  function saveStat() {
+  // The profile must reflect each completed round even if the player closes
+  // the tab before finishing all rounds. Do not recount previously saved
+  // rounds on a later checkpoint or the normal end-of-run save.
+  let savedRoundCount = 0;
+  let runStatStarted = false;
+  let historyPointSaved = false;
+  let bestRunWasImproved = false;
+
+  function saveStat(final = false) {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('hold-the-draw-stats');
     const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, heldCount: 0, byType: {} };
-    st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+    const newRounds = roundResults.slice(savedRoundCount);
+    if (newRounds.length && !runStatStarted) {
+      st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+      runStatStarted = true;
+    }
     const isBest = totalScore > (st.bestScore ?? 0);
-    isNewBest = isBest && totalScore > 0;
+    bestRunWasImproved ||= isBest && totalScore > 0;
+    isNewBest = bestRunWasImproved;
     if (isBest) st.bestScore = totalScore;
 
-    const heldRounds = roundResults.filter((r) => r.outcome !== 'cracked').length;
+    const heldRounds = newRounds.filter((r) => r.outcome !== 'cracked').length;
 
     // Per-archetype hold rate, so the stats page can show which defensive
     // archetype (fortress, wrong bishop, opposition...) actually cracks the
     // player, not just an aggregate best-run number.
-    st.roundsPlayed = (st.roundsPlayed ?? 0) + roundResults.length;
+    st.roundsPlayed = (st.roundsPlayed ?? 0) + newRounds.length;
     st.heldCount = (st.heldCount ?? 0) + heldRounds;
     st.byType = st.byType ?? {};
-    for (const r of roundResults) {
+    for (const r of newRounds) {
       if (!r.type) continue;
       const bucket = st.byType[r.type] ?? { held: 0, total: 0 };
       bucket.total += 1;
@@ -752,12 +770,15 @@
     }
 
     localStorage.setItem('hold-the-draw-stats', JSON.stringify(st));
+    savedRoundCount = roundResults.length;
     bestScore = st.bestScore;
-    recordModeScore('hold-the-draw', totalScore);
-
-    const delta = computeRatingDelta(heldRounds);
-    if (delta !== 0) addRatingGain(delta);
-    if (isBest && totalScore > 0) celebratePersonalBest();
+    if (final && !historyPointSaved && runStatStarted) {
+      historyPointSaved = true;
+      recordModeScore('hold-the-draw', totalScore);
+      const delta = computeRatingDelta(roundResults.filter((r) => r.outcome !== 'cracked').length);
+      if (delta !== 0) addRatingGain(delta);
+      if (bestRunWasImproved && totalScore > 0) celebratePersonalBest();
+    }
   }
 
   async function submitScore() {
