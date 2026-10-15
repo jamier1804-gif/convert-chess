@@ -58,7 +58,7 @@ describe('LIMITS (tier configuration)', () => {
   // A silent change here directly changes what real users are allowed to
   // do each day — worth asserting the current policy explicitly so any
   // edit shows up as an intentional test change, not a surprise in prod.
-  it('free tier gets 5 arcade runs per mode per day', () => {
+  it('free tier gets 3 arcade runs per mode per day', () => {
     expect(LIMITS.free.arcade_run).toEqual({ kind: 'daily', limit: 3 });
   });
 

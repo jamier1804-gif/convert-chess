@@ -5,6 +5,7 @@
   import { currentUser, signInWithEmail, signInWithGoogle } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { USERNAME_RE } from '$lib/import';
+  import { FREE_RUNS_COPY } from '$lib/limits';
   import {
     EMPTY_ONBOARDING_DRAFT,
     ONBOARDING_STORAGE_KEY,
@@ -47,6 +48,7 @@
 
   onMount(() => {
     draft = parseOnboardingDraft(localStorage.getItem(ONBOARDING_STORAGE_KEY));
+    if (new URLSearchParams(location.search).get('source') === 'scan') draft = { ...draft, step: 4 };
     mounted = true;
     track('onboarding_started', { source: new URLSearchParams(location.search).get('source') ?? 'homepage' });
   });
@@ -126,6 +128,7 @@
     {:else}
       <p class="eyebrow">Your free training plan</p>
     {/if}
+    {#if draft.step <= 3}<a class="skip-all" href="/safe-or-blunder?onboarding=1">Skip questions and start playing →</a>{/if}
 
     {#if draft.step === 1}
       <h1 bind:this={heading} tabindex="-1">What's your chess rating?</h1>
@@ -168,7 +171,7 @@
       </ol>
       <div class="account-card">
         <h2>Save your plan. Create your free account.</h2>
-        <p>Keep your progress, get 3 free runs a day in every mode, and use your plan on any device.</p>
+        <p>Keep your progress, get {FREE_RUNS_COPY}, and use your plan on any device.</p>
         {#if $currentUser}
           <a class="primary link" href="/onboarding/complete">Save my plan →</a>
         {:else if emailSent}
@@ -181,6 +184,7 @@
         {/if}
         <p class="trust">Free account. No card required.</p>
         <p class="legal">By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>. We'll send a welcome email and at most one practice reminder; unsubscribe anytime.</p>
+        <a class="skip-account" href="/safe-or-blunder">Skip for now — keep playing</a>
       </div>
       <button class="back" on:click={() => next(3)}>Back</button>
     {/if}
@@ -189,4 +193,5 @@
 
 <style>
   .onboarding-shell{min-height:calc(100vh - 58px);background:#0a0a09;color:#f2f0ec;padding:42px 18px 80px;font-family:Inter,sans-serif}.onboarding-card{max-width:680px;margin:auto}.progress{height:5px;background:#24231f;border-radius:9px;overflow:hidden}.progress span{display:block;height:100%;background:#62db84;transition:width .2s}.eyebrow{margin:22px 0 8px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{margin:0;font-size:clamp(2rem,6vw,3.2rem);line-height:1.04;letter-spacing:-.04em;outline:none}.intro{color:#aaa69e;line-height:1.6;font-size:1rem;margin:14px 0 25px;max-width:58ch}.options{display:grid;gap:10px}.options.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.options button{position:relative;text-align:left;padding:16px 44px 16px 17px;border:1px solid #302e29;border-radius:13px;background:#171613;color:#eeeae3;font:inherit;cursor:pointer}.options button:hover,.options button.selected{border-color:#62db84;background:#142018}.options strong,.options small{display:block}.options small{color:#918e86;margin-top:5px}.options button>span{display:none;position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#62db84;font-weight:900}.options button.selected>span{display:block}.primary,.back,.skip,.google,.email-row button{border:0;border-radius:11px;font:inherit;font-weight:850;cursor:pointer}.primary{display:inline-block;margin-top:22px;padding:13px 19px;background:#62db84;color:#07140a}.primary:disabled{opacity:.45;cursor:not-allowed}.primary.link{text-decoration:none}.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.actions.wrap{flex-wrap:wrap}.back,.skip{margin-top:22px;padding:12px;background:transparent;color:#aaa69e}.platform{display:inline-flex;padding:4px;background:#171613;border:1px solid #302e29;border-radius:11px;margin-bottom:14px}.platform button{border:0;border-radius:8px;background:none;color:#99958d;padding:9px 16px;font-weight:800;cursor:pointer}.platform button.active{background:#302e29;color:white}label{display:block;color:#cbc7bf;font-size:.82rem;font-weight:800;margin:3px 0 7px}input{box-sizing:border-box;width:100%;border:1px solid #34322d;border-radius:11px;background:#171613;color:white;padding:13px;font:inherit}input:focus{outline:2px solid #62db84;outline-offset:1px}.trust,.legal{color:#77736c;font-size:.78rem;line-height:1.5}.error{color:#f98b8b;font-size:.84rem}.plan{list-style:none;padding:0;display:grid;gap:12px;margin:25px 0}.plan li{display:flex;gap:14px;padding:15px;border:1px solid #292823;border-radius:13px;background:#141310}.plan li>span{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#203c26;color:#72f495;font-weight:900}.plan strong{color:white}.plan p{margin:4px 0 0;color:#96928a;line-height:1.45}.account-card{padding:24px;border:1px solid #315a39;border-radius:17px;background:#111b13}.account-card h2{margin:0 0 8px}.account-card>p{color:#aaa69e}.google{width:100%;padding:13px;background:#f5f4f0;color:#181714}.divider{display:flex;align-items:center;gap:12px;color:#6f6b64;margin:13px 0}.divider:before,.divider:after{content:'';height:1px;background:#34322d;flex:1}.email-row{display:flex;gap:9px}.email-row button{flex:0 0 auto;background:#62db84;color:#07140a;padding:0 15px}.legal a{color:#aaa69e}.sent{padding:13px;border-radius:10px;background:#1a2b1e;color:#ccebd4!important}@media(max-width:560px){.options.compact{grid-template-columns:1fr}.email-row{flex-direction:column}.email-row button{padding:13px}.actions .primary{width:100%;order:-1;text-align:center}.onboarding-shell{padding-top:26px}}
+  .skip-all{float:right;margin-top:16px;color:#aaa69e;font-size:.8rem}.skip-account{display:block;margin-top:14px;text-align:center;color:#aaa69e;font-size:.82rem}
 </style>

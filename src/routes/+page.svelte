@@ -329,11 +329,11 @@
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
-          href={startedCourse ? continueLearningHref : firstFreeHref}
+          href={startedCourse ? continueLearningHref : "/safe-or-blunder?onboarding=1"}
           on:click={() =>
             track("primary_cta_clicked", {
-              cta: startedCourse ? "continue_course" : "free_lesson",
-            })}>{startedCourse ? "Continue your course" : "Start for free"}</a
+              cta: startedCourse ? "continue_course" : "start_for_free",
+            })}>{startedCourse ? "Continue your course" : "Start playing free"}</a
         >
         <a
           class="hero-link hero-link-practice"

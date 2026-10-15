@@ -8,6 +8,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import { getGuestRunsRemaining, guestDailyLimit } from '$lib/arcadeSession';
+  import { FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
 
   export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
@@ -27,7 +28,7 @@
   export let freeRunsMode: GameKey | null = null;
 
   let freeRunsRemaining: number | null = null;
-  let freeRunsLimit = 3;
+  let freeRunsLimit = FREE_RUNS_PER_MODE_PER_DAY;
   let premiumRuns = false;
 
   onMount(() => {
@@ -55,7 +56,7 @@
           const state = await res.json();
           if (!active || id !== requestId) return;
           premiumRuns = state.tier === 'premium';
-          freeRunsLimit = typeof state.limit === 'number' ? state.limit : 3;
+          freeRunsLimit = typeof state.limit === 'number' ? state.limit : FREE_RUNS_PER_MODE_PER_DAY;
           freeRunsRemaining = typeof state.remaining === 'number' ? state.remaining : null;
         } catch { /* Optional allowance display must never prevent starting. */ }
       })();
