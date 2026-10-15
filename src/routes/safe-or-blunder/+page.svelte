@@ -1323,12 +1323,14 @@
               {:else if !drill.is_safe && drill.refutation_move_san}
                 <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
               {:else if drill.is_safe}
-                <p class="result-explanation">This move is safe.</p>
+                <p class="result-explanation">This move is safe: the opponent has no immediate tactical punishment for it.</p>
               {/if}
               {#if !drill.is_safe}
                 {@const patternMessage = PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? ''}
                 {#if patternMessage}
                   <p class="result-pattern-header">{patternMessage}</p>
+                {:else}
+                  <p class="result-pattern-header">The opponent can punish this move. Watch the refutation to see what changes.</p>
                 {/if}
               {/if}
             </div>
