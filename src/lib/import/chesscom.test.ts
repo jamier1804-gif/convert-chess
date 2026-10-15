@@ -80,6 +80,33 @@ describe('fetchChesscomGames', () => {
     await expect(fetchChesscomGames('ghost', { fetchImpl })).rejects.toThrow(/not found/i);
   });
 
+
+  it('aborts a Chess.com request rather than hanging or pretending there are no games', async () => {
+    const controller = new AbortController();
+    const fetchImpl = vi.fn((url: string, init?: RequestInit) => {
+      if (url.endsWith('/games/archives')) {
+        return Promise.resolve(new Response(JSON.stringify({
+          archives: ['https://api.chess.com/pub/player/me/games/2026/10'],
+        }), { status: 200 }));
+      }
+      return new Promise<Response>((_resolve, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')), { once: true });
+      });
+    }) as unknown as typeof fetch;
+    const scan = fetchChesscomGames('me', { signal: controller.signal, fetchImpl, maxArchives: 1 });
+    await vi.waitFor(() => expect(vi.mocked(fetchImpl).mock.calls).toHaveLength(2));
+    controller.abort();
+    await expect(scan).rejects.toThrow(/timeout/i);
+  });
+
+  it('passes an abort signal to the archives-index request', async () => {
+    const fetchImpl = vi.fn(async (_url: string, init?: RequestInit) => {
+      expect(init?.signal).toBeDefined();
+      return new Response(JSON.stringify({ archives: [] }), { status: 200 });
+    }) as unknown as typeof fetch;
+    await expect(fetchChesscomGames('me', { fetchImpl })).resolves.toEqual([]);
+  });
+
   it('filters unrated games when ratedOnly', async () => {
     const archives = ['https://api.chess.com/pub/player/me/games/2026/01'];
     const fetchImpl = mockFetch(archives, {
