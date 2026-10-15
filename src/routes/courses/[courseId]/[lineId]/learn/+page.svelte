@@ -604,7 +604,9 @@
       const payload = await response.json() as { course: Course; hasChallenge: boolean };
       course = payload.course;
       if (payload.hasChallenge) {
-        practiceHref = `/courses/${courseId}/${requestedLineId}/practice`;
+        practiceHref = data.lucenaPracticeEnabled
+          ? `/courses/${courseId}/${requestedLineId}/practise`
+          : `/courses/${courseId}/${requestedLineId}/practice`;
         practiceUnlocked = !!readLineProgress(courseId, requestedLineId).learnCompletedAt;
       }
       void loadCopyOverrides();
