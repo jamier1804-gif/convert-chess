@@ -292,7 +292,9 @@
 
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
-    runGamePosition = $isPremium ? nextGamePosition(myGames, 'hold') : null;
+    // The server already limits Free accounts to one saved personal position.
+    // Let that free sample appear as a real final round too.
+    runGamePosition = nextGamePosition(myGames, 'hold');
     roundResults = [];
     roundLogs = [];
     totalScore = 0;
