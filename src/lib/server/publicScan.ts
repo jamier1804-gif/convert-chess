@@ -6,7 +6,7 @@ import { fetchRecentGames } from '$lib/import';
 import { endgameLine } from '$lib/import/endgame';
 import { walkCandidate, type EvalFen } from '$lib/import/blunderScan';
 import type { EndgameSweepCandidate, Platform, RawGame } from '$lib/import/types';
-import type { EndgameCategory } from '$lib/endgame/categories';
+import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
 import { lichessTablebase, type TbResult } from '$lib/server/arcade/tablebase';
 import type { PublicScanBreakdown, PublicScanReport, PublicScanWorst } from '$lib/publicScan/types';
 
@@ -78,14 +78,19 @@ export function tablebaseEval(
 async function analyseCandidate(candidate: EndgameSweepCandidate, evalFen: EvalFen) {
   let reachedWinning = false;
   let checked = false;
+  let winningCategory: EndgameCategory = candidate.category;
   for (const move of candidate.line) {
     if (!move.byPlayer || pieceCount(move.fen) > 7) continue;
     const result = await evalFen(move.fen);
     if (result.exact) checked = true;
-    if (result.exact && result.cp !== null && result.cp > 90_000) { reachedWinning = true; break; }
+    if (result.exact && result.cp !== null && result.cp > 90_000) {
+      reachedWinning = true;
+      winningCategory = classifyEndgame(move.fen); // Actual proven position, not 12-piece entry
+      break;
+    }
   }
-  if (!reachedWinning) return { checked, reachedWinning: false, worst: null as PublicScanWorst | null };
-  if (candidate.playerResult === 'win') return { checked, reachedWinning: true, worst: null as PublicScanWorst | null };
+  if (!reachedWinning) return { checked, reachedWinning: false, category: winningCategory, worst: null as PublicScanWorst | null };
+  if (candidate.playerResult === 'win') return { checked, reachedWinning: true, category: winningCategory, worst: null as PublicScanWorst | null };
 
   // The generic sweep stops after 20 PLAYER moves. Begin that budget at the
   // first exactly-verifiable player turn rather than waste it on >7 pieces.
@@ -95,14 +100,15 @@ async function analyseCandidate(candidate: EndgameSweepCandidate, evalFen: EvalF
     : candidate;
   const walked = await walkCandidate(tablebaseCandidate, evalFen, evalFen);
   const finding = walked.finding;
-  if (!finding || finding.bandBefore !== 'winning') return { checked, reachedWinning: true, worst: null as PublicScanWorst | null };
+  if (!finding || finding.bandBefore !== 'winning') return { checked, reachedWinning: true, category: winningCategory, worst: null as PublicScanWorst | null };
   return {
     checked,
     reachedWinning: true,
+    category: winningCategory,
     worst: {
       fen: finding.fen,
       playerColor: candidate.playerColor,
-      category: candidate.category,
+      category: classifyEndgame(finding.fen),
       blunderSan: finding.blunderSan,
       bestMoveSan: finding.bestMoveSan,
       sourceUrl: candidate.game.url,
@@ -151,7 +157,7 @@ export async function buildPublicScanReport(
     return pending;
   };
   const forPlayer = evalForPlayer ?? ((color: 'white' | 'black') => tablebaseEval(color, boundedLookup));
-  const analyses: Array<{ candidate: EndgameSweepCandidate; checked: boolean; reachedWinning: boolean; worst: PublicScanWorst | null }> = [];
+  const analyses: Array<{ candidate: EndgameSweepCandidate; checked: boolean; reachedWinning: boolean; category: EndgameCategory; worst: PublicScanWorst | null }> = [];
   let next = 0;
   async function worker() {
     while (next < candidates.length) {
@@ -165,10 +171,10 @@ export async function buildPublicScanReport(
   const worst: PublicScanWorst[] = [];
   for (const analysis of analyses) {
     if (!analysis.reachedWinning) continue;
-    const bucket = categories.get(analysis.candidate.category) ?? { winning: 0, missed: 0 };
+    const bucket = categories.get(analysis.category) ?? { winning: 0, missed: 0 };
     bucket.winning += 1;
     if (analysis.candidate.playerResult !== 'win') bucket.missed += 1;
-    categories.set(analysis.candidate.category, bucket);
+    categories.set(analysis.category, bucket);
     if (analysis.worst) worst.push(analysis.worst);
   }
   const breakdown: PublicScanBreakdown[] = [...categories].map(([category, counts]) => ({ category, ...counts }))
