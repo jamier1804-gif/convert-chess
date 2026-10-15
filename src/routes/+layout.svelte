@@ -101,9 +101,11 @@
     '/terms',
     '/support',
     '/how-it-works',
+    '/about',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/onboarding',
+    '/report/',
     '/mate-rush',
     '/safe-or-blunder',
     '/convert-it',
@@ -134,9 +136,11 @@
        over each page's specific one. -->
   <meta property="og:site_name" content="ConvertChess" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="{SITE_URL}/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  {#if !$page.url.pathname.startsWith('/report/')}
+    <meta property="og:image" content="{SITE_URL}/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+  {/if}
   <!-- Canonical origin, not $page.url.origin — Render also serves this app
        on its own onrender.com domain, and we never want that showing up as
        the canonical URL in a social preview or search result. -->
