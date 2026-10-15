@@ -82,7 +82,7 @@
     </section>
   {/if}
 
-  <section class="cta"><h2>Save this report and replay your positions.</h2><p>Create a free account after seeing the evidence. No card required.</p><a href={`/onboarding?source=scan&report=${report.id}`}>Create a free account →</a></section>
+  <section class="cta"><h2>Save this report and replay your positions.</h2><p>Create a free account after seeing the evidence. No card required.</p><a href={`/onboarding?source=scan&report=${report.id}&platform=${report.platform}&username=${encodeURIComponent(report.username)}`}>Create a free account →</a></section>
 </main>
 <Footer />
 
