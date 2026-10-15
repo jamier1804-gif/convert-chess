@@ -36,9 +36,8 @@
     DIFFICULTY_FLOOR,
     buildRefutationLine,
     comboMultiplier,
-    refutationPoints,
-    solvePoints,
   } from '$lib/arcade/sobScoring';
+  import { correctSobCall, sobOutcomeReward, sobRunSummary, type SobOutcome } from '$lib/arcade/sobOutcome';
   import type { SobAnswerLog } from '$lib/arcade/runLog';
   import {
     buildReplaySequence,
@@ -93,10 +92,10 @@
   let streak = 0;
   let correctCount = 0;
   let totalCount = 0;
-  $: accuracy = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+  $: solveRate = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
 
   // Per-run log → end-of-run review screen.
-  type RunOutcome = 'correct' | 'wrong' | 'timeout' | 'refutation-missed';
+  type RunOutcome = SobOutcome;
   interface RunEntry {
     san: string;
     isSafe: boolean;
@@ -108,8 +107,11 @@
   let runLog: RunEntry[] = [];
   const entryCategory = (entry: RunEntry): EndgameCategory =>
     asEndgameCategory(entry.drill.endgame_category) ?? classifyEndgame(entry.drill.fen);
+  // Weak spots diagnose verdict judgment, not the separate ability to
+  // execute a refutation. A right blunder call must count as a right call.
+  $: runSummary = sobRunSummary(runLog.map((entry) => entry.outcome));
   $: weakSpot = checkupWeakSpot(
-    runLog.map((entry) => ({ category: entryCategory(entry), correct: entry.outcome === 'correct' })),
+    runLog.map((entry) => ({ category: entryCategory(entry), correct: correctSobCall(entry.outcome) })),
   );
   $: onboardingNextStep = nextStepForCategory(
     weakSpot?.category ?? (runLog[0] ? entryCategory(runLog[0]) : 'other'),
@@ -151,7 +153,8 @@
   };
   function reviewMessage(e: RunEntry): string {
     if (e.isSafe) return e.outcome === 'correct' ? 'Correctly called safe.' : 'This move was actually safe.';
-    if (e.outcome === 'correct') return 'Correctly spotted as a blunder.';
+    if (e.outcome === 'correct') return 'Correctly spotted as a blunder and played its refutation.';
+    if (e.outcome === 'refutation-missed') return 'You correctly spotted the blunder, but missed the move that punishes it. No points or streak were awarded.';
     return PATTERN_MISSED_MESSAGE[e.patternTag] ?? 'You missed the tactic here.';
   }
 
@@ -485,20 +488,21 @@
     syncReadOnlyBoard();
   }
 
-  // Award the points/streak for a solved drill. For safe moves this fires on
-  // the correct call; for blunders it's deferred until the refutation is proven
-  // (a missed refutation forfeits it — see onUserMove). timeLeft is frozen at
-  // answer time, so the speed bonus is identical whenever this runs.
+  // A solved position receives points only after the entire challenge:
+  // safe verdict immediately, or a blunder verdict PLUS its refutation.
+  // Call accuracy is recorded separately and never awards score by itself.
   function scoreSolve() {
     if (!drill) return;
+    const award = sobOutcomeReward('correct', streak, timeLeft, drill.difficulty, !drill.is_safe);
     correctCount++;
-    streak++;
+    streak = award.nextStreak;
     longestCombo = Math.max(longestCombo, streak);
     const mult = comboMultiplier(streak);
-    const gained = solvePoints(streak, timeLeft, drill.difficulty);
-    runScore += gained;
-    popScore(`+${gained}`, { color: '#44cc44', big: mult >= 2 });
+    runScore += award.totalPoints;
+    popScore(`+${award.callPoints}`, { color: '#44cc44', big: mult >= 2 });
+    if (award.refutationBonus > 0) popScore(`+${award.refutationBonus} refutation!`, { big: true, color: '#f5c542' });
     if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
+    awardRating(2);
     saveSobStat(true, drill.is_safe, drill.pattern_tag, streak, drill.endgame_category ?? undefined);
   }
 
@@ -547,7 +551,6 @@
 
     if (correct) {
       wasCorrect = true;
-      awardRating(2);
 
       if (!drill.is_safe) {
         // Blunder spotted — but points/streak are withheld until the refutation
@@ -618,16 +621,13 @@
     const { ok } = engine.tryUserMove(orig, dest, { move: expected.san, uci: expected.uci });
 
     if (!ok) {
-      // In the first check-up, correctly spotting the blunder still counts even
-      // when the follow-up move is missed. The full challenge keeps the life cost.
+      // The verdict is right, but the position was NOT solved. Never award
+      // points, streak, or a solved stat for a missed refutation in either mode.
       autoFailedRefutation = true;
-      if (isOnboarding) scoreSolve();
-      else {
-        lives = Math.max(0, lives - 1);
-        streak = 0;
-      }
+      if (!isOnboarding) lives = Math.max(0, lives - 1);
+      streak = sobOutcomeReward('refutation-missed', streak, timeLeft, drill?.difficulty ?? 1150, true).nextStreak;
       awardRating(-1);
-      if (drill && !isOnboarding) saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
+      if (drill) saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
       await unlockAudio();
       playSound('fail');
       moveEffect = { dest, type: 'error', id: Date.now() };
@@ -664,16 +664,10 @@
     }
 
     if (refIdx >= refutationLine.length) {
-      // Entire refutation played out — nailed it. Release the deferred call
-      // points now, then the refutation bonus on top.
+      // Entire refutation played out — only NOW is this a scored solve.
       engine.lockBoard();
       engine.setAutoArrowsAndSquares([], []);
       scoreSolve();
-      // Same streak multiplier as the call itself — the refutation is the
-      // part that's actually supposed to carry the score.
-      const refBonus = drill ? refutationPoints(streak, drill.difficulty) : 0;
-      runScore += refBonus;
-      popScore(`+${refBonus} refutation!`, { big: true, color: '#f5c542' });
       logRun('correct');
       phase = 'result';
       isSuccess = true;
@@ -1042,19 +1036,21 @@
         ? (totalCount >= SOB_ONBOARDING_POSITIONS ? 'Check-up complete' : 'Check-up paused')
         : 'Game over'}
       subtitle={isOnboarding
-        ? `${correctCount}/${runLog.length} calls right`
-        : `${correctCount}/${runLog.length} calls right · ${runScore} points`}
+        ? `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} fully solved`
+        : `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} solved · ${runScore} points`}
       newBest={!isOnboarding && isNewBest}
       stats={isOnboarding
         ? [
-            { label: 'Calls right', value: `${correctCount}/${runLog.length}`, sub: 'positions' },
-            { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
+            { label: 'Calls right', value: `${runSummary.callsRight}/${runLog.length}`, sub: 'correct verdicts' },
+            { label: 'Fully solved', value: `${correctCount}/${runLog.length}`, sub: 'includes refutations' },
+            { label: 'Call accuracy', value: `${runSummary.callAccuracy}%`, sub: 'safe or blunder' },
           ]
         : [
             { label: 'Score', value: runScore.toLocaleString(), sub: 'this run' },
             { label: 'Best', value: bestRunScore.toLocaleString(), sub: 'personal best' },
             { label: 'Best streak', value: String(longestCombo), sub: 'in a row' },
-            { label: 'Accuracy', value: `${accuracy}%`, sub: 'calls right' },
+            { label: 'Call accuracy', value: `${runSummary.callAccuracy}%`, sub: 'correct verdicts' },
+            { label: 'Fully solved', value: `${correctCount}/${runLog.length}`, sub: 'with refutations' },
           ]}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
@@ -1065,7 +1061,7 @@
       showGuestNudge={!(isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS)}
       backHref="/#practice"
       backLabel="Back to training area"
-      insightTitle={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} — ${weakSpot.correct}/${weakSpot.total} right` : `${correctCount}/${runLog.length} positions judged correctly`}
+      insightTitle={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} — ${weakSpot.correct}/${weakSpot.total} calls right` : `${runSummary.callsRight}/${runLog.length} calls right`}
       insightBody={weakSpot ? 'This was your lowest-accuracy endgame category in this run.' : 'Complete more positions in the same category to identify a reliable weak spot.'}
       offerBody={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} are costing you points. Premium unlocks the lessons and unlimited practice to fix it.` : 'Premium unlocks every lesson and unlimited Safe or Blunder runs.'}
       insightCategory={weakSpot?.category ?? null}
@@ -1108,7 +1104,7 @@
       <svelte:fragment slot="after">
         {#if runLog.length}
           <div class="ro-review">
-            <span class="ro-review-title">This run · {correctCount}/{runLog.length} solved · tap to review</span>
+            <span class="ro-review-title">This run · {runSummary.callsRight}/{runLog.length} calls right · {correctCount} fully solved · tap to review</span>
             <div class="ro-review-list">
               {#each runLog as e, i}
                 <button type="button" class="ro-row" class:good={e.outcome === 'correct'} on:click={() => openReview(i)} title="Review this drill">
@@ -1289,7 +1285,7 @@
             {#if refUserTotal > 1}
               <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
-            <p class="refutation-warn">{isOnboarding ? 'Give it a try — your original judgement still counts.' : 'One wrong move costs a life.'}</p>
+            <p class="refutation-warn">{isOnboarding ? 'Your blunder call counts as right, but only a completed refutation earns points or a solved mark.' : 'One wrong refutation costs a life. Only a completed refutation earns points or a solved mark.'}</p>
           </div>
 
         <!-- Phase: result -->
@@ -1366,9 +1362,9 @@
 
         <!-- Stats footer -->
         <div class="stats-footer">
-          <span class="stats-score">This run: {correctCount}/{totalCount}</span>
+          <span class="stats-score">Solved: {correctCount}/{totalCount}</span>
           {#if totalCount > 0}
-            <span class="stats-pct">({accuracy}%)</span>
+            <span class="stats-pct">({solveRate}%) · {runSummary.callsRight} calls right</span>
           {/if}
           <span class="stats-progress">Best {bestRunScore}</span>
         </div>
