@@ -18,7 +18,7 @@
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
-  import { countStep } from '$lib/funnelCount';
+  import { countStep, countStepOnce } from '$lib/funnelCount';
   import { trackRedditEvent } from '$lib/redditPixel';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
@@ -508,6 +508,8 @@
     if (!drill || phase !== 'question' || answerPending) return;
     answerPending = true;
     stopTimer();
+    // A real call (not a timeout): the visitor actually played.
+    if (guessedSafe !== null) countStepOnce('first_play');
     // The first real answer, not opening the board, spends one free run.
     // Recheck the server-authoritative quota before recording the decision;
     // another tab may have spent the last run since preflight.

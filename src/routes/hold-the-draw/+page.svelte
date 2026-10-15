@@ -12,6 +12,7 @@
   import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
+  import { countStepOnce } from '$lib/funnelCount';
   import { track } from '$lib/analytics';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
@@ -256,6 +257,7 @@
   async function chargeRunOnFirstMove() {
     if (runCharged) return;
     runCharged = true;
+    countStepOnce('first_play');
     unlockAudio();
     const access = await markArcadeRunPlayed('hold-the-draw');
     if (access.token) sessionToken = access.token;

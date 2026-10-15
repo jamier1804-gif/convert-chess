@@ -20,6 +20,15 @@ function landingCampaign(): string {
   return campaign;
 }
 
+const countedThisPage = new Set<FunnelStep>();
+
+/** Like countStep, but at most once per page load (e.g. 'first_play'). */
+export function countStepOnce(step: FunnelStep): void {
+  if (countedThisPage.has(step)) return;
+  countedThisPage.add(step);
+  countStep(step);
+}
+
 /** Adds one to today's count for `step`. Fire-and-forget; never throws. */
 export function countStep(step: FunnelStep): void {
   if (!browser || import.meta.env.DEV) return;

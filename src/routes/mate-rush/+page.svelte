@@ -10,6 +10,7 @@
   import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
+  import { countStepOnce } from '$lib/funnelCount';
   import type { MateRushLog } from '$lib/arcade/runLog';
   import { track } from '$lib/analytics';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -144,6 +145,7 @@
   async function chargeRunOnFirstMove() {
     if (runCharged) return;
     runCharged = true;
+    countStepOnce('first_play');
     unlockAudio();
     const access = await markArcadeRunPlayed('mate-rush');
     if (access.token) sessionToken = access.token;

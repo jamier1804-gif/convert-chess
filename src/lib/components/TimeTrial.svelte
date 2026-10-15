@@ -18,6 +18,7 @@
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
+  import { countStepOnce } from '$lib/funnelCount';
   import { track } from '$lib/analytics';
 
   export let drills: Drill[];
@@ -150,6 +151,7 @@
   async function chargeRunOnFirstMove() {
     if (runCharged) return;
     runCharged = true;
+    countStepOnce('first_play');
     unlockAudio();
     const access = await markArcadeRunPlayed('countdown');
     if (access.token) sessionToken = access.token;

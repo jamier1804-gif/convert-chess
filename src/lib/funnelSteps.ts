@@ -10,6 +10,7 @@ export const FUNNEL_STEPS = [
   'landing',
   'checkup_started',
   'checkup_completed',
+  'first_play',
   'premium_offer_clicked',
   'save_free_clicked',
   'guest_continue',
