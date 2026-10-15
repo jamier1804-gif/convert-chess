@@ -16,6 +16,12 @@ const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 const TABLE = 'public_scan_reports';
 const CACHE_MS = 6 * 60 * 60 * 1000;
 const SPEEDS = ['bullet', 'blitz', 'rapid', 'classical'] as const;
+// Public scans use a bounded budget, not a tablebase lookup for every ply in
+// 100 games. The report counts only games with a confirmed exact verdict.
+const MAX_ANALYSED_ENDGAMES = 30;
+const MAX_TABLEBASE_LOOKUPS = 90;
+const MAX_EVALUATION_MS = 24_000;
+const SCAN_WORKERS = 5;
 
 function reportFromRow(row: any): PublicScanReport | null {
   const report = row?.report;
@@ -117,15 +123,43 @@ export async function buildPublicScanReport(
   platform: Platform,
   username: string,
   games: RawGame[],
-  evalForPlayer: (color: 'white' | 'black') => EvalFen = (color) => tablebaseEval(color),
+  evalForPlayer?: (color: 'white' | 'black') => EvalFen,
   id = crypto.randomUUID(),
   now = new Date(),
 ): Promise<PublicScanReport> {
-  const candidates = games.map((game) => endgameLine(game, username)).filter((x): x is EndgameSweepCandidate => !!x);
-  const analyses = [];
-  for (const candidate of candidates) analyses.push({
-    candidate, ...(await analyseCandidate(candidate, evalForPlayer(candidate.playerColor))),
-  });
+  const candidates = games
+    .map((game) => endgameLine(game, username))
+    .filter((x): x is EndgameSweepCandidate => !!x)
+    .filter((candidate) => candidate.line.some((move) => move.byPlayer && pieceCount(move.fen) <= 7))
+    .slice(0, MAX_ANALYSED_ENDGAMES);
+
+  // Requests share one cache/budget across both colours. On a slow or
+  // rate-limited tablebase, unresolved positions stay UNKNOWN, never wins.
+  // An injected evaluator is used by deterministic tests without network.
+  const launchedAt = Date.now();
+  let lookupCount = 0;
+  const lookupCache = new Map<string, Promise<TbResult | null>>();
+  const boundedLookup = (fen: string): Promise<TbResult | null> => {
+    const cached = lookupCache.get(fen);
+    if (cached) return cached;
+    if (Date.now() - launchedAt >= MAX_EVALUATION_MS || lookupCount >= MAX_TABLEBASE_LOOKUPS) {
+      return Promise.resolve(null);
+    }
+    lookupCount++;
+    const pending = lichessTablebase(fen);
+    lookupCache.set(fen, pending);
+    return pending;
+  };
+  const forPlayer = evalForPlayer ?? ((color: 'white' | 'black') => tablebaseEval(color, boundedLookup));
+  const analyses: Array<{ candidate: EndgameSweepCandidate; checked: boolean; reachedWinning: boolean; worst: PublicScanWorst | null }> = [];
+  let next = 0;
+  async function worker() {
+    while (next < candidates.length) {
+      const candidate = candidates[next++];
+      analyses.push({ candidate, ...(await analyseCandidate(candidate, forPlayer(candidate.playerColor))) });
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(SCAN_WORKERS, candidates.length) }, () => worker()));
 
   const categories = new Map<EndgameCategory, { winning: number; missed: number }>();
   const worst: PublicScanWorst[] = [];
