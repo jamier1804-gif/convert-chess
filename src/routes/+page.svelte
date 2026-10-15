@@ -93,35 +93,51 @@
   let scanUsername = '';
   let scanLoading = false;
   let scanError = '';
+  let scanSlow = false;
 
   async function startPublicScan() {
+    if (scanLoading) return;
     scanError = '';
+    scanSlow = false;
     const username = scanUsername.trim();
     if (!/^[a-zA-Z0-9_-]{2,30}$/.test(username)) {
       scanError = 'Enter a valid public username.';
       return;
     }
     scanLoading = true;
+    const controller = new AbortController();
+    // Server responds by 35s; the browser has its own 43s safety net if
+    // a proxy or interrupted upstream request doesn't return a response.
+    const deadline = setTimeout(() => controller.abort(), 43_000);
+    const slowNote = setTimeout(() => { scanSlow = true; }, 10_000);
     track('scan_started', { platform: scanPlatform });
     try {
       const response = await fetch('/api/public-scan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ platform: scanPlatform, username }),
+        signal: controller.signal,
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
         scanError = body.error === 'user_not_found' ? 'We could not find that public profile.'
           : body.error === 'rate_limited' ? 'Too many scans from this connection. Try again later.'
+          : body.error === 'scan_timeout' ? 'Chess.com or the endgame checker took too long. Please try your scan again.'
+          : body.error === 'upstream_busy' ? 'The chess website is busy right now. Please try again shortly.'
           : 'We could not finish this scan. Please try again.';
         return;
       }
       track('scan_completed', { platform: scanPlatform });
       location.href = body.url;
-    } catch {
-      scanError = 'We could not finish this scan. Please try again.';
+    } catch (cause) {
+      scanError = controller.signal.aborted
+        ? 'The scan took longer than expected. Please try again — no account is needed.'
+        : 'We could not finish this scan. Please try again.';
     } finally {
+      clearTimeout(deadline);
+      clearTimeout(slowNote);
       scanLoading = false;
+      scanSlow = false;
     }
   }
 
@@ -322,6 +338,7 @@
           <button type="submit" disabled={scanLoading}>{scanLoading ? 'Scanning…' : 'Scan my games'}</button>
         </div>
         <p id="scan-trust" class="scan-trust">No sign-up. We scan up to 100 recent public games and only report verified results.</p>
+        {#if scanLoading && scanSlow}<p class="scan-trust" role="status">Still checking public games. This can take up to about 35 seconds.</p>{/if}
         {#if scanError}<p id="scan-error" class="scan-error" role="alert">{scanError}</p>{/if}
       </form>
       <nav class="hero-links" aria-label="Homepage shortcuts">

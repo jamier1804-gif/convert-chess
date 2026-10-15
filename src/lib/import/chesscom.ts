@@ -38,6 +38,8 @@ export interface ChesscomFetchOpts {
   /** Safety cap on how many monthly archives to walk back. Default 18. */
   maxArchives?: number;
   fetchImpl?: typeof fetch;
+  /** Optional whole-scan cancellation, used by the public scan endpoint. */
+  signal?: AbortSignal;
 }
 
 /** Which side, if any, won — from the pair of per-player result strings. */
@@ -85,9 +87,23 @@ export async function fetchChesscomGames(
     ratedOnly = true,
     maxArchives = 18,
     fetchImpl = fetch,
+    signal,
   } = opts;
 
-  const listRes = await fetchImpl(`${BASE}/player/${encodeURIComponent(name)}/games/archives`, { headers: HEADERS });
+  // Chess.com archive requests used to wait indefinitely. Bound EACH fetch
+  // independently, and respect an optional overall scan abort. Partial
+  // timeouts must not silently turn into fabricated "no endgames" results.
+  const fetchArchive = async (url: string) => {
+    const deadline = AbortSignal.timeout(6_000);
+    const requestSignal = signal ? AbortSignal.any([signal, deadline]) : deadline;
+    try {
+      return await fetchImpl(url, { headers: HEADERS, signal: requestSignal });
+    } catch (cause) {
+      if (requestSignal.aborted) throw new Error('chesscom_timeout', { cause });
+      throw cause;
+    }
+  };
+  const listRes = await fetchArchive(`${BASE}/player/${encodeURIComponent(name)}/games/archives`);
   if (listRes.status === 404) {
     throw new Error(`Chess.com: user "${name}" not found`);
   }
@@ -108,11 +124,15 @@ export async function fetchChesscomGames(
     if (out.length >= max) break;
     let games: Record<string, any>[];
     try {
-      const res = await fetchImpl(archiveUrl, { headers: HEADERS });
+      const res = await fetchArchive(archiveUrl);
+      if (res.status === 429) throw new Error('Chess.com: rate limited — retry after a minute');
       if (!res.ok) continue;
       const body = (await res.json()) as { games?: Record<string, any>[] };
       games = Array.isArray(body.games) ? body.games : [];
-    } catch {
+    } catch (cause) {
+      // A remote service timeout is not proof the user has zero mistakes.
+      // Abort promptly and let the UI show an actionable retry message.
+      if (signal?.aborted || (cause instanceof Error && cause.message === 'chesscom_timeout')) throw cause;
       continue;
     }
     // Within a month chess.com lists oldest → newest; reverse for newest-first.

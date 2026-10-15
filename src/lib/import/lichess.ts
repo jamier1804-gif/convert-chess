@@ -31,6 +31,8 @@ export interface LichessFetchOpts {
   ratedOnly?: boolean;
   /** Override fetch (for tests / server). */
   fetchImpl?: typeof fetch;
+  /** Abort the request on public scan timeout or page cancellation. */
+  signal?: AbortSignal;
 }
 
 /** Map one line of Lichess NDJSON (pgnInJson=true) to a RawGame. */
@@ -91,6 +93,7 @@ async function fetchLichessGamesUnqueued(
     speeds = ['rapid', 'classical', 'correspondence'],
     ratedOnly = true,
     fetchImpl = fetch,
+    signal,
   } = opts;
 
   const params = new URLSearchParams({
@@ -107,7 +110,7 @@ async function fetchLichessGamesUnqueued(
 
   const res = await fetchImpl(
     `https://lichess.org/api/games/user/${encodeURIComponent(name)}?${params}`,
-    { headers: { Accept: 'application/x-ndjson', 'User-Agent': USER_AGENT } },
+    { headers: { Accept: 'application/x-ndjson', 'User-Agent': USER_AGENT }, signal },
   );
   if (res.status === 404) {
     // Endpoint 404s a real user when User-Agent is missing (browser fetch)

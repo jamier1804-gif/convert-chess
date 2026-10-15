@@ -80,13 +80,15 @@
   <meta name="description" content={`A verified scan of ${report.gamesScanned} recent public games for ${report.username}.`} />
   <meta property="og:title" content={shareText} />
   <meta property="og:description" content={`Verified from ${report.gamesScanned} recent public games. No estimates.`} />
-  <meta property="og:image" content={`${SITE_URL}/report/${report.id}/og.svg`} />
-  <meta property="og:url" content={reportUrl} />
-  <meta property="og:type" content="website" />
+  <meta property="og:image" content={`${SITE_URL}/report/${report.id}/og.png`} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={`ConvertChess verified endgame scan of ${report.username}: ${report.missedWins} missed wins in ${report.gamesScanned} recent games`} />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={shareText} />
   <meta name="twitter:description" content={`Verified from ${report.gamesScanned} recent public games.`} />
-  <meta name="twitter:image" content={`${SITE_URL}/report/${report.id}/og.svg`} />
+  <meta name="twitter:image" content={`${SITE_URL}/report/${report.id}/og.png`} />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
