@@ -8,13 +8,16 @@ import { walkCandidate, type EvalFen } from '$lib/import/blunderScan';
 import type { EndgameSweepCandidate, Platform, RawGame } from '$lib/import/types';
 import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
 import { lichessTablebase, type TbResult } from '$lib/server/arcade/tablebase';
-import type { PublicScanBreakdown, PublicScanReport, PublicScanWorst } from '$lib/publicScan/types';
+import type { PublicScanBreakdown, PublicScanExample, PublicScanReport, PublicScanWorst } from '$lib/publicScan/types';
 
 const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 const TABLE = 'public_scan_reports';
 const CACHE_MS = 6 * 60 * 60 * 1000;
+// Version the key when the report evidence contract changes. Old report links
+// still work; a fresh scan gets the updated evidence board.
+const CACHE_PREFIX = 'v2';
 const SPEEDS = ['bullet', 'blitz', 'rapid', 'classical'] as const;
 // Public scans use a bounded budget, not a tablebase lookup for every ply in
 // 100 games. The report counts only games with a confirmed exact verdict.
@@ -29,7 +32,7 @@ function reportFromRow(row: any): PublicScanReport | null {
 }
 
 export async function cachedPublicScan(platform: Platform, username: string): Promise<PublicScanReport | null> {
-  const cacheKey = `${platform}:${username.trim().toLowerCase()}`;
+  const cacheKey = `${CACHE_PREFIX}:${platform}:${username.trim().toLowerCase()}`;
   const { data, error } = await db.from(TABLE).select('report, expires_at').eq('cache_key', cacheKey)
     .gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(1).maybeSingle();
   if (error) throw new Error(`public scan cache read: ${error.message}`);
@@ -79,6 +82,7 @@ async function analyseCandidate(candidate: EndgameSweepCandidate, evalFen: EvalF
   let reachedWinning = false;
   let checked = false;
   let winningCategory: EndgameCategory = candidate.category;
+  let winningExample: PublicScanExample | null = null;
   for (const move of candidate.line) {
     if (!move.byPlayer || pieceCount(move.fen) > 7) continue;
     const result = await evalFen(move.fen);
@@ -86,11 +90,16 @@ async function analyseCandidate(candidate: EndgameSweepCandidate, evalFen: EvalF
     if (result.exact && result.cp !== null && result.cp > 90_000) {
       reachedWinning = true;
       winningCategory = classifyEndgame(move.fen); // Actual proven position, not 12-piece entry
+      winningExample = {
+        fen: move.fen, playerColor: candidate.playerColor, category: winningCategory,
+        sourceUrl: candidate.game.url, playedAt: candidate.game.playedAt,
+        opponent: candidate.game.opponent ?? null,
+      };
       break;
     }
   }
-  if (!reachedWinning) return { checked, reachedWinning: false, category: winningCategory, worst: null as PublicScanWorst | null };
-  if (candidate.playerResult === 'win') return { checked, reachedWinning: true, category: winningCategory, worst: null as PublicScanWorst | null };
+  if (!reachedWinning) return { checked, reachedWinning: false, category: winningCategory, worst: null as PublicScanWorst | null, example: null as PublicScanExample | null };
+  if (candidate.playerResult === 'win') return { checked, reachedWinning: true, category: winningCategory, worst: null as PublicScanWorst | null, example: null as PublicScanExample | null };
 
   // The generic sweep stops after 20 PLAYER moves. Begin that budget at the
   // first exactly-verifiable player turn rather than waste it on >7 pieces.
@@ -100,11 +109,12 @@ async function analyseCandidate(candidate: EndgameSweepCandidate, evalFen: EvalF
     : candidate;
   const walked = await walkCandidate(tablebaseCandidate, evalFen, evalFen);
   const finding = walked.finding;
-  if (!finding || finding.bandBefore !== 'winning') return { checked, reachedWinning: true, category: winningCategory, worst: null as PublicScanWorst | null };
+  if (!finding || finding.bandBefore !== 'winning') return { checked, reachedWinning: true, category: winningCategory, worst: null as PublicScanWorst | null, example: winningExample };
   return {
     checked,
     reachedWinning: true,
     category: winningCategory,
+    example: winningExample,
     worst: {
       fen: finding.fen,
       playerColor: candidate.playerColor,
@@ -157,7 +167,7 @@ export async function buildPublicScanReport(
     return pending;
   };
   const forPlayer = evalForPlayer ?? ((color: 'white' | 'black') => tablebaseEval(color, boundedLookup));
-  const analyses: Array<{ candidate: EndgameSweepCandidate; checked: boolean; reachedWinning: boolean; category: EndgameCategory; worst: PublicScanWorst | null }> = [];
+  const analyses: Array<{ candidate: EndgameSweepCandidate; checked: boolean; reachedWinning: boolean; category: EndgameCategory; worst: PublicScanWorst | null; example: PublicScanExample | null }> = [];
   let next = 0;
   async function worker() {
     while (next < candidates.length) {
@@ -169,6 +179,7 @@ export async function buildPublicScanReport(
 
   const categories = new Map<EndgameCategory, { winning: number; missed: number }>();
   const worst: PublicScanWorst[] = [];
+  const examples: PublicScanExample[] = [];
   for (const analysis of analyses) {
     if (!analysis.reachedWinning) continue;
     const bucket = categories.get(analysis.category) ?? { winning: 0, missed: 0 };
@@ -176,6 +187,7 @@ export async function buildPublicScanReport(
     if (analysis.candidate.playerResult !== 'win') bucket.missed += 1;
     categories.set(analysis.category, bucket);
     if (analysis.worst) worst.push(analysis.worst);
+    if (analysis.example) examples.push(analysis.example);
   }
   const breakdown: PublicScanBreakdown[] = [...categories].map(([category, counts]) => ({ category, ...counts }))
     .sort((a, b) => b.missed - a.missed || b.winning - a.winning || a.category.localeCompare(b.category));
@@ -187,6 +199,7 @@ export async function buildPublicScanReport(
     // verdict, not those merely having <=7 pieces (lookups can fail).
     exactEndgamesChecked: analyses.filter((analysis) => analysis.checked).length,
     winningEndgames, missedWins, breakdown, worst: worst.sort(newestFirst)[0] ?? null,
+    example: examples.sort((a, b) => (Date.parse(b.playedAt ?? '') || 0) - (Date.parse(a.playedAt ?? '') || 0))[0] ?? null,
   };
 }
 
@@ -195,7 +208,7 @@ export async function createPublicScan(platform: Platform, username: string): Pr
   if (cached) return cached;
   const games = await fetchRecentGames(username, platform, [...SPEEDS]);
   const report = await buildPublicScanReport(platform, username, games);
-  const cacheKey = `${platform}:${username.trim().toLowerCase()}`;
+  const cacheKey = `${CACHE_PREFIX}:${platform}:${username.trim().toLowerCase()}`;
   const { error } = await db.from(TABLE).insert({
     id: report.id,
     cache_key: cacheKey,
