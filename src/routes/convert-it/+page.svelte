@@ -417,6 +417,10 @@
     // The server already limits Free accounts to one saved personal position.
     // Let that free sample appear as a real final round too.
     runGamePosition = nextGamePosition(myGames, 'convert');
+    savedRoundCount = 0;
+    runStatStarted = false;
+    historyPointSaved = false;
+    bestRunWasImproved = false;
     roundResults = [];
     roundLogs = [];
     totalScore = 0;
@@ -994,6 +998,7 @@
       gamePositionId: gameRound?.id ?? null,
     }];
     totalScore += score;
+    saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
 
     // Cross-mode endgame-category signal: did the player convert this round?
     // Client-graded (like Endgame Rush) — the server stamps user_id + dedupes
@@ -1091,26 +1096,39 @@
   }
 
   function finalizeRun() {
-    saveStat();
+    saveStat(true);
     if (totalScore > 0) submitScore();
   }
 
-  function saveStat() {
+  // The profile must reflect each completed round even if the player closes
+  // the tab before finishing all rounds. Do not recount previously saved
+  // rounds on a later checkpoint or the normal end-of-run save.
+  let savedRoundCount = 0;
+  let runStatStarted = false;
+  let historyPointSaved = false;
+  let bestRunWasImproved = false;
+
+  function saveStat(final = false) {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('convert-it-stats');
     const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
-    st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+    const newRounds = roundResults.slice(savedRoundCount);
+    if (newRounds.length && !runStatStarted) {
+      st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+      runStatStarted = true;
+    }
     const isBest = totalScore > (st.bestScore ?? 0);
-    isNewBest = isBest && totalScore > 0;
+    bestRunWasImproved ||= isBest && totalScore > 0;
+    isNewBest = bestRunWasImproved;
     if (isBest) st.bestScore = totalScore;
 
     // Per-archetype conversion rate, so the stats page can show which
     // winning-position type (queen vs rook, rook endings, the exchange...)
     // the player actually converts, not just an aggregate best-run number.
-    st.roundsPlayed = (st.roundsPlayed ?? 0) + roundResults.length;
-    st.convertedCount = (st.convertedCount ?? 0) + roundResults.filter((r) => r.outcome === 'converted').length;
+    st.roundsPlayed = (st.roundsPlayed ?? 0) + newRounds.length;
+    st.convertedCount = (st.convertedCount ?? 0) + newRounds.filter((r) => r.outcome === 'converted').length;
     st.byType = st.byType ?? {};
-    for (const r of roundResults) {
+    for (const r of newRounds) {
       if (!r.type) continue;
       const bucket = st.byType[r.type] ?? { converted: 0, total: 0 };
       bucket.total += 1;
@@ -1119,11 +1137,15 @@
     }
 
     localStorage.setItem('convert-it-stats', JSON.stringify(st));
+    savedRoundCount = roundResults.length;
     bestScore = st.bestScore;
-    recordModeScore('convert-it', totalScore);
-    const gain = Math.min(45, Math.round(totalScore / 12));
-    if (gain > 0) addRatingGain(gain);
-    if (isBest && totalScore > 0) celebratePersonalBest();
+    if (final && !historyPointSaved && runStatStarted) {
+      historyPointSaved = true;
+      recordModeScore('convert-it', totalScore);
+      const gain = Math.min(45, Math.round(totalScore / 12));
+      if (gain > 0) addRatingGain(gain);
+      if (bestRunWasImproved && totalScore > 0) celebratePersonalBest();
+    }
   }
 
   async function submitScore() {
