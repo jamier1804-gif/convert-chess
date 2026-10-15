@@ -4,6 +4,12 @@ export const SOB_ONBOARDING_STORAGE_KEY = "cc_sob_onboarding_completed";
 export const SOB_ONBOARDING_POSITIONS = 5;
 export const SOB_ONBOARDING_TIME = 25;
 
+/** A genuinely new browser has no completion marker and gets the check-up.
+ * Returning browsers that completed it go directly to the full challenge. */
+export function shouldShowSobCheckup(completionMarker: string | null): boolean {
+  return completionMarker !== '1';
+}
+
 export interface OnboardingDrill {
   is_safe: boolean;
   difficulty: number;
