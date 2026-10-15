@@ -16,7 +16,7 @@
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
-  import { countStep } from '$lib/funnelCount';
+  import { countStep, countStepOnce } from '$lib/funnelCount';
   import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { freeLessonKeys, isFreeLesson, remainingFreeLessons, type FreeLessonRef } from '$lib/courses/entitlements';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
@@ -317,6 +317,7 @@
   }
 
   async function evaluateLearnerMove(step: MainLineStep, orig: string, dest: string, promotion: string | undefined) {
+    countStepOnce('first_play'); // first move the learner actually tries
     const verdict = classifyLearnMove(step, orig, dest, promotion);
     if (verdict.kind === 'refuted') {
       // Play the move out so the learner sees it, explain why it fails, then
