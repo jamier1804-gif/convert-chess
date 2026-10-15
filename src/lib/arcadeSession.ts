@@ -4,19 +4,15 @@ import { continueAsGuest, showSignInModal } from '$lib/stores/auth';
 import { track } from '$lib/analytics';
 import { countStep } from '$lib/funnelCount';
 import type { GameKey } from '$lib/data/skills';
+import { FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
 
 // Guests get the same daily allowance as a free account (3 runs/mode/day),
 // tracked client-side per mode since there's no user_id to key a server
 // counter on. UTC day so it lines up with the server-side quota's reset.
-const GUEST_DAILY_LIMIT = 3;
-// Safe or Blunder is the ad landing: guests get the free check-up plus one
-// full game, then a free account (3 a day, server-enforced). Sign-ups are how
-// visitors reach the welcome/reminder emails, the only way to bring them back.
-const GUEST_LIMIT_BY_MODE: Partial<Record<GameKey, number>> = { 'safe-or-blunder': 1 };
-
 /** Daily guest allowance for a mode. */
 export function guestDailyLimit(mode: GameKey): number {
-  return GUEST_LIMIT_BY_MODE[mode] ?? GUEST_DAILY_LIMIT;
+  void mode;
+  return FREE_RUNS_PER_MODE_PER_DAY;
 }
 const guestRunsInMemory = new Map<string, { day: string; count: number }>();
 // Guest runs granted with chargeOnPlay that haven't been played yet.

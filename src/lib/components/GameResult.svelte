@@ -11,6 +11,7 @@
   import type { GameDef } from '$lib/data/skills';
   import { isGuest, showSignInModal } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
+  import { FREE_RUNS_COPY } from '$lib/limits';
   import RunInsight from '$lib/components/RunInsight.svelte';
 
   export let game: GameDef;
@@ -101,7 +102,7 @@
     {#if showFirstRunSave}
       <div class="save-run">
         <strong>Save this run and keep your progress.</strong>
-        <p>Create a free account to keep your score and history, continue on any device, and get 3 free runs a day in every mode.</p>
+        <p>Create a free account to keep your score and history, continue on any device, and get {FREE_RUNS_COPY}.</p>
         <div><button class="save-primary" type="button" on:click={saveFirstRun}>Save my progress free</button><button class="save-later" type="button" on:click={dismissFirstRun}>Not now</button></div>
       </div>
     {/if}

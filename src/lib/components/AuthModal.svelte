@@ -1,5 +1,6 @@
 <script lang="ts">
   import { signInWithGoogle, signInWithEmail, continueAsGuest, authPromptReason } from '$lib/stores/auth';
+  import { FREE_RUNS_COPY } from '$lib/limits';
 
   let email = $state('');
   let emailSent = $state(false);
@@ -34,7 +35,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return "You'll get 3 free runs a day in every mode, and your progress will be saved. No card required.";
+      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required.`;
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';

@@ -19,6 +19,7 @@
   import type { Drill } from '$lib/types';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { countStepOnce } from '$lib/funnelCount';
+  import { puzzleSolverSide } from '$lib/arcade/puzzleSide';
   import { track } from '$lib/analytics';
 
   export let drills: Drill[];
@@ -242,7 +243,7 @@
     hintSquare = null;
     engine.clearShapes();
 
-    const orientation = (currentDrill.orientation as 'white' | 'black') || (currentDrill.fen.split(' ')[1] === 'b' ? 'black' : 'white');
+    const orientation = puzzleSolverSide(currentDrill);
     playerColor = orientation;
 
     engine.loadFen(currentDrill.fen);
@@ -463,7 +464,7 @@
     reviewStepIndex = -1;
     const record = drillHistory[index];
     const drill = record.drill;
-    const orientation = (drill.orientation as 'white' | 'black') || (drill.fen.split(' ')[1] === 'b' ? 'black' : 'white');
+    const orientation = puzzleSolverSide(drill);
     playerColor = orientation;
     engine.loadFen(drill.fen);
     engine.setOrientation(orientation);
@@ -687,6 +688,10 @@
         </button>
       {:else}
         <div class="panel-top"><span class="header-label">{game?.name ?? 'Countdown'}</span></div>
+        <p class="puzzle-instruction">
+          <strong>{playerColor === 'white' ? 'White' : 'Black'} to move.</strong>
+          Find the strongest continuation. Correct solutions gain points; wrong moves cost 3 seconds.
+        </p>
 
         <!-- Timer — the heartbeat of the mode, given panel prominence -->
         <div class="time-block" class:critical={timerCritical} class:urgent={timerUrgent}>
@@ -825,6 +830,8 @@
 
   /* ── Playing layout (curriculum-style centred card) ──────────── */
   /* ── Layout: 2-column arena, identical to Safe or Blunder ───────── */
+  .puzzle-instruction { margin: 8px 12px 12px; color: #d4d9cf; font-size: .83rem; line-height: 1.45; }
+  .puzzle-instruction strong { color: #a9f1b8; }
   .playing-layout {
     display: grid;
     grid-template-columns: auto 380px;

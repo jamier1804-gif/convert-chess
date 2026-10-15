@@ -298,5 +298,6 @@ export function computeRoundScore(
   const timePenalty = TIME_PENALTY_PER_SEC * Math.max(0, elapsedSecs - config.parTimeSecs);
   const movePenalty = MOVE_PENALTY_PER_MOVE * Math.max(0, moveCount - config.parMoves);
 
-  return Math.max(0, Math.round(BASE_POINTS - timePenalty - movePenalty));
+  // A delivered checkmate ALWAYS earns points. Speed and efficiency decide how many.
+  return Math.max(1, Math.round(BASE_POINTS - timePenalty - movePenalty));
 }

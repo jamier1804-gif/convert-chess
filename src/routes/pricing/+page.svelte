@@ -11,6 +11,7 @@
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
+  import { FREE_RUNS_COPY, FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
@@ -99,7 +100,7 @@
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in each section', premium: 'Every lesson' },
     { feature: 'Endgames from your own games', free: '—', premium: 'Rescanned every 3 days' },
-    { feature: 'Practice mode runs', free: '3 a day in each mode', premium: 'Unlimited' },
+    { feature: 'Practice mode runs', free: `${FREE_RUNS_PER_MODE_PER_DAY} a day in each mode`, premium: 'Unlimited' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
 
@@ -188,7 +189,7 @@
     </p>
     <p class="free-alt">
       Not ready to add a card? <a href={$currentUser ? '/' : '/onboarding?source=pricing&intent=free'} onclick={() => track('pricing_free_plan_clicked', { authenticated: !!$currentUser })}>{$currentUser ? 'Continue on the free plan' : 'Create a free account'}</a>:
-      3 runs a day in every mode and the first 2 lessons in each section. No card, no time limit.
+      {FREE_RUNS_COPY} and the first 2 lessons in each section. No card, no time limit.
     </p>
   </section>
 
@@ -238,7 +239,7 @@
     </p>
     <p>
       Free accounts get the first two lessons in every section, synced progress,
-      and three runs a day in each practice mode, so you can judge the teaching
+      and {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each practice mode, so you can judge the teaching
       before paying.
     </p>
   </section>
@@ -247,7 +248,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every section, three runs a day in each practice mode, synced progress, and your stats.</dd>
+      <dd>The first two lessons in every section, {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each practice mode, synced progress, and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
       <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. This is part of Premium.</dd>
@@ -407,7 +408,7 @@
   .cmp-row.cmp-head {
     background: #1a1a17;
     font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase;
-    color: #8a8a83; font-weight: 700;
+    color: #c5c5bd; font-weight: 700;
   }
   .cmp-cell {
     padding: 12px 14px;

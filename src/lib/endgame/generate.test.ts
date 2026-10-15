@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import { generateEndgamePosition, hasMateInOne, type DefenderPiece, type EndgameType } from './generate';
+import { generateEndgamePosition, hasMateInOne, computeRoundScore, ENDGAME_CONFIGS, type DefenderPiece, type EndgameType } from './generate';
 
 const TYPES: EndgameType[] = ['KQ', 'KR', 'K2R', 'KRQ'];
 const DEFENDERS: (DefenderPiece | null)[] = [null, 'n', 'b', 'r'];
@@ -26,5 +26,20 @@ describe('hasMateInOne', () => {
   });
   it('is false when no move mates', () => {
     expect(hasMateInOne(new Chess('8/8/8/4k3/8/8/3QK3/8 w - - 0 1'))).toBe(false);
+  });
+});
+
+
+describe('Mate Rush scoring', () => {
+  it('always gives a completed checkmate at least 1 point even if it took a very long time', () => {
+    expect(computeRoundScore(ENDGAME_CONFIGS.KQ, 'mated', 10 * 60_000, 99)).toBe(1);
+  });
+
+  it('awards zero if there was no mate', () => {
+    expect(computeRoundScore(ENDGAME_CONFIGS.KR, 'stalemate', 8_000, 8)).toBe(0);
+  });
+
+  it('awards the base score for a quick efficient mate', () => {
+    expect(computeRoundScore(ENDGAME_CONFIGS.KQ, 'mated', 0, 0)).toBe(100);
   });
 });
