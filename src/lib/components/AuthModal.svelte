@@ -22,7 +22,8 @@
   const promptTitle = () => {
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
-    if ($authPromptReason === 'guest-limit') return "That's today's free guest game";
+    if ($authPromptReason === 'first-completed-run') return 'Save your progress';
+    if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
     return 'Save your progress';
   };
@@ -33,10 +34,13 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return 'Create a free account to keep playing: 3 games a day in every mode, and your stats are saved. Guest games reset tomorrow (midnight UTC).';
+      return "You'll get 3 free runs a day in every mode, and your progress will be saved. No card required.";
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
+    }
+    if ($authPromptReason === 'first-completed-run') {
+      return 'Create a free account to keep this run and continue on any device. No card required.';
     }
     if ($authPromptReason === 'premium-trial') {
       return 'Choose Google or email, then we’ll return you here and continue securely to checkout. You won’t be charged until day 8.';

@@ -187,7 +187,8 @@
       You won't be charged until day 8 — cancel any time before then for free. The trial asks for a card.
     </p>
     <p class="free-alt">
-      Not ready to add a card? <a href="/">Start on the free plan</a>: no card, no time limit.
+      Not ready to add a card? <a href={$currentUser ? '/' : '/onboarding?source=pricing&intent=free'} onclick={() => track('pricing_free_plan_clicked', { authenticated: !!$currentUser })}>{$currentUser ? 'Continue on the free plan' : 'Create a free account'}</a>:
+      3 runs a day in every mode and the first 2 lessons in each section. No card, no time limit.
     </p>
   </section>
 

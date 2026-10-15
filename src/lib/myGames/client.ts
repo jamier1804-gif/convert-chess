@@ -21,8 +21,10 @@ export class ScanError extends Error {
 
 export interface MyGamesState {
   games: MyGames | null;
-  /** Scanning is part of Premium. */
+  /** Premium, or a Free account that has not saved its one sample yet. */
   canScan: boolean;
+  premium: boolean;
+  additionalCount: number;
 }
 
 // One fetch per signed-in user, shared by every caller; replaced when the
@@ -33,17 +35,17 @@ let currentFor: string | null = null;
 /** The linked account, its positions, and whether a (re)scan is allowed. */
 export function fetchMyGamesState(): Promise<MyGamesState> {
   const userId = get(currentUser)?.id ?? null;
-  if (!userId) return Promise.resolve({ games: null, canScan: false });
+  if (!userId) return Promise.resolve({ games: null, canScan: false, premium: false, additionalCount: 0 });
   if (currentFor !== userId) { current = null; currentFor = userId; }
   current ??= authedFetch('/api/my-games')
     .then(async (res) => {
-      if (!res.ok) return { games: null, canScan: false };
+      if (!res.ok) return { games: null, canScan: false, premium: false, additionalCount: 0 };
       const body = await res.json();
-      return { games: body.games ?? null, canScan: !!body.canScan };
+      return { games: body.games ?? null, canScan: !!body.canScan, premium: !!body.premium, additionalCount: Number(body.additionalCount) || 0 };
     })
     .catch(() => {
       current = null;
-      return { games: null, canScan: false };
+      return { games: null, canScan: false, premium: false, additionalCount: 0 };
     });
   return current;
 }
@@ -55,7 +57,7 @@ export async function fetchMyGames(): Promise<MyGames | null> {
 
 async function setCurrent(games: MyGames | null): Promise<void> {
   const previous = current ? await current : null;
-  current = Promise.resolve({ games, canScan: previous?.canScan ?? false });
+  current = Promise.resolve({ games, canScan: previous?.canScan ?? false, premium: previous?.premium ?? false, additionalCount: previous?.additionalCount ?? 0 });
 }
 
 /** Record a run's attempt at one position. Updates the local copy at once. */
@@ -160,8 +162,9 @@ export async function scanMyGames(
   if (res.status === 403) throw new ScanError('premium_required');
   if (!res.ok) throw new ScanError('save_failed');
   clearScanProgress();
-  const games: MyGames = (await res.json()).games;
-  await setCurrent(games);
+  const body = await res.json();
+  const games: MyGames = body.games;
+  current = Promise.resolve({ games, canScan: !!body.canScan, premium: !!body.premium, additionalCount: Number(body.additionalCount) || 0 });
   return { games, found: found.length, endgames: candidates.length };
 }
 

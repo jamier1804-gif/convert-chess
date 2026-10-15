@@ -281,18 +281,18 @@
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
-          href={startedCourse ? continueLearningHref : firstFreeHref}
+          href={startedCourse ? continueLearningHref : "/onboarding"}
           on:click={() =>
             track("primary_cta_clicked", {
-              cta: startedCourse ? "continue_course" : "free_lesson",
-            })}>{startedCourse ? "Continue your course" : "Try a free lesson"}</a
+              cta: startedCourse ? "continue_course" : "start_for_free",
+            })}>{startedCourse ? "Continue your course" : "Start for free"}</a
         >
         <a
           class="hero-link hero-link-practice"
-          href="#practice"
+          href={firstFreeHref}
           on:click={() =>
-            track("primary_cta_clicked", { cta: "practice_modes" })}
-          >Practice modes</a
+            track("secondary_cta_clicked", { cta: "free_lesson" })}
+          >Try a free lesson</a
         >
         <a
           class="hero-link hero-link-info"
@@ -302,6 +302,7 @@
           >How it works</a
         >
       </nav>
+      {#if !startedCourse}<p class="hero-trust">No card. Takes about a minute.</p>{/if}
     </div>
   </section>
 
@@ -497,6 +498,7 @@
     gap: 8px;
     margin: 28px auto 0;
   }
+  .hero-trust { margin: 12px 0 0 !important; color: #77736c !important; font-size: 0.78rem !important; }
   .hero-link {
     flex: 1 1 0;
     display: inline-flex;

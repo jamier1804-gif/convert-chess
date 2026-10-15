@@ -7,9 +7,11 @@
   // an optional `extra` slot (per-round table, leaderboard, drill review), then
   // a button row — primary action, optional mode-specific actions, and the
   // "Back to arcade" link. Only the CONTENT differs between modes.
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
   import type { GameDef } from '$lib/data/skills';
   import { isGuest, showSignInModal } from '$lib/stores/auth';
+  import { track } from '$lib/analytics';
+  import RunInsight from '$lib/components/RunInsight.svelte';
 
   export let game: GameDef;
   /** Headline outcome, e.g. "8 of 10 mated", "Game over", "Draw held". */
@@ -30,7 +32,34 @@
   export let showGuestNudge = true;
   export let backHref = '/#practice';
   export let backLabel = 'Back to training area';
+  export let insightTitle: string | null = null;
+  export let insightBody = '';
+  export let offerBody = '';
+  export let insightCategory: string | null = null;
+  export let insightAttempts = 0;
+  export let evidenceSufficient = false;
+  let showFirstRunSave = false;
   const dispatch = createEventDispatcher();
+
+  onMount(() => {
+    try {
+      if ($isGuest && !localStorage.getItem('cc_first_run_save_prompt_shown_v1')) {
+        showFirstRunSave = true;
+        localStorage.setItem('cc_first_run_save_prompt_shown_v1', '1');
+        track('save_progress_offer_viewed', { source: 'first_completed_run', mode: game.key });
+      }
+    } catch { /* storage unavailable */ }
+  });
+
+  function saveFirstRun() {
+    track('save_progress_offer_clicked', { source: 'first_completed_run', mode: game.key });
+    showSignInModal('first-completed-run');
+  }
+
+  function dismissFirstRun() {
+    showFirstRunSave = false;
+    track('save_progress_offer_dismissed', { source: 'first_completed_run', mode: game.key });
+  }
 </script>
 
 <div class="result" style="--accent: {game.accent}">
@@ -67,6 +96,18 @@
           </div>
         {/each}
       </div>
+    {/if}
+
+    {#if showFirstRunSave}
+      <div class="save-run">
+        <strong>Save this run and keep your progress.</strong>
+        <p>Create a free account to keep your score and history, continue on any device, and get 3 free runs a day in every mode.</p>
+        <div><button class="save-primary" type="button" on:click={saveFirstRun}>Save my progress free</button><button class="save-later" type="button" on:click={dismissFirstRun}>Not now</button></div>
+      </div>
+    {/if}
+
+    {#if insightTitle}
+      <RunInsight mode={game.key} {insightTitle} {insightBody} {offerBody} category={insightCategory} attempts={insightAttempts} {evidenceSufficient} />
     {/if}
 
     {#if $$slots.extra}
@@ -127,6 +168,7 @@
     border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   }
   .result-badge svg { width: 11px; height: 11px; }
+  .save-run{width:100%;box-sizing:border-box;margin-top:15px;padding:15px;text-align:left;border:1px solid #315a39;border-radius:12px;background:#111a12}.save-run strong{color:#f2f0ec}.save-run p{margin:6px 0 12px;color:#aaa69e;font-size:.82rem;line-height:1.45}.save-run div{display:flex;gap:9px}.save-run button{border:0;border-radius:9px;padding:9px 12px;font:inherit;font-size:.78rem;font-weight:850;cursor:pointer}.save-primary{background:#62db84;color:#07140a}.save-later{background:transparent;color:#99958d}
 
   .result-guest-nudge {
     width: 100%; margin-top: 12px; padding: 10px 12px;

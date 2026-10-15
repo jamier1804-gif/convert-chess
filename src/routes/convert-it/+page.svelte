@@ -23,6 +23,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
@@ -87,8 +88,8 @@
   // won back by keeping the win for CONVERT_KEEP_MOVES moves past the slip,
   // not by mating inside the clock.
   let myGames: MyGames | null = null;
-  // Premium only.
-  $: if ($currentUser && $isPremium) void fetchMyGames().then((g) => { myGames = g; });
+  // Every signed-in player can receive one Free sample; Premium receives all positions.
+  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
   /** Picked at run start; played as the last round. */
   let runGamePosition: GamePosition | null = null;
   /** The position the current round is playing, when it's from their games. */
@@ -148,6 +149,12 @@
   let bestScore = 0;
   let isNewBest = false;
   $: convertedCount = roundResults.filter((r) => r.outcome === 'converted').length;
+  $: convertWeakSpot = weakestRunGroup(
+    roundResults,
+    (r) => r.type,
+    (r) => r.outcome === 'converted',
+    (key) => CONVERT_CONFIGS[key as ConvertType].label,
+  );
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
@@ -1343,6 +1350,12 @@
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
+      insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
+      insightBody={convertWeakSpot ? 'This was your lowest-converting position type in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}
+      offerBody={convertWeakSpot ? `Converting ${convertWeakSpot.label.toLowerCase()} is a weak spot. Premium has lessons and unlimited practice for this.` : 'Premium unlocks every conversion lesson and unlimited Convert It runs.'}
+      insightCategory={convertWeakSpot?.label ?? null}
+      insightAttempts={convertWeakSpot?.total ?? roundResults.length}
+      evidenceSufficient={!!convertWeakSpot}
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">

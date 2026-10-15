@@ -69,8 +69,8 @@
 
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
-          <h2 class="pw-title">Enjoying {practiceMode}?</h2>
-          <p class="pw-description">Your {payload.limit} free {practiceMode} runs reset tomorrow.{#if resetRemaining} Next free runs in approximately {resetRemaining}.{/if} Unlock Premium to keep improving without waiting.</p>
+          <h2 class="pw-title">You've used today's {payload.limit} free {practiceMode} runs.</h2>
+          <p class="pw-description">Start your free trial to keep playing now. Premium includes unlimited runs in every practice mode.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
@@ -91,16 +91,16 @@
               <li class:pw-feature-primary={index === 0}>{benefit}</li>
             {/each}
           </ul>
-          <button class="pw-cta" onclick={viewPremiumPlans}>View Premium plans →</button>
+          <button class="pw-cta" onclick={viewPremiumPlans}>Start my 7-day free trial →</button>
           <p class="pw-fineprint">{displayedPrice} after your trial.</p>
-          <p class="pw-disclosure">Card required. Cancel before the trial ends to avoid a charge.</p>
+          <p class="pw-disclosure">No payment today. Card required; cancel before the trial ends to avoid a charge.</p>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}
           <button class="pw-secondary" onclick={exploreFreeModes}>Try another free mode →</button>
           <p class="pw-reset">
             You can still try other practice modes for free — each has its own {payload.limit} runs per day.
-            Your {practiceMode} runs reset every day (midnight UTC).
+            Your {practiceMode} runs reset at midnight UTC{resetRemaining ? ` (in approximately ${resetRemaining})` : ''}.
           </p>
         {:else}
           <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>

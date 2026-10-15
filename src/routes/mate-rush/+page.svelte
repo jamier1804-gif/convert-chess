@@ -24,6 +24,7 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { weakestRunGroup } from '$lib/runInsight';
   import {
     ENDGAME_CONFIGS,
     buildRoundPlan,
@@ -82,6 +83,12 @@
   let bestScore = 0;
   let isNewBest = false;
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
+  $: mateWeakSpot = weakestRunGroup(
+    roundResults,
+    (r) => r.defenderPiece ? 'defended' : r.type,
+    (r) => r.outcome === 'mated',
+    (key) => key === 'defended' ? 'Defended mates' : ENDGAME_CONFIGS[key as EndgameType].label,
+  );
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
@@ -736,6 +743,12 @@
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
+      insightTitle={mateWeakSpot ? `${mateWeakSpot.label} — ${mateWeakSpot.correct}/${mateWeakSpot.total} completed` : `${matedCount}/${roundResults.length} positions converted to mate`}
+      insightBody={mateWeakSpot ? 'This was your lowest-converting mating pattern in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}
+      offerBody={mateWeakSpot ? `${mateWeakSpot.label} needs work. Premium unlocks the mating lessons and unlimited Mate Rush runs.` : 'Premium unlocks every mating lesson and unlimited Mate Rush runs.'}
+      insightCategory={mateWeakSpot?.label ?? null}
+      insightAttempts={mateWeakSpot?.total ?? roundResults.length}
+      evidenceSufficient={!!mateWeakSpot}
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">

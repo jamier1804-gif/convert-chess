@@ -782,6 +782,10 @@
       primaryLabel="Play again"
       primaryLoading={startingRun}
       backHref={resolvedBackHref}
+      insightTitle={`${accuracy}% move accuracy`}
+      insightBody="Your first-try accuracy across this timed run."
+      offerBody="Premium unlocks every related lesson and unlimited timed practice."
+      insightAttempts={totalAttempts}
       on:primary={beginCountdown}
     >
       <svelte:fragment slot="extra">

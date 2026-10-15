@@ -1065,6 +1065,12 @@
       showGuestNudge={!(isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS)}
       backHref="/#practice"
       backLabel="Back to training area"
+      insightTitle={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} — ${weakSpot.correct}/${weakSpot.total} right` : `${correctCount}/${runLog.length} positions judged correctly`}
+      insightBody={weakSpot ? 'This was your lowest-accuracy endgame category in this run.' : 'Complete more positions in the same category to identify a reliable weak spot.'}
+      offerBody={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} are costing you points. Premium unlocks the lessons and unlimited practice to fix it.` : 'Premium unlocks every lesson and unlimited Safe or Blunder runs.'}
+      insightCategory={weakSpot?.category ?? null}
+      insightAttempts={weakSpot?.total ?? runLog.length}
+      evidenceSufficient={!!weakSpot}
       on:primary={handleResultPrimary}
     >
       <svelte:fragment slot="actions">

@@ -25,6 +25,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
@@ -74,7 +75,7 @@
   // a full 40-move grind.
   let myGames: MyGames | null = null;
   // Premium only.
-  $: if ($currentUser && $isPremium) void fetchMyGames().then((g) => { myGames = g; });
+  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
   /** Picked at run start; played as the last round. */
   let runGamePosition: GamePosition | null = null;
   /** The position the current round is playing, when it's from their games. */
@@ -118,6 +119,12 @@
   let bestScore = 0;
   let isNewBest = false;
   $: heldCount = roundResults.filter((r) => r.outcome !== 'cracked').length;
+  $: holdWeakSpot = weakestRunGroup(
+    roundResults,
+    (r) => r.type,
+    (r) => r.outcome !== 'cracked',
+    (key) => HOLD_CONFIGS[key as HoldType].label,
+  );
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
@@ -933,6 +940,12 @@
       primaryLoading={startingRun}
       backHref="/#practice"
       backLabel="Back to training area"
+      insightTitle={holdWeakSpot ? `${holdWeakSpot.label} — ${holdWeakSpot.correct}/${holdWeakSpot.total} draws held` : `${heldCount}/${roundResults.length} drawn positions held`}
+      insightBody={holdWeakSpot ? 'This was your lowest-survival position type in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}
+      offerBody={holdWeakSpot ? `Holding ${holdWeakSpot.label.toLowerCase()} is a weak spot. Premium gives you defensive lessons and unlimited positions to practise.` : 'Premium unlocks every defensive lesson and unlimited Hold the Draw runs.'}
+      insightCategory={holdWeakSpot?.label ?? null}
+      insightAttempts={holdWeakSpot?.total ?? roundResults.length}
+      evidenceSufficient={!!holdWeakSpot}
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">

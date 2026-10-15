@@ -59,9 +59,10 @@
         >{comingSoon
           ? "Coming soon"
           : locked
-            ? "Unlock lesson"
+            ? `Learn ${title}`
             : ctaLabel}{comingSoon ? "" : " →"}</span
       >
+      {#if locked}<span class="cc-trial-note">Free for 7 days with Premium.</span>{/if}
     </div>
   </div>
 </a>
@@ -232,6 +233,7 @@
     font-weight: 800;
     color: #62db84;
   }
+  .cc-trial-note { color: #77736c; font-size: .72rem; }
 
   /* Phones: a compact row (thumbnail beside the text) so a whole track fits
      in a couple of screens instead of one tall card per screen. */

@@ -8,6 +8,7 @@ import {
   positionSource,
   positionState,
   selectPositions,
+  selectFreeGameSample,
   unbeatenPositions,
 } from './build';
 import { isGamePosition, validateGamePositions } from './validate';
@@ -110,6 +111,17 @@ describe('selectPositions', () => {
     const prev = games([pos('a'), pos('b')], { a: { correct: true, at: '2026-10-01T00:00:00Z' } });
     expect(unbeatenPositions(prev).map((d) => d.id)).toEqual(['b']);
     expect(unbeatenPositions(null)).toEqual([]);
+  });
+});
+
+describe('selectFreeGameSample', () => {
+  it('prefers the newest missed win over a newer missed draw', () => {
+    const draw = pos('draw', { kind: 'hold', playedAt: '2026-10-10T00:00:00Z' });
+    const oldWin = pos('old-win', { kind: 'convert', playedAt: '2026-10-01T00:00:00Z' });
+    const newWin = pos('new-win', { kind: 'convert', playedAt: '2026-10-05T00:00:00Z' });
+    expect(selectFreeGameSample([draw, oldWin, newWin])?.id).toBe('new-win');
+    expect(selectFreeGameSample([draw])?.id).toBe('draw');
+    expect(selectFreeGameSample([])).toBeNull();
   });
 });
 

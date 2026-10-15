@@ -1,7 +1,8 @@
 <script lang="ts">
   // Profile section: link a Lichess or Chess.com account so endgames the
   // player let slip turn up as rounds in Convert It and Hold the Draw.
-  // Premium only; Premium accounts are rescanned every AUTO_RESCAN_DAYS.
+  // Free accounts get one saved sample; Premium accounts get every position
+  // and are rescanned every AUTO_RESCAN_DAYS.
   import { onMount } from 'svelte';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
@@ -16,6 +17,7 @@
   let loaded = false;
   let games: MyGames | null = null;
   let canScan = false;
+  let additionalCount = 0;
 
   let platform: 'lichess' | 'chesscom' = 'lichess';
   let username = '';
@@ -31,14 +33,14 @@
   let confirmDisconnect = false;
 
   async function load() {
-    ({ games, canScan } = await fetchMyGamesState());
+    ({ games, canScan, additionalCount } = await fetchMyGamesState());
     loaded = true;
   }
 
   // Due for the automatic rescan: run it here, in view, rather than in the
   // background (the homepage does that one).
   let autoChecked = false;
-  $: if (loaded && !autoChecked && !scanning && games?.account && canScan) {
+  $: if (loaded && !autoChecked && !scanning && games?.account && premium && canScan) {
     autoChecked = true;
     if (rescanDue(games)) void scan(games.account);
   }
@@ -138,7 +140,7 @@
 
 <section class="yg card" id="your-games">
   <div class="yg-head">
-    <span class="yg-kicker">Your games · Premium</span>
+    <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 position free'}</span>
     <h2>Replay the endgames you let slip</h2>
   </div>
 
@@ -148,7 +150,7 @@
       <p>Connect your account and we’ll find the endgames where you were winning, or holding a draw, and let it go.</p>
       <p>Each one comes back as a round in Convert It or Hold the Draw, starting from the moment it went wrong, against an engine that defends like your opponent should have.</p>
       <p>Beat it and it’s gone. Slip again and it comes back the next day.</p>
-      <p>We rescan your games every {AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.</p>
+      <p>{premium ? `We rescan your games every ${AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.` : 'Your Free account includes one position. Premium unlocks the rest and checks your latest games every 3 days.'}</p>
     </div>
   {/if}
 
@@ -160,9 +162,9 @@
     </div>
   {:else if !tierKnown || ($currentUser && !loaded)}
     <div class="yg-loading" aria-label="Loading your games"></div>
-  {:else if !premium}
+  {:else if !games && !canScan}
     <a class="yg-submit yg-cta" href="/pricing" on:click={() => track('my_games_upgrade_clicked')}>Start your 7-day free trial →</a>
-    <p class="yg-note">Part of Premium. Cancel any time in the first 7 days for no charge.</p>
+    <p class="yg-note">Premium unlocks every position and automatic rescans. No payment today; cancel before the trial ends.</p>
   {:else if !games}
       <form class="yg-form" on:submit|preventDefault={() => scan()}>
         <div class="yg-row">
@@ -190,7 +192,7 @@
               <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
             </label>
           {/each}
-          <button class="yg-submit" type="submit">Find my endgames →</button>
+          <button class="yg-submit" type="submit">{premium ? 'Find my endgames' : 'Find my free position'} →</button>
         </div>
         <p class="yg-note">Public games only. No password, and nothing is ever posted to your account.</p>
       </form>
@@ -226,6 +228,10 @@
       {/if}
 
       {#if games.positions.length}
+        {#if !premium && games.positions[0]}
+          <a class="yg-submit yg-cta" href={games.positions[0].kind === 'convert' ? '/convert-it' : '/hold-the-draw'} on:click={() => track('my_games_free_sample_started', { kind: games?.positions[0]?.kind })}>Play this position free →</a>
+          <p class="yg-note">This position stays available on your free account.</p>
+        {/if}
         <div class="yg-summary">
           <strong>{countLine}</strong>
           <span>
@@ -255,12 +261,20 @@
             </li>
           {/each}
         </ul>
+        {#if !premium && additionalCount > 0}
+          <div class="yg-upgrade">
+            <strong>{additionalCount} more {additionalCount === 1 ? 'endgame' : 'endgames'} found</strong>
+            <p>Premium unlocks the rest and checks your latest games every 3 days.</p>
+            <a href="/pricing?from=free_sample" on:click={() => track('my_games_upgrade_clicked', { source: 'free_sample', additional_count: additionalCount })}>Unlock all my endgames — try 7 days free →</a>
+            <small>No payment today. Cancel anytime before the trial ends.</small>
+          </div>
+        {/if}
       {:else if !lastScan}
         <p class="yg-summary">Nothing to replay right now. Rescan after you’ve played some more games.</p>
       {/if}
 
       <div class="yg-actions">
-        <button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Scan again</button>
+        {#if premium || canScan}<button class="yg-secondary" on:click={() => games?.account && scan(games.account)}>Scan again</button>{/if}
         {#if confirmDisconnect}
           <span class="yg-confirm">
             Remove the account and its positions?
@@ -396,6 +410,11 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;
     margin-top: 16px; padding-top: 16px; border-top: 1px solid #1d1c19;
   }
+  .yg-upgrade { margin-top: 16px; padding: 16px; border: 1px solid #315a39; border-radius: 12px; background: #111a12; }
+  .yg-upgrade strong { color: #f2f0ec; }
+  .yg-upgrade p { margin: 5px 0 10px; color: #99958d; font-size: .85rem; }
+  .yg-upgrade a { color: #72f495; font-weight: 850; text-decoration: none; }
+  .yg-upgrade small { display: block; margin-top: 7px; color: #77746d; }
   .yg-secondary {
     padding: 9px 14px; border-radius: 10px; border: 1px solid #2f2e2a; background: #1a1917; color: #f2f0ec;
     font: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; text-decoration: none;

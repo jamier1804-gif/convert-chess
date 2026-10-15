@@ -103,6 +103,7 @@
     '/how-it-works',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
+    '/onboarding',
     '/mate-rush',
     '/safe-or-blunder',
     '/convert-it',

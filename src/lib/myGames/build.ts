@@ -91,6 +91,18 @@ export function selectPositions(carried: readonly GamePosition[], found: readonl
     .slice(0, limit);
 }
 
+/** Stable Free sample: prefer a missed win, then take the most recent position. */
+export function selectFreeGameSample(positions: readonly GamePosition[]): GamePosition | null {
+  const preferred = positions.some((position) => position.kind === 'convert')
+    ? positions.filter((position) => position.kind === 'convert')
+    : [...positions];
+  return preferred.sort((a, b) => {
+    const aTime = a.meta.playedAt ? Date.parse(a.meta.playedAt) : 0;
+    const bTime = b.meta.playedAt ? Date.parse(b.meta.playedAt) : 0;
+    return bTime - aTime || a.id.localeCompare(b.id);
+  })[0] ?? null;
+}
+
 /** Apply one attempt to a position's stored result. Once beaten it stays beaten. */
 export function mergeResult(previous: GamePositionResult | undefined, correct: boolean, now: Date = new Date()): GamePositionResult {
   if (previous?.correct) return previous;
