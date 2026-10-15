@@ -7,7 +7,7 @@ import { createPublicScan } from '$lib/server/publicScan';
 
 // Leave a margin for the browser's 43-second deadline and hosting proxies.
 // A scan MUST return a response or a retry message, not spin for minutes.
-export const PUBLIC_SCAN_TIMEOUT_MS = 35_000;
+const PUBLIC_SCAN_TIMEOUT_MS = 35_000;
 
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   const body = await request.json().catch(() => null);
