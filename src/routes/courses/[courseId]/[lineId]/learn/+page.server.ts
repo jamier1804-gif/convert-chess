@@ -3,6 +3,7 @@ import type { PageServerLoad } from './$types';
 import { findCatalogCourse, findCatalogLesson } from '$lib/server/lessonCatalog';
 import { lessonMetaDescription, lessonSeoTitle } from '$lib/seo/lessonSeo';
 import { publicLessonGuide } from '$lib/content/publicLessonGuides';
+import { LUCENA_COURSE_ID, LUCENA_LESSON_SLUG, lucenaPracticeEnabled } from '$lib/server/lucenaPractice';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
   // This response contains only the intentionally public catalogue. The
@@ -36,5 +37,9 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
     seoTitle: lessonSeoTitle(found.lesson),
     metaDescription: lessonMetaDescription(found.lesson),
     guide: publicLessonGuide(params.courseId, params.lineId),
+    lucenaPracticeEnabled:
+      params.courseId === LUCENA_COURSE_ID &&
+      params.lineId === LUCENA_LESSON_SLUG &&
+      lucenaPracticeEnabled(),
   };
 };

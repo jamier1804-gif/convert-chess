@@ -1,0 +1,242 @@
+[
+  {
+    "id": "lucena-001",
+    "fen": "6K1/3k2P1/8/8/8/8/r4R2/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-002",
+    "fen": "1K6/1P1k4/8/8/8/8/r6R/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-003",
+    "fen": "8/8/R3r3/8/8/8/5p1K/5k2 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-004",
+    "fen": "8/R7/7r/8/8/8/1p2K3/1k6 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-005",
+    "fen": "1K6/1P1k4/8/8/r7/R7/8/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-006",
+    "fen": "4K3/1k2P3/8/8/8/8/5R1r/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-007",
+    "fen": "8/7r/R7/8/8/8/1p1K4/1k6 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-008",
+    "fen": "5r2/8/7R/8/8/8/3K2p1/6k1 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-009",
+    "fen": "6K1/4k1P1/8/8/7r/8/R7/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-010",
+    "fen": "8/8/6rR/8/8/8/3K1p2/5k2 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-011",
+    "fen": "8/R3r3/8/8/8/8/1K1p4/3k4 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-012",
+    "fen": "3K4/3P1k2/8/8/8/8/r7/7R b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-013",
+    "fen": "8/R7/7r/8/8/8/1p1K4/1k6 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-014",
+    "fen": "5K2/3k1P2/8/8/7r/R7/8/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-015",
+    "fen": "8/8/6rR/8/8/8/2K2p2/5k2 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-016",
+    "fen": "8/2r5/R7/8/8/8/1p2K3/1k6 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-017",
+    "fen": "5K2/2k2P2/8/8/8/8/r5R1/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-018",
+    "fen": "2r5/8/R7/8/8/8/1K1p4/3k4 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-019",
+    "fen": "1K6/1P1k4/8/8/8/8/r1R5/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-020",
+    "fen": "8/R5r1/8/8/8/8/2K2p2/5k2 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-021",
+    "fen": "4K3/1k2P3/8/8/8/r4R2/8/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-022",
+    "fen": "1K6/1P2k3/8/8/8/r1R5/8/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-023",
+    "fen": "8/7r/8/7R/8/8/1p1K4/1k6 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-024",
+    "fen": "2K5/2P1k3/8/8/8/7r/8/3R4 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-025",
+    "fen": "5K2/3k1P2/8/8/7r/8/R7/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-026",
+    "fen": "6K1/4k1P1/8/8/r7/8/8/R7 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-027",
+    "fen": "5r2/7R/8/8/8/8/4K1p1/6k1 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-028",
+    "fen": "5K2/3k1P2/8/8/8/6Rr/8/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-029",
+    "fen": "8/2r4R/8/8/8/8/1p1K4/1k6 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-030",
+    "fen": "7r/R7/8/8/8/8/3K1p2/5k2 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-031",
+    "fen": "8/R1r5/8/8/8/8/3p1K2/3k4 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-032",
+    "fen": "3K4/3P1k2/8/8/8/r7/7R/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-033",
+    "fen": "5r2/7R/8/8/8/8/3K2p1/6k1 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-034",
+    "fen": "6K1/4k1P1/8/8/8/R7/7r/8 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-035",
+    "fen": "5K2/3k1P2/8/8/8/7r/R7/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-036",
+    "fen": "2r5/8/7R/8/8/8/1p1K4/1k6 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  },
+  {
+    "id": "lucena-037",
+    "fen": "1K6/1P1k4/8/8/r7/7R/8/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-038",
+    "fen": "8/3r3R/8/8/8/8/K1p5/2k5 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-039",
+    "fen": "6K1/4k1P1/8/8/8/5R2/r7/8 b - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "black"
+  },
+  {
+    "id": "lucena-040",
+    "fen": "7r/8/R7/8/8/8/3p1K2/3k4 w - - 0 1",
+    "tag": "lucena",
+    "sideToMove": "white"
+  }
+]

@@ -25,7 +25,7 @@ export type { Tier };
 // Arcade runs are the only gated endpoint. The concrete counter key is
 // per-mode: callers pass `subKey` (the mode) and it becomes `arcade_run:<mode>`
 // so free users get their daily allowance separately on each mode.
-export type Endpoint = 'arcade_run';
+export type Endpoint = 'arcade_run' | 'practice_run';
 
 export type LimitKind =
   | 'lifetime'    // never resets — chat trial, first game review
@@ -67,9 +67,11 @@ export interface QuotaBlockedResult {
 export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
     arcade_run: { kind: 'daily', limit: FREE_RUNS_PER_MODE_PER_DAY },
+    practice_run: { kind: 'daily', limit: 1 },
   },
   premium: {
     arcade_run: { kind: 'daily', limit: PREMIUM_RUNS_PER_MODE_PER_DAY },
+    practice_run: { kind: 'unlimited', limit: 0 },
   },
 };
 

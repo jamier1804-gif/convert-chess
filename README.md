@@ -40,3 +40,19 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+# Lucena practice positions
+
+The feature-flagged Lucena free-play mode reads only rows in
+`practice_positions` where `approved = true`. Regenerate its candidate set with:
+
+```bash
+npm run generate-lucena-practice
+```
+
+The generator queries the Lichess tablebase, writes the roughly 40 review
+candidates to `content/practice/lucena.json`, and writes the idempotent database
+seed to `supabase/lucena_practice_positions_seed.sql`. Apply the migration and
+seed, review positions by hand, then set `approved = true` only for accepted
+rows. Set `LUCENA_PRACTICE_ENABLED=1` on Render when the reviewed pool contains
+at least five positions. Tablebase results are cached locally during generation
+and in `practice_tablebase_cache` at runtime.

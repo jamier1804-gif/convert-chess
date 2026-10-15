@@ -15,6 +15,7 @@ const PRACTICE_MODE_LABEL: Record<string, string> = {
 };
 
 export function practiceModeName(endpoint: string): string | null {
+  if (endpoint === 'practice_run:lucena') return 'Lucena practice';
   if (!endpoint.startsWith('arcade_run:')) return null;
   const mode = endpoint.slice('arcade_run:'.length);
   return PRACTICE_MODE_LABEL[mode] ?? mode;
