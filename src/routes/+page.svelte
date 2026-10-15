@@ -40,7 +40,6 @@
     title: string;
     description: string;
     courses: CourseCardData[];
-    courseLinks: { id: string; title: string }[];
   }
   function buildTrackSections(catalog: TracksFile, includeProgress = false): TrackSection[] {
     const freeLessons = freeLessonKeys(catalog);
@@ -81,7 +80,6 @@
         title: track.title,
         description: track.description,
         courses: loaded,
-        courseLinks: track.courses.filter((course) => course.available).map((course) => ({ id: course.id, title: course.title })),
       };
     });
   }
@@ -403,11 +401,6 @@
                 />
               {/each}
           </div>
-          <nav class="course-landing-links" aria-label={`${t.title} course pages`} hidden={!expanded}>
-            {#each t.courseLinks as course}
-              <a href={`/courses/${course.id}`}>View {course.title} course →</a>
-            {/each}
-          </nav>
         </div>
       {/each}
     {:else if tracksState === "loading"}
@@ -432,11 +425,11 @@
     {/if}
   </section>
 
-  <!-- Practice modes reinforce the guided path after the visitor understands it. -->
+  <!-- Training modes reinforce the guided path after the visitor understands it. -->
   <section class="arcade" id="practice">
     <div class="arcade-head">
       <div class="arcade-head-text">
-        <span class="arcade-label">Practice</span>
+        <span class="arcade-label">Training modes</span>
         <span class="arcade-sub">
           Five ways to put the courses under pressure — each one trains a
           different part of actually converting an endgame, not just knowing it.
@@ -675,17 +668,13 @@
     gap: 22px;
     margin-bottom: 26px;
   }
-  .courses-grid[hidden],
-  .course-landing-links[hidden] {
+  .courses-grid[hidden] {
     display: none;
   }
   .courses-grid > :global(.course-card) {
     flex: 1 1 calc(50% - 11px);
     max-width: calc(50% - 11px);
   }
-  .course-landing-links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: -12px 0 28px; }
-  .course-landing-links a { color: #8f8b83; font-size: 0.82rem; font-weight: 750; text-decoration: none; }
-  .course-landing-links a:hover { color: #7ee29a; }
   .course-loading {
     min-height: 330px;
   }
