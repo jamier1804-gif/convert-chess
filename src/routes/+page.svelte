@@ -304,19 +304,19 @@
 <div class="page-root">
   <section class="hero">
     <div class="hero-copy">
-      <span class="connect-eyebrow">Endgames, actually explained</span>
-      <h1>Learn chess endgames by actually playing them.</h1>
+      <span class="connect-eyebrow">Verified from your own games</span>
+      <h1>Stop throwing away won games.</h1>
       <p>
-        Study essential techniques in interactive lessons, then practise
-        converting wins against an engine and judging whether moves are safe or
-        blunders.
+        Find exactly verified winning endgames you didn't convert in your recent
+        Lichess or Chess.com games — no sign-up required. Then train the
+        decisions that cost you points.
       </p>
       <form class="scan-form" on:submit|preventDefault={startPublicScan}>
         <div class="scan-platform" role="radiogroup" aria-label="Chess platform">
           <button type="button" class:active={scanPlatform === 'lichess'} aria-pressed={scanPlatform === 'lichess'} on:click={() => scanPlatform = 'lichess'}>Lichess</button>
           <button type="button" class:active={scanPlatform === 'chesscom'} aria-pressed={scanPlatform === 'chesscom'} on:click={() => scanPlatform = 'chesscom'}>Chess.com</button>
         </div>
-        <label for="scan-username">See the won endgames you threw away</label>
+        <label for="scan-username">Enter your chess username to find missed wins</label>
         <div class="scan-row">
           <input id="scan-username" bind:value={scanUsername} autocomplete="off" placeholder="Your public username" aria-describedby="scan-trust scan-error" />
           <button type="submit" disabled={scanLoading}>{scanLoading ? 'Scanning…' : 'Scan my games'}</button>
