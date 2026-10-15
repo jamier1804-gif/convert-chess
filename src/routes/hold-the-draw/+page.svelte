@@ -11,7 +11,7 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
-  import { requestArcadeRun } from '$lib/arcadeSession';
+  import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
@@ -248,6 +248,24 @@
     return out;
   }
 
+  // No intro card: the game starts as soon as it's ready. The run only counts
+  // against the daily allowance once the first move is made, so arriving or
+  // reloading never uses one up. The intro card is kept only as the fallback
+  // when a start is refused (allowance used) or loading fails.
+  let runCharged = true;
+  async function chargeRunOnFirstMove() {
+    if (runCharged) return;
+    runCharged = true;
+    unlockAudio();
+    const access = await markArcadeRunPlayed('hold-the-draw');
+    if (access.token) sessionToken = access.token;
+  }
+  let autoStartTried = false;
+  $: if (readyToPlay && phase === 'lobby' && !autoStartTried) {
+    autoStartTried = true;
+    void startRun();
+  }
+
   async function startRun(): Promise<boolean> {
     if (!readyToPlay) return false;
     unlockAudio();
@@ -255,9 +273,10 @@
 
     startingRun = true;
     try {
-      const access = await requestArcadeRun('hold-the-draw');
+      const access = await requestArcadeRun('hold-the-draw', {}, { chargeOnPlay: true });
       if (!access.allowed) return false;
       sessionToken = access.token;
+      runCharged = false;
     } finally {
       startingRun = false;
     }
@@ -478,6 +497,7 @@
   }
 
   function onUserMove(orig: string, dest: string) {
+    void chargeRunOnFirstMove();
     if (analysisMode) { onAnalysisMove(orig, dest); return; }
     if (phase !== 'playing' || boardLocked || !roundReady) return;
 
@@ -766,7 +786,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if phase === 'lobby'}
+  {#if phase === 'lobby' && (loadFailed || (autoStartTried && !startingRun))}
     <GameIntro
       game={htdGame}
       freeRunsMode="hold-the-draw"

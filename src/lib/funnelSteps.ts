@@ -14,6 +14,7 @@ export const FUNNEL_STEPS = [
   'save_free_clicked',
   'guest_continue',
   'guest_limit_hit',
+  'lesson_started',
   'lesson_completed',
   'pricing_viewed',
   'trial_cta_clicked',

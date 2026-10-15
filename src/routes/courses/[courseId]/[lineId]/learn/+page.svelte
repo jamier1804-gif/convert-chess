@@ -560,7 +560,10 @@
     // board mounting have all succeeded. Page hits and locked previews are
     // deliberately excluded.
     track('course_learn_opened', { courseId, lineId, accessible: true });
-    if (isInitial) track('activation_started', { kind: 'course', course_id: courseId, line_id: lineId });
+    if (isInitial) {
+      countStep('lesson_started');
+      track('activation_started', { kind: 'course', course_id: courseId, line_id: lineId });
+    }
     await playAutoSteps();
   }
 

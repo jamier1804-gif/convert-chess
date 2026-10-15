@@ -162,6 +162,7 @@
 
   const sobGame = GAME_BY_KEY['safe-or-blunder'];
   let started = false;
+  let autoStartTried = false;
   let isOnboarding = false;
 
   let runScore = 0;
@@ -990,9 +991,12 @@
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
     try { isOnboarding = localStorage.getItem(SOB_ONBOARDING_STORAGE_KEY) !== '1'; } catch { isOnboarding = true; }
     track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
-    // Wait on the intro screen — the run starts from begin(), but its data can
-    // arrive in parallel while the player reads the rules.
+    // No intro card: start straight away (the ad lands here, and most visitors
+    // left from the old intro). Runs only count once the first call is made.
+    // The intro card stays as the fallback if the start is refused.
     prefetchedDrills = loadDrills();
+    autoStartTried = true;
+    void begin();
 
   });
 
@@ -1015,7 +1019,7 @@
 </svelte:head>
 
 <div class="page-container">
-  {#if !started}
+  {#if !started && autoStartTried && !startingRun}
     <GameIntro
       game={introGame}
       rules={introRules}

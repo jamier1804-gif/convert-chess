@@ -17,7 +17,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
-  import { requestArcadeRun } from '$lib/arcadeSession';
+  import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
 
   export let drills: Drill[];
@@ -142,6 +142,24 @@
 
   let drillQueue: Drill[] = [];
 
+  // No intro card: the game starts as soon as it's ready. The run only counts
+  // against the daily allowance once the first move is made, so arriving or
+  // reloading never uses one up. The intro card is kept only as the fallback
+  // when a start is refused (allowance used) or loading fails.
+  let runCharged = true;
+  async function chargeRunOnFirstMove() {
+    if (runCharged) return;
+    runCharged = true;
+    unlockAudio();
+    const access = await markArcadeRunPlayed('countdown');
+    if (access.token) sessionToken = access.token;
+  }
+  let autoStartTried = false;
+  $: if (drills.length > 0 && !!game && phase === 'lobby' && !autoStartTried) {
+    autoStartTried = true;
+    void beginCountdown();
+  }
+
   async function beginCountdown() {
     unlockAudio();
     loadPersonalBest();
@@ -149,9 +167,10 @@
     startingRun = true;
 
     try {
-      const access = await requestArcadeRun('countdown');
+      const access = await requestArcadeRun('countdown', {}, { chargeOnPlay: true });
       if (!access.allowed) return;
       sessionToken = access.token;
+      runCharged = false;
     } finally {
       startingRun = false;
     }
@@ -266,6 +285,7 @@
   }
 
   function onUserMove(orig: string, dest: string) {
+    void chargeRunOnFirstMove();
     if (phase !== 'playing' || !currentDrill) return;
 
     const step = currentDrill.steps[drillMoveIndex];
@@ -729,7 +749,7 @@
   {/if}
   </div>
 
-  {#if phase === 'lobby' && game}
+  {#if phase === 'lobby' && game && autoStartTried && !startingRun}
     <GameIntro
       {backLabel}
       backHref={resolvedBackHref}
