@@ -101,20 +101,20 @@ export function readGameStats(gameKey: string): GameStatDetail {
       ...base, played: true, metric: 'score',
       tiles: [
         { label: 'Best run', value: String(num('sob-best-run')) },
-        { label: 'Accuracy', value: pct(s.totalCorrect, s.totalPlayed) },
+        { label: 'Solve rate', value: pct(s.totalCorrect, s.totalPlayed) },
         { label: 'Best streak', value: String(s.bestStreak ?? 0) },
       ],
       extraTiles: [
         { label: 'Calls made', value: String(s.totalPlayed) },
-        { label: 'Correct', value: String(s.totalCorrect) },
+        { label: 'Fully solved', value: String(s.totalCorrect) },
       ],
       breakdowns: [
-        { title: 'Accuracy by call type', rows: [
+        { title: 'Solve rate by call type', rows: [
           { label: 'Safe moves', correct: s.safeCorrect ?? 0, total: s.safeTotal ?? 0 },
-          { label: 'Blunders', correct: s.blunderCorrect ?? 0, total: s.blunderTotal ?? 0 },
+          { label: 'Blunders refuted', correct: s.blunderCorrect ?? 0, total: s.blunderTotal ?? 0 },
         ] },
-        ...(categoryRows.length ? [{ title: 'Accuracy by endgame type', rows: categoryRows }] : []),
-        ...(patternRows.length ? [{ title: 'Accuracy by pattern', rows: patternRows }] : []),
+        ...(categoryRows.length ? [{ title: 'Solve rate by endgame type', rows: categoryRows }] : []),
+        ...(patternRows.length ? [{ title: 'Solve rate by pattern', rows: patternRows }] : []),
       ],
     };
   }
