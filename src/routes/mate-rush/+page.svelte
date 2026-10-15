@@ -752,7 +752,7 @@
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">
-        <p class="mr-review-tip">Tap a round to replay it with engine analysis.</p>
+        <p class="mr-review-tip">Scoring: 100 points for mate, minus 2 per second past par time and 4 per extra move. A checkmate always scores at least 1 point; no mate scores 0. Tap a round to replay it with engine analysis.</p>
         <div class="mr-result-table">
           {#each roundResults as r, i}
             <button type="button" class="mr-result-row" on:click={() => openReview(i)} aria-label="Review round {i + 1}">
