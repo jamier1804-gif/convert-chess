@@ -48,7 +48,23 @@
 
   onMount(() => {
     draft = parseOnboardingDraft(localStorage.getItem(ONBOARDING_STORAGE_KEY));
-    if (new URLSearchParams(location.search).get('source') === 'scan') draft = { ...draft, step: 4 };
+    const params = new URLSearchParams(location.search);
+    if (params.get('source') === 'scan') {
+      const reportId = params.get('report') ?? '';
+      if (/^[0-9a-f-]{36}$/i.test(reportId)) {
+        try { sessionStorage.setItem('cc_pending_scan_report', reportId); } catch { /* browser storage unavailable */ }
+      }
+      const username = params.get('username') ?? '';
+      const platform = params.get('platform');
+      draft = {
+        ...draft,
+        step: 4,
+        ...(USERNAME_RE.test(username) && (platform === 'lichess' || platform === 'chesscom')
+          ? { platform, username, connectionSkipped: false }
+          : {}),
+      };
+      localStorage.setItem(ONBOARDING_STORAGE_KEY, JSON.stringify(draft));
+    }
     mounted = true;
     track('onboarding_started', { source: new URLSearchParams(location.search).get('source') ?? 'homepage' });
   });
