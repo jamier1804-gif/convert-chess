@@ -55,6 +55,7 @@
     orderCheckupDrills,
     selectOnboardingDrills,
     shouldFinishSobRun,
+    shouldShowSobCheckup,
   } from '$lib/arcade/sobOnboarding';
 
   interface SobRow {
@@ -988,7 +989,7 @@
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
-    try { isOnboarding = localStorage.getItem(SOB_ONBOARDING_STORAGE_KEY) !== '1'; } catch { isOnboarding = true; }
+    try { isOnboarding = shouldShowSobCheckup(localStorage.getItem(SOB_ONBOARDING_STORAGE_KEY)); } catch { isOnboarding = true; }
     track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
     // No intro card: start straight away (the ad lands here, and most visitors
     // left from the old intro). Runs only count once the first call is made.
