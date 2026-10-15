@@ -147,7 +147,7 @@
 
 <section class="yg card" id="your-games">
   <div class="yg-head">
-    <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 position free'}</span>
+    <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 personal-game replay free'}</span>
     <h2>Replay the endgames you let slip</h2>
   </div>
 
@@ -168,7 +168,7 @@
       <p>Connect your account and we’ll find the endgames where you were winning, or holding a draw, and let it go.</p>
       <p>Each one comes back as a round in Convert It or Hold the Draw, starting from the moment it went wrong, against an engine that defends like your opponent should have.</p>
       <p>Beat it and it’s gone. Slip again and it comes back the next day.</p>
-      <p>{premium ? `We rescan your games every ${AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.` : 'Your Free account includes one position. Premium unlocks the rest and checks your latest games every 3 days.'}</p>
+      <p>{premium ? `We rescan your games every ${AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.` : 'Your Free account includes one saved position from your own games to replay. Separately, you get 3 daily runs in each regular practice mode. Premium unlocks all your personal positions and checks your latest games every 3 days.'}</p>
     </div>
   {/if}
 
