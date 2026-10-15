@@ -8,9 +8,16 @@ import {
   premiumCourseForCategory,
   selectOnboardingDrills,
   shouldFinishSobRun,
+  shouldShowSobCheckup,
 } from "./sobOnboarding";
 
 describe("Safe or Blunder first-run onboarding", () => {
+  it("shows five-position check-up in a fresh private browser with no completion marker", () => {
+    expect(shouldShowSobCheckup(null)).toBe(true);
+    expect(shouldShowSobCheckup('')).toBe(true);
+    expect(shouldShowSobCheckup('1')).toBe(false); // only a completed check-up opts out
+  });
+
   it("selects the easiest alternating safe and blunder positions", () => {
     const safe = [
       { id: "s2", is_safe: true, difficulty: 1300 },
