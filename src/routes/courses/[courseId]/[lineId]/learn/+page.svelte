@@ -48,6 +48,7 @@
     seoTitle: string;
     metaDescription: string;
     guide: PublicLessonGuide | null;
+    lucenaPracticeEnabled: boolean;
   };
 
   const courseId = $page.params.courseId as string;
@@ -129,6 +130,8 @@
   // Set when this lesson has a Lesson Challenge; the completion screen then
   // offers it as an optional extra next to the usual next-lesson button.
   let practiceHref: string | null = null;
+  let practiceUnlocked = false;
+  let lucenaMastery: { mastered: number | null; total: number } | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -209,6 +212,7 @@
         // even while the player is actually sitting on the last example.
         const progressLineId = line.sequenceId ?? lineId;
         markLearnComplete(courseId, progressLineId);
+        practiceUnlocked = true;
         const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
@@ -599,7 +603,10 @@
       if (!response.ok) { phase = 'not-found'; return; }
       const payload = await response.json() as { course: Course; hasChallenge: boolean };
       course = payload.course;
-      if (payload.hasChallenge) practiceHref = `/courses/${courseId}/${requestedLineId}/practice`;
+      if (payload.hasChallenge) {
+        practiceHref = `/courses/${courseId}/${requestedLineId}/practice`;
+        practiceUnlocked = !!readLineProgress(courseId, requestedLineId).learnCompletedAt;
+      }
       void loadCopyOverrides();
       const initialLine = course?.lines.find((l) => l.id === lineId) ?? null;
       if (!initialLine) {
@@ -614,6 +621,19 @@
     } catch {
       phase = 'not-found';
     }
+  });
+
+  onMount(() => {
+    if (!data.lucenaPracticeEnabled) return;
+    let active = true;
+    const unsubscribe = currentUser.subscribe((user) => {
+      if (user === undefined) return;
+      void authedFetch('/api/practice/lucena/progress', { cache: 'no-store' })
+        .then(async (response) => response.ok ? await response.json() : null)
+        .then((progress) => { if (active && progress) lucenaMastery = progress; })
+        .catch(() => { /* Progress copy is optional; the practise link remains usable. */ });
+    });
+    return () => { active = false; unsubscribe(); };
   });
 
   onDestroy(() => engine.destroy());
@@ -825,6 +845,29 @@
             {progressLabel}
           </span>
         </div>
+        {#if practiceHref}
+          <div class="mode-switch" aria-label="Lesson mode">
+            <span class="active" aria-current="page">Learn</span>
+            {#if practiceUnlocked}
+              <a href={practiceHref}>Practice</a>
+            {:else}
+              <span class="locked" title="Complete the lesson to unlock practice">Practice&nbsp; 🔒</span>
+            {/if}
+          </div>
+        {/if}
+        {#if data.lucenaPracticeEnabled}
+          <div class="lucena-practise">
+            <div>
+              <strong>Practise the full Lucena</strong>
+              {#if lucenaMastery && lucenaMastery.mastered !== null}
+                <span>Lucena: {lucenaMastery.mastered} / {lucenaMastery.total} mastered</span>
+              {:else}
+                <span>Five positions against a tablebase defender</span>
+              {/if}
+            </div>
+            <a href={`/courses/${courseId}/${lineId}/practise`}>Practise →</a>
+          </div>
+        {/if}
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
           <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
@@ -1089,6 +1132,16 @@
      reads as shifted left on longer-named levels. */
   .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; min-width: 0; overflow-wrap: anywhere; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
+  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border: 1px solid #34322e; border-radius: 12px; background: #1d1c19; }
+  .mode-switch a, .mode-switch span { padding: 9px 12px; border-radius: 8px; color: #918e87; font-size: 0.84rem; font-weight: 850; text-align: center; text-decoration: none; }
+  .mode-switch a:hover { color: #dedbd4; background: #292824; }
+  .mode-switch .active { color: #07150a; background: #62db84; }
+  .mode-switch .locked { color: #68655f; cursor: not-allowed; }
+  .lucena-practise { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #315a39;border-radius:12px;background:#111a12; }
+  .lucena-practise div { display:flex;min-width:0;flex-direction:column;gap:3px; }
+  .lucena-practise strong { color:#e8e5de;font-size:.86rem; }
+  .lucena-practise span { color:#8eaa94;font-size:.72rem; }
+  .lucena-practise a { flex-shrink:0;padding:8px 11px;border-radius:8px;background:#62db84;color:#07150a;font-size:.76rem;font-weight:900;text-decoration:none; }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
   .move-nav { display: flex; align-items: center; justify-content: center; gap: 10px; }
