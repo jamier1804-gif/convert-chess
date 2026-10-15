@@ -7,6 +7,17 @@ export interface PublicScanBreakdown {
   missed: number;
 }
 
+/** A verified winning position from a game the player did not win.
+ * This is NOT necessarily a single-move blunder; don't label it one. */
+export interface PublicScanExample {
+  fen: string;
+  playerColor: 'white' | 'black';
+  category: EndgameCategory;
+  sourceUrl: string;
+  playedAt: string | null;
+  opponent: string | null;
+}
+
 export interface PublicScanWorst {
   fen: string;
   playerColor: 'white' | 'black';
@@ -30,4 +41,6 @@ export interface PublicScanReport {
   missedWins: number;
   breakdown: PublicScanBreakdown[];
   worst: PublicScanWorst | null;
+  /** Present on new scans; legacy cached reports predate the evidence board. */
+  example?: PublicScanExample | null;
 }
