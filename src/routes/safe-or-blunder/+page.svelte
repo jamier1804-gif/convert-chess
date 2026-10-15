@@ -81,6 +81,7 @@
   let phase: Phase = 'question';
   let wasCorrect = false;
   let autoFailedRefutation = false;
+  let timedOutQuestion = false;
 
   // Full punishing line the player must play out (their moves + auto opponent replies).
   let refutationLine: { uci: string; san: string; isUser: boolean }[] = [];
@@ -371,6 +372,7 @@
     phase = 'question';
     wasCorrect = false;
     autoFailedRefutation = false;
+    timedOutQuestion = false;
     isSuccess = false;
     isFailed = false;
     sequenceMoves = [];
@@ -536,6 +538,7 @@
     }];
 
     const timedOut = guessedSafe === null;
+    timedOutQuestion = timedOut;
     const correct = !timedOut && guessedSafe === drill.is_safe;
 
     // Authoritative skill evidence (real answers only, not timeouts).
@@ -1310,7 +1313,9 @@
             <div class="result-card wrong">
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                {#if autoFailedRefutation}
+                {#if timedOutQuestion}
+                  Time's up!
+                {:else if autoFailedRefutation}
                   Refutation missed
                 {:else if drill.is_safe}
                   This move is safe!
@@ -1318,14 +1323,16 @@
                   It's a blunder!
                 {/if}
               </div>
-              {#if autoFailedRefutation && drill.refutation_move_san}
+              {#if timedOutQuestion}
+                <p class="result-explanation">You ran out of time before making a call. {isOnboarding ? 'No score on this position.' : 'One life lost.'} Try the next position.</p>
+              {:else if autoFailedRefutation && drill.refutation_move_san}
                 <p class="result-refutation">The refutation was <strong>{drill.refutation_move_san}</strong></p>
               {:else if !drill.is_safe && drill.refutation_move_san}
                 <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
               {:else if drill.is_safe}
                 <p class="result-explanation">This move is safe: the opponent has no immediate tactical punishment for it.</p>
               {/if}
-              {#if !drill.is_safe}
+              {#if !drill.is_safe && !timedOutQuestion}
                 {@const patternMessage = PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? ''}
                 {#if patternMessage}
                   <p class="result-pattern-header">{patternMessage}</p>
@@ -1366,7 +1373,7 @@
 
         <!-- Stats footer -->
         <div class="stats-footer">
-          <span class="stats-score">Solved: {correctCount}/{totalCount}</span>
+          <span class="stats-score">Fully solved: {correctCount}/{totalCount}</span>
           {#if totalCount > 0}
             <span class="stats-pct">({solveRate}%) · {runSummary.callsRight} calls right</span>
           {/if}
