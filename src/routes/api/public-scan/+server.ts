@@ -5,6 +5,10 @@ import type { Platform } from '$lib/import/types';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { createPublicScan } from '$lib/server/publicScan';
 
+// Leave a margin for the browser's 43-second deadline and hosting proxies.
+// A scan MUST return a response or a retry message, not spin for minutes.
+export const PUBLIC_SCAN_TIMEOUT_MS = 35_000;
+
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   const body = await request.json().catch(() => null);
   const username = typeof body?.username === 'string' ? body.username.trim() : '';
@@ -13,13 +17,37 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   if (!checkRateLimit(`public-scan:${getClientAddress()}`, 4, 60 * 60 * 1000)) {
     return json({ error: 'rate_limited' }, { status: 429 });
   }
+
+  const started = Date.now();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), PUBLIC_SCAN_TIMEOUT_MS);
+  const cancel = () => controller.abort();
+  request.signal.addEventListener('abort', cancel, { once: true });
+
   try {
-    const report = await createPublicScan(platform, username);
+    const abort = new Promise<never>((_, reject) => {
+      if (controller.signal.aborted) reject(new Error('scan_timeout'));
+      else controller.signal.addEventListener('abort', () => reject(new Error('scan_timeout')), { once: true });
+    });
+    const report = await Promise.race([createPublicScan(platform, username, controller.signal), abort]);
+    console.info('[public-scan] complete', { platform, elapsed_ms: Date.now() - started, games: report.gamesScanned });
     return json({ id: report.id, url: `/report/${report.id}` });
-  } catch (cause: any) {
-    const message = String(cause?.message ?? '');
+  } catch (cause: unknown) {
+    const message = cause instanceof Error ? cause.message : '';
+    const elapsed = Date.now() - started;
+    if (controller.signal.aborted || /chesscom_timeout|scan_timeout|AbortError/i.test(message)) {
+      console.warn('[public-scan] timed out', { platform, elapsed_ms: elapsed, reason: message });
+      return json({ error: 'scan_timeout' }, { status: 504, headers: { 'Cache-Control': 'no-store' } });
+    }
     if (/not found/i.test(message)) return json({ error: 'user_not_found' }, { status: 404 });
-    console.error('public scan failed', cause);
+    if (/rate limited/i.test(message)) {
+      console.warn('[public-scan] upstream rate limit', { platform, elapsed_ms: elapsed });
+      return json({ error: 'upstream_busy' }, { status: 503 });
+    }
+    console.error('[public-scan] failed', { platform, elapsed_ms: elapsed, message });
     return json({ error: 'scan_failed' }, { status: 502 });
+  } finally {
+    clearTimeout(timeout);
+    request.signal.removeEventListener('abort', cancel);
   }
 };
