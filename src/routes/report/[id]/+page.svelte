@@ -22,9 +22,12 @@
   }
   async function share() {
     if (navigator.share) {
-      await navigator.share({ title: shareText, text: shareText, url: reportUrl }).catch(() => {});
-      // Native shares may be cancelled; only record a successful share.
-      track('report_shared', { method: 'native' });
+      try {
+        await navigator.share({ title: shareText, text: shareText, url: reportUrl });
+        track('report_shared', { method: 'native' });
+      } catch {
+        // Cancelled share sheet: no report was actually shared.
+      }
     } else await copyLink();
   }
 </script>
