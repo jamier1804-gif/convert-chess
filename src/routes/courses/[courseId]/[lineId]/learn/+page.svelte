@@ -751,11 +751,11 @@
       </div>
     </div>
   {:else if phase === 'premium-locked'}
-    <div class="wrap">
+    <div class="wrap locked-wrap">
       <div class="empty">
         <h2>Learn {data.lesson.title}.</h2>
         <p>{data.lesson.description}</p>
-        <p>This interactive lesson and its practice are included with Premium.</p>
+        <p>This interactive lesson and its practice are included with Premium. Plans start at £4.99/month, with a 7-day free trial. Card required.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Start my 7-day free trial →</a>
         <p class="trial-disclosure">No payment today. Cancel anytime before the trial ends.</p>
         <a class="empty-secondary" href={`/#${data.course.trackId}`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
@@ -1009,6 +1009,7 @@
     display: flex; flex-direction: column; overflow-anchor: none;
   }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
+  .locked-wrap { margin-top: clamp(16px, 3vh, 36px); }
   .loading-text { color: #9a978f; }
   .trial-disclosure { color: #77736c !important; font-size: .76rem; }
   .empty-secondary { display: block; margin-top: 12px; color: #aaa69e; font-size: .85rem; }
