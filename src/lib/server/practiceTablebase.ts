@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { localTablebaseAvailable, probeLocalTablebase } from './localTablebase';
 
 export interface PracticeTablebaseMove {
   uci: string;
@@ -67,7 +68,27 @@ async function fetchRemote(fen: string): Promise<PracticeTablebaseResponse> {
   throw lastError instanceof Error ? lastError : new Error('tablebase unavailable');
 }
 
+let warnedNoLocal = false;
+
 async function load(fen: string): Promise<PracticeTablebaseResponse> {
+  // Our own tablebase first: instant, and no shared rate limit. Lichess is
+  // only an emergency fallback (and the path used in local dev without the
+  // files), so an outage of either one alone never stops an exam.
+  if (localTablebaseAvailable()) {
+    try {
+      const local = clean(await probeLocalTablebase(fen));
+      if (local) return local;
+    } catch (error) {
+      console.error('[tablebase] local probe failed, falling back to Lichess:', error instanceof Error ? error.message : error);
+    }
+  } else if (!warnedNoLocal) {
+    warnedNoLocal = true;
+    console.warn('[tablebase] no local Syzygy files (run scripts/fetch-syzygy.sh); using the Lichess API');
+  }
+  return loadRemote(fen);
+}
+
+async function loadRemote(fen: string): Promise<PracticeTablebaseResponse> {
   const cached = await db
     .from('practice_tablebase_cache')
     .select('response')

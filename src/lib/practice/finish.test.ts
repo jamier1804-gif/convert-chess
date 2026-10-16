@@ -47,6 +47,10 @@ describe('afterUserMove — win themes', () => {
     expect(afterUserMove({ ...base, facts: facts({ checkmate: true }) })).toEqual({ status: 'pass', reason: 'checkmate' });
   });
 
+  it('fails on threefold repetition, which is a draw by rule', () => {
+    expect(afterUserMove({ ...base, facts: facts({ threefoldRepetition: true }) })).toEqual({ status: 'fail', reason: 'repetition' });
+  });
+
   it('fails at the move cap', () => {
     expect(afterUserMove({ ...base, userMoves: MOVE_CAP })).toEqual({ status: 'fail', reason: 'move_cap' });
     expect(afterUserMove({ ...base, userMoves: MOVE_CAP - 1 })).toEqual({ status: 'continue' });
@@ -105,6 +109,10 @@ describe('afterComputerMove', () => {
 
   it('passes a win theme when the defender gives up its rook', () => {
     expect(afterComputerMove('win', facts({ defenderRooks: 0 }))).toEqual({ status: 'pass', reason: 'rook_won' });
+  });
+
+  it('fails a win theme when the computer completes a threefold repetition', () => {
+    expect(afterComputerMove('win', facts({ threefoldRepetition: true }))).toEqual({ status: 'fail', reason: 'repetition' });
   });
 
   it('otherwise continues', () => {

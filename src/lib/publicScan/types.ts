@@ -43,4 +43,8 @@ export interface PublicScanReport {
   worst: PublicScanWorst | null;
   /** Present on new scans; legacy cached reports predate the evidence board. */
   example?: PublicScanExample | null;
+  /** The player's rating from their own game headers (v3+ reports). */
+  rating?: { rating: number; speed: string | null } | null;
+  /** Endgames left out as bullet or time scrambles (v3+ reports). */
+  skippedScrambles?: number;
 }

@@ -1,5 +1,6 @@
 import type { EndgameCategory } from '$lib/endgame/categories';
 import { EXAM_PASS_MARK, EXAM_SIZE, LEVELS, type LevelId } from '$lib/levels';
+import { MIN_PATTERN } from '$lib/publicScan/signals';
 import type { FailReason, PassReason } from '$lib/practice/finish';
 import type { PracticeThemeId } from '$lib/practice/themes';
 
@@ -103,19 +104,49 @@ export const LEVEL_FOR_CATEGORY: Partial<Record<EndgameCategory, LevelId>> = {
   minor: 1800,
 };
 
+export interface Placement {
+  /** Where to start; null when there's neither a rating nor a pattern. */
+  level: LevelId | null;
+  /** `pattern`: repeated slips in one kind of endgame. `rating`: the ladder rung at their rating. */
+  reason: 'pattern' | 'rating' | 'none';
+  /** The kind of endgame that went wrong repeatedly, if any. */
+  category: EndgameCategory | null;
+  missed: number;
+  /** The ladder rung at or below their rating. */
+  ratingLevel: LevelId | null;
+}
+
+/** Highest ladder rung at or below a rating (1000 for anyone under 1000). */
+export function levelForRating(rating: number | null | undefined): LevelId | null {
+  if (!rating || !Number.isFinite(rating)) return null;
+  const rungs = LEVELS.filter((level) => level.id <= rating);
+  return (rungs.length ? rungs[rungs.length - 1] : LEVELS[0]).id;
+}
+
 /**
- * Placement: the lowest level whose kind of endgame the player threw away in
- * their own games. Null when the scan found no missed wins we can place.
- * The scan only recommends where to start; only an exam awards a level.
+ * Placement suggestion from a scan. Start at the rung matching the player's
+ * rating, and only go lower when one kind of endgame went wrong at least
+ * MIN_PATTERN times. A single slip (or a time scramble, which the scan leaves
+ * out) never drags a strong player down. The scan only suggests; only an
+ * exam awards a level.
  */
-export function recommendStartingLevel(
+export function placementFor(
   breakdown: readonly { category: EndgameCategory; missed: number }[],
-): LevelId | null {
-  const levels = breakdown
-    .filter((entry) => entry.missed > 0)
-    .map((entry) => LEVEL_FOR_CATEGORY[entry.category])
-    .filter((level): level is LevelId => level !== undefined);
-  return levels.length ? Math.min(...levels) as LevelId : null;
+  rating: number | null | undefined,
+): Placement {
+  const ratingLevel = levelForRating(rating);
+  const patterns = breakdown
+    .filter((entry) => entry.missed >= MIN_PATTERN && LEVEL_FOR_CATEGORY[entry.category] !== undefined)
+    .map((entry) => ({ ...entry, level: LEVEL_FOR_CATEGORY[entry.category]! }))
+    .sort((a, b) => a.level - b.level || b.missed - a.missed);
+  const pattern = patterns[0] ?? null;
+  if (pattern && (ratingLevel === null || pattern.level <= ratingLevel)) {
+    return { level: pattern.level, reason: 'pattern', category: pattern.category, missed: pattern.missed, ratingLevel };
+  }
+  if (ratingLevel !== null) {
+    return { level: ratingLevel, reason: 'rating', category: pattern?.category ?? null, missed: pattern?.missed ?? 0, ratingLevel };
+  }
+  return { level: null, reason: 'none', category: null, missed: 0, ratingLevel: null };
 }
 
 /** The exam to offer for a recommended level: that one if live, else the nearest live one. */

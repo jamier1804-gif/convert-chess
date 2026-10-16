@@ -7,14 +7,18 @@
   import { SITE_URL } from '$lib/siteUrl';
   import { track } from '$lib/analytics';
   import type { PublicScanReport } from '$lib/publicScan/types';
-  import { examToOffer, recommendStartingLevel } from '$lib/exam';
+  import { examToOffer, placementFor } from '$lib/exam';
   import { levelById } from '$lib/levels';
 
   export let data: { report: PublicScanReport };
 
   // Placement: the scan only suggests where to start. Only an exam awards a level.
-  $: suggested = levelById(recommendStartingLevel(data.report.breakdown) ?? 0);
+  $: placement = placementFor(data.report.breakdown, data.report.rating?.rating ?? null);
+  $: suggested = levelById(placement.level ?? 0);
   $: offered = levelById(examToOffer(suggested?.id ?? null) ?? 0);
+  $: ratingText = data.report.rating
+    ? `${data.report.rating.rating}${data.report.rating.speed ? ` ${data.report.rating.speed}` : ''}`
+    : null;
   const report = data.report;
   const reportUrl = `${SITE_URL}/report/${report.id}`;
   const shareText = `At least ${report.missedWins} verified missed ${report.missedWins === 1 ? 'win' : 'wins'} in my recent games — ConvertChess`;
@@ -162,13 +166,17 @@
   {#if offered}
     <section class="placement" aria-label="Suggested starting level">
       <p class="eyebrow">Your suggested starting level</p>
-      {#if suggested}
+      {#if suggested && placement.reason === 'pattern'}
         <h2>Level {suggested.label}: {suggested.name}</h2>
-        <p>That’s the lowest level where you let a winning endgame slip in these games. It’s a suggestion, not a level: take the exam to earn one.</p>
+        <p>You let {placement.missed} {CATEGORY_LABEL[placement.category ?? 'other'].toLowerCase()} slip in these games{ratingText ? `, even though you're rated ${ratingText}` : ''}. That's a pattern worth checking.</p>
+      {:else if suggested}
+        <h2>Level {suggested.label}: {suggested.name}</h2>
+        <p>That's the level that matches your {ratingText ? `${ratingText} rating` : 'rating'}.{#if placement.category} You let {placement.missed} {CATEGORY_LABEL[placement.category].toLowerCase()} slip, which is worth a look too.{/if}</p>
       {:else}
         <h2>Find your endgame level</h2>
-        <p>We didn’t find enough slipped wins to suggest a level, so take an exam and see where you stand.</p>
+        <p>There isn't a clear pattern in these games, so take an exam and see where you stand.</p>
       {/if}
+      <p class="small-note">This is only a starting point. Only an exam gives you a level.{#if data.report.skippedScrambles} We left out {data.report.skippedScrambles} bullet or time-scramble {data.report.skippedScrambles === 1 ? 'game' : 'games'}: running out of clock isn't a technique problem.{/if}</p>
       {#if suggested && suggested.id !== offered.id}
         <p class="small-note">The Level {suggested.label} exam is coming soon. Its lessons are on <a href={`/levels#level-${suggested.id}`}>the ladder</a>, and the Level {offered.label} exam is open now.</p>
       {/if}

@@ -48,6 +48,8 @@ export type TurnResult =
       played: string;
       /** Moves that would have kept the result (SAN), best first. */
       alternatives: string[];
+      /** Set when the computer's reply is what ended it (repetition). */
+      reply?: ComputerReply;
     };
 
 export class TurnError extends Error {
@@ -221,11 +223,15 @@ export async function playTurn(input: TurnInput): Promise<TurnResult> {
   }
 
   if (game.isGameOver()) {
-    // Only reachable from a start position that is already over.
+    // The finish rules settle every game-ending learner move, so this is only
+    // reachable from a start position that is already over.
     throw new TurnError('invalid_moves', 'game is over');
   }
   const { reply } = await computerReply(game, input, computerChecks);
   const after = afterComputerMove(position.goal, boardFacts(game, attacker));
   if (after.status === 'pass') return { status: 'pass', reason: after.reason, userMoves, reply };
+  if (after.status === 'fail') {
+    return { status: 'fail', reason: after.reason, userMoves, played: reply.san, alternatives: [], reply };
+  }
   return { status: 'continue', userMoves, reply };
 }

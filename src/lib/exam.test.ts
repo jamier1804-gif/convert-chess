@@ -3,7 +3,8 @@ import {
   examToOffer,
   NotEnoughPositionsError,
   pickExamPositions,
-  recommendStartingLevel,
+  levelForRating,
+  placementFor,
   scoreExam,
   skillBreakdown,
   type ExamPositionResult,
@@ -87,19 +88,32 @@ describe('pickExamPositions', () => {
 });
 
 describe('placement', () => {
-  it('recommends the lowest level the player threw wins away in', () => {
-    expect(recommendStartingLevel([
-      { category: 'rook', missed: 2 },
-      { category: 'pawn', missed: 1 },
-    ])).toBe(1200);
+  const rook = (missed: number) => ({ category: 'rook' as const, missed });
+  const pawn = (missed: number) => ({ category: 'pawn' as const, missed });
+
+  it('maps a rating to the rung at or below it', () => {
+    expect([null, 650, 1000, 1399, 1500, 1999, 3250].map(levelForRating)).toEqual([null, 1000, 1000, 1200, 1400, 1800, 2000]);
   });
 
-  it('ignores categories with no missed wins, and unplaceable ones', () => {
-    expect(recommendStartingLevel([{ category: 'pawn', missed: 0 }, { category: 'rook', missed: 3 }])).toBe(1600);
-    expect(recommendStartingLevel([{ category: 'other', missed: 4 }])).toBeNull();
+  it('a GM with one bad rook ending is placed by rating, not dragged down', () => {
+    expect(placementFor([rook(1)], 3200)).toMatchObject({ level: 2000, reason: 'rating', category: null });
   });
 
-  it('offers the recommended exam if live, else the nearest live one', () => {
+  it('a repeated slip below the rating rung becomes the suggestion', () => {
+    expect(placementFor([pawn(3), rook(1)], 1500)).toMatchObject({ level: 1200, reason: 'pattern', category: 'pawn', missed: 3 });
+  });
+
+  it('a pattern above the rating rung is noted but the rating rung is suggested', () => {
+    expect(placementFor([rook(4)], 1250)).toMatchObject({ level: 1200, reason: 'rating', category: 'rook', missed: 4 });
+  });
+
+  it('without a rating, only a pattern places', () => {
+    expect(placementFor([rook(2)], null)).toMatchObject({ level: 1600, reason: 'pattern' });
+    expect(placementFor([rook(1)], null)).toMatchObject({ level: null, reason: 'none' });
+    expect(placementFor([{ category: 'other', missed: 5 }], null).level).toBeNull();
+  });
+
+  it('offers the suggested exam if live, else the nearest live one', () => {
     expect(examToOffer(1600)).toBe(1600);
     expect(examToOffer(1200)).toBe(1600);
     expect(examToOffer(null)).toBe(1600);

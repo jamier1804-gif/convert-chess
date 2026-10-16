@@ -15,7 +15,8 @@ export const MOVE_CAP = 40;
 export const DRAW_HOLD_MOVES = 12;
 
 export type PassReason = 'promoted' | 'checkmate' | 'rook_won' | 'held' | 'theoretical_draw';
-export type FailReason = 'result_changed' | 'move_cap';
+/** `repetition`: a win theme reached threefold repetition, a draw by rule. */
+export type FailReason = 'result_changed' | 'move_cap' | 'repetition';
 
 export type FinishVerdict =
   | { status: 'continue' }
@@ -61,6 +62,7 @@ export function afterUserMove(input: UserMoveInput): FinishVerdict {
 
   if (goal === 'win') {
     if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
+    if (facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
     if (input.promoted) return { status: 'pass', reason: 'promoted' };
     if (facts.defenderRooks === 0) return { status: 'pass', reason: 'rook_won' };
   } else {
@@ -74,12 +76,13 @@ export function afterUserMove(input: UserMoveInput): FinishVerdict {
 
 /**
  * After the computer replies. The computer never worsens its own tablebase
- * result, so the learner can't fail here; but a draw theme can be settled by
- * the attacker giving up its last pawn, and a win theme by the defender
- * giving up its rook (e.g. sacrificing it on the promotion square).
+ * result, but in a win theme it can repeat the position a third time, which
+ * draws by rule. A draw theme can be settled by the attacker giving up its
+ * last pawn, and a win theme by the defender giving up its rook.
  */
 export function afterComputerMove(goal: PracticeGoal, facts: BoardFacts): FinishVerdict {
   if (goal === 'draw' && theoreticalDraw(facts)) return { status: 'pass', reason: 'theoretical_draw' };
+  if (goal === 'win' && facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
   if (goal === 'win' && facts.defenderRooks === 0) return { status: 'pass', reason: 'rook_won' };
   return { status: 'continue' };
 }

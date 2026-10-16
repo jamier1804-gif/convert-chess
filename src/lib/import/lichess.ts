@@ -100,7 +100,7 @@ async function fetchLichessGamesUnqueued(
     max: String(max),
     perfType: speeds.join(','),
     pgnInJson: 'true',
-    clocks: 'false',
+    clocks: 'true', // the scan leaves out endgames lost in a time scramble
     evals: 'false',
     opening: 'false',
     sort: 'dateDesc',

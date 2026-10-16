@@ -173,7 +173,7 @@
     }
     const turn = reply.turn as TurnResult;
     userMoves = turn.userMoves;
-    if ((turn.status === 'continue' || turn.status === 'pass') && turn.reply) await showReply(turn.reply.uci);
+    if (turn.status !== 'ready' && turn.reply) await showReply(turn.reply.uci);
     if (reply.result) {
       results[index] = reply.result;
       results = results;
@@ -363,6 +363,8 @@
             <h1>{current?.goal === 'win' ? 'That lets them draw' : 'That loses'}</h1>
             <p>You played <strong>{lastResult.played}</strong>.</p>
             {#if lastResult.alternatives?.length}<p>{current?.goal === 'win' ? 'Kept the win' : 'Held the draw'}: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
+          {:else if lastResult.reason === 'repetition'}
+            <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
           {:else if lastResult.reason === 'resigned'}
             <h1>Position given up</h1><p>It counts as a miss.</p>
           {:else}
