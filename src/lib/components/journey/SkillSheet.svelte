@@ -19,6 +19,8 @@
   $: canOpen = (lessonId: string, courseId: string) => hasPremium || !!lessonInfo[`${courseId}.${lessonId}`]?.isFree;
   $: open = skill.lessons.find((lesson) => !lesson.done) ?? skill.lessons[0];
   $: openLocked = open ? !canOpen(open.lessonId, open.courseId) : false;
+  // Once the lessons are done, proving the skill is the next step.
+  $: proveFirst = status.measurable && status.lessonsTotal > 0 && status.lessonsDone >= status.lessonsTotal && status.state !== 'mastered';
   $: primaryLabel = !open
     ? 'Open'
     : openLocked
@@ -78,11 +80,19 @@
     {/each}
   </ol>
 
-  {#if open}
+  {#if proveFirst}
+    <a class="primary" href={`/practice/skill/${skill.id}`}>Prove it</a>
+  {:else if open}
     <a class="primary" href={open.href}>{primaryLabel}</a>
   {/if}
   {#if openLocked}
     <p class="note">This lesson is part of Premium. You can still take the Level {level.label} exam and open any free lesson.</p>
+  {/if}
+  {#if status.measurable && !proveFirst}
+    <a class="prove" href={`/practice/skill/${skill.id}`}>
+      <strong>Prove it</strong>
+      <span>{status.state === 'mastered' ? 'Keep it sharp on fresh positions' : `Win positions against a perfect opponent (${Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)}/${MASTERY_RULES.distinctPositionsToMaster} proved)`}</span>
+    </a>
   {/if}
   {#if level.examLive && status.measurable}
     <a class="secondary" href={`/levels/${level.id}/exam`}>Already know it? Take the Level {level.label} exam</a>
@@ -124,6 +134,11 @@
   .primary { display: block; padding: 14px; border-radius: 14px; background: #62db84; color: #07150a; font-weight: 950; font-size: 1rem; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:focus-visible, .secondary:focus-visible, .close:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .prove { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding: 12px 14px; border: 1px solid #2d6b3d; border-radius: 14px; background: #111a13; color: #eeeae3; text-decoration: none; }
+  .prove strong { color: #8ce8a6; }
+  .prove span { color: #a8a49c; font-size: .82rem; }
+  .prove:hover { background: #142018; }
+  .prove:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .note { margin: 10px 2px 0; color: #a8a49c; font-size: .8rem; line-height: 1.45; }
   .secondary { display: block; margin-top: 12px; color: #62db84; font-size: .86rem; font-weight: 800; text-align: center; text-decoration: none; }
   .secondary:hover { text-decoration: underline; }

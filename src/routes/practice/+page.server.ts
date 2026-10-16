@@ -6,6 +6,8 @@ import { hasProtectedLessonChallenge } from '$lib/server/protectedLessonContent'
 export interface PracticeSkill {
   id: string;
   name: string;
+  /** Has validated positions for a graded "Prove it" session. */
+  practisable: boolean;
   /** Lesson challenges for this skill: drills on the lesson's positions. */
   drills: { title: string; href: string; isFree: boolean }[];
 }
@@ -21,6 +23,7 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
     skills: await Promise.all(level.skills.map(async (skill) => ({
       id: skill.id,
       name: skill.name,
+      practisable: !!skill.examTheme,
       drills: (await Promise.all(skill.lessons.map(async (ref) => {
         const found = findCatalogLesson(ref.courseId, ref.lessonId);
         if (!found || !(await hasProtectedLessonChallenge(ref.courseId, ref.lessonId))) return null;

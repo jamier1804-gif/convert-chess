@@ -64,7 +64,7 @@
 
   <section aria-labelledby="skills-title">
     <h2 id="skills-title">Practise a skill</h2>
-    <p class="sub">Short drills on each lesson’s positions. Pick a level.</p>
+    <p class="sub">Prove it: graded positions that count towards mastering a skill. Drills: short exercises on each lesson’s positions.</p>
     <div class="levels">
       {#each data.levels as level (level.id)}
         <div class="level" class:open={openLevel === level.id}>
@@ -78,8 +78,9 @@
               {#each level.skills as skill (skill.id)}
                 <li>
                   <span class="skill">{skill.name}</span>
-                  {#if skill.drills.length}
+                  {#if skill.drills.length || skill.practisable}
                     <span class="drills">
+                      {#if skill.practisable}<a class="prove" href={`/practice/skill/${skill.id}`}>Prove it</a>{/if}
                       {#each skill.drills as drill}
                         <a href={drill.href}>{drill.title}{#if showPremiumTags && !drill.isFree}<span class="premium">Premium</span>{/if}</a>
                       {/each}
@@ -122,6 +123,7 @@
   .drills a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid #2c2a25; border-radius: 10px; color: #eeeae3; font-size: .86rem; font-weight: 700; text-decoration: none; }
   .drills a:hover { border-color: #2d6b3d; background: #111a13; }
   .drills a:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 2px; }
+  .drills a.prove { border-color: #2d6b3d; color: #8ce8a6; }
   .premium { padding: 1px 6px; border-radius: 999px; border: 1px solid #5c4a17; color: #f2c94c; font-size: .62rem; font-weight: 900; }
   .none { color: #6f6b64; font-size: .84rem; }
 </style>

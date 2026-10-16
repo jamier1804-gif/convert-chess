@@ -33,6 +33,7 @@
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { recordActivity, type ActivityResult } from '$lib/journey/activity';
   import { skillForLesson } from '$lib/levels';
+  import { SKILL_SESSION_SIZE } from '$lib/limits';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -916,6 +917,9 @@
                 <span class="chip-skill">{journeySkill.skill.name} · {skillLessonsDone >= journeySkill.skill.lessons.length ? 'Practising' : `${skillLessonsDone} of ${journeySkill.skill.lessons.length} lessons`}</span>
               {/if}
             </div>
+            {#if journeySkill?.skill.examTheme}
+              <a class="reward-prove" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_prove_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Prove it: win {SKILL_SESSION_SIZE} positions against a perfect opponent →</a>
+            {/if}
             {#if !$currentUser}<p class="reward-note">Sign in to keep XP and a training streak.</p>{/if}
           </div>
           <div class="bubble bubble-complete">
@@ -1409,6 +1413,8 @@
   .chip-streak { background: #3a2a12; color: #ffc46b; }
   .chip-streak svg { width: 13px; height: 13px; fill: currentColor; }
   .chip-skill { background: #1c3a26; color: #cfeedd; }
+  .reward-prove { color: #8ce8a6; font-size: .86rem; font-weight: 800; text-decoration: none; }
+  .reward-prove:hover { text-decoration: underline; }
   .reward-note { margin: 0; color: #a8a49c; font-size: .8rem; }
   @keyframes reward-in { from { opacity: 0; transform: translateY(6px); } }
   @keyframes xp-pop { from { opacity: 0; transform: scale(.6); } }

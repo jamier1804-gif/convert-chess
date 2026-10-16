@@ -46,7 +46,8 @@
   $: feedback = examFeedback(skills ?? [], skillName);
   $: misses = positions.filter((position) => results[position.index] && !results[position.index]!.passed);
   $: firstWeak = feedback.weak.length ? level.skills.find((skill) => skill.id === feedback.weak[0].skillId) : null;
-  $: practiseHref = firstWeak?.lessons.find((lesson) => lesson.practiceHref)?.practiceHref ?? firstWeak?.lessons[0]?.href ?? '/journey';
+  // Graded practice of the weakest skill feeds straight back into mastering it.
+  $: practiseHref = firstWeak ? `/practice/skill/${firstWeak.id}` : '/journey';
   $: journeyHref = score?.passed && data.next ? `/journey#chapter-${data.next.id}` : `/journey#chapter-${level.id}`;
 
   const GOAL_TEXT = { win: 'to win', draw: 'to hold the draw', mate: 'to checkmate', promote: 'to win', 'win-pawn': 'to win' } as const;

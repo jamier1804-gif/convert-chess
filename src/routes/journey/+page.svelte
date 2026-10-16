@@ -86,7 +86,7 @@
   $: totals = journeyTotals(journey);
   $: focusChapter = journey.chapters.find((chapter) => chapter.level.id === journey.focusLevel)!;
   $: focusDone = focusChapter.skills.filter((skill) => skill.status.state !== 'not_started' && skill.status.state !== 'learning').length;
-  $: recommendedSkillId = journey.next.kind === 'lesson' || journey.next.kind === 'resume' || journey.next.kind === 'review' ? journey.next.skillId : null;
+  $: recommendedSkillId = journey.next.kind === 'lesson' || journey.next.kind === 'resume' || journey.next.kind === 'review' || journey.next.kind === 'prove' ? journey.next.skillId : null;
   $: recommendedExam = journey.next.kind === 'exam' ? journey.next.levelId : null;
 
   // ── Next action copy ───────────────────────────────────────────────────
@@ -101,7 +101,8 @@
     const next = journey.next;
     if (next.kind === 'resume') return { eyebrow: `Level ${levelById(next.levelId)?.label} · ${skillName(next.skillId)}`, title: lessonTitle(next.href), body: 'Pick up where you left off.', cta: 'Continue lesson', href: next.href };
     if (next.kind === 'lesson') return { eyebrow: `Level ${levelById(next.levelId)?.label} · Next skill`, title: skillName(next.skillId), body: lessonTitle(next.href), cta: 'Start lesson', href: next.href };
-    if (next.kind === 'review') return { eyebrow: `Level ${levelById(next.levelId)?.label} · Review`, title: skillName(next.skillId), body: 'Your recent attempts slipped. Refresh the idea.', cta: 'Review', href: next.href };
+    if (next.kind === 'review') return { eyebrow: `Level ${levelById(next.levelId)?.label} · Review`, title: skillName(next.skillId), body: 'Your recent attempts slipped. A short round brings it back.', cta: 'Review it', href: next.href };
+    if (next.kind === 'prove') return { eyebrow: `Level ${levelById(next.levelId)?.label} · Prove it`, title: skillName(next.skillId), body: 'You’ve learned it. Now win a few positions against a perfect opponent.', cta: 'Prove it', href: next.href };
     if (next.kind === 'exam') return { eyebrow: `Level ${levelById(next.levelId)?.label} · Milestone`, title: `Level ${levelById(next.levelId)?.label} exam`, body: `Prove it: ${EXAM_PASS_MARK} of ${EXAM_SIZE} positions against a perfect opponent.`, cta: 'Take the exam', href: next.href };
     return null;
   })();
@@ -284,7 +285,7 @@
               <SkillNode
                 {skill}
                 recommended={skill.id === recommendedSkillId}
-                cue={journey.next.kind === 'resume' ? 'Continue' : journey.next.kind === 'review' ? 'Review' : 'Start'}
+                cue={journey.next.kind === 'resume' ? 'Continue' : journey.next.kind === 'review' ? 'Review' : journey.next.kind === 'prove' ? 'Prove it' : 'Start'}
                 premium={skill.premiumOnly && $tierState.loaded}
                 on:open={(event) => openSheet(event.detail)}
               />

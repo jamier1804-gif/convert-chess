@@ -1,0 +1,178 @@
+<script lang="ts">
+  import { tick } from 'svelte';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
+  import type { SessionPosition } from '$lib/components/session/types';
+  import { authedFetch } from '$lib/authedFetch';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { unlockAudio } from '$lib/sound';
+  import { track } from '$lib/analytics';
+  import { recordActivity, type ActivityResult } from '$lib/journey/activity';
+  import { fetchServerJourney } from '$lib/journey/loader';
+  import { MASTERY_RULES } from '$lib/journey/config';
+  import { SKILL_STATE_LABEL, skillStatus, type SkillStatus } from '$lib/journey/mastery';
+  import type { ExamPositionResult } from '$lib/exam';
+  import { SKILL_SESSION_SIZE } from '$lib/limits';
+
+  export let data: {
+    skill: { id: string; name: string; practisable: boolean };
+    level: { id: number; label: string; name: string };
+    lessons: { title: string; href: string }[];
+  };
+
+  type Phase = 'intro' | 'starting' | 'playing' | 'summary' | 'unavailable';
+  let phase: Phase = 'intro';
+  let sessionId: string | null = null;
+  let positions: SessionPosition[] = [];
+  let results: (ExamPositionResult | null)[] = [];
+  let reward: ActivityResult | null = null;
+  let status: SkillStatus | null = null;
+  let error = '';
+  let heading: HTMLHeadingElement;
+
+  $: solved = results.filter((result) => result?.passed).length;
+  $: journeyHref = `/journey#chapter-${data.level.id}`;
+
+  async function show(next: Phase) {
+    phase = next;
+    await tick();
+    heading?.focus();
+  }
+
+  async function start() {
+    unlockAudio();
+    phase = 'starting';
+    error = '';
+    const response = await authedFetch('/api/journey/skill', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skillId: data.skill.id }),
+    }).catch(() => null);
+    if (!response?.ok) {
+      const body = await response?.json().catch(() => null);
+      error = body?.error === 'skill_sessions_used'
+        ? `You’ve used today’s ${body.limit} free practice sessions. Premium practises without a daily limit; or come back tomorrow.`
+        : 'Practice couldn’t start just now. Please try again in a minute.';
+      phase = 'intro';
+      return;
+    }
+    const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
+    sessionId = body.sessionId;
+    positions = body.positions;
+    results = positions.map(() => null);
+    reward = null;
+    status = null;
+    track('skill_practice_started', { skill: data.skill.id });
+    phase = 'playing';
+  }
+
+  async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
+    results = event.detail.results;
+    track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length });
+    void show('summary');
+    if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
+    const server = await fetchServerJourney();
+    status = skillStatus({
+      lessonsTotal: 0, lessonsDone: 0, measurable: true,
+      evidence: server.evidence.filter((item) => item.skillId === data.skill.id),
+    });
+  }
+</script>
+
+<svelte:head>
+  <title>Practise {data.skill.name} — ConvertChess</title>
+  <meta name="description" content={`Prove your ${data.skill.name.toLowerCase()} technique on positions checked against the tablebase.`} />
+</svelte:head>
+
+<div class="page">
+  <Navbar showStreakAndProfile={true} mobileTitle={data.skill.name} mobileBackHref={journeyHref} />
+
+  {#if phase === 'playing' && sessionId}
+    <SessionPlayer
+      {sessionId}
+      {positions}
+      {results}
+      title={`Prove it · ${data.skill.name}`}
+      skillName={() => data.skill.name}
+      on:done={onDone}
+      on:unavailable={() => (phase = 'unavailable')}
+    />
+  {:else}
+    <main class="wrap">
+      <section class="card">
+        <span class="eyebrow">Level {data.level.label} · {data.level.name}</span>
+        {#if !data.skill.practisable}
+          <h1 bind:this={heading} tabindex="-1">{data.skill.name}</h1>
+          <p>Graded practice positions for this skill are still being built and checked against the tablebase, so it can’t be proved yet. Its lessons are ready:</p>
+          <ul class="lessons">{#each data.lessons as lesson}<li><a href={lesson.href}>{lesson.title} →</a></li>{/each}</ul>
+          <a class="primary link" href={journeyHref}>Back to the journey</a>
+        {:else if phase === 'intro' || phase === 'starting'}
+          <h1 bind:this={heading} tabindex="-1">Prove it: {data.skill.name}</h1>
+          <p>{SKILL_SESSION_SIZE} positions against an opponent that never makes a mistake. Every different position you solve counts towards mastering the skill ({MASTERY_RULES.distinctPositionsToMaster} to master).</p>
+          {#if error}<p class="error" role="alert">{error}</p>{/if}
+          <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing positions…' : 'Start'}</button>
+          {#if data.lessons.length}<a class="secondary link" href={data.lessons[0].href}>Review the lesson first</a>{/if}
+          {#if !$currentUser}<p class="guest">Sign in to keep your progress on every device. <button class="inline" on:click={() => showSignInModal()}>Sign in</button></p>{/if}
+        {:else if phase === 'unavailable'}
+          <h1 bind:this={heading} tabindex="-1">Practice isn’t available right now</h1>
+          <p>We couldn’t reach the server. Nothing was lost; try again in a minute.</p>
+          <a class="primary link" href={journeyHref}>Back to the journey</a>
+        {:else if phase === 'summary'}
+          <h1 bind:this={heading} tabindex="-1">{solved}/{positions.length} solved</h1>
+          {#if reward && (reward.awarded > 0 || reward.current > 0)}
+            <div class="chips">
+              {#if reward.awarded > 0}<span class="chip-xp">+{reward.awarded} XP</span>{/if}
+              {#if reward.current > 0}<span class="chip-streak">{reward.current}-day streak</span>{/if}
+            </div>
+          {/if}
+          {#if status}
+            <div class="mastery" class:mastered={status.state === 'mastered'} class:review={status.state === 'needs_review'}>
+              <strong>{data.skill.name} · {SKILL_STATE_LABEL[status.state]}</strong>
+              <div class="bar" role="progressbar" aria-label="Positions proved towards mastery" aria-valuemin="0" aria-valuemax={MASTERY_RULES.distinctPositionsToMaster} aria-valuenow={Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)}>
+                <span style:width={`${Math.min(1, status.distinctSolved / MASTERY_RULES.distinctPositionsToMaster) * 100}%`}></span>
+              </div>
+              <span class="sub">
+                {#if status.state === 'mastered'}Proved on {status.distinctSolved} different positions.
+                {:else if status.state === 'needs_review'}Recent attempts slipped. Another round will bring it back.
+                {:else}{Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)} of {MASTERY_RULES.distinctPositionsToMaster} different positions proved.{/if}
+              </span>
+            </div>
+          {/if}
+          <a class="primary link" href={journeyHref}>Continue journey</a>
+          <button class="secondary" on:click={start}>Practise again</button>
+        {/if}
+      </section>
+    </main>
+  {/if}
+</div>
+
+<style>
+  .page { min-height: 100vh; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
+  .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
+  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 520px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
+  .eyebrow { color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(1.5rem, 4.4vw, 2rem); letter-spacing: -.02em; line-height: 1.12; outline: none; }
+  p { margin: 0; color: #b7b2a9; line-height: 1.55; }
+  .lessons { margin: 0; padding-left: 18px; }
+  .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
+  .error { color: #f98b8b; }
+  .guest { color: #82d99a; font-size: .86rem; }
+  .inline { padding: 0; border: 0; background: none; color: #62db84; font: inherit; font-weight: 900; text-decoration: underline; cursor: pointer; }
+  .chips { display: flex; gap: 6px; }
+  .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
+  .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
+  .mastery { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid #2d6b3d; border-radius: 14px; background: #111a13; }
+  .mastery.mastered { border-color: #5c4a17; background: #1c170b; }
+  .mastery.review { border-color: #5a4520; }
+  .mastery strong { color: #f5f3ee; }
+  .bar { height: 8px; border-radius: 999px; background: #1f1e1a; overflow: hidden; }
+  .bar span { display: block; height: 100%; background: #62db84; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+  .mastered .bar span { background: #f2c94c; }
+  .sub { color: #a8a49c; font-size: .84rem; }
+  .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
+  .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
+  .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
+  .primary:disabled { opacity: .7; cursor: progress; }
+  .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
+  .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .link { display: block; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+</style>

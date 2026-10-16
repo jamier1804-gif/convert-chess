@@ -11,7 +11,7 @@
 
 <svelte:head>
   <title>How it works — ConvertChess</title>
-  <meta name="description" content="Learn a technique, test it without guidance, then prove you can play it against an engine that fights back — the ConvertChess training loop, explained." />
+  <meta name="description" content="How ConvertChess works: find your endgame level, learn and prove each skill against a perfect opponent, pass level exams, and keep it sharp with a daily workout." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} backHref="/" backLabel="Home" />
@@ -20,7 +20,7 @@
   <header class="intro">
     <span class="connect-eyebrow">How it works</span>
     <h1>Knowing a technique isn't the same as being able to play it.</h1>
-    <p>You learn the technique through the courses, practise it under pressure in the training games, then replay the endgames you let slip in your own games.</p>
+    <p>ConvertChess is one journey through the endgames each level needs. You learn a technique by playing it, prove it on positions you haven’t seen, and come back to it before it fades.</p>
   </header>
 
   <HowItWorksSteps />
@@ -42,9 +42,9 @@
   <section class="final-cta">
     <a
       class="final-cta-btn"
-      href="/practice"
-      on:click={() => track('primary_cta_clicked', { cta: 'start_training', source: 'how_it_works' })}
-    >Start training free →</a>
+      href="/onboarding"
+      on:click={() => track('primary_cta_clicked', { cta: 'find_my_level', source: 'how_it_works' })}
+    >Find my level →</a>
   </section>
   <Footer />
 </div>

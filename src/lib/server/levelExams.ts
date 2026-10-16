@@ -29,9 +29,10 @@ export interface ExamOwner { userId: string | null; guestHash: string | null }
 /**
  * Every graded run of validated positions is a row in level_exams. Only
  * `exam` rows are level exams (they feed level_progress); `placement` and
- * `workout` share the grading but never award a level.
+ * `workout` and `skill` (one skill's "Prove it") share the grading but
+ * never award a level.
  */
-export type SessionKind = 'exam' | 'placement' | 'workout';
+export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill';
 
 export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
 

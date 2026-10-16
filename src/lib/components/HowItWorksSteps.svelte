@@ -3,31 +3,38 @@
   const STEPS: Step[] = [
     {
       n: '01',
-      title: 'Guided endgame lessons',
-      body: "Learn the endgame techniques that actually decide games — pawn endings, rook endings, the Lucena and Philidor positions, minor-piece endings, and more — one step at a time.",
-      href: '/journey',
-      linkLabel: 'See the lessons',
+      title: 'Find your level',
+      body: 'Tell us roughly how you play, or take a short placement check. You start at the level that fits, and every chapter stays open.',
+      href: '/onboarding',
+      linkLabel: 'Find my level',
     },
     {
       n: '02',
-      title: '5 training games',
-      body: 'Put what you learned under pressure: convert a winning position, hold a drawn one, mate a defending king, spot a blunder, solve puzzles against the clock.',
-      href: '/practice',
-      linkLabel: 'See the training modes',
+      title: 'Learn and prove each skill',
+      body: 'Each level is a handful of skills, from queen mates to the Lucena and Philidor. Learn one in a short interactive lesson, then prove it on fresh positions against a perfect opponent.',
+      href: '/journey',
+      linkLabel: 'See the journey',
     },
     {
       n: '03',
-      title: 'Your profile',
-      body: "Your games reveal the endgame topic costing you most. Train it through a changing mix of drills, then rescan as you play new games.",
-      href: '/profile',
-      linkLabel: 'See your profile',
+      title: 'Pass the level exam',
+      body: 'Ten positions, eight to pass. Clear it to earn the level’s badge; miss and you’ll see exactly which skills to work on.',
+      href: '/levels',
+      linkLabel: 'See the levels',
+    },
+    {
+      n: '04',
+      title: 'Keep it sharp',
+      body: 'A five-minute daily workout brings back what slipped and what’s due for review. Five training modes are there whenever you want more.',
+      href: '/practice',
+      linkLabel: 'See Practice',
     },
   ];
 </script>
 
 <section class="steps">
   <div class="steps-head">
-    <h2>Learn it, prove it, fix what's actually holding you back.</h2>
+    <h2>Learn it, prove it, keep it.</h2>
   </div>
   <ol class="steps-grid">
     {#each STEPS as s, i (s.title)}
@@ -47,7 +54,7 @@
   .steps-head { text-align: center; max-width: 620px; margin: 0 auto 24px; }
   .steps-head h2 { margin: 0; color: #f2f0ec; font-size: clamp(1.5rem, 2.6vw, 1.9rem); font-weight: 900; letter-spacing: -0.02em; }
 
-  .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
   .step {
     position: relative; padding: 22px 20px; border-radius: 16px;
     border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);

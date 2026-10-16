@@ -65,6 +65,7 @@ export type NextAction =
   | { kind: 'resume'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'lesson'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'review'; levelId: LevelId; skillId: string; href: string }
+  | { kind: 'prove'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'exam'; levelId: LevelId; href: string }
   | { kind: 'graduated' };
 
@@ -79,6 +80,7 @@ export interface Journey {
 export const lessonHref = (courseId: string, lessonId: string) => `/courses/${courseId}/${lessonId}/learn`;
 export const examHref = (levelId: LevelId) => `/levels/${levelId}/exam`;
 export const lessonKey = (courseId: string, lessonId: string) => `${courseId}.${lessonId}`;
+export const skillPracticeHref = (skillId: string) => `/practice/skill/${skillId}`;
 
 /** `/courses/c/l/learn` -> `c.l`, or null for anything else. */
 export function lessonKeyFromHref(href: string | null): string | null {
@@ -131,10 +133,13 @@ function defaultFocus(chapters: JourneyChapter[]): LevelId {
 function nextInChapter(chapter: JourneyChapter): NextAction | null {
   const levelId = chapter.level.id;
   const review = chapter.skills.find((skill) => skill.status.state === 'needs_review');
-  if (review) return { kind: 'review', levelId, skillId: review.id, href: review.href };
+  if (review) return { kind: 'review', levelId, skillId: review.id, href: skillPracticeHref(review.id) };
   // Free players are pointed at lessons they can open; Premium-only skills stay on the path but aren't pushed.
   const unlearned = chapter.skills.find((skill) => !skill.premiumOnly && (skill.status.state === 'not_started' || skill.status.state === 'learning'));
   if (unlearned) return { kind: 'lesson', levelId, skillId: unlearned.id, href: unlearned.href };
+  // Learned but never tried on graded positions: prove it once before the exam.
+  const untried = chapter.skills.find((skill) => skill.status.measurable && skill.status.attempts === 0 && skill.status.lessonsDone > 0);
+  if (untried) return { kind: 'prove', levelId, skillId: untried.id, href: skillPracticeHref(untried.id) };
   if (chapter.level.examLive && !chapter.cleared) return { kind: 'exam', levelId, href: examHref(levelId) };
   return null;
 }

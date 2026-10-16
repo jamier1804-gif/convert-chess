@@ -13,7 +13,7 @@ const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
 
-export type RewardKind = 'lesson' | 'challenge' | 'exam_pass' | 'workout' | 'day';
+export type RewardKind = 'lesson' | 'challenge' | 'exam_pass' | 'workout' | 'skill' | 'day';
 
 export interface RewardEvent {
   key: string;
@@ -28,6 +28,7 @@ export const rewardKeys = {
   challenge: (courseId: string, lessonId: string) => `challenge:${courseId}.${lessonId}`,
   examPass: (level: number) => `exam_pass:${level}`,
   workout: (localDate: string) => `workout:${localDate}`,
+  skill: (skillId: string, localDate: string) => `skill:${skillId}:${localDate}`,
   day: (localDate: string) => `day:${localDate}`,
 };
 

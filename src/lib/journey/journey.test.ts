@@ -109,13 +109,16 @@ describe('buildJourney', () => {
     expect(journey.focusLevel).toBe(1600);
   });
 
-  it('offers the exam once a chapter has been learned', () => {
-    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1000)) }));
-    expect(journey.next).toEqual({ kind: 'exam', levelId: 1000, href: '/levels/1000/exam' });
+  it('after the lessons, asks to prove each skill once, then offers the exam', () => {
+    const learned = inputs({ completedLessons: new Set(allLessonKeys(1000)) });
+    expect(buildJourney(learned).next).toEqual({ kind: 'prove', levelId: 1000, skillId: 'queen-mate', href: '/practice/skill/queen-mate' });
+    const tried = ['queen-mate', 'rook-mate', 'ladder-mates'].map((id, i) => attempt(id, `${id}-1`, i !== 1, i));
+    expect(buildJourney({ ...learned, evidence: tried }).next).toEqual({ kind: 'exam', levelId: 1000, href: '/levels/1000/exam' });
   });
 
   it('a failed exam leaves the chapter uncleared and offers it again', () => {
-    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1400)), focusLevel: 1400, exams: new Map([[1400, failed]]) }));
+    const evidence = ['kp-draws', 'king-manoeuvres', 'pawn-play', 'queen-vs-pawn'].map((id, i) => attempt(id, `${id}-x`, false, i));
+    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1400)), focusLevel: 1400, exams: new Map([[1400, failed]]), evidence }));
     expect(journey.chapters.find((c) => c.level.id === 1400)!.cleared).toBe(false);
     expect(journey.next).toMatchObject({ kind: 'exam', levelId: 1400 });
   });
@@ -162,8 +165,8 @@ describe('buildJourney', () => {
     const chapter = journey.chapters.find((c) => c.level.id === 1000)!;
     expect(chapter.skills.find((s) => s.id === 'rook-mate')!.premiumOnly).toBe(true);
     expect(chapter.skills).toHaveLength(3);
-    // Nothing else free to learn here, so the free exam is the next step.
-    expect(journey.next).toMatchObject({ kind: 'exam', levelId: 1000 });
+    // Nothing else free to learn here: prove the free skill (free practice), then the free exam.
+    expect(journey.next).toMatchObject({ kind: 'prove', skillId: 'queen-mate' });
   });
 
   it('puts a skill needing review ahead of new lessons', () => {
@@ -172,6 +175,6 @@ describe('buildJourney', () => {
       ...['d', 'e', 'f'].map((id, i) => attempt('opposition', id, false, 10 + i)),
     ];
     const journey = buildJourney(inputs({ focusLevel: 1200, evidence }));
-    expect(journey.next).toMatchObject({ kind: 'review', skillId: 'opposition' });
+    expect(journey.next).toMatchObject({ kind: 'review', skillId: 'opposition', href: '/practice/skill/opposition' });
   });
 });

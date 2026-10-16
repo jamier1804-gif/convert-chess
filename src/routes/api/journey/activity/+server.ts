@@ -50,6 +50,9 @@ export const POST: RequestHandler = async ({ request }) => {
       if (session.kind === 'workout') {
         events.push({ key: rewardKeys.workout(localDate), kind: 'workout', amount: XP_REWARDS.workout, localDate });
       }
+      // Practising one skill pays once per skill per day, so repeating it can't farm XP.
+      const skillId = session.kind === 'skill' ? session.positions[0]?.skillId : null;
+      if (skillId) events.push({ key: rewardKeys.skill(skillId, localDate), kind: 'skill', amount: XP_REWARDS.skill, localDate });
       break;
     }
     case 'practice':

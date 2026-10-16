@@ -17,6 +17,8 @@ export const XP_REWARDS = {
   examPass: 100,
   /** The daily workout, once per day. */
   workout: 40,
+  /** A skill practice session, once per skill per day. */
+  skill: 10,
 } as const;
 
 /** Achievement threshold for the training-streak badge. */
