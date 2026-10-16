@@ -20,8 +20,15 @@ describe('the ladder', () => {
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('1000 to 1600 have live exams for now', () => {
-    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1200, 1400, 1600]);
+  it('every level up to 1800 has a live exam; 2000+ has none yet', () => {
+    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1200, 1400, 1600, 1800]);
+  });
+
+  it('1800 is five corresponding-squares and five queen-against-pawn positions', () => {
+    expect(examPlan(levelById(1800)!)).toEqual([
+      { theme: 'corresponding-squares', skillId: 'corresponding-squares', count: 5 },
+      { theme: 'queen-vs-pawn-draw', skillId: 'queen-vs-pawn-draws', count: 5 },
+    ]);
   });
 
   it('1400 splits its exam across all four skills', () => {

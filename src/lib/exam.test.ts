@@ -118,7 +118,8 @@ describe('placement', () => {
     expect(examToOffer(1000)).toBe(1000);
     expect(examToOffer(1200)).toBe(1200);
     expect(examToOffer(1400)).toBe(1400);
-    expect(examToOffer(1800)).toBe(1600);
+    expect(examToOffer(1800)).toBe(1800);
+    expect(examToOffer(2000)).toBe(1800);
     expect(examToOffer(null)).toBe(1000);
   });
 });

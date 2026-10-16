@@ -25,6 +25,7 @@ export type PracticeThemeId =
   | 'queen-mate' | 'rook-mate' | 'ladder-mate'
   | 'square' | 'opposition' | 'passed-pawn' | 'pawn-race'
   | 'kp-draw' | 'king-manoeuvre' | 'pawn-majority' | 'queen-vs-pawn'
+  | 'corresponding-squares' | 'queen-vs-pawn-draw'
   | 'lucena' | 'philidor';
 
 const MATE_BRIEF = 'Checkmate their king. Don’t stalemate it, and don’t leave a piece hanging.';
@@ -128,6 +129,24 @@ export const PRACTICE_THEMES: Record<PracticeThemeId, PracticeTheme> = {
     courseId: 'queen-vs-pawn-endgames',
     lessonId: 'queen-pawn-1',
     brief: 'Stop the pawn: force their king in front of it, bring your king closer, and win the pawn.',
+  },
+  'corresponding-squares': {
+    id: 'corresponding-squares',
+    name: 'Corresponding squares',
+    goal: 'promote',
+    level: 1800,
+    courseId: 'advanced-pawn-endgames',
+    lessonId: 'corresponding-squares-1',
+    brief: 'Only one or two king moves keep it here. Work out which squares answer which.',
+  },
+  'queen-vs-pawn-draw': {
+    id: 'queen-vs-pawn-draw',
+    name: 'Queen against rook and bishop pawns',
+    goal: 'win-pawn',
+    level: 1800,
+    courseId: 'queen-vs-pawn-endgames',
+    lessonId: 'queen-rook-pawn-1',
+    brief: 'Rook and bishop pawns on the seventh can draw against a queen. Hold it, or win when your king is close enough.',
   },
   lucena: {
     id: 'lucena',

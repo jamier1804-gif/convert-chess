@@ -150,14 +150,15 @@ export const LEVELS: readonly Level[] = [
     name: 'Advanced conversion',
     summary: 'Corresponding squares and the queen-against-pawn endings that are draws.',
     skills: [
-      { id: 'corresponding-squares', name: 'Corresponding squares', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')] },
+      { id: 'corresponding-squares', name: 'Corresponding squares', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
       {
         id: 'queen-vs-pawn-draws',
         name: 'Queen against rook and bishop pawns',
         lessons: [lesson('queen-vs-pawn-endgames', 'queen-rook-pawn-1'), lesson('queen-vs-pawn-endgames', 'queen-bishop-pawn-1')],
+        examTheme: 'queen-vs-pawn-draw',
       },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 2000,
