@@ -234,3 +234,12 @@ export function skillById(skillId: string): { level: Level; skill: LevelSkill } 
   }
   return null;
 }
+
+/** The skill (and level) a lesson belongs to in the journey. */
+export function skillForLesson(courseId: string, lessonId: string): { level: Level; skill: LevelSkill } | null {
+  for (const level of LEVELS) {
+    const skill = level.skills.find((candidate) => candidate.lessons.some((ref) => ref.courseId === courseId && ref.lessonId === lessonId));
+    if (skill) return { level, skill };
+  }
+  return null;
+}

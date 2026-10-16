@@ -31,6 +31,8 @@
   import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
+  import { recordActivity, type ActivityResult } from '$lib/journey/activity';
+  import { skillForLesson } from '$lib/levels';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -130,7 +132,6 @@
   // Set when this lesson has a Lesson Challenge; the completion screen then
   // offers it as an optional extra next to the usual next-lesson button.
   let practiceHref: string | null = null;
-  let practiceUnlocked = false;
   let lucenaMastery: { mastered: number | null; total: number } | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -212,7 +213,7 @@
         // even while the player is actually sitting on the last example.
         const progressLineId = line.sequenceId ?? lineId;
         markLearnComplete(courseId, progressLineId);
-        practiceUnlocked = true;
+        void recordActivity({ kind: 'lesson', courseId, lessonId: progressLineId }).then((result) => { reward = result; });
         const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
@@ -478,6 +479,14 @@
 
   $: freeContinue = showPremiumOffer && nextLineLocked && nextFree ? nextFree : null;
 
+  // Where this lesson sits in the Endgame Journey, for the completion screen.
+  let reward: ActivityResult | null = null;
+  $: journeySkill = skillForLesson(courseId, line?.sequenceId ?? lineId);
+  $: skillLessonsDone = phase === 'complete' && journeySkill
+    ? journeySkill.skill.lessons.filter((ref) => (ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || !!readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt).length
+    : 0;
+  $: journeyHref = journeySkill ? `/journey#chapter-${journeySkill.level.id}` : '/journey';
+
   function premiumOfferClicked() {
     countStep('premium_offer_clicked');
     track('premium_offer_clicked', { source: 'lesson_complete', course_id: courseId, line_id: line?.sequenceId ?? lineId, authenticated: !!$currentUser });
@@ -607,7 +616,6 @@
         practiceHref = data.lucenaPracticeEnabled
           ? `/courses/${courseId}/${requestedLineId}/practise`
           : `/courses/${courseId}/${requestedLineId}/practice`;
-        practiceUnlocked = !!readLineProgress(courseId, requestedLineId).learnCompletedAt;
       }
       void loadCopyOverrides();
       const initialLine = course?.lines.find((l) => l.id === lineId) ?? null;
@@ -676,10 +684,7 @@
   // level" need that entry id even while `line` is sitting on the last
   // example, so resolve through sequenceId rather than line.id directly.
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
-  $: nextLine = currentLineIndex >= 0 ? learnLines[currentLineIndex + 1] ?? null : null;
   $: courseLibraryHref = data.course.trackId ? `/#${data.course.trackId}` : '/#courses';
-  $: nextHref = nextLine ? `/courses/${courseId}/${nextLine.id}/learn` : courseLibraryHref;
-  $: nextLabel = nextLine ? 'Next lesson' : 'Back to courses';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   // Each count names itself: which example of the lesson, and how many of
   // this example's moves are played.
@@ -760,7 +765,7 @@
   <Navbar
     showStreakAndProfile={true}
     mobileTitle={line?.name ?? data.lesson.title}
-    mobileBackHref={courseLibraryHref}
+    mobileBackHref={journeyHref}
   />
 
   {#if phase === 'loading'}
@@ -850,11 +855,7 @@
         {#if practiceHref}
           <div class="mode-switch" aria-label="Lesson mode">
             <span class="active" aria-current="page">Learn</span>
-            {#if practiceUnlocked}
-              <a href={practiceHref}>Practice</a>
-            {:else}
-              <span class="locked" title="Complete the lesson to unlock practice">Practice&nbsp; 🔒</span>
-            {/if}
+            <a href={practiceHref}>Practice</a>
           </div>
         {/if}
         {#if data.lucenaPracticeEnabled}
@@ -901,16 +902,31 @@
             <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
           </div>
         {:else if phase === 'complete'}
+          <div class="reward-card" role="status">
+            <span class="reward-eyebrow">Lesson complete</span>
+            <strong class="reward-title">{data.lesson.title}</strong>
+            <div class="reward-chips">
+              {#if reward && reward.awarded > 0}
+                <span class="chip-xp">+{reward.awarded} XP</span>
+              {/if}
+              {#if reward && reward.current > 0}
+                <span class="chip-streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.5 11.5 5 12 2Z" /></svg>{reward.current}-day streak</span>
+              {/if}
+              {#if journeySkill}
+                <span class="chip-skill">{journeySkill.skill.name} · {skillLessonsDone >= journeySkill.skill.lessons.length ? 'Practising' : `${skillLessonsDone} of ${journeySkill.skill.lessons.length} lessons`}</span>
+              {/if}
+            </div>
+            {#if !$currentUser}<p class="reward-note">Sign in to keep XP and a training streak.</p>{/if}
+          </div>
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              <strong>Lesson {currentLineIndex + 1} complete!</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}
             </div>
           </div>
           {#if practiceHref}
-            <a class="btn btn-practice" href={practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Practice what you learned →</a>
+            <a class="btn btn-practice" href={practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Practise what you learned →</a>
           {/if}
           {#if showPremiumOffer}
             <div class="premium-offer">
@@ -926,15 +942,15 @@
             </div>
           {/if}
           <div class="lesson-footer-actions">
+            <!-- The journey picks the next step (lesson, review or exam) from all progress. -->
+            <a class="btn {showPremiumOffer ? 'btn-ghost' : 'btn-primary'}" href={journeyHref} on:click={() => track('lesson_continue_journey', { courseId, lineId: line?.sequenceId ?? lineId })}>Continue journey →</a>
+            {#if freeContinue}
+              <!-- The next lesson uses the same dynamic route component. Force a
+                   fresh mount so its captured line id and chess engine reset. -->
+              <a class="btn btn-ghost" href={freeContinue.href} data-sveltekit-reload>Next free lesson →</a>
+            {/if}
             {#if !$currentUser}
-              <button class="btn {showPremiumOffer ? 'btn-ghost' : 'btn-primary'}" on:click={promptSaveProgress}>Save my progress for free</button>
-              <a class="btn btn-ghost" href={freeContinue?.href ?? nextHref} data-sveltekit-reload>{freeContinue ? 'Next free lesson' : 'Keep learning'}</a>
-            {:else if showPremiumOffer}
-              <a class="btn btn-ghost" href={freeContinue?.href ?? nextHref} data-sveltekit-reload>{freeContinue ? 'Next free lesson' : nextLabel} →</a>
-            {:else}
-            <!-- The next lesson uses the same dynamic route component. Force a
-                 fresh mount so its captured line id and chess engine reset. -->
-              <a class="btn btn-primary" href={nextHref} data-sveltekit-reload>{nextLabel} →</a>
+              <button class="btn btn-ghost" on:click={promptSaveProgress}>Save my progress for free</button>
             {/if}
           </div>
         {:else if phase === 'stage-break'}
@@ -1138,7 +1154,6 @@
   .mode-switch a, .mode-switch span { padding: 9px 12px; border-radius: 8px; color: #918e87; font-size: 0.84rem; font-weight: 850; text-align: center; text-decoration: none; }
   .mode-switch a:hover { color: #dedbd4; background: #292824; }
   .mode-switch .active { color: #07150a; background: #62db84; }
-  .mode-switch .locked { color: #68655f; cursor: not-allowed; }
   .lucena-practise { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #315a39;border-radius:12px;background:#111a12; }
   .lucena-practise div { display:flex;min-width:0;flex-direction:column;gap:3px; }
   .lucena-practise strong { color:#e8e5de;font-size:.86rem; }
@@ -1384,4 +1399,18 @@
     color: #e9f6ec; font-size: 1rem; font-weight: 800;
   }
   .coach-play-pinned span { color: #43c76a; }
+
+  .reward-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid #2d6b3d; border-radius: 16px; background: radial-gradient(120% 140% at 100% 0%, #1a3322 0%, #111a13 60%); animation: reward-in .35s cubic-bezier(.2, .8, .2, 1); }
+  .reward-eyebrow { color: #8fd9a6; font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .reward-title { color: #f5f3ee; font-size: 1.3rem; line-height: 1.15; }
+  .reward-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .reward-chips span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 900; }
+  .chip-xp { background: #62db84; color: #07150a; animation: xp-pop .5s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .chip-streak { background: #3a2a12; color: #ffc46b; }
+  .chip-streak svg { width: 13px; height: 13px; fill: currentColor; }
+  .chip-skill { background: #1c3a26; color: #cfeedd; }
+  .reward-note { margin: 0; color: #a8a49c; font-size: .8rem; }
+  @keyframes reward-in { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes xp-pop { from { opacity: 0; transform: scale(.6); } }
+  @media (prefers-reduced-motion: reduce) { .reward-card, .chip-xp { animation: none; } }
 </style>

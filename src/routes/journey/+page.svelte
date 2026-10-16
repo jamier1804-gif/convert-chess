@@ -13,6 +13,7 @@
   import { goto } from '$app/navigation';
   import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { needsOnboarding } from '$lib/journey/profile';
+  import { loadStats, type ActivityResult } from '$lib/journey/activity';
   import { buildJourney, journeyTotals, lessonKeyFromHref, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
   import type { SkillEvidence } from '$lib/journey/mastery';
   import { LEVEL_DISCLAIMER, LEVELS, EXAM_PASS_MARK, EXAM_SIZE, levelById, type LevelId } from '$lib/levels';
@@ -32,6 +33,7 @@
   let loadedFor: string | null | undefined = undefined;
 
   let profileLoaded = false;
+  let stats: Omit<ActivityResult, 'awarded'> | null = null;
   let onboardingChecked = false;
 
   function readLocal() {
@@ -64,6 +66,8 @@
   $: if (!$authLoading && loadedFor !== ($currentUser?.id ?? null)) {
     loadedFor = $currentUser?.id ?? null;
     const user = $currentUser;
+    stats = null;
+    if (user) void loadStats().then((result) => { stats = result; });
     void Promise.all([
       (user ? claimGuestLevelsOnce(user.id) : Promise.resolve()).then(loadServer),
       loadProfile(!!user),
@@ -197,6 +201,15 @@
     <div class="focus-line">
       <span class="focus-level">Level {focusChapter.level.label}</span>
       <span class="focus-name">{focusChapter.level.name}</span>
+      {#if stats}
+        <span class="vitals">
+          <span class="streak" class:lit={stats.activeToday} title={stats.activeToday ? 'Trained today' : 'Train today to keep your streak'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.5 11.5 5 12 2Z" /></svg>
+            {stats.current}<span class="sr"> day streak{stats.activeToday ? ', trained today' : ''}</span>
+          </span>
+          <span class="xp">{stats.xp}<span class="unit"> XP</span></span>
+        </span>
+      {/if}
     </div>
     <div class="bar" role="progressbar" aria-label={`Level ${focusChapter.level.label} skills practised`} aria-valuemin="0" aria-valuemax={focusChapter.skills.length} aria-valuenow={focusDone}>
       <span style:width={`${focusChapter.skills.length ? (focusDone / focusChapter.skills.length) * 100 : 0}%`}></span>
@@ -309,6 +322,12 @@
   .focus-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .focus-level { color: #62db84; font-size: .78rem; font-weight: 950; letter-spacing: .12em; text-transform: uppercase; }
   .focus-name { color: #f5f3ee; font-size: 1.05rem; font-weight: 900; }
+  .vitals { display: inline-flex; gap: 6px; margin-left: auto; }
+  .vitals > span { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 999px; background: #1a1916; border: 1px solid #2c2a25; color: #b5b1a8; font-size: .8rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .streak svg { width: 14px; height: 14px; fill: #5f5b52; }
+  .streak.lit { color: #ffc46b; border-color: #5a3f14; }
+  .streak.lit svg { fill: #ffa53a; }
+  .xp .unit { color: #8f8b84; font-size: .7rem; }
   .bar { height: 10px; margin: 10px 0 14px; border-radius: 999px; background: #1f1e1a; overflow: hidden; }
   .bar span { display: block; height: 100%; border-radius: inherit; background: #62db84; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 14px; }

@@ -8,6 +8,7 @@
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
+  import { recordActivity, type ActivityResult } from '$lib/journey/activity';
   import { scoreExam, type ExamPositionResult, type ExamScore, type SkillScore } from '$lib/exam';
   import { EXAM_PASS_MARK, EXAM_SIZE, LEVEL_DISCLAIMER } from '$lib/levels';
 
@@ -30,6 +31,7 @@
   let results: (ExamPositionResult | null)[] = [];
   let score: ExamScore | null = null;
   let skills: SkillScore[] | null = null;
+  let reward: ActivityResult | null = null;
 
   $: skillName = (id: string) => level.skills.find((skill) => skill.id === id)?.name ?? id;
   $: weakSkills = (skills ?? []).filter((entry) => entry.passed < entry.total);
@@ -75,6 +77,7 @@
     skills = event.detail.skills;
     remember(null);
     if (score.complete) track('level_exam_finished', { level: level.id, score: score.score, passed: score.passed, perfect: score.perfect });
+    if (score.complete && examId) void recordActivity({ kind: 'session', sessionId: examId }).then((result) => { reward = result; });
     phase = 'summary';
   }
 
@@ -141,6 +144,7 @@
           <span class="eyebrow">Level {level.label} · {level.name}</span>
           <h1>{score.perfect ? `Gold: ${score.score}/${score.total}` : score.passed ? `Passed: ${score.score}/${score.total}` : `${score.score}/${score.total}. Not yet`}</h1>
           <p>{score.passed ? `Level ${level.label} cleared.` : `You need ${EXAM_PASS_MARK} to pass.`}</p>
+          {#if reward && reward.awarded > 0}<p class="xp">+{reward.awarded} XP</p>{/if}
           {#if skills}
             <ul class="plan">
               {#each skills as entry}
@@ -189,6 +193,7 @@
   .lessons{margin:0;padding-left:18px}
   .lessons a{color:#62db84;font-weight:800;text-decoration:none}
   .guest{color:#82d99a}
+  .xp{align-self:flex-start;padding:4px 10px;border-radius:999px;background:#62db84;color:#07150a;font-weight:900;font-size:.8rem}
   .disclaimer{color:#6f6b64;font-size:.74rem;line-height:1.5}
   .actions{display:flex;flex-direction:column;gap:9px}
   .primary,.secondary{box-sizing:border-box;width:100%;border:0;border-radius:12px;padding:14px 16px;font:inherit;font-weight:900;cursor:pointer;text-align:center}

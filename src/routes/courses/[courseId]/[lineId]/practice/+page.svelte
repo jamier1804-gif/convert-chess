@@ -20,6 +20,7 @@
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import { authedFetch } from '$lib/authedFetch';
   import { markChallengeComplete } from '$lib/courses/progress';
+  import { recordActivity } from '$lib/journey/activity';
   import { coachParagraphs } from '$lib/courses/coachCopy';
   import type { Side } from '$lib/courses/types';
   import {
@@ -467,6 +468,7 @@
     phase = 'summary';
     engine.disableUserMoves();
     markChallengeComplete(courseId, lessonId, summary.firstTry);
+    void recordActivity({ kind: 'challenge', courseId, lessonId });
     track('lesson_challenge_completed', {
       courseId, lineId: lessonId, firstTry: summary.firstTry, total: summary.total, run,
     });

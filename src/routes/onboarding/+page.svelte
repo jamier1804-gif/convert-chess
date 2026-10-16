@@ -13,6 +13,7 @@
   import { RATING_BANDS, RATING_SOURCES, recommendedStartLevel, type RatingSource, type RatingType } from '$lib/journey/startLevel';
   import { placementOutcome, type PlacementLevelResult, type PlacementOutcome } from '$lib/journey/placement';
   import { updateJourneyProfile } from '$lib/journey/profileStore';
+  import { recordActivity } from '$lib/journey/activity';
   import type { PlacementSummary } from '$lib/journey/profile';
   import { LEVEL_DISCLAIMER, levelById, levelsWithContent, skillById, topContentLevel, type LevelId } from '$lib/levels';
   import type { ExamPositionResult } from '$lib/exam';
@@ -126,6 +127,7 @@
       return { level, total: mine.length, passed: mine.filter((position) => results[position.index]?.passed).length };
     });
     outcome = placementOutcome(perLevel);
+    if (sessionId) void recordActivity({ kind: 'session', sessionId });
     track('placement_finished', { recommended: outcome.recommended, results: perLevel.map((r) => `${r.level}:${r.passed}/${r.total}`).join(',') });
     void go('result');
   }
