@@ -261,15 +261,15 @@ const EVIDENCE_EXAMS = 60;
  */
 export async function skillEvidenceFor(owner: ExamOwner): Promise<SkillEvidence[]> {
   if (!owner.userId && !owner.guestHash) return [];
-  let query = db.from('level_exams').select('positions, results, started_at, finished_at')
+  let query = db.from('level_exams').select('kind, positions, results, started_at, finished_at')
     .order('started_at', { ascending: false }).limit(EVIDENCE_EXAMS);
   query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
   const result = await query;
   if (result.error) throw new Error(result.error.message);
-  return examEvidence((result.data ?? []) as Pick<ExamRow, 'positions' | 'results' | 'started_at' | 'finished_at'>[]);
+  return examEvidence((result.data ?? []) as Pick<ExamRow, 'kind' | 'positions' | 'results' | 'started_at' | 'finished_at'>[]);
 }
 
-export function examEvidence(rows: Pick<ExamRow, 'positions' | 'results' | 'started_at' | 'finished_at'>[]): SkillEvidence[] {
+export function examEvidence(rows: Pick<ExamRow, 'kind' | 'positions' | 'results' | 'started_at' | 'finished_at'>[]): SkillEvidence[] {
   return rows.flatMap((row) => row.positions.flatMap((position, index) => {
     const graded = row.results[String(index)];
     return graded ? [{
@@ -277,7 +277,7 @@ export function examEvidence(rows: Pick<ExamRow, 'positions' | 'results' | 'star
       positionId: position.id,
       passed: graded.passed,
       at: row.finished_at ?? row.started_at,
-      source: 'exam' as const,
+      source: row.kind === 'exam' ? 'exam' as const : 'practice' as const,
     }] : [];
   }));
 }
