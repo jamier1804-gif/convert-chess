@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { localTablebaseAvailable, probeLocalTablebase } from '$lib/server/localTablebase';
+import { localTablebaseAvailable, localTablebaseProber, probeLocalTablebase } from '$lib/server/localTablebase';
 
 // GET /api/levels/health — is our own tablebase answering? Exams fall back to
 // the rate-limited Lichess API when it isn't, so check this after a deploy.
@@ -19,5 +19,5 @@ export const GET: RequestHandler = async () => {
     }
     ms = Date.now() - started;
   }
-  return json({ localTablebase: { files, probe, ms } }, { status: files && probe === 'ok' ? 200 : 503, headers: { 'cache-control': 'no-store' } });
+  return json({ localTablebase: { files, probe, ms, prober: localTablebaseProber() } }, { status: files && probe === 'ok' ? 200 : 503, headers: { 'cache-control': 'no-store' } });
 };

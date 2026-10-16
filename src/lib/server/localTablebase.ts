@@ -5,9 +5,12 @@ import { createInterface } from 'node:readline';
 import { env } from '$env/dynamic/private';
 
 // Our own copy of the 3-4-5 piece Syzygy tablebase, probed by a long-running
-// Python process (scripts/tbserver.py). Exams use this instead of the public
-// Lichess API, so players can't be rate-limited and every check is local.
-// Fetch the files with scripts/fetch-syzygy.sh (Render does it at build time).
+// child process: the native Fathom prober bin/tbserve when it was built
+// (well under a millisecond per lookup), else scripts/tbserver.py (Python,
+// much slower on a small CPU). Exams use this instead of the public Lichess
+// API, so players can't be rate-limited and every check is local. Fetch the
+// files and build the prober with scripts/fetch-syzygy.sh (Render does it at
+// build time).
 
 export interface LocalTablebaseResponse {
   category: string;
@@ -20,6 +23,7 @@ const RESTART_DELAY_MS = 2000;
 
 const tablebasePath = () => resolve(env.SYZYGY_PATH || 'bin/syzygy');
 const scriptPath = () => resolve('scripts/tbserver.py');
+const nativePath = () => resolve(env.SYZYGY_PROBER || 'bin/tbserve');
 const pythonPath = () => resolve(env.SYZYGY_PYLIB || 'bin/pylib');
 
 interface Pending { resolve: (value: LocalTablebaseResponse) => void; reject: (error: Error) => void; timer: NodeJS.Timeout }
@@ -27,12 +31,18 @@ interface Pending { resolve: (value: LocalTablebaseResponse) => void; reject: (e
 let child: ChildProcessWithoutNullStreams | null = null;
 let nextId = 1;
 let lastExit = 0;
+let proberKind: 'native' | 'python' | null = null;
+
+/** Which prober answered last ('native' = Fathom, 'python' = fallback). */
+export function localTablebaseProber(): 'native' | 'python' | null {
+  return proberKind;
+}
 const pending = new Map<number, Pending>();
 
 /** True when the tablebase files and the prober script are on disk. */
 export function localTablebaseAvailable(): boolean {
   return existsSync(resolve(tablebasePath(), 'KRPvKR.rtbw')) && existsSync(resolve(tablebasePath(), 'KRPvKR.rtbz'))
-    && existsSync(scriptPath());
+    && (existsSync(nativePath()) || existsSync(scriptPath()));
 }
 
 function failAll(error: Error): void {
@@ -44,10 +54,14 @@ function failAll(error: Error): void {
 }
 
 function start(): ChildProcessWithoutNullStreams {
-  const proc = spawn(env.SYZYGY_PYTHON || 'python3', [scriptPath(), '--path', tablebasePath()], {
-    env: { ...process.env, PYTHONPATH: [pythonPath(), process.env.PYTHONPATH].filter(Boolean).join(':') },
-    stdio: ['pipe', 'pipe', 'pipe'],
-  });
+  const native = existsSync(nativePath());
+  const proc = native
+    ? spawn(nativePath(), ['--path', tablebasePath()], { stdio: ['pipe', 'pipe', 'pipe'] })
+    : spawn(env.SYZYGY_PYTHON || 'python3', [scriptPath(), '--path', tablebasePath()], {
+      env: { ...process.env, PYTHONPATH: [pythonPath(), process.env.PYTHONPATH].filter(Boolean).join(':') },
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+  proberKind = native ? 'native' : 'python';
   createInterface({ input: proc.stdout }).on('line', (line) => {
     let message: any;
     try { message = JSON.parse(line); } catch { return; }
