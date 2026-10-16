@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest';
+import catalog from '../../static/lesson-catalog.json';
+import { EXAM_SIZE, LEVELS, currentLevel, examPlan, levelById, levelLessons, nextLevel } from './levels';
+import { PRACTICE_THEMES } from './practice/themes';
+
+const catalogLessons = new Set(
+  (catalog as any).tracks.flatMap((track: any) =>
+    track.courses.flatMap((course: any) => (course.levels ?? []).map((level: any) => `${course.id}/${level.id}`)),
+  ),
+);
+
+describe('the ladder', () => {
+  it('runs 1000, 1200, 1400, 1600, 1800, 2000+', () => {
+    expect(LEVELS.map((level) => level.label)).toEqual(['1000', '1200', '1400', '1600', '1800', '2000+']);
+  });
+
+  it('only maps lessons that exist, each to one level', () => {
+    const refs = LEVELS.flatMap((level) => levelLessons(level).map((ref) => `${ref.courseId}/${ref.lessonId}`));
+    for (const ref of refs) expect(catalogLessons, ref).toContain(ref);
+    expect(new Set(refs).size).toBe(refs.length);
+  });
+
+  it('only 1600 has a live exam for now', () => {
+    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1600]);
+  });
+
+  it('every live exam fills EXAM_SIZE from themes that belong to that level', () => {
+    for (const level of LEVELS.filter((candidate) => candidate.examLive)) {
+      const plan = examPlan(level);
+      expect(plan.reduce((sum, slot) => sum + slot.count, 0)).toBe(EXAM_SIZE);
+      for (const slot of plan) expect(PRACTICE_THEMES[slot.theme].level).toBe(level.id);
+    }
+  });
+
+  it('1600 is five Lucena and five Philidor', () => {
+    expect(examPlan(levelById(1600)!)).toEqual([
+      { theme: 'lucena', skillId: 'lucena', count: 5 },
+      { theme: 'philidor', skillId: 'philidor', count: 5 },
+    ]);
+  });
+
+  it('current level is the highest passed; next is the one above', () => {
+    expect(currentLevel([])).toBeNull();
+    expect(nextLevel(null)?.id).toBe(1000);
+    expect(currentLevel([1200, 1600])?.id).toBe(1600);
+    expect(nextLevel(levelById(1600))?.id).toBe(1800);
+    expect(nextLevel(levelById(2000))).toBeNull();
+  });
+});

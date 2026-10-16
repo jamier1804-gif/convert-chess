@@ -1,0 +1,184 @@
+import { createHash, randomBytes } from 'node:crypto';
+import type { Cookies } from '@sveltejs/kit';
+import { createClient } from '@supabase/supabase-js';
+import { dev } from '$app/environment';
+import { PUBLIC_SUPABASE_URL } from '$env/static/public';
+import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { examPlan, type Level, type LevelId } from '$lib/levels';
+import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
+import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
+
+// Server-side owner of level exams. Exam state lives in level_exams and is
+// only ever changed here: the browser can't mark a position passed, it can
+// only send moves for the server to judge.
+
+const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+const GUEST_COOKIE = 'cc_exam_guest';
+const GUEST_COOKIE_DAYS = 90;
+/** A retry avoids positions from this many of the player's latest exams. */
+const RECENT_EXAMS = 2;
+
+export interface ExamOwner { userId: string | null; guestHash: string | null }
+
+export interface ExamRow {
+  id: string;
+  user_id: string | null;
+  guest_token_hash: string | null;
+  level: LevelId;
+  positions: { id: string; skillId: string }[];
+  results: Record<string, ExamPositionResult>;
+  score: number | null;
+  passed: boolean | null;
+  perfect: boolean | null;
+  started_at: string;
+  finished_at: string | null;
+}
+
+export interface ExamPositionView {
+  index: number;
+  id: string;
+  fen: string;
+  sideToPlay: 'white' | 'black';
+  goal: 'win' | 'draw';
+  theme: string;
+  skillId: string;
+}
+
+const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+
+/** The guest's token hash, creating the cookie if asked to. */
+export function guestHash(cookies: Cookies, create: boolean): string | null {
+  let token = cookies.get(GUEST_COOKIE);
+  if (!token && create) {
+    token = randomBytes(24).toString('hex');
+    cookies.set(GUEST_COOKIE, token, {
+      path: '/', httpOnly: true, sameSite: 'lax', secure: !dev, maxAge: GUEST_COOKIE_DAYS * 86_400,
+    });
+  }
+  return token && /^[a-f0-9]{48}$/.test(token) ? hashToken(token) : null;
+}
+
+function owns(row: ExamRow, owner: ExamOwner): boolean {
+  if (owner.userId && row.user_id === owner.userId) return true;
+  return !!owner.guestHash && row.guest_token_hash === owner.guestHash;
+}
+
+async function recentlySeen(owner: ExamOwner, level: LevelId): Promise<Set<string>> {
+  let query = db.from('level_exams').select('positions').eq('level', level).order('started_at', { ascending: false }).limit(RECENT_EXAMS);
+  query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+  const result = await query;
+  const seen = new Set<string>();
+  for (const row of result.data ?? []) for (const position of row.positions as { id: string }[]) seen.add(position.id);
+  return seen;
+}
+
+export async function startExam(level: Level, owner: ExamOwner): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
+  const plan = examPlan(level);
+  const pool = (await Promise.all(plan.map((slot) => approvedPositions(slot.theme, 500)))).flat();
+  const picked = pickExamPositions(pool, plan, await recentlySeen(owner, level.id));
+  const inserted = await db.from('level_exams').insert({
+    user_id: owner.userId,
+    guest_token_hash: owner.userId ? null : owner.guestHash,
+    level: level.id,
+    positions: picked.map(({ id, skillId }) => ({ id, skillId })),
+  }).select('*').single<ExamRow>();
+  if (inserted.error) throw new Error(inserted.error.message);
+  const rows = new Map(pool.map((row) => [row.id, row]));
+  return { exam: inserted.data, positions: views(picked, rows) };
+}
+
+function views(picked: { id: string; skillId: string }[], rows: Map<string, PracticePositionRow>): ExamPositionView[] {
+  return picked.flatMap((position, index) => {
+    const row = rows.get(position.id);
+    return row ? [{
+      index, id: row.id, fen: row.fen, sideToPlay: row.side_to_play, goal: row.expected_result,
+      theme: row.theme, skillId: position.skillId,
+    }] : [];
+  });
+}
+
+export async function loadExam(examId: string, owner: ExamOwner): Promise<ExamRow | null> {
+  if (!/^[0-9a-f-]{36}$/.test(examId)) return null;
+  const result = await db.from('level_exams').select('*').eq('id', examId).maybeSingle<ExamRow>();
+  if (result.error) throw new Error(result.error.message);
+  return result.data && owns(result.data, owner) ? result.data : null;
+}
+
+export async function examPositionViews(exam: ExamRow): Promise<ExamPositionView[]> {
+  return views(exam.positions, await positionsByIds(exam.positions.map((position) => position.id)));
+}
+
+export function resultsArray(exam: ExamRow): (ExamPositionResult | null)[] {
+  return exam.positions.map((_, index) => exam.results[String(index)] ?? null);
+}
+
+/** Record one position's result. Returns the updated exam, or null if already graded. */
+export async function gradePosition(exam: ExamRow, index: number, result: ExamPositionResult): Promise<ExamRow | null> {
+  if (exam.finished_at || exam.results[String(index)]) return null;
+  const results = { ...exam.results, [String(index)]: result };
+  const score = scoreExam(exam.positions.map((_, i) => results[String(i)] ?? null), exam.positions.length);
+  const update = score.complete
+    ? { results, score: score.score, passed: score.passed, perfect: score.perfect, finished_at: new Date().toISOString() }
+    : { results };
+  // Unfinished exams only, so a finished result can never be rewritten.
+  const saved = await db.from('level_exams').update(update).eq('id', exam.id).is('finished_at', null)
+    .select('*').maybeSingle<ExamRow>();
+  if (saved.error) throw new Error(saved.error.message);
+  if (!saved.data) return null;
+  if (saved.data.finished_at && saved.data.user_id) await recordProgress(saved.data.user_id, saved.data);
+  return saved.data;
+}
+
+async function recordProgress(userId: string, exam: ExamRow): Promise<void> {
+  const existing = await db.from('level_progress').select('*').eq('user_id', userId).eq('level', exam.level).maybeSingle();
+  const row = existing.data;
+  const passed = !!exam.passed;
+  const upsert = await db.from('level_progress').upsert({
+    user_id: userId,
+    level: exam.level,
+    exam_best: Math.max(row?.exam_best ?? 0, exam.score ?? 0),
+    exam_passed: (row?.exam_passed ?? false) || passed,
+    perfect: (row?.perfect ?? false) || !!exam.perfect,
+    attempts: (row?.attempts ?? 0) + 1,
+    first_passed_at: row?.first_passed_at ?? (passed ? exam.finished_at : null),
+    updated_at: new Date().toISOString(),
+  }, { onConflict: 'user_id,level' });
+  if (upsert.error) console.error('[levels] progress save failed:', upsert.error.message);
+}
+
+export interface LevelProgressView { level: LevelId; best: number; passed: boolean; perfect: boolean; attempts: number }
+
+export async function progressFor(owner: ExamOwner): Promise<LevelProgressView[]> {
+  if (owner.userId) {
+    const result = await db.from('level_progress').select('level, exam_best, exam_passed, perfect, attempts').eq('user_id', owner.userId);
+    return (result.data ?? []).map((row) => ({
+      level: row.level, best: row.exam_best, passed: row.exam_passed, perfect: row.perfect, attempts: row.attempts,
+    }));
+  }
+  if (!owner.guestHash) return [];
+  // Guests: derive progress from their finished exams.
+  const result = await db.from('level_exams').select('level, score, passed, perfect')
+    .eq('guest_token_hash', owner.guestHash).not('finished_at', 'is', null);
+  const byLevel = new Map<LevelId, LevelProgressView>();
+  for (const row of result.data ?? []) {
+    const entry = byLevel.get(row.level) ?? { level: row.level, best: 0, passed: false, perfect: false, attempts: 0 };
+    entry.best = Math.max(entry.best, row.score ?? 0);
+    entry.passed ||= !!row.passed;
+    entry.perfect ||= !!row.perfect;
+    entry.attempts += 1;
+    byLevel.set(row.level, entry);
+  }
+  return [...byLevel.values()];
+}
+
+/** Move a guest's exams onto their new account and credit finished ones. */
+export async function claimGuestExams(userId: string, hash: string): Promise<number> {
+  const claimed = await db.from('level_exams').update({ user_id: userId, guest_token_hash: null })
+    .eq('guest_token_hash', hash).is('user_id', null).select('*').returns<ExamRow[]>();
+  if (claimed.error) throw new Error(claimed.error.message);
+  for (const exam of claimed.data ?? []) if (exam.finished_at) await recordProgress(userId, exam);
+  return claimed.data?.length ?? 0;
+}

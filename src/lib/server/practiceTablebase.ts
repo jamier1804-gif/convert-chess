@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { localTablebaseAvailable, probeLocalTablebase } from './localTablebase';
 
 export interface PracticeTablebaseMove {
   uci: string;
@@ -39,9 +40,12 @@ function clean(data: any): PracticeTablebaseResponse | null {
   };
 }
 
+const RETRY_DELAYS_MS = [250, 750];
+const MEMORY_LIMIT = 5000;
+
 async function fetchRemote(fen: string): Promise<PracticeTablebaseResponse> {
   let lastError: unknown = null;
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  for (let attempt = 0; attempt <= RETRY_DELAYS_MS.length; attempt += 1) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4500);
     try {
@@ -55,7 +59,8 @@ async function fetchRemote(fen: string): Promise<PracticeTablebaseResponse> {
       return parsed;
     } catch (error) {
       lastError = error;
-      if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 250));
+      const delay = RETRY_DELAYS_MS[attempt];
+      if (delay) await new Promise((resolve) => setTimeout(resolve, delay));
     } finally {
       clearTimeout(timeout);
     }
@@ -63,7 +68,27 @@ async function fetchRemote(fen: string): Promise<PracticeTablebaseResponse> {
   throw lastError instanceof Error ? lastError : new Error('tablebase unavailable');
 }
 
+let warnedNoLocal = false;
+
 async function load(fen: string): Promise<PracticeTablebaseResponse> {
+  // Our own tablebase first: instant, and no shared rate limit. Lichess is
+  // only an emergency fallback (and the path used in local dev without the
+  // files), so an outage of either one alone never stops an exam.
+  if (localTablebaseAvailable()) {
+    try {
+      const local = clean(await probeLocalTablebase(fen));
+      if (local) return local;
+    } catch (error) {
+      console.error('[tablebase] local probe failed, falling back to Lichess:', error instanceof Error ? error.message : error);
+    }
+  } else if (!warnedNoLocal) {
+    warnedNoLocal = true;
+    console.warn('[tablebase] no local Syzygy files (run scripts/fetch-syzygy.sh); using the Lichess API');
+  }
+  return loadRemote(fen);
+}
+
+async function loadRemote(fen: string): Promise<PracticeTablebaseResponse> {
   const cached = await db
     .from('practice_tablebase_cache')
     .select('response')
@@ -77,7 +102,7 @@ async function load(fen: string): Promise<PracticeTablebaseResponse> {
     { fen, response, updated_at: new Date().toISOString() },
     { onConflict: 'fen' },
   );
-  if (stored.error) console.warn('[lucena-practice] tablebase cache write failed:', stored.error.message);
+  if (stored.error) console.warn('[practice] tablebase cache write failed:', stored.error.message);
   return response;
 }
 
@@ -85,12 +110,21 @@ async function load(fen: string): Promise<PracticeTablebaseResponse> {
 export function lookupPracticeTablebase(fen: string): Promise<PracticeTablebaseResponse> {
   const existing = memory.get(fen);
   if (existing) return existing;
+  // Map iteration order is insertion order, so this drops the oldest entry.
+  if (memory.size >= MEMORY_LIMIT) memory.delete(memory.keys().next().value!);
   const pending = load(fen).catch((error) => {
     memory.delete(fen);
     throw error;
   });
   memory.set(fen, pending);
   return pending;
+}
+
+/** Warm the caches for a position the learner is about to move in. */
+export function prefetchPracticeTablebase(fen: string): void {
+  lookupPracticeTablebase(fen).catch(() => {
+    /* A failed prefetch just means the next lookup fetches again. */
+  });
 }
 
 export function clearPracticeTablebaseMemoryCache(): void {

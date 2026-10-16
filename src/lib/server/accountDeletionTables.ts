@@ -26,4 +26,6 @@ export const USER_TABLES = [
   'review_items',
   'email_preferences',
   'training_packs',
+  'level_exams',
+  'level_progress',
 ] as const;

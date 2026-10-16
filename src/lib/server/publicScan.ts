@@ -9,6 +9,7 @@ import type { EndgameSweepCandidate, Platform, RawGame } from '$lib/import/types
 import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
 import { lichessTablebase, type TbResult } from '$lib/server/arcade/tablebase';
 import type { PublicScanBreakdown, PublicScanExample, PublicScanReport, PublicScanWorst } from '$lib/publicScan/types';
+import { isTimeScramble, playerRating } from '$lib/publicScan/signals';
 
 const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -17,7 +18,7 @@ const TABLE = 'public_scan_reports';
 const CACHE_MS = 6 * 60 * 60 * 1000;
 // Version the key when the report evidence contract changes. Old report links
 // still work; a fresh scan gets the updated evidence board.
-const CACHE_PREFIX = 'v2';
+const CACHE_PREFIX = 'v3';
 const SPEEDS = ['bullet', 'blitz', 'rapid', 'classical'] as const;
 // Public scans use a bounded budget, not a tablebase lookup for every ply in
 // 100 games. The report counts only games with a confirmed exact verdict.
@@ -144,8 +145,18 @@ export async function buildPublicScanReport(
   now = new Date(),
   signal?: AbortSignal,
 ): Promise<PublicScanReport> {
+  // Bullet games and games the player didn't win with under 30 seconds left
+  // are time scrambles, not technique: leave them out of the evidence.
+  let skippedScrambles = 0;
   const candidates = games
-    .map((game) => endgameLine(game, username))
+    .map((game) => {
+      const candidate = endgameLine(game, username);
+      if (candidate && isTimeScramble(game, candidate.playerColor) && (game.speed === 'bullet' || candidate.playerResult !== 'win')) {
+        skippedScrambles += 1;
+        return null;
+      }
+      return candidate;
+    })
     .filter((x): x is EndgameSweepCandidate => !!x)
     .filter((candidate) => candidate.line.some((move) => move.byPlayer && pieceCount(move.fen) <= 7))
     .slice(0, MAX_ANALYSED_ENDGAMES);
@@ -203,6 +214,8 @@ export async function buildPublicScanReport(
     // verdict, not those merely having <=7 pieces (lookups can fail).
     exactEndgamesChecked: analyses.filter((analysis) => analysis.checked).length,
     winningEndgames, missedWins, breakdown, worst: worst.sort(newestFirst)[0] ?? null,
+    rating: playerRating(games, username),
+    skippedScrambles,
     example: examples.sort((a, b) => (Date.parse(b.playedAt ?? '') || 0) - (Date.parse(a.playedAt ?? '') || 0))[0] ?? null,
   };
 }

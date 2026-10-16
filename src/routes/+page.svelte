@@ -320,48 +320,53 @@
 <div class="page-root">
   <section class="hero">
     <div class="hero-copy">
-      <span class="connect-eyebrow">Verified from your own games</span>
-      <h1>Stop throwing away won games.</h1>
+      <span class="connect-eyebrow">ConvertChess Endgame Level</span>
+      <h1>Your rating is 1500. Are your endgames?</h1>
       <p>
-        Find exactly verified winning endgames you didn't convert in your recent
-        Lichess or Chess.com games — no sign-up required. Then train the
-        decisions that cost you points.
+        Scan your recent games to see the won endgames you didn’t convert, then
+        take a level exam against a perfect opponent to find out where your
+        endgames really are.
       </p>
       <form class="scan-form" on:submit|preventDefault={startPublicScan}>
         <div class="scan-platform" role="radiogroup" aria-label="Chess platform">
           <button type="button" class:active={scanPlatform === 'lichess'} aria-pressed={scanPlatform === 'lichess'} on:click={() => scanPlatform = 'lichess'}>Lichess</button>
           <button type="button" class:active={scanPlatform === 'chesscom'} aria-pressed={scanPlatform === 'chesscom'} on:click={() => scanPlatform = 'chesscom'}>Chess.com</button>
         </div>
-        <label for="scan-username">Enter your chess username to find missed wins</label>
+        <label for="scan-username">Enter your Lichess or Chess.com username</label>
         <div class="scan-row">
           <input id="scan-username" bind:value={scanUsername} autocomplete="off" placeholder="Your public username" aria-describedby="scan-trust scan-error" />
           <button type="submit" disabled={scanLoading}>{scanLoading ? 'Scanning…' : 'Scan my games'}</button>
         </div>
-        <p id="scan-trust" class="scan-trust">No sign-up. We scan up to 100 recent public games and only report verified results.</p>
+        <p id="scan-trust" class="scan-trust">No sign-up. We check up to 100 recent public games, show the verified wins you didn’t convert, and suggest which level exam to take.</p>
         {#if scanLoading && scanSlow}<p class="scan-trust" role="status">Still checking public games. This can take up to about 35 seconds.</p>{/if}
         {#if scanError}<p id="scan-error" class="scan-error" role="alert">{scanError}</p>{/if}
       </form>
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
-          href={startedCourse ? continueLearningHref : "/safe-or-blunder?onboarding=1"}
-          on:click={() =>
-            track("primary_cta_clicked", {
-              cta: startedCourse ? "continue_course" : "start_for_free",
-            })}>{startedCourse ? "Continue your course" : "Start playing free"}</a
+          href="/levels"
+          on:click={() => track("secondary_cta_clicked", { cta: "see_the_levels" })}
+          >See the endgame ladder</a
         >
-        <a
-          class="hero-link hero-link-practice"
-          href={firstFreeHref}
-          on:click={() =>
-            track("secondary_cta_clicked", { cta: "free_lesson" })}
-          >Try a free lesson</a
-        >
+        {#if startedCourse}
+          <a
+            class="hero-link hero-link-practice"
+            href={continueLearningHref}
+            on:click={() => track("secondary_cta_clicked", { cta: "continue_course" })}
+            >Continue your course</a
+          >
+        {:else}
+          <a
+            class="hero-link hero-link-practice"
+            href={firstFreeHref}
+            on:click={() => track("secondary_cta_clicked", { cta: "free_lesson" })}
+            >Try a free lesson</a
+          >
+        {/if}
         <a
           class="hero-link hero-link-info"
           href="/how-it-works"
-          on:click={() =>
-            track("secondary_cta_clicked", { cta: "how_it_works" })}
+          on:click={() => track("secondary_cta_clicked", { cta: "how_it_works" })}
           >How it works</a
         >
       </nav>

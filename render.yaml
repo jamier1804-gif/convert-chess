@@ -11,7 +11,9 @@ services:
     name: convertchess
     runtime: node
     plan: starter         # paid Starter plan: always on (no idle sleep), 0.5 CPU, 512MB
-    buildCommand: npm ci && npm run build && bash scripts/fetch-stockfish.sh
+    # fetch-syzygy.sh downloads our own endgame tablebase (~940 MB) so level
+    # exams never depend on the rate-limited Lichess tablebase API.
+    buildCommand: npm ci && npm run build && bash scripts/fetch-stockfish.sh && bash scripts/fetch-syzygy.sh
     startCommand: node build
     healthCheckPath: /
     autoDeploy: true

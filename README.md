@@ -56,3 +56,20 @@ seed, review positions by hand, then set `approved = true` only for accepted
 rows. Set `LUCENA_PRACTICE_ENABLED=1` on Render when the reviewed pool contains
 at least five positions. Tablebase results are cached locally during generation
 and in `practice_tablebase_cache` at runtime.
+
+# Endgame level ladder and exams
+
+The ladder (`src/lib/levels.ts`) runs 1000 → 2000+. Each level lists its skills
+and the lessons that teach them. A level with `examLive: true` has an exam:
+10 positions dealt from approved `practice_positions` rows (see `examPlan`),
+played against a tablebase opponent at `/levels/<level>/exam`. 8/10 passes and
+10/10 is gold. Grading is server-side (`/api/levels/exam/<id>/turn`); results
+live in `level_exams` and the best per level in `level_progress`. Guests'
+exams are claimed onto their account when they sign in.
+
+Exam positions for 1600 (Lucena + Philidor) are generated with
+`npm run generate-exam-positions`, which writes
+`supabase/exam_1600_positions_seed.sql` (idempotent, approved = false). Approve
+them at `/admin/positions` (needs `ADMIN_EMAILS`). An exam needs at least 5
+approved positions per theme; more lets a retry use different positions.
+
