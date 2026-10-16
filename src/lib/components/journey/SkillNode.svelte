@@ -4,89 +4,82 @@
   import type { JourneySkill } from '$lib/journey/journey';
 
   export let skill: JourneySkill;
-  export let step = 1;
   export let recommended = false;
   export let cue = 'Start';
   export let premium = false;
 
   const dispatch = createEventDispatcher<{ open: JourneySkill }>();
+  const FIGURE: Record<JourneySkill['glyph'], string> = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎' };
+  const RADIUS = 43;
+  const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
   $: state = skill.status.state;
   $: fraction = skillProgressFraction(skill.status);
   $: stateLabel = SKILL_STATE_LABEL[state];
-  $: lessonProgress = skill.status.lessonsTotal > 1 ? `${skill.status.lessonsDone} of ${skill.status.lessonsTotal} lessons` : null;
+  $: lessonProgress = skill.status.lessonsTotal > 1 && state !== 'mastered'
+    ? `${skill.status.lessonsDone}/${skill.status.lessonsTotal} lessons`
+    : stateLabel;
 </script>
 
-<button
-  type="button"
-  class="lesson state-{state}"
-  class:recommended
-  aria-label={`${skill.name}: ${stateLabel}${recommended ? ', recommended next' : ''}${premium ? ', Premium' : ''}`}
-  on:click={() => dispatch('open', skill)}
->
-  <span class="step" aria-hidden="true">
+<button type="button" class="node state-{state}" class:recommended aria-label={`${skill.name}: ${stateLabel}${recommended ? ', recommended next' : ''}${premium ? ', Premium' : ''}`} on:click={() => dispatch('open', skill)}>
+  {#if recommended}<span class="next-flag">Next challenge</span>{/if}
+  <span class="disc">
+    <svg class="ring" viewBox="0 0 104 104" aria-hidden="true">
+      <circle class="track" cx="52" cy="52" r={RADIUS} />
+      {#if fraction > 0}<circle class="fill" cx="52" cy="52" r={RADIUS} stroke-dasharray={`${fraction * CIRCUMFERENCE} ${CIRCUMFERENCE}`} />{/if}
+    </svg>
+    <span class="face"><span class="glyph" aria-hidden="true">{FIGURE[skill.glyph]}</span></span>
     {#if state === 'mastered'}
-      <svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7" /></svg>
+      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7" /></svg></span>
     {:else if state === 'needs_review'}
-      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
-    {:else}
-      {step}
+      <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg></span>
     {/if}
   </span>
-  <span class="copy">
-    {#if recommended}<span class="next-label">Continue learning</span>{/if}
+  <span class="caption">
     <strong>{skill.name}</strong>
-    <span class="meta">
-      <span class="state-label">{stateLabel}</span>
-      {#if lessonProgress}<span class="dot" aria-hidden="true"></span><span>{lessonProgress}</span>{/if}
-      {#if premium}<span class="premium">Premium</span>{/if}
-    </span>
-    {#if fraction > 0 && state !== 'mastered'}
-      <span class="mini-progress" aria-hidden="true"><span style:width={`${Math.round(fraction * 100)}%`}></span></span>
+    {#if recommended}
+      <span class="cue">{cue}<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18" /></svg></span>
+    {:else}
+      <span class="meta">{lessonProgress}{#if premium}<i>Premium</i>{/if}</span>
     {/if}
-  </span>
-  <span class="action" class:primary={recommended}>
-    {recommended ? cue : state === 'mastered' ? 'Review' : state === 'needs_review' ? 'Refresh' : state === 'not_started' ? 'Explore' : 'Continue'}
-    <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18" /></svg>
   </span>
 </button>
 
 <style>
-  .lesson { position: relative; display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; align-items: center; gap: 15px; width: 100%; min-height: 88px; padding: 16px 16px 16px 13px; border: 1px solid #292823; border-radius: 16px; background: #151512; color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .16s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease; }
-  .lesson:hover { transform: translateY(-2px); border-color: #3a3932; background: #181815; box-shadow: 0 10px 28px rgba(0, 0, 0, .18); }
-  .lesson:active { transform: translateY(0); }
-  .lesson:focus-visible { outline: 2px solid #f4f1ea; outline-offset: 3px; }
-  .step { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #383730; border-radius: 11px; background: #1d1c19; color: #8f8b84; font-size: .8rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-  .step svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
-  .copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-  .copy strong { color: #f1eee8; font-size: .98rem; line-height: 1.25; letter-spacing: -.01em; }
-  .next-label { margin-bottom: 4px; color: #75dd93; font-size: .68rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
-  .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 5px; color: #88857e; font-size: .74rem; line-height: 1.25; }
-  .dot { width: 3px; height: 3px; border-radius: 50%; background: #55524b; }
-  .state-label { color: #aaa69e; }
-  .premium { padding: 2px 6px; border: 1px solid #5c4a17; border-radius: 999px; color: #d8b652; font-size: .61rem; font-weight: 850; }
-  .mini-progress { width: min(170px, 65%); height: 3px; margin-top: 9px; overflow: hidden; border-radius: 999px; background: #292823; }
-  .mini-progress span { display: block; height: 100%; border-radius: inherit; background: #55cc78; transition: width .45s cubic-bezier(.2, .8, .2, 1); }
-  .action { display: inline-flex; align-items: center; gap: 3px; padding: 8px 10px; border-radius: 10px; color: #a8a49c; font-size: .75rem; font-weight: 800; white-space: nowrap; }
-  .action svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .action.primary { padding: 9px 12px; background: #66dc88; color: #07150a; box-shadow: 0 2px 0 #2e7e47; }
-  .state-learning .step, .state-practising .step { border-color: #315f3d; background: #18271c; color: #9ce6b1; }
-  .state-mastered .step { border-color: #3c8951; background: #245f36; color: #dff9e7; }
-  .state-mastered .state-label { color: #71d68d; }
-  .state-needs_review .step { border-color: #756025; background: #2b2515; color: #efd270; }
-  .state-needs_review .state-label { color: #d9bd62; }
-  .recommended { min-height: 108px; padding-top: 18px; padding-bottom: 18px; border-color: #357147; background: linear-gradient(110deg, #17271c, #141915 72%); box-shadow: 0 12px 34px rgba(0, 0, 0, .2); }
-  .recommended:hover { border-color: #4a9b61; background: linear-gradient(110deg, #1a2d20, #161c17 72%); }
-  .recommended .step { border-color: #4b9a61; background: #255f37; color: #effff3; }
-  .recommended .copy strong { font-size: 1.08rem; }
-  @media (max-width: 520px) {
-    .lesson { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 11px; min-height: 78px; padding: 13px 11px; }
-    .step { width: 34px; height: 34px; }
-    .copy strong { font-size: .92rem; }
-    .action { padding: 7px 3px; font-size: 0; }
-    .action svg { width: 18px; height: 18px; }
-    .action.primary { padding: 9px 10px; font-size: .72rem; }
-    .recommended { min-height: 98px; }
-    .meta { font-size: .7rem; }
-  }
-  @media (prefers-reduced-motion: reduce) { .lesson, .mini-progress span { transition: none; } .lesson:hover { transform: none; } }
+  .node { position: relative; display: flex; flex-direction: column; align-items: center; width: 190px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .node:focus-visible { outline: none; }
+  .node:focus-visible .face { outline: 2px solid #f5f3ee; outline-offset: 5px; }
+  .disc { position: relative; display: grid; place-items: center; width: 104px; height: 104px; border-radius: 50%; background: #0a0a09; }
+  .ring { position: absolute; inset: 0; transform: rotate(-90deg); overflow: visible; }
+  .ring circle { fill: none; stroke-width: 6; }
+  .track { stroke: #282722; }
+  .fill { stroke: #5ddd82; stroke-linecap: round; transition: stroke-dasharray .7s cubic-bezier(.2,.8,.2,1); }
+  .face { display: grid; place-items: center; width: 72px; height: 72px; border: 1px solid #3a3933; border-radius: 25px; background: linear-gradient(145deg,#22211d,#171714); box-shadow: 0 7px 0 #0f0e0c, 0 12px 24px rgba(0,0,0,.26); transition: transform .16s ease, box-shadow .16s ease, border-color .2s ease; }
+  .glyph { color: #9b9891; font-family: 'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols 2',serif; font-size: 2.5rem; line-height: 1; transform: translateY(-1px); }
+  .node:hover .face { transform: translateY(-3px); box-shadow: 0 10px 0 #0f0e0c, 0 17px 30px rgba(0,0,0,.3); }
+  .node:active .face { transform: translateY(3px); box-shadow: 0 3px 0 #0f0e0c; }
+  .state-learning .face,.state-practising .face { border-color: #347148; background: linear-gradient(145deg,#1c3323,#142019); }
+  .state-learning .glyph,.state-practising .glyph { color: #d9f6e1; }
+  .state-needs_review .fill { stroke: #d7b759; }
+  .state-needs_review .face { border-color: #78652b; background: linear-gradient(145deg,#302817,#1f1b10); }
+  .state-needs_review .glyph { color: #f0d77e; }
+  .state-mastered .face { border-color: #8ce8a6; background: linear-gradient(145deg,#71e493,#45bd67); box-shadow: 0 7px 0 #26743e,0 12px 26px rgba(45,190,88,.18); }
+  .state-mastered .glyph { color: #07150a; }
+  .recommended .face { border-color: #83efa2; background: linear-gradient(145deg,#287b43,#174b2a); box-shadow: 0 7px 0 #103b20,0 0 0 7px rgba(98,219,132,.13),0 0 34px rgba(63,213,106,.35); animation: breathe 2.4s ease-in-out infinite; }
+  .recommended .glyph { color: #f1fff5; }
+  .badge { position: absolute; right: 3px; bottom: 5px; display: grid; place-items: center; width: 27px; height: 27px; border: 4px solid #0a0a09; border-radius: 50%; background: #f0c95a; color: #281f08; }
+  .badge svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 3.1; stroke-linecap: round; stroke-linejoin: round; }
+  .next-flag { position: absolute; z-index: 3; top: -28px; padding: 5px 10px; border: 1px solid rgba(114,231,147,.45); border-radius: 999px; background: #14271a; color: #8ff0aa; font-size: .62rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .caption { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 5px; max-width: 190px; margin-top: 8px; padding: 5px 10px; border-radius: 11px; background: #0a0a09; text-align: center; }
+  .caption strong { color: #eeeae3; font-size: .88rem; line-height: 1.25; }
+  .state-not_started .caption strong { color: #b7b3ab; }
+  .meta { display: flex; align-items: center; gap: 6px; color: #817e77; font-size: .69rem; font-weight: 750; }
+  .state-mastered .meta { color: #67d887; }
+  .state-needs_review .meta { color: #d6b95f; }
+  .meta i { padding: 1px 6px; border: 1px solid #5c4a17; border-radius: 999px; color: #d8b652; font-size: .58rem; font-style: normal; text-transform: uppercase; }
+  .cue { display: inline-flex; align-items: center; gap: 3px; padding: 5px 10px 5px 12px; border-radius: 999px; background: #63df87; color: #061309; font-size: .69rem; font-weight: 950; text-transform: uppercase; letter-spacing: .07em; box-shadow: 0 3px 0 #287840; }
+  .cue svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  @keyframes breathe { 50% { box-shadow: 0 7px 0 #103b20,0 0 0 11px rgba(98,219,132,.09),0 0 42px rgba(63,213,106,.46); } }
+  @media (max-width: 520px) { .node{width:160px}.caption{max-width:160px}.caption strong{font-size:.82rem}.disc{transform:scale(.92)} }
+  @media (prefers-reduced-motion: reduce) { .recommended .face{animation:none}.face,.fill{transition:none} }
 </style>

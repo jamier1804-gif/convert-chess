@@ -904,6 +904,7 @@
           </div>
         {:else if phase === 'complete'}
           <div class="reward-card" role="status">
+            <span class="reward-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7" /></svg></span>
             <span class="reward-eyebrow">Lesson complete</span>
             <strong class="reward-title">{data.lesson.title}</strong>
             <div class="reward-chips">
@@ -917,8 +918,18 @@
                 <span class="chip-skill">{journeySkill.skill.name} · {skillLessonsDone >= journeySkill.skill.lessons.length ? 'Practising' : `${skillLessonsDone} of ${journeySkill.skill.lessons.length} lessons`}</span>
               {/if}
             </div>
+            <div class="reward-stats">
+              <div><strong>{userSteps.length}</strong><span>key moves played</span></div>
+              <div><strong>{reward ? reward.xp.toLocaleString() : '—'}</strong><span>total XP</span></div>
+            </div>
+            {#if journeySkill}
+              <div class="milestone-progress">
+                <div><span>Progress to mastering {journeySkill.skill.name}</span><strong>{skillLessonsDone}/{journeySkill.skill.lessons.length}</strong></div>
+                <span class="milestone-track"><i style:width={`${Math.round((skillLessonsDone / journeySkill.skill.lessons.length) * 100)}%`}></i></span>
+              </div>
+            {/if}
             {#if journeySkill?.skill.examTheme}
-              <a class="reward-prove" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_prove_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Prove it: win {SKILL_SESSION_SIZE} positions against a perfect opponent →</a>
+              <p class="reward-prove">Next challenge: prove the skill on {SKILL_SESSION_SIZE} fresh positions.</p>
             {/if}
             {#if !$currentUser}<p class="reward-note">Sign in to keep XP and a training streak.</p>{/if}
           </div>
@@ -947,7 +958,7 @@
           {/if}
           <div class="lesson-footer-actions">
             <!-- The journey picks the next step (lesson, review or exam) from all progress. -->
-            <a class="btn {showPremiumOffer ? 'btn-ghost' : 'btn-primary'}" href={journeyHref} on:click={() => track('lesson_continue_journey', { courseId, lineId: line?.sequenceId ?? lineId })}>Continue journey →</a>
+            <a class="btn btn-primary btn-continue" href={journeyHref} on:click={() => track('lesson_continue_journey', { courseId, lineId: line?.sequenceId ?? lineId })}>See what’s next →</a>
             {#if freeContinue}
               <!-- The next lesson uses the same dynamic route component. Force a
                    fresh mount so its captured line id and chess engine reset. -->
@@ -1404,19 +1415,31 @@
   }
   .coach-play-pinned span { color: #43c76a; }
 
-  .reward-card { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid #2d6b3d; border-radius: 16px; background: radial-gradient(120% 140% at 100% 0%, #1a3322 0%, #111a13 60%); animation: reward-in .35s cubic-bezier(.2, .8, .2, 1); }
+  .reward-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 22px 18px 19px; overflow: hidden; border: 1px solid #377d4a; border-radius: 20px; background: radial-gradient(100% 120% at 50% 0%, #21482c 0%, #14241a 42%, #101712 78%); text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.04); animation: reward-in .4s cubic-bezier(.2, .8, .2, 1); }
+  .reward-card:before, .reward-card:after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #8ce8a6; box-shadow: 50px 16px #d9bd62, -64px 38px #62db84, 92px 55px #62db84, -105px 80px #d9bd62; opacity: .65; animation: reward-particles 1.2s ease-out both; }
+  .reward-card:before { top: 25px; left: 35%; }.reward-card:after { top: 12px; right: 35%; transform: rotate(35deg); }
+  .reward-check { position: relative; z-index: 1; display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 2px; border: 1px solid #9cf0b3; border-radius: 18px; background: linear-gradient(145deg,#70e592,#43bd66); color: #07150a; box-shadow: 0 7px 0 #287c43,0 0 30px rgba(98,219,132,.26); animation: reward-check .55s cubic-bezier(.2,1.45,.4,1) both; }
+  .reward-check svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
   .reward-eyebrow { color: #8fd9a6; font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  .reward-title { color: #f5f3ee; font-size: 1.3rem; line-height: 1.15; }
+  .reward-title { position: relative; z-index: 1; color: #f5f3ee; font-size: 1.35rem; line-height: 1.15; }
   .reward-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .reward-chips span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 900; }
   .chip-xp { background: #62db84; color: #07150a; animation: xp-pop .5s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
   .chip-streak { background: #3a2a12; color: #ffc46b; }
   .chip-streak svg { width: 13px; height: 13px; fill: currentColor; }
   .chip-skill { background: #1c3a26; color: #cfeedd; }
-  .reward-prove { color: #8ce8a6; font-size: .86rem; font-weight: 800; text-decoration: none; }
-  .reward-prove:hover { text-decoration: underline; }
+  .reward-stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 3px; border: 1px solid rgba(255,255,255,.07); border-radius: 13px; background: rgba(5,12,7,.25); }
+  .reward-stats div { display: flex; flex-direction: column; gap: 2px; padding: 10px; }.reward-stats div + div { border-left: 1px solid rgba(255,255,255,.07); }
+  .reward-stats strong { color: #f3f0e9; font-size: 1rem; }.reward-stats span { color: #8e9d91; font-size: .67rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+  .milestone-progress { width: 100%; margin-top: 2px; }.milestone-progress>div { display: flex; justify-content: space-between; gap: 10px; color: #afbbb1; font-size: .7rem; font-weight: 750; text-align: left; }.milestone-progress>div strong { color: #d7e9db; }
+  .milestone-track { display: block; height: 6px; margin-top: 7px; overflow: hidden; border-radius: 99px; background: #273129; }.milestone-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#46c369,#7ee49b); animation: reward-fill .8s .25s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
+  .reward-prove { margin: 0; color: #8ce8a6; font-size: .78rem; font-weight: 750; }
   .reward-note { margin: 0; color: #a8a49c; font-size: .8rem; }
+  .btn-continue { min-height: 50px !important; font-size: 1rem !important; }
   @keyframes reward-in { from { opacity: 0; transform: translateY(6px); } }
   @keyframes xp-pop { from { opacity: 0; transform: scale(.6); } }
-  @media (prefers-reduced-motion: reduce) { .reward-card, .chip-xp { animation: none; } }
+  @keyframes reward-check { from { opacity: 0; transform: scale(.45) rotate(-8deg); } }
+  @keyframes reward-particles { from { transform: translateY(18px) scale(.3); opacity: 0; } to { transform: translateY(-14px) scale(1); opacity: .65; } }
+  @keyframes reward-fill { from { transform: scaleX(0); } }
+  @media (prefers-reduced-motion: reduce) { .reward-card, .chip-xp, .reward-check, .reward-card:before, .reward-card:after, .milestone-track i { animation: none; } }
 </style>
