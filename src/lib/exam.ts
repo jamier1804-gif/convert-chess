@@ -1,6 +1,7 @@
 import type { EndgameCategory } from '$lib/endgame/categories';
 import { EXAM_PASS_MARK, EXAM_SIZE, LEVELS, type LevelId } from '$lib/levels';
 import { MIN_PATTERN } from '$lib/publicScan/signals';
+import { recommendedStartLevel } from '$lib/journey/startLevel';
 import type { FailReason, PassReason } from '$lib/practice/finish';
 import type { PracticeThemeId } from '$lib/practice/themes';
 
@@ -116,11 +117,13 @@ export interface Placement {
   ratingLevel: LevelId | null;
 }
 
-/** Highest ladder rung at or below a rating (1000 for anyone under 1000). */
+/**
+ * The starting level for a rating, or null without one. Same rule as the
+ * journey's onboarding, so it never points at a level with no lessons yet.
+ */
 export function levelForRating(rating: number | null | undefined): LevelId | null {
   if (!rating || !Number.isFinite(rating)) return null;
-  const rungs = LEVELS.filter((level) => level.id <= rating);
-  return (rungs.length ? rungs[rungs.length - 1] : LEVELS[0]).id;
+  return recommendedStartLevel(rating);
 }
 
 /**

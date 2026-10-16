@@ -402,7 +402,7 @@
     </div>
     <p class="ladder-note">{LEVEL_DISCLAIMER}</p>
 
-    <form class="scan-form" on:submit|preventDefault={startPublicScan}>
+    <form class="scan-form" id="scan" on:submit|preventDefault={startPublicScan}>
       <div class="scan-intro">
         <span>Find your starting point</span>
         <label for="scan-username"

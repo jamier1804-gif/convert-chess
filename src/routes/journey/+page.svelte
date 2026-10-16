@@ -10,7 +10,9 @@
   import { track } from '$lib/analytics';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
-  import { readFocusLevel, writeFocusLevel } from '$lib/journey/focus';
+  import { goto } from '$app/navigation';
+  import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
+  import { needsOnboarding } from '$lib/journey/profile';
   import { buildJourney, journeyTotals, lessonKeyFromHref, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
   import type { SkillEvidence } from '$lib/journey/mastery';
   import { LEVEL_DISCLAIMER, LEVELS, EXAM_PASS_MARK, EXAM_SIZE, levelById, type LevelId } from '$lib/levels';
@@ -29,10 +31,21 @@
   let serverPartial = false;
   let loadedFor: string | null | undefined = undefined;
 
+  let profileLoaded = false;
+  let onboardingChecked = false;
+
   function readLocal() {
     completed = readCompletedLessonKeys();
     resumeHref = readResumeHref();
-    focusLevel = readFocusLevel();
+    const local = readLocalProfile();
+    if (!profileLoaded) focusLevel = local.focusLevel ?? local.startLevel;
+  }
+
+  async function loadProfile(signedIn: boolean) {
+    const profile = await loadJourneyProfile(signedIn);
+    focusLevel = profile.focusLevel ?? profile.startLevel;
+    profileLoaded = true;
+    return profile;
   }
 
   async function loadServer() {
@@ -51,7 +64,16 @@
   $: if (!$authLoading && loadedFor !== ($currentUser?.id ?? null)) {
     loadedFor = $currentUser?.id ?? null;
     const user = $currentUser;
-    void (user ? claimGuestLevelsOnce(user.id) : Promise.resolve()).then(loadServer);
+    void Promise.all([
+      (user ? claimGuestLevelsOnce(user.id) : Promise.resolve()).then(loadServer),
+      loadProfile(!!user),
+    ]).then(([, profile]) => {
+      // Someone we know nothing about gets the short welcome first, once.
+      if (onboardingChecked) return;
+      onboardingChecked = true;
+      const hasProgress = completed.size > 0 || exams.size > 0 || evidence.length > 0 || !!resumeHref;
+      if (needsOnboarding(profile, hasProgress)) void goto('/onboarding', { replaceState: true });
+    });
   }
 
   // Premium is only known once the tier has loaded; until then assume the
@@ -136,7 +158,7 @@
 
   function focusOn(levelId: LevelId) {
     focusLevel = levelId;
-    writeFocusLevel(levelId);
+    void updateJourneyProfile({ focusLevel: levelId }, !!$currentUser);
     track('journey_focus_changed', { level: levelId });
   }
 
@@ -203,6 +225,7 @@
         <a class="cta" href={hero.href} on:click={heroClicked}>{hero.cta}</a>
       </div>
     {/if}
+    <a class="restart" href="/onboarding">Not the right level? Find your starting point</a>
     {#if serverLoaded && serverPartial}
       <p class="warn" role="status">Couldn’t load your exam results just now. Your lessons are shown; refresh to try again.</p>
     {/if}
@@ -305,6 +328,8 @@
   .hero.master .trophy { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: linear-gradient(#f6d36b, #c99a22); }
   .hero.master .trophy svg { width: 32px; height: 32px; fill: none; stroke: #2a1f00; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .eyebrow.gold { color: #f2c94c !important; }
+  .restart { display: block; margin-top: 10px; color: #8f8b84; font-size: .8rem; font-weight: 700; text-align: center; text-decoration: none; }
+  .restart:hover { color: #d6d2ca; text-decoration: underline; }
   .warn { margin: 10px 0 0; color: #f2c94c; font-size: .8rem; }
 
   .jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; margin: 8px -16px 0; padding: 10px 16px; overflow-x: auto; background: linear-gradient(#0a0a09 75%, rgba(10, 10, 9, 0)); scrollbar-width: none; }

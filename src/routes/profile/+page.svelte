@@ -4,7 +4,6 @@
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import YourGamesSection from '$lib/components/YourGamesSection.svelte';
-  import TrainingPlanSection from '$lib/components/TrainingPlanSection.svelte';
   import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
@@ -204,7 +203,6 @@
     <!-- Wait for the tier to load: before that everyone reads as Free, so
          Premium users saw the upgrade card flash up and vanish. -->
     {#if $tierState.loaded && !$isPremium}
-      <TrainingPlanSection />
       <SubscriptionSection />
     {/if}
 

@@ -7,7 +7,7 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { examPlan, type Level, type LevelId } from '$lib/levels';
 import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
-import { goalFor, isPracticeThemeId } from '$lib/practice/themes';
+import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
 import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
 import type { SkillEvidence } from '$lib/journey/mastery';
 
@@ -26,11 +26,21 @@ const RECENT_EXAMS = 2;
 
 export interface ExamOwner { userId: string | null; guestHash: string | null }
 
+/**
+ * Every graded run of validated positions is a row in level_exams. Only
+ * `exam` rows are level exams (they feed level_progress); `placement` and
+ * `workout` share the grading but never award a level.
+ */
+export type SessionKind = 'exam' | 'placement' | 'workout';
+
+export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
+
 export interface ExamRow {
   id: string;
   user_id: string | null;
   guest_token_hash: string | null;
   level: LevelId;
+  kind: SessionKind;
   positions: { id: string; skillId: string }[];
   results: Record<string, ExamPositionResult>;
   score: number | null;
@@ -81,8 +91,9 @@ function owns(row: ExamRow, owner: ExamOwner): boolean {
   return !!owner.guestHash && row.guest_token_hash === owner.guestHash;
 }
 
-async function recentlySeen(owner: ExamOwner, level: LevelId): Promise<Set<string>> {
-  let query = db.from('level_exams').select('positions').eq('level', level).order('started_at', { ascending: false }).limit(RECENT_EXAMS);
+/** Positions from the player's latest sessions, of any kind, so a retry deals fresh ones. */
+async function recentlySeen(owner: ExamOwner, sessions = RECENT_EXAMS): Promise<Set<string>> {
+  let query = db.from('level_exams').select('positions').order('started_at', { ascending: false }).limit(sessions);
   query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
   const result = await query;
   const seen = new Set<string>();
@@ -91,13 +102,29 @@ async function recentlySeen(owner: ExamOwner, level: LevelId): Promise<Set<strin
 }
 
 export async function startExam(level: Level, owner: ExamOwner): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
-  const plan = examPlan(level);
-  const pool = (await Promise.all(plan.map((slot) => approvedPositions(slot.theme, 500)))).flat();
-  const picked = pickExamPositions(pool, plan, await recentlySeen(owner, level.id));
+  return startSession('exam', level.id, examPlan(level), owner);
+}
+
+/**
+ * Deal a graded session: `plan` says how many validated positions to take
+ * from each skill's pool. `level` is the level the row is filed under (for
+ * a placement, the level it was centred on).
+ */
+export async function startSession(
+  kind: SessionKind,
+  level: LevelId,
+  plan: SessionSlot[],
+  owner: ExamOwner,
+  recentSessions = RECENT_EXAMS,
+): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
+  const themes = [...new Set(plan.map((slot) => slot.theme))];
+  const pool = (await Promise.all(themes.map((theme) => approvedPositions(theme, 500)))).flat();
+  const picked = pickExamPositions(pool, plan, await recentlySeen(owner, recentSessions));
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,
-    level: level.id,
+    level,
+    kind,
     positions: picked.map(({ id, skillId }) => ({ id, skillId })),
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
@@ -166,7 +193,7 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
     return null;
   }
   cacheExam(saved.data);
-  if (saved.data.finished_at && saved.data.user_id) await recordProgress(saved.data.user_id, saved.data);
+  if (saved.data.finished_at && saved.data.user_id && saved.data.kind === 'exam') await recordProgress(saved.data.user_id, saved.data);
   return saved.data;
 }
 
@@ -199,7 +226,7 @@ export async function progressFor(owner: ExamOwner): Promise<LevelProgressView[]
   if (!owner.guestHash) return [];
   // Guests: derive progress from their finished exams.
   const result = await db.from('level_exams').select('level, score, passed, perfect')
-    .eq('guest_token_hash', owner.guestHash).not('finished_at', 'is', null);
+    .eq('guest_token_hash', owner.guestHash).eq('kind', 'exam').not('finished_at', 'is', null);
   const byLevel = new Map<LevelId, LevelProgressView>();
   for (const row of result.data ?? []) {
     const entry = byLevel.get(row.level) ?? { level: row.level, best: 0, passed: false, perfect: false, attempts: 0 };
@@ -219,7 +246,7 @@ export async function claimGuestExams(userId: string, hash: string): Promise<num
   if (claimed.error) throw new Error(claimed.error.message);
   for (const exam of claimed.data ?? []) {
     cacheExam(exam);
-    if (exam.finished_at) await recordProgress(userId, exam);
+    if (exam.finished_at && exam.kind === 'exam') await recordProgress(userId, exam);
   }
   return claimed.data?.length ?? 0;
 }

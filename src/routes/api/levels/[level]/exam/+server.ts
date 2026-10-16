@@ -35,7 +35,7 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
     hash = guestHash(cookies, true);
     const today = new Date().toISOString().slice(0, 10);
     const started = await db.from('level_exams').select('id', { count: 'exact', head: true })
-      .eq('guest_token_hash', hash!).gte('started_at', `${today}T00:00:00Z`);
+      .eq('guest_token_hash', hash!).eq('kind', 'exam').gte('started_at', `${today}T00:00:00Z`);
     const used = started.count ?? 0;
     // The IP check stops a guest dodging the limit by clearing cookies.
     if (used >= FREE_EXAMS_PER_DAY || !checkRateLimit(`level-exam:${getClientAddress()}`, 3, 86_400_000)) {
