@@ -53,15 +53,16 @@ export const LEVELS: readonly Level[] = [
     name: 'Essential mates',
     summary: 'Checkmate with a queen or a rook, and finish the job without stalemating.',
     skills: [
-      { id: 'queen-mate', name: 'Queen checkmate', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')] },
-      { id: 'rook-mate', name: 'Rook checkmate', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')] },
+      { id: 'queen-mate', name: 'Queen checkmate', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')], examTheme: 'queen-mate' },
+      { id: 'rook-mate', name: 'Rook checkmate', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')], examTheme: 'rook-mate' },
       {
         id: 'ladder-mates',
         name: 'Ladder mates',
         lessons: [lesson('basic-checkmates', 'two-rook-ladder'), lesson('basic-checkmates', 'queen-rook-ladder')],
+        examTheme: 'ladder-mate',
       },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 1200,

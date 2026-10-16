@@ -17,9 +17,38 @@ export interface PracticeTheme {
   brief: string;
 }
 
-export type PracticeThemeId = 'lucena' | 'philidor';
+export type PracticeThemeId = 'queen-mate' | 'rook-mate' | 'ladder-mate' | 'lucena' | 'philidor';
+
+const MATE_BRIEF = 'Checkmate their king. Don’t stalemate it, and don’t leave a piece hanging.';
 
 export const PRACTICE_THEMES: Record<PracticeThemeId, PracticeTheme> = {
+  'queen-mate': {
+    id: 'queen-mate',
+    name: 'Queen checkmate',
+    goal: 'mate',
+    level: 1000,
+    courseId: 'basic-checkmates',
+    lessonId: 'queen-shrink-the-box',
+    brief: MATE_BRIEF,
+  },
+  'rook-mate': {
+    id: 'rook-mate',
+    name: 'Rook checkmate',
+    goal: 'mate',
+    level: 1000,
+    courseId: 'basic-checkmates',
+    lessonId: 'rook-build-the-barrier',
+    brief: MATE_BRIEF,
+  },
+  'ladder-mate': {
+    id: 'ladder-mate',
+    name: 'Ladder mate',
+    goal: 'mate',
+    level: 1000,
+    courseId: 'basic-checkmates',
+    lessonId: 'two-rook-ladder',
+    brief: MATE_BRIEF,
+  },
   lucena: {
     id: 'lucena',
     name: 'Lucena',
