@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { localYmd } from '$lib/journey/rewards';
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
@@ -520,6 +521,8 @@
         body: JSON.stringify({
           mode: 'mate-rush',
           sessionToken,
+          // The player's own date, so a finished run counts towards their training streak.
+          localDate: localYmd(),
           log: {
             rounds: roundResults.map((r) => ({ fen: r.fens[0], moves: r.history.map((m) => m.uci), elapsedMs: r.elapsedMs })),
           } satisfies MateRushLog,

@@ -47,6 +47,8 @@ export async function grant(userId: string, events: RewardEvent[]): Promise<numb
 
 export interface JourneyStats extends StreakInfo {
   xp: number;
+  /** Active days in the last two weeks, newest first (YYYY-MM-DD). */
+  recentDays: string[];
 }
 
 export async function statsFor(userId: string, today: string): Promise<JourneyStats> {
@@ -55,7 +57,8 @@ export async function statsFor(userId: string, today: string): Promise<JourneySt
   const rows = result.data ?? [];
   const xp = rows.reduce((sum, row) => sum + (row.amount as number), 0);
   const days = rows.filter((row) => row.kind === 'day' && row.local_date).map((row) => row.local_date as string);
-  return { xp, ...streakFrom(days, today) };
+  const recentDays = [...new Set(days)].filter((day) => day <= today).sort().reverse().slice(0, 14);
+  return { xp, recentDays, ...streakFrom(days, today) };
 }
 
 const isoOrUndefined = (value: unknown) => typeof value === 'string' && !Number.isNaN(Date.parse(value)) ? value : undefined;

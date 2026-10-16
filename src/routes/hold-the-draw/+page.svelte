@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { localYmd } from '$lib/journey/rewards';
   import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
@@ -791,6 +792,8 @@
         body: JSON.stringify({
           mode: 'hold-the-draw',
           sessionToken,
+          // The player's own date, so a finished run counts towards their training streak.
+          localDate: localYmd(),
           log: { rounds: roundLogs } satisfies PoolRunLog,
         }),
       });

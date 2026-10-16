@@ -21,7 +21,6 @@ export interface UserStats {
   sobBestStreak:        number;   // longest consecutive-correct run in Safe or Blunder
   countdownBestMax:     number;   // single highest Endgame Rush score
   mixedCountdownBest:   number;   // best on Endgame Rush specifically
-  loginStreak:          number;
 }
 
 export interface Achievement {
@@ -44,7 +43,8 @@ export interface AchievementStatus {
   goal:        number | null;
 }
 
-// Arcade achievements. Tunable: tweak the thresholds here if launch data
+// Arcade achievements. (Streak badges live in the journey and count training
+// days, not logins: see $lib/journey/achievements.) Tunable: tweak the thresholds here if launch data
 // shows any are unreachable or trivial.
 //
 // The `xp` value is just a reward-size flavor number shown on the
@@ -71,11 +71,6 @@ export const ACHIEVEMENTS: Achievement[] = [
   { id: 'untouchable',  name: 'Untouchable',      description: 'Score 35+ in Endgame Puzzle Rush.',    xp: 8000,
     check: s => s.countdownBestMax >= 35 ? { earned: true } : { earned: false, progress: s.countdownBestMax, goal: 35 } },
 
-  // ── Habit ───
-  { id: 'streak_week',  name: 'Week Strong',      description: '7-day login streak.',                  xp: 1500,
-    check: s => s.loginStreak >= 7 ? { earned: true } : { earned: false, progress: s.loginStreak, goal: 7 } },
-  { id: 'streak_month', name: 'Devotion',         description: '30-day login streak.',                 xp: 8000,
-    check: s => s.loginStreak >= 30 ? { earned: true } : { earned: false, progress: s.loginStreak, goal: 30 } },
 ];
 
 // ── Compute achievement status ────────────────────────────────────────────

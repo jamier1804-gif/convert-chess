@@ -1,12 +1,15 @@
 <script lang="ts">
   import Navbar from '$lib/components/Navbar.svelte';
   import JourneyAchievements from '$lib/components/journey/JourneyAchievements.svelte';
+  import JourneySummary from '$lib/components/journey/JourneySummary.svelte';
+  import { loadStats, type ActivityResult } from '$lib/journey/activity';
+  import { localYmd } from '$lib/journey/rewards';
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import YourGamesSection from '$lib/components/YourGamesSection.svelte';
-  import { loginDates, memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
-  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
+  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
   import { onMount } from 'svelte';
   import { GAMES } from '$lib/data/skills';
@@ -160,35 +163,30 @@
     showPiecePicker = false;
   }
 
-  // ── STREAK CALENDAR ───────────────────────────────────────────────────────
+  // ── TRAINING STREAK ───────────────────────────────────────────────────────
+  // Days with real training (lessons, drills, exams, workouts, verified
+  // mode runs), recorded on the server. Logging in alone doesn't count.
   const DAY_NAMES = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  let training: Omit<ActivityResult, 'awarded'> | null = null;
+  let trainingFor: string | null | undefined = undefined;
+  $: if (!$authLoading && trainingFor !== ($currentUser?.id ?? null)) {
+    trainingFor = $currentUser?.id ?? null;
+    training = null;
+    if ($currentUser) void loadStats().then((stats) => { training = stats; });
+  }
   $: last7 = (() => {
-    const dates = $loginDates;
+    const days = new Set(training?.recentDays ?? []);
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date();
       d.setDate(d.getDate() - (6 - i));
-      return { label: DAY_NAMES[d.getDay()], active: dates.includes(d.toDateString()) };
+      return { label: DAY_NAMES[d.getDay()], active: days.has(localYmd(d)) };
     });
-  })();
-
-  // Consecutive login days ending today (or yesterday if today not yet logged).
-  $: loginStreakCount = (() => {
-    const set = new Set($loginDates);
-    let count = 0;
-    const d = new Date();
-    // If today isn't logged yet, start from yesterday so a streak isn't reset before logging.
-    if (!set.has(d.toDateString())) d.setDate(d.getDate() - 1);
-    while (set.has(d.toDateString())) {
-      count++;
-      d.setDate(d.getDate() - 1);
-    }
-    return count;
   })();
 </script>
 
 <svelte:head>
   <title>Your Progress — ConvertChess</title>
-  <meta name="description" content="Track your stats, streaks, and best runs across every ConvertChess mode." />
+  <meta name="description" content="Your ConvertChess endgame journey: levels cleared, skills mastered, achievements, training streak and practice records." />
 </svelte:head>
 
 <div class="page">
@@ -206,6 +204,8 @@
     {#if $tierState.loaded && !$isPremium}
       <SubscriptionSection />
     {/if}
+
+    <JourneySummary />
 
     <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
     <div class="hero-grid">
@@ -307,10 +307,16 @@
           <svg viewBox="0 0 24 24" fill="none" class="fire-svg">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.1.2-2.2.6-3.3.7.3 1.2.9 1.9 1.8z" fill="#FF8800" stroke="#FF8800"/>
           </svg>
-          <span class="streak-big">{loginStreakCount}</span>
+          <span class="streak-big">{training?.current ?? 0}</span>
           <div class="streak-text">
-            <span class="streak-label">LOGIN STREAK</span>
-            <span class="streak-sub">{loginStreakCount === 0 ? 'Log in today to start a streak' : 'Come back tomorrow to keep it alive'}</span>
+            <span class="streak-label">TRAINING STREAK</span>
+            <span class="streak-sub">
+              {#if !$currentUser}Sign in to keep a training streak
+              {:else if !training}&nbsp;
+              {:else if training.activeToday}Trained today · {training.xp} XP · best {training.longest} days
+              {:else if training.current > 0}Train today to keep it going · {training.xp} XP
+              {:else}Finish a lesson, workout or run to start one{/if}
+            </span>
           </div>
         </div>
 
@@ -435,8 +441,8 @@
 
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <section class="game-stats">
-      <h2 class="gs-title">Game Stats</h2>
-      <p class="gs-intro">Select a game to see detailed trends and performance.</p>
+      <h2 class="gs-title">Training modes</h2>
+      <p class="gs-intro">Personal bests and trends from free practice. Choose a mode for details.</p>
       <div class="gs-grid">
         {#each gameCards as g (g.key)}
           <a class="gs-card" href={g.played ? `/profile/stats/${g.key}` : g.route} style="--accent: {g.accent}">

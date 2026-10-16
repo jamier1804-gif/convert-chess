@@ -6,6 +6,8 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { parseAndVerify, redeemArcadeToken, VALID_ARCADE_MODES, MODE_MAX_SCORE } from '$lib/server/arcadeToken';
 import { requireUser } from '$lib/server/auth';
 import { verifyRun } from '$lib/server/arcade/verifyRun';
+import { grant, rewardKeys } from '$lib/server/journeyRewards';
+import { acceptLocalDate } from '$lib/journey/rewards';
 import { verifyContext } from '$lib/server/arcade/context';
 import { safePublicProfileName } from '$lib/profile/namePolicy';
 
@@ -43,6 +45,13 @@ export const POST: RequestHandler = async ({ request }) => {
 
   const score = Math.min(result.score, MODE_MAX_SCORE[mode] ?? 100000);
   if (score <= 0) return json({ ok: true, published: false, score: 0 });
+
+  // A verified run is real training: it keeps the journey streak alive (no XP).
+  const localDate = acceptLocalDate(body?.localDate);
+  if (localDate) {
+    await grant(user.id, [{ key: rewardKeys.day(localDate), kind: 'day', amount: 0, localDate }])
+      .catch((cause) => console.warn('[arcade-score] active day not recorded:', cause instanceof Error ? cause.message : cause));
+  }
 
   const { data: profile } = await supabase
     .from('profiles')

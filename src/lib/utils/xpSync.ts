@@ -16,7 +16,6 @@
 //   • <CelebrationOverlay> (mounted in the root layout) renders the queue.
 
 import { get, writable } from 'svelte/store';
-import { loginDates } from '$lib/stores/progress';
 import { currentUser } from '$lib/stores/auth';
 import { pushProgress } from '$lib/stores/progressSync';
 
@@ -56,18 +55,8 @@ function writeBaseline(b: Baseline): void {
   }
 }
 
-// Same consecutive-day streak the profile computes from the login-date set.
-export function computeLoginStreak(dates: string[]): number {
-  const set = new Set(dates);
-  let count = 0;
-  const d = new Date();
-  if (!set.has(d.toDateString())) d.setDate(d.getDate() - 1);
-  while (set.has(d.toDateString())) { count++; d.setDate(d.getDate() - 1); }
-  return count;
-}
-
 // Build the exact stat snapshot /api/xp expects — the single source of truth so
-// game pages don't each re-derive it. Reads the login-date store + the arcade
+// game pages don't each re-derive it. Reads the arcade
 // mode stats cached in localStorage + the Endgame Rush best. Client-only.
 function buildXpSnapshot() {
   const sob = readJson<{ totalCorrect?: number; bestStreak?: number }>('sob-stats');
@@ -78,7 +67,6 @@ function buildXpSnapshot() {
     sobBestStreak:     sob?.bestStreak ?? 0,
     countdownBestMax:  mixedCountdownBest,
     mixedCountdownBest,
-    loginStreak:       computeLoginStreak(get(loginDates)),
   };
 }
 

@@ -7,7 +7,6 @@
   import SkillSheet from '$lib/components/journey/SkillSheet.svelte';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
-  import { authedFetch } from '$lib/authedFetch';
   import { track } from '$lib/analytics';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
@@ -15,6 +14,7 @@
   import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { needsOnboarding } from '$lib/journey/profile';
   import { loadStats, type ActivityResult } from '$lib/journey/activity';
+  import { fetchServerJourney } from '$lib/journey/loader';
   import { buildJourney, journeyTotals, lessonKeyFromHref, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
   import type { SkillEvidence } from '$lib/journey/mastery';
   import { LEVEL_DISCLAIMER, LEVELS, EXAM_PASS_MARK, EXAM_SIZE, levelById, type LevelId } from '$lib/levels';
@@ -52,15 +52,10 @@
   }
 
   async function loadServer() {
-    const response = await authedFetch('/api/journey/progress', { cache: 'no-store' }).catch(() => null);
-    if (response?.ok) {
-      const body = await response.json();
-      evidence = body.evidence ?? [];
-      exams = new Map((body.levels ?? []).map((row: ExamRecord & { level: number }) => [row.level, row]));
-      serverPartial = !!body.partial;
-    } else {
-      serverPartial = true;
-    }
+    const server = await fetchServerJourney();
+    evidence = server.evidence;
+    exams = server.exams;
+    serverPartial = server.partial;
     serverLoaded = true;
   }
 

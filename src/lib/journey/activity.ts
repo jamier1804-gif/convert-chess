@@ -9,6 +9,8 @@ export interface ActivityResult {
   current: number;
   longest: number;
   activeToday: boolean;
+  /** Active days in the last two weeks, newest first. */
+  recentDays?: string[];
 }
 
 export type Activity =

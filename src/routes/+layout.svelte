@@ -10,11 +10,9 @@
   import BottomNav from '$lib/components/BottomNav.svelte';
   import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
-  import { initProfile, loginDates } from '$lib/stores/progress';
+  import { initProfile } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
-  import { syncXpAndCelebrate, computeLoginStreak } from '$lib/utils/xpSync';
-  import { pushToast } from '$lib/stores/toast';
-  import { get as getStore } from 'svelte/store';
+  import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { track, identify, trackLanding } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { initGoogleAnalytics } from '$lib/googleAnalytics';
@@ -38,17 +36,6 @@
     unsubscribeGA4Conversions = initGA4Conversions();
     trackLanding();
     countStep('landing');
-
-    // Daily streak toast — once per calendar day, only once there's an
-    // actual streak (2+) worth calling out. loginDates already includes
-    // today by the time this runs (progress.ts records it at import time).
-    const todayKey = new Date().toDateString();
-    const streakToastShown = localStorage.getItem('streak-toast-shown');
-    if (streakToastShown !== todayKey) {
-      const streak = computeLoginStreak(getStore(loginDates));
-      if (streak >= 2) pushToast('streak', `${streak}-day streak — keep it going!`);
-      localStorage.setItem('streak-toast-shown', todayKey);
-    }
 
     unsubscribeAuth = initAuth((uid) => {
       initProfile(uid);

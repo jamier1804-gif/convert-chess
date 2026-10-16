@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { localYmd } from '$lib/journey/rewards';
   import { goto } from '$app/navigation';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
@@ -863,6 +864,8 @@
         body: JSON.stringify({
           mode: 'safe-or-blunder',
           sessionToken: sobSessionToken,
+          // The player's own date, so a finished run counts towards their training streak.
+          localDate: localYmd(),
           log: { answers: answerLog },
         }),
       });

@@ -26,7 +26,6 @@ interface ClientStats {
   sobBestStreak?:         number;
   countdownBestMax?:      number;
   mixedCountdownBest?:    number;
-  loginStreak?:           number;
 }
 
 function asNumber(n: unknown): number {
@@ -59,7 +58,6 @@ export const POST: RequestHandler = async ({ request }) => {
     sobBestStreak:         asNumber(body.sobBestStreak),
     countdownBestMax:      asNumber(body.countdownBestMax),
     mixedCountdownBest:    asNumber(body.mixedCountdownBest),
-    loginStreak:           asNumber(body.loginStreak),
   };
 
   const result = computeXp(stats);

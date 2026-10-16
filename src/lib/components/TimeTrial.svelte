@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { localYmd } from '$lib/journey/rewards';
   import type { CountdownRunLog } from '$lib/arcade/runLog';
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
@@ -439,6 +440,8 @@
         body: JSON.stringify({
           mode: 'countdown',
           sessionToken,
+          // The player's own date, so a finished run counts towards their training streak.
+          localDate: localYmd(),
           log: { timeSecs: selectedTime, solved: solvedIds, wrongMoves: totalAttempts - correctMoves } satisfies CountdownRunLog,
         }),
       });
