@@ -17,6 +17,7 @@ const facts = (overrides: Partial<BoardFacts> = {}): BoardFacts => ({
   attackerPawns: 1,
   defenderRooks: 1,
   attackerQueens: 0,
+  defenderBare: false,
   ...overrides,
 });
 
@@ -69,6 +70,19 @@ describe('afterUserMove — pawn endings (promote)', () => {
 
   it('a computer move does not end it', () => {
     expect(afterComputerMove('promote', base.facts)).toEqual({ status: 'continue' });
+  });
+});
+
+describe('afterUserMove — queen against pawn (win-pawn)', () => {
+  const base = { goal: 'win-pawn' as const, outcomeAfter: 'win' as const, userMoves: 4, promoted: false, facts: facts({ attackerPawns: 0, defenderRooks: 0, attackerQueens: 1 }) };
+
+  it('passes once their pawn is gone and it still wins', () => {
+    expect(afterUserMove(base)).toEqual({ status: 'continue' });
+    expect(afterUserMove({ ...base, facts: { ...base.facts, defenderBare: true } })).toEqual({ status: 'pass', reason: 'pawn_won' });
+  });
+
+  it('fails if the pawn is allowed to promote into a draw', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw' })).toEqual({ status: 'fail', reason: 'result_changed' });
   });
 });
 

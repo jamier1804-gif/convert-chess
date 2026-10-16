@@ -1320,28 +1320,6 @@
     "dtz": 1
   },
   {
-    "id": "passed-pawn-12ml2up",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/8/8/k2p4/2P5/2KP4/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
-    "id": "passed-pawn-1pw3z1u",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "5k2/8/4p3/5P2/3KP3/8/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-26ba9gq",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1386,17 +1364,6 @@
     "dtz": 15
   },
   {
-    "id": "passed-pawn-1g05jvl",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/p7/kp6/P7/2K5/8/8/8 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-jie6jrd",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1406,17 +1373,6 @@
     "sideToMove": "black",
     "expectedResult": "win",
     "dtz": 15
-  },
-  {
-    "id": "passed-pawn-25ylp9q",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/8/1p6/p2k4/1P6/8/2K5/8 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
   },
   {
     "id": "passed-pawn-6n8lijh",
@@ -1507,28 +1463,6 @@
     "dtz": 7
   },
   {
-    "id": "passed-pawn-1kiuan5",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "6k1/8/8/7p/6PK/7P/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
-    "id": "passed-pawn-1w7oye6",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "3k4/3p4/2p5/3P4/8/K7/8/8 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-24p8gl6",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1549,28 +1483,6 @@
     "sideToMove": "black",
     "expectedResult": "win",
     "dtz": 17
-  },
-  {
-    "id": "passed-pawn-2jkmx3p",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/8/7k/8/4p3/5P2/4P3/3K4 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
-    "id": "passed-pawn-1eo715j",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/7p/6p1/7k/7P/8/6K1/8 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
   },
   {
     "id": "passed-pawn-1xsp0lj",
@@ -1604,28 +1516,6 @@
     "sideToMove": "white",
     "expectedResult": "win",
     "dtz": 29
-  },
-  {
-    "id": "passed-pawn-snt11vy",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "5k2/8/8/5p2/3K2P1/5P2/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
-    "id": "passed-pawn-1cgyaae",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/8/8/2p1k3/3p4/2P5/8/3K4 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
   },
   {
     "id": "passed-pawn-1drk2ym",
@@ -1694,17 +1584,6 @@
     "dtz": 1
   },
   {
-    "id": "passed-pawn-2o1drr0",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/3k4/8/4p1K1/3P4/4P3/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-s7fd4a7",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1760,17 +1639,6 @@
     "dtz": 1
   },
   {
-    "id": "passed-pawn-2lypm2w",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "4k3/8/8/8/4p3/5P2/4P3/3K4 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-290l6fp",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1815,17 +1683,6 @@
     "dtz": 1
   },
   {
-    "id": "passed-pawn-26qp0b4",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/k7/8/3p4/2P2K2/3P4/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-ualaahq",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1835,28 +1692,6 @@
     "sideToMove": "white",
     "expectedResult": "win",
     "dtz": 7
-  },
-  {
-    "id": "passed-pawn-1gf3rlp",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/8/8/4p1k1/3p4/4P3/8/5K2 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
-    "id": "passed-pawn-29543e3",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/8/8/4pk2/3p4/4P1K1/8/8 b - - 0 1",
-    "sideToPlay": "black",
-    "sideToMove": "black",
-    "expectedResult": "win",
-    "dtz": 1
   },
   {
     "id": "passed-pawn-2jbdwa0",
@@ -1903,17 +1738,6 @@
     "dtz": 17
   },
   {
-    "id": "passed-pawn-1j0izf7",
-    "theme": "passed-pawn",
-    "level": 1200,
-    "lessonSlug": "promoting-passed-pawn-1",
-    "fen": "8/1k6/2pK4/1P6/2P5/8/8/8 w - - 0 1",
-    "sideToPlay": "white",
-    "sideToMove": "white",
-    "expectedResult": "win",
-    "dtz": 1
-  },
-  {
     "id": "passed-pawn-1usxjqd",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1958,6 +1782,17 @@
     "dtz": 1
   },
   {
+    "id": "passed-pawn-2q18cbk",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "2k5/8/2p5/8/2P5/3P4/3K4/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
     "id": "passed-pawn-29l085d",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1969,6 +1804,17 @@
     "dtz": 13
   },
   {
+    "id": "passed-pawn-77vnpjw",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "2k5/8/5p2/5P2/4P3/3K4/8/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 17
+  },
+  {
     "id": "passed-pawn-rjae77z",
     "theme": "passed-pawn",
     "level": 1200,
@@ -1978,6 +1824,160 @@
     "sideToMove": "black",
     "expectedResult": "win",
     "dtz": 17
+  },
+  {
+    "id": "passed-pawn-rtd73jp",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "6k1/8/3p4/4p3/8/4P3/5K2/8 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
+    "id": "passed-pawn-19z3ck2",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "7k/8/5p2/4p3/8/3K1P2/8/8 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
+    "id": "passed-pawn-x8kqz8d",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "3k4/8/8/8/4p3/4P3/1K1P4/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 5
+  },
+  {
+    "id": "passed-pawn-2l2utd7",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "8/8/4k3/8/7p/6P1/7P/6K1 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
+    "id": "passed-pawn-h7fslzt",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "5k2/8/8/6p1/8/7P/4K1P1/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
+    "id": "passed-pawn-2459ifj",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "3k4/8/8/4p3/4P3/3P4/1K6/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 19
+  },
+  {
+    "id": "passed-pawn-ek7gk3y",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "4k3/8/8/6p1/7p/6P1/8/4K3 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
+    "id": "passed-pawn-2nsq60q",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "3k4/8/4p3/3p4/3P4/1K6/8/8 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 17
+  },
+  {
+    "id": "passed-pawn-a04ji8l",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "8/7k/8/5p2/6p1/5P2/8/4K3 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 1
+  },
+  {
+    "id": "passed-pawn-tf9myk7",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "1k6/8/1p6/8/1P6/PK6/8/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 5
+  },
+  {
+    "id": "passed-pawn-25hdnwk",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "8/8/5pk1/6p1/8/5P1K/8/8 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 11
+  },
+  {
+    "id": "passed-pawn-1slpxin",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "5k2/8/7p/5KP1/7P/8/8/8 w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 3
+  },
+  {
+    "id": "passed-pawn-th4ksjb",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "3k4/8/3p4/2p5/2P5/2K5/8/8 b - - 0 1",
+    "sideToPlay": "black",
+    "sideToMove": "black",
+    "expectedResult": "win",
+    "dtz": 21
+  },
+  {
+    "id": "passed-pawn-2rf3hnm",
+    "theme": "passed-pawn",
+    "level": 1200,
+    "lessonSlug": "promoting-passed-pawn-1",
+    "fen": "8/4k3/6p1/8/8/6P1/7P/7K w - - 0 1",
+    "sideToPlay": "white",
+    "sideToMove": "white",
+    "expectedResult": "win",
+    "dtz": 1
   },
   {
     "id": "pawn-race-z46oa6g",

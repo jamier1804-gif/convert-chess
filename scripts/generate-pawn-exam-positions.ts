@@ -1,16 +1,18 @@
 /**
- * Generate Level 1200 exam positions (rule of the square, opposition, passed
- * pawns, pawn races), checked against the local Syzygy tablebase. Nothing
- * here calls Lichess.
+ * Generate exam positions for the pawn-ending levels, checked against the
+ * local Syzygy tablebase. Nothing here calls Lichess.
+ *   1200: rule of the square, opposition, passed pawns, pawn races
+ *   1400: king and pawn draws, king manoeuvres, pawn majorities, queen v pawn
  *
- *   npm run generate-pawn-exam-positions               # write JSON + SQL seed
- *   npm run generate-pawn-exam-positions -- --write    # also upsert into Supabase
+ *   npm run generate-pawn-exam-positions                          # Level 1200
+ *   npm run generate-pawn-exam-positions -- --level 1400          # Level 1400
+ *   npm run generate-pawn-exam-positions -- --level 1400 --write  # also insert into Supabase
  *
- * Env: EXAM_TARGET (default 60 per theme), EXAM_SEED (default 1200).
+ * Env: EXAM_TARGET (default 60 per theme), EXAM_SEED (default: the level).
  *
  * Outputs:
- *   content/practice/exam-1200.json                 every accepted position
- *   supabase/exam_1200_positions_seed.sql           idempotent upsert
+ *   content/practice/exam-<level>.json              every accepted position
+ *   supabase/exam_<level>_positions_seed.sql        idempotent upsert
  *
  * Every position starts approved=false. The learner is always to move. Each
  * theme samples its textbook shape (see the samplers), and a position is kept
@@ -18,23 +20,28 @@
  * as the side with the extra pawn, or draw as the defender) and technique is
  * needed: at most MAX_KEEP_RATIO of the learner's moves keep that result (for
  * wins, keep it *and* keep making progress, see WIN_PROGRESS_SLACK) and at
- * least MIN_BAD_MOVES don't. Win positions never start with the learner's
+ * least MIN_BAD_MOVES don't, and no move that keeps it is a capture (a free
+ * pawn on move one is no test). Win positions never start with the learner's
  * pawn on its seventh rank, so promotion is never the first move.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
-import type { Color } from 'chess.js';
+import { Chess, type Color } from 'chess.js';
 import {
   closeTablebase, distance, fenFor, fileOf, other, positionId, rankOf, seedSql, seededRandom, sq, swapColours,
   tablebase, writeToSupabase, type AcceptedPosition, type Piece,
 } from './exam-positions-shared';
 
-type Theme = 'square' | 'opposition' | 'passed-pawn' | 'pawn-race';
+type Theme =
+  | 'square' | 'opposition' | 'passed-pawn' | 'pawn-race'
+  | 'kp-draw' | 'king-manoeuvre' | 'pawn-majority' | 'queen-vs-pawn';
 
-const JSON_PATH = 'content/practice/exam-1200.json';
-const SQL_PATH = 'supabase/exam_1200_positions_seed.sql';
+const levelArg = process.argv.indexOf('--level');
+const LEVEL = levelArg > 0 ? Number(process.argv[levelArg + 1]) : 1200;
+if (LEVEL !== 1200 && LEVEL !== 1400) throw new Error('--level must be 1200 or 1400');
+const JSON_PATH = `content/practice/exam-${LEVEL}.json`;
+const SQL_PATH = `supabase/exam_${LEVEL}_positions_seed.sql`;
 const TARGET = Number(process.env.EXAM_TARGET ?? 60);
-const LEVEL = 1200;
 const MAX_TRIES = 1_000_000;
 const MAX_KEEP_RATIO = 0.5;
 const MIN_BAD_MOVES = 2;
@@ -56,6 +63,7 @@ const pick = <T>(values: T[]): T => values[Math.floor(random() * values.length)]
 interface Setup { pieces: Piece[]; learnerAttacks: boolean }
 type Sampler = () => Setup | null;
 
+const queen = (file: number, rank: number, color: Color): Piece => ({ square: sq(file, rank), type: 'q', color });
 const king = (file: number, rank: number, color: Color): Piece | null =>
   file < 0 || file > 7 || rank < 1 || rank > 8 ? null : { square: sq(file, rank), type: 'k', color };
 const pawn = (file: number, rank: number, color: Color): Piece => ({ square: sq(file, rank), type: 'p', color });
@@ -128,12 +136,86 @@ const pawnRaceSampler: Sampler = () => {
   return { pieces: [attacker, whitePawn, blackPawn, defender], learnerAttacks: random() < 0.5 };
 };
 
-const THEMES: Record<Theme, { lessonSlug: string; sample: Sampler; mixed: boolean }> = {
-  square: { lessonSlug: 'rule-of-the-square-box', sample: squareSampler, mixed: true },
-  opposition: { lessonSlug: 'opposition-white-to-move', sample: oppositionSampler, mixed: true },
-  'passed-pawn': { lessonSlug: 'promoting-passed-pawn-1', sample: passedPawnSampler, mixed: false },
-  'pawn-race': { lessonSlug: 'pawn-race-1', sample: pawnRaceSampler, mixed: true },
+/**
+ * King and pawn draws: an advanced pawn (often a rook pawn) with the
+ * defending king in front of it. Mostly the learner defends; sometimes they
+ * have the pawn and must find the win (e.g. king on the sixth).
+ */
+const kpDrawSampler: Sampler = () => {
+  const file = random() < 0.4 ? pick([0, 7]) : int(1, 6);
+  const rank = int(4, 6);
+  const attacker = king(file + int(-2, 2), rank + int(-1, 1), 'w');
+  const defender = king(file + int(-1, 1), rank + int(1, 3), 'b');
+  if (!attacker || !defender) return null;
+  return { pieces: [attacker, pawn(file, rank, 'w'), defender], learnerAttacks: random() < 0.4 };
 };
+
+/**
+ * King manoeuvres: blocked pawns on one file, kings close. Pushing does
+ * nothing; the win (or the hold) is all about where the kings go.
+ */
+const kingManoeuvreSampler: Sampler = () => {
+  const file = int(0, 7);
+  const rank = int(3, 5);
+  const attacker = king(file + int(-3, 3), rank + int(-1, 2), 'w');
+  const defender = king(file + int(-3, 3), rank + int(0, 3), 'b');
+  if (!attacker || !defender) return null;
+  return { pieces: [attacker, pawn(file, rank, 'w'), pawn(file, rank + 1, 'b'), defender], learnerAttacks: random() < 0.7 };
+};
+
+/**
+ * Pawn majorities: two pawns against one with the extra pawn on the other
+ * wing (an outside passer), kings in the middle.
+ */
+const pawnMajoritySampler: Sampler = () => {
+  const mainFile = int(0, 7);
+  const outsideFile = mainFile + pick([-1, 1]) * int(3, 5);
+  if (outsideFile < 0 || outsideFile > 7) return null;
+  const rank = int(2, 4);
+  const pieces: Piece[] = [
+    pawn(mainFile, rank, 'w'),
+    pawn(outsideFile, int(2, 4), 'w'),
+    pawn(mainFile + pick([-1, 0, 1]), int(rank + 1, 6), 'b'),
+  ];
+  if (fileOf(pieces[2].square) < 0 || fileOf(pieces[2].square) > 7) return null;
+  const attacker = king(int(2, 5), int(2, 5), 'w');
+  const defender = king(int(2, 5), int(4, 7), 'b');
+  if (!attacker || !defender) return null;
+  return { pieces: [attacker, ...pieces, defender], learnerAttacks: random() < 0.75 };
+};
+
+/**
+ * Queen against pawn: their pawn on the seventh with its king beside it,
+ * the learner's king far away. Centre and knight pawns only; rook and
+ * bishop pawns are the drawn cases (Level 1800).
+ */
+const queenVsPawnSampler: Sampler = () => {
+  const file = pick([1, 3, 4, 6]);
+  const pawnPiece = pawn(file, 2, 'b');
+  const defender = king(file + int(-1, 1), int(1, 3), 'b');
+  const attacker = king(int(0, 7), int(1, 8), 'w');
+  const queenPiece = queen(int(0, 7), int(1, 8), 'w');
+  if (!defender || !attacker) return null;
+  if (distance(attacker.square, pawnPiece.square) < 4 || distance(defender.square, queenPiece.square) < 2) return null;
+  return { pieces: [attacker, queenPiece, pawnPiece, defender], learnerAttacks: true };
+};
+
+const THEMES_BY_LEVEL: Record<1200 | 1400, Partial<Record<Theme, { lessonSlug: string; sample: Sampler; mixed: boolean; perBucket?: number }>>> = {
+  1200: {
+    square: { lessonSlug: 'rule-of-the-square-box', sample: squareSampler, mixed: true },
+    opposition: { lessonSlug: 'opposition-white-to-move', sample: oppositionSampler, mixed: true },
+    'passed-pawn': { lessonSlug: 'promoting-passed-pawn-1', sample: passedPawnSampler, mixed: false },
+    'pawn-race': { lessonSlug: 'pawn-race-1', sample: pawnRaceSampler, mixed: true },
+  },
+  1400: {
+    'kp-draw': { lessonSlug: 'pawn-draws-1', sample: kpDrawSampler, mixed: true },
+    'king-manoeuvre': { lessonSlug: 'outflank-round-1', sample: kingManoeuvreSampler, mixed: true },
+    'pawn-majority': { lessonSlug: 'outside-passer-1', sample: pawnMajoritySampler, mixed: true },
+    // Only four pawn files, so allow more per bucket.
+    'queen-vs-pawn': { lessonSlug: 'queen-pawn-1', sample: queenVsPawnSampler, mixed: false, perBucket: 10 },
+  },
+};
+const THEMES = THEMES_BY_LEVEL[LEVEL];
 
 /** Share of the learner's moves that keep the result, and how many don't. */
 function technique(moves: { category: string; dtz: number | null }[], goal: 'win' | 'draw'): { ratio: number; bad: number } {
@@ -150,7 +232,7 @@ function technique(moves: { category: string; dtz: number | null }[], goal: 'win
 }
 
 async function generate(theme: Theme): Promise<AcceptedPosition[]> {
-  const config = THEMES[theme];
+  const config = THEMES[theme]!;
   const out: AcceptedPosition[] = [];
   const seen = new Set<string>();
   const buckets = new Map<string, number>();
@@ -172,14 +254,19 @@ async function generate(theme: Theme): Promise<AcceptedPosition[]> {
     if (!fen || seen.has(fen)) continue;
     seen.add(fen);
     if (config.mixed && results[goal] >= TARGET * MAX_RESULT_SHARE) continue;
-    const learnerPawn = pieces.find((piece) => piece.type === 'p' && piece.color === attackerColor)!;
-    const bucket = `${goal}|${learner}|${fileOf(learnerPawn.square)}`;
-    if ((buckets.get(bucket) ?? 0) >= MAX_PER_BUCKET) continue;
+    const firstPawn = pieces.find((piece) => piece.type === 'p' && piece.color === attackerColor)
+      ?? pieces.find((piece) => piece.type === 'p')!;
+    const bucket = `${goal}|${learner}|${fileOf(firstPawn.square)}`;
+    if ((buckets.get(bucket) ?? 0) >= (config.perBucket ?? MAX_PER_BUCKET)) continue;
 
     const tb = await tablebase(fen);
     if (!tb || tb.category !== goal || !tb.moves.length) continue;
     const { ratio, bad } = technique(tb.moves, goal);
     if (ratio > MAX_KEEP_RATIO || bad < MIN_BAD_MOVES) continue;
+    const captures = new Set(new Chess(fen).moves({ verbose: true }).filter((move) => move.captured).map((move) => move.from + move.to));
+    const keepsByCapture = tb.moves.some((move) =>
+      captures.has(move.uci.slice(0, 4)) && (goal === 'draw' ? move.category !== 'win' : move.category === 'loss'));
+    if (keepsByCapture) continue;
 
     buckets.set(bucket, (buckets.get(bucket) ?? 0) + 1);
     results[goal] += 1;
@@ -199,7 +286,7 @@ async function main(): Promise<void> {
 
   mkdirSync(dirname(JSON_PATH), { recursive: true });
   writeFileSync(JSON_PATH, `${JSON.stringify(rows, null, 2)}\n`);
-  writeFileSync(SQL_PATH, seedSql(rows, 'scripts/generate-pawn-exam-positions.ts'));
+  writeFileSync(SQL_PATH, seedSql(rows, `scripts/generate-pawn-exam-positions.ts --level ${LEVEL}`));
   for (const theme of Object.keys(THEMES) as Theme[]) {
     const themed = rows.filter((row) => row.theme === theme);
     const wins = themed.filter((row) => row.expectedResult === 'win').length;

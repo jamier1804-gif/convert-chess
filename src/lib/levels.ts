@@ -101,6 +101,7 @@ export const LEVELS: readonly Level[] = [
           lesson('advanced-pawn-endgames', 'rook-pawn-draws-1'),
           lesson('advanced-pawn-endgames', 'king-sixth-1'),
         ],
+        examTheme: 'kp-draw',
       },
       {
         id: 'king-manoeuvres',
@@ -110,6 +111,7 @@ export const LEVELS: readonly Level[] = [
           lesson('advanced-pawn-endgames', 'shoulder-check-1'),
           lesson('advanced-pawn-endgames', 'triangulation-tempo-1'),
         ],
+        examTheme: 'king-manoeuvre',
       },
       {
         id: 'pawn-play',
@@ -120,10 +122,11 @@ export const LEVELS: readonly Level[] = [
           lesson('advanced-pawn-endgames', 'outside-passer-1'),
           lesson('advanced-pawn-endgames', 'reti-1'),
         ],
+        examTheme: 'pawn-majority',
       },
-      { id: 'queen-vs-pawn', name: 'Queen against pawn', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')] },
+      { id: 'queen-vs-pawn', name: 'Queen against pawn', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 1600,

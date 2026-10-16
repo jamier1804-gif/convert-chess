@@ -31,7 +31,7 @@
 
   interface ExamPosition {
     index: number; id: string; fen: string; sideToPlay: 'white' | 'black';
-    goal: 'win' | 'draw' | 'mate' | 'promote'; theme: string; skillId: string;
+    goal: 'win' | 'draw' | 'mate' | 'promote' | 'win-pawn'; theme: string; skillId: string;
   }
   type Phase = 'intro' | 'loading' | 'playing' | 'graded' | 'summary' | 'unavailable';
 
@@ -65,12 +65,13 @@
     ? `Held ${userMoves} of ${DRAW_HOLD_MOVES} moves`
     : `Move ${Math.min(userMoves + 1, MOVE_CAP)} of ${MOVE_CAP}`;
 
-  const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate', promote: 'win' } as const;
+  const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate', promote: 'win', 'win-pawn': 'win' } as const;
 
   const PASS_TEXT: Record<string, string> = {
     promoted: 'The pawn promoted and it’s still winning.',
     checkmate: 'Checkmate.',
     rook_won: 'Their rook is gone and the win is safe.',
+    pawn_won: 'Their pawn is gone and the win is safe.',
     held: `You held the draw for ${DRAW_HOLD_MOVES} moves.`,
     theoretical_draw: 'The attack ran out. It’s a dead draw.',
   };

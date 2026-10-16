@@ -20,8 +20,17 @@ describe('the ladder', () => {
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('1000, 1200 and 1600 have live exams for now', () => {
-    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1200, 1600]);
+  it('1000 to 1600 have live exams for now', () => {
+    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1200, 1400, 1600]);
+  });
+
+  it('1400 splits its exam across all four skills', () => {
+    expect(examPlan(levelById(1400)!)).toEqual([
+      { theme: 'kp-draw', skillId: 'kp-draws', count: 3 },
+      { theme: 'king-manoeuvre', skillId: 'king-manoeuvres', count: 3 },
+      { theme: 'pawn-majority', skillId: 'pawn-play', count: 2 },
+      { theme: 'queen-vs-pawn', skillId: 'queen-vs-pawn', count: 2 },
+    ]);
   });
 
   it('a stored draw is always played as a draw; wins take the theme goal', () => {
@@ -29,6 +38,7 @@ describe('the ladder', () => {
     expect(goalFor('square', 'win')).toBe('promote');
     expect(goalFor('queen-mate', 'win')).toBe('mate');
     expect(goalFor('lucena', 'win')).toBe('win');
+    expect(goalFor('queen-vs-pawn', 'win')).toBe('win-pawn');
     expect(goalFor('philidor', 'draw')).toBe('draw');
   });
 
