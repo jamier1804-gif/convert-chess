@@ -63,7 +63,7 @@
   const { courseId, lessonId } = data;
   let challenge: LessonChallenge | null = null;
   const lessonHref = `/courses/${courseId}/${lessonId}/learn`;
-  const libraryHref = data.trackId ? `/#${data.trackId}` : '/#courses';
+  const libraryHref = '/journey';
 
   type Phase = 'loading' | 'premium-locked' | 'guard-failed' | 'intro' | 'item' | 'summary';
   // answer: waiting for the learner · busy: grading / opponent moving ·

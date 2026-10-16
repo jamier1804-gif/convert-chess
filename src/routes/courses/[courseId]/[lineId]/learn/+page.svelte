@@ -684,7 +684,7 @@
   // level" need that entry id even while `line` is sitting on the last
   // example, so resolve through sequenceId rather than line.id directly.
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
-  $: courseLibraryHref = data.course.trackId ? `/#${data.course.trackId}` : '/#courses';
+  $: courseLibraryHref = '/journey';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   // Each count names itself: which example of the lesson, and how many of
   // this example's moves are played.
@@ -738,7 +738,7 @@
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Interactive chess endgame lessons', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: data.trackTitle, item: `${SITE_URL}/#${data.course.trackId}` },
+          { '@type': 'ListItem', position: 2, name: data.trackTitle, item: `${SITE_URL}/journey` },
           { '@type': 'ListItem', position: 3, name: data.course.title, item: `${SITE_URL}/courses/${data.course.id}` },
           { '@type': 'ListItem', position: 4, name: data.lesson.title, item: canonicalUrl },
         ],
@@ -786,7 +786,7 @@
         <p>This interactive lesson and its practice are included with Premium. Monthly plans start at {PRICE_DISPLAY[pricingVariant()].monthly.amount}/month, with a 7-day free trial. Card required.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Start my 7-day free trial →</a>
         <p class="trial-disclosure">No payment today. Cancel anytime before the trial ends.</p>
-        <a class="empty-secondary" href={`/#${data.course.trackId}`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
+        <a class="empty-secondary" href="/journey" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
       </div>
     </div>
   {:else if phase === 'under-review'}
@@ -1020,7 +1020,7 @@
   <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Chess endgame lessons</a>
     <span aria-hidden="true">›</span>
-    <a href={`/#${data.course.trackId}`}>{data.trackTitle}</a>
+    <a href="/journey">{data.trackTitle}</a>
     <span aria-hidden="true">›</span>
     <a href={`/courses/${data.course.id}`}>{data.course.title}</a>
     <span aria-hidden="true">›</span>
@@ -1053,7 +1053,7 @@
     {#if data.previousLesson}
       <a href={`/courses/${courseId}/${data.previousLesson.id}/learn`} data-sveltekit-reload>← {data.previousLesson.title}</a>
     {/if}
-    <a href="/#practice">Practice endgames</a>
+    <a href="/practice">Practice endgames</a>
     {#if data.nextLesson}
       <a href={`/courses/${courseId}/${data.nextLesson.id}/learn`} data-sveltekit-reload>{data.nextLesson.title} →</a>
     {/if}

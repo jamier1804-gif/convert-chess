@@ -60,7 +60,7 @@
 
   function exploreFreeModes() {
     dismissPaywall();
-    goto('/#practice');
+    goto('/practice');
   }
 </script>
 

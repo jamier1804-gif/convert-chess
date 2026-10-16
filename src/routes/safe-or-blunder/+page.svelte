@@ -1066,7 +1066,7 @@
         : 'Play again'}
       primaryLoading={startingRun}
       showGuestNudge={!(isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS)}
-      backHref="/#practice"
+      backHref="/practice"
       backLabel="Back to training area"
       insightTitle={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} — ${weakSpot.correct}/${weakSpot.total} calls right` : `${runSummary.callsRight}/${runLog.length} calls right`}
       insightBody={weakSpot ? 'This was your lowest-accuracy endgame category in this run.' : 'Complete more positions in the same category to identify a reliable weak spot.'}

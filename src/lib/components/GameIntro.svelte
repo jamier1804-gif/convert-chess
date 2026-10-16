@@ -65,7 +65,7 @@
     return () => { active = false; unsubscribe(); };
   });
   /** Where the back link goes, and what it says. */
-  export let backHref = '/#practice';
+  export let backHref = '/practice';
   export let backLabel = 'Back to training area';
 
 

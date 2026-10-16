@@ -14,7 +14,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
   if (!catalogCourse) throw error(404, 'Course not found');
 
   const found = findCatalogLesson(params.courseId, params.lineId);
-  if (!found) throw redirect(307, `/#${encodeURIComponent(catalogCourse.track.id)}`);
+  if (!found) throw redirect(307, `/courses/${encodeURIComponent(catalogCourse.course.id)}`);
 
   // Only intentionally public catalogue fields are serialized into HTML.
   // Playable moves and coaching copy arrive later from the entitlement-

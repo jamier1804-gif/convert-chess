@@ -1375,7 +1375,7 @@
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
-      backHref="/#practice"
+      backHref="/practice"
       backLabel="Back to training area"
       insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
       insightBody={convertWeakSpot ? 'This was your lowest-converting position type in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}

@@ -964,7 +964,7 @@
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
-      backHref="/#practice"
+      backHref="/practice"
       backLabel="Back to training area"
       insightTitle={holdWeakSpot ? `${holdWeakSpot.label} — ${holdWeakSpot.correct}/${holdWeakSpot.total} draws held` : `${heldCount}/${roundResults.length} drawn positions held`}
       insightBody={holdWeakSpot ? 'This was your lowest-survival position type in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}

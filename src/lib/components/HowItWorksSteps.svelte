@@ -5,14 +5,14 @@
       n: '01',
       title: 'Guided endgame lessons',
       body: "Learn the endgame techniques that actually decide games — pawn endings, rook endings, the Lucena and Philidor positions, minor-piece endings, and more — one step at a time.",
-      href: '/#courses',
+      href: '/journey',
       linkLabel: 'See the lessons',
     },
     {
       n: '02',
       title: '5 training games',
       body: 'Put what you learned under pressure: convert a winning position, hold a drawn one, mate a defending king, spot a blunder, solve puzzles against the clock.',
-      href: '/#practice',
+      href: '/practice',
       linkLabel: 'See the training modes',
     },
     {

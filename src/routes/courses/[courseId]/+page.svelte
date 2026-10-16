@@ -54,7 +54,7 @@
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Interactive chess endgame lessons', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: data.track.title, item: `${SITE_URL}/#${data.track.id}` },
+          { '@type': 'ListItem', position: 2, name: data.track.title, item: `${SITE_URL}/journey` },
           { '@type': 'ListItem', position: 3, name: data.course.title, item: canonicalUrl },
         ],
       },
@@ -79,7 +79,7 @@
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Chess endgame lessons</a>
     <span aria-hidden="true">›</span>
-    <a href={`/#${data.track.id}`}>{data.track.title}</a>
+    <a href="/journey">{data.track.title}</a>
     <span aria-hidden="true">›</span>
     <span aria-current="page">{data.course.title}</span>
   </nav>
@@ -125,7 +125,7 @@
         <h2>Practise beyond the lesson</h2>
         <p>Use ConvertChess practice modes to test calculation, conversion and defensive decision-making in fresh positions.</p>
       </div>
-      <a href="/#practice">Explore practice modes →</a>
+      <a href="/practice">Explore practice modes →</a>
     </aside>
   {:else}
     <section class="planned-syllabus" aria-labelledby="planned-syllabus-title">

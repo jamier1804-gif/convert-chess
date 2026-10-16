@@ -7,7 +7,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
   setHeaders({ 'cache-control': 'no-store' });
 
   const found = findCatalogLesson(params.courseId, params.lineId);
-  if (!found) throw redirect(307, '/#courses');
+  if (!found) throw redirect(307, '/journey');
 
   // Only lessons with a challenge have a practice page; any other link
   // goes back to the lesson itself.

@@ -31,7 +31,7 @@
   /** Hide the shared guest prompt when a mode provides a more relevant,
       contextual account invitation in its own result content. */
   export let showGuestNudge = true;
-  export let backHref = '/#practice';
+  export let backHref = '/practice';
   export let backLabel = 'Back to training area';
   export let insightTitle: string | null = null;
   export let insightBody = '';

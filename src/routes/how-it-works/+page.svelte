@@ -42,7 +42,7 @@
   <section class="final-cta">
     <a
       class="final-cta-btn"
-      href="/#practice"
+      href="/practice"
       on:click={() => track('primary_cta_clicked', { cta: 'start_training', source: 'how_it_works' })}
     >Start training free →</a>
   </section>

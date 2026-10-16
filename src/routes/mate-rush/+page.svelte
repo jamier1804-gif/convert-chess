@@ -766,7 +766,7 @@
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
-      backHref="/#practice"
+      backHref="/practice"
       backLabel="Back to training area"
       insightTitle={mateWeakSpot ? `${mateWeakSpot.label} — ${mateWeakSpot.correct}/${mateWeakSpot.total} completed` : `${matedCount}/${roundResults.length} positions converted to mate`}
       insightBody={mateWeakSpot ? 'This was your lowest-converting mating pattern in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}

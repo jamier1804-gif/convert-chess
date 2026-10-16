@@ -33,7 +33,7 @@
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
-  $: resolvedBackHref = backHref ?? '/#practice';
+  $: resolvedBackHref = backHref ?? '/practice';
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
