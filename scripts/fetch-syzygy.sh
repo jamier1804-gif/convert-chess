@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Downloads the 3-4-5 piece Syzygy endgame tablebase (~940 MB, 290 files) into
-# ./bin/syzygy, and vendors python-chess into ./bin/pylib so
-# scripts/tbserver.py can probe it. Level exams then judge every move against
+# ./bin/syzygy, builds the native prober bin/tbserve (scripts/tbserve), and
+# vendors python-chess into ./bin/pylib for the fallback scripts/tbserver.py. Level exams then judge every move against
 # our own copy instead of the rate-limited Lichess tablebase API.
 #
 # Runs at BUILD time on Render (see render.yaml). Locally, run it once:
@@ -31,6 +31,27 @@ echo "$FILES" | xargs -P "${SYZYGY_PARALLEL:-1}" -I{} sh -c '
 HAVE=$(ls "$DEST" | grep -c '\.rtb[wz]$' || true)
 if [ "$HAVE" -lt 290 ]; then echo "✗ Only $HAVE of 290 tables downloaded" >&2; exit 1; fi
 echo "✓ $HAVE tables ($(du -sh "$DEST" | cut -f1)) in $DEST"
+
+# Fast native prober (bin/tbserve): Fathom, pinned, compiled with the
+# system C compiler. ~100x faster than the Python prober, which stays as the
+# fallback if no compiler is available.
+FATHOM_SHA="c9c6fef0dddc05d2e242c183acf5833149ab676d"
+if command -v cc >/dev/null 2>&1; then
+  echo "→ Building bin/tbserve (Fathom ${FATHOM_SHA:0:7})"
+  rm -rf /tmp/fathom && mkdir -p /tmp/fathom
+  curl -fsSL "https://github.com/jdart1/Fathom/archive/$FATHOM_SHA.tar.gz" | tar -xz -C /tmp/fathom
+  FSRC="/tmp/fathom/Fathom-$FATHOM_SHA/src"
+  cc -std=gnu99 -O2 -DTB_NO_THREADS -I"$FSRC" scripts/tbserve/tbserve.c "$FSRC/tbprobe.c" -o bin/tbserve
+  rm -rf /tmp/fathom
+  if printf '{"id":1,"fen":"2K5/2P2k2/8/8/8/7r/R7/8 w - - 0 1"}\n' | bin/tbserve --path "$DEST" | grep -q '"category": "win"'; then
+    echo "✓ Native prober ready at bin/tbserve"
+  else
+    echo "⚠ bin/tbserve failed its smoke test; removing it (Python prober will be used)" >&2
+    rm -f bin/tbserve
+  fi
+else
+  echo "⚠ No C compiler: skipping bin/tbserve (Python prober will be used)" >&2
+fi
 
 # python-chess is pure Python. pip if present, otherwise unpack the sdist.
 if [ ! -f "$PYLIB/chess/syzygy.py" ]; then
