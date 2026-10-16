@@ -27,6 +27,7 @@
   const ENDPOINT_LABEL: Record<string, string> = {
     arcade_run: 'arcade runs',
     practice_run: 'practice sessions',
+    level_exam: 'free level exam',
   };
 
   // When the server says used=0 limit=0, we're gating a Premium-only feature,

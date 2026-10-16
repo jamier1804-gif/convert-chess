@@ -1,0 +1,110 @@
+import { Chess } from 'chess.js';
+import type { Outcome, Side } from './tablebase';
+
+/**
+ * Finish rules for a practice play-out. Pure: callers pass the tablebase
+ * outcome they already fetched plus facts read off the board, and get back
+ * whether the attempt continues, passes or fails.
+ */
+
+export type PracticeGoal = 'win' | 'draw';
+
+/** Hard cap on learner moves. Reaching it without passing is a fail. */
+export const MOVE_CAP = 40;
+/** Draw themes pass once the learner has held the draw for this many moves. */
+export const DRAW_HOLD_MOVES = 12;
+
+export type PassReason = 'promoted' | 'checkmate' | 'rook_won' | 'held' | 'theoretical_draw';
+export type FailReason = 'result_changed' | 'move_cap';
+
+export type FinishVerdict =
+  | { status: 'continue' }
+  | { status: 'pass'; reason: PassReason }
+  | { status: 'fail'; reason: FailReason };
+
+/** Board facts the rules need, read from the position after a move. */
+export interface BoardFacts {
+  checkmate: boolean;
+  stalemate: boolean;
+  insufficientMaterial: boolean;
+  threefoldRepetition: boolean;
+  /** Pawns belonging to the side trying to win. */
+  attackerPawns: number;
+  /** Rooks belonging to the side trying to draw. */
+  defenderRooks: number;
+}
+
+export interface UserMoveInput {
+  goal: PracticeGoal;
+  /** Learner's tablebase outcome after their move (learner = side that moved). */
+  outcomeAfter: Outcome;
+  /** Learner moves made so far, including this one. */
+  userMoves: number;
+  /** This move promoted a pawn. */
+  promoted: boolean;
+  facts: BoardFacts;
+  holdMoves?: number;
+}
+
+/** Does this outcome still meet the goal? Draw themes accept a win too. */
+export function meetsGoal(goal: PracticeGoal, outcome: Outcome): boolean {
+  return goal === 'win' ? outcome === 'win' : outcome !== 'loss';
+}
+
+function theoreticalDraw(facts: BoardFacts): boolean {
+  return facts.stalemate || facts.insufficientMaterial || facts.threefoldRepetition || facts.attackerPawns === 0;
+}
+
+export function afterUserMove(input: UserMoveInput): FinishVerdict {
+  const { goal, facts } = input;
+  if (!meetsGoal(goal, input.outcomeAfter)) return { status: 'fail', reason: 'result_changed' };
+
+  if (goal === 'win') {
+    if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
+    if (input.promoted) return { status: 'pass', reason: 'promoted' };
+    if (facts.defenderRooks === 0) return { status: 'pass', reason: 'rook_won' };
+  } else {
+    if (theoreticalDraw(facts)) return { status: 'pass', reason: 'theoretical_draw' };
+    if (input.userMoves >= (input.holdMoves ?? DRAW_HOLD_MOVES)) return { status: 'pass', reason: 'held' };
+  }
+
+  if (input.userMoves >= MOVE_CAP) return { status: 'fail', reason: 'move_cap' };
+  return { status: 'continue' };
+}
+
+/**
+ * After the computer replies. The computer never worsens its own tablebase
+ * result, so the learner can't fail here; but a draw theme can be settled by
+ * the attacker giving up its last pawn, and a win theme by the defender
+ * giving up its rook (e.g. sacrificing it on the promotion square).
+ */
+export function afterComputerMove(goal: PracticeGoal, facts: BoardFacts): FinishVerdict {
+  if (goal === 'draw' && theoreticalDraw(facts)) return { status: 'pass', reason: 'theoretical_draw' };
+  if (goal === 'win' && facts.defenderRooks === 0) return { status: 'pass', reason: 'rook_won' };
+  return { status: 'continue' };
+}
+
+/**
+ * Read BoardFacts off a position. `game` should carry move history when
+ * repetition matters; a bare FEN reports no repetition.
+ */
+export function boardFacts(game: Chess, attacker: Side): BoardFacts {
+  const attackerColor = attacker === 'white' ? 'w' : 'b';
+  let attackerPawns = 0;
+  let defenderRooks = 0;
+  for (const row of game.board()) {
+    for (const piece of row) {
+      if (!piece) continue;
+      if (piece.type === 'p' && piece.color === attackerColor) attackerPawns += 1;
+      if (piece.type === 'r' && piece.color !== attackerColor) defenderRooks += 1;
+    }
+  }
+  return {
+    checkmate: game.isCheckmate(),
+    stalemate: game.isStalemate(),
+    insufficientMaterial: game.isInsufficientMaterial(),
+    threefoldRepetition: game.isThreefoldRepetition(),
+    attackerPawns,
+    defenderRooks,
+  };
+}

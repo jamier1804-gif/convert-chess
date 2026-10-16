@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import catalog from '../../static/lesson-catalog.json';
-import { LEVELS, levelById, levelForTag, ratingGuideText } from './levels';
+import { EXAM_SIZE, LEVELS, currentLevel, examPlan, levelById, levelLessons, nextLevel } from './levels';
+import { PRACTICE_THEMES } from './practice/themes';
 
 const catalogLessons = new Set(
   (catalog as any).tracks.flatMap((track: any) =>
@@ -8,49 +9,41 @@ const catalogLessons = new Set(
   ),
 );
 
-describe('LEVELS', () => {
-  it('has eight levels with ids 1–8 in order', () => {
-    expect(LEVELS.map((level) => level.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
-    expect(LEVELS.map((level) => level.name)).toEqual([
-      'Beginner', 'Novice', 'Improver', 'Club', 'Strong club', 'Tournament', 'Expert', 'Master path',
-    ]);
+describe('the ladder', () => {
+  it('runs 1000, 1200, 1400, 1600, 1800, 2000+', () => {
+    expect(LEVELS.map((level) => level.label)).toEqual(['1000', '1200', '1400', '1600', '1800', '2000+']);
   });
 
-  it('makes only L1 and L2 free', () => {
-    expect(LEVELS.filter((level) => level.isFree).map((level) => level.id)).toEqual([1, 2]);
-  });
-
-  it('only maps lessons that exist in the catalogue', () => {
-    for (const level of LEVELS) {
-      for (const ref of level.lessons) expect(catalogLessons, `${level.id}: ${ref.courseId}/${ref.lessonId}`).toContain(`${ref.courseId}/${ref.lessonId}`);
-    }
-  });
-
-  it('maps each lesson to at most one level', () => {
-    const refs = LEVELS.flatMap((level) => level.lessons.map((ref) => `${ref.courseId}/${ref.lessonId}`));
+  it('only maps lessons that exist, each to one level', () => {
+    const refs = LEVELS.flatMap((level) => levelLessons(level).map((ref) => `${ref.courseId}/${ref.lessonId}`));
+    for (const ref of refs) expect(catalogLessons, ref).toContain(ref);
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('every available level has position tags, and each tag belongs to one level', () => {
-    for (const level of LEVELS.filter((candidate) => candidate.available)) expect(level.positionTags.length).toBeGreaterThan(0);
-    const tags = LEVELS.flatMap((level) => level.positionTags);
-    expect(new Set(tags).size).toBe(tags.length);
-    expect(levelForTag('lucena')?.id).toBe(5);
-    expect(levelForTag('philidor')?.id).toBe(5);
+  it('only 1600 has a live exam for now', () => {
+    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1600]);
   });
 
-  it('only level 5 is available for now; the rest are coming soon', () => {
-    expect(LEVELS.filter((level) => level.available).map((level) => level.id)).toEqual([5]);
+  it('every live exam fills EXAM_SIZE from themes that belong to that level', () => {
+    for (const level of LEVELS.filter((candidate) => candidate.examLive)) {
+      const plan = examPlan(level);
+      expect(plan.reduce((sum, slot) => sum + slot.count, 0)).toBe(EXAM_SIZE);
+      for (const slot of plan) expect(PRACTICE_THEMES[slot.theme].level).toBe(level.id);
+    }
   });
 
-  it('level 5 is Lucena + Philidor', () => {
-    const level = levelById(5)!;
-    expect(level.available).toBe(true);
-    expect(level.positionTags).toEqual(['lucena', 'philidor']);
-    expect(level.lessons.map((ref) => ref.lessonId)).toEqual(['rook-lucena-1', 'rook-philidor-1']);
+  it('1600 is five Lucena and five Philidor', () => {
+    expect(examPlan(levelById(1600)!)).toEqual([
+      { theme: 'lucena', skillId: 'lucena', count: 5 },
+      { theme: 'philidor', skillId: 'philidor', count: 5 },
+    ]);
   });
 
-  it('always labels the rating as a rough guide', () => {
-    for (const level of LEVELS) expect(ratingGuideText(level)).toMatch(/^Rough guide: /);
+  it('current level is the highest passed; next is the one above', () => {
+    expect(currentLevel([])).toBeNull();
+    expect(nextLevel(null)?.id).toBe(1000);
+    expect(currentLevel([1200, 1600])?.id).toBe(1600);
+    expect(nextLevel(levelById(1600))?.id).toBe(1800);
+    expect(nextLevel(levelById(2000))).toBeNull();
   });
 });

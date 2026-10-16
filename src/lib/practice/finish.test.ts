@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+import { Chess } from 'chess.js';
+import {
+  DRAW_HOLD_MOVES,
+  MOVE_CAP,
+  afterComputerMove,
+  afterUserMove,
+  boardFacts,
+  type BoardFacts,
+} from './finish';
+
+const facts = (overrides: Partial<BoardFacts> = {}): BoardFacts => ({
+  checkmate: false,
+  stalemate: false,
+  insufficientMaterial: false,
+  threefoldRepetition: false,
+  attackerPawns: 1,
+  defenderRooks: 1,
+  ...overrides,
+});
+
+describe('afterUserMove — win themes', () => {
+  const base = { goal: 'win' as const, outcomeAfter: 'win' as const, userMoves: 5, promoted: false, facts: facts() };
+
+  it('continues while the win is kept', () => {
+    expect(afterUserMove(base)).toEqual({ status: 'continue' });
+  });
+
+  it('fails immediately when a move turns the win into a draw', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw' })).toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+
+  it('fails a promotion that throws the win away (e.g. stalemate)', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw', promoted: true, facts: facts({ stalemate: true }) }))
+      .toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+
+  it('passes on promotion while still winning', () => {
+    expect(afterUserMove({ ...base, promoted: true })).toEqual({ status: 'pass', reason: 'promoted' });
+  });
+
+  it('passes when the defender no longer has a rook and it is still won', () => {
+    expect(afterUserMove({ ...base, facts: facts({ defenderRooks: 0 }) })).toEqual({ status: 'pass', reason: 'rook_won' });
+  });
+
+  it('passes on checkmate', () => {
+    expect(afterUserMove({ ...base, facts: facts({ checkmate: true }) })).toEqual({ status: 'pass', reason: 'checkmate' });
+  });
+
+  it('fails at the move cap', () => {
+    expect(afterUserMove({ ...base, userMoves: MOVE_CAP })).toEqual({ status: 'fail', reason: 'move_cap' });
+    expect(afterUserMove({ ...base, userMoves: MOVE_CAP - 1 })).toEqual({ status: 'continue' });
+  });
+
+  it('a promotion on the last allowed move still passes', () => {
+    expect(afterUserMove({ ...base, userMoves: MOVE_CAP, promoted: true })).toEqual({ status: 'pass', reason: 'promoted' });
+  });
+});
+
+describe('afterUserMove — draw themes', () => {
+  const base = { goal: 'draw' as const, outcomeAfter: 'draw' as const, userMoves: 3, promoted: false, facts: facts() };
+
+  it('continues while the draw is held', () => {
+    expect(afterUserMove(base)).toEqual({ status: 'continue' });
+  });
+
+  it('fails immediately when a move turns the draw into a loss', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'loss' })).toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+
+  it('accepts a move that improves a draw to a win', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'win' })).toEqual({ status: 'continue' });
+  });
+
+  it(`passes after holding for ${DRAW_HOLD_MOVES} moves`, () => {
+    expect(afterUserMove({ ...base, userMoves: DRAW_HOLD_MOVES })).toEqual({ status: 'pass', reason: 'held' });
+    expect(afterUserMove({ ...base, userMoves: DRAW_HOLD_MOVES - 1 })).toEqual({ status: 'continue' });
+  });
+
+  it('respects a custom hold length', () => {
+    expect(afterUserMove({ ...base, userMoves: 4, holdMoves: 4 })).toEqual({ status: 'pass', reason: 'held' });
+  });
+
+  it('passes early on a theoretical draw', () => {
+    for (const f of [
+      facts({ attackerPawns: 0 }),
+      facts({ stalemate: true }),
+      facts({ insufficientMaterial: true }),
+      facts({ threefoldRepetition: true }),
+    ]) {
+      expect(afterUserMove({ ...base, facts: f })).toEqual({ status: 'pass', reason: 'theoretical_draw' });
+    }
+  });
+
+  it('a losing move fails even if the attacker has no pawns left', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'loss', facts: facts({ attackerPawns: 0 }) }))
+      .toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+});
+
+describe('afterComputerMove', () => {
+  it('passes a draw theme when the attacker gives up its last pawn', () => {
+    expect(afterComputerMove('draw', facts({ attackerPawns: 0 }))).toEqual({ status: 'pass', reason: 'theoretical_draw' });
+  });
+
+  it('passes a win theme when the defender gives up its rook', () => {
+    expect(afterComputerMove('win', facts({ defenderRooks: 0 }))).toEqual({ status: 'pass', reason: 'rook_won' });
+  });
+
+  it('otherwise continues', () => {
+    expect(afterComputerMove('win', facts())).toEqual({ status: 'continue' });
+    expect(afterComputerMove('draw', facts())).toEqual({ status: 'continue' });
+  });
+});
+
+describe('boardFacts', () => {
+  it('counts the attacker pawns and defender rooks', () => {
+    const game = new Chess('6K1/3k2P1/8/8/8/8/r4R2/8 w - - 0 1');
+    expect(boardFacts(game, 'white')).toMatchObject({ attackerPawns: 1, defenderRooks: 1, checkmate: false });
+  });
+
+  it('works for a black attacker', () => {
+    const game = new Chess('8/8/R3r3/8/8/8/5p1K/5k2 b - - 0 1');
+    expect(boardFacts(game, 'black')).toMatchObject({ attackerPawns: 1, defenderRooks: 1 });
+  });
+
+  it('sees stalemate', () => {
+    const game = new Chess('7k/5Q2/6K1/8/8/8/8/8 b - - 0 1');
+    expect(boardFacts(game, 'white').stalemate).toBe(true);
+  });
+});
