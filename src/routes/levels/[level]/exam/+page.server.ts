@@ -14,6 +14,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
       id: level.id,
       label: level.label,
       name: level.name,
+      challengeName: level.challengeName ?? `The ${level.label} Challenge`,
       examPitch: level.examPitch,
       examLive: level.examLive,
       plan: examPlan(level),

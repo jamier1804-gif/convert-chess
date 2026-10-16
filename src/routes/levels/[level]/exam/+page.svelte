@@ -20,7 +20,7 @@
   interface SkillInfo { id: string; name: string; lessons: LessonLink[] }
   export let data: {
     level: {
-      id: number; label: string; name: string; examPitch: string; examLive: boolean;
+      id: number; label: string; name: string; challengeName: string; examPitch: string; examLive: boolean;
       plan: { theme: string; skillId: string; count: number }[];
       skills: SkillInfo[];
     };
@@ -141,10 +141,10 @@
   $: if (!$authLoading && $currentUser && phase === 'summary') void claimGuestLevelsOnce($currentUser.id);
 </script>
 
-<svelte:head><title>Level {level.label} exam — ConvertChess</title></svelte:head>
+<svelte:head><title>{level.challengeName} — ConvertChess</title></svelte:head>
 
 <div class="page">
-  <Navbar showStreakAndProfile={true} mobileTitle={`Level ${level.label} exam`} mobileBackHref="/journey" />
+  <Navbar showStreakAndProfile={true} mobileTitle={level.challengeName} mobileBackHref="/journey" />
 
   {#if phase === 'playing' && examId}
     {#key examId}
@@ -152,7 +152,7 @@
         sessionId={examId}
         {positions}
         {results}
-        title={`Level ${level.label} exam`}
+        title={level.challengeName}
         {skillName}
         on:done={onDone}
         on:unavailable={() => (phase = 'unavailable')}
@@ -162,9 +162,9 @@
     <main class="card-wrap">
       {#if !level.examLive}
         <section class="card">
-          <span class="eyebrow">Level {level.label}</span>
-          <h1 bind:this={heading} tabindex="-1">This exam is being built</h1>
-          <p>We only open an exam once every position has been checked against the tablebase. Prepare with the lessons for {level.name} in the meantime.</p>
+          <span class="eyebrow">{level.label} ELO</span>
+          <h1 bind:this={heading} tabindex="-1">This challenge is being built</h1>
+          <p>We only open a level challenge once every position has been checked against the tablebase. Prepare with the lessons for {level.name} in the meantime.</p>
           <a class="primary link" href={`/journey#chapter-${level.id}`}>Back to the journey</a>
         </section>
       {:else if phase === 'intro' || phase === 'loading'}
@@ -172,7 +172,7 @@
           <span class="medal-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0 0 10 0V4Z" /><path d="M17 5h3a2 2 0 0 1 2 2 4 4 0 0 1-4 4M7 5H4a2 2 0 0 0-2 2 4 4 0 0 0 4 4" /></svg>
           </span>
-          <span class="eyebrow">Level {level.label} exam · {level.name}</span>
+          <span class="eyebrow">{level.challengeName} · {level.label} ELO</span>
           <h1 bind:this={heading} tabindex="-1">{level.examPitch}</h1>
           <p>Win or hold each position against an opponent that never makes a mistake.</p>
           <div class="facts">
@@ -183,13 +183,13 @@
           <ul class="plan" aria-label="What’s tested">
             {#each level.plan as slot}<li><span>{skillName(slot.skillId)}</span><strong>×{slot.count}</strong></li>{/each}
           </ul>
-          <p class="small">No hints and no takebacks. One move that throws the result away ends that position. Free players get one exam a day.</p>
-          <button class="primary" on:click={startExam} disabled={phase === 'loading'}>{phase === 'loading' ? 'Dealing your positions…' : 'Start exam'}</button>
+          <p class="small">No hints and no takebacks. One move that throws the result away ends that position. Free players get one level challenge a day.</p>
+          <button class="primary" on:click={startExam} disabled={phase === 'loading'}>{phase === 'loading' ? 'Dealing your positions…' : 'Start challenge'}</button>
           <a class="secondary link" href={`/journey#chapter-${level.id}`}>Prepare first</a>
         </section>
       {:else if phase === 'unavailable'}
         <section class="card">
-          <h1 bind:this={heading} tabindex="-1">The exam is temporarily unavailable</h1>
+          <h1 bind:this={heading} tabindex="-1">The challenge is temporarily unavailable</h1>
           <p>We couldn’t reach the server just now. Nothing was lost; please try again in a minute.</p>
           <a class="primary link" href="/journey">Back to the journey</a>
         </section>
@@ -199,7 +199,7 @@
             <span class="badge-label">{level.label}</span>
           </div>
           <span class="eyebrow gold">{score.perfect ? 'Perfect score' : alreadyCleared ? 'Passed again' : 'Badge earned'}</span>
-          <h1 bind:this={heading} tabindex="-1" class="cleared">Level {level.label} cleared!</h1>
+          <h1 bind:this={heading} tabindex="-1" class="cleared">{level.challengeName} cleared!</h1>
           <p class="sub">{level.name} · {score.score}/{score.total} positions</p>
           {#if reward && (reward.awarded > 0 || reward.current > 0)}
             <div class="chips">
@@ -208,7 +208,7 @@
             </div>
           {/if}
           {#if data.next}
-            <p class="next">Next up: <strong>Level {data.next.label} · {data.next.name}</strong></p>
+            <p class="next">Next up: <strong>{data.next.label} ELO · {data.next.name}</strong></p>
           {:else}
             <p class="next">That’s the most advanced level we have. Expert technique is being written.</p>
           {/if}
@@ -223,7 +223,7 @@
         </section>
       {:else if phase === 'summary' && score}
         <section class="card fail">
-          <span class="eyebrow">Level {level.label} exam</span>
+          <span class="eyebrow">{level.challengeName}</span>
           <h1 bind:this={heading} tabindex="-1">{score.score >= EXAM_PASS_MARK - 2 ? 'Almost there!' : 'Good practice run'}</h1>
           <p class="sub">You scored {score.score}/{score.total}. {EXAM_PASS_MARK} passes.</p>
           <p>{feedback.line}</p>
@@ -246,7 +246,7 @@
           {/if}
           <div class="actions">
             <a class="primary link" href={practiseHref}>Practise weak skills</a>
-            <button class="secondary" on:click={retry}>Try exam again</button>
+            <button class="secondary" on:click={retry}>Try challenge again</button>
             {#if misses.length}<button class="text" on:click={() => show('review')}>Review mistakes</button>{/if}
           </div>
           {#if !$currentUser}<p class="guest">Sign up to keep your results and track your progress. <button class="inline" on:click={() => showSignInModal()}>Sign up</button></p>{/if}
@@ -254,7 +254,7 @@
         </section>
       {:else if phase === 'review'}
         <section class="card wide">
-          <span class="eyebrow">Level {level.label} exam</span>
+          <span class="eyebrow">{level.challengeName}</span>
           <h1 bind:this={heading} tabindex="-1">Review mistakes</h1>
           <p>The positions you missed, with the move that went wrong and what kept the result.</p>
           <ol class="misses">

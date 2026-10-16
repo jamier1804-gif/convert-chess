@@ -58,7 +58,7 @@
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="skill-sheet-title" tabindex="-1" bind:this={sheet}>
   <div class="grab" aria-hidden="true"></div>
   <header>
-    <span class="eyebrow">Level {level.label} · {level.name}</span>
+    <span class="eyebrow">{level.label} ELO · {level.name}</span>
     <h2 id="skill-sheet-title">{skill.name}</h2>
     <span class="state state-{status.state}">{SKILL_STATE_LABEL[status.state]}</span>
   </header>
@@ -86,7 +86,7 @@
     <a class="primary" href={open.href}>{primaryLabel}</a>
   {/if}
   {#if openLocked}
-    <p class="note">This lesson is part of Premium. You can still take the Level {level.label} exam and open any free lesson.</p>
+    <p class="note">This lesson is part of Premium. You can still take {level.challengeName ?? `the ${level.label} ELO challenge`} and open any free lesson.</p>
   {/if}
   {#if status.measurable && !proveFirst}
     <a class="prove" href={`/practice/skill/${skill.id}`}>
@@ -95,7 +95,7 @@
     </a>
   {/if}
   {#if level.examLive && status.measurable}
-    <a class="secondary" href={`/levels/${level.id}/exam`}>Already know it? Take the Level {level.label} exam</a>
+    <a class="secondary" href={`/levels/${level.id}/exam`}>Already know it? Take {level.challengeName ?? `the ${level.label} ELO challenge`}</a>
   {/if}
   <button type="button" class="close" on:click={() => dispatch('close')}>Close</button>
 </div>

@@ -6,6 +6,7 @@ export interface LadderLevel {
   id: number;
   label: string;
   name: string;
+  challengeName: string;
   summary: string;
   examLive: boolean;
   skills: { id: string; name: string; examined: boolean; lessons: { title: string; href: string }[] }[];
@@ -17,6 +18,7 @@ export const load: PageServerLoad = ({ setHeaders }) => {
     id: level.id,
     label: level.label,
     name: level.name,
+    challengeName: level.challengeName ?? `The ${level.label} Challenge`,
     summary: level.summary,
     examLive: level.examLive,
     skills: level.skills.map((skill) => ({

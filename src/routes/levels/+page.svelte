@@ -39,7 +39,7 @@
 
 <svelte:head>
   <title>Endgame levels — ConvertChess</title>
-  <meta name="description" content="Climb the ConvertChess endgame ladder from 1000 to 2000+. Each level lists the endgames you should know; pass its exam against a perfect opponent to prove it." />
+  <meta name="description" content="Climb the ConvertChess endgame ladder from 1000 to 2000+ ELO. Learn the key endgames, then clear each level challenge against a perfect opponent." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -48,7 +48,7 @@
   <header class="intro">
     <span class="eyebrow">ConvertChess Endgame Level</span>
     <h1>Climb the endgame ladder.</h1>
-    <p>Every level lists the endgames you should know at that stage. Pass its exam, {EXAM_PASS_MARK} of {EXAM_SIZE} positions against an opponent that never makes a mistake, to prove it.</p>
+    <p>Every ELO stage teaches the endgames you should know there. Clear its level challenge—{EXAM_PASS_MARK} of {EXAM_SIZE} positions against an opponent that never makes a mistake—to prove it.</p>
 
     <div class="status" aria-live="polite">
       {#if !progressLoaded}
@@ -56,18 +56,18 @@
       {:else}
         <div class="status-card">
           <span class="status-label">Your endgame level</span>
-          <strong class="status-value">{current ? current.label : 'Not placed yet'}</strong>
+          <strong class="status-value">{current ? `${current.label} ELO` : 'Not placed yet'}</strong>
           {#if current && progress.get(current.id)?.perfect}<span class="gold">Perfect score</span>{/if}
         </div>
         {#if target}
           <div class="status-card next">
             <span class="status-label">{current ? 'Next' : 'Start here'}</span>
-            <strong class="status-value">Level {target.label}</strong>
+            <strong class="status-value">{target.label} ELO</strong>
             <span class="status-sub">{target.name}</span>
             {#if target.examLive}
-              <a class="cta" href={examHref(target)} on:click={() => track('level_exam_cta_clicked', { level: target?.id, source: 'ladder_status' })}>Take the {target.label} exam →</a>
+              <a class="cta" href={examHref(target)} on:click={() => track('level_exam_cta_clicked', { level: target?.id, source: 'ladder_status' })}>{target.challengeName} →</a>
             {:else}
-              <span class="status-sub">Exam coming soon. Prepare with its lessons below.</span>
+              <span class="status-sub">Challenge coming soon. Prepare with its lessons below.</span>
             {/if}
           </div>
         {/if}
@@ -81,22 +81,22 @@
     {#each data.levels as level (level.id)}
       {@const mine = progress.get(level.id)}
       <li class="rung" class:passed={mine?.passed} class:live={level.examLive} id={`level-${level.id}`}>
-        <div class="rung-num">{level.label}</div>
+        <div class="rung-num">{level.label}<small>ELO</small></div>
         <div class="rung-body">
           <div class="rung-head">
             <h2>{level.name}</h2>
             {#if mine?.perfect}<span class="chip gold-chip">Gold · {EXAM_SIZE}/{EXAM_SIZE}</span>
             {:else if mine?.passed}<span class="chip pass-chip">Passed · {mine.best}/{EXAM_SIZE}</span>
             {:else if mine}<span class="chip best-chip">Best {mine.best}/{EXAM_SIZE}</span>
-            {:else if level.examLive}<span class="chip live-chip">Exam open</span>
-            {:else}<span class="chip soon-chip">Exam coming soon</span>{/if}
+            {:else if level.examLive}<span class="chip live-chip">Challenge open</span>
+            {:else}<span class="chip soon-chip">Challenge coming soon</span>{/if}
           </div>
           <p class="summary">{level.summary}</p>
           {#if level.skills.length}
             <ul class="skills">
               {#each level.skills as skill}
                 <li>
-                  <span class="skill-name">{skill.name}{#if level.examLive && skill.examined}<span class="tested" title="Tested in the exam">· tested</span>{/if}</span>
+                  <span class="skill-name">{skill.name}{#if level.examLive && skill.examined}<span class="tested" title="Tested in the level challenge">· tested</span>{/if}</span>
                   {#if skill.lessons.length}
                     <span class="skill-lessons">
                       {#each skill.lessons as lesson, i}{#if i}, {/if}<a href={lesson.href}>{lesson.title}</a>{/each}
@@ -110,7 +110,7 @@
           {/if}
           {#if level.examLive}
             <a class="rung-cta" href={examHref(level)} on:click={() => track('level_exam_cta_clicked', { level: level.id, source: 'ladder_rung' })}>
-              {mine?.passed ? 'Retake the exam' : mine ? 'Try the exam again' : 'Take the exam'} →
+              {mine?.passed ? `Retake ${level.challengeName}` : mine ? `Try ${level.challengeName} again` : level.challengeName} →
             </a>
           {/if}
         </div>
@@ -141,6 +141,7 @@
   .cta { margin-top: 8px; padding: 10px 14px; border-radius: 10px; background: #62db84; color: #07150a; font-weight: 900; text-align: center; text-decoration: none; }
   .ladder { list-style: none; margin: 8px 0 56px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
   .rung { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 18px; border: 1px solid #2c2a25; border-radius: 16px; background: #151410; }
+  .rung-num small { display: block; margin-top: 2px; font-size: .56rem; letter-spacing: .1em; }
   .rung.live { border-color: #326a40; }
   .rung.passed { border-color: #2d6b3d; background: #111a13; }
   .rung-num { font-size: 1.7rem; font-weight: 950; letter-spacing: -.04em; color: #62db84; font-variant-numeric: tabular-nums; }
