@@ -193,7 +193,9 @@
   }
 
   async function showReply(uci: string) {
-    await new Promise((resolve) => setTimeout(resolve, 350));
+    // A beat so the reply reads as a move, not a jump. Kept short: the
+    // server round trip already takes a moment.
+    await new Promise((resolve) => setTimeout(resolve, 120));
     const before = engine.getFen();
     const [from, to, promotion] = [uci.slice(0, 2), uci.slice(2, 4), uci[4]];
     if (!engine.applyMoveToGame(from, to, promotion)) return;

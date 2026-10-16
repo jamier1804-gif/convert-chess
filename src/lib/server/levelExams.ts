@@ -49,6 +49,18 @@ export interface ExamPositionView {
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 
+// Exams in progress, kept in memory so a move needs no database read. We run
+// one app instance, so this is authoritative between writes; every write
+// still goes to the database first, and a miss just reads it again.
+const EXAM_CACHE_MS = 3 * 60 * 60_000;
+const examCache = new Map<string, { exam: ExamRow; views: ExamPositionView[] | null; at: number }>();
+
+function cacheExam(exam: ExamRow, views: ExamPositionView[] | null = null): void {
+  if (examCache.size > 5000) examCache.delete(examCache.keys().next().value!);
+  const previous = examCache.get(exam.id);
+  examCache.set(exam.id, { exam, views: views ?? previous?.views ?? null, at: Date.now() });
+}
+
 /** The guest's token hash, creating the cookie if asked to. */
 export function guestHash(cookies: Cookies, create: boolean): string | null {
   let token = cookies.get(GUEST_COOKIE);
@@ -87,7 +99,9 @@ export async function startExam(level: Level, owner: ExamOwner): Promise<{ exam:
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
   const rows = new Map(pool.map((row) => [row.id, row]));
-  return { exam: inserted.data, positions: views(picked, rows) };
+  const positions = views(picked, rows);
+  cacheExam(inserted.data, positions);
+  return { exam: inserted.data, positions };
 }
 
 function views(picked: { id: string; skillId: string }[], rows: Map<string, PracticePositionRow>): ExamPositionView[] {
@@ -100,15 +114,30 @@ function views(picked: { id: string; skillId: string }[], rows: Map<string, Prac
   });
 }
 
-export async function loadExam(examId: string, owner: ExamOwner): Promise<ExamRow | null> {
+/** The exam row, whoever owns it (callers check ownership with `owns`). */
+export async function findExam(examId: string): Promise<ExamRow | null> {
   if (!/^[0-9a-f-]{36}$/.test(examId)) return null;
+  const cached = examCache.get(examId);
+  if (cached && Date.now() - cached.at < EXAM_CACHE_MS) return cached.exam;
   const result = await db.from('level_exams').select('*').eq('id', examId).maybeSingle<ExamRow>();
   if (result.error) throw new Error(result.error.message);
-  return result.data && owns(result.data, owner) ? result.data : null;
+  if (result.data) cacheExam(result.data);
+  return result.data;
+}
+
+export { owns as ownsExam };
+
+export async function loadExam(examId: string, owner: ExamOwner): Promise<ExamRow | null> {
+  const exam = await findExam(examId);
+  return exam && owns(exam, owner) ? exam : null;
 }
 
 export async function examPositionViews(exam: ExamRow): Promise<ExamPositionView[]> {
-  return views(exam.positions, await positionsByIds(exam.positions.map((position) => position.id)));
+  const cached = examCache.get(exam.id)?.views;
+  if (cached) return cached;
+  const built = views(exam.positions, await positionsByIds(exam.positions.map((position) => position.id)));
+  cacheExam(exam, built);
+  return built;
 }
 
 export function resultsArray(exam: ExamRow): (ExamPositionResult | null)[] {
@@ -127,7 +156,11 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
   const saved = await db.from('level_exams').update(update).eq('id', exam.id).is('finished_at', null)
     .select('*').maybeSingle<ExamRow>();
   if (saved.error) throw new Error(saved.error.message);
-  if (!saved.data) return null;
+  if (!saved.data) {
+    examCache.delete(exam.id); // someone else changed it: re-read next time
+    return null;
+  }
+  cacheExam(saved.data);
   if (saved.data.finished_at && saved.data.user_id) await recordProgress(saved.data.user_id, saved.data);
   return saved.data;
 }
@@ -179,6 +212,9 @@ export async function claimGuestExams(userId: string, hash: string): Promise<num
   const claimed = await db.from('level_exams').update({ user_id: userId, guest_token_hash: null })
     .eq('guest_token_hash', hash).is('user_id', null).select('*').returns<ExamRow[]>();
   if (claimed.error) throw new Error(claimed.error.message);
-  for (const exam of claimed.data ?? []) if (exam.finished_at) await recordProgress(userId, exam);
+  for (const exam of claimed.data ?? []) {
+    cacheExam(exam);
+    if (exam.finished_at) await recordProgress(userId, exam);
+  }
   return claimed.data?.length ?? 0;
 }

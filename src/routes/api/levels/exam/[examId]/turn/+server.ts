@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { examPositionViews, gradePosition, guestHash, loadExam, resultsArray } from '$lib/server/levelExams';
+import { examPositionViews, findExam, gradePosition, guestHash, ownsExam, resultsArray } from '$lib/server/levelExams';
 import { lookupPracticeTablebase, prefetchPracticeTablebase } from '$lib/server/practiceTablebase';
 import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
 import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
@@ -13,6 +13,23 @@ import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
 // the moment it passes or fails. The tablebase answers never leave the server.
 
 const LOOKAHEAD_CANDIDATES = 3;
+
+// Verifying a bearer token is a network call to Supabase Auth. Remember a
+// verified token briefly so each move doesn't pay for it again.
+const AUTH_CACHE_MS = 60_000;
+const verifiedTokens = new Map<string, { userId: string; at: number }>();
+
+async function userIdFor(request: Request): Promise<string | null> {
+  const token = /^Bearer\s+(.+)$/i.exec(request.headers.get('authorization') ?? '')?.[1]?.trim();
+  if (!token) return null;
+  const cached = verifiedTokens.get(token);
+  if (cached && Date.now() - cached.at < AUTH_CACHE_MS) return cached.userId;
+  const user = await getUserFromRequest(request);
+  if (!user) return null;
+  if (verifiedTokens.size > 5000) verifiedTokens.clear();
+  verifiedTokens.set(token, { userId: user.id, at: Date.now() });
+  return user.id;
+}
 
 export const POST: RequestHandler = async ({ request, params, cookies, getClientAddress }) => {
   if (!checkRateLimit(`level-exam-turn:${getClientAddress()}`, 400, 10 * 60_000)) {
@@ -25,14 +42,18 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
     return json({ error: 'invalid_request' }, { status: 400 });
   }
 
-  const user = await getUserFromRequest(request);
   let exam;
   try {
-    exam = await loadExam(params.examId, { userId: user?.id ?? null, guestHash: guestHash(cookies, false) });
+    exam = await findExam(params.examId);
   } catch {
     return json({ error: 'exam_unavailable' }, { status: 503 });
   }
-  if (!exam) return json({ error: 'not_found' }, { status: 404 });
+  // Guest exams are owned by the cookie; only account exams need the token checked.
+  const owner = {
+    userId: exam?.user_id ? await userIdFor(request) : null,
+    guestHash: exam && !exam.user_id ? guestHash(cookies, false) : null,
+  };
+  if (!exam || !ownsExam(exam, owner)) return json({ error: 'not_found' }, { status: 404 });
   if (exam.finished_at || exam.results[String(index)]) return json({ error: 'already_graded' }, { status: 409 });
   const slot = exam.positions[index];
   if (!slot) return json({ error: 'invalid_request' }, { status: 400 });
