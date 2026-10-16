@@ -84,15 +84,17 @@
   $: recommendedExam = journey.next.kind === 'exam' ? journey.next.levelId : null;
   $: cue = journey.next.kind === 'resume' ? 'Continue' : journey.next.kind === 'review' ? 'Review' : journey.next.kind === 'prove' ? 'Prove it' : 'Start';
 
-  const ROW = 164;
+  const ROW = 178;
   const CHALLENGE_CLEARANCE = 92;
   const CENTER_Y = 52;
+  // Extra drop before the level challenge so its pill clears the last skill's caption.
+  const EXAM_GAP = 48;
   const SWAY = [0, .78, .42, -.42, -.78, -.28, .55];
   let pathWidth = 620;
   $: amplitude = Math.max(48, Math.min(165, (pathWidth - 250) / 2));
   const offsetFor = (index: number, amp: number) => Math.round(SWAY[index % SWAY.length] * amp);
   const chapterRows = (chapter: JourneyChapter) => chapter.skills.length + (chapter.level.examLive && chapter.hasContent ? 1 : 0);
-  const pathHeight = (chapter: JourneyChapter) => chapterRows(chapter) * ROW + (chapter.level.examLive ? CHALLENGE_CLEARANCE : 0);
+  const pathHeight = (chapter: JourneyChapter) => chapterRows(chapter) * ROW + (chapter.level.examLive ? CHALLENGE_CLEARANCE + EXAM_GAP : 0);
   function rowDone(chapter: JourneyChapter, index: number) {
     if (index >= chapter.skills.length) return chapter.cleared;
     return ['practising','mastered','needs_review'].includes(chapter.skills[index].status.state);
@@ -103,7 +105,7 @@
       const x1 = center + offsetFor(i, amp);
       const x2 = center + (i + 1 === chapter.skills.length ? 0 : offsetFor(i + 1, amp));
       const y1 = i * ROW + CENTER_Y;
-      const y2 = (i + 1) * ROW + CENTER_Y;
+      const y2 = (i + 1) * ROW + CENTER_Y + (i + 1 === chapter.skills.length ? EXAM_GAP : 0);
       const mid = (y1 + y2) / 2;
       return { d: `M${x1},${y1} C${x1},${mid} ${x2},${mid} ${x2},${y2}`, done: rowDone(chapter, i) && rowDone(chapter, i + 1) };
     });
@@ -177,7 +179,7 @@
 
         {#if chapter.hasContent}
           <div class="path" style:height={`${pathHeight(chapter)}px`} bind:clientWidth={pathWidth}>
-            <svg class="links" width={pathWidth} height={chapterRows(chapter) * ROW} aria-hidden="true">
+            <svg class="links" width={pathWidth} height={chapterRows(chapter) * ROW + EXAM_GAP} aria-hidden="true">
               {#each segments(chapter, pathWidth, amplitude) as segment}<path d={segment.d} class:done={segment.done}/>{/each}
             </svg>
             {#each chapter.skills as skill, i (skill.id)}
@@ -185,7 +187,7 @@
                 <SkillNode {skill} recommended={skill.id === recommendedSkillId} {cue} premium={skill.premiumOnly && $tierState.loaded} on:open={(event) => openSheet(event.detail)} />
               </div>
             {/each}
-            {#if chapter.level.examLive}<div class="row exam-row" id={chapter.level.id === recommendedExam ? 'recommended-step' : undefined} style:top={`${chapter.skills.length * ROW}px`}><ExamNode level={chapter.level} exam={chapter.exam} recommended={chapter.level.id === recommendedExam}/></div>{/if}
+            {#if chapter.level.examLive}<div class="row exam-row" id={chapter.level.id === recommendedExam ? 'recommended-step' : undefined} style:top={`${chapter.skills.length * ROW + EXAM_GAP}px`}><ExamNode level={chapter.level} exam={chapter.exam} recommended={chapter.level.id === recommendedExam}/></div>{/if}
           </div>
         {:else}
           <div class="summit"><span>♔</span><strong>The next stage is taking shape.</strong><p>Expert positions are being checked before this chapter opens.</p></div>
@@ -206,7 +208,7 @@
   .journey-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.overline{color:#68dc88;font-size:.69rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.journey-head h1{margin:6px 0 5px;color:#f7f4ee;font-size:clamp(2rem,5vw,3rem);line-height:1;letter-spacing:-.05em}.journey-head p{margin:0;color:#85827b;font-size:.92rem}
   .hud{display:flex;gap:7px}.hud span,.hud a{display:flex;align-items:center;gap:6px;min-height:39px;padding:7px 11px;border:1px solid #2a2924;border-radius:12px;background:#141411;color:#eeeae3;text-decoration:none}.hud svg{width:15px;height:15px;fill:#5f5c55}.hud .lit svg{fill:#f0a84d}.hud b{font-size:.83rem}.hud small{color:#77746d;font-size:.67rem;font-weight:750}.hud a:hover{border-color:#3d6548}
   .focus-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.7fr);align-items:center;gap:25px;padding:16px 18px;border:1px solid var(--chapter-border,#2a392d);border-radius:16px;background:linear-gradient(110deg,var(--chapter-soft,#132019),#101310);box-shadow:0 14px 40px rgba(0,0,0,.15)}.focus-strip>div:first-child{display:flex;flex-direction:column;gap:3px}.focus-strip>div:first-child span{color:var(--chapter-accent,#72df91);font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.focus-strip strong{color:#f0ede7;font-size:.98rem}.focus-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}.focus-progress>span{height:7px;overflow:hidden;border-radius:99px;background:#283028}.focus-progress i{display:block;height:100%;border-radius:inherit;background:var(--chapter-accent,#72e493);transition:width .8s cubic-bezier(.2,.8,.2,1)}.focus-progress small{color:#8f958e;font-size:.67rem;font-weight:750}
-  .jump{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:5px;margin:12px -8px 0;padding:10px 8px;background:linear-gradient(#0a0a09 72%,transparent)}.jump button{display:flex;align-items:center;justify-content:center;gap:4px;min-width:76px;padding:7px 10px;border:1px solid #282722;border-radius:999px;background:#121210;color:#77746e;font:inherit;font-size:.68rem;font-weight:850;cursor:pointer}.jump button:hover{color:#ddd9d1;border-color:var(--chapter-accent,#45433c)}.jump button.current{border-color:var(--chapter-accent,#3e8151);background:var(--chapter-soft,#17241a);color:var(--chapter-accent,#a8e6b8)}.jump button.cleared{color:var(--chapter-accent,#d7bc66)}.jump svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+  .jump{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:5px;margin:12px -8px 0;padding:10px 8px;background:linear-gradient(#0a0a09 72%,transparent)}.jump button{display:flex;flex:none;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:76px;padding:7px 10px;border:1px solid #282722;border-radius:999px;background:#121210;color:#77746e;font:inherit;font-size:.68rem;font-weight:850;cursor:pointer}.jump button:hover{color:#ddd9d1;border-color:var(--chapter-accent,#45433c)}.jump button.current{border-color:var(--chapter-accent,#3e8151);background:var(--chapter-soft,#17241a);color:var(--chapter-accent,#a8e6b8)}.jump button.cleared{color:var(--chapter-accent,#d7bc66)}.jump svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
   .world{position:relative}.chapter{padding-top:56px;scroll-margin-top:58px}.chapter-transition{position:relative;max-width:560px;margin:0 auto 42px;padding:26px 24px 28px;border-top:1px solid #282722;text-align:center}.chapter-transition:before{content:'';position:absolute;top:-1px;left:50%;width:72px;height:2px;transform:translateX(-50%);background:var(--chapter-accent,#58d77d);box-shadow:0 0 18px var(--chapter-glow,rgba(88,215,125,.35))}.chapter-transition.cleared:before{background:#d4ae43;box-shadow:0 0 18px rgba(212,174,67,.3)}.chapter-number{position:absolute;top:-10px;left:16px;padding:3px 8px;background:#0a0a09;color:#5e5b55;font-size:.58rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.chapter-badge{position:absolute;top:-13px;right:16px;display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #66531e;border-radius:999px;background:#17130a;color:#d5b755;font-size:.6rem;font-weight:900;text-transform:uppercase}.chapter-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3}.level{color:var(--chapter-accent,#68dc88);font-size:.72rem;font-weight:950;letter-spacing:.15em;text-transform:uppercase}.chapter-transition.cleared .level{color:#d5b755}.chapter-transition h2{margin:7px 0 7px;color:#f5f2ec;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.05;letter-spacing:-.035em}.chapter-transition p{max-width:48ch;margin:0 auto;color:#97938b;font-size:.88rem;line-height:1.55}.chapter-transition button{margin-top:13px;padding:6px 10px;border:1px solid var(--chapter-border,#355d40);border-radius:999px;background:var(--chapter-soft,#121a14);color:var(--chapter-accent,#8fdfa5);font:inherit;font-size:.68rem;font-weight:850;cursor:pointer}.perfect{display:block;margin-top:10px;color:#dec163;font-size:.68rem;font-weight:850}
   .path{position:relative;width:100%;margin-top:4px}.links{position:absolute;inset:0;overflow:visible}.links path{fill:none;stroke:#24231f;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 14}.links path.done{stroke:var(--chapter-dark,#327447);filter:drop-shadow(0 0 5px var(--chapter-glow,rgba(76,205,113,.22)));animation:draw-path .7s ease both}.row{position:absolute;left:50%;display:flex;justify-content:center;width:0}.exam-row{transform:translateX(0)}
   .tone-0{--chapter-accent:#62dc86;--chapter-dark:#3cae5d;--chapter-soft:#16281b;--chapter-shadow:#23723b;--chapter-border:#315f3d;--chapter-halo:rgba(98,220,134,.12);--chapter-glow:rgba(72,206,109,.34)}

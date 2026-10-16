@@ -60,7 +60,7 @@
     flex-direction: column;
     width: 100%;
     min-height: 226px;
-    padding: 26px 26px 28px;
+    padding: 24px 24px 26px;
     border-radius: 20px;
     text-decoration: none;
     isolation: isolate;
@@ -151,11 +151,6 @@
     font-size: 0.9rem;
     line-height: 1.56;
     color: #aeaaa1;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
 
   .play {

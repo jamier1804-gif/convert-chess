@@ -2,10 +2,6 @@
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import GameCard from '$lib/components/GameCard.svelte';
-  import WorkoutCard from '$lib/components/journey/WorkoutCard.svelte';
-  import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
-  import { currentUser, authLoading } from '$lib/stores/auth';
-  import type { LevelId } from '$lib/levels';
   import { GAMES } from '$lib/data/skills';
   import { modeBest } from '$lib/arcade/modeBest';
   import { isPremium, tierState } from '$lib/stores/tier';
@@ -16,14 +12,6 @@
 
   let best: Record<string, string | null> = {};
   let openLevel: number | null = null;
-  let focusLevel: LevelId | null = null;
-  let profileFor: string | null | undefined = undefined;
-  $: if (!$authLoading && profileFor !== ($currentUser?.id ?? null)) {
-    profileFor = $currentUser?.id ?? null;
-    const local = readLocalProfile();
-    focusLevel = local.focusLevel ?? local.startLevel;
-    void loadJourneyProfile(!!$currentUser).then((profile) => { focusLevel = profile.focusLevel ?? profile.startLevel; });
-  }
 
   onMount(() => {
     const refresh = () => { best = Object.fromEntries(GAMES.map((game) => [game.key, modeBest(game.key)])); };
@@ -47,11 +35,6 @@
     <h1>Practice</h1>
     <p>Free play, any time. Your bests show on your profile; a skill only counts as mastered once you prove it on graded positions.</p>
   </header>
-
-  <section aria-labelledby="workout-title">
-    <h2 id="workout-title">Today’s workout</h2>
-    {#if profileFor !== undefined}<WorkoutCard {focusLevel} prominent />{/if}
-  </section>
 
   <section aria-labelledby="modes-title">
     <h2 id="modes-title">Training modes</h2>
@@ -106,7 +89,19 @@
   section { margin-top: 26px; }
   h2 { margin: 0 0 12px; color: #f5f3ee; font-size: 1.15rem; }
   .sub { margin: -6px 0 12px; color: #8f8b84; font-size: .86rem; }
-  .modes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  /* Five modes: three across, then two wider cards beneath. */
+  .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .modes > :global(*) { grid-column: span 2; }
+  .modes > :global(:nth-child(4)), .modes > :global(:nth-child(5)) { grid-column: span 3; }
+  @media (max-width: 820px) {
+    .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .modes > :global(*), .modes > :global(:nth-child(4)) { grid-column: span 1; }
+    .modes > :global(:nth-child(5)) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 560px) {
+    .modes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .modes > :global(*), .modes > :global(:nth-child(5)) { grid-column: auto; }
+  }
   .levels { display: flex; flex-direction: column; gap: 8px; }
   .level { border: 1px solid #24221e; border-radius: 14px; background: #12110e; }
   .level.open { border-color: #2c2a25; }
