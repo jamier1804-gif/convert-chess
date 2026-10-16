@@ -74,6 +74,7 @@
       {/if}
     </div>
     <p class="note">{LEVEL_DISCLAIMER}</p>
+    <a class="journey-link" href="/journey">Learn these skills step by step in your Endgame Journey →</a>
   </header>
 
   <ol class="ladder">
@@ -127,6 +128,8 @@
   .intro h1 { margin: 0 auto; color: #f5f3ee; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1; letter-spacing: -.05em; font-weight: 950; }
   .intro > p { max-width: 60ch; margin: 14px auto 0; color: #b5b1a8; line-height: 1.55; }
   .intro .note { font-size: .78rem; color: #7f7b74; }
+  .journey-link { display: inline-block; margin-top: 10px; color: #62db84; font-weight: 800; font-size: .9rem; text-decoration: none; }
+  .journey-link:hover { text-decoration: underline; }
   .status { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; max-width: 620px; margin: 24px auto 0; text-align: left; }
   .status-card { display: flex; flex-direction: column; gap: 4px; min-height: 92px; padding: 16px; border: 1px solid #2c2a25; border-radius: 14px; background: #151410; box-sizing: border-box; }
   .status-card.next { border-color: #326a40; background: #111a13; }
