@@ -9,6 +9,8 @@
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
   import { LEVELS, LEVEL_DISCLAIMER } from "$lib/levels";
+  import { authedFetch } from "$lib/authedFetch";
+  import { claimGuestLevelsOnce } from "$lib/levelClaim";
   import { freeLessonKeys, isFreeLesson } from "$lib/courses/entitlements";
   import {
     DEFAULT_COURSE_HREF,
@@ -104,6 +106,50 @@
   let scanLoading = false;
   let scanError = "";
   let scanSlow = false;
+  let currentLevelId: number | null =
+    LEVELS.find((level) => level.examLive)?.id ?? null;
+  let levelProgressLoadedFor: string | null | undefined = undefined;
+  let ladderScroll: HTMLDivElement;
+
+  interface LevelProgress {
+    level: number;
+    passed: boolean;
+  }
+
+  async function centerCurrentLevel() {
+    await tick();
+    requestAnimationFrame(() => {
+      const current =
+        ladderScroll?.querySelector<HTMLElement>(".current-level");
+      if (!current || ladderScroll.scrollWidth <= ladderScroll.clientWidth)
+        return;
+      ladderScroll.scrollLeft =
+        current.offsetLeft -
+        (ladderScroll.clientWidth - current.offsetWidth) / 2;
+    });
+  }
+
+  async function loadLevelProgress(userId: string | null) {
+    if (userId) await claimGuestLevelsOnce(userId);
+    const response = await authedFetch("/api/levels/progress", {
+      cache: "no-store",
+    }).catch(() => null);
+    if (!response?.ok) return;
+    const body = await response.json().catch(() => ({ progress: [] }));
+    const earned = (body.progress as LevelProgress[])
+      .filter((row) => row.passed)
+      .sort((a, b) => b.level - a.level)[0];
+    if (earned) currentLevelId = earned.level;
+    void centerCurrentLevel();
+  }
+
+  $: if (
+    !$authLoading &&
+    levelProgressLoadedFor !== ($currentUser?.id ?? null)
+  ) {
+    levelProgressLoadedFor = $currentUser?.id ?? null;
+    void loadLevelProgress(levelProgressLoadedFor);
+  }
 
   async function startPublicScan() {
     if (scanLoading) return;
@@ -314,6 +360,7 @@
     statByGame = map;
     trackSections = buildTrackSections(data.catalog, true);
     void restoreHomeAnchor();
+    void centerCurrentLevel();
     return () =>
       window.removeEventListener("cc-progress-synced", refreshContinueHref);
   });
@@ -350,11 +397,59 @@
       <span class="connect-eyebrow">ConvertChess Endgame Level</span>
       <h1>Your rating is 1500. Are your endgames?</h1>
       <p>
-        Scan your recent games to see the won endgames you didn’t convert, then
-        take a level exam against a perfect opponent to find out where your
-        endgames really are.
+        See which won endgames slipped away, find your place on the path, and
+        build the technique to finish them next time.
       </p>
-      <form class="scan-form" on:submit|preventDefault={startPublicScan}>
+    </div>
+  </section>
+
+  <section class="level-ladder" aria-labelledby="level-ladder-title">
+    <div class="ladder-heading">
+      <div>
+        <span class="ladder-kicker">Your endgame path</span>
+        <h2 id="level-ladder-title">Play. Improve. Climb.</h2>
+      </div>
+      <a
+        href="/levels"
+        on:click={() =>
+          track("secondary_cta_clicked", { cta: "explore_all_levels" })}
+      >
+        Explore all levels <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div
+      class="ladder-scroll"
+      bind:this={ladderScroll}
+      role="group"
+      aria-label="Endgame levels from 1000 to 2000 plus"
+    >
+      <ol class="ladder-track">
+        {#each LEVELS as level (level.id)}
+          <li class:current-level={currentLevelId === level.id}>
+            <a
+              href={`/levels#level-${level.id}`}
+              aria-current={currentLevelId === level.id ? "step" : undefined}
+              aria-label={`Level ${level.label}: ${level.name}${currentLevelId === level.id ? ", your current level" : ""}`}
+            >
+              <span class="checkpoint" aria-hidden="true"></span>
+              <strong>{level.label}</strong>
+              <span class="level-name">{level.name}</span>
+            </a>
+          </li>
+        {/each}
+      </ol>
+    </div>
+    <p class="ladder-note">{LEVEL_DISCLAIMER}</p>
+
+    <form class="scan-form" on:submit|preventDefault={startPublicScan}>
+      <div class="scan-intro">
+        <span>Find your starting point</span>
+        <label for="scan-username"
+          >Enter your Lichess or Chess.com username</label
+        >
+      </div>
+      <div class="scan-controls">
         <div
           class="scan-platform"
           role="radiogroup"
@@ -373,9 +468,6 @@
             on:click={() => (scanPlatform = "chesscom")}>Chess.com</button
           >
         </div>
-        <label for="scan-username"
-          >Enter your Lichess or Chess.com username</label
-        >
         <div class="scan-row">
           <input
             id="scan-username"
@@ -385,88 +477,49 @@
             aria-describedby="scan-trust scan-error"
           />
           <button type="submit" disabled={scanLoading}
-            >{scanLoading ? "Scanning…" : "Scan my games"}</button
+            >{scanLoading ? "Checking…" : "Check my games"}</button
           >
         </div>
-        <p id="scan-trust" class="scan-trust">
-          No sign-up. We check up to 100 recent public games, show the verified
-          wins you didn’t convert, and suggest which level exam to take.
-        </p>
-        {#if scanLoading && scanSlow}<p class="scan-trust" role="status">
-            Still checking public games. This can take up to about 35 seconds.
-          </p>{/if}
-        {#if scanError}<p id="scan-error" class="scan-error" role="alert">
-            {scanError}
-          </p>{/if}
-      </form>
-      <nav class="hero-links" aria-label="Homepage shortcuts">
-        {#if startedCourse}
-          <a
-            class="hero-link hero-link-practice"
-            href={continueLearningHref}
-            on:click={() =>
-              track("secondary_cta_clicked", { cta: "continue_course" })}
-            >Continue your course</a
-          >
-        {:else}
-          <a
-            class="hero-link hero-link-practice"
-            href={firstFreeHref}
-            on:click={() =>
-              track("secondary_cta_clicked", { cta: "free_lesson" })}
-            >Try a free lesson</a
-          >
-        {/if}
-        <a
-          class="hero-link hero-link-info"
-          href="/how-it-works"
-          on:click={() =>
-            track("secondary_cta_clicked", { cta: "how_it_works" })}
-          >How it works</a
-        >
-      </nav>
-      {#if !startedCourse}<p class="hero-trust">No card required.</p>{/if}
-    </div>
-  </section>
-
-  <section class="level-ladder" aria-labelledby="level-ladder-title">
-    <div class="ladder-heading">
-      <div>
-        <span class="ladder-kicker">Your endgame path</span>
-        <h2 id="level-ladder-title">Train. Test. Climb.</h2>
       </div>
-      <a
-        href="/levels"
-        on:click={() =>
-          track("secondary_cta_clicked", { cta: "explore_all_levels" })}
-      >
-        Explore all levels <span aria-hidden="true">→</span>
-      </a>
-    </div>
+      <p id="scan-trust" class="scan-trust">
+        No sign-up. We check up to 100 recent public games, show the wins that
+        slipped away, and point you to the right place on the path.
+      </p>
+      {#if scanLoading && scanSlow}<p class="scan-trust" role="status">
+          Still checking public games. This can take up to about 35 seconds.
+        </p>{/if}
+      {#if scanError}<p id="scan-error" class="scan-error" role="alert">
+          {scanError}
+        </p>{/if}
+    </form>
 
-    <div
-      class="ladder-scroll"
-      role="group"
-      aria-label="Endgame levels from 1000 to 2000 plus"
-    >
-      <ol class="ladder-track">
-        {#each LEVELS as level (level.id)}
-          <li class:exam-open={level.examLive}>
-            <a
-              href={`/levels#level-${level.id}`}
-              aria-label={`Level ${level.label}: ${level.name}${level.examLive ? ", exam open" : ""}`}
-            >
-              <span class="checkpoint" aria-hidden="true"></span>
-              <strong>{level.label}</strong>
-              <span class="level-name">{level.name}</span>
-              {#if level.examLive}<span class="level-state">Exam open</span
-                >{/if}
-            </a>
-          </li>
-        {/each}
-      </ol>
-    </div>
-    <p class="ladder-note">{LEVEL_DISCLAIMER}</p>
+    <nav class="hero-links" aria-label="Homepage shortcuts">
+      {#if startedCourse}
+        <a
+          class="hero-link hero-link-practice"
+          href={continueLearningHref}
+          on:click={() =>
+            track("secondary_cta_clicked", { cta: "continue_course" })}
+          >Continue your course</a
+        >
+      {:else}
+        <a
+          class="hero-link hero-link-practice"
+          href={firstFreeHref}
+          on:click={() =>
+            track("secondary_cta_clicked", { cta: "free_lesson" })}
+          >Try a free lesson</a
+        >
+      {/if}
+      <a
+        class="hero-link hero-link-info"
+        href="/how-it-works"
+        on:click={() =>
+          track("secondary_cta_clicked", { cta: "how_it_works" })}
+        >How it works</a
+      >
+    </nav>
+    {#if !startedCourse}<p class="hero-trust">No card required.</p>{/if}
   </section>
 
   <!-- ── Courses ───────────────────────────────────────────────────────── -->
@@ -656,21 +709,45 @@
     line-height: 1.55;
   }
   .scan-form {
-    width: min(100%, 650px);
+    display: grid;
+    grid-template-columns: minmax(180px, 0.7fr) minmax(0, 2fr);
+    gap: 10px 22px;
+    width: calc(100% - 20px);
+    max-width: 900px;
     margin: 22px auto 0;
-    padding: 16px;
+    padding: 18px;
     text-align: left;
-    border: 1px solid #315a39;
-    border-radius: 14px;
-    background: #111812;
+    border: 1px solid #2a382d;
+    border-radius: 12px;
+    background: #0e130f;
     box-sizing: border-box;
+  }
+  .scan-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+  }
+  .scan-intro > span {
+    color: #65f58c;
+    font-size: 0.66rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .scan-form label {
     display: block;
-    margin: 10px 0 7px;
+    margin: 0;
     color: #e9f5eb;
-    font-size: 0.82rem;
+    font-size: 0.86rem;
     font-weight: 850;
+    line-height: 1.3;
+  }
+  .scan-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 8px;
   }
   .scan-platform {
     display: inline-flex;
@@ -730,6 +807,7 @@
   }
   .scan-trust,
   .scan-error {
+    grid-column: 2;
     margin: 9px 0 0 !important;
     font-size: 0.75rem !important;
     line-height: 1.4 !important;
@@ -741,6 +819,17 @@
     color: #ff9c9c !important;
   }
   @media (max-width: 520px) {
+    .scan-form {
+      grid-template-columns: 1fr;
+      width: 100%;
+      padding: 14px;
+    }
+    .scan-controls {
+      grid-template-columns: 1fr;
+    }
+    .scan-platform {
+      justify-self: start;
+    }
     .scan-row {
       flex-direction: column;
     }
@@ -749,6 +838,10 @@
     }
     .hero-link {
       flex-basis: 100%;
+    }
+    .scan-trust,
+    .scan-error {
+      grid-column: 1;
     }
   }
   .hero-links {
@@ -760,9 +853,10 @@
     margin: 28px auto 0;
   }
   .hero-trust {
-    margin: 12px 0 0 !important;
+    margin: 12px auto 0 !important;
     color: #77736c !important;
     font-size: 0.78rem !important;
+    text-align: center;
   }
   .hero-link {
     flex: 1 1 0;
@@ -933,27 +1027,25 @@
     font-size: 0.7rem;
     line-height: 1.25;
   }
-  .level-state {
-    margin-top: 6px;
-    padding: 2px 7px;
-    border: 1px solid rgba(101, 245, 140, 0.36);
-    border-radius: 999px;
-    color: #8cf3a7;
-    background: rgba(101, 245, 140, 0.07);
-    font-size: 0.58rem;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .exam-open .checkpoint {
+  .current-level .checkpoint {
     width: 15px;
     height: 15px;
     margin-top: 0;
     margin-bottom: 12px;
-    background: #a0ffb9;
+    border-color: #fff0a3;
+    background: #ffd84d;
     box-shadow:
       0 0 0 5px #0b130d,
-      0 0 16px rgba(101, 245, 140, 0.95);
+      0 0 16px rgba(255, 216, 77, 0.95);
+  }
+  .current-level strong {
+    color: #ffe36f;
+  }
+  .current-level a:hover .checkpoint,
+  .current-level a:focus-visible .checkpoint {
+    box-shadow:
+      0 0 0 5px #0b130d,
+      0 0 20px rgba(255, 216, 77, 1);
   }
   .ladder-note {
     margin: 8px 10px 0;
