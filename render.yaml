@@ -89,10 +89,10 @@ services:
         sync: false
       - key: PUBLIC_PRICING_EXPERIMENT_ENABLED
         value: "0"
-      # Lucena free-play practice is review-gated. Keep off until enough
-      # generated positions have approved=true in Supabase.
+      # Lucena free-play practice is live; approved positions are enforced
+      # server-side, so unreviewed seed rows remain unavailable.
       - key: LUCENA_PRACTICE_ENABLED
-        value: "0"
+        value: "1"
       # ── Lifecycle emails (optional — see $lib/server/lifecycleEmails.ts) ──
       # Leave RESEND_API_KEY unset to keep this inert (logs instead of
       # sending). LIFECYCLE_CRON_SECRET must match the same-named GitHub
