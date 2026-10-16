@@ -96,6 +96,22 @@ describe('chooseDefenderMove', () => {
     expect(chosen?.uci).toBe('a1a8');
   });
 
+  it('avoids hanging material when another move keeps the same result', () => {
+    const chosen = chooseDefenderMove([
+      move({ uci: 'c4b3', category: 'draw', dtz: 0, hangsMaterial: true, learnerReplies: { total: 14, holding: 1 } }),
+      move({ uci: 'c4b4', category: 'draw', dtz: 0, learnerReplies: { total: 14, holding: 6 } }),
+    ], { consecutiveChecks: 0, random: first });
+    expect(chosen?.uci).toBe('c4b4');
+  });
+
+  it('still hangs material when that is the only way to keep the result', () => {
+    const chosen = chooseDefenderMove([
+      move({ uci: 'h2h1', category: 'draw', dtz: 0, hangsMaterial: true }),
+      move({ uci: 'h2h3', category: 'win', dtz: 9 }),
+    ], { consecutiveChecks: 0, random: first });
+    expect(chosen?.uci).toBe('h2h1');
+  });
+
   it('in a draw, prefers the move leaving the learner fewest holding replies', () => {
     const chosen = chooseDefenderMove([
       move({ uci: 'e5e6', category: 'draw', dtz: 0, learnerReplies: { total: 16, holding: 3 } }),

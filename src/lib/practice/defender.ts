@@ -13,6 +13,8 @@ export interface DefenderCandidate {
   dtz: number | null;
   givesCheck: boolean;
   capture?: boolean;
+  /** After this move the learner can capture one of the computer's pieces. */
+  hangsMaterial?: boolean;
   /**
    * Optional look-ahead for draw themes: how many learner replies exist in
    * the resulting position, and how many of them keep the learner's result.
@@ -41,7 +43,8 @@ export const PRESSURE_SLACK = 0.1;
 const absDtz = (candidate: DefenderCandidate) => Math.abs(candidate.dtz ?? 0);
 
 /**
- * 1. Keep the best result available to the computer.
+ * 1. Keep the best result available to the computer, without hanging
+ *    material if any move manages that.
  * 2. After MAX_CONSECUTIVE_CHECKS checks, prefer quiet moves that keep it.
  * 3. Losing: prefer the longest DTZ (most stubborn). Winning: the shortest.
  *    Drawing: prefer moves that leave the learner the fewest holding replies.
@@ -63,6 +66,12 @@ export function chooseDefenderMove(
     'loss',
   );
   let pool = known.filter(({ outcome }) => outcome === best).map(({ candidate }) => candidate);
+
+  // Don't hand over material when another move keeps the same result.
+  // Without this, "fewest holding replies" happily picks a move whose one
+  // holding reply is the obvious capture of a hung pawn.
+  const solid = pool.filter((candidate) => !candidate.hangsMaterial);
+  if (solid.length) pool = solid;
 
   if (context.consecutiveChecks >= MAX_CONSECUTIVE_CHECKS) {
     const quiet = pool.filter((candidate) => !candidate.givesCheck);

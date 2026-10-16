@@ -133,7 +133,8 @@ async function computerReply(
     const child = new Chess(fen);
     const played = applyUci(child, move.uci);
     if (!played) return [];
-    return [{ uci: move.uci, category: move.category, dtz: move.dtz, givesCheck: child.inCheck(), capture: !!played.captured }];
+    const hangsMaterial = child.moves({ verbose: true }).some((reply) => !!reply.captured);
+    return [{ uci: move.uci, category: move.category, dtz: move.dtz, givesCheck: child.inCheck(), capture: !!played.captured, hangsMaterial }];
   });
 
   // In a draw the computer is the attacker; DTZ says nothing, so look one
