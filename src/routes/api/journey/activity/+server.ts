@@ -15,7 +15,8 @@ import { acceptLocalDate, XP_REWARDS } from '$lib/journey/rewards';
 // lessons must exist, and exam rewards come from the graded exam row.
 //   lesson    — finished a lesson (first time: XP_REWARDS.lesson)
 //   challenge — finished a lesson's practice drills (first time: XP_REWARDS.challenge)
-//   session   — finished a graded exam / placement (a first exam pass: XP_REWARDS.examPass)
+//   session   — finished a graded exam / placement / workout (a first exam pass:
+//               XP_REWARDS.examPass; the day's first workout: XP_REWARDS.workout)
 //   practice  — finished a training-mode run (active day only)
 export const POST: RequestHandler = async ({ request }) => {
   const user = await requireUser(request);
@@ -44,6 +45,10 @@ export const POST: RequestHandler = async ({ request }) => {
       if (!session || session.user_id !== user.id || !session.finished_at) return json({ error: 'unknown_session' }, { status: 400 });
       if (session.kind === 'exam' && session.passed) {
         events.push({ key: rewardKeys.examPass(session.level), kind: 'exam_pass', amount: XP_REWARDS.examPass, localDate });
+      }
+      // One workout reward per day, however many workouts are played.
+      if (session.kind === 'workout') {
+        events.push({ key: rewardKeys.workout(localDate), kind: 'workout', amount: XP_REWARDS.workout, localDate });
       }
       break;
     }

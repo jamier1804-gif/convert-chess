@@ -59,7 +59,7 @@
 <style>
   .node {
     position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
-    width: 132px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+    flex: none; width: 176px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .node:focus-visible { outline: none; }
@@ -115,7 +115,7 @@
 
   /* The caption sits on the page colour so the path's dots pass behind it. */
   .caption { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 3px 8px 4px; border-radius: 10px; background: #0a0a09; }
-  .name { max-width: 132px; color: #eeeae3; font-size: .84rem; font-weight: 800; line-height: 1.2; text-align: center; }
+  .name { max-width: 168px; color: #eeeae3; font-size: .84rem; font-weight: 800; line-height: 1.2; text-align: center; }
   .state-not_started .name { color: #b5b1a8; }
   .meta { display: flex; align-items: center; gap: 6px; color: #8f8b84; font-size: .7rem; font-weight: 700; }
   .state-mastered .meta { color: #62db84; }

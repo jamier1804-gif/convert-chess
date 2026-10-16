@@ -36,7 +36,7 @@
 </a>
 
 <style>
-  .exam { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 170px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .exam { flex: none; position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 170px; color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .exam:focus-visible { outline: none; }
   .exam:focus-visible .medal { box-shadow: 0 0 0 3px #0a0a09, 0 0 0 5px #f5f3ee; }
 

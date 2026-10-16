@@ -2,6 +2,10 @@
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import GameCard from '$lib/components/GameCard.svelte';
+  import WorkoutCard from '$lib/components/journey/WorkoutCard.svelte';
+  import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
+  import { currentUser, authLoading } from '$lib/stores/auth';
+  import type { LevelId } from '$lib/levels';
   import { GAMES } from '$lib/data/skills';
   import { modeBest } from '$lib/arcade/modeBest';
   import { isPremium, tierState } from '$lib/stores/tier';
@@ -12,6 +16,14 @@
 
   let best: Record<string, string | null> = {};
   let openLevel: number | null = null;
+  let focusLevel: LevelId | null = null;
+  let profileFor: string | null | undefined = undefined;
+  $: if (!$authLoading && profileFor !== ($currentUser?.id ?? null)) {
+    profileFor = $currentUser?.id ?? null;
+    const local = readLocalProfile();
+    focusLevel = local.focusLevel ?? local.startLevel;
+    void loadJourneyProfile(!!$currentUser).then((profile) => { focusLevel = profile.focusLevel ?? profile.startLevel; });
+  }
 
   onMount(() => {
     const refresh = () => { best = Object.fromEntries(GAMES.map((game) => [game.key, modeBest(game.key)])); };
@@ -35,6 +47,11 @@
     <h1>Practice</h1>
     <p>Free play, any time. Your bests show on your profile; a skill only counts as mastered once you prove it on graded positions.</p>
   </header>
+
+  <section aria-labelledby="workout-title">
+    <h2 id="workout-title">Today’s workout</h2>
+    {#if profileFor !== undefined}<WorkoutCard {focusLevel} prominent />{/if}
+  </section>
 
   <section aria-labelledby="modes-title">
     <h2 id="modes-title">Training modes</h2>

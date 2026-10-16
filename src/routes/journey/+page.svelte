@@ -3,6 +3,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import SkillNode from '$lib/components/journey/SkillNode.svelte';
   import ExamNode from '$lib/components/journey/ExamNode.svelte';
+  import WorkoutCard from '$lib/components/journey/WorkoutCard.svelte';
   import SkillSheet from '$lib/components/journey/SkillSheet.svelte';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
@@ -114,7 +115,7 @@
   // Nodes sway left and right down a centred column. Offsets are scaled to
   // the column width so the path still winds, gently, on a narrow phone.
   const SWAY = [0, 0.55, 0.85, 0.55, 0, -0.55, -0.85, -0.55];
-  const ROW = 172;
+  const ROW = 168;
   const NODE_CENTER = 46;
   let pathWidth = 360;
   $: amplitude = Math.max(36, Math.min(110, (pathWidth - 140) / 2));
@@ -227,8 +228,8 @@
         </span>
         <span class="eyebrow gold">Endgame Master</span>
         <h1>All available levels cleared.</h1>
-        <p>New chapters are on the way. Keep your technique sharp in the meantime.</p>
-        <a class="cta" href="/practice" on:click={heroClicked}>Keep practising</a>
+        <p>New chapters are on the way. Keep your technique sharp with a daily workout.</p>
+        <a class="cta" href="/practice/workout" on:click={heroClicked}>Start today’s workout</a>
       </div>
     {:else if hero}
       <div class="hero">
@@ -238,6 +239,7 @@
         <a class="cta" href={hero.href} on:click={heroClicked}>{hero.cta}</a>
       </div>
     {/if}
+    <div class="workout-slot"><WorkoutCard focusLevel={journey.focusLevel} /></div>
     <a class="restart" href="/onboarding">Not the right level? Find your starting point</a>
     {#if serverLoaded && serverPartial}
       <p class="warn" role="status">Couldn’t load your exam results just now. Your lessons are shown; refresh to try again.</p>
@@ -347,6 +349,7 @@
   .hero.master .trophy { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; background: linear-gradient(#f6d36b, #c99a22); }
   .hero.master .trophy svg { width: 32px; height: 32px; fill: none; stroke: #2a1f00; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
   .eyebrow.gold { color: #f2c94c !important; }
+  .workout-slot { margin-top: 10px; }
   .restart { display: block; margin-top: 10px; color: #8f8b84; font-size: .8rem; font-weight: 700; text-align: center; text-decoration: none; }
   .restart:hover { color: #d6d2ca; text-decoration: underline; }
   .warn { margin: 10px 0 0; color: #f2c94c; font-size: .8rem; }
