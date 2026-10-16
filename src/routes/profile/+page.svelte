@@ -1,5 +1,6 @@
 <script lang="ts">
   import Navbar from '$lib/components/Navbar.svelte';
+  import JourneyAchievements from '$lib/components/journey/JourneyAchievements.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
@@ -429,6 +430,8 @@
           </div>
         </section>
       </div>
+
+    <JourneyAchievements />
 
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <section class="game-stats">

@@ -214,22 +214,24 @@ async function recordProgress(userId: string, exam: ExamRow): Promise<void> {
   if (upsert.error) console.error('[levels] progress save failed:', upsert.error.message);
 }
 
-export interface LevelProgressView { level: LevelId; best: number; passed: boolean; perfect: boolean; attempts: number }
+export interface LevelProgressView { level: LevelId; best: number; passed: boolean; perfect: boolean; attempts: number; firstPassedAt: string | null }
 
 export async function progressFor(owner: ExamOwner): Promise<LevelProgressView[]> {
   if (owner.userId) {
-    const result = await db.from('level_progress').select('level, exam_best, exam_passed, perfect, attempts').eq('user_id', owner.userId);
+    const result = await db.from('level_progress').select('level, exam_best, exam_passed, perfect, attempts, first_passed_at').eq('user_id', owner.userId);
     return (result.data ?? []).map((row) => ({
       level: row.level, best: row.exam_best, passed: row.exam_passed, perfect: row.perfect, attempts: row.attempts,
+      firstPassedAt: row.first_passed_at ?? null,
     }));
   }
   if (!owner.guestHash) return [];
   // Guests: derive progress from their finished exams.
-  const result = await db.from('level_exams').select('level, score, passed, perfect')
+  const result = await db.from('level_exams').select('level, score, passed, perfect, finished_at')
     .eq('guest_token_hash', owner.guestHash).eq('kind', 'exam').not('finished_at', 'is', null);
   const byLevel = new Map<LevelId, LevelProgressView>();
   for (const row of result.data ?? []) {
-    const entry = byLevel.get(row.level) ?? { level: row.level, best: 0, passed: false, perfect: false, attempts: 0 };
+    const entry = byLevel.get(row.level) ?? { level: row.level, best: 0, passed: false, perfect: false, attempts: 0, firstPassedAt: null };
+    if (row.passed && (!entry.firstPassedAt || row.finished_at < entry.firstPassedAt)) entry.firstPassedAt = row.finished_at;
     entry.best = Math.max(entry.best, row.score ?? 0);
     entry.passed ||= !!row.passed;
     entry.perfect ||= !!row.perfect;

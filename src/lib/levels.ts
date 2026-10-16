@@ -38,6 +38,8 @@ export interface Level {
   summary: string;
   /** One friendly line under the chapter heading in the Endgame Journey. */
   tagline: string;
+  /** The exam's one-line challenge, e.g. "Prove your rook endgame technique." */
+  examPitch: string;
   skills: LevelSkill[];
   /** The level's exam can be taken now. Otherwise it shows as coming soon. */
   examLive: boolean;
@@ -60,6 +62,7 @@ export const LEVELS: readonly Level[] = [
     name: 'Essential mates',
     summary: 'Checkmate with a queen or a rook, and finish the job without stalemating.',
     tagline: 'Finish off a lone king cleanly, every time.',
+    examPitch: 'Prove you can finish off a lone king.',
     skills: [
       { id: 'queen-mate', name: 'Queen checkmate', glyph: 'Q', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')], examTheme: 'queen-mate' },
       { id: 'rook-mate', name: 'Rook checkmate', glyph: 'R', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')], examTheme: 'rook-mate' },
@@ -78,6 +81,7 @@ export const LEVELS: readonly Level[] = [
     name: 'King and pawn fundamentals',
     summary: 'The rule of the square, opposition and walking a passed pawn home.',
     tagline: 'Count races, win the opposition, and walk a pawn home.',
+    examPitch: 'Prove your king and pawn fundamentals.',
     skills: [
       { id: 'square', name: 'Rule of the square', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
       {
@@ -102,6 +106,7 @@ export const LEVELS: readonly Level[] = [
     name: 'Winning and drawing technique',
     summary: 'Harder pawn endings, active king play, the classic draws, and queen against pawn.',
     tagline: 'Win tricky pawn endings and save difficult positions.',
+    examPitch: 'Prove you can win, and save, the tricky pawn endings.',
     skills: [
       {
         id: 'kp-draws',
@@ -144,6 +149,7 @@ export const LEVELS: readonly Level[] = [
     name: 'Rook endgame mastery',
     summary: 'Win the Lucena, hold the Philidor, and keep your rook active.',
     tagline: 'The two positions every rook ending comes back to.',
+    examPitch: 'Prove your rook endgame technique.',
     skills: [
       { id: 'lucena', name: 'Lucena: building the bridge', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-lucena-1')], examTheme: 'lucena' },
       { id: 'philidor', name: 'Philidor: the third-rank defence', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-philidor-1')], examTheme: 'philidor' },
@@ -161,6 +167,7 @@ export const LEVELS: readonly Level[] = [
     name: 'Advanced conversion',
     summary: 'Corresponding squares and the queen-against-pawn endings that are draws.',
     tagline: 'Precise king play and the exceptions that save half a point.',
+    examPitch: 'Prove your precision in advanced endings.',
     skills: [
       { id: 'corresponding-squares', name: 'Corresponding squares', glyph: 'K', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
       {
@@ -178,6 +185,7 @@ export const LEVELS: readonly Level[] = [
     name: 'Expert technique',
     summary: 'Complex defensive resources and demanding technical conversions.',
     tagline: 'Expert technique is being built. Clear Level 1800 in the meantime.',
+    examPitch: 'Prove expert technique.',
     skills: [],
     examLive: false,
   },

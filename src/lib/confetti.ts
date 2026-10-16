@@ -8,7 +8,8 @@ let mainThreadConfetti: ReturnType<typeof confetti.create> | null = null;
 
 function fireConfetti(options: confetti.Options) {
   mainThreadConfetti ??= confetti.create(undefined, { resize: true, useWorker: false });
-  return mainThreadConfetti(options);
+  // People who ask their OS for less motion get none.
+  return mainThreadConfetti({ disableForReducedMotion: true, ...options });
 }
 
 // A full-viewport celebration: twin cannons firing in from the bottom
