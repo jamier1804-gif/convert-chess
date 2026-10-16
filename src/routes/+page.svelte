@@ -16,9 +16,10 @@
     readLineProgress,
   } from "$lib/courses/progress";
   import type { TracksFile } from "$lib/courses/types";
+  import type { SiteFlags } from "$lib/flags";
   import "$lib/styles/theme.css";
 
-  export let data: { catalog: TracksFile };
+  export let data: { catalog: TracksFile; flags: SiteFlags };
 
   /* ───────────────────────── Tracks of courses ──────────────────────────── */
 
@@ -136,7 +137,7 @@
   let gamesCheckedFor: string | null = null;
   $: if (!$authLoading && !$currentUser) gamesState = "unlinked";
   $: if ($currentUser && $tierState.loaded && !$isPremium) gamesState = "unlinked";
-  $: if ($currentUser && $isPremium && gamesCheckedFor !== $currentUser.id) {
+  $: if (data.flags.report && $currentUser && $isPremium && gamesCheckedFor !== $currentUser.id) {
     gamesCheckedFor = $currentUser.id;
     gamesState = "unknown";
     void import("$lib/myGames/client").then(
@@ -311,6 +312,7 @@
         converting wins against an engine and judging whether moves are safe or
         blunders.
       </p>
+      {#if data.flags.report}
       <form class="scan-form" on:submit|preventDefault={startPublicScan}>
         <div class="scan-platform" role="radiogroup" aria-label="Chess platform">
           <button type="button" class:active={scanPlatform === 'lichess'} aria-pressed={scanPlatform === 'lichess'} on:click={() => scanPlatform = 'lichess'}>Lichess</button>
@@ -324,6 +326,7 @@
         <p id="scan-trust" class="scan-trust">No sign-up. We scan up to 100 recent public games and only report verified results.</p>
         {#if scanError}<p id="scan-error" class="scan-error" role="alert">{scanError}</p>{/if}
       </form>
+      {/if}
       <nav class="hero-links" aria-label="Homepage shortcuts">
         <a
           class="hero-link hero-link-course"
@@ -439,7 +442,7 @@
         <a class="progress-link" href="/profile">Your stats →</a>
       {/if}
     </div>
-    {#if gamesState === "unlinked"}
+    {#if data.flags.report && gamesState === "unlinked"}
       <a class="games-nudge" href="/profile#your-games" on:click={() => track("my_games_promo_clicked", { source: "home" })}>
         <span>
           <strong>Replay the endgames you let slip.</strong>

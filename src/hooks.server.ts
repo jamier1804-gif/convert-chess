@@ -15,6 +15,8 @@ import { handleErrorWithSentry, sentryHandle } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
 import { sequence } from '@sveltejs/kit/hooks';
 import type { Handle } from '@sveltejs/kit';
+import { isLevelsPath, isReportPath } from '$lib/flags';
+import { levelsEnabled, reportEnabled } from '$lib/server/flags';
 
 const sentryActive = !!SENTRY_DSN && !dev;
 
@@ -40,12 +42,28 @@ const securityHeaders: Handle = async ({ event, resolve }) => {
   return response;
 };
 
+// Feature-flagged endpoints 404 while their flag is off. The code and data
+// stay in place so a flag flip on Render brings them back. Flagged *pages*
+// gate in their own load functions instead, so they get the site's normal
+// error page rather than the bare fallback a hook would produce.
+const featureFlags: Handle = async ({ event, resolve }) => {
+  const { pathname } = event.url;
+  // `__data.json` is a page's own load request, so the page gate handles it.
+  const endpoint =
+    pathname.startsWith('/api/') || (/\.[a-z0-9]+$/i.test(pathname) && !pathname.endsWith('/__data.json'));
+  if (endpoint) {
+    const off = (isReportPath(pathname) && !reportEnabled()) || (isLevelsPath(pathname) && !levelsEnabled());
+    if (off) return new Response(JSON.stringify({ error: 'not_found' }), { status: 404, headers: { 'content-type': 'application/json' } });
+  }
+  return resolve(event);
+};
+
 // Only chain Sentry's request handler when Sentry actually initialised —
 // otherwise `sentryHandle()` would wrap every request with a no-op span
 // that wastes a tick and can fight with Vite's dev-time module wiring.
 export const handle = sentryActive
-  ? sequence(sentryHandle(), securityHeaders)
-  : securityHeaders;
+  ? sequence(sentryHandle(), securityHeaders, featureFlags)
+  : sequence(securityHeaders, featureFlags);
 
 // `handleErrorWithSentry` falls through to SvelteKit's default reporter
 // when no client is configured, so it's safe to export unconditionally.

@@ -50,6 +50,7 @@ scripts/.hold-the-draw.pid
 scripts/courses/.tbcache.json
 scripts/courses/.coachcache.json
 scripts/.lucena-practice-tbcache.json
+scripts/.practice-tbcache.json
 
 # Supabase CLI connection/version scratch state.
 supabase/.temp/

@@ -1,16 +1,14 @@
 import { error, redirect } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { findCatalogLesson } from '$lib/server/lessonCatalog';
-import {
-  LUCENA_COURSE_ID,
-  LUCENA_LESSON_SLUG,
-  lucenaPracticeEnabled,
-} from '$lib/server/lucenaPractice';
+import { levelsEnabled } from '$lib/server/flags';
+import { themeForLesson } from '$lib/practice/themes';
 
 export const load: PageServerLoad = ({ params, setHeaders }) => {
   setHeaders({ 'cache-control': 'no-store' });
-  if (!lucenaPracticeEnabled()) throw error(404, 'Not found');
-  if (params.courseId !== LUCENA_COURSE_ID || params.lineId !== LUCENA_LESSON_SLUG) {
+  if (!levelsEnabled()) throw error(404, 'Not found');
+  const theme = themeForLesson(params.courseId, params.lineId);
+  if (!theme) {
     throw redirect(307, `/courses/${encodeURIComponent(params.courseId)}/${encodeURIComponent(params.lineId)}/learn`);
   }
   const found = findCatalogLesson(params.courseId, params.lineId);
@@ -19,5 +17,6 @@ export const load: PageServerLoad = ({ params, setHeaders }) => {
     courseId: params.courseId,
     lessonId: params.lineId,
     lessonName: found.lesson.title,
+    theme: { id: theme.id, name: theme.name, goal: theme.goal, brief: theme.brief },
   };
 };

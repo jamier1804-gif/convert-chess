@@ -89,9 +89,13 @@ services:
         sync: false
       - key: PUBLIC_PRICING_EXPERIMENT_ENABLED
         value: "0"
-      # Lucena free-play practice is review-gated. Keep off until enough
-      # generated positions have approved=true in Supabase.
-      - key: LUCENA_PRACTICE_ENABLED
+      # Endgame levels + practice play-outs. A practise link only appears
+      # once a theme has 5+ positions with approved=true in Supabase.
+      - key: LEVELS_ENABLED
+        value: "1"
+      # Username scan + shareable /report pages. Off: hidden and 404, but no
+      # code or data is deleted, so flipping this back restores them.
+      - key: REPORT_ENABLED
         value: "0"
       # ── Lifecycle emails (optional — see $lib/server/lifecycleEmails.ts) ──
       # Leave RESEND_API_KEY unset to keep this inert (logs instead of

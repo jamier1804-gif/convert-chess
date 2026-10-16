@@ -14,7 +14,7 @@
 		"generate-safe-or-blunder-pool": "python3 scripts/generate_safe_or_blunder.py --csv lichess_db_puzzle.csv.zst",
 		"generate-hold-the-draw-pool": "node scripts/generate-hold-the-draw-pool.mjs --seed-grid",
 		"generate-lucena-course": "node scripts/courses/build-lucena.mjs",
-		"generate-lucena-practice": "npx tsx scripts/generate-lucena.ts",
+		"generate-level5-practice": "npx tsx scripts/generate-level5.ts",
 		"generate-basic-checkmates-course": "node scripts/courses/build-basic-checkmates.mjs",
 		"generate-pawn-endgame-fundamentals-course": "node scripts/courses/build-pawn-endgame-fundamentals.mjs",
 		"build-lesson-challenges": "node scripts/challenges/build-lesson-challenges.mjs",

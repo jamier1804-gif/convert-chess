@@ -1,64 +1,97 @@
-export type TablebaseCategory = 'win' | 'draw' | 'loss' | 'cursed-win' | 'blessed-loss' | string;
+import { outcomeForMoveMaker, outcomeRank, type Outcome } from './tablebase';
 
+/**
+ * The computer side in a practice play-out. In win themes (Lucena) it is the
+ * defender trying to survive; in draw themes (Philidor) it is the attacker
+ * trying to break the learner's defence. Either way it only ever plays a move
+ * the tablebase has an answer for — it never guesses.
+ */
 export interface DefenderCandidate {
   uci: string;
-  /** Result for the attacker, who is to move after this defender move. */
-  category: TablebaseCategory;
+  /** Lichess category of the position after this move (learner to move). */
+  category: string;
   dtz: number | null;
   givesCheck: boolean;
   capture?: boolean;
+  /**
+   * Optional look-ahead for draw themes: how many learner replies exist in
+   * the resulting position, and how many of them keep the learner's result.
+   * Fewer holding replies = a more testing move.
+   */
+  learnerReplies?: { total: number; holding: number };
 }
 
 export interface DefenderChoiceContext {
+  /** Checks the computer has given on its immediately preceding turns. */
   consecutiveChecks: number;
   random?: () => number;
 }
 
-function attackerRank(category: TablebaseCategory): number {
-  if (category === 'loss') return 0; // defender wins
-  if (category === 'draw' || category === 'cursed-win' || category === 'blessed-loss') return 1;
-  if (category === 'win') return 2; // defender is losing
-  return 3;
-}
+/** After this many checks in a row, prefer a quiet move with the same result. */
+export const MAX_CONSECUTIVE_CHECKS = 2;
+/**
+ * Moves within this share of the best DTZ count as near-equal (rounded down,
+ * so short DTZs must match exactly). A fixed slack would let a rook-hanging
+ * move with DTZ 1 tie with the best move at DTZ 3 when promotion is close.
+ */
+export const DTZ_SLACK_RATIO = 0.1;
+/** Draw-theme moves within this share of the most testing ratio are near-equal. */
+export const PRESSURE_SLACK = 0.1;
+
+const absDtz = (candidate: DefenderCandidate) => Math.abs(candidate.dtz ?? 0);
 
 /**
- * Pick a legal defender move without consulting the network or mutable state.
- * Categories use the Lichess convention: each move's category describes the
- * resulting position from the next (attacking) side's point of view.
+ * 1. Keep the best result available to the computer.
+ * 2. After MAX_CONSECUTIVE_CHECKS checks, prefer quiet moves that keep it.
+ * 3. Losing: prefer the longest DTZ (most stubborn). Winning: the shortest.
+ *    Drawing: prefer moves that leave the learner the fewest holding replies.
+ * 4. Random tie-break among the near-equal survivors.
  */
 export function chooseDefenderMove(
   candidates: DefenderCandidate[],
   context: DefenderChoiceContext,
 ): DefenderCandidate | null {
-  if (!candidates.length) return null;
   const random = context.random ?? Math.random;
+  const known = candidates.flatMap((candidate) => {
+    const outcome = outcomeForMoveMaker(candidate.category);
+    return outcome ? [{ candidate, outcome }] : [];
+  });
+  if (!known.length) return null;
 
-  const bestRank = Math.min(...candidates.map((candidate) => attackerRank(candidate.category)));
-  let pool = candidates.filter((candidate) => attackerRank(candidate.category) === bestRank);
+  const best: Outcome = known.reduce<Outcome>(
+    (acc, { outcome }) => (outcomeRank(outcome) > outcomeRank(acc) ? outcome : acc),
+    'loss',
+  );
+  let pool = known.filter(({ outcome }) => outcome === best).map(({ candidate }) => candidate);
 
-  if (context.consecutiveChecks >= 3) {
+  if (context.consecutiveChecks >= MAX_CONSECUTIVE_CHECKS) {
     const quiet = pool.filter((candidate) => !candidate.givesCheck);
     if (quiet.length) pool = quiet;
   }
 
-  // In a lost position, stay within roughly ten plies of the longest DTZ.
-  // This keeps the defence stubborn without deterministically choosing the
-  // single most artificial tablebase move every time.
-  if (bestRank === 2) {
-    const withDtz = pool.filter((candidate) => Number.isFinite(candidate.dtz));
-    if (withDtz.length) {
-      const longest = Math.max(...withDtz.map((candidate) => Math.abs(candidate.dtz!)));
-      const stubborn = withDtz.filter((candidate) => Math.abs(candidate.dtz!) >= longest - 10);
-      if (stubborn.length) pool = stubborn;
+  if (best === 'loss') {
+    const longest = Math.max(...pool.map(absDtz));
+    const slack = Math.floor(longest * DTZ_SLACK_RATIO);
+    pool = pool.filter((candidate) => absDtz(candidate) >= longest - slack);
+  } else if (best === 'win') {
+    const shortest = Math.min(...pool.map(absDtz));
+    pool = pool.filter((candidate) => absDtz(candidate) === shortest);
+  } else {
+    const ratio = (candidate: DefenderCandidate) => {
+      const replies = candidate.learnerReplies;
+      return replies && replies.total > 0 ? replies.holding / replies.total : null;
+    };
+    const ratios = pool.map(ratio).filter((value): value is number => value !== null);
+    if (ratios.length) {
+      const hardest = Math.min(...ratios);
+      const testing = pool.filter((candidate) => {
+        const value = ratio(candidate);
+        return value !== null && value <= hardest + PRESSURE_SLACK;
+      });
+      if (testing.length) pool = testing;
     }
   }
 
-  // Captures and (short) checking sequences look more human. Random jitter
-  // prevents repeated sessions from following one fixed tablebase line.
-  return pool
-    .map((candidate) => ({
-      candidate,
-      score: (candidate.capture ? 0.12 : 0) + (candidate.givesCheck ? 0.06 : 0) + random() * 0.1,
-    }))
-    .sort((a, b) => b.score - a.score)[0]?.candidate ?? null;
+  const index = Math.min(pool.length - 1, Math.floor(random() * pool.length));
+  return pool[index] ?? null;
 }

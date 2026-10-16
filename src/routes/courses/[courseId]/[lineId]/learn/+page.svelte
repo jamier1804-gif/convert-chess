@@ -47,7 +47,7 @@
     seoTitle: string;
     metaDescription: string;
     guide: PublicLessonGuide | null;
-    lucenaPracticeEnabled: boolean;
+    practise: { theme: string; name: string; goal: 'win' | 'draw' } | null;
   };
 
   const courseId = $page.params.courseId as string;
@@ -130,7 +130,7 @@
   // offers it as an optional extra next to the usual next-lesson button.
   let practiceHref: string | null = null;
   let practiceUnlocked = false;
-  let lucenaMastery: { mastered: number | null; total: number } | null = null;
+  let practiseMastery: { mastered: number | null; total: number } | null = null;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -603,7 +603,7 @@
       const payload = await response.json() as { course: Course; hasChallenge: boolean };
       course = payload.course;
       if (payload.hasChallenge) {
-        practiceHref = data.lucenaPracticeEnabled
+        practiceHref = data.practise
           ? `/courses/${courseId}/${requestedLineId}/practise`
           : `/courses/${courseId}/${requestedLineId}/practice`;
         practiceUnlocked = !!readLineProgress(courseId, requestedLineId).learnCompletedAt;
@@ -625,13 +625,14 @@
   });
 
   onMount(() => {
-    if (!data.lucenaPracticeEnabled) return;
+    const practise = data.practise;
+    if (!practise) return;
     let active = true;
     const unsubscribe = currentUser.subscribe((user) => {
       if (user === undefined) return;
-      void authedFetch('/api/practice/lucena/progress', { cache: 'no-store' })
+      void authedFetch(`/api/practice/progress?theme=${encodeURIComponent(practise.theme)}`, { cache: 'no-store' })
         .then(async (response) => response.ok ? await response.json() : null)
-        .then((progress) => { if (active && progress) lucenaMastery = progress; })
+        .then((progress) => { if (active && progress) practiseMastery = progress; })
         .catch(() => { /* Progress copy is optional; the practise link remains usable. */ });
     });
     return () => { active = false; unsubscribe(); };
@@ -856,14 +857,14 @@
             {/if}
           </div>
         {/if}
-        {#if data.lucenaPracticeEnabled}
-          <div class="lucena-practise">
+        {#if data.practise}
+          <div class="practise-card">
             <div>
-              <strong>Practise the full Lucena</strong>
-              {#if lucenaMastery && lucenaMastery.mastered !== null}
-                <span>Lucena: {lucenaMastery.mastered} / {lucenaMastery.total} mastered</span>
+              <strong>Practise the full {data.practise.name}</strong>
+              {#if practiseMastery && practiseMastery.mastered !== null}
+                <span>{data.practise.name}: {practiseMastery.mastered} / {practiseMastery.total} mastered</span>
               {:else}
-                <span>Five positions against a tablebase defender</span>
+                <span>Five positions to {data.practise.goal === 'win' ? 'win' : 'hold'} against a tablebase opponent</span>
               {/if}
             </div>
             <a href={`/courses/${courseId}/${lineId}/practise`}>Practise →</a>
@@ -1137,11 +1138,11 @@
   .mode-switch a:hover { color: #dedbd4; background: #292824; }
   .mode-switch .active { color: #07150a; background: #62db84; }
   .mode-switch .locked { color: #68655f; cursor: not-allowed; }
-  .lucena-practise { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #315a39;border-radius:12px;background:#111a12; }
-  .lucena-practise div { display:flex;min-width:0;flex-direction:column;gap:3px; }
-  .lucena-practise strong { color:#e8e5de;font-size:.86rem; }
-  .lucena-practise span { color:#8eaa94;font-size:.72rem; }
-  .lucena-practise a { flex-shrink:0;padding:8px 11px;border-radius:8px;background:#62db84;color:#07150a;font-size:.76rem;font-weight:900;text-decoration:none; }
+  .practise-card { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #315a39;border-radius:12px;background:#111a12; }
+  .practise-card div { display:flex;min-width:0;flex-direction:column;gap:3px; }
+  .practise-card strong { color:#e8e5de;font-size:.86rem; }
+  .practise-card span { color:#8eaa94;font-size:.72rem; }
+  .practise-card a { flex-shrink:0;padding:8px 11px;border-radius:8px;background:#62db84;color:#07150a;font-size:.76rem;font-weight:900;text-decoration:none; }
   .lesson-track { height: 8px; border-radius: 999px; background: #26252280; overflow: hidden; }
   .lesson-fill { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width 0.4s cubic-bezier(0.2, 0.7, 0.3, 1); }
   .move-nav { display: flex; align-items: center; justify-content: center; gap: 10px; }

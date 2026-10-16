@@ -40,19 +40,31 @@ npm run build
 You can preview the production build with `npm run preview`.
 
 > To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
-# Lucena practice positions
+# Endgame levels and practice positions
 
-The feature-flagged Lucena free-play mode reads only rows in
-`practice_positions` where `approved = true`. Regenerate its candidate set with:
+Levels are configured in `src/lib/levels.ts`. Level 5 (Lucena + Philidor) is
+the first with content. Its play-out positions live in `practice_positions`,
+and learners are only ever served rows where `approved = true`.
+
+Regenerate the Level 5 candidates with:
 
 ```bash
-npm run generate-lucena-practice
+npm run generate-level5-practice            # JSON + SQL seed only
+npm run generate-level5-practice -- --write # also upsert into Supabase
 ```
 
-The generator queries the Lichess tablebase, writes the roughly 40 review
-candidates to `content/practice/lucena.json`, and writes the idempotent database
-seed to `supabase/lucena_practice_positions_seed.sql`. Apply the migration and
-seed, review positions by hand, then set `approved = true` only for accepted
-rows. Set `LUCENA_PRACTICE_ENABLED=1` on Render when the reviewed pool contains
-at least five positions. Tablebase results are cached locally during generation
-and in `practice_tablebase_cache` at runtime.
+The generator builds textbook Lucena and Philidor setups, varies them by file,
+rank, side to move, mirroring and colour, and keeps a position only if the
+Lichess tablebase agrees with the theme and the technique is actually needed
+(see the header of `scripts/generate-level5.ts`). It writes
+`content/practice/level5.json` and the idempotent seed
+`supabase/level5_practice_positions_seed.sql`. Re-running never duplicates rows
+and never changes an existing approval. Review the candidates at
+`/admin/positions` (needs `ADMIN_EMAILS`). Tablebase results are cached locally
+during generation and in `practice_tablebase_cache` at runtime.
+
+Flags (Render env, read at runtime):
+
+- `LEVELS_ENABLED` (default on): levels and practice play-outs.
+- `REPORT_ENABLED` (default off): the username scan and `/report` pages. While
+  it is off they are hidden and return 404, but nothing is deleted.
