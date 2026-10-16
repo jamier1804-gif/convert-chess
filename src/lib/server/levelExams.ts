@@ -9,6 +9,7 @@ import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosit
 import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId } from '$lib/practice/themes';
 import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
+import type { SkillEvidence } from '$lib/journey/mastery';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -221,4 +222,35 @@ export async function claimGuestExams(userId: string, hash: string): Promise<num
     if (exam.finished_at) await recordProgress(userId, exam);
   }
   return claimed.data?.length ?? 0;
+}
+
+/** How many recent exams feed skill mastery. */
+const EVIDENCE_EXAMS = 60;
+
+/**
+ * Every graded exam position as skill evidence for the Endgame Journey.
+ * Only server-graded results count; unfinished exams still contribute the
+ * positions already graded.
+ */
+export async function skillEvidenceFor(owner: ExamOwner): Promise<SkillEvidence[]> {
+  if (!owner.userId && !owner.guestHash) return [];
+  let query = db.from('level_exams').select('positions, results, started_at, finished_at')
+    .order('started_at', { ascending: false }).limit(EVIDENCE_EXAMS);
+  query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+  const result = await query;
+  if (result.error) throw new Error(result.error.message);
+  return examEvidence((result.data ?? []) as Pick<ExamRow, 'positions' | 'results' | 'started_at' | 'finished_at'>[]);
+}
+
+export function examEvidence(rows: Pick<ExamRow, 'positions' | 'results' | 'started_at' | 'finished_at'>[]): SkillEvidence[] {
+  return rows.flatMap((row) => row.positions.flatMap((position, index) => {
+    const graded = row.results[String(index)];
+    return graded ? [{
+      skillId: position.skillId,
+      positionId: position.id,
+      passed: graded.passed,
+      at: row.finished_at ?? row.started_at,
+      source: 'exam' as const,
+    }] : [];
+  }));
 }

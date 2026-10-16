@@ -17,9 +17,14 @@ export interface LessonRef {
   lessonId: string;
 }
 
+/** The piece drawn on a skill's journey node. */
+export type SkillGlyph = 'K' | 'Q' | 'R' | 'P';
+
 export interface LevelSkill {
   id: string;
   name: string;
+  /** Piece shown on the skill's node in the Endgame Journey. */
+  glyph: SkillGlyph;
   lessons: LessonRef[];
   /** Exam positions for this skill come from this practice theme. */
   examTheme?: PracticeThemeId;
@@ -31,6 +36,8 @@ export interface Level {
   label: string;
   name: string;
   summary: string;
+  /** One friendly line under the chapter heading in the Endgame Journey. */
+  tagline: string;
   skills: LevelSkill[];
   /** The level's exam can be taken now. Otherwise it shows as coming soon. */
   examLive: boolean;
@@ -52,12 +59,13 @@ export const LEVELS: readonly Level[] = [
     label: '1000',
     name: 'Essential mates',
     summary: 'Checkmate with a queen or a rook, and finish the job without stalemating.',
+    tagline: 'Finish off a lone king cleanly, every time.',
     skills: [
-      { id: 'queen-mate', name: 'Queen checkmate', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')], examTheme: 'queen-mate' },
-      { id: 'rook-mate', name: 'Rook checkmate', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')], examTheme: 'rook-mate' },
+      { id: 'queen-mate', name: 'Queen checkmate', glyph: 'Q', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')], examTheme: 'queen-mate' },
+      { id: 'rook-mate', name: 'Rook checkmate', glyph: 'R', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')], examTheme: 'rook-mate' },
       {
         id: 'ladder-mates',
-        name: 'Ladder mates',
+        name: 'Ladder mates', glyph: 'R',
         lessons: [lesson('basic-checkmates', 'two-rook-ladder'), lesson('basic-checkmates', 'queen-rook-ladder')],
         examTheme: 'ladder-mate',
       },
@@ -69,21 +77,22 @@ export const LEVELS: readonly Level[] = [
     label: '1200',
     name: 'King and pawn fundamentals',
     summary: 'The rule of the square, opposition and walking a passed pawn home.',
+    tagline: 'Count races, win the opposition, and walk a pawn home.',
     skills: [
-      { id: 'square', name: 'Rule of the square', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
+      { id: 'square', name: 'Rule of the square', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
       {
         id: 'opposition',
-        name: 'Opposition',
+        name: 'Opposition', glyph: 'K',
         lessons: [lesson('pawn-endgame-fundamentals', 'opposition-white-to-move'), lesson('pawn-endgame-fundamentals', 'distant-opposition-1')],
         examTheme: 'opposition',
       },
       {
         id: 'passed-pawns',
-        name: 'Passed pawns',
+        name: 'Passed pawns', glyph: 'P',
         lessons: [lesson('pawn-endgame-fundamentals', 'promoting-passed-pawn-1'), lesson('pawn-endgame-fundamentals', 'creating-passed-pawn-1')],
         examTheme: 'passed-pawn',
       },
-      { id: 'pawn-race', name: 'Pawn races', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')], examTheme: 'pawn-race' },
+      { id: 'pawn-race', name: 'Pawn races', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')], examTheme: 'pawn-race' },
     ],
     examLive: true,
   },
@@ -92,10 +101,11 @@ export const LEVELS: readonly Level[] = [
     label: '1400',
     name: 'Winning and drawing technique',
     summary: 'Harder pawn endings, active king play, the classic draws, and queen against pawn.',
+    tagline: 'Win tricky pawn endings and save difficult positions.',
     skills: [
       {
         id: 'kp-draws',
-        name: 'King and pawn draws',
+        name: 'King and pawn draws', glyph: 'K',
         lessons: [
           lesson('advanced-pawn-endgames', 'pawn-draws-1'),
           lesson('advanced-pawn-endgames', 'rook-pawn-draws-1'),
@@ -105,7 +115,7 @@ export const LEVELS: readonly Level[] = [
       },
       {
         id: 'king-manoeuvres',
-        name: 'King manoeuvres',
+        name: 'King manoeuvres', glyph: 'K',
         lessons: [
           lesson('advanced-pawn-endgames', 'outflank-round-1'),
           lesson('advanced-pawn-endgames', 'shoulder-check-1'),
@@ -115,7 +125,7 @@ export const LEVELS: readonly Level[] = [
       },
       {
         id: 'pawn-play',
-        name: 'Breakthroughs and passers',
+        name: 'Breakthroughs and passers', glyph: 'P',
         lessons: [
           lesson('pawn-endgame-fundamentals', 'pawn-breakthroughs'),
           lesson('advanced-pawn-endgames', 'connected-pawns-1'),
@@ -124,7 +134,7 @@ export const LEVELS: readonly Level[] = [
         ],
         examTheme: 'pawn-majority',
       },
-      { id: 'queen-vs-pawn', name: 'Queen against pawn', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
+      { id: 'queen-vs-pawn', name: 'Queen against pawn', glyph: 'Q', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
     ],
     examLive: true,
   },
@@ -133,12 +143,13 @@ export const LEVELS: readonly Level[] = [
     label: '1600',
     name: 'Rook endgame mastery',
     summary: 'Win the Lucena, hold the Philidor, and keep your rook active.',
+    tagline: 'The two positions every rook ending comes back to.',
     skills: [
-      { id: 'lucena', name: 'Lucena: building the bridge', lessons: [lesson('rook-endgames', 'rook-lucena-1')], examTheme: 'lucena' },
-      { id: 'philidor', name: 'Philidor: the third-rank defence', lessons: [lesson('rook-endgames', 'rook-philidor-1')], examTheme: 'philidor' },
+      { id: 'lucena', name: 'Lucena: building the bridge', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-lucena-1')], examTheme: 'lucena' },
+      { id: 'philidor', name: 'Philidor: the third-rank defence', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-philidor-1')], examTheme: 'philidor' },
       {
         id: 'rook-activity',
-        name: 'Rook activity',
+        name: 'Rook activity', glyph: 'R',
         lessons: [lesson('rook-endgames', 'rook-passive-1'), lesson('rook-endgames', 'rook-seventh-1')],
       },
     ],
@@ -149,11 +160,12 @@ export const LEVELS: readonly Level[] = [
     label: '1800',
     name: 'Advanced conversion',
     summary: 'Corresponding squares and the queen-against-pawn endings that are draws.',
+    tagline: 'Precise king play and the exceptions that save half a point.',
     skills: [
-      { id: 'corresponding-squares', name: 'Corresponding squares', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
+      { id: 'corresponding-squares', name: 'Corresponding squares', glyph: 'K', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
       {
         id: 'queen-vs-pawn-draws',
-        name: 'Queen against rook and bishop pawns',
+        name: 'Queen against rook and bishop pawns', glyph: 'Q',
         lessons: [lesson('queen-vs-pawn-endgames', 'queen-rook-pawn-1'), lesson('queen-vs-pawn-endgames', 'queen-bishop-pawn-1')],
         examTheme: 'queen-vs-pawn-draw',
       },
@@ -165,6 +177,7 @@ export const LEVELS: readonly Level[] = [
     label: '2000+',
     name: 'Expert technique',
     summary: 'Complex defensive resources and demanding technical conversions.',
+    tagline: 'Expert technique is being built. Clear Level 1800 in the meantime.',
     skills: [],
     examLive: false,
   },
@@ -201,4 +214,23 @@ export function currentLevel(passed: Iterable<number>): Level | null {
 export function nextLevel(current: Level | null): Level | null {
   if (!current) return LEVELS[0];
   return LEVELS.find((level) => level.id > current.id) ?? null;
+}
+
+/** Levels that have real lessons. A level without skills is shown as "being built". */
+export function levelsWithContent(): Level[] {
+  return LEVELS.filter((level) => level.skills.length > 0);
+}
+
+/** The most advanced level with real content (never an empty chapter). */
+export function topContentLevel(): Level {
+  const withContent = levelsWithContent();
+  return withContent[withContent.length - 1];
+}
+
+export function skillById(skillId: string): { level: Level; skill: LevelSkill } | null {
+  for (const level of LEVELS) {
+    const skill = level.skills.find((candidate) => candidate.id === skillId);
+    if (skill) return { level, skill };
+  }
+  return null;
 }

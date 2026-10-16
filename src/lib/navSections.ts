@@ -1,0 +1,28 @@
+// The app's three destinations, and which routes belong to each. The
+// header links and the mobile tab bar both read from here.
+
+const PRACTICE_PREFIXES = ['/practice', '/mate-rush', '/endgame-rush', '/convert-it', '/safe-or-blunder', '/hold-the-draw', '/leaderboard'];
+
+const startsWithAny = (path: string, prefixes: string[]) =>
+  prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
+
+export function isJourneyPath(path: string): boolean {
+  return startsWithAny(path, ['/journey', '/levels', '/courses']);
+}
+
+export function isPracticePath(path: string): boolean {
+  return startsWithAny(path, PRACTICE_PREFIXES);
+}
+
+export function isProfilePath(path: string): boolean {
+  return startsWithAny(path, ['/profile', '/account']);
+}
+
+/**
+ * Pages that show the mobile tab bar: hubs and lists, never a board screen,
+ * where the bar would cover the controls.
+ */
+export function showsTabBar(path: string): boolean {
+  if (['/journey', '/practice', '/profile', '/levels', '/leaderboard', '/account'].includes(path)) return true;
+  return /^\/courses\/[^/]+$/.test(path) || /^\/profile\/stats\/[^/]+$/.test(path);
+}

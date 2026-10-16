@@ -8,6 +8,7 @@
   import { isPremium, tierState } from "$lib/stores/tier";
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
+  import { modeBest } from "$lib/arcade/modeBest";
   import { LEVELS, LEVEL_DISCLAIMER } from "$lib/levels";
   import { authedFetch } from "$lib/authedFetch";
   import { claimGuestLevelsOnce } from "$lib/levelClaim";
@@ -289,47 +290,6 @@
   /* ───────────────────────── Mode grid stat badges ─────────────────────── */
 
   let statByGame: Record<string, string | null> = {};
-  function readJson(key: string): any {
-    try {
-      return JSON.parse(localStorage.getItem(key) || "null");
-    } catch {
-      return null;
-    }
-  }
-  const STAT_UNIT: Record<string, string> = {
-    countdown: "solved",
-    "safe-or-blunder": "pts",
-    "mate-rush": "pts",
-    "convert-it": "pts",
-    "hold-the-draw": "pts",
-  };
-  function bestFor(gameKey: string): string | null {
-    if (typeof localStorage === "undefined") return null;
-    try {
-      let n = 0;
-      if (gameKey === "countdown") {
-        for (let i = 0; i < localStorage.length; i++) {
-          const k = localStorage.key(i);
-          if (k && k.startsWith("countdown-best-")) {
-            const v = parseInt(localStorage.getItem(k) ?? "");
-            if (!Number.isNaN(v) && v > n) n = v;
-          }
-        }
-      } else if (gameKey === "safe-or-blunder") {
-        n = parseInt(localStorage.getItem("sob-best-run") ?? "") || 0;
-      } else if (
-        gameKey === "mate-rush" ||
-        gameKey === "convert-it" ||
-        gameKey === "hold-the-draw"
-      ) {
-        n = readJson(`${gameKey}-stats`)?.bestScore || 0;
-      }
-      return n > 0 ? `${n} ${STAT_UNIT[gameKey] ?? "pts"}` : null;
-    } catch {
-      /* ignore */
-    }
-    return null;
-  }
 
   onMount(() => {
     track("home_viewed");
@@ -356,7 +316,7 @@
       /* analytics storage is best-effort */
     }
     const map: Record<string, string | null> = {};
-    for (const g of GAMES) map[g.key] = bestFor(g.key);
+    for (const g of GAMES) map[g.key] = modeBest(g.key);
     statByGame = map;
     trackSections = buildTrackSections(data.catalog, true);
     void restoreHomeAnchor();

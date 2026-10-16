@@ -134,3 +134,15 @@ export function readLastCourseHref(): string {
     return DEFAULT_COURSE_HREF;
   }
 }
+
+/** Every finished lesson, as `${courseId}.${lineId}` keys. */
+export function readCompletedLessonKeys(): Set<string> {
+  return new Set(Object.entries(readAll()).filter(([, value]) => !!value?.learnCompletedAt).map(([key]) => key));
+}
+
+/** The last lesson the player opened, or null if they never have. */
+export function readResumeHref(): string | null {
+  if (!browser || !hasCourseProgress()) return null;
+  const href = readLastCourseHref();
+  return href === DEFAULT_COURSE_HREF && !localStorage.getItem(LAST_COURSE_HREF_KEY)?.includes(DEFAULT_COURSE_HREF) ? null : href;
+}

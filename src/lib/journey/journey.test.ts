@@ -1,0 +1,177 @@
+import { describe, expect, it } from 'vitest';
+import { LEVELS, levelsWithContent, topContentLevel } from '$lib/levels';
+import { buildJourney, journeyTotals, lessonKey, type ExamRecord, type JourneyInputs } from './journey';
+import { skillStatus, type SkillEvidence } from './mastery';
+import { recommendedStartLevel, startLevelFromLegacyBand } from './startLevel';
+
+const passed: ExamRecord = { passed: true, perfect: false, best: 8, attempts: 1 };
+const failed: ExamRecord = { passed: false, perfect: false, best: 6, attempts: 1 };
+
+function inputs(partial: Partial<JourneyInputs> = {}): JourneyInputs {
+  return { completedLessons: new Set(), resumeHref: null, evidence: [], exams: new Map(), focusLevel: null, ...partial };
+}
+
+function allLessonKeys(levelId: number): string[] {
+  return LEVELS.find((level) => level.id === levelId)!.skills.flatMap((skill) => skill.lessons.map((l) => lessonKey(l.courseId, l.lessonId)));
+}
+
+const attempt = (skillId: string, positionId: string, ok: boolean, minute: number): SkillEvidence => ({
+  skillId, positionId, passed: ok, at: new Date(Date.UTC(2026, 9, 1, 0, minute)).toISOString(), source: 'exam',
+});
+
+describe('curriculum', () => {
+  it('maps every lesson exactly once', () => {
+    const keys = LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => lessonKey(l.courseId, l.lessonId))));
+    expect(new Set(keys).size).toBe(keys.length);
+    expect(keys.length).toBe(28);
+  });
+
+  it('keeps levels in ascending order and the top content level non-empty', () => {
+    const ids = LEVELS.map((level) => level.id);
+    expect(ids).toEqual([...ids].sort((a, b) => a - b));
+    expect(topContentLevel().skills.length).toBeGreaterThan(0);
+    expect(levelsWithContent().every((level) => level.tagline.length > 0)).toBe(true);
+  });
+});
+
+describe('recommendedStartLevel', () => {
+  it('follows the rating heuristic', () => {
+    expect(recommendedStartLevel(800)).toBe(1000);
+    expect(recommendedStartLevel(1050)).toBe(1000);
+    expect(recommendedStartLevel(1150)).toBe(1200);
+    expect(recommendedStartLevel(1300)).toBe(1200);
+    expect(recommendedStartLevel(1500)).toBe(1400);
+    expect(recommendedStartLevel(1700)).toBe(1600);
+    expect(recommendedStartLevel(1900)).toBe(1800);
+    expect(recommendedStartLevel(null)).toBe(1000);
+  });
+
+  it('never sends 2000+ players to an empty chapter', () => {
+    expect(recommendedStartLevel(2400)).toBe(topContentLevel().id);
+    expect(startLevelFromLegacyBand('2200_plus')).toBe(topContentLevel().id);
+    expect(startLevelFromLegacyBand('unknown')).toBeNull();
+  });
+});
+
+describe('skillStatus', () => {
+  const base = { lessonsTotal: 2, lessonsDone: 0, measurable: true, evidence: [] };
+
+  it('completing lessons is practising, not mastery', () => {
+    expect(skillStatus({ ...base, lessonsDone: 1 }).state).toBe('learning');
+    expect(skillStatus({ ...base, lessonsDone: 2 }).state).toBe('practising');
+  });
+
+  it('repeating the same position never counts as distinct evidence', () => {
+    const same = [1, 2, 3, 4].map((m) => attempt('lucena', 'pos-a', true, m));
+    const status = skillStatus({ ...base, evidence: same });
+    expect(status.distinctSolved).toBe(1);
+    expect(status.state).toBe('practising');
+  });
+
+  it('masters after enough distinct solved positions with good form', () => {
+    const evidence = ['a', 'b', 'c'].map((id, i) => attempt('lucena', id, true, i));
+    expect(skillStatus({ ...base, evidence }).state).toBe('mastered');
+  });
+
+  it('drops to needs review when recent form falls away', () => {
+    const evidence = [
+      ...['a', 'b', 'c'].map((id, i) => attempt('lucena', id, true, i)),
+      ...['d', 'e', 'f'].map((id, i) => attempt('lucena', id, false, 10 + i)),
+    ];
+    expect(skillStatus({ ...base, evidence }).state).toBe('needs_review');
+  });
+
+  it('a skill with no validated pool can never show as mastered', () => {
+    const evidence = ['a', 'b', 'c', 'd'].map((id, i) => attempt('rook-activity', id, true, i));
+    expect(skillStatus({ ...base, measurable: false, lessonsDone: 2, evidence }).state).toBe('practising');
+  });
+});
+
+describe('buildJourney', () => {
+  it('scenario A: a new beginner starts on the first queen mate lesson', () => {
+    const journey = buildJourney(inputs());
+    expect(journey.focusLevel).toBe(1000);
+    expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1000, skillId: 'queen-mate' });
+  });
+
+  it('scenario B: an advanced player focused on 1800 is not sent back to mates', () => {
+    const journey = buildJourney(inputs({ focusLevel: 1800 }));
+    expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1800 });
+    const lower = journey.chapters.filter((c) => c.level.id < 1800);
+    expect(lower.every((c) => !c.cleared && c.skills.every((s) => s.status.state === 'not_started'))).toBe(true);
+  });
+
+  it('scenario C: passing 1800 clears only 1800', () => {
+    const journey = buildJourney(inputs({ focusLevel: 1800, exams: new Map([[1800, passed]]) }));
+    expect(journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)).toEqual([1800]);
+    expect(journey.graduated).toBe(false);
+    // Nothing uncleared above 1800 has content, so the nearest chapter below is offered.
+    expect(journey.focusLevel).toBe(1600);
+  });
+
+  it('offers the exam once a chapter has been learned', () => {
+    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1000)) }));
+    expect(journey.next).toEqual({ kind: 'exam', levelId: 1000, href: '/levels/1000/exam' });
+  });
+
+  it('a failed exam leaves the chapter uncleared and offers it again', () => {
+    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1400)), focusLevel: 1400, exams: new Map([[1400, failed]]) }));
+    expect(journey.chapters.find((c) => c.level.id === 1400)!.cleared).toBe(false);
+    expect(journey.next).toMatchObject({ kind: 'exam', levelId: 1400 });
+  });
+
+  it('moves on to the next chapter after a pass', () => {
+    const journey = buildJourney(inputs({ exams: new Map([[1000, passed]]) }));
+    expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1200 });
+  });
+
+  it('scenario E: resumes an unfinished lesson first', () => {
+    const href = '/courses/rook-endgames/rook-philidor-1/learn';
+    const journey = buildJourney(inputs({ resumeHref: href }));
+    expect(journey.next).toEqual({ kind: 'resume', levelId: 1600, skillId: 'philidor', href });
+  });
+
+  it('does not resume a lesson that is already finished', () => {
+    const journey = buildJourney(inputs({
+      resumeHref: '/courses/basic-checkmates/queen-shrink-the-box/learn',
+      completedLessons: new Set(['basic-checkmates.queen-shrink-the-box']),
+    }));
+    expect(journey.next).toMatchObject({ kind: 'lesson', skillId: 'rook-mate' });
+  });
+
+  it('scenario F: clearing every chapter with content graduates the player', () => {
+    const exams = new Map(levelsWithContent().map((level) => [level.id, passed] as const));
+    const journey = buildJourney(inputs({ exams }));
+    expect(journey.graduated).toBe(true);
+    expect(journey.next).toEqual({ kind: 'graduated' });
+    expect(journeyTotals(journey).cleared).toBe(levelsWithContent().length);
+  });
+
+  it('never focuses the unfinished 2000+ chapter', () => {
+    const journey = buildJourney(inputs({ focusLevel: 2000 }));
+    expect(journey.focusLevel).not.toBe(2000);
+    expect(journey.next.kind).not.toBe('graduated');
+  });
+
+  it('scenario I: free players are steered past Premium-only skills, which stay on the path', () => {
+    const free = new Set(['basic-checkmates.queen-shrink-the-box']);
+    const journey = buildJourney(inputs({
+      completedLessons: free,
+      canOpenLesson: (key) => free.has(key),
+    }));
+    const chapter = journey.chapters.find((c) => c.level.id === 1000)!;
+    expect(chapter.skills.find((s) => s.id === 'rook-mate')!.premiumOnly).toBe(true);
+    expect(chapter.skills).toHaveLength(3);
+    // Nothing else free to learn here, so the free exam is the next step.
+    expect(journey.next).toMatchObject({ kind: 'exam', levelId: 1000 });
+  });
+
+  it('puts a skill needing review ahead of new lessons', () => {
+    const evidence = [
+      ...['a', 'b', 'c'].map((id, i) => attempt('opposition', id, true, i)),
+      ...['d', 'e', 'f'].map((id, i) => attempt('opposition', id, false, 10 + i)),
+    ];
+    const journey = buildJourney(inputs({ focusLevel: 1200, evidence }));
+    expect(journey.next).toMatchObject({ kind: 'review', skillId: 'opposition' });
+  });
+});

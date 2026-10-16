@@ -1,0 +1,44 @@
+<script lang="ts">
+  import { page } from '$app/stores';
+  import { isJourneyPath, isPracticePath, isProfilePath, showsTabBar } from '$lib/navSections';
+
+  $: path = $page.url.pathname;
+  $: visible = showsTabBar(path);
+  $: tabs = [
+    { href: '/journey', label: 'Journey', active: isJourneyPath(path), icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
+    { href: '/practice', label: 'Practice', active: isPracticePath(path), icon: '<polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"/>' },
+    { href: '/profile', label: 'Profile', active: isProfilePath(path), icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
+  ];
+</script>
+
+{#if visible}
+  <div class="spacer" aria-hidden="true"></div>
+  <nav class="tabbar" aria-label="Main">
+    {#each tabs as tab (tab.href)}
+      <a href={tab.href} class:active={tab.active} aria-current={tab.active ? 'page' : undefined}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">{@html tab.icon}</svg>
+        <span>{tab.label}</span>
+      </a>
+    {/each}
+  </nav>
+{/if}
+
+<style>
+  .spacer, .tabbar { display: none; }
+  @media (max-width: 640px) {
+    .spacer { display: block; height: calc(64px + env(safe-area-inset-bottom)); }
+    .tabbar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid #24221e;
+      background: rgba(18, 17, 14, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    a {
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 0; border-radius: 12px;
+      color: #8f8b84; font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 800; text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a.active { color: #62db84; }
+    a:focus-visible { outline: 2px solid #f5f3ee; outline-offset: -2px; }
+    svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  }
+</style>

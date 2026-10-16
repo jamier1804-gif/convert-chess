@@ -7,6 +7,7 @@
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
   import ConsentBanner from '$lib/components/ConsentBanner.svelte';
+  import BottomNav from '$lib/components/BottomNav.svelte';
   import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
   import { initProfile, loginDates } from '$lib/stores/progress';
@@ -104,6 +105,9 @@
     '/about',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
+    '/journey',
+    '/practice',
+    '/levels',
     '/onboarding',
     '/report/',
     '/mate-rush',
@@ -167,6 +171,8 @@
   <div class="nav-progress" role="progressbar" aria-label="Loading page"></div>
 {/if}
 {@render children()}
+
+<BottomNav />
 
 <style>
   .nav-progress {

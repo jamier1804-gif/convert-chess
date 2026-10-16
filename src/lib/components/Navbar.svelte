@@ -3,6 +3,7 @@
   import { page } from '$app/stores';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
+  import { isJourneyPath, isPracticePath } from '$lib/navSections';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -24,6 +25,8 @@
   export let mobileTitle: string | null = null;
   export let mobileBackHref: string | null = null;
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
+  $: onJourney = isJourneyPath($page.url.pathname);
+  $: onPractice = isPracticePath($page.url.pathname);
 </script>
 
 <nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile}>
@@ -68,8 +71,8 @@
       </a>
     {:else if showStreakAndProfile}
       {#if !inGame}
-        <a href="/" class="nav-link home-link" class:active={$page.url.pathname === '/'} aria-current={$page.url.pathname === '/' ? 'page' : undefined}>Home</a>
-        <a href="/levels" class="nav-link" class:active={$page.url.pathname.startsWith('/levels')} aria-current={$page.url.pathname.startsWith('/levels') ? 'page' : undefined}>Levels</a>
+        <a href="/journey" class="nav-link home-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
+        <a href="/practice" class="nav-link home-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Practice</a>
         {#if !$currentUser}
           <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
         {/if}
