@@ -163,3 +163,29 @@ describe('playTurn — draw theme', () => {
     expect(result).toEqual({ status: 'pass', reason: 'theoretical_draw', userMoves: 1, reply: null });
   });
 });
+
+describe('playTurn — mate theme', () => {
+  // White: Kf7, Qg5. Black: Kh8. Qg7 mates; Qg6 stalemates.
+  const MATE = '7k/5K2/8/6Q1/8/8/8/8 w - - 0 1';
+  const mate = { fen: MATE, sideToPlay: 'white' as const, goal: 'mate' as const };
+  const table = () => fakeTablebase({
+    [MATE]: {
+      category: 'win', dtz: 1, moves: [
+        { uci: 'g5g7', san: 'Qg7#', category: 'loss', dtz: 0 },
+        { uci: 'g5g6', san: 'Qg6', category: 'draw', dtz: 0 },
+        { uci: 'g5h5', san: 'Qh5+', category: 'loss', dtz: -2 },
+      ],
+    },
+  });
+
+  it('checkmate passes', async () => {
+    expect(await playTurn({ position: mate, moves: ['g5g7'], lookup: table() }))
+      .toMatchObject({ status: 'pass', reason: 'checkmate', userMoves: 1 });
+  });
+
+  it('stalemate fails as stalemate and shows the winning moves', async () => {
+    expect(await playTurn({ position: mate, moves: ['g5g6'], lookup: table() })).toMatchObject({
+      status: 'fail', reason: 'stalemate', played: 'Qg6', alternatives: ['Qg7#', 'Qh5+'],
+    });
+  });
+});

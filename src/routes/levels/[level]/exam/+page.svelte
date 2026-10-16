@@ -31,7 +31,7 @@
 
   interface ExamPosition {
     index: number; id: string; fen: string; sideToPlay: 'white' | 'black';
-    goal: 'win' | 'draw'; theme: string; skillId: string;
+    goal: 'win' | 'draw' | 'mate'; theme: string; skillId: string;
   }
   type Phase = 'intro' | 'loading' | 'playing' | 'graded' | 'summary' | 'unavailable';
 
@@ -64,6 +64,8 @@
   $: progressText = current?.goal === 'draw'
     ? `Held ${userMoves} of ${DRAW_HOLD_MOVES} moves`
     : `Move ${Math.min(userMoves + 1, MOVE_CAP)} of ${MOVE_CAP}`;
+
+  const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate' } as const;
 
   const PASS_TEXT: Record<string, string> = {
     promoted: 'The pawn promoted and it’s still winning.',
@@ -293,7 +295,7 @@
     ? (sideToPlay === 'white' ? pendingPromotion.dest[1] === '8' : pendingPromotion.dest[1] === '1') : true;
   $: promotionMenuStyle = pendingPromotion
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
-  $: goalText = current ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to ${current.goal === 'win' ? 'win' : 'hold the draw'}` : '';
+  $: goalText = current ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to ${GOAL_TEXT[current.goal]}` : '';
   $: weakSkills = (skills ?? []).filter((entry) => entry.passed < entry.total);
 </script>
 
@@ -359,18 +361,22 @@
       {:else if phase === 'graded' && lastResult}
         <div class="message" class:failed={!lastResult.passed} class:success={lastResult.passed}>
           {#if lastResult.passed}
-            <h1>{current?.goal === 'win' ? 'Converted' : 'Held'}</h1>
-            <p>{PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
+            <h1>{current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
+            <p>{current?.goal === 'mate' ? `You mated in ${lastResult.userMoves} moves.` : PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
+          {:else if lastResult.reason === 'stalemate'}
+            <h1>Stalemate</h1>
+            <p><strong>{lastResult.played}</strong> leaves their king out of check but with no legal move, so it’s a draw.</p>
+            {#if lastResult.alternatives?.length}<p>Kept the win: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
           {:else if lastResult.reason === 'result_changed'}
-            <h1>{current?.goal === 'win' ? 'That lets them draw' : 'That loses'}</h1>
-            <p>You played <strong>{lastResult.played}</strong>.</p>
-            {#if lastResult.alternatives?.length}<p>{current?.goal === 'win' ? 'Kept the win' : 'Held the draw'}: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
+            <h1>{current?.goal === 'draw' ? 'That loses' : 'That lets them draw'}</h1>
+            <p>You played <strong>{lastResult.played}</strong>.{#if current?.goal === 'mate'} Their king can take your piece, and without it there’s no mate.{/if}</p>
+            {#if lastResult.alternatives?.length}<p>{current?.goal === 'draw' ? 'Held the draw' : 'Kept the win'}: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
           {:else if lastResult.reason === 'repetition'}
             <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
           {:else if lastResult.reason === 'resigned'}
             <h1>Position given up</h1><p>It counts as a miss.</p>
           {:else}
-            <h1>{MOVE_CAP} moves without finishing</h1><p>Still winning, but it has to be finished inside the move limit.</p>
+            <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
           {/if}
         </div>
         {#if score && !score.complete && !score.stillPassable}<p class="note-inline">A pass is out of reach this time. Finish the rest for practice, or retry with new positions.</p>{/if}

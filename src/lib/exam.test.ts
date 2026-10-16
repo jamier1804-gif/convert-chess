@@ -115,7 +115,9 @@ describe('placement', () => {
 
   it('offers the suggested exam if live, else the nearest live one', () => {
     expect(examToOffer(1600)).toBe(1600);
-    expect(examToOffer(1200)).toBe(1600);
-    expect(examToOffer(null)).toBe(1600);
+    expect(examToOffer(1000)).toBe(1000);
+    expect(examToOffer(1400)).toBe(1600);
+    expect(examToOffer(1800)).toBe(1600);
+    expect(examToOffer(null)).toBe(1000);
   });
 });

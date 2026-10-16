@@ -7,7 +7,8 @@ import type { Outcome, Side } from './tablebase';
  * whether the attempt continues, passes or fails.
  */
 
-export type PracticeGoal = 'win' | 'draw';
+/** `mate`: a win that only counts once it is checkmate (the 1000 mates). */
+export type PracticeGoal = 'win' | 'draw' | 'mate';
 
 /** Hard cap on learner moves. Reaching it without passing is a fail. */
 export const MOVE_CAP = 40;
@@ -15,8 +16,11 @@ export const MOVE_CAP = 40;
 export const DRAW_HOLD_MOVES = 12;
 
 export type PassReason = 'promoted' | 'checkmate' | 'rook_won' | 'held' | 'theoretical_draw';
-/** `repetition`: a win theme reached threefold repetition, a draw by rule. */
-export type FailReason = 'result_changed' | 'move_cap' | 'repetition';
+/**
+ * `repetition`: a win theme reached threefold repetition, a draw by rule.
+ * `stalemate`: the learner's move stalemated a lost king.
+ */
+export type FailReason = 'result_changed' | 'move_cap' | 'repetition' | 'stalemate';
 
 export type FinishVerdict =
   | { status: 'continue' }
@@ -49,7 +53,7 @@ export interface UserMoveInput {
 
 /** Does this outcome still meet the goal? Draw themes accept a win too. */
 export function meetsGoal(goal: PracticeGoal, outcome: Outcome): boolean {
-  return goal === 'win' ? outcome === 'win' : outcome !== 'loss';
+  return goal === 'draw' ? outcome !== 'loss' : outcome === 'win';
 }
 
 function theoreticalDraw(facts: BoardFacts): boolean {
@@ -58,9 +62,13 @@ function theoreticalDraw(facts: BoardFacts): boolean {
 
 export function afterUserMove(input: UserMoveInput): FinishVerdict {
   const { goal, facts } = input;
+  if (goal !== 'draw' && facts.stalemate) return { status: 'fail', reason: 'stalemate' };
   if (!meetsGoal(goal, input.outcomeAfter)) return { status: 'fail', reason: 'result_changed' };
 
-  if (goal === 'win') {
+  if (goal === 'mate') {
+    if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
+    if (facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
+  } else if (goal === 'win') {
     if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
     if (facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
     if (input.promoted) return { status: 'pass', reason: 'promoted' };
@@ -82,7 +90,7 @@ export function afterUserMove(input: UserMoveInput): FinishVerdict {
  */
 export function afterComputerMove(goal: PracticeGoal, facts: BoardFacts): FinishVerdict {
   if (goal === 'draw' && theoreticalDraw(facts)) return { status: 'pass', reason: 'theoretical_draw' };
-  if (goal === 'win' && facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
+  if (goal !== 'draw' && facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
   if (goal === 'win' && facts.defenderRooks === 0) return { status: 'pass', reason: 'rook_won' };
   return { status: 'continue' };
 }

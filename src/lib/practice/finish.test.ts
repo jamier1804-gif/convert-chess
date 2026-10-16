@@ -19,6 +19,38 @@ const facts = (overrides: Partial<BoardFacts> = {}): BoardFacts => ({
   ...overrides,
 });
 
+describe('afterUserMove — mate themes', () => {
+  // A bare king: no rook and no attacking pawn, which win themes read as finished.
+  const base = { goal: 'mate' as const, outcomeAfter: 'win' as const, userMoves: 5, promoted: false, facts: facts({ attackerPawns: 0, defenderRooks: 0 }) };
+
+  it('keeps going against a bare king until it is mate', () => {
+    expect(afterUserMove(base)).toEqual({ status: 'continue' });
+  });
+
+  it('passes only on checkmate', () => {
+    expect(afterUserMove({ ...base, facts: { ...base.facts, checkmate: true } })).toEqual({ status: 'pass', reason: 'checkmate' });
+  });
+
+  it('names stalemate rather than a generic result change', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw', facts: { ...base.facts, stalemate: true } }))
+      .toEqual({ status: 'fail', reason: 'stalemate' });
+  });
+
+  it('fails when a piece is left for the king to take', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw' })).toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+
+  it('fails on repetition and at the move cap', () => {
+    expect(afterUserMove({ ...base, facts: { ...base.facts, threefoldRepetition: true } })).toEqual({ status: 'fail', reason: 'repetition' });
+    expect(afterUserMove({ ...base, userMoves: MOVE_CAP })).toEqual({ status: 'fail', reason: 'move_cap' });
+  });
+
+  it('a computer move never settles it except by repetition', () => {
+    expect(afterComputerMove('mate', base.facts)).toEqual({ status: 'continue' });
+    expect(afterComputerMove('mate', { ...base.facts, threefoldRepetition: true })).toEqual({ status: 'fail', reason: 'repetition' });
+  });
+});
+
 describe('afterUserMove — win themes', () => {
   const base = { goal: 'win' as const, outcomeAfter: 'win' as const, userMoves: 5, promoted: false, facts: facts() };
 
@@ -32,6 +64,8 @@ describe('afterUserMove — win themes', () => {
 
   it('fails a promotion that throws the win away (e.g. stalemate)', () => {
     expect(afterUserMove({ ...base, outcomeAfter: 'draw', promoted: true, facts: facts({ stalemate: true }) }))
+      .toEqual({ status: 'fail', reason: 'stalemate' });
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw', promoted: true }))
       .toEqual({ status: 'fail', reason: 'result_changed' });
   });
 

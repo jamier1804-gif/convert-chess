@@ -20,8 +20,16 @@ describe('the ladder', () => {
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('only 1600 has a live exam for now', () => {
-    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1600]);
+  it('1000 and 1600 have live exams for now', () => {
+    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1600]);
+  });
+
+  it('1000 is four queen mates, three rook mates and three ladders', () => {
+    expect(examPlan(levelById(1000)!)).toEqual([
+      { theme: 'queen-mate', skillId: 'queen-mate', count: 4 },
+      { theme: 'rook-mate', skillId: 'rook-mate', count: 3 },
+      { theme: 'ladder-mate', skillId: 'ladder-mates', count: 3 },
+    ]);
   });
 
   it('every live exam fills EXAM_SIZE from themes that belong to that level', () => {

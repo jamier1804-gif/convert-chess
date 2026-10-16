@@ -177,7 +177,7 @@ async function computerReply(
 export async function playTurn(input: TurnInput): Promise<TurnResult> {
   const { position } = input;
   const learner = colorOf(position.sideToPlay);
-  const attacker: Side = position.goal === 'win' ? position.sideToPlay : otherSide(position.sideToPlay);
+  const attacker: Side = position.goal === 'draw' ? otherSide(position.sideToPlay) : position.sideToPlay;
   if (input.moves.length > MOVE_CAP * 2 + 2) throw new TurnError('invalid_moves', 'too many moves');
 
   const game = new Chess(position.fen);
@@ -216,7 +216,9 @@ export async function playTurn(input: TurnInput): Promise<TurnResult> {
         reason: verdict.reason,
         userMoves,
         played: last.san,
-        alternatives: verdict.reason === 'result_changed' ? alternatives(before, judged, position.goal) : [],
+        alternatives: verdict.reason === 'result_changed' || verdict.reason === 'stalemate'
+          ? alternatives(before, judged, position.goal)
+          : [],
       };
     }
     if (verdict.status === 'pass') return { status: 'pass', reason: verdict.reason, userMoves, reply: null };
