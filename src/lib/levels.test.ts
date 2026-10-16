@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import catalog from '../../static/lesson-catalog.json';
 import { EXAM_SIZE, LEVELS, currentLevel, examPlan, levelById, levelLessons, nextLevel } from './levels';
-import { PRACTICE_THEMES } from './practice/themes';
+import { PRACTICE_THEMES, goalFor } from './practice/themes';
 
 const catalogLessons = new Set(
   (catalog as any).tracks.flatMap((track: any) =>
@@ -20,8 +20,25 @@ describe('the ladder', () => {
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('1000 and 1600 have live exams for now', () => {
-    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1600]);
+  it('1000, 1200 and 1600 have live exams for now', () => {
+    expect(LEVELS.filter((level) => level.examLive).map((level) => level.id)).toEqual([1000, 1200, 1600]);
+  });
+
+  it('a stored draw is always played as a draw; wins take the theme goal', () => {
+    expect(goalFor('square', 'draw')).toBe('draw');
+    expect(goalFor('square', 'win')).toBe('promote');
+    expect(goalFor('queen-mate', 'win')).toBe('mate');
+    expect(goalFor('lucena', 'win')).toBe('win');
+    expect(goalFor('philidor', 'draw')).toBe('draw');
+  });
+
+  it('1200 splits its exam across all four skills', () => {
+    expect(examPlan(levelById(1200)!)).toEqual([
+      { theme: 'square', skillId: 'square', count: 3 },
+      { theme: 'opposition', skillId: 'opposition', count: 3 },
+      { theme: 'passed-pawn', skillId: 'passed-pawns', count: 2 },
+      { theme: 'pawn-race', skillId: 'pawn-race', count: 2 },
+    ]);
   });
 
   it('1000 is four queen mates, three rook mates and three ladders', () => {

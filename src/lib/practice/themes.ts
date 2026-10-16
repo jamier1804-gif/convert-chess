@@ -7,7 +7,11 @@ import type { PracticeGoal } from './finish';
 export interface PracticeTheme {
   id: PracticeThemeId;
   name: string;
-  /** What the learner must achieve. */
+  /**
+   * What the learner must achieve. A theme can mix winning and drawing
+   * positions: rows stored with expected_result 'draw' are always played as
+   * 'draw', and the rest use this goal (see goalFor).
+   */
   goal: PracticeGoal;
   /** Ladder level whose exam uses these positions. */
   level: number;
@@ -17,7 +21,10 @@ export interface PracticeTheme {
   brief: string;
 }
 
-export type PracticeThemeId = 'queen-mate' | 'rook-mate' | 'ladder-mate' | 'lucena' | 'philidor';
+export type PracticeThemeId =
+  | 'queen-mate' | 'rook-mate' | 'ladder-mate'
+  | 'square' | 'opposition' | 'passed-pawn' | 'pawn-race'
+  | 'lucena' | 'philidor';
 
 const MATE_BRIEF = 'Checkmate their king. Don’t stalemate it, and don’t leave a piece hanging.';
 
@@ -49,6 +56,42 @@ export const PRACTICE_THEMES: Record<PracticeThemeId, PracticeTheme> = {
     lessonId: 'two-rook-ladder',
     brief: MATE_BRIEF,
   },
+  square: {
+    id: 'square',
+    name: 'Rule of the square',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'rule-of-the-square-box',
+    brief: 'Count the square: race the pawn home, or get your king inside the square in time.',
+  },
+  opposition: {
+    id: 'opposition',
+    name: 'Opposition',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'opposition-white-to-move',
+    brief: 'Take the opposition: win by promoting, or hold the draw in front of the pawn.',
+  },
+  'passed-pawn': {
+    id: 'passed-pawn',
+    name: 'Passed pawns',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'promoting-passed-pawn-1',
+    brief: 'Make a passed pawn and walk it home without letting the win slip.',
+  },
+  'pawn-race': {
+    id: 'pawn-race',
+    name: 'Pawn race',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'pawn-race-1',
+    brief: 'Count the race: promote first and keep the win, or make sure it ends in a draw.',
+  },
   lucena: {
     id: 'lucena',
     name: 'Lucena',
@@ -77,4 +120,11 @@ export function themeForLesson(courseId: string, lessonId: string): PracticeThem
   return Object.values(PRACTICE_THEMES).find(
     (theme) => theme.courseId === courseId && theme.lessonId === lessonId,
   ) ?? null;
+}
+
+/** The goal a stored position is played with. */
+export function goalFor(theme: PracticeThemeId, expectedResult: 'win' | 'draw'): PracticeGoal {
+  const goal = PRACTICE_THEMES[theme].goal;
+  if (expectedResult === 'draw') return 'draw';
+  return goal === 'draw' ? 'win' : goal;
 }

@@ -70,20 +70,22 @@ export const LEVELS: readonly Level[] = [
     name: 'King and pawn fundamentals',
     summary: 'The rule of the square, opposition and walking a passed pawn home.',
     skills: [
-      { id: 'square', name: 'Rule of the square', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')] },
+      { id: 'square', name: 'Rule of the square', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
       {
         id: 'opposition',
         name: 'Opposition',
         lessons: [lesson('pawn-endgame-fundamentals', 'opposition-white-to-move'), lesson('pawn-endgame-fundamentals', 'distant-opposition-1')],
+        examTheme: 'opposition',
       },
       {
         id: 'passed-pawns',
         name: 'Passed pawns',
         lessons: [lesson('pawn-endgame-fundamentals', 'promoting-passed-pawn-1'), lesson('pawn-endgame-fundamentals', 'creating-passed-pawn-1')],
+        examTheme: 'passed-pawn',
       },
-      { id: 'pawn-race', name: 'Pawn races', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')] },
+      { id: 'pawn-race', name: 'Pawn races', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')], examTheme: 'pawn-race' },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 1400,

@@ -7,8 +7,12 @@ import type { Outcome, Side } from './tablebase';
  * whether the attempt continues, passes or fails.
  */
 
-/** `mate`: a win that only counts once it is checkmate (the 1000 mates). */
-export type PracticeGoal = 'win' | 'draw' | 'mate';
+/**
+ * `win`: rook endings (promote, mate or win the defender's rook).
+ * `mate`: a win that only counts once it is checkmate (the 1000 mates).
+ * `promote`: pawn endings, won by promoting (or mating) while still winning.
+ */
+export type PracticeGoal = 'win' | 'draw' | 'mate' | 'promote';
 
 /** Hard cap on learner moves. Reaching it without passing is a fail. */
 export const MOVE_CAP = 40;
@@ -37,6 +41,8 @@ export interface BoardFacts {
   attackerPawns: number;
   /** Rooks belonging to the side trying to draw. */
   defenderRooks: number;
+  /** Queens belonging to the side trying to win (e.g. after a pawn race). */
+  attackerQueens: number;
 }
 
 export interface UserMoveInput {
@@ -56,8 +62,10 @@ export function meetsGoal(goal: PracticeGoal, outcome: Outcome): boolean {
   return goal === 'draw' ? outcome !== 'loss' : outcome === 'win';
 }
 
+/** The attack is over: no pawn left to push and no queen to attack with. */
 function theoreticalDraw(facts: BoardFacts): boolean {
-  return facts.stalemate || facts.insufficientMaterial || facts.threefoldRepetition || facts.attackerPawns === 0;
+  return facts.stalemate || facts.insufficientMaterial || facts.threefoldRepetition
+    || (facts.attackerPawns === 0 && facts.attackerQueens === 0);
 }
 
 export function afterUserMove(input: UserMoveInput): FinishVerdict {
@@ -68,6 +76,10 @@ export function afterUserMove(input: UserMoveInput): FinishVerdict {
   if (goal === 'mate') {
     if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
     if (facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
+  } else if (goal === 'promote') {
+    if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
+    if (facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
+    if (input.promoted) return { status: 'pass', reason: 'promoted' };
   } else if (goal === 'win') {
     if (facts.checkmate) return { status: 'pass', reason: 'checkmate' };
     if (facts.threefoldRepetition) return { status: 'fail', reason: 'repetition' };
@@ -103,11 +115,13 @@ export function boardFacts(game: Chess, attacker: Side): BoardFacts {
   const attackerColor = attacker === 'white' ? 'w' : 'b';
   let attackerPawns = 0;
   let defenderRooks = 0;
+  let attackerQueens = 0;
   for (const row of game.board()) {
     for (const piece of row) {
       if (!piece) continue;
       if (piece.type === 'p' && piece.color === attackerColor) attackerPawns += 1;
       if (piece.type === 'r' && piece.color !== attackerColor) defenderRooks += 1;
+      if (piece.type === 'q' && piece.color === attackerColor) attackerQueens += 1;
     }
   }
   return {
@@ -117,5 +131,6 @@ export function boardFacts(game: Chess, attacker: Side): BoardFacts {
     threefoldRepetition: game.isThreefoldRepetition(),
     attackerPawns,
     defenderRooks,
+    attackerQueens,
   };
 }

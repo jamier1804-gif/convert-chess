@@ -16,6 +16,7 @@ const facts = (overrides: Partial<BoardFacts> = {}): BoardFacts => ({
   threefoldRepetition: false,
   attackerPawns: 1,
   defenderRooks: 1,
+  attackerQueens: 0,
   ...overrides,
 });
 
@@ -48,6 +49,34 @@ describe('afterUserMove — mate themes', () => {
   it('a computer move never settles it except by repetition', () => {
     expect(afterComputerMove('mate', base.facts)).toEqual({ status: 'continue' });
     expect(afterComputerMove('mate', { ...base.facts, threefoldRepetition: true })).toEqual({ status: 'fail', reason: 'repetition' });
+  });
+});
+
+describe('afterUserMove — pawn endings (promote)', () => {
+  // No rooks anywhere: a win theme would read this as "rook won" at once.
+  const base = { goal: 'promote' as const, outcomeAfter: 'win' as const, userMoves: 3, promoted: false, facts: facts({ defenderRooks: 0 }) };
+
+  it('keeps going until the pawn promotes', () => {
+    expect(afterUserMove(base)).toEqual({ status: 'continue' });
+    expect(afterUserMove({ ...base, promoted: true })).toEqual({ status: 'pass', reason: 'promoted' });
+  });
+
+  it('fails when the win slips, on repetition and at the cap', () => {
+    expect(afterUserMove({ ...base, outcomeAfter: 'draw' })).toEqual({ status: 'fail', reason: 'result_changed' });
+    expect(afterUserMove({ ...base, facts: { ...base.facts, threefoldRepetition: true } })).toEqual({ status: 'fail', reason: 'repetition' });
+    expect(afterUserMove({ ...base, userMoves: MOVE_CAP })).toEqual({ status: 'fail', reason: 'move_cap' });
+  });
+
+  it('a computer move does not end it', () => {
+    expect(afterComputerMove('promote', base.facts)).toEqual({ status: 'continue' });
+  });
+});
+
+describe('draw themes after a pawn race', () => {
+  it('an attacker that promoted has not run out of attack', () => {
+    const queened = facts({ attackerPawns: 0, attackerQueens: 1, defenderRooks: 0 });
+    expect(afterComputerMove('draw', queened)).toEqual({ status: 'continue' });
+    expect(afterComputerMove('draw', { ...queened, attackerQueens: 0 })).toEqual({ status: 'pass', reason: 'theoretical_draw' });
   });
 });
 
