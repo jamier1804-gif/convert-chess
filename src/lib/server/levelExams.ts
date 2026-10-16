@@ -7,7 +7,7 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { examPlan, type Level, type LevelId } from '$lib/levels';
 import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
-import { isPracticeThemeId, PRACTICE_THEMES } from '$lib/practice/themes';
+import { goalFor, isPracticeThemeId } from '$lib/practice/themes';
 import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
@@ -112,7 +112,7 @@ function views(picked: { id: string; skillId: string }[], rows: Map<string, Prac
     return row ? [{
       index, id: row.id, fen: row.fen, sideToPlay: row.side_to_play,
       // The theme can tighten the stored result: mate themes are wins that must end in mate.
-      goal: isPracticeThemeId(row.theme) ? PRACTICE_THEMES[row.theme].goal : row.expected_result,
+      goal: isPracticeThemeId(row.theme) ? goalFor(row.theme, row.expected_result) : row.expected_result,
       theme: row.theme, skillId: position.skillId,
     }] : [];
   });

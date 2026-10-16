@@ -31,7 +31,7 @@
 
   interface ExamPosition {
     index: number; id: string; fen: string; sideToPlay: 'white' | 'black';
-    goal: 'win' | 'draw' | 'mate'; theme: string; skillId: string;
+    goal: 'win' | 'draw' | 'mate' | 'promote' | 'win-pawn'; theme: string; skillId: string;
   }
   type Phase = 'intro' | 'loading' | 'playing' | 'graded' | 'summary' | 'unavailable';
 
@@ -65,12 +65,13 @@
     ? `Held ${userMoves} of ${DRAW_HOLD_MOVES} moves`
     : `Move ${Math.min(userMoves + 1, MOVE_CAP)} of ${MOVE_CAP}`;
 
-  const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate' } as const;
+  const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate', promote: 'win', 'win-pawn': 'win' } as const;
 
   const PASS_TEXT: Record<string, string> = {
     promoted: 'The pawn promoted and it’s still winning.',
     checkmate: 'Checkmate.',
     rook_won: 'Their rook is gone and the win is safe.',
+    pawn_won: 'Their pawn is gone and the win is safe.',
     held: `You held the draw for ${DRAW_HOLD_MOVES} moves.`,
     theoretical_draw: 'The attack ran out. It’s a dead draw.',
   };
@@ -368,7 +369,7 @@
             <p><strong>{lastResult.played}</strong> leaves their king out of check but with no legal move, so it’s a draw.</p>
             {#if lastResult.alternatives?.length}<p>Kept the win: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
           {:else if lastResult.reason === 'result_changed'}
-            <h1>{current?.goal === 'draw' ? 'That loses' : 'That lets them draw'}</h1>
+            <h1>{current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
             <p>You played <strong>{lastResult.played}</strong>.{#if current?.goal === 'mate'} Their king can take your piece, and without it there’s no mate.{/if}</p>
             {#if lastResult.alternatives?.length}<p>{current?.goal === 'draw' ? 'Held the draw' : 'Kept the win'}: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
           {:else if lastResult.reason === 'repetition'}

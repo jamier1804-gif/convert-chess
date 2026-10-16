@@ -7,7 +7,11 @@ import type { PracticeGoal } from './finish';
 export interface PracticeTheme {
   id: PracticeThemeId;
   name: string;
-  /** What the learner must achieve. */
+  /**
+   * What the learner must achieve. A theme can mix winning and drawing
+   * positions: rows stored with expected_result 'draw' are always played as
+   * 'draw', and the rest use this goal (see goalFor).
+   */
   goal: PracticeGoal;
   /** Ladder level whose exam uses these positions. */
   level: number;
@@ -17,7 +21,12 @@ export interface PracticeTheme {
   brief: string;
 }
 
-export type PracticeThemeId = 'queen-mate' | 'rook-mate' | 'ladder-mate' | 'lucena' | 'philidor';
+export type PracticeThemeId =
+  | 'queen-mate' | 'rook-mate' | 'ladder-mate'
+  | 'square' | 'opposition' | 'passed-pawn' | 'pawn-race'
+  | 'kp-draw' | 'king-manoeuvre' | 'pawn-majority' | 'queen-vs-pawn'
+  | 'corresponding-squares' | 'queen-vs-pawn-draw'
+  | 'lucena' | 'philidor';
 
 const MATE_BRIEF = 'Checkmate their king. Don’t stalemate it, and don’t leave a piece hanging.';
 
@@ -49,6 +58,96 @@ export const PRACTICE_THEMES: Record<PracticeThemeId, PracticeTheme> = {
     lessonId: 'two-rook-ladder',
     brief: MATE_BRIEF,
   },
+  square: {
+    id: 'square',
+    name: 'Rule of the square',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'rule-of-the-square-box',
+    brief: 'Count the square: race the pawn home, or get your king inside the square in time.',
+  },
+  opposition: {
+    id: 'opposition',
+    name: 'Opposition',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'opposition-white-to-move',
+    brief: 'Take the opposition: win by promoting, or hold the draw in front of the pawn.',
+  },
+  'passed-pawn': {
+    id: 'passed-pawn',
+    name: 'Passed pawns',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'promoting-passed-pawn-1',
+    brief: 'Make a passed pawn and walk it home without letting the win slip.',
+  },
+  'pawn-race': {
+    id: 'pawn-race',
+    name: 'Pawn race',
+    goal: 'promote',
+    level: 1200,
+    courseId: 'pawn-endgame-fundamentals',
+    lessonId: 'pawn-race-1',
+    brief: 'Count the race: promote first and keep the win, or make sure it ends in a draw.',
+  },
+  'kp-draw': {
+    id: 'kp-draw',
+    name: 'King and pawn draws',
+    goal: 'promote',
+    level: 1400,
+    courseId: 'advanced-pawn-endgames',
+    lessonId: 'pawn-draws-1',
+    brief: 'Know the drawn ones: hold the draw in front of the pawn, or win when your king leads the way.',
+  },
+  'king-manoeuvre': {
+    id: 'king-manoeuvre',
+    name: 'King manoeuvres',
+    goal: 'promote',
+    level: 1400,
+    courseId: 'advanced-pawn-endgames',
+    lessonId: 'outflank-round-1',
+    brief: 'Outflank, shoulder or triangulate: the king does the work here.',
+  },
+  'pawn-majority': {
+    id: 'pawn-majority',
+    name: 'Pawn majorities',
+    goal: 'promote',
+    level: 1400,
+    courseId: 'advanced-pawn-endgames',
+    lessonId: 'outside-passer-1',
+    brief: 'Use the extra pawn: decoy their king, then cash in.',
+  },
+  'queen-vs-pawn': {
+    id: 'queen-vs-pawn',
+    name: 'Queen against pawn',
+    goal: 'win-pawn',
+    level: 1400,
+    courseId: 'queen-vs-pawn-endgames',
+    lessonId: 'queen-pawn-1',
+    brief: 'Stop the pawn: force their king in front of it, bring your king closer, and win the pawn.',
+  },
+  'corresponding-squares': {
+    id: 'corresponding-squares',
+    name: 'Corresponding squares',
+    goal: 'promote',
+    level: 1800,
+    courseId: 'advanced-pawn-endgames',
+    lessonId: 'corresponding-squares-1',
+    brief: 'Only one or two king moves keep it here. Work out which squares answer which.',
+  },
+  'queen-vs-pawn-draw': {
+    id: 'queen-vs-pawn-draw',
+    name: 'Queen against rook and bishop pawns',
+    goal: 'win-pawn',
+    level: 1800,
+    courseId: 'queen-vs-pawn-endgames',
+    lessonId: 'queen-rook-pawn-1',
+    brief: 'Rook and bishop pawns on the seventh can draw against a queen. Hold it, or win when your king is close enough.',
+  },
   lucena: {
     id: 'lucena',
     name: 'Lucena',
@@ -77,4 +176,11 @@ export function themeForLesson(courseId: string, lessonId: string): PracticeThem
   return Object.values(PRACTICE_THEMES).find(
     (theme) => theme.courseId === courseId && theme.lessonId === lessonId,
   ) ?? null;
+}
+
+/** The goal a stored position is played with. */
+export function goalFor(theme: PracticeThemeId, expectedResult: 'win' | 'draw'): PracticeGoal {
+  const goal = PRACTICE_THEMES[theme].goal;
+  if (expectedResult === 'draw') return 'draw';
+  return goal === 'draw' ? 'win' : goal;
 }

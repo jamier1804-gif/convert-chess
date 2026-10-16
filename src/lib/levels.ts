@@ -70,20 +70,22 @@ export const LEVELS: readonly Level[] = [
     name: 'King and pawn fundamentals',
     summary: 'The rule of the square, opposition and walking a passed pawn home.',
     skills: [
-      { id: 'square', name: 'Rule of the square', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')] },
+      { id: 'square', name: 'Rule of the square', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
       {
         id: 'opposition',
         name: 'Opposition',
         lessons: [lesson('pawn-endgame-fundamentals', 'opposition-white-to-move'), lesson('pawn-endgame-fundamentals', 'distant-opposition-1')],
+        examTheme: 'opposition',
       },
       {
         id: 'passed-pawns',
         name: 'Passed pawns',
         lessons: [lesson('pawn-endgame-fundamentals', 'promoting-passed-pawn-1'), lesson('pawn-endgame-fundamentals', 'creating-passed-pawn-1')],
+        examTheme: 'passed-pawn',
       },
-      { id: 'pawn-race', name: 'Pawn races', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')] },
+      { id: 'pawn-race', name: 'Pawn races', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')], examTheme: 'pawn-race' },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 1400,
@@ -99,6 +101,7 @@ export const LEVELS: readonly Level[] = [
           lesson('advanced-pawn-endgames', 'rook-pawn-draws-1'),
           lesson('advanced-pawn-endgames', 'king-sixth-1'),
         ],
+        examTheme: 'kp-draw',
       },
       {
         id: 'king-manoeuvres',
@@ -108,6 +111,7 @@ export const LEVELS: readonly Level[] = [
           lesson('advanced-pawn-endgames', 'shoulder-check-1'),
           lesson('advanced-pawn-endgames', 'triangulation-tempo-1'),
         ],
+        examTheme: 'king-manoeuvre',
       },
       {
         id: 'pawn-play',
@@ -118,10 +122,11 @@ export const LEVELS: readonly Level[] = [
           lesson('advanced-pawn-endgames', 'outside-passer-1'),
           lesson('advanced-pawn-endgames', 'reti-1'),
         ],
+        examTheme: 'pawn-majority',
       },
-      { id: 'queen-vs-pawn', name: 'Queen against pawn', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')] },
+      { id: 'queen-vs-pawn', name: 'Queen against pawn', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 1600,
@@ -145,14 +150,15 @@ export const LEVELS: readonly Level[] = [
     name: 'Advanced conversion',
     summary: 'Corresponding squares and the queen-against-pawn endings that are draws.',
     skills: [
-      { id: 'corresponding-squares', name: 'Corresponding squares', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')] },
+      { id: 'corresponding-squares', name: 'Corresponding squares', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
       {
         id: 'queen-vs-pawn-draws',
         name: 'Queen against rook and bishop pawns',
         lessons: [lesson('queen-vs-pawn-endgames', 'queen-rook-pawn-1'), lesson('queen-vs-pawn-endgames', 'queen-bishop-pawn-1')],
+        examTheme: 'queen-vs-pawn-draw',
       },
     ],
-    examLive: false,
+    examLive: true,
   },
   {
     id: 2000,

@@ -18,6 +18,7 @@
 		"generate-lucena-practice": "npx tsx scripts/generate-lucena.ts",
 		"generate-exam-positions": "npx tsx scripts/generate-exam-positions.ts",
 		"generate-mate-exam-positions": "npx tsx scripts/generate-mate-exam-positions.ts",
+		"generate-pawn-exam-positions": "npx tsx scripts/generate-pawn-exam-positions.ts",
 		"generate-basic-checkmates-course": "node scripts/courses/build-basic-checkmates.mjs",
 		"generate-pawn-endgame-fundamentals-course": "node scripts/courses/build-pawn-endgame-fundamentals.mjs",
 		"build-lesson-challenges": "node scripts/challenges/build-lesson-challenges.mjs",
