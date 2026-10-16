@@ -8,6 +8,7 @@
   import { isPremium, tierState } from "$lib/stores/tier";
   import { track } from "$lib/analytics";
   import { GAMES } from "$lib/data/skills";
+  import { LEVELS, LEVEL_DISCLAIMER } from "$lib/levels";
   import { freeLessonKeys, isFreeLesson } from "$lib/courses/entitlements";
   import {
     DEFAULT_COURSE_HREF,
@@ -41,7 +42,10 @@
     description: string;
     courses: CourseCardData[];
   }
-  function buildTrackSections(catalog: TracksFile, includeProgress = false): TrackSection[] {
+  function buildTrackSections(
+    catalog: TracksFile,
+    includeProgress = false,
+  ): TrackSection[] {
     const freeLessons = freeLessonKeys(catalog);
     return catalog.tracks.map((track): TrackSection => {
       const loaded = track.courses.flatMap((course): CourseCardData[] => {
@@ -59,21 +63,25 @@
           }));
         if (!course.available) return planned(course.lessons ?? []);
         if (!course.levels?.length) return [];
-        return course.levels.map((level): CourseCardData => {
-          const completed = includeProgress && Boolean(readLineProgress(course.id, level.id).learnCompletedAt);
-          return {
-            id: `${course.id}:${level.id}`,
-            courseId: course.id,
-            free: isFreeLesson(freeLessons, course.id, level.id),
-            title: level.title,
-            description: level.description,
-            startFen: level.startFen,
-            completed,
-            href: `/courses/${course.id}/${level.id}/learn`,
-            ctaLabel: completed ? "Review lesson" : "Start lesson",
-            comingSoon: false,
-          };
-        }).concat(planned(course.plannedLessons ?? []));
+        return course.levels
+          .map((level): CourseCardData => {
+            const completed =
+              includeProgress &&
+              Boolean(readLineProgress(course.id, level.id).learnCompletedAt);
+            return {
+              id: `${course.id}:${level.id}`,
+              courseId: course.id,
+              free: isFreeLesson(freeLessons, course.id, level.id),
+              title: level.title,
+              description: level.description,
+              startFen: level.startFen,
+              completed,
+              href: `/courses/${course.id}/${level.id}/learn`,
+              ctaLabel: completed ? "Review lesson" : "Start lesson",
+              comingSoon: false,
+            };
+          })
+          .concat(planned(course.plannedLessons ?? []));
       });
       return {
         id: track.id,
@@ -86,22 +94,24 @@
 
   let trackSections: TrackSection[] = buildTrackSections(data.catalog);
   let tracksState: "loading" | "loaded" | "error" = "loaded";
-  let expandedTracks = new Set(data.catalog.tracks[0] ? [data.catalog.tracks[0].id] : []);
+  let expandedTracks = new Set(
+    data.catalog.tracks[0] ? [data.catalog.tracks[0].id] : [],
+  );
   let continueLearningHref = DEFAULT_COURSE_HREF;
   let startedCourse = false;
-  let scanPlatform: 'lichess' | 'chesscom' = 'lichess';
-  let scanUsername = '';
+  let scanPlatform: "lichess" | "chesscom" = "lichess";
+  let scanUsername = "";
   let scanLoading = false;
-  let scanError = '';
+  let scanError = "";
   let scanSlow = false;
 
   async function startPublicScan() {
     if (scanLoading) return;
-    scanError = '';
+    scanError = "";
     scanSlow = false;
     const username = scanUsername.trim();
     if (!/^[a-zA-Z0-9_-]{2,30}$/.test(username)) {
-      scanError = 'Enter a valid public username.';
+      scanError = "Enter a valid public username.";
       return;
     }
     scanLoading = true;
@@ -109,30 +119,37 @@
     // Server responds by 35s; the browser has its own 43s safety net if
     // a proxy or interrupted upstream request doesn't return a response.
     const deadline = setTimeout(() => controller.abort(), 43_000);
-    const slowNote = setTimeout(() => { scanSlow = true; }, 10_000);
-    track('scan_started', { platform: scanPlatform });
+    const slowNote = setTimeout(() => {
+      scanSlow = true;
+    }, 10_000);
+    track("scan_started", { platform: scanPlatform });
     try {
-      const response = await fetch('/api/public-scan', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/public-scan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ platform: scanPlatform, username }),
         signal: controller.signal,
       });
       const body = await response.json().catch(() => ({}));
       if (!response.ok) {
-        scanError = body.error === 'user_not_found' ? 'We could not find that public profile.'
-          : body.error === 'rate_limited' ? 'Too many scans from this connection. Try again later.'
-          : body.error === 'scan_timeout' ? 'Chess.com or the endgame checker took too long. Please try your scan again.'
-          : body.error === 'upstream_busy' ? 'The chess website is busy right now. Please try again shortly.'
-          : 'We could not finish this scan. Please try again.';
+        scanError =
+          body.error === "user_not_found"
+            ? "We could not find that public profile."
+            : body.error === "rate_limited"
+              ? "Too many scans from this connection. Try again later."
+              : body.error === "scan_timeout"
+                ? "Chess.com or the endgame checker took too long. Please try your scan again."
+                : body.error === "upstream_busy"
+                  ? "The chess website is busy right now. Please try again shortly."
+                  : "We could not finish this scan. Please try again.";
         return;
       }
-      track('scan_completed', { platform: scanPlatform });
+      track("scan_completed", { platform: scanPlatform });
       location.href = body.url;
     } catch (cause) {
       scanError = controller.signal.aborted
-        ? 'The scan took longer than expected. Please try again — no account is needed.'
-        : 'We could not finish this scan. Please try again.';
+        ? "The scan took longer than expected. Please try again — no account is needed."
+        : "We could not finish this scan. Please try again.";
     } finally {
       clearTimeout(deadline);
       clearTimeout(slowNote);
@@ -143,7 +160,8 @@
 
   // The homepage's first free lesson; the course list until the manifest loads.
   $: firstFreeHref =
-    trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)?.href ?? "#courses";
+    trackSections.flatMap((t) => t.courses).find((c) => c.free && !c.comingSoon)
+      ?.href ?? "#courses";
   // Practice nudge: positions from the player's own games (Premium). Guests,
   // free and unconnected players are asked to connect; a scan older than
   // AUTO_RESCAN_DAYS is redone quietly in the background. Loaded lazily so the
@@ -151,7 +169,8 @@
   let gamesState: "unknown" | "unlinked" | "linked" = "unknown";
   let gamesCheckedFor: string | null = null;
   $: if (!$authLoading && !$currentUser) gamesState = "unlinked";
-  $: if ($currentUser && $tierState.loaded && !$isPremium) gamesState = "unlinked";
+  $: if ($currentUser && $tierState.loaded && !$isPremium)
+    gamesState = "unlinked";
   $: if ($currentUser && $isPremium && gamesCheckedFor !== $currentUser.id) {
     gamesCheckedFor = $currentUser.id;
     gamesState = "unknown";
@@ -168,7 +187,8 @@
   }
 
   // Guests never load a tier, so they're gated as soon as auth settles.
-  $: lessonsGated = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
+  $: lessonsGated =
+    !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
   function toggleTrack(id: string) {
     if (expandedTracks.has(id)) expandedTracks.delete(id);
     else expandedTracks.add(id);
@@ -196,7 +216,7 @@
     try {
       const res = await fetch("/lesson-catalog.json");
       if (!res.ok) throw new Error("tracks unavailable");
-      const catalog = await res.json() as TracksFile;
+      const catalog = (await res.json()) as TracksFile;
       const sections = buildTrackSections(catalog, true);
       trackSections = sections;
       // Collapsed by default, except the first track. A lesson's back link
@@ -204,7 +224,9 @@
       const initialTracks = new Set<string>();
       if (sections[0]) initialTracks.add(sections[0].id);
       if (typeof window !== "undefined" && window.location.hash) {
-        const requestedTrackId = decodeURIComponent(window.location.hash.slice(1));
+        const requestedTrackId = decodeURIComponent(
+          window.location.hash.slice(1),
+        );
         if (sections.some((section) => section.id === requestedTrackId)) {
           initialTracks.add(requestedTrackId);
         }
@@ -299,7 +321,12 @@
 
 <svelte:head>
   <!-- Start the course manifest download with the page, not after hydration. -->
-  <link rel="preload" href="/lesson-catalog.json" as="fetch" crossorigin="anonymous" />
+  <link
+    rel="preload"
+    href="/lesson-catalog.json"
+    as="fetch"
+    crossorigin="anonymous"
+  />
   <title>Interactive Chess Endgame Training | ConvertChess</title>
   <meta
     name="description"
@@ -328,50 +355,118 @@
         endgames really are.
       </p>
       <form class="scan-form" on:submit|preventDefault={startPublicScan}>
-        <div class="scan-platform" role="radiogroup" aria-label="Chess platform">
-          <button type="button" class:active={scanPlatform === 'lichess'} aria-pressed={scanPlatform === 'lichess'} on:click={() => scanPlatform = 'lichess'}>Lichess</button>
-          <button type="button" class:active={scanPlatform === 'chesscom'} aria-pressed={scanPlatform === 'chesscom'} on:click={() => scanPlatform = 'chesscom'}>Chess.com</button>
+        <div
+          class="scan-platform"
+          role="radiogroup"
+          aria-label="Chess platform"
+        >
+          <button
+            type="button"
+            class:active={scanPlatform === "lichess"}
+            aria-pressed={scanPlatform === "lichess"}
+            on:click={() => (scanPlatform = "lichess")}>Lichess</button
+          >
+          <button
+            type="button"
+            class:active={scanPlatform === "chesscom"}
+            aria-pressed={scanPlatform === "chesscom"}
+            on:click={() => (scanPlatform = "chesscom")}>Chess.com</button
+          >
         </div>
-        <label for="scan-username">Enter your Lichess or Chess.com username</label>
+        <label for="scan-username"
+          >Enter your Lichess or Chess.com username</label
+        >
         <div class="scan-row">
-          <input id="scan-username" bind:value={scanUsername} autocomplete="off" placeholder="Your public username" aria-describedby="scan-trust scan-error" />
-          <button type="submit" disabled={scanLoading}>{scanLoading ? 'Scanning…' : 'Scan my games'}</button>
+          <input
+            id="scan-username"
+            bind:value={scanUsername}
+            autocomplete="off"
+            placeholder="Your public username"
+            aria-describedby="scan-trust scan-error"
+          />
+          <button type="submit" disabled={scanLoading}
+            >{scanLoading ? "Scanning…" : "Scan my games"}</button
+          >
         </div>
-        <p id="scan-trust" class="scan-trust">No sign-up. We check up to 100 recent public games, show the verified wins you didn’t convert, and suggest which level exam to take.</p>
-        {#if scanLoading && scanSlow}<p class="scan-trust" role="status">Still checking public games. This can take up to about 35 seconds.</p>{/if}
-        {#if scanError}<p id="scan-error" class="scan-error" role="alert">{scanError}</p>{/if}
+        <p id="scan-trust" class="scan-trust">
+          No sign-up. We check up to 100 recent public games, show the verified
+          wins you didn’t convert, and suggest which level exam to take.
+        </p>
+        {#if scanLoading && scanSlow}<p class="scan-trust" role="status">
+            Still checking public games. This can take up to about 35 seconds.
+          </p>{/if}
+        {#if scanError}<p id="scan-error" class="scan-error" role="alert">
+            {scanError}
+          </p>{/if}
       </form>
       <nav class="hero-links" aria-label="Homepage shortcuts">
-        <a
-          class="hero-link hero-link-course"
-          href="/levels"
-          on:click={() => track("secondary_cta_clicked", { cta: "see_the_levels" })}
-          >See the endgame ladder</a
-        >
         {#if startedCourse}
           <a
             class="hero-link hero-link-practice"
             href={continueLearningHref}
-            on:click={() => track("secondary_cta_clicked", { cta: "continue_course" })}
+            on:click={() =>
+              track("secondary_cta_clicked", { cta: "continue_course" })}
             >Continue your course</a
           >
         {:else}
           <a
             class="hero-link hero-link-practice"
             href={firstFreeHref}
-            on:click={() => track("secondary_cta_clicked", { cta: "free_lesson" })}
+            on:click={() =>
+              track("secondary_cta_clicked", { cta: "free_lesson" })}
             >Try a free lesson</a
           >
         {/if}
         <a
           class="hero-link hero-link-info"
           href="/how-it-works"
-          on:click={() => track("secondary_cta_clicked", { cta: "how_it_works" })}
+          on:click={() =>
+            track("secondary_cta_clicked", { cta: "how_it_works" })}
           >How it works</a
         >
       </nav>
       {#if !startedCourse}<p class="hero-trust">No card required.</p>{/if}
     </div>
+  </section>
+
+  <section class="level-ladder" aria-labelledby="level-ladder-title">
+    <div class="ladder-heading">
+      <div>
+        <span class="ladder-kicker">Your endgame path</span>
+        <h2 id="level-ladder-title">Train. Test. Climb.</h2>
+      </div>
+      <a
+        href="/levels"
+        on:click={() =>
+          track("secondary_cta_clicked", { cta: "explore_all_levels" })}
+      >
+        Explore all levels <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div
+      class="ladder-scroll"
+      role="group"
+      aria-label="Endgame levels from 1000 to 2000 plus"
+    >
+      <ol class="ladder-track">
+        {#each LEVELS as level (level.id)}
+          <li class:exam-open={level.examLive}>
+            <a
+              href={`/levels#level-${level.id}`}
+              aria-label={`Level ${level.label}: ${level.name}${level.examLive ? ", exam open" : ""}`}
+            >
+              <span class="checkpoint" aria-hidden="true"></span>
+              <strong>{level.label}</strong>
+              <span class="level-name">{level.name}</span>
+              {#if level.examLive}<span class="level-state">Exam open</span
+                >{/if}
+            </a>
+          </li>
+        {/each}
+      </ol>
+    </div>
+    <p class="ladder-note">{LEVEL_DISCLAIMER}</p>
   </section>
 
   <!-- ── Courses ───────────────────────────────────────────────────────── -->
@@ -388,7 +483,9 @@
       {#each trackSections as t (t.id)}
         {@const expanded = expandedTracks.has(t.id)}
         {@const totalLessons = t.courses.length}
-        {@const freeCount = t.courses.filter((c) => c.free && !c.comingSoon).length}
+        {@const freeCount = t.courses.filter(
+          (c) => c.free && !c.comingSoon,
+        ).length}
         <div class="track-section" id={t.id}>
           <button
             type="button"
@@ -399,29 +496,34 @@
             <span class="track-chevron" class:open={expanded}>›</span>
             <h2 class="track-title">{t.title}</h2>
             <span class="track-count"
-              >{totalLessons} {totalLessons === 1 ? "lesson" : "lessons"}{#if lessonsGated && freeCount}<span class="track-free">{" · "}{freeCount} free</span>{/if}</span
+              >{totalLessons}
+              {totalLessons === 1
+                ? "lesson"
+                : "lessons"}{#if lessonsGated && freeCount}<span
+                  class="track-free">{" · "}{freeCount} free</span
+                >{/if}</span
             >
           </button>
           <div class="courses-grid" hidden={!expanded}>
-              {#each t.courses as c (c.id)}
-                <CourseCard
-                  title={c.title}
-                  description={c.description}
-                  startFen={c.startFen}
-                  linesTotal={1}
-                  linesLearned={c.completed ? 1 : 0}
-                  progressLabel={c.comingSoon
-                    ? "Planned lesson"
-                    : c.completed
-                      ? "Lesson complete"
-                      : "Lesson"}
-                  completed={c.completed}
-                  href={c.href}
-                  ctaLabel={c.ctaLabel}
-                  comingSoon={c.comingSoon}
-                  locked={!c.comingSoon && !c.free && lessonsGated}
-                />
-              {/each}
+            {#each t.courses as c (c.id)}
+              <CourseCard
+                title={c.title}
+                description={c.description}
+                startFen={c.startFen}
+                linesTotal={1}
+                linesLearned={c.completed ? 1 : 0}
+                progressLabel={c.comingSoon
+                  ? "Planned lesson"
+                  : c.completed
+                    ? "Lesson complete"
+                    : "Lesson"}
+                completed={c.completed}
+                href={c.href}
+                ctaLabel={c.ctaLabel}
+                comingSoon={c.comingSoon}
+                locked={!c.comingSoon && !c.free && lessonsGated}
+              />
+            {/each}
           </div>
         </div>
       {/each}
@@ -462,10 +564,15 @@
       {/if}
     </div>
     {#if gamesState === "unlinked"}
-      <a class="games-nudge" href="/profile#your-games" on:click={() => track("my_games_promo_clicked", { source: "home" })}>
+      <a
+        class="games-nudge"
+        href="/profile#your-games"
+        on:click={() => track("my_games_promo_clicked", { source: "home" })}
+      >
         <span>
           <strong>Replay the endgames you let slip.</strong>
-          Connect your Lichess or Chess.com account and they turn up here as rounds to win back, rescanned every 3 days.
+          Connect your Lichess or Chess.com account and they turn up here as rounds
+          to win back, rescanned every 3 days.
           {#if !$isPremium}<span class="games-nudge-tag">Premium</span>{/if}
         </span>
         <span class="games-nudge-go">Connect →</span>
@@ -512,7 +619,7 @@
   }
 
   .hero {
-    padding: clamp(26px, 4vw, 44px) 0 24px;
+    padding: clamp(26px, 4vw, 44px) 0 20px;
     display: flex;
     justify-content: center;
   }
@@ -548,34 +655,115 @@
     font-size: 1rem;
     line-height: 1.55;
   }
-  .scan-form { width:min(100%,650px); margin:22px auto 0; padding:16px; text-align:left; border:1px solid #315a39; border-radius:14px; background:#111812; box-sizing:border-box; }
-  .scan-form label { display:block; margin:10px 0 7px; color:#e9f5eb; font-size:.82rem; font-weight:850; }
-  .scan-platform { display:inline-flex; gap:3px; padding:3px; border:1px solid #343832; border-radius:9px; background:#0c0e0c; }
-  .scan-platform button { border:0; border-radius:6px; padding:7px 12px; color:#989b94; background:transparent; font:inherit; font-size:.78rem; font-weight:800; cursor:pointer; }
-  .scan-platform button.active { color:#07140a; background:#62db84; }
-  .scan-row { display:flex; gap:8px; }
-  .scan-row input { min-width:0; flex:1; border:1px solid #41453e; border-radius:9px; padding:12px; color:#fff; background:#090b09; font:inherit; }
-  .scan-row input:focus { outline:2px solid #62db84; outline-offset:1px; }
-  .scan-row button { flex:0 0 auto; border:0; border-radius:9px; padding:0 17px; color:#07140a; background:#62db84; font:inherit; font-weight:900; cursor:pointer; }
-  .scan-row button:disabled { opacity:.6; cursor:wait; }
-  .scan-trust,.scan-error { margin:9px 0 0!important; font-size:.75rem!important; line-height:1.4!important; }
-  .scan-trust { color:#81867e!important; }.scan-error { color:#ff9c9c!important; }
+  .scan-form {
+    width: min(100%, 650px);
+    margin: 22px auto 0;
+    padding: 16px;
+    text-align: left;
+    border: 1px solid #315a39;
+    border-radius: 14px;
+    background: #111812;
+    box-sizing: border-box;
+  }
+  .scan-form label {
+    display: block;
+    margin: 10px 0 7px;
+    color: #e9f5eb;
+    font-size: 0.82rem;
+    font-weight: 850;
+  }
+  .scan-platform {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid #343832;
+    border-radius: 9px;
+    background: #0c0e0c;
+  }
+  .scan-platform button {
+    border: 0;
+    border-radius: 6px;
+    padding: 7px 12px;
+    color: #989b94;
+    background: transparent;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .scan-platform button.active {
+    color: #07140a;
+    background: #62db84;
+  }
+  .scan-row {
+    display: flex;
+    gap: 8px;
+  }
+  .scan-row input {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #41453e;
+    border-radius: 9px;
+    padding: 12px;
+    color: #fff;
+    background: #090b09;
+    font: inherit;
+  }
+  .scan-row input:focus {
+    outline: 2px solid #62db84;
+    outline-offset: 1px;
+  }
+  .scan-row button {
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 9px;
+    padding: 0 17px;
+    color: #07140a;
+    background: #62db84;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .scan-row button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .scan-trust,
+  .scan-error {
+    margin: 9px 0 0 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+  }
+  .scan-trust {
+    color: #81867e !important;
+  }
+  .scan-error {
+    color: #ff9c9c !important;
+  }
   @media (max-width: 520px) {
-    .scan-row { flex-direction:column; }
-    .scan-row button { min-height:46px; }
+    .scan-row {
+      flex-direction: column;
+    }
+    .scan-row button {
+      min-height: 46px;
+    }
     .hero-link {
       flex-basis: 100%;
     }
   }
   .hero-links {
-    width: min(100%, 620px);
+    width: min(100%, 420px);
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 8px;
     margin: 28px auto 0;
   }
-  .hero-trust { margin: 12px 0 0 !important; color: #77736c !important; font-size: 0.78rem !important; }
+  .hero-trust {
+    margin: 12px 0 0 !important;
+    color: #77736c !important;
+    font-size: 0.78rem !important;
+  }
   .hero-link {
     flex: 1 1 0;
     display: inline-flex;
@@ -597,16 +785,6 @@
     outline: 2px solid currentColor;
     outline-offset: 3px;
   }
-  .hero-link-course {
-    color: #e5f8e9;
-    border-color: #326a40;
-    background: #17241a;
-  }
-  .hero-link-course:hover {
-    color: #ffffff;
-    border-color: #4f965f;
-    background: #1d3021;
-  }
   .hero-link-practice {
     color: #f7e4d3;
     border-color: #805027;
@@ -626,6 +804,163 @@
     color: #f2f0ec;
     border-color: #666760;
     background: #20211e;
+  }
+
+  /* ── Endgame ladder ─────────────────────────────────────────────────── */
+  .level-ladder {
+    width: 100%;
+    margin: 0 auto 20px;
+    padding: 24px 6px 18px;
+    border-top: 1px solid #242722;
+    border-bottom: 1px solid #242722;
+    box-sizing: border-box;
+  }
+  .ladder-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 0 10px 24px;
+  }
+  .ladder-kicker {
+    display: block;
+    margin-bottom: 4px;
+    color: #62db84;
+    font-size: 0.68rem;
+    font-weight: 850;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .ladder-heading h2 {
+    margin: 0;
+    color: #f5f3ee;
+    font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+  .ladder-heading > a {
+    flex: 0 0 auto;
+    padding-bottom: 2px;
+    color: #aeb2aa;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .ladder-heading > a:hover {
+    color: #ffffff;
+  }
+  .ladder-heading > a span {
+    color: #65f58c;
+  }
+  .ladder-scroll {
+    overflow-x: auto;
+    padding: 3px 4px 9px;
+    scrollbar-width: thin;
+    scrollbar-color: #343a34 transparent;
+  }
+  .ladder-track {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(100px, 1fr));
+    min-width: 680px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ladder-track::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 8px;
+    left: calc(100% / 12);
+    right: calc(100% / 12);
+    height: 1px;
+    background: linear-gradient(90deg, #285f37, #62db84 50%, #285f37);
+    box-shadow: 0 0 8px rgba(98, 219, 132, 0.28);
+  }
+  .ladder-track li {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+  .ladder-track li a {
+    display: flex;
+    min-height: 92px;
+    align-items: center;
+    flex-direction: column;
+    padding: 0 7px;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+  }
+  .checkpoint {
+    width: 13px;
+    height: 13px;
+    margin: 1px 0 13px;
+    border: 1px solid #a3ffba;
+    border-radius: 50%;
+    background: #65f58c;
+    box-shadow:
+      0 0 0 4px #0b130d,
+      0 0 9px rgba(101, 245, 140, 0.82);
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+  .ladder-track a:hover .checkpoint,
+  .ladder-track a:focus-visible .checkpoint {
+    transform: scale(1.18);
+    box-shadow:
+      0 0 0 4px #0b130d,
+      0 0 14px rgba(101, 245, 140, 1);
+  }
+  .ladder-track a:focus-visible {
+    border-radius: 8px;
+    outline: 2px solid #62db84;
+    outline-offset: 2px;
+  }
+  .ladder-track strong {
+    color: #f2f4ef;
+    font-size: 1.08rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+  }
+  .level-name {
+    max-width: 16ch;
+    margin-top: 3px;
+    color: #898d86;
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+  .level-state {
+    margin-top: 6px;
+    padding: 2px 7px;
+    border: 1px solid rgba(101, 245, 140, 0.36);
+    border-radius: 999px;
+    color: #8cf3a7;
+    background: rgba(101, 245, 140, 0.07);
+    font-size: 0.58rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .exam-open .checkpoint {
+    width: 15px;
+    height: 15px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    background: #a0ffb9;
+    box-shadow:
+      0 0 0 5px #0b130d,
+      0 0 16px rgba(101, 245, 140, 0.95);
+  }
+  .ladder-note {
+    margin: 8px 10px 0;
+    color: #666b64;
+    font-size: 0.67rem;
+    line-height: 1.4;
+    text-align: center;
   }
 
   /* ── Courses ─────────────────────────────────────────────────────────── */
@@ -683,7 +1018,10 @@
     font-weight: 700;
     color: #6f6c66;
   }
-  .track-free { color: #77d45f; font-weight: 700; }
+  .track-free {
+    color: #77d45f;
+    font-weight: 700;
+  }
   .courses-grid {
     display: flex;
     flex-wrap: wrap;
@@ -874,7 +1212,11 @@
     padding: 14px 18px;
     border: 1px solid #2a2928;
     border-radius: 14px;
-    background: linear-gradient(145deg, rgba(24, 23, 20, 0.96), rgba(15, 15, 13, 0.98));
+    background: linear-gradient(
+      145deg,
+      rgba(24, 23, 20, 0.96),
+      rgba(15, 15, 13, 0.98)
+    );
     color: #b5b1a8;
     font-size: 0.88rem;
     line-height: 1.45;
@@ -916,7 +1258,6 @@
     }
   }
 
-
   /* Phones: tighter spacing everywhere, but the headline stays the
      biggest thing on the first screen. */
   @media (max-width: 640px) {
@@ -944,6 +1285,26 @@
       font-size: 0.8rem;
       line-height: 1.15;
       text-align: center;
+    }
+    .level-ladder {
+      margin-bottom: 12px;
+      padding: 20px 0 14px;
+    }
+    .ladder-heading {
+      align-items: flex-start;
+      margin: 0 2px 20px;
+    }
+    .ladder-heading > a {
+      padding-top: 4px;
+    }
+    .ladder-scroll {
+      margin-right: -16px;
+      padding-right: 16px;
+    }
+    .ladder-note {
+      margin-right: 2px;
+      margin-left: 2px;
+      text-align: left;
     }
     .courses,
     .arcade {
