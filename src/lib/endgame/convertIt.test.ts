@@ -181,8 +181,10 @@ describe('static/convert-it-pool.json (the shipped pool)', () => {
   it('every entry has legal-looking fen/preFen strings and a numeric startCp', () => {
     for (const entry of pool) {
       expect(entry.fen.split(' ')).toHaveLength(6);
-      expect(entry.preFen.split(' ')).toHaveLength(6);
-      expect(entry.preFen.split(' ')[1]).toBe('b'); // opens with the defender to move
+      if (entry.preFen !== null) {
+        expect(entry.preFen.split(' ')).toHaveLength(6);
+        expect(entry.preFen.split(' ')[1]).toBe('b'); // opens with the defender to move
+      }
       expect(typeof entry.startCp === 'number' || entry.startCp === null).toBe(true);
     }
   });

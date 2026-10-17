@@ -316,17 +316,14 @@ def verify_candidate(engine, fen: str, archetype: str, allow_flip_synthesis: boo
 
     # White to move — only reached for the curated-study source, where a
     # real "one ply earlier, Black to move" state isn't available. The
-    # flipped-turn FEN is used only as a low-stakes fallback board on the
-    # client (see startRound's openingApplied fallback) — not depended on
-    # as a literal reachable position for the primary flow.
+    # round starts directly on fen; no preFen is fabricated by flipping
+    # the turn (that produced a position nobody ever played a move to
+    # reach, and nothing verified it held up).
     if not allow_flip_synthesis:
         return None
-    pre_board = board.copy()
-    pre_board.turn = chess.BLACK
-    pre_fen = pre_board.fen() if not pre_board.is_check() else fen
     difficulty, time_limit, move_cap = difficulty_and_budget(ev, band)
     return {
-        "type": archetype, "fen": fen, "preFen": pre_fen, "startCp": ev["whiteCp"],
+        "type": archetype, "fen": fen, "preFen": None, "startCp": ev["whiteCp"],
         "difficulty": difficulty, "timeLimitSecs": time_limit, "moveCap": move_cap,
     }
 

@@ -134,14 +134,14 @@ export function pickRoundOrder(count: number, types: ConvertType[] = CONVERT_TYP
 export interface ConvertPoolEntry {
   id: string;
   type: ConvertType;
-  // White-to-move position after the defender's own verified best reply
-  // — used only as a fallback board if applying that opening move live
-  // ever fails (see startRound's openingApplied fallback in +page.svelte).
+  // White-to-move position the round starts on.
   fen: string;
-  // Black-to-move position — what the round actually opens with; the
-  // live app plays the defender's real opening move from here before
-  // handing control to the player.
-  preFen: string;
+  // Black-to-move position one ply before fen, when a real earlier ply
+  // exists (mined entries) — the live app plays the defender's actual
+  // best reply from here before handing control to the player. Null for
+  // curated-study entries, which have no real earlier ply to offer; the
+  // round starts directly on fen for those.
+  preFen: string | null;
   // White-positive centipawns (or the ±100000-scale tablebase sentinel)
   // this entry was verified at — surfaced for diagnostics/the eval pill,
   // not re-checked at runtime (verification already happened offline,
@@ -159,7 +159,7 @@ export interface ConvertPoolEntry {
 export interface GeneratedConvertPosition {
   fen: string;
   playerColor: 'white';
-  preFen: string;
+  preFen: string | null;
 }
 
 export interface ValidatedConvertPosition extends GeneratedConvertPosition {
@@ -191,6 +191,22 @@ export function moveLostWinningAdvantage(
 ): boolean {
   if (beforeCp === null || afterCp === null || afterCp >= winningFloorCp) return false;
   return beforeCp >= winningFloorCp || (beforeCp > 0 && afterCp <= 0);
+}
+
+// Still-winning floor, White's (the player's) POV. Below this the round
+// ends immediately as a failed conversion — "eval slipping below a
+// threshold... ends the round" per spec, so a round can't limp on for
+// dozens more moves after the advantage is already gone.
+export const STILL_WINNING_CP = 100;
+
+// Whether the defender's computed opening move (from preFen) should
+// actually be applied before handing control to the player. A null
+// attackerCp means no eval was available (e.g. engine hiccup) and the
+// move is applied anyway; a known eval below STILL_WINNING_CP means the
+// opening move itself already erased the win, so the round must not
+// start there — startRound's fallback loads fen directly instead.
+export function shouldPlayOpening(attackerCp: number | null): boolean {
+  return attackerCp === null || attackerCp >= STILL_WINNING_CP;
 }
 
 // Even the easiest accepted entry for an archetype still gets picked

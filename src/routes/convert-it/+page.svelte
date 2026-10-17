@@ -37,6 +37,8 @@
     pickFromPool,
     computeConvertRoundScore,
     moveLostWinningAdvantage,
+    shouldPlayOpening,
+    STILL_WINNING_CP,
     type ConvertType,
     type ConvertPoolEntry,
   } from '$lib/endgame/convertIt';
@@ -58,11 +60,6 @@
   // sorted into an ascending difficulty curve rather than fully shuffled.
   let roundOrder: ConvertType[] = [];
   let recentPoolIds: string[] = [];
-  // Still-winning floor, White's (the player's) POV. Below this the round
-  // ends immediately as a failed conversion — "eval slipping below a
-  // threshold... ends the round" per spec, so a round can't limp on for
-  // dozens more moves after the advantage is already gone.
-  const STILL_WINNING_CP = 100;
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
   // the cp axis with real centipawns but aren't real material — dividing
   // one by 100 and calling it "pawns" is the same mistake as the tablebase
@@ -493,8 +490,11 @@
     let openingApplied = false;
     if (preFen && (round.openingUci || stockfish)) {
       try {
-        const openingUci = round.openingUci
-          ?? (await getDefenderMove(preFen, stockfish!, { movetimeMs: 500 })).uci;
+        let openingUci = round.openingUci;
+        if (!openingUci) {
+          const result = await getDefenderMove(preFen, stockfish!, { movetimeMs: 500 });
+          if (shouldPlayOpening(result.attackerCp)) openingUci = result.uci;
+        }
         if (openingUci) {
           const from = openingUci.slice(0, 2);
           const to = openingUci.slice(2, 4);
