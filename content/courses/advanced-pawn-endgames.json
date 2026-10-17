@@ -1677,6 +1677,7 @@
       "distinctnessNote": "Example 3, Black to move: White has the opposition and Black is in zugzwang. Black goes to f6, White invades on the other side with Kd5 and wins the queenside pawns.",
       "startFen": "8/8/1p3k2/1Pp3p1/2P1K1P1/8/8/8 w - - 1 2",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -1779,7 +1780,13 @@
           "fenBefore": "8/8/1K6/1Pp1k1p1/2P3P1/8/8/8 w - - 1 5",
           "fenAfter": "8/8/8/1PK1k1p1/2P3P1/8/8/8 b - - 0 5",
           "acceptedMoves": [
-            "b6c5"
+            "b6a7",
+            "b6b7",
+            "b6c7",
+            "b6c6",
+            "b6c5",
+            "b6a5",
+            "b6a6"
           ],
           "coachText": "Black’s king is heading for your kingside pawns.\n\nIgnore it, and take c5 as well.\n\nPlay Kxc5.",
           "visuals": {
@@ -1808,7 +1815,13 @@
           "fenBefore": "8/8/8/1PK3p1/2P2kP1/8/8/8 w - - 1 6",
           "fenAfter": "8/8/1P6/2K3p1/2P2kP1/8/8/8 b - - 0 6",
           "acceptedMoves": [
-            "b5b6"
+            "b5b6",
+            "c5b6",
+            "c5c6",
+            "c5d6",
+            "c5d5",
+            "c5d4",
+            "c5b4"
           ],
           "coachText": "Black’s king attacks g4, but your b-pawn is free and far faster.\n\nPlay b6.",
           "visuals": {
@@ -1844,7 +1857,12 @@
           "fenBefore": "8/8/1P6/2K3p1/2P3P1/4k3/8/8 w - - 1 7",
           "fenAfter": "8/1P6/8/2K3p1/2P3P1/4k3/8/8 b - - 0 7",
           "acceptedMoves": [
-            "b6b7"
+            "b6b7",
+            "c5c6",
+            "c5d6",
+            "c5d5",
+            "c5b4",
+            "c5b5"
           ],
           "coachText": "Black’s king is nowhere near the b-pawn.\n\nKeep pushing.\n\nPlay b7.",
           "visuals": {
@@ -1873,7 +1891,17 @@
           "fenBefore": "8/1P6/8/2K3p1/2P3P1/8/3k4/8 w - - 1 8",
           "fenAfter": "1Q6/8/8/2K3p1/2P3P1/8/3k4/8 b - - 0 8",
           "acceptedMoves": [
-            "b7b8q"
+            "b7b8n",
+            "b7b8b",
+            "b7b8r",
+            "b7b8q",
+            "c5b6",
+            "c5c6",
+            "c5d6",
+            "c5d5",
+            "c5d4",
+            "c5b4",
+            "c5b5"
           ],
           "coachText": "Promote.\n\nPlay b8=Q.",
           "visuals": {
@@ -2324,6 +2352,7 @@
       "distinctnessNote": "Example 3, the correct idea: anticipate ...Ke5. Kd3 lets White meet it with Ke3, restoring the opposition, and the position repeats.",
       "startFen": "8/8/1p2k3/1Pp3p1/2P1K1P1/8/8/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
@@ -2468,6 +2497,7 @@
       "distinctnessNote": "Example 4: the h4 pawn is attacked. h5 passes the move, so Black is in zugzwang; after ...Kf6, Kd5 invades and White promotes.",
       "startFen": "8/8/1p2k2p/1Pp3p1/2P1K1PP/8/8/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -2728,6 +2758,7 @@
       "distinctnessNote": "Example 5: the h-pawn starts on h2, a reserve tempo. h3 passes the move, Black gives way with ...Kf6, and Kd5 wins the queenside pawns.",
       "startFen": "8/8/1p2k2p/1Pp3p1/2P1K1P1/8/7P/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -2979,7 +3010,7 @@
       "id": "outflank-round-8",
       "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
-      "distinctnessNote": "Final example: White looks winning, but walking straight in with Kd6 and c7+ ends in stalemate on Kc6.",
+      "distinctnessNote": "Final example: walking in with Kd6 and c7+ still wins; only supporting the pawn with Kc6 stalemates.",
       "startFen": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -2994,7 +3025,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.\n\nIt looks completely winning.\n\nTest the direct approach first.\n\nPlay Kd6.",
+          "coachText": "A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.\n\nIt looks completely winning.\n\nWalk straight in and see where the trap is.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -3052,7 +3083,7 @@
           "acceptedMoves": [
             "d6c6"
           ],
-          "coachText": "Black’s king stepped back in front of the pawn.\n\nSupport the pawn with your king.\n\nPlay Kc6.",
+          "coachText": "Black’s king stepped back in front of the pawn.\n\nSupporting the pawn with Kc6 looks natural, so test it.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -3065,7 +3096,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, and the b6 pawn cannot move because your b5 pawn stands right in front of it.",
+      "completionText": "Stalemate: a draw.\n\nKd6 and c7+ were fine: after ...Kc8 you could still win with Ke7, Ke6, Ke5 or Kd5.\n\nOnly Kc6 threw the win away, because it took Black’s king’s last square while the b6 pawn is blocked.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 8,
       "sequenceCount": 12,
@@ -3077,7 +3108,7 @@
       "id": "outflank-round-9",
       "name": "Outflanking the King",
       "techniqueSummary": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
-      "distinctnessNote": "Final example: entering from the side with Ke6 and Ke7 makes no progress; Black shuffles between c7 and c8, and it ends in the same stalemate.",
+      "distinctnessNote": "Final example: entering from the side is slow but still winning; again only the final Kc6 stalemates.",
       "startFen": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -3150,7 +3181,7 @@
           "acceptedMoves": [
             "e7d6"
           ],
-          "coachText": "Black went back to c8.\n\nIt can shuffle between c8 and c7 like this for ever, because you are making no progress.\n\nPlay Kd6.",
+          "coachText": "Black went back to c8.\n\nGoing round this way is slow, but it still wins.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -3208,7 +3239,7 @@
           "acceptedMoves": [
             "d6c6"
           ],
-          "coachText": "Black’s king stepped back in front of the pawn.\n\nSupport the pawn with your king.\n\nPlay Kc6.",
+          "coachText": "Black’s king stepped back in front of the pawn.\n\nSupporting the pawn with Kc6 looks natural, so test it.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -3221,7 +3252,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The same stalemate.\n\nYour own c6 pawn is in the way: it stands on the square your king needs to reach the b6 pawn.",
+      "completionText": "The same stalemate.\n\nEvery move before Kc6 still won.\n\nKc6 is the one move that stalemates: it takes Black’s king’s last square while the b6 pawn is blocked.",
       "sequenceId": "outflank-round-1",
       "sequenceIndex": 9,
       "sequenceCount": 12,
@@ -6129,7 +6160,7 @@
       "id": "king-sixth-4",
       "name": "The Sixth-Rank Rule",
       "techniqueSummary": "A king on the sixth rank ahead of its pawn wins whoever is to move, unless it is a rook pawn; with a knight pawn, beware of stalemate.",
-      "distinctnessNote": "Example 4, experiment: with a knight pawn, Kc6 lets Black run to a7 and a8; after b6+, Kc7 is stalemate.",
+      "distinctnessNote": "Example 4, experiment: with a knight pawn, pushing b6+ too early throws the win away. After Kc6 Ka7 only Kc7! wins; after b6+ Ka8 every White move draws.",
       "startFen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -6180,7 +6211,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Black’s king ran toward the corner.\n\nPush with check, to drive it further in.\n\nPlay b6+.",
+          "coachText": "Black’s king ran toward the corner.\n\nPushing with check looks natural, so test it.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -6222,7 +6253,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move and is not in check.\n\nYour king on the c-file boxed it in too tightly.",
+      "completionText": "Stalemate: a draw.\n\nThe real mistake came one move earlier: b6+ drove Black’s king into the corner, and from there every White move only draws.\n\nAfter Kc6 Ka7, Kc7! (keeping the pawn on b5) still wins.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 4,
       "sequenceCount": 8,
@@ -6234,7 +6265,7 @@
       "id": "king-sixth-5",
       "name": "The Sixth-Rank Rule",
       "techniqueSummary": "A king on the sixth rank ahead of its pawn wins whoever is to move, unless it is a rook pawn; with a knight pawn, beware of stalemate.",
-      "distinctnessNote": "Example 4, experiment: the other try after Kc6 Ka7 b6+ Ka8 is b7+ Kb8, but Kb6 is stalemate too.",
+      "distinctnessNote": "Example 5, experiment: after Kc6 Ka7 b6+ Ka8 the other try, b7+ Kb8 Kb6, is stalemate too; the win was already gone after b6+.",
       "startFen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -6278,7 +6309,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Black’s king ran toward the corner again.\n\nPush with check.\n\nPlay b6+.",
+          "coachText": "Black’s king ran toward the corner again.\n\nPushing with check looks natural, so test it.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -6349,7 +6380,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate again.\n\nWith your king on the c-file, you box Black’s king in too tightly, whichever way you push.",
+      "completionText": "Stalemate again.\n\nOnce the pawn reached b6 with Black’s king in the corner, the win was already gone, whichever way you push.\n\nKeep the pawn back and use your king first: after Kc6 Ka7, Kc7! wins.",
       "sequenceId": "king-sixth-1",
       "sequenceIndex": 5,
       "sequenceCount": 8,
@@ -8284,9 +8315,10 @@
       "id": "corresponding-squares-6",
       "name": "Corresponding Squares",
       "techniqueSummary": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
-      "distinctnessNote": "Kd2 waits on the second rank with access to e3. Black plays Kd5 too early; Ke3 reverses the zugzwang, White wins e4 and queens.",
+      "distinctnessNote": "Kd2 waits on the second rank with access to e3. Black’s …Kd5 is a mistake (…Kd6 draws); Ke3 then reverses the zugzwang, White wins e4 and queens.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
@@ -8585,7 +8617,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nYou kept access to e3 and stepped onto it only after Black took d5.\n\nBlack then had to leave d5, and e4 fell.",
+      "completionText": "You win, but only because Black went wrong: …Kd5 stepped onto d5 too early.\n\nWith …Kd6 (later in this lesson) Black holds the draw.\n\nYou kept access to e3 and stepped onto it only after Black took d5, so Black had to leave d5 and e4 fell.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 6,
       "sequenceCount": 9,
@@ -8598,6 +8630,7 @@
       "distinctnessNote": "After Kd2, Black goes to f6: a huge mistake. After Ke3 Black can no longer reach d5, so e4 falls.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
@@ -8902,7 +8935,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win.\n\nBlack gave up access to d5, so you could step onto e3 straight away and Black had no answer.",
+      "completionText": "You win, thanks to Black’s mistake.\n\n…Kf6 gave up access to d5, so you could step onto e3 at once and Black had no answer.\n\nWith correct defence (…Kd6) this position is a draw.",
       "sequenceId": "corresponding-squares-1",
       "sequenceIndex": 7,
       "sequenceCount": 9,
@@ -8915,6 +8948,7 @@
       "distinctnessNote": "Correct play from both sides: Kd2 Kd6! Ke2! Ke6, and the kings repeat. Neither side steps onto its square first; draw by threefold repetition.",
       "startFen": "8/8/4k2p/p5pP/Pp1Pp1P1/1P6/4K3/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
@@ -13024,6 +13058,7 @@
       "distinctnessNote": "Example 1: White already has an outside a-pawn. Pushing it drags Black’s king to the queenside, and White’s king takes e5 and g6 and queens the g-pawn.",
       "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -13126,7 +13161,14 @@
           "fenBefore": "8/8/Pk4p1/4K1Pp/7P/8/8/8 w - - 1 4",
           "fenAfter": "8/8/Pk3Kp1/6Pp/7P/8/8/8 b - - 2 4",
           "acceptedMoves": [
-            "e5f6"
+            "a6a7",
+            "e5d6",
+            "e5e6",
+            "e5f6",
+            "e5f4",
+            "e5e4",
+            "e5d4",
+            "e5d5"
           ],
           "coachText": "Black’s king is about to take the a-pawn, but that leaves it on the edge of the board, far from the kingside.\n\nLet the a-pawn go: it has already done its job.\n\nGo for the kingside pawns instead.\n\nPlay Kf6.",
           "visuals": {
@@ -13161,7 +13203,12 @@
           "fenBefore": "8/8/k4Kp1/6Pp/7P/8/8/8 w - - 0 5",
           "fenAfter": "8/8/k5K1/6Pp/7P/8/8/8 b - - 0 5",
           "acceptedMoves": [
-            "f6g6"
+            "f6e7",
+            "f6f7",
+            "f6g7",
+            "f6g6",
+            "f6e5",
+            "f6e6"
           ],
           "coachText": "Black’s king took the a-pawn, on the far edge of the board.\n\nNothing defends g6, so collect it.\n\nPlay Kxg6.",
           "visuals": {
@@ -13190,7 +13237,13 @@
           "fenBefore": "8/8/6K1/1k4Pp/7P/8/8/8 w - - 1 6",
           "fenAfter": "8/5K2/8/1k4Pp/7P/8/8/8 b - - 2 6",
           "acceptedMoves": [
-            "g6f7"
+            "g6f7",
+            "g6g7",
+            "g6h7",
+            "g6h6",
+            "g6h5",
+            "g6f5",
+            "g6f6"
           ],
           "coachText": "Black’s king is starting the long trip back.\n\nYour king on g6 is standing in front of your own g-pawn, so step aside.\n\nFrom f7 it also guards the pawn’s path.\n\nPlay Kf7.",
           "visuals": {
@@ -13226,6 +13279,14 @@
           "fenBefore": "8/5K2/8/2k3Pp/7P/8/8/8 w - - 3 7",
           "fenAfter": "8/5K2/6P1/2k4p/7P/8/8/8 b - - 0 7",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7g6",
+            "f7f6",
+            "f7e6",
+            "f7e7",
             "g5g6"
           ],
           "coachText": "Black’s king is still on the c-file, far too far away to catch the g-pawn.\n\nPush.\n\nPlay g6.",
@@ -13255,6 +13316,12 @@
           "fenBefore": "8/5K2/6P1/3k3p/7P/8/8/8 w - - 1 8",
           "fenAfter": "8/5KP1/8/3k3p/7P/8/8/8 b - - 0 8",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7f6",
+            "f7e7",
             "g6g7"
           ],
           "coachText": "Your king on f7 guards g7 and g8, so the pawn walks in.\n\nPlay g7.",
@@ -13284,6 +13351,13 @@
           "fenBefore": "8/5KP1/8/4k2p/7P/8/8/8 w - - 1 9",
           "fenAfter": "6Q1/5K2/8/4k2p/7P/8/8/8 b - - 0 9",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g6",
+            "f7e7",
+            "g7g8n",
+            "g7g8r",
             "g7g8q"
           ],
           "coachText": "Black’s king arrives much too late.\n\nPromote.\n\nPlay g8=Q.",
@@ -13312,6 +13386,7 @@
       "distinctnessNote": "Example 2: b5 forces axb5, and axb5 leaves White with an outside b-pawn. It drags Black’s king to b6 while White wins e5 and g6.",
       "startFen": "8/8/p3k1p1/4p1Pp/PP2K2P/8/8/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -13437,7 +13512,13 @@
           "fenBefore": "8/8/1k4p1/4K1Pp/7P/8/8/8 w - - 0 5",
           "fenAfter": "8/8/1k3Kp1/6Pp/7P/8/8/8 b - - 1 5",
           "acceptedMoves": [
-            "e5f6"
+            "e5d6",
+            "e5e6",
+            "e5f6",
+            "e5f4",
+            "e5e4",
+            "e5d4",
+            "e5d5"
           ],
           "coachText": "Black’s king took the b-pawn, but now it is stranded on the queenside.\n\nHead for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
@@ -13466,7 +13547,12 @@
           "fenBefore": "8/8/2k2Kp1/6Pp/7P/8/8/8 w - - 2 6",
           "fenAfter": "8/8/2k3K1/6Pp/7P/8/8/8 b - - 0 6",
           "acceptedMoves": [
-            "f6g6"
+            "f6e7",
+            "f6f7",
+            "f6g7",
+            "f6g6",
+            "f6e5",
+            "f6e6"
           ],
           "coachText": "Black’s king is far too far away to defend g6.\n\nTake it.\n\nPlay Kxg6.",
           "visuals": {
@@ -13495,7 +13581,13 @@
           "fenBefore": "8/8/6K1/3k2Pp/7P/8/8/8 w - - 1 7",
           "fenAfter": "8/5K2/8/3k2Pp/7P/8/8/8 b - - 2 7",
           "acceptedMoves": [
-            "g6f7"
+            "g6f7",
+            "g6g7",
+            "g6h7",
+            "g6h6",
+            "g6h5",
+            "g6f5",
+            "g6f6"
           ],
           "coachText": "Your king stands in front of your g-pawn, so step aside to f7.\n\nFrom there it also guards the pawn’s path.\n\nPlay Kf7.",
           "visuals": {
@@ -13531,6 +13623,14 @@
           "fenBefore": "8/5K2/8/6Pp/2k4P/8/8/8 w - - 3 8",
           "fenAfter": "8/5K2/6P1/7p/2k4P/8/8/8 b - - 0 8",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7g6",
+            "f7f6",
+            "f7e6",
+            "f7e7",
             "g5g6"
           ],
           "coachText": "Black’s king cannot get back in time.\n\nPush.\n\nPlay g6.",
@@ -13560,6 +13660,12 @@
           "fenBefore": "8/5K2/6P1/3k3p/7P/8/8/8 w - - 1 9",
           "fenAfter": "8/5KP1/8/3k3p/7P/8/8/8 b - - 0 9",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7f6",
+            "f7e7",
             "g6g7"
           ],
           "coachText": "Your king on f7 covers g7 and g8.\n\nPlay g7.",
@@ -13589,6 +13695,13 @@
           "fenBefore": "8/5KP1/8/4k2p/7P/8/8/8 w - - 1 10",
           "fenAfter": "6Q1/5K2/8/4k2p/7P/8/8/8 b - - 0 10",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g6",
+            "f7e7",
+            "g7g8n",
+            "g7g8r",
             "g7g8q"
           ],
           "coachText": "Black’s king is too late.\n\nPromote.\n\nPlay g8=Q.",
@@ -14114,6 +14227,7 @@
       "distinctnessNote": "Example 3, the fix: b3 first, so ...a4 no longer fixes both pawns. Then a3 and b4 create the outside passer, and White wins.",
       "startFen": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -14310,7 +14424,13 @@
           "fenBefore": "8/8/6p1/1k2K1Pp/7P/8/8/8 w - - 0 7",
           "fenAfter": "8/8/5Kp1/1k4Pp/7P/8/8/8 b - - 1 7",
           "acceptedMoves": [
-            "e5f6"
+            "e5d6",
+            "e5e6",
+            "e5f6",
+            "e5f4",
+            "e5e4",
+            "e5d4",
+            "e5d5"
           ],
           "coachText": "Black’s king took the bait, on the far side of the board.\n\nGo for the kingside pawns.\n\nPlay Kf6.",
           "visuals": {
@@ -14339,7 +14459,12 @@
           "fenBefore": "8/8/5Kp1/2k3Pp/7P/8/8/8 w - - 2 8",
           "fenAfter": "8/8/6K1/2k3Pp/7P/8/8/8 b - - 0 8",
           "acceptedMoves": [
-            "f6g6"
+            "f6e7",
+            "f6f7",
+            "f6g7",
+            "f6g6",
+            "f6e5",
+            "f6e6"
           ],
           "coachText": "Black’s king is far too far away to defend g6.\n\nTake it.\n\nPlay Kxg6.",
           "visuals": {
@@ -14368,7 +14493,13 @@
           "fenBefore": "8/8/6K1/6Pp/2k4P/8/8/8 w - - 1 9",
           "fenAfter": "8/5K2/8/6Pp/2k4P/8/8/8 b - - 2 9",
           "acceptedMoves": [
-            "g6f7"
+            "g6f7",
+            "g6g7",
+            "g6h7",
+            "g6h6",
+            "g6h5",
+            "g6f5",
+            "g6f6"
           ],
           "coachText": "Step aside so your g-pawn can run, with your king guarding its path.\n\nPlay Kf7.",
           "visuals": {
@@ -14404,6 +14535,13 @@
           "fenBefore": "8/5K2/8/3k2Pp/7P/8/8/8 w - - 3 10",
           "fenAfter": "8/5K2/6P1/3k3p/7P/8/8/8 b - - 0 10",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7g6",
+            "f7f6",
+            "f7e7",
             "g5g6"
           ],
           "coachText": "Your king guards g7 and g8, so nothing can stop the pawn.\n\nPlay g6.",
@@ -14433,6 +14571,10 @@
           "fenBefore": "8/5K2/6P1/4k2p/7P/8/8/8 w - - 1 11",
           "fenAfter": "8/5KP1/8/4k2p/7P/8/8/8 b - - 0 11",
           "acceptedMoves": [
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7e7",
             "g6g7"
           ],
           "coachText": "Keep going.\n\nPlay g7.",
@@ -14462,6 +14604,11 @@
           "fenBefore": "8/5KP1/8/5k1p/7P/8/8/8 w - - 1 12",
           "fenAfter": "6Q1/5K2/8/5k1p/7P/8/8/8 b - - 0 12",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7e7",
+            "g7g8r",
             "g7g8q"
           ],
           "coachText": "Black’s king is one step too slow.\n\nPromote.\n\nPlay g8=Q.",
@@ -14490,6 +14637,7 @@
       "distinctnessNote": "Example 4: c5+ sacrifices a pawn to deflect b6. White’s king takes c5 and c6, the a-pawn drags Black’s king to a5, and White wins the kingside race.",
       "startFen": "8/8/1ppk2p1/6Pp/P1PK3P/8/8/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
@@ -14644,7 +14792,12 @@
           "fenBefore": "8/8/2K3p1/k5Pp/7P/8/8/8 w - - 0 6",
           "fenAfter": "8/8/3K2p1/k5Pp/7P/8/8/8 b - - 1 6",
           "acceptedMoves": [
-            "c6d6"
+            "c6b7",
+            "c6c7",
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5"
           ],
           "coachText": "Black won the a-pawn as well, but only by pulling its king right over to a5.\n\nYour king has cleared the queenside and is much closer to the kingside.\n\nRace over.\n\nPlay Kd6.",
           "visuals": {
@@ -14679,7 +14832,12 @@
           "fenBefore": "8/8/3K2p1/1k4Pp/7P/8/8/8 w - - 2 7",
           "fenAfter": "8/8/4K1p1/1k4Pp/7P/8/8/8 b - - 3 7",
           "acceptedMoves": [
-            "d6e6"
+            "d6c7",
+            "d6d7",
+            "d6e7",
+            "d6e6",
+            "d6e5",
+            "d6d5"
           ],
           "coachText": "Black’s king is trying to come back.\n\nKeep racing toward g6.\n\nPlay Ke6.",
           "visuals": {
@@ -14708,7 +14866,11 @@
           "fenBefore": "8/8/4K1p1/2k3Pp/7P/8/8/8 w - - 4 8",
           "fenAfter": "8/8/5Kp1/2k3Pp/7P/8/8/8 b - - 5 8",
           "acceptedMoves": [
-            "e6f6"
+            "e6d7",
+            "e6e7",
+            "e6f7",
+            "e6f6",
+            "e6e5"
           ],
           "coachText": "You are a step ahead in the race.\n\nPlay Kf6.",
           "visuals": {
@@ -14737,6 +14899,9 @@
           "fenBefore": "8/8/5Kp1/3k2Pp/7P/8/8/8 w - - 6 9",
           "fenAfter": "8/8/6K1/3k2Pp/7P/8/8/8 b - - 0 9",
           "acceptedMoves": [
+            "f6e7",
+            "f6f7",
+            "f6g7",
             "f6g6"
           ],
           "coachText": "Black’s king cannot reach g6 in time.\n\nTake it.\n\nPlay Kxg6.",
@@ -14766,7 +14931,13 @@
           "fenBefore": "8/8/6K1/6Pp/2k4P/8/8/8 w - - 1 10",
           "fenAfter": "8/5K2/8/6Pp/2k4P/8/8/8 b - - 2 10",
           "acceptedMoves": [
-            "g6f7"
+            "g6f7",
+            "g6g7",
+            "g6h7",
+            "g6h6",
+            "g6h5",
+            "g6f5",
+            "g6f6"
           ],
           "coachText": "Step aside so your g-pawn can run.\n\nPlay Kf7.",
           "visuals": {
@@ -14802,6 +14973,13 @@
           "fenBefore": "8/5K2/8/3k2Pp/7P/8/8/8 w - - 3 11",
           "fenAfter": "8/5K2/6P1/3k3p/7P/8/8/8 b - - 0 11",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7g6",
+            "f7f6",
+            "f7e7",
             "g5g6"
           ],
           "coachText": "Your king guards g7 and g8.\n\nPush.\n\nPlay g6.",
@@ -14831,6 +15009,10 @@
           "fenBefore": "8/5K2/6P1/4k2p/7P/8/8/8 w - - 1 12",
           "fenAfter": "8/5KP1/8/4k2p/7P/8/8/8 b - - 0 12",
           "acceptedMoves": [
+            "f7f8",
+            "f7g8",
+            "f7g7",
+            "f7e7",
             "g6g7"
           ],
           "coachText": "Keep pushing.\n\nPlay g7.",
@@ -14860,6 +15042,11 @@
           "fenBefore": "8/5KP1/8/5k1p/7P/8/8/8 w - - 1 13",
           "fenAfter": "6Q1/5K2/8/5k1p/7P/8/8/8 b - - 0 13",
           "acceptedMoves": [
+            "f7e8",
+            "f7f8",
+            "f7g8",
+            "f7e7",
+            "g7g8r",
             "g7g8q"
           ],
           "coachText": "Promote.\n\nPlay g8=Q.",

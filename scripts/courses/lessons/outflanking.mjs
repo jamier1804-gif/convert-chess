@@ -105,6 +105,7 @@ export const outflankingScenes = [
   {
     id: 'outflank-round-3',
     skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: Kd5 #+18
     distinctnessNote: 'Example 3, Black to move: White has the opposition and Black is in zugzwang. Black goes to f6, White invades on the other side with Kd5 and wins the queenside pawns.',
     startFen: '8/8/1p3k2/1Pp3p1/2P1K1P1/8/8/8 w - - 1 2',
     moves: ['e4d5', 'f6g6', 'd5c6', 'g6f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
@@ -219,6 +220,7 @@ export const outflankingScenes = [
   {
     id: 'outflank-round-5',
     skipGate: true,
+    expectedResult: 'draw', // Stockfish 18, 45 s: Kf3/Kd3 0.00, Ke3 #-21
     distinctnessNote: 'Example 3, the correct idea: anticipate ...Ke5. Kd3 lets White meet it with Ke3, restoring the opposition, and the position repeats.',
     startFen: CENTRAL,
     moves: ['e4d3', 'e6e5', 'd3e3', 'e5d6', 'e3e4', 'd6e6', 'e4d3'],
@@ -244,6 +246,7 @@ export const outflankingScenes = [
   {
     id: 'outflank-round-6',
     skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: h5 #+22
     distinctnessNote: 'Example 4: the h4 pawn is attacked. h5 passes the move, so Black is in zugzwang; after ...Kf6, Kd5 invades and White promotes.',
     startFen: '8/8/1p2k2p/1Pp3p1/2P1K1PP/8/8/8 w - - 0 1',
     moves: ['h4h5', 'e6f6', 'e4d5', 'f6e7', 'd5c6', 'e7f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
@@ -299,6 +302,7 @@ export const outflankingScenes = [
   {
     id: 'outflank-round-7',
     skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: h3 #+21
     distinctnessNote: 'Example 5: the h-pawn starts on h2, a reserve tempo. h3 passes the move, Black gives way with ...Kf6, and Kd5 wins the queenside pawns.',
     startFen: '8/8/1p2k2p/1Pp3p1/2P1K1P1/8/7P/8 w - - 0 1',
     moves: ['h2h3', 'e6f6', 'e4d5', 'f6g6', 'd5c6', 'g6f6', 'c6b6', 'f6e5', 'b6c5', 'e5f4', 'b5b6', 'f4e3', 'b6b7', 'e3d2', 'b7b8q'],
@@ -349,15 +353,15 @@ export const outflankingScenes = [
   {
     id: 'outflank-round-8',
     sceneRole: 'experiment',
-    distinctnessNote: 'Final example: White looks winning, but walking straight in with Kd6 and c7+ ends in stalemate on Kc6.',
+    distinctnessNote: 'Final example: walking in with Kd6 and c7+ still wins; only supporting the pawn with Kc6 stalemates.',
     startFen: OWN_PAWN,
     moves: ['d5d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
     coachText: {
-      1: paragraphs('A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.', 'It looks completely winning.', 'Test the direct approach first.', 'Play Kd6.'),
+      1: paragraphs('A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.', 'It looks completely winning.', 'Walk straight in and see where the trap is.', 'Play Kd6.'),
       3: paragraphs('Push with check, to drive Black’s king away from c8.', 'Play c7+.'),
       5: paragraphs(
         'Black’s king stepped back in front of the pawn.',
-        'Support the pawn with your king.',
+        'Supporting the pawn with Kc6 looks natural, so test it.',
         'Play Kc6.',
       ),
     },
@@ -366,12 +370,12 @@ export const outflankingScenes = [
       3: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }] },
       5: { arrows: [{ from: 'd6', to: 'c6', color: 'green' }] },
     },
-    completionText: paragraphs('Stalemate: a draw.', 'Black’s king has no legal move, and the b6 pawn cannot move because your b5 pawn stands right in front of it.'),
+    completionText: paragraphs('Stalemate: a draw.', 'Kd6 and c7+ were fine: after ...Kc8 you could still win with Ke7, Ke6, Ke5 or Kd5.', 'Only Kc6 threw the win away, because it took Black’s king’s last square while the b6 pawn is blocked.'),
   },
   {
     id: 'outflank-round-9',
     sceneRole: 'experiment',
-    distinctnessNote: 'Final example: entering from the side with Ke6 and Ke7 makes no progress; Black shuffles between c7 and c8, and it ends in the same stalemate.',
+    distinctnessNote: 'Final example: entering from the side is slow but still winning; again only the final Kc6 stalemates.',
     startFen: OWN_PAWN,
     moves: ['d5e6', 'c8c7', 'e6e7', 'c7c8', 'e7d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
     coachText: {
@@ -381,11 +385,11 @@ export const outflankingScenes = [
         'Keep trying to get round.',
         'Play Ke7.',
       ),
-      5: paragraphs('Black went back to c8.', 'It can shuffle between c8 and c7 like this for ever, because you are making no progress.', 'Play Kd6.'),
+      5: paragraphs('Black went back to c8.', 'Going round this way is slow, but it still wins.', 'Play Kd6.'),
       7: paragraphs('Push with check.', 'Play c7+.'),
       9: paragraphs(
         'Black’s king stepped back in front of the pawn.',
-        'Support the pawn with your king.',
+        'Supporting the pawn with Kc6 looks natural, so test it.',
         'Play Kc6.',
       ),
     },
@@ -396,7 +400,7 @@ export const outflankingScenes = [
       7: { arrows: [{ from: 'c6', to: 'c7', color: 'green' }] },
       9: { arrows: [{ from: 'd6', to: 'c6', color: 'green' }] },
     },
-    completionText: paragraphs('The same stalemate.', 'Your own c6 pawn is in the way: it stands on the square your king needs to reach the b6 pawn.'),
+    completionText: paragraphs('The same stalemate.', 'Every move before Kc6 still won.', 'Kc6 is the one move that stalemates: it takes Black’s king’s last square while the b6 pawn is blocked.'),
   },
   {
     id: 'outflank-round-10',

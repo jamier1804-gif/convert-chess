@@ -26,6 +26,7 @@ export const outsidePassedPawnScenes = [
   {
     id: 'outside-passer-1',
     skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: a5 #+16
     distinctnessNote: 'Example 1: White already has an outside a-pawn. Pushing it drags Black’s king to the queenside, and White’s king takes e5 and g6 and queens the g-pawn.',
     startFen: '8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1',
     moves: ['a4a5', 'e6d6', 'a5a6', 'd6c6', 'e4e5', 'c6b6', 'e5f6', 'b6a6', 'f6g6', 'a6b5', 'g6f7', 'b5c5', 'g5g6', 'c5d5', 'g6g7', 'd5e5', 'g7g8q'],
@@ -89,6 +90,7 @@ export const outsidePassedPawnScenes = [
   {
     id: 'outside-passer-2',
     skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: b5 #+19
     distinctnessNote: 'Example 2: b5 forces axb5, and axb5 leaves White with an outside b-pawn. It drags Black’s king to b6 while White wins e5 and g6.',
     startFen: '8/8/p3k1p1/4p1Pp/PP2K2P/8/8/8 w - - 0 1',
     moves: ['b4b5', 'a6b5', 'a4b5', 'e6d6', 'b5b6', 'd6c6', 'e4e5', 'c6b6', 'e5f6', 'b6c6', 'f6g6', 'c6d5', 'g6f7', 'd5c4', 'g5g6', 'c4d5', 'g6g7', 'd5e5', 'g7g8q'],
@@ -260,6 +262,7 @@ export const outsidePassedPawnScenes = [
   {
     id: 'outside-passer-4',
     skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: b3 #+22
     distinctnessNote: 'Example 3, the fix: b3 first, so ...a4 no longer fixes both pawns. Then a3 and b4 create the outside passer, and White wins.',
     startFen: MOVE_ORDER,
     moves: ['b2b3', 'e6d6', 'a2a3', 'd6e6', 'b3b4', 'a5b4', 'a3b4', 'e6d6', 'b4b5', 'd6c5', 'e4e5', 'c5b5', 'e5f6', 'b5c5', 'f6g6', 'c5c4', 'g6f7', 'c4d5', 'g5g6', 'd5e5', 'g6g7', 'e5f5', 'g7g8q'],
@@ -341,6 +344,7 @@ export const outsidePassedPawnScenes = [
   {
     id: 'outside-passer-5',
     skipGate: true,
+    expectedResult: 'win', // Stockfish/Magnus 60 s: #+16..24
     distinctnessNote: 'Example 4: c5+ sacrifices a pawn to deflect b6. White’s king takes c5 and c6, the a-pawn drags Black’s king to a5, and White wins the kingside race.',
     startFen: '8/8/1ppk2p1/6Pp/P1PK3P/8/8/8 w - - 0 1',
     moves: ['c4c5', 'b6c5', 'd4c4', 'd6c7', 'c4c5', 'c7b7', 'a4a5', 'b7a6', 'c5c6', 'a6a5', 'c6d6', 'a5b5', 'd6e6', 'b5c5', 'e6f6', 'c5d5', 'f6g6', 'd5c4', 'g6f7', 'c4d5', 'g5g6', 'd5e5', 'g6g7', 'e5f5', 'g7g8q'],

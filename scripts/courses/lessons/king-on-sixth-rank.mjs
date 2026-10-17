@@ -142,14 +142,14 @@ export const kingOnSixthRankScenes = [
   {
     id: 'king-sixth-4',
     sceneRole: 'experiment',
-    distinctnessNote: 'Example 4, experiment: with a knight pawn, Kc6 lets Black run to a7 and a8; after b6+, Kc7 is stalemate.',
+    distinctnessNote: 'Example 4, experiment: with a knight pawn, pushing b6+ too early throws the win away. After Kc6 Ka7 only Kc7! wins; after b6+ Ka8 every White move draws.',
     startFen: KNIGHT_PAWN,
     moves: ['b6c6', 'b8a7', 'b5b6', 'a7a8', 'c6c7'],
     coachText: {
       1: paragraphs('A new position: a knight pawn, on the b-file.', 'Knight pawns still win under the rule, but near the edge there are stalemate tricks.', 'Test the central route and see where the traps are.', 'Play Kc6.'),
       3: paragraphs(
         'Black’s king ran toward the corner.',
-        'Push with check, to drive it further in.',
+        'Pushing with check looks natural, so test it.',
         'Play b6+.',
       ),
       5: paragraphs(
@@ -163,12 +163,12 @@ export const kingOnSixthRankScenes = [
       3: go('b5', 'b6'),
       5: go('c6', 'c7'),
     },
-    completionText: paragraphs('Stalemate: a draw.', 'Black’s king has no legal move and is not in check.', 'Your king on the c-file boxed it in too tightly.'),
+    completionText: paragraphs('Stalemate: a draw.', 'The real mistake came one move earlier: b6+ drove Black’s king into the corner, and from there every White move only draws.', 'After Kc6 Ka7, Kc7! (keeping the pawn on b5) still wins.'),
   },
   {
     id: 'king-sixth-5',
     sceneRole: 'experiment',
-    distinctnessNote: 'Example 4, experiment: the other try after Kc6 Ka7 b6+ Ka8 is b7+ Kb8, but Kb6 is stalemate too.',
+    distinctnessNote: 'Example 5, experiment: after Kc6 Ka7 b6+ Ka8 the other try, b7+ Kb8 Kb6, is stalemate too; the win was already gone after b6+.',
     startFen: KNIGHT_PAWN,
     moves: ['b6c6', 'b8a7', 'b5b6', 'a7a8', 'b6b7', 'a8b8', 'c6b6'],
     coachText: {
@@ -179,7 +179,7 @@ export const kingOnSixthRankScenes = [
       ),
       3: paragraphs(
         'Black’s king ran toward the corner again.',
-        'Push with check.',
+        'Pushing with check looks natural, so test it.',
         'Play b6+.',
       ),
       5: paragraphs('Try a different way: push again with check.', 'Play b7+.'),
@@ -195,7 +195,7 @@ export const kingOnSixthRankScenes = [
       5: go('b6', 'b7'),
       7: go('c6', 'b6'),
     },
-    completionText: paragraphs('Stalemate again.', 'With your king on the c-file, you box Black’s king in too tightly, whichever way you push.'),
+    completionText: paragraphs('Stalemate again.', 'Once the pawn reached b6 with Black’s king in the corner, the win was already gone, whichever way you push.', 'Keep the pawn back and use your king first: after Kc6 Ka7, Kc7! wins.'),
   },
   {
     id: 'king-sixth-6',
