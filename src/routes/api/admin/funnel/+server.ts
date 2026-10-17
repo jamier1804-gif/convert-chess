@@ -22,7 +22,7 @@ import { json, error } from '@sveltejs/kit';
 import { createClient, type User } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import { isAdminEmail, requireAdmin } from '$lib/server/admin';
+import { isAdminEmail, requireReportViewer } from '$lib/server/admin';
 import {
   FUNNEL_EVENT_NAMES,
   adminVisitorIds,
@@ -68,7 +68,7 @@ async function listAllUsers(): Promise<User[] | null> {
 }
 
 export const GET: RequestHandler = async ({ request, url }) => {
-  await requireAdmin(request);
+  await requireReportViewer(request);
 
   const requested = Number(url.searchParams.get('days'));
   const days = WINDOWS.has(requested) ? requested : 30;

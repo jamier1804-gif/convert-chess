@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
-  import { currentUser } from '$lib/stores/auth';
+  import { currentUser, signInWithPassword, signOut } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import '$lib/styles/theme.css';
 
@@ -36,6 +36,33 @@
   let report: Report | null = null;
   let loading = true;
   let errorMessage = '';
+  let viewerEmail = '';
+  let viewerPassword = '';
+  let signingIn = false;
+  let signInError = '';
+
+  async function viewerSignIn() {
+    const email = viewerEmail.trim();
+    if (!email || !viewerPassword) {
+      signInError = 'Enter the reporting email and password.';
+      return;
+    }
+    signingIn = true;
+    signInError = '';
+    const result = await signInWithPassword(email, viewerPassword);
+    signingIn = false;
+    if (result.error) {
+      signInError = 'The reporting email or password was not accepted.';
+      return;
+    }
+    viewerPassword = '';
+  }
+
+  async function switchAccount() {
+    await signOut();
+    report = null;
+    errorMessage = '';
+  }
 
   async function load() {
     loading = true;
@@ -47,8 +74,8 @@
       if (preBaseline) params.set('preBaseline', '1');
       if (includeTest) params.set('includeTest', '1');
       const res = await authedFetch(`/api/admin/funnel?${params}`);
-      if (res.status === 401) { errorMessage = 'Sign in with an admin account to view this.'; return; }
-      if (res.status === 403) { errorMessage = 'This account does not have admin access.'; return; }
+      if (res.status === 401) { errorMessage = 'Sign in with a reporting account to view this.'; return; }
+      if (res.status === 403) { errorMessage = 'This account does not have reporting access.'; return; }
       if (!res.ok) { errorMessage = `Failed to load (${res.status}).`; return; }
       report = await res.json();
     } catch (e: any) {
@@ -118,11 +145,27 @@
   </header>
 
   {#if !$currentUser}
-    <p class="msg">Sign in with an admin account to view this.</p>
+    <form class="viewer-login" on:submit|preventDefault={viewerSignIn}>
+      <h2>Reporting access</h2>
+      <p>Sign in with a read-only reporting account.</p>
+      <label>
+        <span>Email</span>
+        <input type="email" bind:value={viewerEmail} autocomplete="username" required />
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" bind:value={viewerPassword} autocomplete="current-password" required />
+      </label>
+      {#if signInError}<p class="login-error" role="alert">{signInError}</p>{/if}
+      <button type="submit" disabled={signingIn}>{signingIn ? 'Signing in…' : 'Sign in'}</button>
+    </form>
   {:else if loading && !report}
     <p class="msg">Loading…</p>
   {:else if errorMessage}
-    <p class="msg error">{errorMessage}</p>
+    <div class="msg error">
+      <p>{errorMessage}</p>
+      <button class="switch" on:click={switchAccount}>Use another account</button>
+    </div>
   {:else if report}
     <section>
       <div class="section-head">
@@ -230,6 +273,17 @@
 
 <style>
   .page { max-width: 760px; margin: 0 auto; padding: 40px 24px 80px; color: #e8e8e6; }
+  .viewer-login { box-sizing: border-box; display: grid; gap: 14px; max-width: 420px; margin: 48px auto; padding: 26px; border: 1px solid #2a2a26; border-radius: 14px; background: #141412; }
+  .viewer-login h2, .viewer-login p { margin: 0; }
+  .viewer-login p { color: #9a9a93; font-size: .9rem; }
+  .viewer-login label { display: grid; gap: 6px; color: #aaa69e; font-size: .82rem; font-weight: 700; }
+  .viewer-login input { box-sizing: border-box; width: 100%; padding: 11px 12px; border: 1px solid #34342f; border-radius: 8px; background: #0d0d0c; color: #f2f2ef; font: inherit; }
+  .viewer-login input:focus { outline: 2px solid #8eaa72; outline-offset: 1px; }
+  .viewer-login button, .switch { border: 0; border-radius: 8px; padding: 10px 14px; background: #c8d8a0; color: #11120d; font: inherit; font-weight: 800; cursor: pointer; }
+  .viewer-login button:disabled { opacity: .6; cursor: wait; }
+  .viewer-login .login-error { color: #e38c8c; }
+  .msg.error p { margin: 0 0 12px; }
+  .switch { background: #2a2a26; color: #e8e8e6; }
   header { margin-bottom: 28px; }
   h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
   h2 { font-size: 1.1rem; font-weight: 800; margin: 0 0 6px; }

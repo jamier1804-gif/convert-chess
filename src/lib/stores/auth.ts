@@ -46,6 +46,12 @@ export async function signInWithEmail(email: string): Promise<{ error: string | 
   return { error: error?.message ?? null };
 }
 
+/** Password login used by the private reporting page's dedicated viewer. */
+export async function signInWithPassword(email: string, password: string): Promise<{ error: string | null }> {
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  return { error: error?.message ?? null };
+}
+
 export function continueAsGuest(): void {
   try { localStorage.setItem('guestMode', 'true'); } catch { /* private/storage-restricted browser */ }
   isGuest.set(true);
