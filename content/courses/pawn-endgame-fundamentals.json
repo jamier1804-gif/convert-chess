@@ -414,7 +414,7 @@
             "f4f5",
             "g6g5"
           ],
-          "coachText": "Black’s king moves down a square to e6.\n\nNo problem: our king is already ahead of the pawn, so the pawn can advance with check.\n\nPlay f5+."
+          "coachText": "Black’s king takes the opposition on e6, but it is too late: our king is already on the sixth rank, in front of the pawn, so the pawn can advance with check.\n\nPlay f5+."
         },
         {
           "ply": 5,
@@ -439,7 +439,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Well done! Our pawn can easily promote.\n\nWith White to move, Black could hold the draw. With Black to move, we kept the opposition and won.\n\nNow you know how crucial the opposition is in endgames.",
+      "completionText": "Well done! Our pawn can easily promote.\n\nWith White to move, Black could hold the draw. With Black to move, Black had to give way, our king reached the sixth rank in front of the pawn, and the pawn walked through.\n\nNow you know how crucial the opposition is in endgames.",
       "sequenceId": "opposition-white-to-move",
       "sequenceIndex": 2,
       "sequenceCount": 2,

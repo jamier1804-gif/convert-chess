@@ -451,10 +451,10 @@ const specs = [
     acceptedMoves: { 2: ['f5g6', 'f5e5', 'f5g5'], 4: ['f4f5', 'g6g5'], 6: ['g6g7', 'f5f6'] },
     coachText: {
       2: paragraphs('Same kings, same pawn, but this time Black has to move first.', 'Black is forced to step out of the opposition, and that one detail lets us win instead of draw.', 'The key: wherever Black’s king goes, ours goes the other way. Black went to e7, so we go to g6.', 'Play Kg6.'),
-      4: paragraphs('Black’s king moves down a square to e6.', 'No problem: our king is already ahead of the pawn, so the pawn can advance with check.', 'Play f5+.'),
+      4: paragraphs('Black’s king takes the opposition on e6, but it is too late: our king is already on the sixth rank, in front of the pawn, so the pawn can advance with check.', 'Play f5+.'),
       6: paragraphs('The check has driven Black’s king back to e7.', 'Now we can roll out the red carpet for the pawn.', 'Kg7 guards f6, f7 and f8, all three squares the pawn needs to promote.', 'Play Kg7.'),
     },
-    completionText: paragraphs('Well done! Our pawn can easily promote.', 'With White to move, Black could hold the draw. With Black to move, we kept the opposition and won.', 'Now you know how crucial the opposition is in endgames.'),
+    completionText: paragraphs('Well done! Our pawn can easily promote.', 'With White to move, Black could hold the draw. With Black to move, Black had to give way, our king reached the sixth rank in front of the pawn, and the pawn walked through.', 'Now you know how crucial the opposition is in endgames.'),
     sequenceId: 'opposition-white-to-move',
     sequenceIndex: 2,
     sequenceCount: 2,
