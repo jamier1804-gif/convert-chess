@@ -13,6 +13,8 @@ CREATE POLICY "Public read daily puzzle stats"
   USING (true);
 
 -- Anyone (anon key) can upsert via the API route
+-- Dropped by supabase/migrations/20261017170000_lock_score_writes.sql — no
+-- app code writes this table anymore; direct anon writes were an open hole.
 CREATE POLICY "API can upsert daily puzzle stats"
   ON daily_puzzle_stats FOR ALL
   USING (true)

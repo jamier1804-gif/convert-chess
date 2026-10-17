@@ -30,6 +30,8 @@ CREATE POLICY "Arcade scores are publicly readable"
   USING (true);
 
 -- Only the authenticated user can insert their own score.
+-- Dropped by supabase/migrations/20261017170000_lock_score_writes.sql — all
+-- inserts now go through /api/arcade/score with the service role.
 DROP POLICY IF EXISTS "Users can insert own arcade scores" ON arcade_scores;
 CREATE POLICY "Users can insert own arcade scores"
   ON arcade_scores FOR INSERT
