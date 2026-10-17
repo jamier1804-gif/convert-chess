@@ -191,9 +191,19 @@ export const correspondingSquaresScenes = [
   {
     id: 'corresponding-squares-5',
     skipGate: true,
+    // Learner-POV result of the final position: Black queens. No sceneRole:
+    // lessonGate.test.ts requires verified==='tablebase' for any line with a
+    // sceneRole, and this 12-piece start cannot be tablebase-verified.
+    expectedResult: 'loss',
     distinctnessNote: 'Second example, e3 <-> d5. Ke3 looks like an improvement, but Kd5 leaves White to move in mutual zugzwang; d4 falls and Black queens.',
     startFen: LOCKED,
     moves: ['e2e3', 'e6d5', 'e3d2', 'd5d4', 'd2e2', 'e4e3', 'e2f3', 'd4d3', 'f3g2', 'e3e2', 'g2f2', 'd3d2', 'f2f3', 'e2e1q'],
+    betterMoves: {
+      1: {
+        e2d2: paragraphs('Kd2 is a good move: it keeps the draw.', 'From the second rank you keep access to e3, and you step onto it only after Black’s king has gone to d5. The next example shows it.', 'First, test Ke3. Play Ke3.'),
+        e2f2: paragraphs('Kf2 is a good move: it keeps the draw.', 'From the second rank you keep access to e3, and you step onto it only after Black’s king has gone to d5. The next example shows the same idea with Kd2.', 'First, test Ke3. Play Ke3.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position. The pawn chains are fixed, so only the kings can fight.', 'The corresponding squares here are e3 and d5: from e3 your king attacks e4, and from d5 Black’s king guards it and attacks your d4 pawn.', 'Whenever White’s king goes to e3, Black needs to be able to answer on d5.', 'Ke3 looks like an improvement. Test it.', 'Play Ke3.'),
       3: paragraphs('Black answered on d5. Both kings are on their squares, and it is your move.', 'Every king move leaves e3, and then nothing defends d4.', 'Play Kd2.'),
@@ -220,6 +230,8 @@ export const correspondingSquaresScenes = [
     distinctnessNote: 'Kd2 waits on the second rank with access to e3. Black plays Kd5 too early; Ke3 reverses the zugzwang, White wins e4 and queens.',
     startFen: LOCKED,
     moves: ['e2d2', 'e6d5', 'd2e3', 'd5e6', 'e3e4', 'e6f6', 'd4d5', 'f6e7', 'e4e5', 'e7d7', 'd5d6', 'd7c6', 'e5e6', 'c6c5', 'd6d7', 'c5c6', 'd7d8q'],
+    // The ply-1 coach text says both d2 and f2 are fine.
+    acceptedMoves: { 1: ['e2d2', 'e2f2'] },
     coachText: {
       1: paragraphs('Same position.', 'No matter where your king goes, it needs access to e3. Both d2 and f2 are fine.', 'Stay on the second rank: from there you can step onto e3 the moment Black’s king lands on d5.', 'Play Kd2.'),
       3: paragraphs('Black stepped onto d5 too early.', 'Now step onto e3: the same placement that lost for you, but this time Black has the move.', 'Play Ke3.'),

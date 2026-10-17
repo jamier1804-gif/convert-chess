@@ -78,7 +78,7 @@ describe('public lesson catalogue', () => {
     const publicCatalog = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8'));
     const serialized = JSON.stringify(publicCatalog);
     const protectedKeys = [
-      'mainLine', 'coachText', 'coachPrompt', 'acceptedMoves', 'refutations',
+      'mainLine', 'coachText', 'coachPrompt', 'acceptedMoves', 'refutations', 'betterMoves',
       'completionText', 'variants', 'planCheckpoints', 'failText', 'proposedMove',
     ];
 

@@ -160,9 +160,15 @@ export const outsidePassedPawnScenes = [
   {
     id: 'outside-passer-3',
     skipGate: true,
+    // expectedResult left unset on purpose: a3 does not win but whether it loses is unsettled (engine-only).
     distinctnessNote: 'Example 3, experiment: a3 lets Black answer a4, fixing the queenside. White cannot create the passer, and Black’s king invades the kingside and queens.',
     startFen: MOVE_ORDER,
     moves: ['a2a3', 'a5a4', 'e4e3', 'e6f5', 'e3f3', 'e5e4', 'f3e3', 'f5e5', 'e3e2', 'e5f4', 'e2f2', 'f4g4', 'f2g2', 'g4h4', 'g2f2', 'h4g5', 'f2e2', 'g5f4', 'e2f2', 'g6g5', 'f2g2', 'g5g4', 'g2f2', 'g4g3', 'f2g2', 'e4e3', 'g2f1', 'f4f3', 'f1g1', 'e3e2', 'g1h1', 'e2e1q'],
+    betterMoves: {
+      1: {
+        b2b3: paragraphs('b3 is the better move order, and it keeps the win: after b3, ...a4 no longer fixes both your pawns.', 'You will play it in the next example.', 'First, test a3 and see how it throws the win away. Play a3.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position. Your plan is a3 and b4, making a passer out on the wing.', 'Test the natural move order first.', 'Play a3.'),
       3: paragraphs('Black answered a4, and that fixes your queenside.', 'If you push b4 now, Black takes it en passant, so you can no longer create the passer.', 'Black’s king is free to invade the kingside.', 'Play Ke3.'),

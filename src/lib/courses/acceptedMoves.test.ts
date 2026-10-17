@@ -27,6 +27,56 @@ describe('classifyLearnMove', () => {
   });
 });
 
+// Experiment-scene step with every verdict kind wired in, to pin the
+// precedence order: teaching-line > correct-alternative > better-move >
+// refuted > wrong. e1e2 and e1f1 are deliberately listed twice (once in
+// betterMoves, and also in acceptedMoves / refutations respectively) so the
+// earlier-checked kind must win.
+const betterStep: MainLineStep = {
+  ply: 1,
+  mover: 'white',
+  moveSan: 'Kd2',
+  moveUci: 'e1d2',
+  fenBefore: '8/8/8/3kp3/8/8/8/4K3 w - - 0 1',
+  fenAfter: '8/8/8/3kp3/8/8/3K4/8 b - - 1 1',
+  acceptedMoves: ['e1e2'],
+  betterMoves: {
+    e1e2: 'Should never surface: e1e2 is also a correct-alternative, which is checked first.',
+    e1d1: 'Kd1 keeps the draw.',
+    e1f1: 'Should win over the refutation below: better-move is checked first.',
+  },
+  refutations: {
+    e1f1: 'Kf1 loses.',
+    e1f2: 'Kf2 loses.',
+  },
+};
+
+describe('classifyLearnMove with better-move', () => {
+  it('reports a better move with its explanation (promotion-free)', () => {
+    expect(classifyLearnMove(betterStep, 'e1', 'd1')).toEqual({ kind: 'better-move', text: 'Kd1 keeps the draw.' });
+  });
+
+  it('keeps the teaching line on top of the precedence order', () => {
+    expect(classifyLearnMove(betterStep, 'e1', 'd2')).toEqual({ kind: 'teaching-line' });
+  });
+
+  it('prefers correct-alternative over a better-move entry for the same move', () => {
+    expect(classifyLearnMove(betterStep, 'e1', 'e2')).toEqual({ kind: 'correct-alternative', uci: 'e1e2' });
+  });
+
+  it('prefers better-move over a refutation listed under the same move', () => {
+    expect(classifyLearnMove(betterStep, 'e1', 'f1')).toEqual({ kind: 'better-move', text: 'Should win over the refutation below: better-move is checked first.' });
+  });
+
+  it('still reports refuted for a move with no better-move entry', () => {
+    expect(classifyLearnMove(betterStep, 'e1', 'f2')).toEqual({ kind: 'refuted', text: 'Kf2 loses.' });
+  });
+
+  it('falls back to wrong for a move in none of the lists', () => {
+    expect(classifyLearnMove(betterStep, 'e1', 'c1')).toEqual({ kind: 'wrong' });
+  });
+});
+
 // Saavedra: c8=R is the lesson answer, c8=Q is an instructive refutation.
 const promotion: MainLineStep = {
   ply: 11,

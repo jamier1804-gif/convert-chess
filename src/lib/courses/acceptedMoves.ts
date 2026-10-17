@@ -4,6 +4,8 @@ import { Chess } from 'chess.js';
 export type LearnMoveVerdict =
   | { kind: 'teaching-line' }
   | { kind: 'correct-alternative'; uci: string }
+  // A legal move that is better than the scene's test move, with its own explanation.
+  | { kind: 'better-move'; text: string }
   // A legal move the lesson names as instructively wrong, with its own explanation.
   | { kind: 'refuted'; text: string; reply?: string }
   | { kind: 'wrong' };
@@ -21,6 +23,9 @@ export function classifyLearnMove(step: MainLineStep, from: string, to: string, 
 
   const alternative = step.acceptedMoves?.find((candidate) => candidate === uci);
   if (alternative) return { kind: 'correct-alternative', uci: alternative };
+
+  const betterMove = step.betterMoves?.[uci];
+  if (betterMove) return { kind: 'better-move', text: betterMove };
 
   const refutation = step.refutations?.[uci];
   if (typeof refutation === 'string') return { kind: 'refuted', text: refutation };

@@ -82,7 +82,7 @@
     lines: Record<string, LineCopyOverride>;
   }
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'stage-break' | 'example-complete' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'better' | 'stage-break' | 'example-complete' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
   // the FEN alone, independently of static/course-review-flags.json (which
@@ -244,6 +244,7 @@
     }
     wrongAttempts = 0;
     correctAlternativeSan = null;
+    betterMoveText = null;
     const lineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
     const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
     engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
@@ -274,6 +275,8 @@
   // Explanation for a legal move the lesson calls instructively wrong.
   let refutedText: string | null = null;
   let refutedFen: string | null = null;
+  // Explanation for a legal move that is better than the scene's test move.
+  let betterMoveText: string | null = null;
 
   // Back to the decision the refuted move was played from.
   function retryAfterRefutation() {
@@ -284,6 +287,15 @@
     refutedFen = null;
     phase = 'prompt';
     engine.enableUserMoves();
+  }
+
+  // Back to the same decision the better move was offered from.
+  function dismissBetterMove() {
+    if (phase !== 'better') return;
+    betterMoveText = null;
+    phase = 'prompt';
+    engine.enableUserMoves();
+    void resetPanelScroll();
   }
 
   async function onUserMove(orig: string, dest: string) {
@@ -351,6 +363,18 @@
       void resetPanelScroll();
       return;
     }
+    if (verdict.kind === 'better-move') {
+      // This move is genuinely better than the scene's test move. Show why,
+      // without the fail sound or attempt count the test move itself earns.
+      engine.revertToCurrent();
+      engine.disableUserMoves();
+      playMoveSound(engine.getFen(), orig, dest, promotion);
+      showMoveEffect(dest, true);
+      betterMoveText = verdict.text;
+      phase = 'better';
+      void resetPanelScroll();
+      return;
+    }
     if (verdict.kind !== 'teaching-line') {
       engine.revertToCurrent();
       engine.disableUserMoves();
@@ -399,7 +423,7 @@
   }
 
   function showReviewPosition(nextIndex: number) {
-    if (!line || phase === 'auto' || phase === 'wrong' || phase === 'alternative') return;
+    if (!line || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better') return;
     const bounded = Math.max(0, Math.min(stepIndex, nextIndex));
     reviewIndex = bounded;
     const fen = bounded === 0 ? line.startFen : line.mainLine[bounded - 1].fenAfter;
@@ -559,6 +583,7 @@
     userStepNumber = 0;
     wrongAttempts = 0;
     correctAlternativeSan = null;
+    betterMoveText = null;
     lastStageBreakAt = 0;
 
     // Board only exists in the DOM once phase leaves 'loading' — flip
@@ -674,7 +699,7 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
-  $: showPinnedPlay = !!coachText && !!coachSplit.play && !['wrong', 'refuted', 'alternative', 'auto'].includes(phase);
+  $: showPinnedPlay = !!coachText && !!coachSplit.play && !['wrong', 'refuted', 'alternative', 'better', 'auto'].includes(phase);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}`;
   $: coachScrollKey, void resetCoachScroll();
   $: checkpointLabel = step?.checkpointId
@@ -874,9 +899,9 @@
         {/if}
         <div class="lesson-track"><span class="lesson-fill" style="width: {userSteps.length ? Math.round((userStepNumber / userSteps.length) * 100) : 0}%"></span></div>
         <div class="move-nav" aria-label="Lesson move navigation">
-          <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Previous move" title="Previous move">‹</button>
+          <button class="move-nav-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Previous move" title="Previous move">‹</button>
           <span class="move-nav-label">{isReviewing ? `Slide ${reviewedSlideNumber} of ${userSteps.length}` : 'Current position'}</span>
-          <button class="move-nav-btn" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative'} aria-label="Next move" title="Next move">›</button>
+          <button class="move-nav-btn" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Next move" title="Next move">›</button>
         </div>
 
         {#if isReviewing}
@@ -983,6 +1008,7 @@
             <div
               class="bubble"
               class:bubble-wrong={phase === 'wrong'}
+              class:bubble-better={phase === 'better'}
               bind:this={coachBubbleEl}
               on:scroll={updateCoachScrollState}
             >
@@ -993,6 +1019,10 @@
                   <p class="bubble-hint">Try this position again.</p>
                 {:else if phase === 'refuted' && refutedText}
                   {#each coachParagraphs(refutedText) as paragraph}
+                    <p>{paragraph}</p>
+                  {/each}
+                {:else if phase === 'better' && betterMoveText}
+                  {#each coachParagraphs(betterMoveText) as paragraph}
                     <p>{paragraph}</p>
                   {/each}
                 {:else if phase === 'alternative'}
@@ -1023,6 +1053,10 @@
           {#if phase === 'refuted'}
             <div class="lesson-footer-actions">
               <button class="btn btn-primary" on:click={retryAfterRefutation}>Try again</button>
+            </div>
+          {:else if phase === 'better'}
+            <div class="lesson-footer-actions">
+              <button class="btn btn-primary" on:click={dismissBetterMove}>Got it</button>
             </div>
           {/if}
         {/if}
@@ -1195,6 +1229,7 @@
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
   .bubble-complete .bubble-text > p { margin-top: 8px; }
   .bubble.bubble-stage-break { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
+  .bubble.bubble-better { background: rgba(98,219,132,0.08); border-color: rgba(98,219,132,0.34); }
   .bubble.bubble-review { background: rgba(255,255,255,0.035); border-color: #393732; }
   .coach-bubble-wrap { min-width: 0; width: 100%; }
   .coach-scroll-cue { display: none; }
@@ -1376,7 +1411,8 @@
     .coach-scroll-cue { border-radius: 0 0 11px 11px; }
     .bubble.bubble-wrong { background: #241718; border-color: #5c292c; }
     .bubble.bubble-complete,
-    .bubble.bubble-stage-break { background: #172119; border-color: #2f5938; }
+    .bubble.bubble-stage-break,
+    .bubble.bubble-better { background: #172119; border-color: #2f5938; }
     .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
       color: #f0ede6;

@@ -185,8 +185,12 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 1 of 9.",
     startFen: "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    sceneRole: 'experiment',
+    verify: true,
     moves: ["e1d2","d5d4","d2e2","d4e4"],
+    betterMoves: {
+      1: { e1d1: paragraphs('Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.', 'We will play it in example 5.', 'First, let’s see why the other king moves fail. Play Kd2.') },
+    },
     coachText: {
       1: paragraphs("Distant opposition is when the kings face each other with either three or five squares between them.", "If it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.", "But here it is our move, and we have five options.", "Let’s try Kd2.", "Play Kd2."),
       3: paragraphs("Black takes the opposition, which means we are going to lose.", "Whichever way we go, Black will go the other way and roll out the red carpet for the pawn.", "Let’s try to avoid reaching this position.", "Play Ke2."),
@@ -204,8 +208,12 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 2 of 9.",
     startFen: "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    sceneRole: 'experiment',
+    verify: true,
     moves: ["e1e2","d5e4"],
+    betterMoves: {
+      1: { e1d1: paragraphs('Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.', 'We will play it in example 5.', 'First, let’s see what goes wrong with Ke2. Play Ke2.') },
+    },
     coachText: {
       1: paragraphs("Let’s see what happens if we try Ke2.", "Play Ke2."),
     },
@@ -222,8 +230,12 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 3 of 9.",
     startFen: "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    sceneRole: 'experiment',
+    verify: true,
     moves: ["e1f1","d5d4","f1e2","d4e4"],
+    betterMoves: {
+      1: { e1d1: paragraphs('Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.', 'We will play it in example 5.', 'First, let’s see what goes wrong with Kf1. Play Kf1.') },
+    },
     coachText: {
       1: paragraphs("Let’s try Kf1.", "If Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.", "Play Kf1."),
       3: paragraphs("Unfortunately, Black has a better move: the king goes to d4.", "If we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.", "If we go to e2 instead, the same problem appears.", "Play Ke2."),
@@ -241,8 +253,12 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 4 of 9.",
     startFen: "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    sceneRole: 'experiment',
+    verify: true,
     moves: ["e1f2","d5d4","f2e2","d4e4"],
+    betterMoves: {
+      1: { e1d1: paragraphs('Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.', 'We will play it in example 5.', 'First, let’s test the last of the other king moves. Play Kf2.') },
+    },
     coachText: {
       1: paragraphs("Let’s try Kf2 this time.", "Play Kf2."),
       3: paragraphs("This is diagonal opposition.", "So again, we are in trouble.", "Play Ke2."),
@@ -280,8 +296,12 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 6 of 9.",
     startFen: "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    sceneRole: 'experiment',
+    verify: true,
     moves: ["c1d1","d5e4","d1e2","e4f4","e2f2","f4e4","f2e2","e6e5"],
+    betterMoves: {
+      1: { f4f5: paragraphs('f5 is exactly right. It is the only move that keeps the draw.', 'We will come back to it in example 9.', 'First, let’s see what goes wrong with Kd1. Play Kd1.') },
+    },
     coachText: {
       1: paragraphs("In this position, Black’s king is looking to snack on our pawn.", "There’s not much we can do about that, as our king is too far away.", "But let’s try to get the distant opposition again.", "Play Kd1."),
       3: paragraphs("Black goes for our pawn.", "Take the opposition.", "Play Ke2."),
@@ -491,6 +511,7 @@ function buildLine(spec) {
         acceptedMoves: spec.acceptedMoves?.[ply] ?? [uci],
         coachText: spec.coachText[ply],
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
+        ...(spec.betterMoves?.[ply] ? { betterMoves: spec.betterMoves[ply] } : {}),
       } : {}),
     };
   });
@@ -515,6 +536,7 @@ function buildLine(spec) {
       sequenceIndex: spec.sequenceIndex,
       sequenceCount: spec.sequenceCount,
     } : {}),
+    ...(spec.sceneRole ? { sceneRole: spec.sceneRole } : {}),
     variants: spec.variants.map(([fen, transform], index) => ({
       id: `${spec.id}-variant-${index + 1}`,
       fen,
@@ -540,9 +562,10 @@ const course = {
 
 // Every gated scene's claims are checked against the tablebase before
 // anything is written; one false claim fails the whole build.
+// `verify` gates a hand-written buildLine scene without switching it to buildSequenceLine.
 await verifyScenes(specs
   .map((spec, index) => ({ spec, line: course.lines[index] }))
-  .filter(({ spec }) => spec.gate));
+  .filter(({ spec }) => spec.gate || spec.verify));
 saveTbCache();
 
 writeCourseJson('content/courses/pawn-endgame-fundamentals.json', course);
