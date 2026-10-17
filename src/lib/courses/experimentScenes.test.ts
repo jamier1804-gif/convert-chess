@@ -102,7 +102,7 @@ describe('8+ piece experiment scenes (advanced-pawn-endgames, engine-only eviden
   const cases: { id: string; keys: string[]; expectedResult: 'win' | 'draw' | 'loss' | undefined }[] = [
     { id: 'outflank-round-4', keys: ['e4d3', 'e4f3'], expectedResult: 'loss' },
     { id: 'corresponding-squares-5', keys: ['e2d2', 'e2f2'], expectedResult: 'loss' },
-    { id: 'outside-passer-3', keys: ['b2b3'], expectedResult: undefined },
+    { id: 'outside-passer-3', keys: ['b2b3'], expectedResult: 'loss' },
   ];
 
   for (const { id, keys, expectedResult } of cases) {
@@ -130,13 +130,11 @@ describe('8+ piece experiment scenes (advanced-pawn-endgames, engine-only eviden
     });
   }
 
-  it('never claims the outside-passer-3 test move (a3) loses', () => {
+  it('says the outside-passer-3 test move (a3) loses (engine: after a3 a4 Black mates in 20)', () => {
     const line = findLine(advancedPawnEndgames, 'outside-passer-3');
     if (!line) throw new Error('line not found');
     const step1 = line.mainLine[0];
-    for (const text of Object.values(step1.betterMoves ?? {})) {
-      expect(text).not.toMatch(/\bloses?\b/i);
-    }
+    expect(step1.betterMoves?.b2b3).toMatch(/test a3 and see how it loses/);
   });
 });
 

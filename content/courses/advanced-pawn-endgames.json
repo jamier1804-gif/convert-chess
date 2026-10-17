@@ -1930,8 +1930,8 @@
             "note": "Red shows Black’s answer."
           },
           "betterMoves": {
-            "e4d3": "Kd3 is a good move: it keeps the draw.\n\nIf Black answers on e5, you step back to e3 and meet the king. The next example shows it.\n\nFirst, test Ke3 and see what goes wrong. Play Ke3.",
-            "e4f3": "Kf3 is a good move: it keeps the draw.\n\nIf Black answers on e5, you step back to e3 and meet the king. The next example shows the same idea with Kd3.\n\nFirst, test Ke3 and see what goes wrong. Play Ke3."
+            "e4d3": "Kd3 is a good move: it keeps the draw.\n\nIf Black answers on e5, you step sideways to e3 and meet the king. The next example shows it.\n\nFirst, test Ke3 and see what goes wrong. Play Ke3.",
+            "e4f3": "Kf3 is a good move: it keeps the draw.\n\nIf Black answers on e5, you step sideways to e3 and meet the king. The next example shows the same idea with Kd3.\n\nFirst, test Ke3 and see what goes wrong. Play Ke3."
           }
         },
         {
@@ -2335,7 +2335,7 @@
           "acceptedMoves": [
             "e4d3"
           ],
-          "coachText": "Same position.\n\nAsk where your king needs to be after Black answers on e5.\n\nFrom d3 or f3, you can step back to e3 and meet the king.\n\nKeep your king facing your opponent’s king.\n\nPlay Kd3.",
+          "coachText": "Same position.\n\nAsk where your king needs to be after Black answers on e5.\n\nFrom d3 or f3, you can step sideways to e3 and meet the king.\n\nKeep your king facing your opponent’s king.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -13617,6 +13617,7 @@
       "distinctnessNote": "Example 3, experiment: a3 lets Black answer a4, fixing the queenside. White cannot create the passer, and Black’s king invades the kingside and queens.",
       "startFen": "8/8/4k1p1/p3p1Pp/4K2P/8/PP6/8 w - - 0 1",
       "sideToMove": "white",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
@@ -13645,7 +13646,7 @@
             "note": "Red shows Black’s answer."
           },
           "betterMoves": {
-            "b2b3": "b3 is the better move order, and it keeps the win: after b3, ...a4 no longer fixes both your pawns.\n\nYou will play it in the next example.\n\nFirst, test a3 and see how it throws the win away. Play a3."
+            "b2b3": "b3 is the better move order, and it keeps the win: after b3, ...a4 no longer fixes both your pawns.\n\nYou will play it in the next example.\n\nFirst, test a3 and see how it loses. Play a3."
           }
         },
         {
