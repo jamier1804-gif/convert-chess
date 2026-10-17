@@ -201,12 +201,22 @@ export const STILL_WINNING_CP = 100;
 
 // Whether the defender's computed opening move (from preFen) should
 // actually be applied before handing control to the player. A null
-// attackerCp means no eval was available (e.g. engine hiccup) and the
-// move is applied anyway; a known eval below STILL_WINNING_CP means the
-// opening move itself already erased the win, so the round must not
-// start there — startRound's fallback loads fen directly instead.
-export function shouldPlayOpening(attackerCp: number | null): boolean {
-  return attackerCp === null || attackerCp >= STILL_WINNING_CP;
+// attackerCp means no eval was available (e.g. engine hiccup) — rather
+// than apply an unverified move, skip it and start on fen, which is the
+// verified start and always safe. A known eval below STILL_WINNING_CP
+// means the opening move itself already erased the win, so the round
+// must not start there — startRound's fallback loads fen directly
+// instead.
+//
+// attackerCp is White-positive (it comes straight from getDefenderMove/
+// evalPosition's whiteCp). Pool rounds are White-only today — pickFromPool
+// hard-codes playerColor 'white', and game rounds always carry openingUci so
+// they never reach this check — but for any non-White player this still
+// returns false (start on fen) rather than misreading whose favor the eval
+// is in.
+export function shouldPlayOpening(attackerCp: number | null, playerColor: 'white' | 'black'): boolean {
+  if (playerColor !== 'white') return false;
+  return attackerCp === null ? false : attackerCp >= STILL_WINNING_CP;
 }
 
 // Even the easiest accepted entry for an archetype still gets picked

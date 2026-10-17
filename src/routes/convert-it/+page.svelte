@@ -493,7 +493,8 @@
         let openingUci = round.openingUci;
         if (!openingUci) {
           const result = await getDefenderMove(preFen, stockfish!, { movetimeMs: 500 });
-          if (shouldPlayOpening(result.attackerCp)) openingUci = result.uci;
+          // Only play the defender's computed opening move if it provably keeps the player (White) winning.
+          if (shouldPlayOpening(result.attackerCp, playerColor)) openingUci = result.uci;
         }
         if (openingUci) {
           const from = openingUci.slice(0, 2);
@@ -513,8 +514,10 @@
     if (roundSeq !== roundToken) return;
 
     if (!openingApplied) {
-      // Engine hiccup, or the opening search produced nothing usable —
-      // skip the intro and land straight on the pre-validated position.
+      // Engine hiccup, the opening search produced nothing usable, or the
+      // shouldPlayOpening guard skipped the move (no eval, sub-threshold
+      // eval, or a non-White player) — skip the intro and land straight on
+      // the pre-validated position.
       engine.loadFen(fen);
       engine.syncBoard();
     }

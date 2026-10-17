@@ -43,8 +43,12 @@ function sideToMove(fen: string): string {
 
 // Lichess tablebase categories, from the POV of whoever is to move in the
 // position the category describes. See src/lib/engine/tablebase.ts.
-const WHITE_WIN_CATEGORIES = new Set(['win', 'syzygy-win', 'maybe-win', 'cursed-win']);
-const BLACK_LOSS_CATEGORIES = new Set(['loss', 'syzygy-loss', 'maybe-loss', 'blessed-loss']);
+// cursed-win/blessed-loss are draws under the 50-move rule, and
+// maybe-win/maybe-loss/syzygy-win/syzygy-loss are uncertain — only the
+// strict win/loss categories actually confirm the result this suite
+// checks for.
+const WHITE_WIN_CATEGORIES = new Set(['win']);
+const BLACK_LOSS_CATEGORIES = new Set(['loss']);
 
 const preFenEligible = pool.filter((e) => e.preFen !== null && pieceCount(e.preFen) <= TABLEBASE_PIECE_LIMIT);
 const studyEntries = pool.filter((e) => e.source?.startsWith('study:'));
@@ -115,23 +119,31 @@ describe('static/convert-it-pool.json vs. the tablebase fixture', () => {
 });
 
 describe('shouldPlayOpening', () => {
-  it('plays the opening when no eval is available', () => {
-    expect(shouldPlayOpening(null)).toBe(true);
+  it('does not play the opening when no eval is available', () => {
+    expect(shouldPlayOpening(null, 'white')).toBe(false);
   });
 
   it('plays the opening when still clearly winning', () => {
-    expect(shouldPlayOpening(500)).toBe(true);
+    expect(shouldPlayOpening(500, 'white')).toBe(true);
   });
 
   it('does not play the opening when it would land on a dead draw', () => {
-    expect(shouldPlayOpening(0)).toBe(false);
+    expect(shouldPlayOpening(0, 'white')).toBe(false);
   });
 
   it('does not play the opening when it falls below the still-winning floor', () => {
-    expect(shouldPlayOpening(STILL_WINNING_CP - 1)).toBe(false);
+    expect(shouldPlayOpening(STILL_WINNING_CP - 1, 'white')).toBe(false);
+  });
+
+  it('plays the opening when exactly on the still-winning floor', () => {
+    expect(shouldPlayOpening(STILL_WINNING_CP, 'white')).toBe(true);
   });
 
   it('plays the opening on a tablebase mate sentinel', () => {
-    expect(shouldPlayOpening(100000)).toBe(true);
+    expect(shouldPlayOpening(100000, 'white')).toBe(true);
+  });
+
+  it('does not play the opening for a non-white player, regardless of eval', () => {
+    expect(shouldPlayOpening(500, 'black')).toBe(false);
   });
 });
