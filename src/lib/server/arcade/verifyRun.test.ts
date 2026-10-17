@@ -225,4 +225,23 @@ describe('verifyRun: countdown', () => {
     const res = await verifyRun('countdown', { timeSecs: 120, solved: pool.map((p) => p.id), wrongMoves: 0 }, ctx({ countdownPool: pool, issuedAt: 1_000_000_000 - 20_000 }));
     expect(res).toMatchObject({ ok: false, reason: 'solved faster than the game allows' });
   });
+
+  // Puzzle Rush now shows a "ready" screen before the clock starts: the
+  // session token is issued at the player's first move (chargeRunOnFirstMove
+  // -> markArcadeRunPlayed), not when the ready screen loads, so time spent
+  // reading "Ready?" is never part of the run the server times.
+  it('verifies a run whose token was issued at the first move and finished ~120s later', async () => {
+    const res = await verifyRun('countdown', { timeSecs: 120, solved: ['p1'], wrongMoves: 0 }, ctx({ issuedAt: 1_000_000_000 - 120_000 }));
+    expect(res).toEqual({ ok: true, score: 1, accuracy: 100, bestCombo: null });
+  });
+
+  it('rejects a token issued 10 minutes before submission, as if it had been handed out when the ready screen loaded', async () => {
+    // This is exactly why the session token has to stay first-move-issued:
+    // if beginCountdown() ever handed it out at page load (before the ready
+    // screen) instead of at the first move, a player who sat on "Ready?"
+    // for a while would make an honest run look like it outlasted its own
+    // clock, and get rejected here.
+    const res = await verifyRun('countdown', { timeSecs: 120, solved: ['p1'], wrongMoves: 0 }, ctx({ issuedAt: 1_000_000_000 - 10 * 60_000 }));
+    expect(res).toMatchObject({ ok: false, reason: 'run outlasted its clock' });
+  });
 });

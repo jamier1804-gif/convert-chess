@@ -39,7 +39,7 @@
   let boardEl: HTMLDivElement | null = null;
   let panelEl: HTMLDivElement | null = null;
 
-  type Phase = 'lobby' | 'playing' | 'results' | 'review';
+  type Phase = 'lobby' | 'ready' | 'playing' | 'results' | 'review';
   let phase: Phase = 'lobby';
 
   const PENALTY = 3;
@@ -179,6 +179,11 @@
       startingRun = false;
     }
 
+    phase = 'ready';
+  }
+
+  function startFromReady() {
+    if (phase !== 'ready') return;
     startGame();
   }
 
@@ -539,10 +544,11 @@
 
   $: accuracy = totalAttempts > 0 ? Math.round((correctMoves / totalAttempts) * 100) : 0;
   $: avgTime = score > 0 ? (totalSolveTime / score).toFixed(1) : '—';
-  $: timerColor = timeLeft <= 20 ? '#ef4444' : timeLeft <= 40 ? '#f97316' : '#44cc44';
-  $: timerPct = (timeLeft / selectedTime) * 100;
-  $: timerCritical = timeLeft <= 15;
-  $: timerUrgent = timeLeft <= 30;
+  $: displayTimeLeft = phase === 'ready' ? selectedTime : timeLeft;
+  $: timerColor = displayTimeLeft <= 20 ? '#ef4444' : displayTimeLeft <= 40 ? '#f97316' : '#44cc44';
+  $: timerPct = (displayTimeLeft / selectedTime) * 100;
+  $: timerCritical = displayTimeLeft <= 15;
+  $: timerUrgent = displayTimeLeft <= 30;
 
   let _keydownHandler: ((e: KeyboardEvent) => void) | null = null;
 
@@ -553,6 +559,10 @@
     }
     _keydownHandler = (e: KeyboardEvent) => {
       if (phase === 'playing' && (e.key === 'Escape' || e.key === 'p' || e.key === 'P')) togglePause();
+      else if (phase === 'ready' && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        startFromReady();
+      }
     };
     window.addEventListener('keydown', _keydownHandler);
   });
@@ -572,7 +582,7 @@
 
 <div class="countdown-container">
 
-  <div class="playing-layout" class:hidden={phase !== 'playing' && phase !== 'review'} class:panel-success={panelFlash === 'success'} class:panel-error={panelFlash === 'error'}>
+  <div class="playing-layout" class:hidden={phase !== 'playing' && phase !== 'review' && phase !== 'ready'} class:panel-success={panelFlash === 'success'} class:panel-error={panelFlash === 'error'}>
 
     <!-- Board column — matches Safe or Blunder's arena board (~85vh) -->
     <div class="arena-board-container">
@@ -615,6 +625,16 @@
           {/if}
         </div>
       </div>
+
+      {#if phase === 'ready'}
+        <div class="ready-board-overlay">
+          <div class="pause-inner">
+            <h2 class="pause-title">Ready?</h2>
+            <p class="pause-sub">The clock starts when you press Start.</p>
+            <button class="pause-resume-btn" on:click={startFromReady}>Start</button>
+          </div>
+        </div>
+      {/if}
     </div>
 
     <!-- Side panel — single 380px column, like Safe or Blunder -->
@@ -691,15 +711,21 @@
         </button>
       {:else}
         <div class="panel-top"><span class="header-label">{game?.name ?? 'Countdown'}</span></div>
-        <p class="puzzle-instruction">
-          <strong>{playerColor === 'white' ? 'White' : 'Black'} to move.</strong>
-          Find the strongest continuation. Correct solutions gain points; wrong moves cost 3 seconds.
-        </p>
+        {#if phase === 'ready'}
+          <p class="puzzle-instruction">
+            Solve as many endgame puzzles as you can in {selectedTime} seconds. Wrong moves cost 3 seconds.
+          </p>
+        {:else}
+          <p class="puzzle-instruction">
+            <strong>{playerColor === 'white' ? 'White' : 'Black'} to move.</strong>
+            <span class="instruction-rest">Find the strongest continuation. Correct solutions gain points; wrong moves cost 3 seconds.</span>
+          </p>
+        {/if}
 
         <!-- Timer — the heartbeat of the mode, given panel prominence -->
         <div class="time-block" class:critical={timerCritical} class:urgent={timerUrgent}>
           <div class="time-label">TIME LEFT</div>
-          <div class="time-val" style="color: {timerColor};">{timeLeft}<span class="time-unit">s</span></div>
+          <div class="time-val" style="color: {timerColor};">{displayTimeLeft}<span class="time-unit">s</span></div>
           {#if showPenaltyPopup}
             <div class="penalty-popup">−3s {penaltySource === 'hint' ? '(hint)' : ''}</div>
           {/if}
@@ -711,20 +737,19 @@
         <div class="hud-grid">
           <div class="stat-block" class:bounce={scoreBounce}>
             <div class="stat-label">SOLVED</div>
-            <div class="stat-value green">{score}</div>
+            <div class="stat-value green">{phase === 'ready' ? 0 : score}</div>
           </div>
           <div class="stat-block">
             <div class="stat-label">STREAK</div>
-            <div class="stat-value">{currentStreak}{#if currentStreak >= 3}<svg class="icon-flame" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C8 4.5 11 6 9.5 9.5C8.8 11.3 7 12 6.2 10.5C5.4 9 6.5 7 4.5 5.5C4.5 8 3 9.5 3 11C3 13.2 5.3 14.5 8 14.5C10.7 14.5 13 13 13 11C13 7.5 9 5.5 8 1.5Z" fill="#f97316"/></svg>{/if}</div>
+            <div class="stat-value">{phase === 'ready' ? 0 : currentStreak}{#if phase !== 'ready' && currentStreak >= 3}<svg class="icon-flame" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C8 4.5 11 6 9.5 9.5C8.8 11.3 7 12 6.2 10.5C5.4 9 6.5 7 4.5 5.5C4.5 8 3 9.5 3 11C3 13.2 5.3 14.5 8 14.5C10.7 14.5 13 13 13 11C13 7.5 9 5.5 8 1.5Z" fill="#f97316"/></svg>{/if}</div>
+          </div>
+          <div class="stat-block pb-block">
+            <div class="stat-label">PERSONAL BEST</div>
+            <div class="stat-value pb-val">{personalBest ?? '—'}</div>
           </div>
         </div>
 
-        <div class="stat-block">
-          <div class="stat-label">PERSONAL BEST</div>
-          <div class="stat-value pb-val">{personalBest ?? '—'}</div>
-        </div>
-
-        {#if recentResults.some(r => r === 'correct')}
+        {#if phase !== 'ready' && recentResults.some(r => r === 'correct')}
           <div class="recent-results">
             {#each recentResults.filter(r => r === 'correct') as _result, i}
               <div class="result-dot dot-correct" class:dot-latest={i === recentResults.filter(r => r === 'correct').length - 1}></div>
@@ -732,16 +757,22 @@
           </div>
         {/if}
 
-        <div class="panel-action-row" style="margin-top: auto;">
-          {#if hasWrongedCurrentPuzzle}
-            <button class="hint-btn hint-btn-panel" on:click={showHint} title="Show which piece to move (costs −3s)">
-              <svg class="icon-hint" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5.5" r="3.5" stroke="#f97316" stroke-width="1.5"/><path d="M5.5 10.5H8.5M6 12H8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/></svg> Hint <span class="hint-cost">−3s</span>
+        {#if phase === 'ready'}
+          <div class="panel-action-row" style="margin-top: auto;">
+            <button class="start-btn" on:click={startFromReady}>Start</button>
+          </div>
+        {:else}
+          <div class="panel-action-row" style="margin-top: auto;">
+            {#if hasWrongedCurrentPuzzle}
+              <button class="hint-btn hint-btn-panel" on:click={showHint} title="Show which piece to move (costs −3s)">
+                <svg class="icon-hint" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5.5" r="3.5" stroke="#f97316" stroke-width="1.5"/><path d="M5.5 10.5H8.5M6 12H8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/></svg> Hint <span class="hint-cost">−3s</span>
+              </button>
+            {/if}
+            <button class="give-up-btn" on:click={() => endGame(true)}>
+              End Early
             </button>
-          {/if}
-          <button class="give-up-btn" on:click={() => endGame(true)}>
-            End Early
-          </button>
-        </div>
+          </div>
+        {/if}
       {/if}
     </div>
 
@@ -861,6 +892,7 @@
     display: flex;
     flex-direction: column;
     background-image: radial-gradient(ellipse at center, #1e1c18 0%, #161512 70%);
+    position: relative;
   }
   .board-wrapper {
     flex: 1;
@@ -901,6 +933,7 @@
   .time-block.critical { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.06); }
 
   .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hud-grid .pb-block { grid-column: 1 / -1; }
 
   .stat-block {
     background: #1a1917;
@@ -1152,6 +1185,24 @@
     background: rgba(239, 68, 68, 0.08);
   }
 
+  .start-btn {
+    background: #44cc44;
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .start-btn:hover {
+    background: #55dd55;
+    transform: translateY(-1px);
+  }
+
 
 
   /* Neon SVG icons */
@@ -1168,7 +1219,7 @@
     filter: drop-shadow(0 0 4px #f97316);
   }
 
-  .pause-overlay {
+  .pause-overlay, .ready-board-overlay {
     position: absolute;
     inset: 0;
     background: rgba(10, 10, 9, 0.92);
@@ -1372,11 +1423,10 @@
   @media (max-width: 900px) {
     .countdown-container {
       --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
-      --mobile-board-lift: 26px;
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - 300px)));
-      --mobile-panel-height: max(266px, min(300px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-panel-height: max(266px, min(300px, calc(100vh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size))));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 300px)));
-      --mobile-panel-height: max(266px, min(300px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size))));
       min-height: calc(100vh - 58px);
       min-height: calc(100dvh - 58px);
       align-items: flex-start;
@@ -1414,11 +1464,14 @@
     .arena-panel:not(.review-panel) .time-label { margin-bottom: 3px; }
     .arena-panel:not(.review-panel) .time-val { font-size: 2.25rem; }
     .arena-panel:not(.review-panel) .timer-bar-wrap { height: 6px; }
-    .arena-panel:not(.review-panel) .hud-grid { gap: 6px; }
+    .arena-panel:not(.review-panel) .hud-grid { gap: 6px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .arena-panel:not(.review-panel) .hud-grid .pb-block { grid-column: auto; }
     .arena-panel:not(.review-panel) .stat-block { padding: 7px 10px; }
     .arena-panel:not(.review-panel) .stat-value { font-size: 1.2rem; }
     .arena-panel:not(.review-panel) .stat-label { font-size: 0.56rem; margin-bottom: 2px; }
     .arena-panel:not(.review-panel) .recent-results { display: none; }
+    .puzzle-instruction { margin: 0 2px 2px; font-size: .8rem; }
+    .instruction-rest { display: none; }
     .arena-panel:not(.review-panel) .panel-action-row { gap: 5px; }
     .arena-panel:not(.review-panel) .hint-btn-panel,
     .arena-panel:not(.review-panel) .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
@@ -1446,15 +1499,16 @@
 
     .give-up-btn { padding: 12px; font-size: 0.85rem; }
       .hint-btn-panel { padding: 12px; font-size: 0.85rem; justify-content: center; }
+    .start-btn { padding: 12px; font-size: 0.85rem; }
 
   }
 
   @media (max-width: 640px) {
     .countdown-container {
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - 300px)));
-      --mobile-panel-height: max(266px, min(300px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-panel-height: max(266px, min(300px, calc(100vh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size))));
       --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - 300px)));
-      --mobile-panel-height: max(266px, min(300px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-board-lift) - var(--mobile-arena-size))));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 56px - 12px - var(--mobile-bottom-space) - var(--mobile-arena-size))));
       min-height: calc(100vh - 56px);
       min-height: calc(100dvh - 56px);
     }
