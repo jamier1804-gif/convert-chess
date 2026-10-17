@@ -10,9 +10,8 @@
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
   import { goto } from '$app/navigation';
-  import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
+  import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
   import { needsOnboarding } from '$lib/journey/profile';
-  import { loadStats, type ActivityResult } from '$lib/journey/activity';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { buildJourney, journeyTotals, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
   import type { SkillEvidence } from '$lib/journey/mastery';
@@ -31,10 +30,10 @@
   let serverPartial = false;
   let profileLoaded = false;
   let loadedFor: string | null | undefined = undefined;
-  let stats: Omit<ActivityResult, 'awarded'> | null = null;
   let onboardingChecked = false;
   let positioned = false;
   let userMoved = false;
+  let visibleLevel: LevelId | null = null;
 
   function readLocal() {
     completed = readCompletedLessonKeys();
@@ -61,8 +60,6 @@
   $: if (!$authLoading && loadedFor !== ($currentUser?.id ?? null)) {
     loadedFor = $currentUser?.id ?? null;
     const user = $currentUser;
-    stats = null;
-    if (user) void loadStats().then((result) => { stats = result; });
     void Promise.all([(user ? claimGuestLevelsOnce(user.id) : Promise.resolve()).then(loadServer), loadProfile(!!user)]).then(([, profile]) => {
       if (onboardingChecked) return;
       onboardingChecked = true;
@@ -76,13 +73,27 @@
   let journey: Journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel });
   $: journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel, canOpenLesson });
   $: totals = journeyTotals(journey);
-  $: focusChapter = journey.chapters.find((chapter) => chapter.level.id === journey.focusLevel) ?? journey.chapters[0];
-  $: focusTone = Math.max(0, journey.chapters.findIndex((chapter) => chapter.level.id === focusChapter.level.id));
-  $: focusDone = focusChapter.skills.filter((skill) => !['not_started','learning'].includes(skill.status.state)).length;
-  $: focusPercent = focusChapter.skills.length ? Math.round((focusDone / focusChapter.skills.length) * 100) : 0;
+  $: activeLevel = visibleLevel ?? journey.focusLevel;
+  $: activeChapter = journey.chapters.find((chapter) => chapter.level.id === activeLevel) ?? journey.chapters[0];
+  $: activeTone = Math.max(0, journey.chapters.findIndex((chapter) => chapter.level.id === activeChapter.level.id));
+  $: activeMastered = activeChapter.skills.filter((skill) => skill.status.state === 'mastered').length;
+  $: activeSegments = activeChapter.skills.reduce((sum, skill) => {
+    const learned = skill.status.lessonsTotal > 0 && skill.status.lessonsDone >= skill.status.lessonsTotal ? 1 : 0;
+    return sum + (skill.status.state === 'mastered' ? 4 : learned + Math.min(3, skill.status.distinctSolved));
+  }, 0);
+  $: activePercent = activeChapter.skills.length ? Math.round((activeSegments / (activeChapter.skills.length * 4)) * 100) : 0;
+  $: activeSkill = activeChapter.skills.find((skill) => skill.status.state === 'needs_review')
+    ?? activeChapter.skills.find((skill) => skill.status.state !== 'mastered')
+    ?? activeChapter.skills[0];
+  $: activeSkillHref = !activeSkill
+    ? `/levels/${activeChapter.level.id}/exam`
+    : activeSkill.status.state === 'needs_review' || (activeSkill.status.measurable && activeSkill.status.lessonsDone >= activeSkill.status.lessonsTotal)
+      ? `/practice/skill/${activeSkill.id}`
+      : activeSkill.href;
+  $: activeAction = activeSkill?.status.state === 'needs_review' || activeSkill?.status.state === 'mastered' ? 'Review' : activeSkill?.status.lessonsDone ? 'Continue' : 'Start';
   $: recommendedSkillId = journey.next.kind === 'lesson' || journey.next.kind === 'resume' || journey.next.kind === 'review' || journey.next.kind === 'prove' ? journey.next.skillId : null;
   $: recommendedExam = journey.next.kind === 'exam' ? journey.next.levelId : null;
-  $: cue = journey.next.kind === 'resume' ? 'Continue' : journey.next.kind === 'review' ? 'Review' : journey.next.kind === 'prove' ? 'Prove it' : 'Start';
+  $: cue = journey.next.kind === 'resume' ? 'Continue' : journey.next.kind === 'review' ? 'Review' : journey.next.kind === 'prove' ? 'Mastery' : 'Start';
 
   const ROW = 178;
   const CHALLENGE_CLEARANCE = 92;
@@ -114,8 +125,7 @@
   let openSkill: JourneySkill | null = null;
   $: openSkillLevel = openSkill ? journey.chapters.find((chapter) => chapter.level.id === openSkill?.levelId)?.level ?? null : null;
   function openSheet(skill: JourneySkill) { openSkill = skill; track('journey_skill_opened', { skill: skill.id, level: skill.levelId, state: skill.status.state }); }
-  function jumpTo(levelId: LevelId) { userMoved = true; document.getElementById(`chapter-${levelId}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); track('journey_level_jump', { level: levelId }); }
-  function focusOn(levelId: LevelId) { focusLevel = levelId; void updateJourneyProfile({ focusLevel: levelId }, !!$currentUser); track('journey_focus_changed', { level: levelId }); }
+  function jumpTo(levelId: LevelId) { userMoved = true; visibleLevel = levelId; document.getElementById(`chapter-${levelId}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); track('journey_level_jump', { level: levelId }); }
 
   $: if (profileLoaded && serverLoaded && !positioned) {
     positioned = true;
@@ -136,8 +146,17 @@
     window.addEventListener('storage', resync);
     window.addEventListener('wheel', moved, { passive: true });
     window.addEventListener('touchstart', moved, { passive: true });
+    let observer: IntersectionObserver | null = null;
+    void tick().then(() => {
+      observer = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        const level = visible?.target.getAttribute('data-level');
+        if (level) visibleLevel = Number(level) as LevelId;
+      }, { rootMargin: '-22% 0px -58% 0px', threshold: [0, .1, .35, .65] });
+      document.querySelectorAll<HTMLElement>('.chapter[data-level]').forEach((chapter) => observer?.observe(chapter));
+    });
     track('journey_viewed', {});
-    return () => { window.removeEventListener('cc-progress-synced', resync); window.removeEventListener('storage', resync); window.removeEventListener('wheel', moved); window.removeEventListener('touchstart', moved); };
+    return () => { observer?.disconnect(); window.removeEventListener('cc-progress-synced', resync); window.removeEventListener('storage', resync); window.removeEventListener('wheel', moved); window.removeEventListener('touchstart', moved); };
   });
 </script>
 
@@ -145,35 +164,29 @@
 <Navbar showStreakAndProfile={true} />
 
 <main class="journey">
-  <header class="journey-head">
-    <div><span class="overline">Your endgame journey</span><h1>Keep moving forward.</h1><p>Learn the technique. Prove it on the board. Earn the badge.</p></div>
-    <div class="hud" aria-label="Your training progress">
-      {#if stats}<span class:lit={stats.activeToday}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.5 11.5 5 12 2Z"/></svg><b>{stats.current}</b><small>day streak</small></span><span><b>{stats.xp.toLocaleString()}</b><small>XP</small></span>{/if}
-      <a href="/practice/workout"><b>Daily</b><small>workout →</small></a>
+  <header class="journey-bar tone-{activeTone}">
+    <nav class="jump" aria-label="Jump to level">
+      {#each journey.chapters as chapter, chapterIndex}
+        <button type="button" class="tone-{chapterIndex}" class:current={chapter.level.id === activeChapter.level.id} class:cleared={chapter.cleared} on:click={() => jumpTo(chapter.level.id)}>{chapter.level.label} ELO{#if chapter.cleared}<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"/></svg>{/if}</button>
+      {/each}
+    </nav>
+    <div class="chapter-status" aria-live="polite">
+      <div class="chapter-copy"><span>{activeChapter.level.label} ELO</span><strong>{activeChapter.level.name}</strong></div>
+      <div class="chapter-progress"><span><i style:width={`${activePercent}%`}></i></span><small>{activeMastered}/{activeChapter.skills.length} mastered</small></div>
+      {#if activeSkill}<a class="continue" href={activeSkillHref}>{activeAction}: {activeSkill.name}<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></a>{/if}
+      <a class="review" href="/practice/workout">{totals.needsReview ? `${totals.needsReview} due for review` : 'Daily review'}</a>
     </div>
   </header>
 
-  <section class="focus-strip tone-{focusTone}" aria-label="Current chapter progress">
-    <div><span>{focusChapter.level.label} ELO</span><strong>{focusChapter.level.name}</strong></div>
-    <div class="focus-progress"><span><i style:width={`${focusPercent}%`}></i></span><small>{focusDone}/{focusChapter.skills.length} skills ready</small></div>
-  </section>
-
-  <nav class="jump" aria-label="Jump to level">
-    {#each journey.chapters as chapter, chapterIndex}
-      <button type="button" class="tone-{chapterIndex}" class:current={chapter.level.id === journey.focusLevel} class:cleared={chapter.cleared} on:click={() => jumpTo(chapter.level.id)}>{chapter.level.label} ELO{#if chapter.cleared}<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"/></svg>{/if}</button>
-    {/each}
-  </nav>
-
   <div class="world">
     {#each journey.chapters as chapter, chapterIndex (chapter.level.id)}
-      <section class="chapter tone-{chapterIndex}" id={`chapter-${chapter.level.id}`} aria-labelledby={`title-${chapter.level.id}`}>
+      <section class="chapter tone-{chapterIndex}" id={`chapter-${chapter.level.id}`} data-level={chapter.level.id} aria-labelledby={`title-${chapter.level.id}`}>
         <header class="chapter-transition" class:cleared={chapter.cleared}>
           <span class="chapter-number">Stage {String(chapterIndex + 1).padStart(2,'0')}</span>
           {#if chapter.cleared}<span class="chapter-badge"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7"/></svg>Badge earned</span>{/if}
           <span class="level">{chapter.level.label} ELO</span>
           <h2 id={`title-${chapter.level.id}`}>{chapter.level.name}</h2>
           <p>{chapter.level.summary}</p>
-          {#if chapter.hasContent && chapter.level.id !== journey.focusLevel && !chapter.cleared}<button type="button" on:click={() => focusOn(chapter.level.id)}>Make this my focus</button>{/if}
           {#if chapter.exam?.perfect}<span class="perfect">Perfect challenge · {EXAM_SIZE}/{EXAM_SIZE}</span>{/if}
         </header>
 
@@ -204,12 +217,11 @@
 
 <style>
   :global(body){background:#0a0a09}
-  .journey{width:min(760px,calc(100% - 28px));margin:0 auto;padding:38px 0 70px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .journey-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}.overline{color:#68dc88;font-size:.69rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}.journey-head h1{margin:6px 0 5px;color:#f7f4ee;font-size:clamp(2rem,5vw,3rem);line-height:1;letter-spacing:-.05em}.journey-head p{margin:0;color:#85827b;font-size:.92rem}
-  .hud{display:flex;gap:7px}.hud span,.hud a{display:flex;align-items:center;gap:6px;min-height:39px;padding:7px 11px;border:1px solid #2a2924;border-radius:12px;background:#141411;color:#eeeae3;text-decoration:none}.hud svg{width:15px;height:15px;fill:#5f5c55}.hud .lit svg{fill:#f0a84d}.hud b{font-size:.83rem}.hud small{color:#77746d;font-size:.67rem;font-weight:750}.hud a:hover{border-color:#3d6548}
-  .focus-strip{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,.7fr);align-items:center;gap:25px;padding:16px 18px;border:1px solid var(--chapter-border,#2a392d);border-radius:16px;background:linear-gradient(110deg,var(--chapter-soft,#132019),#101310);box-shadow:0 14px 40px rgba(0,0,0,.15)}.focus-strip>div:first-child{display:flex;flex-direction:column;gap:3px}.focus-strip>div:first-child span{color:var(--chapter-accent,#72df91);font-size:.65rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}.focus-strip strong{color:#f0ede7;font-size:.98rem}.focus-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px}.focus-progress>span{height:7px;overflow:hidden;border-radius:99px;background:#283028}.focus-progress i{display:block;height:100%;border-radius:inherit;background:var(--chapter-accent,#72e493);transition:width .8s cubic-bezier(.2,.8,.2,1)}.focus-progress small{color:#8f958e;font-size:.67rem;font-weight:750}
-  .jump{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:5px;margin:12px -8px 0;padding:10px 8px;background:linear-gradient(#0a0a09 72%,transparent)}.jump button{display:flex;flex:none;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:76px;padding:7px 10px;border:1px solid #282722;border-radius:999px;background:#121210;color:#77746e;font:inherit;font-size:.68rem;font-weight:850;cursor:pointer}.jump button:hover{color:#ddd9d1;border-color:var(--chapter-accent,#45433c)}.jump button.current{border-color:var(--chapter-accent,#3e8151);background:var(--chapter-soft,#17241a);color:var(--chapter-accent,#a8e6b8)}.jump button.cleared{color:var(--chapter-accent,#d7bc66)}.jump svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-  .world{position:relative}.chapter{padding-top:56px;scroll-margin-top:58px}.chapter-transition{position:relative;max-width:560px;margin:0 auto 42px;padding:26px 24px 28px;border-top:1px solid #282722;text-align:center}.chapter-transition:before{content:'';position:absolute;top:-1px;left:50%;width:72px;height:2px;transform:translateX(-50%);background:var(--chapter-accent,#58d77d);box-shadow:0 0 18px var(--chapter-glow,rgba(88,215,125,.35))}.chapter-transition.cleared:before{background:#d4ae43;box-shadow:0 0 18px rgba(212,174,67,.3)}.chapter-number{position:absolute;top:-10px;left:16px;padding:3px 8px;background:#0a0a09;color:#5e5b55;font-size:.58rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.chapter-badge{position:absolute;top:-13px;right:16px;display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #66531e;border-radius:999px;background:#17130a;color:#d5b755;font-size:.6rem;font-weight:900;text-transform:uppercase}.chapter-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3}.level{color:var(--chapter-accent,#68dc88);font-size:.72rem;font-weight:950;letter-spacing:.15em;text-transform:uppercase}.chapter-transition.cleared .level{color:#d5b755}.chapter-transition h2{margin:7px 0 7px;color:#f5f2ec;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.05;letter-spacing:-.035em}.chapter-transition p{max-width:48ch;margin:0 auto;color:#97938b;font-size:.88rem;line-height:1.55}.chapter-transition button{margin-top:13px;padding:6px 10px;border:1px solid var(--chapter-border,#355d40);border-radius:999px;background:var(--chapter-soft,#121a14);color:var(--chapter-accent,#8fdfa5);font:inherit;font-size:.68rem;font-weight:850;cursor:pointer}.perfect{display:block;margin-top:10px;color:#dec163;font-size:.68rem;font-weight:850}
+  .journey{width:min(760px,calc(100% - 28px));margin:0 auto;padding:0 0 70px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .journey-bar{position:sticky;top:0;z-index:12;margin:0 -10px;padding:8px 10px 10px;border-bottom:1px solid #26251f;background:rgba(10,10,9,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .jump{display:flex;justify-content:center;gap:5px;overflow-x:auto;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}.jump button{display:flex;flex:none;align-items:center;justify-content:center;gap:4px;white-space:nowrap;min-width:76px;padding:7px 10px;border:1px solid #282722;border-radius:999px;background:#121210;color:#77746e;font:inherit;font-size:.68rem;font-weight:850;cursor:pointer}.jump button:hover{color:#ddd9d1;border-color:var(--chapter-accent,#45433c)}.jump button.current{border-color:var(--chapter-accent,#3e8151);background:var(--chapter-soft,#17241a);color:var(--chapter-accent,#a8e6b8)}.jump button.cleared{color:var(--chapter-accent,#d7bc66)}.jump svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+  .chapter-status{display:grid;grid-template-columns:minmax(130px,1fr) minmax(150px,.8fr) auto auto;align-items:center;gap:12px;margin-top:8px;padding:9px 11px;border:1px solid var(--chapter-border,#2a392d);border-radius:13px;background:linear-gradient(110deg,var(--chapter-soft,#132019),#101310)}.chapter-copy{display:flex;min-width:0;flex-direction:column;gap:1px}.chapter-copy span{color:var(--chapter-accent,#72df91);font-size:.58rem;font-weight:900;letter-spacing:.1em}.chapter-copy strong{overflow:hidden;color:#f0ede7;font-size:.82rem;text-overflow:ellipsis;white-space:nowrap}.chapter-progress{display:grid;grid-template-columns:1fr auto;align-items:center;gap:7px}.chapter-progress>span{height:6px;overflow:hidden;border-radius:99px;background:#283028}.chapter-progress i{display:block;height:100%;border-radius:inherit;background:var(--chapter-accent,#72e493);transition:width .35s ease}.chapter-progress small{color:#8f958e;font-size:.62rem;font-weight:750;white-space:nowrap}.continue{display:flex;align-items:center;gap:5px;max-width:220px;padding:9px 11px;border-radius:10px;background:var(--chapter-accent,#62db84);color:#07150a;font-size:.73rem;font-weight:950;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.continue svg{flex:none;width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:3}.review{color:#aaa69e;font-size:.68rem;font-weight:800;text-decoration:none;white-space:nowrap}.review:hover{color:#fff}
+  .world{position:relative}.chapter{padding-top:56px;scroll-margin-top:112px}.chapter-transition{position:relative;max-width:560px;margin:0 auto 42px;padding:26px 24px 28px;border-top:1px solid #282722;text-align:center}.chapter-transition:before{content:'';position:absolute;top:-1px;left:50%;width:72px;height:2px;transform:translateX(-50%);background:var(--chapter-accent,#58d77d);box-shadow:0 0 18px var(--chapter-glow,rgba(88,215,125,.35))}.chapter-transition.cleared:before{background:#d4ae43;box-shadow:0 0 18px rgba(212,174,67,.3)}.chapter-number{position:absolute;top:-10px;left:16px;padding:3px 8px;background:#0a0a09;color:#5e5b55;font-size:.58rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.chapter-badge{position:absolute;top:-13px;right:16px;display:flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #66531e;border-radius:999px;background:#17130a;color:#d5b755;font-size:.6rem;font-weight:900;text-transform:uppercase}.chapter-badge svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3}.level{color:var(--chapter-accent,#68dc88);font-size:.72rem;font-weight:950;letter-spacing:.15em;text-transform:uppercase}.chapter-transition.cleared .level{color:#d5b755}.chapter-transition h2{margin:7px 0 7px;color:#f5f2ec;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.05;letter-spacing:-.035em}.chapter-transition p{max-width:48ch;margin:0 auto;color:#97938b;font-size:.88rem;line-height:1.55}.perfect{display:block;margin-top:10px;color:#dec163;font-size:.68rem;font-weight:850}
   .path{position:relative;width:100%;margin-top:4px}.links{position:absolute;inset:0;overflow:visible}.links path{fill:none;stroke:#24231f;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 14}.links path.done{stroke:var(--chapter-dark,#327447);filter:drop-shadow(0 0 5px var(--chapter-glow,rgba(76,205,113,.22)));animation:draw-path .7s ease both}.row{position:absolute;left:50%;display:flex;justify-content:center;width:0}.exam-row{transform:translateX(0)}
   .tone-0{--chapter-accent:#62dc86;--chapter-dark:#3cae5d;--chapter-soft:#16281b;--chapter-shadow:#23723b;--chapter-border:#315f3d;--chapter-halo:rgba(98,220,134,.12);--chapter-glow:rgba(72,206,109,.34)}
   .tone-1{--chapter-accent:#5bc4d5;--chapter-dark:#348d9b;--chapter-soft:#132529;--chapter-shadow:#205e68;--chapter-border:#2c5960;--chapter-halo:rgba(91,196,213,.12);--chapter-glow:rgba(91,196,213,.3)}
@@ -220,6 +232,6 @@
   .summit{display:flex;flex-direction:column;align-items:center;max-width:430px;margin:0 auto;padding:34px 20px;border:1px dashed #38362e;border-radius:22px;background:radial-gradient(circle at 50% 0,#171712,#0d0d0b 70%);text-align:center}.summit span{color:#5f5c55;font-size:3rem}.summit strong{margin-top:5px;color:#ddd9d1}.summit p{margin:6px 0 0;color:#77746d;font-size:.82rem}
   .warn,.disclaimer{margin:30px auto 0;color:#716e67;font-size:.73rem;text-align:center}.warn{color:#d8bd65}.disclaimer{max-width:70ch}
   @keyframes draw-path{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-  @media(max-width:650px){.journey{width:min(100% - 20px,760px);padding-top:24px}.journey-head{align-items:flex-start;flex-direction:column}.hud{width:100%;overflow-x:auto}.hud span,.hud a{flex:1;justify-content:center;white-space:nowrap}.focus-strip{grid-template-columns:1fr;gap:12px}.jump{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}.jump::-webkit-scrollbar{display:none}.jump button{min-width:54px}.chapter{padding-top:42px}.chapter-transition{margin-bottom:34px;padding-inline:12px}.chapter-number{left:4px}.chapter-badge{right:4px}.path{overflow:hidden}.links path{stroke-width:6}}
+  @media(max-width:650px){.journey{width:min(100% - 16px,760px)}.journey-bar{margin:0 -8px;padding-inline:8px}.jump{justify-content:flex-start}.jump button{min-width:64px}.chapter-status{grid-template-columns:minmax(0,1fr) auto;gap:7px}.chapter-progress{display:none}.continue{grid-column:1 / 2;grid-row:2;max-width:none;justify-content:center}.review{grid-column:2;grid-row:2}.chapter{padding-top:42px;scroll-margin-top:118px}.chapter-transition{margin-bottom:34px;padding-inline:12px}.chapter-number{left:4px}.chapter-badge{right:4px}.path{overflow:hidden}.links path{stroke-width:6}}
   @media(prefers-reduced-motion:reduce){.links path.done{animation:none}.focus-progress i{transition:none}}
 </style>

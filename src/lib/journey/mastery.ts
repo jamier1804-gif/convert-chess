@@ -83,7 +83,7 @@ export function skillProgressFraction(status: SkillStatus, rules = MASTERY_RULES
 export const SKILL_STATE_LABEL: Record<SkillState, string> = {
   not_started: 'Not started',
   learning: 'Learning',
-  practising: 'Practising',
+  practising: 'Ready for mastery',
   mastered: 'Mastered',
   needs_review: 'Needs review',
 };

@@ -24,20 +24,21 @@
 </script>
 
 <svelte:head>
-  <title>Practice — ConvertChess</title>
-  <meta name="description" content="Practise endgames freely: timed rushes, converting wins and holding draws against an engine, and drills for every skill in the Endgame Journey." />
+  <title>Arcade — ConvertChess</title>
+  <meta name="description" content="Play endless chess endgame drills, timed rushes, conversion challenges and defensive games." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 
 <main class="practice">
   <header class="head">
-    <h1>Practice</h1>
-    <p>Free play, any time. Your bests show on your profile; a skill only counts as mastered once you prove it on graded positions.</p>
+    <span class="eyebrow">Endless play</span>
+    <h1>Arcade</h1>
+    <p>Build speed, pattern recognition and high scores in standalone endgame games. Campaign progress lives in your Journey.</p>
   </header>
 
   <section aria-labelledby="modes-title">
-    <h2 id="modes-title">Training modes</h2>
+    <h2 id="modes-title">Choose a game</h2>
     <div class="modes">
       {#each GAMES.filter((game) => game.available) as game (game.key)}
         <GameCard {game} stat={best[game.key] ?? null} />
@@ -46,8 +47,8 @@
   </section>
 
   <section aria-labelledby="skills-title">
-    <h2 id="skills-title">Practise a skill</h2>
-    <p class="sub">Prove it: graded positions that count towards mastering a skill. Drills: short exercises on each lesson’s positions.</p>
+    <h2 id="skills-title">Skill drills</h2>
+    <p class="sub">Mastery Challenges count toward Journey badges. Lesson drills are quick, focused exercises.</p>
     <div class="levels">
       {#each data.levels as level (level.id)}
         <div class="level" class:open={openLevel === level.id}>
@@ -63,7 +64,7 @@
                   <span class="skill">{skill.name}</span>
                   {#if skill.drills.length || skill.practisable}
                     <span class="drills">
-                      {#if skill.practisable}<a class="prove" href={`/practice/skill/${skill.id}`}>Prove it</a>{/if}
+                      {#if skill.practisable}<a class="prove" href={`/practice/skill/${skill.id}`}>Mastery Challenge</a>{/if}
                       {#each skill.drills as drill}
                         <a href={drill.href}>{drill.title}{#if showPremiumTags && !drill.isFree}<span class="premium">Premium</span>{/if}</a>
                       {/each}
@@ -84,6 +85,7 @@
 <style>
   .practice { max-width: 960px; margin: 0 auto; padding: 0 16px 48px; font-family: 'Inter', sans-serif; color: #eeeae3; }
   .head { padding: 26px 0 10px; }
+  .eyebrow { display:block; margin-bottom:6px; color:#62db84; font-size:.68rem; font-weight:900; letter-spacing:.13em; text-transform:uppercase; }
   h1 { margin: 0; color: #f5f3ee; font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.03em; }
   .head p { max-width: 62ch; margin: 8px 0 0; color: #a8a49c; font-size: .92rem; line-height: 1.5; }
   section { margin-top: 26px; }

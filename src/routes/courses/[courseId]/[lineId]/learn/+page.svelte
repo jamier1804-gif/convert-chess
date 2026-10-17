@@ -507,6 +507,9 @@
   // Where this lesson sits in the Endgame Journey, for the completion screen.
   let reward: ActivityResult | null = null;
   $: journeySkill = skillForLesson(courseId, line?.sequenceId ?? lineId);
+  $: journeyLessonIndex = journeySkill
+    ? Math.max(0, journeySkill.skill.lessons.findIndex((ref) => ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)))
+    : 0;
   $: skillLessonsDone = phase === 'complete' && journeySkill
     ? journeySkill.skill.lessons.filter((ref) => (ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || !!readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt).length
     : 0;
@@ -833,6 +836,7 @@
   {:else}
     <div class="arena-grid">
       <div class="arena-board-container">
+        <a class="journey-back" href={journeyHref}><span aria-hidden="true">←</span> Back to Journey</a>
         <div
           class="board-square"
           class:pieces-custom={$pieceSet === 'custom'}
@@ -878,10 +882,14 @@
             {progressLabel}
           </span>
         </div>
-        {#if practiceHref}
-          <div class="mode-switch" aria-label="Lesson mode">
-            <span class="active" aria-current="page">Learn</span>
-            <a href={practiceHref}>Practice</a>
+        {#if journeySkill}
+          <div class="skill-steps" aria-label="Skill progress">
+            {#each journeySkill.skill.lessons as lesson, i}
+              <span class:done={i < journeyLessonIndex || !!readLineProgress(lesson.courseId, lesson.lessonId).learnCompletedAt} class:current={i === journeyLessonIndex} aria-current={i === journeyLessonIndex ? 'step' : undefined}>
+                <i>{i < journeyLessonIndex || !!readLineProgress(lesson.courseId, lesson.lessonId).learnCompletedAt ? '✓' : i + 1}</i> Lesson {i + 1}/{journeySkill.skill.lessons.length}
+              </span>
+            {/each}
+            <a href={`/practice/skill/${journeySkill.skill.id}`}><i>◇</i> Mastery Test</a>
           </div>
         {/if}
         {#if data.lucenaPracticeEnabled}
@@ -940,7 +948,7 @@
                 <span class="chip-streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.5 11.5 5 12 2Z" /></svg>{reward.current}-day streak</span>
               {/if}
               {#if journeySkill}
-                <span class="chip-skill">{journeySkill.skill.name} · {skillLessonsDone >= journeySkill.skill.lessons.length ? 'Practising' : `${skillLessonsDone} of ${journeySkill.skill.lessons.length} lessons`}</span>
+                <span class="chip-skill">{journeySkill.skill.name} · {skillLessonsDone >= journeySkill.skill.lessons.length ? 'Ready for mastery' : `${skillLessonsDone} of ${journeySkill.skill.lessons.length} lessons`}</span>
               {/if}
             </div>
             <div class="reward-stats">
@@ -954,7 +962,7 @@
               </div>
             {/if}
             {#if journeySkill?.skill.examTheme}
-              <p class="reward-prove">Next challenge: prove the skill on {SKILL_SESSION_SIZE} fresh positions.</p>
+              <p class="reward-prove">Got the hang of it? Beat {SKILL_SESSION_SIZE} fresh positions to earn the mastery badge.</p>
             {/if}
             {#if !$currentUser}<p class="reward-note">Sign in to keep XP and a training streak.</p>{/if}
           </div>
@@ -966,7 +974,7 @@
             </div>
           </div>
           {#if practiceHref}
-            <a class="btn btn-practice" href={practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Practise what you learned →</a>
+            <a class="btn btn-practice" href={journeySkill ? `/practice/skill/${journeySkill.skill.id}` : practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Challenge →</a>
           {/if}
           {#if showPremiumOffer}
             <div class="premium-offer">
@@ -1102,7 +1110,7 @@
     {#if data.previousLesson}
       <a href={`/courses/${courseId}/${data.previousLesson.id}/learn`} data-sveltekit-reload>← {data.previousLesson.title}</a>
     {/if}
-    <a href="/practice">Practice endgames</a>
+    <a href="/practice">Play Arcade</a>
     {#if data.nextLesson}
       <a href={`/courses/${courseId}/${data.nextLesson.id}/learn`} data-sveltekit-reload>{data.nextLesson.title} →</a>
     {/if}
@@ -1157,6 +1165,8 @@
     position: relative; background: #161512; width: 85vh; height: 85vh;
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
+  .journey-back { position: absolute; z-index: 8; top: 7px; left: 12px; color: #aaa69e; font-family: 'Inter',sans-serif; font-size: .72rem; font-weight: 800; text-decoration: none; }
+  .journey-back:hover { color: #fff; }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
   .promotion-menu {
     position: absolute; top: 0; width: 12.5%; z-index: 20;
@@ -1199,10 +1209,13 @@
      reads as shifted left on longer-named levels. */
   .lesson-name { font-size: 0.68rem; font-weight: 800; line-height: 1.45; text-transform: uppercase; letter-spacing: 0.1em; color: #62db84; min-width: 0; overflow-wrap: anywhere; }
   .lesson-progress { font-size: 0.82rem; font-weight: 800; color: #b7b4ac; font-variant-numeric: tabular-nums; }
-  .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border: 1px solid #34322e; border-radius: 12px; background: #1d1c19; }
-  .mode-switch a, .mode-switch span { padding: 9px 12px; border-radius: 8px; color: #918e87; font-size: 0.84rem; font-weight: 850; text-align: center; text-decoration: none; }
-  .mode-switch a:hover { color: #dedbd4; background: #292824; }
-  .mode-switch .active { color: #07150a; background: #62db84; }
+  .skill-steps { display: flex; align-items: stretch; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .skill-steps::-webkit-scrollbar { display: none; }
+  .skill-steps span,.skill-steps a { position: relative; display: flex; flex: 1 0 auto; align-items: center; justify-content: center; gap: 5px; min-width: 95px; padding: 8px 7px; border: 1px solid #34322e; border-radius: 9px; background: #1d1c19; color: #817e77; font-size: .66rem; font-weight: 850; text-align: center; text-decoration: none; }
+  .skill-steps span.current { border-color: #397047; color: #dff5e5; background: #142018; }
+  .skill-steps span.done { color: #7bd996; }
+  .skill-steps a:hover { color: #eeeae3; border-color: #4d4a43; }
+  .skill-steps i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #2b2924; color: inherit; font-size: .6rem; font-style: normal; }
   .lucena-practise { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #315a39;border-radius:12px;background:#111a12; }
   .lucena-practise div { display:flex;min-width:0;flex-direction:column;gap:3px; }
   .lucena-practise strong { color:#e8e5de;font-size:.86rem; }

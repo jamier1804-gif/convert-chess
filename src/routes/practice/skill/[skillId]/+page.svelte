@@ -90,7 +90,7 @@
       {sessionId}
       {positions}
       {results}
-      title={`Prove it · ${data.skill.name}`}
+      title={`Mastery Challenge · ${data.skill.name}`}
       skillName={() => data.skill.name}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
@@ -105,7 +105,7 @@
           <ul class="lessons">{#each data.lessons as lesson}<li><a href={lesson.href}>{lesson.title} →</a></li>{/each}</ul>
           <a class="primary link" href={journeyHref}>Back to the journey</a>
         {:else if phase === 'intro' || phase === 'starting'}
-          <h1 bind:this={heading} tabindex="-1">Prove it: {data.skill.name}</h1>
+          <h1 bind:this={heading} tabindex="-1">Mastery Challenge: {data.skill.name}</h1>
           <p>{SKILL_SESSION_SIZE} positions against an opponent that never makes a mistake. Every different position you solve counts towards mastering the skill ({MASTERY_RULES.distinctPositionsToMaster} to master).</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing positions…' : 'Start'}</button>

@@ -72,7 +72,7 @@
     {:else if showStreakAndProfile}
       {#if !inGame}
         <a href="/journey" class="nav-link home-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
-        <a href="/practice" class="nav-link home-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Practice</a>
+        <a href="/practice" class="nav-link home-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
         {#if !$currentUser}
           <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
         {/if}

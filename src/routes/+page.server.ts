@@ -18,7 +18,7 @@ export interface HomeSample { title: string; caption: string; href: string; fen:
 const SAMPLES: { courseId: string; lessonId: string; caption: string }[] = [
   { courseId: 'pawn-endgame-fundamentals', lessonId: 'opposition-white-to-move', caption: 'Learn it: guided, move by move.' },
   { courseId: 'rook-endgames', lessonId: 'rook-lucena-1', caption: 'Apply it: convert against a defender that never errs.' },
-  { courseId: 'rook-endgames', lessonId: 'rook-philidor-1', caption: 'Prove it: hold the draw in a level exam.' },
+  { courseId: 'rook-endgames', lessonId: 'rook-philidor-1', caption: 'Master it: hold the draw in a level challenge.' },
 ];
 
 export const load: PageServerLoad = ({ setHeaders }) => {

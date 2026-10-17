@@ -19,26 +19,21 @@
   $: canOpen = (lessonId: string, courseId: string) => hasPremium || !!lessonInfo[`${courseId}.${lessonId}`]?.isFree;
   $: open = skill.lessons.find((lesson) => !lesson.done) ?? skill.lessons[0];
   $: openLocked = open ? !canOpen(open.lessonId, open.courseId) : false;
-  // Once the lessons are done, proving the skill is the next step.
-  $: proveFirst = status.measurable && status.lessonsTotal > 0 && status.lessonsDone >= status.lessonsTotal && status.state !== 'mastered';
-  $: primaryLabel = !open
-    ? 'Open'
+  $: lessonAction = !open
+    ? 'Open lesson'
     : openLocked
       ? 'See the Premium lesson'
       : status.state === 'needs_review'
-        ? 'Review the lesson'
+        ? 'Review lesson'
         : status.lessonsDone >= status.lessonsTotal
-          ? 'Replay the lesson'
+          ? 'Review lesson'
           : status.lessonsDone > 0 || status.state === 'learning'
-            ? 'Continue learning'
+            ? 'Continue lesson'
             : 'Start lesson';
-  $: proof = !status.measurable
-    ? 'Practice positions for this skill are still being built, so it can’t be proved yet. Finish its lessons to mark it practised.'
-    : status.state === 'mastered'
-      ? `Proved on ${status.distinctSolved} different positions.`
-      : status.state === 'needs_review'
-        ? 'Recent attempts have slipped. A quick review will bring it back.'
-        : `Prove it on ${MASTERY_RULES.distinctPositionsToMaster} different positions to master it. Solved so far: ${Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)}.`;
+  $: solved = Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster);
+  $: challengeAction = status.state === 'mastered'
+    ? 'Review Mastery Challenge'
+    : `Start Mastery Test (${solved}/${MASTERY_RULES.distinctPositionsToMaster})`;
 
   function onKey(event: KeyboardEvent) {
     if (event.key === 'Escape') dispatch('close');
@@ -63,40 +58,39 @@
     <span class="state state-{status.state}">{SKILL_STATE_LABEL[status.state]}</span>
   </header>
 
-  <p class="proof">{proof}</p>
+  <section class="step-card">
+    <div class="step-heading"><span>1</span><div><strong>Learn the technique</strong><small>{status.lessonsDone}/{status.lessonsTotal} lessons complete</small></div></div>
+    <ol class="lessons">
+      {#each skill.lessons as lesson, i}
+        {@const info = lessonInfo[`${lesson.courseId}.${lesson.lessonId}`]}
+        {@const locked = !canOpen(lesson.lessonId, lesson.courseId)}
+        <li>
+          <a href={lesson.href} class:done={lesson.done}>
+            <span class="tick" aria-hidden="true">{#if lesson.done}<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7" /></svg>{:else}{i + 1}{/if}</span>
+            <span class="lesson-title">{info?.title ?? lesson.lessonId}</span>
+            {#if lesson.done}<span class="sr">(finished)</span>{/if}
+            {#if locked}<span class="premium">Pro</span>{/if}
+          </a>
+        </li>
+      {/each}
+    </ol>
+    {#if open}<a class="lesson-action" href={open.href}>{lessonAction}</a>{/if}
+    {#if openLocked}<p class="note">The lesson requires Premium. The Mastery Challenge remains available.</p>{/if}
+  </section>
 
-  <ol class="lessons">
-    {#each skill.lessons as lesson, i}
-      {@const info = lessonInfo[`${lesson.courseId}.${lesson.lessonId}`]}
-      {@const locked = !canOpen(lesson.lessonId, lesson.courseId)}
-      <li>
-        <a href={lesson.href} class:done={lesson.done}>
-          <span class="tick" aria-hidden="true">{#if lesson.done}<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7" /></svg>{:else}{i + 1}{/if}</span>
-          <span class="lesson-title">{info?.title ?? lesson.lessonId}</span>
-          {#if lesson.done}<span class="sr">(finished)</span>{/if}
-          {#if locked}<span class="premium">Premium</span>{/if}
-        </a>
-      </li>
-    {/each}
-  </ol>
-
-  {#if proveFirst}
-    <a class="primary" href={`/practice/skill/${skill.id}`}>Prove it</a>
-  {:else if open}
-    <a class="primary" href={open.href}>{primaryLabel}</a>
-  {/if}
-  {#if openLocked}
-    <p class="note">This lesson is part of Premium. You can still take {level.challengeName ?? `the ${level.label} ELO challenge`} and open any free lesson.</p>
-  {/if}
-  {#if status.measurable && !proveFirst}
-    <a class="prove" href={`/practice/skill/${skill.id}`}>
-      <strong>Prove it</strong>
-      <span>{status.state === 'mastered' ? 'Keep it sharp on fresh positions' : `Win positions against a perfect opponent (${Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)}/${MASTERY_RULES.distinctPositionsToMaster} proved)`}</span>
-    </a>
-  {/if}
-  {#if level.examLive && status.measurable}
-    <a class="secondary" href={`/levels/${level.id}/exam`}>Already know it? Take {level.challengeName ?? `the ${level.label} ELO challenge`}</a>
-  {/if}
+  <section class="step-card mastery-card">
+    <div class="step-heading"><span>2</span><div><strong>Mastery Challenge</strong><small>Beat {MASTERY_RULES.distinctPositionsToMaster} different positions</small></div></div>
+    {#if status.measurable}
+      <div class="shields" aria-label={`${solved} of ${MASTERY_RULES.distinctPositionsToMaster} mastery positions solved`}>
+        {#each Array(MASTERY_RULES.distinctPositionsToMaster) as _, i}
+          <span class:earned={i < solved} aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.5-2.8 7.7-7 10-4.2-2.3-7-5.5-7-10V6l7-3Z"/>{#if i < solved}<polyline points="8 12 11 15 16 9"/>{/if}</svg></span>
+        {/each}
+      </div>
+      <a class="primary" href={`/practice/skill/${skill.id}`}>{challengeAction}</a>
+    {:else}
+      <p class="unavailable">Mastery positions are still being prepared for this skill.</p>
+    {/if}
+  </section>
   <button type="button" class="close" on:click={() => dispatch('close')}>Close</button>
 </div>
 
@@ -120,8 +114,13 @@
   .state-learning, .state-practising { background: #1c3a26; color: #cfeedd; }
   .state-mastered { background: #62db84; color: #07150a; }
   .state-needs_review { background: #3a3016; color: #f6e7b8; }
-  .proof { margin: 12px 0 14px; color: #b5b1a8; font-size: .88rem; line-height: 1.5; }
-  .lessons { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .step-card { margin-top: 14px; padding: 14px; border: 1px solid #2c2a25; border-radius: 15px; background: #11110e; }
+  .step-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+  .step-heading > span { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 9px; background: #25231f; color: #aaa69e; font-size: .75rem; font-weight: 950; }
+  .step-heading div { display: flex; flex-direction: column; gap: 2px; }
+  .step-heading strong { color: #f2efe9; font-size: .9rem; }
+  .step-heading small { color: #827f78; font-size: .72rem; }
+  .lessons { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .lessons a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #2c2a25; border-radius: 12px; color: #eeeae3; text-decoration: none; font-size: .9rem; font-weight: 700; }
   .lessons a:hover { border-color: #3d3a33; background: #1b1a17; }
   .lessons a:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 2px; }
@@ -134,11 +133,16 @@
   .primary { display: block; padding: 14px; border-radius: 14px; background: #62db84; color: #07150a; font-weight: 950; font-size: 1rem; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:focus-visible, .secondary:focus-visible, .close:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
-  .prove { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; padding: 12px 14px; border: 1px solid #2d6b3d; border-radius: 14px; background: #111a13; color: #eeeae3; text-decoration: none; }
-  .prove strong { color: #8ce8a6; }
-  .prove span { color: #a8a49c; font-size: .82rem; }
-  .prove:hover { background: #142018; }
-  .prove:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .lesson-action { display: block; padding: 10px 12px; border: 1px solid #3b3933; border-radius: 11px; color: #e8e5de; font-size: .84rem; font-weight: 850; text-align: center; text-decoration: none; }
+  .lesson-action:hover { border-color: #5a574f; background: #1b1a17; }
+  .mastery-card { border-color: #315a3b; background: #101812; }
+  .mastery-card .step-heading > span { background: #1d3a25; color: #8ce8a6; }
+  .shields { display: flex; justify-content: center; gap: 12px; margin: 2px 0 13px; }
+  .shields span { color: #48463f; }
+  .shields span.earned { color: #f0c95a; }
+  .shields svg { width: 34px; height: 34px; fill: rgba(255,255,255,.02); stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .shields .earned svg { fill: rgba(240,201,90,.12); }
+  .unavailable { margin: 0; color: #89857d; font-size: .8rem; line-height: 1.45; }
   .note { margin: 10px 2px 0; color: #a8a49c; font-size: .8rem; line-height: 1.45; }
   .secondary { display: block; margin-top: 12px; color: #62db84; font-size: .86rem; font-weight: 800; text-align: center; text-decoration: none; }
   .secondary:hover { text-decoration: underline; }

@@ -136,7 +136,7 @@
           {#if doneToday && !$isPremium}
             <p class="done">Today’s workout is done. Fresh positions tomorrow.</p>
             <a class="primary link" href="/journey">Back to the journey</a>
-            <a class="secondary link" href="/practice">Practice modes</a>
+            <a class="secondary link" href="/practice">Back to Arcade</a>
           {:else}
             <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing positions…' : 'Start workout'}</button>
           {/if}
@@ -158,7 +158,7 @@
           </ul>
           <p class="small">Skills that slipped come back sooner in your next workouts.</p>
           <a class="primary link" href="/journey">Continue journey</a>
-          <a class="secondary link" href="/practice">Practice modes</a>
+          <a class="secondary link" href="/practice">Back to Arcade</a>
         {/if}
       </section>
     </main>
