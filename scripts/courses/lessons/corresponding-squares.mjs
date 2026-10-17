@@ -228,7 +228,7 @@ export const correspondingSquaresScenes = [
     id: 'corresponding-squares-6',
     skipGate: true,
     // Stockfish 18, 45 s: Kf2/Kd2 0.00 d110. Best play draws; the scripted Black
-    // reply (...Kd5 too early) is a mistake. Text fix is a later stage (CC-024).
+    // reply (...Kd5 too early) is a mistake.
     expectedResult: 'draw',
     distinctnessNote: 'Kd2 waits on the second rank with access to e3. Black’s …Kd5 is a mistake (…Kd6 draws); Ke3 then reverses the zugzwang, White wins e4 and queens.',
     startFen: LOCKED,
@@ -286,7 +286,7 @@ export const correspondingSquaresScenes = [
     id: 'corresponding-squares-7',
     skipGate: true,
     // Stockfish 18, 45 s: Kd2/Kf2 0.00 d112. Best play draws; the scripted Black
-    // reply (...Kf6) is a mistake. Text fix is a later stage (CC-025).
+    // reply (...Kf6) is a mistake.
     expectedResult: 'draw',
     distinctnessNote: 'After Kd2, Black goes to f6: a huge mistake. After Ke3 Black can no longer reach d5, so e4 falls.',
     startFen: LOCKED,
