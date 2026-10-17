@@ -127,9 +127,13 @@ STOCKFISH_DEPTH     = 15
 SAFE_THRESHOLD_CP   = 40    # centipawns — max eval drop that counts as "safe"
 
 # Player-POV cp bands used to decide whether a "blunder" actually changed the
-# result — mirrors WIN_CP/LOSS_CP in src/lib/import/blunderScan.ts.
+# result. The win cut matches WIN_CP in src/lib/import/blunderScan.ts, but the
+# loss cut is deliberately -300 (the same as the already-lost cut below), not
+# blunderScan's -90: a move from slightly worse (e.g. -150) into a lost
+# position is a genuine blunder and must not count as "no band change".
 _RESULT_WIN_CP      = 150
-_RESULT_LOSS_CP     = -90
+_RESULT_LOSS_CP     = -300
+_ALREADY_LOST_CP    = -300
 
 TACTICAL_THEMES = frozenset({
     "hangingPiece", "pin", "fork", "skewer", "discoveredAttack", "trappedPiece",
@@ -419,6 +423,11 @@ def _get_syzygy_tablebase():
     _SYZYGY_PATH_CHECKED = True
     path = os.environ.get("SYZYGY_PATH")
     if not path:
+        print(
+            "WARNING: SYZYGY_PATH is not set — the tablebase 'already lost' check "
+            "is skipped; only the engine cp cut-off is applied.",
+            file=sys.stderr,
+        )
         return None
     try:
         import chess.syzygy
@@ -453,7 +462,7 @@ def _probe_tablebase_root(board: chess.Board) -> Optional[str]:
 
 
 def _result_band(cp: int) -> str:
-    """Player-POV cp → band. Mirrors bandFromCp in src/lib/import/blunderScan.ts."""
+    """Player-POV cp → band (win cut as blunderScan.ts; loss cut -300, see _RESULT_LOSS_CP)."""
     if cp >= _RESULT_WIN_CP:
         return "winning"
     if cp <= _RESULT_LOSS_CP:
@@ -477,7 +486,7 @@ def blunder_rejection_reason(
     not probed. Returns a skip-reason string, or None if the candidate is a
     genuine blunder.
     """
-    if tb_root == "loss" or before_cp <= -300:
+    if tb_root == "loss" or before_cp <= _ALREADY_LOST_CP:
         return "already_lost_before"
     if proposed_uci == best_uci:
         return "blunder_is_engine_best"
