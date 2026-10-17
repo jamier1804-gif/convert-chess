@@ -16,10 +16,11 @@ from generate_safe_or_blunder import blunder_rejection_reason
 
 def test_drill_380_already_lost_before_via_tablebase():
     # 6r1/6P1/4k1K1/8/7P/8/8/8 b - - 2 56, proposed Ke7. 5 pieces; Syzygy: loss for
-    # Black, all 13 legal moves lose. best_uci is a Black move (Rxg7); cps illustrative.
+    # Black, all 13 legal moves lose. Ra8/Rb8/Rc8/Ke5 last 61 moves vs 25 for Rxg7+;
+    # Stockfish prefers Ke5/Rc8/Ra8, so best_uci is Ke5. cps illustrative.
     reason = blunder_rejection_reason(
         before_cp=-1500,
-        best_uci="g8g7",
+        best_uci="e6e5",
         proposed_uci="e6e7",
         after_blunder_cp=-1600,
         tb_root="loss",
@@ -101,6 +102,17 @@ def test_lost_to_more_lost_is_not_a_blunder():
     assert reason == "already_lost_before", reason
 
 
+def test_equal_into_minus_269_is_a_blunder():
+    # sob:394: 0 -> -269 goes from holdable into the losing band (<= -200): a kept blunder.
+    reason = blunder_rejection_reason(
+        before_cp=0,
+        best_uci="a1a2",
+        proposed_uci="e1e6",
+        after_blunder_cp=-269,
+    )
+    assert reason is None, reason
+
+
 def main():
     tests = [
         test_drill_380_already_lost_before_via_tablebase,
@@ -111,6 +123,7 @@ def main():
         test_genuine_blunder_winning_to_losing,
         test_slightly_worse_into_mate_is_a_blunder,
         test_lost_to_more_lost_is_not_a_blunder,
+        test_equal_into_minus_269_is_a_blunder,
     ]
     for t in tests:
         t()

@@ -127,12 +127,13 @@ STOCKFISH_DEPTH     = 15
 SAFE_THRESHOLD_CP   = 40    # centipawns — max eval drop that counts as "safe"
 
 # Player-POV cp bands used to decide whether a "blunder" actually changed the
-# result. The win cut matches WIN_CP in src/lib/import/blunderScan.ts, but the
-# loss cut is deliberately -300 (the same as the already-lost cut below), not
-# blunderScan's -90: a move from slightly worse (e.g. -150) into a lost
-# position is a genuine blunder and must not count as "no band change".
+# result. The win cut matches WIN_CP in src/lib/import/blunderScan.ts. The loss
+# cut is deliberately -200, not blunderScan's -90 (which counted e.g. -150 ->
+# mated as "no band change") and not -300 (which counted e.g. 0 -> -269 as
+# "no band change", dropping genuine blunders such as sob:394 and sob:1161).
+# Positions at or below _ALREADY_LOST_CP before the move are rejected outright.
 _RESULT_WIN_CP      = 150
-_RESULT_LOSS_CP     = -300
+_RESULT_LOSS_CP     = -200
 _ALREADY_LOST_CP    = -300
 
 TACTICAL_THEMES = frozenset({
@@ -462,7 +463,7 @@ def _probe_tablebase_root(board: chess.Board) -> Optional[str]:
 
 
 def _result_band(cp: int) -> str:
-    """Player-POV cp → band (win cut as blunderScan.ts; loss cut -300, see _RESULT_LOSS_CP)."""
+    """Player-POV cp → band (win cut as blunderScan.ts; loss cut -200, see _RESULT_LOSS_CP)."""
     if cp >= _RESULT_WIN_CP:
         return "winning"
     if cp <= _RESULT_LOSS_CP:
