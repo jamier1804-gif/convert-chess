@@ -66,6 +66,7 @@ export function buildSequenceLine(spec) {
         ...(spec.hints?.[ply] ? { hints: spec.hints[ply] } : {}),
         ...(spec.visuals?.[ply] ? { visuals: checkVisuals(spec.id, ply, spec.visuals[ply], fenBefore) } : {}),
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
+        ...(spec.betterMoves?.[ply] ? { betterMoves: spec.betterMoves[ply] } : {}),
       } : {}),
     };
   });

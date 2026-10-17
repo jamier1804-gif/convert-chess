@@ -452,7 +452,7 @@
       "distinctnessNote": "Distant Opposition, example 1 of 9.",
       "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
@@ -464,7 +464,10 @@
           "acceptedMoves": [
             "e1d2"
           ],
-          "coachText": "Distant opposition is when the kings face each other with either three or five squares between them.\n\nIf it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it is our move, and we have five options.\n\nLet’s try Kd2.\n\nPlay Kd2."
+          "coachText": "Distant opposition is when the kings face each other with either three or five squares between them.\n\nIf it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it is our move, and we have five options.\n\nLet’s try Kd2.\n\nPlay Kd2.",
+          "betterMoves": {
+            "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see why the other king moves fail. Play Kd2."
+          }
         },
         {
           "ply": 2,
@@ -500,7 +503,9 @@
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 1,
       "sequenceCount": 9,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-2",
@@ -509,7 +514,7 @@
       "distinctnessNote": "Distant Opposition, example 2 of 9.",
       "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
@@ -521,7 +526,10 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Let’s see what happens if we try Ke2.\n\nPlay Ke2."
+          "coachText": "Let’s see what happens if we try Ke2.\n\nPlay Ke2.",
+          "betterMoves": {
+            "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see what goes wrong with Ke2. Play Ke2."
+          }
         },
         {
           "ply": 2,
@@ -537,7 +545,9 @@
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 2,
       "sequenceCount": 9,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-3",
@@ -546,7 +556,7 @@
       "distinctnessNote": "Distant Opposition, example 3 of 9.",
       "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
@@ -558,7 +568,10 @@
           "acceptedMoves": [
             "e1f1"
           ],
-          "coachText": "Let’s try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1."
+          "coachText": "Let’s try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1.",
+          "betterMoves": {
+            "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see what goes wrong with Kf1. Play Kf1."
+          }
         },
         {
           "ply": 2,
@@ -594,7 +607,9 @@
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-4",
@@ -603,7 +618,7 @@
       "distinctnessNote": "Distant Opposition, example 4 of 9.",
       "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
@@ -615,7 +630,10 @@
           "acceptedMoves": [
             "e1f2"
           ],
-          "coachText": "Let’s try Kf2 this time.\n\nPlay Kf2."
+          "coachText": "Let’s try Kf2 this time.\n\nPlay Kf2.",
+          "betterMoves": {
+            "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s test the last of the other king moves. Play Kf2."
+          }
         },
         {
           "ply": 2,
@@ -651,7 +669,9 @@
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 4,
       "sequenceCount": 9,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-5",
@@ -729,7 +749,7 @@
       "distinctnessNote": "Distant Opposition, example 6 of 9.",
       "startFen": "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "win",
+      "expectedResult": "loss",
       "mainLine": [
         {
           "ply": 1,
@@ -741,7 +761,10 @@
           "acceptedMoves": [
             "c1d1"
           ],
-          "coachText": "In this position, Black’s king is looking to snack on our pawn.\n\nThere’s not much we can do about that, as our king is too far away.\n\nBut let’s try to get the distant opposition again.\n\nPlay Kd1."
+          "coachText": "In this position, Black’s king is looking to snack on our pawn.\n\nThere’s not much we can do about that, as our king is too far away.\n\nBut let’s try to get the distant opposition again.\n\nPlay Kd1.",
+          "betterMoves": {
+            "f4f5": "f5 is exactly right. It is the only move that keeps the draw.\n\nWe will come back to it in example 9.\n\nFirst, let’s see what goes wrong with Kd1. Play Kd1."
+          }
         },
         {
           "ply": 2,
@@ -817,7 +840,9 @@
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 6,
       "sequenceCount": 9,
-      "variants": []
+      "sceneRole": "experiment",
+      "variants": [],
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-7",

@@ -149,9 +149,19 @@ export const outflankingScenes = [
   {
     id: 'outflank-round-4',
     skipGate: true,
+    // Learner-POV result of the final position: Black queens. No sceneRole:
+    // lessonGate.test.ts requires verified==='tablebase' for any line with a
+    // sceneRole, and this 10-piece start cannot be tablebase-verified.
+    expectedResult: 'loss',
     distinctnessNote: 'Example 3, White to move: Ke3 walks into ...Ke5, and White has to give up the opposition. Black outflanks with ...Kf4, wins the pawns and queens.',
     startFen: CENTRAL,
     moves: ['e4e3', 'e6e5', 'e3d3', 'e5f4', 'd3c3', 'f4g4', 'c3d3', 'g4f4', 'd3c3', 'f4e3', 'c3b3', 'e3d3', 'b3a4', 'd3c4', 'a4a3', 'c4b5', 'a3b3', 'b5c6', 'b3c3', 'g5g4', 'c3d3', 'g4g3', 'd3e3', 'g3g2', 'e3d2', 'g2g1q'],
+    betterMoves: {
+      1: {
+        e4d3: paragraphs('Kd3 is a good move: it keeps the draw.', 'If Black answers on e5, you step sideways to e3 and meet the king. The next example shows it.', 'First, test Ke3 and see what goes wrong. Play Ke3.'),
+        e4f3: paragraphs('Kf3 is a good move: it keeps the draw.', 'If Black answers on e5, you step sideways to e3 and meet the king. The next example shows the same idea with Kd3.', 'First, test Ke3 and see what goes wrong. Play Ke3.'),
+      },
+    },
     coachText: {
       1: paragraphs('Same position, but now it is your move, so Black has the opposition.', 'You have three natural king moves: d3, e3 and f3.', 'Before you move, predict Black’s answer: it will go to e5.', 'So the question is which square lets you meet it there. Test the natural one first.', 'Play Ke3.'),
       3: paragraphs('Black answered on e5, and the kings face each other with you to move again.', 'You have to give up the opposition and step aside.', 'Play Kd3.'),
@@ -213,7 +223,7 @@ export const outflankingScenes = [
     startFen: CENTRAL,
     moves: ['e4d3', 'e6e5', 'd3e3', 'e5d6', 'e3e4', 'd6e6', 'e4d3'],
     coachText: {
-      1: paragraphs('Same position.', 'Ask where your king needs to be after Black answers on e5.', 'From d3 or f3, you can step back to e3 and meet the king.', 'Keep your king facing your opponent’s king.', 'Play Kd3.'),
+      1: paragraphs('Same position.', 'Ask where your king needs to be after Black answers on e5.', 'From d3 or f3, you can step sideways to e3 and meet the king.', 'Keep your king facing your opponent’s king.', 'Play Kd3.'),
       3: paragraphs('Black went to e5.', 'Meet it: the kings face each other again, and now Black has to move.', 'Play Ke3.'),
       5: paragraphs('Black stepped back.', 'Take the opposition again.', 'Play Ke4.'),
       7: paragraphs('Same position, same answer.', 'Play Kd3.'),

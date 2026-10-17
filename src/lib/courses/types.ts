@@ -13,8 +13,9 @@
 //    lines).
 
 export type Side = "white" | "black";
-// From the learner's side. 'loss' appears only on experiment scenes, where
-// the learner deliberately tests a move that throws the result away.
+// From the learner's side. 'loss' is the result of an experiment scene's
+// final position (the learner deliberately tests a move that throws the
+// result away) or of a losing-side demonstration.
 export type LineResult = "win" | "draw" | "loss";
 
 // static/lesson-catalog.json: the full track registry the homepage reads.
@@ -148,6 +149,11 @@ export interface MainLineStep {
   // A string is the explanation alone; with `reply`, the opponent's
   // punishing move is played before the explanation is shown.
   refutations?: Record<string, string | { text: string; reply: string }>;
+  // Only on experiment-style steps: legal moves that are better than the
+  // scene's test move (they keep a result the test move throws away), keyed
+  // by full UCI. Never played; the learner is told so and returns to this
+  // same decision.
+  betterMoves?: Record<string, string>;
   // Authored hint stages, shown one per tap before the move arrow.
   hints?: string[];
   // Authored board overlay shown with this step's explanation. Colours:

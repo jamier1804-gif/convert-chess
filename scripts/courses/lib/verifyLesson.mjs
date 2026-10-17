@@ -10,6 +10,8 @@
 //                                 its shown reply keeps that worse result
 //   - an experiment scene      -> at least one learner move really throws
 //                                 something away
+//   - each betterMoves entry   -> keeps the pre-move result and is strictly
+//                                 better than the teaching move
 //   - keyMoves plies           -> the teaching move is the ONLY move that keeps
 //                                 the result, so a prompt may ask the learner
 //                                 to "find the move"
@@ -92,6 +94,13 @@ export async function verifyScene(spec, line) {
     } else {
       // An experiment asks the learner to test one named move.
       acceptedMoves[step.ply] = [step.moveUci];
+    }
+
+    for (const uci of Object.keys(step.betterMoves ?? {})) {
+      if (!results.has(uci)) { fail(`ply ${step.ply}: better move ${uci} is illegal`); continue; }
+      const kept = results.get(uci);
+      if (kept !== before) fail(`ply ${step.ply}: better move ${uci} gives ${kept}, but it should keep the pre-move result ${before}`);
+      if (RANK[kept] <= RANK[after]) fail(`ply ${step.ply}: better move ${uci} gives ${kept}, which is not strictly better than the teaching move's ${after}`);
     }
 
     for (const [uci, refutation] of Object.entries(step.refutations ?? {})) {
