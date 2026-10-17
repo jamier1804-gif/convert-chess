@@ -22,6 +22,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createClient } from '@supabase/supabase-js';
+import { validateCopyOverride } from '../../src/lib/courses/copyOverrides.js';
 
 const courseId = process.argv[2];
 if (!courseId) {
@@ -60,27 +61,28 @@ let applied = 0;
 let skipped = 0;
 
 for (const row of rows) {
-  const line = course.lines.find((candidate) => candidate.id === row.line_id);
-  if (!line) {
-    process.stderr.write(`SKIP: no line "${row.line_id}" in ${courseId} (ply ${row.ply}, ${row.field})\n`);
+  const result = validateCopyOverride(row, course);
+  if (!result.ok) {
+    process.stderr.write(`SKIP: ${result.reason} — line "${row.line_id}" (ply ${row.ply}, ${row.field})\n`);
     skipped++;
     continue;
   }
+
+  const line = course.lines.find((candidate) => candidate.id === row.line_id);
   if (row.field === 'completionText') {
     line.completionText = row.value;
-    applied++;
-    continue;
+  } else {
+    const step = line.mainLine.find((candidate) => candidate.ply === row.ply);
+    step[row.field] = row.value;
   }
-  const step = line.mainLine.find((candidate) => candidate.ply === row.ply);
-  if (!step) {
-    process.stderr.write(`SKIP: no ply ${row.ply} in line "${row.line_id}" (${row.field})\n`);
-    skipped++;
-    continue;
-  }
-  step[row.field] = row.value;
   applied++;
 }
 
 writeFileSync(coursePath, `${JSON.stringify(course, null, 2)}\n`);
 process.stderr.write(`\n=== ${courseId}: ${applied} override(s) applied, ${skipped} skipped ===\n`);
 process.stderr.write(`Review with: git diff ${coursePath}\n`);
+
+if (skipped > 0) {
+  process.stderr.write(`\n${skipped} row(s) were skipped — review the SKIP lines above before trusting this course.\n`);
+  process.exit(1);
+}

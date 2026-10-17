@@ -121,6 +121,25 @@ describe('validateCopyOverride', () => {
     expect(row).toBeDefined();
     expect(validateCopyOverride(row, pawnEndgameFundamentals)).toEqual({ ok: true });
   });
+
+  it('opposition-black-to-move: learner is White but Black moves first, so the learner plies are 2/4/6, not 1/3/5', () => {
+    const line_id = 'opposition-black-to-move';
+
+    for (const ply of [2, 4, 6]) {
+      expect(validateCopyOverride({ line_id, ply, field: 'coachText', value: 'x' }, pawnEndgameFundamentals)).toEqual({
+        ok: true,
+      });
+    }
+    expect(validateCopyOverride({ line_id, ply: 0, field: 'completionText', value: 'x' }, pawnEndgameFundamentals)).toEqual({
+      ok: true,
+    });
+    for (const ply of [1, 3, 5]) {
+      expect(validateCopyOverride({ line_id, ply, field: 'coachText', value: 'x' }, pawnEndgameFundamentals)).toEqual({
+        ok: false,
+        reason: 'non-learner-ply',
+      });
+    }
+  });
 });
 
 describe('filterCopyOverrides on the 2026-10-17 snapshot', () => {
