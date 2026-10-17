@@ -3527,7 +3527,7 @@
             "note": "Green is the push we are testing."
           },
           "betterMoves": {
-            "f3e3": "Ke3 is exactly right: it is the only move that keeps the win.\n\nWe will play it next.\n\nTest that idea first. Play e5."
+            "f3e3": "Ke3 is exactly right: it is the only move that keeps the win.\n\nWe will play it in the next example.\n\nFirst, test e5 and see what goes wrong. Play e5."
           }
         },
         {

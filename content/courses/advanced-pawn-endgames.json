@@ -53,7 +53,7 @@
             "note": "Yellow is the square right in front of the pawn."
           },
           "betterMoves": {
-            "e2e1": "Ke1 is the only move that keeps the draw.\n\nWe will play it in example 3.\n\nTest d1 first. Play Kd1."
+            "e2e1": "Ke1 is the only move that keeps the draw.\n\nWe will play it in example 3.\n\nTest Kd1 first. Play Kd1."
           }
         },
         {
@@ -219,7 +219,7 @@
             "note": "Yellow is the square right in front of the pawn."
           },
           "betterMoves": {
-            "e2e1": "Ke1 is the only move that keeps the draw.\n\nWe will play it in example 3.\n\nTest it to see the same problem on the other side. Play Kf1."
+            "e2e1": "Ke1 is the only move that keeps the draw.\n\nWe will play it in example 3.\n\nFirst, test Kf1 to see the same problem on the other side. Play Kf1."
           }
         },
         {

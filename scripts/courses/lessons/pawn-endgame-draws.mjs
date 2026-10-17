@@ -28,7 +28,7 @@ export const pawnEndgameDrawsScenes = [
     moves: ['e2d1', 'e4d3', 'd1e1', 'e3e2', 'e1f2', 'd3d2', 'f2g3', 'e2e1q'],
     betterMoves: {
       1: {
-        e2e1: paragraphs('Ke1 is the only move that keeps the draw.', 'We will play it in example 3.', 'Test d1 first. Play Kd1.'),
+        e2e1: paragraphs('Ke1 is the only move that keeps the draw.', 'We will play it in example 3.', 'Test Kd1 first. Play Kd1.'),
       },
     },
     coachText: {
@@ -53,7 +53,7 @@ export const pawnEndgameDrawsScenes = [
     moves: ['e2f1', 'e4f3', 'f1e1', 'e3e2', 'e1d2', 'f3f2', 'd2d3', 'e2e1q'],
     betterMoves: {
       1: {
-        e2e1: paragraphs('Ke1 is the only move that keeps the draw.', 'We will play it in example 3.', 'Test it to see the same problem on the other side. Play Kf1.'),
+        e2e1: paragraphs('Ke1 is the only move that keeps the draw.', 'We will play it in example 3.', 'First, test Kf1 to see the same problem on the other side. Play Kf1.'),
       },
     },
     coachText: {

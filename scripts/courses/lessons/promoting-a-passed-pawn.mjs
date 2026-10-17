@@ -28,7 +28,7 @@ export const promotingPassedPawnScenes = [
     moves: ['e4e5', 'g5f5', 'f3e3', 'f5e5'],
     betterMoves: {
       1: {
-        f3e3: paragraphs('Ke3 is exactly right: it is the only move that keeps the win.', 'We will play it next.', 'Test that idea first. Play e5.'),
+        f3e3: paragraphs('Ke3 is exactly right: it is the only move that keeps the win.', 'We will play it in the next example.', 'First, test e5 and see what goes wrong. Play e5.'),
       },
     },
     coachText: {
