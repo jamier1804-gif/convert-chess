@@ -437,19 +437,24 @@ const specs = [
     id: 'opposition-black-to-move',
     name: 'Opposition',
     techniqueSummary: 'The opposition decides who has to give way, and the side to move changes everything.',
-    distinctnessNote: 'The same kings and pawn as the White-to-move example, but Black is to move. Every Black king move loses, so the lesson is the contrast with the draw.',
+    distinctnessNote: 'The same kings and pawn as the White-to-move example, but Black is to move and must give up the opposition. The learner plays White; Black’s replies are the tablebase’s longest defence, and every tablebase-winning White move is accepted.',
     startFen: '8/5k2/8/5K2/5P2/8/8/8 b - - 0 1',
-    learnerSide: 'black',
+    learnerSide: 'white',
     expectedResult: 'win',
     moves: ['f7e7', 'f5g6', 'e7e6', 'f4f5', 'e6e7', 'g6g7'],
-    // Every Black move loses here; Ke7, Kg7 and Kg8 resist longest (tablebase DTM 27).
-    acceptedMoves: { 1: ['f7e7', 'f7g7', 'f7g8'] },
+    // Syzygy evidence (lichess tablebase, DTM): the start position is a loss for Black (DTM -28);
+    // Ke7/Kg7/Kg8 all resist longest (DTM 27), Ke7 chosen; after 1...Ke7 White wins with Kg6 (DTM 26),
+    // Ke5 or Kg5 (DTM 30) while Ke4/Kg4 draw; after 2...Ke6 (all six Black moves tie at DTM 25) White
+    // wins with f5+ (DTM 24) or Kg5 (DTM 30), every other move draws; after 3...Ke7 (ties Kd7 at DTM 23)
+    // White wins with Kg7 or f6+ (DTM 22), every other move draws; the final position after 4.Kg7 is a
+    // loss for Black (DTM -22).
+    acceptedMoves: { 2: ['f5g6', 'f5e5', 'f5g5'], 4: ['f4f5', 'g6g5'], 6: ['g6g7', 'f5f6'] },
     coachText: {
-      1: paragraphs('This is the same position as the White-to-move example, but now Black is to move.', 'Every king move loses here, so the aim is to resist as long as possible.', 'Ke7 is one of the most stubborn choices.', 'Play Ke7.'),
-      3: paragraphs('White’s king has come to g6, so the kings now face each other on the sixth rank.', 'Black’s king takes the opposition on e6, with one square between the kings.', 'Play Ke6.'),
-      5: paragraphs('White has pushed f5 with check.', 'Black cannot stay on e6, so the king steps back to e7.', 'Play Ke7.'),
+      2: paragraphs('Same kings, same pawn, but this time Black has to move first.', 'Black is forced to step out of the opposition, and that one detail lets us win instead of draw.', 'The key: wherever Black’s king goes, ours goes the other way. Black went to e7, so we go to g6.', 'Play Kg6.'),
+      4: paragraphs('Black’s king moves down a square to e6.', 'No problem: our king is already ahead of the pawn, so the pawn can advance with check.', 'Play f5+.'),
+      6: paragraphs('The check has driven Black’s king back to e7.', 'Now we can roll out the red carpet for the pawn.', 'Kg7 guards f6, f7 and f8, all three squares the pawn needs to promote.', 'Play Kg7.'),
     },
-    completionText: paragraphs('Same kings, same pawn, opposite result.', 'With White to move, the kings hold a draw.', 'With Black to move, White keeps the opposition and wins.'),
+    completionText: paragraphs('Well done! Our pawn can easily promote.', 'With White to move, Black could hold the draw. With Black to move, we kept the opposition and won.', 'Now you know how crucial the opposition is in endgames.'),
     sequenceId: 'opposition-white-to-move',
     sequenceIndex: 2,
     sequenceCount: 2,

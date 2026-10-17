@@ -1,0 +1,315 @@
+{
+  "source": "Lichess Syzygy tablebase API, https://tablebase.lichess.ovh/standard?fen=<FEN>. Position category is for the side to move; each move's category is for the side to move AFTER that move, so a move that wins for the mover is listed as 'loss'.",
+  "fetchedAt": "2026-10-17T08:59:40.092Z",
+  "lineId": "opposition-black-to-move",
+  "positions": {
+    "8/5k2/8/5K2/5P2/8/8/8 b - - 0 1": {
+      "category": "loss",
+      "dtz": -4,
+      "dtm": -28,
+      "moves": [
+        {
+          "uci": "f7e7",
+          "san": "Ke7",
+          "category": "win",
+          "dtz": 3,
+          "dtm": 27
+        },
+        {
+          "uci": "f7g7",
+          "san": "Kg7",
+          "category": "win",
+          "dtz": 3,
+          "dtm": 27
+        },
+        {
+          "uci": "f7g8",
+          "san": "Kg8",
+          "category": "win",
+          "dtz": 3,
+          "dtm": 27
+        },
+        {
+          "uci": "f7f8",
+          "san": "Kf8",
+          "category": "win",
+          "dtz": 3,
+          "dtm": 25
+        },
+        {
+          "uci": "f7e8",
+          "san": "Ke8",
+          "category": "win",
+          "dtz": 3,
+          "dtm": 23
+        }
+      ]
+    },
+    "8/4k3/8/5K2/5P2/8/8/8 w - - 1 2": {
+      "category": "win",
+      "dtz": 3,
+      "dtm": 27,
+      "moves": [
+        {
+          "uci": "f5g6",
+          "san": "Kg6",
+          "category": "loss",
+          "dtz": -2,
+          "dtm": -26
+        },
+        {
+          "uci": "f5e5",
+          "san": "Ke5",
+          "category": "loss",
+          "dtz": -6,
+          "dtm": -30
+        },
+        {
+          "uci": "f5g5",
+          "san": "Kg5",
+          "category": "loss",
+          "dtz": -6,
+          "dtm": -30
+        },
+        {
+          "uci": "f5e4",
+          "san": "Ke4",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "f5g4",
+          "san": "Kg4",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        }
+      ]
+    },
+    "8/4k3/6K1/8/5P2/8/8/8 b - - 2 2": {
+      "category": "loss",
+      "dtz": -2,
+      "dtm": -26,
+      "moves": [
+        {
+          "uci": "e7d6",
+          "san": "Kd6",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 25
+        },
+        {
+          "uci": "e7e6",
+          "san": "Ke6",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 25
+        },
+        {
+          "uci": "e7d7",
+          "san": "Kd7",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 25
+        },
+        {
+          "uci": "e7d8",
+          "san": "Kd8",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 25
+        },
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 25
+        },
+        {
+          "uci": "e7f8",
+          "san": "Kf8",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 25
+        }
+      ]
+    },
+    "8/8/4k1K1/8/5P2/8/8/8 w - - 3 3": {
+      "category": "win",
+      "dtz": 1,
+      "dtm": 25,
+      "moves": [
+        {
+          "uci": "f4f5",
+          "san": "f5+",
+          "category": "loss",
+          "dtz": -2,
+          "dtm": -24
+        },
+        {
+          "uci": "g6g5",
+          "san": "Kg5",
+          "category": "loss",
+          "dtz": -6,
+          "dtm": -30
+        },
+        {
+          "uci": "g6h5",
+          "san": "Kh5",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "g6h6",
+          "san": "Kh6",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "g6g7",
+          "san": "Kg7",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "g6h7",
+          "san": "Kh7",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        }
+      ]
+    },
+    "8/8/4k1K1/5P2/8/8/8/8 b - - 0 3": {
+      "category": "loss",
+      "dtz": -2,
+      "dtm": -24,
+      "moves": [
+        {
+          "uci": "e6d7",
+          "san": "Kd7",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 23
+        },
+        {
+          "uci": "e6e7",
+          "san": "Ke7",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 23
+        },
+        {
+          "uci": "e6d5",
+          "san": "Kd5",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        },
+        {
+          "uci": "e6e5",
+          "san": "Ke5",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        },
+        {
+          "uci": "e6d6",
+          "san": "Kd6",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        }
+      ]
+    },
+    "8/4k3/6K1/5P2/8/8/8/8 w - - 1 4": {
+      "category": "win",
+      "dtz": 1,
+      "dtm": 23,
+      "moves": [
+        {
+          "uci": "f5f6",
+          "san": "f6+",
+          "category": "loss",
+          "dtz": -4,
+          "dtm": -22
+        },
+        {
+          "uci": "g6g7",
+          "san": "Kg7",
+          "category": "loss",
+          "dtz": -2,
+          "dtm": -22
+        },
+        {
+          "uci": "g6g5",
+          "san": "Kg5",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "g6h5",
+          "san": "Kh5",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "g6h6",
+          "san": "Kh6",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        },
+        {
+          "uci": "g6h7",
+          "san": "Kh7",
+          "category": "draw",
+          "dtz": 0,
+          "dtm": 0
+        }
+      ]
+    },
+    "8/4k1K1/8/5P2/8/8/8/8 b - - 2 4": {
+      "category": "loss",
+      "dtz": -2,
+      "dtm": -22,
+      "moves": [
+        {
+          "uci": "e7d6",
+          "san": "Kd6",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        },
+        {
+          "uci": "e7d7",
+          "san": "Kd7",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        },
+        {
+          "uci": "e7d8",
+          "san": "Kd8",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        },
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "category": "win",
+          "dtz": 1,
+          "dtm": 21
+        }
+      ]
+    }
+  }
+}
