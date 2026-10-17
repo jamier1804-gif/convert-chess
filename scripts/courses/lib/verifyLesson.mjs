@@ -16,7 +16,11 @@
 //   - each refuted move        -> is strictly worse than the teaching move, and
 //                                 its shown reply keeps that worse result
 //   - an experiment scene      -> at least one learner move really throws
-//                                 something away
+//                                 something away; a test move that keeps the
+//                                 result accepts the whole keep-set (it
+//                                 "works too"), and a test move that drops
+//                                 the result requires a betterMoves note on
+//                                 every other result-keeping move
 //   - each betterMoves entry   -> keeps the pre-move result and is strictly
 //                                 better than the teaching move
 //   - keyMoves plies           -> the teaching move is the ONLY move that keeps
@@ -135,8 +139,20 @@ async function checkLearnerStep(spec, step, role, learnerSide, before, after, re
       fail(`ply ${step.ply}: ${step.moveSan} is marked as the key move, but these moves also keep the ${before}: ${keeping.filter((uci) => uci !== step.moveUci).join(', ') || '(none; the teaching move does not keep it)'}`);
     }
   } else {
-    // An experiment asks the learner to test one named move.
-    accepted = [step.moveUci];
+    // An experiment scene names one move to test. If it keeps the result,
+    // every other result-keeping move works too, and the UI asks for the
+    // test move again; if it drops the result, every other result-keeping
+    // move needs a betterMoves note explaining why the tested move fails.
+    const keeping = [...results].filter(([, result]) => result === before).map(([uci]) => uci);
+    if (after === before) {
+      accepted = [step.moveUci, ...keeping.filter((uci) => uci !== step.moveUci)];
+    } else {
+      accepted = [step.moveUci];
+      for (const uci of keeping) {
+        if (uci === step.moveUci) continue;
+        if (!step.betterMoves?.[uci]) fail(`ply ${step.ply}: experiment test move ${step.moveSan} drops the ${before}, but result-keeping move ${uci} has no betterMoves note`);
+      }
+    }
   }
 
   for (const uci of Object.keys(step.betterMoves ?? {})) {

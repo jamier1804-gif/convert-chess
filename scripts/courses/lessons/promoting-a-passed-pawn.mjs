@@ -26,6 +26,11 @@ export const promotingPassedPawnScenes = [
     distinctnessNote: 'Experiment: e5 in Kupreichik–Smyslov lets Black’s king attack the pawn before White’s king can support it.',
     startFen: ANCHOR,
     moves: ['e4e5', 'g5f5', 'f3e3', 'f5e5'],
+    betterMoves: {
+      1: {
+        f3e3: paragraphs('Ke3 is exactly right: it is the only move that keeps the win.', 'We will play it next.', 'Test that idea first. Play e5.'),
+      },
+    },
     coachText: {
       1: paragraphs('This position is from Kupreichik against Smyslov, USSR Championship 1976. You are White.', 'You have a passed e-pawn, and the obvious move is to push it.', 'Test that idea first.', 'Play e5.'),
       3: paragraphs('Black’s king stepped to f5 and attacks your pawn.', 'Your king cannot come to e4 to defend it, because e4 is next to Black’s king.', 'Bring the king closer anyway and see what happens.', 'Play Ke3.'),

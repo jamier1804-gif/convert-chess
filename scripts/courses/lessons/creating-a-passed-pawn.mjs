@@ -24,6 +24,20 @@ export const creatingPassedPawnScenes = [
     distinctnessNote: 'Experiment one: g3 lets one black pawn freeze both white pawns.',
     startFen: ANCHOR,
     moves: ['g2g3', 'g5g4', 'h2h3', 'g4h3'],
+    betterMoves: {
+      1: {
+        a1a2: paragraphs('Ka2 is a good move: it keeps the win.', 'First, test g3 and see what goes wrong. Play g3.'),
+        a1b1: paragraphs('Kb1 is a good move: it keeps the win.', 'First, test g3 and see what goes wrong. Play g3.'),
+        a1b2: paragraphs('Kb2 is a good move: it keeps the win.', 'First, test g3 and see what goes wrong. Play g3.'),
+        g2g4: paragraphs('g4 is a good move: it keeps the win.', 'First, test g3 and see what goes wrong. Play g3.'),
+        h2h3: paragraphs('h3 is a good move: it keeps the win.', 'First, test g3 and see what goes wrong. Play g3.'),
+      },
+      3: {
+        a1a2: paragraphs('Ka2 is a good move: it keeps the draw.', 'First, test h3 and see what goes wrong. Play h3.'),
+        a1b1: paragraphs('Kb1 is a good move: it keeps the draw.', 'First, test h3 and see what goes wrong. Play h3.'),
+        a1b2: paragraphs('Kb2 is a good move: it keeps the draw.', 'First, test h3 and see what goes wrong. Play h3.'),
+      },
+    },
     coachText: {
       1: paragraphs('Two pawns against one on the same side of the board is a pawn majority.', 'A majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.', 'Test the natural idea first: bring the g-pawn forward.', 'Play g3.'),
       3: paragraphs('Black answered by pushing to g4.', 'That one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.', 'Test whether the h-pawn can break through anyway.', 'Play h3.'),
@@ -40,6 +54,20 @@ export const creatingPassedPawnScenes = [
     distinctnessNote: 'Experiment two: h4 makes contact before the g-pawn can recapture.',
     startFen: ANCHOR,
     moves: ['h2h4', 'g5h4', 'g2g3', 'h4g3'],
+    betterMoves: {
+      1: {
+        a1a2: paragraphs('Ka2 is a good move: it keeps the win.', 'First, test h4 and see what goes wrong. Play h4.'),
+        a1b1: paragraphs('Kb1 is a good move: it keeps the win.', 'First, test h4 and see what goes wrong. Play h4.'),
+        a1b2: paragraphs('Kb2 is a good move: it keeps the win.', 'First, test h4 and see what goes wrong. Play h4.'),
+        g2g4: paragraphs('g4 is a good move: it keeps the win.', 'First, test h4 and see what goes wrong. Play h4.'),
+        h2h3: paragraphs('h3 is a good move: it keeps the win.', 'First, test h4 and see what goes wrong. Play h4.'),
+      },
+      3: {
+        a1a2: paragraphs('Ka2 is a good move: it keeps the draw.', 'First, test g3 and see what goes wrong. Play g3.'),
+        a1b1: paragraphs('Kb1 is a good move: it keeps the draw.', 'First, test g3 and see what goes wrong. Play g3.'),
+        a1b2: paragraphs('Kb2 is a good move: it keeps the draw.', 'First, test g3 and see what goes wrong. Play g3.'),
+      },
+    },
     coachText: {
       1: paragraphs('Same position.', 'Now test the other natural idea: challenge Black’s pawn straight away with the h-pawn.', 'Play h4.'),
       3: paragraphs('Black took on h4.', 'Your g-pawn on g2 is too far back to recapture there.', 'See what happens when it comes forward now.', 'Play g3.'),

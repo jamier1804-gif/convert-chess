@@ -145,6 +145,11 @@ export const kingOnSixthRankScenes = [
     distinctnessNote: 'Example 4, experiment: with a knight pawn, pushing b6+ too early throws the win away. After Kc6 Ka7 only Kc7! wins; after b6+ Ka8 every White move draws.',
     startFen: KNIGHT_PAWN,
     moves: ['b6c6', 'b8a7', 'b5b6', 'a7a8', 'c6c7'],
+    betterMoves: {
+      3: {
+        c6c7: paragraphs('Kc7 is the only move that keeps the win: it keeps the pawn on b5.', 'Pushing with check looks natural, so test it. Play b6+.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position: a knight pawn, on the b-file.', 'Knight pawns still win under the rule, but near the edge there are stalemate tricks.', 'Test the central route and see where the traps are.', 'Play Kc6.'),
       3: paragraphs(
@@ -171,6 +176,11 @@ export const kingOnSixthRankScenes = [
     distinctnessNote: 'Example 5, experiment: after Kc6 Ka7 b6+ Ka8 the other try, b7+ Kb8 Kb6, is stalemate too; the win was already gone after b6+.',
     startFen: KNIGHT_PAWN,
     moves: ['b6c6', 'b8a7', 'b5b6', 'a7a8', 'b6b7', 'a8b8', 'c6b6'],
+    betterMoves: {
+      3: {
+        c6c7: paragraphs('Kc7 is the only move that keeps the win: it keeps the pawn on b5.', 'Pushing with check looks natural, so test it. Play b6+.'),
+      },
+    },
     coachText: {
       1: paragraphs(
         'Same position.',

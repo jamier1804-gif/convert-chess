@@ -25,6 +25,13 @@ export const triangulationScenes = [
     distinctnessNote: 'Experiment: the natural Kd4 reaches the key square with White to move, and the position is only a draw.',
     startFen: ANCHOR,
     moves: ['d3d4', 'd7e6', 'd4c5', 'e6e5'],
+    betterMoves: {
+      1: {
+        d3c3: paragraphs('Kc3 is a good move: it keeps the win.', 'First, test Kd4 and see what goes wrong. Play Kd4.'),
+        d3c4: paragraphs('Kc4 is a good move: it keeps the win.', 'We will play it in the next example.', 'First, test Kd4 and see what goes wrong. Play Kd4.'),
+        d3e3: paragraphs('Ke3 is a good move: it keeps the win.', 'First, test Kd4 and see what goes wrong. Play Kd4.'),
+      },
+    },
     coachText: {
       1: paragraphs('Welcome to Triangulation.', 'Here you learn to waste a move with your king on purpose, so your opponent has to move.', 'This is Polgar against Smyslov, Vienna 1993. You are White.', 'The front pawn on e5 needs your king to protect it.', 'The natural plan is to put your king on d4, right next to it. Test it.', 'Play Kd4.'),
       3: paragraphs('Black answered Ke6, right in front of your pawns.', 'Now look at your king’s options.', 'Black’s king covers d5, and every other king move either retreats or stops guarding e5.', 'Try to go round with Kc5.', 'Play Kc5.'),

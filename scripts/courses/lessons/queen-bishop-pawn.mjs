@@ -13,6 +13,7 @@
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
+const keepsNote = (san, result, testSan) => paragraphs(`${san} is a good move: it keeps the ${result}.`, `This example tests ${testSan}, so play that and see what goes wrong. Play ${testSan}.`);
 
 const SUMMARY = 'A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.';
 const KB4 = '8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1';
@@ -58,6 +59,16 @@ export const queenBishopPawnScenes = [
     distinctnessNote: 'Experiment: with White’s king on b4, Qe2 Kb1 and the natural Kb3?? allows c1=N+, which checks the king and attacks the queen: a draw.',
     startFen: KB4,
     moves: ['e4e2', 'b2b1', 'b4b3', 'c2c1n'],
+    betterMoves: {
+      3: {
+        b4a3: keepsNote('Ka3', 'win', 'Kb3'),
+        b4a4: keepsNote('Ka4', 'win', 'Kb3'),
+        b4c3: keepsNote('Kc3', 'win', 'Kb3'),
+        b4c4: keepsNote('Kc4', 'win', 'Kb3'),
+        e2d3: keepsNote('Qd3', 'win', 'Kb3'),
+        e2e4: keepsNote('Qe4', 'win', 'Kb3'),
+      },
+    },
     coachText: {
       1: paragraphs(
         'A new position: now your king is on b4.',

@@ -356,6 +356,14 @@ export const outflankingScenes = [
     distinctnessNote: 'Final example: walking in with Kd6 and c7+ still wins; only supporting the pawn with Kc6 stalemates.',
     startFen: OWN_PAWN,
     moves: ['d5d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
+    betterMoves: {
+      5: {
+        d6d5: paragraphs('Kd5 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+        d6e5: paragraphs('Ke5 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+        d6e6: paragraphs('Ke6 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+        d6e7: paragraphs('Ke7 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.', 'It looks completely winning.', 'Walk straight in and see where the trap is.', 'Play Kd6.'),
       3: paragraphs('Push with check, to drive Black’s king away from c8.', 'Play c7+.'),
@@ -378,6 +386,14 @@ export const outflankingScenes = [
     distinctnessNote: 'Final example: entering from the side is slow but still winning; again only the final Kc6 stalemates.',
     startFen: OWN_PAWN,
     moves: ['d5e6', 'c8c7', 'e6e7', 'c7c8', 'e7d6', 'c8d8', 'c6c7', 'd8c8', 'd6c6'],
+    betterMoves: {
+      9: {
+        d6d5: paragraphs('Kd5 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+        d6e5: paragraphs('Ke5 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+        d6e6: paragraphs('Ke6 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+        d6e7: paragraphs('Ke7 is a good move: it keeps the win.', 'Supporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.'),
+      },
+    },
     coachText: {
       1: paragraphs('Same position.', 'Now try to enter from the side instead.', 'Play Ke6.'),
       3: paragraphs(

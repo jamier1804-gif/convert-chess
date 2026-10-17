@@ -14,6 +14,7 @@
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
+const keepsNote = (san, result, testSan) => paragraphs(`${san} is a good move: it keeps the ${result}.`, `This example tests ${testSan}, so play that and see what goes wrong. Play ${testSan}.`);
 
 const SUMMARY = 'Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.';
 const LUCENA = '1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1';
@@ -240,6 +241,21 @@ export const rookLucenaScenes = [
     distinctnessNote: 'Experiment: after ...Ke6, building the fifth-rank bridge at once with Rd5 lets Black’s rook take b7: White’s king cannot take back without losing the rook on d5.',
     startFen: KE6,
     moves: ['d4d5', 'b1b7'],
+    betterMoves: {
+      1: {
+        c6c7: keepsNote('Kc7', 'win', 'Rd5'),
+        d4a4: keepsNote('Ra4', 'win', 'Rd5'),
+        d4c4: keepsNote('Rc4', 'win', 'Rd5'),
+        d4d2: keepsNote('Rd2', 'win', 'Rd5'),
+        d4d3: keepsNote('Rd3', 'win', 'Rd5'),
+        d4d6: keepsNote('Rd6+', 'win', 'Rd5'),
+        d4d8: keepsNote('Rd8', 'win', 'Rd5'),
+        d4e4: keepsNote('Re4+', 'win', 'Rd5'),
+        d4f4: keepsNote('Rf4', 'win', 'Rd5'),
+        d4g4: keepsNote('Rg4', 'win', 'Rd5'),
+        d4h4: keepsNote('Rh4', 'win', 'Rd5'),
+      },
+    },
     coachText: {
       1: paragraphs(
         'A new position from the same line: your king is on c6, and Black’s king came up to e6 instead of waiting.',

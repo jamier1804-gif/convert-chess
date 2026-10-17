@@ -2152,6 +2152,13 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "a1a2": "Ka2 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3.",
+            "a1b1": "Kb1 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3.",
+            "a1b2": "Kb2 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3.",
+            "g2g4": "g4 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3.",
+            "h2h3": "h3 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3."
           }
         },
         {
@@ -2182,6 +2189,11 @@
               }
             ],
             "note": "Red shows the g4 blocker attacking h3."
+          },
+          "betterMoves": {
+            "a1a2": "Ka2 is a good move: it keeps the draw.\n\nFirst, test h3 and see what goes wrong. Play h3.",
+            "a1b1": "Kb1 is a good move: it keeps the draw.\n\nFirst, test h3 and see what goes wrong. Play h3.",
+            "a1b2": "Kb2 is a good move: it keeps the draw.\n\nFirst, test h3 and see what goes wrong. Play h3."
           }
         },
         {
@@ -2236,6 +2248,13 @@
               }
             ],
             "note": "Green is the move we are testing. Red shows Black’s pawn can capture on h4."
+          },
+          "betterMoves": {
+            "a1a2": "Ka2 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4.",
+            "a1b1": "Kb1 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4.",
+            "a1b2": "Kb2 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4.",
+            "g2g4": "g4 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4.",
+            "h2h3": "h3 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4."
           }
         },
         {
@@ -2266,6 +2285,11 @@
               }
             ],
             "note": "Your g-pawn is too far back to recapture on h4."
+          },
+          "betterMoves": {
+            "a1a2": "Ka2 is a good move: it keeps the draw.\n\nFirst, test g3 and see what goes wrong. Play g3.",
+            "a1b1": "Kb1 is a good move: it keeps the draw.\n\nFirst, test g3 and see what goes wrong. Play g3.",
+            "a1b2": "Kb2 is a good move: it keeps the draw.\n\nFirst, test g3 and see what goes wrong. Play g3."
           }
         },
         {
@@ -3501,6 +3525,9 @@
               }
             ],
             "note": "Green is the push we are testing."
+          },
+          "betterMoves": {
+            "f3e3": "Ke3 is exactly right: it is the only move that keeps the win.\n\nWe will play it next.\n\nTest that idea first. Play e5."
           }
         },
         {
@@ -3519,7 +3546,12 @@
           "fenBefore": "8/8/8/4Pk2/7p/5K2/6P1/8 w - - 1 92",
           "fenAfter": "8/8/8/4Pk2/7p/4K3/6P1/8 b - - 2 92",
           "acceptedMoves": [
-            "f3e3"
+            "f3e3",
+            "e5e6",
+            "f3f2",
+            "f3e2",
+            "g2g3",
+            "g2g4"
           ],
           "coachText": "Black’s king stepped to f5 and attacks your pawn.\n\nYour king cannot come to e4 to defend it, because e4 is next to Black’s king.\n\nBring the king closer anyway and see what happens.\n\nPlay Ke3.",
           "visuals": {
@@ -5329,6 +5361,9 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "h3h2": "h2 is the only move that keeps the win. Pushing it queens first, and the promotion comes with check on the long diagonal.\n\nWe will play it in example 3.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7."
           }
         },
         {
@@ -5441,6 +5476,9 @@
               }
             ],
             "note": "Yellow is White’s promotion square. Watch the diagonal from c8 to f5."
+          },
+          "betterMoves": {
+            "h3h2": "h2 is the only move that keeps the win. Pushing it queens first, and the promotion comes with check on the long diagonal.\n\nWe will play it in the next example.\n\nFirst, test Kf5 and see what goes wrong. Play Kf5."
           }
         },
         {

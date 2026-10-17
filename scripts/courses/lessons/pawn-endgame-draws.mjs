@@ -26,6 +26,11 @@ export const pawnEndgameDrawsScenes = [
     distinctnessNote: 'Experiment: Kd1 lets Black’s king follow to d3; after ...e2 it is White’s move, the king is pushed away and the pawn queens.',
     startFen: BACK_RANK,
     moves: ['e2d1', 'e4d3', 'd1e1', 'e3e2', 'e1f2', 'd3d2', 'f2g3', 'e2e1q'],
+    betterMoves: {
+      1: {
+        e2e1: paragraphs('Ke1 is the only move that keeps the draw.', 'We will play it in example 3.', 'Test d1 first. Play Kd1.'),
+      },
+    },
     coachText: {
       1: paragraphs('Welcome to Drawing King and Pawn Endings.', 'An extra pawn does not always win.', 'If the defending king gets in front of the pawn, the result should be a draw.', 'You are White, defending, and your king is in front of Black’s pawn.', 'But the pawn is about to push your king back to the first rank, and there the exact square matters.', 'You have three choices: d1, e1 and f1. Two of them lose.', 'Test d1 first.', 'Play Kd1.'),
       3: paragraphs('Black’s king followed you straight to d3.', 'Now it stands beside its pawn, ready to support it.', 'Get back in front of the pawn.', 'Play Ke1.'),
@@ -46,6 +51,11 @@ export const pawnEndgameDrawsScenes = [
     distinctnessNote: 'Experiment: Kf1 is the mirror image. Black follows to f3, White has to move after ...e2, and the pawn queens.',
     startFen: BACK_RANK,
     moves: ['e2f1', 'e4f3', 'f1e1', 'e3e2', 'e1d2', 'f3f2', 'd2d3', 'e2e1q'],
+    betterMoves: {
+      1: {
+        e2e1: paragraphs('Ke1 is the only move that keeps the draw.', 'We will play it in example 3.', 'Test it to see the same problem on the other side. Play Kf1.'),
+      },
+    },
     coachText: {
       1: paragraphs('Same position.', 'Going to f1 is the mirror image of d1.', 'Test it to see the same problem on the other side.', 'Play Kf1.'),
       3: paragraphs('Black’s king followed you to f3, on the same side.', 'Get back in front of the pawn.', 'Play Ke1.'),

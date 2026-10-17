@@ -23,6 +23,11 @@ export const pawnRaceScenes = [
     distinctnessNote: 'Experiment: treating equal pushes as a draw, Black spends a tempo on the king and throws away the win.',
     startFen: ANCHOR,
     moves: ['g6f7', 'c6c7', 'h3h2', 'c7c8q', 'h2h1q'],
+    betterMoves: {
+      1: {
+        h3h2: paragraphs('h2 is the only move that keeps the win. Pushing it queens first, and the promotion comes with check on the long diagonal.', 'We will play it in example 3.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+      },
+    },
     coachText: {
       1: paragraphs('This position is from Navara against Carlsen, Shamkir 2019. You are Black.', 'Both pawns need two pushes to promote, so it looks equal.', 'A natural idea is to bring your king back to stop White’s pawn. Test it.', 'Play Kf7.'),
       3: paragraphs('White pushed to c7, and your king is too late to stop it.', 'Now you have to race too.', 'Play h2.'),
@@ -42,6 +47,11 @@ export const pawnRaceScenes = [
     distinctnessNote: 'Experiment: ...Kf5 walks onto the c8–f5 diagonal, so White’s promotion comes with check.',
     startFen: ANCHOR,
     moves: ['g6f5', 'c6c7', 'h3h2', 'c7c8q'],
+    betterMoves: {
+      1: {
+        h3h2: paragraphs('h2 is the only move that keeps the win. Pushing it queens first, and the promotion comes with check on the long diagonal.', 'We will play it in the next example.', 'First, test Kf5 and see what goes wrong. Play Kf5.'),
+      },
+    },
     coachText: {
       1: paragraphs('Same position.', 'Another idea: bring the king toward the centre with Kf5.', 'Test it.', 'Play Kf5.'),
       3: paragraphs('White pushed to c7. Race your pawn.', 'Play h2.'),

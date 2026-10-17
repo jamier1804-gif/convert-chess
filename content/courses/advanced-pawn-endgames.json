@@ -51,6 +51,9 @@
               }
             ],
             "note": "Yellow is the square right in front of the pawn."
+          },
+          "betterMoves": {
+            "e2e1": "Ke1 is the only move that keeps the draw.\n\nWe will play it in example 3.\n\nTest d1 first. Play Kd1."
           }
         },
         {
@@ -214,6 +217,9 @@
               }
             ],
             "note": "Yellow is the square right in front of the pawn."
+          },
+          "betterMoves": {
+            "e2e1": "Ke1 is the only move that keeps the draw.\n\nWe will play it in example 3.\n\nTest it to see the same problem on the other side. Play Kf1."
           }
         },
         {
@@ -3023,7 +3029,13 @@
           "fenBefore": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/1pPK4/1P6/8/8/8/8 b - - 1 1",
           "acceptedMoves": [
-            "d5d6"
+            "d5d6",
+            "c6c7",
+            "d5e6",
+            "d5e5",
+            "d5e4",
+            "d5d4",
+            "d5c4"
           ],
           "coachText": "A new position. Your extra pawn on c6 is passed and protected, your king is active, and Black’s king is trapped on the back rank.\n\nIt looks completely winning.\n\nWalk straight in and see where the trap is.\n\nPlay Kd6.",
           "visuals": {
@@ -3052,7 +3064,10 @@
           "fenBefore": "3k4/8/1pPK4/1P6/8/8/8/8 w - - 2 2",
           "fenAfter": "3k4/2P5/1p1K4/1P6/8/8/8/8 b - - 0 2",
           "acceptedMoves": [
-            "c6c7"
+            "c6c7",
+            "d6e6",
+            "d6e5",
+            "d6d5"
           ],
           "coachText": "Push with check, to drive Black’s king away from c8.\n\nPlay c7+.",
           "visuals": {
@@ -3092,6 +3107,12 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "d6d5": "Kd5 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.",
+            "d6e5": "Ke5 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.",
+            "d6e6": "Ke6 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.",
+            "d6e7": "Ke7 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6."
           }
         }
       ],
@@ -3121,7 +3142,13 @@
           "fenBefore": "2k5/8/1pP5/1P1K4/8/8/8/8 w - - 0 1",
           "fenAfter": "2k5/8/1pP1K3/1P6/8/8/8/8 b - - 1 1",
           "acceptedMoves": [
-            "d5e6"
+            "d5e6",
+            "c6c7",
+            "d5d6",
+            "d5e5",
+            "d5e4",
+            "d5d4",
+            "d5c4"
           ],
           "coachText": "Same position.\n\nNow try to enter from the side instead.\n\nPlay Ke6.",
           "visuals": {
@@ -3150,7 +3177,12 @@
           "fenBefore": "8/2k5/1pP1K3/1P6/8/8/8/8 w - - 2 2",
           "fenAfter": "8/2k1K3/1pP5/1P6/8/8/8/8 b - - 3 2",
           "acceptedMoves": [
-            "e6e7"
+            "e6e7",
+            "e6f7",
+            "e6f6",
+            "e6f5",
+            "e6e5",
+            "e6d5"
           ],
           "coachText": "Black stepped to c7.\n\nKeep trying to get round.\n\nPlay Ke7.",
           "visuals": {
@@ -3179,7 +3211,13 @@
           "fenBefore": "2k5/4K3/1pP5/1P6/8/8/8/8 w - - 4 3",
           "fenAfter": "2k5/8/1pPK4/1P6/8/8/8/8 b - - 5 3",
           "acceptedMoves": [
-            "e7d6"
+            "e7d6",
+            "e7e8",
+            "e7f8",
+            "e7f7",
+            "e7f6",
+            "e7e6",
+            "c6c7"
           ],
           "coachText": "Black went back to c8.\n\nGoing round this way is slow, but it still wins.\n\nPlay Kd6.",
           "visuals": {
@@ -3208,7 +3246,10 @@
           "fenBefore": "3k4/8/1pPK4/1P6/8/8/8/8 w - - 6 4",
           "fenAfter": "3k4/2P5/1p1K4/1P6/8/8/8/8 b - - 0 4",
           "acceptedMoves": [
-            "c6c7"
+            "c6c7",
+            "d6e6",
+            "d6e5",
+            "d6d5"
           ],
           "coachText": "Push with check.\n\nPlay c7+.",
           "visuals": {
@@ -3248,6 +3289,12 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "d6d5": "Kd5 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.",
+            "d6e5": "Ke5 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.",
+            "d6e6": "Ke6 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6.",
+            "d6e7": "Ke7 is a good move: it keeps the win.\n\nSupporting the pawn with Kc6 looks natural, so first test it and see what goes wrong. Play Kc6."
           }
         }
       ],
@@ -4426,6 +4473,11 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "d3c3": "Kc3 is a good move: it keeps the win.\n\nFirst, test Kd4 and see what goes wrong. Play Kd4.",
+            "d3c4": "Kc4 is a good move: it keeps the win.\n\nWe will play it in the next example.\n\nFirst, test Kd4 and see what goes wrong. Play Kd4.",
+            "d3e3": "Ke3 is a good move: it keeps the win.\n\nFirst, test Kd4 and see what goes wrong. Play Kd4."
           }
         },
         {
@@ -4444,7 +4496,11 @@
           "fenBefore": "8/8/4k3/4P3/3KP3/8/8/8 w - - 7 63",
           "fenAfter": "8/8/4k3/2K1P3/4P3/8/8/8 b - - 8 63",
           "acceptedMoves": [
-            "d4c5"
+            "d4c5",
+            "d4e3",
+            "d4d3",
+            "d4c3",
+            "d4c4"
           ],
           "coachText": "Black answered Ke6, right in front of your pawns.\n\nNow look at your king’s options.\n\nBlack’s king covers d5, and every other king move either retreats or stops guarding e5.\n\nTry to go round with Kc5.\n\nPlay Kc5.",
           "visuals": {
@@ -6173,7 +6229,8 @@
           "fenBefore": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
           "fenAfter": "1k6/8/2K5/1P6/8/8/8/8 b - - 1 1",
           "acceptedMoves": [
-            "b6c6"
+            "b6c6",
+            "b6a6"
           ],
           "coachText": "A new position: a knight pawn, on the b-file.\n\nKnight pawns still win under the rule, but near the edge there are stalemate tricks.\n\nTest the central route and see where the traps are.\n\nPlay Kc6.",
           "visuals": {
@@ -6220,6 +6277,9 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "c6c7": "Kc7 is the only move that keeps the win: it keeps the pawn on b5.\n\nPushing with check looks natural, so test it. Play b6+."
           }
         },
         {
@@ -6238,7 +6298,13 @@
           "fenBefore": "k7/8/1PK5/8/8/8/8/8 w - - 1 3",
           "fenAfter": "k7/2K5/1P6/8/8/8/8/8 b - - 2 3",
           "acceptedMoves": [
-            "c6c7"
+            "c6c7",
+            "b6b7",
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5",
+            "c6b5"
           ],
           "coachText": "Black’s king is in the corner.\n\nTaking b8 away from it looks like the natural way to finish.\n\nPlay Kc7.",
           "visuals": {
@@ -6278,7 +6344,8 @@
           "fenBefore": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
           "fenAfter": "1k6/8/2K5/1P6/8/8/8/8 b - - 1 1",
           "acceptedMoves": [
-            "b6c6"
+            "b6c6",
+            "b6a6"
           ],
           "coachText": "Same position.\n\nTake the central route again, and this time try a different finish.\n\nPlay Kc6.",
           "visuals": {
@@ -6318,6 +6385,9 @@
                 "color": "green"
               }
             ]
+          },
+          "betterMoves": {
+            "c6c7": "Kc7 is the only move that keeps the win: it keeps the pawn on b5.\n\nPushing with check looks natural, so test it. Play b6+."
           }
         },
         {
@@ -6336,7 +6406,13 @@
           "fenBefore": "k7/8/1PK5/8/8/8/8/8 w - - 1 3",
           "fenAfter": "k7/1P6/2K5/8/8/8/8/8 b - - 0 3",
           "acceptedMoves": [
-            "b6b7"
+            "b6b7",
+            "c6c7",
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5",
+            "c6b5"
           ],
           "coachText": "Try a different way: push again with check.\n\nPlay b7+.",
           "visuals": {
@@ -6365,7 +6441,12 @@
           "fenBefore": "1k6/1P6/2K5/8/8/8/8/8 w - - 1 4",
           "fenAfter": "1k6/1P6/1K6/8/8/8/8/8 b - - 2 4",
           "acceptedMoves": [
-            "c6b6"
+            "c6b6",
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5",
+            "c6b5"
           ],
           "coachText": "Black’s king went back to b8, right in front of the pawn.\n\nSupport the pawn with your king.\n\nPlay Kb6.",
           "visuals": {
@@ -9609,6 +9690,9 @@
               }
             ],
             "note": "Red is Black’s route. Yellow is c7, the drawing square."
+          },
+          "betterMoves": {
+            "e6d5": "Kd5 is the only move that keeps the win.\n\nWe will play it in example 4.\n\nTest d7 first. Play Kd7."
           }
         },
         {
@@ -9627,7 +9711,14 @@
           "fenBefore": "8/p2K4/P7/8/3k4/8/8/8 w - - 2 2",
           "fenAfter": "8/p1K5/P7/8/3k4/8/8/8 b - - 3 2",
           "acceptedMoves": [
-            "d7c7"
+            "d7c7",
+            "d7c8",
+            "d7d8",
+            "d7e8",
+            "d7e7",
+            "d7e6",
+            "d7d6",
+            "d7c6"
           ],
           "coachText": "Black’s king is taking the shortcut, through d4 and toward c7.\n\nPlay Kc7.",
           "visuals": {
@@ -9656,7 +9747,11 @@
           "fenBefore": "8/p1K5/P7/3k4/8/8/8/8 w - - 4 3",
           "fenAfter": "8/pK6/P7/3k4/8/8/8/8 b - - 5 3",
           "acceptedMoves": [
-            "c7b7"
+            "c7b7",
+            "c7b8",
+            "c7c8",
+            "c7d8",
+            "c7d7"
           ],
           "coachText": "Black’s king is still coming, through d5.\n\nPlay Kb7.",
           "visuals": {
@@ -9685,7 +9780,10 @@
           "fenBefore": "8/pK6/P2k4/8/8/8/8/8 w - - 6 4",
           "fenAfter": "8/K7/P2k4/8/8/8/8/8 b - - 0 4",
           "acceptedMoves": [
-            "b7a7"
+            "b7a7",
+            "b7a8",
+            "b7b8",
+            "b7c8"
           ],
           "coachText": "Take the pawn.\n\nPlay Kxa7.",
           "visuals": {
@@ -9743,7 +9841,8 @@
           "fenBefore": "K1k5/8/P7/8/8/8/8/8 w - - 3 6",
           "fenAfter": "K1k5/P7/8/8/8/8/8/8 b - - 0 6",
           "acceptedMoves": [
-            "a6a7"
+            "a6a7",
+            "a8a7"
           ],
           "coachText": "Black’s king is on c8, right beside your pawn’s path.\n\nPush.\n\nPlay a7.",
           "visuals": {
@@ -9814,6 +9913,9 @@
               }
             ],
             "note": "Red is Black’s route. Yellow is c7, the drawing square."
+          },
+          "betterMoves": {
+            "e6d5": "Kd5 is the only move that keeps the win.\n\nWe will play it in example 4.\n\nTest the middle route. Play Kd6."
           }
         },
         {
@@ -9832,7 +9934,11 @@
           "fenBefore": "8/p7/P2K4/8/3k4/8/8/8 w - - 2 2",
           "fenAfter": "8/p7/P1K5/8/3k4/8/8/8 b - - 3 2",
           "acceptedMoves": [
-            "d6c6"
+            "d6c6",
+            "d6c7",
+            "d6d7",
+            "d6e7",
+            "d6e6"
           ],
           "coachText": "Black’s king is coming, through d4, straight toward your pawn.\n\nPlay Kc6.",
           "visuals": {
@@ -9861,7 +9967,11 @@
           "fenBefore": "8/p7/P1K5/4k3/8/8/8/8 w - - 4 3",
           "fenAfter": "8/pK6/P7/4k3/8/8/8/8 b - - 5 3",
           "acceptedMoves": [
-            "c6b7"
+            "c6b7",
+            "c6c7",
+            "c6d7",
+            "c6c5",
+            "c6b5"
           ],
           "coachText": "Black went round through e5, another shortcut.\n\nPlay Kb7.",
           "visuals": {
@@ -9890,7 +10000,10 @@
           "fenBefore": "8/pK6/P2k4/8/8/8/8/8 w - - 6 4",
           "fenAfter": "8/K7/P2k4/8/8/8/8/8 b - - 0 4",
           "acceptedMoves": [
-            "b7a7"
+            "b7a7",
+            "b7a8",
+            "b7b8",
+            "b7c8"
           ],
           "coachText": "Take the pawn.\n\nPlay Kxa7.",
           "visuals": {
@@ -10205,6 +10318,9 @@
               }
             ],
             "note": "Red is Black’s route back toward your pawn."
+          },
+          "betterMoves": {
+            "c2d3": "Kd3 is the only move that keeps the win.\n\nWe will play it in example 6.\n\nFirst, test Kc3 and see what goes wrong. Play Kc3."
           }
         },
         {
@@ -10223,7 +10339,13 @@
           "fenBefore": "8/1p6/8/8/4k3/2K5/1P6/8 w - - 2 2",
           "fenAfter": "8/1p6/8/8/2K1k3/8/1P6/8 b - - 3 2",
           "acceptedMoves": [
-            "c3c4"
+            "c3c4",
+            "c3b4",
+            "c3d2",
+            "c3c2",
+            "c3b3",
+            "b2b3",
+            "b2b4"
           ],
           "coachText": "Black’s king came in through e4, heading for your pawn.\n\nPlay Kc4.",
           "visuals": {
@@ -10252,7 +10374,14 @@
           "fenBefore": "8/1p6/8/4k3/2K5/8/1P6/8 w - - 4 3",
           "fenAfter": "8/1p6/8/2K1k3/8/8/1P6/8 b - - 5 3",
           "acceptedMoves": [
-            "c4c5"
+            "c4c5",
+            "c4b5",
+            "c4d3",
+            "c4c3",
+            "c4b3",
+            "c4b4",
+            "b2b3",
+            "b2b4"
           ],
           "coachText": "Black’s king keeps coming round.\n\nPlay Kc5.",
           "visuals": {
@@ -10281,7 +10410,13 @@
           "fenBefore": "8/1p6/4k3/2K5/8/8/1P6/8 w - - 6 4",
           "fenAfter": "8/1p6/1K2k3/8/8/8/1P6/8 b - - 7 4",
           "acceptedMoves": [
-            "c5b6"
+            "c5b6",
+            "c5d4",
+            "c5c4",
+            "c5b4",
+            "c5b5",
+            "b2b3",
+            "b2b4"
           ],
           "coachText": "Attack the pawn.\n\nPlay Kb6.",
           "visuals": {
@@ -12104,7 +12239,16 @@
           "fenBefore": "8/6kP/6P1/4K3/8/8/8/8 w - - 0 1",
           "fenAfter": "8/6kP/4K1P1/8/8/8/8/8 b - - 1 1",
           "acceptedMoves": [
-            "e5e6"
+            "e5e6",
+            "h7h8n",
+            "h7h8r",
+            "h7h8q",
+            "e5d6",
+            "e5f5",
+            "e5f4",
+            "e5e4",
+            "e5d4",
+            "e5d5"
           ],
           "coachText": "A new position, with your rook pawn on h7.\n\nRook pawns bring stalemate tricks near the corner.\n\nTest the natural king approach.\n\nPlay Ke6.",
           "visuals": {
@@ -12151,6 +12295,14 @@
               }
             ],
             "note": "Red is g8: with f7 covered too, Black’s king will have no move."
+          },
+          "betterMoves": {
+            "e6d5": "Kd5 is a good move: it keeps the win.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7.",
+            "e6d6": "Kd6 is a good move: it keeps the win.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7.",
+            "e6d7": "Kd7 is a good move: it keeps the win.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7.",
+            "e6e5": "Ke5 is a good move: it keeps the win.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7.",
+            "e6e7": "Ke7 is a good move: it keeps the win.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7.",
+            "e6f5": "Kf5 is a good move: it keeps the win.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7."
           }
         }
       ],
@@ -12543,6 +12695,9 @@
               }
             ],
             "note": "Red is b7, a light square the bishop can reach."
+          },
+          "betterMoves": {
+            "c5c6": "c6 is the only move that keeps the win.\n\nWe will play it in the next example.\n\nTest the push on the b-file first. Play b6."
           }
         },
         {
@@ -16462,6 +16617,9 @@
               }
             ],
             "note": "Red is g1: Black’s king gets there now."
+          },
+          "betterMoves": {
+            "f2f1": "Kf1 is the only move that keeps the draw.\n\nWe will play it in example 4.\n\nTest the natural move, stepping up beside the pawn, first. Play Kf3."
           }
         },
         {
@@ -17422,6 +17580,9 @@
               }
             ],
             "note": "Red shows Black’s king catching the pawn."
+          },
+          "betterMoves": {
+            "h8g7": "Kg7 is the only move that keeps the draw: it heads toward the h-pawn and toward your own c-pawn at the same time.\n\nWe will play it in the next example.\n\nFirst, test the obvious pawn race. Play c7."
           }
         },
         {

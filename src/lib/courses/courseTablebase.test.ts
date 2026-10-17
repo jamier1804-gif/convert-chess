@@ -134,11 +134,23 @@ describe('learner steps (<=7 pieces)', () => {
               for (const uci of step.acceptedMoves ?? []) expect(legal.has(uci)).toBe(true);
               return;
             }
-            if (line.sceneRole === 'experiment') return; // covered by the betterMoves check below
             const moveMap = tbEntry(step.fenBefore)?.m ?? {};
             const keepSet = Object.keys(moveMap)
               .filter((uci) => RESULT[moveMap[uci]] === before)
               .sort();
+            if (line.sceneRole === 'experiment') {
+              const after = learnerResult(step.fenAfter, line.sideToMove);
+              if (after === before) {
+                expect([...(step.acceptedMoves ?? [])].sort()).toEqual(keepSet);
+              } else {
+                expect(step.acceptedMoves ?? []).toEqual([step.moveUci]);
+                for (const uci of keepSet) {
+                  if (uci === step.moveUci) continue;
+                  expect(uci in (step.betterMoves ?? {}), `${uci} at ${step.fenBefore}`).toBe(true);
+                }
+              }
+              return;
+            }
             expect([...(step.acceptedMoves ?? [])].sort()).toEqual(keepSet);
           });
         }
