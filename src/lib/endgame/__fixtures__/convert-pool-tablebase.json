@@ -1,0 +1,1213 @@
+{
+  "_note": "Offline snapshot of https://tablebase.lichess.ovh/standard answers for static/convert-it-pool.json, checked by src/lib/endgame/convertPool.test.ts. Regenerate after editing the pool with: node scripts/build-convert-pool-tb-fixture.mjs (only missing keys are re-fetched; stale keys are pruned).",
+  "preFen": {
+    "1K1k4/1P6/8/8/8/3R4/8/r7 b - - 6 80": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "d8e7",
+          "san": "Ke7",
+          "category": "win"
+        },
+        {
+          "uci": "d8e8",
+          "san": "Ke8",
+          "category": "win"
+        }
+      ]
+    },
+    "1K1k4/1PR5/8/8/8/8/8/1r6 b - - 0 77": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "b1a1",
+          "san": "Ra1",
+          "category": "win"
+        },
+        {
+          "uci": "b1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "b1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "b1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "b1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "b1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b2",
+          "san": "Rb2",
+          "category": "win"
+        },
+        {
+          "uci": "b1b3",
+          "san": "Rb3",
+          "category": "win"
+        },
+        {
+          "uci": "b1b4",
+          "san": "Rb4",
+          "category": "win"
+        },
+        {
+          "uci": "b1b5",
+          "san": "Rb5",
+          "category": "win"
+        },
+        {
+          "uci": "b1b6",
+          "san": "Rb6",
+          "category": "win"
+        },
+        {
+          "uci": "d8e8",
+          "san": "Ke8",
+          "category": "win"
+        },
+        {
+          "uci": "b1c1",
+          "san": "Rc1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b7",
+          "san": "Rxb7+",
+          "category": "win"
+        }
+      ]
+    },
+    "1K6/1P1k4/8/8/8/2R5/8/r7 b - - 4 79": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "a1a2",
+          "san": "Ra2",
+          "category": "win"
+        },
+        {
+          "uci": "d7d8",
+          "san": "Kd8",
+          "category": "win"
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "win"
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "win"
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "a1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "a1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "a1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "d7d6",
+          "san": "Kd6",
+          "category": "win"
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "win"
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6",
+          "category": "win"
+        },
+        {
+          "uci": "d7e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "d7e7",
+          "san": "Ke7",
+          "category": "win"
+        },
+        {
+          "uci": "d7e8",
+          "san": "Ke8",
+          "category": "win"
+        },
+        {
+          "uci": "a1c1",
+          "san": "Rc1",
+          "category": "win"
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "win"
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "win"
+        },
+        {
+          "uci": "a1a8",
+          "san": "Ra8+",
+          "category": "win"
+        }
+      ]
+    },
+    "1K6/1P2k3/8/8/8/3R4/8/r7 b - - 14 84": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "a1a2",
+          "san": "Ra2",
+          "category": "win"
+        },
+        {
+          "uci": "e7e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "win"
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "win"
+        },
+        {
+          "uci": "a1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "a1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "a1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "a1c1",
+          "san": "Rc1",
+          "category": "win"
+        },
+        {
+          "uci": "e7f6",
+          "san": "Kf6",
+          "category": "win"
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "win"
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6",
+          "category": "win"
+        },
+        {
+          "uci": "e7f7",
+          "san": "Kf7",
+          "category": "win"
+        },
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "category": "win"
+        },
+        {
+          "uci": "e7f8",
+          "san": "Kf8",
+          "category": "win"
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "win"
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "win"
+        },
+        {
+          "uci": "a1a8",
+          "san": "Ra8+",
+          "category": "win"
+        }
+      ]
+    },
+    "1K6/1PRk4/8/8/8/8/8/1r6 b - - 18 86": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "d7d8",
+          "san": "Kd8",
+          "category": "win"
+        },
+        {
+          "uci": "d7d6",
+          "san": "Kd6",
+          "category": "win"
+        },
+        {
+          "uci": "d7e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "d7e8",
+          "san": "Ke8",
+          "category": "win"
+        }
+      ]
+    },
+    "1KRk4/1P6/8/8/8/8/8/r7 b - - 2 78": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "d8d7",
+          "san": "Kd7",
+          "category": "win"
+        },
+        {
+          "uci": "d8e7",
+          "san": "Ke7",
+          "category": "win"
+        }
+      ]
+    },
+    "2R5/8/1P6/K2k4/8/8/8/1r6 b - - 0 72": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "b1a1",
+          "san": "Ra1+",
+          "category": "win"
+        },
+        {
+          "uci": "d5d6",
+          "san": "Kd6",
+          "category": "win"
+        },
+        {
+          "uci": "d5e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "b1b2",
+          "san": "Rb2",
+          "category": "win"
+        },
+        {
+          "uci": "b1b3",
+          "san": "Rb3",
+          "category": "win"
+        },
+        {
+          "uci": "d5d4",
+          "san": "Kd4",
+          "category": "win"
+        },
+        {
+          "uci": "d5e5",
+          "san": "Ke5",
+          "category": "win"
+        },
+        {
+          "uci": "d5e4",
+          "san": "Ke4",
+          "category": "win"
+        },
+        {
+          "uci": "b1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "b1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "b1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "b1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b6",
+          "san": "Rxb6",
+          "category": "win"
+        },
+        {
+          "uci": "b1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "b1c1",
+          "san": "Rc1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b5",
+          "san": "Rb5+",
+          "category": "win"
+        },
+        {
+          "uci": "b1b4",
+          "san": "Rb4",
+          "category": "win"
+        }
+      ]
+    },
+    "2k1r3/6K1/2Q5/8/8/8/8/8 b - - 12 60": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "c8d8",
+          "san": "Kd8",
+          "category": "win"
+        },
+        {
+          "uci": "c8b8",
+          "san": "Kb8",
+          "category": "win"
+        }
+      ]
+    },
+    "2k5/5K2/8/5Q2/8/8/8/4r3 b - - 18 63": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "c8b7",
+          "san": "Kb7",
+          "category": "win"
+        },
+        {
+          "uci": "c8b8",
+          "san": "Kb8",
+          "category": "win"
+        },
+        {
+          "uci": "c8c7",
+          "san": "Kc7",
+          "category": "win"
+        },
+        {
+          "uci": "c8d8",
+          "san": "Kd8",
+          "category": "win"
+        },
+        {
+          "uci": "e1e6",
+          "san": "Re6",
+          "category": "win"
+        }
+      ]
+    },
+    "3k1r2/6K1/4Q3/8/8/8/8/8 b - - 8 58": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "f8e8",
+          "san": "Re8",
+          "category": "win"
+        },
+        {
+          "uci": "f8f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "f8f2",
+          "san": "Rf2",
+          "category": "win"
+        },
+        {
+          "uci": "f8f3",
+          "san": "Rf3",
+          "category": "win"
+        },
+        {
+          "uci": "f8f4",
+          "san": "Rf4",
+          "category": "win"
+        },
+        {
+          "uci": "f8g8",
+          "san": "Rg8+",
+          "category": "win"
+        },
+        {
+          "uci": "f8h8",
+          "san": "Rh8",
+          "category": "win"
+        },
+        {
+          "uci": "d8c7",
+          "san": "Kc7",
+          "category": "win"
+        },
+        {
+          "uci": "f8f5",
+          "san": "Rf5",
+          "category": "win"
+        },
+        {
+          "uci": "f8f6",
+          "san": "Rf6",
+          "category": "win"
+        },
+        {
+          "uci": "f8f7",
+          "san": "Rf7+",
+          "category": "win"
+        }
+      ]
+    },
+    "3k1r2/8/3Q3K/8/8/8/8/8 b - - 4 56": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "d8e8",
+          "san": "Ke8",
+          "category": "win"
+        },
+        {
+          "uci": "d8c8",
+          "san": "Kc8",
+          "category": "win"
+        }
+      ]
+    },
+    "3kr3/5K2/2Q5/8/8/8/8/8 b - - 14 61": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "e8e7",
+          "san": "Re7+",
+          "category": "win"
+        },
+        {
+          "uci": "e8f8",
+          "san": "Rf8+",
+          "category": "win"
+        },
+        {
+          "uci": "e8e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "e8e2",
+          "san": "Re2",
+          "category": "win"
+        },
+        {
+          "uci": "e8e3",
+          "san": "Re3",
+          "category": "win"
+        },
+        {
+          "uci": "e8h8",
+          "san": "Rh8",
+          "category": "win"
+        },
+        {
+          "uci": "e8e5",
+          "san": "Re5",
+          "category": "win"
+        },
+        {
+          "uci": "e8e4",
+          "san": "Re4",
+          "category": "win"
+        },
+        {
+          "uci": "e8e6",
+          "san": "Re6",
+          "category": "win"
+        },
+        {
+          "uci": "e8g8",
+          "san": "Rg8",
+          "category": "win"
+        }
+      ]
+    },
+    "3kr3/6K1/3Q4/8/8/8/8/8 b - - 10 59": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "d8c8",
+          "san": "Kc8",
+          "category": "win"
+        }
+      ]
+    },
+    "4k1Q1/8/7K/8/8/8/5r2/8 b - - 0 54": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "f2f8",
+          "san": "Rf8",
+          "category": "win"
+        },
+        {
+          "uci": "e8e7",
+          "san": "Ke7",
+          "category": "win"
+        },
+        {
+          "uci": "e8d7",
+          "san": "Kd7",
+          "category": "win"
+        }
+      ]
+    },
+    "4kr2/8/4Q2K/8/8/8/8/8 b - - 2 55": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "e8d8",
+          "san": "Kd8",
+          "category": "win"
+        }
+      ]
+    },
+    "5Q2/8/r6k/7p/8/1K6/8/8 b - - 0 1": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "h6g5",
+          "san": "Kg5",
+          "category": "win"
+        },
+        {
+          "uci": "h6g6",
+          "san": "Kg6",
+          "category": "win"
+        },
+        {
+          "uci": "h6h7",
+          "san": "Kh7",
+          "category": "win"
+        }
+      ]
+    },
+    "8/1P2k3/1K6/8/8/3R4/8/2r5 b - - 10 82": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "c1b1",
+          "san": "Rb1+",
+          "category": "win"
+        },
+        {
+          "uci": "c1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "c1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "c1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "c1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "c1a1",
+          "san": "Ra1",
+          "category": "win"
+        },
+        {
+          "uci": "c1c2",
+          "san": "Rc2",
+          "category": "win"
+        },
+        {
+          "uci": "c1c4",
+          "san": "Rc4",
+          "category": "win"
+        },
+        {
+          "uci": "e7e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "e7f6",
+          "san": "Kf6",
+          "category": "win"
+        },
+        {
+          "uci": "e7f7",
+          "san": "Kf7",
+          "category": "win"
+        },
+        {
+          "uci": "c1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "c1c3",
+          "san": "Rc3",
+          "category": "win"
+        },
+        {
+          "uci": "c1c5",
+          "san": "Rc5",
+          "category": "win"
+        },
+        {
+          "uci": "c1c6",
+          "san": "Rc6+",
+          "category": "win"
+        },
+        {
+          "uci": "c1c7",
+          "san": "Rc7",
+          "category": "win"
+        },
+        {
+          "uci": "e7f8",
+          "san": "Kf8",
+          "category": "win"
+        },
+        {
+          "uci": "c1c8",
+          "san": "Rc8",
+          "category": "win"
+        },
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "category": "win"
+        }
+      ]
+    },
+    "8/1PK1k3/8/8/8/3R4/8/r7 b - - 8 81": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "a1c1",
+          "san": "Rc1+",
+          "category": "win"
+        },
+        {
+          "uci": "a1b1",
+          "san": "Rb1",
+          "category": "win"
+        },
+        {
+          "uci": "a1a7",
+          "san": "Ra7",
+          "category": "win"
+        },
+        {
+          "uci": "a1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "a1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "a1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "a1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "a1a2",
+          "san": "Ra2",
+          "category": "win"
+        },
+        {
+          "uci": "a1a4",
+          "san": "Ra4",
+          "category": "win"
+        },
+        {
+          "uci": "e7e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "a1a5",
+          "san": "Ra5",
+          "category": "win"
+        },
+        {
+          "uci": "a1a6",
+          "san": "Ra6",
+          "category": "win"
+        },
+        {
+          "uci": "e7f6",
+          "san": "Kf6",
+          "category": "win"
+        },
+        {
+          "uci": "e7f7",
+          "san": "Kf7",
+          "category": "win"
+        },
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "category": "win"
+        },
+        {
+          "uci": "e7f8",
+          "san": "Kf8",
+          "category": "win"
+        },
+        {
+          "uci": "a1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "a1a3",
+          "san": "Ra3",
+          "category": "win"
+        },
+        {
+          "uci": "a1a8",
+          "san": "Ra8",
+          "category": "win"
+        }
+      ]
+    },
+    "8/2r5/2Pk4/1K6/8/8/7R/8 b - - 0 1": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "c7c8",
+          "san": "Rc8",
+          "category": "win"
+        },
+        {
+          "uci": "c7a7",
+          "san": "Ra7",
+          "category": "win"
+        },
+        {
+          "uci": "c7e7",
+          "san": "Re7",
+          "category": "win"
+        },
+        {
+          "uci": "c7f7",
+          "san": "Rf7",
+          "category": "win"
+        },
+        {
+          "uci": "c7g7",
+          "san": "Rg7",
+          "category": "win"
+        },
+        {
+          "uci": "d6d5",
+          "san": "Kd5",
+          "category": "win"
+        },
+        {
+          "uci": "d6e5",
+          "san": "Ke5",
+          "category": "win"
+        },
+        {
+          "uci": "d6e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "d6e7",
+          "san": "Ke7",
+          "category": "win"
+        },
+        {
+          "uci": "c7c6",
+          "san": "Rxc6",
+          "category": "win"
+        },
+        {
+          "uci": "c7d7",
+          "san": "Rd7",
+          "category": "win"
+        },
+        {
+          "uci": "c7h7",
+          "san": "Rh7",
+          "category": "win"
+        },
+        {
+          "uci": "c7b7",
+          "san": "Rb7+",
+          "category": "win"
+        }
+      ]
+    },
+    "8/7k/r7/5Q1p/8/1K6/8/8 b - - 0 1": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "h7h6",
+          "san": "Kh6",
+          "category": "win"
+        },
+        {
+          "uci": "h7g7",
+          "san": "Kg7",
+          "category": "win"
+        },
+        {
+          "uci": "a6g6",
+          "san": "Rg6",
+          "category": "win"
+        },
+        {
+          "uci": "h7g8",
+          "san": "Kg8",
+          "category": "win"
+        },
+        {
+          "uci": "h7h8",
+          "san": "Kh8",
+          "category": "win"
+        }
+      ]
+    },
+    "8/8/2R5/1P6/K7/8/5k2/1r6 b - - 0 69": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "b1a1",
+          "san": "Ra1+",
+          "category": "win"
+        },
+        {
+          "uci": "f2e2",
+          "san": "Ke2",
+          "category": "win"
+        },
+        {
+          "uci": "f2e3",
+          "san": "Ke3",
+          "category": "win"
+        },
+        {
+          "uci": "b1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "b1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "b1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "b1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "f2e1",
+          "san": "Ke1",
+          "category": "win"
+        },
+        {
+          "uci": "f2f3",
+          "san": "Kf3",
+          "category": "win"
+        },
+        {
+          "uci": "f2g3",
+          "san": "Kg3",
+          "category": "win"
+        },
+        {
+          "uci": "b1b2",
+          "san": "Rb2",
+          "category": "win"
+        },
+        {
+          "uci": "f2f1",
+          "san": "Kf1",
+          "category": "win"
+        },
+        {
+          "uci": "f2g2",
+          "san": "Kg2",
+          "category": "win"
+        },
+        {
+          "uci": "f2g1",
+          "san": "Kg1",
+          "category": "win"
+        },
+        {
+          "uci": "b1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b5",
+          "san": "Rxb5",
+          "category": "win"
+        },
+        {
+          "uci": "b1c1",
+          "san": "Rc1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b3",
+          "san": "Rb3",
+          "category": "win"
+        },
+        {
+          "uci": "b1b4",
+          "san": "Rb4+",
+          "category": "win"
+        }
+      ]
+    },
+    "8/KP2k3/8/8/8/3R4/8/1r6 b - - 12 83": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "b1a1",
+          "san": "Ra1+",
+          "category": "win"
+        },
+        {
+          "uci": "e7e6",
+          "san": "Ke6",
+          "category": "win"
+        },
+        {
+          "uci": "b1b2",
+          "san": "Rb2",
+          "category": "win"
+        },
+        {
+          "uci": "b1b4",
+          "san": "Rb4",
+          "category": "win"
+        },
+        {
+          "uci": "b1b5",
+          "san": "Rb5",
+          "category": "win"
+        },
+        {
+          "uci": "e7f6",
+          "san": "Kf6",
+          "category": "win"
+        },
+        {
+          "uci": "b1b7",
+          "san": "Rxb7+",
+          "category": "win"
+        },
+        {
+          "uci": "b1c1",
+          "san": "Rc1",
+          "category": "win"
+        },
+        {
+          "uci": "b1f1",
+          "san": "Rf1",
+          "category": "win"
+        },
+        {
+          "uci": "b1g1",
+          "san": "Rg1",
+          "category": "win"
+        },
+        {
+          "uci": "b1h1",
+          "san": "Rh1",
+          "category": "win"
+        },
+        {
+          "uci": "e7f7",
+          "san": "Kf7",
+          "category": "win"
+        },
+        {
+          "uci": "e7e8",
+          "san": "Ke8",
+          "category": "win"
+        },
+        {
+          "uci": "e7f8",
+          "san": "Kf8",
+          "category": "win"
+        },
+        {
+          "uci": "b1e1",
+          "san": "Re1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b3",
+          "san": "Rb3",
+          "category": "win"
+        },
+        {
+          "uci": "b1d1",
+          "san": "Rd1",
+          "category": "win"
+        },
+        {
+          "uci": "b1b6",
+          "san": "Rb6",
+          "category": "win"
+        }
+      ]
+    },
+    "r7/2P5/8/1K6/8/8/1R1k4/8 b - - 0 63": {
+      "category": "loss",
+      "moves": [
+        {
+          "uci": "d2c3",
+          "san": "Kc3",
+          "category": "win"
+        },
+        {
+          "uci": "d2c1",
+          "san": "Kc1",
+          "category": "win"
+        },
+        {
+          "uci": "d2d3",
+          "san": "Kd3",
+          "category": "win"
+        },
+        {
+          "uci": "d2e3",
+          "san": "Ke3",
+          "category": "win"
+        },
+        {
+          "uci": "d2d1",
+          "san": "Kd1",
+          "category": "win"
+        },
+        {
+          "uci": "d2e1",
+          "san": "Ke1",
+          "category": "win"
+        }
+      ]
+    }
+  },
+  "fen": {
+    "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 1 1": {
+      "category": "win"
+    },
+    "2r5/8/8/5k2/2P5/2K5/8/4R3 w - - 0 1": {
+      "category": "win"
+    },
+    "3K4/3P1k2/8/8/8/8/4R3/2r5 w - - 0 1": {
+      "category": "win"
+    },
+    "4r3/8/8/7k/4P3/4K3/8/6R1 w - - 0 1": {
+      "category": "win"
+    },
+    "8/P6R/5k2/8/5K2/8/8/r7 w - - 0 1": {
+      "category": "win"
+    },
+    "K7/P4k2/8/8/8/8/1r6/4R3 w - - 0 1": {
+      "category": "win"
+    },
+    "r7/2k5/8/8/4P3/4K3/8/3R4 w - - 0 1": {
+      "category": "win"
+    }
+  }
+}

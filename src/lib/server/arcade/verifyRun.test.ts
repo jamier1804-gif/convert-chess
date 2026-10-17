@@ -120,7 +120,7 @@ describe('verifyRun: convert-it', () => {
   });
 
   it('accepts a start one legal move on from the pool predecessor, and nothing else', async () => {
-    const afterOpening = new Chess(convertEntry.preFen);
+    const afterOpening = new Chess(convertEntry.preFen!);
     afterOpening.move('Kb8');
     const opened = await verifyRun('convert-it', { rounds: [round({ fen: afterOpening.fen(), moves: [] })] }, ctx());
     expect(opened).toMatchObject({ ok: true });
