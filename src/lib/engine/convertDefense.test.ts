@@ -104,6 +104,20 @@ describe('getDefenderMove — tablebase path, one case per category', () => {
     expect(result.attackerCp).toBe(0);
   });
 
+  // cursed-win / blessed-loss only differ from a draw under the 50-move
+  // rule, which is the rule a learner actually plays under — graded as an
+  // exact draw, same as src/lib/practice/tablebase.ts and
+  // src/lib/courses/tablebase.ts.
+  for (const category of ['cursed-win', 'blessed-loss']) {
+    it(`${category} is graded as an exact draw (0), not left to fall through`, async () => {
+      const { getDefenderMove } = await withTablebase(category, 12, 'a8b8');
+      const stockfish = fakeStockfish([]);
+      const result = await getDefenderMove(KP_ENDGAME_FEN, stockfish);
+      expect(result.attackerCp).toBe(0);
+      expect(stockfish.getBestMove).not.toHaveBeenCalled();
+    });
+  }
+
   it('a real Lichess "loss" response (negative dtz, mover-signed) is normalized before use, not passed through raw', async () => {
     // Lichess's actual API signs dtz from the mover's own perspective: a
     // 'loss' category (like this one — KP_ENDGAME_FEN's mover, Black, is
