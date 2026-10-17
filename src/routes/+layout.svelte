@@ -90,6 +90,7 @@
     '/support',
     '/how-it-works',
     '/about',
+    '/test-login',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/journey',

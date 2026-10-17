@@ -72,6 +72,10 @@ services:
       # Comma-separated emails allowed into /admin/* routes (funnel, etc.).
       - key: ADMIN_EMAILS
         sync: false
+      # Comma-separated accounts permitted to use the hidden /test-login
+      # password flow. This list fails closed when unset.
+      - key: TEST_ACCOUNT_EMAILS
+        sync: false
       # ── Lemon Squeezy (payments) ──
       - key: LEMONSQUEEZY_API_KEY
         sync: false
