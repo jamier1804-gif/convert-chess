@@ -15,6 +15,7 @@
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
+const keepsNote = (san, result, testSan) => paragraphs(`${san} is a good move: it keeps the ${result}.`, `This example tests ${testSan}, so play that and see what goes wrong. Play ${testSan}.`);
 
 const SUMMARY = 'With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.';
 const B_PAWN = '1k4r1/7R/KP6/8/8/8/8/8 w - - 0 1';
@@ -57,6 +58,18 @@ export const rookPassiveDefenceScenes = [
     distinctnessNote: 'Experiment: White checks first with Rb7+ and Ra7+, then pushes b7. Rg6+ drives the king off a6 and Black takes the rook on a7: White loses.',
     startFen: B_PAWN,
     moves: ['h7b7', 'b8a8', 'b7a7', 'a8b8', 'b6b7', 'g8g6'],
+    betterMoves: {
+      5: {
+        a6a5: keepsNote('Ka5', 'draw', 'b7'),
+        a6b5: keepsNote('Kb5', 'draw', 'b7'),
+        a7b7: keepsNote('Rb7+', 'draw', 'b7'),
+        a7c7: keepsNote('Rc7', 'draw', 'b7'),
+        a7d7: keepsNote('Rd7', 'draw', 'b7'),
+        a7e7: keepsNote('Re7', 'draw', 'b7'),
+        a7f7: keepsNote('Rf7', 'draw', 'b7'),
+        a7h7: keepsNote('Rh7', 'draw', 'b7'),
+      },
+    },
     coachText: {
       1: paragraphs('Same knight pawn, but now you are White, trying to win.', 'Try improving with rook checks before pushing.', 'Play Rb7+.'),
       3: paragraphs('Check again, from the a-file.', 'Play Ra7+.'),
@@ -115,6 +128,20 @@ export const rookPassiveDefenceScenes = [
     distinctnessNote: 'Experiment: with a second b-pawn, White is winning, but pushing b7 too early lets Black check, sacrifice the rook on b6, and Kxb6 is stalemate.',
     startFen: '1k4r1/7R/KP6/8/8/8/1P6/8 w - - 0 1',
     moves: ['b2b4', 'g8f8', 'b4b5', 'f8g8', 'b6b7', 'g8g6', 'b5b6', 'g6b6', 'a6b6'],
+    betterMoves: {
+      5: {
+        h7b7: keepsNote('Rb7+', 'win', 'b7'),
+        h7d7: keepsNote('Rd7', 'win', 'b7'),
+        h7e7: keepsNote('Re7', 'win', 'b7'),
+        h7f7: keepsNote('Rf7', 'win', 'b7'),
+        h7h1: keepsNote('Rh1', 'win', 'b7'),
+        h7h2: keepsNote('Rh2', 'win', 'b7'),
+        h7h3: keepsNote('Rh3', 'win', 'b7'),
+        h7h4: keepsNote('Rh4', 'win', 'b7'),
+        h7h5: keepsNote('Rh5', 'win', 'b7'),
+        h7h6: keepsNote('Rh6', 'win', 'b7'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position: you have a second b-pawn, and this should win.', 'The plan is to force a rook trade, so that one pawn is left to queen.', 'First bring the spare pawn up.', 'Play b4.'),
       3: paragraphs('Black’s rook just waits on the back rank.', 'Keep coming.', 'Play b5.'),

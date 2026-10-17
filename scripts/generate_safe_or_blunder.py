@@ -126,6 +126,16 @@ MIN_PIECES          = 8
 STOCKFISH_DEPTH     = 15
 SAFE_THRESHOLD_CP   = 40    # centipawns — max eval drop that counts as "safe"
 
+# Player-POV cp bands used to decide whether a "blunder" actually changed the
+# result. The win cut matches WIN_CP in src/lib/import/blunderScan.ts. The loss
+# cut is deliberately -200, not blunderScan's -90 (which counted e.g. -150 ->
+# mated as "no band change") and not -300 (which counted e.g. 0 -> -269 as
+# "no band change", dropping genuine blunders such as sob:394 and sob:1161).
+# Positions at or below _ALREADY_LOST_CP before the move are rejected outright.
+_RESULT_WIN_CP      = 150
+_RESULT_LOSS_CP     = -200
+_ALREADY_LOST_CP    = -300
+
 TACTICAL_THEMES = frozenset({
     "hangingPiece", "pin", "fork", "skewer", "discoveredAttack", "trappedPiece",
     "defensiveMove", "quietMove", "sacrifice", "attraction", "deflection",
@@ -396,6 +406,96 @@ def build_blunder(cols: list[str]) -> Optional[Drill]:
     )
 
 
+# ── Blunder validity filter (CC-014/022/033) ──────────────────────────────────
+# A candidate "blunder" only teaches something if a defensive resource genuinely
+# existed: the position wasn't already lost, the proposed move isn't actually
+# the engine's best move, and the move actually changes the result band
+# (a "faster mate" is not a blunder).
+
+_SYZYGY_TABLEBASE = None
+_SYZYGY_PATH_CHECKED = False
+
+
+def _get_syzygy_tablebase():
+    """Lazily open the Syzygy tablebase directory from the SYZYGY_PATH env var, if set."""
+    global _SYZYGY_TABLEBASE, _SYZYGY_PATH_CHECKED
+    if _SYZYGY_PATH_CHECKED:
+        return _SYZYGY_TABLEBASE
+    _SYZYGY_PATH_CHECKED = True
+    path = os.environ.get("SYZYGY_PATH")
+    if not path:
+        print(
+            "WARNING: SYZYGY_PATH is not set — the tablebase 'already lost' check "
+            "is skipped; only the engine cp cut-off is applied.",
+            file=sys.stderr,
+        )
+        return None
+    try:
+        import chess.syzygy
+        _SYZYGY_TABLEBASE = chess.syzygy.open_tablebase(path)
+    except Exception:
+        _SYZYGY_TABLEBASE = None
+    return _SYZYGY_TABLEBASE
+
+
+def _probe_tablebase_root(board: chess.Board) -> Optional[str]:
+    """
+    Syzygy WDL root classification ('win'|'draw'|'loss') from the mover's POV,
+    for positions with <=5 pieces. Cursed wins and blessed losses count as
+    'draw' (the 50-move rule means they are not realistically convertible).
+    Returns None if SYZYGY_PATH isn't set, the tables are unavailable, or the
+    position has too many pieces.
+    """
+    if len(board.piece_map()) > 5:
+        return None
+    tablebase = _get_syzygy_tablebase()
+    if tablebase is None:
+        return None
+    try:
+        wdl = tablebase.probe_wdl(board)
+    except Exception:
+        return None
+    if wdl >= 2:
+        return "win"
+    if wdl <= -2:
+        return "loss"
+    return "draw"
+
+
+def _result_band(cp: int) -> str:
+    """Player-POV cp → band (win cut as blunderScan.ts; loss cut -200, see _RESULT_LOSS_CP)."""
+    if cp >= _RESULT_WIN_CP:
+        return "winning"
+    if cp <= _RESULT_LOSS_CP:
+        return "losing"
+    return "holdable"
+
+
+def blunder_rejection_reason(
+    before_cp: int,
+    best_uci: str,
+    proposed_uci: str,
+    after_blunder_cp: int,
+    tb_root: Optional[str] = None,
+) -> Optional[str]:
+    """
+    Decide whether a candidate "blunder" move is actually safe to teach as one.
+
+    All cps are from the MOVER's point of view, with mate scores already
+    mapped via mate_score=10_000. tb_root is the Syzygy WDL root
+    classification ('win'|'draw'|'loss') for <=5-piece positions, or None if
+    not probed. Returns a skip-reason string, or None if the candidate is a
+    genuine blunder.
+    """
+    if tb_root == "loss" or before_cp <= _ALREADY_LOST_CP:
+        return "already_lost_before"
+    if proposed_uci == best_uci:
+        return "blunder_is_engine_best"
+    if _result_band(before_cp) == _result_band(after_blunder_cp):
+        return "no_result_band_change"
+    return None
+
+
 # ── Stockfish safe-move finder ────────────────────────────────────────────────
 
 def _naturalness(board: chess.Board, move: chess.Move) -> int:
@@ -485,6 +585,28 @@ def find_safe_move(
     if before_cp is None:
         # Position already has a forced mate — not a suitable "quiet" position
         skip_reasons["forced_mate_before"] += 1
+        return None
+
+    # ── Blunder validity: was there really a defensive resource? ─────────────
+    # base_info's pv[0] is the engine's best move in this position; evaluate
+    # the proposed blunder itself (root_moves=[blunder_move], same limit) to
+    # see whether it actually changes the result band.
+    best_move = base_info.get("pv", [None])[0]
+    best_uci = best_move.uci() if best_move else None
+    try:
+        blunder_info = engine.analyse(board, limit, root_moves=[blunder_move])
+    except Exception:
+        skip_reasons["stockfish_error"] += 1
+        return None
+    after_blunder_cp = blunder_info["score"].pov(mover).score(mate_score=10_000)
+    if after_blunder_cp is None:
+        skip_reasons["stockfish_error"] += 1
+        return None
+
+    tb_root = _probe_tablebase_root(board)
+    rejection = blunder_rejection_reason(before_cp, best_uci, blunder_uci, after_blunder_cp, tb_root)
+    if rejection is not None:
+        skip_reasons[rejection] += 1
         return None
 
     # ── Evaluate all candidates in one call ───────────────────────────────────
@@ -733,6 +855,8 @@ _PATTERN_PHRASE = {
     "intermezzo": "You missed an in-between move.",
     "overloading": "The defender was overloaded.",
     "removeTheDefender": "You missed removing the defender.",
+    # Only reached for drills that already passed blunder_rejection_reason
+    # (Step 3), so there always was a genuine defensive resource here.
     "defensiveMove": "There was a defensive resource.",
     "quietMove": "You missed a quiet move.",
 }

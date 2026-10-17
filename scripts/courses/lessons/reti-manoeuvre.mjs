@@ -25,6 +25,11 @@ export const retiScenes = [
     distinctnessNote: 'Experiment: c7 races the pawn, but Black’s king catches it, and White’s king is too far from the h-pawn.',
     startFen: ANCHOR,
     moves: ['c6c7', 'a6b7', 'h8g7', 'b7c7', 'g7g6', 'h5h4', 'g6g5', 'h4h3', 'g5g4', 'h3h2', 'g4g3', 'h2h1q'],
+    betterMoves: {
+      1: {
+        h8g7: paragraphs('Kg7 is the only move that keeps the draw: it heads toward the h-pawn and toward your own c-pawn at the same time.', 'We will play it in the next example.', 'First, test the obvious pawn race. Play c7.'),
+      },
+    },
     coachText: {
       1: paragraphs('Welcome to Réti’s Double Threat, from his famous 1921 study.', 'It looks as if White is too slow in both races.', 'Your king stands outside the h-pawn’s square, so a straight chase fails.', 'It is also far from your own pawn, while Black’s king is right next to it.', 'Yet White can draw, with an idea that shows how strong the king is in an endgame.', 'First, test the obvious pawn race.', 'Play c7.'),
       3: paragraphs('Black’s king steps to b7 and will take the pawn next move.', 'Turn back and chase the h-pawn.', 'Play Kg7.'),

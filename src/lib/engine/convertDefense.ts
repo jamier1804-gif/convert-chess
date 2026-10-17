@@ -165,9 +165,12 @@ export async function evalPosition(
         mateInN: dtmInMoves != null ? sign * dtmInMoves : null,
       };
     }
-    if (tb.uci && tb.category === 'draw') {
+    if (tb.uci && (tb.category === 'draw' || tb.category === 'cursed-win' || tb.category === 'blessed-loss')) {
       // A genuine draw really is "you let the win slip" — 0 is the
       // correct verdict here, not a stand-in for missing data.
+      // cursed-win / blessed-loss only differ under the 50-move rule, which
+      // is the rule a learner plays under — graded as an exact draw, same
+      // as src/lib/practice/tablebase.ts and src/lib/courses/tablebase.ts.
       return { uci: tb.uci, whiteCp: 0, exact: true, dtz: dtzMagnitude, mateInN: null };
     }
     // Tablebase miss, or a category we're not confident enough in to grade

@@ -8,8 +8,11 @@
 // A row only ever targets a step the learner actually plays. `ply = 0` is
 // the sentinel for a line's `completionText`; every other ply must match a
 // `mainLine` step whose `mover` equals the line's `sideToMove` — NOT a fixed
-// odd/even parity, because `sideToMove` can be `'black'` for a line, in
-// which case the learner's steps are the even plies.
+// odd/even parity. `sideToMove` is the LEARNER's side, not necessarily the
+// side that moves first in `startFen`, so which plies belong to the learner
+// depends on who moves first: in pawn-endgame-fundamentals's
+// opposition-black-to-move, the learner is White but Black moves first, so
+// the learner's steps are the even plies (2, 4, 6), not the odd ones.
 
 /**
  * @typedef {Object} CopyOverrideRow

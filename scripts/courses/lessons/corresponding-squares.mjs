@@ -227,7 +227,10 @@ export const correspondingSquaresScenes = [
   {
     id: 'corresponding-squares-6',
     skipGate: true,
-    distinctnessNote: 'Kd2 waits on the second rank with access to e3. Black plays Kd5 too early; Ke3 reverses the zugzwang, White wins e4 and queens.',
+    // Stockfish 18, 45 s: Kf2/Kd2 0.00 d110. Best play draws; the scripted Black
+    // reply (...Kd5 too early) is a mistake.
+    expectedResult: 'draw',
+    distinctnessNote: 'Kd2 waits on the second rank with access to e3. Black’s …Kd5 is a mistake (…Kd6 draws); Ke3 then reverses the zugzwang, White wins e4 and queens.',
     startFen: LOCKED,
     moves: ['e2d2', 'e6d5', 'd2e3', 'd5e6', 'e3e4', 'e6f6', 'd4d5', 'f6e7', 'e4e5', 'e7d7', 'd5d6', 'd7c6', 'e5e6', 'c6c5', 'd6d7', 'c5c6', 'd7d8q'],
     // The ply-1 coach text says both d2 and f2 are fine.
@@ -277,11 +280,14 @@ export const correspondingSquaresScenes = [
       15: { arrows: [{ from: 'd6', to: 'd7', color: 'green' }], squares: [{ square: 'd8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
       17: { arrows: [{ from: 'd7', to: 'd8', color: 'green' }], note: 'Green promotes the pawn.' },
     },
-    completionText: paragraphs('You win.', 'You kept access to e3 and stepped onto it only after Black took d5.', 'Black then had to leave d5, and e4 fell.'),
+    completionText: paragraphs('You win, but only because Black went wrong: …Kd5 stepped onto d5 too early.', 'With …Kd6 (later in this lesson) Black holds the draw.', 'You kept access to e3 and stepped onto it only after Black took d5, so Black had to leave d5 and e4 fell.'),
   },
   {
     id: 'corresponding-squares-7',
     skipGate: true,
+    // Stockfish 18, 45 s: Kd2/Kf2 0.00 d112. Best play draws; the scripted Black
+    // reply (...Kf6) is a mistake.
+    expectedResult: 'draw',
     distinctnessNote: 'After Kd2, Black goes to f6: a huge mistake. After Ke3 Black can no longer reach d5, so e4 falls.',
     startFen: LOCKED,
     moves: ['e2d2', 'e6f6', 'd2e3', 'f6e6', 'e3e4', 'e6f6', 'd4d5', 'f6e7', 'e4e5', 'e7d7', 'd5d6', 'd7c6', 'e5e6', 'c6c5', 'd6d7', 'c5c6', 'd7d8q'],
@@ -330,11 +336,12 @@ export const correspondingSquaresScenes = [
       15: { arrows: [{ from: 'd6', to: 'd7', color: 'green' }], squares: [{ square: 'd8', color: 'yellow' }], note: 'Yellow is the promotion square.' },
       17: { arrows: [{ from: 'd7', to: 'd8', color: 'green' }], note: 'Green promotes the pawn.' },
     },
-    completionText: paragraphs('You win.', 'Black gave up access to d5, so you could step onto e3 straight away and Black had no answer.'),
+    completionText: paragraphs('You win, thanks to Black’s mistake.', '…Kf6 gave up access to d5, so you could step onto e3 at once and Black had no answer.', 'With correct defence (…Kd6) this position is a draw.'),
   },
   {
     id: 'corresponding-squares-8',
     skipGate: true,
+    expectedResult: 'draw', // Stockfish 18, 45 s: Kd2/Kf2 0.00 d93
     distinctnessNote: 'Correct play from both sides: Kd2 Kd6! Ke2! Ke6, and the kings repeat. Neither side steps onto its square first; draw by threefold repetition.',
     startFen: LOCKED,
     moves: ['e2d2', 'e6d6', 'd2e2', 'd6e6', 'e2d2', 'e6d6', 'd2e2', 'd6e6'],

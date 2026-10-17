@@ -14,6 +14,7 @@
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
+const keepsNote = (san, result, testSan) => paragraphs(`${san} is a good move: it keeps the ${result}.`, `This example tests ${testSan}, so play that and see what goes wrong. Play ${testSan}.`);
 
 const SUMMARY = 'Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.';
 const PHILIDOR = '7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1';
@@ -27,6 +28,20 @@ export const rookPhilidorScenes = [
     distinctnessNote: 'Experiment: the natural check Rd8+ lets Black’s king step forward to e3. Black threatens to trade rooks, its king gets in front of the pawn, and Black wins.',
     startFen: PHILIDOR,
     moves: ['h8d8', 'd4e3', 'e1f1', 'a2a1', 'f1g2', 'e3e2', 'g2g3', 'e4e3'],
+    betterMoves: {
+      1: {
+        e1d1: keepsNote('Kd1', 'draw', 'Rd8+'),
+        e1f1: keepsNote('Kf1', 'draw', 'Rd8+'),
+        h8b8: keepsNote('Rb8', 'draw', 'Rd8+'),
+        h8c8: keepsNote('Rc8', 'draw', 'Rd8+'),
+        h8e8: keepsNote('Re8', 'draw', 'Rd8+'),
+        h8g8: keepsNote('Rg8', 'draw', 'Rd8+'),
+        h8h3: keepsNote('Rh3', 'draw', 'Rd8+'),
+        h8h5: keepsNote('Rh5', 'draw', 'Rd8+'),
+        h8h6: keepsNote('Rh6', 'draw', 'Rd8+'),
+        h8h7: keepsNote('Rh7', 'draw', 'Rd8+'),
+      },
+    },
     coachText: {
       1: paragraphs('Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.', 'This time you are the defender: White is a pawn down and trying to draw.', 'Black’s king and pawn have not reached your third rank yet, and your king stands on the queening square.', 'Philidor is a defensive technique designed to stop Black reaching Lucena.', 'First, test the natural active move.', 'Play Rd8+.'),
       3: paragraphs('Black’s king stepped forward to e3, in front of its pawn.', 'Now Black threatens to bring its rook to a1 and force a rook trade, and that pawn ending wins for Black.', 'Step your king aside.', 'Play Kf1.'),
@@ -85,6 +100,14 @@ export const rookPhilidorScenes = [
     distinctnessNote: 'Experiment: after ...e3, staying on the third rank with Rg3 is too passive. Black’s king comes to d3, the pawn reaches e2, and Black wins.',
     startFen: TRIGGER,
     moves: ['h3g3', 'd4d3', 'e1f1', 'a2a1', 'f1g2', 'd3d2', 'g2f3', 'e3e2', 'g3g2', 'a1f1', 'f3e4', 'd2d1', 'g2e2', 'd1e2'],
+    betterMoves: {
+      1: {
+        h3h5: keepsNote('Rh5', 'draw', 'Rg3'),
+        h3h6: keepsNote('Rh6', 'draw', 'Rg3'),
+        h3h7: keepsNote('Rh7', 'draw', 'Rg3'),
+        h3h8: keepsNote('Rh8', 'draw', 'Rg3'),
+      },
+    },
     coachText: {
       1: paragraphs('Black has just pushed its pawn onto your third rank.', 'Test staying on the third rank anyway.', 'Play Rg3.'),
       3: paragraphs('Black’s king came to d3, and now Black threatens to check on your back rank.', 'Play Kf1.'),

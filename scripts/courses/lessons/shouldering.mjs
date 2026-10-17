@@ -57,6 +57,11 @@ export const shoulderingScenes = [
     distinctnessNote: 'Experiment: Kd7 reaches a7 in four moves, but Black’s king gets to c7 and it ends in stalemate.',
     startFen: A_PAWNS,
     moves: ['e6d7', 'c3d4', 'd7c7', 'd4d5', 'c7b7', 'd5d6', 'b7a7', 'd6c7', 'a7a8', 'c7c8', 'a6a7', 'c8c7'],
+    betterMoves: {
+      1: {
+        e6d5: paragraphs('Kd5 is the only move that keeps the win.', 'We will play it in example 4.', 'Test d7 first. Play Kd7.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position. Your target is the a7 pawn.', 'Three king routes reach it in four moves: via d7, d6 or d5.', 'They look equally fast, but they are not equally good: what matters is what Black’s king does in the meantime.', 'Test d7 first.', 'Play Kd7.'),
       3: paragraphs('Black’s king is taking the shortcut, through d4 and toward c7.', 'Play Kc7.'),
@@ -88,6 +93,11 @@ export const shoulderingScenes = [
     distinctnessNote: 'Experiment: Kd6 is another four-move route, but Black goes round through e5 and again reaches c7.',
     startFen: A_PAWNS,
     moves: ['e6d6', 'c3d4', 'd6c6', 'd4e5', 'c6b7', 'e5d6', 'b7a7', 'd6c7'],
+    betterMoves: {
+      1: {
+        e6d5: paragraphs('Kd5 is the only move that keeps the win.', 'We will play it in example 4.', 'Test the middle route. Play Kd6.'),
+      },
+    },
     coachText: {
       1: paragraphs('Same position.', 'Test the middle route.', 'Play Kd6.'),
       3: paragraphs(
@@ -153,6 +163,11 @@ export const shoulderingScenes = [
     distinctnessNote: 'Experiment: the direct Kc3 lets Black’s king come round through e4 and e5 and attack b2 while White attacks b7.',
     startFen: B_PAWNS,
     moves: ['c2c3', 'f3e4', 'c3c4', 'e4e5', 'c4c5', 'e5e6', 'c5b6', 'e6d5'],
+    betterMoves: {
+      1: {
+        c2d3: paragraphs('Kd3 is the only move that keeps the win.', 'We will play it in example 6.', 'First, test Kc3 and see what goes wrong. Play Kc3.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new race. You want to win b7 before Black’s king gets to your pawn.', 'The direct route along the c-file is the shortest. Test it.', 'Play Kc3.'),
       3: paragraphs('Black’s king came in through e4, heading for your pawn.', 'Play Kc4.'),

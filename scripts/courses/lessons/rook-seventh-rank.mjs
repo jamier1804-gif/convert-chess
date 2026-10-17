@@ -12,6 +12,7 @@
 // or target, yellow = a square to watch.
 
 const paragraphs = (...sentences) => sentences.join('\n\n');
+const keepsNote = (san, result, testSan) => paragraphs(`${san} is a good move: it keeps the ${result}.`, `This example tests ${testSan}, so play that and see what goes wrong. Play ${testSan}.`);
 
 const SUMMARY = 'With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.';
 const BEHIND = 'R7/P5k1/8/8/8/8/6K1/r7 b - - 0 1';
@@ -53,6 +54,16 @@ export const rookSeventhRankScenes = [
     distinctnessNote: 'Experiment: with Black’s rook correctly on a1, ...Kf6? leaves the seventh rank and Rf8+ clears a8 with check.',
     startFen: BEHIND,
     moves: ['g7f6', 'a8f8'],
+    betterMoves: {
+      1: {
+        a1a2: keepsNote('Ra2+', 'draw', 'Kf6'),
+        a1a3: keepsNote('Ra3', 'draw', 'Kf6'),
+        a1a4: keepsNote('Ra4', 'draw', 'Kf6'),
+        a1a5: keepsNote('Ra5', 'draw', 'Kf6'),
+        a1a6: keepsNote('Ra6', 'draw', 'Kf6'),
+        g7h7: keepsNote('Kh7', 'draw', 'Kf6'),
+      },
+    },
     coachText: {
       1: paragraphs(
         'A new position: Black’s rook is now behind the pawn, on a1, and you are Black.',
@@ -79,6 +90,16 @@ export const rookSeventhRankScenes = [
     distinctnessNote: 'Experiment: ...Kf7? stays on the seventh rank but walks into Rh8!, and after ...Rxa7, Rh7+ skewers king and rook.',
     startFen: BEHIND,
     moves: ['g7f7', 'a8h8', 'a1a7', 'h8h7'],
+    betterMoves: {
+      1: {
+        a1a2: keepsNote('Ra2+', 'draw', 'Kf7'),
+        a1a3: keepsNote('Ra3', 'draw', 'Kf7'),
+        a1a4: keepsNote('Ra4', 'draw', 'Kf7'),
+        a1a5: keepsNote('Ra5', 'draw', 'Kf7'),
+        a1a6: keepsNote('Ra6', 'draw', 'Kf7'),
+        g7h7: keepsNote('Kh7', 'draw', 'Kf7'),
+      },
+    },
     coachText: {
       1: paragraphs(
         'Same position.',
@@ -160,6 +181,14 @@ export const rookSeventhRankScenes = [
     distinctnessNote: 'Experiment: with an extra white pawn on g6, ...Ra5+? lets Kb6 defend a7 and attack the rook at once; Rb8 follows.',
     startFen: G_PAWN,
     moves: ['a1a5', 'c5b6', 'a5a1', 'a8b8'],
+    betterMoves: {
+      1: {
+        a1a2: keepsNote('Ra2', 'draw', 'Ra5+'),
+        a1a3: keepsNote('Ra3', 'draw', 'Ra5+'),
+        a1a6: keepsNote('Ra6', 'draw', 'Ra5+'),
+        a1c1: keepsNote('Rc1+', 'draw', 'Ra5+'),
+      },
+    },
     coachText: {
       1: paragraphs(
         'A new position: White has a second pawn, on g6, and this is still a draw.',

@@ -9,7 +9,7 @@ import { Chess } from 'chess.js';
 import { writeCourseJson } from './output.mjs';
 import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
-import { verifyScenes } from './lib/verifyLesson.mjs';
+import { verifyScenes, verifySceneTails, requireExpectedResults, UNSETTLED_SCENES } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
 import { creatingPassedPawnScenes } from './lessons/creating-a-passed-pawn.mjs';
 import { promotingPassedPawnScenes } from './lessons/promoting-a-passed-pawn.mjs';
@@ -34,6 +34,8 @@ const breakthroughExamples = [
     distinctnessNote: 'Deflect the blocker: one pawn sacrificed to pull the defender off the file of its neighbour.',
     startFen: '7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1',
     learnerSide: 'white',
+    verify: true,
+    expectedResult: 'win', // tablebase: this 5-piece start is a win for White (CC-021)
     moves: ['a5a6', 'b7a6', 'b5b6'],
     coachText: {
       1: paragraphs("A passed pawn can be worth more than the pawns you give up to create it.", "Black’s b-pawn is stopping both of your pawns.", "You do not have to save both.", "Offer the a-pawn as bait. If Black takes it, the b-pawn leaves the b-file.", "Play a6."),
@@ -48,6 +50,8 @@ const breakthroughExamples = [
     distinctnessNote: 'The classic three-versus-three wedge: the middle pawn attacks both sides of the chain.',
     startFen: '8/ppp5/8/PPP5/8/7k/8/7K w - - 0 1',
     learnerSide: 'white',
+    skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: b6 #+19
     moves: ['b5b6', 'c7b6', 'a5a6', 'b7a6', 'c5c6'],
     coachText: {
       1: paragraphs("Three pawns against three, and nothing seems to move.", "The middle pawn is the key. From b6 it attacks both a7 and c7 at once.", "Black cannot defend both, so the chain has to break.", "Play b6."),
@@ -63,6 +67,8 @@ const breakthroughExamples = [
     distinctnessNote: 'Defence: sometimes the best answer to a breakthrough is to change the structure before the wedge exists.',
     startFen: '7k/5ppp/8/5PPP/8/8/8/K7 b - - 0 1',
     learnerSide: 'black',
+    skipGate: true,
+    expectedResult: 'draw', // Stockfish 18, 45 s: Kg8/f6/g6 all 0.00 d145
     moves: ['g7g6', 'h5g6', 'h7g6', 'f5f6'],
     coachText: {
       1: paragraphs("White is threatening the classic g6 breakthrough.", "You could wait for the sacrifice, but it is better to change the structure first.", "Moving your g-pawn to g6 removes White’s clean wedge.", "Play g6."),
@@ -77,6 +83,8 @@ const breakthroughExamples = [
     distinctnessNote: 'Pomar–Cuadras, Olot 1974: several pawn levers while both kings are active, with Black to play.',
     startFen: '8/8/3K1k2/5p1p/4p1p1/4P1P1/5PP1/8 b - - 0 1',
     learnerSide: 'black',
+    skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: f4 #+21
     moves: ['f5f4', 'd6d5', 'h5h4', 'd5e4', 'f4f3', 'g2f3', 'h4h3'],
     coachText: {
       1: paragraphs("This does not look like the textbook pattern, but Black can still win.", "The idea is to create threats on neighbouring files faster than White can defend them.", "Play f4 first. It gives White two ways to capture, and both create a problem.", "If the g-pawn takes on f4, the h-pawn can break through.", "If the e-pawn takes, ...h4 lets the g- and e-pawns create another passer.", "Play f4."),
@@ -93,6 +101,8 @@ const breakthroughExamples = [
     distinctnessNote: 'Capablanca–Conde, Hastings 1919: passed-pawn threats on both wings until one king cannot cover them.',
     startFen: '8/3k1p2/5p1p/p1p2P2/P1PpKPPP/1P6/8/8 w - - 0 1',
     learnerSide: 'white',
+    skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: h5 +199.68
     moves: ['b3b4', 'a5b4', 'a4a5', 'd7c7', 'g4g5', 'f6g5', 'f4g5', 'h6g5', 'h4g5', 'b4b3', 'e4d3', 'c7d7', 'g5g6', 'f7g6', 'f5g6'],
     coachText: {
       1: paragraphs("Black’s king looks active enough to hold everything.", "Capablanca wins by creating passed-pawn threats on both wings.", "Start on the queenside. b4 forces Black to decide what happens to the a- and c-pawns.", "If Black captures with the c-pawn instead, White can take on d4 and use the kingside break.", "Play b4."),
@@ -113,6 +123,10 @@ const breakthroughExamples = [
     distinctnessNote: 'Camacho Martínez–Hernández, Cuba 1995: the winning break is delayed several moves, and the order matters.',
     startFen: '8/2p1k3/3p3p/2PP1pp1/1P1K1P2/6P1/8/8 w - - 0 1',
     learnerSide: 'white',
+    skipGate: true,
+    // Stockfish 18, 45 s root search gives g4 0.00 (d25), but restricted search on
+    // the line move gives g4 +6.38 (d37): contradictory, so this stays unsettled
+    // (see UNSETTLED_SCENES in scripts/courses/lib/verifyLesson.mjs).
     moves: ['g3g4', 'f5g4', 'f4f5', 'd6c5', 'b4c5', 'g4g3', 'd4e3', 'g5g4', 'c5c6', 'h6h5', 'f5f6', 'e7f6', 'd5d6'],
     coachText: {
       1: paragraphs("This position has several pawn breaks, but only one sequence wins.", "Do not stop calculating when the first pawn is sacrificed.", "g4 forces Black’s f-pawn to capture, pulling it away from f5.", "Play g4."),
@@ -132,6 +146,8 @@ const breakthroughExamples = [
     distinctnessNote: 'The hidden g4! breakthrough, after Black’s ...g5: a sacrifice that opens a king route and a promotion race.',
     startFen: '8/8/1p3p2/4k1pp/p3P2P/P3K1P1/1P6/8 w - - 0 1',
     learnerSide: 'white',
+    skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: g4 +20.6
     moves: ['g3g4', 'h5g4', 'h4h5', 'e5e6', 'e3f2', 'e6f7', 'f2g3', 'f7g7', 'g3g4', 'g7h6', 'g4f5', 'h6h5', 'f5f6', 'g5g4', 'e4e5', 'g4g3', 'e5e6', 'g3g2', 'e6e7', 'g2g1q', 'e7e8q'],
     coachText: {
       1: paragraphs("Black has just played ...g5, expecting to fix your kingside.", "There is one breakthrough that turns the position around.", "Offer the g-pawn. Whichever black pawn captures, you gain either a passed pawn or a route for your king.", "Play g4."),
@@ -155,6 +171,8 @@ const breakthroughExamples = [
     distinctnessNote: 'Havasi–Reko, Budapest 1976: no pattern is announced, so calculate the structure yourself.',
     startFen: '8/6p1/8/p1p1p1kP/1p1pP1P1/1P1P3K/1PP5/8 b - - 0 1',
     learnerSide: 'black',
+    skipGate: true,
+    expectedResult: 'win', // Stockfish 18, 45 s: c4 +81.2
     moves: ['c5c4', 'b3c4', 'a5a4', 'c4c5', 'a4a3', 'b2a3', 'b4a3', 'c5c6', 'a3a2', 'c6c7', 'a2a1q', 'c7c8q', 'a1f1'],
     coachText: {
       1: paragraphs("Black is to move, and Black wins.", "There is no textbook wedge, and no clue which wing matters.", "...c4! looks like giving a pawn away.", "It forces White’s b-pawn to leave b3, which changes the whole queenside.", "Play c4."),
@@ -276,7 +294,8 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 5 of 9.",
     startFen: "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    verify: true,
+    expectedResult: 'draw', // tablebase: this 3-piece start draws with best play (CC-031)
     moves: ["e1d1","d5d4","d1d2","d4e4","d2e2"],
     coachText: {
       1: paragraphs("Kd1 finally shows why distant opposition is crucial.", "The kings face each other with three squares between them, and just as with direct opposition, wherever Black’s king goes, we can meet it.", "Play Kd1."),
@@ -321,14 +340,17 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 7 of 9.",
     startFen: "8/8/4p3/8/4kP2/8/8/3K4 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    verify: true,
+    expectedResult: 'loss', // tablebase: this 5-piece start is lost for White (CC-031)
+    // CC-023: 1...Kxf5 keeps Black's win (example 8); 1...exf5 is the defensive mistake shown here.
+    opponentMistakes: { 2: 'exf5' },
     moves: ["f4f5","e6f5","d1e2","e4f4","e2f2"],
     coachText: {
       1: paragraphs("Let’s roll back a few moves.", "Black is about to capture our pawn.", "This time, let’s try pushing the pawn.", "Black has two ways of capturing it: with the king or with the pawn.", "Play f5."),
       3: paragraphs("Black took with the pawn, so now let’s take the opposition.", "Play Ke2."),
       5: paragraphs("Great: Black’s king moved to the side, so let’s match it.", "Play Kf2."),
     },
-    completionText: paragraphs("This worked out well for us.", "We have the opposition, and Black’s pawn is on the 5th rank, so Black doesn’t have the cheeky waiting move, and the game is a draw.", "But remember: Black did not have to take with the pawn.", "Let’s see what happens if Black takes with the king instead."),
+    completionText: paragraphs("This worked out for us only because Black chose …exf5.", "We have the opposition, and Black’s pawn is on the 5th rank, so Black has no waiting move and the game is a draw.", "But Black did not have to take with the pawn.", "Let’s see what happens if Black takes with the king instead."),
     sequenceId: 'distant-opposition-1',
     sequenceIndex: 7,
     sequenceCount: 9,
@@ -341,7 +363,8 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 8 of 9.",
     startFen: "8/8/4p3/8/4kP2/8/8/3K4 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    verify: true,
+    expectedResult: 'loss', // tablebase: this 5-piece start is lost for White (CC-031)
     moves: ["f4f5","e4f5","d1e1","f5e4","e1e2","e6e5"],
     coachText: {
       1: paragraphs("Let’s play f5, just like last time.", "Play f5."),
@@ -361,7 +384,8 @@ const distantOppositionExamples = [
     distinctnessNote: "Distant Opposition, example 9 of 9.",
     startFen: "8/8/4p3/3k4/5P2/8/8/2K5 w - - 0 1",
     learnerSide: 'white',
-    expectedResult: 'win',
+    verify: true,
+    expectedResult: 'draw', // tablebase: this 5-piece start draws with best play (CC-031)
     moves: ["f4f5","e6f5","c1d1","d5e5","d1e1","e5e4","e1e2","e4f4","e2f2"],
     coachText: {
       1: paragraphs("Our king is too far away to keep the pawn, so accept that it will be lost.", "Lose it in a way that helps us.", "Black’s pawn on the 6th rank gives Black a waiting move, so push the pawn to force a capture.", "Play f5."),
@@ -389,6 +413,7 @@ const specs = [
     sequenceId: 'rule-of-the-square-box',
     sequenceIndex: 1,
     sequenceCount: 2,
+    verify: true,
     expectedResult: 'win',
     moves: ['h5h6', 'a8b7', 'h6h7', 'b7c6', 'h7h8q'],
     coachText: {
@@ -413,6 +438,7 @@ const specs = [
     sequenceId: 'rule-of-the-square-box',
     sequenceIndex: 2,
     sequenceCount: 2,
+    verify: true,
     expectedResult: 'win',
     moves: ['g2g4', 'a4b5', 'g4g5', 'b5c5', 'g5g6', 'c5d4', 'g6g7', 'd4e3', 'g7g8q'],
     coachText: {
@@ -439,6 +465,7 @@ const specs = [
     sequenceId: 'opposition-white-to-move',
     sequenceIndex: 1,
     sequenceCount: 2,
+    verify: true,
     expectedResult: 'draw',
     terminal: 'stalemate',
     moves: ['f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8', 'g5g6', 'f8g8', 'f6f7', 'g8f8', 'g6f6'],
@@ -460,6 +487,7 @@ const specs = [
     distinctnessNote: 'The same kings and pawn as the White-to-move example, but Black is to move and must give up the opposition. The learner plays White; Black’s replies are the tablebase’s longest defence, and every tablebase-winning White move is accepted.',
     startFen: '8/5k2/8/5K2/5P2/8/8/8 b - - 0 1',
     learnerSide: 'white',
+    verify: true,
     expectedResult: 'win',
     moves: ['f7e7', 'f5g6', 'e7e6', 'f4f5', 'e6e7', 'g6g7'],
     // Syzygy evidence (lichess tablebase, DTM): the start position is a loss for Black (DTM -28);
@@ -537,6 +565,7 @@ function buildLine(spec) {
       sequenceCount: spec.sequenceCount,
     } : {}),
     ...(spec.sceneRole ? { sceneRole: spec.sceneRole } : {}),
+    ...(spec.opponentMistakes ? { opponentMistakes: spec.opponentMistakes } : {}),
     variants: spec.variants.map(([fen, transform], index) => ({
       id: `${spec.id}-variant-${index + 1}`,
       fen,
@@ -563,9 +592,14 @@ const course = {
 // Every gated scene's claims are checked against the tablebase before
 // anything is written; one false claim fails the whole build.
 // `verify` gates a hand-written buildLine scene without switching it to buildSequenceLine.
-await verifyScenes(specs
-  .map((spec, index) => ({ spec, line: course.lines[index] }))
-  .filter(({ spec }) => spec.gate || spec.verify));
+const pairs = specs.map((spec, index) => ({ spec, line: course.lines[index] }));
+await verifyScenes(pairs.filter(({ spec }) => spec.gate || spec.verify));
+// skipGate scenes start from an 8+ piece position, beyond the tablebase; only
+// their <=7-piece tail is checked, and expectedResult is taken on trust
+// except for the explicit UNSETTLED_SCENES allowlist.
+const skipGatePairs = pairs.filter(({ spec }) => spec.skipGate);
+requireExpectedResults(skipGatePairs, { unsettled: UNSETTLED_SCENES });
+await verifySceneTails(skipGatePairs);
 saveTbCache();
 
 writeCourseJson('content/courses/pawn-endgame-fundamentals.json', course);

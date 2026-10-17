@@ -183,6 +183,16 @@ export const connectedPassedPawnScenes = [
     distinctnessNote: 'Example 4, experiment: the natural king approach Ke6, ...Kh8, Kf7 stalemates Black.',
     startFen: STALEMATE_TRAP,
     moves: ['e5e6', 'g7h8', 'e6f7'],
+    betterMoves: {
+      3: {
+        e6d5: paragraphs('Kd5 is a good move: it keeps the win.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+        e6d6: paragraphs('Kd6 is a good move: it keeps the win.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+        e6d7: paragraphs('Kd7 is a good move: it keeps the win.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+        e6e5: paragraphs('Ke5 is a good move: it keeps the win.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+        e6e7: paragraphs('Ke7 is a good move: it keeps the win.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+        e6f5: paragraphs('Kf5 is a good move: it keeps the win.', 'First, test Kf7 and see what goes wrong. Play Kf7.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position, with your rook pawn on h7.', 'Rook pawns bring stalemate tricks near the corner.', 'Test the natural king approach.', 'Play Ke6.'),
       3: paragraphs('Black’s king went into the corner.', 'Come closer to support the pawns.', 'Play Kf7.'),
@@ -252,6 +262,11 @@ export const connectedPassedPawnScenes = [
     distinctnessNote: 'Example 6, experiment: b6 lets the bishop blockade on b7, and Black’s king can come back. The win is gone.',
     startFen: BISHOP,
     moves: ['b5b6', 'c8b7'],
+    betterMoves: {
+      1: {
+        c5c6: paragraphs('c6 is the only move that keeps the win.', 'We will play it in the next example.', 'Test the push on the b-file first. Play b6.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position: two connected pawns against a light-squared bishop, with the kings far away.', 'Which pawn you push matters.', 'Test the push on the b-file.', 'Play b6.'),
     },

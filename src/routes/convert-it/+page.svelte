@@ -16,6 +16,7 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { CONVERT_CONCEPT } from '$lib/endgame/concepts';
+  import { gradeMoveQuality } from '$lib/endgame/convertGrading';
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
@@ -668,20 +669,10 @@
 
   function gradeMove(uci: string, before: number | null, after: number | null, bestUci: string | null): MoveAnnotation | null {
     if (before === null || after === null) return null;
-    const sign = roundPlayerColor === 'black' ? -1 : 1;
     const origin = uci.slice(0, 2);
     const dest = uci.slice(2, 4);
-    if (uci === bestUci) return { origin, dest, quality: 'best', bestUci };
-    // Still a forced win (mate score or tablebase win) after the move:
-    // never a mistake. Those numbers are sentinels scaled by distance-to-
-    // zeroing, not pawns — a capture resets that distance, so winning the
-    // rook could otherwise read as a 2-pawn "blunder".
-    if (after * sign >= SENTINEL_CP_FLOOR) return { origin, dest, quality: 'good', bestUci };
-    const swing = (after - before) * sign;
-    if (swing <= -200) return { origin, dest, quality: 'blunder', bestUci };
-    if (swing <= -100) return { origin, dest, quality: 'mistake', bestUci };
-    if (swing <= -50) return { origin, dest, quality: 'inaccuracy', bestUci };
-    return { origin, dest, quality: 'good', bestUci };
+    const quality = gradeMoveQuality(before, after, roundPlayerColor, uci === bestUci);
+    return { origin, dest, quality, bestUci };
   }
 
   // The move that reaches analysisIndex is roundHistory[analysisIndex - 1]

@@ -1513,7 +1513,10 @@
           "fenBefore": "8/8/8/8/1K2Q3/8/1kp5/8 w - - 0 1",
           "fenAfter": "8/8/8/8/1K6/8/1kp1Q3/8 b - - 1 1",
           "acceptedMoves": [
-            "e4e2"
+            "e4e2",
+            "e4e5",
+            "e4g2",
+            "e4d4"
           ],
           "coachText": "A new position: now your king is on b4.\n\nWith your king on a4, b4 or c4, this wins.\n\nStart by pinning the pawn to Black’s king.\n\nPlay Qe2.",
           "visuals": {
@@ -1560,6 +1563,14 @@
               }
             ],
             "note": "Red is c1, where the pawn promotes."
+          },
+          "betterMoves": {
+            "b4a3": "Ka3 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
+            "b4a4": "Ka4 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
+            "b4c3": "Kc3 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
+            "b4c4": "Kc4 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
+            "e2d3": "Qd3 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
+            "e2e4": "Qe4 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3."
           }
         },
         {

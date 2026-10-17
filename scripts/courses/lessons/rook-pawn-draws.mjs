@@ -78,6 +78,11 @@ export const rookPawnDrawScenes = [
     distinctnessNote: 'Example 3, experiment: after ...h3, Kf3 steps the wrong way. Black’s king reaches g1, beside the promotion square, and the pawn queens.',
     startFen: ACCURACY,
     moves: ['f4f3', 'h3h2', 'f3f2', 'h4h3', 'f2f3', 'h2g1', 'f3g3', 'h3h2', 'g3f4', 'h2h1q'],
+    betterMoves: {
+      5: {
+        f2f1: paragraphs('Kf1 is the only move that keeps the draw.', 'We will play it in example 4.', 'Test the natural move, stepping up beside the pawn, first. Play Kf3.'),
+      },
+    },
     coachText: {
       1: paragraphs('A new position. Here you have two jobs.', 'Stop Black’s king reaching g1, beside the promotion square, and keep your own road to the corner.', 'Play Kf3.'),
       3: paragraphs(
