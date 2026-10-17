@@ -17,7 +17,7 @@
   import { EXAM_PASS_MARK, EXAM_SIZE, LEVEL_DISCLAIMER } from '$lib/levels';
 
   interface LessonLink { title: string; href: string; practiceHref: string | null }
-  interface SkillInfo { id: string; name: string; lessons: LessonLink[] }
+  interface SkillInfo { id: string; name: string; glyph: 'K' | 'Q' | 'R' | 'P'; lessons: LessonLink[] }
   export let data: {
     level: {
       id: number; label: string; name: string; challengeName: string; examPitch: string; examLive: boolean;
@@ -51,6 +51,11 @@
   $: journeyHref = score?.passed && data.next ? `/journey#chapter-${data.next.id}` : `/journey#chapter-${level.id}`;
 
   const GOAL_TEXT = { win: 'to win', draw: 'to hold the draw', mate: 'to checkmate', promote: 'to win', 'win-pawn': 'to win' } as const;
+  const PIECE_GLYPH = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎' } as const;
+
+  function skillGlyph(id: string) {
+    return PIECE_GLYPH[level.skills.find((skill) => skill.id === id)?.glyph ?? 'K'];
+  }
 
   function missText(position: SessionPosition, result: ExamPositionResult): string {
     if (result.passed) return '';
@@ -181,7 +186,13 @@
             <div><strong>{EXAM_SIZE}/{EXAM_SIZE}</strong><span>perfect</span></div>
           </div>
           <ul class="plan" aria-label="What’s tested">
-            {#each level.plan as slot}<li><span>{skillName(slot.skillId)}</span><strong>×{slot.count}</strong></li>{/each}
+            {#each level.plan as slot}
+              <li aria-label={`${skillName(slot.skillId)}, ${slot.count} positions`}>
+                <span class="piece" aria-hidden="true">{skillGlyph(slot.skillId)}</span>
+                <span class="plan-name">{skillName(slot.skillId)}</span>
+                <strong><span aria-hidden="true">×</span>{slot.count}</strong>
+              </li>
+            {/each}
           </ul>
           <p class="small">No hints and no takebacks. One move that throws the result away ends that position. Free players get one level challenge a day.</p>
           <button class="primary" on:click={startExam} disabled={phase === 'loading'}>{phase === 'loading' ? 'Dealing your positions…' : 'Start challenge'}</button>
@@ -295,8 +306,11 @@
   .facts div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:12px;background:#1d1c18;border:1px solid #302e28}
   .facts strong{font-size:1.35rem;color:#f5f3ee;font-variant-numeric:tabular-nums}
   .facts span{color:#8f8b84;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-  .plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .plan li{display:flex;justify-content:space-between;padding:9px 12px;border-radius:10px;background:#1d1c18;color:#d6d2ca;font-size:.9rem}
+  .plan{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+  .plan li{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;align-items:center;column-gap:9px;min-height:76px;padding:10px 11px;border:1px solid #342f23;border-radius:14px;background:linear-gradient(145deg,#211e16,#191814);overflow:hidden}
+  .piece{grid-row:1 / 3;color:#e7c35c;font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols 2',serif;font-size:2.35rem;line-height:1;text-shadow:0 0 20px rgba(231,195,92,.15)}
+  .plan-name{align-self:end;overflow:hidden;color:#aaa59a;font-size:.68rem;font-weight:800;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
+  .plan strong{align-self:start;justify-self:start;margin-top:3px;padding:2px 8px;border:1px solid #765f22;border-radius:999px;background:#33280e;color:#f4d572;font-size:.76rem;font-weight:950;letter-spacing:.03em;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
   .pass{align-items:center;text-align:center;border-color:#6b5520;background:radial-gradient(120% 90% at 50% 0%,#3a2e10 0%,#17140c 65%)}
   .badge{display:grid;place-items:center;width:120px;height:120px;margin:4px 0 6px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:linear-gradient(#f6d36b,#c99a22);animation:badge-in .7s cubic-bezier(.2,1.4,.4,1) both}

@@ -24,8 +24,13 @@
   class="game-card"
   style="--accent: {game.accent}"
   data-sveltekit-preload-data="hover"
+  data-game={game.key}
   on:click={onStart}
 >
+  <span class="card-pattern" aria-hidden="true"></span>
+  <svg class="card-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    {@html game.icon}
+  </svg>
   <div class="card-top">
     <div class="icon-wrap">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -73,7 +78,36 @@
       border-color 0.28s ease,
       box-shadow 0.28s ease,
       background 0.28s ease;
+    overflow: hidden;
   }
+
+  .game-card > :not(.card-pattern):not(.card-art) { position: relative; z-index: 1; }
+  .card-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    opacity: .3;
+    pointer-events: none;
+    background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    mask-image: linear-gradient(125deg, transparent 18%, #000 90%);
+  }
+  .card-art {
+    position: absolute;
+    z-index: 0;
+    right: -24px;
+    bottom: -28px;
+    width: 156px;
+    height: 156px;
+    color: var(--accent);
+    opacity: .075;
+    pointer-events: none;
+    transform: rotate(-9deg);
+    transition: opacity .28s ease, transform .35s cubic-bezier(.2,.7,.3,1);
+  }
+  .game-card[data-game='countdown'] .card-art { right: -18px; bottom: -22px; transform: rotate(8deg); }
+  .game-card[data-game='safe-or-blunder'] .card-art { transform: rotate(7deg); }
+  .game-card[data-game='hold-the-draw'] .card-art { right: -16px; bottom: -34px; transform: rotate(-5deg); }
 
   .game-card:hover {
     transform: translateY(-5px) scale(1.012);
@@ -85,6 +119,8 @@
       0 22px 48px -16px rgba(0, 0, 0, 0.65),
       0 0 42px -14px color-mix(in srgb, var(--accent) 55%, transparent);
   }
+  .game-card:hover .card-art { opacity: .12; transform: rotate(-4deg) scale(1.04); }
+  .game-card[data-game='countdown']:hover .card-art { transform: rotate(3deg) scale(1.04); }
   .game-card:focus-visible {
     outline: none;
     border-color: color-mix(in srgb, var(--accent) 60%, transparent);
@@ -193,6 +229,8 @@
       border-radius: 14px;
     }
     .game-card:hover { transform: none; }
+    .card-art { right: -14px; bottom: -24px; width: 112px; height: 112px; opacity: .055; }
+    .card-pattern { opacity: .2; }
     .card-top { display: contents; }
     .icon-wrap { grid-area: icon; align-self: start; width: 44px; height: 44px; border-radius: 12px; }
     .icon-wrap svg { width: 22px; height: 22px; }

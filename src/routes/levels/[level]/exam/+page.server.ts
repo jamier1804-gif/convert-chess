@@ -21,6 +21,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
       skills: await Promise.all(level.skills.map(async (skill) => ({
         id: skill.id,
         name: skill.name,
+        glyph: skill.glyph,
         lessons: (await Promise.all(skill.lessons.map(async (ref) => {
           const found = findCatalogLesson(ref.courseId, ref.lessonId);
           if (!found) return null;
