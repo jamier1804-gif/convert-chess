@@ -94,6 +94,7 @@ export function buildSequenceLine(spec) {
     sequenceIndex: spec.sequenceIndex,
     sequenceCount: spec.sequenceCount,
     ...(spec.sceneRole ? { sceneRole: spec.sceneRole } : {}),
+    ...(spec.opponentMistakes ? { opponentMistakes: spec.opponentMistakes } : {}),
     ...(spec.practiceEligible ? { practiceEligible: true } : {}),
     variants: [],
   };

@@ -3,11 +3,15 @@
 // Advanced Pawn Endgames course builder. Each course row is one chained
 // lesson: its scenes share a sequenceId and are played in order on the
 // Learn page. Only the first scene is listed in learnLineIds. Every scene
-// passes the tablebase gate (lib/verifyLesson.mjs) before the JSON is written.
+// passes the tablebase gate (lib/verifyLesson.mjs) before the JSON is
+// written: ordinary scenes end to end (verifyScenes), skipGate scenes
+// (8+ piece starts) on just their <=7-piece tail (verifySceneTails), with
+// requireExpectedResults checking that every skipGate scene still declares
+// a result.
 
 import { writeCourseJson } from './output.mjs';
 import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
-import { verifyScenes } from './lib/verifyLesson.mjs';
+import { verifyScenes, verifySceneTails, requireExpectedResults } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
 import { pawnEndgameDrawsScenes } from './lessons/pawn-endgame-draws.mjs';
 import { outflankingScenes } from './lessons/outflanking.mjs';
@@ -23,8 +27,11 @@ import { kingOnSixthRankScenes } from './lessons/king-on-sixth-rank.mjs';
 const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, kingOnSixthRankScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes, retiScenes];
 const scenes = rows.flat();
 const lines = scenes.map((scene) => buildSequenceLine(scene));
-// skipGate scenes are beyond the tablebase; their lines come from the course author.
-await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));
+const pairs = scenes.map((spec, index) => ({ spec, line: lines[index] }));
+await verifyScenes(pairs.filter(({ spec }) => !spec.skipGate));
+const skipGatePairs = pairs.filter(({ spec }) => spec.skipGate);
+requireExpectedResults(skipGatePairs);
+await verifySceneTails(skipGatePairs);
 saveTbCache();
 
 const course = {

@@ -86,6 +86,8 @@ export interface Line {
   // report for a human to sanity-check before generation.
   distinctnessNote: string;
   startFen: string;
+  // The LEARNER's side, not necessarily the side to move in startFen — e.g.
+  // opposition-black-to-move's learner is White even though Black moves first.
   sideToMove: Side;
   expectedResult: LineResult;
   mainLine: MainLineStep[];
@@ -109,6 +111,10 @@ export interface Line {
   practiceEligible?: boolean;
   // Set by the build when every claim in the scene passed the tablebase gate.
   verified?: "tablebase";
+  // Scripted opponent replies that knowingly throw away the defender's
+  // result, keyed by ply and SAN. Only the build gate and tests read this;
+  // the Learn page always just plays the scripted move.
+  opponentMistakes?: Record<number, string>;
 }
 
 export type VisualColor = "green" | "blue" | "red" | "yellow";
@@ -180,6 +186,7 @@ export interface AlternativeMove {
 export interface Variant {
   id: string;
   fen: string;
+  // The LEARNER's side, not necessarily the side to move in fen — see Line.sideToMove.
   sideToMove: Side;
   expectedResult: LineResult;
   transform: string;
