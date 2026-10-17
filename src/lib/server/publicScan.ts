@@ -14,8 +14,12 @@ import { isTimeScramble, playerRating } from '$lib/publicScan/signals';
 const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
 });
+type Db = Pick<typeof db, 'from'>;
 const TABLE = 'public_scan_reports';
 const CACHE_MS = 6 * 60 * 60 * 1000;
+// Nothing verified (e.g. a tablebase outage) — don't let a dud report sit in
+// the cache for 6h; a retry a few minutes later should get a real one.
+const BRIEF_CACHE_MS = 10 * 60 * 1000;
 // Version the key when the report evidence contract changes. Old report links
 // still work; a fresh scan gets the updated evidence board.
 const CACHE_PREFIX = 'v3';
@@ -25,18 +29,25 @@ const SPEEDS = ['bullet', 'blitz', 'rapid', 'classical'] as const;
 const MAX_ANALYSED_ENDGAMES = 30;
 const MAX_TABLEBASE_LOOKUPS = 90;
 const MAX_EVALUATION_MS = 24_000;
+// Leaves time for in-flight 3s tablebase lookups to settle, plus the save.
+const EVAL_DEADLINE_MARGIN_MS = 4_000;
 const SCAN_WORKERS = 5;
+const DEFAULT_SAVE_DELAYS_MS = [250, 1000];
 
 function reportFromRow(row: any): PublicScanReport | null {
   const report = row?.report;
   return report && typeof report === 'object' && typeof report.id === 'string' ? report : null;
 }
 
-export async function cachedPublicScan(platform: Platform, username: string): Promise<PublicScanReport | null> {
+export async function cachedPublicScan(platform: Platform, username: string, dbClient: Db = db): Promise<PublicScanReport | null> {
   const cacheKey = `${CACHE_PREFIX}:${platform}:${username.trim().toLowerCase()}`;
-  const { data, error } = await db.from(TABLE).select('report, expires_at').eq('cache_key', cacheKey)
+  const { data, error } = await dbClient.from(TABLE).select('report, expires_at').eq('cache_key', cacheKey)
     .gt('expires_at', new Date().toISOString()).order('created_at', { ascending: false }).limit(1).maybeSingle();
-  if (error) throw new Error(`public scan cache read: ${error.message}`);
+  if (error) {
+    // A flaky cache read is a miss, not a failed scan — fetch fresh instead.
+    console.warn('[public-scan] cache read failed', error.message);
+    return null;
+  }
   return reportFromRow(data);
 }
 
@@ -136,6 +147,12 @@ function newestFirst(a: PublicScanWorst, b: PublicScanWorst): number {
     || Date.parse(b.playedAt ?? '') - Date.parse(a.playedAt ?? '');
 }
 
+/** The epoch-ms past which no new tablebase lookup may start. */
+export function evaluationCutoff(launchedAt: number, deadline?: number): number {
+  const budgetCutoff = launchedAt + MAX_EVALUATION_MS;
+  return deadline === undefined ? budgetCutoff : Math.min(budgetCutoff, deadline - EVAL_DEADLINE_MARGIN_MS);
+}
+
 export async function buildPublicScanReport(
   platform: Platform,
   username: string,
@@ -144,6 +161,7 @@ export async function buildPublicScanReport(
   id = crypto.randomUUID(),
   now = new Date(),
   signal?: AbortSignal,
+  deadline?: number,
 ): Promise<PublicScanReport> {
   // Bullet games and games the player didn't win with under 30 seconds left
   // are time scrambles, not technique: leave them out of the evidence.
@@ -165,13 +183,14 @@ export async function buildPublicScanReport(
   // rate-limited tablebase, unresolved positions stay UNKNOWN, never wins.
   // An injected evaluator is used by deterministic tests without network.
   const launchedAt = Date.now();
+  const cutoff = evaluationCutoff(launchedAt, deadline);
   let lookupCount = 0;
   const lookupCache = new Map<string, Promise<TbResult | null>>();
   const boundedLookup = (fen: string): Promise<TbResult | null> => {
     if (signal?.aborted) return Promise.resolve(null);
     const cached = lookupCache.get(fen);
     if (cached) return cached;
-    if (Date.now() - launchedAt >= MAX_EVALUATION_MS || lookupCount >= MAX_TABLEBASE_LOOKUPS) {
+    if (Date.now() >= cutoff || lookupCount >= MAX_TABLEBASE_LOOKUPS) {
       return Promise.resolve(null);
     }
     lookupCount++;
@@ -220,23 +239,66 @@ export async function buildPublicScanReport(
   };
 }
 
-export async function createPublicScan(platform: Platform, username: string, signal?: AbortSignal): Promise<PublicScanReport> {
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+/** Insert the report row, retrying past flaky writes — a scan the player
+ *  waited for must not vanish because one write blipped. */
+async function saveReport(
+  dbClient: Db,
+  row: Record<string, unknown>,
+  signal: AbortSignal | undefined,
+  delaysMs: number[],
+): Promise<void> {
+  let lastMessage = '';
+  for (let attempt = 0; ; attempt++) {
+    const { error } = await dbClient.from(TABLE).insert(row);
+    if (!error) return;
+    lastMessage = error.message;
+    if (signal?.aborted || attempt >= delaysMs.length) break;
+    await sleep(delaysMs[attempt]);
+  }
+  console.error('[public-scan] save failed', lastMessage);
+  throw new Error('scan_save_failed');
+}
+
+export interface CreatePublicScanOptions {
+  /** Absolute epoch-ms by which the whole scan (including the save) must finish. */
+  deadline?: number;
+  fetchGames?: typeof fetchRecentGames;
+  db?: Db;
+  saveDelaysMs?: number[];
+  evalForPlayer?: (color: 'white' | 'black') => EvalFen;
+}
+
+export async function createPublicScan(
+  platform: Platform,
+  username: string,
+  signal?: AbortSignal,
+  opts: CreatePublicScanOptions = {},
+): Promise<PublicScanReport> {
   if (signal?.aborted) throw new Error('scan_timeout');
-  const cached = await cachedPublicScan(platform, username);
+  const dbClient = opts.db ?? db;
+  const fetchGames = opts.fetchGames ?? fetchRecentGames;
+  const cached = await cachedPublicScan(platform, username, dbClient);
   if (cached) return cached;
-  const games = await fetchRecentGames(username, platform, [...SPEEDS], signal);
+  const games = await fetchGames(username, platform, [...SPEEDS], signal);
   if (signal?.aborted) throw new Error('scan_timeout');
-  const report = await buildPublicScanReport(platform, username, games, undefined, undefined, undefined, signal);
+  if (games.length === 0) throw new Error('no_games');
+  const report = await buildPublicScanReport(
+    platform, username, games, opts.evalForPlayer, undefined, undefined, signal, opts.deadline,
+  );
   if (signal?.aborted) throw new Error('scan_timeout');
   const cacheKey = `${CACHE_PREFIX}:${platform}:${username.trim().toLowerCase()}`;
-  const { error } = await db.from(TABLE).insert({
+  const ttlMs = report.exactEndgamesChecked === 0 ? BRIEF_CACHE_MS : CACHE_MS;
+  await saveReport(dbClient, {
     id: report.id,
     cache_key: cacheKey,
     platform,
     username,
     report,
-    expires_at: new Date(Date.now() + CACHE_MS).toISOString(),
-  });
-  if (error) throw new Error(`public scan cache write: ${error.message}`);
+    expires_at: new Date(Date.now() + ttlMs).toISOString(),
+  }, signal, opts.saveDelaysMs ?? DEFAULT_SAVE_DELAYS_MS);
   return report;
 }

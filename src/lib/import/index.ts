@@ -40,8 +40,9 @@ export async function importEndgameCandidates(
   username: string,
   platform: Platform,
   speeds: PackSpeed[],
+  signal?: AbortSignal,
 ): Promise<ImportedGames> {
-  const games = await fetchRecentGames(username, platform, speeds);
+  const games = await fetchRecentGames(username, platform, speeds, signal);
   const candidates = games
     .map((game) => endgameLine(game, username))
     .filter((c): c is EndgameSweepCandidate => !!c && c.playerResult !== 'win')

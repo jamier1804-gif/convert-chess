@@ -60,19 +60,44 @@ async function setCurrent(games: MyGames | null): Promise<void> {
   current = Promise.resolve({ games, canScan: previous?.canScan ?? false, premium: previous?.premium ?? false, additionalCount: previous?.additionalCount ?? 0 });
 }
 
+const RESULT_RETRY_DELAY_MS = 500;
+
+/** A 4xx other than 408/429 (e.g. 404 "position not found") won't succeed on retry. */
+function isRetryableStatus(status: number): boolean {
+  return status >= 500 || status === 408 || status === 429;
+}
+
+async function postResult(games: MyGames, positionId: string, correct: boolean): Promise<Response> {
+  return authedFetch('/api/my-games/result', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ id: games.id, positionId, correct }),
+  });
+}
+
 /** Record a run's attempt at one position. Updates the local copy at once. */
 export async function recordGameResult(games: MyGames, positionId: string, correct: boolean): Promise<MyGames> {
   const updated = { ...games, results: { ...games.results, [positionId]: mergeResult(games.results[positionId], correct) } };
   void setCurrent(updated);
+  let status: number | 'network_error' | undefined;
   try {
-    await authedFetch('/api/my-games/result', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id: games.id, positionId, correct }),
-    });
+    const res = await postResult(games, positionId, correct);
+    if (res.ok) return updated;
+    status = res.status;
+    if (!isRetryableStatus(status)) return updated;
   } catch {
-    /* the local copy still moves on; the server copy catches up next attempt */
+    status = 'network_error';
   }
+  await new Promise((resolve) => setTimeout(resolve, RESULT_RETRY_DELAY_MS));
+  try {
+    const res = await postResult(games, positionId, correct);
+    if (res.ok) return updated;
+    status = res.status;
+  } catch {
+    status = 'network_error';
+  }
+  // The local copy still moves on; the server copy catches up next attempt.
+  console.warn('[my-games] result not saved', status);
   return updated;
 }
 

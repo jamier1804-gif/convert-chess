@@ -18,6 +18,9 @@ import type { Platform } from '$lib/import/types';
 // inside Lichess's and Chess.com's own limits.
 const RATE_LIMIT = 6;
 const RATE_WINDOW_MS = 10 * 60 * 1000;
+// A hung Lichess stream would otherwise block the process-wide Lichess queue
+// for every other caller behind it.
+const IMPORT_TIMEOUT_MS = 20_000;
 
 export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   const user = await getUserFromRequest(request);
@@ -34,9 +37,12 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
   }
 
   try {
-    return json(await importEndgameCandidates(username, platform, speeds));
+    return json(await importEndgameCandidates(username, platform, speeds, AbortSignal.timeout(IMPORT_TIMEOUT_MS)));
   } catch (e: any) {
     const message: string = e?.message ?? 'Import failed';
+    if (/chesscom_timeout|AbortError|TimeoutError|aborted/i.test(message) || e?.name === 'TimeoutError' || e?.name === 'AbortError') {
+      return json({ error: 'fetch_failed' }, { status: 504 });
+    }
     const code = /not found/i.test(message) ? 'user_not_found'
       : /rate limit/i.test(message) ? 'rate_limited'
       : 'fetch_failed';

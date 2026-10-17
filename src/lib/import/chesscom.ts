@@ -111,9 +111,14 @@ export async function fetchChesscomGames(
     throw new Error('Chess.com: rate limited — retry after a minute');
   }
   if (!listRes.ok) {
-    throw new Error(`Chess.com archives fetch failed: ${listRes.status} ${listRes.statusText}`);
+    throw new Error(`Chess.com archives fetch failed: ${listRes.status} ${listRes.statusText} (upstream_busy)`);
   }
-  const { archives } = (await listRes.json()) as { archives?: string[] };
+  let archives: string[] | undefined;
+  try {
+    ({ archives } = (await listRes.json()) as { archives?: string[] });
+  } catch (cause) {
+    throw new Error('Chess.com archives fetch failed: invalid response body (upstream_busy)', { cause });
+  }
   if (!Array.isArray(archives) || archives.length === 0) return [];
 
   const speedSet = new Set(speeds);
@@ -126,14 +131,17 @@ export async function fetchChesscomGames(
     try {
       const res = await fetchArchive(archiveUrl);
       if (res.status === 429) throw new Error('Chess.com: rate limited — retry after a minute');
-      if (!res.ok) continue;
+      if (!res.ok) throw new Error(`Chess.com: archive fetch failed: ${res.status} ${res.statusText} (upstream_busy)`);
       const body = (await res.json()) as { games?: Record<string, any>[] };
       games = Array.isArray(body.games) ? body.games : [];
     } catch (cause) {
       // A remote service timeout is not proof the user has zero mistakes.
       // Abort promptly and let the UI show an actionable retry message.
       if (signal?.aborted || (cause instanceof Error && cause.message === 'chesscom_timeout')) throw cause;
-      continue;
+      if (cause instanceof Error && /rate limited/.test(cause.message)) throw cause;
+      // Any other archive failure (5xx, network blip, bad JSON) must not
+      // silently turn into a partial "verified" report.
+      throw new Error('Chess.com: archives unavailable (upstream_busy)', { cause });
     }
     // Within a month chess.com lists oldest → newest; reverse for newest-first.
     for (const raw of games.reverse()) {

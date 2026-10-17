@@ -29,7 +29,10 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
       if (controller.signal.aborted) reject(new Error('scan_timeout'));
       else controller.signal.addEventListener('abort', () => reject(new Error('scan_timeout')), { once: true });
     });
-    const report = await Promise.race([createPublicScan(platform, username, controller.signal), abort]);
+    const report = await Promise.race([
+      createPublicScan(platform, username, controller.signal, { deadline: started + PUBLIC_SCAN_TIMEOUT_MS }),
+      abort,
+    ]);
     console.info('[public-scan] complete', { platform, elapsed_ms: Date.now() - started, games: report.gamesScanned });
     return json({ id: report.id, url: `/report/${report.id}` });
   } catch (cause: unknown) {
@@ -39,9 +42,19 @@ export const POST: RequestHandler = async ({ request, getClientAddress }) => {
       console.warn('[public-scan] timed out', { platform, elapsed_ms: elapsed, reason: message });
       return json({ error: 'scan_timeout' }, { status: 504, headers: { 'Cache-Control': 'no-store' } });
     }
+    if (message === 'no_games') {
+      return json({ error: 'no_games' }, { status: 422, headers: { 'Cache-Control': 'no-store' } });
+    }
+    if (message === 'scan_save_failed') {
+      return json({ error: 'scan_save_failed' }, { status: 503 });
+    }
     if (/not found/i.test(message)) return json({ error: 'user_not_found' }, { status: 404 });
     if (/rate limited/i.test(message)) {
       console.warn('[public-scan] upstream rate limit', { platform, elapsed_ms: elapsed });
+      return json({ error: 'upstream_busy' }, { status: 503 });
+    }
+    if (/upstream_busy/.test(message) || /fetch failed|ECONNRESET|ETIMEDOUT|ENOTFOUND|socket/i.test(message)) {
+      console.warn('[public-scan] upstream unavailable', { platform, elapsed_ms: elapsed, message });
       return json({ error: 'upstream_busy' }, { status: 503 });
     }
     console.error('[public-scan] failed', { platform, elapsed_ms: elapsed, message });

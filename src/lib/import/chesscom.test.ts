@@ -107,6 +107,37 @@ describe('fetchChesscomGames', () => {
     await expect(fetchChesscomGames('me', { fetchImpl })).resolves.toEqual([]);
   });
 
+  it('rethrows a rate-limit on an individual archive instead of skipping it', async () => {
+    const archives = ['https://api.chess.com/pub/player/me/games/2026/01'];
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url.endsWith('/games/archives')) {
+        return new Response(JSON.stringify({ archives }), { status: 200 });
+      }
+      return new Response('', { status: 429 });
+    }) as unknown as typeof fetch;
+    await expect(fetchChesscomGames('me', { fetchImpl })).rejects.toThrow(/rate limited/i);
+  });
+
+  it('throws upstream_busy rather than returning partial data when one archive 5xxs', async () => {
+    const archives = [
+      'https://api.chess.com/pub/player/me/games/2026/01',
+      'https://api.chess.com/pub/player/me/games/2026/02',
+    ];
+    const fetchImpl = vi.fn(async (url: string) => {
+      if (url.endsWith('/games/archives')) {
+        return new Response(JSON.stringify({ archives }), { status: 200 });
+      }
+      if (url === archives[1]) return new Response(JSON.stringify({ games: [] }), { status: 200 });
+      return new Response('', { status: 503, statusText: 'Service Unavailable' });
+    }) as unknown as typeof fetch;
+    await expect(fetchChesscomGames('me', { fetchImpl })).rejects.toThrow(/upstream_busy/);
+  });
+
+  it('throws upstream_busy when the archives list itself 5xxs', async () => {
+    const fetchImpl = vi.fn(async () => new Response('', { status: 503, statusText: 'Service Unavailable' })) as unknown as typeof fetch;
+    await expect(fetchChesscomGames('me', { fetchImpl })).rejects.toThrow(/upstream_busy/);
+  });
+
   it('filters unrated games when ratedOnly', async () => {
     const archives = ['https://api.chess.com/pub/player/me/games/2026/01'];
     const fetchImpl = mockFetch(archives, {
