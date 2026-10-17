@@ -20,12 +20,10 @@ describe('gradeMoveQuality', () => {
     expect(quality).toBe('blunder');
   });
 
-  it('a winning-to-losing swing registers as a clear mistake', () => {
-    // NOTE: the win% drop here is ~26 points (winPercent(250)=71.5, winPercent(-50)=45.4),
-    // which lands in the 'mistake' band (>=20) rather than 'blunder' (>=30) under the
-    // specified thresholds — flagged in the summary rather than silently asserting 'blunder'.
+  it('throwing a win away to roughly equal (+250 to -50) is a blunder', () => {
+    // win% drop ~26 points (winPercent(250)=71.5, winPercent(-50)=45.4) >= 15.
     const quality = gradeMoveQuality(250, -50, 'white', false);
-    expect(quality).toBe('mistake');
+    expect(quality).toBe('blunder');
   });
 
   it('the engine-best move is always graded best, regardless of eval', () => {

@@ -31,11 +31,13 @@ export function gradeMoveQuality(
 
   if (after >= SENTINEL_CP_FLOOR) return 'good';
 
+  // Lichess (lila Advice.scala) uses 0.3/0.2/0.1 on winningChances in [-1, 1];
+  // on this 0-100 win% scale that is 15/10/5 points.
   const drop = winPercent(before) - winPercent(after);
   let quality: MoveQuality;
-  if (drop >= 30) quality = 'blunder';
-  else if (drop >= 20) quality = 'mistake';
-  else if (drop >= 10) quality = 'inaccuracy';
+  if (drop >= 15) quality = 'blunder';
+  else if (drop >= 10) quality = 'mistake';
+  else if (drop >= 5) quality = 'inaccuracy';
   else quality = 'good';
 
   // Still clearly winning afterwards: at worst an inaccuracy, never a mistake/blunder.
