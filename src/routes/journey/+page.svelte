@@ -123,8 +123,12 @@
   }
 
   let openSkill: JourneySkill | null = null;
-  $: openSkillLevel = openSkill ? journey.chapters.find((chapter) => chapter.level.id === openSkill?.levelId)?.level ?? null : null;
-  function openSheet(skill: JourneySkill) { openSkill = skill; track('journey_skill_opened', { skill: skill.id, level: skill.levelId, state: skill.status.state }); }
+  let openSkillAnchor: { top: number; right: number; bottom: number; left: number; width: number; height: number } | null = null;
+  function openSheet(detail: { skill: JourneySkill; anchor: NonNullable<typeof openSkillAnchor> }) {
+    openSkill = detail.skill;
+    openSkillAnchor = detail.anchor;
+    track('journey_skill_opened', { skill: detail.skill.id, level: detail.skill.levelId, state: detail.skill.status.state });
+  }
   function jumpTo(levelId: LevelId) { userMoved = true; visibleLevel = levelId; document.getElementById(`chapter-${levelId}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); track('journey_level_jump', { level: levelId }); }
 
   $: if (profileLoaded && serverLoaded && !positioned) {
@@ -213,7 +217,7 @@
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
 </main>
 
-{#if openSkill && openSkillLevel}<SkillSheet skill={openSkill} level={openSkillLevel} lessonInfo={data.lessonInfo} {hasPremium} on:close={() => (openSkill = null)}/>{/if}
+{#if openSkill && openSkillAnchor}<SkillSheet skill={openSkill} anchor={openSkillAnchor} lessonInfo={data.lessonInfo} {hasPremium} on:close={() => { openSkill = null; openSkillAnchor = null; }}/>{/if}
 
 <style>
   :global(body){background:#0a0a09}

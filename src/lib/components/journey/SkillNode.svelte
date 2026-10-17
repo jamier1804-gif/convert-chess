@@ -9,7 +9,8 @@
   export let cue = 'Start';
   export let premium = false;
 
-  const dispatch = createEventDispatcher<{ open: JourneySkill }>();
+  type AnchorRect = { top: number; right: number; bottom: number; left: number; width: number; height: number };
+  const dispatch = createEventDispatcher<{ open: { skill: JourneySkill; anchor: AnchorRect } }>();
   const FIGURE: Record<JourneySkill['glyph'], string> = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎' };
   const RADIUS = 43;
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -38,9 +39,17 @@
         : skill.status.lessonsDone > 0
           ? 'Continue'
           : cue;
+
+  function openNode(event: MouseEvent) {
+    const rect = (event.currentTarget as HTMLButtonElement).getBoundingClientRect();
+    dispatch('open', {
+      skill,
+      anchor: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left, width: rect.width, height: rect.height },
+    });
+  }
 </script>
 
-<button type="button" class="node state-{state}" class:recommended aria-label={`${skill.name}: ${stateLabel}${recommended ? ', recommended next' : ''}${premium ? ', Premium' : ''}`} on:click={() => dispatch('open', skill)}>
+<button type="button" class="node state-{state}" class:recommended aria-label={`${skill.name}: ${stateLabel}${recommended ? ', recommended next' : ''}${premium ? ', Premium' : ''}`} on:click={openNode}>
   {#if recommended}<span class="next-flag">Next challenge</span>{/if}
   <span class="disc">
     <svg class="ring" viewBox="0 0 104 104" aria-hidden="true">
