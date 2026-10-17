@@ -16,7 +16,8 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { findCatalogLesson } from '$lib/server/lessonCatalog';
 import { authorizeLessonRequest, PRIVATE_LESSON_HEADERS } from '$lib/server/lessonEntitlements';
-import { protectedLessonLineIds } from '$lib/server/protectedLessonContent';
+import { protectedLessonCourse } from '$lib/server/protectedLessonContent';
+import { filterCopyOverrides } from '$lib/courses/copyOverrides';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -36,8 +37,9 @@ export const GET: RequestHandler = async ({ request, url, setHeaders }) => {
   const access = await authorizeLessonRequest(request, catalogLesson.isFree);
   if (!access.allowed) throw error(403, 'Premium required');
 
-  const allowedLineIds = await protectedLessonLineIds(courseId, lineId);
-  if (!allowedLineIds.length) throw error(404, 'Lesson content not found');
+  const course = await protectedLessonCourse(courseId, lineId);
+  if (!course) throw error(404, 'Lesson content not found');
+  const allowedLineIds = course.lines.map((line) => line.id);
 
   const { data, error: readErr } = await supabase
     .from('course_copy_overrides')
@@ -46,8 +48,15 @@ export const GET: RequestHandler = async ({ request, url, setHeaders }) => {
     .in('line_id', allowedLineIds);
   if (readErr) throw error(500, `copy overrides read: ${readErr.message}`);
 
+  const { kept, dropped } = filterCopyOverrides(data ?? [], course);
+  for (const { row, reason } of dropped) {
+    console.warn(
+      `[course-copy-overrides] ignoring override ${courseId}/${row.line_id}/${row.ply}/${row.field}: ${reason}`,
+    );
+  }
+
   return json({
-    overrides: (data ?? []).map((row) => ({
+    overrides: kept.map((row) => ({
       lineId: row.line_id,
       ply: row.ply,
       field: row.field,
