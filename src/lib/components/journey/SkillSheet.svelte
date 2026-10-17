@@ -3,10 +3,8 @@
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import type { JourneySkill } from '$lib/journey/journey';
 
-  type AnchorRect = { top: number; right: number; bottom: number; left: number; width: number; height: number };
-
   export let skill: JourneySkill;
-  export let anchor: AnchorRect;
+  export let anchor: HTMLButtonElement;
   /** Catalogue info per `${courseId}.${lessonId}`. */
   export let lessonInfo: Record<string, { title: string; isFree: boolean }>;
   export let hasPremium: boolean;
@@ -38,10 +36,11 @@
     const edge = 12;
     const width = Math.min(328, window.innerWidth - edge * 2);
     const height = popover.offsetHeight;
-    const anchorCenter = anchor.left + anchor.width / 2;
+    const rect = anchor.getBoundingClientRect();
+    const anchorCenter = rect.left + rect.width / 2;
     const left = Math.max(edge, Math.min(window.innerWidth - width - edge, anchorCenter - width / 2));
-    placement = anchor.top >= height + gap + edge ? 'above' : 'below';
-    const wantedTop = placement === 'above' ? anchor.top - height - gap : anchor.bottom + gap;
+    placement = rect.top >= height + gap + edge ? 'above' : 'below';
+    const wantedTop = placement === 'above' ? rect.top - height - gap : rect.bottom + gap;
     const top = Math.max(edge, Math.min(window.innerHeight - height - edge, wantedTop));
     const arrowLeft = Math.max(22, Math.min(width - 22, anchorCenter - left));
     popoverStyle = `left:${left}px;top:${top}px;width:${width}px;--arrow-left:${arrowLeft}px`;
@@ -65,7 +64,7 @@
   });
 </script>
 
-<svelte:window on:keydown={onKey} on:resize={place} on:scroll={() => dispatch('close')} />
+<svelte:window on:keydown={onKey} on:resize={place} on:scroll={place} />
 
 <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
 <div class="dismiss-layer" on:click={() => dispatch('close')}></div>

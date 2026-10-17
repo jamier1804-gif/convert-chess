@@ -123,7 +123,7 @@
   }
 
   let openSkill: JourneySkill | null = null;
-  let openSkillAnchor: { top: number; right: number; bottom: number; left: number; width: number; height: number } | null = null;
+  let openSkillAnchor: HTMLButtonElement | null = null;
   function openSheet(detail: { skill: JourneySkill; anchor: NonNullable<typeof openSkillAnchor> }) {
     openSkill = detail.skill;
     openSkillAnchor = detail.anchor;

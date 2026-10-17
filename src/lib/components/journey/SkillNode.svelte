@@ -9,8 +9,7 @@
   export let cue = 'Start';
   export let premium = false;
 
-  type AnchorRect = { top: number; right: number; bottom: number; left: number; width: number; height: number };
-  const dispatch = createEventDispatcher<{ open: { skill: JourneySkill; anchor: AnchorRect } }>();
+  const dispatch = createEventDispatcher<{ open: { skill: JourneySkill; anchor: HTMLButtonElement } }>();
   const FIGURE: Record<JourneySkill['glyph'], string> = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎' };
   const RADIUS = 43;
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
@@ -41,11 +40,7 @@
           : cue;
 
   function openNode(event: MouseEvent) {
-    const rect = (event.currentTarget as HTMLButtonElement).getBoundingClientRect();
-    dispatch('open', {
-      skill,
-      anchor: { top: rect.top, right: rect.right, bottom: rect.bottom, left: rect.left, width: rect.width, height: rect.height },
-    });
+    dispatch('open', { skill, anchor: event.currentTarget as HTMLButtonElement });
   }
 </script>
 
