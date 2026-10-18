@@ -24,12 +24,14 @@
   // on every other page that doesn't pass these, nothing changes.
   export let mobileTitle: string | null = null;
   export let mobileBackHref: string | null = null;
+  /** `undefined` hides the Journey anchor; `null` shows the diagnostic CTA. */
+  export let endgameElo: number | null | undefined = undefined;
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
 </script>
 
-<nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile}>
+<nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile} class:navbar-has-elo={endgameElo !== undefined}>
   <!-- Left -->
   <div class="nav-left">
     {#if centerBrand}
@@ -50,6 +52,12 @@
           <span class="cg">Convert</span><span class="cw">Chess</span>
         </span>
       </a>
+      {#if endgameElo !== undefined}
+        <a class="elo-anchor" class:unranked={endgameElo === null} href="/onboarding" aria-label={endgameElo === null ? 'Unranked. Take the endgame diagnostic' : `Your estimated Endgame ELO is ${endgameElo}`}>
+          <span>{endgameElo === null ? 'Unranked' : 'Your Endgame ELO'}</span>
+          <strong>{endgameElo === null ? 'Take diagnostic' : endgameElo}</strong>
+        </a>
+      {/if}
     {/if}
   </div>
 
@@ -161,6 +169,14 @@
     transition: opacity 0.2s;
   }
   .brand-link:hover { opacity: 0.8; }
+  .elo-anchor {
+    display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #315f3d;border-radius:10px;
+    background:#142018;color:#8ce8a6;text-decoration:none;white-space:nowrap;
+  }
+  .elo-anchor span{color:#7e9985;font-size:.58rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+  .elo-anchor strong{font-size:.76rem;font-weight:950;font-variant-numeric:tabular-nums}
+  .elo-anchor:hover{border-color:#4b9a60;background:#17271c}
+  .elo-anchor.unranked{border-color:#49453a;background:#1c1a16;color:#e6c969}
   .logo-frame { width: 40px; height: 40px; flex-shrink: 0; }
   .nav-logo { width: 100%; height: 100%; object-fit: contain; }
   .brand-text {
@@ -311,6 +327,7 @@
        side under the wordmark on phone widths. */
     .nav-right { gap: 8px; }
     .brand-link { gap: 8px; }
+    .elo-anchor{margin-left:2px;padding:4px 7px}.elo-anchor span{display:none}.elo-anchor strong{font-size:.68rem}.elo-anchor:not(.unranked) strong:before{content:'ELO '}
     .upgrade-pill { padding: 7px 11px; font-size: 0.78rem; }
     .upgrade-pill svg { display: none; }
     .navbar.navbar-has-compact { display: none; }
@@ -321,6 +338,8 @@
     .logo-frame { width: 28px; height: 28px; }
     .brand-link { gap: 4px; }
     .upgrade-pill { padding: 7px 10px; }
+    .navbar-has-elo .brand-text{display:none}
+    .navbar-has-elo .elo-anchor{display:flex}
   }
   @media (max-width: 340px) {
     .lb-btn { display: none; }

@@ -8,6 +8,8 @@
   /** Catalogue info per `${courseId}.${lessonId}`. */
   export let lessonInfo: Record<string, { title: string; isFree: boolean }>;
   export let hasPremium: boolean;
+  export let locked = false;
+  export let lockedReason: string | null = null;
 
   const dispatch = createEventDispatcher<{ close: void }>();
   let popover: HTMLDivElement;
@@ -71,11 +73,15 @@
 <div class="popover {placement}" role="dialog" aria-labelledby="skill-popover-title" tabindex="-1" bind:this={popover} style={popoverStyle}>
   <button type="button" class="close" aria-label="Close" on:click={() => dispatch('close')}>×</button>
   <h2 id="skill-popover-title">{skill.name}</h2>
-  <a class="primary" class:locked={showPro} href={primaryHref} on:click={activate}>
-    <span>{primaryLabel}</span>
-    {#if showPro}<span class="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pro</span>{/if}
-    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-  </a>
+  {#if locked}
+    <div class="unlock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p>{lockedReason ?? 'Complete the previous skill to unlock.'}</p></div>
+  {:else}
+    <a class="primary" class:locked={showPro} href={primaryHref} on:click={activate}>
+      <span>{primaryLabel}</span>
+      {#if showPro}<span class="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pro</span>{/if}
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
+    </a>
+  {/if}
 </div>
 
 <style>
@@ -97,6 +103,7 @@
   .primary:active { transform:translateY(1px); box-shadow:0 2px 0 #2b7a45; }
   .primary.locked { background:#25231f; color:#eeeae3; box-shadow:0 3px 0 #11110e; }
   .primary > span:first-child { flex:1; text-align:center; }
+  .unlock{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid #35322c;border-radius:12px;background:#11110f}.unlock>svg{flex:none;width:20px;height:20px;fill:none;stroke:#77736b;stroke-width:2}.unlock p{margin:0;color:#aaa69e;font-size:.82rem;font-weight:700;line-height:1.35}
   .pro { display:inline-flex; align-items:center; gap:3px; padding:3px 7px; border:1px solid #6b5518; border-radius:999px; color:#f0c95a; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; }
   .pro svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .arrow { flex:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
