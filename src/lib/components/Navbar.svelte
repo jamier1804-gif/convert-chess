@@ -1,9 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
+  import { onMount } from 'svelte';
   import { page } from '$app/stores';
-  import { currentUser } from '$lib/stores/auth';
-  import { isPremium, tierState } from '$lib/stores/tier';
   import { isJourneyPath, isPracticePath } from '$lib/navSections';
+  import { readLocalProfile } from '$lib/journey/profileStore';
+  import { readCompletedLessonKeys } from '$lib/courses/progress';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -26,12 +27,31 @@
   export let mobileBackHref: string | null = null;
   /** `undefined` hides the Journey anchor; `null` shows the diagnostic CTA. */
   export let endgameElo: number | null | undefined = undefined;
+  export let masteredCount: number | undefined = undefined;
+  let localElo: number | null = null;
+  let localMastered = 0;
+  $: displayElo = endgameElo !== undefined ? endgameElo : localElo;
+  $: displayMastered = masteredCount ?? localMastered;
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
+
+  onMount(() => {
+    const refreshStatus = () => {
+      localElo = readLocalProfile().ratingValue;
+      localMastered = Math.min(30, readCompletedLessonKeys().size);
+    };
+    refreshStatus();
+    window.addEventListener('storage', refreshStatus);
+    window.addEventListener('cc-progress-synced', refreshStatus);
+    return () => {
+      window.removeEventListener('storage', refreshStatus);
+      window.removeEventListener('cc-progress-synced', refreshStatus);
+    };
+  });
 </script>
 
-<nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile} class:navbar-has-elo={endgameElo !== undefined}>
+<nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile} class:navbar-has-elo={showStreakAndProfile}>
   <!-- Left -->
   <div class="nav-left">
     {#if centerBrand}
@@ -52,12 +72,6 @@
           <span class="cg">Convert</span><span class="cw">Chess</span>
         </span>
       </a>
-      {#if endgameElo !== undefined}
-        <a class="elo-anchor" class:unranked={endgameElo === null} href="/onboarding" aria-label={endgameElo === null ? 'Unranked. Take the endgame diagnostic' : `Your estimated Endgame ELO is ${endgameElo}`}>
-          <span>{endgameElo === null ? 'Unranked' : 'Your Endgame ELO'}</span>
-          <strong>{endgameElo === null ? 'Take diagnostic' : endgameElo}</strong>
-        </a>
-      {/if}
     {/if}
   </div>
 
@@ -81,23 +95,14 @@
       {#if !inGame}
         <a href="/journey" class="nav-link home-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
         <a href="/practice" class="nav-link home-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
-        {#if !$currentUser}
-          <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
-        {/if}
-        {#if $currentUser && $tierState.loaded && !$isPremium}
-          <a href="/pricing" class="upgrade-pill" aria-label="Upgrade to Premium">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14">
-              <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
-            </svg>
-            Upgrade
-          </a>
-        {/if}
-        <a href="/leaderboard" class="lb-btn" aria-label="Leaderboard">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-            <path d="M8 21h8M12 17v4M7 4h10c0 5-1 7-5 7S7 9 7 4zM6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2"/>
-          </svg>
-        </a>
+        <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
       {/if}
+      <div class="status-pills" aria-label="Endgame progress">
+        <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/journey'}>
+          <span aria-hidden="true">⚡</span><strong class="rating-long">{displayElo === null ? 'Unranked — Take Test' : `Endgame Rating: ${displayElo}`}</strong><strong class="rating-short">{displayElo === null ? 'Take Test' : `ELO ${displayElo}`}</strong>
+        </a>
+        <a class="status-pill mastery" href="/journey"><span aria-hidden="true">🏆</span><strong>{displayMastered}/30 Mastered</strong></a>
+      </div>
       <button class="profile-btn" on:click={() => goto('/profile')} aria-label="Open profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
@@ -169,14 +174,6 @@
     transition: opacity 0.2s;
   }
   .brand-link:hover { opacity: 0.8; }
-  .elo-anchor {
-    display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #315f3d;border-radius:10px;
-    background:#142018;color:#8ce8a6;text-decoration:none;white-space:nowrap;
-  }
-  .elo-anchor span{color:#7e9985;font-size:.58rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
-  .elo-anchor strong{font-size:.76rem;font-weight:950;font-variant-numeric:tabular-nums}
-  .elo-anchor:hover{border-color:#4b9a60;background:#17271c}
-  .elo-anchor.unranked{border-color:#49453a;background:#1c1a16;color:#e6c969}
   .logo-frame { width: 40px; height: 40px; flex-shrink: 0; }
   .nav-logo { width: 100%; height: 100%; object-fit: contain; }
   .brand-text {
@@ -218,26 +215,6 @@
   }
   .back-btn:hover { color: #fff; border-color: #444; background: #222; }
 
-  /* Upgrade pill (shown to free-tier signed-in users) */
-  .upgrade-pill {
-    display: flex; align-items: center; gap: 6px;
-    background: linear-gradient(135deg, #44cc44, #5ad95a);
-    color: #0a0a09;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-    text-decoration: none;
-    border: 1px solid #5ad95a;
-    transition: all 0.15s;
-  }
-  .upgrade-pill:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(68, 204, 68, 0.35);
-  }
-  .upgrade-pill svg { fill: #0a0a09; }
-
   /* Text nav links (Arcade / Learn) */
   .nav-link {
     color: #aaa;
@@ -251,25 +228,13 @@
   .nav-link.active { color: #f2f0ec; }
   .nav-link.active::after { content: ''; display: block; height: 2px; margin-top: 5px; border-radius: 999px; background: #43c76a; }
 
-  /* Leaderboard button */
-  .lb-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: #1a1917;
-    border: 1px solid #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #666;
-    text-decoration: none;
-    transition: all 0.2s;
-  }
-  .lb-btn:hover {
-    border-color: #fbbf24;
-    color: #fbbf24;
-    background: rgba(251,191,36,0.06);
-  }
+  .status-pills { display: flex; align-items: center; gap: 7px; }
+  .status-pill { display:flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #355b3e;border-radius:999px;background:#142018;color:#9aefae;text-decoration:none;white-space:nowrap; }
+  .status-pill strong{font-size:.68rem;font-weight:900;font-variant-numeric:tabular-nums}
+  .rating-short{display:none}
+  .status-pill:hover{border-color:#54a667;background:#18281d}
+  .status-pill.unranked{border-color:#6a5729;background:#221c0f;color:#f0ce69}
+  .status-pill.mastery{border-color:#605126;background:#211c10;color:#ead06c}
 
   /* Profile button */
   .profile-btn {
@@ -321,15 +286,10 @@
     .home-link { display: none; }
     .brand-text { font-size: 1.3rem; }
     .logo-frame { width: 32px; height: 32px; }
-    .lb-btn { width: 38px; height: 38px; }
     .profile-btn { width: 38px; height: 38px; }
-    /* Free accounts get an extra Upgrade pill; full size it pushed the right
-       side under the wordmark on phone widths. */
     .nav-right { gap: 8px; }
     .brand-link { gap: 8px; }
-    .elo-anchor{margin-left:2px;padding:4px 7px}.elo-anchor span{display:none}.elo-anchor strong{font-size:.68rem}.elo-anchor:not(.unranked) strong:before{content:'ELO '}
-    .upgrade-pill { padding: 7px 11px; font-size: 0.78rem; }
-    .upgrade-pill svg { display: none; }
+    .status-pill{padding:6px 8px}.status-pill strong{font-size:.62rem}.status-pill span{display:none}.rating-long{display:none}.rating-short{display:inline}
     .navbar.navbar-has-compact { display: none; }
     .navbar-compact-mobile { display: flex; }
   }
@@ -337,11 +297,10 @@
     .brand-text { font-size: 1.12rem; }
     .logo-frame { width: 28px; height: 28px; }
     .brand-link { gap: 4px; }
-    .upgrade-pill { padding: 7px 10px; }
     .navbar-has-elo .brand-text{display:none}
-    .navbar-has-elo .elo-anchor{display:flex}
+    .status-pill.mastery{display:none}
   }
   @media (max-width: 340px) {
-    .lb-btn { display: none; }
+    .status-pills { display: none; }
   }
 </style>

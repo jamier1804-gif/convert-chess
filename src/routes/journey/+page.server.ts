@@ -2,7 +2,7 @@ import type { PageServerLoad } from './$types';
 import { LEVELS } from '$lib/levels';
 import { findCatalogLesson } from '$lib/server/lessonCatalog';
 
-export type LessonInfo = Record<string, { title: string; isFree: boolean }>;
+export type LessonInfo = Record<string, { title: string; isFree: boolean; fen: string; orientation: 'white' | 'black' }>;
 
 // The journey page itself is the same for everyone; each player's progress
 // is loaded in the browser (lesson progress is local + synced, exams and
@@ -14,7 +14,15 @@ export const load: PageServerLoad = ({ setHeaders }) => {
     for (const skill of level.skills) {
       for (const ref of skill.lessons) {
         const found = findCatalogLesson(ref.courseId, ref.lessonId);
-        if (found) lessonInfo[`${ref.courseId}.${ref.lessonId}`] = { title: found.lesson.title, isFree: found.isFree };
+        if (found) {
+          const fen = found.lesson.startFen ?? '8/8/8/8/8/8/8/8 w - - 0 1';
+          lessonInfo[`${ref.courseId}.${ref.lessonId}`] = {
+            title: found.lesson.title,
+            isFree: found.isFree,
+            fen,
+            orientation: fen.split(' ')[1] === 'b' ? 'black' : 'white',
+          };
+        }
       }
     }
   }

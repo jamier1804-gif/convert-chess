@@ -306,11 +306,11 @@
   .facts div{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:12px;background:#1d1c18;border:1px solid #302e28}
   .facts strong{font-size:1.35rem;color:#f5f3ee;font-variant-numeric:tabular-nums}
   .facts span{color:#8f8b84;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
-  .plan{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
-  .plan li{position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;align-items:center;column-gap:9px;min-height:76px;padding:10px 11px;border:1px solid #342f23;border-radius:14px;background:linear-gradient(145deg,#211e16,#191814);overflow:hidden}
-  .piece{grid-row:1 / 3;color:#e7c35c;font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols 2',serif;font-size:2.35rem;line-height:1;text-shadow:0 0 20px rgba(231,195,92,.15)}
-  .plan-name{align-self:end;overflow:hidden;color:#aaa59a;font-size:.68rem;font-weight:800;line-height:1.2;text-overflow:ellipsis;white-space:nowrap}
-  .plan strong{align-self:start;justify-self:start;margin-top:3px;padding:2px 8px;border:1px solid #765f22;border-radius:999px;background:#33280e;color:#f4d572;font-size:.76rem;font-weight:950;letter-spacing:.03em;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+  .plan{list-style:none;margin:2px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+  .plan li{display:flex;align-items:center;gap:8px;padding:7px 9px 7px 12px;border:1px solid #4b4025;border-radius:999px;background:linear-gradient(145deg,#211e16,#191814)}
+  .piece{color:#e7c35c;font-family:'Segoe UI Symbol','DejaVu Sans','Noto Sans Symbols 2',serif;font-size:1.65rem;line-height:1;text-shadow:0 0 20px rgba(231,195,92,.15)}
+  .plan-name{color:#d2cec3;font-size:.75rem;font-weight:850;line-height:1.2;white-space:nowrap}
+  .plan strong{padding:3px 8px;border:1px solid #765f22;border-radius:999px;background:#33280e;color:#f4d572;font-size:.72rem;font-weight:950;letter-spacing:.03em;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 
   .pass{align-items:center;text-align:center;border-color:#6b5520;background:radial-gradient(120% 90% at 50% 0%,#3a2e10 0%,#17140c 65%)}
   .badge{display:grid;place-items:center;width:120px;height:120px;margin:4px 0 6px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:linear-gradient(#f6d36b,#c99a22);animation:badge-in .7s cubic-bezier(.2,1.4,.4,1) both}

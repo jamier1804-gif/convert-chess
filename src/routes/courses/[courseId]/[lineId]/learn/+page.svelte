@@ -2,8 +2,8 @@
   // Learn mode: walk the verified main line step by step. The defender's
   // replies (mainLine steps where mover === 'black') play automatically;
   // the player supplies every White (attacking) move. A wrong move gets a
-  // gentle nudge and a retry. Every prompt shows a green arrow for the
-  // move to play (see lessonVisuals), so there's no hint button.
+  // gentle nudge and a retry. The move stays hidden until the learner asks
+  // for a hint; instructional visuals are then revealed on demand.
   import { onMount, onDestroy, tick } from 'svelte';
   import { page } from '$app/stores';
   import { SITE_URL } from '$lib/siteUrl';
@@ -126,6 +126,8 @@
   let coachBubbleEl: HTMLDivElement | null = null;
   let coachHasOverflow = false;
   let coachScrolledToEnd = true;
+  let hintRevealed = false;
+  let hintStepKey = '';
   const engine = createTrainerEngine();
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
@@ -246,8 +248,7 @@
     correctAlternativeSan = null;
     betterMoveText = null;
     const lineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
-    const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
-    engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+    engine.setAutoArrowsAndSquares([], []);
     engine.enableUserMoves();
     phase = 'prompt';
     void resetPanelScroll();
@@ -445,8 +446,7 @@
       ? [reviewedMove.slice(0, 2) as any, reviewedMove.slice(2, 4) as any]
       : undefined);
     if (bounded === stepIndex && phase === 'prompt') {
-      const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
-      engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+      engine.setAutoArrowsAndSquares([], []);
       engine.enableUserMoves();
     } else {
       engine.disableUserMoves();
@@ -468,6 +468,15 @@
       .map((candidate, index) => candidate.mover === (line?.sideToMove ?? 'white') ? index : -1)
       .find((index) => index > reviewIndex && index <= stepIndex);
     showReviewPosition(nextSlide ?? stepIndex);
+  }
+
+  function revealHint() {
+    if (!line || !step || !playerTurn) return;
+    hintRevealed = true;
+    const lineIndex = learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id));
+    const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
+    engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+    track('lesson_hint_revealed', { courseId, lineId: line.sequenceId ?? line.id, step: stepIndex });
   }
 
   async function continueStage() {
@@ -702,9 +711,14 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
-  $: showPinnedPlay = !!coachText && !!coachSplit.play && !['wrong', 'refuted', 'alternative', 'better', 'auto'].includes(phase);
+  $: playerTurn = !!step && step.mover === (line?.sideToMove ?? 'white') && !['wrong', 'refuted', 'alternative', 'better', 'auto'].includes(phase);
+  $: safeCoachParagraphs = coachSplit.body.filter((paragraph) => !step?.moveSan || !paragraph.includes(step.moveSan)).slice(-1);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}`;
   $: coachScrollKey, void resetCoachScroll();
+  $: if (hintStepKey !== `${line?.id ?? ''}:${stepIndex}`) {
+    hintStepKey = `${line?.id ?? ''}:${stepIndex}`;
+    hintRevealed = false;
+  }
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
@@ -1038,10 +1052,10 @@
                 {:else if phase === 'auto'}
                   <p>Watching the defense…</p>
                 {:else if coachText}
-                  {#each coachSplit.body as paragraph}
+                  {#each safeCoachParagraphs as paragraph}
                     <p>{paragraph}</p>
                   {/each}
-                  {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
+                  {#if !safeCoachParagraphs.length}<p>Study the position before you commit.</p>{/if}
                 {/if}
               </div>
             </div>
@@ -1052,10 +1066,14 @@
               </div>
             {/if}
           </div>
-          <!-- The move to make, outside the scrolling explanation so it's the
-               first thing a visitor sees (ad visitors never scrolled to it). -->
-          {#if showPinnedPlay}
-            <p class="coach-play-pinned"><span aria-hidden="true">→</span> {coachSplit.play}</p>
+          {#if playerTurn}
+            <div class="turn-prompt">
+              <span><strong>Your Turn:</strong> Find the best continuation</span>
+              <button type="button" on:click={revealHint} disabled={hintRevealed}>{hintRevealed ? 'Hint shown' : 'Hint'}</button>
+            </div>
+            {#if hintRevealed && coachSplit.play}
+              <p class="hint-reveal"><span aria-hidden="true">↳</span> {coachSplit.play}</p>
+            {/if}
           {/if}
 
           {#if phase === 'refuted'}
@@ -1457,12 +1475,9 @@
     .btn { margin: 0; width: auto; min-height: 44px; padding: 10px 12px; }
     .lesson-footer-actions .btn { flex: 1; }
   }
-  .coach-play-pinned {
-    margin: 8px 0 10px; padding: 10px 14px; border-radius: 10px;
-    border: 1px solid rgba(67, 199, 106, 0.45); background: rgba(67, 199, 106, 0.12);
-    color: #e9f6ec; font-size: 1rem; font-weight: 800;
-  }
-  .coach-play-pinned span { color: #43c76a; }
+  .turn-prompt { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px;padding:10px 12px;border:1px solid rgba(67,199,106,.45);border-radius:10px;background:rgba(67,199,106,.1);color:#e9f6ec;font-size:.88rem }
+  .turn-prompt strong{color:#73e493}.turn-prompt button{padding:6px 11px;border:1px solid #4c5049;border-radius:8px;background:#22231f;color:#c5c8c0;font:inherit;font-size:.76rem;font-weight:850;cursor:pointer}.turn-prompt button:hover:not(:disabled){border-color:#71db8d;color:#fff}.turn-prompt button:disabled{opacity:.6;cursor:default}
+  .hint-reveal{margin:-3px 0 10px;padding:8px 12px;border-radius:9px;background:#1a1d18;color:#bbc1b7;font-size:.82rem;font-weight:750}.hint-reveal span{color:#65dc84}
 
   .reward-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 22px 18px 19px; overflow: hidden; border: 1px solid #377d4a; border-radius: 20px; background: radial-gradient(100% 120% at 50% 0%, #21482c 0%, #14241a 42%, #101712 78%); text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.04); animation: reward-in .4s cubic-bezier(.2, .8, .2, 1); }
   .reward-card:before, .reward-card:after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #8ce8a6; box-shadow: 50px 16px #d9bd62, -64px 38px #62db84, 92px 55px #62db84, -105px 80px #d9bd62; opacity: .65; animation: reward-particles 1.2s ease-out both; }
