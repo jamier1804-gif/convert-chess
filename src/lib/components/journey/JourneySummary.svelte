@@ -54,7 +54,7 @@
 <section class="summary" aria-labelledby="journey-summary-title">
   <div class="head">
     <h2 id="journey-summary-title">Your journey</h2>
-    <a href="/journey">Open journey →</a>
+    <a href="/">Open journey →</a>
   </div>
 
   {#if !journey || !totals}
@@ -83,7 +83,7 @@
     <ol class="chapters" aria-label="Levels">
       {#each journey.chapters as chapter (chapter.level.id)}
         <li class:cleared={chapter.cleared} class:soon={!chapter.hasContent}>
-          <a href={`/journey#chapter-${chapter.level.id}`}>
+          <a href={`/#chapter-${chapter.level.id}`}>
             <span class="num">{chapter.level.label}</span>
             <span class="status">
               {#if chapter.exam?.perfect}Cleared · perfect

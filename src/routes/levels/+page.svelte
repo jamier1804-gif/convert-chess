@@ -74,7 +74,7 @@
       {/if}
     </div>
     <p class="note">{LEVEL_DISCLAIMER}</p>
-    <a class="journey-link" href="/journey">Learn these skills step by step in your Endgame Journey →</a>
+    <a class="journey-link" href="/">Learn these skills step by step in your Endgame Journey →</a>
   </header>
 
   <ol class="ladder">

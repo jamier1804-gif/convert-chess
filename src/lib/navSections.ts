@@ -7,11 +7,11 @@ const startsWithAny = (path: string, prefixes: string[]) =>
   prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 
 export function isJourneyPath(path: string): boolean {
-  return startsWithAny(path, ['/journey', '/levels', '/courses']);
+  return path === '/' || startsWithAny(path, ['/journey', '/levels', '/courses']);
 }
 
 export function isPracticePath(path: string): boolean {
-  return startsWithAny(path, PRACTICE_PREFIXES);
+  return path === '/arcade' || startsWithAny(path, PRACTICE_PREFIXES);
 }
 
 export function isProfilePath(path: string): boolean {
@@ -23,6 +23,6 @@ export function isProfilePath(path: string): boolean {
  * where the bar would cover the controls.
  */
 export function showsTabBar(path: string): boolean {
-  if (['/journey', '/practice', '/profile', '/levels', '/leaderboard', '/account'].includes(path)) return true;
+  if (['/', '/arcade', '/journey', '/practice', '/profile', '/levels', '/leaderboard', '/account'].includes(path)) return true;
   return /^\/courses\/[^/]+$/.test(path) || /^\/profile\/stats\/[^/]+$/.test(path);
 }

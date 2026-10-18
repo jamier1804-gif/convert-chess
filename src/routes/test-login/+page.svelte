@@ -9,7 +9,7 @@
   let error = $state('');
 
   function safeDestination(value: string | null): string {
-    return value?.startsWith('/') && !value.startsWith('//') ? value : '/journey';
+    return value?.startsWith('/') && !value.startsWith('//') ? value : '/';
   }
 
   async function signIn() {

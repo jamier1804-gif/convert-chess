@@ -90,7 +90,7 @@
     }, !!$currentUser);
     track('onboarding_completed', { start_level: level, how, rating, source });
     if (accountIntent && !$currentUser) { void go('account'); return; }
-    await goto(accountIntent ? '/onboarding/complete' : `/journey#chapter-${level}`);
+    await goto(accountIntent ? '/onboarding/complete' : `/#chapter-${level}`);
   }
 
   async function startPlacement() {
@@ -326,7 +326,7 @@
           {#if emailError}<p class="error" role="alert">{emailError}</p>{/if}
         {/if}
         <p class="legal">By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>. We’ll send a welcome email and at most one practice reminder; unsubscribe anytime.</p>
-        <a class="text-btn link" href="/journey">Skip for now — go to my journey</a>
+        <a class="text-btn link" href="/">Skip for now — go to my journey</a>
       {/if}
     </section>
   </main>

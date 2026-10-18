@@ -11,9 +11,8 @@ interface SitemapEntry {
 
 const CORE_PAGES: SitemapEntry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/journey', changefreq: 'weekly', priority: '0.9' },
   { path: '/levels', changefreq: 'weekly', priority: '0.9' },
-  { path: '/practice', changefreq: 'monthly', priority: '0.7' },
+  { path: '/arcade', changefreq: 'monthly', priority: '0.7' },
   { path: '/pricing', changefreq: 'monthly', priority: '0.8' },
   { path: '/how-it-works', changefreq: 'monthly', priority: '0.7' },
   { path: '/mate-rush', changefreq: 'monthly', priority: '0.8' },

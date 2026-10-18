@@ -14,7 +14,7 @@
   let scanMessage = '';
   let savedReportUrl = '';
   let startLabel: string | null = null;
-  let startHref = '/journey';
+  let startHref = '/';
 
   onMount(async () => {
     const draft = parseOnboardingDraft(localStorage.getItem(ONBOARDING_STORAGE_KEY));
@@ -33,7 +33,7 @@
     const level = profile.focusLevel ?? profile.startLevel;
     if (level) {
       startLabel = levelById(level)?.label ?? null;
-      startHref = `/journey#chapter-${level}`;
+      startHref = `/#chapter-${level}`;
     }
     saving = false;
     track('onboarding_account_saved', { start_level: level, connected: !!draft.platform });

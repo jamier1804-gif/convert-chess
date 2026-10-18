@@ -94,23 +94,18 @@
       </a>
     {:else if showStreakAndProfile}
       {#if !inGame}
-        <a href="/journey" class="nav-link home-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
-        <a href="/practice" class="nav-link home-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
-        <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
+        <a href="/" class="nav-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
+        <a href="/arcade" class="nav-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
+        <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
       {/if}
       {#if showUserStatus}
         <div class="status-pills" aria-label="Endgame progress">
-          <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/journey'}>
+          <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/'}>
             <span aria-hidden="true">⚡</span><strong class="rating-long">{displayElo === null ? 'Unranked — Take Test' : `Endgame Rating: ${displayElo}`}</strong><strong class="rating-short">{displayElo === null ? 'Take Test' : `ELO ${displayElo}`}</strong>
           </a>
-          <a class="status-pill mastery" href="/journey"><span aria-hidden="true">🏆</span><strong>{displayMastered}/30 Mastered</strong></a>
+          <a class="status-pill mastery" href="/"><span aria-hidden="true">🏆</span><strong>{displayMastered}/30 Mastered</strong></a>
         </div>
       {/if}
-      <button class="profile-btn" on:click={() => goto('/profile')} aria-label="Open profile">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
-        </svg>
-      </button>
     {:else if centerBrand}
       <!-- Spacer to balance the back button -->
       <div class="nav-spacer"></div>
@@ -283,10 +278,6 @@
 
   @media (max-width: 640px) {
     .navbar { padding: 0 16px; height: 48px; }
-    /* "Home" is redundant on the homepage and expendable elsewhere when the
-       logo already provides the same destination. Keeping it was forcing the
-       entire 390px layout wider than the viewport. */
-    .home-link { display: none; }
     .brand-text { font-size: 1.3rem; }
     .logo-frame { width: 32px; height: 32px; }
     .profile-btn { width: 38px; height: 38px; }

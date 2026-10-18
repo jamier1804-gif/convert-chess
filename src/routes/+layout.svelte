@@ -94,6 +94,7 @@
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/journey',
+    '/arcade',
     '/practice',
     '/levels',
     '/onboarding',

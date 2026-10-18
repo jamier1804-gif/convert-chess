@@ -61,7 +61,7 @@
 
   function exploreFreeModes() {
     dismissPaywall();
-    goto('/practice');
+    goto('/arcade');
   }
 </script>
 

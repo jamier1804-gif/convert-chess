@@ -12,7 +12,7 @@
       n: '02',
       title: 'Learn and prove each skill',
       body: 'Each level is a handful of skills, from queen mates to the Lucena and Philidor. Learn one in a short interactive lesson, then prove it on fresh positions against a perfect opponent.',
-      href: '/journey',
+      href: '/',
       linkLabel: 'See the journey',
     },
     {
@@ -26,7 +26,7 @@
       n: '04',
       title: 'Keep it sharp',
       body: 'A five-minute daily workout brings back what slipped and what’s due for review. Five training modes are there whenever you want more.',
-      href: '/practice',
+      href: '/arcade',
       linkLabel: 'See Practice',
     },
   ];

@@ -18,22 +18,17 @@
   import { track } from '$lib/analytics';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
-  import { freeLessonKeys, isFreeLesson, remainingFreeLessons, type FreeLessonRef } from '$lib/courses/entitlements';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
-  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
-  import { isPremium, tierState } from '$lib/stores/tier';
-  import { trackRedditEvent } from '$lib/redditPixel';
   import { PRICE_DISPLAY, pricingVariant } from '$lib/experiments/pricing';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
-  import { recordActivity, type ActivityResult } from '$lib/journey/activity';
+  import { recordActivity } from '$lib/journey/activity';
   import { skillForLesson } from '$lib/levels';
-  import { SKILL_SESSION_SIZE } from '$lib/limits';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -217,7 +212,7 @@
         // even while the player is actually sitting on the last example.
         const progressLineId = line.sequenceId ?? lineId;
         markLearnComplete(courseId, progressLineId);
-        void recordActivity({ kind: 'lesson', courseId, lessonId: progressLineId }).then((result) => { reward = result; });
+        void recordActivity({ kind: 'lesson', courseId, lessonId: progressLineId });
         const completedIndex = learnLines.findIndex((candidate) => candidate.id === progressLineId);
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
@@ -225,10 +220,6 @@
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
         if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
-        if (showPremiumOffer) {
-          track('premium_offer_viewed', { source: 'lesson_complete', course_id: courseId, line_id: progressLineId });
-          void loadFreeNextStep(progressLineId, followingLine?.id ?? null);
-        }
       }
       return;
     }
@@ -498,36 +489,7 @@
     await playAutoSteps();
   }
 
-  // Finishing a free lesson is when a learner is most likely to want the rest:
-  // offer Premium here, next to the free save-progress path (not instead of it).
-  $: showPremiumOffer = !$isPremium && ($tierState.loaded || (!$authLoading && !$currentUser));
-
-  // Free learners otherwise only ever see locked lessons after the first
-  // section's two free ones — point them at the free lessons they have left.
-  let nextFree: FreeLessonRef | null = null;
-  let freeLeft = 0;
-  let nextLineLocked = false;
-
-  async function loadFreeNextStep(finishedLineId: string, followingLineId: string | null) {
-    try {
-      const res = await fetch('/lesson-catalog.json');
-      if (!res.ok) return;
-      const tracks = await res.json();
-      const left = remainingFreeLessons(
-        tracks,
-        (c, l) => !!readLineProgress(c, l).learnCompletedAt,
-        { courseId, lineId: finishedLineId },
-      );
-      nextFree = left[0] ?? null;
-      freeLeft = left.length;
-      nextLineLocked = !!followingLineId && !isFreeLesson(freeLessonKeys(tracks), courseId, followingLineId);
-    } catch { /* keep the default next-lesson link */ }
-  }
-
-  $: freeContinue = showPremiumOffer && nextLineLocked && nextFree ? nextFree : null;
-
   // Where this lesson sits in the Endgame Journey, for the completion screen.
-  let reward: ActivityResult | null = null;
   $: journeySkill = skillForLesson(courseId, line?.sequenceId ?? lineId);
   $: journeyLessonIndex = journeySkill
     ? Math.max(0, journeySkill.skill.lessons.findIndex((ref) => ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)))
@@ -537,19 +499,7 @@
     : 0;
   $: learnComplete = !!journeySkill && skillLessonsDone >= journeySkill.skill.lessons.length;
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
-  $: journeyHref = journeySkill ? `/journey#chapter-${journeySkill.level.id}` : '/journey';
-
-  function premiumOfferClicked() {
-    countStep('premium_offer_clicked');
-    track('premium_offer_clicked', { source: 'lesson_complete', course_id: courseId, line_id: line?.sequenceId ?? lineId, authenticated: !!$currentUser });
-    trackRedditEvent('Custom', { customEventName: 'PremiumOfferClick' });
-  }
-
-  function promptSaveProgress() {
-    countStep('save_free_clicked');
-    track('authentication_prompted', { trigger: 'course_completion', course_id: courseId, line_id: lineId });
-    showSignInModal();
-  }
+  $: journeyHref = journeySkill ? `/#chapter-${journeySkill.level.id}` : '/';
 
   async function loadCopyOverrides() {
     try {
@@ -732,7 +682,7 @@
   // level" need that entry id even while `line` is sitting on the last
   // example, so resolve through sequenceId rather than line.id directly.
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
-  $: courseLibraryHref = '/journey';
+  $: courseLibraryHref = '/';
   $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
   $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === (line?.sideToMove ?? 'white')
@@ -776,7 +726,7 @@
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Interactive chess endgame lessons', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: data.trackTitle, item: `${SITE_URL}/journey` },
+          { '@type': 'ListItem', position: 2, name: data.trackTitle, item: SITE_URL },
           { '@type': 'ListItem', position: 3, name: data.course.title, item: `${SITE_URL}/courses/${data.course.id}` },
           { '@type': 'ListItem', position: 4, name: data.lesson.title, item: canonicalUrl },
         ],
@@ -824,7 +774,7 @@
         <p>This interactive lesson and its practice are included with Premium. Monthly plans start at {PRICE_DISPLAY[pricingVariant()].monthly.amount}/month, with a 7-day free trial. Card required.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Start my 7-day free trial →</a>
         <p class="trial-disclosure">No payment today. Cancel anytime before the trial ends.</p>
-        <a class="empty-secondary" href="/journey" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
+        <a class="empty-secondary" href="/" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
       </div>
     </div>
   {:else if phase === 'under-review'}
@@ -917,70 +867,13 @@
             <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
           </div>
         {:else if phase === 'complete'}
-          <div class="reward-card" role="status">
-            <span class="reward-check" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17 19 7" /></svg></span>
-            <span class="reward-eyebrow">Lesson complete</span>
-            <strong class="reward-title">{data.lesson.title}</strong>
-            <div class="reward-chips">
-              {#if reward && reward.awarded > 0}
-                <span class="chip-xp">+{reward.awarded} XP</span>
-              {/if}
-              {#if reward && reward.current > 0}
-                <span class="chip-streak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8.5 11.5 5 12 2Z" /></svg>{reward.current}-day streak</span>
-              {/if}
-              {#if journeySkill}
-                <span class="chip-skill">{journeySkill.skill.name} · {skillLessonsDone >= journeySkill.skill.lessons.length ? 'Ready for mastery' : `${skillLessonsDone} of ${journeySkill.skill.lessons.length} lessons`}</span>
-              {/if}
-            </div>
-            <div class="reward-stats">
-              <div><strong>{userSteps.length}</strong><span>key moves played</span></div>
-              <div><strong>{reward ? reward.xp.toLocaleString() : '—'}</strong><span>total XP</span></div>
-            </div>
-            {#if journeySkill}
-              <div class="milestone-progress">
-                <div><span>Progress to mastering {journeySkill.skill.name}</span><strong>{skillLessonsDone}/{journeySkill.skill.lessons.length}</strong></div>
-                <span class="milestone-track"><i style:width={`${Math.round((skillLessonsDone / journeySkill.skill.lessons.length) * 100)}%`}></i></span>
+          <div class="coach-row" role="status">
+            <span class="coach-avatar" aria-hidden="true">♞</span>
+            <div class="bubble bubble-complete">
+              <div class="bubble-text">
+                <p><strong>Boom! You’ve got the technique down. Ready to prove it against the engine?</strong></p>
               </div>
-            {/if}
-            {#if journeySkill?.skill.examTheme}
-              <p class="reward-prove">Got the hang of it? Beat {SKILL_SESSION_SIZE} fresh positions to earn the mastery badge.</p>
-            {/if}
-            {#if !$currentUser}<p class="reward-note">Sign in to keep XP and a training streak.</p>{/if}
-          </div>
-          <div class="bubble bubble-complete">
-            <div class="bubble-text">
-              {#each coachParagraphs(completionCopy) as paragraph}
-                <p>{paragraph}</p>
-              {/each}
             </div>
-          </div>
-          {#if practiceHref}
-            <a class="btn btn-practice" href={journeySkill ? `/practice/skill/${journeySkill.skill.id}` : practiceHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Challenge →</a>
-          {/if}
-          {#if showPremiumOffer}
-            <div class="premium-offer">
-              <strong>Unlock every lesson</strong>
-              <p>Premium includes all 28 lessons, practice built from your own games and unlimited practice runs.</p>
-              <a class="btn btn-primary" href="/pricing?from=lesson-complete" on:click={premiumOfferClicked}>Start my 7-day free trial →</a>
-              {#if nextFree}
-                <p class="free-left">
-                  You still have {freeLeft} free lesson{freeLeft === 1 ? '' : 's'} to try.
-                  Next up: <a href={nextFree.href} data-sveltekit-reload>{nextFree.title} →</a>
-                </p>
-              {/if}
-            </div>
-          {/if}
-          <div class="lesson-footer-actions">
-            <!-- The journey picks the next step (lesson, review or exam) from all progress. -->
-            <a class="btn btn-primary btn-continue" href={journeyHref} on:click={() => track('lesson_continue_journey', { courseId, lineId: line?.sequenceId ?? lineId })}>See what’s next →</a>
-            {#if freeContinue}
-              <!-- The next lesson uses the same dynamic route component. Force a
-                   fresh mount so its captured line id and chess engine reset. -->
-              <a class="btn btn-ghost" href={freeContinue.href} data-sveltekit-reload>Next free lesson →</a>
-            {/if}
-            {#if !$currentUser}
-              <button class="btn btn-ghost" on:click={promptSaveProgress}>Save my progress for free</button>
-            {/if}
           </div>
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
@@ -1037,18 +930,18 @@
           {/if}
         {/if}
 
-        {#if phase !== 'complete' && journeySkill}
+        {#if journeySkill}
           <div class="mode-stack" aria-label="Training modes">
-            <div class="mode-card active" aria-current="page">
-              <span class="mode-icon">📖</span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{skillLessonsDone}/{journeySkill.skill.lessons.length} completed</b>
+            <div class="mode-card" class:active={phase !== 'complete'} aria-current={phase !== 'complete' ? 'page' : undefined}>
+              <span class="mode-icon">📖</span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{skillLessonsDone}/{journeySkill.skill.lessons.length}</b>
             </div>
-            {#if learnComplete}
-              <a class="mode-card" href={`/practice/skill/${journeySkill.skill.id}`}>
-                <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Beat 3 positions vs engine</small></span><b>{Math.min(3, skillMasterySolved)}/3 perfected</b>
+            {#if learnComplete || phase === 'complete'}
+              <a class="mode-card" class:mastery-ready={phase === 'complete'} href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>
+                <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Beat 3 positions vs engine</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
               </a>
             {:else}
               <div class="mode-card locked" aria-disabled="true">
-                <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Complete Learn to unlock</small></span><b>0/3 perfected</b>
+                <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Complete Learn to unlock</small></span><b>0/3</b>
               </div>
             {/if}
           </div>
@@ -1077,7 +970,7 @@
   <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Chess endgame lessons</a>
     <span aria-hidden="true">›</span>
-    <a href="/journey">{data.trackTitle}</a>
+    <a href="/">{data.trackTitle}</a>
     <span aria-hidden="true">›</span>
     <a href={`/courses/${data.course.id}`}>{data.course.title}</a>
     <span aria-hidden="true">›</span>
@@ -1110,7 +1003,7 @@
     {#if data.previousLesson}
       <a href={`/courses/${courseId}/${data.previousLesson.id}/learn`} data-sveltekit-reload>← {data.previousLesson.title}</a>
     {/if}
-    <a href="/practice">Play Arcade</a>
+    <a href="/arcade">Play Arcade</a>
     {#if data.nextLesson}
       <a href={`/courses/${courseId}/${data.nextLesson.id}/learn`} data-sveltekit-reload>{data.nextLesson.title} →</a>
     {/if}
@@ -1209,8 +1102,8 @@
      reads as shifted left on longer-named levels. */
   .lesson-name { color:#f4f2ed;font-size:1.08rem;font-weight:900;line-height:1.3;min-width:0;overflow-wrap:anywhere; }
   .lesson-progress { padding:3px 8px;border:1px solid #3c3a35;border-radius:999px;color:#aaa7a0;font-size:.7rem;font-weight:850;font-variant-numeric:tabular-nums; }
-  .coach-row{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:9px}
-  .coach-avatar{display:grid;width:34px;height:34px;place-items:center;border:1px solid #44413b;border-radius:10px;background:#23211d;color:#e3c766;font-size:1.25rem}
+  .coach-row{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:10px}
+  .coach-avatar{display:grid;width:40px;height:40px;place-items:center;border:1px solid #44413b;border-radius:11px;background:#23211d;color:#e3c766;font-size:1.5rem}
   .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #e4e1d9;border-radius:13px;background:#f2f0e9;color:#171713;transition:background .2s,border-color .2s; }
   .bubble.bubble-wrong { background:#fff0f0;border-color:#e6b7b7; }
   .bubble.bubble-complete { background:#eef7ef;border-color:#bed9c3; }
@@ -1225,7 +1118,7 @@
     text-transform: uppercase; color: #62db84; background: rgba(68,204,68,0.14);
     border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin:0;color:#27251f;font-size:.9rem;line-height:1.48;white-space:pre-line; }
+  .bubble-text p { margin:0;color:#27251f;font-size:1rem;line-height:1.38;white-space:pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
   .bubble-text strong { color:#11110e;font-size:1em; }
@@ -1233,14 +1126,6 @@
 
 
   .lesson-footer-actions { display: flex; gap: 8px; }
-  .premium-offer {
-    margin: 0 0 10px; padding: 12px 14px; border: 1px solid #2f2d29; border-radius: 12px; background: #1a1915;
-  }
-  .premium-offer strong { display: block; color: #f0f0ec; font-size: 0.92rem; }
-  .premium-offer p { margin: 4px 0 10px; color: #a8a69e; font-size: 0.8rem; line-height: 1.45; }
-  .premium-offer .btn { display: block; width: 100%; text-align: center; }
-  .premium-offer .free-left { margin: 10px 0 0; }
-  .premium-offer .free-left a { color: #d8d4cb; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
   .lesson-footer-actions .btn { flex: 1; }
 
   .btn {
@@ -1252,12 +1137,10 @@
   .btn-primary:hover { background: #56d67d; }
   .btn-ghost { background: none; color: #8f8c85; border: 1px solid #2f2d29; }
   .btn-ghost:hover { color: #d8d4cb; }
-  .btn-practice { background: rgba(68,204,68,0.08); color: #7ee29a; border: 1px solid rgba(68,204,68,0.4); }
-  .btn-practice:hover { background: rgba(68,204,68,0.14); color: #9eedb4; }
 
   .mode-stack{display:flex;flex-direction:column;gap:7px}
-  .mode-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 11px;border:1px solid #34332f;border-radius:11px;background:#201f1b;color:#d7d4cd;text-decoration:none}
-  .mode-card.active{border-color:#7770d4;background:#292541;box-shadow:inset 3px 0 #8c84ec}.mode-card:not(.locked):hover{border-color:#65616f}.mode-card.locked{opacity:.48}.mode-icon{font-size:1.1rem}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.79rem}.mode-card small{margin-top:2px;color:#8e8b84;font-size:.62rem}.mode-card b{color:#aaa7a0;font-size:.58rem;font-weight:800;white-space:nowrap}.mode-card.active b{color:#c3bdff}
+  .mode-card{display:grid;min-height:76px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid #34332f;border-radius:12px;background:#201f1b;color:#d7d4cd;text-decoration:none}
+  .mode-card.active{border-color:#7770d4;background:#292541;box-shadow:inset 3px 0 #8c84ec}.mode-card:not(.locked):hover{border-color:#65616f}.mode-card.locked{opacity:.48}.mode-icon{font-size:1.35rem}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#c3bdff}.mode-card.mastery-ready{border-color:#8c84ec;background:#292541;box-shadow:inset 3px 0 #8c84ec,0 0 0 rgba(140,132,236,0);animation:mastery-pulse 1.7s ease-in-out infinite}.mode-card.mastery-ready b{color:#d0ccff}
   .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quick-grid a{padding:8px 7px;border:1px solid #302f2b;border-radius:8px;background:#1d1c19;color:#8f8c85;font-size:.64rem;font-weight:800;text-align:center;text-decoration:none}.quick-grid a:hover{border-color:#4a4842;color:#eee}
   .utility-bar{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:2px}.utility-bar a,.utility-bar button{display:flex;min-width:34px;height:31px;align-items:center;justify-content:center;gap:4px;padding:0 8px;border:1px solid #34332f;border-radius:8px;background:#1c1b18;color:#9d9a93;font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer}.utility-bar a:hover,.utility-bar button:hover:not(:disabled){border-color:#595650;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.56rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.2rem}.utility-bar button:last-child{margin-left:0}
 
@@ -1460,8 +1343,8 @@
   @media (max-width: 640px) {
     .arena-panel .lesson-head { justify-content: space-between; }
     .arena-panel .lesson-name { display: block; }
-    .coach-row { grid-template-columns: 30px minmax(0, 1fr); }
-    .coach-avatar { width: 30px; height: 30px; }
+    .coach-row { grid-template-columns: 40px minmax(0, 1fr); }
+    .coach-avatar { width: 40px; height: 40px; }
     .bubble,
     .bubble.bubble-review {
       border-color: #e4e1d9;
@@ -1471,36 +1354,11 @@
     .bubble.bubble-complete,
     .bubble.bubble-stage-break,
     .bubble.bubble-better { border-color: #bed9c3; background: #eef7ef; }
-    .bubble-text p { color: #27251f; font-size: .88rem; }
+    .bubble-text p { color: #27251f; font-size: 1rem; line-height: 1.38; }
     .bubble-text strong { color: #11110e; }
     .utility-bar span { display: none; }
   }
 
-  .reward-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 22px 18px 19px; overflow: hidden; border: 1px solid #377d4a; border-radius: 20px; background: radial-gradient(100% 120% at 50% 0%, #21482c 0%, #14241a 42%, #101712 78%); text-align: center; box-shadow: 0 18px 45px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.04); animation: reward-in .4s cubic-bezier(.2, .8, .2, 1); }
-  .reward-card:before, .reward-card:after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #8ce8a6; box-shadow: 50px 16px #d9bd62, -64px 38px #62db84, 92px 55px #62db84, -105px 80px #d9bd62; opacity: .65; animation: reward-particles 1.2s ease-out both; }
-  .reward-card:before { top: 25px; left: 35%; }.reward-card:after { top: 12px; right: 35%; transform: rotate(35deg); }
-  .reward-check { position: relative; z-index: 1; display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 2px; border: 1px solid #9cf0b3; border-radius: 18px; background: linear-gradient(145deg,#70e592,#43bd66); color: #07150a; box-shadow: 0 7px 0 #287c43,0 0 30px rgba(98,219,132,.26); animation: reward-check .55s cubic-bezier(.2,1.45,.4,1) both; }
-  .reward-check svg { width: 29px; height: 29px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .reward-eyebrow { color: #8fd9a6; font-size: .7rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  .reward-title { position: relative; z-index: 1; color: #f5f3ee; font-size: 1.35rem; line-height: 1.15; }
-  .reward-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .reward-chips span { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 900; }
-  .chip-xp { background: #62db84; color: #07150a; animation: xp-pop .5s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
-  .chip-streak { background: #3a2a12; color: #ffc46b; }
-  .chip-streak svg { width: 13px; height: 13px; fill: currentColor; }
-  .chip-skill { background: #1c3a26; color: #cfeedd; }
-  .reward-stats { display: grid; grid-template-columns: 1fr 1fr; width: 100%; margin-top: 3px; border: 1px solid rgba(255,255,255,.07); border-radius: 13px; background: rgba(5,12,7,.25); }
-  .reward-stats div { display: flex; flex-direction: column; gap: 2px; padding: 10px; }.reward-stats div + div { border-left: 1px solid rgba(255,255,255,.07); }
-  .reward-stats strong { color: #f3f0e9; font-size: 1rem; }.reward-stats span { color: #8e9d91; font-size: .67rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
-  .milestone-progress { width: 100%; margin-top: 2px; }.milestone-progress>div { display: flex; justify-content: space-between; gap: 10px; color: #afbbb1; font-size: .7rem; font-weight: 750; text-align: left; }.milestone-progress>div strong { color: #d7e9db; }
-  .milestone-track { display: block; height: 6px; margin-top: 7px; overflow: hidden; border-radius: 99px; background: #273129; }.milestone-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#46c369,#7ee49b); animation: reward-fill .8s .25s cubic-bezier(.2,.8,.2,1) both; transform-origin: left; }
-  .reward-prove { margin: 0; color: #8ce8a6; font-size: .78rem; font-weight: 750; }
-  .reward-note { margin: 0; color: #a8a49c; font-size: .8rem; }
-  .btn-continue { min-height: 50px !important; font-size: 1rem !important; }
-  @keyframes reward-in { from { opacity: 0; transform: translateY(6px); } }
-  @keyframes xp-pop { from { opacity: 0; transform: scale(.6); } }
-  @keyframes reward-check { from { opacity: 0; transform: scale(.45) rotate(-8deg); } }
-  @keyframes reward-particles { from { transform: translateY(18px) scale(.3); opacity: 0; } to { transform: translateY(-14px) scale(1); opacity: .65; } }
-  @keyframes reward-fill { from { transform: scaleX(0); } }
-  @media (prefers-reduced-motion: reduce) { .reward-card, .chip-xp, .reward-check, .reward-card:before, .reward-card:after, .milestone-track i { animation: none; } }
+  @keyframes mastery-pulse { 50% { box-shadow:inset 3px 0 #8c84ec,0 0 18px rgba(140,132,236,.28); } }
+  @media (prefers-reduced-motion: reduce) { .mode-card.mastery-ready { animation: none; } }
 </style>

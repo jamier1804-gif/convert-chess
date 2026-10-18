@@ -47,8 +47,8 @@
   $: misses = positions.filter((position) => results[position.index] && !results[position.index]!.passed);
   $: firstWeak = feedback.weak.length ? level.skills.find((skill) => skill.id === feedback.weak[0].skillId) : null;
   // Graded practice of the weakest skill feeds straight back into mastering it.
-  $: practiseHref = firstWeak ? `/practice/skill/${firstWeak.id}` : '/journey';
-  $: journeyHref = score?.passed && data.next ? `/journey#chapter-${data.next.id}` : `/journey#chapter-${level.id}`;
+  $: practiseHref = firstWeak ? `/practice/skill/${firstWeak.id}` : '/';
+  $: journeyHref = score?.passed && data.next ? `/#chapter-${data.next.id}` : `/#chapter-${level.id}`;
 
   const GOAL_TEXT = { win: 'to win', draw: 'to hold the draw', mate: 'to checkmate', promote: 'to win', 'win-pawn': 'to win' } as const;
   const PIECE_GLYPH = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎' } as const;
@@ -149,7 +149,7 @@
 <svelte:head><title>{level.challengeName} — ConvertChess</title></svelte:head>
 
 <div class="page">
-  <Navbar showStreakAndProfile={true} mobileTitle={level.challengeName} mobileBackHref="/journey" />
+  <Navbar showStreakAndProfile={true} mobileTitle={level.challengeName} mobileBackHref="/" />
 
   {#if phase === 'playing' && examId}
     {#key examId}
@@ -170,7 +170,7 @@
           <span class="eyebrow">{level.label} ELO</span>
           <h1 bind:this={heading} tabindex="-1">This challenge is being built</h1>
           <p>We only open a level challenge once every position has been checked against the tablebase. Prepare with the lessons for {level.name} in the meantime.</p>
-          <a class="primary link" href={`/journey#chapter-${level.id}`}>Back to the journey</a>
+          <a class="primary link" href={`/#chapter-${level.id}`}>Back to the journey</a>
         </section>
       {:else if phase === 'intro' || phase === 'loading'}
         <section class="card intro">
@@ -196,13 +196,13 @@
           </ul>
           <p class="small">No hints and no takebacks. One move that throws the result away ends that position. Free players get one level challenge a day.</p>
           <button class="primary" on:click={startExam} disabled={phase === 'loading'}>{phase === 'loading' ? 'Dealing your positions…' : 'Start challenge'}</button>
-          <a class="secondary link" href={`/journey#chapter-${level.id}`}>Prepare first</a>
+          <a class="secondary link" href={`/#chapter-${level.id}`}>Prepare first</a>
         </section>
       {:else if phase === 'unavailable'}
         <section class="card">
           <h1 bind:this={heading} tabindex="-1">The challenge is temporarily unavailable</h1>
           <p>We couldn’t reach the server just now. Nothing was lost; please try again in a minute.</p>
-          <a class="primary link" href="/journey">Back to the journey</a>
+          <a class="primary link" href="/">Back to the journey</a>
         </section>
       {:else if phase === 'summary' && score?.passed}
         <section class="card pass">

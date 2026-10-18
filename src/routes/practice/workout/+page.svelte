@@ -119,7 +119,7 @@
         {:else if phase === 'unavailable'}
           <h1 bind:this={heading} tabindex="-1">The workout isn’t available right now</h1>
           <p>We couldn’t reach the server. Nothing was lost; try again in a minute.</p>
-          <a class="primary link" href="/journey">Back to the journey</a>
+          <a class="primary link" href="/">Back to the journey</a>
         {:else if (phase === 'intro' || phase === 'starting') && plan}
           <span class="eyebrow">Today’s endgame workout</span>
           <h1 bind:this={heading} tabindex="-1">{plan.total} positions · about {WORKOUT_MINUTES} minutes</h1>
@@ -135,8 +135,8 @@
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           {#if doneToday && !$isPremium}
             <p class="done">Today’s workout is done. Fresh positions tomorrow.</p>
-            <a class="primary link" href="/journey">Back to the journey</a>
-            <a class="secondary link" href="/practice">Back to Arcade</a>
+            <a class="primary link" href="/">Back to the journey</a>
+            <a class="secondary link" href="/arcade">Back to Arcade</a>
           {:else}
             <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing positions…' : 'Start workout'}</button>
           {/if}
@@ -157,8 +157,8 @@
             {/each}
           </ul>
           <p class="small">Skills that slipped come back sooner in your next workouts.</p>
-          <a class="primary link" href="/journey">Continue journey</a>
-          <a class="secondary link" href="/practice">Back to Arcade</a>
+          <a class="primary link" href="/">Continue journey</a>
+          <a class="secondary link" href="/arcade">Back to Arcade</a>
         {/if}
       </section>
     </main>

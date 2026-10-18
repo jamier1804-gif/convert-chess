@@ -31,7 +31,7 @@
   let heading: HTMLHeadingElement;
 
   $: solved = results.filter((result) => result?.passed).length;
-  $: journeyHref = `/journey#chapter-${data.level.id}`;
+  $: journeyHref = `/#chapter-${data.level.id}`;
 
   async function show(next: Phase) {
     phase = next;
