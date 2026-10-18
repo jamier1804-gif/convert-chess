@@ -4,7 +4,7 @@
   import { page } from '$app/stores';
   import { isJourneyPath, isPracticePath } from '$lib/navSections';
   import { readLocalProfile } from '$lib/journey/profileStore';
-  import { readCompletedLessonKeys } from '$lib/courses/progress';
+  import { LEVELS } from '$lib/levels';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -27,12 +27,12 @@
   export let mobileBackHref: string | null = null;
   /** `undefined` hides the Journey anchor; `null` shows the diagnostic CTA. */
   export let endgameElo: number | null | undefined = undefined;
+  /** Mastered journey skills. Only callers that know real mastery pass it; otherwise the pill is hidden. */
   export let masteredCount: number | undefined = undefined;
+  const totalSkills = LEVELS.reduce((sum, level) => sum + level.skills.length, 0);
   export let showUserStatus: boolean = true;
   let localElo: number | null = null;
-  let localMastered = 0;
   $: displayElo = endgameElo !== undefined ? endgameElo : localElo;
-  $: displayMastered = masteredCount ?? localMastered;
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
@@ -40,7 +40,6 @@
   onMount(() => {
     const refreshStatus = () => {
       localElo = readLocalProfile().ratingValue;
-      localMastered = Math.min(30, readCompletedLessonKeys().size);
     };
     refreshStatus();
     window.addEventListener('storage', refreshStatus);
@@ -103,7 +102,9 @@
           <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/'}>
             <span aria-hidden="true">⚡</span><strong class="rating-long">{displayElo === null ? 'Unranked — Take Test' : `Endgame Rating: ${displayElo}`}</strong><strong class="rating-short">{displayElo === null ? 'Take Test' : `ELO ${displayElo}`}</strong>
           </a>
-          <a class="status-pill mastery" href="/"><span aria-hidden="true">🏆</span><strong>{displayMastered}/30 Mastered</strong></a>
+          {#if masteredCount !== undefined}
+            <a class="status-pill mastery" href="/"><span aria-hidden="true">🏆</span><strong>{masteredCount}/{totalSkills} Mastered</strong></a>
+          {/if}
         </div>
       {/if}
     {:else if centerBrand}
