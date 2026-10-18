@@ -1,13 +1,10 @@
 <script lang="ts">
   import Navbar from '$lib/components/Navbar.svelte';
-  import JourneyAchievements from '$lib/components/journey/JourneyAchievements.svelte';
-  import JourneySummary from '$lib/components/journey/JourneySummary.svelte';
   import { loadStats, type ActivityResult } from '$lib/journey/activity';
   import { localYmd } from '$lib/journey/rewards';
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
-  import YourGamesSection from '$lib/components/YourGamesSection.svelte';
   import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
@@ -186,7 +183,7 @@
 
 <svelte:head>
   <title>Your Progress — ConvertChess</title>
-  <meta name="description" content="Your ConvertChess endgame journey: levels cleared, skills mastered, achievements, training streak and practice records." />
+  <meta name="description" content="Manage your ConvertChess profile, training streak, privacy and appearance preferences." />
 </svelte:head>
 
 <div class="page">
@@ -204,8 +201,6 @@
     {#if $tierState.loaded && !$isPremium}
       <SubscriptionSection />
     {/if}
-
-    <JourneySummary />
 
     <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
     <div class="hero-grid">
@@ -437,8 +432,6 @@
         </section>
       </div>
 
-    <JourneyAchievements />
-
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <section class="game-stats">
       <h2 class="gs-title">Training modes</h2>
@@ -473,8 +466,6 @@
       </div>
     </section>
     </div>
-
-    <YourGamesSection />
 
   </main>
 
@@ -565,7 +556,7 @@
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     align-items: start;
   }
