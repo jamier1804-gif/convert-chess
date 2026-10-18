@@ -9,6 +9,7 @@
   import { SITE_URL } from '$lib/siteUrl';
   import type { PublicLessonGuide } from '$lib/content/publicLessonGuides';
   import Navbar from '$lib/components/Navbar.svelte';
+  import CoachAvatar from '$lib/components/CoachAvatar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
@@ -752,6 +753,7 @@
 <div class="page">
   <Navbar
     showStreakAndProfile={true}
+    showUserStatus={false}
     mobileTitle={line?.name ?? data.lesson.title}
     mobileBackHref={journeyHref}
   />
@@ -842,7 +844,7 @@
 
         {#if isReviewing}
           <div class="coach-row">
-            <span class="coach-avatar" aria-hidden="true">♞</span>
+            <CoachAvatar />
             <div class="bubble bubble-review">
               <div class="bubble-text">
                 {#if reviewedCoachText}
@@ -868,7 +870,7 @@
           </div>
         {:else if phase === 'complete'}
           <div class="coach-row" role="status">
-            <span class="coach-avatar" aria-hidden="true">♞</span>
+            <CoachAvatar />
             <div class="bubble bubble-complete">
               <div class="bubble-text">
                 <p><strong>Boom! You’ve got the technique down. Ready to prove it against the engine?</strong></p>
@@ -887,7 +889,7 @@
           </div>
         {:else}
           <div class="coach-row">
-            <span class="coach-avatar" aria-hidden="true">♞</span>
+            <CoachAvatar />
             <div class="coach-bubble-wrap">
               <div
                 class="bubble"
@@ -944,13 +946,6 @@
                 <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Complete Learn to unlock</small></span><b>0/3</b>
               </div>
             {/if}
-          </div>
-
-          <div class="quick-grid" aria-label="Quick drills">
-            <a href="/mate-rush">Mate Rush</a>
-            <a href="/convert-it">Convert It</a>
-            <a href="/hold-the-draw">Hold the Draw</a>
-            <a href={`/levels/${journeySkill.level.id}/exam`}>Boss Challenge</a>
           </div>
 
           <div class="utility-bar" aria-label="Board controls">
@@ -1103,7 +1098,6 @@
   .lesson-name { color:#f4f2ed;font-size:1.08rem;font-weight:900;line-height:1.3;min-width:0;overflow-wrap:anywhere; }
   .lesson-progress { padding:3px 8px;border:1px solid #3c3a35;border-radius:999px;color:#aaa7a0;font-size:.7rem;font-weight:850;font-variant-numeric:tabular-nums; }
   .coach-row{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:10px}
-  .coach-avatar{display:grid;width:40px;height:40px;place-items:center;border:1px solid #44413b;border-radius:11px;background:#23211d;color:#e3c766;font-size:1.5rem}
   .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #e4e1d9;border-radius:13px;background:#f2f0e9;color:#171713;transition:background .2s,border-color .2s; }
   .bubble.bubble-wrong { background:#fff0f0;border-color:#e6b7b7; }
   .bubble.bubble-complete { background:#eef7ef;border-color:#bed9c3; }
@@ -1140,9 +1134,8 @@
 
   .mode-stack{display:flex;flex-direction:column;gap:7px}
   .mode-card{display:grid;min-height:76px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid #34332f;border-radius:12px;background:#201f1b;color:#d7d4cd;text-decoration:none}
-  .mode-card.active{border-color:#7770d4;background:#292541;box-shadow:inset 3px 0 #8c84ec}.mode-card:not(.locked):hover{border-color:#65616f}.mode-card.locked{opacity:.48}.mode-icon{font-size:1.35rem}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#c3bdff}.mode-card.mastery-ready{border-color:#8c84ec;background:#292541;box-shadow:inset 3px 0 #8c84ec,0 0 0 rgba(140,132,236,0);animation:mastery-pulse 1.7s ease-in-out infinite}.mode-card.mastery-ready b{color:#d0ccff}
-  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quick-grid a{padding:8px 7px;border:1px solid #302f2b;border-radius:8px;background:#1d1c19;color:#8f8c85;font-size:.64rem;font-weight:800;text-align:center;text-decoration:none}.quick-grid a:hover{border-color:#4a4842;color:#eee}
-  .utility-bar{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:2px}.utility-bar a,.utility-bar button{display:flex;min-width:34px;height:31px;align-items:center;justify-content:center;gap:4px;padding:0 8px;border:1px solid #34332f;border-radius:8px;background:#1c1b18;color:#9d9a93;font:inherit;font-size:.85rem;text-decoration:none;cursor:pointer}.utility-bar a:hover,.utility-bar button:hover:not(:disabled){border-color:#595650;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.56rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.2rem}.utility-bar button:last-child{margin-left:0}
+  .mode-card.active{border-color:#8b5cf6;background:#7c3aed;color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.24)}.mode-card:not(.locked):hover{border-color:#a78bfa}.mode-card.locked{opacity:.48}.mode-icon{font-size:1.35rem}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small,.mode-card.mastery-ready small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}.mode-card.mastery-ready{border-color:#34d399;background:#059669;color:#fff;box-shadow:0 0 0 rgba(52,211,153,0);animation:mastery-pulse 1.7s ease-in-out infinite}.mode-card.mastery-ready b{color:#fff}
+  .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar a,.utility-bar button{display:flex;min-width:42px;height:38px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #3d3b36;border-radius:9px;background:#1c1b18;color:#b9b6af;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar a:hover,.utility-bar button:hover:not(:disabled){border-color:#66625a;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {
     .page {
@@ -1344,7 +1337,6 @@
     .arena-panel .lesson-head { justify-content: space-between; }
     .arena-panel .lesson-name { display: block; }
     .coach-row { grid-template-columns: 40px minmax(0, 1fr); }
-    .coach-avatar { width: 40px; height: 40px; }
     .bubble,
     .bubble.bubble-review {
       border-color: #e4e1d9;
@@ -1359,6 +1351,6 @@
     .utility-bar span { display: none; }
   }
 
-  @keyframes mastery-pulse { 50% { box-shadow:inset 3px 0 #8c84ec,0 0 18px rgba(140,132,236,.28); } }
+  @keyframes mastery-pulse { 50% { box-shadow:0 0 20px rgba(52,211,153,.42); } }
   @media (prefers-reduced-motion: reduce) { .mode-card.mastery-ready { animation: none; } }
 </style>
