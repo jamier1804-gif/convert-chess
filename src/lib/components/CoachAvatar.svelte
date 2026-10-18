@@ -1,3 +1,6 @@
+<script lang="ts">
+</script>
+
 <span class="coach-avatar" aria-hidden="true">
   <svg viewBox="0 0 40 40" role="img">
     <circle cx="8" cy="10" r="2.4" />
