@@ -28,6 +28,7 @@
   /** `undefined` hides the Journey anchor; `null` shows the diagnostic CTA. */
   export let endgameElo: number | null | undefined = undefined;
   export let masteredCount: number | undefined = undefined;
+  export let showUserStatus: boolean = true;
   let localElo: number | null = null;
   let localMastered = 0;
   $: displayElo = endgameElo !== undefined ? endgameElo : localElo;
@@ -97,12 +98,14 @@
         <a href="/practice" class="nav-link home-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
         <a href="/pricing" class="nav-link" class:active={$page.url.pathname === '/pricing'} aria-current={$page.url.pathname === '/pricing' ? 'page' : undefined}>Pricing</a>
       {/if}
-      <div class="status-pills" aria-label="Endgame progress">
-        <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/journey'}>
-          <span aria-hidden="true">⚡</span><strong class="rating-long">{displayElo === null ? 'Unranked — Take Test' : `Endgame Rating: ${displayElo}`}</strong><strong class="rating-short">{displayElo === null ? 'Take Test' : `ELO ${displayElo}`}</strong>
-        </a>
-        <a class="status-pill mastery" href="/journey"><span aria-hidden="true">🏆</span><strong>{displayMastered}/30 Mastered</strong></a>
-      </div>
+      {#if showUserStatus}
+        <div class="status-pills" aria-label="Endgame progress">
+          <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/journey'}>
+            <span aria-hidden="true">⚡</span><strong class="rating-long">{displayElo === null ? 'Unranked — Take Test' : `Endgame Rating: ${displayElo}`}</strong><strong class="rating-short">{displayElo === null ? 'Take Test' : `ELO ${displayElo}`}</strong>
+          </a>
+          <a class="status-pill mastery" href="/journey"><span aria-hidden="true">🏆</span><strong>{displayMastered}/30 Mastered</strong></a>
+        </div>
+      {/if}
       <button class="profile-btn" on:click={() => goto('/profile')} aria-label="Open profile">
         <svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>

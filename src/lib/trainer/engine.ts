@@ -206,6 +206,13 @@ export function createTrainerEngine() {
     }
   }
 
+  /** Flip only the visual board. The learner's movable colour stays unchanged. */
+  function flipBoard() {
+    if (!cg) return;
+    cg.set({ orientation: cg.state.orientation === 'white' ? 'black' : 'white' });
+    requestAnimationFrame(() => cg?.redrawAll());
+  }
+
   // See analysisMode's declaration. Only affects which side(s) can be
   // dragged (syncBoard/enableUserMoves) — orientation (which side sits at
   // the bottom) is untouched, so turning this on mid-game doesn't spin
@@ -492,6 +499,7 @@ export function createTrainerEngine() {
     loadFen,
     applyMoveToGame,
     setOrientation,
+    flipBoard,
     setAnalysisMode,
     setPremoveEnabled,
     setAutoArrows,
