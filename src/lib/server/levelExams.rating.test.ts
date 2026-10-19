@@ -90,3 +90,20 @@ describe('adaptive rating test', () => {
     expect(await gradePosition(current, 0, { passed: true, reason: 'checkmate', userMoves: 1 })).toBeNull();
   });
 });
+
+describe('rating test prior', () => {
+  it('starts from the dealt tier’s difficulty, not its label', async () => {
+    const { ratingOf } = await import('./levelExams');
+    // One solve and one miss at the 1200 tier (difficulty 1100) is perfectly
+    // balanced, so the result is wherever the prior started.
+    const exam = {
+      level: 1200 as const,
+      positions: [{ id: 'a', skillId: 'square' }, { id: 'b', skillId: 'square' }],
+      results: {
+        '0': { passed: true, reason: 'promoted', userMoves: 5 },
+        '1': { passed: false, reason: 'move_cap', userMoves: 5 },
+      },
+    } as Parameters<typeof ratingOf>[0];
+    expect(ratingOf(exam)).toBe(1100);
+  });
+});

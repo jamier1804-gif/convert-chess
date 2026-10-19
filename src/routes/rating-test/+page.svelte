@@ -44,11 +44,37 @@
     heading?.focus();
   }
 
+  // The test in progress, so a reload picks it up instead of spending
+  // another daily attempt on a fresh one.
+  const storageKey = 'cc-rating-test-session';
+
+  function remember(id: string | null) {
+    try { if (id) localStorage.setItem(storageKey, id); else localStorage.removeItem(storageKey); } catch { /* optional */ }
+  }
+
+  /** True if an unfinished test was found and is now playing. */
+  async function resume(): Promise<boolean> {
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(storageKey); } catch { /* optional */ }
+    if (!saved) return false;
+    const response = await authedFetch(`/api/levels/exam/${saved}`, { cache: 'no-store' }).catch(() => null);
+    if (!response?.ok) { remember(null); return false; }
+    const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean };
+    if (body.finished || !body.positions.length) { remember(null); return false; }
+    sessionId = saved;
+    positions = body.positions;
+    results = body.results;
+    rating = null;
+    phase = 'playing';
+    return true;
+  }
+
   async function prepare() {
     const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
     estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, ratingValue: profile.ratingValue });
     startRating = estimate?.elo ?? ratingPrior(profile.ratingValue).mean;
     previous = estimate && !estimate.fromRating ? estimate.elo : latestEstimate();
+    if (await resume()) return;
     void show('intro');
   }
 
@@ -69,6 +95,7 @@
     }
     const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
     sessionId = body.sessionId;
+    remember(sessionId);
     positions = body.positions;
     results = positions.map(() => null);
     rating = null;
@@ -79,6 +106,7 @@
   function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[]; rating: number | null }>) {
     results = event.detail.results;
     rating = event.detail.rating;
+    remember(null);
     if (rating !== null) recordEstimate(rating);
     track('rating_test_finished', { rating, solved: results.filter((r) => r?.passed).length });
     if (sessionId) void recordActivity({ kind: 'session', sessionId });
@@ -180,8 +208,9 @@
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'unavailable'}
           <h1 bind:this={heading} tabindex="-1">The test stopped working</h1>
-          <p>We couldn’t reach the server. Your answers so far are saved; try again in a minute.</p>
-          <a class="primary link" href="/">Back to the journey</a>
+          <p>We couldn’t reach the server. Your answers so far are saved; try again in a minute and you’ll pick up where you left off.</p>
+          <button class="primary" on:click={() => location.reload()}>Try again</button>
+          <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${rating}` : 'Test complete'}</h1>

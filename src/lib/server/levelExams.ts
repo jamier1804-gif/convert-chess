@@ -138,8 +138,12 @@ export async function startSession(
   return { exam: inserted.data, positions };
 }
 
-/** The rating prior a test was started with: the row's level is the tier nearest the player's estimate then. */
-const testPrior = (exam: Pick<ExamRow, 'level'>): RatingPrior => ({ mean: exam.level, sd: 250 });
+/**
+ * The rating prior a test was started with. The row's level is the tier
+ * whose difficulty was nearest the player's estimate then, so that
+ * difficulty (not the tier label, 100 higher) is the best stored guess.
+ */
+const testPrior = (exam: Pick<ExamRow, 'level'>): RatingPrior => ({ mean: difficultyOf(exam.level), sd: 250 });
 
 /** One fresh position for a slot, never one already in this test. */
 async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent: ReadonlySet<string>): Promise<PracticePositionRow> {
