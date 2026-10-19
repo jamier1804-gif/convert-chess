@@ -53,7 +53,7 @@ export const EXAM_SIZE = 10;
 export const EXAM_PASS_MARK = 8;
 
 export const LEVEL_DISCLAIMER =
-  'ConvertChess ELO stages are curriculum milestones, not an official FIDE, Lichess or Chess.com rating.';
+  'ConvertChess Elo stages are curriculum milestones, not an official FIDE, Lichess or Chess.com rating.';
 
 const lesson = (courseId: string, lessonId: string): LessonRef => ({ courseId, lessonId });
 
@@ -61,17 +61,17 @@ export const LEVELS: readonly Level[] = [
   {
     id: 1000,
     label: '1000',
-    name: 'Essential mates',
+    name: 'Essential Mates',
     summary: 'Checkmate with a queen or a rook, and finish the job without stalemating.',
     tagline: 'Finish off a lone king cleanly, every time.',
-    challengeName: 'The Checkmate Challenge',
+    challengeName: 'Checkmate Final Challenge',
     examPitch: 'Prove you can finish off a lone king.',
     skills: [
-      { id: 'queen-mate', name: 'Queen checkmate', glyph: 'Q', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')], examTheme: 'queen-mate' },
-      { id: 'rook-mate', name: 'Rook checkmate', glyph: 'R', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')], examTheme: 'rook-mate' },
+      { id: 'queen-mate', name: 'Queen Checkmate', glyph: 'Q', lessons: [lesson('basic-checkmates', 'queen-shrink-the-box')], examTheme: 'queen-mate' },
+      { id: 'rook-mate', name: 'Rook Checkmate', glyph: 'R', lessons: [lesson('basic-checkmates', 'rook-build-the-barrier')], examTheme: 'rook-mate' },
       {
         id: 'ladder-mates',
-        name: 'Ladder mates', glyph: 'R',
+        name: 'The Ladder Mate', glyph: 'R',
         lessons: [lesson('basic-checkmates', 'two-rook-ladder'), lesson('basic-checkmates', 'queen-rook-ladder')],
         examTheme: 'ladder-mate',
       },
@@ -81,41 +81,41 @@ export const LEVELS: readonly Level[] = [
   {
     id: 1200,
     label: '1200',
-    name: 'King and pawn fundamentals',
+    name: 'King and Pawn Fundamentals',
     summary: 'The rule of the square, opposition and walking a passed pawn home.',
     tagline: 'Count races, win the opposition, and walk a pawn home.',
-    challengeName: 'The Pawn Challenge',
+    challengeName: 'Pawn Final Challenge',
     examPitch: 'Prove your king and pawn fundamentals.',
     skills: [
-      { id: 'square', name: 'Rule of the square', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
+      { id: 'square', name: 'The Rule of the Square', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')], examTheme: 'square' },
       {
         id: 'opposition',
-        name: 'Opposition', glyph: 'K',
+        name: 'The Opposition', glyph: 'K',
         lessons: [lesson('pawn-endgame-fundamentals', 'opposition-white-to-move'), lesson('pawn-endgame-fundamentals', 'distant-opposition-1')],
         examTheme: 'opposition',
       },
       {
         id: 'passed-pawns',
-        name: 'Passed pawns', glyph: 'P',
+        name: 'Passed Pawns', glyph: 'P',
         lessons: [lesson('pawn-endgame-fundamentals', 'promoting-passed-pawn-1'), lesson('pawn-endgame-fundamentals', 'creating-passed-pawn-1')],
         examTheme: 'passed-pawn',
       },
-      { id: 'pawn-race', name: 'Pawn races', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')], examTheme: 'pawn-race' },
+      { id: 'pawn-race', name: 'Pawn Races', glyph: 'P', lessons: [lesson('pawn-endgame-fundamentals', 'pawn-race-1')], examTheme: 'pawn-race' },
     ],
     examLive: true,
   },
   {
     id: 1400,
     label: '1400',
-    name: 'Winning and drawing technique',
+    name: 'Winning and Drawing Technique',
     summary: 'Harder pawn endings, active king play, the classic draws, and queen against pawn.',
     tagline: 'Win tricky pawn endings and save difficult positions.',
-    challengeName: 'The Technique Challenge',
+    challengeName: 'Technique Final Challenge',
     examPitch: 'Prove you can win, and save, the tricky pawn endings.',
     skills: [
       {
         id: 'kp-draws',
-        name: 'King and pawn draws', glyph: 'K',
+        name: 'King and Pawn Draws', glyph: 'K',
         lessons: [
           lesson('advanced-pawn-endgames', 'pawn-draws-1'),
           lesson('advanced-pawn-endgames', 'rook-pawn-draws-1'),
@@ -125,7 +125,7 @@ export const LEVELS: readonly Level[] = [
       },
       {
         id: 'king-manoeuvres',
-        name: 'King manoeuvres', glyph: 'K',
+        name: 'King Manoeuvres', glyph: 'K',
         lessons: [
           lesson('advanced-pawn-endgames', 'outflank-round-1'),
           lesson('advanced-pawn-endgames', 'shoulder-check-1'),
@@ -135,7 +135,7 @@ export const LEVELS: readonly Level[] = [
       },
       {
         id: 'pawn-play',
-        name: 'Breakthroughs and passers', glyph: 'P',
+        name: 'Pawn Breakthroughs', glyph: 'P',
         lessons: [
           lesson('pawn-endgame-fundamentals', 'pawn-breakthroughs'),
           lesson('advanced-pawn-endgames', 'connected-pawns-1'),
@@ -144,24 +144,24 @@ export const LEVELS: readonly Level[] = [
         ],
         examTheme: 'pawn-majority',
       },
-      { id: 'queen-vs-pawn', name: 'Queen against pawn', glyph: 'Q', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
+      { id: 'queen-vs-pawn', name: 'Queen vs. Pawn', glyph: 'Q', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
     ],
     examLive: true,
   },
   {
     id: 1600,
     label: '1600',
-    name: 'Rook endgame mastery',
+    name: 'Rook Endgame Mastery',
     summary: 'Win the Lucena, hold the Philidor, and keep your rook active.',
     tagline: 'The two positions every rook ending comes back to.',
-    challengeName: 'The Rook Challenge',
+    challengeName: 'Rook Final Challenge',
     examPitch: 'Prove your rook endgame technique.',
     skills: [
-      { id: 'lucena', name: 'Lucena: building the bridge', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-lucena-1')], examTheme: 'lucena' },
-      { id: 'philidor', name: 'Philidor: the third-rank defence', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-philidor-1')], examTheme: 'philidor' },
+      { id: 'lucena', name: 'The Lucena Position', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-lucena-1')], examTheme: 'lucena' },
+      { id: 'philidor', name: 'The Philidor Defence', glyph: 'R', lessons: [lesson('rook-endgames', 'rook-philidor-1')], examTheme: 'philidor' },
       {
         id: 'rook-activity',
-        name: 'Rook activity', glyph: 'R',
+        name: 'Rook Activity', glyph: 'R',
         lessons: [lesson('rook-endgames', 'rook-passive-1'), lesson('rook-endgames', 'rook-seventh-1')],
       },
     ],
@@ -170,16 +170,16 @@ export const LEVELS: readonly Level[] = [
   {
     id: 1800,
     label: '1800',
-    name: 'Advanced conversion',
+    name: 'Advanced Conversion',
     summary: 'Corresponding squares and the queen-against-pawn endings that are draws.',
     tagline: 'Precise king play and the exceptions that save half a point.',
-    challengeName: 'The Precision Challenge',
+    challengeName: 'Precision Final Challenge',
     examPitch: 'Prove your precision in advanced endings.',
     skills: [
-      { id: 'corresponding-squares', name: 'Corresponding squares', glyph: 'K', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
+      { id: 'corresponding-squares', name: 'Corresponding Squares', glyph: 'K', lessons: [lesson('advanced-pawn-endgames', 'corresponding-squares-1')], examTheme: 'corresponding-squares' },
       {
         id: 'queen-vs-pawn-draws',
-        name: 'Queen against rook and bishop pawns', glyph: 'Q',
+        name: 'Queen vs. Rook and Bishop Pawns', glyph: 'Q',
         lessons: [lesson('queen-vs-pawn-endgames', 'queen-rook-pawn-1'), lesson('queen-vs-pawn-endgames', 'queen-bishop-pawn-1')],
         examTheme: 'queen-vs-pawn-draw',
       },
@@ -189,10 +189,10 @@ export const LEVELS: readonly Level[] = [
   {
     id: 2000,
     label: '2000+',
-    name: 'Expert technique',
+    name: 'Expert Technique',
     summary: 'Complex defensive resources and demanding technical conversions.',
     tagline: 'Expert technique is being built. Clear Level 1800 in the meantime.',
-    challengeName: 'The Expert Challenge',
+    challengeName: 'Expert Final Challenge',
     examPitch: 'Prove expert technique.',
     skills: [],
     examLive: false,

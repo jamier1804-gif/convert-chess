@@ -1,7 +1,7 @@
 export const ENDGAME_LESSON_COUNT = 28;
 
 export const PREMIUM_BENEFITS = [
-  'Unlimited runs in every practice mode',
+  'Unlimited runs in every Arcade game',
   `Access to all ${ENDGAME_LESSON_COUNT} endgame lessons`,
   'Personalised training based on your games',
 ] as const;

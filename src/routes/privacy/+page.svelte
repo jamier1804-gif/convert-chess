@@ -20,7 +20,7 @@
 </svelte:head>
 
 <div class="page">
-  <Navbar backHref="/" backLabel="Home" centerBrand={true} sticky={true} />
+  <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content">
     <header class="page-head">

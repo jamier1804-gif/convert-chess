@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import { authedFetch } from '$lib/authedFetch';
-  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { authLoading } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { recordActivity, type ActivityResult } from '$lib/journey/activity';
@@ -12,7 +12,6 @@
   import { MASTERY_RULES } from '$lib/journey/config';
   import { SKILL_STATE_LABEL, skillStatus, type SkillStatus } from '$lib/journey/mastery';
   import type { ExamPositionResult } from '$lib/exam';
-  import { SKILL_SESSION_SIZE } from '$lib/limits';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -20,18 +19,31 @@
     lessons: { title: string; href: string }[];
   };
 
-  type Phase = 'intro' | 'starting' | 'playing' | 'summary' | 'unavailable';
-  let phase: Phase = 'intro';
+  // No intro card: the test is opened from the lesson's "Mastery Test" card,
+  // so it deals positions straight away. 'failed' shows why it couldn't start.
+  type Phase = 'starting' | 'failed' | 'playing' | 'summary' | 'unavailable';
+  let phase: Phase = 'starting';
   let sessionId: string | null = null;
   let positions: SessionPosition[] = [];
   let results: (ExamPositionResult | null)[] = [];
   let reward: ActivityResult | null = null;
   let status: SkillStatus | null = null;
   let error = '';
+  /** The daily allowance is used up, so retrying today can't help. */
+  let limitReached = false;
   let heading: HTMLHeadingElement;
 
   $: solved = results.filter((result) => result?.passed).length;
   $: journeyHref = `/#chapter-${data.level.id}`;
+  $: lessonHref = data.lessons[0]?.href ?? journeyHref;
+
+  // Wait for auth so a signed-in player's session is credited to them.
+  let autoStarted = false;
+  onMount(() => authLoading.subscribe((loading) => {
+    if (loading || autoStarted || !data.skill.practisable) return;
+    autoStarted = true;
+    void start();
+  }));
 
   async function show(next: Phase) {
     phase = next;
@@ -48,10 +60,11 @@
     }).catch(() => null);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      error = body?.error === 'skill_sessions_used'
-        ? `You’ve used today’s ${body.limit} free practice sessions. Premium practises without a daily limit; or come back tomorrow.`
+      limitReached = body?.error === 'skill_sessions_used';
+      error = limitReached
+        ? `You’ve used today’s ${body.limit} free Mastery Tests. Premium practises without a daily limit; or come back tomorrow.`
         : 'Practice couldn’t start just now. Please try again in a minute.';
-      phase = 'intro';
+      void show('failed');
       return;
     }
     const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
@@ -90,7 +103,7 @@
       {sessionId}
       {positions}
       {results}
-      title={`Mastery Challenge · ${data.skill.name}`}
+      title={`Mastery Test · ${data.skill.name}`}
       skillName={() => data.skill.name}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
@@ -98,19 +111,19 @@
   {:else}
     <main class="wrap">
       <section class="card">
-        <span class="eyebrow">Level {data.level.label} · {data.level.name}</span>
+        <span class="eyebrow">{data.level.label} Elo · {data.level.name}</span>
         {#if !data.skill.practisable}
           <h1 bind:this={heading} tabindex="-1">{data.skill.name}</h1>
           <p>Graded practice positions for this skill are still being built and checked against the tablebase, so it can’t be proved yet. Its lessons are ready:</p>
           <ul class="lessons">{#each data.lessons as lesson}<li><a href={lesson.href}>{lesson.title} →</a></li>{/each}</ul>
           <a class="primary link" href={journeyHref}>Back to the journey</a>
-        {:else if phase === 'intro' || phase === 'starting'}
-          <h1 bind:this={heading} tabindex="-1">Mastery Challenge: {data.skill.name}</h1>
-          <p>{SKILL_SESSION_SIZE} positions against an opponent that never makes a mistake. Every different position you solve counts towards mastering the skill ({MASTERY_RULES.distinctPositionsToMaster} to master).</p>
-          {#if error}<p class="error" role="alert">{error}</p>{/if}
-          <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing positions…' : 'Start'}</button>
-          {#if data.lessons.length}<a class="secondary link" href={data.lessons[0].href}>Review the lesson first</a>{/if}
-          {#if !$currentUser}<p class="guest">Sign in to keep your progress on every device. <button class="inline" on:click={() => showSignInModal()}>Sign in</button></p>{/if}
+        {:else if phase === 'starting'}
+          <p class="dealing" role="status">Dealing positions…</p>
+        {:else if phase === 'failed'}
+          <h1 bind:this={heading} tabindex="-1">Mastery Test: {data.skill.name}</h1>
+          <p class="error" role="alert">{error}</p>
+          {#if !limitReached}<button class="primary" on:click={start}>Try again</button>{/if}
+          <a class={limitReached ? 'primary link' : 'secondary link'} href={lessonHref}>Back to the lesson</a>
         {:else if phase === 'unavailable'}
           <h1 bind:this={heading} tabindex="-1">Practice isn’t available right now</h1>
           <p>We couldn’t reach the server. Nothing was lost; try again in a minute.</p>
@@ -138,6 +151,7 @@
           {/if}
           <a class="primary link" href={journeyHref}>Continue journey</a>
           <button class="secondary" on:click={start}>Practise again</button>
+          <a class="secondary link" href={lessonHref}>Back to the lesson</a>
         {/if}
       </section>
     </main>
@@ -154,8 +168,7 @@
   .lessons { margin: 0; padding-left: 18px; }
   .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
   .error { color: #f98b8b; }
-  .guest { color: #82d99a; font-size: .86rem; }
-  .inline { padding: 0; border: 0; background: none; color: #62db84; font: inherit; font-weight: 900; text-decoration: underline; cursor: pointer; }
+  .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
   .chips { display: flex; gap: 6px; }
   .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
   .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }

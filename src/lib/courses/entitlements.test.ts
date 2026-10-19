@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { FREE_LESSONS_PER_TRACK, freeLessonKeys, freeLessonsInOrder, isFreeLesson, remainingFreeLessons } from './entitlements';
+import { LEVELS } from '$lib/levels';
+import { FREE_LESSONS_PER_TIER, freeLessonKeys, freeLessonsInOrder, isFreeLesson, remainingFreeLessons } from './entitlements';
 import type { TracksFile } from './types';
 
 const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8')) as TracksFile;
@@ -8,25 +9,29 @@ const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8')) as
 describe('lesson entitlements', () => {
   const free = freeLessonKeys(tracks);
 
-  it('frees the first two lessons of every homepage section', () => {
-    expect(free.size).toBe(tracks.tracks.length * FREE_LESSONS_PER_TRACK);
-    for (const track of tracks.tracks) {
-      const lessons = track.courses.flatMap((c) => (c.available ? (c.levels ?? []).map((l) => [c.id, l.id] as const) : []));
-      lessons.forEach(([courseId, lineId], i) => {
-        expect(isFreeLesson(free, courseId, lineId)).toBe(i < FREE_LESSONS_PER_TRACK);
+  const tiersWithLessons = LEVELS.filter((level) => level.skills.some((skill) => skill.lessons.length));
+
+  it('frees the first two lessons of every Journey tier', () => {
+    expect(free.size).toBe(tiersWithLessons.length * FREE_LESSONS_PER_TIER);
+    for (const level of tiersWithLessons) {
+      const lessons = [...new Set(level.skills.flatMap((s) => s.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))];
+      lessons.forEach((key, i) => {
+        const [courseId, lineId] = key.split(':');
+        expect(isFreeLesson(free, courseId, lineId), key).toBe(i < FREE_LESSONS_PER_TIER);
       });
     }
   });
 
-  it('follows the section, not the course, when a section has several courses', () => {
-    expect(isFreeLesson(free, 'queen-vs-pawn-endgames', 'queen-pawn-1')).toBe(true);
-    expect(isFreeLesson(free, 'queen-vs-pawn-endgames', 'queen-rook-pawn-1')).toBe(true);
+  it('opens the lessons a new player sees first in each tier', () => {
+    expect(isFreeLesson(free, 'basic-checkmates', 'queen-shrink-the-box')).toBe(true);
+    expect(isFreeLesson(free, 'basic-checkmates', 'rook-build-the-barrier')).toBe(true);
+    expect(isFreeLesson(free, 'rook-endgames', 'rook-lucena-1')).toBe(true);
     expect(isFreeLesson(free, 'rook-endgames', 'rook-passive-1')).toBe(false);
   });
 
   it('lists the free lessons left after the ones already finished', () => {
     const all = freeLessonsInOrder(tracks);
-    expect(all).toHaveLength(tracks.tracks.length * FREE_LESSONS_PER_TRACK);
+    expect(all).toHaveLength(tiersWithLessons.length * FREE_LESSONS_PER_TIER);
     const [first, second, third] = all;
     const left = remainingFreeLessons(
       tracks,

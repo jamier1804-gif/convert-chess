@@ -107,7 +107,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const intro = weak
     ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free ${lesson.title} lesson. It takes about five minutes.`
     : `A good first step is the free ${lesson.title} lesson. It takes about five minutes.`;
-  const allowance = 'Your free account includes 3 games a day in each practice mode and the first two lessons in every section, and your stats are saved on any device.';
+  const allowance = 'Your free account includes 3 runs a day in each Arcade game and the first two lessons in every Elo tier, and your stats are saved on any device.';
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
     text: `Thanks for signing up to ConvertChess.

@@ -11,10 +11,10 @@ interface SitemapEntry {
 
 const CORE_PAGES: SitemapEntry[] = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
-  { path: '/levels', changefreq: 'weekly', priority: '0.9' },
   { path: '/arcade', changefreq: 'monthly', priority: '0.7' },
   { path: '/pricing', changefreq: 'monthly', priority: '0.8' },
   { path: '/how-it-works', changefreq: 'monthly', priority: '0.7' },
+  { path: '/rating-test', changefreq: 'monthly', priority: '0.8' },
   { path: '/mate-rush', changefreq: 'monthly', priority: '0.8' },
   { path: '/endgame-rush/mixed', changefreq: 'monthly', priority: '0.8' },
   { path: '/convert-it', changefreq: 'monthly', priority: '0.8' },

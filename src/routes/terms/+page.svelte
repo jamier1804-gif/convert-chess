@@ -10,7 +10,7 @@
 </svelte:head>
 
 <div class="page">
-  <Navbar backHref="/" backLabel="Home" centerBrand={true} sticky={true} />
+  <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content">
     <header class="page-head">
@@ -38,7 +38,7 @@
       <h2>The service</h2>
       <p>
         ConvertChess is an endgame chess training app: guided courses, tests, and arcade-style
-        pressure-training modes. For signed-in users, we analyse your accuracy across your
+        Arcade games. For signed-in users, we analyse your accuracy across your
         ConvertChess training activity to identify recurring endgame weaknesses and recommend
         what to train next. Free and Premium tiers are described on the
         <a href="/pricing">pricing page</a>.

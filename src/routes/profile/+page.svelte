@@ -5,6 +5,7 @@
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
+  import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
   import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
@@ -47,6 +48,8 @@
     key: g.key, name: g.name, route: g.route, accent: g.accent, icon: g.icon, played: false, tiles: [],
   }));
 
+
+  $: playedCards = gameCards.filter((g) => g.played);
 
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
@@ -310,7 +313,7 @@
               {:else if !training}&nbsp;
               {:else if training.activeToday}Trained today · {training.xp} XP · best {training.longest} days
               {:else if training.current > 0}Train today to keep it going · {training.xp} XP
-              {:else}Finish a lesson, workout or run to start one{/if}
+              {:else}Finish a lesson or an Arcade run to start one{/if}
             </span>
           </div>
         </div>
@@ -432,12 +435,17 @@
         </section>
       </div>
 
+    <!-- ── ENDGAME ELO ─────────────────────────────────────────────────────── -->
+    <EloProgressSection />
+
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
+    <!-- Only games actually played: the Arcade page is where you pick one. -->
+    {#if playedCards.length}
     <section class="game-stats">
-      <h2 class="gs-title">Training modes</h2>
-      <p class="gs-intro">Personal bests and trends from free practice. Choose a mode for details.</p>
+      <h2 class="gs-title">Your Arcade bests</h2>
+      <p class="gs-intro">Personal bests and trends. Choose a game for details.</p>
       <div class="gs-grid">
-        {#each gameCards as g (g.key)}
+        {#each playedCards as g (g.key)}
           <a class="gs-card" href={g.played ? `/profile/stats/${g.key}` : g.route} style="--accent: {g.accent}">
             <div class="gs-head">
               <div class="gs-icon">
@@ -465,6 +473,7 @@
         {/each}
       </div>
     </section>
+    {/if}
     </div>
 
   </main>

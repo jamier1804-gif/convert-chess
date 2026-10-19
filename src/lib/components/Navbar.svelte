@@ -1,10 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { onMount } from 'svelte';
   import { page } from '$app/stores';
-  import { isJourneyPath, isPracticePath } from '$lib/navSections';
-  import { readLocalProfile } from '$lib/journey/profileStore';
-  import { LEVELS } from '$lib/levels';
+  import { isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -25,33 +22,16 @@
   // on every other page that doesn't pass these, nothing changes.
   export let mobileTitle: string | null = null;
   export let mobileBackHref: string | null = null;
-  /** `undefined` hides the Journey anchor; `null` shows the diagnostic CTA. */
-  export let endgameElo: number | null | undefined = undefined;
-  /** Mastered journey skills. Only callers that know real mastery pass it; otherwise the pill is hidden. */
-  export let masteredCount: number | undefined = undefined;
-  const totalSkills = LEVELS.reduce((sum, level) => sum + level.skills.length, 0);
-  export let showUserStatus: boolean = true;
-  let localElo: number | null = null;
-  $: displayElo = endgameElo !== undefined ? endgameElo : localElo;
+  // The phone tab bar already carries Journey/Arcade/Leaderboards/Profile on hub pages.
+  $: tabBarShown = showsTabBar($page.url.pathname);
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
+  $: onLeaderboard = isLeaderboardPath($page.url.pathname);
 
-  onMount(() => {
-    const refreshStatus = () => {
-      localElo = readLocalProfile().ratingValue;
-    };
-    refreshStatus();
-    window.addEventListener('storage', refreshStatus);
-    window.addEventListener('cc-progress-synced', refreshStatus);
-    return () => {
-      window.removeEventListener('storage', refreshStatus);
-      window.removeEventListener('cc-progress-synced', refreshStatus);
-    };
-  });
 </script>
 
-<nav class="navbar" class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile} class:navbar-has-elo={showStreakAndProfile}>
+<nav class="navbar" class:navbar-tabbar={tabBarShown} class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile}>
   <!-- Left -->
   <div class="nav-left">
     {#if centerBrand}
@@ -92,20 +72,18 @@
         {backLabel}
       </a>
     {:else if showStreakAndProfile}
+      {#if inGame}
+        <!-- Runs hide the site links to keep focus; this is the way out. -->
+        <a href="/arcade" class="back-btn exit-btn" aria-label="Exit to the Arcade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          Exit
+        </a>
+      {/if}
       {#if !inGame}
         <a href="/" class="nav-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
         <a href="/arcade" class="nav-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
+        <a href="/leaderboard" class="nav-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined}>Leaderboards</a>
         <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
-      {/if}
-      {#if showUserStatus}
-        <div class="status-pills" aria-label="Endgame progress">
-          <a class="status-pill rating" class:unranked={displayElo === null} href={displayElo === null ? '/onboarding' : '/'}>
-            <span aria-hidden="true">⚡</span><strong class="rating-long">{displayElo === null ? 'Unranked — Take Test' : `Endgame Rating: ${displayElo}`}</strong><strong class="rating-short">{displayElo === null ? 'Take Test' : `ELO ${displayElo}`}</strong>
-          </a>
-          {#if masteredCount !== undefined}
-            <a class="status-pill mastery" href="/"><span aria-hidden="true">🏆</span><strong>{masteredCount}/{totalSkills} Mastered</strong></a>
-          {/if}
-        </div>
       {/if}
     {:else if centerBrand}
       <!-- Spacer to balance the back button -->
@@ -216,6 +194,7 @@
 
   /* Text nav links (Arcade / Learn) */
   .nav-link {
+    position: relative;
     color: #aaa;
     font-size: 0.9rem;
     font-weight: 700;
@@ -225,15 +204,8 @@
   }
   .nav-link:hover { color: #fff; }
   .nav-link.active { color: #f2f0ec; }
-  .nav-link.active::after { content: ''; display: block; height: 2px; margin-top: 5px; border-radius: 999px; background: #43c76a; }
+  .nav-link.active::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: -3px; height: 2px; border-radius: 999px; background: #44cc44; box-shadow: 0 0 8px rgba(68, 204, 68, .7); }
 
-  .status-pills { display: flex; align-items: center; gap: 7px; }
-  .status-pill { display:flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid #355b3e;border-radius:999px;background:#142018;color:#9aefae;text-decoration:none;white-space:nowrap; }
-  .status-pill strong{font-size:.68rem;font-weight:900;font-variant-numeric:tabular-nums}
-  .rating-short{display:none}
-  .status-pill:hover{border-color:#54a667;background:#18281d}
-  .status-pill.unranked{border-color:#6a5729;background:#221c0f;color:#f0ce69}
-  .status-pill.mastery{border-color:#605126;background:#211c10;color:#ead06c}
 
   /* Profile button */
   .profile-btn {
@@ -284,18 +256,13 @@
     .profile-btn { width: 38px; height: 38px; }
     .nav-right { gap: 8px; }
     .brand-link { gap: 8px; }
-    .status-pill{padding:6px 8px}.status-pill strong{font-size:.62rem}.status-pill span{display:none}.rating-long{display:none}.rating-short{display:inline}
     .navbar.navbar-has-compact { display: none; }
+    .navbar-tabbar .nav-link { display: none; }
     .navbar-compact-mobile { display: flex; }
   }
   @media (max-width: 400px) {
     .brand-text { font-size: 1.12rem; }
     .logo-frame { width: 28px; height: 28px; }
     .brand-link { gap: 4px; }
-    .navbar-has-elo .brand-text{display:none}
-    .status-pill.mastery{display:none}
-  }
-  @media (max-width: 340px) {
-    .status-pills { display: none; }
   }
 </style>

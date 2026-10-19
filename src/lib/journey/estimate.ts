@@ -1,0 +1,146 @@
+import type { ExamRecord } from './journey';
+import type { SkillEvidence } from './mastery';
+import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MIN, type RatedResult } from './rating';
+
+/**
+ * The player's estimated endgame Elo, from every server-graded position
+ * they've played, using the same model as the Endgame Rating Test
+ * (see rating.ts). Rating-test positions count fully; Mastery Test and
+ * placement positions count half, because you know which technique is
+ * coming. Only the latest result per position counts, and only the most
+ * recent RECENT_POSITIONS, so the estimate follows current form.
+ *
+ * The self-reported onboarding rating is only the starting guess (the
+ * prior). An old Final Challenge pass still counts: the estimate never
+ * drops below a tier the player passed one for.
+ */
+
+export const ESTIMATE_FLOOR = RATING_MIN;
+const RECENT_POSITIONS = 60;
+const WEIGHT: Record<SkillEvidence['source'], number> = { rating: 1, exam: 1, practice: 0.5 };
+
+export interface EndgameEstimate {
+  /** Rounded to the nearest 10. */
+  elo: number;
+  /** Plus or minus, rounded to the nearest 10. */
+  margin: number;
+  /** Distinct graded positions behind the estimate. */
+  positions: number;
+  /** True while the estimate leans on the self-reported rating. */
+  fromRating: boolean;
+  confidence: 'rough' | 'fair' | 'solid';
+  /** When the player last finished a rating test position, if ever. */
+  lastTestAt: string | null;
+}
+
+export interface EstimateInputs {
+  evidence: readonly SkillEvidence[];
+  /** Final Challenge results from before the rating test replaced them. */
+  exams: ReadonlyMap<number, ExamRecord>;
+  /** Self-reported rating from onboarding, if any. */
+  ratingValue: number | null;
+}
+
+const round10 = (n: number) => Math.round(n / 10) * 10;
+
+/** Null when there's nothing to go on: no graded positions, no passed challenge, no rating. */
+export function estimateEndgameElo(inputs: EstimateInputs): EndgameEstimate | null {
+  const latest = new Map<string, SkillEvidence>();
+  for (const item of inputs.evidence) {
+    const seen = latest.get(item.positionId);
+    if (!seen || item.at > seen.at) latest.set(item.positionId, item);
+  }
+  const recent = [...latest.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT_POSITIONS);
+  const results: RatedResult[] = recent.flatMap((item) => {
+    const tier = tierOfSkill(item.skillId);
+    return tier ? [{ difficulty: difficultyOf(tier), passed: item.passed, weight: WEIGHT[item.source] ?? 0.5 }] : [];
+  });
+  const legacyFloor = Math.max(0, ...[...inputs.exams].filter(([, record]) => record.passed).map(([level]) => level));
+  if (!results.length && !legacyFloor && inputs.ratingValue == null) return null;
+
+  const fit = fitRating(results, ratingPrior(inputs.ratingValue));
+  // With no graded positions the prior is the whole story, so don't cap it.
+  const shown = results.length ? capRating(fit.rating, results) : fit.rating;
+  const elo = round10(Math.max(shown, legacyFloor, ESTIMATE_FLOOR));
+  const totalWeight = results.reduce((sum, result) => sum + result.weight, 0);
+  const lastTestAt = recent.find((item) => item.source === 'rating')?.at ?? null;
+  return {
+    elo,
+    margin: Math.max(30, round10(fit.sd)),
+    positions: results.length,
+    fromRating: inputs.ratingValue != null && totalWeight < 4,
+    confidence: fit.sd <= 70 ? 'solid' : fit.sd <= 130 ? 'fair' : 'rough',
+    lastTestAt,
+  };
+}
+
+export interface EstimatePoint {
+  /** UTC day, YYYY-MM-DD. */
+  date: string;
+  elo: number;
+  margin: number;
+  /** A rating test was taken that day. */
+  tested: boolean;
+}
+
+/**
+ * The estimate as it stood at the end of each day the player was graded on
+ * something: the same calculation as estimateEndgameElo, replayed over the
+ * evidence they had by then. Built from server-graded positions, so it's
+ * the same on every device.
+ */
+export function estimateHistory(inputs: EstimateInputs): EstimatePoint[] {
+  const days = [...new Set(inputs.evidence.map((item) => item.at.slice(0, 10)))].sort();
+  return days.flatMap((date) => {
+    const upTo = inputs.evidence.filter((item) => item.at.slice(0, 10) <= date);
+    const estimate = estimateEndgameElo({ ...inputs, evidence: upTo });
+    if (!estimate) return [];
+    const tested = inputs.evidence.some((item) => item.source === 'rating' && item.at.slice(0, 10) === date);
+    return [{ date, elo: estimate.elo, margin: estimate.margin, tested }];
+  });
+}
+
+/** Change over the last `days` days: today's estimate against the last point before the window. */
+export function historyChange(history: readonly EstimatePoint[], now = new Date(), days = 7): number | null {
+  if (history.length < 2) return null;
+  const cutoff = new Date(now.getTime() - days * 86_400_000).toISOString().slice(0, 10);
+  const baseline = [...history].reverse().find((point) => point.date < cutoff) ?? history[0];
+  const change = history.at(-1)!.elo - baseline.elo;
+  return change === 0 ? null : change;
+}
+
+export interface EloGain { skillId: string; gain: number }
+
+/**
+ * How much the estimate would rise if the player mastered each skill: the
+ * estimate recomputed as if they'd passed its Mastery Test (three fresh
+ * positions). Skills that wouldn't move it are left out; biggest first.
+ */
+export function eloGains(inputs: EstimateInputs, skillIds: readonly string[], now = new Date()): EloGain[] {
+  const base = estimateEndgameElo(inputs)?.elo ?? ESTIMATE_FLOOR;
+  const at = now.toISOString();
+  return skillIds.flatMap((skillId) => {
+    const proof = [1, 2, 3].map((n): SkillEvidence => ({ skillId, positionId: `what-if:${skillId}:${n}`, passed: true, at, source: 'practice' }));
+    const after = estimateEndgameElo({ ...inputs, evidence: [...inputs.evidence, ...proof] })?.elo ?? base;
+    return after > base ? [{ skillId, gain: after - base }] : [];
+  }).sort((a, b) => b.gain - a.gain);
+}
+
+export interface SkillRecord { skillId: string; solved: number; attempted: number }
+
+/** Per skill: distinct positions solved out of those attempted (latest result per position). */
+export function skillRecords(evidence: readonly SkillEvidence[]): Map<string, SkillRecord> {
+  const latest = new Map<string, SkillEvidence>();
+  for (const item of evidence) {
+    const seen = latest.get(item.positionId);
+    if (!seen || item.at > seen.at) latest.set(item.positionId, item);
+  }
+  const out = new Map<string, SkillRecord>();
+  for (const item of latest.values()) {
+    const record = out.get(item.skillId) ?? { skillId: item.skillId, solved: 0, attempted: 0 };
+    record.attempted += 1;
+    if (item.passed) record.solved += 1;
+    out.set(item.skillId, record);
+  }
+  return out;
+}

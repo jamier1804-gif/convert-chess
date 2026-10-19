@@ -882,6 +882,9 @@
         <p class="ci-intro">
           It looks lost, but it's a draw. Hold it against Stockfish.
         </p>
+        {#if !loadFailed && !(autoStartTried && !startingRun)}
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
+        {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if roundReady}
@@ -1013,6 +1016,10 @@
   .header-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; }
   .ci-round-tag { font-size: 0.75rem; color: #888; font-weight: 700; }
 
+  .board-loading { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: #8f8b84; font-size: 0.82rem; font-weight: 600; }
+  .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #44cc44; animation: board-loading-pulse 1s ease-in-out infinite; }
+  @keyframes board-loading-pulse { 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
 
   .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

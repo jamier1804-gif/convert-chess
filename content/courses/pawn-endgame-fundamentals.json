@@ -35,7 +35,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. Gold shows the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Play h6."
+          "coachText": "Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Play h6."
         },
         {
           "ply": 2,
@@ -58,7 +58,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "The gold box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7."
+          "coachText": "The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7."
         },
         {
           "ply": 4,
@@ -154,7 +154,7 @@
           "acceptedMoves": [
             "g4g5"
           ],
-          "coachText": "The opening double step gained a full tempo. Black’s king is still outside the gold box, so keep running. Play g5."
+          "coachText": "The opening double step gained a full tempo. Black’s king is still outside the box, so keep running. Play g5."
         },
         {
           "ply": 4,

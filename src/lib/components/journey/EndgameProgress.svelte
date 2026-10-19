@@ -1,0 +1,153 @@
+<script lang="ts">
+  // The player's standing at a glance: estimated endgame Elo (with how sure
+  // we are and how it moved this week), where that sits on the 800 → 1800+
+  // ladder (tiers they've fully mastered lit up), what they've completed,
+  // the rating test, and the one next step.
+  import Icon from '$lib/components/Icon.svelte';
+  import { ESTIMATE_FLOOR, type EndgameEstimate } from '$lib/journey/estimate';
+  import { track } from '$lib/analytics';
+
+  export let estimate: EndgameEstimate | null;
+  /** Points gained (or lost) over the last week, if known. */
+  export let change: number | null = null;
+  export let totals: { lessonsDone: number; lessons: number; mastered: number; skills: number; cleared: number; chaptersWithContent: number };
+  export let upNext: { title: string; level: string; href: string; boss: boolean } | null = null;
+  /** False until the server half of the progress has arrived. */
+  export let ready = true;
+  /** Tiers whose every course is mastered. */
+  export let clearedTiers: number[] = [];
+
+  const LADDER_TOP = 1800;
+  const pct = (elo: number) => Math.max(0, Math.min(100, ((elo - ESTIMATE_FLOOR) / (LADDER_TOP - ESTIMATE_FLOOR)) * 100));
+  const fmt = (n: number) => n.toLocaleString('en-GB');
+  $: markerPct = estimate ? pct(estimate.elo) : 0;
+  $: topOut = !!estimate && estimate.elo >= LADDER_TOP;
+  const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  // Plain words, and only when they help: how solid the number is, or when
+  // they last tested. The statistical ± lives in the profile chart tooltip.
+  $: sourceLine = !estimate
+    ? 'Take the rating test, or pass a Mastery Test, to get your first estimate.'
+    : estimate.fromRating
+      ? 'A starting guess from the rating you gave us. Take the rating test to measure it.'
+      : estimate.confidence === 'rough'
+        ? 'Rough for now. It sharpens the more you play.'
+        : estimate.lastTestAt
+          ? `Last rating test ${shortDate(estimate.lastTestAt)}`
+          : '';
+  // A week after the last test, nudge a retest: that's when progress shows.
+  $: daysSinceTest = estimate?.lastTestAt ? Math.floor((Date.now() - Date.parse(estimate.lastTestAt)) / 86_400_000) : null;
+  $: testLabel = daysSinceTest === null ? 'Take the rating test' : daysSinceTest >= 7 ? `${daysSinceTest} days since your last test: retest` : 'Retake the rating test';
+</script>
+
+<section class="progress" aria-labelledby="endgame-progress-title">
+  <div class="standing">
+    <div class="estimate">
+      <span class="eyebrow" id="endgame-progress-title">Estimated endgame Elo</span>
+      {#if !ready}
+        <span class="elo skeleton" aria-hidden="true"></span>
+      {:else if estimate}
+        <span class="elo-row">
+          <strong class="elo">≈{fmt(estimate.elo)}{#if topOut}+{/if}</strong>
+          {#if change}
+            <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} this week</span>
+          {/if}
+        </span>
+      {:else}
+        <strong class="elo pending">Not rated yet</strong>
+      {/if}
+      {#if !ready || sourceLine}<span class="source">{ready ? sourceLine : ' '}</span>{/if}
+      {#if ready}<a class="test-link" class:nudge={daysSinceTest !== null && daysSinceTest >= 7} href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'progress', retake: !!estimate?.lastTestAt })}><Icon name="bolt" size={14} tone="inherit" glow={false} />{testLabel} →</a>{/if}
+    </div>
+
+    <div class="ladder" aria-hidden={!estimate}>
+      <div class="track">
+        {#each [1000, 1200, 1400, 1600, 1800] as level, i (level)}
+          {@const fill = estimate && ready ? Math.max(0, Math.min(1, (estimate.elo - (ESTIMATE_FLOOR + i * 200)) / 200)) : 0}
+          <span class="segment" class:cleared={clearedTiers.includes(level)} title={clearedTiers.includes(level) ? `${level} tier mastered` : undefined}><i style:width={`${Math.round(fill * 100)}%`}></i></span>
+        {/each}
+        {#if estimate && ready}
+          <span class="marker" style:left={`${markerPct}%`} title={`About ${estimate.elo}`}><span>You</span></span>
+        {/if}
+      </div>
+      <div class="ticks">
+        {#each [800, 1000, 1200, 1400, 1600, 1800] as tick, i (tick)}
+          <span style:left={`${i * 20}%`}>{tick === 1800 ? '1800+' : tick}</span>
+        {/each}
+      </div>
+    </div>
+  </div>
+
+  <div class="side">
+    <dl class="stats">
+      <div><dt>Lessons done</dt><dd>{totals.lessonsDone}<small>/{totals.lessons}</small></dd></div>
+      <div><dt>Courses mastered</dt><dd>{totals.mastered}<small>/{totals.skills}</small></dd></div>
+      <div><dt>Tiers cleared</dt><dd>{totals.cleared}<small>/{totals.chaptersWithContent}</small></dd></div>
+    </dl>
+    {#if upNext}
+      <a class="next" class:boss={upNext.boss} href={upNext.href} on:click={() => track('journey_continue_clicked', { boss: upNext?.boss ?? false })}>
+        <span class="next-icon"><Icon name={upNext.boss ? 'trophy' : 'flame'} size={20} /></span>
+        <span class="next-copy"><small>Up next · {upNext.level}</small><strong>{upNext.title}</strong></span>
+        <span class="next-cta">Continue →</span>
+      </a>
+    {/if}
+  </div>
+</section>
+
+<style>
+  .progress { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 0 auto 28px; padding: 22px 24px; border: 1px solid #292a27; border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, rgba(68, 204, 68, .1), rgba(24, 24, 27, .88) 55%); text-align: left; }
+  .eyebrow { color: #8fc95f; font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .estimate { display: flex; flex-direction: column; gap: 4px; }
+  .elo-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .elo { color: #fff; font-size: clamp(2.2rem, 4.5vw, 3rem); font-weight: 950; letter-spacing: -.04em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .elo.pending { font-size: 1.7rem; color: #d4d4d8; letter-spacing: -.02em; }
+  .elo.skeleton { display: block; width: 180px; height: 48px; border-radius: 10px; background: #1f201c; }
+  .change { padding: 4px 9px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .75rem; font-weight: 850; white-space: nowrap; }
+  .change { background: #132a19; color: #7fdc84; }
+  .change.down { background: #2e1414; color: #ff7b7b; }
+  .source { min-height: 1.2em; color: #9a978f; font-size: .8rem; line-height: 1.4; }
+
+  .ladder { margin-top: 22px; }
+  .track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; height: 12px; }
+  .segment { position: relative; overflow: hidden; border-radius: 3px; background: #27272a; }
+  .segment:first-child { border-radius: 999px 3px 3px 999px; }
+  .segment:last-of-type { border-radius: 3px 999px 999px 3px; }
+  .segment i { position: absolute; inset: 0 auto 0 0; background: #44cc44; box-shadow: 0 0 8px rgba(68, 204, 68, .45); transition: width .6s ease; }
+  .segment.cleared { background: rgba(94, 227, 106, .35); }
+  .segment.cleared i { background: #5ee36a; }
+  .test-link { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin-top: 8px; padding: 7px 12px; border: 1px solid rgba(68, 204, 68, .45); border-radius: 999px; color: #8ce88f; font-size: .78rem; font-weight: 850; text-decoration: none; transition: border-color .15s, background .15s; }
+  .test-link:hover { border-color: rgba(68, 204, 68, .8); background: rgba(68, 204, 68, .08); }
+  .test-link.nudge { border-color: rgba(248, 184, 74, .55); color: #f8c86a; }
+  .marker { position: absolute; top: -7px; width: 4px; height: 26px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .6); transition: left .6s ease; }
+  .marker span { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 2px 6px; border-radius: 6px; background: #fff; color: #0a0a0a; font-size: .62rem; font-weight: 900; white-space: nowrap; }
+  .ticks { position: relative; height: 16px; margin-top: 7px; }
+  .ticks span { position: absolute; transform: translateX(-50%); color: #74776f; font-size: .66rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+  .ticks span:first-child { transform: none; }
+  .ticks span:last-child { transform: translateX(-100%); }
+
+  .side { display: flex; flex-direction: column; gap: 14px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+  .stats div { padding: 10px 12px; border: 1px solid #2a2b27; border-radius: 12px; background: rgba(10, 11, 9, .5); }
+  .stats dt { color: #8f8b84; font-size: .62rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+  .stats dd { margin: 2px 0 0; color: #fff; font-size: 1.35rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stats small { color: #74776f; font-size: .8rem; font-weight: 750; }
+
+  .next { display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 10px; border: 1px solid rgba(68, 204, 68, .45); border-radius: 14px; background: linear-gradient(135deg, rgba(68, 204, 68, .12), rgba(24, 24, 27, .85)); color: inherit; text-decoration: none; transition: border-color .18s, transform .18s; }
+  .next:hover { transform: translateY(-1px); border-color: rgba(68, 204, 68, .75); }
+  .next.boss { border-color: rgba(245, 158, 11, .45); background: linear-gradient(135deg, rgba(245, 158, 11, .12), rgba(24, 24, 27, .85)); }
+  .next.boss:hover { border-color: rgba(245, 158, 11, .75); }
+  .next-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 11px; background: #10140f; }
+  .next-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+  .next-copy small { color: #9a978f; font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .next-copy strong { overflow: hidden; color: #fff; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
+  .next-cta { flex: none; padding: 8px 12px; border-radius: 10px; background: #44cc44; color: #0a1f0a; font-size: .78rem; font-weight: 900; }
+  .next.boss .next-cta { background: #f8c24a; color: #2a1c04; }
+
+  @media (max-width: 860px) { .progress { grid-template-columns: 1fr; gap: 20px; } }
+  @media (max-width: 560px) {
+    .progress { padding: 18px 16px; border-radius: 16px; }
+    .stats dd { font-size: 1.15rem; }
+    .stats div { padding: 8px 10px; }
+    .next-cta { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .segment i, .marker, .next { transition: none; } }
+</style>

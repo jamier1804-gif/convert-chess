@@ -54,4 +54,18 @@
   .consent-decline:hover { border-color: #4a4640; color: #e6e3db; }
   .consent-accept { background: #44cc44; color: #071009; }
   .consent-accept:hover { background: #5ad95a; }
+
+  /* Phones: side-by-side squeezed the text into a four-line column floating
+     over the page. Docked and stacked, it's shorter and the buttons are
+     full-width tap targets. */
+  @media (max-width: 560px) {
+    .consent-banner {
+      left: 0; bottom: 0; transform: none; width: 100%;
+      flex-direction: column; align-items: stretch; gap: 8px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      border-radius: 12px 12px 0 0; border-width: 1px 0 0;
+    }
+    .consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .consent-decline, .consent-accept { padding: 8px 11px; }
+  }
 </style>

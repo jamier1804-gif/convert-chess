@@ -28,8 +28,8 @@ export function journeyAchievements(levels: readonly LevelRecord[], longestStrea
     const row = byLevel.get(level.id);
     return {
       id: `level-${level.id}`,
-      name: `Level ${level.label} cleared`,
-      description: level.name,
+      name: level.challengeName ?? `${level.label} Final Challenge`,
+      description: `Pass the ${level.label} Elo Final Challenge · ${level.name}`,
       kind: 'level',
       level: level.id,
       earned: !!row?.passed,
@@ -39,7 +39,7 @@ export function journeyAchievements(levels: readonly LevelRecord[], longestStrea
   return [
     ...badges,
     {
-      id: 'perfect-exam', name: 'Perfect exam', description: 'Score 10 out of 10 in any level exam.', kind: 'milestone',
+      id: 'perfect-exam', name: 'Perfect score', description: 'Score 10 out of 10 in any Final Challenge.', kind: 'milestone',
       earned: levels.some((row) => row.perfect),
     },
     {
@@ -47,7 +47,7 @@ export function journeyAchievements(levels: readonly LevelRecord[], longestStrea
       earned: longestStreak >= STREAK_BADGE_DAYS,
     },
     {
-      id: 'all-levels', name: 'Endgame Master', description: 'Clear every available level.', kind: 'milestone',
+      id: 'all-levels', name: 'Endgame Master', description: 'Pass every Final Challenge.', kind: 'milestone',
       earned: examLevels.length > 0 && examLevels.every((level) => byLevel.get(level.id)?.passed),
     },
   ];

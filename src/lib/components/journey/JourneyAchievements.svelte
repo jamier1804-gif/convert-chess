@@ -39,7 +39,7 @@
       {#each achievements as a (a.id)}
         <li class="tile" class:earned={a.earned} class:milestone={a.kind === 'milestone'}>
           <span class="medal" aria-hidden="true">
-            {#if a.kind === 'level'}{a.name.replace(/^Level (\S+).*/, '$1')}{:else}
+            {#if a.kind === 'level'}{a.level}{:else}
               <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.63 22 9.24 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.24 8.91 8.63 12 2" /></svg>
             {/if}
           </span>

@@ -1,26 +1,48 @@
 // Which lessons a free account can open.
 //
-// The first FREE_LESSONS_PER_TRACK lessons of every homepage section are
-// free, so a free player can try each kind of endgame. Everything else is
-// Premium. "First" follows the homepage order in
-// lesson-catalog.json, so reordering a section moves its free lessons with it.
+// The first FREE_LESSONS_PER_TIER lessons of every Elo tier on the homepage
+// Journey are free, so a free player can start each tier and try each kind of
+// endgame. Everything else is Premium. "First" follows the skill order in
+// LEVELS (src/lib/levels.ts), so reordering a tier moves its free lessons with
+// it. The catalog only filters out lessons that aren't published yet.
 
+import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
 
-export const FREE_LESSONS_PER_TRACK = 2;
+export const FREE_LESSONS_PER_TIER = 2;
 
 const lessonKey = (courseId: string, lineId: string) => `${courseId}:${lineId}`;
 
-/** `courseId:lineId` for every free lesson in the manifest. */
-export function freeLessonKeys(tracks: TracksFile): Set<string> {
-  const keys = new Set<string>();
+interface TierLesson {
+  courseId: string;
+  lineId: string;
+  title: string;
+}
+
+/** Each tier's published lessons, in Journey order. */
+function journeyLessonsByTier(tracks: TracksFile): TierLesson[][] {
+  const titles = new Map<string, string>();
   for (const track of tracks.tracks) {
-    const lessons = track.courses.flatMap((course) =>
-      course.available ? (course.levels ?? []).map((level) => lessonKey(course.id, level.id)) : [],
-    );
-    for (const key of lessons.slice(0, FREE_LESSONS_PER_TRACK)) keys.add(key);
+    for (const course of track.courses) {
+      if (!course.available) continue;
+      for (const level of course.levels ?? []) titles.set(lessonKey(course.id, level.id), level.title);
+    }
   }
-  return keys;
+  return LEVELS.map((tier) => {
+    const seen = new Set<string>();
+    return tier.skills.flatMap((skill) => skill.lessons).flatMap(({ courseId, lessonId }) => {
+      const key = lessonKey(courseId, lessonId);
+      const title = titles.get(key);
+      if (title === undefined || seen.has(key)) return [];
+      seen.add(key);
+      return [{ courseId, lineId: lessonId, title }];
+    });
+  });
+}
+
+/** `courseId:lineId` for every free lesson. */
+export function freeLessonKeys(tracks: TracksFile): Set<string> {
+  return new Set(freeLessonsInOrder(tracks).map((l) => lessonKey(l.courseId, l.lineId)));
 }
 
 export function isFreeLesson(free: Set<string>, courseId: string, lineId: string): boolean {
@@ -34,18 +56,11 @@ export interface FreeLessonRef {
   href: string;
 }
 
-/** Every free lesson, in homepage order. */
+/** Every free lesson, in Journey order. */
 export function freeLessonsInOrder(tracks: TracksFile): FreeLessonRef[] {
-  const out: FreeLessonRef[] = [];
-  for (const track of tracks.tracks) {
-    const lessons = track.courses.flatMap((course) =>
-      course.available ? (course.levels ?? []).map((level) => ({ courseId: course.id, lineId: level.id, title: level.title })) : [],
-    );
-    for (const l of lessons.slice(0, FREE_LESSONS_PER_TRACK)) {
-      out.push({ ...l, href: `/courses/${l.courseId}/${l.lineId}/learn` });
-    }
-  }
-  return out;
+  return journeyLessonsByTier(tracks).flatMap((lessons) =>
+    lessons.slice(0, FREE_LESSONS_PER_TIER).map((l) => ({ ...l, href: `/courses/${l.courseId}/${l.lineId}/learn` })),
+  );
 }
 
 /**

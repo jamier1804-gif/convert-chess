@@ -326,7 +326,7 @@
     // Streak milestone bonus: every 3 consecutive correct moves → +3s
     if (currentStreak > 0 && currentStreak % 3 === 0) {
       timeLeft = Math.min(timeLeft + 3, selectedTime);
-      popScore('+3s ⚡', { big: true, color: '#44cc44' });
+      popScore('+3s', { big: true, color: '#44cc44' });
     }
 
     drillMoveIndex++;

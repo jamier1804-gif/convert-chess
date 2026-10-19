@@ -91,6 +91,10 @@
     '/how-it-works',
     '/about',
     '/test-login',
+    // Guests see a calm "save your progress" card here instead of a wall.
+    '/profile',
+    '/leaderboard',
+    '/rating-test',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/journey',

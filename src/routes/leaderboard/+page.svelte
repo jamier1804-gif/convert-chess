@@ -128,7 +128,7 @@
 </svelte:head>
 
 <div class="page">
-  <Navbar backHref="/" backLabel="Back" centerBrand={true} sticky={true} />
+  <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content" style="--accent: {current.accent}">
 

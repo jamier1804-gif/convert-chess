@@ -11,16 +11,16 @@
 
 <svelte:head>
   <title>How it works — ConvertChess</title>
-  <meta name="description" content="How ConvertChess works: find your endgame level, learn and prove each skill against a perfect opponent, pass level exams, and keep it sharp with a daily workout." />
+  <meta name="description" content="How ConvertChess works: pick your Elo tier, learn each endgame skill and pass its Mastery Test against the engine, find your endgame Elo with the adaptive rating test, and keep it sharp in the Arcade." />
 </svelte:head>
 
-<Navbar showStreakAndProfile={true} backHref="/" backLabel="Home" />
+<Navbar showStreakAndProfile={true} />
 
 <div class="page-root">
   <header class="intro">
     <span class="connect-eyebrow">How it works</span>
     <h1>Knowing a technique isn't the same as being able to play it.</h1>
-    <p>ConvertChess is one journey through the endgames each level needs. You learn a technique by playing it, prove it on positions you haven’t seen, and come back to it before it fades.</p>
+    <p>ConvertChess is one journey through the endgames each level needs. You learn a technique by playing it, then prove it against an engine that never makes a mistake.</p>
   </header>
 
   <HowItWorksSteps />
@@ -42,9 +42,9 @@
   <section class="final-cta">
     <a
       class="final-cta-btn"
-      href="/onboarding"
-      on:click={() => track('primary_cta_clicked', { cta: 'find_my_level', source: 'how_it_works' })}
-    >Find my level →</a>
+      href="/"
+      on:click={() => track('primary_cta_clicked', { cta: 'start_journey', source: 'how_it_works' })}
+    >Start your Journey →</a>
   </section>
   <Footer />
 </div>

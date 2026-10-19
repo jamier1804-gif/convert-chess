@@ -109,18 +109,24 @@ describe('buildJourney', () => {
     expect(journey.focusLevel).toBe(1600);
   });
 
-  it('after the lessons, asks to prove each skill once, then offers the exam', () => {
+  it('after the lessons, asks to prove each skill, untried ones first, until it is mastered', () => {
     const learned = inputs({ completedLessons: new Set(allLessonKeys(1000)) });
-    expect(buildJourney(learned).next).toEqual({ kind: 'prove', levelId: 1000, skillId: 'queen-mate', href: '/practice/skill/queen-mate' });
+    expect(buildJourney(learned).next).toEqual({ kind: 'prove', levelId: 1000, skillId: 'queen-mate', href: '/courses/basic-checkmates/queen-shrink-the-box/learn' });
     const tried = ['queen-mate', 'rook-mate', 'ladder-mates'].map((id, i) => attempt(id, `${id}-1`, i !== 1, i));
-    expect(buildJourney({ ...learned, evidence: tried }).next).toEqual({ kind: 'exam', levelId: 1000, href: '/levels/1000/exam' });
+    // Every skill tried once but none mastered: keep proving, back in the lesson.
+    expect(buildJourney({ ...learned, evidence: tried }).next).toMatchObject({ kind: 'prove', levelId: 1000 });
   });
 
-  it('a failed exam leaves the chapter uncleared and offers it again', () => {
-    const evidence = ['kp-draws', 'king-manoeuvres', 'pawn-play', 'queen-vs-pawn'].map((id, i) => attempt(id, `${id}-x`, false, i));
-    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1400)), focusLevel: 1400, exams: new Map([[1400, failed]]), evidence }));
+  it('clears a chapter once every skill in it is mastered, and moves on', () => {
+    const mastered = ['queen-mate', 'rook-mate', 'ladder-mates'].flatMap((id, s) => [1, 2, 3].map((n) => attempt(id, `${id}-${n}`, true, s * 3 + n)));
+    const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1000)), evidence: mastered }));
+    expect(journey.chapters.find((c) => c.level.id === 1000)!.cleared).toBe(true);
+    expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1200 });
+  });
+
+  it('a failed old Final Challenge does not clear the chapter', () => {
+    const journey = buildJourney(inputs({ focusLevel: 1400, exams: new Map([[1400, failed]]) }));
     expect(journey.chapters.find((c) => c.level.id === 1400)!.cleared).toBe(false);
-    expect(journey.next).toMatchObject({ kind: 'exam', levelId: 1400 });
   });
 
   it('moves on to the next chapter after a pass', () => {
@@ -175,6 +181,6 @@ describe('buildJourney', () => {
       ...['d', 'e', 'f'].map((id, i) => attempt('opposition', id, false, 10 + i)),
     ];
     const journey = buildJourney(inputs({ focusLevel: 1200, evidence }));
-    expect(journey.next).toMatchObject({ kind: 'review', skillId: 'opposition', href: '/practice/skill/opposition' });
+    expect(journey.next).toMatchObject({ kind: 'review', skillId: 'opposition', href: '/courses/pawn-endgame-fundamentals/opposition-white-to-move/learn' });
   });
 });

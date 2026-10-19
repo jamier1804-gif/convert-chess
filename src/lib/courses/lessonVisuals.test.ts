@@ -31,10 +31,11 @@ function line(overrides: Partial<Line> = {}): Line {
 }
 
 describe('lessonVisuals', () => {
-  it('fills the empty squares of the rule-of-the-square zone, never a piece', () => {
-    const visual = lessonVisuals('square-of-the-pawn', line(), 0, 0);
+  it('fills the whole rule-of-the-square zone, including the pawn\'s own square', () => {
+    const visual = lessonVisuals('pawn-endgame-fundamentals', line({ id: 'rule-of-the-square-box' }), 0, 0);
     expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b6', brush: 'g' }]);
-    expect(visual?.squares).toHaveLength(15); // 16-cell square minus the pawn's own b5
+    expect(visual?.squares).toHaveLength(16); // the full 4x4 square, pawn's b5 included
+    expect(visual?.squares).toContainEqual({ square: 'b5', brush: 'y', fill: true });
     expect(visual?.squares).toContainEqual({
       square: 'e7',
       brush: 'y',
@@ -44,14 +45,13 @@ describe('lessonVisuals', () => {
     expect(visual?.note).toContain('defending king on a4');
   });
 
-  it('draws the box overlay on every square-of-the-pawn level, not just the first', () => {
-    expect(lessonVisuals('square-of-the-pawn', line(), 0, 1)).not.toBeNull();
-    expect(lessonVisuals('opposition-key-squares', line(), 1, 0)).toBeNull();
+  it('paints no squares for a course without a teaching rule', () => {
+    expect(lessonVisuals('some-other-course', line(), 0, 0)?.squares).toEqual([]);
   });
 
   it('highlights Rule of the Square levels inside Pawn Endgame Fundamentals', () => {
     const visual = lessonVisuals('pawn-endgame-fundamentals', line({ id: 'rule-of-the-square-box' }), 0, 0);
-    expect(visual?.squares).toHaveLength(15);
+    expect(visual?.squares).toHaveLength(16);
   });
 
   it('moves a starting pawn\'s box forward one rank to account for its double step', () => {
@@ -74,7 +74,7 @@ describe('lessonVisuals', () => {
     expect(visual?.squares.filter((square) => square.brush === 'y')).toHaveLength(36);
   });
 
-  it('keeps the gold box visible on every learner move in both shipped Rule of the Square levels', () => {
+  it('keeps the box visible on every learner move in both shipped Rule of the Square levels', () => {
     const course = JSON.parse(readFileSync(resolve(process.cwd(), 'content/courses/pawn-endgame-fundamentals.json'), 'utf8')) as { lines: Line[] };
     for (const [lineIndex, lesson] of course.lines.entries()) {
       if (!lesson.id.startsWith('rule-of-the-square-')) continue;
@@ -87,51 +87,9 @@ describe('lessonVisuals', () => {
     }
   });
 
-  it('marks the promotion corner and the defending king\'s real distance to it on Rook Pawn Exception', () => {
-    const racing = line({
-      id: 'the-wrong-corner',
-      startFen: '8/3k4/8/2K5/P7/8/8/8 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Kb6',
-          moveUci: 'c5b6',
-          fenBefore: '8/3k4/8/2K5/P7/8/8/8 w - - 0 1',
-          fenAfter: '8/3k4/1K6/8/P7/8/8/8 b - - 1 1',
-        },
-      ],
-    });
-    expect(lessonVisuals('rook-pawn-exception', racing, 0, 0)).toEqual({
-      arrows: [{ orig: 'c5', dest: 'b6', brush: 'g' }],
-      squares: [{ square: 'a8', brush: 'y', fill: true }],
-      note: 'Gold marks a8, the promotion corner. The defending king on d7 is 3 king moves away.',
-    });
-  });
-
-  it('reports zero distance when the defending king already stands on the corner', () => {
-    const onCorner = line({
-      id: 'why-rook-pawns-are-different',
-      startFen: 'k7/8/1K6/P7/8/8/8/8 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Kc7',
-          moveUci: 'b6c7',
-          fenBefore: 'k7/8/1K6/P7/8/8/8/8 w - - 0 1',
-          fenAfter: 'k7/2K5/8/P7/8/8/8/8 b - - 1 1',
-        },
-      ],
-    });
-    const visual = lessonVisuals('rook-pawn-exception', onCorner, 0, 0);
-    expect(visual?.squares).toEqual([]);
-    expect(visual?.note).toBe('The defending king already stands on a8, the promotion corner.');
-  });
-
   it('draws the cleared road of the new passed pawn on Breakthrough', () => {
     const sac = line({
-      id: 'what-a-breakthrough-is',
+      id: 'pawn-breakthroughs',
       startFen: '7k/8/8/1pp5/1PP5/3K4/8/8 w - - 0 1',
       mainLine: [
         {
@@ -144,7 +102,7 @@ describe('lessonVisuals', () => {
         },
       ],
     });
-    const visual = lessonVisuals('breakthrough', sac, 0, 0);
+    const visual = lessonVisuals('pawn-endgame-fundamentals', sac, 0, 0);
     // The capturing pawn on b5 is now passed: a blue arrow shows its road.
     expect(visual?.arrows).toEqual([
       { orig: 'c4', dest: 'b5', brush: 'g' },
@@ -156,7 +114,7 @@ describe('lessonVisuals', () => {
 
   it('shows only the move arrow for a Breakthrough king move that does not touch a pawn', () => {
     const kingMove = line({
-      id: 'no-pawn-move',
+      id: 'pawn-breakthroughs',
       startFen: '8/8/2k5/2pp4/1PPP4/8/8/7K w - - 0 1',
       mainLine: [
         {
@@ -169,207 +127,8 @@ describe('lessonVisuals', () => {
         },
       ],
     });
-    expect(lessonVisuals('breakthrough', kingMove, 0, 0)).toEqual({
+    expect(lessonVisuals('pawn-endgame-fundamentals', kingMove, 0, 0)).toEqual({
       arrows: [{ orig: 'h1', dest: 'g2', brush: 'g' }],
-      squares: [],
-      note: '',
-    });
-  });
-
-  it('reads key squares back from the coachText itself, never from geometry', () => {
-    const keySquare = line({
-      id: 'walk-to-the-key-square-direct',
-      startFen: '4k3/8/8/3K4/4P3/8/8/8 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Kd6',
-          moveUci: 'd5d6',
-          fenBefore: '4k3/8/8/3K4/4P3/8/8/8 w - - 0 1',
-          fenAfter: '4k3/8/3K4/8/4P3/8/8/8 b - - 1 1',
-          coachText: "This pawn's key squares are d6, e6 and f6 — reach one and it queens no matter what Black does. Play Kd6.",
-        },
-      ],
-    });
-    expect(lessonVisuals('opposition-key-squares', keySquare, 0, 0)).toEqual({
-      arrows: [{ orig: 'd5', dest: 'd6', brush: 'g' }],
-      squares: [
-        { square: 'd6', brush: 'y', fill: true },
-        { square: 'e6', brush: 'y', fill: true },
-        { square: 'f6', brush: 'y', fill: true },
-      ],
-      note: "Gold marks this pawn's key squares: d6, e6, f6.",
-    });
-  });
-
-  it('uses explicit key-square metadata when conversational copy omits coordinates', () => {
-    const keySquare = line({
-      keySquares: ['e4', 'f4', 'g4'],
-      startFen: '5k2/8/8/8/8/8/5P2/4K3 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Ke2',
-          moveUci: 'e1e2',
-          fenBefore: '5k2/8/8/8/8/8/5P2/4K3 w - - 0 1',
-          fenAfter: '5k2/8/8/8/8/8/4KP2/8 b - - 1 1',
-          coachText: 'The gold squares are your target. Lead the pawn with your King.',
-        },
-      ],
-    });
-    expect(lessonVisuals('opposition-key-squares', keySquare, 0, 0)?.squares).toEqual([
-      { square: 'e4', brush: 'y', fill: true },
-      { square: 'f4', brush: 'y', fill: true },
-      { square: 'g4', brush: 'y', fill: true },
-    ]);
-  });
-
-  it('persists named key squares onto later steps of the same line and still arrows every white move', () => {
-    const persisted = line({
-      id: 'walk-to-the-key-square-dont-push-early',
-      startFen: '8/8/4k3/8/3K4/4P3/8/8 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Ke4',
-          moveUci: 'd4e4',
-          fenBefore: '8/8/4k3/8/3K4/4P3/8/8 w - - 0 1',
-          fenAfter: '8/8/4k3/8/4K3/4P3/8/8 b - - 1 1',
-          coachText: "This pawn's key squares are d5, e5 and f5. Play Ke4.",
-        },
-        {
-          ply: 2,
-          mover: 'black',
-          moveSan: 'Kd6',
-          moveUci: 'e6d6',
-          fenBefore: '8/8/4k3/8/4K3/4P3/8/8 b - - 1 1',
-          fenAfter: '8/8/3k4/8/4K3/4P3/8/8 w - - 2 2',
-        },
-        {
-          ply: 3,
-          mover: 'white',
-          moveSan: 'Kf5',
-          moveUci: 'e4f5',
-          fenBefore: '8/8/3k4/8/4K3/4P3/8/8 w - - 2 2',
-          fenAfter: '8/8/3k4/5K2/4P3/8/8/8 b - - 3 2',
-          coachText: 'Kf5 reaches a key square. Play Kf5.',
-        },
-      ],
-    });
-    expect(lessonVisuals('opposition-key-squares', persisted, 2, 0)).toEqual({
-      arrows: [{ orig: 'e4', dest: 'f5', brush: 'g' }],
-      squares: [
-        { square: 'd5', brush: 'y', fill: true },
-        { square: 'e5', brush: 'y', fill: true },
-        { square: 'f5', brush: 'y', fill: true },
-      ],
-      note: "Gold marks this pawn's key squares: d5, e5, f5.",
-    });
-  });
-
-  it('still draws the move arrow when the step names no key square, without inventing a highlight', () => {
-    const noSquares = line({
-      id: 'distant-opposition-even-to-odd',
-      startFen: '8/3k4/8/8/3K4/3P4/8/8 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Kd4',
-          moveUci: 'd4d4',
-          fenBefore: '8/3k4/8/8/3K4/3P4/8/8 w - - 0 1',
-          fenAfter: '8/3k4/8/8/3K4/3P4/8/8 b - - 1 1',
-          coachText: 'Count the squares between the kings. Play Kd4.',
-        },
-      ],
-    });
-    expect(lessonVisuals('opposition-key-squares', noSquares, 0, 0)).toEqual({
-      arrows: [{ orig: 'd4', dest: 'd4', brush: 'g' }],
-      squares: [],
-      note: '',
-    });
-  });
-
-  it('shows the move arrow on ordinary triangulation-course moves without inventing a highlight', () => {
-    expect(lessonVisuals('triangulation', line(), 0, 0)).toEqual({
-      arrows: [{ orig: 'b5', dest: 'b6', brush: 'g' }],
-      squares: [],
-      note: '',
-    });
-  });
-
-  it('shows a move arrow and a note, without painting pieces, on every basic-checkmate move', () => {
-    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'content/courses/basic-checkmates.json'), 'utf8')) as { lines: Line[] };
-    for (const [lineIndex, lesson] of course.lines.entries()) {
-      for (const [stepIndex, step] of lesson.mainLine.entries()) {
-        if (step.mover !== 'white') continue;
-        const visual = lessonVisuals('basic-checkmates', lesson, stepIndex, lineIndex);
-        expect(visual?.arrows, `${lesson.id} ply ${step.ply}`).toEqual([
-          { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
-        ]);
-        expect(visual?.squares, `${lesson.id} ply ${step.ply}`).toEqual([]);
-        expect(visual?.note, `${lesson.id} note`).not.toBe('');
-      }
-    }
-  });
-
-  it('draws the rook wall on the introductory cutting-off lesson', () => {
-    const cutoff = line({
-      startFen: '8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Rg1',
-          moveUci: 'f1g1',
-          fenBefore: '8/8/8/7k/8/5P2/5K2/5R2 w - - 0 1',
-          fenAfter: '8/8/8/7k/8/5P2/5K2/6R1 b - - 1 1',
-        },
-      ],
-    });
-    const visual = lessonVisuals('cutting-off-the-king', cutoff, 0, 0);
-    expect(visual?.arrows).toEqual([{ orig: 'f1', dest: 'g1', brush: 'g' }]);
-    expect(visual?.squares).toHaveLength(8);
-    expect(visual?.squares).toContainEqual({
-      square: 'g5',
-      brush: 'b',
-      fill: true,
-    });
-  });
-
-  it('shows the short and long sides only on the introductory defence lesson', () => {
-    const shortSide = line({
-      startFen: 'R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1',
-      mainLine: [
-        {
-          ply: 1,
-          mover: 'white',
-          moveSan: 'Kg1',
-          moveUci: 'f1g1',
-          fenBefore: 'R7/1r6/8/4k3/4p3/8/8/5K2 w - - 0 1',
-          fenAfter: 'R7/1r6/8/4k3/4p3/8/8/6K1 b - - 1 1',
-        },
-      ],
-    });
-    const visual = lessonVisuals('short-side-defense', shortSide, 0, 0);
-    expect(visual?.arrows).toEqual([{ orig: 'f1', dest: 'g1', brush: 'g' }]);
-    expect(visual?.squares).toContainEqual({
-      square: 'h1',
-      brush: 'y',
-      fill: true,
-    });
-    expect(visual?.squares).toContainEqual({
-      square: 'a1',
-      brush: 'b',
-      fill: true,
-    });
-    expect(visual?.squares).toHaveLength(7);
-    expect(visual?.note).toContain('short side');
-    expect(lessonVisuals('short-side-defense', shortSide, 0, 1)).toEqual({
-      arrows: [{ orig: 'f1', dest: 'g1', brush: 'g' }],
       squares: [],
       note: '',
     });
@@ -398,10 +157,12 @@ describe('lessonVisuals', () => {
     expect(visual?.squares).toEqual([]);
     expect(visual?.note).toContain('skewer');
   });
-  // The highlight rule for every shipped course: highlights go on empty
-  // squares only, never on the square the green arrow already points to, and
-  // at most three per step. The rule-of-the-square box is the one zone that
-  // is itself the concept.
+  // The highlight rule for every shipped course: never on the square the
+  // green arrow already points to, and at most three per step. A relevant
+  // square is lit even with a piece on it, but only by a teaching zone or an
+  // authored overlay; the text-named fallback never paints under a piece.
+  // The rule-of-the-square box and the mating box are zones that are
+  // themselves the concept.
   it('arrows the move to play on every learner prompt of every shipped course', () => {
     const dir = resolve(process.cwd(), 'content/courses');
     for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
@@ -431,14 +192,115 @@ describe('lessonVisuals', () => {
           const where = `${course.id}/${lesson.id} ply ${step.ply}`;
           const board = new Chess(step.fenBefore);
           const greenDests = new Set(visual.arrows.filter((arrow) => arrow.brush === 'g').map((arrow) => arrow.dest));
-          const zone = lesson.id.startsWith('rule-of-the-square-');
+          // Filled teaching zones (the pawn's square, the mating box) are exempt.
+          const zone = lesson.id.startsWith('rule-of-the-square-') || course.id === 'basic-checkmates';
           if (!zone) expect(visual.squares.length, where).toBeLessThanOrEqual(3);
           for (const { square } of visual.squares) {
-            expect(board.get(square as Parameters<Chess['get']>[0]), `${where}: piece on ${square}`).toBeUndefined();
+            if (!zone && !step.visuals) expect(board.get(square as Parameters<Chess['get']>[0]), `${where}: piece on ${square}`).toBeUndefined();
             if (!zone) expect(greenDests.has(square), `${where}: ${square} is the arrow's own target`).toBe(false);
           }
         }
       }
     }
+  });
+
+  it('fills the box the defending king is trapped in after a mating move', () => {
+    const mate = line({
+      id: 'queen-shrink-the-box',
+      startFen: '7k/8/8/8/8/8/8/K5Q1 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'Qg6', moveUci: 'g1g6',
+        fenBefore: '7k/8/8/8/8/8/8/K5Q1 w - - 0 1',
+        fenAfter: '7k/8/6Q1/8/8/8/8/K7 b - - 1 1',
+      }],
+    });
+    // Qg6 walls off the g-file and the sixth rank: the box is h7 plus the
+    // king's own h8.
+    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares.map((item) => item.square)).toEqual(['h7', 'h8']);
+    const roomy = line({
+      id: 'queen-shrink-the-box',
+      startFen: '7k/8/8/8/8/8/8/K4Q2 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'Qf6', moveUci: 'f1f6',
+        fenBefore: '7k/8/8/8/8/8/8/K4Q2 w - - 0 1',
+        fenAfter: '7k/8/5Q2/8/8/8/8/K7 b - - 1 1',
+      }],
+    });
+    // Qf6 walls off the f-file and the sixth rank: a two-by-two box.
+    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares.map((item) => item.square)).toEqual(['g7', 'g8', 'h7', 'h8']);
+  });
+
+  it('marks the squares between the kings when the move takes the opposition', () => {
+    const opposition = line({
+      id: 'opposition-white-to-move',
+      startFen: '8/4k3/8/8/4K3/8/8/8 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'Ke5', moveUci: 'e4e5',
+        fenBefore: '8/4k3/8/8/4K3/8/8/8 w - - 0 1',
+        fenAfter: '8/4k3/8/4K3/8/8/8/8 b - - 1 1',
+      }],
+    });
+    expect(lessonVisuals('pawn-endgame-fundamentals', opposition, 0, 0)?.squares).toEqual([{ square: 'e6', brush: 'b', fill: true }]);
+  });
+
+  it('lights the defending king inside the box, as in the Qe4 screenshot', () => {
+    const qe4 = line({
+      id: 'queen-shrink-the-box',
+      startFen: '8/8/3k4/8/8/8/8/K3Q3 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'Qe4', moveUci: 'e1e4',
+        fenBefore: '8/8/3k4/8/8/8/8/K3Q3 w - - 0 1',
+        fenAfter: '8/8/3k4/8/4Q3/8/8/K7 b - - 1 1',
+      }],
+    });
+    const squares = lessonVisuals('basic-checkmates', qe4, 0, 0)?.squares.map((item) => item.square) ?? [];
+    expect(squares).toContain('d6');
+    expect(squares).toHaveLength(16); // a5-d8
+    expect(squares).not.toContain('e4');
+  });
+
+  it('keeps an authored highlight on a relevant square with a piece on it', () => {
+    const authored = line({
+      id: 'authored',
+      startFen: '8/p7/P3K3/8/8/2k5/8/8 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'Kd7', moveUci: 'e6d7',
+        fenBefore: '8/p7/P3K3/8/8/2k5/8/8 w - - 0 1',
+        fenAfter: '8/p2K4/P7/8/8/2k5/8/8 b - - 1 1',
+        coachText: 'The a7 pawn is the target. Play Kd7.',
+        visuals: { squares: [{ square: 'a7', color: 'red' }] },
+      }],
+    });
+    expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([{ square: 'a7', brush: 'r', fill: true }]);
+  });
+
+  it('drops an authored highlight the coaching text never explains', () => {
+    const authored = line({
+      id: 'authored',
+      startFen: '8/p7/P3K3/8/8/2k5/8/8 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'Kd7', moveUci: 'e6d7',
+        fenBefore: '8/p7/P3K3/8/8/2k5/8/8 w - - 0 1',
+        fenAfter: '8/p2K4/P7/8/8/2k5/8/8 b - - 1 1',
+        coachText: 'Head for c8, past the pawn. Play Kd7.',
+        visuals: { squares: [{ square: 'c8', color: 'yellow' }, { square: 'f5', color: 'red' }] },
+      }],
+    });
+    expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([{ square: 'c8', brush: 'y', fill: true }]);
+  });
+
+  it('falls back to the empty squares the coaching text names, never the arrow target', () => {
+    const guarded = line({
+      id: 'guards',
+      startFen: '8/8/8/4PK2/8/8/8/1k6 w - - 0 1',
+      mainLine: [{
+        ply: 1, mover: 'white', moveSan: 'e6', moveUci: 'e5e6',
+        fenBefore: '8/8/8/4PK2/8/8/8/1k6 w - - 0 1',
+        fenAfter: '8/8/4P3/5K2/8/8/8/1k6 b - - 0 1',
+        coachText: 'Your king on f5 guards e6 and e7, so the pawn can advance. Play e6.',
+      }],
+    });
+    // f5 has a piece and e6 is the arrow's target; e7 is the explained square.
+    expect(lessonVisuals('rook-endgames', guarded, 0, 0)?.squares).toEqual([{ square: 'e7', brush: 'b', fill: true }]);
   });
 });

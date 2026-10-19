@@ -7,7 +7,7 @@
   import { SITE_URL } from '$lib/siteUrl';
   import { track } from '$lib/analytics';
   import type { PublicScanReport } from '$lib/publicScan/types';
-  import { examToOffer, placementFor } from '$lib/exam';
+  import { placementFor } from '$lib/exam';
   import { levelById } from '$lib/levels';
 
   export let data: { report: PublicScanReport };
@@ -15,7 +15,6 @@
   // Placement: the scan only suggests where to start. Only an exam awards a level.
   $: placement = placementFor(data.report.breakdown, data.report.rating?.rating ?? null);
   $: suggested = levelById(placement.level ?? 0);
-  $: offered = levelById(examToOffer(suggested?.id ?? null) ?? 0);
   $: ratingText = data.report.rating
     ? `${data.report.rating.rating}${data.report.rating.speed ? ` ${data.report.rating.speed}` : ''}`
     : null;
@@ -163,30 +162,25 @@
     </section>
   {/if}
 
-  {#if offered}
-    <section class="placement" aria-label="Suggested starting level">
+  <section class="placement" aria-label="Suggested starting level">
       <p class="eyebrow">Your suggested starting level</p>
       {#if suggested && placement.reason === 'pattern'}
-        <h2>Level {suggested.label}: {suggested.name}</h2>
+        <h2>{suggested.label} Elo: {suggested.name}</h2>
         <p>You let {placement.missed} {CATEGORY_LABEL[placement.category ?? 'other'].toLowerCase()} slip in these games{ratingText ? `, even though you're rated ${ratingText}` : ''}. That's a pattern worth checking.</p>
       {:else if suggested}
-        <h2>Level {suggested.label}: {suggested.name}</h2>
+        <h2>{suggested.label} Elo: {suggested.name}</h2>
         <p>That's the level that matches your {ratingText ? `${ratingText} rating` : 'rating'}.{#if placement.category} You let {placement.missed} {CATEGORY_LABEL[placement.category].toLowerCase()} slip, which is worth a look too.{/if}</p>
       {:else}
         <h2>Find your endgame level</h2>
-        <p>There isn't a clear pattern in these games, so take an exam and see where you stand.</p>
+        <p>There isn't a clear pattern in these games, so take the rating test and see where you stand.</p>
       {/if}
-      <p class="small-note">This is only a starting point. Only an exam gives you a level.{#if data.report.skippedScrambles} We left out {data.report.skippedScrambles} bullet or time-scramble {data.report.skippedScrambles === 1 ? 'game' : 'games'}: running out of clock isn't a technique problem.{/if}</p>
-      {#if suggested && suggested.id !== offered.id}
-        <p class="small-note">The Level {suggested.label} exam is coming soon. Its lessons are on <a href={`/levels#level-${suggested.id}`}>the ladder</a>, and the Level {offered.label} exam is open now.</p>
-      {/if}
-      <a class="placement-cta" href={`/levels/${offered.id}/exam`} on:click={() => track('level_exam_cta_clicked', { level: offered?.id, source: 'report', suggested: suggested?.id ?? null })}>Take the Level {offered.label} exam →</a>
-    </section>
-  {/if}
+      <p class="small-note">This is only a starting point. The Endgame Rating Test measures where you stand.{#if data.report.skippedScrambles} We left out {data.report.skippedScrambles} bullet or time-scramble {data.report.skippedScrambles === 1 ? 'game' : 'games'}: running out of clock isn't a technique problem.{/if}</p>
+      <a class="placement-cta" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'report', suggested: suggested?.id ?? null })}>Find your endgame Elo: take the rating test →</a>
+  </section>
   <section class="cta"><h2>Save this report and replay your positions.</h2><p>Create a free account after seeing the evidence. No card required.</p><a href={`/onboarding?source=scan&report=${report.id}&platform=${report.platform}&username=${encodeURIComponent(report.username)}`}>Create a free account →</a></section>
 </main>
 <Footer />
 
 <style>
-  .report{max-width:980px;margin:auto;padding:48px 20px 20px;color:#eeeae3;font-family:Inter,sans-serif}header{text-align:center;max-width:720px;margin:auto}.eyebrow{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1;margin:8px 0 15px;letter-spacing:-.05em}header>p:not(.eyebrow),.plain p,.worst p,.cta p{color:#aaa69e;line-height:1.55}.share{display:flex;justify-content:center;gap:8px;margin-top:20px}.share button{border:1px solid #3b443c;border-radius:9px;padding:10px 15px;background:#171a17;color:#dce3dc;font:inherit;font-weight:800;cursor:pointer}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:34px 0 12px}.summary article,.plain,.breakdown article,.worst,.cta{border:1px solid #302f2a;border-radius:15px;background:#141310}.summary article{padding:20px;text-align:center}.summary strong{display:block;font-size:2.5rem}.summary span{color:#9d9991;font-size:.82rem;line-height:1.35}.summary .danger strong{color:#ff8c8c}.scan-method{max-width:740px;margin:0 auto 25px;color:#a6a9a0;font-size:.85rem;line-height:1.6;text-align:center}.share-feedback{color:#b6e8c0!important;font-size:.82rem;margin:10px 0!important}.manual-copy{width:min(100%,620px);padding:10px;color:#e9f5eb;background:#101711;border:1px solid #62db84;border-radius:8px;box-sizing:border-box}.board-caption{text-align:center;color:#c4dec8!important;font-size:.86rem;margin:10px 0 0!important}.inline-scan-link{color:#72e992}.plain,.cta{padding:25px;text-align:center}.breakdown{margin-top:38px}.breakdown>h2{font-size:1.5rem}.breakdown article{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px;margin:10px 0}.breakdown h3{margin:0}.breakdown p{margin:5px 0 0;color:#949087}.breakdown nav{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.breakdown a,.worst a{color:#72e992;font-weight:800;text-decoration:none;white-space:nowrap}.worst{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:28px;align-items:center;margin-top:38px;padding:24px}.board{width:100%;overflow:hidden}.board :global(.mini-board){width:100%!important;height:auto!important;aspect-ratio:1}.worst h2{font-size:clamp(1.6rem,4vw,2.5rem);margin:6px 0}.cta{margin-top:38px}.cta a{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}.placement{margin-top:38px;padding:25px;border:1px solid #326a40;border-radius:15px;background:#111a13;text-align:center}.placement h2{margin:6px 0}.placement p{color:#aaa69e;line-height:1.55}.placement .small-note{font-size:.85rem}.placement .small-note a{color:#72e992}.placement-cta{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}@media(max-width:680px){.report{padding-top:30px}.summary{grid-template-columns:1fr}.breakdown article,.worst{grid-template-columns:1fr;display:grid}.breakdown nav{align-items:flex-start}.board{max-width:360px;margin:auto}}
+  .report{max-width:980px;margin:auto;padding:48px 20px 20px;color:#eeeae3;font-family:Inter,sans-serif}header{text-align:center;max-width:720px;margin:auto}.eyebrow{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1;margin:8px 0 15px;letter-spacing:-.05em}header>p:not(.eyebrow),.plain p,.worst p,.cta p{color:#aaa69e;line-height:1.55}.share{display:flex;justify-content:center;gap:8px;margin-top:20px}.share button{border:1px solid #3b443c;border-radius:9px;padding:10px 15px;background:#171a17;color:#dce3dc;font:inherit;font-weight:800;cursor:pointer}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:34px 0 12px}.summary article,.plain,.breakdown article,.worst,.cta{border:1px solid #302f2a;border-radius:15px;background:#141310}.summary article{padding:20px;text-align:center}.summary strong{display:block;font-size:2.5rem}.summary span{color:#9d9991;font-size:.82rem;line-height:1.35}.summary .danger strong{color:#ff8c8c}.scan-method{max-width:740px;margin:0 auto 25px;color:#a6a9a0;font-size:.85rem;line-height:1.6;text-align:center}.share-feedback{color:#b6e8c0!important;font-size:.82rem;margin:10px 0!important}.manual-copy{width:min(100%,620px);padding:10px;color:#e9f5eb;background:#101711;border:1px solid #62db84;border-radius:8px;box-sizing:border-box}.board-caption{text-align:center;color:#c4dec8!important;font-size:.86rem;margin:10px 0 0!important}.inline-scan-link{color:#72e992}.plain,.cta{padding:25px;text-align:center}.breakdown{margin-top:38px}.breakdown>h2{font-size:1.5rem}.breakdown article{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px;margin:10px 0}.breakdown h3{margin:0}.breakdown p{margin:5px 0 0;color:#949087}.breakdown nav{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.breakdown a,.worst a{color:#72e992;font-weight:800;text-decoration:none;white-space:nowrap}.worst{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:28px;align-items:center;margin-top:38px;padding:24px}.board{width:100%;overflow:hidden}.board :global(.mini-board){width:100%!important;height:auto!important;aspect-ratio:1}.worst h2{font-size:clamp(1.6rem,4vw,2.5rem);margin:6px 0}.cta{margin-top:38px}.cta a{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}.placement{margin-top:38px;padding:25px;border:1px solid #326a40;border-radius:15px;background:#111a13;text-align:center}.placement h2{margin:6px 0}.placement p{color:#aaa69e;line-height:1.55}.placement .small-note{font-size:.85rem}.placement-cta{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}@media(max-width:680px){.report{padding-top:30px}.summary{grid-template-columns:1fr}.breakdown article,.worst{grid-template-columns:1fr;display:grid}.breakdown nav{align-items:flex-start}.board{max-width:360px;margin:auto}}
 </style>

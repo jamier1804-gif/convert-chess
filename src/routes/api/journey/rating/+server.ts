@@ -1,0 +1,47 @@
+import { json } from '@sveltejs/kit';
+import type { RequestHandler } from './$types';
+import { getUserFromRequest } from '$lib/server/auth';
+import { enforceQuota, periodResetAt } from '$lib/server/quotas';
+import { checkRateLimit } from '$lib/server/rateLimit';
+import { guestHash, sessionsStartedToday, startRatingTest } from '$lib/server/levelExams';
+import { NotEnoughPositionsError } from '$lib/exam';
+import { RATING_MAX, RATING_MIN } from '$lib/journey/rating';
+import { FREE_EXAMS_PER_DAY } from '$lib/limits';
+
+// POST /api/journey/rating { startRating? } — start an adaptive Endgame
+// Rating Test, beginning near the player's current estimate. Free accounts
+// and guests get FREE_EXAMS_PER_DAY a day (the allowance the retired Final
+// Challenges had); Premium is unlimited. It shares the `level_exam` quota.
+export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
+  const body = await request.json().catch(() => null);
+  const raw = Number(body?.startRating);
+  const startRating = Number.isFinite(raw) ? Math.min(RATING_MAX, Math.max(RATING_MIN, raw)) : 900;
+  const user = await getUserFromRequest(request);
+
+  let hash: string | null = null;
+  if (!user) {
+    hash = guestHash(cookies, true);
+    const used = await sessionsStartedToday({ userId: null, guestHash: hash }, 'rating').catch(() => 0);
+    // The IP check stops a guest dodging the limit by clearing cookies.
+    if (used >= FREE_EXAMS_PER_DAY || !checkRateLimit(`rating-test:${getClientAddress()}`, 3, 86_400_000)) {
+      return json({
+        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used, limit: FREE_EXAMS_PER_DAY,
+        limit_kind: 'daily', reset_at: periodResetAt('daily'), upgrade_to: 'premium',
+      }, { status: 429 });
+    }
+  }
+
+  try {
+    const owner = { userId: user?.id ?? null, guestHash: hash };
+    // Check the allowance and the pool before spending the daily attempt.
+    if (user) await enforceQuota({ userId: user.id, endpoint: 'level_exam', countOnly: true });
+    const { exam, positions } = await startRatingTest(owner, startRating);
+    if (user) await enforceQuota({ userId: user.id, endpoint: 'level_exam' });
+    return json({ sessionId: exam.id, positions }, { headers: { 'cache-control': 'no-store' } });
+  } catch (cause) {
+    if (cause instanceof NotEnoughPositionsError) return json({ error: 'not_enough_positions' }, { status: 503 });
+    if ((cause as { status?: number })?.status === 429) throw cause;
+    console.error('[journey] rating test start failed:', cause instanceof Error ? cause.message : cause);
+    return json({ error: 'rating_unavailable' }, { status: 503 });
+  }
+};

@@ -89,7 +89,7 @@
   const FEATURES = [
     'Every lesson, including new ones as they come out',
     'Endgames you let slip in your own games, rescanned every 3 days, as rounds to win back',
-    'Unlimited runs in all five practice modes',
+    'Unlimited runs in all five Arcade games',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
@@ -98,9 +98,9 @@
   // src/lib/courses/entitlements.ts, the Premium-only scan in /api/my-games and
   // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Lessons', free: 'First 2 in each section', premium: 'Every lesson' },
+    { feature: 'Lessons', free: 'First 2 in every Elo tier', premium: 'Every lesson' },
     { feature: 'Endgames from your own games', free: '1 personal position to replay', premium: 'All positions · rescanned every 3 days' },
-    { feature: 'Practice mode runs', free: `${FREE_RUNS_PER_MODE_PER_DAY} a day in each mode`, premium: 'Unlimited' },
+    { feature: 'Arcade runs', free: `${FREE_RUNS_PER_MODE_PER_DAY} a day in each mode`, premium: 'Unlimited' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
 
@@ -189,7 +189,7 @@
     </p>
     <p class="free-alt">
       Not ready to add a card? <a href={$currentUser ? '/' : '/onboarding?source=pricing&intent=free'} onclick={() => track('pricing_free_plan_clicked', { authenticated: !!$currentUser })}>{$currentUser ? 'Continue on the free plan' : 'Create a free account'}</a>:
-      {FREE_RUNS_COPY} and the first 2 lessons in each section. No card, no time limit.
+      {FREE_RUNS_COPY} and the first 2 lessons in every Elo tier. No card, no time limit.
     </p>
   </section>
 
@@ -238,8 +238,8 @@
       that fights back.
     </p>
     <p>
-      Free accounts get the first two lessons in every section, synced progress,
-      and {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each practice mode. Separately, one saved position from your own public games can be replayed for free. These are two different allowances.
+      Free accounts get the first two lessons in every Elo tier, synced progress,
+      and {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each Arcade game. Separately, one saved position from your own public games can be replayed for free. These are two different allowances.
     </p>
   </section>
 
@@ -247,7 +247,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every section, {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each practice mode, one saved position from your own games to replay, synced progress, and your stats. The daily runs and one-time personal position are separate allowances.</dd>
+      <dd>The first two lessons in every Elo tier, {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each Arcade game, one saved position from your own games to replay, synced progress, and your stats. The daily runs and one-time personal position are separate allowances.</dd>
 
       <dt>How do my own games get in?</dt>
       <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. This is part of Premium.</dd>

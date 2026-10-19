@@ -38,22 +38,6 @@ function square(file: number, rank: number): string {
   return `${'abcdefgh'[file]}${rank}`;
 }
 
-function allSquaresOnFile(file: number): Square[] {
-  return Array.from({ length: 8 }, (_, index) => ({
-    square: square(file, index + 1),
-    brush: 'b' as const,
-    fill: true,
-  }));
-}
-
-function allSquaresOnRank(rank: number): Square[] {
-  return Array.from({ length: 8 }, (_, file) => ({
-    square: square(file, rank),
-    brush: 'b' as const,
-    fill: true,
-  }));
-}
-
 // Draws the actual geometric square (gold) plus the defending king's square
 // (blue) fresh from THIS ply's own fenBefore — every level, every White
 // move, not just the course's first position. Recomputed per ply (never
@@ -88,11 +72,11 @@ function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
   // draw the six-by-six box from rank 3, not a misleading six-by-seven
   // rectangle that includes the pawn's original rank.
   const squareStartRank = pawnRank === 2 ? 3 : pawnRank;
-  const occupied = new Set(pieces.map((piece) => piece.square));
   for (let rank = squareStartRank; rank <= 8; rank += 1) {
     for (let file = fromFile; file <= toFile; file += 1) {
-      // Highlights go on empty squares only; the pieces inside are visible.
-      if (!occupied.has(square(file, rank))) squares.push({ square: square(file, rank), brush: 'y', fill: true });
+      // Every cell of the zone, including the pawn's own square and a king
+      // standing inside: they are part of the square being taught.
+      squares.push({ square: square(file, rank), brush: 'y', fill: true });
     }
   }
   const kingInside = kingFile >= fromFile && kingFile <= toFile && kingRank >= squareStartRank;
@@ -101,40 +85,8 @@ function pawnSquareRuleVisuals(step: MainLineStep): LessonVisuals | null {
     arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
     squares,
     note: kingInside
-      ? `Gold marks the square. The defending king on ${enemyKing.square} is already inside, so the pawn can't escape it.`
-      : `Gold marks the square. The defending king on ${enemyKing.square} is still outside, so the pawn runs it down.`,
-  };
-}
-
-// Rook Pawn Exception: the promotion corner (gold) plus the defending
-// king's own square (blue), with the note stating the real, mechanically
-// computed king-move distance between them — never an asserted "inside the
-// zone" verdict, since whether that king actually draws also depends on
-// whose move it is (this course's own Level 5/7 point). Recomputed fresh
-// from THIS ply's own fenBefore every White move, not just the line's
-// first — the corner target never moves, but the defending king's distance
-// to it shrinks or grows exactly as the position plays out.
-function rookPawnExceptionVisuals(step: MainLineStep): LessonVisuals | null {
-  const pieces = piecesFromFen(step.fenBefore);
-  const pawn = pieces.find((piece) => piece.piece === 'P');
-  const defendingKing = pieces.find((piece) => piece.piece === 'k');
-  if (!pawn || !defendingKing) return null;
-
-  const pawnFile = fileIndex(pawn.square);
-  // Every position in this course has White's pawn queening on rank 8 —
-  // the corner square this course is actually about is always this file's
-  // 8th-rank square.
-  const corner = square(pawnFile, 8);
-  const kingFile = fileIndex(defendingKing.square);
-  const kingRank = Number(defendingKing.square[1]);
-  const distance = Math.max(Math.abs(kingFile - pawnFile), Math.abs(8 - kingRank));
-
-  return {
-    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
-    squares: distance === 0 ? [] : [{ square: corner, brush: 'y', fill: true }],
-    note: distance === 0
-      ? `The defending king already stands on ${corner}, the promotion corner.`
-      : `Gold marks ${corner}, the promotion corner. The defending king on ${defendingKing.square} is ${distance} king move${distance === 1 ? '' : 's'} away.`,
+      ? `The highlighted box is the pawn's square. The defending king on ${enemyKing.square} is already inside, so the pawn can't escape it.`
+      : `The highlighted box is the pawn's square. The defending king on ${enemyKing.square} is still outside, so the pawn runs it down.`,
   };
 }
 
@@ -197,212 +149,6 @@ function squaresIn(text: string): string[] {
   return text.match(SQUARE_PATTERN) ?? [];
 }
 
-function splitIntoSentences(text: string): string[] {
-  return text.split(/(?<=[.?!])\s+/);
-}
-
-// Extracts only the squares the lesson text itself names as key squares for
-// the pawn in play. This never re-derives key squares from geometry — it
-// reads back exactly what the already oracle-verified coachText already
-// asserts, so the overlay can never contradict the shipped teaching text.
-// Recognised phrasings (all seen verbatim in the published course):
-//   "This pawn's key squares are d6, e6 and f6"
-//   "key squares (b5, c5, d5)" / "key square (c6, d6 or e6)"
-//   "keep Black's king off d6, e6 and f6 — this pawn's key squares —"
-//   "it takes this pawn's key square e6"
-// A sentence that merely mentions "a key square" without naming one (e.g.
-// "Kf5 reaches a key square") yields nothing, by design: guessing which
-// square that is would be inventing a claim the text doesn't make.
-function extractNamedKeySquares(text: string): Set<string> {
-  const found = new Set<string>();
-  for (const sentence of splitIntoSentences(text)) {
-    if (!/key square/i.test(sentence)) continue;
-
-    const listAfterAre = /key squares?\s+are\s+(.*)$/i.exec(sentence);
-    if (listAfterAre) {
-      for (const sq of squaresIn(listAfterAre[1])) found.add(sq);
-      continue;
-    }
-
-    const listInParens = /key squares?\s*\(([^)]*)\)/i.exec(sentence);
-    if (listInParens) {
-      for (const sq of squaresIn(listInParens[1])) found.add(sq);
-      continue;
-    }
-
-    const listBeforeDash = /off\s+([a-h][1-8](?:[,\s]+(?:and|or)?\s*[a-h][1-8])*)\s*[—-]\s*this pawn'?s key squares?\s*[—-]/i.exec(sentence);
-    if (listBeforeDash) {
-      for (const sq of squaresIn(listBeforeDash[1])) found.add(sq);
-      continue;
-    }
-
-    const singleSquare = /key square\s+([a-h][1-8])\b/i.exec(sentence);
-    if (singleSquare) {
-      found.add(singleSquare[1].toLowerCase());
-    }
-  }
-  return found;
-}
-
-function keySquareVisuals(line: Line, stepIndex: number): LessonVisuals | null {
-  const step = line.mainLine[stepIndex];
-  if (!step) return null;
-
-  // Squares accumulate across the line: once the coachText names a pawn's
-  // key squares, they stay valid (the pawn hasn't moved) and stay marked on
-  // every later step of the same short line, rather than flashing once.
-  const namedSquares = new Set<string>(line.keySquares ?? []);
-  for (let i = 0; i <= stepIndex; i += 1) {
-    const text = line.mainLine[i].coachText;
-    if (!text) continue;
-    for (const sq of extractNamedKeySquares(text)) namedSquares.add(sq);
-  }
-
-  const arrow: Arrow = {
-    orig: step.moveUci.slice(0, 2),
-    dest: step.moveUci.slice(2, 4),
-    brush: 'g',
-  };
-
-  if (namedSquares.size === 0) {
-    // The move itself is still worth an arrow even when this particular
-    // step's text doesn't name a key square explicitly.
-    return { arrows: [arrow], squares: [], note: '' };
-  }
-
-  const occupied = new Set(piecesFromFen(step.fenBefore).map((piece) => piece.square));
-  const squares: Square[] = Array.from(namedSquares)
-    .filter((sq) => !occupied.has(sq))
-    .sort()
-    .map((sq) => ({ square: sq, brush: 'y', fill: true }));
-
-  return {
-    arrows: [arrow],
-    squares,
-    note: squares.length === 1 ? `Gold marks ${squares[0].square}, the key square for this pawn.` : `Gold marks this pawn's key squares: ${squares.map((s) => s.square).join(', ')}.`,
-  };
-}
-
-function cutoffWallVisuals(step: MainLineStep, lineIndex: number): LessonVisuals | null {
-  // Level 1 (index 0) introduces a file wall. Level 3 (index 2) is the
-  // rotated example, where the same idea becomes a rank wall — see
-  // build-cutting-off-the-king.mjs's LEVEL_SPECS for the curriculum this
-  // indexing tracks.
-  if (lineIndex !== 0 && lineIndex !== 2) return null;
-  const game = new Chess(step.fenBefore);
-  const from = step.moveUci.slice(0, 2);
-  const to = step.moveUci.slice(2, 4);
-  const moved = game.get(from as Parameters<Chess['get']>[0]);
-  if (moved?.type !== 'r') return null;
-
-  const fileWall = lineIndex === 0;
-  return {
-    arrows: [{ orig: from, dest: to, brush: 'g' }],
-    squares: fileWall ? allSquaresOnFile(fileIndex(to)) : allSquaresOnRank(Number(to[1])),
-    note: fileWall ? `Blue shows the ${to[0]}-file wall: the king cannot cross a line controlled by the rook.` : `Blue shows the ${to[1]}th-rank wall: the rook keeps the king on the far side.`,
-  };
-}
-
-function shortSideDefenseVisuals(line: Line, step: MainLineStep, lineIndex: number): LessonVisuals | null {
-  // Introduce the board geography once. Later lessons rely on the player
-  // recognising it without painting half the board on every move.
-  if (lineIndex !== 0) return null;
-  const pieces = piecesFromFen(step.fenBefore);
-  const pawn = pieces.find((piece) => piece.piece.toLowerCase() === 'p');
-  const defendingKing = pieces.find((piece) => piece.piece === (pawn?.piece === 'p' ? 'K' : 'k'));
-  if (!pawn || !defendingKing) return null;
-
-  const pawnFile = fileIndex(pawn.square);
-  const kingFile = fileIndex(defendingKing.square);
-  const kingIsRight = kingFile > pawnFile;
-  const shortFiles = kingIsRight ? Array.from({ length: 7 - pawnFile }, (_, index) => pawnFile + index + 1) : Array.from({ length: pawnFile }, (_, index) => index);
-  const longFiles = kingIsRight ? Array.from({ length: pawnFile }, (_, index) => index) : Array.from({ length: 7 - pawnFile }, (_, index) => pawnFile + index + 1);
-
-  return {
-    arrows: [
-      {
-        orig: step.moveUci.slice(0, 2),
-        dest: step.moveUci.slice(2, 4),
-        brush: 'g',
-      },
-    ],
-    squares: [
-      ...shortFiles.map((file) => ({
-        square: square(file, 1),
-        brush: 'y' as const,
-        fill: true,
-      })),
-      ...longFiles.map((file) => ({
-        square: square(file, 1),
-        brush: 'b' as const,
-        fill: true,
-      })),
-    ],
-    note: 'Gold is the short side for the king. Blue is the long side, which the rook needs for distant checks.',
-  };
-}
-
-function triangulationVisuals(step: MainLineStep): LessonVisuals | null {
-  // Every learner move gets a green arrow. On the ply that mechanically
-  // completes the triangle, also mark the return square in gold so the
-  // tempo-switching loop remains visually distinct from the conversion.
-  const arrow = { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' as const };
-  if (step.checkpointId !== 'triangulate') {
-    return { arrows: [arrow], squares: [], note: '' };
-  }
-  const to = step.moveUci.slice(2, 4);
-  return {
-    arrows: [arrow],
-    squares: [],
-    note: `On ${to} the king completes its three-square circuit and hands Black the move.`,
-  };
-}
-
-function lucenaVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
-  const startPieces = piecesFromFen(line.startFen);
-  // The promoting pawn can belong to either side depending on the line —
-  // most levels have White promoting, but a pawn could just as easily
-  // belong to Black with the board effectively mirrored. Whichever side
-  // owns the pawn determines the promotion rank and who is "defending".
-  const whitePawn = startPieces.find((piece) => piece.piece === 'P');
-  const blackPawn = startPieces.find((piece) => piece.piece === 'p');
-  const pawn = whitePawn ?? blackPawn;
-  if (!pawn) return null;
-  const promotionRank = whitePawn ? '8' : '1';
-  const promotionSquare = `${pawn.square[0]}${promotionRank}`;
-  const before = new Chess(step.fenBefore);
-  const beforePieces = piecesFromFen(step.fenBefore);
-  // The defending rook is always the one belonging to whichever side does
-  // NOT own the pawn, and it's that rook giving the checks.
-  const defendingRook = beforePieces.find((piece) => piece.piece === (whitePawn ? 'r' : 'R'))?.square;
-  const checkedKing = beforePieces.find((piece) => piece.piece === (whitePawn ? 'K' : 'k'))?.square;
-  const tactic = skewerVisuals(step);
-  const arrows: Arrow[] = tactic?.arrows ?? [
-    { orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' },
-  ];
-
-  if (before.inCheck() && defendingRook && checkedKing) {
-    arrows.push({ orig: defendingRook, dest: checkedKing, brush: 'r' });
-  }
-
-  const bridgeSquares = step.checkpointId === 'build-bridge'
-    ? allSquaresOnRank(4).filter((item) => item.square !== promotionSquare)
-    : [];
-  const noteParts = [`Gold marks ${promotionSquare}, the promotion square.`];
-  if (bridgeSquares.length) noteParts.push('Blue marks the fourth-rank bridge.');
-  if (before.inCheck()) noteParts.push('Red shows the incoming rook check.');
-  else if (tactic) noteParts.push('Red shows the verified skewer behind the checked king.');
-
-  return {
-    arrows,
-    squares: [
-      { square: promotionSquare, brush: 'y', fill: true },
-      ...bridgeSquares,
-    ],
-    note: noteParts.join(' '),
-  };
-}
-
 function rayBeyondKing(attacker: string, king: string): string[] {
   const fileDelta = Math.sign(fileIndex(king) - fileIndex(attacker));
   const rankDelta = Math.sign(Number(king[1]) - Number(attacker[1]));
@@ -447,38 +193,131 @@ function skewerVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
-function basicCheckmateVisuals(line: Line, step: MainLineStep): LessonVisuals | null {
-  const pieces = piecesFromFen(step.fenBefore);
-  const from = step.moveUci.slice(0, 2);
-  const to = step.moveUci.slice(2, 4);
-  const movingPiece = pieces.find((piece) => piece.square === from)?.piece;
-  if (!movingPiece) return null;
-
-  // The arrow shows the move; the note names the idea. The king, the walls
-  // and the supporting pieces are all visible, so no squares are painted.
-  let note: string;
-  if (line.id === 'queen-rook-ladder') {
-    note = 'The queen and rook take turns: each builds the next wall while the other holds the last one.';
-  } else if (line.id === 'two-rook-ladder') {
-    note = 'The rooks take turns: each builds the next wall while the other holds the last one.';
-  } else if (line.id === 'queen-shrink-the-box') {
-    note = movingPiece === 'Q' ? 'The queen shrinks the box.' : 'Your king walks up to support the queen.';
-  } else if (line.id === 'rook-build-the-barrier') {
-    note = movingPiece === 'R' ? 'The rook builds the wall.' : 'Your king walks up to support the rook.';
-  } else {
-    return null;
-  }
-
-  return { arrows: [{ orig: from, dest: to, brush: 'g' }], squares: [], note };
-}
-
 const BRUSH: Record<VisualColor, Arrow['brush']> = { green: 'g', blue: 'b', red: 'r', yellow: 'y' };
 
-function authoredVisuals(visuals: StepVisuals): LessonVisuals {
+// The coaching text the learner reads, without the closing "Play X." line
+// (its destination square is already the arrow, not something to explain).
+function explanationText(step: MainLineStep): string {
+  return (step.coachText ?? '').replace(/\s*Play\s+[^.]+\.\s*$/i, '');
+}
+
+const PROMOTION_WORDS = /queening square|promotion square|promot|queens? next|queen(?:s|ing)? (?:next|first)/i;
+const PATH_WORDS = /in front of (?:the|your|its|their|black’s|white’s|black's|white's) (?:own )?pawn|pawn[’']s (?:path|road)|its (?:path|road)|squares in front/i;
+
+/**
+ * A highlighted square must mean something the learner can read: the text
+ * names it, or the text talks about the queening square / the pawn's path
+ * and the square is exactly that. Anything else is noise that implies a
+ * relationship the lesson never explains, so it is not drawn.
+ */
+export function isExplainedSquare(square: string, step: MainLineStep): boolean {
+  const text = explanationText(step);
+  if (new Set(squaresIn(text)).has(square)) return true;
+  const promotion = new Set<string>();
+  const path = new Set<string>();
+  for (const piece of piecesFromFen(step.fenBefore)) {
+    if (piece.piece !== 'P' && piece.piece !== 'p') continue;
+    const file = piece.square[0];
+    const rank = Number(piece.square[1]);
+    const white = piece.piece === 'P';
+    promotion.add(`${file}${white ? 8 : 1}`);
+    for (let r = rank + (white ? 1 : -1); white ? r <= 8 : r >= 1; r += white ? 1 : -1) path.add(`${file}${r}`);
+  }
+  if (PROMOTION_WORDS.test(text) && promotion.has(square)) return true;
+  if (PATH_WORDS.test(text) && path.has(square)) return true;
+  return false;
+}
+
+function authoredVisuals(visuals: StepVisuals, step: MainLineStep): LessonVisuals {
   return {
     arrows: (visuals.arrows ?? []).map((arrow) => ({ orig: arrow.from, dest: arrow.to, brush: BRUSH[arrow.color] })),
-    squares: (visuals.squares ?? []).map((item) => ({ square: item.square, brush: BRUSH[item.color] ?? 'y', fill: true })),
+    squares: (visuals.squares ?? [])
+      .filter((item) => isExplainedSquare(item.square, step))
+      .map((item) => ({ square: item.square, brush: BRUSH[item.color] ?? 'y', fill: true })),
     note: visuals.note ?? '',
+  };
+}
+
+// Mating lessons: gold fills the box the defending king is confined to once
+// your move is played: the region bounded by the files and ranks your queen
+// and rooks control (the walls the lesson talks about). Diagonals are left
+// out on purpose, so the box reads as the clean rectangle being shrunk.
+// Not drawn while the king still roams most of the board.
+const MAX_BOX_SQUARES = 30;
+function kingBoxVisuals(step: MainLineStep): LessonVisuals | null {
+  const pieces = piecesFromFen(step.fenAfter);
+  const king = pieces.find((piece) => piece.piece === 'k');
+  if (!king) return null;
+  // The defending king itself never blocks a wall: a line through it still
+  // cuts the board.
+  const occupied = new Map(pieces.filter((piece) => piece !== king).map((piece) => [piece.square, piece.piece]));
+  const walls = new Set<string>();
+  for (const piece of pieces) {
+    if (piece.piece !== 'Q' && piece.piece !== 'R') continue;
+    walls.add(piece.square);
+    for (const [df, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      let f = fileIndex(piece.square) + df;
+      let r = Number(piece.square[1]) + dr;
+      while (f >= 0 && f <= 7 && r >= 1 && r <= 8) {
+        const next = square(f, r);
+        walls.add(next);
+        if (occupied.has(next)) break;
+        f += df;
+        r += dr;
+      }
+    }
+  }
+  const seen = new Set<string>([king.square]);
+  const queue = [king.square];
+  while (queue.length) {
+    const current = queue.shift()!;
+    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
+      const f = fileIndex(current) + df;
+      const r = Number(current[1]) + dr;
+      if ((df === 0 && dr === 0) || f < 0 || f > 7 || r < 1 || r > 8) continue;
+      const next = square(f, r);
+      if (seen.has(next) || walls.has(next)) continue;
+      seen.add(next);
+      queue.push(next);
+    }
+  }
+  // The defending king's own square is part of its box, so it stays lit.
+  // Squares the attacker's pieces stand on after the move aren't the king's
+  // space, so they're left out.
+  const squares = Array.from(seen).filter((sq) => !occupied.has(sq)).sort();
+  if (!squares.length || squares.length > MAX_BOX_SQUARES) return null;
+  return {
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: squares.map((sq) => ({ square: sq, brush: 'y' as const, fill: true })),
+    note: 'The highlighted squares show the box the enemy king is trapped in.',
+  };
+}
+
+// Opposition lessons: after the move, when the kings face each other on a
+// file, rank or diagonal with one or three squares between them, blue marks
+// those squares: direct or distant opposition. (Five would break the
+// three-highlight limit, and the lessons never use it.)
+function oppositionVisuals(step: MainLineStep): LessonVisuals | null {
+  const after = piecesFromFen(step.fenAfter);
+  const white = after.find((piece) => piece.piece === 'K')?.square;
+  const black = after.find((piece) => piece.piece === 'k')?.square;
+  if (!white || !black) return null;
+  const df = fileIndex(black) - fileIndex(white);
+  const dr = Number(black[1]) - Number(white[1]);
+  const aligned = df === 0 || dr === 0 || Math.abs(df) === Math.abs(dr);
+  const gap = Math.max(Math.abs(df), Math.abs(dr)) - 1;
+  if (!aligned || (gap !== 1 && gap !== 3)) return null;
+  const between: Square[] = [];
+  for (let i = 1; i <= gap; i += 1) {
+    between.push({ square: square(fileIndex(white) + Math.sign(df) * i, Number(white[1]) + Math.sign(dr) * i), brush: 'b', fill: true });
+  }
+  // A piece between the kings blocks the face-off, so it isn't opposition.
+  const occupied = new Set(after.map((piece) => piece.square));
+  if (between.some((item) => occupied.has(item.square))) return null;
+  return {
+    arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+    squares: between,
+    note: gap === 1 ? 'The highlighted square is between the kings: the opposition.' : 'The highlighted squares are between the kings: the distant opposition.',
   };
 }
 
@@ -487,60 +326,59 @@ function authoredVisuals(visuals: StepVisuals): LessonVisuals {
  * teaching overlay (if any), plus a green arrow for the move to play on
  * every prompt. Null on the opponent's moves.
  */
-export function lessonVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
+export function lessonVisuals(courseId: string, line: Line, stepIndex: number, _lineIndex?: number): LessonVisuals | null {
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== line.sideToMove) return null;
-  const teaching = teachingVisuals(courseId, line, stepIndex, lineIndex) ?? { arrows: [], squares: [], note: '' };
+  const teaching = teachingVisuals(courseId, line, stepIndex) ?? { arrows: [], squares: [], note: '' };
   const orig = step.moveUci.slice(0, 2);
   const dest = step.moveUci.slice(2, 4);
   const hasMoveArrow = teaching.arrows.some((arrow) => arrow.orig === orig && arrow.dest === dest);
+  const arrows = hasMoveArrow ? teaching.arrows : [...teaching.arrows, { orig, dest, brush: 'g' as const }];
   return {
     ...teaching,
-    arrows: hasMoveArrow ? teaching.arrows : [...teaching.arrows, { orig, dest, brush: 'g' }],
+    arrows,
+    squares: teaching.squares.length ? teaching.squares : namedSquares(step, arrows),
   };
+}
+
+// Fallback for every example of every lesson: when nothing else is drawn,
+// highlight the empty squares the coaching text talks about ("your king
+// guards e6", "Black's king blocks e7 and e8"). Never an arrow's target,
+// and at most three, so the words always explain it. Squares the text names
+// only to say where a piece stands ("your king on f5") are skipped: this
+// fallback can't tell a location from a concept, so a piece's square is only
+// lit by a teaching zone or an authored highlight.
+const MAX_NAMED_SQUARES = 3;
+function namedSquares(step: MainLineStep, arrows: Arrow[]): Square[] {
+  const occupied = new Set(piecesFromFen(step.fenBefore).map((piece) => piece.square));
+  const targets = new Set(arrows.map((arrow) => arrow.dest));
+  return Array.from(new Set(squaresIn(explanationText(step))))
+    .filter((sq) => !occupied.has(sq) && !targets.has(sq))
+    .slice(0, MAX_NAMED_SQUARES)
+    .map((sq) => ({ square: sq, brush: 'b' as const, fill: true }));
 }
 
 /**
  * Selective teaching overlays. A diagram is returned only when a concrete,
  * mechanically verified board relationship explains the lesson text.
  */
-function teachingVisuals(courseId: string, line: Line, stepIndex: number, lineIndex: number): LessonVisuals | null {
-  const firstUserStep = line.mainLine.findIndex((step) => step.mover === line.sideToMove);
+function teachingVisuals(courseId: string, line: Line, stepIndex: number): LessonVisuals | null {
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== line.sideToMove) return null;
 
   // Authored overlays in the lesson data take precedence over generated ones.
-  if (step.visuals) return authoredVisuals(step.visuals);
+  if (step.visuals) return authoredVisuals(step.visuals, step);
 
-  if (courseId === 'lucena-position') return lucenaVisuals(line, step);
-  if (courseId === 'triangulation') return triangulationVisuals(step);
-  if (courseId === 'basic-checkmates') return basicCheckmateVisuals(line, step);
+  if (courseId === 'basic-checkmates') return kingBoxVisuals(step);
+  if (courseId === 'pawn-endgame-fundamentals') {
+    if (line.id.startsWith('rule-of-the-square-')) return pawnSquareRuleVisuals(step);
+    if (line.id.startsWith('pawn-breakthroughs')) return breakthroughVisuals(step);
+    if (line.id.startsWith('opposition-') || line.id.startsWith('distant-opposition-')) return oppositionVisuals(step);
+  }
 
-  // A tactical relationship can be worth drawing even outside Level 1.
+  // A tactical relationship can be worth drawing in any lesson.
   const skewer = skewerVisuals(step);
   if (skewer) return skewer;
-
-  // Opposition and key squares: every white move gets its arrow, and the
-  // Explicit key-square overlays persist throughout the line. Older course
-  // data can still name coordinates in coachText as a backwards-compatible
-  // fallback, but rewritten prose no longer has to carry UI metadata.
-  if (courseId === 'opposition-key-squares') return keySquareVisuals(line, stepIndex);
-  // Every White move gets the box + defending-king overlay, not just the
-  // line's first move — the square shrinking (or the king's blue marker
-  // creeping toward/away from it) each ply IS the lesson.
-  if (
-    courseId === 'square-of-the-pawn'
-    || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('rule-of-the-square-'))
-  ) return pawnSquareRuleVisuals(step);
-  if (courseId === 'rook-pawn-exception') return rookPawnExceptionVisuals(step);
-  if (
-    courseId === 'breakthrough'
-    || (courseId === 'pawn-endgame-fundamentals' && line.id.startsWith('pawn-breakthroughs'))
-  ) return breakthroughVisuals(step);
-
-  if (stepIndex !== firstUserStep) return null;
-  if (courseId === 'cutting-off-the-king') return cutoffWallVisuals(step, lineIndex);
-  if (courseId === 'short-side-defense') return shortSideDefenseVisuals(line, step, lineIndex);
 
   // No generic fallback: highlighting a king merely because it exists adds
   // noise and can imply a relationship that the lesson is not teaching.

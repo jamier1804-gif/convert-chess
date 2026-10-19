@@ -27,7 +27,7 @@
   const ENDPOINT_LABEL: Record<string, string> = {
     arcade_run: 'arcade runs',
     practice_run: 'practice sessions',
-    level_exam: 'free level exam',
+    level_exam: 'free rating test',
     premium_lesson: 'interactive lesson',
   };
 
@@ -73,7 +73,7 @@
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">You've used today's {payload.limit} free {practiceMode} runs.</h2>
-          <p class="pw-description">Start your free trial to keep playing now. Premium includes unlimited runs in every practice mode.</p>
+          <p class="pw-description">Start your free trial to keep playing now. Premium includes unlimited runs in every Arcade game.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
@@ -102,7 +102,7 @@
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}
           <button class="pw-secondary" onclick={exploreFreeModes}>Try another free mode →</button>
           <p class="pw-reset">
-            You can still try other practice modes for free — each has its own {payload.limit} runs per day.
+            You can still try other Arcade games for free — each has its own {payload.limit} runs per day.
             Your {practiceMode} runs reset at midnight UTC{resetRemaining ? ` (in approximately ${resetRemaining})` : ''}.
           </p>
         {:else}

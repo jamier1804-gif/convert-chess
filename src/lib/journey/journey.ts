@@ -3,11 +3,13 @@ import { skillStatus, type SkillEvidence, type SkillStatus } from './mastery';
 
 /**
  * The Endgame Journey as data: every level becomes a chapter of skill
- * nodes plus an exam milestone, and one recommended next action is picked.
+ * nodes, and one recommended next action is picked.
  *
  * Access and achievement are separate. Nothing here locks content (Premium
- * access is decided elsewhere), and a chapter only counts as cleared when
- * its exam was passed; skipped chapters are simply "not tested".
+ * access is decided elsewhere). A chapter counts as cleared when every
+ * skill in it is mastered (lessons plus Mastery Test), or when its retired
+ * Final Challenge was passed; skipped chapters are simply "not tested".
+ * Measuring a player across chapters is the Endgame Rating Test's job.
  */
 
 export interface ExamRecord {
@@ -66,7 +68,7 @@ export type NextAction =
   | { kind: 'lesson'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'review'; levelId: LevelId; skillId: string; href: string }
   | { kind: 'prove'; levelId: LevelId; skillId: string; href: string }
-  | { kind: 'exam'; levelId: LevelId; href: string }
+  | { kind: 'rating'; levelId: LevelId; href: string }
   | { kind: 'graduated' };
 
 export interface Journey {
@@ -78,9 +80,12 @@ export interface Journey {
 }
 
 export const lessonHref = (courseId: string, lessonId: string) => `/courses/${courseId}/${lessonId}/learn`;
-export const examHref = (levelId: LevelId) => `/levels/${levelId}/exam`;
+export const RATING_TEST_HREF = '/rating-test';
 export const lessonKey = (courseId: string, lessonId: string) => `${courseId}.${lessonId}`;
-export const skillPracticeHref = (skillId: string) => `/practice/skill/${skillId}`;
+// The Mastery Test is reached from inside the lesson (its "Mastery Test"
+// card), so the journey always sends players to the lesson, never straight
+// to the test.
+const skillLessonHref = (skill: JourneySkill) => skill.lessons[0]?.href ?? skill.href;
 
 /** `/courses/c/l/learn` -> `c.l`, or null for anything else. */
 export function lessonKeyFromHref(href: string | null): string | null {
@@ -106,7 +111,7 @@ function buildSkill(level: Level, skill: LevelSkill, inputs: JourneyInputs, star
   const open = lessons.find((lesson) => !lesson.done && canOpen(lesson)) ?? lessons.find((lesson) => !lesson.done) ?? lessons[0];
   return {
     id: skill.id, name: skill.name, glyph: skill.glyph, levelId: level.id, status, lessons,
-    href: open?.href ?? examHref(level.id),
+    href: open?.href ?? RATING_TEST_HREF,
     premiumOnly: lessons.length > 0 && !lessons.some(canOpen),
   };
 }
@@ -133,14 +138,15 @@ function defaultFocus(chapters: JourneyChapter[]): LevelId {
 function nextInChapter(chapter: JourneyChapter): NextAction | null {
   const levelId = chapter.level.id;
   const review = chapter.skills.find((skill) => skill.status.state === 'needs_review');
-  if (review) return { kind: 'review', levelId, skillId: review.id, href: skillPracticeHref(review.id) };
+  if (review) return { kind: 'review', levelId, skillId: review.id, href: skillLessonHref(review) };
   // Free players are pointed at lessons they can open; Premium-only skills stay on the path but aren't pushed.
   const unlearned = chapter.skills.find((skill) => !skill.premiumOnly && (skill.status.state === 'not_started' || skill.status.state === 'learning'));
   if (unlearned) return { kind: 'lesson', levelId, skillId: unlearned.id, href: unlearned.href };
-  // Learned but never tried on graded positions: prove it once before the exam.
-  const untried = chapter.skills.find((skill) => skill.status.measurable && skill.status.attempts === 0 && skill.status.lessonsDone > 0);
-  if (untried) return { kind: 'prove', levelId, skillId: untried.id, href: skillPracticeHref(untried.id) };
-  if (chapter.level.examLive && !chapter.cleared) return { kind: 'exam', levelId, href: examHref(levelId) };
+  // Learned but not yet mastered: finish its Mastery Test (inside the lesson).
+  // Never-tried skills come first, then ones part-way through.
+  const unproven = chapter.skills.filter((skill) => !skill.premiumOnly && skill.status.measurable && skill.status.state === 'practising');
+  const prove = unproven.find((skill) => skill.status.attempts === 0) ?? unproven[0];
+  if (prove) return { kind: 'prove', levelId, skillId: prove.id, href: skillLessonHref(prove) };
   return null;
 }
 
@@ -153,9 +159,14 @@ export function buildJourney(inputs: JourneyInputs, levels: readonly Level[] = L
       skills: level.skills.map((skill) => buildSkill(level, skill, inputs, startedKey)),
       hasContent: level.skills.length > 0,
       exam,
-      cleared: !!exam?.passed,
+      cleared: false,
     };
   });
+  for (const chapter of chapters) {
+    const measurable = chapter.skills.filter((skill) => skill.status.measurable);
+    const allMastered = measurable.length > 0 && measurable.every((skill) => skill.status.state === 'mastered' || skill.status.state === 'needs_review');
+    chapter.cleared = !!chapter.exam?.passed || allMastered;
+  }
 
   const preferred = inputs.focusLevel ?? defaultFocus(chapters);
   const focus = pickFocus(chapters, preferred);
@@ -180,8 +191,9 @@ export function buildJourney(inputs: JourneyInputs, levels: readonly Level[] = L
     const next = nextInChapter(chapter);
     if (next) return { chapters, focusLevel: chapter.level.id, next, graduated: false };
   }
-  // Focus chapter is fully practised but its exam isn't live: offer its exam page anyway.
-  return { chapters, focusLevel: focus.level.id, next: { kind: 'exam', levelId: focus.level.id, href: examHref(focus.level.id) }, graduated: false };
+  // Nothing left to learn or prove that this player can open (the rest needs
+  // Premium): measure where they stand instead.
+  return { chapters, focusLevel: focus.level.id, next: { kind: 'rating', levelId: focus.level.id, href: RATING_TEST_HREF }, graduated: false };
 }
 
 /** Lowest-to-highest summary counts for headers and the profile. */

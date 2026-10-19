@@ -13,8 +13,8 @@
   <p class="eyebrow">About ConvertChess</p>
   <h1>Stop throwing away won games.</h1>
   <p>ConvertChess is a practical chess endgame trainer. Enter your public Lichess or Chess.com username to see exactly verifiable endgames you could have won, and discover the decisions that made the difference.</p>
-  <p>Then train with interactive endgame lessons and the five existing practice modes: Safe or Blunder, Mate Rush, Convert It, Hold the Draw and Endgame Puzzle Rush.</p>
-  <p>You can scan public games and try free practice without a credit card. Premium unlocks every lesson, unlimited runs and ongoing personal-game training.</p>
+  <p>Then train with interactive endgame lessons and the five Arcade games: Safe or Blunder, Mate Rush, Convert It, Hold the Draw and Endgame Puzzle Rush.</p>
+  <p>You can scan public games and try the Arcade without a credit card. Premium unlocks every lesson, unlimited runs and ongoing personal-game training.</p>
   <a class="cta" href="/">Scan my public games →</a>
 </main>
 <Footer />

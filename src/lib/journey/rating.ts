@@ -1,0 +1,137 @@
+import { LEVELS, type Level, type LevelId } from '$lib/levels';
+import type { PracticeThemeId } from '$lib/practice/themes';
+
+/**
+ * The Endgame Rating model, shared by the adaptive rating test and the
+ * journey's running estimate.
+ *
+ * Every graded position has a difficulty: the middle of its tier's band
+ * (a 1400-tier position covers 1200–1400, so it's 1300). The chance of
+ * solving it rises with the player's rating on a logistic curve, steeper
+ * than game Elo because a technique you know should be solved reliably:
+ * 100 points above a position's difficulty is a ~76% solve, 200 is ~91%.
+ * The rating is the value that best explains the passes and misses, pulled
+ * gently toward a prior so a handful of results can't run off to extremes.
+ * It is a ConvertChess curriculum scale, never a FIDE/Lichess/Chess.com
+ * rating.
+ */
+
+export const RATING_TEST_SIZE = 10;
+const LOGISTIC_SCALE = 200;
+const LN10 = Math.log(10);
+/** The displayed range. Below the first tier or above the last says little. */
+export const RATING_MIN = 800;
+export const RATING_MAX = 2000;
+const GRID_MIN = 500;
+const GRID_MAX = 2300;
+const GRID_STEP = 5;
+
+export interface RatedResult {
+  /** Difficulty on the rating scale (see difficultyOf). */
+  difficulty: number;
+  passed: boolean;
+  /** How much this result counts: a mixed rating-test position counts more than blocked practice. */
+  weight: number;
+}
+
+export interface RatingPrior { mean: number; sd: number }
+
+export interface RatingFit {
+  /** Unrounded maximum-a-posteriori rating. */
+  rating: number;
+  /** Standard error of the rating. */
+  sd: number;
+}
+
+export const difficultyOf = (tier: LevelId) => tier - 100;
+
+/** Tiers that can be tested: those with at least one skill that has a graded pool. */
+export function testableTiers(levels: readonly Level[] = LEVELS): Level[] {
+  return levels.filter((level) => level.skills.some((skill) => skill.examTheme));
+}
+
+const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
+
+/** The prior for a player: their self-reported rating if any, else the bottom of the ladder. */
+export function ratingPrior(ratingValue: number | null | undefined): RatingPrior {
+  const mean = ratingValue == null ? 900 : Math.min(RATING_MAX, Math.max(RATING_MIN, ratingValue));
+  return { mean, sd: 250 };
+}
+
+export function fitRating(results: readonly RatedResult[], prior: RatingPrior): RatingFit {
+  let best = prior.mean;
+  let bestScore = -Infinity;
+  for (let r = GRID_MIN; r <= GRID_MAX; r += GRID_STEP) {
+    let score = -((r - prior.mean) ** 2) / (2 * prior.sd ** 2);
+    for (const result of results) {
+      const p = Math.min(1 - 1e-9, Math.max(1e-9, solveChance(r, result.difficulty)));
+      score += result.weight * (result.passed ? Math.log(p) : Math.log(1 - p));
+    }
+    if (score > bestScore) { bestScore = score; best = r; }
+  }
+  const slope = LN10 / LOGISTIC_SCALE;
+  const information = results.reduce((sum, result) => {
+    const p = solveChance(best, result.difficulty);
+    return sum + result.weight * p * (1 - p) * slope ** 2;
+  }, 0);
+  return { rating: best, sd: 1 / Math.sqrt(information + 1 / prior.sd ** 2) };
+}
+
+/**
+ * A rating can't claim more than the player has shown: at most 200 above
+ * the hardest position they've solved (so passing only 1000-tier positions
+ * tops out at 1100), and the bottom of the ladder with nothing solved.
+ */
+export function capRating(rating: number, results: readonly RatedResult[]): number {
+  const hardestSolved = Math.max(-Infinity, ...results.filter((result) => result.passed).map((result) => result.difficulty));
+  const cap = Number.isFinite(hardestSolved) ? hardestSolved + 200 : RATING_MIN;
+  return Math.min(RATING_MAX, Math.max(RATING_MIN, Math.min(rating, cap)));
+}
+
+export interface TestSlot { tier: LevelId; skillId: string; theme: PracticeThemeId }
+
+/**
+ * The next position for the adaptive test: the tier whose difficulty is
+ * nearest the current rating (so every position is informative), then a
+ * skill from that tier the player hasn't had yet in this test, so the test
+ * covers as many techniques as it can. `random` breaks ties.
+ */
+export function nextTestSlot(
+  currentRating: number,
+  usedSkills: readonly string[],
+  random: () => number = Math.random,
+  levels: readonly Level[] = LEVELS,
+): TestSlot {
+  const tiers = testableTiers(levels);
+  const tier = [...tiers].sort((a, b) => Math.abs(difficultyOf(a.id) - currentRating) - Math.abs(difficultyOf(b.id) - currentRating))[0];
+  const skills = tier.skills.filter((skill) => skill.examTheme);
+  const uses = (id: string) => usedSkills.filter((used) => used === id).length;
+  const fewest = Math.min(...skills.map((skill) => uses(skill.id)));
+  const candidates = skills.filter((skill) => uses(skill.id) === fewest);
+  const skill = candidates[Math.floor(random() * candidates.length)] ?? candidates[0];
+  return { tier: tier.id, skillId: skill.id, theme: skill.examTheme! };
+}
+
+/** The tier a skill belongs to, if it's on the ladder. */
+export function tierOfSkill(skillId: string, levels: readonly Level[] = LEVELS): LevelId | null {
+  return levels.find((level) => level.skills.some((skill) => skill.id === skillId))?.id ?? null;
+}
+
+/** Score a finished (or partial) rating test from its graded positions. */
+export function rateTest(
+  graded: readonly { skillId: string; passed: boolean }[],
+  prior: RatingPrior,
+): { rating: number; sd: number } {
+  const results: RatedResult[] = graded.flatMap((item) => {
+    const tier = tierOfSkill(item.skillId);
+    return tier ? [{ difficulty: difficultyOf(tier), passed: item.passed, weight: 1 }] : [];
+  });
+  const fit = fitRating(results, prior);
+  return { rating: Math.round(capRating(fit.rating, results) / 10) * 10, sd: fit.sd };
+}
+
+/** The tier to work on at a given rating, e.g. 1230 -> 1400 (its band is 1200–1400). */
+export function tierForElo(elo: number, levels: readonly Level[] = LEVELS): LevelId {
+  const tiers = testableTiers(levels);
+  return (tiers.find((tier) => elo < tier.id) ?? tiers.at(-1)!).id;
+}

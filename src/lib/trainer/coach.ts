@@ -57,7 +57,7 @@ export function createCoach() {
   }) {
     const { drill, isSuccess, drillMoveIndex, practiceMode } = params;
     if (isSuccess) {
-      return 'Excellent work! Drill Complete. 🏆';
+      return 'Excellent work! Drill Complete.';
     }
     if (practiceMode) {
       return 'Find the best move.';

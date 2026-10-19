@@ -1,7 +1,7 @@
 /** Free and guest allowance, per practice mode, resetting at UTC midnight. */
 export const FREE_RUNS_PER_MODE_PER_DAY = 3;
 
-/** Free and guest level exams per day (all levels together). Premium is unlimited. */
+/** Free and guest Endgame Rating Tests per day. Premium is unlimited. */
 export const FREE_EXAMS_PER_DAY = 1;
 /** Daily workouts a free player or guest can start per day (Premium: unlimited). */
 export const FREE_WORKOUTS_PER_DAY = 1;

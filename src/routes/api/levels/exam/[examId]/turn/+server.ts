@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { examPositionViews, findExam, gradePosition, guestHash, ownsExam, resultsArray } from '$lib/server/levelExams';
+import { examPositionViews, findExam, gradePosition, guestHash, ownsExam, resultsArray, sessionSize } from '$lib/server/levelExams';
 import { lookupPracticeTablebase, prefetchPracticeTablebase } from '$lib/server/practiceTablebase';
 import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
 import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
@@ -90,10 +90,16 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   if (!saved) return json({ error: 'already_graded' }, { status: 409 });
 
   const results = resultsArray(saved);
+  // A rating test deals its next position as each one is graded.
+  const next = saved.positions.length > exam.positions.length
+    ? (await examPositionViews(saved)).find((position) => position.index === saved.positions.length - 1) ?? null
+    : null;
   return json({
     turn,
     result,
-    score: scoreExam(results, saved.positions.length),
+    score: scoreExam(results, sessionSize(saved)),
     skills: saved.finished_at ? skillBreakdown(saved.positions, results) : null,
+    next,
+    rating: saved.kind === 'rating' && saved.finished_at ? saved.score : null,
   }, { headers: { 'cache-control': 'no-store' } });
 };

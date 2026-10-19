@@ -3,6 +3,7 @@ import type { RequestHandler } from './$types';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_ANON_KEY, PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { isTestAccountEmail } from '$lib/server/testAccounts';
+import { checkRateLimit } from '$lib/server/rateLimit';
 
 const auth = createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -10,7 +11,12 @@ const auth = createClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY, {
 
 const INVALID_LOGIN = 'Invalid test account email or password.';
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+  // Password login is open to anyone who knows a test email, so cap guesses.
+  if (!checkRateLimit(`test-login:${getClientAddress()}`, 10, 15 * 60 * 1000)) {
+    return json({ error: 'Too many attempts. Try again later.' }, { status: 429 });
+  }
+
   let body: unknown;
   try {
     body = await request.json();

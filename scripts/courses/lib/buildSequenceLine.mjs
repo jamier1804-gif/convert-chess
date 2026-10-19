@@ -12,15 +12,14 @@ export const paragraphs = (...sentences) => sentences.join('\n\n');
 const SQUARE = /^[a-h][1-8]$/;
 const COLORS = new Set(['green', 'blue', 'red', 'yellow']);
 
-// Highlights visualise concepts on empty squares: a piece is already visible,
-// so a highlight never sits under one. It must not repeat the square a green
-// arrow already points to, and a step has at most MAX_SQUARES of them.
+// Highlights visualise concepts. A relevant square is lit even when a piece
+// stands on it, but a highlight must not repeat the square a green arrow
+// already points to, and a step has at most MAX_SQUARES of them.
 const MAX_SQUARES = 3;
 
 // Overlays name real squares and colours, and follow the highlight rules
 // above, or the build fails.
-function checkVisuals(id, ply, visuals, fenBefore) {
-  const board = new Chess(fenBefore);
+function checkVisuals(id, ply, visuals) {
   const fail = (message) => { throw new Error(`${id}: ply ${ply}: ${message}`); };
   for (const arrow of visuals.arrows ?? []) {
     if (!SQUARE.test(arrow.from) || !SQUARE.test(arrow.to) || !COLORS.has(arrow.color)) fail(`bad arrow ${JSON.stringify(arrow)}`);
@@ -30,7 +29,6 @@ function checkVisuals(id, ply, visuals, fenBefore) {
   if (squares.length > MAX_SQUARES) fail(`${squares.length} highlighted squares; at most ${MAX_SQUARES}`);
   for (const item of squares) {
     if (!SQUARE.test(item.square) || !COLORS.has(item.color)) fail(`bad square ${JSON.stringify(item)}`);
-    if (board.get(item.square)) fail(`highlights ${item.square}, which has a piece on it; highlight empty squares only`);
     if (greenDests.has(item.square)) fail(`highlights ${item.square}, which the green arrow already points to`);
   }
   return visuals;
@@ -64,7 +62,7 @@ export function buildSequenceLine(spec) {
         // A prompt that asks for the move instead of naming it.
         ...(spec.coachPrompt?.[ply] ? { coachPrompt: spec.coachPrompt[ply] } : {}),
         ...(spec.hints?.[ply] ? { hints: spec.hints[ply] } : {}),
-        ...(spec.visuals?.[ply] ? { visuals: checkVisuals(spec.id, ply, spec.visuals[ply], fenBefore) } : {}),
+        ...(spec.visuals?.[ply] ? { visuals: checkVisuals(spec.id, ply, spec.visuals[ply]) } : {}),
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
         ...(spec.betterMoves?.[ply] ? { betterMoves: spec.betterMoves[ply] } : {}),
       } : {}),

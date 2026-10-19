@@ -4,13 +4,13 @@
   export let level: Level;
   export let exam: ExamRecord | null;
   export let recommended = false;
-  $: challengeName = level.challengeName ?? `The ${level.label} Challenge`;
+  $: challengeName = level.challengeName ?? `${level.label} Final Challenge`;
   $: cleared = !!exam?.passed;
   $: status = exam?.perfect ? `Perfect · ${EXAM_SIZE}/${EXAM_SIZE}` : cleared ? `Cleared · best ${exam!.best}/${EXAM_SIZE}` : exam ? `Best ${exam.best}/${EXAM_SIZE} · ${EXAM_PASS_MARK} to pass` : `${EXAM_SIZE} positions · ${EXAM_PASS_MARK} to pass`;
 </script>
 
 <a class="exam" class:cleared class:perfect={exam?.perfect} class:recommended href={`/levels/${level.id}/exam`} aria-label={`${challengeName}: ${cleared ? 'cleared' : 'not cleared yet'}. ${status}`}>
-  {#if recommended}<span class="milestone">Level challenge</span>{/if}
+  {#if recommended}<span class="milestone">Final Challenge</span>{/if}
   <span class="halo" aria-hidden="true"></span>
   <span class="medal" aria-hidden="true"><span class="level">{level.label.replace('+','')}</span><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M17 4H7v6a5 5 0 0 0 10 0V4Z"/><path d="M17 5h3a2 2 0 0 1 2 2 4 4 0 0 1-4 4M7 5H4a2 2 0 0 0-2 2 4 4 0 0 0 4 4"/></svg></span>
   <strong>{challengeName}</strong>

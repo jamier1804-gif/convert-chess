@@ -417,8 +417,8 @@ const specs = [
     expectedResult: 'win',
     moves: ['h5h6', 'a8b7', 'h6h7', 'b7c6', 'h7h8q'],
     coachText: {
-      1: 'Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. Gold shows the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Play h6.',
-      3: 'The gold box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7.',
+      1: 'Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Play h6.',
+      3: 'The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7.',
       5: 'The box is now only two squares wide. Black’s king is still outside it, so the pawn promotes safely. Play h8=Q.',
     },
     completionText: 'Outside the square means the king cannot catch the pawn. Rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.',
@@ -443,7 +443,7 @@ const specs = [
     moves: ['g2g4', 'a4b5', 'g4g5', 'b5c5', 'g5g6', 'c5d4', 'g6g7', 'd4e3', 'g7g8q'],
     coachText: {
       1: 'A pawn that has not moved can advance two squares on its first move. Factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins. Play g4.',
-      3: 'The opening double step gained a full tempo. Black’s king is still outside the gold box, so keep running. Play g5.',
+      3: 'The opening double step gained a full tempo. Black’s king is still outside the box, so keep running. Play g5.',
       5: 'Each push shrinks the box again. Black keeps chasing, but it still cannot enter in time. Play g6.',
       7: 'The pawn is one move from promotion and the king remains outside the final box. Play g7.',
       9: 'The two-square first move kept the pawn ahead for the entire race. Finish the lesson by promoting. Play g8=Q.',

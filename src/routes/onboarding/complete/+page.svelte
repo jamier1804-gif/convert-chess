@@ -72,7 +72,7 @@
   {#if saving}<p>Saving your journey…</p>{:else}
     <p class="eyebrow">Account ready</p>
     <h1>Your journey is saved.</h1>
-    <p>{startLabel ? `You’re starting at Level ${startLabel}. Your progress now follows you to any device.` : 'Your progress now follows you to any device.'}</p>
+    <p>{startLabel ? `You’re starting at ${startLabel} Elo. Your progress now follows you to any device.` : 'Your progress now follows you to any device.'}</p>
     {#if scanMessage}<p class="scan" aria-live="polite">{scanMessage}</p>{/if}
     <a class="primary" href={startHref}>Go to my journey</a>
     {#if savedReportUrl}<a class="secondary" href={savedReportUrl}>Open my saved game report</a>{/if}

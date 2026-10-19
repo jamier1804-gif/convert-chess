@@ -2,24 +2,16 @@
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
-  import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
-  import type { SessionPosition } from '$lib/components/session/types';
   import { currentUser, signInWithEmail, signInWithGoogle } from '$lib/stores/auth';
-  import { authedFetch } from '$lib/authedFetch';
-  import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { USERNAME_RE } from '$lib/import';
   import { ONBOARDING_STORAGE_KEY } from '$lib/onboarding';
   import { RATING_BANDS, RATING_SOURCES, recommendedStartLevel, type RatingSource, type RatingType } from '$lib/journey/startLevel';
-  import { placementOutcome, type PlacementLevelResult, type PlacementOutcome } from '$lib/journey/placement';
   import { updateJourneyProfile } from '$lib/journey/profileStore';
-  import { recordActivity } from '$lib/journey/activity';
-  import type { PlacementSummary } from '$lib/journey/profile';
-  import { LEVEL_DISCLAIMER, levelById, levelsWithContent, skillById, topContentLevel, type LevelId } from '$lib/levels';
-  import type { ExamPositionResult } from '$lib/exam';
+  import { LEVEL_DISCLAIMER, levelById, levelsWithContent, topContentLevel, type LevelId } from '$lib/levels';
   import '$lib/styles/theme.css';
 
-  type Step = 'rating' | 'recommend' | 'placing' | 'result' | 'choose' | 'account';
+  type Step = 'rating' | 'recommend' | 'choose' | 'account';
 
   const TYPES: { id: RatingType; label: string }[] = [
     { id: 'rapid', label: 'Rapid' },
@@ -38,14 +30,6 @@
   /** Arrived to create an account (from a scan report or the pricing page). */
   let accountIntent = false;
 
-  // Placement
-  let sessionId: string | null = null;
-  let positions: SessionPosition[] = [];
-  let results: (ExamPositionResult | null)[] = [];
-  let placementLevelIds: LevelId[] = [];
-  let outcome: PlacementOutcome | null = null;
-  let placementError = '';
-  let placementLoading = false;
 
   // Account step (scan / pricing arrivals only)
   let email = '';
@@ -78,70 +62,30 @@
     void go('recommend');
   }
 
-  async function finish(level: LevelId, how: 'suggested' | 'placement' | 'chosen', placement: PlacementSummary | null = null) {
+  /** Save what they told us. The rating test (if they take it) refines the start. */
+  async function saveProfile(level: LevelId) {
     await updateJourneyProfile({
       ratingValue: rating,
       ratingSource: source ?? 'unknown',
       ratingType: source === 'unknown' ? null : ratingType,
       startLevel: level,
       focusLevel: level,
-      ...(placement ? { placement } : {}),
       onboardedAt: new Date().toISOString(),
     }, !!$currentUser);
+  }
+
+  async function finish(level: LevelId, how: 'suggested' | 'chosen') {
+    await saveProfile(level);
     track('onboarding_completed', { start_level: level, how, rating, source });
     if (accountIntent && !$currentUser) { void go('account'); return; }
     await goto(accountIntent ? '/onboarding/complete' : `/#chapter-${level}`);
   }
 
-  async function startPlacement() {
-    unlockAudio();
-    placementLoading = true;
-    placementError = '';
-    const response = await authedFetch('/api/journey/placement', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ level: suggested }),
-    }).catch(() => null);
-    placementLoading = false;
-    if (!response?.ok) {
-      placementError = response?.status === 429
-        ? 'You’ve taken a few placement checks today. Choose a level for now; you can always switch later.'
-        : 'The placement check isn’t available right now. Choose a level for now; you can always switch later.';
-      return;
-    }
-    const body = await response.json() as { sessionId: string; levels: LevelId[]; positions: SessionPosition[] };
-    sessionId = body.sessionId;
-    positions = body.positions;
-    placementLevelIds = body.levels;
-    results = positions.map(() => null);
-    track('placement_started', { levels: body.levels.join(',') });
-    void go('placing');
-  }
-
-  function levelOf(skillId: string): LevelId | null {
-    return skillById(skillId)?.level.id ?? null;
-  }
-
-  function onPlacementDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
-    results = event.detail.results;
-    const perLevel: PlacementLevelResult[] = placementLevelIds.map((level) => {
-      const mine = positions.filter((position) => levelOf(position.skillId) === level);
-      return { level, total: mine.length, passed: mine.filter((position) => results[position.index]?.passed).length };
-    });
-    outcome = placementOutcome(perLevel);
-    if (sessionId) void recordActivity({ kind: 'session', sessionId });
-    track('placement_finished', { recommended: outcome.recommended, results: perLevel.map((r) => `${r.level}:${r.passed}/${r.total}`).join(',') });
-    void go('result');
-  }
-
-  function placementSummary(): PlacementSummary | null {
-    if (!outcome) return null;
-    return {
-      levels: placementLevelIds.map((level) => {
-        const mine = positions.filter((position) => levelOf(position.skillId) === level);
-        return { level, total: mine.length, passed: mine.filter((position) => results[position.index]?.passed).length };
-      }),
-      recommended: outcome.recommended,
-      at: new Date().toISOString(),
-    };
+  /** The rating test sets their real starting tier when it finishes. */
+  async function takeRatingTest() {
+    await saveProfile(suggested);
+    track('onboarding_completed', { start_level: suggested, how: 'rating_test', rating, source });
+    await goto('/rating-test?from=onboarding');
   }
 
   async function google() {
@@ -188,28 +132,11 @@
 
 <svelte:head>
   <title>Find your starting level — ConvertChess</title>
-  <meta name="description" content="Tell us roughly how you play and ConvertChess recommends where to start your endgame journey. Optional quick placement check." />
+  <meta name="description" content="Tell us roughly how you play and ConvertChess recommends where to start your endgame journey. Optional rating test." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 
-{#if step === 'placing' && sessionId}
-  <div class="placing-head">
-    <h1 bind:this={heading} tabindex="-1">Placement check</h1>
-    <p>{positions.length} positions from Levels {placementLevelIds.map((id) => levelById(id)?.label).join(' and ')}. Do your best; there’s no score to keep.</p>
-    <button type="button" class="text-btn" on:click={() => go('choose')}>Stop and choose my own level</button>
-  </div>
-  <SessionPlayer
-    {sessionId}
-    {positions}
-    {results}
-    title="Placement"
-    showScore={false}
-    skillName={(id) => skillById(id)?.skill.name ?? ''}
-    on:done={onPlacementDone}
-    on:unavailable={() => { placementError = 'The placement check stopped working. Choose a level for now; you can always switch later.'; void go('choose'); }}
-  />
-{:else}
   <main class="shell">
     <section class="card">
       {#if step === 'rating'}
@@ -253,7 +180,7 @@
         <button class="primary" disabled={!canContinue} on:click={continueFromRating}>Continue</button>
       {:else if step === 'recommend'}
         <span class="eyebrow">Suggested starting point</span>
-        <h1 bind:this={heading} tabindex="-1">Level {suggestedLevel.label} · {suggestedLevel.name}</h1>
+        <h1 bind:this={heading} tabindex="-1">{suggestedLevel.label} Elo · {suggestedLevel.name}</h1>
         <p class="lead">
           {#if rating === null}
             Without a rating we start at the beginning. A quick check can place you higher.
@@ -262,16 +189,16 @@
           {/if}
         </p>
         {#if highRating}
-          <p class="note">Level {top.label} is our most advanced chapter so far. Expert technique is being written.</p>
+          <p class="note">{top.label} Elo is our most advanced chapter so far. Expert technique is being written.</p>
         {/if}
 
         <div class="choice-stack">
-          <button class="option primary-option" disabled={placementLoading} on:click={startPlacement}>
-            <strong>{placementLoading ? 'Dealing positions…' : 'Find my endgame level'}</strong>
-            <span>A few quick positions to find the right starting point.</span>
+          <button class="option primary-option" on:click={takeRatingTest}>
+            <strong>Find my endgame Elo</strong>
+            <span>Ten positions that adapt to you. Your result picks your starting tier.</span>
           </button>
           <button class="option" on:click={() => finish(suggested, 'suggested')}>
-            <strong>Start at Level {suggestedLevel.label}</strong>
+            <strong>Start at {suggestedLevel.label} Elo</strong>
             <span>Go straight to the suggested chapter.</span>
           </button>
           <button class="option" on:click={() => go('choose')}>
@@ -279,33 +206,18 @@
             <span>See every chapter and pick one.</span>
           </button>
         </div>
-        {#if placementError}<p class="error" role="alert">{placementError}</p>{/if}
         <p class="aside">Want a more personalised starting point? <a href="/#scan">Check your recent games</a>.</p>
         <button type="button" class="text-btn" on:click={() => go('rating')}>Back</button>
-      {:else if step === 'result' && outcome}
-        {@const recommended = levelById(outcome.recommended)!}
-        <span class="eyebrow">Placement result</span>
-        <h1 bind:this={heading} tabindex="-1">Recommended: Level {recommended.label}</h1>
-        <p class="lead">{outcome.reason}</p>
-        <ul class="scores">
-          {#each placementSummary()?.levels ?? [] as entry}
-            <li><span>Level {levelById(entry.level)?.label} · {levelById(entry.level)?.name}</span><strong>{entry.passed}/{entry.total}</strong></li>
-          {/each}
-        </ul>
-        <p class="note">A short check, not a rating. Nothing here counts as passing a level; only exams do that.</p>
-        <button class="primary" on:click={() => finish(outcome!.recommended, 'placement', placementSummary())}>Start my journey</button>
-        <button type="button" class="secondary" on:click={() => go('choose')}>Explore other levels</button>
       {:else if step === 'choose'}
         <span class="eyebrow">Choose your level</span>
         <h1 bind:this={heading} tabindex="-1">Where do you want to start?</h1>
         <p class="lead">Every chapter is open. You can switch any time from the journey.</p>
-        {#if placementError}<p class="error" role="alert">{placementError}</p>{/if}
         <div class="levels">
           {#each contentLevels as level (level.id)}
-            <button class="level" class:suggested={level.id === (outcome?.recommended ?? suggested)} on:click={() => finish(level.id, 'chosen', placementSummary())}>
+            <button class="level" class:suggested={level.id === suggested} on:click={() => finish(level.id, 'chosen')}>
               <span class="num">{level.label}</span>
               <span class="body"><strong>{level.name}</strong><span>{level.tagline}</span></span>
-              {#if level.id === (outcome?.recommended ?? suggested)}<span class="tag">Suggested</span>{/if}
+              {#if level.id === suggested}<span class="tag">Suggested</span>{/if}
             </button>
           {/each}
         </div>
@@ -330,7 +242,6 @@
       {/if}
     </section>
   </main>
-{/if}
 
 <style>
   .shell { min-height: calc(100vh - 58px); padding: 28px 16px 64px; background: #0a0a09; color: #eeeae3; font-family: Inter, sans-serif; }
@@ -357,13 +268,12 @@
   .aside { margin: 4px 0 0; color: #a8a49c; font-size: .88rem; }
   .aside a { color: #62db84; font-weight: 800; }
 
-  .primary, .secondary, .google { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; text-align: center; }
+  .primary, .google { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; text-align: center; }
   .primary { margin-top: 8px; background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; transform: none; }
-  .secondary { background: #1d1c18; color: #d6d2ca; border: 1px solid #34322d; }
   .google { background: #f5f4f0; color: #181714; }
-  .primary:focus-visible, .secondary:focus-visible, .google:focus-visible, .option:focus-visible, .level:focus-visible, .chips button:focus-visible, .bands button:focus-visible, .text-btn:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .primary:focus-visible, .google:focus-visible, .option:focus-visible, .level:focus-visible, .chips button:focus-visible, .bands button:focus-visible, .text-btn:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .text-btn { align-self: center; padding: 8px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .88rem; font-weight: 800; cursor: pointer; }
   .text-btn.link { text-decoration: none; text-align: center; }
 
@@ -376,9 +286,6 @@
   .primary-option strong { color: #8ce8a6; }
   .option:disabled { opacity: .7; cursor: progress; }
 
-  .scores { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-  .scores li { display: flex; justify-content: space-between; gap: 10px; padding: 11px 14px; border-radius: 12px; background: #151410; border: 1px solid #24221e; color: #d6d2ca; font-size: .9rem; }
-  .scores strong { color: #f5f3ee; font-variant-numeric: tabular-nums; }
 
   .levels { display: flex; flex-direction: column; gap: 8px; }
   .level { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #302e29; border-radius: 16px; background: #151410; color: #eeeae3; font: inherit; text-align: left; cursor: pointer; }
@@ -398,10 +305,6 @@
   .legal { margin: 0; color: #77736c; font-size: .78rem; line-height: 1.5; }
   .legal a { color: #aaa69e; }
 
-  .placing-head { max-width: 1080px; margin: 0 auto; padding: 20px 16px 0; color: #eeeae3; font-family: Inter, sans-serif; }
-  .placing-head h1 { font-size: 1.5rem; }
-  .placing-head p { margin: 6px 0 0; color: #a8a49c; font-size: .9rem; }
-  .placing-head .text-btn { padding: 6px 0; }
 
   @media (max-width: 560px) {
     .email-row { flex-direction: column; }

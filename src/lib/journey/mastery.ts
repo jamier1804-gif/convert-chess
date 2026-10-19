@@ -17,7 +17,8 @@ export interface SkillEvidence {
   passed: boolean;
   /** ISO timestamp. */
   at: string;
-  source: 'exam' | 'practice';
+  /** `rating`: an Endgame Rating Test. `exam`: a (retired) Final Challenge. `practice`: Mastery Test or placement. */
+  source: 'rating' | 'exam' | 'practice';
 }
 
 export interface SkillProgressInput {

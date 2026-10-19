@@ -10,7 +10,7 @@
 </svelte:head>
 
 <div class="page">
-  <Navbar backHref="/" backLabel="Home" centerBrand={true} sticky={true} />
+  <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content">
     <header class="page-head">
@@ -22,7 +22,7 @@
       <h2>Contact us</h2>
       <p>
         For anything — a bug, a billing question, a feature idea, or something that just felt
-        unfair in one of the training modes — email
+        unfair in one of the Arcade games — email
         <a href="mailto:support@convertchess.com">support@convertchess.com</a>.
       </p>
     </section>

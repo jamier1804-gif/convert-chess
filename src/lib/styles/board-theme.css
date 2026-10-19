@@ -140,10 +140,16 @@ cg-board {
   --hl-b: rgba(40, 100, 215, 0.23);  --hl-b-ring: rgba(25, 65, 165, 0.40);
   --hl-y: rgba(240, 190, 30, 0.27);  --hl-y-ring: rgba(165, 115, 5, 0.40);
 }
-cg-board square.concept-g { background: var(--hl-g) !important; box-shadow: inset 0 0 0 1px var(--hl-g-ring); }
-cg-board square.concept-r { background: var(--hl-r) !important; box-shadow: inset 0 0 0 1px var(--hl-r-ring); }
-cg-board square.concept-b { background: var(--hl-b) !important; box-shadow: inset 0 0 0 1px var(--hl-b-ring); }
-cg-board square.concept-y { background: var(--hl-y) !important; box-shadow: inset 0 0 0 1px var(--hl-y-ring); }
+/* Every teaching highlight uses one colour, so a highlighted square always
+   means the same thing: blue, or yellow on the blue board where blue would
+   disappear into the squares. The per-colour values above stay defined for
+   anything else that reads them. */
+cg-board { --hl: rgba(40, 120, 255, 0.45); --hl-ring: rgba(20, 80, 210, 0.7); }
+.board-blue cg-board { --hl: rgba(255, 205, 40, 0.5); --hl-ring: rgba(190, 140, 10, 0.75); }
+cg-board square.concept-g,
+cg-board square.concept-r,
+cg-board square.concept-b,
+cg-board square.concept-y { background: var(--hl) !important; box-shadow: inset 0 0 0 1px var(--hl-ring); }
 
 /* This handles the pulse on the King piece */
 /* We target the piece directly using the 'check' class Chessground provides */

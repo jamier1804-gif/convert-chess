@@ -73,13 +73,11 @@
   {@html structuredDataTag}
 </svelte:head>
 
-<Navbar showStreakAndProfile={true} backHref="/" backLabel="Home" />
+<Navbar showStreakAndProfile={true} />
 
 <main class="page-root">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Chess endgame lessons</a>
-    <span aria-hidden="true">›</span>
-    <a href="/">{data.track.title}</a>
+    <a href="/">Journey</a>
     <span aria-hidden="true">›</span>
     <span aria-current="page">{data.course.title}</span>
   </nav>
@@ -88,7 +86,7 @@
     <span class="course-label">Interactive chess course</span>
     <h1 class="course-title">{data.course.title}</h1>
     <p class="course-desc">{data.course.description}</p>
-    <p class="track-context">Part of <strong>{data.track.title}</strong>. {data.track.description}</p>
+    {#if data.track.title !== data.course.title}<p class="track-context">Part of <strong>{data.track.title}</strong>. {data.track.description}</p>{/if}
   </header>
 
   {#if data.course.available}
@@ -122,10 +120,10 @@
 
     <aside class="practice-callout">
       <div>
-        <h2>Practise beyond the lesson</h2>
-        <p>Use ConvertChess practice modes to test calculation, conversion and defensive decision-making in fresh positions.</p>
+        <h2>Keep it sharp in the Arcade</h2>
+        <p>Play quick endgame games against the engine to test calculation, conversion and defence in fresh positions.</p>
       </div>
-      <a href="/arcade">Explore practice modes →</a>
+      <a href="/arcade">Play the Arcade →</a>
     </aside>
   {:else}
     <section class="planned-syllabus" aria-labelledby="planned-syllabus-title">

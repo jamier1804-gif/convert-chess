@@ -27,10 +27,15 @@
   export let skillName: (skillId: string) => string = (id) => id;
   /** Show the running score (exams). Placement keeps it quiet. */
   export let showScore = true;
+  /**
+   * Positions in the whole session. An adaptive rating test starts with one
+   * and the server deals each next position as the last is graded.
+   */
+  export let total: number = positions.length;
 
   const dispatch = createEventDispatcher<{
     graded: { index: number; result: ExamPositionResult; score: ExamScore };
-    done: { results: (ExamPositionResult | null)[]; score: ExamScore | null; skills: SkillScore[] | null };
+    done: { results: (ExamPositionResult | null)[]; score: ExamScore | null; skills: SkillScore[] | null; rating: number | null };
     unavailable: void;
   }>();
 
@@ -45,6 +50,7 @@
   let lastResult: ExamPositionResult | null = null;
   let score: ExamScore | null = null;
   let skills: SkillScore[] | null = null;
+  let rating: number | null = null;
   let pendingPromotion: { orig: string; dest: string } | null = null;
   let reconnecting = false;
   let reconnectAttempt = 0;
@@ -108,7 +114,7 @@
 
   async function beginPosition() {
     const position = positions[index];
-    if (!position) { dispatch('done', { results, score, skills }); return; }
+    if (!position) { dispatch('done', { results, score, skills, rating }); return; }
     moves = [];
     userMoves = 0;
     lastResult = null;
@@ -128,9 +134,11 @@
   async function reload() {
     const response = await authedFetch(`/api/levels/exam/${sessionId}`, { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) { dispatch('unavailable'); return; }
-    const body = await response.json() as { results: (ExamPositionResult | null)[]; finished: boolean };
+    const body = await response.json() as { results: (ExamPositionResult | null)[]; positions: SessionPosition[]; finished: boolean; rating?: number | null };
+    positions = body.positions;
     results = body.results;
-    if (body.finished) { dispatch('done', { results, score, skills }); return; }
+    rating = body.rating ?? null;
+    if (body.finished) { dispatch('done', { results, score, skills, rating }); return; }
     index = Math.max(0, results.findIndex((result) => !result));
     await beginPosition();
   }
@@ -150,6 +158,8 @@
       lastResult = reply.result;
       score = reply.score;
       skills = reply.skills;
+      rating = reply.rating ?? null;
+      if (reply.next) { positions = [...positions, reply.next]; results = [...results, null]; }
       phase = 'graded';
       playSound(reply.result.passed ? 'success' : 'fail');
       dispatch('graded', { index, result: reply.result, score: reply.score });
@@ -227,7 +237,7 @@
 
   function nextPosition() {
     const nextIndex = results.findIndex((result) => !result);
-    if (nextIndex < 0 || score?.complete) { dispatch('done', { results, score, skills }); return; }
+    if (nextIndex < 0 || score?.complete) { dispatch('done', { results, score, skills, rating }); return; }
     index = nextIndex;
     void beginPosition();
   }
@@ -251,7 +261,8 @@
   $: promotionMenuStyle = pendingPromotion
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
   $: goalText = current ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to ${GOAL_TEXT[current.goal]}` : '';
-  $: isLast = results.filter((result) => !result).length === 0 || !!score?.complete;
+  $: sessionTotal = Math.max(total, positions.length);
+  $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
 </script>
 
 <div class="arena">
@@ -274,10 +285,10 @@
   <section class="panel">
     <div class="head">
       <span>{title}</span>
-      <span class="count">{Math.min(index + 1, positions.length)} of {positions.length}</span>
+      <span class="count">{Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
     </div>
-    <ol class="pips" aria-label={showScore ? `${passedSoFar} of ${gradedSoFar} correct so far` : `${gradedSoFar} of ${positions.length} done`}>
-      {#each positions as _, i}
+    <ol class="pips" aria-label={showScore ? `${passedSoFar} of ${gradedSoFar} correct so far` : `${gradedSoFar} of ${sessionTotal} done`}>
+      {#each Array(sessionTotal) as _, i}
         <li class:current={i === index && phase === 'playing'} class:pass={showScore && results[i]?.passed} class:fail={showScore && results[i] && !results[i]?.passed} class:done={!showScore && results[i]}></li>
       {/each}
     </ol>
@@ -351,11 +362,14 @@
   .secondary{background:#24221e;color:#d1cdc5;border:1px solid #39362f}
   .secondary:disabled{opacity:.5}
   .primary:focus-visible,.secondary:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
-  .promotion-menu{position:absolute;top:0;width:12.5%;z-index:20;display:flex;flex-direction:column;background:#eee}
-  .promotion-menu-bottom{top:auto;bottom:0;flex-direction:column-reverse}
-  .promotion-choice,.promotion-cancel{width:100%;aspect-ratio:1;border:0;background:#eee;cursor:pointer}
-  .promotion-choice piece{display:block;width:100%;height:100%;background-size:cover}
-  .promotion-cancel{aspect-ratio:auto;padding:5px;background:#25231f;color:#fff}
+  /* Same picker as the lesson board. The piece must reset chessground's
+     global piece styling (absolute, 12.5% wide), or it escapes its button. */
+  .promotion-menu{position:absolute;top:0;width:12.5%;z-index:20;display:flex;flex-direction:column;overflow:hidden;background:#f4f4f4;border-radius:0 0 6px 6px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+  .promotion-menu-bottom{top:auto;bottom:0;flex-direction:column-reverse;border-radius:6px 6px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.45)}
+  .promotion-choice,.promotion-cancel{position:relative;width:100%;aspect-ratio:1;flex:0 0 auto;display:grid;place-items:center;padding:0;border:0;background:#f4f4f4;color:#777;cursor:pointer}
+  .promotion-choice:hover,.promotion-choice:focus-visible,.promotion-cancel:hover,.promotion-cancel:focus-visible{background:#dedede;outline:none}
+  .promotion-choice piece{position:relative;inset:auto;width:100%;height:100%;display:block;transform:none;background-size:contain;background-position:center;background-repeat:no-repeat;pointer-events:none}
+  .promotion-cancel{font:400 2rem/1 'Inter',sans-serif}
   @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.01)}}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
   @media(max-width:760px){.arena{width:min(100% - 20px,520px);padding:12px 0 28px;grid-template-columns:1fr;gap:14px}.panel{padding:16px}.board-square{max-width:calc(100vw - 20px)}}

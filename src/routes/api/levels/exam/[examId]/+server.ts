@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
-import { examPositionViews, guestHash, loadExam, resultsArray } from '$lib/server/levelExams';
+import { examPositionViews, guestHash, loadExam, resultsArray, sessionSize } from '$lib/server/levelExams';
 
 // GET /api/levels/exam/:examId — the exam's positions and results so far,
 // so a reload can pick up where the player left off.
@@ -15,5 +15,7 @@ export const GET: RequestHandler = async ({ request, params, cookies }) => {
     positions: await examPositionViews(exam),
     results: resultsArray(exam),
     finished: !!exam.finished_at,
+    total: sessionSize(exam),
+    rating: exam.kind === 'rating' && exam.finished_at ? exam.score : null,
   }, { headers: { 'cache-control': 'no-store' } });
 };

@@ -1,7 +1,7 @@
-// The app's three destinations, and which routes belong to each. The
+// The app's four destinations, and which routes belong to each. The
 // header links and the mobile tab bar both read from here.
 
-const PRACTICE_PREFIXES = ['/practice', '/mate-rush', '/endgame-rush', '/convert-it', '/safe-or-blunder', '/hold-the-draw', '/leaderboard'];
+const PRACTICE_PREFIXES = ['/practice', '/mate-rush', '/endgame-rush', '/convert-it', '/safe-or-blunder', '/hold-the-draw'];
 
 const startsWithAny = (path: string, prefixes: string[]) =>
   prefixes.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
@@ -12,6 +12,10 @@ export function isJourneyPath(path: string): boolean {
 
 export function isPracticePath(path: string): boolean {
   return path === '/arcade' || startsWithAny(path, PRACTICE_PREFIXES);
+}
+
+export function isLeaderboardPath(path: string): boolean {
+  return startsWithAny(path, ['/leaderboard']);
 }
 
 export function isProfilePath(path: string): boolean {

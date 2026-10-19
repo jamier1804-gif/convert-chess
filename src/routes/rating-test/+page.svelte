@@ -1,0 +1,249 @@
+<script lang="ts">
+  // The Endgame Rating Test: ten positions that adapt to you, mixed across
+  // every course, graded on the server. Its result is your measured endgame
+  // Elo and feeds the journey's running estimate.
+  import { onMount, tick } from 'svelte';
+  import { goto } from '$app/navigation';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import Icon from '$lib/components/Icon.svelte';
+  import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
+  import type { SessionPosition } from '$lib/components/session/types';
+  import { authedFetch } from '$lib/authedFetch';
+  import { authLoading, currentUser } from '$lib/stores/auth';
+  import { unlockAudio } from '$lib/sound';
+  import { track } from '$lib/analytics';
+  import { recordActivity } from '$lib/journey/activity';
+  import { fetchServerJourney } from '$lib/journey/loader';
+  import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
+  import { estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
+  import { latestEstimate, recordEstimate } from '$lib/journey/estimateStore';
+  import { RATING_TEST_SIZE, ratingPrior, tierForElo } from '$lib/journey/rating';
+  import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
+  import { FREE_EXAMS_PER_DAY } from '$lib/limits';
+  import { shareResult } from '$lib/journey/shareCard';
+  import { SITE_URL } from '$lib/siteUrl';
+  import type { ExamPositionResult } from '$lib/exam';
+  import '$lib/styles/theme.css';
+
+  type Phase = 'loading' | 'intro' | 'starting' | 'playing' | 'summary' | 'unavailable';
+  let phase: Phase = 'loading';
+  let estimate: EndgameEstimate | null = null;
+  let startRating = 900;
+  let previous: number | null = null;
+  let fromOnboarding = false;
+  let sessionId: string | null = null;
+  let positions: SessionPosition[] = [];
+  let results: (ExamPositionResult | null)[] = [];
+  let rating: number | null = null;
+  let error = '';
+  let heading: HTMLHeadingElement;
+
+  async function show(next: Phase) {
+    phase = next;
+    await tick();
+    heading?.focus();
+  }
+
+  async function prepare() {
+    const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
+    estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, ratingValue: profile.ratingValue });
+    startRating = estimate?.elo ?? ratingPrior(profile.ratingValue).mean;
+    previous = estimate && !estimate.fromRating ? estimate.elo : latestEstimate();
+    void show('intro');
+  }
+
+  async function start() {
+    unlockAudio();
+    error = '';
+    phase = 'starting';
+    const response = await authedFetch('/api/journey/rating', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ startRating }),
+    }).catch(() => null);
+    if (!response?.ok) {
+      // A 429 also opens the upgrade sheet (via authedFetch).
+      error = response?.status === 429
+        ? `You’ve taken today’s free rating test. Premium can retest any time; or come back tomorrow.`
+        : 'The rating test couldn’t start just now. Please try again in a minute.';
+      void show('intro');
+      return;
+    }
+    const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
+    sessionId = body.sessionId;
+    positions = body.positions;
+    results = positions.map(() => null);
+    rating = null;
+    track('rating_test_started', { start: startRating, from: fromOnboarding ? 'onboarding' : 'direct' });
+    phase = 'playing';
+  }
+
+  function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[]; rating: number | null }>) {
+    results = event.detail.results;
+    rating = event.detail.rating;
+    if (rating !== null) recordEstimate(rating);
+    track('rating_test_finished', { rating, solved: results.filter((r) => r?.passed).length });
+    if (sessionId) void recordActivity({ kind: 'session', sessionId });
+    void show('summary');
+  }
+
+  $: change = rating !== null && previous !== null ? rating - previous : null;
+  $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
+  $: rows = positions.map((position, i) => {
+    const found = skillById(position.skillId);
+    const lesson = found?.skill.lessons[0];
+    return {
+      name: found?.skill.name ?? position.skillId,
+      tier: found?.level.label ?? '',
+      passed: !!results[i]?.passed,
+      graded: !!results[i],
+      href: lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : null,
+    };
+  }).filter((row) => row.graded);
+  $: missed = rows.filter((row) => !row.passed);
+
+  let shareNote = '';
+  let sharing = false;
+  async function share() {
+    if (rating === null || sharing) return;
+    sharing = true;
+    shareNote = '';
+    try {
+      const outcome = await shareResult({
+        rating,
+        solved: results.filter((r) => r?.passed).length,
+        total: rows.length,
+        tierLine: recommendedTier ? `${recommendedTier.label} Elo tier · ${recommendedTier.name}` : null,
+        url: `${SITE_URL.replace(/^https?:\/\//, '')}/rating-test`,
+      });
+      track('rating_test_shared', { outcome, rating });
+      if (outcome === 'downloaded') shareNote = 'Image saved, and the caption is copied. Paste it wherever you post.';
+    } catch {
+      shareNote = 'Couldn’t make the image on this browser.';
+    } finally {
+      sharing = false;
+    }
+  }
+
+  async function startJourneyHere() {
+    if (!recommendedTier) return;
+    await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
+    track('rating_test_tier_chosen', { tier: recommendedTier.id, from: fromOnboarding ? 'onboarding' : 'direct' });
+    await goto(`/#chapter-${recommendedTier.id}`);
+  }
+
+  let prepared = false;
+  onMount(() => {
+    fromOnboarding = new URLSearchParams(location.search).get('from') === 'onboarding';
+    return authLoading.subscribe((loading) => {
+      if (loading || prepared) return;
+      prepared = true;
+      void prepare();
+    });
+  });
+</script>
+
+<svelte:head>
+  <title>Endgame Rating Test — ConvertChess</title>
+  <meta name="description" content="Ten endgame positions that adapt to you, checked against the tablebase. Find your endgame Elo." />
+</svelte:head>
+
+<div class="page">
+  <Navbar showStreakAndProfile={true} mobileTitle="Rating Test" mobileBackHref="/" />
+
+  {#if phase === 'playing' && sessionId}
+    <SessionPlayer
+      {sessionId}
+      bind:positions
+      bind:results
+      total={RATING_TEST_SIZE}
+      title="Endgame Rating Test"
+      skillName={(id) => skillById(id)?.skill.name ?? ''}
+      on:done={onDone}
+      on:unavailable={() => show('unavailable')}
+    />
+  {:else}
+    <main class="wrap">
+      <section class="card">
+        {#if phase === 'loading'}
+          <p class="quiet" role="status">Loading…</p>
+        {:else if phase === 'intro' || phase === 'starting'}
+          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
+          <h1 bind:this={heading} tabindex="-1">What’s your endgame Elo?</h1>
+          <p>{RATING_TEST_SIZE} positions from across every course, played against an opponent that never makes a mistake. Solve one and the next gets harder; miss one and it gets easier, so it homes in on your level.</p>
+          <ul class="facts">
+            <li>No hints and no takebacks</li>
+            <li>Mixed techniques, so you have to spot which one applies</li>
+            <li>{FREE_EXAMS_PER_DAY === 1 ? 'One free test a day' : `${FREE_EXAMS_PER_DAY} free tests a day`}; Premium retests any time</li>
+          </ul>
+          {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {estimate.elo}.</p>{/if}
+          {#if error}<p class="error" role="alert">{error}</p>{/if}
+          <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test'}</button>
+          <a class="secondary link" href="/">Back to the journey</a>
+        {:else if phase === 'unavailable'}
+          <h1 bind:this={heading} tabindex="-1">The test stopped working</h1>
+          <p>We couldn’t reach the server. Your answers so far are saved; try again in a minute.</p>
+          <a class="primary link" href="/">Back to the journey</a>
+        {:else if phase === 'summary'}
+          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
+          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${rating}` : 'Test complete'}</h1>
+          {#if change !== null && change !== 0}
+            <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} since your last estimate</span>
+          {/if}
+          <p>{results.filter((r) => r?.passed).length} of {rows.length} solved. {#if recommendedTier}That puts you in the <strong>{recommendedTier.label} Elo</strong> tier: {recommendedTier.name}.{/if}</p>
+
+          <ol class="breakdown">
+            {#each rows as row}
+              <li class:passed={row.passed}>
+                <span class="mark" aria-label={row.passed ? 'Solved' : 'Missed'}>{row.passed ? '✓' : '✗'}</span>
+                <span class="name">{row.name}<small>{row.tier} Elo</small></span>
+                {#if !row.passed && row.href}<a href={row.href}>Learn it →</a>{/if}
+              </li>
+            {/each}
+          </ol>
+
+          {#if recommendedTier}
+            <button class="primary" on:click={startJourneyHere}>{fromOnboarding ? `Start at ${recommendedTier.label} Elo` : `Work on the ${recommendedTier.label} Elo tier`}</button>
+          {/if}
+          {#if missed[0]?.href}<a class="secondary link" href={missed[0].href}>Start with {missed[0].name}</a>{/if}
+          {#if rating !== null}
+            <button class="secondary share" on:click={share} disabled={sharing}><Icon name="share" size={16} tone="inherit" glow={false} />{sharing ? 'Making your card…' : 'Share my result'}</button>
+            {#if shareNote}<p class="quiet" role="status">{shareNote}</p>{/if}
+          {/if}
+          <a class="secondary link" href="/">Back to the journey</a>
+          <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
+        {/if}
+      </section>
+    </main>
+  {/if}
+</div>
+
+<style>
+  .page { min-height: 100vh; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
+  .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
+  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 560px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.1rem); letter-spacing: -.02em; line-height: 1.12; outline: none; }
+  h1.rating { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  p { margin: 0; color: #b7b2a9; line-height: 1.55; }
+  p strong { color: #eeeae3; }
+  .quiet { color: #8f8b84; font-size: .9rem; }
+  .facts { margin: 0; padding-left: 18px; color: #c8c5bd; font-size: .92rem; line-height: 1.7; }
+  .error { color: #f98b8b; }
+  .change { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .8rem; font-weight: 850; }
+  .change.down { background: #2e1414; color: #ff7b7b; }
+  .breakdown { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; padding: 0; list-style: none; }
+  .breakdown li { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid #2a2823; border-radius: 12px; background: #11100d; }
+  .mark { display: grid; width: 22px; height: 22px; flex: none; place-items: center; border-radius: 50%; background: #3a1d1d; color: #f98b8b; font-size: .75rem; font-weight: 900; }
+  .passed .mark { background: #132a19; color: #7fdc84; }
+  .name { display: flex; flex: 1; flex-direction: column; color: #eeeae3; font-size: .9rem; font-weight: 750; }
+  .name small { color: #8f8b84; font-size: .72rem; font-weight: 700; }
+  .breakdown a { color: #62db84; font-size: .82rem; font-weight: 850; text-decoration: none; white-space: nowrap; }
+  .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
+  .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
+  .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
+  .primary:disabled { opacity: .7; cursor: progress; }
+  .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
+  .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .link { display: block; text-decoration: none; }
+  .share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .disclaimer { margin-top: 6px; color: #74776f; font-size: .72rem; text-align: center; }
+</style>

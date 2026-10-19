@@ -64,11 +64,3 @@ export function parseJourneyProfilePatch(value: unknown): Partial<JourneyProfile
   if ('onboardedAt' in raw) patch.onboardedAt = isIso(raw.onboardedAt) ? raw.onboardedAt : null;
   return patch;
 }
-
-/**
- * Show first-time onboarding only to someone we know nothing about: never
- * onboarded, no starting level, and no lessons or exams to go on.
- */
-export function needsOnboarding(profile: JourneyProfile, hasProgress: boolean): boolean {
-  return !profile.onboardedAt && !profile.startLevel && !profile.focusLevel && !hasProgress;
-}

@@ -2,19 +2,22 @@
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
+  import Icon from '$lib/components/Icon.svelte';
+  import Footer from '$lib/components/Footer.svelte';
   import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
-  import { goto } from '$app/navigation';
   import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
-  import { needsOnboarding } from '$lib/journey/profile';
   import { fetchServerJourney } from '$lib/journey/loader';
-  import { buildJourney, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
+  import { buildJourney, journeyTotals, type ExamRecord, type Journey, type JourneySkill } from '$lib/journey/journey';
+  import { estimateEndgameElo, estimateHistory, historyChange } from '$lib/journey/estimate';
+  import { recordEstimate } from '$lib/journey/estimateStore';
+  import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import type { SkillEvidence } from '$lib/journey/mastery';
-  import { LEVEL_DISCLAIMER, EXAM_SIZE, EXAM_PASS_MARK, LEVELS, type LevelId } from '$lib/levels';
+  import { LEVEL_DISCLAIMER, type LevelId } from '$lib/levels';
   import type { LessonInfo } from './+page.server';
   import '$lib/styles/theme.css';
 
@@ -30,7 +33,6 @@
   let serverPartial = false;
   let profileLoaded = false;
   let loadedFor: string | null | undefined = undefined;
-  let onboardingChecked = false;
   let selectedLevel: number | null = null;
 
   const HOOKS: Record<string, string> = {
@@ -50,14 +52,6 @@
     'rook-activity': 'A passive rook is often a lost rook. Learn which pawn files let the back-rank defender hold, and how the rook belongs behind the pawn when it reaches the seventh.',
     'corresponding-squares': 'The hardest king-and-pawn endings come down to mutual zugzwang. Map the squares that answer each other, keep access to yours, and make the enemy king step onto his first.',
     'queen-vs-pawn-draws': 'Queen against a pawn usually wins—except against the rook pawn and the bishop pawn. Learn when stalemate saves the defender and how a nearby king breaks the trick.',
-  };
-
-  const EXAM_HOOKS: Record<number, string> = {
-    1000: 'Prove your finishing technique under pressure. Beat {pass} out of {size} mating positions against the engine, with zero hints and zero takebacks.',
-    1200: 'Squares, opposition and pawn races, all against the clock in your head. Beat {pass} out of {size} pawn endings against the engine with zero hints and zero takebacks.',
-    1400: 'Draws to save, kings to manoeuvre and a queen to stop the pawn. Beat {pass} out of {size} technique positions against the engine with zero hints and zero takebacks.',
-    1600: 'Lucena, Philidor and active rooks, no second chances. Beat {pass} out of {size} rook endings against the engine with zero hints and zero takebacks.',
-    1800: 'Corresponding squares and queen-versus-pawn exceptions where one slip changes the result. Beat {pass} out of {size} positions against the engine with zero hints and zero takebacks.',
   };
 
   function readLocal() {
@@ -86,42 +80,78 @@
   $: if (!$authLoading && loadedFor !== ($currentUser?.id ?? null)) {
     loadedFor = $currentUser?.id ?? null;
     const user = $currentUser;
-    void Promise.all([(user ? claimGuestLevelsOnce(user.id) : Promise.resolve()).then(loadServer), loadProfile(!!user)]).then(([, profile]) => {
-      if (onboardingChecked) return;
-      onboardingChecked = true;
-      const hasProgress = completed.size > 0 || exams.size > 0 || evidence.length > 0 || !!resumeHref;
-      if (needsOnboarding(profile, hasProgress)) void goto('/onboarding', { replaceState: true });
-    });
+    void Promise.all([(user ? claimGuestLevelsOnce(user.id) : Promise.resolve()).then(loadServer), loadProfile(!!user)]);
   }
 
   $: hasPremium = $isPremium;
   $: canOpenLesson = (key: string) => hasPremium || !!data.lessonInfo[key]?.isFree;
   let journey: Journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel });
   $: journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel, canOpenLesson });
-  $: if (selectedLevel === null) selectedLevel = Math.min(journey.focusLevel, 1800);
+  // Where the player actually is: the level of their next step. Tabs follow it
+  // as progress loads, until the player picks a tab themselves.
+  $: currentLevel = Math.max(1000, Math.min(journey.next.kind === 'graduated' ? journey.focusLevel : journey.next.levelId, 1800));
+  let pickedTier = false;
+  $: if (!pickedTier) selectedLevel = currentLevel;
   $: selectedChapter = journey.chapters.find((chapter) => chapter.level.id === selectedLevel) ?? null;
   $: recommendedSkillId = 'skillId' in journey.next ? journey.next.skillId : null;
-  $: recommendExam = journey.next.kind === 'exam' ? journey.next.levelId : null;
-  $: globalMastered = journey.chapters.flatMap((chapter) => chapter.skills).filter(isMastered).length;
+  // Returning players get a "pick up where you left off" strip instead of the full pitch.
+  $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
+  $: upNext = describeNext(journey);
+  $: totals = journeyTotals(journey);
+  // Estimated endgame Elo from graded positions and challenges, falling back
+  // to the onboarding rating as a first guess. Only trusted once both the
+  // server results and the profile have loaded, so it never flashes a guess.
+  $: progressReady = serverLoaded && profileLoaded;
+  $: estimate = estimateEndgameElo({ evidence, exams, ratingValue });
+  // The history comes from server-graded positions, so it matches on every device.
+  $: eloHistory = progressReady ? estimateHistory({ evidence, exams, ratingValue }) : [];
+  $: estimateChange = historyChange(eloHistory);
+  // The navbar's estimate on other pages reads the latest one from here.
+  $: if (progressReady && estimate) recordEstimate(estimate.elo);
+  $: showProgress = hasProgress || !!estimate;
   // The 2000+ chapter has no lessons yet, so it is folded into the 1800+ tab.
   const TIERS = [
-    { id: 800, label: 'Beginner (800)' },
-    { id: 1000, label: '1000 ELO' },
-    { id: 1200, label: '1200 ELO' },
-    { id: 1400, label: '1400 ELO' },
-    { id: 1600, label: '1600 ELO' },
-    { id: 1800, label: '1800+ ELO' },
+    { id: 1000, label: '1000 Elo' },
+    { id: 1200, label: '1200 Elo' },
+    { id: 1400, label: '1400 Elo' },
+    { id: 1600, label: '1600 Elo' },
+    { id: 1800, label: '1800+ Elo' },
   ];
 
+  function describeNext(j: Journey): { title: string; level: string; href: string; boss: boolean } | null {
+    const next = j.next;
+    if (next.kind === 'graduated') return null;
+    const chapter = j.chapters.find((c) => c.level.id === next.levelId);
+    if (!chapter) return null;
+    const level = `${chapter.level.label} Elo`;
+    if (next.kind === 'rating') return { title: 'Endgame Rating Test', level, href: next.href, boss: true };
+    const skill = chapter.skills.find((s) => s.id === next.skillId);
+    return skill ? { title: skill.name, level, href: next.href, boss: false } : null;
+  }
+
+  // Reactive so the tabs update when progress finishes loading: a plain
+  // function the template calls doesn't re-run when `journey` changes.
+  $: tierCleared = (id: number) => !!journey.chapters.find((chapter) => chapter.level.id === id)?.cleared;
+
   function selectTier(id: number) {
+    pickedTier = true;
     selectedLevel = id;
     history.replaceState(null, '', `#chapter-${id}`);
     track('journey_level_jump', { level: id });
   }
 
+  /** Every lesson in the skill finished; what's left is proving it. */
+  const lessonsComplete = (skill: JourneySkill) => skill.status.lessonsTotal > 0 && skill.status.lessonsDone >= skill.status.lessonsTotal;
+
+  /** Skills in a tier that are fully finished (lessons and Mastery Test), for the tier tabs. */
+  $: tierProgress = (id: number) => {
+    const skills = journey.chapters.find((c) => c.level.id === id)?.skills ?? [];
+    return { done: skills.filter((skill) => isMastered(skill)).length, total: skills.length };
+  };
+
   function actionFor(skill: JourneySkill) {
     const mastered = isMastered(skill);
-    if (mastered) return 'Practice again →';
+    if (mastered) return 'Practise again →';
     if (skill.status.state === 'not_started' && masteredPositions(skill) === 0) return 'Start course →';
     return 'Continue →';
   }
@@ -146,25 +176,19 @@
     return lesson ? data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`] : null;
   }
 
-  /** A lesson position no skill card already shows, so the exam board is distinct. */
-  function examInfo(chapter: JourneyChapter) {
-    const shown = new Set(chapter.skills.map((skill) => lessonInfo(skill)?.fen));
-    const spare = chapter.skills.flatMap((skill) => skill.lessons.slice(1))
-      .map((lesson) => data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`])
-      .find((info) => info && !shown.has(info.fen));
-    return spare ?? (chapter.skills.at(-1) ? lessonInfo(chapter.skills.at(-1)!) : null);
-  }
-
-  const examHook = (levelId: number) => (EXAM_HOOKS[levelId] ?? EXAM_HOOKS[1000]).replace('{pass}', String(EXAM_PASS_MARK)).replace('{size}', String(EXAM_SIZE));
-  const totalSkills = LEVELS.reduce((sum, level) => sum + level.skills.length, 0);
-
   const masteredPositions = (skill: JourneySkill) => isMastered(skill) ? 3 : Math.min(3, skill.status.distinctSolved);
-  const masteryWidth = (skill: JourneySkill) => Math.round((masteredPositions(skill) / 3) * 100);
+  // Two-colour bar: green is lessons finished (full once the course is
+  // completed); orange, drawn over it, is Mastery Test progress, so a
+  // mastered course is a full orange bar.
+  const lessonWidth = (skill: JourneySkill) => isMastered(skill) || lessonsComplete(skill)
+    ? 100
+    : Math.round((skill.status.lessonsDone / Math.max(1, skill.status.lessonsTotal)) * 100);
+  const practiceWidth = (skill: JourneySkill) => isMastered(skill) ? 100 : Math.round((masteredPositions(skill) / 3) * 100);
 
   onMount(() => {
     readLocal();
     const hash = Number(location.hash.match(/chapter-(\d+)/)?.[1]);
-    if (TIERS.some((tier) => tier.id === hash)) selectedLevel = hash;
+    if (TIERS.some((tier) => tier.id === hash)) { pickedTier = true; selectedLevel = hash; }
     const resync = () => readLocal();
     window.addEventListener('cc-progress-synced', resync);
     window.addEventListener('storage', resync);
@@ -174,25 +198,40 @@
 </script>
 
 <svelte:head><title>Master Every Chess Endgame — ConvertChess</title><meta name="description" content="Learn exact endgame technique, then prove it against the engine." /></svelte:head>
-<Navbar showStreakAndProfile={true} sticky endgameElo={ratingValue} masteredCount={globalMastered} showUserStatus={false} />
+<Navbar showStreakAndProfile={true} sticky />
 
 <main class="journey">
-  <header class="hero">
+  <!-- Everyone sees what the site is; returning players also get their next step. -->
+  <header class="hero" class:compact={showProgress}>
     <h1>Master Every Chess Endgame</h1>
-    <p>Learn the exact technique, then beat the engine. Pick your rating or take a 2-minute placement test.</p>
+    <p>Interactive endgame lessons, from basic checkmates to rook endings. Learn each technique move by move, prove it against the engine in a Mastery Test, and take the Endgame Rating Test to find your Elo.</p>
+    {#if !showProgress}
+      {#if progressReady}
+        <a class="continue find-level" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'hero', retake: false })}>
+          <span class="continue-icon"><Icon name="bolt" size={22} /></span>
+          <span class="continue-copy"><small>What's your endgame Elo?</small><strong>Take the 10-position rating test</strong></span>
+          <span class="continue-cta">Find my Elo →</span>
+        </a>
+      {/if}
+    {/if}
   </header>
 
-  <div class="filters-bar" id={`chapter-${selectedLevel}`}>
-    <nav class="tier-tabs" aria-label="Endgame ELO tiers">
-      {#each TIERS as tier (tier.id)}
-        <button type="button" class:selected={tier.id === selectedLevel} aria-pressed={tier.id === selectedLevel} on:click={() => selectTier(tier.id)}>{tier.label}</button>
-      {/each}
-    </nav>
-    <div class="filter-actions">
-      <a class="placement-pill" href="/onboarding">⚡ Find My Level <span>(2-min test)</span></a>
-      <span class="mastery-counter">🏆 {globalMastered}/{totalSkills} Mastered</span>
-    </div>
-  </div>
+  {#if showProgress}
+    <EndgameProgress {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
+  {/if}
+
+  <nav class="tier-tabs" id={`chapter-${selectedLevel}`} aria-label="Endgame Elo tiers">
+    {#each TIERS as tier, index (tier.id)}
+      {@const cleared = tierCleared(tier.id)}
+      {#if index > 0}<span class="rung" class:lit={tierCleared(TIERS[index - 1].id)} aria-hidden="true"></span>{/if}
+      {@const progress = tierProgress(tier.id)}
+      <button type="button" class:selected={tier.id === selectedLevel} class:cleared aria-pressed={tier.id === selectedLevel} on:click={() => selectTier(tier.id)}>
+        {#if cleared}<Icon name="check" size={13} tone="inherit" glow={false} label="Cleared" />{:else if tier.id === currentLevel}<span class="focus-dot" title="You are here"></span>{/if}
+        {tier.label}
+        {#if !cleared && progress.done > 0}<span class="tier-count" aria-label={`${progress.done} of ${progress.total} done`}>{progress.done}/{progress.total}</span>{/if}
+      </button>
+    {/each}
+  </nav>
 
   {#if selectedChapter?.hasContent}
     <section class="lesson-grid" aria-label={`${selectedChapter.level.name} lessons`}>
@@ -200,32 +239,23 @@
         {@const info = lessonInfo(skill)}
         {@const mastered = isMastered(skill)}
         {@const current = !mastered && skill.id === recommendedSkillId}
-        <a class="lesson-card" class:mastered class:current href={skill.href} on:click={(event) => activateSkill(event, skill)}>
+        <a class="lesson-card" class:mastered class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
           <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}</span>
           <span class="lesson-info">
-            <span class="lesson-title-row"><strong>{skill.name}</strong><span class="badges">{#if mastered}<em class="mastered-badge">💯 Mastered</em>{:else if current}<em class="up-next">🔥 Recommended Next</em>{/if}{#if isProGate(skill)}<em class="pro">PRO</em>{/if}</span></span>
+            <span class="lesson-title-row">
+              <strong>{skill.name}</strong>
+              <span class="badges">
+                {#if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge">Practice left</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />Up next</em>{/if}
+                {#if isProGate(skill)}<em class="pro">PRO</em>{/if}
+              </span>
+            </span>
             <span class="hook">{HOOKS[skill.id] ?? selectedChapter.level.tagline}</span>
-            <span class="progress-block"><b>{masteredPositions(skill)}/3 mastered</b><span class="smooth-track"><i class:complete={mastered} class="progress-fill" style:width={`${masteryWidth(skill)}%`}></i></span></span>
+            <span class="smooth-track" role="img" aria-label={`Lessons ${skill.status.lessonsDone} of ${skill.status.lessonsTotal}; Mastery Test ${masteredPositions(skill)} of 3`}><i class:complete={mastered} class="progress-fill" style:width={`${lessonWidth(skill)}%`}></i><i class="practice-fill" style:width={`${practiceWidth(skill)}%`}></i></span>
             <span class="card-action">{actionFor(skill)}</span>
           </span>
         </a>
       {/each}
 
-      {#if selectedChapter.level.examLive}
-        {@const bossInfo = examInfo(selectedChapter)}
-        {@const examBest = selectedChapter.exam?.best ?? 0}
-        <a class="boss-card" class:current={recommendExam === selectedChapter.level.id} href={`/levels/${selectedChapter.level.id}/exam`}>
-          <span class="mini-board boss-board">
-            {#if bossInfo}<MiniBoard fen={bossInfo.fen} orientation={bossInfo.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}
-          </span>
-          <span class="lesson-info boss-copy">
-            <span class="lesson-title-row"><strong>{(selectedChapter.level.challengeName ?? 'Tier Challenge').replace('Challenge', 'Exam')} ({selectedChapter.level.label} ELO)</strong><em class="boss-badge">🏆 Boss Exam</em></span>
-            <span class="hook">{examHook(selectedChapter.level.id)}</span>
-            <span class="progress-block"><b>{examBest}/{EXAM_SIZE} passed</b><span class="smooth-track"><i class="boss-fill" class:complete={selectedChapter.cleared} style:width={`${Math.round((examBest / EXAM_SIZE) * 100)}%`}></i></span></span>
-            <span class="card-action">{selectedChapter.cleared ? 'Retake exam →' : 'Start exam →'}</span>
-          </span>
-        </a>
-      {/if}
     </section>
   {:else}
     <section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>
@@ -234,23 +264,36 @@
   {#if serverLoaded && serverPartial}<p class="warn" role="status">Some live progress could not load. Refresh to try again.</p>{/if}
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
 </main>
+<Footer />
 
 <style>
   :global(body){background:#090a08}
   .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .hero{max-width:850px;margin:0 auto 34px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
-  .filters-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:24px}
-  .tier-tabs{display:flex;min-width:0;gap:2px;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
-  .tier-tabs button{flex:none;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:#a1a1aa;font:inherit;font-size:.76rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
-  .tier-tabs button:hover{color:#fff}.tier-tabs button.selected{background:#7c3aed;color:#fff}
-  .filter-actions{display:flex;flex:none;align-items:center;gap:8px}.placement-pill,.mastery-counter{padding:9px 13px;border:1px solid #454039;border-radius:999px;background:#191815;color:#d2cfc8;font-size:.72rem;font-weight:850;white-space:nowrap}.placement-pill{text-decoration:none}.placement-pill:hover{border-color:#66615a;color:#fff}.placement-pill span{color:#8b8881}.mastery-counter{color:#ded2a0}
+  .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
+  .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}.hero.compact .continue{margin-top:20px}
+  .continue{display:flex;align-items:center;gap:14px;width:min(560px,100%);padding:12px 14px 12px 12px;border:1px solid rgba(68,204,68,.45);border-radius:16px;background:linear-gradient(135deg,rgba(68,204,68,.12),rgba(24,24,27,.85));color:inherit;text-align:left;text-decoration:none;box-shadow:0 0 24px rgba(68,204,68,.08);transition:border-color .18s,transform .18s}
+  .continue:hover{transform:translateY(-1px);border-color:rgba(68,204,68,.75)}
+  .continue-icon{display:grid;width:44px;height:44px;flex:none;place-items:center;border-radius:12px;background:#10140f}
+  .continue-copy{display:flex;min-width:0;flex:1;flex-direction:column}.continue-copy small{color:#9a978f;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.continue-copy strong{overflow:hidden;color:#fff;font-size:1.05rem;text-overflow:ellipsis;white-space:nowrap}
+  .continue-cta{flex:none;padding:9px 14px;border-radius:10px;background:#44cc44;color:#0a1f0a;font-size:.8rem;font-weight:900}
+  .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto 26px;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
+  .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:#a1a1aa;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
+  .tier-tabs button:hover{color:#fff}.tier-tabs button.cleared{color:#7fdc84}.tier-tabs button.selected{background:#44cc44;color:#0a1f0a}
+  .rung{width:10px;height:2px;flex:none;border-radius:2px;background:#2c2d29}.rung.lit{background:#44cc44;box-shadow:0 0 6px rgba(68,204,68,.6)}
+  .focus-dot{width:7px;height:7px;border-radius:50%;background:#44cc44;box-shadow:0 0 6px #44cc44}.selected .focus-dot{background:#0a1f0a;box-shadow:none}
   .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .lesson-card,.boss-card{display:grid;min-height:204px;grid-template-columns:176px minmax(0,1fr);gap:14px;padding:14px;overflow:hidden;border:1px solid #292a27;border-radius:16px;background:rgba(24,24,27,.8);color:inherit;text-decoration:none;transition:border-color .18s,background .18s,transform .18s;cursor:pointer}
-  .lesson-card:hover,.boss-card:hover{transform:translateY(-2px);border-color:#3f3f46;background:#18181b}.lesson-card.current,.boss-card.current{border-color:rgba(139,92,246,.6);box-shadow:0 0 0 1px rgba(139,92,246,.16)}.mini-board{position:relative;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:8px;background:#0b0c0a;box-shadow:0 8px 22px rgba(0,0,0,.3)}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:8px!important}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
-  .lesson-info{display:flex;min-width:0;flex-direction:column;justify-content:space-between;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.18rem;line-height:1.22}.badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em,.boss-badge{padding:4px 7px;border-radius:999px;font-size:.56rem;font-style:normal;font-weight:900;white-space:nowrap}.mastered-badge{background:#163724;color:#7de29a}.up-next{background:#342663;color:#d9d5ff}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}.hook{display:-webkit-box;margin-top:5px;overflow:hidden;color:#a1a1aa;font-size:.82rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}.progress-block{display:flex;flex-direction:column;margin-top:auto;padding-top:8px}.progress-block>b{align-self:flex-end;margin-bottom:5px;color:#a1a1aa;font-size:.69rem;font-weight:700}.smooth-track{position:relative;display:block;height:10px;overflow:hidden;border-radius:999px;background:#27272a}.smooth-track i{position:absolute;top:0;bottom:0;left:0}.progress-fill{background:#fbbf24}.progress-fill.complete{background:#34d399}.card-action{margin-top:8px;color:#d4d4d8;font-size:.79rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action,.boss-card:hover .card-action{color:#fff}
-  .boss-card{border-color:rgba(245,158,11,.4);background:linear-gradient(135deg,rgba(69,38,5,.28),rgba(24,24,27,.9))}.boss-card:hover{border-color:rgba(245,158,11,.68);background:linear-gradient(135deg,rgba(69,38,5,.36),#18181b)}.boss-badge{background:#35240d;color:#f4c869}.boss-fill{background:#fbbf24}.boss-fill.complete{background:#34d399}
+  .lesson-card{display:grid;min-height:204px;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:14px;overflow:hidden;border:1px solid #292a27;border-radius:16px;background:rgba(24,24,27,.8);color:inherit;text-decoration:none;transition:border-color .18s,background .18s,transform .18s;cursor:pointer}
+  .lesson-card:hover{transform:translateY(-2px);border-color:#3f3f46;background:#18181b}.lesson-card.current{border-color:rgba(68,204,68,.6);box-shadow:0 0 0 1px rgba(68,204,68,.16),0 0 28px rgba(68,204,68,.07)}
+  .mini-board{position:relative;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:8px;background:#0b0c0a;box-shadow:0 8px 22px rgba(0,0,0,.3)}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:8px!important}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
+  .lesson-info{display:flex;min-width:0;flex-direction:column;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
+  .badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:850;white-space:nowrap}
+  .mastered-badge{background:#132a19;color:#7fdc84}.practice-badge{background:#2d2008;color:#f8b84a}.tier-count{padding:1px 6px;border-radius:999px;background:rgba(68,204,68,.14);color:#8ce88f;font-size:.66rem;font-weight:850}.selected .tier-count{background:rgba(10,31,10,.18);color:#0a1f0a}.find-level{margin:22px auto 0}.up-next{background:#132a19;color:#8ce88f}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}
+  .hook{display:-webkit-box;margin-top:6px;overflow:hidden;color:#a1a1aa;font-size:.83rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+  .smooth-track{position:relative;display:block;height:8px;margin-top:auto;overflow:hidden;border-radius:999px;background:#27272a}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px}
+  .progress-fill{background:#44cc44;box-shadow:0 0 8px rgba(68,204,68,.5)}.progress-fill.complete{background:#5ee36a}.practice-fill{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.45)}
+  .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
-  @media(max-width:980px){.filters-bar{align-items:stretch;flex-direction:column;gap:7px}.filter-actions{justify-content:space-between}.lesson-grid{grid-template-columns:1fr}}
-  @media(max-width:560px){.journey{width:min(100% - 16px,1152px);padding-top:28px}.hero{margin-bottom:24px}.hero h1{font-size:2.25rem}.hero p{font-size:.94rem}.filter-actions{align-items:stretch;flex-direction:column}.placement-pill,.mastery-counter{text-align:center}.lesson-grid{gap:14px}.lesson-card,.boss-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-info{padding:1px 0}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.73rem}.badges em,.boss-badge{display:none}.progress-block{padding-top:7px}.card-action{margin-top:7px;font-size:.73rem}}
-  @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}}
+  @media(max-width:980px){.lesson-grid{grid-template-columns:1fr}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding-top:24px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.continue-cta{display:none}.tier-tabs{width:auto;margin-left:-16px;margin-right:-16px;padding:4px 28px 4px 12px;border-radius:0;border-left:0;border-right:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @media(prefers-reduced-motion:reduce){.lesson-card,.continue{transition:none}}
 </style>

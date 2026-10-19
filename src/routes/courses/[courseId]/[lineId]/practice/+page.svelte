@@ -574,7 +574,9 @@
             </div>
           {/if}
           {#if moveEffect}
-            <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={orientation} />
+            {#key moveEffect.id}
+              <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={orientation} />
+            {/key}
           {/if}
         </div>
       </div>

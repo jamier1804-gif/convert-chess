@@ -839,6 +839,9 @@
           Checkmate the king as fast as you can. Ten rounds; from round 6 it
           has a piece to defend with.
         </p>
+        {#if !(autoStartTried && !startingRun)}
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
+        {/if}
         {#if bestScore > 0}
           <div class="mr-best-row">Best run <strong>{bestScore}</strong></div>
         {/if}
@@ -950,6 +953,10 @@
   }
   .mr-spacer { flex: 1; min-height: 8px; }
 
+  .board-loading { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: #8f8b84; font-size: 0.82rem; font-weight: 600; }
+  .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #44cc44; animation: board-loading-pulse 1s ease-in-out infinite; }
+  @keyframes board-loading-pulse { 50% { opacity: 0.25; } }
+  @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .mr-intro { font-size: 0.85rem; color: #9a978f; line-height: 1.55; margin: 0; }
   .mr-best-row { font-size: 0.85rem; color: #9a978f; }
   .mr-best-row strong { color: #fb7185; font-weight: 900; }

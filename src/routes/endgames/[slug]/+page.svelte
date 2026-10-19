@@ -20,7 +20,7 @@
   <meta property="og:description" content={p.metaDescription} />
 </svelte:head>
 
-<Navbar showStreakAndProfile={true} backHref="/" backLabel="Home" />
+<Navbar showStreakAndProfile={true} />
 
 <div class="page-root">
   <header class="head">

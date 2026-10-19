@@ -11,6 +11,7 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import CoachAvatar from '$lib/components/CoachAvatar.svelte';
   import Board from '$lib/components/Board.svelte';
+  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
@@ -30,6 +31,7 @@
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { recordActivity } from '$lib/journey/activity';
   import { skillForLesson } from '$lib/levels';
+  import Icon from '$lib/components/Icon.svelte';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -109,11 +111,11 @@
   let reviewIndex = 0;
 
   let boardEl: HTMLDivElement | null = null;
-  let moveEffect: { dest: string; correct: boolean; id: number } | null = null;
+  let moveEffect: { dest: string; correct: boolean; neutral: boolean; id: number } | null = null;
 
-  function showMoveEffect(dest: string, correct: boolean) {
+  function showMoveEffect(dest: string, correct: boolean, neutral = false) {
     const id = Date.now();
-    moveEffect = { dest, correct, id };
+    moveEffect = { dest, correct, neutral, id };
     setTimeout(() => {
       if (moveEffect?.id === id) moveEffect = null;
     }, 500);
@@ -122,8 +124,6 @@
   let coachBubbleEl: HTMLDivElement | null = null;
   let coachHasOverflow = false;
   let coachScrolledToEnd = true;
-  let hintRevealed = false;
-  let hintStepKey = '';
   const engine = createTrainerEngine();
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
@@ -241,7 +241,10 @@
     correctAlternativeSan = null;
     betterMoveText = null;
     const lineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
-    engine.setAutoArrowsAndSquares([], []);
+    // The coach text refers to these ("Gold shows the box…"), so they are
+    // part of the lesson, not a hint.
+    const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
+    engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
     engine.enableUserMoves();
     phase = 'prompt';
     void resetPanelScroll();
@@ -363,7 +366,7 @@
       engine.revertToCurrent();
       engine.disableUserMoves();
       playMoveSound(engine.getFen(), orig, dest, promotion);
-      showMoveEffect(dest, true);
+      showMoveEffect(dest, true, true);
       betterMoveText = verdict.text;
       phase = 'better';
       void resetPanelScroll();
@@ -376,7 +379,7 @@
         correctAlternativeSan = acceptedMoveSan(step, verdict.uci);
         phase = 'alternative';
         playMoveSound(engine.getFen(), orig, dest, promotion);
-        showMoveEffect(dest, true);
+        showMoveEffect(dest, true, true);
         void resetPanelScroll();
         await delay(1600);
         if (currentStep() === step) {
@@ -439,7 +442,8 @@
       ? [reviewedMove.slice(0, 2) as any, reviewedMove.slice(2, 4) as any]
       : undefined);
     if (bounded === stepIndex && phase === 'prompt') {
-      engine.setAutoArrowsAndSquares([], []);
+      const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
+      engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
       engine.enableUserMoves();
     } else {
       engine.disableUserMoves();
@@ -461,15 +465,6 @@
       .map((candidate, index) => candidate.mover === (line?.sideToMove ?? 'white') ? index : -1)
       .find((index) => index > reviewIndex && index <= stepIndex);
     showReviewPosition(nextSlide ?? stepIndex);
-  }
-
-  function revealHint() {
-    if (!line || !step || !playerTurn) return;
-    hintRevealed = true;
-    const lineIndex = learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id));
-    const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
-    engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
-    track('lesson_hint_revealed', { courseId, lineId: line.sequenceId ?? line.id, step: stepIndex });
   }
 
   function flipLessonBoard() {
@@ -501,6 +496,13 @@
   $: learnComplete = !!journeySkill && skillLessonsDone >= journeySkill.skill.lessons.length;
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
   $: journeyHref = journeySkill ? `/#chapter-${journeySkill.level.id}` : '/';
+  // Where this screen sits: an example within a multi-position lesson, or a
+  // lesson within its skill. Nothing when it is the only one.
+  $: lessonPositionLabel = line?.sequenceCount && line.sequenceCount > 1
+    ? `Example ${line.sequenceIndex} of ${line.sequenceCount}`
+    : journeySkill && journeySkill.skill.lessons.length > 1
+      ? `Lesson ${journeyLessonIndex + 1} of ${journeySkill.skill.lessons.length}`
+      : null;
 
   async function loadCopyOverrides() {
     try {
@@ -668,13 +670,8 @@
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
   $: playerTurn = !!step && step.mover === (line?.sideToMove ?? 'white') && !['wrong', 'refuted', 'alternative', 'better', 'auto'].includes(phase);
-  $: safeCoachParagraphs = coachSplit.body.filter((paragraph) => !step?.moveSan || !paragraph.includes(step.moveSan)).slice(-1);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}`;
   $: coachScrollKey, void resetCoachScroll();
-  $: if (hintStepKey !== `${line?.id ?? ''}:${stepIndex}`) {
-    hintStepKey = `${line?.id ?? ''}:${stepIndex}`;
-    hintRevealed = false;
-  }
   $: checkpointLabel = step?.checkpointId
     ? line?.planCheckpoints.find((c) => c.id === step!.checkpointId)?.label
     : null;
@@ -753,7 +750,6 @@
 <div class="page">
   <Navbar
     showStreakAndProfile={true}
-    showUserStatus={false}
     mobileTitle={line?.name ?? data.lesson.title}
     mobileBackHref={journeyHref}
   />
@@ -770,9 +766,16 @@
     </div>
   {:else if phase === 'premium-locked'}
     <div class="wrap locked-wrap">
-      <div class="empty">
+      <div class="empty locked-empty">
+        <span class="locked-board" aria-hidden="true"><MiniBoard fen={data.lesson.startFen} orientation={data.lesson.startFen.split(' ')[1] === 'b' ? 'black' : 'white'} size={200} /></span>
         <h2>Learn {data.lesson.title}.</h2>
         <p>{data.lesson.description}</p>
+        {#if data.guide}
+          <div class="locked-ideas">
+            <h3>What you'll learn</h3>
+            <ul>{#each data.guide.keyIdeas as idea}<li>{idea}</li>{/each}</ul>
+          </div>
+        {/if}
         <p>This interactive lesson and its practice are included with Premium. Monthly plans start at {PRICE_DISPLAY[pricingVariant()].monthly.amount}/month, with a 7-day free trial. Card required.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Start my 7-day free trial →</a>
         <p class="trial-disclosure">No payment today. Cancel anytime before the trial ends.</p>
@@ -797,7 +800,6 @@
   {:else}
     <div class="arena-grid">
       <div class="arena-board-container">
-        <a class="journey-back" href={journeyHref}><span aria-hidden="true">←</span> Back to Journey</a>
         <div
           class="board-square"
           class:pieces-custom={$pieceSet === 'custom'}
@@ -827,7 +829,10 @@
             </div>
           {/if}
           {#if moveEffect}
-            <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={displayOrientation} />
+            <!-- Keyed so every move gets a fresh element and the animation replays. -->
+            {#key moveEffect.id}
+              <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} neutral={moveEffect.neutral} orientation={displayOrientation} />
+            {/key}
           {/if}
         </div>
       </div>
@@ -839,7 +844,7 @@
       >
         <div class="lesson-head">
           <strong class="lesson-name">{journeySkill?.skill.name ?? data.lesson.title}</strong>
-          <span class="lesson-progress">#{line?.sequenceIndex ?? journeyLessonIndex + 1}</span>
+          {#if lessonPositionLabel}<span class="lesson-progress">{lessonPositionLabel}</span>{/if}
         </div>
 
         {#if isReviewing}
@@ -890,7 +895,7 @@
         {:else}
           <div class="coach-row">
             <CoachAvatar />
-            <div class="coach-bubble-wrap">
+            <div class="coach-bubble-wrap" class:has-prompt={playerTurn}>
               <div
                 class="bubble"
                 class:bubble-wrong={phase === 'wrong'}
@@ -901,20 +906,22 @@
                 <div class="bubble-text">
                   {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
                   {#if phase === 'wrong'}
-                    <p><strong>Not quite.</strong> Try the position again.</p>
+                    <p><strong>Not quite.</strong></p>
+                    {#each coachSplit.body as paragraph}<p>{paragraph}</p>{/each}
+                    <p class="bubble-hint">Try this position again.</p>
                   {:else if phase === 'refuted' && refutedText}
-                    {#each coachParagraphs(refutedText).slice(-1) as paragraph}<p>{paragraph}</p>{/each}
+                    {#each coachParagraphs(refutedText) as paragraph}<p>{paragraph}</p>{/each}
                   {:else if phase === 'better' && betterMoveText}
-                    {#each coachParagraphs(betterMoveText).slice(-1) as paragraph}<p>{paragraph}</p>{/each}
+                    {#each coachParagraphs(betterMoveText) as paragraph}<p>{paragraph}</p>{/each}
                   {:else if phase === 'alternative'}
-                    <p><strong>{correctAlternativeSan}</strong> works too.</p>
+                    <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
                   {:else if phase === 'auto'}
                     <p>Watch how the defender replies.</p>
                   {:else if coachText}
-                    {#each safeCoachParagraphs as paragraph}<p>{paragraph}</p>{/each}
-                    {#if !safeCoachParagraphs.length}<p>Study the position before you commit.</p>{/if}
+                    {#each coachSplit.body as paragraph}<p>{paragraph}</p>{/each}
+                    {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
                   {/if}
-                  {#if playerTurn}<p class="coach-immediate"><strong>{hintRevealed && coachSplit.play ? coachSplit.play : 'Find the best continuation.'}</strong></p>{/if}
+                  {#if playerTurn}<p class="coach-immediate"><strong>{coachSplit.play ?? `Play ${step?.moveSan}.`}</strong></p>{/if}
                 </div>
               </div>
               {#if coachHasOverflow && !coachScrolledToEnd}<div class="coach-scroll-cue" aria-hidden="true"><span>Scroll for more</span><span class="coach-scroll-arrow">↓</span></div>{/if}
@@ -935,23 +942,22 @@
         {#if journeySkill}
           <div class="mode-stack" aria-label="Training modes">
             <div class="mode-card" class:active={phase !== 'complete'} aria-current={phase !== 'complete' ? 'page' : undefined}>
-              <span class="mode-icon">📖</span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{skillLessonsDone}/{journeySkill.skill.lessons.length}</b>
+              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{skillLessonsDone}/{journeySkill.skill.lessons.length}</b>
             </div>
             {#if learnComplete || phase === 'complete'}
               <a class="mode-card" class:mastery-ready={phase === 'complete'} href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>
-                <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Beat 3 positions vs engine</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
+                <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Beat 3 positions vs engine</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
               </a>
             {:else}
               <div class="mode-card locked" aria-disabled="true">
-                <span class="mode-icon">🎯</span><span><strong>Mastery Test</strong><small>Complete Learn to unlock</small></span><b>0/3</b>
+                <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Complete Learn to unlock</small></span><b>0/3</b>
               </div>
             {/if}
           </div>
 
           <div class="utility-bar" aria-label="Board controls">
-            <a href="/profile" aria-label="Settings" title="Settings">⚙ <span>Settings</span></a>
-            <button type="button" on:click={flipLessonBoard} aria-label="Flip board" title="Flip board">⇅ <span>Flip</span></button>
-            <button type="button" on:click={revealHint} disabled={!playerTurn || hintRevealed} aria-label="Hint" title="Hint">💡 <span>Hint</span></button>
+            <a href="/profile" aria-label="Settings" title="Settings"><Icon name="gear" size={15} glow={false} /> <span>Settings</span></a>
+            <button type="button" on:click={flipLessonBoard} aria-label="Flip board" title="Flip board"><Icon name="flip" size={15} glow={false} /> <span>Flip</span></button>
             <button type="button" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Previous move" title="Previous move">‹</button>
             <button type="button" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Next move" title="Next move">›</button>
           </div>
@@ -961,49 +967,6 @@
   {/if}
 </div>
 
-<section class="lesson-overview" aria-labelledby="lesson-overview-title">
-  <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Chess endgame lessons</a>
-    <span aria-hidden="true">›</span>
-    <a href="/">{data.trackTitle}</a>
-    <span aria-hidden="true">›</span>
-    <a href={`/courses/${data.course.id}`}>{data.course.title}</a>
-    <span aria-hidden="true">›</span>
-    <span aria-current="page">{data.lesson.title}</span>
-  </nav>
-  <p class="lesson-overview-label">Interactive chess endgame lesson</p>
-  <h1 id="lesson-overview-title">Learn {data.lesson.title}</h1>
-  <p class="lesson-overview-summary">{data.lesson.description}</p>
-  {#if data.guide}
-    <div class="lesson-guide">
-      <h2>Understanding {data.lesson.title}</h2>
-      <p>{data.guide.overview}</p>
-      <h3>Key ideas to remember</h3>
-      <ul>
-        {#each data.guide.keyIdeas as idea}
-          <li>{idea}</li>
-        {/each}
-      </ul>
-    </div>
-  {/if}
-  <p class="lesson-overview-course">
-    Part of <strong>{data.course.title}</strong>. {data.course.description}
-  </p>
-  <p class="lesson-access-note">
-    {data.isFree
-      ? 'This complete interactive lesson is available free, with no account required.'
-      : 'The introduction is public. Premium members can open the complete interactive lesson.'}
-  </p>
-  <nav class="lesson-related" aria-label="Related lessons and practice">
-    {#if data.previousLesson}
-      <a href={`/courses/${courseId}/${data.previousLesson.id}/learn`} data-sveltekit-reload>← {data.previousLesson.title}</a>
-    {/if}
-    <a href="/arcade">Play Arcade</a>
-    {#if data.nextLesson}
-      <a href={`/courses/${courseId}/${data.nextLesson.id}/learn`} data-sveltekit-reload>{data.nextLesson.title} →</a>
-    {/if}
-  </nav>
-</section>
 
 <style>
   /* dvh after vh (not instead of) — iOS Safari's vh is the LARGEST possible
@@ -1016,6 +979,10 @@
     display: flex; flex-direction: column; overflow-anchor: none;
   }
   .wrap { max-width: 640px; margin: 10vh auto 0; padding: 0 24px; font-family: 'Inter', sans-serif; text-align: center; }
+  .locked-board { display: block; width: 200px; height: 200px; margin: 0 auto 20px; overflow: hidden; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45); }
+  .locked-ideas { max-width: 440px; margin: 0 auto 20px; padding: 14px 18px; border: 1px solid #2a2a26; border-radius: 12px; background: #141412; text-align: left; }
+  .locked-ideas h3 { margin: 0 0 8px; color: #8fc95f; font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+  .locked-ideas ul { margin: 0; padding-left: 18px; color: #c8c5bd; font-size: 0.88rem; line-height: 1.55; }
   .locked-wrap { margin-top: clamp(16px, 3vh, 36px); }
   .loading-text { color: #9a978f; }
   .trial-disclosure { color: #77736c !important; font-size: .76rem; }
@@ -1024,37 +991,15 @@
   .empty p { color: #9a978f; margin: 0 0 20px; }
   .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
 
-  .lesson-overview {
-    box-sizing: border-box; width: min(760px, calc(100% - 32px)); margin: 0 auto;
-    padding: 48px 0 64px; font-family: 'Inter', sans-serif; color: #d8d4cb;
-  }
-  .lesson-breadcrumbs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; color: #77736c; font-size: 0.78rem; }
-  .lesson-breadcrumbs a, .lesson-related a { color: #9d9990; text-decoration: none; }
-  .lesson-breadcrumbs a:hover, .lesson-related a:hover { color: #7ee29a; }
-  .lesson-overview-label { margin: 0 0 8px; color: #62db84; font-size: 0.72rem; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
-  .lesson-overview h1 { margin: 0 0 14px; color: #f5f3ee; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -0.025em; }
-  .lesson-overview-summary { margin: 0; color: #d0ccc3; font-size: 1.06rem; line-height: 1.65; }
-  .lesson-guide { margin-top: 28px; padding: 24px; border: 1px solid #292722; border-radius: 16px; background: #171613; }
-  .lesson-guide h2 { margin: 0 0 12px; color: #f0eee8; font-size: 1.3rem; }
-  .lesson-guide h3 { margin: 22px 0 10px; color: #d8d4cb; font-size: 0.95rem; }
-  .lesson-guide p { margin: 0; color: #b9b5ac; line-height: 1.7; }
-  .lesson-guide ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: #aaa69d; line-height: 1.55; }
-  .lesson-guide li::marker { color: #62db84; }
-  .lesson-overview-course { margin: 20px 0 0; color: #aaa69d; font-size: 0.94rem; line-height: 1.65; }
-  .lesson-overview-course strong { color: #d8d4cb; }
-  .lesson-access-note { margin: 14px 0 0; color: #8f8c85; font-size: 0.86rem; line-height: 1.55; }
-  .lesson-related { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 22px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #24221f; font-size: 0.86rem; font-weight: 750; }
 
   .arena-grid {
-    margin: auto; display: grid; grid-template-columns: auto 410px;
+    margin: auto; display: grid; grid-template-columns: auto 440px;
     background: #262421; border-radius: 4px; overflow: hidden;
   }
   .arena-board-container {
     position: relative; background: #161512; width: 85vh; height: 85vh;
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
-  .journey-back { position: absolute; z-index: 8; top: 7px; left: 12px; color: #aaa69e; font-family: 'Inter',sans-serif; font-size: .72rem; font-weight: 800; text-decoration: none; }
-  .journey-back:hover { color: #fff; }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
   .promotion-menu {
     position: absolute; top: 0; width: 12.5%; z-index: 20;
@@ -1115,6 +1060,7 @@
   .bubble-text p { margin:0;color:#27251f;font-size:1rem;line-height:1.38;white-space:pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
+  .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
   .bubble-text strong { color:#11110e;font-size:1em; }
   .coach-immediate{margin-top:10px!important;padding-top:9px;border-top:1px solid #d3d0c8;color:#111!important}
 
@@ -1134,7 +1080,7 @@
 
   .mode-stack{display:flex;flex-direction:column;gap:7px}
   .mode-card{display:grid;min-height:76px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid #34332f;border-radius:12px;background:#201f1b;color:#d7d4cd;text-decoration:none}
-  .mode-card.active{border-color:#8b5cf6;background:#7c3aed;color:#fff;box-shadow:0 8px 24px rgba(124,58,237,.24)}.mode-card:not(.locked):hover{border-color:#a78bfa}.mode-card.locked{opacity:.48}.mode-icon{font-size:1.35rem}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small,.mode-card.mastery-ready small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}.mode-card.mastery-ready{border-color:#34d399;background:#059669;color:#fff;box-shadow:0 0 0 rgba(52,211,153,0);animation:mastery-pulse 1.7s ease-in-out infinite}.mode-card.mastery-ready b{color:#fff}
+  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;box-shadow:0 0 0 1px rgba(68,204,68,.25),0 8px 24px rgba(68,204,68,.14)}.mode-card:not(.locked):hover{border-color:#5ee36a}.mode-card.locked{opacity:.72;border-style:dashed}.mode-card.locked strong{color:#bdb9b0}.mode-card.locked small{color:#8f8b83}.mode-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:10px;background:rgba(0,0,0,.28)}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small,.mode-card.mastery-ready small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}.mode-card.mastery-ready{border-color:#34d399;background:#059669;color:#fff;box-shadow:0 0 0 rgba(52,211,153,0);animation:mastery-pulse 1.7s ease-in-out infinite}.mode-card.mastery-ready b{color:#fff}
   .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar a,.utility-bar button{display:flex;min-width:42px;height:38px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #3d3b36;border-radius:9px;background:#1c1b18;color:#b9b6af;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar a:hover,.utility-bar button:hover:not(:disabled){border-color:#66625a;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {
@@ -1308,6 +1254,37 @@
     .lesson-footer-actions .btn { flex: 1; }
   }
 
+  /* Desktop: the panel is capped at the board's height, so long coaching
+     copy scrolls inside the bubble while the mode cards and board controls
+     stay pinned and visible below it. */
+  @media (min-width: 1001px) {
+    .arena-panel-active { overflow: hidden; }
+    .arena-panel-active .lesson-head,
+    .arena-panel-active .mode-stack,
+    .arena-panel-active .utility-bar,
+    .arena-panel-active .lesson-footer-actions { flex: none; }
+    /* Like chessreps: the bubble fills the panel's free height, then scrolls. */
+    .arena-panel-active .coach-row { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+    .arena-panel-active .coach-bubble-wrap { position: relative; display: flex; min-height: 0; height: 100%; }
+    .arena-panel-active .coach-bubble-wrap .bubble { min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .coach-scroll-cue {
+      position: absolute; z-index: 2; left: 1px; right: 1px; bottom: 1px;
+      height: 50px; padding: 22px 14px 7px;
+      display: flex; align-items: flex-end; justify-content: center; gap: 6px;
+      border-radius: 0 0 12px 12px;
+      background: linear-gradient(to bottom, rgba(242,240,233,0), rgba(242,240,233,.97) 60%);
+      color: #5d5a52; font-size: .72rem; font-weight: 800; pointer-events: none;
+    }
+    .coach-scroll-arrow { color: #2f9e44; font-size: .9rem; line-height: 1; }
+    /* The move prompt stays pinned at the bottom of the bubble while the
+       explanation above it scrolls. Its 16px backdrop hides text scrolling
+       underneath, so the gap above the divider must be wider than that or
+       the backdrop paints over the last line's descenders (g, y, p). */
+    .arena-panel-active .coach-immediate { position: sticky; bottom: -14px; margin-top: 20px !important; margin-bottom: -14px !important; padding-bottom: 14px; background: #f2f0e9; box-shadow: 0 -16px 0 #f2f0e9; }
+    .arena-panel-active .bubble-wrong .coach-immediate { background: #fff0f0; box-shadow: 0 -16px 0 #fff0f0; }
+    .arena-panel-active .bubble-better .coach-immediate { background: #eef7ef; box-shadow: 0 -16px 0 #eef7ef; }
+    .has-prompt .coach-scroll-cue { bottom: 60px; height: 40px; padding-top: 14px; border-radius: 0; }
+  }
   /* The unified lesson workspace grows naturally below the board on smaller
      screens instead of reserving a cramped, independently scrolling slot. */
   @media (max-width: 1000px) {
@@ -1352,5 +1329,21 @@
   }
 
   @keyframes mastery-pulse { 50% { box-shadow:0 0 20px rgba(52,211,153,.42); } }
+  /* Phones and narrow windows: the board comes first so the learner can see
+     the position as soon as the page opens, with the coach text, board
+     controls and mode cards underneath it, in that order. */
+  @media (max-width: 1000px) {
+    .arena-board-container { order: 1; }
+    .arena-panel { order: 2; }
+    .arena-panel .lesson-head { order: 0; }
+    .arena-panel .coach-row,
+    .arena-panel > .bubble,
+    .arena-panel .lesson-footer-actions { order: 1; }
+    .arena-panel .utility-bar { order: 2; margin-top: 0; padding-top: 0; }
+    .arena-panel .mode-stack { order: 3; }
+  }
+  @media (max-width: 640px) {
+    .arena-panel .lesson-head { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) { .mode-card.mastery-ready { animation: none; } }
 </style>
