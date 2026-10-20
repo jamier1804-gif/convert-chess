@@ -10,9 +10,10 @@ import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MA
  * coming. Only the latest result per position counts, and only the most
  * recent RECENT_POSITIONS, so the estimate follows current form.
  *
- * A finished rating test anchors the estimate: straight after one, the
- * estimate is exactly the test's result, and only positions graded since
- * move it from there (so the test page and the journey never disagree).
+ * Finished rating tests anchor the estimate: straight after one, the
+ * estimate is exactly the tests' combined result (see combinedTestRating),
+ * and only positions graded since move it from there (so the test page and
+ * the journey never disagree).
  * Before any test, the self-reported onboarding rating is the starting
  * guess (the prior), and an old Final Challenge pass is a floor: the
  * estimate never drops below a tier the player passed one for.
@@ -58,6 +59,23 @@ export function latestTest(tests: readonly RatingTestResult[] = []): RatingTestR
 
 const round10 = (n: number) => Math.round(n / 10) * 10;
 
+/** Rating tests this recent (before the latest) count towards the rating. */
+export const TEST_WINDOW_DAYS = 30;
+
+/**
+ * The rating the tests give: the average of every test finished in the
+ * TEST_WINDOW_DAYS up to the latest one, dated at the latest. Averaging
+ * means retaking until one lucky run comes up high doesn't pay; real
+ * improvement still shows as new tests replace the old ones.
+ */
+export function combinedTestRating(tests: readonly RatingTestResult[] = []): RatingTestResult | null {
+  const last = latestTest(tests);
+  if (!last) return null;
+  const from = new Date(Date.parse(last.at) - TEST_WINDOW_DAYS * 86_400_000).toISOString();
+  const recent = tests.filter((test) => test.at >= from && test.at <= last.at);
+  return { at: last.at, rating: round10(recent.reduce((sum, test) => sum + test.rating, 0) / recent.length) };
+}
+
 /** Null when there's nothing to go on: no graded positions, no passed challenge, no rating. */
 export function estimateEndgameElo(inputs: EstimateInputs): EndgameEstimate | null {
   const latest = new Map<string, SkillEvidence>();
@@ -73,7 +91,7 @@ export function estimateEndgameElo(inputs: EstimateInputs): EndgameEstimate | nu
     return [{ at: item.at, result }];
   });
   const results = rated.map((entry) => entry.result);
-  const anchor = latestTest(inputs.tests);
+  const anchor = combinedTestRating(inputs.tests);
   const legacyFloor = anchor ? 0 : Math.max(0, ...[...inputs.exams].filter(([, record]) => record.passed).map(([level]) => level));
   if (!results.length && !legacyFloor && inputs.ratingValue == null && !anchor) return null;
 

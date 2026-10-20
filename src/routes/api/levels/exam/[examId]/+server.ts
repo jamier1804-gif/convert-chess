@@ -1,10 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
-import { examPositionViews, guestHash, loadExam, resultsArray, sessionSize } from '$lib/server/levelExams';
+import { examPositionViews, guestHash, lineOf, loadExam, resultsArray, sessionSize } from '$lib/server/levelExams';
 
 // GET /api/levels/exam/:examId — the exam's positions and results so far,
-// so a reload can pick up where the player left off.
+// with the moves already played in each ungraded position, so a reload picks
+// up where the player left off (mid-position included).
 export const GET: RequestHandler = async ({ request, params, cookies }) => {
   const user = await getUserFromRequest(request);
   const exam = await loadExam(params.examId, { userId: user?.id ?? null, guestHash: guestHash(cookies, false) }).catch(() => null);
@@ -12,9 +13,13 @@ export const GET: RequestHandler = async ({ request, params, cookies }) => {
   return json({
     examId: exam.id,
     level: exam.level,
-    positions: await examPositionViews(exam),
+    positions: (await examPositionViews(exam)).map((view) => {
+      const line = exam.results[String(view.index)] ? [] : lineOf(exam, view.index);
+      return line.length ? { ...view, line } : view;
+    }),
     results: resultsArray(exam),
     finished: !!exam.finished_at,
+    startedAt: exam.started_at,
     total: sessionSize(exam),
     rating: exam.kind === 'rating' && exam.finished_at ? exam.score : null,
   }, { headers: { 'cache-control': 'no-store' } });

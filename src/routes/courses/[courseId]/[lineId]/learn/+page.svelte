@@ -967,8 +967,72 @@
   {/if}
 </div>
 
+<section class="lesson-overview" aria-labelledby="lesson-overview-title">
+  <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Chess endgame lessons</a>
+    <span aria-hidden="true">›</span>
+    <a href="/">{data.trackTitle}</a>
+    <span aria-hidden="true">›</span>
+    <a href={`/courses/${data.course.id}`}>{data.course.title}</a>
+    <span aria-hidden="true">›</span>
+    <span aria-current="page">{data.lesson.title}</span>
+  </nav>
+  <p class="lesson-overview-label">Interactive chess endgame lesson</p>
+  <h1 id="lesson-overview-title">Learn {data.lesson.title}</h1>
+  <p class="lesson-overview-summary">{data.lesson.description}</p>
+  {#if data.guide}
+    <div class="lesson-guide">
+      <h2>Understanding {data.lesson.title}</h2>
+      <p>{data.guide.overview}</p>
+      <h3>Key ideas to remember</h3>
+      <ul>
+        {#each data.guide.keyIdeas as idea}
+          <li>{idea}</li>
+        {/each}
+      </ul>
+    </div>
+  {/if}
+  <p class="lesson-overview-course">
+    Part of <strong>{data.course.title}</strong>. {data.course.description}
+  </p>
+  <p class="lesson-access-note">
+    {data.isFree
+      ? 'This complete interactive lesson is available free, with no account required.'
+      : 'The introduction is public. Premium members can open the complete interactive lesson.'}
+  </p>
+  <nav class="lesson-related" aria-label="Related lessons and practice">
+    {#if data.previousLesson}
+      <a href={`/courses/${courseId}/${data.previousLesson.id}/learn`} data-sveltekit-reload>← {data.previousLesson.title}</a>
+    {/if}
+    <a href="/arcade">Play Arcade</a>
+    {#if data.nextLesson}
+      <a href={`/courses/${courseId}/${data.nextLesson.id}/learn`} data-sveltekit-reload>{data.nextLesson.title} →</a>
+    {/if}
+  </nav>
+</section>
+
 
 <style>
+  .lesson-overview {
+    box-sizing: border-box; width: min(760px, calc(100% - 32px)); margin: 0 auto;
+    padding: 48px 0 64px; font-family: 'Inter', sans-serif; color: #d8d4cb;
+  }
+  .lesson-breadcrumbs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 24px; color: #77736c; font-size: 0.78rem; }
+  .lesson-breadcrumbs a, .lesson-related a { color: #9d9990; text-decoration: none; }
+  .lesson-breadcrumbs a:hover, .lesson-related a:hover { color: #7ee29a; }
+  .lesson-overview-label { margin: 0 0 8px; color: #62db84; font-size: 0.72rem; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
+  .lesson-overview h1 { margin: 0 0 14px; color: #f5f3ee; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -0.025em; }
+  .lesson-overview-summary { margin: 0; color: #d0ccc3; font-size: 1.06rem; line-height: 1.65; }
+  .lesson-guide { margin-top: 28px; padding: 24px; border: 1px solid #292722; border-radius: 16px; background: #171613; }
+  .lesson-guide h2 { margin: 0 0 12px; color: #f0eee8; font-size: 1.3rem; }
+  .lesson-guide h3 { margin: 22px 0 10px; color: #d8d4cb; font-size: 0.95rem; }
+  .lesson-guide p { margin: 0; color: #b9b5ac; line-height: 1.7; }
+  .lesson-guide ul { display: grid; gap: 8px; margin: 0; padding-left: 20px; color: #aaa69d; line-height: 1.55; }
+  .lesson-guide li::marker { color: #62db84; }
+  .lesson-overview-course { margin: 20px 0 0; color: #aaa69d; font-size: 0.94rem; line-height: 1.65; }
+  .lesson-overview-course strong { color: #d8d4cb; }
+  .lesson-access-note { margin: 14px 0 0; color: #8f8c85; font-size: 0.86rem; line-height: 1.55; }
+  .lesson-related { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 22px; margin-top: 28px; padding-top: 20px; border-top: 1px solid #24221f; font-size: 0.86rem; font-weight: 750; }
   /* dvh after vh (not instead of) — iOS Safari's vh is the LARGEST possible
      viewport (toolbar hidden), so 100vh reserves more height than is
      actually visible whenever the toolbar is showing. dvh tracks the real,

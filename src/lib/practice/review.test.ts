@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Chess } from 'chess.js';
 import { bestMove, buildReview } from './review';
 import type { TablebaseLookup } from './turn';
 
@@ -47,5 +48,17 @@ describe('buildReview', () => {
 describe('bestMove', () => {
   it('a winning side pushes the pawn rather than shuffling', () => {
     expect(bestMove('8/8/8/8/5K2/8/1Pk5/8 w - - 0 1', table['8/8/8/8/5K2/8/1Pk5/8 w'])?.uci).toBe('b2b4');
+  });
+});
+
+describe('bestMove for the losing side', () => {
+  it('never walks a piece into a free capture to chase the pawn', () => {
+    // White Kc6 + Pd6 + Bc3 is winning; Black's rook on h5. Re5, Rd5 and
+    // Rc5 sit next to the pawn, but the bishop or king just takes them.
+    const fen = 'k7/8/2KP4/7r/8/2B5/8/8 b - - 0 1';
+    const moves = new Chess(fen).moves({ verbose: true }).map((move) => ({ uci: move.from + move.to, category: 'win', dtz: 10 }));
+    const best = bestMove(fen, { category: 'loss', dtz: -10, moves });
+    expect(best).not.toBeNull();
+    expect(['h5e5', 'h5d5', 'h5c5', 'h5b5', 'h5a5']).not.toContain(best!.uci);
   });
 });

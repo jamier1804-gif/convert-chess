@@ -37,7 +37,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
     if (user) await enforceQuota({ userId: user.id, endpoint: 'level_exam', countOnly: true });
     const { exam, positions } = await startRatingTest(owner, startRating);
     if (user) await enforceQuota({ userId: user.id, endpoint: 'level_exam' });
-    return json({ sessionId: exam.id, positions }, { headers: { 'cache-control': 'no-store' } });
+    return json({ sessionId: exam.id, positions, startedAt: exam.started_at }, { headers: { 'cache-control': 'no-store' } });
   } catch (cause) {
     if (cause instanceof NotEnoughPositionsError) return json({ error: 'not_enough_positions' }, { status: 503 });
     if ((cause as { status?: number })?.status === 429) throw cause;

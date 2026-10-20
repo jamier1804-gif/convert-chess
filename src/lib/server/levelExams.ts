@@ -9,10 +9,11 @@ import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosit
 import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
 import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
-import { setupMove, type SetupMove } from '$lib/practice/setupMove';
+import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
+import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import type { RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, type RatingPrior, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -49,6 +50,8 @@ export interface ExamRow {
   kind: SessionKind;
   positions: { id: string; skillId: string }[];
   results: Record<string, ExamPositionResult>;
+  /** Moves played so far in each position, both sides, as the server accepted them. */
+  lines?: Record<string, string[]>;
   score: number | null;
   passed: boolean | null;
   perfect: boolean | null;
@@ -133,17 +136,11 @@ export async function startSession(
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
   const rows = new Map(pool.map((row) => [row.id, row]));
-  const positions = views(picked, rows);
+  const positions = await views(picked, rows);
   cacheExam(inserted.data, positions);
   return { exam: inserted.data, positions };
 }
 
-/**
- * The rating prior a test was started with. The row's level is the tier
- * whose difficulty was nearest the player's estimate then, so that
- * difficulty (not the tier label, 100 higher) is the best stored guess.
- */
-const testPrior = (exam: Pick<ExamRow, 'level'>): RatingPrior => ({ mean: difficultyOf(exam.level), sd: 250 });
 
 /** One fresh position for a slot, never one already in this test. */
 async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent: ReadonlySet<string>): Promise<PracticePositionRow> {
@@ -168,18 +165,18 @@ export async function startRatingTest(owner: ExamOwner, startRating: number): Pr
     positions: [{ id: row.id, skillId: slot.skillId }],
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
-  const positions = views(inserted.data.positions, new Map([[row.id, row]]));
+  const positions = await views(inserted.data.positions, new Map([[row.id, row]]));
   cacheExam(inserted.data, positions);
   return { exam: inserted.data, positions };
 }
 
 /** The rating so far, from a rating test's graded positions. */
-export function ratingOf(exam: Pick<ExamRow, 'level' | 'positions' | 'results'>): number {
+export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
   const graded = exam.positions.flatMap((position, index) => {
     const result = exam.results[String(index)];
     return result ? [{ skillId: position.skillId, passed: result.passed }] : [];
   });
-  return rateTest(graded, testPrior(exam)).rating;
+  return rateTest(graded, TEST_PRIOR).rating;
 }
 
 /** The next position for an unfinished rating test, chosen from its results so far. */
@@ -189,23 +186,24 @@ async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPos
     const result = results[String(index)];
     return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
   });
-  const current = fitRating(graded, testPrior(exam)).rating;
+  const current = fitRating(graded, TEST_PRIOR).rating;
   const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId));
   const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await recentlySeen(owner, 3));
   return { position: { id: row.id, skillId: slot.skillId }, row };
 }
 
-function views(picked: { id: string; skillId: string }[], rows: Map<string, PracticePositionRow>): ExamPositionView[] {
-  return picked.flatMap((position, index) => {
+async function views(picked: { id: string; skillId: string }[], rows: Map<string, PracticePositionRow>): Promise<ExamPositionView[]> {
+  const built = await Promise.all(picked.map(async (position, index): Promise<ExamPositionView | null> => {
     const row = rows.get(position.id);
-    return row ? [{
+    return row ? {
       index, id: row.id, fen: row.fen, sideToPlay: row.side_to_play,
       // The theme can tighten the stored result: mate themes are wins that must end in mate.
       goal: isPracticeThemeId(row.theme) ? goalFor(row.theme, row.expected_result) : row.expected_result,
       theme: row.theme, skillId: position.skillId,
-      setup: setupMove(row.fen, row.side_to_play),
-    }] : [];
-  });
+      setup: await verifiedSetupMove(row.fen, row.side_to_play, lookupPracticeTablebase),
+    } : null;
+  }));
+  return built.filter((view): view is ExamPositionView => view !== null);
 }
 
 /** The exam row, whoever owns it (callers check ownership with `owns`). */
@@ -230,7 +228,7 @@ export async function examPositionViews(exam: ExamRow): Promise<ExamPositionView
   const cached = examCache.get(exam.id)?.views;
   // A rating test grows as it's played, so a shorter cached list is stale.
   if (cached && cached.length === exam.positions.length) return cached;
-  const built = views(exam.positions, await positionsByIds(exam.positions.map((position) => position.id)));
+  const built = await views(exam.positions, await positionsByIds(exam.positions.map((position) => position.id)));
   cacheExam(exam, built);
   return built;
 }
@@ -242,32 +240,53 @@ export function resultsArray(exam: ExamRow): (ExamPositionResult | null)[] {
 /** Positions a session has when complete: rating tests grow to RATING_TEST_SIZE. */
 export const sessionSize = (exam: Pick<ExamRow, 'kind' | 'positions'>) => exam.kind === 'rating' ? RATING_TEST_SIZE : exam.positions.length;
 
-/** Record one position's result. Returns the updated exam, or null if already graded. */
-export async function gradePosition(exam: ExamRow, index: number, result: ExamPositionResult): Promise<ExamRow | null> {
+/** The moves the server has accepted so far in one position. */
+export const lineOf = (exam: Pick<ExamRow, 'lines'>, index: number): string[] => exam.lines?.[String(index)] ?? [];
+
+/** Store the line for an ungraded position. Returns the updated exam, or null if it was finished meanwhile. */
+export async function saveLine(exam: ExamRow, index: number, line: string[]): Promise<ExamRow | null> {
+  if (exam.finished_at || exam.results[String(index)]) return null;
+  const saved = await db.from('level_exams').update({ lines: { ...exam.lines, [String(index)]: line } })
+    .eq('id', exam.id).is('finished_at', null).select('*').maybeSingle<ExamRow>();
+  if (saved.error) throw new Error(saved.error.message);
+  if (!saved.data) {
+    examCache.delete(exam.id);
+    return null;
+  }
+  cacheExam(saved.data);
+  return saved.data;
+}
+
+/**
+ * Record one position's result, with the line that ended it (kept for the
+ * review). Returns the updated exam, or null if already graded.
+ */
+export async function gradePosition(exam: ExamRow, index: number, result: ExamPositionResult, line?: string[]): Promise<ExamRow | null> {
   if (exam.finished_at || exam.results[String(index)]) return null;
   const results = { ...exam.results, [String(index)]: result };
+  const lines = line ? { lines: { ...exam.lines, [String(index)]: line } } : {};
   const score = scoreExam(exam.positions.map((_, i) => results[String(i)] ?? null), sessionSize(exam));
   let update: Record<string, unknown>;
   let appendedRow: PracticePositionRow | null = null;
   if (exam.kind === 'rating') {
     const owner = { userId: exam.user_id, guestHash: exam.guest_token_hash };
     if (score.complete) {
-      update = { results, score: ratingOf({ ...exam, results }), passed: null, perfect: null, finished_at: new Date().toISOString() };
+      update = { ...lines, results, score: ratingOf({ ...exam, results }), passed: null, perfect: null, finished_at: new Date().toISOString() };
     } else {
       // Every position graded so far: deal the next one, chosen from these results.
       const allGraded = exam.positions.every((_, i) => results[String(i)]);
       if (allGraded) {
         const next = await nextRatingPosition(exam, results, owner);
         appendedRow = next.row;
-        update = { results, positions: [...exam.positions, next.position] };
+        update = { ...lines, results, positions: [...exam.positions, next.position] };
       } else {
-        update = { results };
+        update = { ...lines, results };
       }
     }
   } else {
     update = score.complete
-      ? { results, score: score.score, passed: score.passed, perfect: score.perfect, finished_at: new Date().toISOString() }
-      : { results };
+      ? { ...lines, results, score: score.score, passed: score.passed, perfect: score.perfect, finished_at: new Date().toISOString() }
+      : { ...lines, results };
   }
   // Unfinished exams only, so a finished result can never be rewritten.
   const saved = await db.from('level_exams').update(update).eq('id', exam.id).is('finished_at', null)
@@ -279,7 +298,7 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
   }
   if (appendedRow) {
     const previous = examCache.get(exam.id)?.views ?? await examPositionViews(exam);
-    const added = views([saved.data.positions.at(-1)!], new Map([[appendedRow.id, appendedRow]]))
+    const added = (await views([saved.data.positions.at(-1)!], new Map([[appendedRow.id, appendedRow]])))
       .map((view) => ({ ...view, index: saved.data!.positions.length - 1 }));
     cacheExam(saved.data, [...previous, ...added]);
   } else {

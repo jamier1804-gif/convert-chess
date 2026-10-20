@@ -1,5 +1,6 @@
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js';
-import type { Side } from './tablebase';
+import { outcomeForMoveMaker, outcomeRank, type Side } from './tablebase';
+import type { LookupFn } from './turn';
 
 /**
  * Puzzle-style starts: the opponent plays a move, then it's your turn.
@@ -67,22 +68,23 @@ function kingSquare(game: Chess, color: Color): Square | null {
 }
 
 /**
- * A natural opponent move into `fen`, or null when the opponent is already
- * to move (the server plays its first move) or no clean one exists.
+ * Natural opponent moves into `fen`, the preferred one first; empty when
+ * the opponent is already to move (the server plays its first move) or no
+ * clean one exists.
  *
  * Only quiet moves are considered (single pawn steps and piece moves; no
  * captures, promotions, castling or en passant), and never one where the
  * opponent could have taken something instead: declining free material
  * looks odd, so such positions just start with the learner to move.
  */
-export function setupMove(fen: string, sideToPlay: Side): SetupMove | null {
+export function setupCandidates(fen: string, sideToPlay: Side): SetupMove[] {
   const [, turn, castling, enPassant] = fen.split(' ');
   const learner: Color = sideToPlay === 'white' ? 'w' : 'b';
-  if (turn !== learner || (castling && castling !== '-') || (enPassant && enPassant !== '-')) return null;
+  if (turn !== learner || (castling && castling !== '-') || (enPassant && enPassant !== '-')) return [];
   const opponent: Color = learner === 'w' ? 'b' : 'w';
 
   let game: Chess;
-  try { game = new Chess(fen); } catch { return null; }
+  try { game = new Chess(fen); } catch { return []; }
   const target = game.board().map((row) => row.map((piece) => (piece ? piece.color + piece.type : '')).join()).join('/');
 
   const candidates: SetupMove[] = [];
@@ -115,5 +117,40 @@ export function setupMove(fen: string, sideToPlay: Side): SetupMove | null {
       }
     }
   }
-  return candidates.length ? candidates[hash(fen) % candidates.length] : null;
+  // Rotate so the same position always prefers the same move.
+  const start = candidates.length ? hash(fen) % candidates.length : 0;
+  return [...candidates.slice(start), ...candidates.slice(0, start)];
+}
+
+/** The preferred natural move into `fen`, unchecked (see verifiedSetupMove). */
+export function setupMove(fen: string, sideToPlay: Side): SetupMove | null {
+  return setupCandidates(fen, sideToPlay)[0] ?? null;
+}
+
+/** How many candidates to check with the tablebase before giving up. */
+const MAX_CHECKED = 4;
+
+/**
+ * A natural opponent move into `fen` that the tablebase confirms was one of
+ * the opponent's best: it keeps the best result they had. The learner is
+ * told the opponent never makes a mistake, so a setup move that threw away
+ * a draw (or a win) would be a lie. Null if none checks out, or the
+ * tablebase can't say: the position then just starts with the learner to move.
+ */
+export async function verifiedSetupMove(fen: string, sideToPlay: Side, lookup: LookupFn): Promise<SetupMove | null> {
+  for (const candidate of setupCandidates(fen, sideToPlay).slice(0, MAX_CHECKED)) {
+    let ranks: Map<string, number>;
+    try {
+      const tb = await lookup(candidate.fen);
+      ranks = new Map(tb.moves.flatMap((move) => {
+        const outcome = outcomeForMoveMaker(move.category);
+        return outcome ? [[move.uci, outcomeRank(outcome)] as const] : [];
+      }));
+    } catch {
+      return null;
+    }
+    const played = ranks.get(candidate.uci);
+    if (played !== undefined && played === Math.max(...ranks.values())) return candidate;
+  }
+  return null;
 }

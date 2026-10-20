@@ -13,10 +13,10 @@
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { recordActivity } from '$lib/journey/activity';
-  import { fetchServerJourney } from '$lib/journey/loader';
+  import { fetchServerJourney, type ServerJourney } from '$lib/journey/loader';
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
-  import { estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
-  import { latestEstimate, recordEstimate } from '$lib/journey/estimateStore';
+  import { combinedTestRating, estimateEndgameElo, TEST_WINDOW_DAYS, type EndgameEstimate } from '$lib/journey/estimate';
+  import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
   import { FREE_EXAMS_PER_DAY } from '$lib/limits';
@@ -29,12 +29,18 @@
   let phase: Phase = 'loading';
   let estimate: EndgameEstimate | null = null;
   let startRating = 900;
-  let previous: number | null = null;
+  let server: ServerJourney | null = null;
+  let ratingValue: number | null = null;
+  /** When this test started: the "before" estimate only counts what came earlier. */
+  let startedAt: string | null = null;
   let fromOnboarding = false;
   let sessionId: string | null = null;
   let positions: SessionPosition[] = [];
   let results: (ExamPositionResult | null)[] = [];
+  /** Your endgame Elo after this test: the average of your recent tests. */
   let rating: number | null = null;
+  /** This test's own result. */
+  let testRating: number | null = null;
   let error = '';
   let heading: HTMLHeadingElement;
 
@@ -59,9 +65,10 @@
     if (!saved) return false;
     const response = await authedFetch(`/api/levels/exam/${saved}`, { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) { remember(null); return false; }
-    const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean };
+    const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; startedAt?: string };
     if (body.finished || !body.positions.length) { remember(null); return false; }
     sessionId = saved;
+    startedAt = body.startedAt ?? null;
     positions = body.positions;
     results = body.results;
     rating = null;
@@ -70,10 +77,11 @@
   }
 
   async function prepare() {
-    const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
-    estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile.ratingValue });
+    const [journey, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
+    server = journey;
+    ratingValue = profile.ratingValue;
+    estimate = estimateEndgameElo({ evidence: journey.evidence, exams: journey.exams, tests: journey.tests, ratingValue });
     startRating = estimate?.elo ?? ratingPrior(profile.ratingValue).mean;
-    previous = estimate && !estimate.fromRating ? estimate.elo : latestEstimate();
     if (await resume()) return;
     void show('intro');
   }
@@ -93,8 +101,9 @@
       void show('intro');
       return;
     }
-    const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
+    const body = await response.json() as { sessionId: string; positions: SessionPosition[]; startedAt?: string };
     sessionId = body.sessionId;
+    startedAt = body.startedAt ?? new Date().toISOString();
     remember(sessionId);
     positions = body.positions;
     results = positions.map(() => null);
@@ -105,15 +114,33 @@
 
   function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[]; rating: number | null }>) {
     results = event.detail.results;
-    rating = event.detail.rating;
+    testRating = event.detail.rating;
+    // What you're rated is the average of your recent tests, not just this one.
+    const combined = testRating !== null
+      ? combinedTestRating([...(server?.tests ?? []), { at: new Date().toISOString(), rating: testRating }])
+      : null;
+    rating = combined?.rating ?? testRating;
     remember(null);
     if (rating !== null) recordEstimate(rating);
-    track('rating_test_finished', { rating, solved: results.filter((r) => r?.passed).length });
+    track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
     if (sessionId) void recordActivity({ kind: 'session', sessionId });
     void show('summary');
   }
 
-  $: change = rating !== null && previous !== null ? rating - previous : null;
+  /**
+   * The estimate just before this test, from the same server-graded data
+   * the journey uses (so the two pages agree). None if it was only the
+   * self-reported rating: that was never measured.
+   */
+  $: before = server && startedAt
+    ? estimateEndgameElo({
+        evidence: server.evidence.filter((item) => item.at < startedAt!),
+        exams: server.exams,
+        tests: server.tests.filter((test) => test.at < startedAt!),
+        ratingValue,
+      })
+    : null;
+  $: change = rating !== null && before && !before.fromRating ? rating - before.elo : null;
   $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
   $: rows = positions.map((position, i) => {
     const found = skillById(position.skillId);
@@ -215,7 +242,10 @@
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${rating}` : 'Test complete'}</h1>
           {#if change !== null && change !== 0}
-            <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} since your last estimate</span>
+            <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} from your estimate before this test</span>
+          {/if}
+          {#if testRating !== null && testRating !== rating}
+            <p class="quiet">This test: {testRating}. Your rating averages your tests from the last {TEST_WINDOW_DAYS} days.</p>
           {/if}
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved. {#if recommendedTier}That puts you in the <strong>{recommendedTier.label} Elo</strong> tier: {recommendedTier.name}.{/if}</p>
 

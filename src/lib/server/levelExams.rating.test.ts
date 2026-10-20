@@ -40,6 +40,7 @@ vi.mock('@supabase/supabase-js', () => {
   }
   return { createClient: () => ({ from: () => query() }) };
 });
+vi.mock('./practiceTablebase', () => ({ lookupPracticeTablebase: async () => { throw new Error('offline'); } }));
 vi.mock('./practicePositions', () => {
   const row = (theme: string, i: number) => ({ id: `${theme}-${i}`, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', side_to_play: 'white', theme, expected_result: 'win' });
   return {
@@ -52,7 +53,7 @@ vi.mock('./practicePositions', () => {
 });
 
 const { startRatingTest, gradePosition, examPositionViews, findExam, sessionSize } = await import('./levelExams');
-const { RATING_TEST_SIZE, tierOfSkill } = await import('$lib/journey/rating');
+const { RATING_MAX, RATING_TEST_SIZE, tierOfSkill } = await import('$lib/journey/rating');
 
 describe('adaptive rating test', () => {
   it('starts with one position, grows as each is graded, and finishes with a rating', async () => {
@@ -92,18 +93,24 @@ describe('adaptive rating test', () => {
 });
 
 describe('rating test prior', () => {
-  it('starts from the dealt tier’s difficulty, not its label', async () => {
+  it('scores the same results the same, whatever tier the test started at', async () => {
     const { ratingOf } = await import('./levelExams');
-    // One solve and one miss at the 1200 tier (difficulty 1100) is perfectly
-    // balanced, so the result is wherever the prior started.
-    const exam = {
-      level: 1200 as const,
-      positions: [{ id: 'a', skillId: 'square' }, { id: 'b', skillId: 'square' }],
-      results: {
-        '0': { passed: true, reason: 'promoted', userMoves: 5 },
-        '1': { passed: false, reason: 'move_cap', userMoves: 5 },
-      },
-    } as Parameters<typeof ratingOf>[0];
-    expect(ratingOf(exam)).toBe(1100);
+    const positions = [{ id: 'a', skillId: 'lucena' }, { id: 'b', skillId: 'philidor' }];
+    const results = {
+      '0': { passed: true, reason: 'promoted', userMoves: 5 },
+      '1': { passed: false, reason: 'move_cap', userMoves: 5 },
+    } as Parameters<typeof ratingOf>[0]['results'];
+    const low = ratingOf({ level: 1000, positions, results } as Parameters<typeof ratingOf>[0]);
+    const high = ratingOf({ level: 1800, positions, results } as Parameters<typeof ratingOf>[0]);
+    expect(low).toBe(high);
+  });
+
+  it('lets a perfect test reach the top of the scale from the bottom of the ladder', async () => {
+    const owner = { userId: null, guestHash: 'b'.repeat(64) };
+    let { exam: current } = await startRatingTest(owner, 900);
+    for (let index = 0; index < RATING_TEST_SIZE; index++) {
+      current = (await gradePosition(current, index, { passed: true, reason: 'checkmate', userMoves: 5 }))!;
+    }
+    expect(current.score).toBe(RATING_MAX);
   });
 });

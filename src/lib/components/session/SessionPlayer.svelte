@@ -12,6 +12,7 @@
   import { AbortedError, fetchWithReconnect } from '$lib/practice/retry';
   import { DRAW_HOLD_MOVES, MOVE_CAP } from '$lib/practice/finish';
   import type { TurnResult } from '$lib/practice/turn';
+  import { fenAfter } from '$lib/practice/line';
   import type { PositionReview, ReviewPly } from '$lib/practice/review';
   import type { ExamPositionResult, ExamScore, SkillScore } from '$lib/exam';
   import type { SessionPosition } from './types';
@@ -230,10 +231,15 @@
     await tick();
     engine.setOrientation(position.sideToPlay);
     engine.disableUserMoves();
+    // Resuming after a reload: carry on from the moves the server kept.
+    const resumed = position.line?.length ? fenAfter(position.fen, position.line) : null;
+    if (resumed) moves = [...position.line!];
     // Ask for the first turn now; it's ready by the time the opening move has played.
-    const firstTurn = requestTurn({ index, moves: [] });
+    const firstTurn = requestTurn({ index, moves });
     firstTurn.catch(() => {}); // handled where it's awaited below
-    if (position.setup) {
+    if (resumed) {
+      showPosition(resumed);
+    } else if (position.setup) {
       // Like a puzzle: the opponent moves first, then it's your turn.
       statusText = 'Opponent to move…';
       showPosition(position.setup.fen);
@@ -250,7 +256,7 @@
     } else {
       showPosition(position.fen);
     }
-    if (new Chess(position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
+    if (new Chess(resumed ?? position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
     const reply = await firstTurn;
     if (positions[index] !== position || phase !== 'playing') return;
     await handle(reply);

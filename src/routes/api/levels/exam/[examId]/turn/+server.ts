@@ -2,7 +2,8 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { examPositionViews, findExam, gradePosition, guestHash, ownsExam, resultsArray, sessionSize } from '$lib/server/levelExams';
+import { examPositionViews, findExam, gradePosition, guestHash, lineOf, ownsExam, resultsArray, saveLine, sessionSize } from '$lib/server/levelExams';
+import { checkLine } from '$lib/practice/line';
 import { lookupPracticeTablebase, prefetchPracticeTablebase } from '$lib/server/practiceTablebase';
 import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
 import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
@@ -11,6 +12,9 @@ import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
 // Judges the learner's latest move in one exam position against the
 // tablebase, replies for the computer, and records the position's result
 // the moment it passes or fails. The tablebase answers never leave the server.
+// The server keeps each position's line: `moves` must be that line plus at
+// most one learner move, so the browser can't invent the opponent's replies
+// or restart a position (and its move limit) by reloading.
 
 const LOOKAHEAD_CANDIDATES = 3;
 
@@ -58,12 +62,19 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   const slot = exam.positions[index];
   if (!slot) return json({ error: 'invalid_request' }, { status: 400 });
 
+  const stored = lineOf(exam, index);
   let turn: TurnResult;
   if (body?.resign === true) {
     turn = { status: 'fail', reason: 'move_cap', userMoves: 0, played: '', alternatives: [] };
   } else {
     const view = (await examPositionViews(exam)).find((position) => position.index === index);
     if (!view) return json({ error: 'exam_unavailable' }, { status: 503 });
+    const check = checkLine(view.fen, view.sideToPlay, stored, moves as string[]);
+    if (check.status === 'mismatch') return json({ error: 'out_of_sync', line: stored }, { status: 409 });
+    if (check.status === 'resend') {
+      const resent: TurnResult = { status: 'continue', userMoves: check.userMoves, reply: check.reply };
+      return json({ turn: resent }, { headers: { 'cache-control': 'no-store' } });
+    }
     try {
       turn = await playTurn({
         position: { fen: view.fen, sideToPlay: view.sideToPlay, goal: view.goal },
@@ -79,14 +90,24 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
     }
   }
 
-  if (turn.status === 'ready' || turn.status === 'continue') return json({ turn }, { headers: { 'cache-control': 'no-store' } });
+  const reply = turn.status === 'ready' ? null : turn.reply ?? null;
+  const line = body?.resign === true ? stored : [...(moves as string[]), ...(reply ? [reply.uci] : [])];
+
+  if (turn.status === 'ready' || turn.status === 'continue') {
+    if (line.length !== stored.length) {
+      const saved = await saveLine(exam, index, line).catch(() => undefined);
+      if (saved === undefined) return json({ error: 'exam_unavailable' }, { status: 503 });
+      if (saved === null) return json({ error: 'already_graded' }, { status: 409 });
+    }
+    return json({ turn }, { headers: { 'cache-control': 'no-store' } });
+  }
 
   const result: ExamPositionResult = body?.resign === true
     ? { passed: false, reason: 'resigned', userMoves: 0 }
     : turn.status === 'pass'
       ? { passed: true, reason: turn.reason, userMoves: turn.userMoves }
       : { passed: false, reason: turn.reason, userMoves: turn.userMoves, played: turn.played, alternatives: turn.alternatives };
-  const saved = await gradePosition(exam, index, result).catch(() => null);
+  const saved = await gradePosition(exam, index, result, line).catch(() => null);
   if (!saved) return json({ error: 'already_graded' }, { status: 409 });
 
   const results = resultsArray(saved);

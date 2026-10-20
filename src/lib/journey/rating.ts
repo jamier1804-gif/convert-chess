@@ -60,6 +60,14 @@ export const RATING_MAX = difficultyOf(testableTiers().at(-1)!.id) + SHOWN_MARGI
 
 const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
 
+/**
+ * The prior every rating test is scored against: the middle of the ladder,
+ * wide enough that ten results decide it. It's the same for everyone, so
+ * where a test starts only changes which positions come up, never how far
+ * the result can go (a perfect run reaches RATING_MAX from any start).
+ */
+export const TEST_PRIOR: RatingPrior = { mean: 1300, sd: 300 };
+
 /** The prior for a player: their self-reported rating if any, else the bottom of the ladder. */
 export function ratingPrior(ratingValue: number | null | undefined): RatingPrior {
   const mean = ratingValue == null ? 900 : Math.min(RATING_MAX, Math.max(RATING_MIN, ratingValue));

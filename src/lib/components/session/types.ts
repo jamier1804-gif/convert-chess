@@ -12,4 +12,6 @@ export interface SessionPosition {
    * into `fen`. Display only; grading starts from `fen`.
    */
   setup?: { fen: string; uci: string } | null;
+  /** Moves already played here (both sides), when resuming after a reload. */
+  line?: string[];
 }

@@ -179,8 +179,16 @@ function moveFacts(fen: string, uci: string) {
   const move = apply(game, uci);
   // Can the opponent now take one of the mover's pieces (not a pawn)?
   const hangs = !!move && game.moves({ verbose: true }).some((reply) => reply.captured && reply.captured !== 'p');
+  // Can it take one for free (nothing recaptures)? That's giving a piece away.
+  const loose = !!move && game.moves({ verbose: true }).some((reply) => {
+    if (!reply.captured || reply.captured === 'p') return false;
+    const after = new Chess(game.fen());
+    after.move(reply.san);
+    return !after.moves({ verbose: true }).some((back) => back.to === reply.to && back.captured);
+  });
   return {
     hangs,
+    loose,
     mate: game.isCheckmate(),
     promotion: move?.promotion === 'q',
     underpromotion: !!move?.promotion && move.promotion !== 'q',
@@ -232,11 +240,13 @@ export function bestMove(fen: string, tb: TablebaseLookup): TablebaseMove | null
   const dtz = (move: TablebaseMove) => Math.abs(move.dtz ?? 999);
   const rank = (move: TablebaseMove) => {
     if (outcome === 'loss') {
-      // Resist like a person: take material, else chase the most dangerous
-      // pawn (or the enemy king), and only then hold out longest.
+      // Resist like a person: never give a piece away, take material, else
+      // chase the most dangerous pawn (or the enemy king), and only then
+      // hold out longest.
       const facts = moveFacts(fen, move.uci);
-      if (facts.capture) return -1e6;
-      return chaseDistance(fen, move.uci) * 1000 - dtz(move);
+      const loose = facts.loose ? 1e7 : 0;
+      if (facts.capture) return loose - 1e6;
+      return loose + chaseDistance(fen, move.uci) * 1000 - dtz(move);
     }
     if (outcome === 'draw') {
       // Play it out the natural way: take material, queen, push; never underpromote.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estimateEndgameElo } from './estimate';
+import { combinedTestRating, estimateEndgameElo } from './estimate';
 import { tierForElo } from './rating';
 import type { ExamRecord } from './journey';
 import type { SkillEvidence } from './mastery';
@@ -105,7 +105,7 @@ describe('estimate history and what-ifs', () => {
   });
 });
 
-describe('estimate anchored on the latest rating test', () => {
+describe('estimate anchored on recent rating tests', () => {
   const testAt = '2026-10-19T12:00:00Z';
   // The test's own positions, finished at the same moment as the test.
   const testPositions = [
@@ -120,9 +120,19 @@ describe('estimate anchored on the latest rating test', () => {
     expect(estimate.lastTestAt).toBe(testAt);
   });
 
-  it('uses the latest test, not an older one', () => {
-    const tests = [{ at: '2026-10-01T00:00:00Z', rating: 1200 }, { at: testAt, rating: 1470 }];
+  it('ignores tests from more than 30 days before the latest', () => {
+    const tests = [{ at: '2026-09-01T00:00:00Z', rating: 1200 }, { at: testAt, rating: 1470 }];
     expect(estimateEndgameElo({ evidence: testPositions, exams: noExams, ratingValue: null, tests })!.elo).toBe(1470);
+  });
+
+  it('averages recent tests, so retaking until one comes up high does not pay', () => {
+    const tests = [
+      { at: '2026-10-10T00:00:00Z', rating: 1300 },
+      { at: '2026-10-15T00:00:00Z', rating: 1320 },
+      { at: testAt, rating: 1700 },
+    ];
+    expect(combinedTestRating(tests)).toEqual({ at: testAt, rating: 1440 });
+    expect(estimateEndgameElo({ evidence: testPositions, exams: noExams, ratingValue: null, tests })!.elo).toBe(1440);
   });
 
   it('moves from the test result with practice graded since', () => {
