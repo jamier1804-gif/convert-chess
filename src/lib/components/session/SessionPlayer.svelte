@@ -41,6 +41,8 @@
 
   type Phase = 'playing' | 'graded';
   const engine = createTrainerEngine();
+  /** How long the board shows the position before the opponent's opening move. */
+  const SETUP_PAUSE_MS = 700;
   let boardEl: HTMLDivElement | null = null;
   let phase: Phase = 'playing';
   let index = Math.max(0, results.findIndex((result) => !result));
@@ -122,11 +124,30 @@
     statusText = 'Your move.';
     phase = 'playing';
     await tick();
-    showPosition(position.fen);
     engine.setOrientation(position.sideToPlay);
     engine.disableUserMoves();
+    // Ask for the first turn now; it's ready by the time the opening move has played.
+    const firstTurn = requestTurn({ index, moves: [] });
+    firstTurn.catch(() => {}); // handled where it's awaited below
+    if (position.setup) {
+      // Like a puzzle: the opponent moves first, then it's your turn.
+      statusText = 'Opponent to move…';
+      showPosition(position.setup.fen);
+      await new Promise((resolve) => setTimeout(resolve, SETUP_PAUSE_MS));
+      if (positions[index] !== position || phase !== 'playing') return;
+      const { uci } = position.setup;
+      const before = engine.getFen();
+      if (engine.applyMoveToGame(uci.slice(0, 2), uci.slice(2, 4))) {
+        engine.syncBoard([uci.slice(0, 2) as any, uci.slice(2, 4) as any]);
+        playMoveSound(before, uci.slice(0, 2), uci.slice(2, 4), undefined);
+      } else {
+        showPosition(position.fen);
+      }
+    } else {
+      showPosition(position.fen);
+    }
     if (new Chess(position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
-    const reply = await requestTurn({ index, moves: [] });
+    const reply = await firstTurn;
     if (positions[index] !== position || phase !== 'playing') return;
     await handle(reply);
   }

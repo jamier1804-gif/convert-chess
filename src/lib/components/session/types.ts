@@ -7,4 +7,9 @@ export interface SessionPosition {
   goal: 'win' | 'draw' | 'mate' | 'promote' | 'win-pawn';
   theme: string;
   skillId: string;
+  /**
+   * Puzzle-style start: open on this position and play the opponent's move
+   * into `fen`. Display only; grading starts from `fen`.
+   */
+  setup?: { fen: string; uci: string } | null;
 }

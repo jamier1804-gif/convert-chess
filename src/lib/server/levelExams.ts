@@ -9,6 +9,7 @@ import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosit
 import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
 import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
+import { setupMove, type SetupMove } from '$lib/practice/setupMove';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import type { RatingTestResult } from '$lib/journey/estimate';
 import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, type RatingPrior, type TestSlot } from '$lib/journey/rating';
@@ -63,6 +64,8 @@ export interface ExamPositionView {
   goal: PracticeGoal;
   theme: string;
   skillId: string;
+  /** Puzzle-style start: the board opens one opponent move earlier (display only). */
+  setup: SetupMove | null;
 }
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -200,6 +203,7 @@ function views(picked: { id: string; skillId: string }[], rows: Map<string, Prac
       // The theme can tighten the stored result: mate themes are wins that must end in mate.
       goal: isPracticeThemeId(row.theme) ? goalFor(row.theme, row.expected_result) : row.expected_result,
       theme: row.theme, skillId: position.skillId,
+      setup: setupMove(row.fen, row.side_to_play),
     }] : [];
   });
 }
