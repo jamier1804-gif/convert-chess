@@ -21,9 +21,10 @@ export const USER_TABLES = [
   'lifecycle_emails',
   // Reporting copy of billing events; Lemon Squeezy keeps the legal records.
   'billing_events',
-  // Lesson reviews were removed 2026-10-09; these stay until
+  // Lesson reviews were removed 2026-10-09; this stays until
   // 20261009_drop_lesson_reviews.sql has run (missing tables are skipped).
   'review_items',
+  // Email opt-outs (lifecycle and training emails).
   'email_preferences',
   'training_packs',
   'level_exams',

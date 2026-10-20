@@ -5,8 +5,11 @@
 --
 -- Spaced-repetition lesson reviews (/review) and their opt-in reminder emails
 -- were removed on 2026-10-09; the weekly training pack replaced them. This
--- drops the two tables they used. Rows in lifecycle_emails with
--- kind = 'review_due' are left as a send history.
+-- drops review_items. Rows in lifecycle_emails with kind = 'review_due' are
+-- left as a send history.
+--
+-- email_preferences is NOT dropped: it started with review reminders but
+-- now holds every email opt-out (lifecycleEmails.ts, trainingEmails.ts,
+-- /api/email/unsubscribe). Dropping it would break those.
 
 DROP TABLE IF EXISTS public.review_items;
-DROP TABLE IF EXISTS public.email_preferences;
