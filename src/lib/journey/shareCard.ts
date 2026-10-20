@@ -68,7 +68,12 @@ export async function drawShareCard(input: ShareCardInput): Promise<Blob> {
 
   ctx.font = font(800, 30);
   ctx.fillStyle = '#44cc44';
-  ctx.fillText(`What's yours? ${input.url}`, 80, 585);
+  ctx.fillText(`What's yours? ${input.url}`, 80, 570);
+
+  // The image travels without the site around it, so it carries the caveat.
+  ctx.font = font(600, 20);
+  ctx.fillStyle = '#6f6c66';
+  ctx.fillText('A ConvertChess endgame rating, not a FIDE, Lichess or Chess.com rating.', 80, 608);
 
   return new Promise((resolve, reject) => canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('canvas'))), 'image/png'));
 }
