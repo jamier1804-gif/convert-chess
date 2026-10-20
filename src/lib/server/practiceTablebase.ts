@@ -130,3 +130,46 @@ export function prefetchPracticeTablebase(fen: string): void {
 export function clearPracticeTablebaseMemoryCache(): void {
   memory.clear();
 }
+
+// ── Distance to mate, for the review ("M4" on the eval bar, and the
+// fastest mate when it plays a mate out). Syzygy (ours) has no DTM, so this
+// asks Lichess, which does for up to 5 pieces. Display only: a miss just
+// shows "Win", so one quick try, no retries, no persistent cache.
+export interface MateInfo {
+  /** Plies to mate from the side to move's view (positive: it mates), or null if unknown. */
+  dtm: number | null;
+  /** Each move's DTM, from the view of the side to move after it. */
+  moves: { uci: string; dtm: number | null }[];
+}
+
+const mateMemory = new Map<string, Promise<MateInfo | null>>();
+
+export function lookupMateInfo(fen: string): Promise<MateInfo | null> {
+  const key = fen.split(' ').slice(0, 4).join(' ');
+  const existing = mateMemory.get(key);
+  if (existing) return existing;
+  if (mateMemory.size >= MEMORY_LIMIT) mateMemory.delete(mateMemory.keys().next().value!);
+  const pending = (async (): Promise<MateInfo | null> => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 2500);
+    try {
+      const response = await fetch(`${TABLEBASE_URL}?fen=${encodeURIComponent(fen)}`, { signal: controller.signal, headers: { accept: 'application/json' } });
+      if (!response.ok) return null;
+      const data = await response.json();
+      return {
+        dtm: typeof data?.dtm === 'number' ? data.dtm : null,
+        moves: Array.isArray(data?.moves)
+          ? data.moves.filter((move: any) => typeof move?.uci === 'string').map((move: any) => ({ uci: move.uci, dtm: typeof move.dtm === 'number' ? move.dtm : null }))
+          : [],
+      };
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timeout);
+    }
+  })();
+  // Don't remember failures: the next review can try again.
+  pending.then((value) => { if (value === null) mateMemory.delete(key); });
+  mateMemory.set(key, pending);
+  return pending;
+}

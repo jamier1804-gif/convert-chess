@@ -102,10 +102,18 @@
 
   $: shownPlies = review ? [...review.plies, ...review.continuation.slice(0, revealed)] : [];
   $: playedCount = review?.plies.length ?? 0;
-  $: shownVerdict = review ? (reviewStep === 0 ? review.start.verdict : shownPlies[reviewStep - 1]?.verdict ?? null) : null;
-  /** The opponent's share of the eval bar, from the top. */
-  $: opponentShare = shownVerdict === 'win' ? 10 : shownVerdict === 'loss' ? 90 : 50;
-  $: verdictLabel = shownVerdict === 'win' ? 'Win' : shownVerdict === 'loss' ? 'Loss' : shownVerdict === 'draw' ? 'Draw' : '…';
+  $: shownEval = review ? (reviewStep === 0 ? review.start : shownPlies[reviewStep - 1] ?? null) : null;
+  $: shownVerdict = shownEval?.verdict ?? null;
+  $: shownMate = shownEval?.mate ?? null;
+  /** The opponent's share of the eval bar, from the top: full for a known forced mate, nearly full for a win. */
+  $: opponentShare = shownVerdict === 'win' ? (shownMate !== null ? 0 : 8) : shownVerdict === 'loss' ? (shownMate !== null ? 100 : 92) : 50;
+  // Like an engine bar: M4 when you mate in 4, -M4 when you're mated, # once it's on the board.
+  $: verdictLabel = shownMate === 0 ? '#'
+    : shownMate !== null ? (shownMate > 0 ? `M${shownMate}` : `-M${-shownMate}`)
+    : shownVerdict === 'win' ? 'Win' : shownVerdict === 'loss' ? 'Loss' : shownVerdict === 'draw' ? 'Draw' : '…';
+  $: verdictSpoken = shownMate === 0 ? 'checkmate'
+    : shownMate !== null ? (shownMate > 0 ? `you mate in ${shownMate}` : `you're mated in ${-shownMate}`)
+    : `${verdictLabel.toLowerCase()} for you`;
   $: shownBlunder = reviewStep > 0 && reviewStep <= playedCount && shownPlies[reviewStep - 1]?.quality === 'blunder' ? shownPlies[reviewStep - 1] : null;
   $: canWatch = !!review && !!lastResult && !lastResult.passed && review.continuation.length > 0;
 
@@ -389,7 +397,7 @@
   <section class="board-column" aria-label="Position">
     <div class="board-row">
     {#if phase === 'graded' && review}
-      <div class="eval-bar" class:learner-black={sideToPlay === 'black'} role="img" aria-label={`Tablebase: ${verdictLabel.toLowerCase()} for you`}>
+      <div class="eval-bar" class:learner-black={sideToPlay === 'black'} role="img" aria-label={`Tablebase: ${verdictSpoken}`}>
         <div class="eval-track"><div class="eval-fill" style:height={`${opponentShare}%`}></div><div class="eval-mid"></div></div>
         <span class="eval-label">{verdictLabel}</span>
       </div>

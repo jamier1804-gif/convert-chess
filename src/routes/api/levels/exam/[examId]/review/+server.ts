@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { examPositionViews, findExam, guestHash, ownsExam } from '$lib/server/levelExams';
-import { lookupPracticeTablebase } from '$lib/server/practiceTablebase';
+import { lookupMateInfo, lookupPracticeTablebase } from '$lib/server/practiceTablebase';
 import { buildReview, ReviewError } from '$lib/practice/review';
 import { MOVE_CAP } from '$lib/practice/finish';
 
@@ -38,6 +38,7 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
       sideToPlay: view.sideToPlay,
       moves: moves as string[],
       lookup: lookupPracticeTablebase,
+      mateInfo: lookupMateInfo,
       // A solved position needs no "what happens next".
       continuationPlies: result.passed ? 0 : undefined,
     });
