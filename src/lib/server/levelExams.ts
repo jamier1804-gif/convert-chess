@@ -10,6 +10,7 @@ import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
 import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
 import type { SkillEvidence } from '$lib/journey/mastery';
+import type { RatingTestResult } from '$lib/journey/estimate';
 import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, type RatingPrior, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
@@ -349,18 +350,30 @@ export async function claimGuestExams(userId: string, hash: string): Promise<num
 const EVIDENCE_EXAMS = 200;
 
 /**
- * Every graded exam position as skill evidence for the Endgame Journey.
- * Only server-graded results count; unfinished exams still contribute the
- * positions already graded.
+ * Every graded exam position as skill evidence for the Endgame Journey,
+ * plus each finished rating test's result (the estimate is anchored on the
+ * latest one). Only server-graded results count; unfinished exams still
+ * contribute the positions already graded.
  */
-export async function skillEvidenceFor(owner: ExamOwner): Promise<SkillEvidence[]> {
-  if (!owner.userId && !owner.guestHash) return [];
-  let query = db.from('level_exams').select('kind, positions, results, started_at, finished_at')
+export async function journeyEvidenceFor(owner: ExamOwner): Promise<{ evidence: SkillEvidence[]; tests: RatingTestResult[] }> {
+  if (!owner.userId && !owner.guestHash) return { evidence: [], tests: [] };
+  let query = db.from('level_exams').select('kind, positions, results, score, started_at, finished_at')
     .order('started_at', { ascending: false }).limit(EVIDENCE_EXAMS);
   query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
   const result = await query;
   if (result.error) throw new Error(result.error.message);
-  return examEvidence((result.data ?? []) as Pick<ExamRow, 'kind' | 'positions' | 'results' | 'started_at' | 'finished_at'>[]);
+  const rows = (result.data ?? []) as Pick<ExamRow, 'kind' | 'positions' | 'results' | 'score' | 'started_at' | 'finished_at'>[];
+  return { evidence: examEvidence(rows), tests: ratingTests(rows) };
+}
+
+export async function skillEvidenceFor(owner: ExamOwner): Promise<SkillEvidence[]> {
+  return (await journeyEvidenceFor(owner)).evidence;
+}
+
+export function ratingTests(rows: Pick<ExamRow, 'kind' | 'score' | 'finished_at'>[]): RatingTestResult[] {
+  return rows.flatMap((row) => row.kind === 'rating' && row.finished_at && row.score != null
+    ? [{ at: row.finished_at, rating: row.score }]
+    : []);
 }
 
 export function examEvidence(rows: Pick<ExamRow, 'kind' | 'positions' | 'results' | 'started_at' | 'finished_at'>[]): SkillEvidence[] {

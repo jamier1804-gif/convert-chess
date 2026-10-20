@@ -29,7 +29,7 @@
       exams: server.exams,
       focusLevel: loadedProfile.focusLevel ?? loadedProfile.startLevel,
     });
-    estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, ratingValue: loadedProfile.ratingValue });
+    estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: loadedProfile.ratingValue });
     if (estimate && !server.partial) recordEstimate(estimate.elo);
   }
 

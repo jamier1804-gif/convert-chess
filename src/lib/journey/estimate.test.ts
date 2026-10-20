@@ -104,3 +104,52 @@ describe('estimate history and what-ifs', () => {
     expect(records.get('square')).toEqual({ skillId: 'square', solved: 2, attempted: 2 });
   });
 });
+
+describe('estimate anchored on the latest rating test', () => {
+  const testAt = '2026-10-19T12:00:00Z';
+  // The test's own positions, finished at the same moment as the test.
+  const testPositions = [
+    solve('lucena', true, 'rating', testAt), solve('philidor', true, 'rating', testAt),
+    solve('corresponding-squares', false, 'rating', testAt), solve('square', true, 'rating', testAt),
+  ];
+
+  it('equals the test result straight after the test, whatever the onboarding rating said', () => {
+    const estimate = estimateEndgameElo({ evidence: testPositions, exams: noExams, ratingValue: 1900, tests: [{ at: testAt, rating: 1470 }] })!;
+    expect(estimate.elo).toBe(1470);
+    expect(estimate.fromRating).toBe(false);
+    expect(estimate.lastTestAt).toBe(testAt);
+  });
+
+  it('uses the latest test, not an older one', () => {
+    const tests = [{ at: '2026-10-01T00:00:00Z', rating: 1200 }, { at: testAt, rating: 1470 }];
+    expect(estimateEndgameElo({ evidence: testPositions, exams: noExams, ratingValue: null, tests })!.elo).toBe(1470);
+  });
+
+  it('moves from the test result with practice graded since', () => {
+    const later = '2026-10-20T09:00:00Z';
+    const misses = Array.from({ length: 6 }, () => solve('lucena', false, 'practice', later));
+    const solves = Array.from({ length: 6 }, () => solve('corresponding-squares', true, 'practice', later));
+    const tests = [{ at: testAt, rating: 1470 }];
+    expect(estimateEndgameElo({ evidence: [...testPositions, ...misses], exams: noExams, ratingValue: null, tests })!.elo).toBeLessThan(1470);
+    expect(estimateEndgameElo({ evidence: [...testPositions, ...solves], exams: noExams, ratingValue: null, tests })!.elo).toBeGreaterThan(1470);
+  });
+
+  it('is not capped below the test result once the test positions age out', () => {
+    const later = '2026-10-20T09:00:00Z';
+    // 60 easy solves push the test's positions out of the recent window.
+    const easy = Array.from({ length: 60 }, () => solve('queen-mate', true, 'practice', later));
+    const estimate = estimateEndgameElo({ evidence: [...testPositions, ...easy], exams: noExams, ratingValue: null, tests: [{ at: testAt, rating: 1470 }] })!;
+    expect(estimate.elo).toBeGreaterThanOrEqual(1470);
+  });
+
+  it('replaces an old Final Challenge floor', () => {
+    const passed: ExamRecord = { passed: true, perfect: false, best: 9, attempts: 1 };
+    const estimate = estimateEndgameElo({ evidence: testPositions, exams: new Map([[1600, passed]]), ratingValue: null, tests: [{ at: testAt, rating: 1300 }] })!;
+    expect(estimate.elo).toBe(1300);
+  });
+
+  it('shows the test result in the history on the day it was taken', () => {
+    const history = estimateHistory({ evidence: testPositions, exams: noExams, ratingValue: 1000, tests: [{ at: testAt, rating: 1470 }] });
+    expect(history.at(-1)).toMatchObject({ date: '2026-10-19', elo: 1470, tested: true });
+  });
+});

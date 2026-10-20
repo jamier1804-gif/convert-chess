@@ -13,7 +13,7 @@
   import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { buildJourney, journeyTotals, type ExamRecord, type Journey, type JourneySkill } from '$lib/journey/journey';
-  import { estimateEndgameElo, estimateHistory, historyChange } from '$lib/journey/estimate';
+  import { estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import type { SkillEvidence } from '$lib/journey/mastery';
@@ -29,6 +29,7 @@
   let ratingValue: number | null = null;
   let evidence: SkillEvidence[] = [];
   let exams = new Map<number, ExamRecord>();
+  let tests: RatingTestResult[] = [];
   let serverLoaded = false;
   let serverPartial = false;
   let profileLoaded = false;
@@ -73,6 +74,7 @@
     const server = await fetchServerJourney();
     evidence = server.evidence;
     exams = server.exams;
+    tests = server.tests;
     serverPartial = server.partial;
     serverLoaded = true;
   }
@@ -102,9 +104,9 @@
   // to the onboarding rating as a first guess. Only trusted once both the
   // server results and the profile have loaded, so it never flashes a guess.
   $: progressReady = serverLoaded && profileLoaded;
-  $: estimate = estimateEndgameElo({ evidence, exams, ratingValue });
+  $: estimate = estimateEndgameElo({ evidence, exams, tests, ratingValue });
   // The history comes from server-graded positions, so it matches on every device.
-  $: eloHistory = progressReady ? estimateHistory({ evidence, exams, ratingValue }) : [];
+  $: eloHistory = progressReady ? estimateHistory({ evidence, exams, tests, ratingValue }) : [];
   $: estimateChange = historyChange(eloHistory);
   // The navbar's estimate on other pages reads the latest one from here.
   $: if (progressReady && estimate) recordEstimate(estimate.elo);

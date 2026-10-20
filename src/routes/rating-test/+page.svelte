@@ -71,7 +71,7 @@
 
   async function prepare() {
     const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
-    estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, ratingValue: profile.ratingValue });
+    estimate = estimateEndgameElo({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile.ratingValue });
     startRating = estimate?.elo ?? ratingPrior(profile.ratingValue).mean;
     previous = estimate && !estimate.fromRating ? estimate.elo : latestEstimate();
     if (await resume()) return;

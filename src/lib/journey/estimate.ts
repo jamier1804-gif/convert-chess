@@ -1,6 +1,6 @@
 import type { ExamRecord } from './journey';
 import type { SkillEvidence } from './mastery';
-import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MIN, type RatedResult } from './rating';
+import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MAX, RATING_MIN, type RatedResult } from './rating';
 
 /**
  * The player's estimated endgame Elo, from every server-graded position
@@ -10,14 +10,22 @@ import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MI
  * coming. Only the latest result per position counts, and only the most
  * recent RECENT_POSITIONS, so the estimate follows current form.
  *
- * The self-reported onboarding rating is only the starting guess (the
- * prior). An old Final Challenge pass still counts: the estimate never
- * drops below a tier the player passed one for.
+ * A finished rating test anchors the estimate: straight after one, the
+ * estimate is exactly the test's result, and only positions graded since
+ * move it from there (so the test page and the journey never disagree).
+ * Before any test, the self-reported onboarding rating is the starting
+ * guess (the prior), and an old Final Challenge pass is a floor: the
+ * estimate never drops below a tier the player passed one for.
  */
 
 export const ESTIMATE_FLOOR = RATING_MIN;
 const RECENT_POSITIONS = 60;
 const WEIGHT: Record<SkillEvidence['source'], number> = { rating: 1, exam: 1, practice: 0.5 };
+/** How firmly a rating test result holds against later practice: about one test's worth of evidence. */
+const TEST_ANCHOR_SD = 100;
+
+/** A finished rating test: when it ended and the rating it gave. */
+export interface RatingTestResult { at: string; rating: number }
 
 export interface EndgameEstimate {
   /** Rounded to the nearest 10. */
@@ -39,6 +47,13 @@ export interface EstimateInputs {
   exams: ReadonlyMap<number, ExamRecord>;
   /** Self-reported rating from onboarding, if any. */
   ratingValue: number | null;
+  /** Finished rating tests, any order. */
+  tests?: readonly RatingTestResult[];
+}
+
+/** The most recent finished rating test, if any. */
+export function latestTest(tests: readonly RatingTestResult[] = []): RatingTestResult | null {
+  return tests.reduce<RatingTestResult | null>((latest, test) => !latest || test.at > latest.at ? test : latest, null);
 }
 
 const round10 = (n: number) => Math.round(n / 10) * 10;
@@ -51,24 +66,35 @@ export function estimateEndgameElo(inputs: EstimateInputs): EndgameEstimate | nu
     if (!seen || item.at > seen.at) latest.set(item.positionId, item);
   }
   const recent = [...latest.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT_POSITIONS);
-  const results: RatedResult[] = recent.flatMap((item) => {
+  const rated = recent.flatMap((item) => {
     const tier = tierOfSkill(item.skillId);
-    return tier ? [{ difficulty: difficultyOf(tier), passed: item.passed, weight: WEIGHT[item.source] ?? 0.5 }] : [];
+    if (!tier) return [];
+    const result: RatedResult = { difficulty: difficultyOf(tier), passed: item.passed, weight: WEIGHT[item.source] ?? 0.5 };
+    return [{ at: item.at, result }];
   });
-  const legacyFloor = Math.max(0, ...[...inputs.exams].filter(([, record]) => record.passed).map(([level]) => level));
-  if (!results.length && !legacyFloor && inputs.ratingValue == null) return null;
+  const results = rated.map((entry) => entry.result);
+  const anchor = latestTest(inputs.tests);
+  const legacyFloor = anchor ? 0 : Math.max(0, ...[...inputs.exams].filter(([, record]) => record.passed).map(([level]) => level));
+  if (!results.length && !legacyFloor && inputs.ratingValue == null && !anchor) return null;
 
-  const fit = fitRating(results, ratingPrior(inputs.ratingValue));
-  // With no graded positions the prior is the whole story, so don't cap it.
-  const shown = results.length ? capRating(fit.rating, results) : fit.rating;
+  // After a test, only what was graded since moves the estimate; the test's
+  // own positions are already in its result.
+  const since = anchor ? rated.filter((entry) => entry.at > anchor.at).map((entry) => entry.result) : results;
+  const prior = anchor ? { mean: anchor.rating, sd: TEST_ANCHOR_SD } : ratingPrior(inputs.ratingValue);
+  const fit = fitRating(since, prior);
+  // The rating can't claim more than the player has shown, and a test result
+  // counts as shown even once its positions age out of the recent window.
+  const ceiling = Math.max(anchor?.rating ?? 0, capRating(RATING_MAX, results));
+  // With nothing graded since, the prior is the whole story, so don't cap it.
+  const shown = since.length ? Math.min(fit.rating, ceiling) : fit.rating;
   const elo = round10(Math.max(shown, legacyFloor, ESTIMATE_FLOOR));
   const totalWeight = results.reduce((sum, result) => sum + result.weight, 0);
-  const lastTestAt = recent.find((item) => item.source === 'rating')?.at ?? null;
+  const lastTestAt = anchor?.at ?? recent.find((item) => item.source === 'rating')?.at ?? null;
   return {
     elo,
     margin: Math.max(30, round10(fit.sd)),
     positions: results.length,
-    fromRating: inputs.ratingValue != null && totalWeight < 4,
+    fromRating: !anchor && inputs.ratingValue != null && totalWeight < 4,
     confidence: fit.sd <= 70 ? 'solid' : fit.sd <= 130 ? 'fair' : 'rough',
     lastTestAt,
   };
@@ -93,7 +119,8 @@ export function estimateHistory(inputs: EstimateInputs): EstimatePoint[] {
   const days = [...new Set(inputs.evidence.map((item) => item.at.slice(0, 10)))].sort();
   return days.flatMap((date) => {
     const upTo = inputs.evidence.filter((item) => item.at.slice(0, 10) <= date);
-    const estimate = estimateEndgameElo({ ...inputs, evidence: upTo });
+    const tests = (inputs.tests ?? []).filter((test) => test.at.slice(0, 10) <= date);
+    const estimate = estimateEndgameElo({ ...inputs, evidence: upTo, tests });
     if (!estimate) return [];
     const tested = inputs.evidence.some((item) => item.source === 'rating' && item.at.slice(0, 10) === date);
     return [{ date, elo: estimate.elo, margin: estimate.margin, tested }];

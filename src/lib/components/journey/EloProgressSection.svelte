@@ -27,7 +27,7 @@
 
   async function load() {
     const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
-    const inputs = { evidence: server.evidence, exams: server.exams, ratingValue: profile.ratingValue };
+    const inputs = { evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile.ratingValue };
     estimate = estimateEndgameElo(inputs);
     history = estimateHistory(inputs);
     if (estimate && !server.partial) recordEstimate(estimate.elo);
