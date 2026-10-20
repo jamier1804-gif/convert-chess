@@ -396,11 +396,16 @@
 <div class="arena">
   <section class="board-column" aria-label="Position">
     <div class="board-row">
+    <!-- Always laid out (hidden while playing) so the board never changes
+         size when the review opens: chessground draws arrows from the size
+         it measured, and a late resize left them off-centre. -->
     {#if phase === 'graded' && review}
       <div class="eval-bar" class:learner-black={sideToPlay === 'black'} role="img" aria-label={`Tablebase: ${verdictSpoken}`}>
         <div class="eval-track"><div class="eval-fill" style:height={`${opponentShare}%`}></div><div class="eval-mid"></div></div>
         <span class="eval-label">{verdictLabel}</span>
       </div>
+    {:else}
+      <div class="eval-bar placeholder" aria-hidden="true"><div class="eval-track"></div><span class="eval-label">&nbsp;</span></div>
     {/if}
     <div class="board-square" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
       <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={phase === 'graded' && !lastResult?.passed} />
@@ -517,6 +522,7 @@
   .learner-black .eval-fill{background:#f0ede8}
   .eval-mid{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(251,146,60,.6);pointer-events:none}
   .eval-label{font-size:.68rem;font-weight:800;color:#d8d6cf}
+  .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
   .move-list{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;max-height:150px;overflow-y:auto}
   .ply{padding:5px 8px;border:1px solid #34312b;border-radius:8px;background:#1d1c18;color:#8f8b84;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
