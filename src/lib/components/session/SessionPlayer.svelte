@@ -12,6 +12,7 @@
   import { AbortedError, fetchWithReconnect } from '$lib/practice/retry';
   import { DRAW_HOLD_MOVES, MOVE_CAP } from '$lib/practice/finish';
   import type { TurnResult } from '$lib/practice/turn';
+  import type { PositionReview, ReviewPly } from '$lib/practice/review';
   import type { ExamPositionResult, ExamScore, SkillScore } from '$lib/exam';
   import type { SessionPosition } from './types';
   import '$lib/chessground.base.css';
@@ -81,7 +82,101 @@
   function showPosition(fen: string) {
     engine.loadFen(fen);
     engine.setAutoArrowsAndSquares([], []);
+    engine.setMoveAnnotation(null, null, null);
     engine.syncBoard();
+  }
+
+  // ── Review: after a position is graded, step through it with the
+  // tablebase's verdict (eval bar), a badge on each of your moves, and
+  // "Watch it play out" for best play from where it ended.
+  /** Pause between moves while watching it play out. */
+  const WATCH_STEP_MS = 700;
+  let review: PositionReview | null = null;
+  let reviewFailed = false;
+  /** 0 = the starting position; n = after the n-th move shown. */
+  let reviewStep = 0;
+  /** How many continuation moves have been revealed. */
+  let revealed = 0;
+  let watching = false;
+  let reviewToken = 0;
+
+  $: shownPlies = review ? [...review.plies, ...review.continuation.slice(0, revealed)] : [];
+  $: playedCount = review?.plies.length ?? 0;
+  $: shownVerdict = review ? (reviewStep === 0 ? review.start.verdict : shownPlies[reviewStep - 1]?.verdict ?? null) : null;
+  /** The opponent's share of the eval bar, from the top. */
+  $: opponentShare = shownVerdict === 'win' ? 10 : shownVerdict === 'loss' ? 90 : 50;
+  $: verdictLabel = shownVerdict === 'win' ? 'Win' : shownVerdict === 'loss' ? 'Loss' : shownVerdict === 'draw' ? 'Draw' : '…';
+  $: shownBlunder = reviewStep > 0 && reviewStep <= playedCount && shownPlies[reviewStep - 1]?.quality === 'blunder' ? shownPlies[reviewStep - 1] : null;
+  $: canWatch = !!review && !!lastResult && !lastResult.passed && review.continuation.length > 0;
+
+  function resetReview() {
+    reviewToken += 1;
+    review = null;
+    reviewFailed = false;
+    reviewStep = 0;
+    revealed = 0;
+    watching = false;
+  }
+
+  async function loadReview(at: number, played: string[]) {
+    const token = ++reviewToken;
+    const response = await authedFetch(`/api/levels/exam/${sessionId}/review`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ index: at, moves: played }),
+    }).catch(() => null);
+    if (token !== reviewToken || phase !== 'graded') return;
+    if (!response?.ok) { reviewFailed = true; return; }
+    const loaded = await response.json() as PositionReview;
+    review = loaded;
+    await tick(); // let shownPlies catch up before stepping to the end
+    if (token !== reviewToken) return;
+    showReviewStep(loaded.plies.length, false);
+  }
+
+  function showReviewStep(step: number, withSound: boolean) {
+    if (!review || !current) return;
+    reviewStep = Math.max(0, Math.min(step, shownPlies.length));
+    const ply: ReviewPly | undefined = shownPlies[reviewStep - 1];
+    const before = reviewStep > 1 ? shownPlies[reviewStep - 2].fen : review.start.fen;
+    engine.loadFen(ply?.fen ?? review.start.fen);
+    engine.syncBoard(ply ? [ply.uci.slice(0, 2) as any, ply.uci.slice(2, 4) as any] : undefined);
+    if (withSound && ply) playMoveSound(before, ply.uci.slice(0, 2), ply.uci.slice(2, 4), ply.uci[4]);
+    // Badges only on your own moves that were actually played.
+    const graded = ply && ply.byLearner && ply.quality && reviewStep <= playedCount ? ply : null;
+    engine.setMoveAnnotation(graded ? graded.uci.slice(0, 2) : null, graded ? graded.uci.slice(2, 4) : null, graded?.quality ?? null);
+    const better = graded?.quality === 'blunder' ? graded.better?.uci : null;
+    engine.setAutoArrows(better ? [{ orig: better.slice(0, 2), dest: better.slice(2, 4), brush: 'g' }] : []);
+  }
+
+  function step(delta: number) {
+    if (watching) return;
+    showReviewStep(reviewStep + delta, delta === 1);
+  }
+
+  async function watchItPlayOut() {
+    if (!review) return;
+    // Clicking while it plays stops it where it is.
+    if (watching) { reviewToken += 1; watching = false; return; }
+    const token = ++reviewToken;
+    watching = true;
+    revealed = 0;
+    await tick();
+    showReviewStep(playedCount, false);
+    for (let i = 0; i < review.continuation.length; i++) {
+      await new Promise((resolve) => setTimeout(resolve, WATCH_STEP_MS));
+      if (token !== reviewToken || phase !== 'graded') return;
+      revealed = i + 1;
+      await tick();
+      showReviewStep(playedCount + i + 1, true);
+    }
+    watching = false;
+  }
+
+  function onReviewKey(event: KeyboardEvent) {
+    if (phase !== 'graded' || !review || watching) return;
+    const target = event.target as HTMLElement | null;
+    if (target && ['INPUT', 'TEXTAREA'].includes(target.tagName)) return;
+    if (event.key === 'ArrowLeft') { step(-1); event.preventDefault(); }
+    if (event.key === 'ArrowRight') { step(1); event.preventDefault(); }
   }
 
   /** Never guesses: waits and retries while the tablebase or server is unreachable. */
@@ -117,6 +212,7 @@
   async function beginPosition() {
     const position = positions[index];
     if (!position) { dispatch('done', { results, score, skills, rating }); return; }
+    resetReview();
     moves = [];
     userMoves = 0;
     lastResult = null;
@@ -182,6 +278,7 @@
       rating = reply.rating ?? null;
       if (reply.next) { positions = [...positions, reply.next]; results = [...results, null]; }
       phase = 'graded';
+      void loadReview(index, moves);
       playSound(reply.result.passed ? 'success' : 'fail');
       dispatch('graded', { index, result: reply.result, score: reply.score });
       return;
@@ -286,8 +383,17 @@
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
 </script>
 
+<svelte:window on:keydown={onReviewKey} />
+
 <div class="arena">
   <section class="board-column" aria-label="Position">
+    <div class="board-row">
+    {#if phase === 'graded' && review}
+      <div class="eval-bar" class:learner-black={sideToPlay === 'black'} role="img" aria-label={`Tablebase: ${verdictLabel.toLowerCase()} for you`}>
+        <div class="eval-track"><div class="eval-fill" style:height={`${opponentShare}%`}></div><div class="eval-mid"></div></div>
+        <span class="eval-label">{verdictLabel}</span>
+      </div>
+    {/if}
     <div class="board-square" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
       <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={phase === 'graded' && !lastResult?.passed} />
       {#if pendingPromotion}
@@ -300,6 +406,7 @@
           <button type="button" class="promotion-cancel" aria-label="Cancel promotion" on:click={cancelPromotion}>×</button>
         </div>
       {/if}
+    </div>
     </div>
   </section>
 
@@ -348,6 +455,39 @@
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
       </div>
+      {#if review}
+        <div class="review">
+          <ol class="move-list" aria-label="Moves">
+            {#each shownPlies as ply, i}
+              <li>
+                <button type="button" class="ply" class:active={reviewStep === i + 1} class:yours={ply.byLearner} class:after={i >= playedCount}
+                  class:q-blunder={i < playedCount && ply.quality === 'blunder'} class:q-best={i < playedCount && ply.quality === 'best'}
+                  disabled={watching} on:click={() => showReviewStep(i + 1, false)}
+                  aria-label={`${ply.san}${i < playedCount && ply.quality ? `, ${ply.quality === 'blunder' ? 'changed the result' : ply.quality === 'best' ? 'only move' : 'good'}` : ''}`}
+                >{ply.san}{#if i < playedCount && ply.quality === 'blunder'}??{:else if i < playedCount && ply.quality === 'best'}!{/if}</button>
+              </li>
+            {/each}
+          </ol>
+          {#if shownBlunder?.better}
+            <p class="review-note"><strong>{shownBlunder.san}</strong> changed the result. <strong>{shownBlunder.better.san}</strong> (green arrow) kept it.</p>
+          {:else if reviewStep > playedCount}
+            <p class="review-note">Best play from here.</p>
+          {/if}
+          <div class="review-nav">
+            <button type="button" aria-label="First position" on:click={() => step(-reviewStep)} disabled={watching || reviewStep === 0}>⏮</button>
+            <button type="button" aria-label="Previous move" on:click={() => step(-1)} disabled={watching || reviewStep === 0}>◀</button>
+            <button type="button" aria-label="Next move" on:click={() => step(1)} disabled={watching || reviewStep >= shownPlies.length}>▶</button>
+            <button type="button" aria-label="Last move" on:click={() => step(shownPlies.length - reviewStep)} disabled={watching || reviewStep >= shownPlies.length}>⏭</button>
+          </div>
+          {#if canWatch}
+            <button type="button" class="secondary watch" on:click={watchItPlayOut}>
+              {watching ? '■ Stop' : revealed ? '↺ Watch again' : '▶ Watch it play out'}
+            </button>
+          {/if}
+        </div>
+      {:else if reviewFailed}
+        <p class="small">The move review couldn’t load.</p>
+      {/if}
       {#if showScore && score && !score.complete && !score.stillPassable}
         <p class="note-inline">A pass is out of reach this time. Finish the rest for practice, or retry with new positions.</p>
       {/if}
@@ -359,7 +499,30 @@
 <style>
   .arena{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:34px 0 60px;display:grid;grid-template-columns:minmax(0,620px) minmax(290px,380px);gap:34px;align-items:start}
   .board-column{min-width:0}
-  .board-square{position:relative;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#171612}
+  .board-row{display:flex;gap:10px;align-items:stretch}
+  .board-square{position:relative;flex:1;min-width:0;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#171612}
+  /* Same look as Convert It's bar, from the tablebase: the learner's colour fills from the bottom. */
+  .eval-bar{flex-shrink:0;width:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .eval-track{position:relative;flex:1;width:100%;display:flex;flex-direction:column;border-radius:4px;overflow:hidden;background:#f0ede8;border:1px solid #5a574c;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 8px rgba(0,0,0,.4)}
+  .eval-fill{width:100%;background:#2b2a26;transition:height .45s cubic-bezier(.4,0,.2,1)}
+  .learner-black .eval-track{background:#2b2a26}
+  .learner-black .eval-fill{background:#f0ede8}
+  .eval-mid{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(251,146,60,.6);pointer-events:none}
+  .eval-label{font-size:.68rem;font-weight:800;color:#d8d6cf}
+  .review{display:flex;flex-direction:column;gap:10px}
+  .move-list{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;max-height:150px;overflow-y:auto}
+  .ply{padding:5px 8px;border:1px solid #34312b;border-radius:8px;background:#1d1c18;color:#8f8b84;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
+  .ply.yours{color:#e8e4dc}
+  .ply.after{font-style:italic;border-style:dashed}
+  .ply.q-blunder{color:#ff8a8a;border-color:#6b2d2d}
+  .ply.q-best{color:#f0c24b}
+  .ply.active{background:#2a2823;border-color:#8f8b84}
+  .ply:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
+  .review-note{margin:0;color:#b7b2a9;font-size:.86rem;line-height:1.5}
+  .review-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .review-nav button{padding:9px 0;border:1px solid #39362f;border-radius:9px;background:#24221e;color:#d1cdc5;font-size:.9rem;cursor:pointer}
+  .review-nav button:disabled{opacity:.4;cursor:default}
+  .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .panel{display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid #2c2a25;border-radius:18px;background:#151410}
   .head{display:flex;justify-content:space-between;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
@@ -393,6 +556,6 @@
   .promotion-cancel{font:400 2rem/1 'Inter',sans-serif}
   @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.01)}}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-  @media(max-width:760px){.arena{width:min(100% - 20px,520px);padding:12px 0 28px;grid-template-columns:1fr;gap:14px}.panel{padding:16px}.board-square{max-width:calc(100vw - 20px)}}
+  @media(max-width:760px){.arena{width:min(100% - 20px,520px);padding:12px 0 28px;grid-template-columns:1fr;gap:14px}.panel{padding:16px}.board-square{max-width:calc(100vw - 20px)}.board-row{gap:6px}.eval-bar{width:22px}.eval-label{font-size:.58rem}}
   @media(prefers-reduced-motion:reduce){.message.failed,.message.success{animation:none}}
 </style>

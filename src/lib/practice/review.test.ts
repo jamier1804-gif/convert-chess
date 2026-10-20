@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { bestMove, buildReview } from './review';
+import type { TablebaseLookup } from './turn';
+
+// Black (learner) to move, White K f4 + P b2. Only Kc4/Kd4 hold; Kc2 loses to b4.
+const START = '8/8/8/8/5K2/3k4/1P6/8 b - - 0 1';
+const table: Record<string, TablebaseLookup> = {
+  '8/8/8/8/5K2/3k4/1P6/8 b': {
+    category: 'draw', dtz: 0, moves: [
+      { uci: 'd3c4', category: 'draw', dtz: 0 }, { uci: 'd3d4', category: 'draw', dtz: 0 },
+      { uci: 'd3c2', category: 'win', dtz: 1 }, { uci: 'd3d2', category: 'win', dtz: 1 },
+    ],
+  },
+  '8/8/8/8/5K2/8/1Pk5/8 w': {
+    category: 'win', dtz: 1, moves: [{ uci: 'b2b4', category: 'loss', dtz: -2 }, { uci: 'b2b3', category: 'draw', dtz: 0 }],
+  },
+};
+const lookup = async (fen: string) => {
+  const key = fen.split(' ').slice(0, 2).join(' ');
+  if (!table[key]) throw new Error('not in stub');
+  return table[key];
+};
+
+describe('buildReview', () => {
+  it('marks the move that changed the result, with the move that kept it', async () => {
+    const review = await buildReview({ fen: START, sideToPlay: 'black', moves: ['d3c2'], lookup, continuationPlies: 1 });
+    expect(review.start.verdict).toBe('draw');
+    expect(review.plies[0]).toMatchObject({ san: 'Kc2', byLearner: true, verdict: 'loss', quality: 'blunder' });
+    expect(review.plies[0].better?.san).toBe('Kc4');
+    // Best play from there: the double step.
+    expect(review.continuation[0]).toMatchObject({ san: 'b4', byLearner: false });
+  });
+
+  it('a result-keeping move among several is good, not best', async () => {
+    const review = await buildReview({ fen: START, sideToPlay: 'black', moves: ['d3c4'], lookup: async (fen) => {
+      const key = fen.split(' ').slice(0, 2).join(' ');
+      return table[key] ?? { category: 'draw', dtz: 0, moves: [] };
+    }, continuationPlies: 0 });
+    expect(review.plies[0].quality).toBe('good');
+  });
+
+  it('rejects moves that are not legal', async () => {
+    await expect(buildReview({ fen: START, sideToPlay: 'black', moves: ['d3d5'], lookup })).rejects.toThrow();
+  });
+});
+
+describe('bestMove', () => {
+  it('a winning side pushes the pawn rather than shuffling', () => {
+    expect(bestMove('8/8/8/8/5K2/8/1Pk5/8 w - - 0 1', table['8/8/8/8/5K2/8/1Pk5/8 w'])?.uci).toBe('b2b4');
+  });
+});
