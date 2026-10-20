@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import {
-  examToOffer,
   NotEnoughPositionsError,
   pickExamPositions,
   levelForRating,
@@ -111,15 +110,5 @@ describe('placement', () => {
     expect(placementFor([rook(2)], null)).toMatchObject({ level: 1600, reason: 'pattern' });
     expect(placementFor([rook(1)], null)).toMatchObject({ level: null, reason: 'none' });
     expect(placementFor([{ category: 'other', missed: 5 }], null).level).toBeNull();
-  });
-
-  it('offers the suggested exam if live, else the nearest live one', () => {
-    expect(examToOffer(1600)).toBe(1600);
-    expect(examToOffer(1000)).toBe(1000);
-    expect(examToOffer(1200)).toBe(1200);
-    expect(examToOffer(1400)).toBe(1400);
-    expect(examToOffer(1800)).toBe(1800);
-    expect(examToOffer(2000)).toBe(1800);
-    expect(examToOffer(null)).toBe(1000);
   });
 });

@@ -1,5 +1,5 @@
 import type { EndgameCategory } from '$lib/endgame/categories';
-import { EXAM_PASS_MARK, EXAM_SIZE, LEVELS, type LevelId } from '$lib/levels';
+import { EXAM_PASS_MARK, EXAM_SIZE, type LevelId } from '$lib/levels';
 import { MIN_PATTERN } from '$lib/publicScan/signals';
 import { recommendedStartLevel } from '$lib/journey/startLevel';
 import type { FailReason, PassReason } from '$lib/practice/finish';
@@ -152,12 +152,3 @@ export function placementFor(
   return { level: null, reason: 'none', category: null, missed: 0, ratingLevel: null };
 }
 
-/** The exam to offer for a recommended level: that one if live, else the nearest live one. */
-export function examToOffer(recommended: LevelId | null): LevelId | null {
-  const live = LEVELS.filter((level) => level.examLive);
-  if (!live.length) return null;
-  if (recommended === null) return live[0].id;
-  const exact = live.find((level) => level.id === recommended);
-  if (exact) return exact.id;
-  return [...live].sort((a, b) => Math.abs(a.id - recommended) - Math.abs(b.id - recommended))[0].id;
-}

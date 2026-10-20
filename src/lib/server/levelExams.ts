@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { dev } from '$app/environment';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import { examPlan, type Level, type LevelId } from '$lib/levels';
+import type { LevelId } from '$lib/levels';
 import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
@@ -104,10 +104,6 @@ async function recentlySeen(owner: ExamOwner, sessions = RECENT_EXAMS): Promise<
   const seen = new Set<string>();
   for (const row of result.data ?? []) for (const position of row.positions as { id: string }[]) seen.add(position.id);
   return seen;
-}
-
-export async function startExam(level: Level, owner: ExamOwner): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
-  return startSession('exam', level.id, examPlan(level), owner);
 }
 
 /**

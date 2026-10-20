@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingPrior, testableTiers } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingPrior, testableTiers, RATING_MAX } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -44,5 +44,13 @@ describe('adaptive test', () => {
     const second = nextTestSlot(900, [first.skillId], () => 0);
     expect(second.skillId).not.toBe(first.skillId);
     expect(second.tier).toBe(1000);
+  });
+});
+
+describe('the top of the scale', () => {
+  it('is what solving the hardest tested tier can show, so it is reachable', () => {
+    expect(RATING_MAX).toBe(1900);
+    const allSolved = Array.from({ length: 10 }, () => ({ skillId: 'corresponding-squares', passed: true }));
+    expect(rateTest(allSolved, ratingPrior(2400)).rating).toBe(RATING_MAX);
   });
 });

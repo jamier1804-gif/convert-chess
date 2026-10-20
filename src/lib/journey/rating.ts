@@ -19,9 +19,10 @@ import type { PracticeThemeId } from '$lib/practice/themes';
 export const RATING_TEST_SIZE = 10;
 const LOGISTIC_SCALE = 200;
 const LN10 = Math.log(10);
-/** The displayed range. Below the first tier or above the last says little. */
+/** The bottom of the displayed range. Below the first tier says little. */
 export const RATING_MIN = 800;
-export const RATING_MAX = 2000;
+/** A rating can claim at most this much above the hardest position solved. */
+const SHOWN_MARGIN = 200;
 const GRID_MIN = 500;
 const GRID_MAX = 2300;
 const GRID_STEP = 5;
@@ -49,6 +50,13 @@ export const difficultyOf = (tier: LevelId) => tier - 100;
 export function testableTiers(levels: readonly Level[] = LEVELS): Level[] {
   return levels.filter((level) => level.skills.some((skill) => skill.examTheme));
 }
+
+/**
+ * The top of the displayed range: the most anyone can show, solving the
+ * hardest tier the test has (1800 today, so 1900). It rises by itself when
+ * a harder tier gets graded positions.
+ */
+export const RATING_MAX = difficultyOf(testableTiers().at(-1)!.id) + SHOWN_MARGIN;
 
 const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
 
@@ -84,7 +92,7 @@ export function fitRating(results: readonly RatedResult[], prior: RatingPrior): 
  */
 export function capRating(rating: number, results: readonly RatedResult[]): number {
   const hardestSolved = Math.max(-Infinity, ...results.filter((result) => result.passed).map((result) => result.difficulty));
-  const cap = Number.isFinite(hardestSolved) ? hardestSolved + 200 : RATING_MIN;
+  const cap = Number.isFinite(hardestSolved) ? hardestSolved + SHOWN_MARGIN : RATING_MIN;
   return Math.min(RATING_MAX, Math.max(RATING_MIN, Math.min(rating, cap)));
 }
 
