@@ -34,6 +34,13 @@
    * and the server deals each next position as the last is graded.
    */
   export let total: number = positions.length;
+  /**
+   * The session has a pass mark (EXAM_PASS_MARK of 10, the retired Final
+   * Challenges). Mastery Tests, workouts and the rating test don't, so they
+   * never say "a pass is out of reach": with 3 positions it said so after
+   * every position, even a solved one.
+   */
+  export let hasPassMark = false;
 
   const dispatch = createEventDispatcher<{
     graded: { index: number; result: ExamPositionResult; score: ExamScore };
@@ -507,7 +514,7 @@
       {:else if reviewFailed}
         <p class="small">The move review couldn’t load.</p>
       {/if}
-      {#if showScore && score && !score.complete && !score.stillPassable}
+      {#if hasPassMark && showScore && score && !score.complete && !score.stillPassable}
         <p class="note-inline">A pass is out of reach this time. Finish the rest for practice, or retry with new positions.</p>
       {/if}
       <button class="primary" on:click={nextPosition}>{isLast ? 'See your result →' : 'Next position →'}</button>
