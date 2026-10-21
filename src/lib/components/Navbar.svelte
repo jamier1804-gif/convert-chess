@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
   import { isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
+  import { isPremium, tierState } from '$lib/stores/tier';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -84,6 +85,10 @@
         <a href="/arcade" class="nav-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
         <a href="/leaderboard" class="nav-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined}>Leaderboards</a>
         <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
+        <!-- Premium members don't need the way in; everyone else should find it. -->
+        {#if !($tierState.loaded && $isPremium)}
+          <a href="/pricing" class="nav-link" class:active={$page.url.pathname.startsWith('/pricing')} aria-current={$page.url.pathname.startsWith('/pricing') ? 'page' : undefined}>Pricing</a>
+        {/if}
       {/if}
     {:else if centerBrand}
       <!-- Spacer to balance the back button -->

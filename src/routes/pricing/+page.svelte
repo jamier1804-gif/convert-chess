@@ -11,7 +11,7 @@
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
-  import { FREE_RUNS_COPY, FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
+  import { FREE_DAILY_PLAYS, FREE_RUNS_COPY } from '$lib/limits';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
@@ -93,14 +93,14 @@
     'Cancel anytime — no charge in the first 7 days',
   ];
 
-  // Side-by-side comparison rows. Keep in sync with the free run cap in
-  // src/lib/server/quotas.ts (LIMITS.free.arcade_run), the free lessons in
+  // Side-by-side comparison rows. Keep in sync with the free daily plays in
+  // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts, the Premium-only scan in /api/my-games and
   // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in every Elo tier', premium: 'Every lesson' },
-    { feature: 'Endgames from your own games', free: '1 personal position to replay', premium: 'All positions · rescanned every 3 days' },
-    { feature: 'Arcade runs', free: `${FREE_RUNS_PER_MODE_PER_DAY} a day in each mode`, premium: 'Unlimited' },
+    { feature: 'Rating tests, Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
+    { feature: 'Endgames from your own games', free: '1 sample position', premium: 'All of them · rescanned every 3 days' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
 
@@ -238,8 +238,8 @@
       that fights back.
     </p>
     <p>
-      Free accounts get the first two lessons in every Elo tier, synced progress,
-      and {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each Arcade game. Separately, one saved position from your own public games can be replayed for free. These are two different allowances.
+      Free accounts get the first two lessons in every Elo tier and {FREE_RUNS_COPY},
+      plus one sample position from your own games.
     </p>
   </section>
 
@@ -247,10 +247,10 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every Elo tier, {FREE_RUNS_PER_MODE_PER_DAY} runs a day in each Arcade game, one saved position from your own games to replay, synced progress, and your stats. The daily runs and one-time personal position are separate allowances.</dd>
+      <dd>Two rules: the first two lessons in every Elo tier, and {FREE_DAILY_PLAYS} plays a day of every Arcade game, the rating test and Mastery Tests. You also get one sample position from your own games, synced progress and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
-      <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. This is part of Premium.</dd>
+      <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. Free accounts get one sample position; Premium uses every one and keeps rescanning.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from Account settings before then to avoid the charge.</dd>

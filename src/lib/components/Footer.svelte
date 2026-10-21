@@ -8,6 +8,7 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <nav class="footer-links" aria-label="Footer">
+      <a href="/pricing">Pricing</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>

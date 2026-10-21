@@ -13,7 +13,7 @@ import { FREE_EXAMS_PER_DAY } from '$lib/limits';
 // from what it has stored (serverStartRating). Any `startRating` in the body
 // (older clients sent one) is ignored: trusting it let a forged value pick
 // the tier the test starts at. Free accounts and guests get
-// FREE_EXAMS_PER_DAY a day (the allowance the retired Final Challenges had);
+// FREE_EXAMS_PER_DAY a day (the free tier's daily plays, see limits.ts);
 // Premium is unlimited. It shares the `level_exam` quota.
 export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
   await request.json().catch(() => null); // tolerated, and ignored

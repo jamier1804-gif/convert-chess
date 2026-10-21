@@ -12,7 +12,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { resolveTier, type ProfileTierRow, type Tier } from '$lib/tierLogic';
-import { FREE_EXAMS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
+import { FREE_DAILY_PLAYS, FREE_EXAMS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -67,7 +67,7 @@ export interface QuotaBlockedResult {
 export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
     arcade_run: { kind: 'daily', limit: FREE_RUNS_PER_MODE_PER_DAY },
-    practice_run: { kind: 'daily', limit: 1 },
+    practice_run: { kind: 'daily', limit: FREE_DAILY_PLAYS },
     // Exams stay free so the goal is always reachable; Premium sells prep.
     level_exam: { kind: 'daily', limit: FREE_EXAMS_PER_DAY },
   },

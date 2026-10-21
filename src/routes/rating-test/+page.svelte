@@ -97,7 +97,7 @@
     if (!response?.ok) {
       // A 429 also opens the upgrade sheet (via authedFetch).
       error = response?.status === 429
-        ? `You’ve taken today’s free rating test. Premium can retest any time; or come back tomorrow.`
+        ? `You’ve used today’s ${FREE_EXAMS_PER_DAY} free rating tests. Premium can retest any time; or come back tomorrow.`
         : 'The rating test couldn’t start just now. Please try again in a minute.';
       void show('intro');
       return;
@@ -229,7 +229,7 @@
           <ul class="facts">
             <li>No hints and no takebacks</li>
             <li>Mixed techniques, so you have to spot which one applies</li>
-            <li>{FREE_EXAMS_PER_DAY === 1 ? 'One free test a day' : `${FREE_EXAMS_PER_DAY} free tests a day`}; Premium retests any time</li>
+            <li>{FREE_EXAMS_PER_DAY} free tests a day; Premium retests any time</li>
           </ul>
           {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {estimate.elo}.</p>{/if}
           {#if error}<p class="error" role="alert">{error}</p>{/if}

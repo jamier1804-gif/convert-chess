@@ -1,9 +1,9 @@
 export const ENDGAME_LESSON_COUNT = 31;
 
 export const PREMIUM_BENEFITS = [
-  'Unlimited runs in every Arcade game',
-  `Access to all ${ENDGAME_LESSON_COUNT} endgame lessons`,
-  'Personalised training based on your games',
+  'Unlimited rating tests, Mastery Tests and Arcade runs',
+  `All ${ENDGAME_LESSON_COUNT} endgame lessons, up to 2000+`,
+  'Training built from the endgames you lose in your own games',
 ] as const;
 
 const PRACTICE_MODE_LABEL: Record<string, string> = {

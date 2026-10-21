@@ -204,22 +204,22 @@
   });
 </script>
 
-<svelte:head><title>Master Every Chess Endgame — ConvertChess</title><meta name="description" content="Learn exact endgame technique, then prove it against the engine." /></svelte:head>
+<svelte:head><title>Chess Endgame Lessons and Rating Test — ConvertChess</title><meta name="description" content="Learn the chess endgames that decide games, move by move, then take the 10-position Endgame Rating Test to find your endgame Elo." /></svelte:head>
 <Navbar showStreakAndProfile={true} sticky />
 
 <main class="journey">
   <!-- Everyone sees what the site is; returning players also get their next step. -->
   <header class="hero" class:compact={showProgress}>
-    <h1>Master Every Chess Endgame</h1>
+    <h1>Master the Endgames That Decide Games</h1>
     <p>Interactive endgame lessons, from basic checkmates to rook endings. Learn each technique move by move, prove it against the engine in a Mastery Test, and take the Endgame Rating Test to find your Elo.</p>
+    <!-- Shown from first paint: a new visitor shouldn't wait on the server to
+         see what to do. It gives way to the progress panel once progress loads. -->
     {#if !showProgress}
-      {#if progressReady}
-        <a class="continue find-level" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'hero', retake: false })}>
-          <span class="continue-icon"><Icon name="bolt" size={22} /></span>
-          <span class="continue-copy"><small>What's your endgame Elo?</small><strong>Take the 10-position rating test</strong></span>
-          <span class="continue-cta">Find my Elo →</span>
-        </a>
-      {/if}
+      <a class="continue find-level" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'hero', retake: false })}>
+        <span class="continue-icon"><Icon name="bolt" size={22} /></span>
+        <span class="continue-copy"><small>What's your endgame Elo?</small><strong>Take the 10-position rating test</strong></span>
+        <span class="continue-cta">Find my Elo →</span>
+      </a>
     {/if}
   </header>
 

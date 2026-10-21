@@ -7,6 +7,7 @@
 // itself, and these emails shouldn't either.
 
 import { SITE_URL } from '$lib/siteUrl';
+import { FREE_RUNS_COPY } from '$lib/limits';
 import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
 import { nextStepForCategory } from '$lib/arcade/sobOnboarding';
 
@@ -107,7 +108,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const intro = weak
     ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free ${lesson.title} lesson. It takes about five minutes.`
     : `A good first step is the free ${lesson.title} lesson. It takes about five minutes.`;
-  const allowance = 'Your free account includes 3 runs a day in each Arcade game and the first two lessons in every Elo tier, and your stats are saved on any device.';
+  const allowance = `Your free account includes the first two lessons in every Elo tier and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
     text: `Thanks for signing up to ConvertChess.

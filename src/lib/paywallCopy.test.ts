@@ -25,7 +25,7 @@ describe('paywall copy', () => {
       .map((name) => JSON.parse(readFileSync(resolve(courseDir, name), 'utf8')))
       .reduce((sum, course) => sum + (course.learnLineIds?.length ?? course.lines.length), 0);
 
-    expect(PREMIUM_BENEFITS[0]).toBe('Unlimited runs in every Arcade game');
+    expect(PREMIUM_BENEFITS[0]).toBe('Unlimited rating tests, Mastery Tests and Arcade runs');
     expect(ENDGAME_LESSON_COUNT).toBe(lessonCount);
   });
 
