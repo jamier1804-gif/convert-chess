@@ -8,6 +8,21 @@ vi.mock('$app/environment', () => ({ dev: true, browser: false }));
 vi.mock('$env/static/public', () => ({ PUBLIC_SUPABASE_URL: 'https://example.supabase.co' }));
 vi.mock('$env/static/private', () => ({ SUPABASE_SERVICE_ROLE_KEY: 'service' }));
 vi.mock('@supabase/supabase-js', () => {
+  // PostgREST-style column paths: `lines->"0"` reads key "0" of the jsonb column.
+  const read = (row: Record<string, any>, column: string) => {
+    const path = /^(\w+)->"([^"]+)"$/.exec(column);
+    return path ? row[path[1]]?.[path[2]] : row[column];
+  };
+  // A JSON string compared with a jsonb value compares as JSON (key order ignored).
+  const canonical = (value: unknown): unknown => Array.isArray(value) ? value.map(canonical)
+    : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, canonical(v)]))
+    : value;
+  const equals = (actual: unknown, expected: unknown) => {
+    if (typeof expected === 'string' && actual !== null && typeof actual === 'object') {
+      try { return JSON.stringify(canonical(actual)) === JSON.stringify(canonical(JSON.parse(expected))); } catch { return false; }
+    }
+    return actual === expected;
+  };
   function query() {
     const filters: ((row: Record<string, any>) => boolean)[] = [];
     let op: 'select' | 'insert' | 'update' = 'select';
@@ -15,9 +30,9 @@ vi.mock('@supabase/supabase-js', () => {
     let limit = Infinity;
     const run = () => {
       if (op === 'insert') {
-        const row = { id: `00000000-0000-0000-0000-${String(state.nextId++).padStart(12, '0')}`, results: {}, score: null, passed: null, perfect: null, started_at: new Date().toISOString(), finished_at: null, ...payload };
+        const row = { id: `00000000-0000-0000-0000-${String(state.nextId++).padStart(12, '0')}`, results: {}, lines: {}, score: null, passed: null, perfect: null, started_at: new Date().toISOString(), finished_at: null, ...payload };
         state.rows.push(row);
-        return [row];
+        return [structuredClone(row)];
       }
       const matched = state.rows.filter((row) => filters.every((f) => f(row)));
       if (op === 'update') for (const row of matched) Object.assign(row, structuredClone(payload));
@@ -27,8 +42,16 @@ vi.mock('@supabase/supabase-js', () => {
       select: () => builder,
       insert: (values: Record<string, any>) => { op = 'insert'; payload = values; return builder; },
       update: (values: Record<string, any>) => { op = 'update'; payload = values; return builder; },
-      eq: (column: string, value: unknown) => { filters.push((row) => row[column] === value); return builder; },
-      is: (column: string, value: unknown) => { filters.push((row) => (row[column] ?? null) === value); return builder; },
+      eq: (column: string, value: unknown) => { filters.push((row) => equals(read(row, column), value)); return builder; },
+      is: (column: string, value: unknown) => { filters.push((row) => (read(row, column) ?? null) === value); return builder; },
+      // Only the "a.op.value,b.op.value" form levelExams uses, with eq/is ops.
+      or: (expression: string) => {
+        const parts = expression.split(',').map((part) => /^(.+?)\.(eq|is)\.(.*)$/.exec(part)!);
+        filters.push((row) => parts.some(([, column, op, value]) => op === 'is'
+          ? (read(row, column) ?? null) === (value === 'null' ? null : value)
+          : equals(read(row, column), value)));
+        return builder;
+      },
       gte: () => builder,
       order: () => builder,
       limit: (n: number) => { limit = n; return builder; },
@@ -52,7 +75,7 @@ vi.mock('./practicePositions', () => {
   };
 });
 
-const { startRatingTest, gradePosition, examPositionViews, findExam, sessionSize } = await import('./levelExams');
+const { startRatingTest, gradePosition, examPositionViews, findExam, saveLine, sessionSize, withExamLock, lineOf } = await import('./levelExams');
 const { RATING_MAX, RATING_TEST_SIZE, tierOfSkill } = await import('$lib/journey/rating');
 
 describe('adaptive rating test', () => {
@@ -112,5 +135,58 @@ describe('rating test prior', () => {
       current = (await gradePosition(current, index, { passed: true, reason: 'checkmate', userMoves: 5 }))!;
     }
     expect(current.score).toBe(RATING_MAX);
+  });
+});
+
+describe('concurrent submits (first write wins)', () => {
+  const fail = { passed: false, reason: 'result_changed', userMoves: 3 } as const;
+  const pass = { passed: true, reason: 'checkmate', userMoves: 3 } as const;
+
+  it('grades a position once when two requests judged from the same snapshot race', async () => {
+    const { exam } = await startRatingTest({ userId: null, guestHash: 'c'.repeat(64) }, 1300);
+    // Both requests read the same exam (stored line empty) and judged different moves.
+    const [first, second] = await Promise.all([
+      gradePosition(exam, 0, fail, ['a1a2']),
+      gradePosition(exam, 0, pass, ['a1b1']),
+    ]);
+    expect([first, second].filter(Boolean)).toHaveLength(1);
+    const stored = await findExam(exam.id);
+    expect(stored!.results['0']).toEqual(first ? fail : pass);
+    // The loser can't overwrite it later either, even with the stale snapshot.
+    expect(await gradePosition(exam, 0, pass, ['a1b1'])).toBeNull();
+    expect((await findExam(exam.id))!.results['0']).toEqual(stored!.results['0']);
+    expect((await findExam(exam.id))!.positions).toHaveLength(2); // one next position dealt, not two
+  });
+
+  it('refuses a grade judged from a line that has moved on since', async () => {
+    const { exam } = await startRatingTest({ userId: null, guestHash: 'd'.repeat(64) }, 1300);
+    // Request A continued the position; request B (same snapshot) then tries to grade it.
+    const continued = await saveLine(exam, 0, ['a1a2', 'h1h2']);
+    expect(continued).not.toBeNull();
+    expect(await gradePosition(exam, 0, pass, ['a1b1'])).toBeNull();
+    // Judged from the new line, it's accepted.
+    const graded = await gradePosition(continued!, 0, fail, ['a1a2', 'h1h2', 'a2a3']);
+    expect(graded?.results['0']).toEqual(fail);
+  });
+
+  it('keeps only the first of two line saves from the same snapshot', async () => {
+    const { exam } = await startRatingTest({ userId: null, guestHash: 'e'.repeat(64) }, 1300);
+    const [first, second] = await Promise.all([saveLine(exam, 0, ['a1a2', 'h1h2']), saveLine(exam, 0, ['a1b1', 'h1g1'])]);
+    expect([first, second].filter(Boolean)).toHaveLength(1);
+    expect(lineOf((await findExam(exam.id))!, 0)).toEqual(first ? ['a1a2', 'h1h2'] : ['a1b1', 'h1g1']);
+  });
+
+  it('runs turns for one exam one at a time, in arrival order', async () => {
+    const events: string[] = [];
+    const slow = (name: string, ms: number) => withExamLock('exam-1', async () => {
+      events.push(`${name} start`);
+      await new Promise((resolve) => setTimeout(resolve, ms));
+      events.push(`${name} end`);
+      return name;
+    });
+    const failing = withExamLock('exam-1', async () => { throw new Error('boom'); });
+    const results = await Promise.allSettled([slow('a', 20), failing, slow('b', 1), withExamLock('exam-2', async () => 'other')]);
+    expect(results.map((r) => r.status)).toEqual(['fulfilled', 'rejected', 'fulfilled', 'fulfilled']);
+    expect(events).toEqual(['a start', 'a end', 'b start', 'b end']);
   });
 });

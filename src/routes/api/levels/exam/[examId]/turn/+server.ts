@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { examPositionViews, findExam, gradePosition, guestHash, lineOf, ownsExam, resultsArray, saveLine, sessionSize } from '$lib/server/levelExams';
+import { examPositionViews, findExam, gradePosition, guestHash, lineOf, ownsExam, resultsArray, saveLine, sessionSize, withExamLock } from '$lib/server/levelExams';
 import { checkLine } from '$lib/practice/line';
 import { lookupPracticeTablebase, prefetchPracticeTablebase } from '$lib/server/practiceTablebase';
 import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
@@ -45,10 +45,23 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   if (!Number.isInteger(index) || !Array.isArray(moves) || !moves.every((move) => typeof move === 'string')) {
     return json({ error: 'invalid_request' }, { status: 400 });
   }
+  // One turn per exam at a time: a second request (double submit, or every
+  // candidate move fired at once) is judged against the first one's outcome,
+  // so it gets out_of_sync or already_graded instead of a second grading.
+  return withExamLock(params.examId, () => takeTurn(body, index, moves as string[], params.examId, request, cookies));
+};
 
+async function takeTurn(
+  body: { resign?: unknown } | null,
+  index: number,
+  moves: string[],
+  examId: string,
+  request: Request,
+  cookies: Parameters<RequestHandler>[0]['cookies'],
+): Promise<Response> {
   let exam;
   try {
-    exam = await findExam(params.examId);
+    exam = await findExam(examId);
   } catch {
     return json({ error: 'exam_unavailable' }, { status: 503 });
   }
@@ -107,7 +120,13 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
     : turn.status === 'pass'
       ? { passed: true, reason: turn.reason, userMoves: turn.userMoves }
       : { passed: false, reason: turn.reason, userMoves: turn.userMoves, played: turn.played, alternatives: turn.alternatives };
-  const saved = await gradePosition(exam, index, result, line).catch(() => null);
+  const saved = await gradePosition(exam, index, result, line).catch((cause: unknown) => {
+    // A database or dealing error (e.g. no approved positions for the next
+    // tier) isn't "already graded": say so; nothing was recorded.
+    console.warn('[levels] exam grading failed:', cause instanceof Error ? cause.message : cause);
+    return undefined;
+  });
+  if (saved === undefined) return json({ error: 'exam_unavailable' }, { status: 503 });
   if (!saved) return json({ error: 'already_graded' }, { status: 409 });
 
   const results = resultsArray(saved);
@@ -123,4 +142,4 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
     next,
     rating: saved.kind === 'rating' && saved.finished_at ? saved.score : null,
   }, { headers: { 'cache-control': 'no-store' } });
-};
+}
