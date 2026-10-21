@@ -62,3 +62,33 @@ describe('bestMove for the losing side', () => {
     expect(['h5e5', 'h5d5', 'h5c5', 'h5b5', 'h5a5']).not.toContain(best!.uci);
   });
 });
+
+describe('bestMove for the losing side: no exchange sacrifices either', () => {
+  it('does not put the rook where a pawn takes it, even if the king takes back (Vancura Rd6?? cxd6)', () => {
+    // White Kb5 + Pc5 is winning; Black Ke7 + Rh6. Rd6 sits next to the pawn
+    // but cxd6 wins the rook for a pawn; Rc6 just hangs to the king.
+    const fen = '8/4k3/7r/1KP5/8/8/8/8 b - - 0 1';
+    const moves = new Chess(fen).moves({ verbose: true }).map((move) => ({ uci: move.from + move.to, category: 'win', dtz: 10 }));
+    const best = bestMove(fen, { category: 'loss', dtz: -10, moves });
+    expect(best).not.toBeNull();
+    expect(['h6d6', 'h6c6']).not.toContain(best!.uci);
+  });
+});
+
+describe('bestMove for the winning side: finish it, do not repeat', () => {
+  // White Kd6 + Pb7 + Rh1 against Kf7 + Rb1: every move still wins.
+  const fen = '8/1P3k2/3K4/8/8/8/8/1r5R w - - 0 1';
+  const allWin = { category: 'win', dtz: 10, moves: new Chess(fen).moves({ verbose: true }).map((move) => ({ uci: move.from + move.to + (move.promotion ?? ''), category: 'loss', dtz: -10 })) } as TablebaseLookup;
+
+  it('queens even when the rook can take the new queen, if the tablebase says it still wins', () => {
+    expect(bestMove(fen, allWin)?.uci).toBe('b7b8q');
+  });
+
+  it('avoids moves that go back to a position already played', () => {
+    const quiet = { ...allWin, moves: allWin.moves.filter((move) => ['h1h2', 'h1h3'].includes(move.uci)) };
+    const after = (uci: string) => { const game = new Chess(fen); game.move({ from: uci.slice(0, 2), to: uci.slice(2, 4) }); return game.fen().split(' ').slice(0, 2).join(' '); };
+    const first = bestMove(fen, quiet)!.uci;
+    const other = first === 'h1h2' ? 'h1h3' : 'h1h2';
+    expect(bestMove(fen, quiet, new Set([after(first)]))?.uci).toBe(other);
+  });
+});

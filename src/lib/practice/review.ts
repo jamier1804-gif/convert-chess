@@ -173,6 +173,14 @@ function boxIn(game: Chess, tb: TablebaseLookup): TablebaseMove | null {
   return scored.sort((a, b) => a.score - b.score)[0]?.move ?? null;
 }
 
+/** Placement and side to move after `uci`: what threefold repetition compares. */
+function positionKey(fen: string, uci: string): string {
+  const game = new Chess(fen);
+  return apply(game, uci) ? game.fen().split(' ').slice(0, 2).join(' ') : '';
+}
+
+const PIECE_VALUE: Record<string, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 100 };
+
 /** What a move does on the board, for ranking. */
 function moveFacts(fen: string, uci: string) {
   const game = new Chess(fen);
@@ -186,9 +194,15 @@ function moveFacts(fen: string, uci: string) {
     after.move(reply.san);
     return !after.moves({ verbose: true }).some((back) => back.to === reply.to && back.captured);
   });
+  // Can it win material outright: take a piece for free, or with something
+  // cheaper (a pawn taking a rook loses the exchange even if the king takes
+  // back, as in the Vancura playout's Rd6?? cxd6)?
+  const drops = loose || (!!move && game.moves({ verbose: true }).some((reply) =>
+    !!reply.captured && reply.captured !== 'p' && PIECE_VALUE[reply.piece] < PIECE_VALUE[reply.captured]));
   return {
     hangs,
     loose,
+    drops,
     mate: game.isCheckmate(),
     promotion: move?.promotion === 'q',
     underpromotion: !!move?.promotion && move.promotion !== 'q',
@@ -228,7 +242,7 @@ function chaseDistance(fen: string, uci: string): number {
  * take material, push the most advanced pawn, else the fastest king move).
  * With a loss, resist longest. Null if the tablebase has no moves.
  */
-export function bestMove(fen: string, tb: TablebaseLookup): TablebaseMove | null {
+export function bestMove(fen: string, tb: TablebaseLookup, seen: ReadonlySet<string> = new Set()): TablebaseMove | null {
   const scored = tb.moves.flatMap((move) => {
     const outcome = outcomeForMoveMaker(move.category);
     return outcome ? [{ move, outcome }] : [];
@@ -244,7 +258,7 @@ export function bestMove(fen: string, tb: TablebaseLookup): TablebaseMove | null
       // chase the most dangerous pawn (or the enemy king), and only then
       // hold out longest.
       const facts = moveFacts(fen, move.uci);
-      const loose = facts.loose ? 1e7 : 0;
+      const loose = facts.drops ? 1e7 : 0;
       if (facts.capture) return loose - 1e6;
       return loose + chaseDistance(fen, move.uci) * 1000 - dtz(move);
     }
@@ -256,13 +270,19 @@ export function bestMove(fen: string, tb: TablebaseLookup): TablebaseMove | null
     }
     const facts = moveFacts(fen, move.uci);
     if (facts.mate) return -4e6;
+    // Back to a position already on the board: shuffling checks into a
+    // threefold repetition turns a won playout into a draw by rule.
+    const repeats = seen.size && seen.has(positionKey(fen, move.uci)) ? 5e6 : 0;
+    // A promotion that keeps the win is how it's won, even when the new
+    // queen can be taken (the tablebase says it still wins); without this
+    // the winner checked forever instead of queening (N2, 21 Oct review).
+    if (facts.promotion) return repeats - 3e6;
     // Giving a piece away can be "faster" by DTZ (it resets the count) but
     // is never how anyone wins; only do it if nothing else wins.
     const hangs = facts.hangs ? 1e7 : 0;
-    if (facts.promotion) return hangs - 3e6;
-    if (facts.capture) return hangs - 2e6;
-    if (facts.pawn) return hangs - 1e6 - facts.advance * 1000 + dtz(move);
-    return hangs + dtz(move);
+    if (facts.capture) return hangs + repeats - 2e6;
+    if (facts.pawn) return hangs + repeats - 1e6 - facts.advance * 1000 + dtz(move);
+    return hangs + repeats + dtz(move);
   };
   const ranked = keeping.map((entry) => ({ move: entry.move, rank: rank(entry.move) }));
   return ranked.sort((a, b) => a.rank - b.rank)[0].move;
@@ -312,7 +332,8 @@ export async function buildReview(input: ReviewInput): Promise<PositionReview> {
   while (continuation.length < limit && !game.isGameOver()) {
     let tb: TablebaseLookup;
     try { tb = await input.lookup(game.fen()); } catch { break; }
-    const best = (await fastestMate(game, tb, input)) ?? bestMove(game.fen(), tb);
+    const seen = new Set([...game.history({ verbose: true }).map((played) => played.before), game.fen()].map((fen) => fen.split(' ').slice(0, 2).join(' ')));
+    const best = (await fastestMate(game, tb, input)) ?? bestMove(game.fen(), tb, seen);
     if (!best) break;
     const byLearner = game.turn() === learner;
     const move = apply(game, best.uci);
