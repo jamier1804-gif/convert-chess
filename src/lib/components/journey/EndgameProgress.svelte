@@ -1,6 +1,6 @@
 <script lang="ts">
   // The player's standing at a glance: estimated endgame Elo (with how sure
-  // we are and how it moved this week), where that sits on the 800 → 1800+
+  // we are and how it moved this week), where that sits on the 800 → 2000+
   // ladder (tiers they've fully mastered lit up), what they've completed,
   // the rating test, and the one next step.
   import Icon from '$lib/components/Icon.svelte';
@@ -17,7 +17,10 @@
   /** Tiers whose every course is mastered. */
   export let clearedTiers: number[] = [];
 
-  const LADDER_TOP = 1800;
+  // One segment per tier, 1000 to 2000+ (each tier's band is the 200 below it).
+  const LADDER_TIERS = [1000, 1200, 1400, 1600, 1800, 2000];
+  const LADDER_TICKS = [800, ...LADDER_TIERS];
+  const LADDER_TOP = LADDER_TIERS.at(-1)!;
   const pct = (elo: number) => Math.max(0, Math.min(100, ((elo - ESTIMATE_FLOOR) / (LADDER_TOP - ESTIMATE_FLOOR)) * 100));
   const fmt = (n: number) => n.toLocaleString('en-GB');
   $: markerPct = estimate ? pct(estimate.elo) : 0;
@@ -61,7 +64,7 @@
 
     <div class="ladder" aria-hidden={!estimate}>
       <div class="track">
-        {#each [1000, 1200, 1400, 1600, 1800] as level, i (level)}
+        {#each LADDER_TIERS as level, i (level)}
           {@const fill = estimate && ready ? Math.max(0, Math.min(1, (estimate.elo - (ESTIMATE_FLOOR + i * 200)) / 200)) : 0}
           <span class="segment" class:cleared={clearedTiers.includes(level)} title={clearedTiers.includes(level) ? `${level} tier mastered` : undefined}><i style:width={`${Math.round(fill * 100)}%`}></i></span>
         {/each}
@@ -70,8 +73,8 @@
         {/if}
       </div>
       <div class="ticks">
-        {#each [800, 1000, 1200, 1400, 1600, 1800] as tick, i (tick)}
-          <span style:left={`${i * 20}%`}>{tick === 1800 ? '1800+' : tick}</span>
+        {#each LADDER_TICKS as tick, i (tick)}
+          <span style:left={`${(i * 100) / LADDER_TIERS.length}%`}>{tick === LADDER_TOP ? `${tick}+` : tick}</span>
         {/each}
       </div>
     </div>
@@ -107,7 +110,7 @@
   .source { min-height: 1.2em; color: #9a978f; font-size: .8rem; line-height: 1.4; }
 
   .ladder { margin-top: 22px; }
-  .track { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; height: 12px; }
+  .track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; height: 12px; }
   .segment { position: relative; overflow: hidden; border-radius: 3px; background: #27272a; }
   .segment:first-child { border-radius: 999px 3px 3px 999px; }
   .segment:last-of-type { border-radius: 3px 999px 999px 3px; }

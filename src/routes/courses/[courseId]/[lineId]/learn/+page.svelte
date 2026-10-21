@@ -496,6 +496,7 @@
   $: learnComplete = !!journeySkill && skillLessonsDone >= journeySkill.skill.lessons.length;
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
   $: journeyHref = journeySkill ? `/#chapter-${journeySkill.level.id}` : '/';
+  $: showTrackCrumb = data.trackTitle.trim().toLowerCase() !== data.course.title.trim().toLowerCase();
   // Where this screen sits: an example within a multi-position lesson, or a
   // lesson within its skill. Nothing when it is the only one.
   $: lessonPositionLabel = line?.sequenceCount && line.sequenceCount > 1
@@ -722,12 +723,13 @@
       },
       {
         '@type': 'BreadcrumbList',
+        // A track named like its only course (Expert Endgames) gets one crumb, not two.
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Interactive chess endgame lessons', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: data.trackTitle, item: SITE_URL },
-          { '@type': 'ListItem', position: 3, name: data.course.title, item: `${SITE_URL}/courses/${data.course.id}` },
-          { '@type': 'ListItem', position: 4, name: data.lesson.title, item: canonicalUrl },
-        ],
+          { name: 'Interactive chess endgame lessons', item: SITE_URL },
+          ...(showTrackCrumb ? [{ name: data.trackTitle, item: SITE_URL }] : []),
+          { name: data.course.title, item: `${SITE_URL}/courses/${data.course.id}` },
+          { name: data.lesson.title, item: canonicalUrl },
+        ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
       },
     ],
   }).replace(/</g, '\\u003c');
@@ -971,8 +973,10 @@
   <nav class="lesson-breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Chess endgame lessons</a>
     <span aria-hidden="true">›</span>
-    <a href="/">{data.trackTitle}</a>
-    <span aria-hidden="true">›</span>
+    {#if showTrackCrumb}
+      <a href="/">{data.trackTitle}</a>
+      <span aria-hidden="true">›</span>
+    {/if}
     <a href={`/courses/${data.course.id}`}>{data.course.title}</a>
     <span aria-hidden="true">›</span>
     <span aria-current="page">{data.lesson.title}</span>
