@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingPrior, testableTiers, RATING_MAX } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingPrior, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -52,5 +52,87 @@ describe('the top of the scale', () => {
     expect(RATING_MAX).toBe(2100);
     const allSolved = Array.from({ length: 10 }, () => ({ skillId: 'queen-vs-rook', passed: true }));
     expect(rateTest(allSolved, ratingPrior(2400)).rating).toBe(RATING_MAX);
+  });
+});
+
+// Plays a whole adaptive test the way the server does (levelExams
+// nextRatingPosition): fit the results so far against TEST_PRIOR, then deal
+// from nextTestSlot with the staircase step from the last answer.
+function simulate(start: number, answer: (item: number, tier: number) => boolean, random: () => number = () => 0) {
+  const graded: { skillId: string; passed: boolean }[] = [];
+  const tiers: number[] = [];
+  let slot = nextTestSlot(start, [], random);
+  for (let item = 0; item < 10; item++) {
+    const passed = answer(item, slot.tier);
+    graded.push({ skillId: slot.skillId, passed });
+    tiers.push(slot.tier);
+    const fit = fitRating(graded.map((g) => ({ difficulty: difficultyOf(tierOfSkill(g.skillId)!), passed: g.passed, weight: 1 })), TEST_PRIOR);
+    slot = nextTestSlot(fit.rating, graded.map((g) => g.skillId), random, undefined, { tier: slot.tier, passed });
+  }
+  return { rating: rateTest(graded, TEST_PRIOR).rating, tiers };
+}
+
+describe('staircase dealing (one miss costs the same wherever it falls)', () => {
+  it('steps up a tier after a pass and down a tier after a miss', () => {
+    // The fit alone says 1000 here, but a pass at 1400 deals at least 1600.
+    expect(nextTestSlot(900, [], () => 0, undefined, { tier: 1400, passed: true }).tier).toBe(1600);
+    expect(nextTestSlot(1900, [], () => 0, undefined, { tier: 1600, passed: false }).tier).toBe(1400);
+    // The fit can still move further than one tier.
+    expect(nextTestSlot(1900, [], () => 0, undefined, { tier: 1200, passed: true }).tier).toBe(2000);
+    // Clamped to the tested tiers.
+    expect(nextTestSlot(900, [], () => 0, undefined, { tier: 1000, passed: false }).tier).toBe(1000);
+    expect(nextTestSlot(2400, [], () => 0, undefined, { tier: 2000, passed: true }).tier).toBe(2000);
+  });
+
+  // Magnus's simulation cases (21 Oct review, from a 960 and a 1090 start).
+  for (const start of [960, 1090]) {
+    it(`scores 9/10 at about 1960–2020 wherever the miss falls (start ${start})`, () => {
+      const last = simulate(start, (item) => item !== 9).rating;
+      for (let miss = 0; miss < 10; miss++) {
+        const run = simulate(start, (item) => item !== miss);
+        expect(run.rating, `miss at item ${miss + 1}`).toBeGreaterThanOrEqual(1950);
+        expect(run.rating, `miss at item ${miss + 1}`).toBeLessThanOrEqual(2030);
+        expect(Math.abs(run.rating - last), `miss at item ${miss + 1}`).toBeLessThanOrEqual(100);
+        expect(run.tiers, `miss at item ${miss + 1} still reaches the 2000+ tier`).toContain(2000);
+      }
+    });
+
+    it(`scores a strong run with a miss on item 1 far above a run that gave up 7 (start ${start})`, () => {
+      const missFirst = simulate(start, (item) => item !== 0);
+      expect(missFirst.rating).toBeGreaterThanOrEqual(1950); // was 1350 from 960
+      const threeThenGiveUp = simulate(start, (item) => item < 3);
+      expect(threeThenGiveUp.rating).toBeLessThanOrEqual(1150); // was 1470
+      expect(missFirst.rating).toBeGreaterThan(threeThenGiveUp.rating);
+    });
+
+    it(`deals 2000+ positions to a perfect run, which reaches the top (start ${start})`, () => {
+      const perfect = simulate(start, () => true);
+      expect(perfect.rating).toBe(RATING_MAX);
+      expect(perfect.tiers.slice(-5).every((tier) => tier === 2000)).toBe(true);
+    });
+  }
+
+  it('is still accurate for noisy players of known strength', () => {
+    let seed = 12345;
+    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2 ** 31) / 2 ** 31);
+    for (const truth of [1000, 1400, 1800]) {
+      const runs = Array.from({ length: 400 }, () => simulate(1400, (_, tier) => rand() < 1 / (1 + 10 ** ((difficultyOf(tier as 1000) - truth) / 200)), rand).rating);
+      const mean = runs.reduce((a, b) => a + b, 0) / runs.length;
+      expect(Math.abs(mean - truth), `true ${truth}, mean ${mean}`).toBeLessThan(60);
+    }
+  });
+
+  it('scores more solves higher than far fewer, for every miss pattern', () => {
+    const byPasses = new Map<number, number[]>();
+    for (let mask = 0; mask < 1024; mask++) {
+      const passes = [...Array(10)].filter((_, i) => mask & (1 << i)).length;
+      const { rating } = simulate(960, (item) => !!(mask & (1 << item)));
+      byPasses.set(passes, [...(byPasses.get(passes) ?? []), rating]);
+    }
+    const range = (n: number) => ({ min: Math.min(...byPasses.get(n)!), max: Math.max(...byPasses.get(n)!) });
+    // Before: 9 solved could score 1350 while 3 solved scored 1470.
+    expect(range(9).min).toBeGreaterThan(range(8).max - 100);
+    expect(range(9).min).toBeGreaterThan(range(3).max);
+    expect(range(8).min).toBeGreaterThan(range(3).max);
   });
 });

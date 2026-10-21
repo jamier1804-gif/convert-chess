@@ -3843,7 +3843,7 @@
           "acceptedMoves": [
             "c5c1"
           ],
-          "coachText": "White’s king heads for g6.\n\nBring your rook back to check from far away.\n\nPlay Rc1.",
+          "coachText": "White’s king has reached g6.\n\nBring your rook back to check from far away.\n\nPlay Rc1.",
           "visuals": {
             "arrows": [
               {
@@ -4726,7 +4726,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You won the rook.\n\nIn the Philidor position, the side to move loses: if it is your move, pass it back with a queen triangle.\n\nOnce the rook leaves its king, look for a check that also attacks it.",
+      "completionText": "You won the rook.\n\nIn the Philidor position, Black to move loses the rook: if it is your move, pass it back with a queen triangle.\n\nOnce the rook leaves its king, look for a check that also attacks it.",
       "sequenceId": "qvr-1",
       "sequenceIndex": 2,
       "sequenceCount": 4,
@@ -5153,7 +5153,7 @@
       "id": "qvr-4",
       "name": "Queen against Rook",
       "techniqueSummary": "Queen against rook: reach the Philidor position, hand the move to Black with a queen triangle, and the rook has to leave its king and gets forked.",
-      "distinctnessNote": "Real game: Svidler–Howell, Amsterdam 2010. Svidler brings his king up, lets the rook come back next to its king, and uses the triangle Qd5+, Qh1+, Qh5 to reach the Philidor position with Black to move.",
+      "distinctnessNote": "Real game: Svidler–Howell, Amsterdam 2010. Svidler brings his king up, lets the rook come back next to its king, and uses the triangle Qd5+, Qh1+, Qh5 to reach the Philidor position with Black to move. After the resignation the scene plays on until the rook falls (Qh1+, Qg1+, Qxa7).",
       "startFen": "8/6k1/4K2r/8/4Q3/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -5634,7 +5634,7 @@
             "h5c5",
             "h5b5"
           ],
-          "coachText": "Zugzwang did its job: the rook left its king and went to a7.\n\nCheck from d5.\n\nPlay Qd5+.",
+          "coachText": "Zugzwang did its job: the rook left its king and went to a7.\n\nCheck from d5. Howell resigned after this move; play on to see why.\n\nPlay Qd5+.",
           "visuals": {
             "arrows": [
               {
@@ -5651,10 +5651,163 @@
             ],
             "note": "Red is the rook, far from its king."
           }
+        },
+        {
+          "ply": 20,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6k1/r7/5K2/3Q4/8/8/8/8 b - - 19 10",
+          "fenAfter": "7k/r7/5K2/3Q4/8/8/8/8 w - - 20 11"
+        },
+        {
+          "ply": 21,
+          "mover": "white",
+          "moveSan": "Qh1+",
+          "moveUci": "d5h1",
+          "fenBefore": "7k/r7/5K2/3Q4/8/8/8/8 w - - 20 11",
+          "fenAfter": "7k/r7/5K2/8/8/8/8/7Q b - - 21 11",
+          "acceptedMoves": [
+            "f6g6",
+            "f6g5",
+            "f6f5",
+            "f6e5",
+            "f6e6",
+            "d5c6",
+            "d5d6",
+            "d5d8",
+            "d5e6",
+            "d5e5",
+            "d5g5",
+            "d5h5",
+            "d5e4",
+            "d5f3",
+            "d5g2",
+            "d5h1",
+            "d5d4",
+            "d5d3",
+            "d5d2",
+            "d5d1",
+            "d5c4",
+            "d5b3",
+            "d5c5",
+            "d5b5"
+          ],
+          "coachText": "Black’s king went to h8.\n\nCheck along the h-file again.\n\nPlay Qh1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "h1",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 22,
+          "mover": "black",
+          "moveSan": "Kg8",
+          "moveUci": "h8g8",
+          "fenBefore": "7k/r7/5K2/8/8/8/8/7Q b - - 21 11",
+          "fenAfter": "6k1/r7/5K2/8/8/8/8/7Q w - - 22 12"
+        },
+        {
+          "ply": 23,
+          "mover": "white",
+          "moveSan": "Qg1+",
+          "moveUci": "h1g1",
+          "fenBefore": "6k1/r7/5K2/8/8/8/8/7Q w - - 22 12",
+          "fenAfter": "6k1/r7/5K2/8/8/8/8/6Q1 b - - 23 12",
+          "acceptedMoves": [
+            "f6g6",
+            "f6g5",
+            "f6f5",
+            "f6e5",
+            "f6e6",
+            "h1g2",
+            "h1e4",
+            "h1d5",
+            "h1c6",
+            "h1h2",
+            "h1h3",
+            "h1h4",
+            "h1h5",
+            "h1g1",
+            "h1e1",
+            "h1d1",
+            "h1c1",
+            "h1b1"
+          ],
+          "coachText": "Black’s king went back to g8.\n\nCheck from g1, on the same diagonal as the rook on a7.\n\nPlay Qg1+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h1",
+                "to": "g1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a7",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the rook, on the queen’s diagonal from g1."
+          }
+        },
+        {
+          "ply": 24,
+          "mover": "black",
+          "moveSan": "Kh8",
+          "moveUci": "g8h8",
+          "fenBefore": "6k1/r7/5K2/8/8/8/8/6Q1 b - - 23 12",
+          "fenAfter": "7k/r7/5K2/8/8/8/8/6Q1 w - - 24 13"
+        },
+        {
+          "ply": 25,
+          "mover": "white",
+          "moveSan": "Qxa7",
+          "moveUci": "g1a7",
+          "fenBefore": "7k/r7/5K2/8/8/8/8/6Q1 w - - 24 13",
+          "fenAfter": "7k/Q7/5K2/8/8/8/8/8 b - - 0 13",
+          "acceptedMoves": [
+            "f6f5",
+            "f6e5",
+            "f6e6",
+            "g1f2",
+            "g1e3",
+            "g1d4",
+            "g1c5",
+            "g1b6",
+            "g1a7",
+            "g1g2",
+            "g1g3",
+            "g1g4",
+            "g1g5",
+            "g1h2",
+            "g1h1",
+            "g1f1",
+            "g1e1",
+            "g1d1",
+            "g1c1",
+            "g1b1"
+          ],
+          "coachText": "Black’s king went to h8.\n\nNothing guards the rook on a7. Take it.\n\nPlay Qxa7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g1",
+                "to": "a7",
+                "color": "green"
+              }
+            ]
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Howell resigned here: whatever Black plays, the rook is lost within three moves.\n\nSvidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.",
+      "completionText": "You won the rook.\n\nHowell resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.\n\nSvidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.",
       "sequenceId": "qvr-1",
       "sequenceIndex": 4,
       "sequenceCount": 4,

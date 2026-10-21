@@ -128,7 +128,7 @@ const guides: Record<string, PublicLessonGuide> = {
     keyIdeas: ['Against a rook’s pawn, attack it from the side.', 'With the pawn on the seventh, keep your king where it covers the corner.', 'King to the short side, rook to the long side.'],
   },
   'expert-endgames/qvr-1': {
-    overview: 'A queen beats a rook, but only with precise technique. In the Philidor position the rook shelters next to its king, and whoever has to move is worse off. The attacker passes the move back with a queen triangle; then the rook has to leave its king, and a series of checks ends in a fork.',
+    overview: 'A queen beats a rook, but only with precise technique. In the Philidor position the rook shelters next to its king, and with Black to move the rook has to leave it. The attacker passes the move back with a queen triangle; then the rook has to leave its king, and a series of checks ends in a fork.',
     keyIdeas: ['Never let the rook skewer your king and queen.', 'Use a queen triangle to hand the move to the defender.', 'Once the rook leaves its king, look for a check that forks.'],
   },
 };

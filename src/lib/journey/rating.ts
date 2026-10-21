@@ -106,20 +106,41 @@ export function capRating(rating: number, results: readonly RatedResult[]): numb
 
 export interface TestSlot { tier: LevelId; skillId: string; theme: PracticeThemeId }
 
+/** The last graded position of a test: the tier it came from and whether it was solved. */
+export interface PreviousAnswer { tier: LevelId; passed: boolean }
+
 /**
  * The next position for the adaptive test: the tier whose difficulty is
  * nearest the current rating (so every position is informative), then a
  * skill from that tier the player hasn't had yet in this test, so the test
  * covers as many techniques as it can. `random` breaks ties.
+ *
+ * With `previous`, the tier also follows a staircase: after a pass the next
+ * position is at least one tier harder, after a miss at least one tier
+ * easier (within the tested tiers). Without it, an early miss pulls the
+ * rating down and the test keeps dealing easy positions whose passes barely
+ * move it, so the score depended on where a miss fell (a miss at item 1 of
+ * 10 scored 1350, the same miss at item 10 scored 2010). With it, one miss
+ * costs about the same wherever it falls, and a strong run always reaches
+ * the hardest tier.
  */
 export function nextTestSlot(
   currentRating: number,
   usedSkills: readonly string[],
   random: () => number = Math.random,
   levels: readonly Level[] = LEVELS,
+  previous?: PreviousAnswer | null,
 ): TestSlot {
   const tiers = testableTiers(levels);
-  const tier = [...tiers].sort((a, b) => Math.abs(difficultyOf(a.id) - currentRating) - Math.abs(difficultyOf(b.id) - currentRating))[0];
+  const nearest = [...tiers].sort((a, b) => Math.abs(difficultyOf(a.id) - currentRating) - Math.abs(difficultyOf(b.id) - currentRating))[0];
+  let index = tiers.indexOf(nearest);
+  const last = previous ? tiers.findIndex((level) => level.id === previous.tier) : -1;
+  if (previous && last >= 0) {
+    index = previous.passed
+      ? Math.max(index, Math.min(tiers.length - 1, last + 1))
+      : Math.min(index, Math.max(0, last - 1));
+  }
+  const tier = tiers[index];
   const skills = tier.skills.filter((skill) => skill.examTheme);
   const uses = (id: string) => usedSkills.filter((used) => used === id).length;
   const fewest = Math.min(...skills.map((skill) => uses(skill.id)));

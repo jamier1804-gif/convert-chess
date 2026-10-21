@@ -120,7 +120,7 @@ export const qvrScenes = [
     },
     completionText: paragraphs(
       'You won the rook.',
-      'In the Philidor position, the side to move loses: if it is your move, pass it back with a queen triangle.',
+      'In the Philidor position, Black to move loses the rook: if it is your move, pass it back with a queen triangle.',
       'Once the rook leaves its king, look for a check that also attacks it.',
     ),
   },
@@ -163,9 +163,12 @@ export const qvrScenes = [
   {
     id: 'qvr-4',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Svidler–Howell, Amsterdam 2010. Svidler brings his king up, lets the rook come back next to its king, and uses the triangle Qd5+, Qh1+, Qh5 to reach the Philidor position with Black to move.',
+    distinctnessNote: 'Real game: Svidler–Howell, Amsterdam 2010. Svidler brings his king up, lets the rook come back next to its king, and uses the triangle Qd5+, Qh1+, Qh5 to reach the Philidor position with Black to move. After the resignation the scene plays on until the rook falls (Qh1+, Qg1+, Qxa7).',
     startFen: SVIDLER_HOWELL,
-    moves: ['e6e7', 'h6g6', 'e4d4', 'g7g8', 'd4e5', 'g6g1', 'e5d5', 'g8h7', 'd5d3', 'h7g8', 'e7f6', 'g1g7', 'd3d5', 'g8h7', 'd5h1', 'h7g8', 'h1h5', 'g7a7', 'h5d5'],
+    // The game ends at 107.Qd5+ (Black resigned); the scene plays on to show
+    // why: 107...Kh8 108.Qh1+ Kg8 109.Qg1+ Kh8 110.Qxa7, the most stubborn
+    // defence and the fastest win of the rook (tablebase).
+    moves: ['e6e7', 'h6g6', 'e4d4', 'g7g8', 'd4e5', 'g6g1', 'e5d5', 'g8h7', 'd5d3', 'h7g8', 'e7f6', 'g1g7', 'd3d5', 'g8h7', 'd5h1', 'h7g8', 'h1h5', 'g7a7', 'h5d5', 'g8h8', 'd5h1', 'h8g8', 'h1g1', 'g8h8', 'g1a7'],
     coachText: {
       1: paragraphs(
         'A real game: Svidler against Howell, Amsterdam 2010. You are White.',
@@ -191,9 +194,12 @@ export const qvrScenes = [
       ),
       19: paragraphs(
         'Zugzwang did its job: the rook left its king and went to a7.',
-        'Check from d5.',
+        'Check from d5. Howell resigned after this move; play on to see why.',
         'Play Qd5+.',
       ),
+      21: paragraphs('Black’s king went to h8.', 'Check along the h-file again.', 'Play Qh1+.'),
+      23: paragraphs('Black’s king went back to g8.', 'Check from g1, on the same diagonal as the rook on a7.', 'Play Qg1+.'),
+      25: paragraphs('Black’s king went to h8.', 'Nothing guards the rook on a7. Take it.', 'Play Qxa7.'),
     },
     visuals: {
       1: go('e6', 'e7'),
@@ -206,9 +212,13 @@ export const qvrScenes = [
       15: go('d5', 'h1'),
       17: go('h1', 'h5', { squares: [sq('g7', 'red')], note: 'Red is the rook, which now has to move.' }),
       19: go('h5', 'd5', { squares: [sq('a7', 'red')], note: 'Red is the rook, far from its king.' }),
+      21: go('d5', 'h1'),
+      23: go('h1', 'g1', { squares: [sq('a7', 'red')], note: 'Red is the rook, on the queen’s diagonal from g1.' }),
+      25: go('g1', 'a7'),
     },
     completionText: paragraphs(
-      'Howell resigned here: whatever Black plays, the rook is lost within three moves.',
+      'You won the rook.',
+      'Howell resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.',
       'Svidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.',
     ),
   },

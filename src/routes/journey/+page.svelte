@@ -53,6 +53,9 @@
     'rook-activity': 'A passive rook is often a lost rook. Learn which pawn files let the back-rank defender hold, and how the rook belongs behind the pawn when it reaches the seventh.',
     'corresponding-squares': 'The hardest king-and-pawn endings come down to mutual zugzwang. Map the squares that answer each other, keep access to yours, and make the enemy king step onto his first.',
     'queen-vs-pawn-draws': 'Queen against a pawn usually wins—except against the rook pawn and the bishop pawn. Learn when stalemate saves the defender and how a nearby king breaks the trick.',
+    'bn-mate': 'The hardest basic mate: bishop and knight against a lone king. You can only force mate in a corner your bishop controls, so learn to wall the king in, walk it to the right corner, and dodge the stalemate in the wrong one.',
+    vancura: 'A pawn up in a rook ending is not always winning. Learn the Vancura defence, attacking the pawn from the side, and why the short side and long side decide whether you hold.',
+    'queen-vs-rook': 'A queen beats a rook, but only with exact technique. Reach the Philidor position, hand the move back with a queen triangle, and find the skewers and forks that win the rook.',
   };
 
   function readLocal() {
@@ -91,7 +94,7 @@
   $: journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel, canOpenLesson });
   // Where the player actually is: the level of their next step. Tabs follow it
   // as progress loads, until the player picks a tab themselves.
-  $: currentLevel = Math.max(1000, Math.min(journey.next.kind === 'graduated' ? journey.focusLevel : journey.next.levelId, 1800));
+  $: currentLevel = Math.max(1000, Math.min(journey.next.kind === 'graduated' ? journey.focusLevel : journey.next.levelId, 2000));
   let pickedTier = false;
   $: if (!pickedTier) selectedLevel = currentLevel;
   $: selectedChapter = journey.chapters.find((chapter) => chapter.level.id === selectedLevel) ?? null;
@@ -111,13 +114,15 @@
   // The navbar's estimate on other pages reads the latest one from here.
   $: if (progressReady && estimate) recordEstimate(estimate.elo);
   $: showProgress = hasProgress || !!estimate;
-  // The 2000+ chapter has no lessons yet, so it is folded into the 1800+ tab.
+  // One tab per tier with lessons, including Expert Technique (2000+), so
+  // lesson pages' /#chapter-2000 links land on it.
   const TIERS = [
     { id: 1000, label: '1000 Elo' },
     { id: 1200, label: '1200 Elo' },
     { id: 1400, label: '1400 Elo' },
     { id: 1600, label: '1600 Elo' },
-    { id: 1800, label: '1800+ Elo' },
+    { id: 1800, label: '1800 Elo' },
+    { id: 2000, label: '2000+ Elo' },
   ];
 
   function describeNext(j: Journey): { title: string; level: string; href: string; boss: boolean } | null {

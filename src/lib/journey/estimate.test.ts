@@ -92,6 +92,29 @@ describe('estimate history and what-ifs', () => {
     expect(historyChange(history.slice(0, 1), new Date('2026-10-18T00:00:00Z'))).toBeNull();
   });
 
+  it('shows no weekly change without a point from before the week (no first-day fallback)', () => {
+    // Magnus 21 Oct: a practice-only first day (1220, self-report anchored) four
+    // days ago, then a test today taking the estimate 960 -> 1090. "This week"
+    // said ▼130 while the result screen said ▲130.
+    const history = [
+      { date: '2026-10-17', elo: 1220, margin: 200, tested: false, fromRating: true },
+      { date: '2026-10-20', elo: 960, margin: 90, tested: true, fromRating: false },
+      { date: '2026-10-21', elo: 1090, margin: 80, tested: true, fromRating: false },
+    ];
+    expect(historyChange(history, new Date('2026-10-21T12:00:00Z'), 7)).toBeNull();
+    expect(historyChange(history, new Date('2026-10-21T12:00:00Z'), 30)).toBeNull();
+  });
+
+  it('does not compare a self-reported guess with a measured estimate', () => {
+    const history = [
+      { date: '2026-10-01', elo: 1500, margin: 250, tested: false, fromRating: true },
+      { date: '2026-10-21', elo: 1090, margin: 80, tested: true, fromRating: false },
+    ];
+    expect(historyChange(history, new Date('2026-10-21T12:00:00Z'), 7)).toBeNull();
+    // Both measured: the change shows.
+    expect(historyChange([{ ...history[0], fromRating: false }, history[1]], new Date('2026-10-21T12:00:00Z'), 7)).toBe(-410);
+  });
+
   it('ranks the skills that would raise the estimate most', () => {
     const evidence = [day(1, 'queen-mate', true), day(1, 'rook-mate', true), day(2, 'square', true), day(2, 'opposition', false)];
     const gains = eloGains({ evidence, exams: noExams, ratingValue: null }, ['queen-mate', 'opposition', 'lucena']);

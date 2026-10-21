@@ -13,7 +13,7 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import type { RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -179,6 +179,16 @@ export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
   return rateTest(graded, TEST_PRIOR).rating;
 }
 
+/** The latest graded position of a rating test, which the staircase steps from. */
+export function previousAnswer(exam: Pick<ExamRow, 'positions'>, results: Record<string, ExamPositionResult>): PreviousAnswer | null {
+  for (let index = exam.positions.length - 1; index >= 0; index--) {
+    const result = results[String(index)];
+    const tier = tierOfSkill(exam.positions[index].skillId);
+    if (result && tier) return { tier, passed: result.passed };
+  }
+  return null;
+}
+
 /** The next position for an unfinished rating test, chosen from its results so far. */
 async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: { id: string; skillId: string }; row: PracticePositionRow }> {
   const graded = exam.positions.flatMap((position, index) => {
@@ -187,7 +197,7 @@ async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPos
     return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
   });
   const current = fitRating(graded, TEST_PRIOR).rating;
-  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId));
+  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId), Math.random, undefined, previousAnswer(exam, results));
   const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await recentlySeen(owner, 3));
   return { position: { id: row.id, skillId: slot.skillId }, row };
 }
@@ -243,11 +253,44 @@ export const sessionSize = (exam: Pick<ExamRow, 'kind' | 'positions'>) => exam.k
 /** The moves the server has accepted so far in one position. */
 export const lineOf = (exam: Pick<ExamRow, 'lines'>, index: number): string[] => exam.lines?.[String(index)] ?? [];
 
-/** Store the line for an ungraded position. Returns the updated exam, or null if it was finished meanwhile. */
+// Concurrent turns on one exam (a double submit, or a script firing every
+// candidate move at once) must not both be judged against the same stored
+// line: the last write used to win, so a fail could be overwritten by a pass.
+// Two guards make the first write win:
+//  1. withExamLock runs a turn's read-judge-write for one exam at a time in
+//     this process, so the second request sees the first one's line or result
+//     (and gets out_of_sync / already_graded).
+//  2. Every write is a compare-and-set on the state it was judged from: the
+//     position's stored line, and (when grading) the whole results object.
+//     If another instance or request changed it meanwhile, nothing is written.
+const examLocks = new Map<string, Promise<unknown>>();
+
+export async function withExamLock<T>(examId: string, work: () => Promise<T>): Promise<T> {
+  const previous = examLocks.get(examId) ?? Promise.resolve();
+  const run = previous.catch(() => undefined).then(work);
+  const tail = run.catch(() => undefined);
+  examLocks.set(examId, tail);
+  try {
+    return await run;
+  } finally {
+    if (examLocks.get(examId) === tail) examLocks.delete(examId);
+  }
+}
+
+// Supabase filters for "line `index` is still exactly `stored`". A position
+// with no moves yet has no key (or, in older rows, an empty array).
+interface FilterBuilder<Q> { eq(column: string, value: unknown): Q; or(filters: string): Q; is(column: string, value: null): Q }
+function lineUnchanged<Q extends FilterBuilder<Q>>(query: Q, index: number, stored: string[]): Q {
+  const column = `lines->"${index}"`;
+  return stored.length ? query.eq(column, JSON.stringify(stored)) : query.or(`${column}.is.null,${column}.eq.[]`);
+}
+
+/** Store the line for an ungraded position. Returns the updated exam, or null if it was finished or changed meanwhile. */
 export async function saveLine(exam: ExamRow, index: number, line: string[]): Promise<ExamRow | null> {
   if (exam.finished_at || exam.results[String(index)]) return null;
-  const saved = await db.from('level_exams').update({ lines: { ...exam.lines, [String(index)]: line } })
-    .eq('id', exam.id).is('finished_at', null).select('*').maybeSingle<ExamRow>();
+  const query = db.from('level_exams').update({ lines: { ...exam.lines, [String(index)]: line } })
+    .eq('id', exam.id).is('finished_at', null).is(`results->"${index}"`, null);
+  const saved = await lineUnchanged(query, index, lineOf(exam, index)).select('*').maybeSingle<ExamRow>();
   if (saved.error) throw new Error(saved.error.message);
   if (!saved.data) {
     examCache.delete(exam.id);
@@ -259,7 +302,8 @@ export async function saveLine(exam: ExamRow, index: number, line: string[]): Pr
 
 /**
  * Record one position's result, with the line that ended it (kept for the
- * review). Returns the updated exam, or null if already graded.
+ * review). Returns the updated exam, or null if already graded (or changed
+ * by another request since `exam` was read: the first write wins).
  */
 export async function gradePosition(exam: ExamRow, index: number, result: ExamPositionResult, line?: string[]): Promise<ExamRow | null> {
   if (exam.finished_at || exam.results[String(index)]) return null;
@@ -289,8 +333,10 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
       : { ...lines, results };
   }
   // Unfinished exams only, so a finished result can never be rewritten.
-  const saved = await db.from('level_exams').update(update).eq('id', exam.id).is('finished_at', null)
-    .select('*').maybeSingle<ExamRow>();
+  // Only if nothing was graded and this line didn't move since `exam` was read.
+  const query = db.from('level_exams').update(update).eq('id', exam.id).is('finished_at', null)
+    .eq('results', JSON.stringify(exam.results ?? {}));
+  const saved = await lineUnchanged(query, index, lineOf(exam, index)).select('*').maybeSingle<ExamRow>();
   if (saved.error) throw new Error(saved.error.message);
   if (!saved.data) {
     examCache.delete(exam.id); // someone else changed it: re-read next time

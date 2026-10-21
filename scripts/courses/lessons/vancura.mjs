@@ -29,7 +29,7 @@ const VANCURA = 'R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1';
 const PAWN_ON_A7 = 'R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1';
 // An f-pawn: Black’s king must leave f8, to the short side (g/h) or the long side.
 const SHORT_SIDE = '2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1';
-// Portisch–Gracs, Hungarian Championship 1955, after White’s 5.Kd5.
+// Portisch–Gracs, Hungarian Championship 1955, after White’s 65.Kd5.
 const PORTISCH_GRACS = 'R7/6k1/P7/3K4/8/5r2/8/8 b - - 0 1';
 
 export const vancuraScenes = [
@@ -208,7 +208,7 @@ export const vancuraScenes = [
       ),
       3: paragraphs('White’s king came to f6, next to its pawn.', 'Attack the pawn.', 'Play Rc5.'),
       5: paragraphs('White’s rook checks, and your king is pushed further away.', 'Play Kd7.'),
-      7: paragraphs('White’s king heads for g6.', 'Bring your rook back to check from far away.', 'Play Rc1.'),
+      7: paragraphs('White’s king has reached g6.', 'Bring your rook back to check from far away.', 'Play Rc1.'),
       9: paragraphs('The pawn has advanced to f6.', 'Check.', 'Play Rg1+.'),
     },
     visuals: {
