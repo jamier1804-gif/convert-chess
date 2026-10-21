@@ -125,6 +125,8 @@ export interface EstimatePoint {
   margin: number;
   /** A rating test was taken that day. */
   tested: boolean;
+  /** The estimate still leaned on the self-reported rating (no test, little evidence). */
+  fromRating?: boolean;
 }
 
 /**
@@ -141,16 +143,27 @@ export function estimateHistory(inputs: EstimateInputs): EstimatePoint[] {
     const estimate = estimateEndgameElo({ ...inputs, evidence: upTo, tests });
     if (!estimate) return [];
     const tested = inputs.evidence.some((item) => item.source === 'rating' && item.at.slice(0, 10) === date);
-    return [{ date, elo: estimate.elo, margin: estimate.margin, tested }];
+    return [{ date, elo: estimate.elo, margin: estimate.margin, tested, fromRating: estimate.fromRating }];
   });
 }
 
-/** Change over the last `days` days: today's estimate against the last point before the window. */
+/**
+ * Change over the last `days` days: today's estimate against the last point
+ * from before the window. Null (shown as nothing) when there's no point that
+ * old: falling back to the first day made "this week" compare against a
+ * practice-only day leaning on the self-reported rating, so it said ▼130
+ * right after a test the result screen called ▲130. Also null when the
+ * baseline leaned on the self-reported rating and today's estimate doesn't:
+ * that compares a guess with a measurement.
+ */
 export function historyChange(history: readonly EstimatePoint[], now = new Date(), days = 7): number | null {
   if (history.length < 2) return null;
   const cutoff = new Date(now.getTime() - days * 86_400_000).toISOString().slice(0, 10);
-  const baseline = [...history].reverse().find((point) => point.date < cutoff) ?? history[0];
-  const change = history.at(-1)!.elo - baseline.elo;
+  const baseline = [...history].reverse().find((point) => point.date < cutoff);
+  const latest = history.at(-1)!;
+  if (!baseline || baseline === latest) return null;
+  if (baseline.fromRating && !latest.fromRating) return null;
+  const change = latest.elo - baseline.elo;
   return change === 0 ? null : change;
 }
 
