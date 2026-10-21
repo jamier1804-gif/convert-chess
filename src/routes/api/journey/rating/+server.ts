@@ -21,7 +21,9 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   let hash: string | null = null;
   if (!user) {
     hash = guestHash(cookies, true);
-    const used = await sessionsStartedToday({ userId: null, guestHash: hash }, 'rating').catch(() => 0);
+    // Fail closed: a database error used to count as "none used today".
+    const used = await sessionsStartedToday({ userId: null, guestHash: hash }, 'rating').catch(() => null);
+    if (used === null) return json({ error: 'rating_unavailable' }, { status: 503 });
     // The IP check stops a guest dodging the limit by clearing cookies.
     if (used >= FREE_EXAMS_PER_DAY || !checkRateLimit(`rating-test:${getClientAddress()}`, 3, 86_400_000)) {
       return json({
