@@ -53,7 +53,7 @@ export function testableTiers(levels: readonly Level[] = LEVELS): Level[] {
 
 /**
  * The top of the displayed range: the most anyone can show, solving the
- * hardest tier the test has (1800 today, so 1900). It rises by itself when
+ * hardest tier the test has (2000+ today, so 2100). It rises by itself when
  * a harder tier gets graded positions.
  */
 export const RATING_MAX = difficultyOf(testableTiers().at(-1)!.id) + SHOWN_MARGIN;
@@ -66,7 +66,7 @@ const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((dif
  * where a test starts only changes which positions come up, never how far
  * the result can go (a perfect run reaches RATING_MAX from any start).
  */
-export const TEST_PRIOR: RatingPrior = { mean: 1300, sd: 300 };
+export const TEST_PRIOR: RatingPrior = { mean: 1400, sd: 350 };
 
 /** The prior for a player: their self-reported rating if any, else the bottom of the ladder. */
 export function ratingPrior(ratingValue: number | null | undefined): RatingPrior {

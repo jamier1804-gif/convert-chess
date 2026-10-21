@@ -20,8 +20,8 @@ describe('the ladder', () => {
     expect(new Set(refs).size).toBe(refs.length);
   });
 
-  it('levels up to 1800 have graded skills; 2000+ has none yet', () => {
-    expect(LEVELS.filter((level) => level.skills.some((skill) => skill.examTheme)).map((level) => level.id)).toEqual([1000, 1200, 1400, 1600, 1800]);
+  it('every level has graded skills', () => {
+    expect(LEVELS.filter((level) => level.skills.some((skill) => skill.examTheme)).map((level) => level.id)).toEqual([1000, 1200, 1400, 1600, 1800, 2000]);
   });
 
   it('every graded skill draws from a pool filed under its own level', () => {

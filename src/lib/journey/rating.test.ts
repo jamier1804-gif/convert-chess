@@ -49,8 +49,8 @@ describe('adaptive test', () => {
 
 describe('the top of the scale', () => {
   it('is what solving the hardest tested tier can show, so it is reachable', () => {
-    expect(RATING_MAX).toBe(1900);
-    const allSolved = Array.from({ length: 10 }, () => ({ skillId: 'corresponding-squares', passed: true }));
+    expect(RATING_MAX).toBe(2100);
+    const allSolved = Array.from({ length: 10 }, () => ({ skillId: 'queen-vs-rook', passed: true }));
     expect(rateTest(allSolved, ratingPrior(2400)).rating).toBe(RATING_MAX);
   });
 });

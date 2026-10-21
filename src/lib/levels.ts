@@ -172,9 +172,9 @@ export const LEVELS: readonly Level[] = [
     summary: 'The bishop and knight mate, rook-endgame defence beyond Philidor, and queen against rook.',
     tagline: 'The techniques that separate experts: long, exact and unforgiving.',
     skills: [
-      { id: 'bn-mate', name: 'Bishop and Knight Mate', glyph: 'N', lessons: [lesson('expert-endgames', 'bn-mate-1')] },
-      { id: 'vancura', name: 'The Vancura and Short-Side Defence', glyph: 'R', lessons: [lesson('expert-endgames', 'vancura-1')] },
-      { id: 'queen-vs-rook', name: 'Queen against Rook', glyph: 'Q', lessons: [lesson('expert-endgames', 'qvr-1')] },
+      { id: 'bn-mate', name: 'Bishop and Knight Mate', glyph: 'N', lessons: [lesson('expert-endgames', 'bn-mate-1')], examTheme: 'bn-mate' },
+      { id: 'vancura', name: 'The Vancura and Short-Side Defence', glyph: 'R', lessons: [lesson('expert-endgames', 'vancura-1')], examTheme: 'vancura' },
+      { id: 'queen-vs-rook', name: 'Queen against Rook', glyph: 'Q', lessons: [lesson('expert-endgames', 'qvr-1')], examTheme: 'queen-vs-rook' },
     ],
   },
 ];

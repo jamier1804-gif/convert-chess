@@ -62,7 +62,8 @@ describe('estimateEndgameElo', () => {
   it('places a rating in the tier being worked on', () => {
     expect(tierForElo(850)).toBe(1000);
     expect(tierForElo(1230)).toBe(1400);
-    expect(tierForElo(1950)).toBe(1800);
+    expect(tierForElo(1950)).toBe(2000);
+    expect(tierForElo(2150)).toBe(2000);
   });
 });
 
