@@ -91,7 +91,8 @@
     error = '';
     phase = 'starting';
     const response = await authedFetch('/api/journey/rating', {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ startRating }),
+      // The server works out where the test starts; it doesn't take a start rating from here.
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
     }).catch(() => null);
     if (!response?.ok) {
       // A 429 also opens the upgrade sheet (via authedFetch).
@@ -101,8 +102,9 @@
       void show('intro');
       return;
     }
-    const body = await response.json() as { sessionId: string; positions: SessionPosition[]; startedAt?: string };
+    const body = await response.json() as { sessionId: string; positions: SessionPosition[]; startedAt?: string; startRating?: number };
     sessionId = body.sessionId;
+    if (typeof body.startRating === 'number') startRating = body.startRating; // where the server started it
     startedAt = body.startedAt ?? new Date().toISOString();
     remember(sessionId);
     positions = body.positions;

@@ -118,6 +118,18 @@ export function estimateEndgameElo(inputs: EstimateInputs): EndgameEstimate | nu
   };
 }
 
+/**
+ * Where a rating test starts: the player's current estimate, else their
+ * self-reported rating's prior, else the bottom-of-ladder default (900).
+ * The server computes this from what it has stored; a start rating sent by
+ * the browser is never used (it could be forged to deal harder or easier
+ * positions). Clamped to the rated range.
+ */
+export function testStartRating(inputs: EstimateInputs): number {
+  const start = estimateEndgameElo(inputs)?.elo ?? ratingPrior(inputs.ratingValue).mean;
+  return Math.min(RATING_MAX, Math.max(RATING_MIN, start));
+}
+
 export interface EstimatePoint {
   /** UTC day, YYYY-MM-DD. */
   date: string;
