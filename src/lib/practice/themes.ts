@@ -26,7 +26,8 @@ export type PracticeThemeId =
   | 'square' | 'opposition' | 'passed-pawn' | 'pawn-race'
   | 'kp-draw' | 'king-manoeuvre' | 'pawn-majority' | 'queen-vs-pawn'
   | 'corresponding-squares' | 'queen-vs-pawn-draw'
-  | 'lucena' | 'philidor';
+  | 'lucena' | 'philidor'
+  | 'bn-mate' | 'queen-vs-rook' | 'vancura';
 
 const MATE_BRIEF = 'Checkmate their king. Don’t stalemate it, and don’t leave a piece hanging.';
 
@@ -165,6 +166,33 @@ export const PRACTICE_THEMES: Record<PracticeThemeId, PracticeTheme> = {
     courseId: 'rook-endgames',
     lessonId: 'rook-philidor-1',
     brief: 'Hold the draw. Keep the defence together until the attack runs out.',
+  },
+  'bn-mate': {
+    id: 'bn-mate',
+    name: 'Bishop and knight mate',
+    goal: 'mate',
+    level: 2000,
+    courseId: 'expert-endgames',
+    lessonId: 'bn-mate-1',
+    brief: 'Mate with bishop and knight, in a corner your bishop controls. Don’t stalemate, and don’t leave a piece hanging.',
+  },
+  'queen-vs-rook': {
+    id: 'queen-vs-rook',
+    name: 'Queen against rook',
+    goal: 'win',
+    level: 2000,
+    courseId: 'expert-endgames',
+    lessonId: 'qvr-1',
+    brief: 'Win their rook, or mate. Watch out for skewers, forks and stalemate tricks.',
+  },
+  vancura: {
+    id: 'vancura',
+    name: 'Rook-ending defence',
+    goal: 'draw',
+    level: 2000,
+    courseId: 'expert-endgames',
+    lessonId: 'vancura-1',
+    brief: 'Hold the draw. Attack a rook’s pawn from the side; otherwise, king to the short side and check from the long side.',
   },
 };
 

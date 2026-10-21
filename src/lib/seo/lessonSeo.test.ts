@@ -10,11 +10,11 @@ const lessons = catalog.tracks.flatMap((track) =>
 );
 
 describe('lesson SEO metadata', () => {
-  it('gives all 28 public lesson URLs unique, keyword-relevant titles and descriptions', () => {
+  it('gives all 31 public lesson URLs unique, keyword-relevant titles and descriptions', () => {
     const titles = lessons.map(lessonSeoTitle);
     const descriptions = lessons.map(lessonMetaDescription);
 
-    expect(lessons).toHaveLength(28);
+    expect(lessons).toHaveLength(31);
     expect(new Set(titles).size).toBe(lessons.length);
     expect(new Set(descriptions).size).toBe(lessons.length);
     for (const title of titles) {

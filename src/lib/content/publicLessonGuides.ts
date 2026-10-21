@@ -119,6 +119,18 @@ const guides: Record<string, PublicLessonGuide> = {
     overview: 'A lone rook needs its king to deliver mate. The rook builds a barrier across a rank or file, the king advances to take away more squares, and the box becomes smaller until the defender is trapped on the edge.',
     keyIdeas: ['Keep the rook out of the enemy king’s reach.', 'Use king opposition to force the defender backward.', 'Shrink the box only when the rook remains protected.'],
   },
+  'expert-endgames/bn-mate-1': {
+    overview: 'Bishop and knight against a bare king is a forced win, but only in a corner the bishop controls. If the king runs to the other corner, it has to be driven along the edge to the right one, with knight, bishop and king taking its squares in turn, without stalemate or a hanging piece.',
+    keyIdeas: ['Mate is only forced in a corner of the bishop’s colour.', 'Take squares away instead of giving pointless checks.', 'Keep the bishop and knight protected all the way.'],
+  },
+  'expert-endgames/vancura-1': {
+    overview: 'Some rook endings a pawn down are only drawn with exact defence. Against a rook’s pawn, the Vancura puts the rook beside the pawn and checks from the side, with the king on g7 or h7. Against other pawns, the king goes to the short side so the rook has room to check from the long side.',
+    keyIdeas: ['Against a rook’s pawn, attack it from the side.', 'With the pawn on the seventh, keep your king where it covers the corner.', 'King to the short side, rook to the long side.'],
+  },
+  'expert-endgames/qvr-1': {
+    overview: 'A queen beats a rook, but only with precise technique. In the Philidor position the rook shelters next to its king, and whoever has to move is worse off. The attacker passes the move back with a queen triangle; then the rook has to leave its king, and a series of checks ends in a fork.',
+    keyIdeas: ['Never let the rook skewer your king and queen.', 'Use a queen triangle to hand the move to the defender.', 'Once the rook leaves its king, look for a check that forks.'],
+  },
 };
 
 export function publicLessonGuide(courseId: string, lessonId: string): PublicLessonGuide | null {

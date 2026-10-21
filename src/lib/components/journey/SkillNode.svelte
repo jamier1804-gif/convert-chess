@@ -12,7 +12,7 @@
   export let lockedReason: string | null = null;
 
   const dispatch = createEventDispatcher<{ open: { skill: JourneySkill; anchor: HTMLButtonElement; locked: boolean; lockedReason: string | null } }>();
-  const FIGURE: Record<JourneySkill['glyph'], string> = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎' };
+  const FIGURE: Record<JourneySkill['glyph'], string> = { K: '♔︎', Q: '♕︎', R: '♖︎', P: '♙︎', N: '♘︎' };
   const RADIUS = 43;
   const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
   const SEGMENT = CIRCUMFERENCE * .205;

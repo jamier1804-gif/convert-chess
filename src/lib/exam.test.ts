@@ -91,11 +91,11 @@ describe('placement', () => {
   const pawn = (missed: number) => ({ category: 'pawn' as const, missed });
 
   it('maps a rating to the rung at or below it', () => {
-    expect([null, 650, 1000, 1399, 1500, 1999, 3250].map(levelForRating)).toEqual([null, 1000, 1000, 1200, 1400, 1800, 1800]);
+    expect([null, 650, 1000, 1399, 1500, 1999, 3250].map(levelForRating)).toEqual([null, 1000, 1000, 1200, 1400, 1800, 2000]);
   });
 
   it('a GM with one bad rook ending is placed by rating, not dragged down', () => {
-    expect(placementFor([rook(1)], 3200)).toMatchObject({ level: 1800, reason: 'rating', category: null });
+    expect(placementFor([rook(1)], 3200)).toMatchObject({ level: 2000, reason: 'rating', category: null });
   });
 
   it('a repeated slip below the rating rung becomes the suggestion', () => {

@@ -18,7 +18,7 @@ export interface LessonRef {
 }
 
 /** The piece drawn on a skill's journey node. */
-export type SkillGlyph = 'K' | 'Q' | 'R' | 'P';
+export type SkillGlyph = 'K' | 'Q' | 'R' | 'P' | 'N';
 
 export interface LevelSkill {
   id: string;
@@ -169,9 +169,13 @@ export const LEVELS: readonly Level[] = [
     id: 2000,
     label: '2000+',
     name: 'Expert Technique',
-    summary: 'Complex defensive resources and demanding technical conversions.',
-    tagline: 'Expert technique is being built. Clear Level 1800 in the meantime.',
-    skills: [],
+    summary: 'The bishop and knight mate, rook-endgame defence beyond Philidor, and queen against rook.',
+    tagline: 'The techniques that separate experts: long, exact and unforgiving.',
+    skills: [
+      { id: 'bn-mate', name: 'Bishop and Knight Mate', glyph: 'N', lessons: [lesson('expert-endgames', 'bn-mate-1')] },
+      { id: 'vancura', name: 'The Vancura and Short-Side Defence', glyph: 'R', lessons: [lesson('expert-endgames', 'vancura-1')] },
+      { id: 'queen-vs-rook', name: 'Queen against Rook', glyph: 'Q', lessons: [lesson('expert-endgames', 'qvr-1')] },
+    ],
   },
 ];
 

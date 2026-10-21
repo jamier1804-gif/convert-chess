@@ -63,7 +63,7 @@ export function reviewIntervalDays(evidence: readonly SkillEvidence[]): number {
 }
 
 export function categoryLabel(level: Level, skill: LevelSkill): string {
-  if (level.id === 1000) return 'Checkmates';
+  if (level.id === 1000 || skill.glyph === 'N') return 'Checkmates';
   if (skill.glyph === 'R') return 'Rook endgames';
   if (skill.glyph === 'Q') return 'Queen endgames';
   return 'Pawn endgames';

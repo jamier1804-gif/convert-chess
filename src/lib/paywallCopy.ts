@@ -1,4 +1,4 @@
-export const ENDGAME_LESSON_COUNT = 28;
+export const ENDGAME_LESSON_COUNT = 31;
 
 export const PREMIUM_BENEFITS = [
   'Unlimited runs in every Arcade game',

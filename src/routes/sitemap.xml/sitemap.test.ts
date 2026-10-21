@@ -9,10 +9,10 @@ describe('sitemap', () => {
     const courseUrls = [...xml.matchAll(/<loc>https:\/\/convertchess\.com\/courses\/[^/<]+<\/loc>/g)].map((match) => match[0]);
 
     expect(response.headers.get('content-type')).toContain('application/xml');
-    expect(lessonUrls).toHaveLength(28);
-    expect(new Set(lessonUrls).size).toBe(28);
-    expect(courseUrls).toHaveLength(5);
-    expect(new Set(courseUrls).size).toBe(5);
+    expect(lessonUrls).toHaveLength(31);
+    expect(new Set(lessonUrls).size).toBe(31);
+    expect(courseUrls).toHaveLength(6);
+    expect(new Set(courseUrls).size).toBe(6);
     expect(xml).toContain('/courses/rook-endgames/rook-lucena-1/learn');
     expect(xml).not.toContain('/api/');
     // Lesson drill pages stay out of the index; the Arcade hub itself is listed.

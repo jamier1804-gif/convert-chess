@@ -23,7 +23,7 @@ describe('curriculum', () => {
   it('maps every lesson exactly once', () => {
     const keys = LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => lessonKey(l.courseId, l.lessonId))));
     expect(new Set(keys).size).toBe(keys.length);
-    expect(keys.length).toBe(28);
+    expect(keys.length).toBe(31);
   });
 
   it('keeps levels in ascending order and the top content level non-empty', () => {
@@ -105,8 +105,8 @@ describe('buildJourney', () => {
     const journey = buildJourney(inputs({ focusLevel: 1800, exams: new Map([[1800, passed]]) }));
     expect(journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)).toEqual([1800]);
     expect(journey.graduated).toBe(false);
-    // Nothing uncleared above 1800 has content, so the nearest chapter below is offered.
-    expect(journey.focusLevel).toBe(1600);
+    // The 2000+ chapter above it has lessons, so it is offered next.
+    expect(journey.focusLevel).toBe(2000);
   });
 
   it('after the lessons, asks to prove each skill, untried ones first, until it is mastered', () => {
@@ -156,9 +156,9 @@ describe('buildJourney', () => {
     expect(journeyTotals(journey).cleared).toBe(levelsWithContent().length);
   });
 
-  it('never focuses the unfinished 2000+ chapter', () => {
+  it('focuses the 2000+ chapter now that it has lessons', () => {
     const journey = buildJourney(inputs({ focusLevel: 2000 }));
-    expect(journey.focusLevel).not.toBe(2000);
+    expect(journey.focusLevel).toBe(2000);
     expect(journey.next.kind).not.toBe('graduated');
   });
 

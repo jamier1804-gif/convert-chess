@@ -30,6 +30,7 @@ export const RATING_BANDS: { label: string; value: number }[] = [
 
 /** Lowest rating that maps to each starting level. Ordered high to low. */
 const START_THRESHOLDS: { from: number; level: LevelId }[] = [
+  { from: 2000, level: 2000 },
   { from: 1800, level: 1800 },
   { from: 1600, level: 1600 },
   { from: 1400, level: 1400 },
