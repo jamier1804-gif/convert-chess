@@ -13,7 +13,7 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import type { RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -179,6 +179,16 @@ export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
   return rateTest(graded, TEST_PRIOR).rating;
 }
 
+/** The latest graded position of a rating test, which the staircase steps from. */
+export function previousAnswer(exam: Pick<ExamRow, 'positions'>, results: Record<string, ExamPositionResult>): PreviousAnswer | null {
+  for (let index = exam.positions.length - 1; index >= 0; index--) {
+    const result = results[String(index)];
+    const tier = tierOfSkill(exam.positions[index].skillId);
+    if (result && tier) return { tier, passed: result.passed };
+  }
+  return null;
+}
+
 /** The next position for an unfinished rating test, chosen from its results so far. */
 async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: { id: string; skillId: string }; row: PracticePositionRow }> {
   const graded = exam.positions.flatMap((position, index) => {
@@ -187,7 +197,7 @@ async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPos
     return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
   });
   const current = fitRating(graded, TEST_PRIOR).rating;
-  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId));
+  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId), Math.random, undefined, previousAnswer(exam, results));
   const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await recentlySeen(owner, 3));
   return { position: { id: row.id, skillId: slot.skillId }, row };
 }
