@@ -1,7 +1,7 @@
 import { json, type Cookies } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
-import { getEffectiveTier } from '$lib/server/quotas';
+import { freeDailyLimitPayload, getEffectiveTier } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { guestHash, sessionsStartedToday, skillEvidenceFor, startSession, type ExamOwner } from '$lib/server/levelExams';
 import { NotEnoughPositionsError } from '$lib/exam';
@@ -47,8 +47,9 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   if (!checkRateLimit(`workout:${user?.id ?? getClientAddress()}`, 20, 86_400_000)) return json({ error: 'rate_limited' }, { status: 429 });
   const today = acceptLocalDate(body?.today) ?? new Date().toISOString().slice(0, 10);
   try {
-    if (!premium && (await sessionsStartedToday(owner, 'workout')) >= FREE_WORKOUTS_PER_DAY) {
-      return json({ error: 'workout_done_today', limit: FREE_WORKOUTS_PER_DAY }, { status: 409 });
+    const used = premium ? 0 : await sessionsStartedToday(owner, 'workout');
+    if (!premium && used >= FREE_WORKOUTS_PER_DAY) {
+      return json(freeDailyLimitPayload('workout', used, FREE_WORKOUTS_PER_DAY), { status: 429 });
     }
     const focus = focusFrom(body?.focus);
     const plan = planWorkout({ evidence: await skillEvidenceFor(owner), focusLevel: focus, today });

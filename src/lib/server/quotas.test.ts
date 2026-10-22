@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dayKey, weekKey, monthKey, periodKeyFor, periodResetAt, LIMITS } from './quotas';
+import { dayKey, weekKey, monthKey, periodKeyFor, periodResetAt, freeDailyLimitPayload, LIMITS } from './quotas';
 
 // quotas.ts creates its Supabase client inline at module scope, so
 // enforceQuota() itself isn't practically unit-testable without mocking the
@@ -65,5 +65,13 @@ describe('LIMITS (tier configuration)', () => {
   it('premium is configured as a daily limit, not unlimited — the 9999 cap is an abuse circuit-breaker, not a real restriction', () => {
     expect(LIMITS.premium.arcade_run?.kind).toBe('daily');
     expect(LIMITS.premium.arcade_run?.limit).toBeGreaterThan(1000);
+  });
+});
+
+describe('freeDailyLimitPayload', () => {
+  it('is the quota_exceeded shape authedFetch turns into the upgrade sheet', () => {
+    const payload = freeDailyLimitPayload('mastery_test', 3, 3);
+    expect(payload).toMatchObject({ error: 'quota_exceeded', endpoint: 'mastery_test', tier: 'free', used: 3, limit: 3, limit_kind: 'daily', upgrade_to: 'premium' });
+    expect(payload.reset_at).toBe(periodResetAt('daily'));
   });
 });

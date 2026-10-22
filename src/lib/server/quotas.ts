@@ -279,3 +279,14 @@ function structured429(body: Omit<QuotaBlockedResult, 'allowed'>): App.Error {
     ...body,
   })) as unknown as App.Error;
 }
+
+/**
+ * The 429 body for a free daily allowance enforced outside the counter
+ * table (Mastery Tests, workouts). authedFetch opens the upgrade sheet for it.
+ */
+export function freeDailyLimitPayload(endpoint: string, used: number, limit: number) {
+  return {
+    error: 'quota_exceeded' as const, endpoint, tier: 'free' as const, used, limit,
+    limit_kind: 'daily' as const, reset_at: periodResetAt('daily'), upgrade_to: 'premium' as const,
+  };
+}

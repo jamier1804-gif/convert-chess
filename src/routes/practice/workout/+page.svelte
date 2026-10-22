@@ -67,10 +67,12 @@
     }).catch(() => null);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      error = body?.error === 'workout_done_today'
-        ? 'You’ve done today’s workout. Fresh positions tomorrow.'
+      // A 429 also opens the upgrade sheet (via authedFetch).
+      const limited = body?.error === 'quota_exceeded';
+      error = limited
+        ? `You’ve done today’s ${body.limit} free workouts. Premium has no daily limit; or come back tomorrow.`
         : 'The workout couldn’t start just now. Please try again in a minute.';
-      if (body?.error === 'workout_done_today') remaining = 0;
+      if (limited) remaining = 0;
       phase = 'intro';
       return;
     }

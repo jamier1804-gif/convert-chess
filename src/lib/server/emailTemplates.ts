@@ -135,7 +135,7 @@ export function comeBackEmail(input: { category: EndgameCategory | null; unsubsc
   const lesson = nextStepForCategory(input.category ?? 'pawn');
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const playUrl = `${SITE_URL}/safe-or-blunder`;
-  const body = `Endgames are won with technique you've practised, not just seen once. Five minutes today is enough: try the free ${lesson.title} lesson, or play a round of Safe or Blunder. Your 3 free games a day are there whenever you want them.`;
+  const body = `Endgames are won with technique you've practised, not just seen once. Five minutes today is enough: try the free ${lesson.title} lesson, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
   return {
     subject: 'Five minutes of endgame practice?',
     text: `${body}

@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
-import { getEffectiveTier } from '$lib/server/quotas';
+import { freeDailyLimitPayload, getEffectiveTier } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { guestHash, sessionsStartedToday, startSession } from '$lib/server/levelExams';
 import { NotEnoughPositionsError } from '$lib/exam';
@@ -21,8 +21,9 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   const owner = { userId: user?.id ?? null, guestHash: user ? null : guestHash(cookies, true) };
   const premium = user ? (await getEffectiveTier(user.id)) === 'premium' : false;
   try {
-    if (!premium && (await sessionsStartedToday(owner, 'skill')) >= FREE_SKILL_SESSIONS_PER_DAY) {
-      return json({ error: 'skill_sessions_used', limit: FREE_SKILL_SESSIONS_PER_DAY }, { status: 409 });
+    const used = premium ? 0 : await sessionsStartedToday(owner, 'skill');
+    if (!premium && used >= FREE_SKILL_SESSIONS_PER_DAY) {
+      return json(freeDailyLimitPayload('mastery_test', used, FREE_SKILL_SESSIONS_PER_DAY), { status: 429 });
     }
     const slot = { theme: found.skill.examTheme, skillId: found.skill.id, count: SKILL_SESSION_SIZE };
     const { exam, positions } = await startSession('skill', found.level.id, [slot], owner, 6);

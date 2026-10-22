@@ -8,6 +8,7 @@
   import { authedFetch } from '$lib/authedFetch';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { showPaywall } from '$lib/stores/paywall';
+  import { FREE_DAILY_PLAYS } from '$lib/limits';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -43,20 +44,28 @@
 
   function utcDay(): string { return new Date().toISOString().slice(0, 10); }
 
+  /** Sessions a guest has started today (stored as "YYYY-MM-DD:count"). */
+  function guestStartsToday(): number {
+    try {
+      const [day, count] = (localStorage.getItem(guestKey) ?? '').split(':');
+      return day === utcDay() ? Number(count) || 1 : 0;
+    } catch { return 0; }
+  }
+
   function guestCanStart(): boolean {
-    try { return localStorage.getItem(guestKey) !== utcDay(); } catch { return true; }
+    return guestStartsToday() < FREE_DAILY_PLAYS;
   }
 
   function markGuestStart(): void {
-    try { localStorage.setItem(guestKey, utcDay()); } catch { /* storage can be unavailable */ }
+    try { localStorage.setItem(guestKey, `${utcDay()}:${guestStartsToday() + 1}`); } catch { /* storage can be unavailable */ }
   }
 
   function showGuestLimit(): void {
     const tomorrow = new Date();
     tomorrow.setUTCHours(24, 0, 0, 0);
     showPaywall({
-      error: 'quota_exceeded', endpoint: 'practice_run:lucena', tier: 'free', used: 1,
-      limit: 1, limit_kind: 'daily', reset_at: tomorrow.toISOString(), upgrade_to: 'premium',
+      error: 'quota_exceeded', endpoint: 'practice_run:lucena', tier: 'free', used: FREE_DAILY_PLAYS,
+      limit: FREE_DAILY_PLAYS, limit_kind: 'daily', reset_at: tomorrow.toISOString(), upgrade_to: 'premium',
     });
   }
 
@@ -290,7 +299,7 @@
       <div class="mode-switch"><a href={lessonHref}>Learn</a><span aria-current="page">Practise</span></div>
 
       {#if phase === 'intro'}
-        <div class="message"><h1>Convert the Lucena</h1><p>Play five winning positions against a tablebase defender. No hints, arrows or timer. Promote while keeping the win.</p><p class="small">Free accounts and guests get one session a day. Premium is unlimited.</p></div>
+        <div class="message"><h1>Convert the Lucena</h1><p>Play five winning positions against a tablebase defender. No hints, arrows or timer. Promote while keeping the win.</p><p class="small">Free accounts and guests get {FREE_DAILY_PLAYS} sessions a day. Premium is unlimited.</p></div>
         <button class="primary" on:click={startSession}>Start session →</button>
       {:else if phase === 'loading'}
         <div class="message"><h1>Preparing positions…</h1></div>

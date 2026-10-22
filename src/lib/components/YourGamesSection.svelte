@@ -147,7 +147,7 @@
 
 <section class="yg card" id="your-games">
   <div class="yg-head">
-    <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 personal-game replay free'}</span>
+    <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 free sample position'}</span>
     <h2>Replay the endgames you let slip</h2>
   </div>
 

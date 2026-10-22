@@ -27,7 +27,9 @@
   const ENDPOINT_LABEL: Record<string, string> = {
     arcade_run: 'arcade runs',
     practice_run: 'practice sessions',
-    level_exam: 'free rating test',
+    level_exam: 'free rating tests',
+    mastery_test: 'free Mastery Tests',
+    workout: 'free workouts',
     premium_lesson: 'interactive lesson',
   };
 

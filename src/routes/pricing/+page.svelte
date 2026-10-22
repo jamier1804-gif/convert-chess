@@ -87,9 +87,10 @@
   });
 
   const FEATURES = [
-    'Every lesson, including new ones as they come out',
-    'Endgames you let slip in your own games, rescanned every 3 days, as rounds to win back',
+    'Unlimited rating tests and Mastery Tests',
+    'Every lesson, up to 2000+, including new ones as they come out',
     'Unlimited runs in all five Arcade games',
+    'Endgames you let slip in your own games, rescanned every 3 days, as rounds to win back',
     'Cancel anytime — no charge in the first 7 days',
   ];
 

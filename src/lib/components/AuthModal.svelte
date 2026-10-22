@@ -35,7 +35,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required.`;
+      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required. Want unlimited play? Premium is free for 7 days.`;
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';

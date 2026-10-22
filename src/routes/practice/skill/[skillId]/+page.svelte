@@ -60,7 +60,8 @@
     }).catch(() => null);
     if (!response?.ok) {
       const body = await response?.json().catch(() => null);
-      limitReached = body?.error === 'skill_sessions_used';
+      // A 429 also opens the upgrade sheet (via authedFetch).
+      limitReached = body?.error === 'quota_exceeded';
       error = limitReached
         ? `You’ve used today’s ${body.limit} free Mastery Tests. Premium practises without a daily limit; or come back tomorrow.`
         : 'Practice couldn’t start just now. Please try again in a minute.';
