@@ -128,6 +128,24 @@ describe('verifyRun: convert-it', () => {
     expect(await verifyRun('convert-it', { rounds: [round({ fen: HOLD_START })] }, ctx())).toMatchObject({ ok: false, reason: 'bad start position' });
   });
 
+  // Convert It's defender is eased: any move holding out at least half as
+  // long as the best counts, a move that collapses (e.g. hangs a piece) doesn't.
+  const defenderTablebase = (playedDtz: number) => async (fen: string): Promise<TbResult> => {
+    const moves = new Chess(fen).moves({ verbose: true }).map((m) => ({ uci: m.from + m.to, category: 'win', dtz: playedDtz, dtm: 1 }));
+    moves.unshift({ uci: 'z9z9', category: 'win', dtz: 20, dtm: 1 }); // the most stubborn defence
+    return { category: 'loss', moves };
+  };
+
+  it('keeps a round whose defender played a decent but not the most stubborn move', async () => {
+    const res = await verifyRun('convert-it', { rounds: [round()] }, ctx({ tablebase: defenderTablebase(10) }));
+    expect(res).toMatchObject({ ok: true, score: computeConvertRoundScore('converted', 30_000, 60) });
+  });
+
+  it('zeroes a round whose defender collapsed', async () => {
+    const res = await verifyRun('convert-it', { rounds: [round()] }, ctx({ tablebase: defenderTablebase(3) }));
+    expect(res).toMatchObject({ ok: true, score: 0 });
+  });
+
   it('only allows a game round as the last round, from the player’s own positions', async () => {
     const game = round({ poolId: null, gamePositionId: 'g1' });
     expect(await verifyRun('convert-it', { rounds: [game] }, ctx())).toMatchObject({ ok: false, reason: 'bad game round' });

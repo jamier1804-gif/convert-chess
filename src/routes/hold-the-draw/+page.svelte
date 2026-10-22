@@ -591,7 +591,9 @@
     // Attacker replies — actively steering toward the defender's hardest task.
     let reply;
     try {
-      reply = await chooseAttackerMove(fenAfterPlayer, stockfish, { movetimeMs: 650, probeMovetimeMs: 240 });
+      // Eased: the attacker plays sound moves but doesn't hunt for the
+      // defender's weakest spot every turn (full steering was too hard).
+      reply = await chooseAttackerMove(fenAfterPlayer, stockfish, { movetimeMs: 650, steer: false });
     } catch {
       // Do not hand the player control of Black when the engine fails on
       // Black's turn. Treat the technical failure as a successful hold.

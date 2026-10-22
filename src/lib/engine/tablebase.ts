@@ -24,6 +24,7 @@ export type TablebaseCategory =
 interface TablebaseMove {
   uci: string;
   category: TablebaseCategory;
+  dtz?: number | null;
 }
 
 interface TablebaseResponse {

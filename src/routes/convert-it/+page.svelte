@@ -7,6 +7,8 @@
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getDefenderMove, isEngineTopMove, evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
+  import { getTablebaseAll } from '$lib/engine/tablebase';
+  import { softDefenceUcis } from '$lib/endgame/softDefence';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
@@ -908,15 +910,24 @@
     }
 
     if (!result.uci) { boardLocked = false; engine.enableUserMoves(); resumeClock(); return; }
-    const from = result.uci.slice(0, 2);
-    const to = result.uci.slice(2, 4);
-    const promotion = result.uci.length >= 5 ? result.uci[4] : 'q';
-    const defenderSan = playUciOnScratch(fenAtRequest, result.uci)?.san ?? '';
+    // Still clearly winning, in tablebase range: the eased defender picks
+    // among its decent moves instead of always the most stubborn one.
+    let defenderUci: string = result.uci;
+    if (evalCache.get(fenAtRequest)?.exact) {
+      const listing = await getTablebaseAll(fenAtRequest).catch(() => null);
+      if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
+      const options = listing ? softDefenceUcis(listing.moves) : [];
+      if (options.length) defenderUci = options[Math.floor(Math.random() * options.length)];
+    }
+    const from = defenderUci.slice(0, 2);
+    const to = defenderUci.slice(2, 4);
+    const promotion = defenderUci.length >= 5 ? defenderUci[4] : 'q';
+    const defenderSan = playUciOnScratch(fenAtRequest, defenderUci)?.san ?? '';
     const applied = engine.applyMoveToGame(from, to, promotion);
     if (!applied) { boardLocked = false; engine.enableUserMoves(); resumeClock(); return; }
     engine.syncBoard([from as any, to as any]);
     playMoveSound(fenAtRequest, from, to, promotion);
-    roundHistory = [...roundHistory, { san: defenderSan, uci: result.uci }];
+    roundHistory = [...roundHistory, { san: defenderSan, uci: defenderUci }];
     roundHistoryFens = [...roundHistoryFens, engine.getFen()];
 
     // The defender mated the player — this is not a timeout (the player

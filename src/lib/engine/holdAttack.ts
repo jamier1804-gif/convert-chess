@@ -29,6 +29,11 @@ export interface AttackerMoveOptions {
   // hold" scan. Kept much shorter than the main search — it runs once per
   // candidate attacker move, so the total cost is this times CANDIDATES.
   probeMovetimeMs?: number;
+  // Steer toward the reply with the fewest holding defender moves (the
+  // full-strength grinder). Off, the attacker picks at random among its
+  // still-winning-enough candidates: same sound moves, but it no longer
+  // hunts for the defender's weakest spot every turn. Default on.
+  steer?: boolean;
 }
 
 export interface AttackerMoveResult {
@@ -117,6 +122,11 @@ export async function chooseAttackerMove(
     return l.cp !== null && l.cp <= bestCp + EVAL_SLACK_CP;
   });
   const shortlist = candidates.length ? candidates : [best];
+
+  if (opts.steer === false) {
+    const pick = shortlist[Math.floor(Math.random() * shortlist.length)];
+    return { uci: pick.uci ?? null, whiteCp: pick.cp ?? null, defenderHolds: -1 };
+  }
 
   let chosen = shortlist[0];
   let chosenHolds = Number.POSITIVE_INFINITY;

@@ -29,6 +29,7 @@
 import { Chess } from 'chess.js';
 import { ENDGAME_CONFIGS, computeRoundScore, hasMateInOne, type EndgameType } from '$lib/endgame/generate';
 import { computeConvertRoundScore, type ConvertPoolEntry } from '$lib/endgame/convertIt';
+import { isSoftDefence } from '$lib/endgame/softDefence';
 import { computeHoldRoundScore, positionKey, surviveTarget, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
 import { CONVERT_KEEP_MOVES, HOLD_SURVIVE_MOVES, type GamePosition } from '$lib/myGames/types';
 import {
@@ -184,11 +185,20 @@ async function isTablebaseBest(fen: string, uci: string, tablebase: TablebaseLoo
 
 interface OpponentPly { round: number; fen: string; uci: string }
 
+/** Was the opponent's move one Convert It's eased defender could play? Null when unknown. */
+async function isSoftDefenceMove(fen: string, uci: string, tablebase: TablebaseLookup): Promise<boolean | null> {
+  const tb = await tablebase(fen);
+  if (!tb || !tb.moves.length) return null;
+  return isSoftDefence(tb.moves, uci);
+}
+
+type OpponentCheck = (fen: string, uci: string, tablebase: TablebaseLookup) => Promise<boolean | null>;
+
 /** Spot-check a few opponent moves; returns the rounds that failed. */
-async function spotCheckOpponent(plies: OpponentPly[], ctx: VerifyContext): Promise<Set<number>> {
+async function spotCheckOpponent(plies: OpponentPly[], ctx: VerifyContext, check: OpponentCheck = isTablebaseBest): Promise<Set<number>> {
   const failed = new Set<number>();
   for (const ply of pick(plies, SPOT_CHECKS_PER_RUN, ctx.random ?? Math.random)) {
-    if ((await isTablebaseBest(ply.fen, ply.uci, ctx.tablebase)) === false) failed.add(ply.round);
+    if ((await check(ply.fen, ply.uci, ctx.tablebase)) === false) failed.add(ply.round);
   }
   return failed;
 }
@@ -371,7 +381,7 @@ async function verifyConvertIt(log: { rounds?: unknown }, ctx: VerifyContext): P
   }
 
   checkRunClock(clock, ctx);
-  for (const r of await spotCheckOpponent(opponent, ctx)) scores[r] = 0;
+  for (const r of await spotCheckOpponent(opponent, ctx, isSoftDefenceMove)) scores[r] = 0;
   const converted = scores.filter((s) => s > 0).length;
   return {
     ok: true,
