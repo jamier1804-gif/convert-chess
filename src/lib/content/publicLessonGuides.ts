@@ -125,11 +125,11 @@ const guides: Record<string, PublicLessonGuide> = {
   },
   'expert-endgames/vancura-1': {
     overview: 'Some rook endings a pawn down are only drawn with exact defence. Against a rook’s pawn, the Vancura puts the rook beside the pawn and checks from the side, with the king on g7 or h7. Against other pawns, the king goes to the short side so the rook has room to check from the long side.',
-    keyIdeas: ['Against a rook’s pawn, attack it from the side.', 'With the pawn on the seventh, keep your king where it covers the corner.', 'King to the short side, rook to the long side.'],
+    keyIdeas: ['Against a rook’s pawn, attack it from the side, and check whenever the king comes to help it.', 'With the pawn on the seventh, keep your king where it covers the corner.', 'King to the short side, rook to the long side.'],
   },
   'expert-endgames/qvr-1': {
-    overview: 'A queen beats a rook, but only with precise technique. In the Philidor position the rook shelters next to its king, and with Black to move the rook has to leave it. The attacker passes the move back with a queen triangle; then the rook has to leave its king, and a series of checks ends in a fork.',
-    keyIdeas: ['Never let the rook skewer your king and queen.', 'Use a queen triangle to hand the move to the defender.', 'Once the rook leaves its king, look for a check that forks.'],
+    overview: 'A queen beats a rook through a repeatable two-part method. First, coordinate king and queen to reach the Philidor position and force the rook away from its king. If the position has the wrong side to move, use a queen triangle to spend one tempo. Then check from changing angles until one check also attacks the loose rook.',
+    keyIdeas: ['Build the Philidor position before chasing the rook.', 'Use the queen triangle only to hand the move to the defender.', 'Once the rook is separated, look for a check that attacks it too.'],
   },
 };
 

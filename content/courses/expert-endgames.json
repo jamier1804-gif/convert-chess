@@ -3135,7 +3135,351 @@
       "id": "vancura-1",
       "name": "Vancura and Short-Side Defence",
       "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
-      "distinctnessNote": "Experiment: the rule \"rook behind the passed pawn\" with Ra1 loses here. The checks run out and White’s king hides on a7.",
+      "distinctnessNote": "The Vancura: Rf6 attacks the pawn from the side; every time White’s king comes to protect it the only drawing move is a check from the side, when it attacks the rook the rook slides along the sixth, and when the pawn reaches a7 the rook goes behind it.",
+      "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
+      "sideToMove": "black",
+      "expectedResult": "draw",
+      "mainLine": [
+        {
+          "ply": 1,
+          "mover": "black",
+          "moveSan": "Rf6",
+          "moveUci": "f1f6",
+          "fenBefore": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
+          "fenAfter": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 1 2",
+          "acceptedMoves": [
+            "f1f4",
+            "f1f6"
+          ],
+          "coachText": "Welcome to the Vancura and Short-Side Defence: how to hold rook endings a pawn down when Philidor is not enough.\n\nYou are Black, and White wants to push the a-pawn to a8.\n\nWhite’s rook stands in front of its pawn, so the pawn cannot move until that rook gets out of the way.\n\nThe Vancura has two parts: your rook beside the pawn, and your king on g7.\n\nFrom f6 your rook attacks the pawn from the side, so White’s rook has to stay on a8 to guard it.\n\nYour king stays on g7, next to the corner, and does nothing else.\n\nPlay Rf6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f1",
+                "to": "f6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a6",
+                "color": "red"
+              },
+              {
+                "square": "g7",
+                "color": "blue"
+              }
+            ],
+            "note": "Red is the pawn your rook attacks from the side. Blue is your king’s post."
+          },
+          "refutations": {
+            "f1a1": {
+              "text": "Rooks usually belong behind passed pawns, but not here.\n\nFrom behind, your rook can only check from the back, and White’s king walks up and hides on a7.\n\nThe next example shows it.",
+              "reply": "b4b5"
+            }
+          }
+        },
+        {
+          "ply": 2,
+          "mover": "white",
+          "moveSan": "Kb5",
+          "moveUci": "b4b5",
+          "fenBefore": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 1 2",
+          "fenAfter": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 2 2"
+        },
+        {
+          "ply": 3,
+          "mover": "black",
+          "moveSan": "Rf5+",
+          "moveUci": "f6f5",
+          "fenBefore": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 2 2",
+          "fenAfter": "R7/6k1/P7/1K3r2/8/8/8/8 w - - 3 3",
+          "acceptedMoves": [
+            "f6f5"
+          ],
+          "coachText": "White’s king came to b5, and now it guards the pawn.\n\nThat frees White’s rook: it can leave a8, because your rook can no longer take the pawn.\n\nSo drive the king away from the pawn with a check from the side.\n\nThis is the only move that draws.\n\nPlay Rf5+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "f5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the pawn, now guarded by White’s king."
+          }
+        },
+        {
+          "ply": 4,
+          "mover": "white",
+          "moveSan": "Kb6",
+          "moveUci": "b5b6",
+          "fenBefore": "R7/6k1/P7/1K3r2/8/8/8/8 w - - 3 3",
+          "fenAfter": "R7/6k1/PK6/5r2/8/8/8/8 b - - 4 3"
+        },
+        {
+          "ply": 5,
+          "mover": "black",
+          "moveSan": "Rf6+",
+          "moveUci": "f5f6",
+          "fenBefore": "R7/6k1/PK6/5r2/8/8/8/8 b - - 4 3",
+          "fenAfter": "R7/6k1/PK3r2/8/8/8/8/8 w - - 5 4",
+          "acceptedMoves": [
+            "f5f6"
+          ],
+          "coachText": "The king stepped to b6, still next to its pawn.\n\nCheck it again from the side, the only drawing move.\n\nPlay Rf6+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f5",
+                "to": "f6",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Kb7",
+          "moveUci": "b6b7",
+          "fenBefore": "R7/6k1/PK3r2/8/8/8/8/8 w - - 5 4",
+          "fenAfter": "R7/1K4k1/P4r2/8/8/8/8/8 b - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Rf7+",
+          "moveUci": "f6f7",
+          "fenBefore": "R7/1K4k1/P4r2/8/8/8/8/8 b - - 6 4",
+          "fenAfter": "R7/1K3rk1/P7/8/8/8/8/8 w - - 7 5",
+          "acceptedMoves": [
+            "f6f7"
+          ],
+          "coachText": "White’s king went to b7, looking for shelter.\n\nA side check reaches it there too: check along the seventh rank.\n\nPlay Rf7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "f7",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kc6",
+          "moveUci": "b7c6",
+          "fenBefore": "R7/1K3rk1/P7/8/8/8/8/8 w - - 7 5",
+          "fenAfter": "R7/5rk1/P1K5/8/8/8/8/8 b - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Rf6+",
+          "moveUci": "f7f6",
+          "fenBefore": "R7/5rk1/P1K5/8/8/8/8/8 b - - 8 5",
+          "fenAfter": "R7/6k1/P1K2r2/8/8/8/8/8 w - - 9 6",
+          "acceptedMoves": [
+            "f7f6"
+          ],
+          "coachText": "The king came back to the sixth rank.\n\nCheck it again, and your rook is back attacking the pawn.\n\nPlay Rf6+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f7",
+                "to": "f6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the pawn, attacked again."
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "c6d5",
+          "fenBefore": "R7/6k1/P1K2r2/8/8/8/8/8 w - - 9 6",
+          "fenAfter": "R7/6k1/P4r2/3K4/8/8/8/8 b - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "black",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "R7/6k1/P4r2/3K4/8/8/8/8 b - - 10 6",
+          "fenAfter": "R7/7k/P4r2/3K4/8/8/8/8 w - - 11 7",
+          "acceptedMoves": [
+            "g7h7",
+            "f6g6",
+            "f6h6",
+            "f6f5",
+            "f6b6"
+          ],
+          "coachText": "White’s king has walked away from its pawn to escape the checks.\n\nThere is nothing to check now, so just wait.\n\nYour king shuffles between g7 and h7, staying next to the corner.\n\nPlay Kh7.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "g7",
+                "to": "h7",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "h8",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue is the corner your king stays next to."
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "d5e5",
+          "fenBefore": "R7/7k/P4r2/3K4/8/8/8/8 w - - 11 7",
+          "fenAfter": "R7/7k/P4r2/4K3/8/8/8/8 b - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "black",
+          "moveSan": "Rb6",
+          "moveUci": "f6b6",
+          "fenBefore": "R7/7k/P4r2/4K3/8/8/8/8 b - - 12 7",
+          "fenAfter": "R7/7k/Pr6/4K3/8/8/8/8 w - - 13 8",
+          "acceptedMoves": [
+            "f6g6",
+            "f6h6",
+            "f6c6",
+            "f6b6"
+          ],
+          "coachText": "White’s king came to e5 to attack your rook.\n\nSlide your rook along the sixth rank, away from the king.\n\nOn b6 it still attacks the pawn from the side.\n\nPlay Rb6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "b6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a6",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the pawn, still attacked."
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "white",
+          "moveSan": "a7",
+          "moveUci": "a6a7",
+          "fenBefore": "R7/7k/Pr6/4K3/8/8/8/8 w - - 13 8",
+          "fenAfter": "R7/P6k/1r6/4K3/8/8/8/8 b - - 0 8"
+        },
+        {
+          "ply": 15,
+          "mover": "black",
+          "moveSan": "Ra6",
+          "moveUci": "b6a6",
+          "fenBefore": "R7/P6k/1r6/4K3/8/8/8/8 b - - 0 8",
+          "fenAfter": "R7/P6k/r7/4K3/8/8/8/8 w - - 1 9",
+          "acceptedMoves": [
+            "b6b5",
+            "b6a6"
+          ],
+          "coachText": "White pushed the pawn to a7.\n\nNow your rook goes behind it.\n\nWhite’s rook is stuck on a8: if it moves, your rook takes the pawn.\n\nPlay Ra6.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "b6",
+                "to": "a6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "a7",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the pawn, now watched from behind."
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "white",
+          "moveSan": "Kd5",
+          "moveUci": "e5d5",
+          "fenBefore": "R7/P6k/r7/4K3/8/8/8/8 w - - 1 9",
+          "fenAfter": "R7/P6k/r7/3K4/8/8/8/8 b - - 2 9"
+        },
+        {
+          "ply": 17,
+          "mover": "black",
+          "moveSan": "Ra1",
+          "moveUci": "a6a1",
+          "fenBefore": "R7/P6k/r7/3K4/8/8/8/8 b - - 2 9",
+          "fenAfter": "R7/P6k/8/3K4/8/8/8/r7 w - - 3 10",
+          "acceptedMoves": [
+            "h7g7",
+            "a6a5",
+            "a6a4",
+            "a6a3",
+            "a6a2",
+            "a6a1"
+          ],
+          "coachText": "White’s king is heading for b5, to attack your rook.\n\nDrop back down the a-file: still behind the pawn, but far out of the king’s reach.\n\nPlay Ra1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a6",
+                "to": "a1",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b5",
+                "color": "yellow"
+              }
+            ],
+            "note": "Yellow is b5, where White’s king wanted to attack your rook."
+          }
+        }
+      ],
+      "planCheckpoints": [],
+      "completionText": "A draw: White has tried everything, and the pawn is stuck.\n\nYour checks never run out, because White’s king has nowhere to hide from a check from the side.\n\nIf the king goes to the pawn, check it; if it comes for your rook, slide away along the sixth rank; if the pawn goes to a7, get behind it, far from the king.\n\nIf the king then comes to guard the pawn, you check it from behind: example 3 shows how.\n\nRook beside the pawn, king on g7: that is the Vancura.",
+      "sequenceId": "vancura-1",
+      "sequenceIndex": 1,
+      "sequenceCount": 7,
+      "variants": [],
+      "verified": "tablebase"
+    },
+    {
+      "id": "vancura-2",
+      "name": "Vancura and Short-Side Defence",
+      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "distinctnessNote": "The mistake: the rule \"rook behind the passed pawn\" with Ra1 loses here. The checks run out and White’s king hides on a7.",
       "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
       "sideToMove": "black",
       "expectedResult": "loss",
@@ -3150,7 +3494,7 @@
           "acceptedMoves": [
             "f1a1"
           ],
-          "coachText": "Welcome to the Vancura and Short-Side Defence: how to hold rook endings a pawn down when Philidor is not enough.\n\nYou are Black. White has an a-pawn, with its rook in front of it on a8.\n\nYou know the rule: rooks belong behind passed pawns.\n\nTest it here.\n\nPlay Ra1.",
+          "coachText": "Same position.\n\nMost rook endings follow one rule: put your rook behind the passed pawn.\n\nTest that rule here, so you see why the Vancura is needed.\n\nPlay Ra1.",
           "visuals": {
             "arrows": [
               {
@@ -3190,7 +3534,7 @@
           "acceptedMoves": [
             "a1b1"
           ],
-          "coachText": "White’s king walks up to its pawn.\n\nCheck it.\n\nPlay Rb1+.",
+          "coachText": "White’s king walks up to its pawn.\n\nYour rook can only check it from behind now.\n\nPlay Rb1+.",
           "visuals": {
             "arrows": [
               {
@@ -3219,7 +3563,7 @@
           "acceptedMoves": [
             "b1a1"
           ],
-          "coachText": "Keep checking.\n\nPlay Ra1+.",
+          "coachText": "The king simply stepped onto the a-file.\n\nCheck again.\n\nPlay Ra1+.",
           "visuals": {
             "arrows": [
               {
@@ -3248,7 +3592,7 @@
           "acceptedMoves": [
             "a1b1"
           ],
-          "coachText": "White’s king keeps coming.\n\nPlay Rb1+.",
+          "coachText": "The king keeps coming, one step closer to a7 each time.\n\nPlay Rb1+.",
           "visuals": {
             "arrows": [
               {
@@ -3276,82 +3620,88 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "White’s king has hidden on a7, in front of its own pawn, where your checks cannot reach it.\n\nNext White frees its rook and pushes the pawn: White wins.\n\nWith the pawn on a6, the rule lets White’s king walk up and hide.",
+      "completionText": "White’s king has hidden on a7, in front of its own pawn, where checks from behind cannot reach it.\n\nNext White’s rook gets out of the way, and the pawn marches on: White wins.\n\nAgainst a rook’s pawn, your rook goes beside the pawn, not behind it.",
       "sequenceId": "vancura-1",
-      "sequenceIndex": 1,
+      "sequenceIndex": 2,
       "sequenceCount": 7,
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "vancura-2",
+      "id": "vancura-3",
       "name": "Vancura and Short-Side Defence",
       "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
-      "distinctnessNote": "The Vancura: Rf6 attacks the pawn from the side, and every time White’s king comes to protect it, the only drawing move is a check from the side.",
-      "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
+      "distinctnessNote": "With the pawn on a7: the rook stays behind it and Kh7 keeps h8 and h7 covered; when White’s king comes to b7, check it, then go back behind the pawn.",
+      "startFen": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
       "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "black",
-          "moveSan": "Rf6",
-          "moveUci": "f1f6",
-          "fenBefore": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
-          "fenAfter": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 1 2",
+          "moveSan": "Kh7",
+          "moveUci": "g7h7",
+          "fenBefore": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
+          "fenAfter": "R7/P6k/2K5/8/8/8/8/r7 w - - 1 2",
           "acceptedMoves": [
-            "f1f4",
-            "f1f6"
+            "g7h7",
+            "a1a2",
+            "a1a3",
+            "a1c1"
           ],
-          "coachText": "Same position.\n\nThis time put your rook beside the pawn, on f6: this is the Vancura.\n\nFrom there it attacks the pawn, so White’s rook has to stay on a8 to defend it.\n\nPlay Rf6.",
+          "coachText": "The pawn on a7 again, but this time White’s king is close, on c6.\n\nYour rook belongs behind the pawn, because White’s rook is stuck on a8, in front of its own pawn.\n\nIf White’s rook moves, your rook takes the pawn.\n\nWhite has one trick: rook to h8, and if you take the pawn, a check on h7 hits your king and the rook behind it.\n\nYour king stops that trick by guarding h7 and h8, so it only ever moves between g7 and h7.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
-                "from": "f1",
-                "to": "f6",
+                "from": "g7",
+                "to": "h7",
                 "color": "green"
               }
             ],
             "squares": [
               {
-                "square": "a6",
+                "square": "h8",
+                "color": "blue"
+              },
+              {
+                "square": "a7",
                 "color": "red"
               }
             ],
-            "note": "Red is the pawn your rook attacks from the side."
+            "note": "Blue is h8, which your king keeps covered. Red is the pawn your rook watches from behind."
           },
           "refutations": {
-            "f1a1": {
-              "text": "You tested this already.\n\nWhite’s king walks up, hides on a7, and the pawn runs through.",
-              "reply": "b4b5"
+            "g7f7": {
+              "text": "Your king has stopped guarding h7 and h8.\n\nWhite’s rook goes to h8, and if you take the pawn, a check on h7 skewers your king and rook.\n\nThe next example shows it.",
+              "reply": "a8h8"
             }
           }
         },
         {
           "ply": 2,
           "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "b4b5",
-          "fenBefore": "R7/6k1/P4r2/8/1K6/8/8/8 w - - 1 2",
-          "fenAfter": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 2 2"
+          "moveSan": "Kb7",
+          "moveUci": "c6b7",
+          "fenBefore": "R7/P6k/2K5/8/8/8/8/r7 w - - 1 2",
+          "fenAfter": "R7/PK5k/8/8/8/8/8/r7 b - - 2 2"
         },
         {
           "ply": 3,
           "mover": "black",
-          "moveSan": "Rf5+",
-          "moveUci": "f6f5",
-          "fenBefore": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 2 2",
-          "fenAfter": "R7/6k1/P7/1K3r2/8/8/8/8 w - - 3 3",
+          "moveSan": "Rb1+",
+          "moveUci": "a1b1",
+          "fenBefore": "R7/PK5k/8/8/8/8/8/r7 b - - 2 2",
+          "fenAfter": "R7/PK5k/8/8/8/8/8/1r6 w - - 3 3",
           "acceptedMoves": [
-            "f6f5"
+            "a1b1"
           ],
-          "coachText": "White’s king came up to protect the pawn, and now it is in your rook’s way.\n\nCheck it from the side: this is the only move that draws.\n\nPlay Rf5+.",
+          "coachText": "White’s king came to b7, so that it can guard the pawn and free its rook.\n\nCheck it from behind before it settles there: this is the only drawing move.\n\nPlay Rb1+.",
           "visuals": {
             "arrows": [
               {
-                "from": "f6",
-                "to": "f5",
+                "from": "a1",
+                "to": "b1",
                 "color": "green"
               }
             ]
@@ -3360,119 +3710,54 @@
         {
           "ply": 4,
           "mover": "white",
-          "moveSan": "Kb6",
-          "moveUci": "b5b6",
-          "fenBefore": "R7/6k1/P7/1K3r2/8/8/8/8 w - - 3 3",
-          "fenAfter": "R7/6k1/PK6/5r2/8/8/8/8 b - - 4 3"
+          "moveSan": "Kc7",
+          "moveUci": "b7c7",
+          "fenBefore": "R7/PK5k/8/8/8/8/8/1r6 w - - 3 3",
+          "fenAfter": "R7/P1K4k/8/8/8/8/8/1r6 b - - 4 3"
         },
         {
           "ply": 5,
           "mover": "black",
-          "moveSan": "Rf6+",
-          "moveUci": "f5f6",
-          "fenBefore": "R7/6k1/PK6/5r2/8/8/8/8 b - - 4 3",
-          "fenAfter": "R7/6k1/PK3r2/8/8/8/8/8 w - - 5 4",
+          "moveSan": "Ra1",
+          "moveUci": "b1a1",
+          "fenBefore": "R7/P1K4k/8/8/8/8/8/1r6 b - - 4 3",
+          "fenAfter": "R7/P1K4k/8/8/8/8/8/r7 w - - 5 4",
           "acceptedMoves": [
-            "f5f6"
+            "b1c1",
+            "b1a1"
           ],
-          "coachText": "The king stepped forward.\n\nKeep checking from the side, the only drawing move.\n\nPlay Rf6+.",
+          "coachText": "The king stepped off the b-file.\n\nGo straight back behind the pawn.\n\nPlay Ra1.",
           "visuals": {
             "arrows": [
               {
-                "from": "f5",
-                "to": "f6",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 6,
-          "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "b6b7",
-          "fenBefore": "R7/6k1/PK3r2/8/8/8/8/8 w - - 5 4",
-          "fenAfter": "R7/1K4k1/P4r2/8/8/8/8/8 b - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "black",
-          "moveSan": "Rf7+",
-          "moveUci": "f6f7",
-          "fenBefore": "R7/1K4k1/P4r2/8/8/8/8/8 b - - 6 4",
-          "fenAfter": "R7/1K3rk1/P7/8/8/8/8/8 w - - 7 5",
-          "acceptedMoves": [
-            "f6f7"
-          ],
-          "coachText": "White’s king went to b7, looking for shelter.\n\nCheck along the seventh rank: again the only drawing move.\n\nPlay Rf7+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "f6",
-                "to": "f7",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 8,
-          "mover": "white",
-          "moveSan": "Kc6",
-          "moveUci": "b7c6",
-          "fenBefore": "R7/1K3rk1/P7/8/8/8/8/8 w - - 7 5",
-          "fenAfter": "R7/5rk1/P1K5/8/8/8/8/8 b - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "black",
-          "moveSan": "Rf6+",
-          "moveUci": "f7f6",
-          "fenBefore": "R7/5rk1/P1K5/8/8/8/8/8 b - - 8 5",
-          "fenAfter": "R7/6k1/P1K2r2/8/8/8/8/8 w - - 9 6",
-          "acceptedMoves": [
-            "f7f6"
-          ],
-          "coachText": "The king came out to c6.\n\nCheck again from the side, the only drawing move.\n\nPlay Rf6+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "f7",
-                "to": "f6",
+                "from": "b1",
+                "to": "a1",
                 "color": "green"
               }
             ],
             "squares": [
               {
-                "square": "a6",
+                "square": "a7",
                 "color": "red"
               }
             ],
-            "note": "Red is the pawn, attacked again."
+            "note": "Red is the pawn your rook watches from behind."
           }
-        },
-        {
-          "ply": 10,
-          "mover": "white",
-          "moveSan": "Kd5",
-          "moveUci": "c6d5",
-          "fenBefore": "R7/6k1/P1K2r2/8/8/8/8/8 w - - 9 6",
-          "fenAfter": "R7/6k1/P4r2/3K4/8/8/8/8 b - - 10 6"
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw: White’s king has wandered off, and it can never shelter from checks from the side.\n\nRook beside the pawn, king on g7: that is the Vancura.",
+      "completionText": "A draw.\n\nWhen White’s king comes close to the pawn, check it; when it steps away, go back behind the pawn.\n\nYour king never leaves g7 and h7.",
       "sequenceId": "vancura-1",
-      "sequenceIndex": 2,
+      "sequenceIndex": 3,
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "vancura-3",
+      "id": "vancura-4",
       "name": "Vancura and Short-Side Defence",
       "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
-      "distinctnessNote": "Experiment: with the pawn on a7 and Black’s rook behind it, the natural Kf7 loses to Rh8, and taking the pawn runs into the skewer Rh7+.",
+      "distinctnessNote": "The mistake: with the pawn on a7 and Black’s rook behind it, the natural Kf7 loses to Rh8, and taking the pawn runs into the skewer Rh7+.",
       "startFen": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
       "sideToMove": "black",
       "expectedResult": "loss",
@@ -3487,7 +3772,7 @@
           "acceptedMoves": [
             "g7f7"
           ],
-          "coachText": "A new position: the pawn has reached a7, and your rook is behind it.\n\nWhite’s rook is stuck on a8, because moving it lets your rook take the pawn.\n\nTest the natural move: bring your king towards the action.\n\nPlay Kf7.",
+          "coachText": "Same position.\n\nTest the natural move: bring your king towards the centre.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -3529,7 +3814,7 @@
           "acceptedMoves": [
             "a1a7"
           ],
-          "coachText": "White’s rook left a8 anyway, threatening to queen the pawn.\n\nTake the pawn and see what happens.\n\nPlay Rxa7.",
+          "coachText": "White’s rook left a8, because your king no longer guards h8.\n\nThe pawn is about to queen, so you have to take it.\n\nPlay Rxa7.",
           "visuals": {
             "arrows": [
               {
@@ -3586,84 +3871,85 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "White wins your rook: that was a skewer.\n\nOn f7 your king left h8 and h7 to White’s rook.\n\nWith the pawn on a7, keep your king on g7 or h7, where it guards those squares.",
+      "completionText": "White wins your rook: that was a skewer.\n\nOn f7 your king left h8 and h7 to White’s rook.\n\nWith the pawn on the seventh rank, keep your king on g7 or h7.",
       "sequenceId": "vancura-1",
-      "sequenceIndex": 3,
+      "sequenceIndex": 4,
       "sequenceCount": 7,
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "vancura-4",
+      "id": "vancura-5",
       "name": "Vancura and Short-Side Defence",
       "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
-      "distinctnessNote": "The fix with the pawn on a7: Kh7 keeps h8 and h7 covered; when White’s king comes to b7, check it, then go back behind the pawn.",
-      "startFen": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
+      "distinctnessNote": "Short side: Kg7, king on the short side; the rook checks from the long side, from a distance, until White’s king leaves the pawn and the rook takes it.",
+      "startFen": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
       "sideToMove": "black",
       "expectedResult": "draw",
       "mainLine": [
         {
           "ply": 1,
           "mover": "black",
-          "moveSan": "Kh7",
-          "moveUci": "g7h7",
-          "fenBefore": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
-          "fenAfter": "R7/P6k/2K5/8/8/8/8/r7 w - - 1 2",
+          "moveSan": "Kg7",
+          "moveUci": "f8g7",
+          "fenBefore": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
+          "fenAfter": "2r5/6k1/R3K3/5P2/8/8/8/8 w - - 1 2",
           "acceptedMoves": [
-            "g7h7",
-            "a1a2",
-            "a1a3",
-            "a1c1"
+            "f8g8",
+            "f8g7"
           ],
-          "coachText": "Same position.\n\nKeep your king where it covers h8: h7 is just as good as g7.\n\nPlay Kh7.",
+          "coachText": "A new position, with an f-pawn, and your king has to leave f8.\n\nThe pawn splits the board in two: the short side is the g- and h-files, the long side is the a- to e-files.\n\nYour king goes to the short side, where it stays next to the queening square.\n\nThat leaves the long side free for your rook, which needs room to check from far away.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
-                "from": "g7",
-                "to": "h7",
+                "from": "f8",
+                "to": "g7",
                 "color": "green"
               }
             ],
             "squares": [
               {
-                "square": "h8",
+                "square": "f8",
                 "color": "blue"
               }
             ],
-            "note": "Blue is h8, which your king keeps covered."
+            "note": "Blue is the queening square, which your king stays next to."
           },
           "refutations": {
-            "g7f7": {
-              "text": "You tested this already.\n\nWhite’s rook goes to h8, and the skewer wins your rook.",
-              "reply": "a8h8"
+            "f8e8": {
+              "text": "That is the long side, where your rook needs room to check.\n\nWhite’s king reaches f6 and shelters next to its pawn.\n\nThe next example shows it.",
+              "reply": "e6f6"
             }
           }
         },
         {
           "ply": 2,
           "mover": "white",
-          "moveSan": "Kb7",
-          "moveUci": "c6b7",
-          "fenBefore": "R7/P6k/2K5/8/8/8/8/r7 w - - 1 2",
-          "fenAfter": "R7/PK5k/8/8/8/8/8/r7 b - - 2 2"
+          "moveSan": "Ra7+",
+          "moveUci": "a6a7",
+          "fenBefore": "2r5/6k1/R3K3/5P2/8/8/8/8 w - - 1 2",
+          "fenAfter": "2r5/R5k1/4K3/5P2/8/8/8/8 b - - 2 2"
         },
         {
           "ply": 3,
           "mover": "black",
-          "moveSan": "Rb1+",
-          "moveUci": "a1b1",
-          "fenBefore": "R7/PK5k/8/8/8/8/8/r7 b - - 2 2",
-          "fenAfter": "R7/PK5k/8/8/8/8/8/1r6 w - - 3 3",
+          "moveSan": "Kg8",
+          "moveUci": "g7g8",
+          "fenBefore": "2r5/R5k1/4K3/5P2/8/8/8/8 b - - 2 2",
+          "fenAfter": "2r3k1/R7/4K3/5P2/8/8/8/8 w - - 3 3",
           "acceptedMoves": [
-            "a1b1"
+            "g7f8",
+            "g7g8",
+            "g7h8",
+            "g7h6"
           ],
-          "coachText": "White’s king came to b7 to free its rook.\n\nCheck it from behind: this is the only drawing move.\n\nPlay Rb1+.",
+          "coachText": "White’s rook checks.\n\nStep back to g8, still on the short side.\n\nPlay Kg8.",
           "visuals": {
             "arrows": [
               {
-                "from": "a1",
-                "to": "b1",
+                "from": "g7",
+                "to": "g8",
                 "color": "green"
               }
             ]
@@ -3672,54 +3958,124 @@
         {
           "ply": 4,
           "mover": "white",
-          "moveSan": "Kc7",
-          "moveUci": "b7c7",
-          "fenBefore": "R7/PK5k/8/8/8/8/8/1r6 w - - 3 3",
-          "fenAfter": "R7/P1K4k/8/8/8/8/8/1r6 b - - 4 3"
+          "moveSan": "Kf6",
+          "moveUci": "e6f6",
+          "fenBefore": "2r3k1/R7/4K3/5P2/8/8/8/8 w - - 3 3",
+          "fenAfter": "2r3k1/R7/5K2/5P2/8/8/8/8 b - - 4 3"
         },
         {
           "ply": 5,
           "mover": "black",
-          "moveSan": "Ra1",
-          "moveUci": "b1a1",
-          "fenBefore": "R7/P1K4k/8/8/8/8/8/1r6 b - - 4 3",
-          "fenAfter": "R7/P1K4k/8/8/8/8/8/r7 w - - 5 4",
+          "moveSan": "Rc6+",
+          "moveUci": "c8c6",
+          "fenBefore": "2r3k1/R7/5K2/5P2/8/8/8/8 b - - 4 3",
+          "fenAfter": "6k1/R7/2r2K2/5P2/8/8/8/8 w - - 5 4",
           "acceptedMoves": [
-            "b1c1",
-            "b1a1"
+            "c8c6",
+            "c8c4",
+            "c8c3",
+            "c8c2",
+            "c8c1"
           ],
-          "coachText": "The king stepped off the b-file.\n\nGo back behind the pawn.\n\nPlay Ra1.",
+          "coachText": "White’s king came to f6.\n\nNow check it from the side, from the long side of the board.\n\nYour rook is three files away from the pawn, so the king cannot walk up to it to stop the checks.\n\nPlay Rc6+.",
           "visuals": {
             "arrows": [
               {
-                "from": "b1",
-                "to": "a1",
+                "from": "c8",
+                "to": "c6",
                 "color": "green"
               }
-            ],
-            "squares": [
+            ]
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "white",
+          "moveSan": "Ke5",
+          "moveUci": "f6e5",
+          "fenBefore": "6k1/R7/2r2K2/5P2/8/8/8/8 w - - 5 4",
+          "fenAfter": "6k1/R7/2r5/4KP2/8/8/8/8 b - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "black",
+          "moveSan": "Rc5+",
+          "moveUci": "c6c5",
+          "fenBefore": "6k1/R7/2r5/4KP2/8/8/8/8 b - - 6 4",
+          "fenAfter": "6k1/R7/8/2r1KP2/8/8/8/8 w - - 7 5",
+          "acceptedMoves": [
+            "g8h8",
+            "g8f8",
+            "c6c8",
+            "c6h6",
+            "c6c5",
+            "c6c4",
+            "c6c3",
+            "c6c2",
+            "c6c1",
+            "c6b6"
+          ],
+          "coachText": "The king stepped forward to e5.\n\nKeep checking from the side.\n\nPlay Rc5+.",
+          "visuals": {
+            "arrows": [
               {
-                "square": "a7",
-                "color": "red"
+                "from": "c6",
+                "to": "c5",
+                "color": "green"
               }
-            ],
-            "note": "Red is the pawn your rook watches from behind."
+            ]
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "white",
+          "moveSan": "Kd6",
+          "moveUci": "e5d6",
+          "fenBefore": "6k1/R7/8/2r1KP2/8/8/8/8 w - - 7 5",
+          "fenAfter": "6k1/R7/3K4/2r2P2/8/8/8/8 b - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "black",
+          "moveSan": "Rxf5",
+          "moveUci": "c5f5",
+          "fenBefore": "6k1/R7/3K4/2r2P2/8/8/8/8 b - - 8 5",
+          "fenAfter": "6k1/R7/3K4/5r2/8/8/8/8 w - - 0 6",
+          "acceptedMoves": [
+            "c5c8",
+            "c5f5",
+            "c5c4",
+            "c5c3",
+            "c5c2",
+            "c5c1",
+            "c5b5"
+          ],
+          "coachText": "To escape the checks, White’s king walked away from its pawn.\n\nNow nothing guards it.\n\nPlay Rxf5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c5",
+                "to": "f5",
+                "color": "green"
+              }
+            ]
           }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nWhite’s king cannot shelter from the checks, and with your king on h7, White’s rook has no trick.",
+      "completionText": "A draw: the pawn is gone.\n\nYour king guarded the short side, and your rook had the whole long side to check from.\n\nKing to the short side, rook to the long side.",
       "sequenceId": "vancura-1",
-      "sequenceIndex": 4,
+      "sequenceIndex": 5,
       "sequenceCount": 7,
+      "practiceEligible": true,
       "variants": [],
       "verified": "tablebase"
     },
     {
-      "id": "vancura-5",
+      "id": "vancura-6",
       "name": "Vancura and Short-Side Defence",
       "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
-      "distinctnessNote": "Short side, experiment: with an f-pawn, Ke8 (towards the long side) loses. White’s king reaches f6 and then shelters on f7.",
+      "distinctnessNote": "The mistake: with an f-pawn, Ke8 (towards the long side) loses. White’s king reaches f6 and then shelters on f7.",
       "startFen": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
       "sideToMove": "black",
       "expectedResult": "loss",
@@ -3734,7 +4090,7 @@
           "acceptedMoves": [
             "f8e8"
           ],
-          "coachText": "A new position, with an f-pawn.\n\nThe pawn splits the board: the short side is the g- and h-files, the long side is the a- to e-files.\n\nYour king has to leave f8. Test the natural move, towards the centre.\n\nPlay Ke8.",
+          "coachText": "Same position.\n\nTest the natural-looking move: king towards the centre, onto the long side.\n\nPlay Ke8.",
           "visuals": {
             "arrows": [
               {
@@ -3753,7 +4109,7 @@
                 "color": "yellow"
               }
             ],
-            "note": "Yellow shows the short side, where your king could have gone."
+            "note": "Yellow shows the short side, where your king should go."
           },
           "betterMoves": {
             "f8g8": "Kg8 is a good move: it keeps the draw.\n\nThis example tests Ke8, so play that and see what goes wrong. Play Ke8.",
@@ -3814,7 +4170,7 @@
           "acceptedMoves": [
             "e8d7"
           ],
-          "coachText": "White’s rook checks, and your king is pushed further away.\n\nPlay Kd7.",
+          "coachText": "White’s rook checks, and your king is pushed further from the pawn.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -3843,7 +4199,7 @@
           "acceptedMoves": [
             "c5c1"
           ],
-          "coachText": "White’s king has reached g6.\n\nBring your rook back to check from far away.\n\nPlay Rc1.",
+          "coachText": "White’s king has reached g6, guarding the pawn.\n\nYour king is on the long side, so your rook has no room left to check from the side.\n\nTry checking from behind instead.\n\nPlay Rc1.",
           "visuals": {
             "arrows": [
               {
@@ -3893,203 +4249,11 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "White’s king shelters on f7, next to its pawn, and your king is cut off on the long side.\n\nWhite wins.",
-      "sequenceId": "vancura-1",
-      "sequenceIndex": 5,
-      "sequenceCount": 7,
-      "sceneRole": "experiment",
-      "variants": [],
-      "verified": "tablebase"
-    },
-    {
-      "id": "vancura-6",
-      "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
-      "distinctnessNote": "Short side, the fix: Kg7, king on the short side; the rook checks from the long side, from a distance, until White’s king leaves the pawn and the rook takes it.",
-      "startFen": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
-      "sideToMove": "black",
-      "expectedResult": "draw",
-      "mainLine": [
-        {
-          "ply": 1,
-          "mover": "black",
-          "moveSan": "Kg7",
-          "moveUci": "f8g7",
-          "fenBefore": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
-          "fenAfter": "2r5/6k1/R3K3/5P2/8/8/8/8 w - - 1 2",
-          "acceptedMoves": [
-            "f8g8",
-            "f8g7"
-          ],
-          "coachText": "Same position.\n\nGo to the short side: on g7 your king stays next to the queening square.\n\nThat leaves the long side free for your rook, which needs room to check from a distance.\n\nPlay Kg7.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "f8",
-                "to": "g7",
-                "color": "green"
-              }
-            ],
-            "squares": [
-              {
-                "square": "f8",
-                "color": "blue"
-              }
-            ],
-            "note": "Blue is the queening square, which your king stays next to."
-          },
-          "refutations": {
-            "f8e8": {
-              "text": "You tested this already.\n\nWhite’s king reaches f6 and shelters next to its pawn.",
-              "reply": "e6f6"
-            }
-          }
-        },
-        {
-          "ply": 2,
-          "mover": "white",
-          "moveSan": "Ra7+",
-          "moveUci": "a6a7",
-          "fenBefore": "2r5/6k1/R3K3/5P2/8/8/8/8 w - - 1 2",
-          "fenAfter": "2r5/R5k1/4K3/5P2/8/8/8/8 b - - 2 2"
-        },
-        {
-          "ply": 3,
-          "mover": "black",
-          "moveSan": "Kg8",
-          "moveUci": "g7g8",
-          "fenBefore": "2r5/R5k1/4K3/5P2/8/8/8/8 b - - 2 2",
-          "fenAfter": "2r3k1/R7/4K3/5P2/8/8/8/8 w - - 3 3",
-          "acceptedMoves": [
-            "g7f8",
-            "g7g8",
-            "g7h8",
-            "g7h6"
-          ],
-          "coachText": "White’s rook checks.\n\nStep back to g8, still on the short side.\n\nPlay Kg8.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "g7",
-                "to": "g8",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 4,
-          "mover": "white",
-          "moveSan": "Kf6",
-          "moveUci": "e6f6",
-          "fenBefore": "2r3k1/R7/4K3/5P2/8/8/8/8 w - - 3 3",
-          "fenAfter": "2r3k1/R7/5K2/5P2/8/8/8/8 b - - 4 3"
-        },
-        {
-          "ply": 5,
-          "mover": "black",
-          "moveSan": "Rc6+",
-          "moveUci": "c8c6",
-          "fenBefore": "2r3k1/R7/5K2/5P2/8/8/8/8 b - - 4 3",
-          "fenAfter": "6k1/R7/2r2K2/5P2/8/8/8/8 w - - 5 4",
-          "acceptedMoves": [
-            "c8c6",
-            "c8c4",
-            "c8c3",
-            "c8c2",
-            "c8c1"
-          ],
-          "coachText": "White’s king came to f6.\n\nNow check from the long side: your rook is far away, so the king cannot come close to it.\n\nPlay Rc6+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "c8",
-                "to": "c6",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 6,
-          "mover": "white",
-          "moveSan": "Ke5",
-          "moveUci": "f6e5",
-          "fenBefore": "6k1/R7/2r2K2/5P2/8/8/8/8 w - - 5 4",
-          "fenAfter": "6k1/R7/2r5/4KP2/8/8/8/8 b - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "black",
-          "moveSan": "Rc5+",
-          "moveUci": "c6c5",
-          "fenBefore": "6k1/R7/2r5/4KP2/8/8/8/8 b - - 6 4",
-          "fenAfter": "6k1/R7/8/2r1KP2/8/8/8/8 w - - 7 5",
-          "acceptedMoves": [
-            "g8h8",
-            "g8f8",
-            "c6c8",
-            "c6h6",
-            "c6c5",
-            "c6c4",
-            "c6c3",
-            "c6c2",
-            "c6c1",
-            "c6b6"
-          ],
-          "coachText": "The king stepped forward to e5.\n\nKeep checking.\n\nPlay Rc5+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "c6",
-                "to": "c5",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 8,
-          "mover": "white",
-          "moveSan": "Kd6",
-          "moveUci": "e5d6",
-          "fenBefore": "6k1/R7/8/2r1KP2/8/8/8/8 w - - 7 5",
-          "fenAfter": "6k1/R7/3K4/2r2P2/8/8/8/8 b - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "black",
-          "moveSan": "Rxf5",
-          "moveUci": "c5f5",
-          "fenBefore": "6k1/R7/3K4/2r2P2/8/8/8/8 b - - 8 5",
-          "fenAfter": "6k1/R7/3K4/5r2/8/8/8/8 w - - 0 6",
-          "acceptedMoves": [
-            "c5c8",
-            "c5f5",
-            "c5c4",
-            "c5c3",
-            "c5c2",
-            "c5c1",
-            "c5b5"
-          ],
-          "coachText": "White’s king walked away from its pawn to escape the checks.\n\nTake the pawn.\n\nPlay Rxf5.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "c5",
-                "to": "f5",
-                "color": "green"
-              }
-            ]
-          }
-        }
-      ],
-      "planCheckpoints": [],
-      "completionText": "A draw: the pawn is gone.\n\nKing on the short side, rook on the long side, checking from a distance.",
+      "completionText": "White’s king shelters on f7, next to its pawn, and the checks have run out.\n\nYour king stood on the long side, exactly where your rook needed room.\n\nWhite wins.\n\nAgainst a pawn in the middle of the board, your king goes to the short side.",
       "sequenceId": "vancura-1",
       "sequenceIndex": 6,
       "sequenceCount": 7,
-      "practiceEligible": true,
+      "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
@@ -4113,7 +4277,7 @@
             "f3f5",
             "f3f6"
           ],
-          "coachText": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nA few moves ago Black put the rook on d3, cutting White’s king off, and that should have lost.\n\nBut White’s last move, king to d5, let the win slip.\n\nNow find the Vancura: rook beside the pawn, attacking it from the side.\n\nPlay Rf6.",
+          "coachText": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nA few moves ago Black put the rook on d3, cutting White’s king off, and that should have lost.\n\nBut White’s last move, king to d5, let the win slip.\n\nFind the Vancura: rook beside the pawn, attacking it from the side, with your king already on g7.\n\nPlay Rf6.",
           "visuals": {
             "arrows": [
               {
@@ -4126,9 +4290,13 @@
               {
                 "square": "a6",
                 "color": "red"
+              },
+              {
+                "square": "g7",
+                "color": "blue"
               }
             ],
-            "note": "Red is the pawn your rook attacks from the side."
+            "note": "Red is the pawn your rook attacks from the side. Blue is your king’s post."
           }
         },
         {
@@ -4152,7 +4320,7 @@
             "f6c6",
             "f6b6"
           ],
-          "coachText": "White’s king came to e5.\n\nKeep attacking the pawn from the side, as Gracs did.\n\nPlay Rb6.",
+          "coachText": "White’s king came to e5 to attack your rook.\n\nSlide it along the sixth rank, away from the king.\n\nOn b6 it still attacks the pawn from the side, as Gracs played.\n\nPlay Rb6.",
           "visuals": {
             "arrows": [
               {
@@ -4184,119 +4352,482 @@
       "id": "qvr-1",
       "name": "Queen against Rook",
       "techniqueSummary": "Queen against rook: reach the Philidor position, hand the move to Black with a queen triangle, and the rook has to leave its king and gets forked.",
-      "distinctnessNote": "Experiment: in the Philidor position Qc5 looks like it takes squares, but Rc7+ skewers king and queen on the c-file, and the rook takes the queen.",
-      "startFen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+      "distinctnessNote": "Foundation: from a loose position, queen checks keep Black’s king in the corner, the king walks to c6 and Qa5 reaches the Philidor position with Black to move (tablebase-best for both sides). The rook must leave its king, and forcing checks win it.",
+      "startFen": "1k6/3K4/8/8/4Q3/1r6/8/8 w - - 0 1",
       "sideToMove": "white",
-      "expectedResult": "draw",
+      "expectedResult": "win",
       "mainLine": [
         {
           "ply": 1,
           "mover": "white",
-          "moveSan": "Qc5",
-          "moveUci": "a5c5",
-          "fenBefore": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
-          "fenAfter": "1k6/1r6/2K5/2Q5/8/8/8/8 b - - 1 1",
+          "moveSan": "Qe5+",
+          "moveUci": "e4e5",
+          "fenBefore": "1k6/3K4/8/8/4Q3/1r6/8/8 w - - 0 1",
+          "fenAfter": "1k6/3K4/8/4Q3/8/1r6/8/8 b - - 1 1",
           "acceptedMoves": [
-            "a5c5"
+            "d7d8",
+            "d7e8",
+            "d7e7",
+            "d7e6",
+            "d7d6",
+            "d7c6",
+            "e4d5",
+            "e4c6",
+            "e4e5",
+            "e4e6",
+            "e4e8",
+            "e4f5",
+            "e4g6",
+            "e4f4",
+            "e4g4",
+            "e4h4",
+            "e4g2",
+            "e4h1",
+            "e4e2",
+            "e4e1",
+            "e4c2",
+            "e4d4",
+            "e4c4",
+            "e4a4"
           ],
-          "coachText": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nBlack’s king and rook are huddled in the corner, protecting each other.\n\nThis is the Philidor position, and your job is to separate them.\n\nTest a natural move: put the queen on c5, next to your king.\n\nPlay Qc5.",
+          "coachText": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nBlack’s king and rook protect each other, so your job is to split them up.\n\nThe tool for that is the Philidor position: Black’s king on b8, its rook right in front on b7, your king on c6 and your queen on a5.\n\nFirst you have to get there.\n\nBlack’s rook has wandered off to b3, so start by pushing the king back towards the corner with a check.\n\nPlay Qe5+.",
           "visuals": {
             "arrows": [
               {
-                "from": "a5",
-                "to": "c5",
+                "from": "e4",
+                "to": "e5",
                 "color": "green"
               }
             ],
             "squares": [
               {
-                "square": "c7",
+                "square": "c6",
+                "color": "yellow"
+              },
+              {
+                "square": "a5",
                 "color": "yellow"
               }
             ],
-            "note": "Yellow is c7, the square to watch."
-          },
-          "betterMoves": {
-            "c6c5": "Kc5 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "c6d5": "Kd5 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "c6d6": "Kd6 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5a1": "Qa1 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5e1": "Qe1 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5a2": "Qa2 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5d2": "Qd2 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5a3": "Qa3 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5a4": "Qa4 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5d5": "Qd5 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5e5": "Qe5+ is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5f5": "Qf5 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5g5": "Qg5 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5h5": "Qh5 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5a6": "Qa6 is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5.",
-            "a5d8": "Qd8+ is a good move: it keeps the win.\n\nThis example tests Qc5, so play that and see what goes wrong. Play Qc5."
+            "note": "Yellow are the Philidor squares for your king and queen."
           }
         },
         {
           "ply": 2,
           "mover": "black",
-          "moveSan": "Rc7+",
-          "moveUci": "b7c7",
-          "fenBefore": "1k6/1r6/2K5/2Q5/8/8/8/8 b - - 1 1",
-          "fenAfter": "1k6/2r5/2K5/2Q5/8/8/8/8 w - - 2 2"
+          "moveSan": "Ka7",
+          "moveUci": "b8a7",
+          "fenBefore": "1k6/3K4/8/4Q3/8/1r6/8/8 b - - 1 1",
+          "fenAfter": "8/k2K4/8/4Q3/8/1r6/8/8 w - - 2 2"
         },
         {
           "ply": 3,
           "mover": "white",
-          "moveSan": "Kb5",
-          "moveUci": "c6b5",
-          "fenBefore": "1k6/2r5/2K5/2Q5/8/8/8/8 w - - 2 2",
-          "fenAfter": "1k6/2r5/8/1KQ5/8/8/8/8 b - - 3 2",
+          "moveSan": "Qc5+",
+          "moveUci": "e5c5",
+          "fenBefore": "8/k2K4/8/4Q3/8/1r6/8/8 w - - 2 2",
+          "fenAfter": "8/k2K4/8/2Q5/8/1r6/8/8 b - - 3 2",
           "acceptedMoves": [
-            "c6b5",
-            "c6d6",
-            "c6d5",
-            "c6b6"
+            "d7c8",
+            "d7d8",
+            "d7e8",
+            "d7e7",
+            "d7e6",
+            "d7d6",
+            "d7c6",
+            "d7c7",
+            "e5d6",
+            "e5e8",
+            "e5h8",
+            "e5f5",
+            "e5g5",
+            "e5h5",
+            "e5f4",
+            "e5h2",
+            "e5e4",
+            "e5e2",
+            "e5e1",
+            "e5d4",
+            "e5a1",
+            "e5d5",
+            "e5c5",
+            "e5a5"
           ],
-          "coachText": "The rook checked you from c7, and your queen is standing right behind your king.\n\nYour king cannot take the rook, because Black’s king protects it.\n\nPlay Kb5.",
+          "coachText": "Black’s king went to a7.\n\nCheck again from c5, so it stays in the corner.\n\nPlay Qc5+.",
           "visuals": {
             "arrows": [
               {
-                "from": "c6",
-                "to": "b5",
-                "color": "green"
-              },
-              {
-                "from": "c7",
+                "from": "e5",
                 "to": "c5",
-                "color": "red"
+                "color": "green"
               }
-            ],
-            "note": "Red is the skewer: the rook checks your king and hits the queen behind it."
+            ]
           }
         },
         {
           "ply": 4,
           "mover": "black",
-          "moveSan": "Rxc5+",
-          "moveUci": "c7c5",
-          "fenBefore": "1k6/2r5/8/1KQ5/8/8/8/8 b - - 3 2",
-          "fenAfter": "1k6/8/8/1Kr5/8/8/8/8 w - - 0 3"
+          "moveSan": "Kb8",
+          "moveUci": "a7b8",
+          "fenBefore": "8/k2K4/8/2Q5/8/1r6/8/8 b - - 3 2",
+          "fenAfter": "1k6/3K4/8/2Q5/8/1r6/8/8 w - - 4 3"
         },
         {
           "ply": 5,
           "mover": "white",
-          "moveSan": "Kxc5",
-          "moveUci": "b5c5",
-          "fenBefore": "1k6/8/8/1Kr5/8/8/8/8 w - - 0 3",
-          "fenAfter": "1k6/8/8/2K5/8/8/8/8 b - - 0 3",
+          "moveSan": "Kc6",
+          "moveUci": "d7c6",
+          "fenBefore": "1k6/3K4/8/2Q5/8/1r6/8/8 w - - 4 3",
+          "fenAfter": "1k6/8/2K5/2Q5/8/1r6/8/8 b - - 5 3",
           "acceptedMoves": [
-            "b5c5"
+            "d7d8",
+            "d7e8",
+            "d7e7",
+            "d7e6",
+            "d7d6",
+            "d7c6",
+            "c5c6",
+            "c5c7",
+            "c5c8",
+            "c5d6",
+            "c5f8",
+            "c5d5",
+            "c5e5",
+            "c5f5",
+            "c5g5",
+            "c5h5",
+            "c5d4",
+            "c5f2",
+            "c5g1",
+            "c5c4",
+            "c5c2",
+            "c5c1",
+            "c5a5"
           ],
-          "coachText": "The rook took your queen with check.\n\nTake it back.\n\nPlay Kxc5.",
+          "coachText": "Black’s king went back to b8.\n\nNow bring your king to its Philidor square, c6.\n\nFrom there it guards b7 and c7, right in front of Black’s king.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
-                "from": "b5",
-                "to": "c5",
+                "from": "d7",
+                "to": "c6",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b7",
+                "color": "blue"
+              },
+              {
+                "square": "c7",
+                "color": "blue"
+              }
+            ],
+            "note": "Blue are the squares your king guards from c6."
+          }
+        },
+        {
+          "ply": 6,
+          "mover": "black",
+          "moveSan": "Rb7",
+          "moveUci": "b3b7",
+          "fenBefore": "1k6/8/2K5/2Q5/8/1r6/8/8 b - - 5 3",
+          "fenAfter": "1k6/1r6/2K5/2Q5/8/8/8/8 w - - 6 4"
+        },
+        {
+          "ply": 7,
+          "mover": "white",
+          "moveSan": "Qa5",
+          "moveUci": "c5a5",
+          "fenBefore": "1k6/1r6/2K5/2Q5/8/8/8/8 w - - 6 4",
+          "fenAfter": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 7 4",
+          "acceptedMoves": [
+            "c6d6",
+            "c6d5",
+            "c5d6",
+            "c5f8",
+            "c5d5",
+            "c5e5",
+            "c5f5",
+            "c5g5",
+            "c5h5",
+            "c5d4",
+            "c5e3",
+            "c5f2",
+            "c5g1",
+            "c5a3",
+            "c5a5"
+          ],
+          "coachText": "Black’s rook came home to b7, to shield its king.\n\nPut your queen on a5, the last Philidor square.\n\nThat is the Philidor position, and it is Black’s move.\n\nWhatever Black plays now, the king and rook come apart.\n\nPlay Qa5.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "c5",
+                "to": "a5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b8",
+                "color": "red"
+              },
+              {
+                "square": "b7",
+                "color": "red"
+              }
+            ],
+            "note": "Red are Black’s king and rook, about to be split."
+          }
+        },
+        {
+          "ply": 8,
+          "mover": "black",
+          "moveSan": "Rb1",
+          "moveUci": "b7b1",
+          "fenBefore": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 7 4",
+          "fenAfter": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 8 5"
+        },
+        {
+          "ply": 9,
+          "mover": "white",
+          "moveSan": "Qe5+",
+          "moveUci": "a5e5",
+          "fenBefore": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 8 5",
+          "fenAfter": "1k6/8/2K5/4Q3/8/8/8/1r6 b - - 9 5",
+          "acceptedMoves": [
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5",
+            "a5a6",
+            "a5c7",
+            "a5d8",
+            "a5c5",
+            "a5d5",
+            "a5e5",
+            "a5f5",
+            "a5g5",
+            "a5h5",
+            "a5c3",
+            "a5d2",
+            "a5a4",
+            "a5a3",
+            "a5a2"
+          ],
+          "coachText": "Black chose the toughest defence: the rook ran as far from your king as it could.\n\nNow the rook is no longer next to its king.\n\nCheck the king from new angles until one check also attacks the rook.\n\nPlay Qe5+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "a5",
+                "to": "e5",
+                "color": "green"
+              }
+            ],
+            "squares": [
+              {
+                "square": "b1",
+                "color": "red"
+              }
+            ],
+            "note": "Red is the rook, away from its king."
+          }
+        },
+        {
+          "ply": 10,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "b8a7",
+          "fenBefore": "1k6/8/2K5/4Q3/8/8/8/1r6 b - - 9 5",
+          "fenAfter": "8/k7/2K5/4Q3/8/8/8/1r6 w - - 10 6"
+        },
+        {
+          "ply": 11,
+          "mover": "white",
+          "moveSan": "Qd4+",
+          "moveUci": "e5d4",
+          "fenBefore": "8/k7/2K5/4Q3/8/8/8/1r6 w - - 10 6",
+          "fenAfter": "8/k7/2K5/8/3Q4/8/8/1r6 b - - 11 6",
+          "acceptedMoves": [
+            "c6c7",
+            "c6d7",
+            "c6d6",
+            "c6c5",
+            "e5c7",
+            "e5e7",
+            "e5e8",
+            "e5g7",
+            "e5h8",
+            "e5f5",
+            "e5g5",
+            "e5h5",
+            "e5f4",
+            "e5g3",
+            "e5h2",
+            "e5e4",
+            "e5e3",
+            "e5e2",
+            "e5d4",
+            "e5c3",
+            "e5d5",
+            "e5c5",
+            "e5a5"
+          ],
+          "coachText": "Black’s king went to a7.\n\nCheck from d4.\n\nPlay Qd4+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "e5",
+                "to": "d4",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 12,
+          "mover": "black",
+          "moveSan": "Ka8",
+          "moveUci": "a7a8",
+          "fenBefore": "8/k7/2K5/8/3Q4/8/8/1r6 b - - 11 6",
+          "fenAfter": "k7/8/2K5/8/3Q4/8/8/1r6 w - - 12 7"
+        },
+        {
+          "ply": 13,
+          "mover": "white",
+          "moveSan": "Qh8+",
+          "moveUci": "d4h8",
+          "fenBefore": "k7/8/2K5/8/3Q4/8/8/1r6 w - - 12 7",
+          "fenAfter": "k6Q/8/2K5/8/8/8/8/1r6 b - - 13 7",
+          "acceptedMoves": [
+            "c6c7",
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5",
+            "d4c5",
+            "d4d5",
+            "d4d7",
+            "d4d8",
+            "d4e5",
+            "d4f6",
+            "d4g7",
+            "d4h8",
+            "d4e4",
+            "d4f4",
+            "d4g4",
+            "d4h4",
+            "d4e3",
+            "d4f2",
+            "d4d3",
+            "d4d2",
+            "d4c3",
+            "d4c4",
+            "d4a4"
+          ],
+          "coachText": "Black’s king went back to a8.\n\nCheck along the back rank.\n\nPlay Qh8+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "h8",
+                "color": "green"
+              }
+            ]
+          }
+        },
+        {
+          "ply": 14,
+          "mover": "black",
+          "moveSan": "Ka7",
+          "moveUci": "a8a7",
+          "fenBefore": "k6Q/8/2K5/8/8/8/8/1r6 b - - 13 7",
+          "fenAfter": "7Q/k7/2K5/8/8/8/8/1r6 w - - 14 8"
+        },
+        {
+          "ply": 15,
+          "mover": "white",
+          "moveSan": "Qh7+",
+          "moveUci": "h8h7",
+          "fenBefore": "7Q/k7/2K5/8/8/8/8/1r6 w - - 14 8",
+          "fenAfter": "8/k6Q/2K5/8/8/8/8/1r6 b - - 15 8",
+          "acceptedMoves": [
+            "h8h7",
+            "h8h5",
+            "h8h4",
+            "h8h3",
+            "h8h2",
+            "h8g7",
+            "h8e5",
+            "h8d4",
+            "h8c3",
+            "h8g8",
+            "h8f8",
+            "h8e8",
+            "h8d8",
+            "c6c7",
+            "c6d7",
+            "c6d6",
+            "c6d5",
+            "c6c5"
+          ],
+          "coachText": "Black’s king went to a7.\n\nCheck from h7: the queen also attacks the rook on b1, along the diagonal.\n\nBlack has to answer the check, so the rook cannot get away.\n\nPlay Qh7+.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h8",
+                "to": "h7",
+                "color": "green"
+              },
+              {
+                "from": "h7",
+                "to": "b1",
+                "color": "red"
+              }
+            ],
+            "note": "Qh7+ checks the king and attacks the rook: one move, two threats."
+          }
+        },
+        {
+          "ply": 16,
+          "mover": "black",
+          "moveSan": "Ka6",
+          "moveUci": "a7a6",
+          "fenBefore": "8/k6Q/2K5/8/8/8/8/1r6 b - - 15 8",
+          "fenAfter": "8/7Q/k1K5/8/8/8/8/1r6 w - - 16 9"
+        },
+        {
+          "ply": 17,
+          "mover": "white",
+          "moveSan": "Qxb1",
+          "moveUci": "h7b1",
+          "fenBefore": "8/7Q/k1K5/8/8/8/8/1r6 w - - 16 9",
+          "fenAfter": "8/8/k1K5/8/8/8/8/1Q6 b - - 0 9",
+          "acceptedMoves": [
+            "h7g8",
+            "h7h8",
+            "h7h5",
+            "h7h4",
+            "h7h3",
+            "h7h2",
+            "h7f5",
+            "h7e4",
+            "h7d3",
+            "h7c2",
+            "h7b1",
+            "h7g7",
+            "h7f7",
+            "h7e7",
+            "c6d6",
+            "c6d5",
+            "c6c5"
+          ],
+          "coachText": "Black’s king moved, and the rook is yours.\n\nPlay Qxb1.",
+          "visuals": {
+            "arrows": [
+              {
+                "from": "h7",
+                "to": "b1",
                 "color": "green"
               }
             ]
@@ -4304,11 +4835,10 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Two bare kings: a draw.\n\nThat was a skewer: a check along a line, with your queen behind your king.\n\nNever put your king and queen on one line the rook can reach.",
+      "completionText": "You won the rook.\n\nReach the Philidor position with Black to move, and the rook has to leave its king.\n\nThen check from new angles until one check also attacks the rook.\n\nNext: what if you reach the Philidor position and it is your move?",
       "sequenceId": "qvr-1",
       "sequenceIndex": 1,
       "sequenceCount": 4,
-      "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase"
     },
@@ -4316,7 +4846,7 @@
       "id": "qvr-2",
       "name": "Queen against Rook",
       "techniqueSummary": "Queen against rook: reach the Philidor position, hand the move to Black with a queen triangle, and the rook has to leave its king and gets forked.",
-      "distinctnessNote": "The fix: the queen triangle Qe5+ Ka8 Qa1+ Kb8 Qa5 returns to the Philidor position with Black to move. In zugzwang the rook must leave, and a series of queen checks ends in a fork.",
+      "distinctnessNote": "Tempo technique: Qe5+ Ka8 Qa1+ Kb8 Qa5 returns to the identical Philidor setup but changes whose turn it is, forcing the rook away.",
       "startFen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -4346,7 +4876,7 @@
             "a5a2",
             "a5a1"
           ],
-          "coachText": "Same position.\n\nIf it were Black to move, every rook move would lose the rook. Black is not in zugzwang yet: it is your move.\n\nSo pass the move to Black with a queen triangle: three queen moves that come back to this exact position.\n\nStart with a check.\n\nPlay Qe5+.",
+          "coachText": "This is the same Philidor position, but now it is your move. The clean technique is to lose one tempo safely, without breaking the box or lining your king and queen up for a rook check.\n\nUse a queen triangle: three queen moves that force the king out and back while your queen returns to a5. The pieces finish on the same squares, but Black will be the side to move.\n\nBegin the triangle with a check.\n\nPlay Qe5+.",
           "visuals": {
             "arrows": [
               {
@@ -4408,7 +4938,7 @@
             "e5d5",
             "e5a5"
           ],
-          "coachText": "Black’s king went to the corner.\n\nCheck again, along the a-file.\n\nPlay Qa1+.",
+          "coachText": "The first check forced the king from b8 to a8.\n\nNow switch diagonals with Qa1+. This forces the king back to b8 while the rook stays beside it.\n\nPlay Qa1+.",
           "visuals": {
             "arrows": [
               {
@@ -4453,7 +4983,7 @@
             "a1g1",
             "a1h1"
           ],
-          "coachText": "Black’s king stepped back to b8.\n\nNow return to a5. It is the same position, but now Black has to move.\n\nPlay Qa5.",
+          "coachText": "The king returned to b8. Complete the triangle by returning the queen to a5.\n\nCompare the board with the start: every piece is on the same square, but now it is Black’s turn. That single tempo is the whole purpose of the triangle.\n\nPlay Qa5.",
           "visuals": {
             "arrows": [
               {
@@ -4478,255 +5008,10 @@
           "moveUci": "b7b1",
           "fenBefore": "1k6/1r6/2K5/Q7/8/8/8/8 b - - 5 3",
           "fenAfter": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 6 4"
-        },
-        {
-          "ply": 7,
-          "mover": "white",
-          "moveSan": "Qe5+",
-          "moveUci": "a5e5",
-          "fenBefore": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 6 4",
-          "fenAfter": "1k6/8/2K5/4Q3/8/8/8/1r6 b - - 7 4",
-          "acceptedMoves": [
-            "c6d7",
-            "c6d6",
-            "c6d5",
-            "c6c5",
-            "a5a6",
-            "a5c7",
-            "a5d8",
-            "a5c5",
-            "a5d5",
-            "a5e5",
-            "a5f5",
-            "a5g5",
-            "a5h5",
-            "a5c3",
-            "a5d2",
-            "a5a4",
-            "a5a3",
-            "a5a2"
-          ],
-          "coachText": "Every Black move now loses something. Black’s rook left its king and ran as far away as it could, to b1.\n\nNow chase the king with checks until one of them also hits the rook.\n\nPlay Qe5+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "a5",
-                "to": "e5",
-                "color": "green"
-              }
-            ],
-            "squares": [
-              {
-                "square": "b1",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the rook, far from its king."
-          }
-        },
-        {
-          "ply": 8,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "b8a7",
-          "fenBefore": "1k6/8/2K5/4Q3/8/8/8/1r6 b - - 7 4",
-          "fenAfter": "8/k7/2K5/4Q3/8/8/8/1r6 w - - 8 5"
-        },
-        {
-          "ply": 9,
-          "mover": "white",
-          "moveSan": "Qd4+",
-          "moveUci": "e5d4",
-          "fenBefore": "8/k7/2K5/4Q3/8/8/8/1r6 w - - 8 5",
-          "fenAfter": "8/k7/2K5/8/3Q4/8/8/1r6 b - - 9 5",
-          "acceptedMoves": [
-            "c6c7",
-            "c6d7",
-            "c6d6",
-            "c6c5",
-            "e5c7",
-            "e5e7",
-            "e5e8",
-            "e5g7",
-            "e5h8",
-            "e5f5",
-            "e5g5",
-            "e5h5",
-            "e5f4",
-            "e5g3",
-            "e5h2",
-            "e5e4",
-            "e5e3",
-            "e5e2",
-            "e5d4",
-            "e5c3",
-            "e5d5",
-            "e5c5",
-            "e5a5"
-          ],
-          "coachText": "Black’s king went to a7.\n\nCheck from d4.\n\nPlay Qd4+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "e5",
-                "to": "d4",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 10,
-          "mover": "black",
-          "moveSan": "Ka8",
-          "moveUci": "a7a8",
-          "fenBefore": "8/k7/2K5/8/3Q4/8/8/1r6 b - - 9 5",
-          "fenAfter": "k7/8/2K5/8/3Q4/8/8/1r6 w - - 10 6"
-        },
-        {
-          "ply": 11,
-          "mover": "white",
-          "moveSan": "Qh8+",
-          "moveUci": "d4h8",
-          "fenBefore": "k7/8/2K5/8/3Q4/8/8/1r6 w - - 10 6",
-          "fenAfter": "k6Q/8/2K5/8/8/8/8/1r6 b - - 11 6",
-          "acceptedMoves": [
-            "c6c7",
-            "c6d7",
-            "c6d6",
-            "c6d5",
-            "c6c5",
-            "d4c5",
-            "d4d5",
-            "d4d7",
-            "d4d8",
-            "d4e5",
-            "d4f6",
-            "d4g7",
-            "d4h8",
-            "d4e4",
-            "d4f4",
-            "d4g4",
-            "d4h4",
-            "d4e3",
-            "d4f2",
-            "d4d3",
-            "d4d2",
-            "d4c3",
-            "d4c4",
-            "d4a4"
-          ],
-          "coachText": "Black’s king went back to a8.\n\nCheck along the back rank.\n\nPlay Qh8+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "d4",
-                "to": "h8",
-                "color": "green"
-              }
-            ]
-          }
-        },
-        {
-          "ply": 12,
-          "mover": "black",
-          "moveSan": "Ka7",
-          "moveUci": "a8a7",
-          "fenBefore": "k6Q/8/2K5/8/8/8/8/1r6 b - - 11 6",
-          "fenAfter": "7Q/k7/2K5/8/8/8/8/1r6 w - - 12 7"
-        },
-        {
-          "ply": 13,
-          "mover": "white",
-          "moveSan": "Qh7+",
-          "moveUci": "h8h7",
-          "fenBefore": "7Q/k7/2K5/8/8/8/8/1r6 w - - 12 7",
-          "fenAfter": "8/k6Q/2K5/8/8/8/8/1r6 b - - 13 7",
-          "acceptedMoves": [
-            "h8h7",
-            "h8h5",
-            "h8h4",
-            "h8h3",
-            "h8h2",
-            "h8g7",
-            "h8e5",
-            "h8d4",
-            "h8c3",
-            "h8g8",
-            "h8f8",
-            "h8e8",
-            "h8d8",
-            "c6c7",
-            "c6d7",
-            "c6d6",
-            "c6d5",
-            "c6c5"
-          ],
-          "coachText": "Black’s king went to a7.\n\nCheck from h7: the queen also attacks the rook on b1, along the diagonal.\n\nPlay Qh7+.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "h8",
-                "to": "h7",
-                "color": "green"
-              },
-              {
-                "from": "h7",
-                "to": "b1",
-                "color": "red"
-              }
-            ],
-            "note": "Red is the fork: the queen checks the king and attacks the rook."
-          }
-        },
-        {
-          "ply": 14,
-          "mover": "black",
-          "moveSan": "Ka6",
-          "moveUci": "a7a6",
-          "fenBefore": "8/k6Q/2K5/8/8/8/8/1r6 b - - 13 7",
-          "fenAfter": "8/7Q/k1K5/8/8/8/8/1r6 w - - 14 8"
-        },
-        {
-          "ply": 15,
-          "mover": "white",
-          "moveSan": "Qxb1",
-          "moveUci": "h7b1",
-          "fenBefore": "8/7Q/k1K5/8/8/8/8/1r6 w - - 14 8",
-          "fenAfter": "8/8/k1K5/8/8/8/8/1Q6 b - - 0 8",
-          "acceptedMoves": [
-            "h7g8",
-            "h7h8",
-            "h7h5",
-            "h7h4",
-            "h7h3",
-            "h7h2",
-            "h7f5",
-            "h7e4",
-            "h7d3",
-            "h7c2",
-            "h7b1",
-            "h7g7",
-            "h7f7",
-            "h7e7",
-            "c6d6",
-            "c6d5",
-            "c6c5"
-          ],
-          "coachText": "Black’s king had to move, and the rook is free to take.\n\nPlay Qxb1.",
-          "visuals": {
-            "arrows": [
-              {
-                "from": "h7",
-                "to": "b1",
-                "color": "green"
-              }
-            ]
-          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You won the rook.\n\nIn the Philidor position, Black to move loses the rook: if it is your move, pass it back with a queen triangle.\n\nOnce the rook leaves its king, look for a check that also attacks it.",
+      "completionText": "The triangle worked: Black had to move the rook away from its king.\n\nRemember why—not because Qe5+, Qa1+, and Qa5 are magic squares, but because the checks return to the same setup after spending one tempo.\n\nNow repeat the entire method on the other side of the board.",
       "sequenceId": "qvr-1",
       "sequenceIndex": 2,
       "sequenceCount": 4,
@@ -4767,7 +5052,7 @@
             "h5b5",
             "h5a5"
           ],
-          "coachText": "The same position on the other side of the board.\n\nIt is your move, so Black is not in zugzwang yet.\n\nPass the move with the queen triangle, starting with a check.\n\nPlay Qd5+.",
+          "coachText": "Now transfer the method to the other side of the board. The target is mirrored: your king on f6 boxes in the king, and the rook on g7 is sheltering beside it.\n\nIt is your move, so use the same three-move triangle to return the queen to h5 with Black to move.\n\nStart by forcing the king into the corner.\n\nPlay Qd5+.",
           "visuals": {
             "arrows": [
               {
@@ -4823,7 +5108,7 @@
             "d5b5",
             "d5a5"
           ],
-          "coachText": "Black’s king went to the corner.\n\nCheck along the h-file.\n\nPlay Qh1+.",
+          "coachText": "The king is on h8. Use the second leg of the triangle, checking from h1 to force it back.\n\nPlay Qh1+.",
           "visuals": {
             "arrows": [
               {
@@ -4868,7 +5153,7 @@
             "h1b1",
             "h1a1"
           ],
-          "coachText": "Back to h5: same position, Black to move.\n\nPlay Qh5.",
+          "coachText": "Return to h5. The original position is restored, but now Black must move—the triangle has spent exactly one tempo.\n\nPlay Qh5.",
           "visuals": {
             "arrows": [
               {
@@ -4921,7 +5206,7 @@
             "h5b5",
             "h5a5"
           ],
-          "coachText": "The rook ran to g1.\n\nChase the king with checks.\n\nPlay Qd5+.",
+          "coachText": "The rook had to abandon its king and ran to g1. Stop thinking about the Philidor setup now; the new goal is a checking double attack.\n\nPlay Qd5+.",
           "visuals": {
             "arrows": [
               {
@@ -4979,7 +5264,7 @@
             "d5b5",
             "d5a5"
           ],
-          "coachText": "Black’s king went to h7.\n\nCheck from e4.\n\nPlay Qe4+.",
+          "coachText": "Each check changes the queen’s angle while the king has no time to help its rook. From e4, drive the king back to g8.\n\nPlay Qe4+.",
           "visuals": {
             "arrows": [
               {
@@ -5031,7 +5316,7 @@
             "e4b4",
             "e4a4"
           ],
-          "coachText": "Black’s king went back to g8.\n\nCheck along the back rank.\n\nPlay Qa8+.",
+          "coachText": "Check across the eighth rank. This places the queen ready to drop to a7, where it will attack g1.\n\nPlay Qa8+.",
           "visuals": {
             "arrows": [
               {
@@ -5077,7 +5362,7 @@
             "f6e5",
             "f6e6"
           ],
-          "coachText": "Black’s king went to h7.\n\nCheck from a7: the queen also attacks the rook on g1.\n\nPlay Qa7+.",
+          "coachText": "This is the finish to look for: Qa7+ checks the king and attacks the rook on g1 along the diagonal.\n\nBecause Black must answer the check, the rook cannot escape.\n\nPlay Qa7+.",
           "visuals": {
             "arrows": [
               {
@@ -5128,7 +5413,7 @@
             "f6e5",
             "f6e6"
           ],
-          "coachText": "Take the rook.\n\nPlay Qxg1.",
+          "coachText": "The king moved. Complete the double attack by taking the rook.\n\nPlay Qxg1.",
           "visuals": {
             "arrows": [
               {
@@ -5141,7 +5426,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You won the rook again.\n\nTriangle to pass the move, then checks until a fork.",
+      "completionText": "You won the rook again.\n\nThe repeatable method is: reach the Philidor setup, use a queen triangle only when you need to lose a tempo, then check from changing angles until a check also attacks the rook.",
       "sequenceId": "qvr-1",
       "sequenceIndex": 3,
       "sequenceCount": 4,
@@ -5172,7 +5457,7 @@
             "e6e5",
             "e6d5"
           ],
-          "coachText": "A real game: Svidler against Howell, Amsterdam 2010. You are White.\n\nBlack’s rook has just checked you.\n\nStep towards Black’s king.\n\nPlay Ke7.",
+          "coachText": "A real game: Svidler against Howell, Amsterdam 2010. You are White.\n\nThis is not yet the Philidor position, so do not hunt for the triangle. First improve the king: it must get close enough to box in Black’s king while the queen controls the other escape squares.\n\nBlack’s rook has just checked you. Step toward the target setup.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {
@@ -5222,7 +5507,7 @@
             "e4b4",
             "e4a4"
           ],
-          "coachText": "Black’s rook went to g6, next to its king.\n\nCheck from d4.\n\nPlay Qd4+.",
+          "coachText": "The rook returned beside its king on g6. Check from d4 to push the king toward the edge while keeping the queen central.\n\nPlay Qd4+.",
           "visuals": {
             "arrows": [
               {
@@ -5271,7 +5556,7 @@
             "d4b4",
             "d4a4"
           ],
-          "coachText": "Black’s king went to g8.\n\nBring the queen to e5, where it covers g7.\n\nPlay Qe5.",
+          "coachText": "The king reached g8. Qe5 is a quiet restricting move: it covers g7 and helps build the box instead of giving a pointless check.\n\nPlay Qe5.",
           "visuals": {
             "arrows": [
               {
@@ -5330,7 +5615,7 @@
             "e5b5",
             "e5a5"
           ],
-          "coachText": "Black’s rook ran to g1.\n\nCheck from d5.\n\nPlay Qd5+.",
+          "coachText": "The rook fled to g1. Check from d5 to keep the king confined while you improve the setup.\n\nPlay Qd5+.",
           "visuals": {
             "arrows": [
               {
@@ -5383,7 +5668,7 @@
             "d5b5",
             "d5a5"
           ],
-          "coachText": "Black’s king went to h7.\n\nCheck again, from d3.\n\nPlay Qd3+.",
+          "coachText": "Check from d3, keeping control without lining the queen up behind your king for a rook check.\n\nPlay Qd3+.",
           "visuals": {
             "arrows": [
               {
@@ -5435,7 +5720,7 @@
             "d3b3",
             "d3a3"
           ],
-          "coachText": "Black’s king went back to g8.\n\nBring your king up to f6.\n\nPlay Kf6.",
+          "coachText": "Now bring the king to f6. The king is essential: from f6 it seals the escape squares that the queen cannot cover alone.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {

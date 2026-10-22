@@ -313,7 +313,7 @@
               "id": "qvr-1",
               "title": "Queen against Rook",
               "description": "Queen against rook: reach the Philidor position, hand the move to Black with a queen triangle, and the rook has to leave its king and gets forked.",
-              "startFen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1"
+              "startFen": "1k6/3K4/8/8/4Q3/1r6/8/8 w - - 0 1"
             }
           ]
         }
