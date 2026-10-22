@@ -37,7 +37,7 @@
     HOLD_CONFIGS,
     pickRoundOrder,
     pickFromPool,
-    availableTypes,
+    runTypes,
     chooseDrawPreservingMove,
     positionKey,
     computeHoldRoundScore,
@@ -292,7 +292,8 @@
     }
 
     roundIdx = 0;
-    roundOrder = pickRoundOrder(ROUNDS, availableTypes(pool));
+    recentPoolIds = loadRecentPoolIds();
+    roundOrder = pickRoundOrder(ROUNDS, runTypes(pool));
     // The server already limits Free accounts to one saved personal position.
     // Let that free sample appear as a real final round too.
     runGamePosition = nextGamePosition(myGames, 'hold');
@@ -312,12 +313,39 @@
   // Bumped every round so a stale opening move can tell it's been overtaken.
   let roundSeq = 0;
 
+  // Positions from recent runs are skipped so runs rotate through the pool
+  // instead of repeating (same idea as Convert It). Per browser.
+  const RECENT_POOL_KEY = 'hold-the-draw-recent-pool-v1';
+  const RECENT_POOL_LIMIT = 40;
+  let recentPoolIds: string[] = [];
+
+  function loadRecentPoolIds(): string[] {
+    try {
+      const saved = JSON.parse(localStorage.getItem(RECENT_POOL_KEY) || '[]');
+      const currentIds = new Set(pool.map((entry) => entry.id));
+      return Array.isArray(saved)
+        ? saved.filter((id): id is string => typeof id === 'string' && currentIds.has(id)).slice(0, RECENT_POOL_LIMIT)
+        : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function rememberPoolPosition(id: string) {
+    recentPoolIds = [id, ...recentPoolIds.filter((seen) => seen !== id)].slice(0, RECENT_POOL_LIMIT);
+    try { localStorage.setItem(RECENT_POOL_KEY, JSON.stringify(recentPoolIds)); } catch { /* private mode / storage unavailable */ }
+  }
+
   async function startRound() {
     gameRound = runGamePosition && roundIdx === ROUNDS - 1 ? runGamePosition : null;
     currentType = gameRound ? null : roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
-    const picked = gameRound || !currentType ? null : pickFromPool(currentType, pool) ?? pickFromPool(pool[0]?.archetype, pool);
+    const excludedPoolIds = new Set(recentPoolIds);
+    const picked = gameRound || !currentType
+      ? null
+      : pickFromPool(currentType, pool, excludedPoolIds) ?? pickFromPool(pool[0]?.archetype, pool, excludedPoolIds);
+    if (picked) rememberPoolPosition(picked.id);
     const round: RoundSpec | null = gameRound ? gameRoundSpec(gameRound) : (picked && { ...picked, type: currentType });
     if (!round) return;
     const { fen, preFen, openingMove, savingMoves } = round;

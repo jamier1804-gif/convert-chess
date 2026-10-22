@@ -204,12 +204,20 @@ function pickWeightedByDifficulty(entries: HoldPoolEntry[]): HoldPoolEntry {
   return entries[entries.length - 1];
 }
 
-// Picks a pool entry for `type`, weighted toward harder entries. Returns
-// null if the pool has no entries for that archetype at all.
-export function pickFromPool(type: HoldType, pool: HoldPoolEntry[]): ValidatedHoldPosition | null {
+// Picks a pool entry for `type`, weighted toward harder entries. Recent ids
+// may be excluded so consecutive runs rotate through the pool; once every
+// entry of the type has been seen recently, the exclusion is relaxed rather
+// than leaving the round empty. Returns null if the pool has no entries for
+// that archetype at all.
+export function pickFromPool(
+  type: HoldType,
+  pool: HoldPoolEntry[],
+  excludedIds: ReadonlySet<string> = new Set(),
+): ValidatedHoldPosition | null {
   const matches = pool.filter((e) => e.archetype === type);
   if (matches.length === 0) return null;
-  const entry = pickWeightedByDifficulty(matches);
+  const unseen = matches.filter((e) => !excludedIds.has(e.id));
+  const entry = pickWeightedByDifficulty(unseen.length ? unseen : matches);
   return {
     id: entry.id,
     fen: entry.fen,
@@ -270,6 +278,20 @@ export function chooseDrawPreservingMove(
 export function availableTypes(pool: HoldPoolEntry[]): HoldType[] {
   const present = new Set(pool.map((e) => e.archetype));
   return ALL_HOLD_TYPES.filter((t) => present.has(t));
+}
+
+// An archetype with fewer positions than this would repeat run after run if
+// it appeared in every run, so it only joins a run with probability
+// (its size / this). Fully stocked archetypes always join.
+export const THIN_TYPE_POSITIONS = 15;
+
+/** The archetypes this run draws its rounds from: thin ones only some of the time. */
+export function runTypes(pool: HoldPoolEntry[], random: () => number = Math.random): HoldType[] {
+  const sizes = new Map<HoldType, number>();
+  for (const e of pool) sizes.set(e.archetype, (sizes.get(e.archetype) ?? 0) + 1);
+  const all = availableTypes(pool);
+  const chosen = all.filter((t) => random() < Math.min(1, (sizes.get(t) ?? 0) / THIN_TYPE_POSITIONS));
+  return chosen.length ? chosen : all;
 }
 
 export type HoldOutcome = 'held' | 'cracked' | 'moveCap';

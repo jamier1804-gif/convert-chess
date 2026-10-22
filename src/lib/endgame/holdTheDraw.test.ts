@@ -13,6 +13,8 @@ import {
   pickRoundOrder,
   pickFromPool,
   availableTypes,
+  runTypes,
+  THIN_TYPE_POSITIONS,
   chooseDrawPreservingMove,
   findOpeningMove,
   positionKey,
@@ -105,6 +107,29 @@ describe('pickFromPool / availableTypes', () => {
 
   it('availableTypes lists present archetypes in declaration order', () => {
     expect(availableTypes(fakePool)).toEqual(['philidor_rook_defence', 'pawn_ending_opposition']);
+  });
+  it('skips recently seen entries, and falls back to all of them once every one was seen', () => {
+    for (let i = 0; i < 20; i++) expect(pickFromPool('pawn_ending_opposition', fakePool, new Set(['a']))!.fen).toBe('b-fen');
+    expect(pickFromPool('philidor_rook_defence', fakePool, new Set(['c']))!.fen).toBe('c-fen');
+  });
+});
+
+describe('runTypes', () => {
+  const stocked = Array.from({ length: THIN_TYPE_POSITIONS }, (_, i) => mkEntry(`s${i}`, 'stalemate_resource', 0.5));
+  const thin = Array.from({ length: 5 }, (_, i) => mkEntry(`p${i}`, 'philidor_rook_defence', 0.5));
+
+  it('always includes a fully stocked archetype', () => {
+    expect(runTypes(stocked, () => 0.99)).toEqual(['stalemate_resource']);
+  });
+
+  it('includes a thin archetype only in proportion to its size', () => {
+    const pool = [...stocked, ...thin];
+    expect(runTypes(pool, () => 0.2)).toEqual(['philidor_rook_defence', 'stalemate_resource']); // 0.2 < 5/15
+    expect(runTypes(pool, () => 0.5)).toEqual(['stalemate_resource']);
+  });
+
+  it('never returns an empty list', () => {
+    expect(runTypes(thin, () => 0.99)).toEqual(['philidor_rook_defence']);
   });
 });
 
