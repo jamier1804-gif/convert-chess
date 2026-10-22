@@ -603,9 +603,12 @@
       --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);margin:0 auto;border-radius:0;
     }
-    .board-column{order:1;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
+    /* Phones: panel on top, board at the bottom (thumb reach), like every
+       other mode. The panel's floor keeps the board from jumping as
+       messages change; long copy grows the page instead of hiding. */
+    .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
     .board-row{width:100%}
-    .panel{order:2;height:auto;min-height:0;max-height:none;padding:12px 16px;overflow:visible}
+    .panel{order:1;height:auto;min-height:var(--mobile-panel-height);max-height:none;padding:12px 16px;overflow:visible}
     .eval-bar{left:4px;top:4px;bottom:4px;width:18px}
     .eval-label{width:26px}
     .eval-label{font-size:.58rem}
@@ -613,7 +616,13 @@
   @media(max-width:640px){
     .arena{width:min(100%,var(--mobile-arena-size));max-width:480px;overflow:visible;background:#0a0a09}
     .board-column{padding:8px;background:#0a0a09}
-    .panel{padding:10px 12px;background:#0a0a09}
+    /* Compact enough that an in-play panel fits its reserved slot, so the
+       whole board stays on screen below it. */
+    .panel{padding:10px 12px;gap:10px;background:#0a0a09}
+    .message{padding:12px 14px}
+    .message h1{margin:0 0 4px;font-size:1.15rem}
+    .message p{margin:3px 0}
+    .primary,.secondary{padding:10px 14px}
   }
   @media(prefers-reduced-motion:reduce){.message.failed,.message.success{animation:none}}
   /* Phones: one square-wide column gave ~36px buttons down five squares of
