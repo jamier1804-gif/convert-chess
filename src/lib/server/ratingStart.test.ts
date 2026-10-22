@@ -82,6 +82,7 @@ vi.mock('./practicePositions', () => {
   const row = (theme: string, i: number) => ({ id: `${theme}-${i}`, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', side_to_play: 'white', theme, expected_result: 'win' });
   return {
     approvedPositions: async (theme: string) => Array.from({ length: 40 }, (_, i) => row(theme, i)),
+    approvedCount: async () => 40,
     positionsByIds: async (ids: string[]) => new Map(ids.map((id) => [id, row(id.replace(/-\d+$/, ''), Number(id.split('-').pop()))])),
   };
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingPrior, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingLabel, ratingPrior, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -134,5 +134,33 @@ describe('staircase dealing (one miss costs the same wherever it falls)', () => 
     expect(range(9).min).toBeGreaterThan(range(8).max - 100);
     expect(range(9).min).toBeGreaterThan(range(3).max);
     expect(range(8).min).toBeGreaterThan(range(3).max);
+  });
+});
+
+describe('unstocked themes', () => {
+  const expert = new Set(['bn-mate', 'vancura', 'queen-vs-rook']);
+  const stocked = (theme: string) => !expert.has(theme);
+
+  it('never deals a tier whose pools are empty, even after a pass at the tier below', () => {
+    expect(nextTestSlot(2400, [], () => 0, undefined, null, stocked).tier).toBe(1800);
+    expect(nextTestSlot(1900, [], () => 0, undefined, { tier: 1800, passed: true }, stocked).tier).toBe(1800);
+  });
+
+  it('skips an unstocked skill but keeps its tier', () => {
+    const slot = nextTestSlot(1900, [], () => 0, undefined, null, (theme) => theme !== 'bn-mate');
+    expect(slot.tier).toBe(2000);
+    expect(slot.skillId).not.toBe('bn-mate');
+  });
+
+  it('keeps every tier if nothing reads as stocked', () => {
+    expect(nextTestSlot(2400, [], () => 0, undefined, null, () => false).tier).toBe(testableTiers().at(-1)!.id);
+  });
+});
+
+describe('ratingLabel', () => {
+  it('shows 2000+ at the top, where the test cannot separate ratings', () => {
+    expect(ratingLabel(1990)).toBe('1990');
+    expect(ratingLabel(2000)).toBe('2000+');
+    expect(ratingLabel(2100, (n) => n.toLocaleString('en-GB'))).toBe('2,000+');
   });
 });

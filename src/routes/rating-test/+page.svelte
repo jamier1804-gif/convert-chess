@@ -17,7 +17,7 @@
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { combinedTestRating, estimateEndgameElo, TEST_WINDOW_DAYS, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { RATING_TEST_SIZE, ratingPrior, tierForElo } from '$lib/journey/rating';
+  import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
   import { FREE_EXAMS_PER_DAY } from '$lib/limits';
   import { shareResult } from '$lib/journey/shareCard';
@@ -231,7 +231,7 @@
             <li>Mixed techniques, so you have to spot which one applies</li>
             <li>{FREE_EXAMS_PER_DAY} free tests a day; Premium retests any time</li>
           </ul>
-          {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {estimate.elo}.</p>{/if}
+          {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {ratingLabel(estimate.elo)}.</p>{/if}
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test'}</button>
           <a class="secondary link" href="/">Back to the journey</a>
@@ -242,12 +242,12 @@
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
-          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${rating}` : 'Test complete'}</h1>
+          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Test complete'}</h1>
           {#if change !== null && change !== 0}
             <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} from your estimate before this test</span>
           {/if}
           {#if testRating !== null && testRating !== rating}
-            <p class="quiet">This test: {testRating}. Your rating averages your tests from the last {TEST_WINDOW_DAYS} days.</p>
+            <p class="quiet">This test: {ratingLabel(testRating)}. Your rating averages your tests from the last {TEST_WINDOW_DAYS} days.</p>
           {/if}
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved. {#if recommendedTier}That puts you in the <strong>{recommendedTier.label} Elo</strong> tier: {recommendedTier.name}.{/if}</p>
 

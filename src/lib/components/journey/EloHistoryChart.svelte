@@ -4,6 +4,7 @@
   // arrow keys) that also gives the ± margin. A hidden table carries the
   // same numbers.
   import type { EstimatePoint } from '$lib/journey/estimate';
+  import { ratingLabel } from '$lib/journey/rating';
 
   export let points: EstimatePoint[];
   export let height = 220;
@@ -70,7 +71,7 @@
   aria-valuemin={0}
   aria-valuemax={Math.max(0, points.length - 1)}
   aria-valuenow={active ?? Math.max(0, points.length - 1)}
-  aria-valuetext={points.length ? `≈${(shown ?? points.at(-1)!).elo} on ${fmtDay((shown ?? points.at(-1)!).date)}` : 'No history yet'}
+  aria-valuetext={points.length ? `≈${ratingLabel((shown ?? points.at(-1)!).elo)} on ${fmtDay((shown ?? points.at(-1)!).date)}` : 'No history yet'}
   on:pointermove={compact ? undefined : onMove}
   on:pointerleave={() => (active = null)}
   on:keydown={compact ? undefined : onKey}
@@ -105,7 +106,7 @@
     </svg>
     {#if shown}
       <div class="tooltip" style:left={`${Math.min(Math.max(x(shown.date), 70), width - 70)}px`} role="status">
-        <strong>≈{shown.elo}</strong>
+        <strong>≈{ratingLabel(shown.elo)}</strong>
         <span>±{shown.margin} · {fmtDay(shown.date)}</span>
         {#if shown.tested}<span class="tag">Rating test</span>{/if}
       </div>
@@ -116,7 +117,7 @@
   <table class="visually-hidden">
     <caption>{label}</caption>
     <thead><tr><th>Date</th><th>Estimated Elo</th><th>Rating test</th></tr></thead>
-    <tbody>{#each points as p (p.date)}<tr><td>{fmtDay(p.date)}</td><td>{p.elo} ±{p.margin}</td><td>{p.tested ? 'Yes' : 'No'}</td></tr>{/each}</tbody>
+    <tbody>{#each points as p (p.date)}<tr><td>{fmtDay(p.date)}</td><td>{ratingLabel(p.elo)} ±{p.margin}</td><td>{p.tested ? 'Yes' : 'No'}</td></tr>{/each}</tbody>
   </table>
 {/if}
 

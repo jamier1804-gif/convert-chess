@@ -58,6 +58,18 @@ export function testableTiers(levels: readonly Level[] = LEVELS): Level[] {
  */
 export const RATING_MAX = difficultyOf(testableTiers().at(-1)!.id) + SHOWN_MARGIN;
 
+/**
+ * Ratings from here up are shown as "2000+". With 2000+ as the hardest tier,
+ * the test can't tell a 2050 from a 2300 (a true 2300 averages about 2060),
+ * so a number up there would claim more than the test measured.
+ */
+export const RATING_TOP_LABEL = 2000;
+
+/** A rating as players see it: the number, or "2000+" at the top. `format` styles the number (e.g. thousands separators). */
+export function ratingLabel(rating: number, format: (n: number) => string = String): string {
+  return rating >= RATING_TOP_LABEL ? `${format(RATING_TOP_LABEL)}+` : format(rating);
+}
+
 const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
 
 /**
@@ -123,6 +135,11 @@ export interface PreviousAnswer { tier: LevelId; passed: boolean }
  * 10 scored 1350, the same miss at item 10 scored 2010). With it, one miss
  * costs about the same wherever it falls, and a strong run always reaches
  * the hardest tier.
+ *
+ * `available` says which themes have enough approved positions to deal
+ * from. Skills without enough are skipped, and tiers left with none drop
+ * out, so an unstocked tier can't break a test partway through. If nothing
+ * passes (say the counts couldn't be read), every testable tier is kept.
  */
 export function nextTestSlot(
   currentRating: number,
@@ -130,8 +147,12 @@ export function nextTestSlot(
   random: () => number = Math.random,
   levels: readonly Level[] = LEVELS,
   previous?: PreviousAnswer | null,
+  available: (theme: PracticeThemeId) => boolean = () => true,
 ): TestSlot {
-  const tiers = testableTiers(levels);
+  const usable = (skill: Level['skills'][number]) => !!skill.examTheme && available(skill.examTheme);
+  const stocked = testableTiers(levels).filter((level) => level.skills.some(usable));
+  const tiers = stocked.length ? stocked : testableTiers(levels);
+  const dealable = stocked.length ? usable : (skill: Level['skills'][number]) => !!skill.examTheme;
   const nearest = [...tiers].sort((a, b) => Math.abs(difficultyOf(a.id) - currentRating) - Math.abs(difficultyOf(b.id) - currentRating))[0];
   let index = tiers.indexOf(nearest);
   const last = previous ? tiers.findIndex((level) => level.id === previous.tier) : -1;
@@ -141,7 +162,7 @@ export function nextTestSlot(
       : Math.min(index, Math.max(0, last - 1));
   }
   const tier = tiers[index];
-  const skills = tier.skills.filter((skill) => skill.examTheme);
+  const skills = tier.skills.filter(dealable);
   const uses = (id: string) => usedSkills.filter((used) => used === id).length;
   const fewest = Math.min(...skills.map((skill) => uses(skill.id)));
   const candidates = skills.filter((skill) => uses(skill.id) === fewest);

@@ -13,7 +13,7 @@
   import { buildJourney } from '$lib/journey/journey';
   import { eloGains, estimateEndgameElo, estimateHistory, historyChange, skillRecords, type EloGain, type EndgameEstimate, type EstimatePoint, type SkillRecord } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { tierForElo } from '$lib/journey/rating';
+  import { ratingLabel, tierForElo } from '$lib/journey/rating';
   import { skillById, LEVEL_DISCLAIMER } from '$lib/levels';
   import { track } from '$lib/analytics';
 
@@ -77,7 +77,7 @@
       <h2 id="elo-title">Your endgame Elo</h2>
       {#if loaded && estimate}
         <div class="now">
-          <strong>≈{estimate.elo}</strong>
+          <strong>≈{ratingLabel(estimate.elo)}</strong>
           {#if week}<span class="delta" class:down={week < 0}>{week > 0 ? '▲' : '▼'} {Math.abs(week)} this week</span>{/if}
           {#if month && month !== week}<span class="delta" class:down={month < 0}>{month > 0 ? '▲' : '▼'} {Math.abs(month)} this month</span>{/if}
         </div>

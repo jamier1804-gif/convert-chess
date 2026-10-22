@@ -68,6 +68,7 @@ vi.mock('./practicePositions', () => {
   const row = (theme: string, i: number) => ({ id: `${theme}-${i}`, fen: '8/8/8/8/8/8/8/K6k w - - 0 1', side_to_play: 'white', theme, expected_result: 'win' });
   return {
     approvedPositions: async (theme: string) => Array.from({ length: 12 }, (_, i) => row(theme, i)),
+    approvedCount: async () => 12,
     positionsByIds: async (ids: string[]) => new Map(ids.map((id) => {
       const theme = id.replace(/-\d+$/, '');
       return [id, row(theme, Number(id.split('-').pop()))];
@@ -112,6 +113,23 @@ describe('adaptive rating test', () => {
     expect(stored?.score).toBe(current.score);
     // A finished test can't be graded again.
     expect(await gradePosition(current, 0, { passed: true, reason: 'checkmate', userMoves: 1 })).toBeNull();
+  });
+});
+
+describe('repeats across rating tests', () => {
+  it("avoids positions from the month's earlier rating tests, not just the last 3 sessions", async () => {
+    const owner = { userId: null, guestHash: 'r'.repeat(64) };
+    const themes = ['queen-mate', 'rook-mate', 'ladder-mate'];
+    const base = { user_id: null, guest_token_hash: owner.guestHash, level: 1000, results: {}, lines: {}, started_at: new Date().toISOString(), finished_at: new Date().toISOString() };
+    // Three newer workouts fill the "last 3 sessions" window...
+    for (let n = 0; n < 3; n++) state.rows.push({ ...base, id: `workout-${n}`, kind: 'workout', positions: [{ id: `other-${n}`, skillId: 'x' }] });
+    // ...so only the rating-test rule keeps out the earlier test's positions: all but one of each 1000-tier pool.
+    const earlier = themes.flatMap((theme) => Array.from({ length: 11 }, (_, i) => ({ id: `${theme}-${i}`, skillId: theme })));
+    state.rows.push({ ...base, id: 'earlier-test', kind: 'rating', positions: earlier });
+
+    const { positions } = await startRatingTest(owner, 900);
+    expect(tierOfSkill(positions[0].skillId)).toBe(1000);
+    expect(positions[0].id).toMatch(/-11$/);
   });
 });
 

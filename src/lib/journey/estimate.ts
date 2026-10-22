@@ -22,11 +22,20 @@ import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MA
 export const ESTIMATE_FLOOR = RATING_MIN;
 const RECENT_POSITIONS = 60;
 const WEIGHT: Record<SkillEvidence['source'], number> = { rating: 1, exam: 1, practice: 0.5 };
-/** How firmly a rating test result holds against later practice: about one test's worth of evidence. */
-const TEST_ANCHOR_SD = 100;
+/**
+ * How far one rating test's result typically lands from the player's true
+ * level. Simulating the test with realistic solve rates gives 105 to 145
+ * depending on how often players slip (two independent audits agree). An
+ * average of n tests is that divided by the square root of n. It sets both
+ * the shown ± and how firmly the tests hold against later practice.
+ */
+export const ONE_TEST_SD = 120;
 
 /** A finished rating test: when it ended and the rating it gave. */
 export interface RatingTestResult { at: string; rating: number }
+
+/** The tests' combined rating, and how many tests went into it. */
+export interface CombinedTestRating extends RatingTestResult { tests: number }
 
 export interface EndgameEstimate {
   /** Rounded to the nearest 10. */
@@ -68,12 +77,12 @@ export const TEST_WINDOW_DAYS = 30;
  * means retaking until one lucky run comes up high doesn't pay; real
  * improvement still shows as new tests replace the old ones.
  */
-export function combinedTestRating(tests: readonly RatingTestResult[] = []): RatingTestResult | null {
+export function combinedTestRating(tests: readonly RatingTestResult[] = []): CombinedTestRating | null {
   const last = latestTest(tests);
   if (!last) return null;
   const from = new Date(Date.parse(last.at) - TEST_WINDOW_DAYS * 86_400_000).toISOString();
   const recent = tests.filter((test) => test.at >= from && test.at <= last.at);
-  return { at: last.at, rating: round10(recent.reduce((sum, test) => sum + test.rating, 0) / recent.length) };
+  return { at: last.at, rating: round10(recent.reduce((sum, test) => sum + test.rating, 0) / recent.length), tests: recent.length };
 }
 
 /** Null when there's nothing to go on: no graded positions, no passed challenge, no rating. */
@@ -98,7 +107,7 @@ export function estimateEndgameElo(inputs: EstimateInputs): EndgameEstimate | nu
   // After a test, only what was graded since moves the estimate; the test's
   // own positions are already in its result.
   const since = anchor ? rated.filter((entry) => entry.at > anchor.at).map((entry) => entry.result) : results;
-  const prior = anchor ? { mean: anchor.rating, sd: TEST_ANCHOR_SD } : ratingPrior(inputs.ratingValue);
+  const prior = anchor ? { mean: anchor.rating, sd: ONE_TEST_SD / Math.sqrt(anchor.tests) } : ratingPrior(inputs.ratingValue);
   const fit = fitRating(since, prior);
   // The rating can't claim more than the player has shown, and a test result
   // counts as shown even once its positions age out of the recent window.

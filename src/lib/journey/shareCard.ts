@@ -2,6 +2,8 @@
 // on a canvas in the browser (no server, no external images), 1200×630 so
 // it previews well on Reddit, Discord and X.
 
+import { ratingLabel } from './rating';
+
 export interface ShareCardInput {
   rating: number;
   solved: number;
@@ -55,7 +57,7 @@ export async function drawShareCard(input: ShareCardInput): Promise<Blob> {
 
   ctx.font = font(950, 190);
   ctx.fillStyle = '#ffffff';
-  ctx.fillText(`≈${input.rating}`, 70, 400);
+  ctx.fillText(`≈${ratingLabel(input.rating)}`, 70, 400);
 
   ctx.font = font(700, 34);
   ctx.fillStyle = '#c8c5bd';
@@ -85,7 +87,7 @@ export async function drawShareCard(input: ShareCardInput): Promise<Blob> {
  */
 export async function shareResult(input: ShareCardInput): Promise<'shared' | 'downloaded' | 'cancelled'> {
   const blob = await drawShareCard(input);
-  const text = `My endgame Elo is about ${input.rating}. What's yours? https://${input.url}`;
+  const text = `My endgame Elo is about ${ratingLabel(input.rating)}. What's yours? https://${input.url}`;
   const file = new File([blob], `endgame-elo-${input.rating}.png`, { type: 'image/png' });
   if (navigator.canShare?.({ files: [file] })) {
     try {

@@ -5,6 +5,7 @@
   // the rating test, and the one next step.
   import Icon from '$lib/components/Icon.svelte';
   import { ESTIMATE_FLOOR, type EndgameEstimate } from '$lib/journey/estimate';
+  import { ratingLabel } from '$lib/journey/rating';
   import { track } from '$lib/analytics';
 
   export let estimate: EndgameEstimate | null;
@@ -24,7 +25,6 @@
   const pct = (elo: number) => Math.max(0, Math.min(100, ((elo - ESTIMATE_FLOOR) / (LADDER_TOP - ESTIMATE_FLOOR)) * 100));
   const fmt = (n: number) => n.toLocaleString('en-GB');
   $: markerPct = estimate ? pct(estimate.elo) : 0;
-  $: topOut = !!estimate && estimate.elo >= LADDER_TOP;
   const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   // Plain words, and only when they help: how solid the number is, or when
   // they last tested. The statistical ± lives in the profile chart tooltip.
@@ -50,7 +50,7 @@
         <span class="elo skeleton" aria-hidden="true"></span>
       {:else if estimate}
         <span class="elo-row">
-          <strong class="elo">≈{fmt(estimate.elo)}{#if topOut}+{/if}</strong>
+          <strong class="elo">≈{ratingLabel(estimate.elo, fmt)}</strong>
           {#if change}
             <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} this week</span>
           {/if}

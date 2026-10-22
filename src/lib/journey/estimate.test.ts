@@ -155,8 +155,18 @@ describe('estimate anchored on recent rating tests', () => {
       { at: '2026-10-15T00:00:00Z', rating: 1320 },
       { at: testAt, rating: 1700 },
     ];
-    expect(combinedTestRating(tests)).toEqual({ at: testAt, rating: 1440 });
+    expect(combinedTestRating(tests)).toEqual({ at: testAt, rating: 1440, tests: 3 });
     expect(estimateEndgameElo({ evidence: testPositions, exams: noExams, ratingValue: null, tests })!.elo).toBe(1440);
+  });
+
+  it('narrows the margin as more tests are averaged', () => {
+    const one = estimateEndgameElo({ evidence: testPositions, exams: noExams, ratingValue: null, tests: [{ at: testAt, rating: 1400 }] })!;
+    const three = estimateEndgameElo({
+      evidence: testPositions, exams: noExams, ratingValue: null,
+      tests: [{ at: '2026-10-10T00:00:00Z', rating: 1400 }, { at: '2026-10-15T00:00:00Z', rating: 1400 }, { at: testAt, rating: 1400 }],
+    })!;
+    expect(one.margin).toBe(120);
+    expect(three.margin).toBe(70);
   });
 
   it('moves from the test result with practice graded since', () => {

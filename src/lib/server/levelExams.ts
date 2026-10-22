@@ -8,12 +8,12 @@ import type { LevelId } from '$lib/levels';
 import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
-import { approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
+import { approvedCount, approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
 import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
-import type { RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, rateTest, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
+import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
+import { fitRating, nextTestSlot, rateTest, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -27,6 +27,10 @@ const GUEST_COOKIE = 'cc_exam_guest';
 const GUEST_COOKIE_DAYS = 90;
 /** A retry avoids positions from this many of the player's latest exams. */
 const RECENT_EXAMS = 2;
+/** A rating-test theme needs this many approved positions before the test deals from it. */
+const MIN_RATING_POOL = 10;
+/** At most this many past rating tests are read when avoiding repeats. */
+const RECENT_RATING_TESTS = 40;
 
 export interface ExamOwner { userId: string | null; guestHash: string | null }
 
@@ -113,6 +117,31 @@ async function recentlySeen(owner: ExamOwner, sessions = RECENT_EXAMS): Promise<
 }
 
 /**
+ * Positions a rating test should avoid: those from the player's last 3
+ * sessions of any kind, and from every rating test in the last
+ * TEST_WINDOW_DAYS. Those tests are averaged into the rating, so seeing a
+ * position again inside the window would count the same answer twice. When
+ * a pool runs out of fresh positions, pickExamPositions deals a seen one
+ * rather than failing.
+ */
+async function avoidInRatingTest(owner: ExamOwner): Promise<Set<string>> {
+  const from = new Date(Date.now() - TEST_WINDOW_DAYS * 86_400_000).toISOString();
+  let query = db.from('level_exams').select('positions').eq('kind', 'rating').gte('started_at', from)
+    .order('started_at', { ascending: false }).limit(RECENT_RATING_TESTS);
+  query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+  const [recent, tests] = await Promise.all([recentlySeen(owner, 3), query]);
+  for (const row of tests.data ?? []) for (const position of row.positions as { id: string }[]) recent.add(position.id);
+  return recent;
+}
+
+/** Which rating-test themes have enough approved positions to deal from. */
+async function stockedThemes(): Promise<(theme: PracticeThemeId) => boolean> {
+  const themes = [...new Set(testableTiers().flatMap((level) => level.skills.flatMap((skill) => skill.examTheme ? [skill.examTheme] : [])))];
+  const counts = new Map(await Promise.all(themes.map(async (theme) => [theme, await approvedCount(theme)] as const)));
+  return (theme) => (counts.get(theme) ?? 0) >= MIN_RATING_POOL;
+}
+
+/**
  * Deal a graded session: `plan` says how many validated positions to take
  * from each skill's pool. `level` is the level the row is filed under (for
  * a placement, the level it was centred on).
@@ -155,8 +184,8 @@ async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent:
  * by gradePosition as each one is graded.
  */
 export async function startRatingTest(owner: ExamOwner, startRating: number): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
-  const slot = nextTestSlot(startRating, []);
-  const row = await pickForSlot(slot, new Set(), await recentlySeen(owner, 3));
+  const slot = nextTestSlot(startRating, [], Math.random, undefined, null, await stockedThemes());
+  const row = await pickForSlot(slot, new Set(), await avoidInRatingTest(owner));
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,
@@ -197,8 +226,8 @@ async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPos
     return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
   });
   const current = fitRating(graded, TEST_PRIOR).rating;
-  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId), Math.random, undefined, previousAnswer(exam, results));
-  const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await recentlySeen(owner, 3));
+  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId), Math.random, undefined, previousAnswer(exam, results), await stockedThemes());
+  const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await avoidInRatingTest(owner));
   return { position: { id: row.id, skillId: slot.skillId }, row };
 }
 
