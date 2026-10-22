@@ -11,7 +11,7 @@
   import { fetchServerJourney } from '$lib/journey/loader';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { buildJourney } from '$lib/journey/journey';
-  import { eloGains, estimateEndgameElo, estimateHistory, historyChange, skillRecords, type EloGain, type EndgameEstimate, type EstimatePoint, type SkillRecord } from '$lib/journey/estimate';
+  import { eloGains, estimateEndgameElo, estimateHistory, historyChange, revisitSkills, skillRecords, type EloGain, type RevisitSkill, type EndgameEstimate, type EstimatePoint, type SkillRecord } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { ratingLabel, tierForElo } from '$lib/journey/rating';
   import { skillById, LEVEL_DISCLAIMER } from '$lib/levels';
@@ -22,6 +22,7 @@
   let history: EstimatePoint[] = [];
   let gains: EloGain[] = [];
   let weak: SkillRecord[] = [];
+  let revisit: RevisitSkill[] = [];
   let loadedFor: string | null | undefined = undefined;
 
   async function load() {
@@ -44,7 +45,14 @@
     gains = eloGains(inputs, candidates.map((s) => s.id)).slice(0, 3);
     const records = [...skillRecords(server.evidence).values()].filter((r) => r.attempted >= 2);
     const rate = (r: SkillRecord) => r.solved / r.attempted;
-    weak = records.filter((r) => rate(r) <= 0.5).sort((a, b) => rate(a) - rate(b) || b.attempted - a.attempted).slice(0, 3);
+    // Finished skills that aren't holding up in rating tests come first; the
+    // general weak list then skips them so nothing is listed twice.
+    revisit = revisitSkills(
+      journey.chapters.flatMap((c) => c.skills).map((s) => ({ id: s.id, state: s.status.state })),
+      server.evidence,
+    ).slice(0, 3);
+    const revisiting = new Set(revisit.map((r) => r.skillId));
+    weak = records.filter((r) => rate(r) <= 0.5 && !revisiting.has(r.skillId)).sort((a, b) => rate(a) - rate(b) || b.attempted - a.attempted).slice(0, 3);
     loaded = true;
   }
 
@@ -62,6 +70,11 @@
   $: month = historyChange(history, new Date(), 30);
   const nameOf = (id: string) => skillById(id)?.skill.name ?? id;
   const tierOf = (id: string) => skillById(id)?.level.label ?? '';
+  const revisitNote = (r: RevisitSkill) => {
+    const tests = r.testAttempted ? `${r.testSolved} of ${r.testAttempted} in rating tests` : '';
+    if (r.needsReview) return tests ? `Needs review · ${tests}` : 'Needs review: recent results slipped';
+    return `Mastered, but ${tests}`;
+  };
   const lessonOf = (id: string) => {
     const lesson = skillById(id)?.skill.lessons[0];
     return lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : '/';
@@ -96,7 +109,7 @@
     </div>
   {/if}
 
-  {#if loaded && (gains.length || weak.length)}
+  {#if loaded && (gains.length || weak.length || revisit.length)}
     <div class="insights">
       <div class="insights-head">
         <div>
@@ -104,6 +117,26 @@
           <p>Recommended from your current level and recent results.</p>
         </div>
       </div>
+
+      {#if revisit.length}
+        <div class="revisit">
+          <span class="summary-label review">Revisit</span>
+          <p class="revisit-why">You finished these, but they aren’t holding up in rating tests.</p>
+          <ul class="lesson-list">
+            {#each revisit as r (r.skillId)}
+              <li>
+                <div class="revisit-row">
+                  <span class="name">{nameOf(r.skillId)}<small>{revisitNote(r)}</small></span>
+                  <span class="revisit-actions">
+                    <a href={lessonOf(r.skillId)}>Lesson</a>
+                    <a class="primary" href={`/practice/skill/${r.skillId}`}>Mastery Test →</a>
+                  </span>
+                </div>
+              </li>
+            {/each}
+          </ul>
+        </div>
+      {/if}
 
       {#if gains.length}
         <ul class="lesson-list">
@@ -166,6 +199,14 @@
   .skill-group { display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start;gap:10px; }
   .summary-label { padding-top:4px;font-size:.64rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase; }
   .summary-label.review { color:#f8b84a; }
+  .revisit { display:grid;gap:7px;margin-bottom:14px; }
+  .revisit-why { margin:0;color:#8f8b84;font-size:.78rem; }
+  .revisit .lesson-list { grid-template-columns:1fr; }
+  .revisit-row { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px; }
+  .revisit-actions { display:flex;flex:none;gap:6px; }
+  .revisit-actions a { padding:6px 10px;border:1px solid #34322e;border-radius:8px;color:#d1cdc5;font-size:.72rem;font-weight:850;text-decoration:none;white-space:nowrap; }
+  .revisit-actions a.primary { border-color:rgba(68,204,68,.45);color:#8ce88f; }
+  .revisit-actions a:hover { background:#24221e; }
   .skill-links { display:flex;flex-wrap:wrap;gap:6px; }
   .skill-links a { padding:4px 8px;border:1px solid #302e28;border-radius:999px;background:#1a1915;color:#d8d5cd;font-size:.7rem;font-weight:750;text-decoration:none; }
   .skill-links a:hover { border-color:#625632;color:#f8cf77; }

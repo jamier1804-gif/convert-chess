@@ -67,7 +67,7 @@ describe('estimateEndgameElo', () => {
   });
 });
 
-import { eloGains, estimateHistory, historyChange, skillRecords } from './estimate';
+import { eloGains, estimateHistory, historyChange, revisitSkills, skillRecords } from './estimate';
 
 describe('estimate history and what-ifs', () => {
   const day = (d: number, skillId: string, passed: boolean, source: SkillEvidence['source'] = 'rating'): SkillEvidence =>
@@ -195,5 +195,35 @@ describe('estimate anchored on recent rating tests', () => {
   it('shows the test result in the history on the day it was taken', () => {
     const history = estimateHistory({ evidence: testPositions, exams: noExams, ratingValue: 1000, tests: [{ at: testAt, rating: 1470 }] });
     expect(history.at(-1)).toMatchObject({ date: '2026-10-19', elo: 1470, tested: true });
+  });
+});
+
+describe('revisitSkills', () => {
+  const ev = (skillId: string, positionId: string, passed: boolean, source: 'rating' | 'practice' = 'rating', at = '2026-10-20T00:00:00Z') =>
+    ({ skillId, positionId, passed, source, at });
+
+  it('flags a mastered skill that keeps failing rating tests, even with a clean Mastery Test', () => {
+    const evidence = [
+      ...[1, 2, 3, 4, 5].map((n) => ev('lucena', `p${n}`, true, 'practice')),
+      ev('lucena', 't1', false), ev('lucena', 't2', false),
+    ];
+    expect(revisitSkills([{ id: 'lucena', state: 'mastered' }], evidence)).toEqual([
+      { skillId: 'lucena', needsReview: false, testSolved: 0, testAttempted: 2 },
+    ]);
+  });
+
+  it('leaves a mastered skill alone when its tests hold up or are too few to judge', () => {
+    expect(revisitSkills([{ id: 'lucena', state: 'mastered' }], [ev('lucena', 't1', true), ev('lucena', 't2', true), ev('lucena', 't3', false)])).toEqual([]);
+    expect(revisitSkills([{ id: 'lucena', state: 'mastered' }], [ev('lucena', 't1', false)])).toEqual([]);
+  });
+
+  it('ignores skills not finished yet, and puts Needs review first', () => {
+    const evidence = [ev('lucena', 't1', false), ev('lucena', 't2', false), ev('philidor', 't3', false), ev('philidor', 't4', false)];
+    const skills = [
+      { id: 'lucena', state: 'mastered' as const },
+      { id: 'philidor', state: 'practising' as const },
+      { id: 'queen-mate', state: 'needs_review' as const },
+    ];
+    expect(revisitSkills(skills, evidence).map((r) => r.skillId)).toEqual(['queen-mate', 'lucena']);
   });
 });

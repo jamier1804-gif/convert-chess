@@ -1,5 +1,5 @@
 import type { ExamRecord } from './journey';
-import type { SkillEvidence } from './mastery';
+import type { SkillEvidence, SkillState } from './mastery';
 import { capRating, difficultyOf, fitRating, ratingPrior, tierOfSkill, RATING_MAX, RATING_MIN, type RatedResult } from './rating';
 
 /**
@@ -222,4 +222,42 @@ export function skillRecords(evidence: readonly SkillEvidence[]): Map<string, Sk
     out.set(item.skillId, record);
   }
   return out;
+}
+
+export interface RevisitSkill {
+  skillId: string;
+  /** The skill's recent accuracy dropped after mastering it. */
+  needsReview: boolean;
+  /** Distinct rating-test (and old Final Challenge) positions solved / tried. */
+  testSolved: number;
+  testAttempted: number;
+}
+
+/** Fewest rating-test positions on a mastered skill before its record counts. */
+export const REVISIT_MIN_TEST_POSITIONS = 2;
+
+/**
+ * Skills the player already finished but that aren't holding up: marked
+ * Needs review, or mastered yet solved in at most half of their rating-test
+ * positions. Practice results are left out of the test record on purpose, so
+ * a clean Mastery Test can't hide repeated misses in the tests.
+ */
+export function revisitSkills(
+  skills: readonly { id: string; state: SkillState }[],
+  evidence: readonly SkillEvidence[],
+): RevisitSkill[] {
+  const tests = skillRecords(evidence.filter((e) => e.source !== 'practice'));
+  const out: RevisitSkill[] = [];
+  for (const skill of skills) {
+    const record = tests.get(skill.id);
+    const testSolved = record?.solved ?? 0;
+    const testAttempted = record?.attempted ?? 0;
+    const failingTests = testAttempted >= REVISIT_MIN_TEST_POSITIONS && testSolved / testAttempted <= 0.5;
+    const needsReview = skill.state === 'needs_review';
+    if (needsReview || (skill.state === 'mastered' && failingTests)) {
+      out.push({ skillId: skill.id, needsReview, testSolved, testAttempted });
+    }
+  }
+  const testRate = (r: RevisitSkill) => (r.testAttempted ? r.testSolved / r.testAttempted : 1);
+  return out.sort((a, b) => Number(b.needsReview) - Number(a.needsReview) || testRate(a) - testRate(b));
 }
