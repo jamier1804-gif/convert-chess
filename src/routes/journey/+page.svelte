@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
@@ -35,27 +35,35 @@
   let profileLoaded = false;
   let loadedFor: string | null | undefined = undefined;
   let selectedLevel: number | null = null;
+  let tierTabs: HTMLElement | null = null;
+  let showTierHint = false;
+  let tierTouchStartX: number | null = null;
+  let canScrollTierLeft = false;
+  let canScrollTierRight = true;
+  let lastCenteredTier: number | null = null;
+
+  const TIER_HINT_KEY = 'cc-tier-swipe-hint-seen';
 
   const HOOKS: Record<string, string> = {
-    'queen-mate': 'The lone king has nowhere to hide—unless you accidentally stalemate him on the edge. Learn the knight’s-move box method and shrink it until mate is forced, every time.',
-    'rook-mate': 'Cut the board in half with your rook and march your king up to deliver the final blow. Master the waiting move that forces the enemy king back to the edge.',
-    'ladder-mates': 'Two heavy pieces make the easiest mate in chess—until the enemy king attacks your undefended rook. Coordinate your pieces side by side for a clean, effortless sweep.',
-    square: 'Your passed pawn is running and the enemy king is giving chase. Picture the pawn’s square and you’ll know at a glance whether he catches it—no counting required.',
-    opposition: 'In king and pawn endings the side that has to move often loses. Take the opposition, near or distant, and the enemy king must step aside and let yours through.',
-    'passed-pawns': 'One passed pawn can tie down a whole army. Learn to turn a pawn majority into a runner, then judge when to push it and when your king must lead the way.',
-    'pawn-race': 'Both sides are racing to promote, and a single tempo decides the game. Count the race to the very end: whose queen appears first, and does it arrive with check?',
-    'kp-draws': 'A pawn down is not lost yet. Keep your king ahead of the pawn, face the attacker, and know the rook-pawn and sixth-rank exceptions that decide whether you save the half-point.',
-    'king-manoeuvres': 'Sometimes the shortest king route is the losing one. Outflank, shoulder the enemy king aside, and triangulate to hand your opponent the move at exactly the wrong moment.',
-    'pawn-play': 'Locked pawns hide winning ideas. Sacrifice to break through, push the outside passer as a decoy, and find Réti’s king walk that chases two goals at once.',
-    'queen-vs-pawn': 'A pawn one step from queening looks scary, but the queen wins with a simple routine. Check, attack or pin the pawn every move, then bring your king a step closer.',
-    lucena: 'The most important winning position in rook endings. Put your rook on the fourth rank, walk the king out, and block the side checks with a bridge to queen the pawn.',
-    philidor: 'The draw every rook-ending player must know cold. Keep your rook on the third rank so the king can’t cross, then switch to checks from behind the moment the pawn advances.',
-    'rook-activity': 'A passive rook is often a lost rook. Learn which pawn files let the back-rank defender hold, and how the rook belongs behind the pawn when it reaches the seventh.',
-    'corresponding-squares': 'The hardest king-and-pawn endings come down to mutual zugzwang. Map the squares that answer each other, keep access to yours, and make the enemy king step onto his first.',
-    'queen-vs-pawn-draws': 'Queen against a pawn usually wins—except against the rook pawn and the bishop pawn. Learn when stalemate saves the defender and how a nearby king breaks the trick.',
-    'bn-mate': 'The hardest basic mate: bishop and knight against a lone king. You can only force mate in a corner your bishop controls, so learn to wall the king in, walk it to the right corner, and dodge the stalemate in the wrong one.',
-    vancura: 'A pawn up in a rook ending is not always winning. Learn the Vancura defence, attacking the pawn from the side, and why the short side and long side decide whether you hold.',
-    'queen-vs-rook': 'A queen beats a rook, but only with exact technique. Reach the Philidor position, hand the move back with a queen triangle, and find the skewers and forks that win the rook.',
+    'queen-mate': 'Box in the king with your queen, bring up your king, and avoid stalemate.',
+    'rook-mate': 'Cut off the king, bring yours closer, and finish with the waiting move.',
+    'ladder-mates': 'Coordinate two heavy pieces to sweep the king safely to the edge.',
+    square: 'See the pawn’s square instantly and know whether the king can catch it.',
+    opposition: 'Use the opposition to force the enemy king aside and break through.',
+    'passed-pawns': 'Create a passed pawn, then judge when to push and when your king must lead.',
+    'pawn-race': 'Count every tempo and spot whether promotion arrives with check.',
+    'kp-draws': 'Hold pawn-down endings with the right king position and key exceptions.',
+    'king-manoeuvres': 'Outflank, shoulder and triangulate to put the enemy king in zugzwang.',
+    'pawn-play': 'Break locked structures, create decoys and find Réti’s two-purpose king route.',
+    'queen-vs-pawn': 'Stop a near-promotion pawn with checks, pins and a patient king approach.',
+    lucena: 'Build the bridge to escape side checks and promote your pawn.',
+    philidor: 'Hold the third rank, then switch to checks from behind at the right moment.',
+    'rook-activity': 'Keep your rook active and place it behind passed pawns.',
+    'corresponding-squares': 'Match the enemy king’s squares to preserve the zugzwang.',
+    'queen-vs-pawn-draws': 'Recognise the rook- and bishop-pawn stalemate tricks—and when they fail.',
+    'bn-mate': 'Drive the king into a bishop-coloured corner without losing coordination.',
+    vancura: 'Attack the pawn from the side and use the short-side defence.',
+    'queen-vs-rook': 'Use triangles, skewers and forks to separate the rook from its king.',
   };
 
   function readLocal() {
@@ -125,15 +133,15 @@
     { id: 2000, label: '2000+ Elo' },
   ];
 
-  function describeNext(j: Journey): { title: string; level: string; href: string; boss: boolean } | null {
+  function describeNext(j: Journey): { title: string; level: string; href: string; boss: boolean; review: boolean } | null {
     const next = j.next;
     if (next.kind === 'graduated') return null;
     const chapter = j.chapters.find((c) => c.level.id === next.levelId);
     if (!chapter) return null;
     const level = `${chapter.level.label} Elo`;
-    if (next.kind === 'rating') return { title: 'Endgame Rating Test', level, href: next.href, boss: true };
+    if (next.kind === 'rating') return { title: 'Endgame Rating Test', level, href: next.href, boss: true, review: false };
     const skill = chapter.skills.find((s) => s.id === next.skillId);
-    return skill ? { title: skill.name, level, href: next.href, boss: false } : null;
+    return skill ? { title: skill.name, level, href: next.href, boss: false, review: next.kind === 'review' } : null;
   }
 
   // Reactive so the tabs update when progress finishes loading: a plain
@@ -147,6 +155,38 @@
     track('journey_level_jump', { level: id });
   }
 
+  function updateTierScrollEdges() {
+    if (!tierTabs) return;
+    canScrollTierLeft = tierTabs.scrollLeft > 4;
+    canScrollTierRight = tierTabs.scrollLeft + tierTabs.clientWidth < tierTabs.scrollWidth - 4;
+  }
+
+  function centerSelectedTier(behavior: ScrollBehavior = 'smooth') {
+    if (!tierTabs || selectedLevel === null) return;
+    tierTabs.querySelector<HTMLElement>(`[data-tier="${selectedLevel}"]`)?.scrollIntoView({ behavior, block: 'nearest', inline: 'center' });
+    window.setTimeout(updateTierScrollEdges, behavior === 'smooth' ? 350 : 0);
+  }
+
+  function dismissTierHint() {
+    if (!showTierHint) return;
+    showTierHint = false;
+    localStorage.setItem(TIER_HINT_KEY, '1');
+  }
+
+  function beginTierSwipe(event: TouchEvent) {
+    tierTouchStartX = event.touches[0]?.clientX ?? null;
+  }
+
+  function continueTierSwipe(event: TouchEvent) {
+    const currentX = event.touches[0]?.clientX;
+    if (tierTouchStartX !== null && currentX !== undefined && Math.abs(currentX - tierTouchStartX) > 8) dismissTierHint();
+  }
+
+  $: if (tierTabs && selectedLevel !== null && selectedLevel !== lastCenteredTier) {
+    lastCenteredTier = selectedLevel;
+    void tick().then(() => centerSelectedTier(pickedTier ? 'smooth' : 'auto'));
+  }
+
   /** Every lesson in the skill finished; what's left is proving it. */
   const lessonsComplete = (skill: JourneySkill) => skill.status.lessonsTotal > 0 && skill.status.lessonsDone >= skill.status.lessonsTotal;
 
@@ -157,6 +197,7 @@
   };
 
   function actionFor(skill: JourneySkill) {
+    if (skill.status.state === 'needs_review') return 'Review now →';
     const mastered = isMastered(skill);
     if (mastered) return 'Practise again →';
     if (skill.status.state === 'not_started' && masteredPositions(skill) === 0) return 'Start course →';
@@ -194,6 +235,7 @@
 
   onMount(() => {
     readLocal();
+    showTierHint = localStorage.getItem(TIER_HINT_KEY) !== '1';
     const hash = Number(location.hash.match(/chapter-(\d+)/)?.[1]);
     if (TIERS.some((tier) => tier.id === hash)) { pickedTier = true; selectedLevel = hash; }
     const resync = () => readLocal();
@@ -210,7 +252,7 @@
 <main class="journey">
   <!-- Everyone sees what the site is; returning players also get their next step. -->
   <header class="hero" class:compact={showProgress}>
-    <h1>Master the Endgames That Decide Games</h1>
+    <h1>Master Chess Endgames</h1>
     <p>Interactive endgame lessons, from basic checkmates to rook endings. Learn each technique move by move, prove it against the engine in a Mastery Test, and take the Endgame Rating Test to find your Elo.</p>
     <!-- Shown from first paint: a new visitor shouldn't wait on the server to
          see what to do. It gives way to the progress panel once progress loads. -->
@@ -227,32 +269,46 @@
     <EndgameProgress {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
   {/if}
 
-  <nav class="tier-tabs" id={`chapter-${selectedLevel}`} aria-label="Endgame Elo tiers">
-    {#each TIERS as tier, index (tier.id)}
-      {@const cleared = tierCleared(tier.id)}
-      {#if index > 0}<span class="rung" class:lit={tierCleared(TIERS[index - 1].id)} aria-hidden="true"></span>{/if}
-      {@const progress = tierProgress(tier.id)}
-      <button type="button" class:selected={tier.id === selectedLevel} class:cleared aria-pressed={tier.id === selectedLevel} on:click={() => selectTier(tier.id)}>
-        {#if cleared}<Icon name="check" size={13} tone="inherit" glow={false} label="Cleared" />{:else if tier.id === currentLevel}<span class="focus-dot" title="You are here"></span>{/if}
-        {tier.label}
-        {#if !cleared && progress.done > 0}<span class="tier-count" aria-label={`${progress.done} of ${progress.total} done`}>{progress.done}/{progress.total}</span>{/if}
-      </button>
-    {/each}
-  </nav>
+  <div class="tier-picker" class:canScrollTierLeft class:canScrollTierRight>
+    {#if showTierHint}<p class="tier-swipe-hint"><span>Tap a tier</span><i aria-hidden="true">·</i> Swipe to explore <b aria-hidden="true">→</b></p>{/if}
+    <nav bind:this={tierTabs} class="tier-tabs" id={`chapter-${selectedLevel}`} aria-label="Endgame Elo tiers" on:scroll={updateTierScrollEdges} on:touchstart={beginTierSwipe} on:touchmove={continueTierSwipe}>
+      {#each TIERS as tier, index (tier.id)}
+        {@const cleared = tierCleared(tier.id)}
+        {#if index > 0}<span class="rung" class:lit={tierCleared(TIERS[index - 1].id)} aria-hidden="true"></span>{/if}
+        {@const progress = tierProgress(tier.id)}
+        <button type="button" data-tier={tier.id} class:selected={tier.id === selectedLevel} class:cleared aria-pressed={tier.id === selectedLevel} on:click={() => selectTier(tier.id)}>
+          {#if cleared}<Icon name="check" size={13} tone="inherit" glow={false} label="Cleared" />{:else if tier.id === currentLevel}<span class="focus-dot" title="You are here"></span>{/if}
+          {tier.label}
+          {#if !cleared && progress.done > 0}<span class="tier-count" aria-label={`${progress.done} of ${progress.total} done`}>{progress.done}/{progress.total}</span>{/if}
+        </button>
+      {/each}
+    </nav>
+  </div>
+
+  {#if !showProgress}
+    <section class="product-loop" aria-label="How ConvertChess training works">
+      <span><b>1</b><span><strong>Learn it</strong><small>Move-by-move lessons</small></span></span>
+      <i aria-hidden="true">→</i>
+      <span><b>2</b><span><strong>Prove it</strong><small>Versus perfect defence</small></span></span>
+      <i aria-hidden="true">→</i>
+      <span><b>3</b><span><strong>Keep it</strong><small>Fresh practice in Arcade</small></span></span>
+    </section>
+  {/if}
 
   {#if selectedChapter?.hasContent}
     <section class="lesson-grid" aria-label={`${selectedChapter.level.name} lessons`}>
       {#each selectedChapter.skills as skill (skill.id)}
         {@const info = lessonInfo(skill)}
         {@const mastered = isMastered(skill)}
+        {@const reviewDue = skill.status.state === 'needs_review'}
         {@const current = !mastered && skill.id === recommendedSkillId}
-        <a class="lesson-card" class:mastered class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
+        <a class="lesson-card" class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
           <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}</span>
           <span class="lesson-info">
             <span class="lesson-title-row">
               <strong>{skill.name}</strong>
               <span class="badges">
-                {#if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge">Practice left</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />Up next</em>{/if}
+                {#if reviewDue}<em class="review-badge"><Icon name="flame" size={12} />Review due</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge">Practice left</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />Up next</em>{/if}
                 {#if isProGate(skill)}<em class="pro">PRO</em>{/if}
               </span>
             </span>
@@ -283,24 +339,28 @@
   .continue-icon{display:grid;width:44px;height:44px;flex:none;place-items:center;border-radius:12px;background:#10140f}
   .continue-copy{display:flex;min-width:0;flex:1;flex-direction:column}.continue-copy small{color:#9a978f;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.continue-copy strong{overflow:hidden;color:#fff;font-size:1.05rem;text-overflow:ellipsis;white-space:nowrap}
   .continue-cta{flex:none;padding:9px 14px;border-radius:10px;background:#44cc44;color:#0a1f0a;font-size:.8rem;font-weight:900}
-  .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto 26px;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
+  .product-loop{display:flex;align-items:center;justify-content:center;gap:16px;width:min(760px,100%);margin:-10px auto 24px;padding:13px 18px;border:1px solid #242621;border-radius:16px;background:#11120f}
+  .product-loop>span{display:flex;align-items:center;gap:9px;min-width:0}.product-loop b{display:grid;width:26px;height:26px;flex:none;place-items:center;border-radius:50%;background:#17331b;color:#6de579;font-size:.72rem}.product-loop>span>span{display:flex;min-width:0;flex-direction:column}.product-loop strong{color:#eeeae3;font-size:.82rem}.product-loop small{color:#858980;font-size:.68rem;white-space:nowrap}.product-loop i{color:#3f463b;font-style:normal}
+  .tier-picker{position:relative;margin:0 0 26px}.tier-swipe-hint{display:none}
+  .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
   .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:#a1a1aa;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
   .tier-tabs button:hover{color:#fff}.tier-tabs button.cleared{color:#7fdc84}.tier-tabs button.selected{background:#44cc44;color:#0a1f0a}
   .rung{width:10px;height:2px;flex:none;border-radius:2px;background:#2c2d29}.rung.lit{background:#44cc44;box-shadow:0 0 6px rgba(68,204,68,.6)}
   .focus-dot{width:7px;height:7px;border-radius:50%;background:#44cc44;box-shadow:0 0 6px #44cc44}.selected .focus-dot{background:#0a1f0a;box-shadow:none}
   .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .lesson-card{display:grid;min-height:204px;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:14px;overflow:hidden;border:1px solid #292a27;border-radius:16px;background:rgba(24,24,27,.8);color:inherit;text-decoration:none;transition:border-color .18s,background .18s,transform .18s;cursor:pointer}
-  .lesson-card:hover{transform:translateY(-2px);border-color:#3f3f46;background:#18181b}.lesson-card.current{border-color:rgba(68,204,68,.6);box-shadow:0 0 0 1px rgba(68,204,68,.16),0 0 28px rgba(68,204,68,.07)}
+  .lesson-card:hover{transform:translateY(-2px);border-color:#3f3f46;background:#18181b}.lesson-card.current{border-color:rgba(68,204,68,.6);box-shadow:0 0 0 1px rgba(68,204,68,.16),0 0 28px rgba(68,204,68,.07)}.lesson-card.review-due{border-color:rgba(245,158,11,.42);box-shadow:0 0 24px rgba(245,158,11,.05)}
   .mini-board{position:relative;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:8px;background:#0b0c0a;box-shadow:0 8px 22px rgba(0,0,0,.3)}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:8px!important}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
   .lesson-info{display:flex;min-width:0;flex-direction:column;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
   .badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:850;white-space:nowrap}
-  .mastered-badge{background:#132a19;color:#7fdc84}.practice-badge{background:#2d2008;color:#f8b84a}.tier-count{padding:1px 6px;border-radius:999px;background:rgba(68,204,68,.14);color:#8ce88f;font-size:.66rem;font-weight:850}.selected .tier-count{background:rgba(10,31,10,.18);color:#0a1f0a}.find-level{margin:22px auto 0}.up-next{background:#132a19;color:#8ce88f}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}
+  .mastered-badge{background:#132a19;color:#7fdc84}.review-badge,.practice-badge{background:#2d2008;color:#f8b84a}.tier-count{padding:1px 6px;border-radius:999px;background:rgba(68,204,68,.14);color:#8ce88f;font-size:.66rem;font-weight:850}.selected .tier-count{background:rgba(10,31,10,.18);color:#0a1f0a}.find-level{margin:22px auto 0}.up-next{background:#132a19;color:#8ce88f}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}
   .hook{display:-webkit-box;margin-top:6px;overflow:hidden;color:#a1a1aa;font-size:.83rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}
   .smooth-track{position:relative;display:block;height:8px;margin-top:auto;overflow:hidden;border-radius:999px;background:#27272a}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px}
   .progress-fill{background:#44cc44;box-shadow:0 0 8px rgba(68,204,68,.5)}.progress-fill.complete{background:#5ee36a}.practice-fill{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.45)}
   .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:980px){.lesson-grid{grid-template-columns:1fr}}
-  @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding-top:24px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.continue-cta{display:none}.tier-tabs{width:auto;margin-left:-16px;margin-right:-16px;padding:4px 28px 4px 12px;border-radius:0;border-left:0;border-right:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding:24px 0 48px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.continue{flex-wrap:wrap}.continue-cta{width:100%;padding:10px 14px;text-align:center}.product-loop{display:grid;grid-template-columns:1fr;padding:12px 14px;gap:8px;text-align:left}.product-loop>span{width:100%}.product-loop i{display:none}.product-loop small{white-space:normal}.tier-picker{margin:0 -16px 22px}.tier-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 16px 7px;color:#8f9189;font-size:.68rem;font-style:normal;font-weight:750;letter-spacing:.02em}.tier-swipe-hint span{color:#d6d8d1}.tier-swipe-hint i{font-style:normal;color:#555850}.tier-swipe-hint b{color:#65dc70;font-size:.82rem;animation:tier-nudge 1.4s ease-in-out infinite}.tier-picker::before,.tier-picker::after{content:'';position:absolute;z-index:2;bottom:0;width:42px;height:47px;pointer-events:none;opacity:0;transition:opacity .15s}.tier-picker::before{left:0;background:linear-gradient(90deg,#0a0a09 12%,transparent)}.tier-picker::after{right:0;background:linear-gradient(270deg,#0a0a09 12%,transparent)}.tier-picker.canScrollTierLeft::before,.tier-picker.canScrollTierRight::after{opacity:1}.tier-tabs{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px 48px 4px 12px;border-radius:0;border-left:0;border-right:0;scroll-padding-inline:48px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.tier-tabs button{min-height:36px;padding:8px 14px;border:1px solid #30322d;background:#1a1b17;scroll-snap-align:center}.tier-tabs button.selected{border-color:#44cc44;box-shadow:0 0 0 1px rgba(68,204,68,.18)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @keyframes tier-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
   @media(prefers-reduced-motion:reduce){.lesson-card,.continue{transition:none}}
 </style>

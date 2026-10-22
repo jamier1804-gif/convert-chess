@@ -47,6 +47,8 @@
   <h3 class="name">{game.name}</h3>
   <p class="desc">{game.description}</p>
 
+  <span class="format">{game.format}</span>
+
   <span class="play">
     Play now
     <svg class="play-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -189,16 +191,32 @@
     color: #aeaaa1;
   }
 
+  .format {
+    display: inline-flex;
+    align-self: flex-start;
+    margin-top: 16px;
+    color: #858179;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
   .play {
     display: inline-flex;
     align-items: center;
     gap: 7px;
+    align-self: flex-start;
     margin-top: auto;
-    padding-top: 22px;
+    padding: 9px 13px;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--accent) 9%, transparent);
     font-size: 0.83rem;
     font-weight: 700;
     letter-spacing: 0.01em;
     color: var(--accent-text);
+    transition: background .2s ease, border-color .2s ease;
   }
   .play-arrow {
     width: 15px;
@@ -206,6 +224,7 @@
     transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.3, 1);
   }
   .game-card:hover .play-arrow { transform: translateX(4px); }
+  .game-card:hover .play { background:color-mix(in srgb,var(--accent) 15%,transparent);border-color:color-mix(in srgb,var(--accent) 42%,transparent); }
 
   @media (prefers-reduced-motion: reduce) {
     .game-card, .game-card:hover, .icon-wrap, .play-arrow { transition: none; transform: none; }
@@ -220,6 +239,7 @@
       grid-template-areas:
         "icon name stat"
         "icon desc desc"
+        "icon format format"
         "icon play play";
       column-gap: 14px;
       row-gap: 2px;
@@ -237,6 +257,7 @@
     .stat { grid-area: stat; padding: 3px 8px; font-size: 0.6rem; }
     .name { grid-area: name; margin: 0; font-size: 1rem; }
     .desc { grid-area: desc; font-size: 0.82rem; line-height: 1.4; }
-    .play { grid-area: play; margin-top: 4px; padding-top: 0; font-size: 0.8rem; }
+    .format { grid-area:format;margin-top:5px;font-size:.6rem; }
+    .play { grid-area: play; margin-top: 7px; padding:7px 10px; font-size: 0.78rem; }
   }
 </style>

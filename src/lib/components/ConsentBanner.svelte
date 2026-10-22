@@ -60,10 +60,11 @@
      full-width tap targets. */
   @media (max-width: 560px) {
     .consent-banner {
-      left: 0; bottom: 0; transform: none; width: 100%;
+      position: relative; left: auto; bottom: auto; transform: none; width: 100%;
       flex-direction: column; align-items: stretch; gap: 8px;
-      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-      border-radius: 12px 12px 0 0; border-width: 1px 0 0;
+      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+      border-radius: 0; border-width: 0 0 1px;
+      box-shadow: none;
     }
     .consent-actions { display: grid; grid-template-columns: 1fr 1fr; }
     .consent-decline, .consent-accept { padding: 8px 11px; }

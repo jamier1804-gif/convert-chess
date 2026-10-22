@@ -523,18 +523,28 @@
 </div>
 
 <style>
-  .arena{width:min(1080px,calc(100% - 32px));margin:0 auto;padding:34px 0 60px;display:grid;grid-template-columns:minmax(0,620px) minmax(290px,380px);gap:34px;align-items:start}
-  .board-column{min-width:0}
-  .board-row{display:flex;gap:10px;align-items:stretch}
-  .board-square{position:relative;flex:1;min-width:0;width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#171612}
+  /* Keep the Mastery Test on the exact same stage as Learn: a viewport-sized
+     square beside a fixed 440px panel. Changing modes must not move or resize
+     either column. */
+  .arena{
+    --stage-size:min(85vh,calc(100vw - 472px));
+    width:calc(var(--stage-size) + 440px);
+    margin:auto;display:grid;grid-template-columns:var(--stage-size) 440px;gap:0;
+    overflow:hidden;border-radius:4px;background:#262421
+  }
+  .board-column{position:relative;display:flex;box-sizing:border-box;width:100%;height:var(--stage-size);min-width:0;align-items:center;justify-content:center;padding:30px 0 30px 60px;background:#161512}
+  .board-row{position:relative;width:100%;max-height:100%;aspect-ratio:1}
+  .board-square{position:relative;width:100%;height:100%;min-width:0;aspect-ratio:1;background:#171612}
   /* Same look as Convert It's bar, from the tablebase: the learner's colour fills from the bottom. */
-  .eval-bar{flex-shrink:0;width:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  /* The review eval bar lives in Learn's existing board gutter instead of
+     taking a grid column and squeezing the chessboard. */
+  .eval-bar{position:absolute;z-index:2;top:0;bottom:0;left:-48px;width:32px;display:flex;flex-direction:column;align-items:center;gap:7px}
   .eval-track{position:relative;flex:1;width:100%;display:flex;flex-direction:column;border-radius:4px;overflow:hidden;background:#f0ede8;border:1px solid #5a574c;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 8px rgba(0,0,0,.4)}
   .eval-fill{width:100%;background:#2b2a26;transition:height .45s cubic-bezier(.4,0,.2,1)}
   .learner-black .eval-track{background:#2b2a26}
   .learner-black .eval-fill{background:#f0ede8}
   .eval-mid{position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(251,146,60,.6);pointer-events:none}
-  .eval-label{font-size:.68rem;font-weight:800;color:#d8d6cf}
+  .eval-label{width:48px;text-align:center;font-size:.72rem;font-weight:850;color:#d8d6cf}
   .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
   .move-list{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;max-height:150px;overflow-y:auto}
@@ -550,7 +560,7 @@
   .review-nav button{padding:9px 0;border:1px solid #39362f;border-radius:9px;background:#24221e;color:#d1cdc5;font-size:.9rem;cursor:pointer}
   .review-nav button:disabled{opacity:.4;cursor:default}
   .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
-  .panel{display:flex;flex-direction:column;gap:14px;padding:22px;border:1px solid #2c2a25;border-radius:18px;background:#151410}
+  .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
   .head{display:flex;justify-content:space-between;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
   .pips{display:flex;gap:5px;margin:0;padding:0;list-style:none}
@@ -583,6 +593,30 @@
   .promotion-cancel{font:400 2rem/1 'Inter',sans-serif}
   @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.01)}}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-  @media(max-width:760px){.arena{width:min(100% - 20px,520px);padding:12px 0 28px;grid-template-columns:1fr;gap:14px}.panel{padding:16px}.board-square{max-width:calc(100vw - 20px)}.board-row{gap:6px}.eval-bar{width:22px}.eval-label{font-size:.58rem}}
+  @media(max-width:1000px){
+    .arena{
+      --mobile-nav-height:58px;
+      --mobile-panel-height:clamp(200px,30vh,260px);
+      --mobile-panel-height:clamp(200px,30svh,260px);
+      --mobile-bottom-space:max(12px,env(safe-area-inset-bottom,0px));
+      --mobile-arena-size:min(100vw,calc(100vh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
+      --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
+      width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);margin:0 auto;border-radius:0;
+    }
+    .board-column{order:1;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
+    .board-row{width:100%}
+    .panel{order:2;height:auto;min-height:0;max-height:none;padding:12px 16px;overflow:visible}
+    .eval-bar{left:4px;top:4px;bottom:4px;width:18px}
+    .eval-label{width:26px}
+    .eval-label{font-size:.58rem}
+  }
+  @media(max-width:640px){
+    .arena{width:min(100%,var(--mobile-arena-size));max-width:480px;overflow:visible;background:#0a0a09}
+    .board-column{padding:8px;background:#0a0a09}
+    .panel{padding:10px 12px;background:#0a0a09}
+  }
   @media(prefers-reduced-motion:reduce){.message.failed,.message.success{animation:none}}
+  /* Phones: one square-wide column gave ~36px buttons down five squares of
+     the board. A row of thumb-sized buttons along the promoting edge instead. */
+  @media (max-width: 640px){.promotion-menu,.promotion-menu-bottom{left:50%!important;transform:translateX(-50%);width:auto;flex-direction:row;border-radius:0 0 10px 10px}.promotion-menu-bottom{border-radius:10px 10px 0 0}.promotion-choice,.promotion-cancel{width:52px;height:52px}}
 </style>

@@ -1,9 +1,11 @@
 /* src/lib/styles/board-theme.css */
-/* 1. Base Board Colors (Green/Cream) — default */
+/* 1. Base Board Colors (Green/Cream) — default.
+   The conic tile's top-left quadrant is its second colour, so dark must be
+   listed first here to render a8/h1 light and a1/h8 dark on a standard board. */
 cg-board {
   background-image: repeating-conic-gradient(
-    #eeeed2 0 25%,
-    #769656 0 50%
+    #769656 0 25%,
+    #eeeed2 0 50%
   ) !important;
   background-size: 25% 25% !important;
   background-position: 0 0 !important;
@@ -12,51 +14,49 @@ cg-board {
 /* Brown board theme override */
 .board-brown cg-board {
   background-image: repeating-conic-gradient(
-    #f0d9b5 0 25%,
-    #b58863 0 50%
+    #b58863 0 25%,
+    #f0d9b5 0 50%
   ) !important;
 }
 
 /* Blue board theme override */
 .board-blue cg-board {
   background-image: repeating-conic-gradient(
-    #dee3e6 0 25%,
-    #8ca2ad 0 50%
+    #8ca2ad 0 25%,
+    #dee3e6 0 50%
   ) !important;
 }
 
 /* Pink board theme override */
 .board-pink cg-board {
   background-image: repeating-conic-gradient(
-    #fbd7e3 0 25%,
-    #d5689c 0 50%
+    #d5689c 0 25%,
+    #fbd7e3 0 50%
   ) !important;
 }
-/* 2. Coordinates — alternating colors so text contrasts with its square */
+/* 2. Coordinates — always use the opposite tone from the square beneath. */
 .cg-wrap coords {
-  font-size: 11px !important;
+  --coordinate-on-dark: #fffbe8;
+  --coordinate-on-light: #2f5c22;
+  font-size: 13px !important;
   opacity: 1 !important;
-  font-weight: 800 !important;
+  font-weight: 900 !important;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
 }
 
-/* Rank labels: odd ranks (1,3,5,7) on light squares → dark green; even ranks on dark → cream */
+/* In White orientation, odd rank/file labels sit on dark squares. Flipping
+   the board reverses that parity. */
 .orientation-white .ranks :nth-child(odd),
-.orientation-black .ranks :nth-child(even) {
-  color: #4a7c2f !important;
+.orientation-white .files :nth-child(odd),
+.orientation-black .ranks :nth-child(even),
+.orientation-black .files :nth-child(even) {
+  color: var(--coordinate-on-dark) !important;
 }
 .orientation-white .ranks :nth-child(even),
-.orientation-black .ranks :nth-child(odd) {
-  color: #eeeed2 !important;
-}
-
-/* File labels: odd files (a,c,e,g) on light squares → dark green; even files on dark → cream */
-.orientation-white .files :nth-child(odd),
-.orientation-black .files :nth-child(even) {
-  color: #4a7c2f !important;
-}
 .orientation-white .files :nth-child(even),
+.orientation-black .ranks :nth-child(odd),
 .orientation-black .files :nth-child(odd) {
-  color: #eeeed2 !important;
+  color: var(--coordinate-on-light) !important;
 }
 /* 3. LAST MOVE & SELECTED (The Yellow Highlight) */
 cg-board square.last-move {
@@ -183,56 +183,19 @@ cg-board piece.dragging {
   z-index: 1000;
 }
 
-/* Brown theme coordinate colors */
-.board-brown .orientation-white .ranks :nth-child(odd),
-.board-brown .orientation-black .ranks :nth-child(even) {
-  color: #7a5c3a !important;
+/* Theme-specific high-contrast coordinate tones. */
+.board-brown .cg-wrap coords,
+.cg-wrap.board-brown coords {
+  --coordinate-on-dark: #fffaf0;
+  --coordinate-on-light: #5f3b21;
 }
-.board-brown .orientation-white .ranks :nth-child(even),
-.board-brown .orientation-black .ranks :nth-child(odd) {
-  color: #f0d9b5 !important;
+.board-blue .cg-wrap coords,
+.cg-wrap.board-blue coords {
+  --coordinate-on-dark: #f8fbff;
+  --coordinate-on-light: #314a5d;
 }
-.board-brown .orientation-white .files :nth-child(odd),
-.board-brown .orientation-black .files :nth-child(even) {
-  color: #7a5c3a !important;
-}
-.board-brown .orientation-white .files :nth-child(even),
-.board-brown .orientation-black .files :nth-child(odd) {
-  color: #f0d9b5 !important;
-}
-
-/* Blue theme coordinate colors */
-.board-blue .orientation-white .ranks :nth-child(odd),
-.board-blue .orientation-black .ranks :nth-child(even) {
-  color: #4a6577 !important;
-}
-.board-blue .orientation-white .ranks :nth-child(even),
-.board-blue .orientation-black .ranks :nth-child(odd) {
-  color: #dee3e6 !important;
-}
-.board-blue .orientation-white .files :nth-child(odd),
-.board-blue .orientation-black .files :nth-child(even) {
-  color: #4a6577 !important;
-}
-.board-blue .orientation-white .files :nth-child(even),
-.board-blue .orientation-black .files :nth-child(odd) {
-  color: #dee3e6 !important;
-}
-
-/* Pink theme coordinate colors */
-.board-pink .orientation-white .ranks :nth-child(odd),
-.board-pink .orientation-black .ranks :nth-child(even) {
-  color: #a8447a !important;
-}
-.board-pink .orientation-white .ranks :nth-child(even),
-.board-pink .orientation-black .ranks :nth-child(odd) {
-  color: #fbd7e3 !important;
-}
-.board-pink .orientation-white .files :nth-child(odd),
-.board-pink .orientation-black .files :nth-child(even) {
-  color: #a8447a !important;
-}
-.board-pink .orientation-white .files :nth-child(even),
-.board-pink .orientation-black .files :nth-child(odd) {
-  color: #fbd7e3 !important;
+.board-pink .cg-wrap coords,
+.cg-wrap.board-pink coords {
+  --coordinate-on-dark: #fff7fb;
+  --coordinate-on-light: #76294f;
 }

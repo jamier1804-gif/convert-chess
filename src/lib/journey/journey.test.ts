@@ -134,10 +134,18 @@ describe('buildJourney', () => {
     expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1200 });
   });
 
-  it('scenario E: resumes an unfinished lesson first', () => {
+  it('scenario E: resumes an unfinished lesson in the current focus chapter', () => {
     const href = '/courses/rook-endgames/rook-philidor-1/learn';
-    const journey = buildJourney(inputs({ resumeHref: href }));
+    const journey = buildJourney(inputs({ resumeHref: href, focusLevel: 1600 }));
     expect(journey.next).toEqual({ kind: 'resume', levelId: 1600, skillId: 'philidor', href });
+  });
+
+  it('does not let an advanced sampled lesson override a beginner recommendation', () => {
+    const journey = buildJourney(inputs({
+      focusLevel: 1000,
+      resumeHref: '/courses/expert-endgames/bn-mate-1/learn',
+    }));
+    expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1000, skillId: 'queen-mate' });
   });
 
   it('does not resume a lesson that is already finished', () => {

@@ -483,13 +483,25 @@ export function examEvidence(rows: Pick<ExamRow, 'kind' | 'positions' | 'results
   }));
 }
 
-/** Sessions of one kind this owner started since the start of the UTC day. */
-export async function sessionsStartedToday(owner: ExamOwner, kind: SessionKind): Promise<number> {
+async function sessionsStartedSince(owner: ExamOwner, kind: SessionKind, since: string): Promise<number> {
   if (!owner.userId && !owner.guestHash) return 0;
-  const today = new Date().toISOString().slice(0, 10);
-  let query = db.from('level_exams').select('id', { count: 'exact', head: true }).eq('kind', kind).gte('started_at', `${today}T00:00:00Z`);
+  let query = db.from('level_exams').select('id', { count: 'exact', head: true }).eq('kind', kind).gte('started_at', since);
   query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
   const result = await query;
   if (result.error) throw new Error(result.error.message);
   return result.count ?? 0;
+}
+
+/** Sessions of one kind this owner started since the start of the UTC day. */
+export async function sessionsStartedToday(owner: ExamOwner, kind: SessionKind): Promise<number> {
+  const today = new Date().toISOString().slice(0, 10);
+  return sessionsStartedSince(owner, kind, `${today}T00:00:00Z`);
+}
+
+/** Sessions of one kind this owner started since the start of the ISO week. */
+export async function sessionsStartedThisWeek(owner: ExamOwner, kind: SessionKind): Promise<number> {
+  const now = new Date();
+  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() || 7) - 1));
+  return sessionsStartedSince(owner, kind, start.toISOString());
 }

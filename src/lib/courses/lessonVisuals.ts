@@ -293,6 +293,79 @@ function kingBoxVisuals(step: MainLineStep): LessonVisuals | null {
   };
 }
 
+// Bishop-and-knight mate has no rectangular rook/queen wall. Its "box" is
+// the connected region the bare king can still inhabit without crossing a
+// square controlled by the attacking king, bishop or knight. Show that whole
+// region only once it is compact; while the net is temporarily open during a
+// reroute, the authored tactical highlights are clearer than colouring most
+// of the board.
+const MAX_MINOR_PIECE_BOX_SQUARES = 12;
+function bishopKnightBoxVisuals(step: MainLineStep): LessonVisuals | null {
+  const pieces = piecesFromFen(step.fenAfter);
+  const defendingKing = pieces.find((piece) => piece.piece === 'k');
+  if (!defendingKing) return null;
+
+  const occupied = new Set(pieces.filter((piece) => piece !== defendingKing).map((piece) => piece.square));
+  const controlled = new Set<string>();
+  for (const piece of pieces) {
+    const file = fileIndex(piece.square);
+    const rank = Number(piece.square[1]);
+    if (piece.piece === 'K') {
+      for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
+        const nextFile = file + df;
+        const nextRank = rank + dr;
+        if ((df !== 0 || dr !== 0) && nextFile >= 0 && nextFile <= 7 && nextRank >= 1 && nextRank <= 8) {
+          controlled.add(square(nextFile, nextRank));
+        }
+      }
+    } else if (piece.piece === 'N') {
+      for (const [df, dr] of [[1, 2], [2, 1], [-1, 2], [-2, 1], [1, -2], [2, -1], [-1, -2], [-2, -1]]) {
+        const nextFile = file + df;
+        const nextRank = rank + dr;
+        if (nextFile >= 0 && nextFile <= 7 && nextRank >= 1 && nextRank <= 8) controlled.add(square(nextFile, nextRank));
+      }
+    } else if (piece.piece === 'B') {
+      for (const [df, dr] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+        let nextFile = file + df;
+        let nextRank = rank + dr;
+        while (nextFile >= 0 && nextFile <= 7 && nextRank >= 1 && nextRank <= 8) {
+          const next = square(nextFile, nextRank);
+          controlled.add(next);
+          if (occupied.has(next)) break;
+          nextFile += df;
+          nextRank += dr;
+        }
+      }
+    }
+  }
+
+  const seen = new Set<string>([defendingKing.square]);
+  const queue = [defendingKing.square];
+  while (queue.length) {
+    const current = queue.shift()!;
+    for (let df = -1; df <= 1; df += 1) for (let dr = -1; dr <= 1; dr += 1) {
+      const nextFile = fileIndex(current) + df;
+      const nextRank = Number(current[1]) + dr;
+      if ((df === 0 && dr === 0) || nextFile < 0 || nextFile > 7 || nextRank < 1 || nextRank > 8) continue;
+      const next = square(nextFile, nextRank);
+      if (seen.has(next) || controlled.has(next) || occupied.has(next)) continue;
+      seen.add(next);
+      queue.push(next);
+    }
+  }
+
+  const box = Array.from(seen).sort();
+  if (!box.length || box.length > MAX_MINOR_PIECE_BOX_SQUARES) return null;
+  const authored = step.visuals ? authoredVisuals(step.visuals, step) : null;
+  return {
+    arrows: authored?.arrows ?? [],
+    squares: box.map((sq) => ({ square: sq, brush: 'y' as const, fill: true })),
+    note: box.length === 1
+      ? 'The highlighted square is the king’s entire box after this move.'
+      : `The highlighted ${box.length} squares are the box the king is trapped inside after this move.`,
+  };
+}
+
 // Opposition lessons: after the move, when the kings face each other on a
 // file, rank or diagonal with one or three squares between them, blue marks
 // those squares: direct or distant opposition. (Five would break the
@@ -365,6 +438,11 @@ function namedSquares(step: MainLineStep, arrows: Arrow[]): Square[] {
 function teachingVisuals(courseId: string, line: Line, stepIndex: number): LessonVisuals | null {
   const step = line.mainLine[stepIndex];
   if (!step || step.mover !== line.sideToMove) return null;
+
+  if (courseId === 'expert-endgames' && line.id.startsWith('bn-mate-')) {
+    const box = bishopKnightBoxVisuals(step);
+    if (box) return box;
+  }
 
   // Authored overlays in the lesson data take precedence over generated ones.
   if (step.visuals) return authoredVisuals(step.visuals, step);

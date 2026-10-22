@@ -116,6 +116,20 @@
       || PUBLIC_ROUTE_PREFIXES.some((prefix) => ($page.route.id ?? '').startsWith(prefix))
   );
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
+  // Consent is still offered on the surrounding browse pages, but never on
+  // top of a board, timer or lesson controls. If a visitor goes straight to
+  // play, they will see the choice when they next return to a browse page.
+  let onImmersiveRoute = $derived(
+    $page.url.pathname === '/rating-test'
+      || $page.url.pathname === '/mate-rush'
+      || $page.url.pathname === '/safe-or-blunder'
+      || $page.url.pathname === '/convert-it'
+      || $page.url.pathname === '/hold-the-draw'
+      || $page.url.pathname.startsWith('/endgame-rush')
+      || $page.url.pathname.startsWith('/practice/')
+      || $page.url.pathname.startsWith('/levels/')
+      || /^\/courses\/[^/]+\/[^/]+\/(learn|practice|practise)$/.test($page.url.pathname)
+  );
   let showModal = $derived(
     !$authLoading && $currentUser === null && !$isGuest && (!onPublicRoute || signinRequested || $authModalRequested)
   );
@@ -156,7 +170,9 @@
 
 <ToastStack />
 
-<ConsentBanner />
+{#if !onImmersiveRoute}
+  <ConsentBanner />
+{/if}
 
 <!-- Pages can take a few seconds to load on the current host; show that a
      click registered instead of leaving the page looking unresponsive. -->

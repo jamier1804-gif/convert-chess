@@ -32,7 +32,7 @@
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
   import {
-    MAX_LIVES,
+    SOB_RUN_POSITIONS,
     QUESTION_TIME,
     DIFFICULTY_FLOOR,
     buildRefutationLine,
@@ -161,7 +161,7 @@
     return PATTERN_MISSED_MESSAGE[e.patternTag] ?? 'You missed the tactic here.';
   }
 
-  // ── Survival run ────────────────────────────────────────────────
+  // ── Ten-position timed run ──────────────────────────────────────
   // Scoring rules live in $lib/arcade/sobScoring so the leaderboard server
   // scores the run log by exactly the same rules.
   const POOL_SIZE = 60; // total drills fetched per run, split between blunder/safe
@@ -172,7 +172,6 @@
   let isOnboarding = false;
 
   let runScore = 0;
-  let lives = MAX_LIVES;
   let longestCombo = 0;
   let runOver = false;
   let isNewBest = false;
@@ -191,7 +190,7 @@
     ? [
         'Five positions, with 25 seconds for each decision.',
         'Call the shown move safe or a blunder.',
-        'If it is a blunder, try the refutation — no lives are lost in this check-up.',
+        'If it is a blunder, try the refutation. A mistake never ends the check-up early.',
       ]
     : sobGame.rules;
 
@@ -571,7 +570,6 @@
         logRun('correct');
       }
     } else {
-      if (!isOnboarding) lives = Math.max(0, lives - 1);
       streak = 0;
       wasCorrect = false;
       popScore(timedOut ? '⏱ Time!' : '✗ Wrong', { color: '#ef4444' });
@@ -629,7 +627,6 @@
       // The verdict is right, but the position was NOT solved. Never award
       // points, streak, or a solved stat for a missed refutation in either mode.
       autoFailedRefutation = true;
-      if (!isOnboarding) lives = Math.max(0, lives - 1);
       streak = sobOutcomeReward('refutation-missed', streak, timeLeft, drill?.difficulty ?? 1150, true).nextStreak;
       awardRating(-1);
       if (drill) saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
@@ -824,7 +821,7 @@
 
   function nextDrill() {
     clearAutoAdvance();
-    if (shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount, lives })) { endRun(); return; }
+    if (shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount })) { endRun(); return; }
     if (currentIndex + 1 >= drills.length) {
       loadDrills();
     } else {
@@ -926,7 +923,6 @@
 
     clearAutoAdvance();
     runScore = 0;
-    lives = MAX_LIVES;
     streak = 0;
     longestCombo = 0;
     correctCount = 0;
@@ -1186,27 +1182,14 @@
           <span class="hud-lbl">score</span>
         </div>
         <div class="hud-cell">
-          {#if isOnboarding}
-            <span class="hud-val">{Math.min(totalCount + 1, SOB_ONBOARDING_POSITIONS)}/{SOB_ONBOARDING_POSITIONS}</span>
-            <span class="hud-lbl">position</span>
-          {:else}
-            <div class="hud-lives">
-              {#each Array(MAX_LIVES) as _, i}
-                <svg class="heart" class:lost={i >= lives} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-8.5C.5 9 2 5.5 5.5 5.5c2 0 3.3 1.2 4.5 2.6 1.2-1.4 2.5-2.6 4.5-2.6C21.5 5.5 23 9 21.5 12.5 19 16.5 12 21 12 21z"/></svg>
-              {/each}
-            </div>
-            <span class="hud-lbl">lives</span>
-          {/if}
+          <span class="hud-val">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)}/{isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>
+          <span class="hud-lbl">position</span>
         </div>
         <div class="hud-cell">
           <span class="hud-val hud-combo" class:on={comboMult > 1}>{streak}{#if comboMult > 1}<span class="hud-combo-mult"> ×{comboMult}</span>{/if}</span>
           <span class="hud-lbl">streak</span>
         </div>
       </div>
-      {/if}
-
-      {#if !reviewing && started && !runOver && !isOnboarding && phase === 'question'}
-        <p class="lives-explainer">Full challenge: 3 lives. A wrong call or missed refutation loses one. The free 5-position check-up had no lives.</p>
       {/if}
 
       {#if runOver && reviewing}
@@ -1296,7 +1279,7 @@
             {#if refUserTotal > 1}
               <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
-            <p class="refutation-warn">{isOnboarding ? 'Your blunder call counts as right, but only a completed refutation earns points or a solved mark.' : 'One wrong refutation costs a life. Only a completed refutation earns points or a solved mark.'}</p>
+            <p class="refutation-warn">Your blunder call counts as right, but only a completed refutation earns points or a solved mark.</p>
           </div>
 
         <!-- Phase: result -->
@@ -1328,7 +1311,7 @@
                 {/if}
               </div>
               {#if timedOutQuestion}
-                <p class="result-explanation">You ran out of time before making a call. {isOnboarding ? 'No score on this position.' : 'One life lost.'} Try the next position.</p>
+                <p class="result-explanation">You ran out of time before making a call. No score on this position—try the next one.</p>
               {:else if autoFailedRefutation && drill.refutation_move_san}
                 <p class="result-refutation">The refutation was <strong>{drill.refutation_move_san}</strong></p>
               {:else if !drill.is_safe && drill.refutation_move_san}
@@ -1370,7 +1353,7 @@
             </div>
           {/if}
           <button class="btn-next" on:click={nextDrill}>
-            {shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount, lives }) ? 'See results' : 'Next position'}
+            {shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         {/if}
@@ -1416,7 +1399,7 @@
     border-bottom: 1px solid #1e1e1c;
   }
 
-  /* ── Run HUD (score / lives / combo) ──────────────────────────── */
+  /* ── Run HUD (score / position / combo) ───────────────────────── */
   .run-hud {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 10px 0;
@@ -1428,17 +1411,11 @@
   .hud-combo.on { color: #f5c542; text-shadow: 0 0 14px rgba(245, 197, 66, 0.5); }
   .hud-combo-mult { font-size: 0.85rem; font-weight: 800; }
   .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
-  .hud-lives { display: flex; gap: 4px; height: 24px; align-items: center; }
-  .heart { width: 20px; height: 20px; fill: #ef4444; filter: drop-shadow(0 0 5px rgba(239, 68, 68, 0.5)); transition: fill 0.2s, opacity 0.2s; }
-  .heart.lost { fill: #333; filter: none; opacity: 0.6; }
-
-  /* Score, lives and streak sit above the question and its buttons. */
+  /* Score, position and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
   .question-phase .run-hud { order: 1; }
-  .lives-explainer { margin: 0 14px 5px; color: #b5b2a9; font-size: .72rem; line-height: 1.45; }
-  .question-phase .lives-explainer { order: 2; }
-  .question-phase .question-section { order: 3; }
-  .question-phase .stats-footer { order: 4; }
+  .question-phase .question-section { order: 2; }
+  .question-phase .stats-footer { order: 3; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
   .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
@@ -2015,10 +1992,6 @@
     .refutation-phase .run-hud { padding: 2px 0; gap: 5px; }
     .question-phase .hud-val,
     .refutation-phase .hud-val { font-size: 1.12rem; }
-    .question-phase .hud-lives,
-    .refutation-phase .hud-lives { height: 18px; }
-    .question-phase .heart,
-    .refutation-phase .heart { width: 16px; height: 16px; }
     .question-phase .stats-footer,
     .refutation-phase .stats-footer { display: none; }
     .refutation-phase .refutation-section { flex: 0; gap: 5px; }
@@ -2038,8 +2011,6 @@
     .result-phase .stats-footer { display: none; }
     .result-phase .run-hud { padding: 2px 0; gap: 5px; }
     .result-phase .hud-val { font-size: 1.12rem; }
-    .result-phase .hud-lives { height: 18px; }
-    .result-phase .heart { width: 16px; height: 16px; }
     .result-phase .result-card { padding: 6px 9px; gap: 3px; }
     .result-phase .result-title { font-size: 0.82rem; }
     .result-phase .result-refutation { font-size: 0.72rem; }

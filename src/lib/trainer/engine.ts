@@ -484,6 +484,13 @@ export function createTrainerEngine() {
     syncBoard();
   }
 
+  // Chessground memoizes the board's viewport bounds for pointer math. A
+  // responsive CSS reflow can move the board without resizing it, leaving
+  // that cache stale until the next scroll/resize event.
+  function refreshBounds() {
+    cg?.state.dom.bounds.clear();
+  }
+
   // Apply a move to the internal game state without touching Chessground visually.
   // Used when the user has already moved on the board (cg updated) but game hasn't.
   function applyMoveToGame(from: string, to: string, promotion = 'q'): boolean {
@@ -520,6 +527,7 @@ export function createTrainerEngine() {
     tryUserMove,
     undoToUserTurn,
     revertToCurrent,
+    refreshBounds,
     turn,
     getFen,
     setDests,

@@ -11,16 +11,21 @@ const KEY = 'cc_analytics_consent';
 
 export type ConsentState = 'accepted' | 'declined' | null;
 
+// The choice made this visit, kept in memory too: if storage is blocked or
+// fails, the banner still mustn't come back on the next page after a click.
+let chosenThisVisit: ConsentState = null;
+
 export function getAnalyticsConsent(): ConsentState {
   try {
     const v = localStorage.getItem(KEY);
-    return v === 'accepted' || v === 'declined' ? v : null;
+    return v === 'accepted' || v === 'declined' ? v : chosenThisVisit;
   } catch {
-    return null;
+    return chosenThisVisit;
   }
 }
 
 export function setAnalyticsConsent(state: 'accepted' | 'declined'): void {
+  chosenThisVisit = state;
   try {
     localStorage.setItem(KEY, state);
     if (state === 'declined') {
@@ -42,7 +47,7 @@ export function setAnalyticsConsent(state: 'accepted' | 'declined'): void {
       catch { /* not running in a browser */ }
     }
   } catch {
-    // storage disabled — the banner will just keep reappearing, which is
-    // an acceptable fallback (never track without a recorded choice).
+    // storage disabled — the choice holds for this visit only, so the banner
+    // asks again next visit (never track without a recorded choice).
   }
 }

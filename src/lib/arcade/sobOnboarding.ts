@@ -1,4 +1,5 @@
 import type { EndgameCategory } from "$lib/endgame/categories";
+import { SOB_RUN_POSITIONS } from "$lib/arcade/sobScoring";
 
 export const SOB_ONBOARDING_STORAGE_KEY = "cc_sob_onboarding_completed";
 export const SOB_ONBOARDING_POSITIONS = 5;
@@ -69,10 +70,8 @@ export function selectOnboardingDrills<T extends OnboardingDrill>(
 export function shouldFinishSobRun(args: {
   onboarding: boolean;
   answered: number;
-  lives: number;
 }): boolean {
-  if (args.onboarding) return args.answered >= SOB_ONBOARDING_POSITIONS;
-  return args.lives <= 0;
+  return args.answered >= (args.onboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS);
 }
 
 export interface SobNextStep {

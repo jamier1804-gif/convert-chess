@@ -193,7 +193,7 @@ describe('lessonVisuals', () => {
           const board = new Chess(step.fenBefore);
           const greenDests = new Set(visual.arrows.filter((arrow) => arrow.brush === 'g').map((arrow) => arrow.dest));
           // Filled teaching zones (the pawn's square, the mating box) are exempt.
-          const zone = lesson.id.startsWith('rule-of-the-square-') || course.id === 'basic-checkmates';
+          const zone = lesson.id.startsWith('rule-of-the-square-') || course.id === 'basic-checkmates' || (course.id === 'expert-endgames' && lesson.id.startsWith('bn-mate-'));
           if (!zone) expect(visual.squares.length, where).toBeLessThanOrEqual(3);
           for (const { square } of visual.squares) {
             if (!zone && !step.visuals) expect(board.get(square as Parameters<Chess['get']>[0]), `${where}: piece on ${square}`).toBeUndefined();
@@ -272,6 +272,26 @@ describe('lessonVisuals', () => {
       }],
     });
     expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([{ square: 'a7', brush: 'r', fill: true }]);
+  });
+
+  it('shows the compact box during bishop-and-knight mate without painting an open board', () => {
+    const course = JSON.parse(readFileSync(resolve(process.cwd(), 'content/courses/expert-endgames.json'), 'utf8')) as { id: string; lines: Line[] };
+    const finish = course.lines.find((candidate) => candidate.id === 'bn-mate-2');
+    const drive = course.lines.find((candidate) => candidate.id === 'bn-mate-3');
+    expect(finish).toBeDefined();
+    expect(drive).toBeDefined();
+
+    const firstFinishStep = finish!.mainLine.findIndex((step) => step.ply === 1);
+    expect(lessonVisuals(course.id, finish!, firstFinishStep)?.squares.map((item) => item.square)).toEqual(['a7', 'a8', 'b8']);
+
+    const compactDriveStep = drive!.mainLine.findIndex((step) => step.ply === 13);
+    const compact = lessonVisuals('expert-endgames', drive!, compactDriveStep);
+    expect(compact?.squares.map((item) => item.square)).toEqual(['a7', 'a8', 'b7', 'c6', 'c7', 'c8', 'd8', 'e8']);
+    expect(compact?.note).toContain('box the king is trapped inside');
+
+    const openDriveStep = drive!.mainLine.findIndex((step) => step.ply === 1);
+    const open = lessonVisuals('expert-endgames', drive!, openDriveStep);
+    expect(open?.squares).toEqual([{ square: 'h8', brush: 'b', fill: true }]);
   });
 
   it('drops an authored highlight the coaching text never explains', () => {

@@ -20,7 +20,7 @@
  *
  * Curriculum, in order:
  *   1. Recognise the Wrong-Coloured Bishop — a bishop that can never
- *      control the queening corner (a8, here, is a dark square) cannot
+ *      control the queening corner (a8, here, is a light square) cannot
  *      stop the defending king reaching a permanent fortress there.
  *   2. Flip the Bishop's Colour, Flip the Result — the identical king and
  *      pawn position, but with a light-squared bishop that DOES control

@@ -39,8 +39,8 @@ function buildFen({ rSq, bSq, wkSq, bkSq }) {
   return `${rows.join('/')} w - - 0 1`;
 }
 
-// Defending king corners: h8 is a light square (bishop's own colour if
-// the bishop is light — controllable, safe); a8 is dark (if the bishop
+// Defending king corners: a8 is a light square (bishop's own colour if
+// the bishop is light — controllable, safe); h8 is dark (if the bishop
 // is light, this is the WRONG corner — the trap).
 const CORNERS = ['a8', 'h8', 'a1', 'h1'];
 const B_OFFSETS = [[0, -1], [1, -1], [-1, -1], [0, -2], [1, 0], [-1, 0]];

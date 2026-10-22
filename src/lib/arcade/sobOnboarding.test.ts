@@ -10,6 +10,7 @@ import {
   shouldFinishSobRun,
   shouldShowSobCheckup,
 } from "./sobOnboarding";
+import { SOB_RUN_POSITIONS } from "./sobScoring";
 
 describe("Safe or Blunder first-run onboarding", () => {
   it("shows five-position check-up in a fresh private browser with no completion marker", () => {
@@ -35,26 +36,24 @@ describe("Safe or Blunder first-run onboarding", () => {
     );
   });
 
-  it("finishes onboarding after five answered positions regardless of lives", () => {
+  it("finishes check-ups after five positions and full runs after ten", () => {
     expect(
       shouldFinishSobRun({
         onboarding: true,
         answered: SOB_ONBOARDING_POSITIONS - 1,
-        lives: 0,
       }),
     ).toBe(false);
     expect(
       shouldFinishSobRun({
         onboarding: true,
         answered: SOB_ONBOARDING_POSITIONS,
-        lives: 3,
       }),
     ).toBe(true);
     expect(
-      shouldFinishSobRun({ onboarding: false, answered: 20, lives: 1 }),
+      shouldFinishSobRun({ onboarding: false, answered: SOB_RUN_POSITIONS - 1 }),
     ).toBe(false);
     expect(
-      shouldFinishSobRun({ onboarding: false, answered: 2, lives: 0 }),
+      shouldFinishSobRun({ onboarding: false, answered: SOB_RUN_POSITIONS }),
     ).toBe(true);
   });
 

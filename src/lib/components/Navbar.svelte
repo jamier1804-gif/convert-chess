@@ -29,10 +29,12 @@
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
   $: onLeaderboard = isLeaderboardPath($page.url.pathname);
+  // The full row of site links is on screen (no tab bar to carry them).
+  $: linksInHeader = showStreakAndProfile && !inGame && !backHref && !centerBrand && !tabBarShown;
 
 </script>
 
-<nav class="navbar" class:navbar-tabbar={tabBarShown} class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile}>
+<nav class="navbar" class:navbar-tabbar={tabBarShown} class:navbar-sticky={sticky} class:navbar-has-compact={showCompactMobile} class:navbar-links={linksInHeader}>
   <!-- Left -->
   <div class="nav-left">
     {#if centerBrand}
@@ -264,6 +266,17 @@
     .navbar.navbar-has-compact { display: none; }
     .navbar-tabbar .nav-link { display: none; }
     .navbar-compact-mobile { display: flex; }
+    /* Five links and the wordmark don't fit a phone: the logo alone links
+       home, and the links scroll sideways rather than sliding under it. */
+    .navbar-links .nav-left { flex-shrink: 0; }
+    .navbar-links .brand-text { display: none; }
+    .navbar-links .nav-right {
+      flex: 1 1 auto; gap: 2px; overflow-x: auto; scrollbar-width: none;
+      justify-content: flex-start; margin-left: 10px;
+    }
+    .navbar-links .nav-right::-webkit-scrollbar { display: none; }
+    .navbar-links .nav-link { flex-shrink: 0; font-size: 0.84rem; padding: 12px 6px; }
+    .navbar-links .nav-link:first-child { margin-left: auto; }
   }
   @media (max-width: 400px) {
     .brand-text { font-size: 1.12rem; }

@@ -19,7 +19,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
-  import { FREE_EXAMS_PER_DAY } from '$lib/limits';
+  import { FREE_RATING_TESTS_PER_WEEK } from '$lib/limits';
   import { shareResult } from '$lib/journey/shareCard';
   import { SITE_URL } from '$lib/siteUrl';
   import type { ExamPositionResult } from '$lib/exam';
@@ -97,7 +97,7 @@
     if (!response?.ok) {
       // A 429 also opens the upgrade sheet (via authedFetch).
       error = response?.status === 429
-        ? `You’ve used today’s ${FREE_EXAMS_PER_DAY} free rating tests. Premium can retest any time; or come back tomorrow.`
+        ? `You’ve used this week’s free rating test. Premium can retest any time; or come back next week.`
         : 'The rating test couldn’t start just now. Please try again in a minute.';
       void show('intro');
       return;
@@ -221,7 +221,13 @@
     <main class="wrap">
       <section class="card">
         {#if phase === 'loading'}
-          <p class="quiet" role="status">Loading…</p>
+          <div class="loading-intro" role="status" aria-label="Preparing the Endgame Rating Test">
+            <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
+            <div class="skeleton title-skeleton"></div>
+            <div class="skeleton copy-skeleton"></div>
+            <div class="skeleton copy-skeleton short"></div>
+            <div class="loading-status"><span class="spinner" aria-hidden="true"></span>Preparing your starting position…</div>
+          </div>
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
           <h1 bind:this={heading} tabindex="-1">What’s your endgame Elo?</h1>
@@ -229,7 +235,7 @@
           <ul class="facts">
             <li>No hints and no takebacks</li>
             <li>Mixed techniques, so you have to spot which one applies</li>
-            <li>{FREE_EXAMS_PER_DAY} free tests a day; Premium retests any time</li>
+            <li>{FREE_RATING_TESTS_PER_WEEK} free test a week; Premium retests any time</li>
           </ul>
           {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {ratingLabel(estimate.elo)}.</p>{/if}
           {#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -287,6 +293,16 @@
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   p strong { color: #eeeae3; }
   .quiet { color: #8f8b84; font-size: .9rem; }
+  .loading-intro { display: flex; flex-direction: column; gap: 13px; min-height: 218px; }
+  .skeleton { overflow: hidden; position: relative; border-radius: 8px; background: #25241f; }
+  .skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmer 1.35s infinite; }
+  .title-skeleton { width: 72%; height: 34px; margin-top: 2px; }
+  .copy-skeleton { width: 100%; height: 14px; }
+  .copy-skeleton.short { width: 76%; }
+  .loading-status { display: flex; align-items: center; gap: 9px; margin-top: auto; color: #9b978f; font-size: .86rem; }
+  .spinner { width: 16px; height: 16px; border: 2px solid #34332d; border-top-color: #62db84; border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes shimmer { to { transform: translateX(100%); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
   .facts { margin: 0; padding-left: 18px; color: #c8c5bd; font-size: .92rem; line-height: 1.7; }
   .error { color: #f98b8b; }
   .change { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .8rem; font-weight: 850; }
@@ -307,4 +323,5 @@
   .link { display: block; text-decoration: none; }
   .share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .disclaimer { margin-top: 6px; color: #74776f; font-size: .72rem; text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>

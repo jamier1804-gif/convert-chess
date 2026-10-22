@@ -1403,13 +1403,13 @@
       border-left: none;
       border-top: none;
       border-bottom: 1px solid #1e1e1c;
-      height: var(--mobile-panel-height);
-      max-height: var(--mobile-panel-height);
-      overflow-y: auto;
-      overscroll-behavior: contain;
+      /* A floor, not a fixed height: the board stays put in normal play, and
+         a long hint or review grows the page instead of hiding behind an
+         inner scrollbar that cut the panel off on phones. */
+      min-height: var(--mobile-panel-height);
       overflow-anchor: none;
     }
-    .arena-panel:not(.review-panel) { padding: 9px 10px; gap: 6px; overflow-y: auto; }
+    .arena-panel:not(.review-panel) { padding: 9px 10px; gap: 6px; }
     .arena-panel:not(.review-panel) .time-block { padding: 8px 12px; }
     .arena-panel:not(.review-panel) .time-label { margin-bottom: 3px; }
     .arena-panel:not(.review-panel) .time-val { font-size: 2.25rem; }
@@ -1431,7 +1431,6 @@
     .arena-panel.review-panel {
       padding: 8px 10px;
       gap: 5px;
-      overflow-y: auto;
     }
     .review-panel > .panel-top,
     .review-panel .review-drill-list,

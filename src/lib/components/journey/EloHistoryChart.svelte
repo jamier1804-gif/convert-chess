@@ -71,7 +71,7 @@
   aria-valuemin={0}
   aria-valuemax={Math.max(0, points.length - 1)}
   aria-valuenow={active ?? Math.max(0, points.length - 1)}
-  aria-valuetext={points.length ? `≈${ratingLabel((shown ?? points.at(-1)!).elo)} on ${fmtDay((shown ?? points.at(-1)!).date)}` : 'No history yet'}
+  aria-valuetext={points.length ? `${ratingLabel((shown ?? points.at(-1)!).elo)} on ${fmtDay((shown ?? points.at(-1)!).date)}` : 'No history yet'}
   on:pointermove={compact ? undefined : onMove}
   on:pointerleave={() => (active = null)}
   on:keydown={compact ? undefined : onKey}
@@ -106,7 +106,7 @@
     </svg>
     {#if shown}
       <div class="tooltip" style:left={`${Math.min(Math.max(x(shown.date), 70), width - 70)}px`} role="status">
-        <strong>≈{ratingLabel(shown.elo)}</strong>
+        <strong>{ratingLabel(shown.elo)}</strong>
         <span>±{shown.margin} · {fmtDay(shown.date)}</span>
         {#if shown.tested}<span class="tag">Rating test</span>{/if}
       </div>

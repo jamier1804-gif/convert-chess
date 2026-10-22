@@ -174,14 +174,14 @@ export function buildJourney(inputs: JourneyInputs, levels: readonly Level[] = L
     return { chapters, focusLevel: preferred, next: { kind: 'graduated' }, graduated: true };
   }
 
-  // An unfinished lesson the player opened comes first, wherever it is.
+  // Resume an unfinished lesson only when it belongs to the learner's
+  // current focus chapter. A lesson they sampled far above their level must
+  // not replace the curriculum's actual next recommendation.
   if (startedKey) {
-    for (const chapter of chapters) {
-      const skill = chapter.skills.find((candidate) =>
-        candidate.lessons.some((lesson) => !lesson.done && lessonKey(lesson.courseId, lesson.lessonId) === startedKey));
-      if (skill) {
-        return { chapters, focusLevel: focus.level.id, next: { kind: 'resume', levelId: chapter.level.id, skillId: skill.id, href: inputs.resumeHref! }, graduated: false };
-      }
+    const skill = focus.skills.find((candidate) =>
+      candidate.lessons.some((lesson) => !lesson.done && lessonKey(lesson.courseId, lesson.lessonId) === startedKey));
+    if (skill) {
+      return { chapters, focusLevel: focus.level.id, next: { kind: 'resume', levelId: focus.level.id, skillId: skill.id, href: inputs.resumeHref! }, graduated: false };
     }
   }
 

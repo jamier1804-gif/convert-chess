@@ -1,7 +1,7 @@
 <script lang="ts">
   // The profile's endgame Elo section: the estimate and how it moved, its
-  // history as a chart, which skills would raise it most, and where the
-  // player is strong or leaking points. Everything is built from
+  // history as a chart and one focused set of recommended next steps.
+  // Everything is built from
   // server-graded positions, so it's the same on every device.
   import { onMount } from 'svelte';
   import Icon from '$lib/components/Icon.svelte';
@@ -21,7 +21,6 @@
   let estimate: EndgameEstimate | null = null;
   let history: EstimatePoint[] = [];
   let gains: EloGain[] = [];
-  let strong: SkillRecord[] = [];
   let weak: SkillRecord[] = [];
   let loadedFor: string | null | undefined = undefined;
 
@@ -45,7 +44,6 @@
     gains = eloGains(inputs, candidates.map((s) => s.id)).slice(0, 3);
     const records = [...skillRecords(server.evidence).values()].filter((r) => r.attempted >= 2);
     const rate = (r: SkillRecord) => r.solved / r.attempted;
-    strong = records.filter((r) => rate(r) >= 0.8).sort((a, b) => rate(b) - rate(a) || b.attempted - a.attempted).slice(0, 3);
     weak = records.filter((r) => rate(r) <= 0.5).sort((a, b) => rate(a) - rate(b) || b.attempted - a.attempted).slice(0, 3);
     loaded = true;
   }
@@ -68,7 +66,6 @@
     const lesson = skillById(id)?.skill.lessons[0];
     return lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : '/';
   };
-  const pct = (r: SkillRecord) => Math.round((r.solved / r.attempted) * 100);
 </script>
 
 <section class="elo" aria-labelledby="elo-title">
@@ -77,7 +74,7 @@
       <h2 id="elo-title">Your endgame Elo</h2>
       {#if loaded && estimate}
         <div class="now">
-          <strong>≈{ratingLabel(estimate.elo)}</strong>
+          <strong>{ratingLabel(estimate.elo)}</strong>
           {#if week}<span class="delta" class:down={week < 0}>{week > 0 ? '▲' : '▼'} {Math.abs(week)} this week</span>{/if}
           {#if month && month !== week}<span class="delta" class:down={month < 0}>{month > 0 ? '▲' : '▼'} {Math.abs(month)} this month</span>{/if}
         </div>
@@ -99,30 +96,38 @@
     </div>
   {/if}
 
-  {#if loaded && (gains.length || strong.length || weak.length)}
-    <div class="cols">
-      {#if gains.length}
-        <div class="col">
-          <h3>What raises your Elo next</h3>
-          <ul>
-            {#each gains as g (g.skillId)}
-              <li><a href={lessonOf(g.skillId)}><span class="name">{nameOf(g.skillId)}<small>{tierOf(g.skillId)} Elo</small></span><span class="gain">+{g.gain}</span></a></li>
-            {/each}
-          </ul>
-          <p class="hint">If you mastered it today.</p>
+  {#if loaded && (gains.length || weak.length)}
+    <div class="insights">
+      <div class="insights-head">
+        <div>
+          <h3>Your next steps</h3>
+          <p>Recommended from your current level and recent results.</p>
         </div>
+      </div>
+
+      {#if gains.length}
+        <ul class="lesson-list">
+          {#each gains as g (g.skillId)}
+            <li>
+              <a href={lessonOf(g.skillId)}>
+                <span class="name">{nameOf(g.skillId)}<small>{tierOf(g.skillId)} Elo lesson</small></span>
+                <span class="row-action">Learn →</span>
+              </a>
+            </li>
+          {/each}
+        </ul>
       {/if}
-      {#if strong.length || weak.length}
-        <div class="col">
-          <h3>Strengths and leaks</h3>
-          <ul>
-            {#each strong as r (r.skillId)}
-              <li><span class="name">{nameOf(r.skillId)}<small>{r.solved}/{r.attempted} solved</small></span><span class="rate good">{pct(r)}%</span></li>
-            {/each}
-            {#each weak as r (r.skillId)}
-              <li><a href={lessonOf(r.skillId)}><span class="name">{nameOf(r.skillId)}<small>{r.solved}/{r.attempted} solved · review it</small></span><span class="rate leak">{pct(r)}%</span></a></li>
-            {/each}
-          </ul>
+
+      {#if weak.length}
+        <div class="skill-summary">
+          <div class="skill-group">
+            <span class="summary-label review">Review</span>
+            <div class="skill-links">
+              {#each weak as r (r.skillId)}
+                <a href={lessonOf(r.skillId)}>{nameOf(r.skillId)} <small>{r.solved}/{r.attempted}</small></a>
+              {/each}
+            </div>
+          </div>
         </div>
       {/if}
     </div>
@@ -146,21 +151,25 @@
   .key-dot { width: 9px; height: 9px; border: 2px solid #44cc44; border-radius: 50%; background: #fff; box-sizing: border-box; margin-left: 6px; }
   .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #34322c; border-radius: 12px; text-align: center; }
   .empty p { margin: 0; max-width: 46ch; color: #9a978f; font-size: .88rem; line-height: 1.5; }
-  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-  .col { padding: 14px; border: 1px solid #24221e; border-radius: 14px; background: #151410; }
-  h3 { margin: 0 0 10px; color: #8fc95f; font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-  ul { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  li, li a { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  li { padding: 8px 10px; border-radius: 10px; background: #1a1915; }
-  li a { flex: 1; color: inherit; text-decoration: none; }
-  li:has(a):hover { background: #201f1a; }
+  .insights { margin-top:20px;padding:16px;border:1px solid #29271f;border-radius:14px;background:#151410; }
+  .insights-head { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px; }
+  h3 { margin:0;color:#dcd9d1;font-size:.86rem;font-weight:900; }
+  .insights-head p { margin:3px 0 0;color:#77746d;font-size:.72rem;line-height:1.4; }
+  .lesson-list { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0;padding:0;list-style:none; }
+  .lesson-list li { min-width:0;border-radius:10px;background:#1a1915; }
+  .lesson-list a { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;color:inherit;text-decoration:none; }
+  .lesson-list li:hover { background:#201f1a; }
   .name { display: flex; flex-direction: column; color: #eeeae3; font-size: .88rem; font-weight: 750; }
   .name small { color: #8f8b84; font-size: .7rem; font-weight: 700; }
-  .gain { color: #8ce88f; font-weight: 900; font-variant-numeric: tabular-nums; }
-  .rate { font-weight: 900; font-variant-numeric: tabular-nums; }
-  .rate.good { color: #8ce88f; }
-  .rate.leak { color: #f8b84a; }
-  .hint { margin: 8px 0 0; color: #74776f; font-size: .7rem; }
+  .row-action { flex:none;color:#8ce88f;font-size:.72rem;font-weight:850;white-space:nowrap; }
+  .skill-summary { display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid #29271f; }
+  .skill-group { display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start;gap:10px; }
+  .summary-label { padding-top:4px;font-size:.64rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase; }
+  .summary-label.review { color:#f8b84a; }
+  .skill-links { display:flex;flex-wrap:wrap;gap:6px; }
+  .skill-links a { padding:4px 8px;border:1px solid #302e28;border-radius:999px;background:#1a1915;color:#d8d5cd;font-size:.7rem;font-weight:750;text-decoration:none; }
+  .skill-links a:hover { border-color:#625632;color:#f8cf77; }
+  .skill-links small { color:#77746d;font-size:.62rem; }
   .disclaimer { margin: 16px 0 0; color: #74776f; font-size: .68rem; }
-  @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } .elo { padding: 18px 16px; } }
+  @media (max-width: 720px) { .elo { padding:18px 16px; }.lesson-list { grid-template-columns:1fr; }.skill-group { grid-template-columns:1fr;gap:5px; } }
 </style>

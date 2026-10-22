@@ -12,7 +12,7 @@
   /** Points gained (or lost) over the last week, if known. */
   export let change: number | null = null;
   export let totals: { lessonsDone: number; lessons: number; mastered: number; skills: number; cleared: number; chaptersWithContent: number };
-  export let upNext: { title: string; level: string; href: string; boss: boolean } | null = null;
+  export let upNext: { title: string; level: string; href: string; boss: boolean; review: boolean } | null = null;
   /** False until the server half of the progress has arrived. */
   export let ready = true;
   /** Tiers whose every course is mastered. */
@@ -23,7 +23,6 @@
   const LADDER_TICKS = [800, ...LADDER_TIERS];
   const LADDER_TOP = LADDER_TIERS.at(-1)!;
   const pct = (elo: number) => Math.max(0, Math.min(100, ((elo - ESTIMATE_FLOOR) / (LADDER_TOP - ESTIMATE_FLOOR)) * 100));
-  const fmt = (n: number) => n.toLocaleString('en-GB');
   $: markerPct = estimate ? pct(estimate.elo) : 0;
   const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   // Plain words, and only when they help: how solid the number is, or when
@@ -50,7 +49,7 @@
         <span class="elo skeleton" aria-hidden="true"></span>
       {:else if estimate}
         <span class="elo-row">
-          <strong class="elo">≈{ratingLabel(estimate.elo, fmt)}</strong>
+          <strong class="elo">≈{ratingLabel(estimate.elo)}</strong>
           {#if change}
             <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} this week</span>
           {/if}
@@ -87,10 +86,10 @@
       <div><dt>Tiers cleared</dt><dd>{totals.cleared}<small>/{totals.chaptersWithContent}</small></dd></div>
     </dl>
     {#if upNext}
-      <a class="next" class:boss={upNext.boss} href={upNext.href} on:click={() => track('journey_continue_clicked', { boss: upNext?.boss ?? false })}>
+      <a class="next" class:boss={upNext.boss} class:review={upNext.review} href={upNext.href} on:click={() => track('journey_continue_clicked', { boss: upNext?.boss ?? false, review: upNext?.review ?? false })}>
         <span class="next-icon"><Icon name={upNext.boss ? 'trophy' : 'flame'} size={20} /></span>
-        <span class="next-copy"><small>Up next · {upNext.level}</small><strong>{upNext.title}</strong></span>
-        <span class="next-cta">Continue →</span>
+        <span class="next-copy"><small>{upNext.review ? 'Review due' : 'Up next'} · {upNext.level}</small><strong>{upNext.title}</strong></span>
+        <span class="next-cta">{upNext.review ? 'Review' : 'Continue'} →</span>
       </a>
     {/if}
   </div>
@@ -138,12 +137,15 @@
   .next:hover { transform: translateY(-1px); border-color: rgba(68, 204, 68, .75); }
   .next.boss { border-color: rgba(245, 158, 11, .45); background: linear-gradient(135deg, rgba(245, 158, 11, .12), rgba(24, 24, 27, .85)); }
   .next.boss:hover { border-color: rgba(245, 158, 11, .75); }
+  .next.review { border-color: rgba(245, 158, 11, .45); background: linear-gradient(135deg, rgba(245, 158, 11, .1), rgba(24, 24, 27, .85)); }
+  .next.review:hover { border-color: rgba(245, 158, 11, .75); }
   .next-icon { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 11px; background: #10140f; }
   .next-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; }
   .next-copy small { color: #9a978f; font-size: .66rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
   .next-copy strong { overflow: hidden; color: #fff; font-size: 1rem; text-overflow: ellipsis; white-space: nowrap; }
   .next-cta { flex: none; padding: 8px 12px; border-radius: 10px; background: #44cc44; color: #0a1f0a; font-size: .78rem; font-weight: 900; }
   .next.boss .next-cta { background: #f8c24a; color: #2a1c04; }
+  .next.review .next-cta { background: #f8c24a; color: #2a1c04; }
 
   @media (max-width: 860px) { .progress { grid-template-columns: 1fr; gap: 20px; } }
   @media (max-width: 560px) {

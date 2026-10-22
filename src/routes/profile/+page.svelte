@@ -311,8 +311,8 @@
             <span class="streak-sub">
               {#if !$currentUser}Sign in to keep a training streak
               {:else if !training}&nbsp;
-              {:else if training.activeToday}Trained today · {training.xp} XP · best {training.longest} days
-              {:else if training.current > 0}Train today to keep it going · {training.xp} XP
+              {:else if training.activeToday}Trained today · best {training.longest} days
+              {:else if training.current > 0}Train today to keep it going · best {training.longest} days
               {:else}Finish a lesson or an Arcade run to start one{/if}
             </span>
           </div>
@@ -340,31 +340,30 @@
                   {/if}
                 </p>
               </div>
-              <div class="privacy-control">
-                <span class:public={$leaderboardOptIn} class="privacy-status">
-                  {#if $leaderboardOptIn}
-                    <svg class="privacy-status-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <circle cx="12" cy="12" r="8.5"></circle>
-                      <path d="M3.8 12h16.4M12 3.5c2.4 2.3 3.7 5.1 3.7 8.5S14.4 18.2 12 20.5M12 3.5C9.6 5.8 8.3 8.6 8.3 12s1.3 6.2 3.7 8.5"></path>
-                    </svg>
-                    <span>Public</span>
-                  {:else}
-                    <svg class="privacy-status-icon privacy-lock-icon" viewBox="0 0 24 24" aria-hidden="true">
-                      <rect x="5.5" y="10" width="13" height="10" rx="2.2"></rect>
-                      <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path>
-                      <circle cx="12" cy="15" r="1"></circle>
-                    </svg>
-                    <span>Private</span>
-                  {/if}
-                </span>
-                <button
-                  class="privacy-action"
-                  class:make-private={$leaderboardOptIn}
-                  on:click={() => leaderboardOptIn.set(!$leaderboardOptIn)}
-                >
-                  {$leaderboardOptIn ? 'Make profile private' : 'Publish leaderboard profile'}
-                </button>
-              </div>
+              <button
+                class="privacy-toggle"
+                class:public={$leaderboardOptIn}
+                class:private={!$leaderboardOptIn}
+                aria-pressed={$leaderboardOptIn}
+                aria-label={$leaderboardOptIn ? 'Profile is public. Click to make it private.' : 'Profile is private. Click to make it public.'}
+                title={$leaderboardOptIn ? 'Click to make private' : 'Click to make public'}
+                on:click={() => leaderboardOptIn.set(!$leaderboardOptIn)}
+              >
+                {#if $leaderboardOptIn}
+                  <svg class="privacy-status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8.5"></circle>
+                    <path d="M3.8 12h16.4M12 3.5c2.4 2.3 3.7 5.1 3.7 8.5S14.4 18.2 12 20.5M12 3.5C9.6 5.8 8.3 8.6 8.3 12s1.3 6.2 3.7 8.5"></path>
+                  </svg>
+                  <span>Public</span>
+                {:else}
+                  <svg class="privacy-status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5.5" y="10" width="13" height="10" rx="2.2"></rect>
+                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path>
+                    <circle cx="12" cy="15" r="1"></circle>
+                  </svg>
+                  <span>Private</span>
+                {/if}
+              </button>
             </div>
           {/if}
           <div class="preferences-heading">
@@ -546,9 +545,9 @@
 
   /* ── CONTENT ─────────────────────────────────────────────────────────────── */
   .content {
-    max-width: 1240px;
+    max-width: 1040px;
     margin: 0 auto;
-    padding: 48px 48px 80px;
+    padding: 40px 32px 80px;
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -566,6 +565,8 @@
   .hero-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    width: min(100%, 820px);
+    margin: 0 auto;
     gap: 24px;
     align-items: start;
   }
@@ -575,6 +576,9 @@
     display: flex;
     flex-direction: column;
     gap: 24px;
+    background:
+      radial-gradient(70% 55% at 0% 0%, rgba(68,204,68,.055), transparent 68%),
+      #0d0d0c;
   }
   .id-top-row {
     display: flex;
@@ -771,28 +775,21 @@
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
-  .privacy-control { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
-  .privacy-status {
+  .privacy-toggle {
     display: inline-flex; align-items: center; gap: 6px;
-    color: #d7d5ce; background: #11110f; border: 1px solid rgba(67,199,106,0.35); border-radius: 999px;
-    padding: 4px 9px; font-size: 0.7rem; font-weight: 800; white-space: nowrap;
+    flex-shrink: 0; border-radius: 999px; padding: 7px 12px;
+    font: inherit; font-size: 0.72rem; font-weight: 850; white-space: nowrap; cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s, transform .15s;
   }
-  .privacy-status.public { color: #66dc84; border-color: rgba(67,199,106,0.4); background: rgba(67,199,106,0.08); }
+  .privacy-toggle:hover { transform: translateY(-1px); }
+  .privacy-toggle.public { color:#66dc84;border:1px solid rgba(67,199,106,.45);background:rgba(67,199,106,.09); }
+  .privacy-toggle.public:hover { border-color:rgba(67,199,106,.8);background:rgba(67,199,106,.15); }
+  .privacy-toggle.private { color:#ff8585;border:1px solid rgba(239,68,68,.5);background:rgba(239,68,68,.1); }
+  .privacy-toggle.private:hover { border-color:rgba(239,68,68,.85);background:rgba(239,68,68,.17); }
   .privacy-status-icon {
     width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8;
     stroke-linecap: round; stroke-linejoin: round;
   }
-  .privacy-lock-icon {
-    color: #55f27a;
-    filter: drop-shadow(0 0 3px rgba(85,242,122,0.95)) drop-shadow(0 0 8px rgba(67,199,106,0.5));
-  }
-  .privacy-action {
-    border: 1px solid #43c76a; border-radius: 8px; background: rgba(67,199,106,0.08); color: #65db83;
-    padding: 8px 11px; font: inherit; font-size: 0.7rem; font-weight: 800; cursor: pointer; white-space: nowrap;
-  }
-  .privacy-action:hover { background: rgba(67,199,106,0.15); }
-  .privacy-action.make-private { border-color: #3a3935; background: #151513; color: #c7c4bc; }
-  .privacy-action.make-private:hover { border-color: #5a5750; background: #1b1a17; }
   .preferences-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #d2cfc7; font-size: 0.8rem; font-weight: 800; }
   .preferences-heading small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
   .appearance-inline { margin-top: 16px; display: flex; flex-direction: column; gap: 20px; }
@@ -904,7 +901,6 @@
   /* ── RESPONSIVE ──────────────────────────────────────────────────────────── */
   @media (max-width: 1024px) {
     .content { padding: 32px 24px 60px; }
-    .hero-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 640px) {
     .content { padding: 16px 16px 60px; }
@@ -913,8 +909,7 @@
     .id-name { font-size: 1.4rem; }
     .piece-toggle { flex-wrap: wrap; }
     .privacy-setting { flex-direction: column; }
-    .privacy-control { align-items: flex-start; width: 100%; }
-    .privacy-action { white-space: normal; text-align: left; }
+    .privacy-toggle { align-self: flex-start; }
   }
 
 </style>

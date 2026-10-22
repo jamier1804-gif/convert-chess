@@ -5,7 +5,7 @@ import type { TbResult } from './tablebase';
 import { ENDGAME_CONFIGS, computeRoundScore } from '$lib/endgame/generate';
 import { computeConvertRoundScore, type ConvertPoolEntry } from '$lib/endgame/convertIt';
 import { computeHoldRoundScore, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
-import { buildRefutationLine, refutationPoints, solvePoints } from '$lib/arcade/sobScoring';
+import { buildRefutationLine, refutationPoints, SOB_RUN_POSITIONS, solvePoints } from '$lib/arcade/sobScoring';
 
 // K+Q vs K: 1.Kc7 Ka7 (forced) 2.Qb7#.
 const KQ_START = 'k7/8/2K5/8/8/8/8/7Q w - - 0 1';
@@ -187,7 +187,7 @@ describe('verifyRun: safe-or-blunder', () => {
     expect(res).toEqual({ ok: true, score: expected, accuracy: 100, bestCombo: 2 });
   });
 
-  it('counts a wrong call or a missed refutation as a lost life', async () => {
+  it('scores no points for a wrong call or missed refutation but lets the run continue', async () => {
     const res = await verifyRun('safe-or-blunder', {
       answers: [
         { drillId: 1, call: 'blunder', timeLeft: 10, refutation: [] },
@@ -197,14 +197,14 @@ describe('verifyRun: safe-or-blunder', () => {
     expect(res).toMatchObject({ ok: true, score: 0, bestCombo: 0 });
   });
 
-  it('rejects unknown drills, repeats and answers after the last life', async () => {
+  it('rejects unknown drills, repeats and runs over ten positions', async () => {
     const run = (answers: unknown[]) => verifyRun('safe-or-blunder', { answers }, ctx({ sobDrills }));
     expect(await run([{ drillId: 99, call: 'safe', timeLeft: 1, refutation: [] }])).toMatchObject({ ok: false, reason: 'unknown drill' });
     const a = { drillId: 1, call: 'safe', timeLeft: 1, refutation: [] };
     expect(await run([a, a])).toMatchObject({ ok: false, reason: 'drill answered twice' });
-    const many = Array.from({ length: 4 }, (_, i) => ({ drillId: i + 1, call: null, timeLeft: 0, refutation: [] }));
+    const many = Array.from({ length: SOB_RUN_POSITIONS + 1 }, (_, i) => ({ drillId: i + 1, call: null, timeLeft: 0, refutation: [] }));
     const rows: SobDrillRow[] = many.map((m) => ({ ...safe, id: m.drillId }));
-    expect(await verifyRun('safe-or-blunder', { answers: many }, ctx({ sobDrills: async () => rows }))).toMatchObject({ ok: false, reason: 'answers after the run ended' });
+    expect(await verifyRun('safe-or-blunder', { answers: many }, ctx({ sobDrills: async () => rows }))).toMatchObject({ ok: false, reason: 'bad answer list' });
   });
 });
 

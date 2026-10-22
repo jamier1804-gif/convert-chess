@@ -6,6 +6,7 @@ import { json, error } from '@sveltejs/kit';
 import { env } from '$env/dynamic/private';
 import { dev } from '$app/environment';
 import { requireUser } from '$lib/server/auth';
+import { getEffectiveTier } from '$lib/server/quotas';
 import { createCheckout } from '$lib/server/lemonsqueezy';
 import { checkoutSuccessPath } from '$lib/checkoutReturn';
 import { asPricingBucket, resolveVariantId } from '$lib/server/pricingVariant';
@@ -26,6 +27,12 @@ export const POST: RequestHandler = async ({ request, url }) => {
   const user = await requireUser(request);
   if (!user.email) {
     throw error(400, 'Account email required for checkout — please verify your email.');
+  }
+  // A second checkout would start a second subscription and bill twice.
+  // Premium (paid, mid-trial, or cancelled but still paid up) manages its
+  // plan in the Lemon Squeezy portal instead.
+  if (await getEffectiveTier(user.id) === 'premium') {
+    throw error(409, 'You already have Premium. Manage your plan from your Account page.');
   }
 
   let body: ReqBody;

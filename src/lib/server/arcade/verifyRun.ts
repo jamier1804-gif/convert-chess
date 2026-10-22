@@ -33,8 +33,8 @@ import { computeHoldRoundScore, positionKey, surviveTarget, type HoldPoolEntry }
 import { CONVERT_KEEP_MOVES, HOLD_SURVIVE_MOVES, type GamePosition } from '$lib/myGames/types';
 import {
   DIFFICULTY_FLOOR,
-  MAX_LIVES,
   QUESTION_TIME,
+  SOB_RUN_POSITIONS,
   buildRefutationLine,
   refutationPoints,
   solvePoints,
@@ -446,7 +446,7 @@ async function verifyHoldTheDraw(log: { rounds?: unknown }, ctx: VerifyContext):
 
 async function verifySafeOrBlunder(log: { answers?: unknown }, ctx: VerifyContext): Promise<VerifyResult> {
   const answers = log.answers;
-  if (!Array.isArray(answers) || answers.length === 0 || answers.length > MAX_SOB_ANSWERS) reject('bad answer list');
+  if (!Array.isArray(answers) || answers.length === 0 || answers.length > Math.min(MAX_SOB_ANSWERS, SOB_RUN_POSITIONS)) reject('bad answer list');
   const list = answers as { drillId: unknown; call: unknown; timeLeft: unknown; refutation: unknown }[];
 
   const ids = list.map((a) => a?.drillId);
@@ -455,7 +455,6 @@ async function verifySafeOrBlunder(log: { answers?: unknown }, ctx: VerifyContex
   const rows = await ctx.sobDrills(ids as number[]);
   const byId = new Map(rows.map((r) => [r.id, r]));
 
-  let lives = MAX_LIVES;
   let streak = 0;
   let longest = 0;
   let score = 0;
@@ -463,7 +462,6 @@ async function verifySafeOrBlunder(log: { answers?: unknown }, ctx: VerifyContex
   let thinking = 0;
 
   for (const [i, answer] of list.entries()) {
-    if (lives <= 0) reject('answers after the run ended');
     const drill = byId.get(answer.drillId as number);
     if (!drill || drill.difficulty < DIFFICULTY_FLOOR) reject('unknown drill');
     if (answer.call !== 'safe' && answer.call !== 'blunder' && answer.call !== null) reject('bad call');
@@ -479,7 +477,7 @@ async function verifySafeOrBlunder(log: { answers?: unknown }, ctx: VerifyContex
       longest = Math.max(longest, streak);
       score += solvePoints(streak, timeLeft as number, drill!.difficulty);
     };
-    const miss = () => { lives--; streak = 0; };
+    const miss = () => { streak = 0; };
 
     const correct = answer.call !== null && (answer.call === 'safe') === drill!.is_safe;
     if (!correct) { miss(); continue; }

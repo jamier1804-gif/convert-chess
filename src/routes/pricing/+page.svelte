@@ -2,6 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -11,7 +12,7 @@
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
-  import { FREE_DAILY_PLAYS, FREE_RUNS_COPY } from '$lib/limits';
+  import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_WEEK, FREE_RUNS_COPY } from '$lib/limits';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
@@ -26,6 +27,9 @@
   let resumeStarted = $state(false);
   let returnTo = $derived('/profile');
   let funnelSource = $derived(page.url.searchParams.get('from'));
+  // Premium members see their plan, not a trial button — a second checkout
+  // would start a second subscription (the server refuses it too).
+  let hasPremium = $derived(!!$currentUser && $isPremium);
 
   async function startTrial(variant: 'monthly' | 'yearly', resumed = false) {
     errorMessage = '';
@@ -80,7 +84,7 @@
   $effect(() => {
     const pending = page.url.searchParams.get('checkout');
     const user = $currentUser;
-    if (!user || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
+    if (!user || hasPremium || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
     resumeStarted = true;
     billing = pending;
     void startTrial(pending, true);
@@ -100,7 +104,9 @@
   // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in every Elo tier', premium: 'Every lesson' },
-    { feature: 'Rating tests, Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
+    { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_WEEK} a week`, premium: 'Unlimited' },
+    { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
+    { feature: 'Daily workouts', free: `${FREE_DAILY_PLAYS} a day`, premium: 'Unlimited' },
     { feature: 'Endgames from your own games', free: '1 sample position', premium: 'All of them · rescanned every 3 days' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
@@ -135,6 +141,7 @@
     <h1>Master the endgames that decide your games.</h1>
     <p class="sub">Learn each technique, prove it against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free.</p>
 
+    {#if !hasPremium}
     <div class="toggle" role="tablist">
       <button
         role="tab"
@@ -151,6 +158,7 @@
         onclick={() => chooseBilling('yearly')}
       >Yearly <span class="toggle-price">{price.yearly.amount}</span> <span class="save-pill">save {yearlySavings}%</span></button>
     </div>
+    {/if}
   </header>
 
   <section class="card">
@@ -175,6 +183,10 @@
       Your membership grows with the library. New courses and lessons are added over time and are included with Premium at no extra cost.
     </p>
 
+    {#if hasPremium}
+      <p class="have-premium">You already have Premium — everything above is unlocked.</p>
+      <a class="cta" href="/account">Manage your plan</a>
+    {:else}
     {#if errorMessage}
       <p class="error">{errorMessage}</p>
     {/if}
@@ -192,6 +204,7 @@
       Not ready to add a card? <a href={$currentUser ? '/' : '/onboarding?source=pricing&intent=free'} onclick={() => track('pricing_free_plan_clicked', { authenticated: !!$currentUser })}>{$currentUser ? 'Continue on the free plan' : 'Create a free account'}</a>:
       {FREE_RUNS_COPY} and the first 2 lessons in every Elo tier. No card, no time limit.
     </p>
+    {/if}
   </section>
 
   <section class="premium-preview" aria-labelledby="premium-preview-title">
@@ -248,7 +261,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>Two rules: the first two lessons in every Elo tier, and {FREE_DAILY_PLAYS} plays a day of every Arcade game, the rating test and Mastery Tests. You also get one sample position from your own games, synced progress and your stats.</dd>
+      <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_WEEK} rating test a week. You also get one sample position from your own games, synced progress and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
       <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. Free accounts get one sample position; Premium uses every one and keeps rescanning.</dd>
@@ -333,6 +346,10 @@
     background: #182014; color: #b9c9a7;
     font-size: 0.88rem; line-height: 1.5;
   }
+  .have-premium {
+    margin: 0 0 16px; color: #b9c9a7; font-size: 0.95rem; text-align: center;
+  }
+  a.cta { box-sizing: border-box; text-align: center; text-decoration: none; }
   .error {
     background: #2a1818; border: 1px solid #5a3030;
     color: #f0c8c8; padding: 10px 14px; border-radius: 8px;
