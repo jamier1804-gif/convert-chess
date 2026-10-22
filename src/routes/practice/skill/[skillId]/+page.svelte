@@ -29,6 +29,8 @@
   let reward: ActivityResult | null = null;
   let status: SkillStatus | null = null;
   let error = '';
+  /** The skill has graded positions planned, but not enough approved yet to deal a test. */
+  let notBuilt = false;
   /** The daily allowance is used up, so retrying today can't help. */
   let limitReached = false;
   let heading: HTMLHeadingElement;
@@ -62,6 +64,11 @@
       const body = await response?.json().catch(() => null);
       // A 429 also opens the upgrade sheet (via authedFetch).
       limitReached = body?.error === 'quota_exceeded';
+      if (body?.error === 'not_enough_positions') {
+        notBuilt = true;
+        void show('failed');
+        return;
+      }
       error = limitReached
         ? `You’ve used today’s ${body.limit} free Mastery Tests. Premium practises without a daily limit; or come back tomorrow.`
         : 'Practice couldn’t start just now. Please try again in a minute.';
@@ -113,7 +120,7 @@
     <main class="wrap">
       <section class="card">
         <span class="eyebrow">{data.level.label} Elo · {data.level.name}</span>
-        {#if !data.skill.practisable}
+        {#if !data.skill.practisable || notBuilt}
           <h1 bind:this={heading} tabindex="-1">{data.skill.name}</h1>
           <p>Graded practice positions for this skill are still being built and checked against the tablebase, so it can’t be proved yet. Its lessons are ready:</p>
           <ul class="lessons">{#each data.lessons as lesson}<li><a href={lesson.href}>{lesson.title} →</a></li>{/each}</ul>
