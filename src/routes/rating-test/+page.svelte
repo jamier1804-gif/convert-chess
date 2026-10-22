@@ -12,6 +12,7 @@
   import { authLoading, currentUser } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
+  import { trackRedditEvent } from '$lib/redditPixel';
   import { recordActivity } from '$lib/journey/activity';
   import { fetchServerJourney, type ServerJourney } from '$lib/journey/loader';
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
@@ -111,6 +112,8 @@
     results = positions.map(() => null);
     rating = null;
     track('rating_test_started', { start: startRating, from: fromOnboarding ? 'onboarding' : 'direct' });
+    // Reddit ads can optimise for test starts/finishes (more frequent than sign-ups).
+    trackRedditEvent('Custom', { customEventName: 'RatingTestStart' });
     phase = 'playing';
   }
 
@@ -125,6 +128,7 @@
     remember(null);
     if (rating !== null) recordEstimate(rating);
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
+    trackRedditEvent('Custom', { customEventName: 'RatingTestComplete' });
     if (sessionId) void recordActivity({ kind: 'session', sessionId });
     void show('summary');
   }
