@@ -407,7 +407,7 @@
 
 <div class="arena">
   <section class="board-column" aria-label="Position">
-    <div class="board-row">
+    <div class="board-row" class:reviewing={phase === 'graded' && !!review}>
     <!-- Always laid out (hidden while playing) so the board never changes
          size when the review opens: chessground draws arrows from the size
          it measured, and a late resize left them off-centre. -->
@@ -606,11 +606,14 @@
     .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
     .board-row{width:100%}
     .panel{order:1;height:auto;min-height:var(--mobile-panel-height);max-height:none;padding:12px 16px;overflow:visible}
-    /* The eval bar gets its own thin column beside the board instead of
-       sitting on top of the a/h-file; its label is dropped (the bar's
-       colours carry the result, the aria-label still says it). */
+    /* Phones: the board fills the width while playing. Once the review
+       opens, the eval bar gets its own thin column beside the board instead
+       of sitting on the a/h-file (chessground re-measures on resize); its
+       label is dropped (the colours carry the result, the aria-label says it). */
     .board-column{aspect-ratio:auto}
-    .board-row{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;aspect-ratio:auto}
+    .board-row{aspect-ratio:auto}
+    .eval-bar.placeholder{display:none}
+    .board-row.reviewing{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px}
     .eval-bar{position:static;width:12px;height:auto;gap:0}
     .eval-label{display:none}
     /* Phones: the review is the nav buttons and the board; the move chips
