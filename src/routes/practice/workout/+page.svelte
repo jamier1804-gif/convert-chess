@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { FREE_WORKOUTS_PER_DAY } from '$lib/limits';
   import { tick } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -136,7 +137,8 @@
           <p class="small">Picked from your own results: anything that slipped comes back sooner, and skills you’ve proved come back less often.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           {#if doneToday && !$isPremium}
-            <p class="done">Today’s workout is done. Fresh positions tomorrow.</p>
+            <!-- The note above already says it when a start was just refused. -->
+            {#if !error}<p class="done">You’ve done today’s {FREE_WORKOUTS_PER_DAY} free workouts. Fresh positions tomorrow, or go unlimited with <a href="/pricing">Premium</a>.</p>{/if}
             <a class="primary link" href="/">Back to the journey</a>
             <a class="secondary link" href="/arcade">Back to Arcade</a>
           {:else}
@@ -190,6 +192,7 @@
   .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
   .error { color: #f98b8b; }
   .done { color: #8ce8a6; font-weight: 800; }
+  .done a { color: inherit; text-decoration: underline; }
   .guest { color: #82d99a; font-size: .86rem; }
   .inline { padding: 0; border: 0; background: none; color: #62db84; font: inherit; font-weight: 900; text-decoration: underline; cursor: pointer; }
   .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
