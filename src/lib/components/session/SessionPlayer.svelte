@@ -122,7 +122,6 @@
   $: verdictSpoken = shownMate === 0 ? 'checkmate'
     : shownMate !== null ? (shownMate > 0 ? `you mate in ${shownMate}` : `you're mated in ${-shownMate}`)
     : `${verdictLabel.toLowerCase()} for you`;
-  $: shownBlunder = reviewStep > 0 && reviewStep <= playedCount && shownPlies[reviewStep - 1]?.quality === 'blunder' ? shownPlies[reviewStep - 1] : null;
   $: canWatch = !!review && !!lastResult && !lastResult.passed && review.continuation.length > 0;
 
   function resetReview() {
@@ -494,9 +493,7 @@
               </li>
             {/each}
           </ol>
-          {#if shownBlunder?.better}
-            <p class="review-note"><strong>{shownBlunder.san}</strong> changed the result. <strong>{shownBlunder.better.san}</strong> (green arrow) kept it.</p>
-          {:else if reviewStep > playedCount}
+          {#if reviewStep > playedCount}
             <p class="review-note">Best play from here.</p>
           {/if}
           <div class="review-nav">
@@ -609,9 +606,16 @@
     .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
     .board-row{width:100%}
     .panel{order:1;height:auto;min-height:var(--mobile-panel-height);max-height:none;padding:12px 16px;overflow:visible}
-    .eval-bar{left:4px;top:4px;bottom:4px;width:18px}
-    .eval-label{width:26px}
-    .eval-label{font-size:.58rem}
+    /* The eval bar gets its own thin column beside the board instead of
+       sitting on top of the a/h-file; its label is dropped (the bar's
+       colours carry the result, the aria-label still says it). */
+    .board-column{aspect-ratio:auto}
+    .board-row{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px;aspect-ratio:auto}
+    .eval-bar{position:static;width:12px;height:auto;gap:0}
+    .eval-label{display:none}
+    /* Phones: the review is the nav buttons and the board; the move chips
+       were clutter on a narrow panel. */
+    .move-list{display:none}
   }
   @media(max-width:640px){
     .arena{width:min(100%,var(--mobile-arena-size));max-width:480px;overflow:visible;background:#0a0a09}
