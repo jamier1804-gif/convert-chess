@@ -1,19 +1,19 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
-import { enforceQuota, periodResetAt, weekKey } from '$lib/server/quotas';
+import { dayKey, enforceQuota, periodResetAt } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { guestHash, sessionsStartedThisWeek, startRatingTest } from '$lib/server/levelExams';
+import { guestHash, sessionsStartedToday, startRatingTest } from '$lib/server/levelExams';
 import { NotEnoughPositionsError } from '$lib/exam';
 import { serverStartRating } from '$lib/server/ratingStart';
-import { FREE_RATING_TESTS_PER_WEEK } from '$lib/limits';
+import { FREE_RATING_TESTS_PER_DAY } from '$lib/limits';
 
 // POST /api/journey/rating — start an adaptive Endgame Rating Test,
 // beginning near the player's current estimate, which the server works out
 // from what it has stored (serverStartRating). Any `startRating` in the body
 // (older clients sent one) is ignored: trusting it let a forged value pick
 // the tier the test starts at. Free accounts and guests get
-// one test per ISO week (see limits.ts); Premium is unlimited. It shares the
+// one test a day (see limits.ts); Premium is unlimited. It shares the
 // `level_exam` quota.
 export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
   await request.json().catch(() => null); // tolerated, and ignored
@@ -23,15 +23,15 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   if (!user) {
     hash = guestHash(cookies, true);
     // Fail closed: a database error used to count as "none used today".
-    const used = await sessionsStartedThisWeek({ userId: null, guestHash: hash }, 'rating').catch(() => null);
+    const used = await sessionsStartedToday({ userId: null, guestHash: hash }, 'rating').catch(() => null);
     if (used === null) return json({ error: 'rating_unavailable' }, { status: 503 });
     // The IP check stops a guest dodging the limit by clearing cookies.
-    if (used >= FREE_RATING_TESTS_PER_WEEK || !checkRateLimit(`rating-test:${getClientAddress()}:${weekKey()}`, FREE_RATING_TESTS_PER_WEEK, 7 * 86_400_000)) {
+    if (used >= FREE_RATING_TESTS_PER_DAY || !checkRateLimit(`rating-test:${getClientAddress()}:${dayKey()}`, FREE_RATING_TESTS_PER_DAY, 86_400_000)) {
       // Refused either way, so the allowance reads as spent (a fresh cookie on
       // a connection that has used it would otherwise say "0 of 1 used").
       return json({
-        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used: Math.max(used, FREE_RATING_TESTS_PER_WEEK), limit: FREE_RATING_TESTS_PER_WEEK,
-        limit_kind: 'weekly', reset_at: periodResetAt('weekly'), upgrade_to: 'premium',
+        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used: Math.max(used, FREE_RATING_TESTS_PER_DAY), limit: FREE_RATING_TESTS_PER_DAY,
+        limit_kind: 'daily', reset_at: periodResetAt('daily'), upgrade_to: 'premium',
       }, { status: 429 });
     }
   }

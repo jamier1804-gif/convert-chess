@@ -42,6 +42,8 @@ export interface ExamOwner { userId: string | null; guestHash: string | null }
  * (they fed level_progress and still count). `placement`, `workout` and
  * `skill` (a Mastery Test) share the grading but never award anything.
  */
+// `workout` is retired (the daily workout was removed); kept so past
+// sessions still load and count.
 export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating';
 
 export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
@@ -496,12 +498,4 @@ async function sessionsStartedSince(owner: ExamOwner, kind: SessionKind, since: 
 export async function sessionsStartedToday(owner: ExamOwner, kind: SessionKind): Promise<number> {
   const today = new Date().toISOString().slice(0, 10);
   return sessionsStartedSince(owner, kind, `${today}T00:00:00Z`);
-}
-
-/** Sessions of one kind this owner started since the start of the ISO week. */
-export async function sessionsStartedThisWeek(owner: ExamOwner, kind: SessionKind): Promise<number> {
-  const now = new Date();
-  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  start.setUTCDate(start.getUTCDate() - ((start.getUTCDay() || 7) - 1));
-  return sessionsStartedSince(owner, kind, start.toISOString());
 }

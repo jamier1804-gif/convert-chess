@@ -29,7 +29,6 @@
     practice_run: 'practice sessions',
     level_exam: 'free rating tests',
     mastery_test: 'free Mastery Tests',
-    workout: 'free workouts',
     premium_lesson: 'interactive lesson',
   };
 

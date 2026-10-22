@@ -12,7 +12,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { resolveTier, type ProfileTierRow, type Tier } from '$lib/tierLogic';
-import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_WEEK, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
+import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -68,9 +68,10 @@ export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
     arcade_run: { kind: 'daily', limit: FREE_RUNS_PER_MODE_PER_DAY },
     practice_run: { kind: 'daily', limit: FREE_DAILY_PLAYS },
-    // The full adaptive test stays available to free users, but retesting is
-    // weekly so unlimited retests remain a meaningful Premium benefit.
-    level_exam: { kind: 'weekly', limit: FREE_RATING_TESTS_PER_WEEK },
+    // One full adaptive test a day; retesting as often as you like is the
+    // Premium benefit. The rating averages tests over 30 days, so daily tests
+    // sharpen it rather than adding noise.
+    level_exam: { kind: 'daily', limit: FREE_RATING_TESTS_PER_DAY },
   },
   premium: {
     arcade_run: { kind: 'daily', limit: PREMIUM_RUNS_PER_MODE_PER_DAY },
@@ -283,7 +284,7 @@ function structured429(body: Omit<QuotaBlockedResult, 'allowed'>): App.Error {
 
 /**
  * The 429 body for a free daily allowance enforced outside the counter
- * table (Mastery Tests, workouts). authedFetch opens the upgrade sheet for it.
+ * table (Mastery Tests). authedFetch opens the upgrade sheet for it.
  */
 export function freeDailyLimitPayload(endpoint: string, used: number, limit: number) {
   return {

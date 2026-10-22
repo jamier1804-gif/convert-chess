@@ -12,7 +12,7 @@
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
-  import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_WEEK, FREE_RUNS_COPY } from '$lib/limits';
+  import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
@@ -104,9 +104,8 @@
   // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
     { feature: 'Lessons', free: 'First 2 in every Elo tier', premium: 'Every lesson' },
-    { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_WEEK} a week`, premium: 'Unlimited' },
+    { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
-    { feature: 'Daily workouts', free: `${FREE_DAILY_PLAYS} a day`, premium: 'Unlimited' },
     { feature: 'Endgames from your own games', free: '1 sample position', premium: 'All of them · rescanned every 3 days' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
@@ -261,7 +260,7 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_WEEK} rating test a week. You also get one sample position from your own games, synced progress and your stats.</dd>
+      <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day. You also get one sample position from your own games, synced progress and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
       <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. Free accounts get one sample position; Premium uses every one and keeps rescanning.</dd>

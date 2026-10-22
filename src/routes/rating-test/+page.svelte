@@ -19,7 +19,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
-  import { FREE_RATING_TESTS_PER_WEEK } from '$lib/limits';
+  import { FREE_RATING_TESTS_PER_DAY } from '$lib/limits';
   import { shareResult } from '$lib/journey/shareCard';
   import { SITE_URL } from '$lib/siteUrl';
   import type { ExamPositionResult } from '$lib/exam';
@@ -97,7 +97,7 @@
     if (!response?.ok) {
       // A 429 also opens the upgrade sheet (via authedFetch).
       error = response?.status === 429
-        ? `You’ve used this week’s free rating test. Premium can retest any time; or come back next week.`
+        ? `You’ve used today’s free rating test. Premium can retest any time; or come back tomorrow.`
         : 'The rating test couldn’t start just now. Please try again in a minute.';
       void show('intro');
       return;
@@ -235,7 +235,7 @@
           <ul class="facts">
             <li>No hints and no takebacks</li>
             <li>Mixed techniques, so you have to spot which one applies</li>
-            <li>{FREE_RATING_TESTS_PER_WEEK} free test a week; Premium retests any time</li>
+            <li>{FREE_RATING_TESTS_PER_DAY} free test a day; Premium retests any time</li>
           </ul>
           {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {ratingLabel(estimate.elo)}.</p>{/if}
           {#if error}<p class="error" role="alert">{error}</p>{/if}
