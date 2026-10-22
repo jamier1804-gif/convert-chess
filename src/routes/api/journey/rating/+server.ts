@@ -26,9 +26,11 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
     const used = await sessionsStartedToday({ userId: null, guestHash: hash }, 'rating').catch(() => null);
     if (used === null) return json({ error: 'rating_unavailable' }, { status: 503 });
     // The IP check stops a guest dodging the limit by clearing cookies.
-    if (used >= FREE_EXAMS_PER_DAY || !checkRateLimit(`rating-test:${getClientAddress()}`, 3, 86_400_000)) {
+    if (used >= FREE_EXAMS_PER_DAY || !checkRateLimit(`rating-test:${getClientAddress()}`, FREE_EXAMS_PER_DAY, 86_400_000)) {
+      // Refused either way, so the allowance reads as spent (a fresh cookie on
+      // a connection that has used it would otherwise say "0 of 3 used").
       return json({
-        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used, limit: FREE_EXAMS_PER_DAY,
+        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used: Math.max(used, FREE_EXAMS_PER_DAY), limit: FREE_EXAMS_PER_DAY,
         limit_kind: 'daily', reset_at: periodResetAt('daily'), upgrade_to: 'premium',
       }, { status: 429 });
     }

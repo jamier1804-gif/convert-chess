@@ -36,10 +36,16 @@
   // When the server says used=0 limit=0, we're gating a Premium-only feature,
   // not exhausting a quota. Different copy reads better.
   let featureLocked = $derived(!!payload && payload.used === 0 && payload.limit === 0);
-  let practiceMode = $derived(payload ? practiceModeName(payload.endpoint) : null);
+  // Only Arcade games get the Arcade copy ("try another free mode"); other
+  // practice (Lucena) uses the general wording.
+  let practiceMode = $derived(payload?.endpoint.startsWith('arcade_run:') ? practiceModeName(payload.endpoint) : null);
+  // A refusal means the allowance is spent, whatever count came back (a guest
+  // stopped by the per-connection limit can have used none on this device).
+  let usedShown = $derived(payload ? Math.max(payload.used, payload.limit) : 0);
   let resetRemaining = $derived(payload ? approximateRemainingTime(payload.reset_at) : null);
 
   function endpointLabel(ep: string): string {
+    if (ep === 'practice_run:lucena') return 'free Lucena practice sessions';
     const mode = practiceModeName(ep);
     if (mode) return `${mode} runs`;
     return ENDPOINT_LABEL[ep] ?? ep;
@@ -82,7 +88,7 @@
         {:else}
           <h2 class="pw-title">You've used {periodLabel(payload.limit_kind)} {endpointLabel(payload.endpoint)}.</h2>
           <p class="pw-sub">
-            {payload.used} of {payload.limit} used.
+            {usedShown} of {payload.limit} used.
             {#if resetRemaining}
               Resets in approximately {resetRemaining}.
             {/if}
@@ -113,7 +119,7 @@
       {:else}
         <h2 class="pw-title">You've hit {periodLabel(payload.limit_kind)} limit for {endpointLabel(payload.endpoint)}.</h2>
         <p class="pw-sub">
-          {payload.used} of {payload.limit} used this {payload.limit_kind === 'daily' ? 'day' : 'month'}.
+          {usedShown} of {payload.limit} used this {payload.limit_kind === 'daily' ? 'day' : 'month'}.
           {#if resetRemaining}
             Resets in approximately {resetRemaining}.
           {/if}
