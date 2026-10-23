@@ -41,6 +41,8 @@
    * every position, even a solved one.
    */
   export let hasPassMark = false;
+  /** A line under a graded position's message (the rating test's halfway note). */
+  export let gradedNote: string | null = null;
 
   const dispatch = createEventDispatcher<{
     graded: { index: number; result: ExamPositionResult; score: ExamScore };
@@ -480,6 +482,7 @@
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
       </div>
+      {#if gradedNote}<p class="graded-note" role="status">{gradedNote}</p>{/if}
       {#if review}
         <div class="review">
           <ol class="move-list" aria-label="Moves">
@@ -565,6 +568,7 @@
   .pips li.current{background:#5f5b52}
   .pips li.pass,.pips li.done{background:#62db84}
   .pips li.fail{background:#c25454}
+  .graded-note{margin:0;padding:10px 14px;border:1px solid rgba(98,219,132,.35);border-radius:12px;background:#122018;color:#cfe8d3;font-size:.9rem;font-weight:700;line-height:1.45}
   .message{padding:20px;border-radius:14px;background:#1d1c18;border:1px solid #302e28}
   .message h1{margin:0 0 9px;font-size:1.35rem}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}

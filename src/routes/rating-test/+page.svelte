@@ -19,9 +19,10 @@
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { combinedTestRating, estimateEndgameElo, TEST_WINDOW_DAYS, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
+  import { RATING_TEST_SIZE, TEST_PRIOR, rateTest, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
   import { isPremium } from '$lib/stores/tier';
+  import { freeLessonKeys, isFreeLesson } from '$lib/courses/entitlements';
   import { shareResult } from '$lib/journey/shareCard';
   import { SITE_URL } from '$lib/siteUrl';
   import type { ExamPositionResult } from '$lib/exam';
@@ -151,6 +152,33 @@
     : null;
   $: change = rating !== null && before && !before.fromRating ? rating - before.elo : null;
   $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
+
+  // The plan: every technique in the tier to work on, with its first lesson,
+  // what the test showed and whether a free account can open it.
+  let freeKeys: Set<string> | null = null;
+  async function loadFreeKeys() {
+    if (freeKeys) return;
+    try {
+      const response = await fetch('/lesson-catalog.json');
+      if (response.ok) freeKeys = freeLessonKeys(await response.json());
+    } catch { /* plan still shows, just without free/Premium labels */ }
+  }
+  $: if (phase === 'summary') void loadFreeKeys();
+  $: plan = (recommendedTier?.skills ?? []).flatMap((skill) => {
+    const lesson = skill.lessons[0];
+    if (!lesson) return [];
+    const tested = rows.filter((row) => row.name === skill.name);
+    return [{
+      name: skill.name,
+      href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn`,
+      missed: tested.some((row) => !row.passed),
+      solved: tested.length > 0 && tested.every((row) => row.passed),
+      free: freeKeys ? isFreeLesson(freeKeys, lesson.courseId, lesson.lessonId) : null,
+    }];
+  });
+  $: lockedInPlan = plan.filter((step) => step.free === false).length;
+  // The breakdown lists only what the plan doesn't already show.
+  $: otherGroups = groups.filter((group) => !plan.some((step) => step.name === group.name));
   $: rows = positions.map((position, i) => {
     const found = skillById(position.skillId);
     const lesson = found?.skill.lessons[0];
@@ -163,6 +191,14 @@
     };
   }).filter((row) => row.graded);
   $: missed = rows.filter((row) => !row.passed);
+
+  // Encouragement while playing: a provisional rating at halfway (scored the
+  // same way as the final one) so an impatient player already has a number,
+  // and a nudge near the end.
+  $: gradedItems = positions.flatMap((position, i) => results[i] ? [{ skillId: position.skillId, passed: !!results[i]?.passed }] : []);
+  $: gradedNote = gradedItems.length === Math.ceil(RATING_TEST_SIZE / 2)
+    ? `Halfway there. Your endgame Elo so far: ≈${ratingLabel(rateTest(gradedItems, TEST_PRIOR).rating)}. ${RATING_TEST_SIZE - gradedItems.length} more positions make it accurate.`
+    : gradedItems.length === RATING_TEST_SIZE - 2 ? 'Two to go.' : null;
   // One line per technique: an adaptive test can deal the same technique
   // several times (the bottom tier only has three), and ten near-identical
   // rows read as a wall of misses.
@@ -229,6 +265,7 @@
       bind:positions
       bind:results
       total={RATING_TEST_SIZE}
+      {gradedNote}
       title="Endgame Rating Test"
       skillName={(id) => skillById(id)?.skill.name ?? ''}
       on:done={onDone}
@@ -274,35 +311,57 @@
           {/if}
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved. {#if recommendedTier}That puts you in the <strong>{recommendedTier.label} Elo</strong> tier: {recommendedTier.name}.{/if}</p>
 
+          {#if recommendedTier && plan.length}
+            <section class="plan" aria-label="Your plan">
+              <h2>Your plan to {recommendedTier.label} Elo</h2>
+              <p class="quiet">{recommendedTier.name}: learn these and your endgame Elo climbs.</p>
+              <ol>
+                {#each plan as step (step.name)}
+                  <li>
+                    <a href={step.href}>
+                      <span class="step-name">{step.name}{#if step.missed}<small class="tag missed">Missed in your test</small>{:else if step.solved}<small class="tag solved">Solved in your test</small>{/if}</span>
+                      <span class="step-action">{step.free === false && !$isPremium ? 'Premium' : step.free ? 'Free lesson →' : 'Lesson →'}</span>
+                    </a>
+                  </li>
+                {/each}
+              </ol>
+              {#if $currentUser && !$isPremium && lockedInPlan}
+                <a class="primary link" href="/pricing?from=rating_plan" on:click={() => track('rating_plan_unlock_clicked', { rating, tier: recommendedTier?.id, locked: lockedInPlan })}>Unlock your full plan: 7 days free</a>
+                <p class="quiet small-note">Cancel in the first 7 days and you pay nothing.</p>
+              {/if}
+            </section>
+          {/if}
+
           {#if !$currentUser}
             <div class="save">
-              <strong>Save your endgame Elo</strong>
-              <p>Create a free account to keep this result, track your Elo over time and pick up on any device. No card needed.</p>
+              <strong>Save your Elo and your plan</strong>
+              <p>Create a free account to keep this result, track your Elo as you improve and get a reminder to retest in a week. No card needed.</p>
               <button class="primary" on:click={() => { track('rating_test_save_clicked', { rating }); showSignInModal('rating-save'); }}>Save my result</button>
             </div>
           {/if}
 
+          {#if otherGroups.length}
           <ol class="breakdown">
-            {#each groups as group (group.name)}
+            {#each otherGroups as group (group.name)}
               {@const allSolved = group.solved === group.total}
               <li class:passed={allSolved}>
                 <span class="mark" aria-label={allSolved ? 'Solved' : 'Missed'}>{allSolved ? '✓' : '✗'}</span>
-                <span class="name">{group.name}<small>{group.tier} Elo{#if group.total > 1} · {group.solved} of {group.total} solved{/if}</small></span>
+                <span class="name">{group.name}<small>{group.tier} Elo{#if group.total > 1}{` · ${group.solved} of ${group.total} solved`}{/if}</small></span>
                 {#if !allSolved && group.href}<a href={group.href}>Learn it →</a>{/if}
               </li>
             {/each}
           </ol>
+          {/if}
 
           {#if recommendedTier}
             <button class="primary" on:click={startJourneyHere}>{fromOnboarding ? `Start at ${recommendedTier.label} Elo` : `Work on the ${recommendedTier.label} Elo tier`}</button>
           {/if}
-          {#if missed[0]?.href}<a class="secondary link" href={missed[0].href}>Start with {missed[0].name}</a>{/if}
           {#if rating !== null}
             <button class="secondary share" on:click={share} disabled={sharing}><Icon name="share" size={16} tone="inherit" glow={false} />{sharing ? 'Making your card…' : 'Share my result'}</button>
             {#if shareNote}<p class="quiet" role="status">{shareNote}</p>{/if}
           {/if}
           <a class="secondary link" href="/">Back to the journey</a>
-          {#if !$isPremium}<p class="quiet">Your next free test is tomorrow. Premium retests any time.</p>{/if}
+          <p class="quiet">Retest in a week and see your Elo move.{#if !$isPremium}{' Your next free test is tomorrow; Premium retests any time.'}{/if}</p>
           <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
         {/if}
       </section>
@@ -350,6 +409,17 @@
   .link { display: block; text-decoration: none; }
   .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .text-link:hover { color: #d1cdc5; }
+  .plan { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid #2c2a25; border-radius: 14px; background: #11100d; }
+  .plan h2 { margin: 0; color: #f5f3ee; font-size: 1.08rem; }
+  .plan ol { display: flex; flex-direction: column; gap: 6px; margin: 4px 0; padding: 0; list-style: none; }
+  .plan li a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid #2a2823; border-radius: 10px; background: #171612; color: #eeeae3; text-decoration: none; }
+  .plan li a:hover { border-color: #3a3833; }
+  .step-name { display: flex; flex-direction: column; gap: 2px; font-weight: 800; font-size: .92rem; }
+  .tag { font-size: .7rem; font-weight: 800; }
+  .tag.missed { color: #ff8a8a; }
+  .tag.solved { color: #7fdc84; }
+  .step-action { flex: none; color: #62db84; font-size: .8rem; font-weight: 850; }
+  .small-note { margin: 0; text-align: center; font-size: .8rem; }
   .save { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid rgba(98,219,132,.4); border-radius: 14px; background: #122018; }
   .save strong { color: #f5f3ee; font-size: 1.02rem; }
   .save p { margin: 0; color: #b9c9a7; font-size: .9rem; line-height: 1.45; }

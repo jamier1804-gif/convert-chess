@@ -154,3 +154,24 @@ You're getting this because you created a ConvertChess account. This is the only
     ),
   };
 }
+
+export function retestEmail(input: { rating: number | null; unsubscribeUrl: string }): EmailContent {
+  const retestUrl = `${SITE_URL}/rating-test?utm_source=email&utm_medium=email&utm_campaign=retest_reminder`;
+  const last = input.rating !== null ? `Last week your endgame Elo came out at about ${input.rating}.` : 'It has been a week since your endgame rating test.';
+  const body = `${last} Take the test again and see whether your practice has moved it. Ten positions, about five to ten minutes, and your rating averages your recent tests, so one off day won't sink it.`;
+  return {
+    subject: 'Has your endgame Elo moved?',
+    text: `${body}
+
+Retest now: ${retestUrl}
+
+You're getting this because you created a ConvertChess account and took a rating test. Unsubscribe: ${input.unsubscribeUrl}`,
+    html: wrap(
+      'Ten positions, five to ten minutes.',
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Has your endgame Elo moved?</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
+       <tr><td style="padding-bottom:20px;">${button('Retest now', retestUrl)}</td></tr>
+       ${unsubscribeFooter(input.unsubscribeUrl)}`,
+    ),
+  };
+}

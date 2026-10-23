@@ -44,6 +44,22 @@ export function isComeBackDue(
   return !Number.isFinite(lastActive) || lastActive < created + DAY;
 }
 
+/**
+ * A retest reminder 7-9 days after the player's latest finished rating test
+ * (scans run every few hours, so the two-day window can't be missed), for
+ * accounts that saw the sign-up notice. One per test: the dedupe key names
+ * the test, so someone who never retests is reminded once and never again.
+ */
+export function isRetestDue(input: { createdAt: string; lastTestAt: string }, now: Date = new Date()): boolean {
+  const created = Date.parse(input.createdAt);
+  if (!Number.isFinite(created) || created < Date.parse(TRAINING_EMAIL_NOTICE_AT)) return false;
+  const tested = Date.parse(input.lastTestAt);
+  if (!Number.isFinite(tested)) return false;
+  const age = now.getTime() - tested;
+  return age >= 7 * DAY && age <= 9 * DAY;
+}
+
+export const retestDedupeKey = (userId: string, testId: string) => `rating_retest:${userId}:${testId}`;
 export const welcomeDedupeKey = (userId: string) => `training_welcome:${userId}`;
 export const comeBackDedupeKey = (userId: string) => `training_come_back:${userId}`;
 

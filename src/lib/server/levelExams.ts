@@ -13,7 +13,7 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, rateTest, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, openingSlot, rateTest, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -186,7 +186,8 @@ async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent:
  * by gradePosition as each one is graded.
  */
 export async function startRatingTest(owner: ExamOwner, startRating: number): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
-  const slot = nextTestSlot(startRating, [], Math.random, undefined, null, await stockedThemes());
+  const available = await stockedThemes();
+  const slot = openingSlot(nextTestSlot(startRating, [], Math.random, undefined, null, available), undefined, available);
   const row = await pickForSlot(slot, new Set(), await avoidInRatingTest(owner));
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,

@@ -24,11 +24,14 @@ import {
   cancellationFeedbackEmail,
   welcomeEmail,
   comeBackEmail,
+  retestEmail,
 } from './emailTemplates';
 import {
   TRAINING_EMAIL_NOTICE_AT,
   comeBackDedupeKey,
   isComeBackDue,
+  isRetestDue,
+  retestDedupeKey,
   isWelcomeDue,
   unsubscribeUrl,
   weakestCategory,
@@ -270,7 +273,7 @@ async function progressFor(userId: string): Promise<{ category: EndgameCategory 
 async function sendTrainingEmail(input: {
   userId: string;
   email: string;
-  kind: 'training_welcome' | 'training_come_back';
+  kind: 'training_welcome' | 'training_come_back' | 'rating_retest';
   dedupeKey: string;
   build: (args: { category: EndgameCategory | null; unsubscribeUrl: string }) => { subject: string; html: string; text: string };
   category: EndgameCategory | null;
@@ -326,6 +329,41 @@ export async function runComeBackScan(now: Date = new Date()): Promise<ScanResul
     if (ok) sent++; else skipped++;
   }
   return { scanned: users.length, sent, skipped };
+}
+
+/**
+ * Retest reminders: accounts whose latest finished rating test is 7-9 days
+ * old (isRetestDue), one email per test.
+ */
+export async function runRetestScan(now: Date = new Date()): Promise<ScanResult> {
+  const from = new Date(now.getTime() - 9 * 86_400_000).toISOString();
+  const to = new Date(now.getTime() - 7 * 86_400_000).toISOString();
+  const { data, error } = await supabase.from('level_exams').select('id, user_id, finished_at, score')
+    .eq('kind', 'rating').not('user_id', 'is', null).gte('finished_at', from).lte('finished_at', to);
+  if (error) throw new Error(`retest scan failed: ${error.message}`);
+  // Latest test in the window per account.
+  const latest = new Map<string, { id: string; finished_at: string; score: number | null }>();
+  for (const row of data ?? []) {
+    const seen = latest.get(row.user_id);
+    if (!seen || row.finished_at > seen.finished_at) latest.set(row.user_id, row);
+  }
+  let sent = 0, skipped = 0;
+  for (const [userId, test] of latest) {
+    // Retested since? Then this reminder is moot.
+    const { count } = await supabase.from('level_exams').select('id', { count: 'exact', head: true })
+      .eq('kind', 'rating').eq('user_id', userId).gt('started_at', test.finished_at);
+    if (count) { skipped++; continue; }
+    const { data: user } = await supabase.auth.admin.getUserById(userId);
+    const email = user?.user?.email;
+    const createdAt = user?.user?.created_at;
+    if (!email || !createdAt || !isRetestDue({ createdAt, lastTestAt: test.finished_at }, now)) { skipped++; continue; }
+    const ok = await sendTrainingEmail({
+      userId, email, kind: 'rating_retest', dedupeKey: retestDedupeKey(userId, test.id),
+      build: ({ unsubscribeUrl }) => retestEmail({ rating: test.score, unsubscribeUrl }), category: null,
+    });
+    if (ok) sent++; else skipped++;
+  }
+  return { scanned: latest.size, sent, skipped };
 }
 
 /** Unsubscribe from training emails (signed link or one-click POST). */

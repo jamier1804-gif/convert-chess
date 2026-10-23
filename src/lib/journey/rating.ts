@@ -170,6 +170,25 @@ export function nextTestSlot(
   return { tier: tier.id, skillId: skill.id, theme: skill.examTheme! };
 }
 
+/**
+ * A test that opens at the bottom tier (a new player) opens with this skill:
+ * the two-rook ladder mate is the quickest, most forgiving of the essential
+ * mates, so a first-time player's first position is one they can win. It's
+ * the same tier as the others, so the score is unaffected.
+ */
+export const OPENING_SKILL = 'ladder-mates';
+
+/** The first slot of a test: `slot`, swapped for OPENING_SKILL when it opens at the bottom tier. */
+export function openingSlot(
+  slot: TestSlot,
+  levels: readonly Level[] = LEVELS,
+  available: (theme: PracticeThemeId) => boolean = () => true,
+): TestSlot {
+  if (slot.tier !== testableTiers(levels)[0]?.id) return slot;
+  const opening = levels.find((level) => level.id === slot.tier)?.skills.find((skill) => skill.id === OPENING_SKILL);
+  return opening?.examTheme && available(opening.examTheme) ? { tier: slot.tier, skillId: opening.id, theme: opening.examTheme } : slot;
+}
+
 /** The tier a skill belongs to, if it's on the ladder. */
 export function tierOfSkill(skillId: string, levels: readonly Level[] = LEVELS): LevelId | null {
   return levels.find((level) => level.skills.some((skill) => skill.id === skillId))?.id ?? null;

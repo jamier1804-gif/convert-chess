@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, rateTest, ratingLabel, ratingPrior, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -162,5 +162,18 @@ describe('ratingLabel', () => {
     expect(ratingLabel(1990)).toBe('1990');
     expect(ratingLabel(2000)).toBe('2000+');
     expect(ratingLabel(2100, (n) => n.toLocaleString('en-GB'))).toBe('2,000+');
+  });
+});
+
+describe('openingSlot', () => {
+  it('opens a bottom-tier test with the ladder mate', () => {
+    expect(openingSlot({ tier: 1000, skillId: 'rook-mate', theme: 'rook-mate' })).toEqual({ tier: 1000, skillId: 'ladder-mates', theme: 'ladder-mate' });
+  });
+
+  it('leaves a higher start alone, and keeps the slot when the ladder mate has no stock', () => {
+    const higher = { tier: 1400 as const, skillId: 'x', theme: 'lucena' as const };
+    expect(openingSlot(higher)).toBe(higher);
+    const rook = { tier: 1000 as const, skillId: 'rook-mate', theme: 'rook-mate' as const };
+    expect(openingSlot(rook, undefined, (theme) => theme !== 'ladder-mate')).toBe(rook);
   });
 });

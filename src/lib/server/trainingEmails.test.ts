@@ -5,12 +5,13 @@ vi.mock('$env/dynamic/private', () => ({ env: { LIFECYCLE_CRON_SECRET: 'test-sec
 const {
   TRAINING_EMAIL_NOTICE_AT,
   isComeBackDue,
+  isRetestDue,
   isWelcomeDue,
   unsubscribeUrl,
   verifyUnsubscribeToken,
   weakestCategory,
 } = await import('./trainingEmails');
-const { welcomeEmail, comeBackEmail } = await import('./emailTemplates');
+const { welcomeEmail, comeBackEmail, retestEmail } = await import('./emailTemplates');
 
 const CREATED = '2026-10-20T12:00:00.000Z';
 const at = (hours: number) => new Date(Date.parse(CREATED) + hours * 3_600_000);
@@ -64,5 +65,27 @@ describe('training email copy', () => {
       expect(email.text).toContain('https://x/unsub');
       expect(email.html).toContain('https://x/unsub');
     }
+  });
+});
+
+describe('retest reminder', () => {
+  const TEST = '2026-10-21T12:00:00.000Z';
+  const after = (days: number) => new Date(Date.parse(TEST) + days * 86_400_000);
+
+  it('is due 7 to 9 days after the latest test, not before or long after', () => {
+    expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(6.9))).toBe(false);
+    expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(7.5))).toBe(true);
+    expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(9.5))).toBe(false);
+  });
+
+  it('never emails accounts from before the sign-up notice', () => {
+    expect(isRetestDue({ createdAt: '2026-10-01T00:00:00Z', lastTestAt: TEST }, after(8))).toBe(false);
+  });
+
+  it('names the last rating and links to the test with an unsubscribe', () => {
+    const email = retestEmail({ rating: 1440, unsubscribeUrl: 'https://x/unsub' });
+    expect(email.text).toContain('about 1440');
+    expect(email.text).toContain('/rating-test?utm_source=email');
+    expect(email.html).toContain('https://x/unsub');
   });
 });
