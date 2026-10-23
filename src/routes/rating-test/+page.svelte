@@ -9,7 +9,7 @@
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import { authedFetch } from '$lib/authedFetch';
-  import { authLoading, currentUser } from '$lib/stores/auth';
+  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { trackRedditEvent } from '$lib/redditPixel';
@@ -21,7 +21,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
-  import { FREE_RATING_TESTS_PER_DAY } from '$lib/limits';
+  import { isPremium } from '$lib/stores/tier';
   import { shareResult } from '$lib/journey/shareCard';
   import { SITE_URL } from '$lib/siteUrl';
   import type { ExamPositionResult } from '$lib/exam';
@@ -163,6 +163,15 @@
     };
   }).filter((row) => row.graded);
   $: missed = rows.filter((row) => !row.passed);
+  // One line per technique: an adaptive test can deal the same technique
+  // several times (the bottom tier only has three), and ten near-identical
+  // rows read as a wall of misses.
+  $: groups = rows.reduce((list, row) => {
+    const group = list.find((g) => g.name === row.name);
+    if (group) { group.total += 1; if (row.passed) group.solved += 1; }
+    else list.push({ name: row.name, tier: row.tier, href: row.href, solved: row.passed ? 1 : 0, total: 1 });
+    return list;
+  }, [] as { name: string; tier: string; href: string | null; solved: number; total: number }[]);
 
   let shareNote = '';
   let sharing = false;
@@ -239,16 +248,16 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
           <h1 bind:this={heading} tabindex="-1">What’s your endgame Elo?</h1>
-          <p>{RATING_TEST_SIZE} positions from across every course, played against an opponent that never makes a mistake. Solve one and the next gets harder; miss one and it gets easier, so it homes in on your level.</p>
+          <p>{RATING_TEST_SIZE} endgame positions that adapt to you: solve one and the next gets harder, miss one and it gets easier.</p>
           <ul class="facts">
-            <li>No hints and no takebacks</li>
-            <li>Mixed techniques, so you have to spot which one applies</li>
-            <li>{FREE_RATING_TESTS_PER_DAY} free test a day; Premium retests any time</li>
+            <li>Free{#if !$currentUser}, no sign-up{/if}</li>
+            <li>About 5–10 minutes</li>
+            <li>Get your endgame Elo (800 to 2000+) and what to work on next</li>
           </ul>
           {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {ratingLabel(estimate.elo)}.</p>{/if}
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test'}</button>
-          <a class="secondary link" href="/">Back to the journey</a>
+          <a class="text-link" href="/">Explore the lessons first</a>
         {:else if phase === 'unavailable'}
           <h1 bind:this={heading} tabindex="-1">The test stopped working</h1>
           <p>We couldn’t reach the server. Your answers so far are saved; try again in a minute and you’ll pick up where you left off.</p>
@@ -265,12 +274,21 @@
           {/if}
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved. {#if recommendedTier}That puts you in the <strong>{recommendedTier.label} Elo</strong> tier: {recommendedTier.name}.{/if}</p>
 
+          {#if !$currentUser}
+            <div class="save">
+              <strong>Save your endgame Elo</strong>
+              <p>Create a free account to keep this result, track your Elo over time and pick up on any device. No card needed.</p>
+              <button class="primary" on:click={() => { track('rating_test_save_clicked', { rating }); showSignInModal('rating-save'); }}>Save my result</button>
+            </div>
+          {/if}
+
           <ol class="breakdown">
-            {#each rows as row}
-              <li class:passed={row.passed}>
-                <span class="mark" aria-label={row.passed ? 'Solved' : 'Missed'}>{row.passed ? '✓' : '✗'}</span>
-                <span class="name">{row.name}<small>{row.tier} Elo</small></span>
-                {#if !row.passed && row.href}<a href={row.href}>Learn it →</a>{/if}
+            {#each groups as group (group.name)}
+              {@const allSolved = group.solved === group.total}
+              <li class:passed={allSolved}>
+                <span class="mark" aria-label={allSolved ? 'Solved' : 'Missed'}>{allSolved ? '✓' : '✗'}</span>
+                <span class="name">{group.name}<small>{group.tier} Elo{#if group.total > 1} · {group.solved} of {group.total} solved{/if}</small></span>
+                {#if !allSolved && group.href}<a href={group.href}>Learn it →</a>{/if}
               </li>
             {/each}
           </ol>
@@ -284,6 +302,7 @@
             {#if shareNote}<p class="quiet" role="status">{shareNote}</p>{/if}
           {/if}
           <a class="secondary link" href="/">Back to the journey</a>
+          {#if !$isPremium}<p class="quiet">Your next free test is tomorrow. Premium retests any time.</p>{/if}
           <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
         {/if}
       </section>
@@ -329,6 +348,11 @@
   .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
   .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .link { display: block; text-decoration: none; }
+  .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .text-link:hover { color: #d1cdc5; }
+  .save { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid rgba(98,219,132,.4); border-radius: 14px; background: #122018; }
+  .save strong { color: #f5f3ee; font-size: 1.02rem; }
+  .save p { margin: 0; color: #b9c9a7; font-size: .9rem; line-height: 1.45; }
   .share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .disclaimer { margin-top: 6px; color: #74776f; font-size: .72rem; text-align: center; }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }

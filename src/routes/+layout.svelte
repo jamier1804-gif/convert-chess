@@ -10,6 +10,7 @@
   import BottomNav from '$lib/components/BottomNav.svelte';
   import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
+  import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { initProfile } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
@@ -51,6 +52,10 @@
     let prevUser = undefined;
     const unsubUser = currentUser.subscribe(u => {
       if (u === null) clearUserTier();
+      // Move rating tests (and other graded sessions) taken as a guest onto the
+      // account on any page, not just the journey, so a sign-up straight from
+      // the rating test result keeps it. Once per session; the server is idempotent.
+      if (u) void claimGuestLevelsOnce(u.id);
       if (u && prevUser === null) {
         const createdMs = u.created_at ? Date.parse(u.created_at) : NaN;
         const isLikelyNew = Number.isFinite(createdMs) && Date.now() - createdMs < 60_000;

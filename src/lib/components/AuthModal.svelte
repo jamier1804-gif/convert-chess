@@ -23,6 +23,7 @@
   const promptTitle = () => {
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
+    if ($authPromptReason === 'rating-save') return 'Save your endgame Elo';
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
@@ -36,6 +37,9 @@
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
       return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required. Want unlimited play? Premium is free for 7 days.`;
+    }
+    if ($authPromptReason === 'rating-save') {
+      return 'Create a free account to keep this result, track your endgame Elo over time and continue on any device. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
