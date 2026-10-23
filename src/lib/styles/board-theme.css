@@ -34,25 +34,61 @@ cg-board {
     #fbd7e3 0 50%
   ) !important;
 }
+/* cg-container is absolutely positioned at 100% x 100% of .cg-wrap, so sizing
+   it as a container doesn't affect layout — it just gives the coordinate
+   font-size clamp below something to measure against. */
+.cg-wrap cg-container {
+  container-type: inline-size;
+}
+
 /* 2. Coordinates — always use the opposite tone from the square beneath. */
 .cg-wrap coords {
   --coordinate-on-dark: #fffbe8;
   --coordinate-on-light: #2f5c22;
-  font-size: 13px !important;
+  font-size: 10px !important;
+  font-size: clamp(9px, 2.4cqw, 15px) !important;
+  font-weight: 600 !important;
   opacity: 1 !important;
-  font-weight: 900 !important;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
+  line-height: 1 !important;
+  text-transform: none !important;
 }
 
-/* File letters: Chessground's base sizes this strip for its own 9px labels
-   (16px tall, hanging 4px below the board). At our 13px bold size the letters
-   ended up straddling the bottom edge, half cut off. Keep the strip inside
-   the board so the letters sit in the bottom-rank squares, mirroring the
-   rank numbers' inset from the top-left corner. */
+/* chess.com-style corners: rank numbers in the top-left corner of the
+   left-column squares, file letters (lowercase) in the bottom-right corner
+   of the bottom-row squares, in both orientations. Chessground's base CSS
+   puts the ranks strip to the left of the board (left:4px/top:-20px, with
+   each coord translated down 39%) and the files strip hanging 4px below it
+   (bottom:-4px), both sized for its own 9px labels. Pull both strips fully
+   inside the board and anchor each coord to its square's inner corner. */
+.cg-wrap coords.ranks {
+  top: 0 !important;
+  left: 0 !important;
+  width: 12.5% !important;
+  height: 100% !important;
+}
+
+.cg-wrap coords.ranks coord {
+  flex: 1 1 0 !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: clamp(1px, 0.45cqw, 4px) clamp(2px, 0.55cqw, 5px) !important;
+}
+
 .cg-wrap coords.files {
-  bottom: 2px !important;
-  height: auto !important;
-  line-height: 1 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 12.5% !important;
+}
+
+.cg-wrap coords.files coord {
+  flex: 1 1 0 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: flex-end !important;
+  padding: clamp(1px, 0.45cqw, 4px) clamp(2px, 0.55cqw, 5px) !important;
 }
 
 /* In White orientation, odd rank/file labels sit on dark squares. Flipping
