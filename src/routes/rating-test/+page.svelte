@@ -156,6 +156,7 @@
     ? `Halfway there. Your endgame Elo so far: ≈${ratingLabel(rateTest(gradedItems, TEST_PRIOR).rating)}. ${RATING_TEST_SIZE - gradedItems.length} more positions make it accurate.`
     : gradedItems.length === RATING_TEST_SIZE - 2 ? 'Two to go.' : null;
   async function startJourney() {
+    countStepOnce('rating_test_journey_clicked');
     if (recommendedTier) {
       try {
         await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
