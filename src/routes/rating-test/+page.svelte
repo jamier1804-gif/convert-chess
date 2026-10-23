@@ -10,7 +10,7 @@
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import { authedFetch } from '$lib/authedFetch';
-  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { authLoading, currentUser, setAuthReturnPath } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { trackRedditEvent } from '$lib/redditPixel';
@@ -23,6 +23,7 @@
   import { RATING_TEST_SIZE, TEST_PRIOR, rateTest, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { journeyPathHref } from '$lib/journey/pathView';
   import { LEVELS, levelById, skillById } from '$lib/levels';
+  import { FREE_LESSONS_PER_TIER } from '$lib/courses/entitlements';
   import { GAMES } from '$lib/data/skills';
   import type { ExamPositionResult } from '$lib/exam';
   import '$lib/styles/theme.css';
@@ -139,12 +140,28 @@
   // Start at the first lesson in the measured tier. The first two Journey
   // lessons in every tier are free, so this handoff cannot dump a new account
   // straight into a Premium wall.
-  $: recommendedSkill = recommendedTier?.skills[0] ?? null;
+  // Prefer the biggest gap whose lesson a free account can open (the first
+  // FREE_LESSONS_PER_TIER lessons of each tier), so the lesson matches the
+  // result; otherwise the tier's first lesson, which is always free.
+  $: freeLessonKeysByTier = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons).slice(0, FREE_LESSONS_PER_TIER).map((lesson) => `${lesson.courseId}:${lesson.lessonId}`)));
+  $: freeGapSkill = gapSkills.map((id) => skillById(id)?.skill).find((skill) => {
+    const lesson = skill?.lessons[0];
+    return !!lesson && freeLessonKeysByTier.has(`${lesson.courseId}:${lesson.lessonId}`);
+  }) ?? null;
+  $: recommendedSkill = freeGapSkill ?? recommendedTier?.skills[0] ?? null;
   $: recommendedLesson = recommendedSkill?.lessons[0] ?? null;
   $: recommendedHref = recommendedLesson
     ? `/courses/${recommendedLesson.courseId}/${recommendedLesson.lessonId}/learn`
     : journeyPathHref(recommendedTier?.id ?? null);
 
+  // Missed techniques, most-missed first (harder tier first on a tie), as ids.
+  $: gapSkills = Object.values(rows.filter((row) => !row.passed).reduce((acc, row) => {
+    const entry = acc[row.skillId] ??= { id: row.skillId, misses: 0, tier: Number(row.tier) || 0 };
+    entry.misses += 1;
+    return acc;
+  }, {} as Record<string, { id: string; misses: number; tier: number }>))
+    .sort((a, b) => b.misses - a.misses || b.tier - a.tier)
+    .map((gap) => gap.id);
   // The result screen's one personal line: the techniques missed most
   // (harder tier first on a tie), at most two.
   $: gaps = Object.values(rows.filter((row) => !row.passed).reduce((acc, row) => {
@@ -155,6 +172,13 @@
     .sort((a, b) => b.misses - a.misses || b.tier - a.tier)
     .slice(0, 2)
     .map((gap) => gap.name);
+  // The collapsed breakdown: one line per technique, in the order first seen.
+  $: breakdown = rows.reduce((list, row) => {
+    const item = list.find((entry) => entry.name === row.name);
+    if (item) { item.total += 1; if (row.passed) item.solved += 1; }
+    else list.push({ name: row.name, tier: row.tier, solved: row.passed ? 1 : 0, total: 1 });
+    return list;
+  }, [] as { name: string; tier: string; solved: number; total: number }[]);
   // What else is here, counted from the content so it never goes stale.
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
@@ -193,20 +217,6 @@
       from: fromOnboarding ? 'onboarding' : 'direct',
     });
     await goto(recommendedHref);
-  }
-
-  // Guests: the one button saves the result (sign-up keeps the guest test)
-  // and lands on the journey afterwards.
-  async function saveAndStart() {
-    if (recommendedTier) {
-      try {
-        await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, false);
-      } catch { /* still ask */ }
-    }
-    track('rating_test_save_clicked', { rating, tier: recommendedTier?.id ?? null });
-    countStep('rating_test_save_clicked');
-    setAuthReturnPath(recommendedHref);
-    showSignInModal('rating-save');
   }
 
   let prepared = false;
@@ -285,16 +295,29 @@
             <div class="next-lesson">
               <span>Your first lesson</span>
               <strong>{recommendedSkill.name}</strong>
-              <small>{recommendedTier.label} Elo · chosen from your test</small>
+              <small>{skillById(recommendedSkill.id)?.level.label ?? recommendedTier.label} Elo · chosen from your test</small>
             </div>
           {/if}
           <p class="result-line"><strong>Your free path includes:</strong> a personalised starting lesson, saved Elo and progress across devices. ConvertChess also has {LESSON_COUNT} interactive lessons, Mastery Tests and {GAME_COUNT} arcade games.</p>
           {#if $currentUser}
             <button class="primary" on:click={startJourney}>Start {recommendedSkill?.name ?? 'my journey'} →</button>
           {:else}
-            <button class="primary" on:click={saveAndStart}>Save my Elo free &amp; start&nbsp;→</button>
-            <p class="save-note">Create a free account to keep this result. No card required.</p>
+            <!-- Value before the ask: guests go straight into their free
+                 lesson; saving the Elo is offered when the lesson ends. -->
+            <button class="primary" on:click={startJourney}>Start my free lesson&nbsp;→</button>
+            <p class="save-note">Free, no sign-up. You can save your Elo after the lesson.</p>
           {/if}
+          <!-- Where the number came from, for anyone who wants it; closed by
+               default so the screen stays one number and one button. -->
+          <details class="breakdown">
+            <summary>See your {rows.length} positions</summary>
+            <ul>
+              {#each breakdown as item (item.name)}
+                <li><span class="mark" class:ok={item.solved === item.total}>{item.solved === item.total ? '✓' : '✗'}</span>{item.name}<small>{item.tier} Elo{item.total > 1 ? ` · ${item.solved} of ${item.total}` : ''}</small></li>
+              {/each}
+            </ul>
+            <p class="how">Each position is one technique at a known Elo level. Solve it and the next one is harder, miss it and it’s easier; your Elo is where you level off.</p>
+          </details>
         {/if}
       </section>
     </main>
@@ -329,6 +352,14 @@
   .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
   .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .link { display: block; text-decoration: none; }
+  .breakdown { margin-top: 2px; color: #8f8b84; font-size: .86rem; }
+  .breakdown summary { cursor: pointer; text-align: center; font-weight: 700; list-style-position: inside; }
+  .breakdown ul { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 8px; padding: 0; list-style: none; }
+  .breakdown li { display: flex; align-items: baseline; gap: 8px; color: #d1cdc5; }
+  .breakdown li small { margin-left: auto; color: #8f8b84; white-space: nowrap; }
+  .breakdown .mark { width: 1em; color: #ff8a8a; font-weight: 900; }
+  .breakdown .mark.ok { color: #7fdc84; }
+  .breakdown .how { font-size: .8rem; line-height: 1.5; }
   .result-line { margin: 0; color: #b7b2a9; font-size: .95rem; line-height: 1.5; }
   .result-line strong { color: #f5f3ee; }
   .next-lesson { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid rgba(98, 219, 132, .35); border-radius: 12px; background: rgba(98, 219, 132, .07); }

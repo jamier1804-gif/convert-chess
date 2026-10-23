@@ -87,7 +87,7 @@
     rook_won: 'Their rook is gone and the win is safe.',
     pawn_won: 'Their pawn is gone and the win is safe.',
     held: `You held the draw for ${DRAW_HOLD_MOVES} moves.`,
-    theoretical_draw: 'The attack ran out. It’s a dead draw.',
+    theoretical_draw: 'Held: nothing left that can win, so it’s a dead draw.',
   };
 
   function showPosition(fen: string) {
@@ -126,6 +126,11 @@
     : shownMate !== null ? (shownMate > 0 ? `you mate in ${shownMate}` : `you're mated in ${-shownMate}`)
     : `${verdictLabel.toLowerCase()} for you`;
   $: canWatch = !!review && !!lastResult && !lastResult.passed && review.continuation.length > 0;
+  // Say what the replay shows: after a mistake it's the punishment, otherwise
+  // the line that would have done the job.
+  $: watchLabel = lastResult?.reason === 'result_changed'
+    ? (current?.goal === 'draw' ? 'See why it loses' : 'See how they escape')
+    : current?.goal === 'draw' ? 'See how to hold it' : 'See how to finish it';
 
   function resetReview() {
     reviewToken += 1;
@@ -509,7 +514,7 @@
           </div>
           {#if canWatch}
             <button type="button" class="secondary watch" on:click={watchItPlayOut}>
-              <Icon name={watching ? 'stop' : revealed ? 'replay' : 'play'} size={16} tone="inherit" glow={false} /><span class="watch-long">{watching ? 'Stop' : revealed ? 'Watch again' : 'Watch it play out'}</span><span class="watch-short">{watching ? 'Stop' : revealed ? 'Again' : 'Watch'}</span>
+              <Icon name={watching ? 'stop' : revealed ? 'replay' : 'play'} size={16} tone="inherit" glow={false} /><span class="watch-long">{watching ? 'Stop' : revealed ? 'Watch again' : watchLabel}</span><span class="watch-short">{watching ? 'Stop' : revealed ? 'Again' : lastResult?.reason === 'result_changed' ? 'Why?' : 'Show me'}</span>
             </button>
           {/if}
           </div>

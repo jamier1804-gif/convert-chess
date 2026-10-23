@@ -24,6 +24,7 @@
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
     if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
+    if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
@@ -37,6 +38,9 @@
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
       return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required. Want unlimited play? Premium is free for 7 days.`;
+    }
+    if ($authPromptReason === 'lesson-save') {
+      return 'A free account keeps your lessons, your endgame Elo and your Mastery Test results on any device. No card required.';
     }
     if ($authPromptReason === 'rating-save') {
       return 'A free account keeps your Elo and your journey on any device, and emails you a reminder to retest in a week. No card required.';

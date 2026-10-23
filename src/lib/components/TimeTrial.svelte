@@ -205,15 +205,24 @@
     loadNextPuzzle();
   }
 
+  // A moment to read the first position before the clock moves.
+  const READ_GRACE_MS = 1000;
+  let graceTimer: ReturnType<typeof setTimeout> | undefined;
   function startTimer() {
-    timer = setInterval(() => {
-      timeLeft = Math.max(0, timeLeft - 1);
-      if (timeLeft <= 10 && timeLeft > 0) playTick();
-      if (timeLeft <= 0) endGame(false);
-    }, 1000);
+    clearTimeout(graceTimer);
+    graceTimer = setTimeout(() => {
+      graceTimer = undefined;
+      timer = setInterval(() => {
+        timeLeft = Math.max(0, timeLeft - 1);
+        if (timeLeft <= 10 && timeLeft > 0) playTick();
+        if (timeLeft <= 0) endGame(false);
+      }, 1000);
+    }, READ_GRACE_MS);
   }
 
   function clearTimer() {
+    clearTimeout(graceTimer);
+    graceTimer = undefined;
     if (timer) clearInterval(timer);
     timer = undefined;
   }

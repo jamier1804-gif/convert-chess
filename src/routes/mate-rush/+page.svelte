@@ -98,6 +98,7 @@
   let currentDefenderPiece: DefenderPiece | null = null;
   let moveCount = 0;
   let roundStartMs = 0;
+  const READ_GRACE_MS = 1000;
   let elapsedMs = 0;
   let boardLocked = false;
   let roundOutcome: RoundOutcome | null = null;
@@ -214,9 +215,10 @@
     roundHistory = [];
     roundFens = [engine.getFen()];
     boardLocked = false;
-    roundStartMs = Date.now();
+    // A moment to read the position before the clock moves.
+    roundStartMs = Date.now() + READ_GRACE_MS;
     elapsedMs = 0;
-    liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
+    liveTimer = setInterval(() => { elapsedMs = Math.max(0, Date.now() - roundStartMs); }, 100);
   }
 
   function sanFor(fen: string, from: string, to: string): string {
@@ -268,8 +270,8 @@
 
   function resumeClockAfterBotThink() {
     roundStartMs += Date.now() - botThinkStartMs;
-    elapsedMs = Date.now() - roundStartMs;
-    liveTimer = setInterval(() => { elapsedMs = Date.now() - roundStartMs; }, 100);
+    elapsedMs = Math.max(0, Date.now() - roundStartMs);
+    liveTimer = setInterval(() => { elapsedMs = Math.max(0, Date.now() - roundStartMs); }, 100);
   }
 
   // Tablebase categories are always from the side-to-move's point of view.
@@ -407,7 +409,7 @@
 
   function finishRound(outcome: RoundOutcome) {
     clearLiveTimer();
-    const finalElapsed = Date.now() - roundStartMs;
+    const finalElapsed = Math.max(0, Date.now() - roundStartMs);
     elapsedMs = finalElapsed;
     engine.lockBoard();
     engine.cancelPremove();

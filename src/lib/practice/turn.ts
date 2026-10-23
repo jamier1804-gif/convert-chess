@@ -31,6 +31,12 @@ export interface TurnInput {
   random?: () => number;
   /** Draw themes: how many computer candidates get a learner-reply look-ahead. */
   lookaheadCandidates?: number;
+  /**
+   * Skip the look-ahead above this many pieces. Up to 5 pieces the server's
+   * own tablebase answers instantly; above that every probe is a call to
+   * Lichess, and the look-ahead's extra probes made each move take seconds.
+   */
+  lookaheadMaxPieces?: number;
 }
 
 export interface ComputerReply { uci: string; san: string; givesCheck: boolean }
@@ -142,7 +148,8 @@ async function computerReply(
   // In a draw the computer is the attacker; DTZ says nothing, so look one
   // learner reply ahead on a few candidates to find the most testing move.
   const lookahead = input.lookaheadCandidates ?? 0;
-  if (input.position.goal === 'draw' && lookahead > 0 && candidates.length > 1) {
+  const pieces = fen.split(' ')[0].replace(/[^a-zA-Z]/g, '').length;
+  if (input.position.goal === 'draw' && lookahead > 0 && candidates.length > 1 && pieces <= (input.lookaheadMaxPieces ?? Infinity)) {
     const drawing = candidates.filter((candidate) => outcomeForMoveMaker(candidate.category) === 'draw');
     const sample = shuffled(drawing, input.random ?? Math.random).slice(0, lookahead);
     const probed = await Promise.all(sample.map(async (candidate) => {

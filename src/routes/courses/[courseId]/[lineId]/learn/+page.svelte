@@ -17,6 +17,7 @@
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
+  import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
@@ -897,7 +898,15 @@
           </div>
           {#if journeySkill}
             <div class="lesson-footer-actions">
-              <a class="btn btn-primary" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Test →</a>
+              {#if !$authLoading && !$currentUser && !$isGuest}
+                <!-- A guest's first win: the moment to ask them to save (their
+                     rating test and lesson progress come with the account). One
+                     button; "Skip for now" in the sign-up box leaves them the
+                     plain Mastery Test button below. -->
+                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); setAuthReturnPath(`/practice/skill/${journeySkill?.skill.id}`); showSignInModal('lesson-save'); }}>Save your progress &amp; take the Mastery Test →</button>
+              {:else}
+                <a class="btn btn-primary" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Test →</a>
+              {/if}
             </div>
           {/if}
         {:else if phase === 'stage-break'}

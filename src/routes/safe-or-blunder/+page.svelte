@@ -198,14 +198,23 @@
   // Combo multiplier grows every 3 correct in a row (x1 → x5).
   $: comboMult = comboMultiplier(streak);
 
-  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+  // A moment to read the position before the clock moves.
+  const READ_GRACE_MS = 1000;
+  let graceId: ReturnType<typeof setTimeout> | null = null;
+  function stopTimer() {
+    if (graceId) { clearTimeout(graceId); graceId = null; }
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
   function startTimer() {
     stopTimer();
     timeLeft = questionTime;
-    timerId = setInterval(() => {
-      timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
-      if (timeLeft <= 0) { stopTimer(); onAnswer(null); }
-    }, 100);
+    graceId = setTimeout(() => {
+      graceId = null;
+      timerId = setInterval(() => {
+        timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+        if (timeLeft <= 0) { stopTimer(); onAnswer(null); }
+      }, 100);
+    }, READ_GRACE_MS);
   }
 
   // Rating delta animation

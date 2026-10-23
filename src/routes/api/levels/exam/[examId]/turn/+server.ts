@@ -48,7 +48,12 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   // One turn per exam at a time: a second request (double submit, or every
   // candidate move fired at once) is judged against the first one's outcome,
   // so it gets out_of_sync or already_graded instead of a second grading.
-  return withExamLock(params.examId, () => takeTurn(body, index, moves as string[], params.examId, request, cookies));
+  // Server-Timing lets us see in the browser how long a turn really took
+  // on the server (vs. network or the page).
+  const started = performance.now();
+  const response = await withExamLock(params.examId, () => takeTurn(body, index, moves as string[], params.examId, request, cookies));
+  response.headers.set('Server-Timing', `turn;dur=${Math.round(performance.now() - started)}`);
+  return response;
 };
 
 async function takeTurn(
@@ -95,6 +100,7 @@ async function takeTurn(
         lookup: lookupPracticeTablebase,
         prefetch: prefetchPracticeTablebase,
         lookaheadCandidates: LOOKAHEAD_CANDIDATES,
+        lookaheadMaxPieces: 5,
       });
     } catch (cause) {
       if (cause instanceof TurnError && cause.code === 'invalid_moves') return json({ error: 'invalid_moves' }, { status: 400 });
