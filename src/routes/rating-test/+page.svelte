@@ -13,6 +13,7 @@
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { trackRedditEvent } from '$lib/redditPixel';
+  import { countStep, countStepOnce } from '$lib/funnelCount';
   import { recordActivity } from '$lib/journey/activity';
   import { fetchServerJourney, type ServerJourney } from '$lib/journey/loader';
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
@@ -114,6 +115,7 @@
     track('rating_test_started', { start: startRating, from: fromOnboarding ? 'onboarding' : 'direct' });
     // Reddit ads can optimise for test starts/finishes (more frequent than sign-ups).
     trackRedditEvent('Custom', { customEventName: 'RatingTestStart' });
+    countStep('rating_test_started');
     phase = 'playing';
   }
 
@@ -129,6 +131,7 @@
     if (rating !== null) recordEstimate(rating);
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
     trackRedditEvent('Custom', { customEventName: 'RatingTestComplete' });
+    countStep('rating_test_finished');
     if (sessionId) void recordActivity({ kind: 'session', sessionId });
     void show('summary');
   }
@@ -193,6 +196,7 @@
 
   let prepared = false;
   onMount(() => {
+    countStepOnce('rating_test_viewed');
     fromOnboarding = new URLSearchParams(location.search).get('from') === 'onboarding';
     return authLoading.subscribe((loading) => {
       if (loading || prepared) return;
