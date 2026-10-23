@@ -300,13 +300,13 @@
             {
               "id": "bn-mate-1",
               "title": "Bishop and Knight Mate",
-              "description": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+              "description": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
               "startFen": "7k/8/5KB1/6N1/8/8/8/8 w - - 0 1"
             },
             {
               "id": "vancura-1",
               "title": "Vancura and Short-Side Defence",
-              "description": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+              "description": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
               "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1"
             },
             {

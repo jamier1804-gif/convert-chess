@@ -12,7 +12,7 @@
     {
       "id": "bn-mate-1",
       "name": "Bishop and Knight Mate",
-      "techniqueSummary": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+      "techniqueSummary": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
       "distinctnessNote": "Experiment: in the corner the bishop cannot reach, taking away the last square with Bf7 is stalemate.",
       "startFen": "7k/8/5KB1/6N1/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -28,7 +28,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Welcome to Bishop and Knight Mate, the hardest of the basic checkmates.\n\nBlack has only a king, but you can force mate only in a corner your bishop controls: one of its own colour.\n\nYour bishop moves on light squares, and h8 is a dark corner, so this is the wrong one.\n\nTry to finish here anyway: take away g8, the king’s last free square.\n\nPlay Bf7.",
+          "coachText": "Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.\n\nThese examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check the king there.\n\nTry the apparent finishing move and see the danger.\n\nPlay Bf7.",
           "visuals": {
             "arrows": [
               {
@@ -71,7 +71,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, but it is not in check.\n\nIn the wrong corner your bishop can never give check, so you cannot force mate there.\n\nDrive the king to a corner your bishop controls.",
+      "completionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, but it is not in check.\n\nIn the wrong corner your bishop cannot deliver the final check.\n\nThe rule is simple: match the corner to the bishop. With this light-squared bishop, aim for a8 or h1.",
       "sequenceId": "bn-mate-1",
       "sequenceIndex": 1,
       "sequenceCount": 6,
@@ -82,7 +82,7 @@
     {
       "id": "bn-mate-2",
       "name": "Bishop and Knight Mate",
-      "techniqueSummary": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+      "techniqueSummary": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
       "distinctnessNote": "The right corner: with a light-squared bishop, mate on a8. Protect the bishop with the knight, take a7 and b7 with the king, then knight check and bishop mate.",
       "startFen": "1k6/8/B2KN3/8/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -116,7 +116,7 @@
             "e6d4",
             "e6c5"
           ],
-          "coachText": "Now the right corner.\n\nBlack’s king is on b8, next to a8: a light corner your bishop controls.\n\nHere mate is possible, but it takes all three of your pieces.\n\nBring your king closer first.\n\nPlay Kc6.",
+          "coachText": "Learn the finish before the long drive. Black’s king is beside a8, a light corner your bishop controls.\n\nThe final pattern has four jobs: your king seals the nearby squares, your knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate.\n\nStart by bringing your king close enough to build that net.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -161,7 +161,7 @@
             "e6c7",
             "e6c5"
           ],
-          "coachText": "Black’s king went to a7, and it attacks your bishop on a6.\n\nProtect the bishop with the knight: from c5 it guards a6.\n\nPlay Nc5.",
+          "coachText": "Black’s king went to a7, and it attacks your bishop on a6.\n\nDo not rush checks. First make the net safe: from c5 the knight protects the bishop on a6.\n\nPlay Nc5.",
           "visuals": {
             "arrows": [
               {
@@ -216,7 +216,7 @@
             "c5b3",
             "c5a4"
           ],
-          "coachText": "Black’s king is back in the corner.\n\nStep your king to b6: it takes a7 and b7, so Black can only go to b8.\n\nPlay Kb6.",
+          "coachText": "Black’s king is back in the corner.\n\nNow the king does the heavy work. Kb6 controls a7 and b7, leaving Black only b8.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -270,7 +270,7 @@
             "c5b3",
             "c5a4"
           ],
-          "coachText": "Black’s king went to b8.\n\nCheck it from d7 and drive it back into the corner.\n\nPlay Nd7+.",
+          "coachText": "Black’s king went to b8.\n\nThis is the fixed finish: the knight gives the penultimate check and covers b8, forcing the king into a8.\n\nPlay Nd7+.",
           "visuals": {
             "arrows": [
               {
@@ -315,7 +315,7 @@
             "b6b5",
             "b6a5"
           ],
-          "coachText": "Now the bishop gives the final check on the light diagonal.\n\nBlack’s king cannot take it, because your king protects b7, and the knight covers b8.\n\nPlay Bb7#.",
+          "coachText": "Now the bishop gives mate in its own-coloured corner.\n\nThe pieces divide the escape squares: king controls a7 and b7, knight controls b8, bishop checks a8.\n\nPlay Bb7#.",
           "visuals": {
             "arrows": [
               {
@@ -339,7 +339,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate in the right corner.\n\nThe bishop gives the last check on a light square, the knight covers the dark ones, and your king guards the rest.\n\nWith a light-squared bishop, the mate happens on a8 or h1.",
+      "completionText": "Checkmate in the right corner.\n\nMemorise the order, not just the moves: king builds the cage, knight gives the penultimate check, bishop gives mate.\n\nEvery longer line is only a way to reach this pattern.",
       "sequenceId": "bn-mate-1",
       "sequenceIndex": 2,
       "sequenceCount": 6,
@@ -349,7 +349,7 @@
     {
       "id": "bn-mate-3",
       "name": "Bishop and Knight Mate",
-      "techniqueSummary": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+      "techniqueSummary": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
       "distinctnessNote": "The drive: from the wrong corner (h8) to b8, next to the right corner. Knight check, bishop to h7, then knight, bishop and king take squares in turn, never giving a pointless check.",
       "startFen": "7k/8/5KB1/6N1/8/8/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -381,7 +381,7 @@
             "g5f3",
             "g5e4"
           ],
-          "coachText": "Back to the wrong corner.\n\nTo mate, you have to walk Black’s king along the back rank from h8 to a8.\n\nStart with a knight check: from f7 the knight also guards h8, so the king cannot come back.\n\nPlay Nf7+.",
+          "coachText": "Now the main technique: the W manoeuvre. Black has chosen h8, the wrong corner, so you must drive it along the back rank toward a8.\n\nUse one repeatable rhythm: knight takes the next escape square, king follows to hold the ground, bishop closes the diagonal behind them.\n\nThe knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so Black cannot retreat.\n\nPlay Nf7+.",
           "visuals": {
             "arrows": [
               {
@@ -432,7 +432,7 @@
             "g6c2",
             "g6b1"
           ],
-          "coachText": "Next the bishop needs to reach h7, where it takes g8.\n\nGoing there straight away would leave it hanging next to Black’s king, so take the long way round.\n\nPlay Bf5.",
+          "coachText": "Before the next knight step, close the old corner with the bishop. It is heading for h7, where it will control g8.\n\nBf5 is the safe route: Bh7 immediately would hang the bishop to the king.\n\nPlay Bf5.",
           "visuals": {
             "arrows": [
               {
@@ -486,7 +486,7 @@
             "f5c2",
             "f5b1"
           ],
-          "coachText": "Now the bishop goes to h7.\n\nFrom there it takes g8, your king takes e7 and g7, and the knight still covers h8.\n\nBlack’s king has only one square left: e8, towards the queenside.\n\nPlay Bh7.",
+          "coachText": "Now close the gate behind Black.\n\nBh7 controls g8; your king controls e7 and g7; the knight controls h8. Black is forced toward the correct corner.\n\nPlay Bh7.",
           "visuals": {
             "arrows": [
               {
@@ -540,7 +540,7 @@
             "f6g6",
             "f6e6"
           ],
-          "coachText": "The knight has done its job on f7.\n\nBring it back towards the centre: from e5 it guards d7, which keeps the king on the back rank.\n\nPlay Ne5.",
+          "coachText": "Second W checkpoint: move the knight from f7 to e5.\n\nFrom e5 it controls d7, preventing the king from escaping off the back rank.\n\nPlay Ne5.",
           "visuals": {
             "arrows": [
               {
@@ -595,7 +595,7 @@
             "e5d3",
             "e5c4"
           ],
-          "coachText": "Black’s king ran on to d8.\n\nFollow it with your king: on e6 it takes d7 and e7.\n\nPlay Ke6.",
+          "coachText": "Now follow the knight with your king—the second part of the rhythm.\n\nKe6 controls d7 and e7, preserving the wall the knight created.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -653,7 +653,7 @@
             "e5d3",
             "e5c4"
           ],
-          "coachText": "Black’s king went to c7.\n\nNow the knight jumps to d7, where it takes b6 and b8 away from the king.\n\nPlay Nd7.",
+          "coachText": "Third W checkpoint: Nd7.\n\nIt removes b6 and b8, so the king cannot double back toward the wrong corner or escape into the centre.\n\nPlay Nd7.",
           "visuals": {
             "arrows": [
               {
@@ -710,7 +710,7 @@
             "e6d5",
             "e6d6"
           ],
-          "coachText": "Black’s king went to b7.\n\nNow swing the bishop over to the queenside.\n\nFrom d3 it covers b5 and a6, light squares the king would use to escape.\n\nPlay Bd3.",
+          "coachText": "The knight has moved the wall; now the bishop must close the light-square exits behind it.\n\nBd3 covers b5 and a6, light squares the king would use to escape.\n\nPlay Bd3.",
           "visuals": {
             "arrows": [
               {
@@ -870,7 +870,7 @@
             "b5f1",
             "b5a4"
           ],
-          "coachText": "Black’s king went back to d8.\n\nThe knight’s work on d7 is done.\n\nRe-route it through c5 to a4, where it will guard b6.\n\nPlay Nc5.",
+          "coachText": "The cage is moving left. Begin the next bend of the W with Nc5.\n\nThe target is a4, where the knight will control b6 and stop a central escape.\n\nPlay Nc5.",
           "visuals": {
             "arrows": [
               {
@@ -920,7 +920,7 @@
             "c5b3",
             "c5a4"
           ],
-          "coachText": "Black’s king came back to c7.\n\nFrom a4 the knight guards b6.\n\nWith the bishop covering c6 and your king covering d6 and d7, Black’s king is shut in near the a8 corner.\n\nPlay Na4.",
+          "coachText": "Na4 completes this part of the W. The pieces now make one connected fence:\n\nknight controls b6, bishop controls c6, and king controls d6 and d7. Black is confined near a8.\n\nPlay Na4.",
           "visuals": {
             "arrows": [
               {
@@ -1022,7 +1022,7 @@
             "a4c3",
             "a4b2"
           ],
-          "coachText": "Black’s king went to c8.\n\nThe knight comes back to c5, on its way to e6, where it will check from the other side.\n\nPlay Nc5.",
+          "coachText": "The king is nearly in the mating zone. Re-route the knight through c5 to e6 for the final steering check.\n\nPlay Nc5.",
           "visuals": {
             "arrows": [
               {
@@ -1076,7 +1076,7 @@
             "c5b3",
             "c5a4"
           ],
-          "coachText": "Black’s king returned to d8.\n\nCheck from e6: the knight covers d8 and c7, and your bishop covers e8, so the king must go to c8.\n\nPlay Ne6+.",
+          "coachText": "Ne6+ is not a random check: it removes d8 and c7 while the bishop removes e8. The only move is toward a8.\n\nPlay Ne6+.",
           "visuals": {
             "arrows": [
               {
@@ -1132,7 +1132,7 @@
             "b5f1",
             "b5a4"
           ],
-          "coachText": "Now check with the bishop from a6.\n\nIt covers b7 and c8, so the king has to go to b8, right next to the a8 corner.\n\nPlay Ba6+.",
+          "coachText": "Ba6+ closes the final diagonal, covering b7 and c8. Black must go to b8.\n\nThat reaches the exact finishing position from Example 1.\n\nPlay Ba6+.",
           "visuals": {
             "arrows": [
               {
@@ -1164,7 +1164,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black’s king has been driven from h8 all the way to b8.\n\nThis is the position you finished in the last example.\n\nTake squares away in turn, push the king along the edge, and keep every piece protected.",
+      "completionText": "Black’s king has been driven from h8 all the way to b8.\n\nThis is the finishing position from Example 1.\n\nThe W is a moving fence: knight leads, king follows, bishop closes the gap. Do not chase with checks; only check when it tightens the fence.",
       "sequenceId": "bn-mate-1",
       "sequenceIndex": 3,
       "sequenceCount": 6,
@@ -1174,7 +1174,7 @@
     {
       "id": "bn-mate-4",
       "name": "Bishop and Knight Mate",
-      "techniqueSummary": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+      "techniqueSummary": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
       "distinctnessNote": "Mid-drive, the tempting bishop check Be4+ lets the king escape to b5: still a win, but the net has to be rebuilt and mate is about twice as far away.",
       "startFen": "8/3N4/2k1K3/8/8/3B4/8/8 w - - 0 1",
       "sideToMove": "white",
@@ -1242,7 +1242,7 @@
     {
       "id": "bn-mate-5",
       "name": "Bishop and Knight Mate",
-      "techniqueSummary": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+      "techniqueSummary": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
       "distinctnessNote": "Real game, the transfer: Ivanchuk–Morozevich, Reggio Emilia 2011. A dark-squared bishop, so the mate comes in a1; Ivanchuk drives the king along the first rank and mates on the board.",
       "startFen": "8/8/4K2B/4N3/8/8/8/3k4 w - - 0 1",
       "sideToMove": "white",
@@ -2403,7 +2403,7 @@
     {
       "id": "bn-mate-6",
       "name": "Bishop and Knight Mate",
-      "techniqueSummary": "Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.",
+      "techniqueSummary": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
       "distinctnessNote": "Real game: Firouzja–Duda, Sinquefield Cup 2025. Light-squared bishop, so the king is driven to h1; Black resigned after Kg3, and the scene finishes the mate.",
       "startFen": "8/8/8/8/3K1N2/3B4/8/3k4 w - - 0 1",
       "sideToMove": "white",
@@ -3134,7 +3134,7 @@
     {
       "id": "vancura-1",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "The Vancura: Rf6 attacks the pawn from the side; every time White’s king comes to protect it the only drawing move is a check from the side, when it attacks the rook the rook slides along the sixth, and when the pawn reaches a7 the rook goes behind it.",
       "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
       "sideToMove": "black",
@@ -3151,7 +3151,7 @@
             "f1f4",
             "f1f6"
           ],
-          "coachText": "Welcome to the Vancura and Short-Side Defence: how to hold rook endings a pawn down when Philidor is not enough.\n\nYou are Black, and White wants to push the a-pawn to a8.\n\nWhite’s rook stands in front of its pawn, so the pawn cannot move until that rook gets out of the way.\n\nThe Vancura has two parts: your rook beside the pawn, and your king on g7.\n\nFrom f6 your rook attacks the pawn from the side, so White’s rook has to stay on a8 to guard it.\n\nYour king stays on g7, next to the corner, and does nothing else.\n\nPlay Rf6.",
+          "coachText": "Welcome to the Vancura and Short-Side Defence. Vancura applies when a rook pawn is on the sixth rank, its rook is trapped in front, and your king is near the far corner.\n\nUse this loop: attack the pawn sideways; when the king approaches, check it laterally; when the king retreats, attack the pawn again.\n\nRf6 attacks a6, chaining White’s rook to a8. Your king stays safely on g7, outside the checking lane.\n\nPlay Rf6.",
           "visuals": {
             "arrows": [
               {
@@ -3197,7 +3197,7 @@
           "acceptedMoves": [
             "f6f5"
           ],
-          "coachText": "White’s king came to b5, and now it guards the pawn.\n\nThat frees White’s rook: it can leave a8, because your rook can no longer take the pawn.\n\nSo drive the king away from the pawn with a check from the side.\n\nThis is the only move that draws.\n\nPlay Rf5+.",
+          "coachText": "White’s king approached and now protects a6, so White’s rook is nearly free to move.\n\nThat is your signal to check laterally. Rf5+ drives the king away before it can find shelter. It is the only drawing move.\n\nPlay Rf5+.",
           "visuals": {
             "arrows": [
               {
@@ -3233,7 +3233,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "The king stepped to b6, still next to its pawn.\n\nCheck it again from the side, the only drawing move.\n\nPlay Rf6+.",
+          "coachText": "The king advanced again, so repeat the loop: another side check before it reaches a7.\n\nPlay Rf6+.",
           "visuals": {
             "arrows": [
               {
@@ -3262,7 +3262,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "White’s king went to b7, looking for shelter.\n\nA side check reaches it there too: check along the seventh rank.\n\nPlay Rf7+.",
+          "coachText": "White’s king reached b7, one move from freeing its rook. Change ranks and check before it can settle.\n\nPlay Rf7+.",
           "visuals": {
             "arrows": [
               {
@@ -3291,7 +3291,7 @@
           "acceptedMoves": [
             "f7f6"
           ],
-          "coachText": "The king came back to the sixth rank.\n\nCheck it again, and your rook is back attacking the pawn.\n\nPlay Rf6+.",
+          "coachText": "The king returned to the sixth rank. Check again; your rook also returns to attacking a6.\n\nPlay Rf6+.",
           "visuals": {
             "arrows": [
               {
@@ -3331,7 +3331,7 @@
             "f6f5",
             "f6b6"
           ],
-          "coachText": "White’s king has walked away from its pawn to escape the checks.\n\nThere is nothing to check now, so just wait.\n\nYour king shuffles between g7 and h7, staying next to the corner.\n\nPlay Kh7.",
+          "coachText": "White’s king has left the pawn to escape the checks. With no immediate threat, keep your king beside the corner and wait.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -3370,7 +3370,7 @@
             "f6c6",
             "f6b6"
           ],
-          "coachText": "White’s king came to e5 to attack your rook.\n\nSlide your rook along the sixth rank, away from the king.\n\nOn b6 it still attacks the pawn from the side.\n\nPlay Rb6.",
+          "coachText": "White’s king is attacking your rook. Slide along the sixth rank, preserving the sideways attack on a6.\n\nPlay Rb6.",
           "visuals": {
             "arrows": [
               {
@@ -3407,7 +3407,7 @@
             "b6b5",
             "b6a6"
           ],
-          "coachText": "White pushed the pawn to a7.\n\nNow your rook goes behind it.\n\nWhite’s rook is stuck on a8: if it moves, your rook takes the pawn.\n\nPlay Ra6.",
+          "coachText": "The pawn reached a7, so the position changes. Side attack first; behind the pawn now.\n\nRa6 freezes White’s rook on a8 because moving it would lose the pawn.\n\nPlay Ra6.",
           "visuals": {
             "arrows": [
               {
@@ -3448,7 +3448,7 @@
             "a6a2",
             "a6a1"
           ],
-          "coachText": "White’s king is heading for b5, to attack your rook.\n\nDrop back down the a-file: still behind the pawn, but far out of the king’s reach.\n\nPlay Ra1.",
+          "coachText": "White’s king is coming for your rook. Retreat down the a-file, staying behind the pawn and outside the king’s reach.\n\nPlay Ra1.",
           "visuals": {
             "arrows": [
               {
@@ -3468,7 +3468,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw: White has tried everything, and the pawn is stuck.\n\nYour checks never run out, because White’s king has nowhere to hide from a check from the side.\n\nIf the king goes to the pawn, check it; if it comes for your rook, slide away along the sixth rank; if the pawn goes to a7, get behind it, far from the king.\n\nIf the king then comes to guard the pawn, you check it from behind: example 3 shows how.\n\nRook beside the pawn, king on g7: that is the Vancura.",
+      "completionText": "Drawn. Remember the decision tree:\n\nPawn on a6: attack from the side. King approaches: check laterally. King attacks your rook: slide along the sixth. Pawn reaches a7: get behind it.\n\nKeep your king on g7 or h7 throughout.",
       "sequenceId": "vancura-1",
       "sequenceIndex": 1,
       "sequenceCount": 7,
@@ -3478,7 +3478,7 @@
     {
       "id": "vancura-2",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "The mistake: the rule \"rook behind the passed pawn\" with Ra1 loses here. The checks run out and White’s king hides on a7.",
       "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
       "sideToMove": "black",
@@ -3631,7 +3631,7 @@
     {
       "id": "vancura-3",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "With the pawn on a7: the rook stays behind it and Kh7 keeps h8 and h7 covered; when White’s king comes to b7, check it, then go back behind the pawn.",
       "startFen": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
       "sideToMove": "black",
@@ -3650,7 +3650,7 @@
             "a1a3",
             "a1c1"
           ],
-          "coachText": "The pawn on a7 again, but this time White’s king is close, on c6.\n\nYour rook belongs behind the pawn, because White’s rook is stuck on a8, in front of its own pawn.\n\nIf White’s rook moves, your rook takes the pawn.\n\nWhite has one trick: rook to h8, and if you take the pawn, a check on h7 hits your king and the rook behind it.\n\nYour king stops that trick by guarding h7 and h8, so it only ever moves between g7 and h7.\n\nPlay Kh7.",
+          "coachText": "This is the Vancura transition: once the pawn reaches a7, stop attacking sideways and put the rook behind it.\n\nWhite’s rook is stuck on a8; if it moves, your rook takes the pawn.\n\nYour king must remain on g7 or h7. From there it guards the h-file entry squares and stops White’s rook escaping with tempo.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -3696,7 +3696,7 @@
           "acceptedMoves": [
             "a1b1"
           ],
-          "coachText": "White’s king came to b7, so that it can guard the pawn and free its rook.\n\nCheck it from behind before it settles there: this is the only drawing move.\n\nPlay Rb1+.",
+          "coachText": "White’s king reached b7 to guard the pawn and free its rook.\n\nCheck from behind before the king settles. This is the only drawing move.\n\nPlay Rb1+.",
           "visuals": {
             "arrows": [
               {
@@ -3726,7 +3726,7 @@
             "b1c1",
             "b1a1"
           ],
-          "coachText": "The king stepped off the b-file.\n\nGo straight back behind the pawn.\n\nPlay Ra1.",
+          "coachText": "The check drove the king off the b-file. Return behind the pawn immediately.\n\nPlay Ra1.",
           "visuals": {
             "arrows": [
               {
@@ -3746,7 +3746,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nWhen White’s king comes close to the pawn, check it; when it steps away, go back behind the pawn.\n\nYour king never leaves g7 and h7.",
+      "completionText": "A draw.\n\nThe new loop is: king approaches b7, check from behind; king leaves, return behind a7.\n\nYour king never leaves g7 and h7 because it must guard against the rook skewer.",
       "sequenceId": "vancura-1",
       "sequenceIndex": 3,
       "sequenceCount": 7,
@@ -3756,7 +3756,7 @@
     {
       "id": "vancura-4",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "The mistake: with the pawn on a7 and Black’s rook behind it, the natural Kf7 loses to Rh8, and taking the pawn runs into the skewer Rh7+.",
       "startFen": "R7/P5k1/2K5/8/8/8/8/r7 b - - 0 1",
       "sideToMove": "black",
@@ -3882,7 +3882,7 @@
     {
       "id": "vancura-5",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "Short side: Kg7, king on the short side; the rook checks from the long side, from a distance, until White’s king leaves the pawn and the rook takes it.",
       "startFen": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
       "sideToMove": "black",
@@ -3899,7 +3899,7 @@
             "f8g8",
             "f8g7"
           ],
-          "coachText": "A new position, with an f-pawn, and your king has to leave f8.\n\nThe pawn splits the board in two: the short side is the g- and h-files, the long side is the a- to e-files.\n\nYour king goes to the short side, where it stays next to the queening square.\n\nThat leaves the long side free for your rook, which needs room to check from far away.\n\nPlay Kg7.",
+          "coachText": "This is not Vancura: the pawn is an f-pawn, not a rook pawn. Use the general short-side defence instead.\n\nThe pawn divides the board. Here g- and h-files are the short side; a- through e-files are the long side.\n\nPut the king on the short side and leave the long side for your rook. The rook needs distance for lateral checks—ideally three files from the pawn.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -3910,11 +3910,19 @@
             ],
             "squares": [
               {
-                "square": "f8",
+                "square": "h7",
                 "color": "blue"
+              },
+              {
+                "square": "c8",
+                "color": "yellow"
+              },
+              {
+                "square": "f8",
+                "color": "red"
               }
             ],
-            "note": "Blue is the queening square, which your king stays next to."
+            "note": "Blue marks the short side for the king. Yellow marks the long-side rook. Red is the promotion square."
           },
           "refutations": {
             "f8e8": {
@@ -3944,7 +3952,7 @@
             "g7h8",
             "g7h6"
           ],
-          "coachText": "White’s rook checks.\n\nStep back to g8, still on the short side.\n\nPlay Kg8.",
+          "coachText": "White’s rook checks. Stay on the short side and remain close to f8, the promotion square.\n\nPlay Kg8.",
           "visuals": {
             "arrows": [
               {
@@ -3977,7 +3985,7 @@
             "c8c2",
             "c8c1"
           ],
-          "coachText": "White’s king came to f6.\n\nNow check it from the side, from the long side of the board.\n\nYour rook is three files away from the pawn, so the king cannot walk up to it to stop the checks.\n\nPlay Rc6+.",
+          "coachText": "White’s king reached f6. Now use the long side you kept clear.\n\nRc6+ checks from three files away. If the king chases your rook, it must abandon the pawn.\n\nPlay Rc6+.",
           "visuals": {
             "arrows": [
               {
@@ -3985,7 +3993,14 @@
                 "to": "c6",
                 "color": "green"
               }
-            ]
+            ],
+            "squares": [
+              {
+                "square": "f5",
+                "color": "red"
+              }
+            ],
+            "note": "The rook checks from the long side, three files from the pawn."
           }
         },
         {
@@ -4015,7 +4030,7 @@
             "c6c1",
             "c6b6"
           ],
-          "coachText": "The king stepped forward to e5.\n\nKeep checking from the side.\n\nPlay Rc5+.",
+          "coachText": "The king stepped toward your rook, but that leaves the pawn behind. Keep checking from the long side.\n\nPlay Rc5+.",
           "visuals": {
             "arrows": [
               {
@@ -4050,7 +4065,7 @@
             "c5c1",
             "c5b5"
           ],
-          "coachText": "To escape the checks, White’s king walked away from its pawn.\n\nNow nothing guards it.\n\nPlay Rxf5.",
+          "coachText": "The checks forced White’s king away from the pawn. That is the whole purpose of checking distance.\n\nNow the pawn is unprotected.\n\nPlay Rxf5.",
           "visuals": {
             "arrows": [
               {
@@ -4063,7 +4078,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw: the pawn is gone.\n\nYour king guarded the short side, and your rook had the whole long side to check from.\n\nKing to the short side, rook to the long side.",
+      "completionText": "A draw: the pawn is gone.\n\nKing short, rook long, check from a distance. If the attacking king chases the rook, take the abandoned pawn.",
       "sequenceId": "vancura-1",
       "sequenceIndex": 5,
       "sequenceCount": 7,
@@ -4074,7 +4089,7 @@
     {
       "id": "vancura-6",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "The mistake: with an f-pawn, Ke8 (towards the long side) loses. White’s king reaches f6 and then shelters on f7.",
       "startFen": "2r2k2/8/R3K3/5P2/8/8/8/8 b - - 0 1",
       "sideToMove": "black",
@@ -4090,7 +4105,7 @@
           "acceptedMoves": [
             "f8e8"
           ],
-          "coachText": "Same position.\n\nTest the natural-looking move: king towards the centre, onto the long side.\n\nPlay Ke8.",
+          "coachText": "Same position.\n\nTest the common mistake: putting the king on the long side, where your rook needs checking space.\n\nPlay Ke8.",
           "visuals": {
             "arrows": [
               {
@@ -4199,7 +4214,7 @@
           "acceptedMoves": [
             "c5c1"
           ],
-          "coachText": "White’s king has reached g6, guarding the pawn.\n\nYour king is on the long side, so your rook has no room left to check from the side.\n\nTry checking from behind instead.\n\nPlay Rc1.",
+          "coachText": "White’s king has reached g6, guarding the pawn.\n\nYour king occupied the long side, so the rook never had enough lateral checking distance.\n\nTry checking from behind instead.\n\nPlay Rc1.",
           "visuals": {
             "arrows": [
               {
@@ -4260,7 +4275,7 @@
     {
       "id": "vancura-7",
       "name": "Vancura and Short-Side Defence",
-      "techniqueSummary": "Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.",
+      "techniqueSummary": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
       "distinctnessNote": "Real game: Portisch–Gracs, Hungarian Championship 1955. Gracs had gone wrong with Rd3, Portisch let the win slip with Kd5, and Gracs found the Vancura (Rf6) to draw.",
       "startFen": "R7/6k1/P7/3K4/8/5r2/8/8 b - - 0 1",
       "sideToMove": "black",
@@ -4277,7 +4292,7 @@
             "f3f5",
             "f3f6"
           ],
-          "coachText": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nA few moves ago Black put the rook on d3, cutting White’s king off, and that should have lost.\n\nBut White’s last move, king to d5, let the win slip.\n\nFind the Vancura: rook beside the pawn, attacking it from the side, with your king already on g7.\n\nPlay Rf6.",
+          "coachText": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nCheck the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.\n\nAttack the pawn from the side, as Gracs did.\n\nPlay Rf6.",
           "visuals": {
             "arrows": [
               {
@@ -4320,7 +4335,7 @@
             "f6c6",
             "f6b6"
           ],
-          "coachText": "White’s king came to e5 to attack your rook.\n\nSlide it along the sixth rank, away from the king.\n\nOn b6 it still attacks the pawn from the side, as Gracs played.\n\nPlay Rb6.",
+          "coachText": "White’s king came to e5 to attack your rook.\n\nFollow the checklist: slide along the sixth rank, away from the king, while preserving the sideways attack on a6.\n\nPlay Rb6.",
           "visuals": {
             "arrows": [
               {
@@ -4340,7 +4355,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The game was drawn here.\n\nRook beside the pawn, king on g7: the Vancura saved half a point, even after a mistake.",
+      "completionText": "The game was drawn here.\n\nThe position matched the checklist, so the defence was findable: side attack, safe king, lateral checking distance.",
       "sequenceId": "vancura-1",
       "sequenceIndex": 7,
       "sequenceCount": 7,

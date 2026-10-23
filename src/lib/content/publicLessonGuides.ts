@@ -120,12 +120,12 @@ const guides: Record<string, PublicLessonGuide> = {
     keyIdeas: ['Keep the rook out of the enemy king’s reach.', 'Use king opposition to force the defender backward.', 'Shrink the box only when the rook remains protected.'],
   },
   'expert-endgames/bn-mate-1': {
-    overview: 'Bishop and knight against a bare king is a forced win, but only in a corner the bishop controls. If the king runs to the other corner, it has to be driven along the edge to the right one, with knight, bishop and king taking its squares in turn, without stalemate or a hanging piece.',
-    keyIdeas: ['Mate is only forced in a corner of the bishop’s colour.', 'Take squares away instead of giving pointless checks.', 'Keep the bishop and knight protected all the way.'],
+    overview: 'Bishop and knight mate has three phases: box the king onto an edge, use the W manoeuvre to drive it from the safe corner to a corner matching the bishop, then use the fixed finish. In the W manoeuvre the knight leads, the king follows, and the bishop closes the escape route behind them.',
+    keyIdeas: ['Centralise the king, then use bishop and knight as a protected wall to force the bare king onto an edge.', 'Treat the W as a moving fence: knight leads, king follows, bishop closes the gap.', 'Finish in order: king builds the cage, knight gives the penultimate check, bishop gives mate.'],
   },
   'expert-endgames/vancura-1': {
-    overview: 'Some rook endings a pawn down are only drawn with exact defence. Against a rook’s pawn, the Vancura puts the rook beside the pawn and checks from the side, with the king on g7 or h7. Against other pawns, the king goes to the short side so the rook has room to check from the long side.',
-    keyIdeas: ['Against a rook’s pawn, attack it from the side, and check whenever the king comes to help it.', 'With the pawn on the seventh, keep your king where it covers the corner.', 'King to the short side, rook to the long side.'],
+    overview: 'The lesson contains two distinct defensive systems. Vancura applies when a rook pawn is on the sixth rank with its rook trapped in front: attack the pawn sideways and check the king laterally. Once the pawn reaches the seventh, move behind it. Against other pawns, use the short-side defence and preserve long-side checking distance.',
+    keyIdeas: ['Vancura trigger: rook pawn on the sixth, attacking rook in front, defending king near the far corner.', 'Pawn on the sixth: attack sideways; pawn on the seventh: move behind it.', 'For other pawns: king short, rook long, with ideally three files of checking distance.'],
   },
   'expert-endgames/qvr-1': {
     overview: 'A queen beats a rook through a repeatable two-part method. First, coordinate king and queen to reach the Philidor position and force the rook away from its king. If the position has the wrong side to move, use a queen triangle to spend one tempo. Then check from changing angles until one check also attacks the loose rook.',

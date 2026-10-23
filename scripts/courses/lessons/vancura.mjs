@@ -24,7 +24,7 @@ const go = (from, to, extra = {}) => ({ arrows: [{ from, to, color: 'green' }], 
 const sq = (square, color) => ({ square, color });
 const keepsNote = (san, testSan) => paragraphs(`${san} is a good move: it keeps the draw.`, `This example tests ${testSan}, so play that and see what goes wrong. Play ${testSan}.`);
 
-const SUMMARY = 'Against a rook’s pawn, attack it from the side and keep your king on g7/h7; against a centre pawn, king to the short side, rook to the long side.';
+const SUMMARY = 'Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.';
 // White's rook in front of its a-pawn; Black's rook on f1, Black to move.
 const VANCURA = 'R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1';
 // The pawn has reached a7, Black's rook is behind it, White's king on c6.
@@ -43,57 +43,43 @@ export const vancuraScenes = [
     moves: ['f1f6', 'b4b5', 'f6f5', 'b5b6', 'f5f6', 'b6b7', 'f6f7', 'b7c6', 'f7f6', 'c6d5', 'g7h7', 'd5e5', 'f6b6', 'a6a7', 'b6a6', 'e5d5', 'a6a1'],
     coachText: {
       1: paragraphs(
-        'Welcome to the Vancura and Short-Side Defence: how to hold rook endings a pawn down when Philidor is not enough.',
-        'You are Black, and White wants to push the a-pawn to a8.',
-        'White’s rook stands in front of its pawn, so the pawn cannot move until that rook gets out of the way.',
-        'The Vancura has two parts: your rook beside the pawn, and your king on g7.',
-        'From f6 your rook attacks the pawn from the side, so White’s rook has to stay on a8 to guard it.',
-        'Your king stays on g7, next to the corner, and does nothing else.',
+        'Welcome to the Vancura and Short-Side Defence. Vancura applies when a rook pawn is on the sixth rank, its rook is trapped in front, and your king is near the far corner.',
+        'Use this loop: attack the pawn sideways; when the king approaches, check it laterally; when the king retreats, attack the pawn again.',
+        'Rf6 attacks a6, chaining White’s rook to a8. Your king stays safely on g7, outside the checking lane.',
         'Play Rf6.',
       ),
       3: paragraphs(
-        'White’s king came to b5, and now it guards the pawn.',
-        'That frees White’s rook: it can leave a8, because your rook can no longer take the pawn.',
-        'So drive the king away from the pawn with a check from the side.',
-        'This is the only move that draws.',
+        'White’s king approached and now protects a6, so White’s rook is nearly free to move.',
+        'That is your signal to check laterally. Rf5+ drives the king away before it can find shelter. It is the only drawing move.',
         'Play Rf5+.',
       ),
       5: paragraphs(
-        'The king stepped to b6, still next to its pawn.',
-        'Check it again from the side, the only drawing move.',
+        'The king advanced again, so repeat the loop: another side check before it reaches a7.',
         'Play Rf6+.',
       ),
       7: paragraphs(
-        'White’s king went to b7, looking for shelter.',
-        'A side check reaches it there too: check along the seventh rank.',
+        'White’s king reached b7, one move from freeing its rook. Change ranks and check before it can settle.',
         'Play Rf7+.',
       ),
       9: paragraphs(
-        'The king came back to the sixth rank.',
-        'Check it again, and your rook is back attacking the pawn.',
+        'The king returned to the sixth rank. Check again; your rook also returns to attacking a6.',
         'Play Rf6+.',
       ),
       11: paragraphs(
-        'White’s king has walked away from its pawn to escape the checks.',
-        'There is nothing to check now, so just wait.',
-        'Your king shuffles between g7 and h7, staying next to the corner.',
+        'White’s king has left the pawn to escape the checks. With no immediate threat, keep your king beside the corner and wait.',
         'Play Kh7.',
       ),
       13: paragraphs(
-        'White’s king came to e5 to attack your rook.',
-        'Slide your rook along the sixth rank, away from the king.',
-        'On b6 it still attacks the pawn from the side.',
+        'White’s king is attacking your rook. Slide along the sixth rank, preserving the sideways attack on a6.',
         'Play Rb6.',
       ),
       15: paragraphs(
-        'White pushed the pawn to a7.',
-        'Now your rook goes behind it.',
-        'White’s rook is stuck on a8: if it moves, your rook takes the pawn.',
+        'The pawn reached a7, so the position changes. Side attack first; behind the pawn now.',
+        'Ra6 freezes White’s rook on a8 because moving it would lose the pawn.',
         'Play Ra6.',
       ),
       17: paragraphs(
-        'White’s king is heading for b5, to attack your rook.',
-        'Drop back down the a-file: still behind the pawn, but far out of the king’s reach.',
+        'White’s king is coming for your rook. Retreat down the a-file, staying behind the pawn and outside the king’s reach.',
         'Play Ra1.',
       ),
     },
@@ -121,11 +107,9 @@ export const vancuraScenes = [
       },
     },
     completionText: paragraphs(
-      'A draw: White has tried everything, and the pawn is stuck.',
-      'Your checks never run out, because White’s king has nowhere to hide from a check from the side.',
-      'If the king goes to the pawn, check it; if it comes for your rook, slide away along the sixth rank; if the pawn goes to a7, get behind it, far from the king.',
-      'If the king then comes to guard the pawn, you check it from behind: example 3 shows how.',
-      'Rook beside the pawn, king on g7: that is the Vancura.',
+      'Drawn. Remember the decision tree:',
+      'Pawn on a6: attack from the side. King approaches: check laterally. King attacks your rook: slide along the sixth. Pawn reaches a7: get behind it.',
+      'Keep your king on g7 or h7 throughout.',
     ),
   },
   {
@@ -173,21 +157,18 @@ export const vancuraScenes = [
     moves: ['g7h7', 'c6b7', 'a1b1', 'b7c7', 'b1a1'],
     coachText: {
       1: paragraphs(
-        'The pawn on a7 again, but this time White’s king is close, on c6.',
-        'Your rook belongs behind the pawn, because White’s rook is stuck on a8, in front of its own pawn.',
-        'If White’s rook moves, your rook takes the pawn.',
-        'White has one trick: rook to h8, and if you take the pawn, a check on h7 hits your king and the rook behind it.',
-        'Your king stops that trick by guarding h7 and h8, so it only ever moves between g7 and h7.',
+        'This is the Vancura transition: once the pawn reaches a7, stop attacking sideways and put the rook behind it.',
+        'White’s rook is stuck on a8; if it moves, your rook takes the pawn.',
+        'Your king must remain on g7 or h7. From there it guards the h-file entry squares and stops White’s rook escaping with tempo.',
         'Play Kh7.',
       ),
       3: paragraphs(
-        'White’s king came to b7, so that it can guard the pawn and free its rook.',
-        'Check it from behind before it settles there: this is the only drawing move.',
+        'White’s king reached b7 to guard the pawn and free its rook.',
+        'Check from behind before the king settles. This is the only drawing move.',
         'Play Rb1+.',
       ),
       5: paragraphs(
-        'The king stepped off the b-file.',
-        'Go straight back behind the pawn.',
+        'The check drove the king off the b-file. Return behind the pawn immediately.',
         'Play Ra1.',
       ),
     },
@@ -210,8 +191,8 @@ export const vancuraScenes = [
     },
     completionText: paragraphs(
       'A draw.',
-      'When White’s king comes close to the pawn, check it; when it steps away, go back behind the pawn.',
-      'Your king never leaves g7 and h7.',
+      'The new loop is: king approaches b7, check from behind; king leaves, return behind a7.',
+      'Your king never leaves g7 and h7 because it must guard against the rook skewer.',
     ),
   },
   {
@@ -263,30 +244,28 @@ export const vancuraScenes = [
     moves: ['f8g7', 'a6a7', 'g7g8', 'e6f6', 'c8c6', 'f6e5', 'c6c5', 'e5d6', 'c5f5'],
     coachText: {
       1: paragraphs(
-        'A new position, with an f-pawn, and your king has to leave f8.',
-        'The pawn splits the board in two: the short side is the g- and h-files, the long side is the a- to e-files.',
-        'Your king goes to the short side, where it stays next to the queening square.',
-        'That leaves the long side free for your rook, which needs room to check from far away.',
+        'This is not Vancura: the pawn is an f-pawn, not a rook pawn. Use the general short-side defence instead.',
+        'The pawn divides the board. Here g- and h-files are the short side; a- through e-files are the long side.',
+        'Put the king on the short side and leave the long side for your rook. The rook needs distance for lateral checks—ideally three files from the pawn.',
         'Play Kg7.',
       ),
-      3: paragraphs('White’s rook checks.', 'Step back to g8, still on the short side.', 'Play Kg8.'),
+      3: paragraphs('White’s rook checks. Stay on the short side and remain close to f8, the promotion square.', 'Play Kg8.'),
       5: paragraphs(
-        'White’s king came to f6.',
-        'Now check it from the side, from the long side of the board.',
-        'Your rook is three files away from the pawn, so the king cannot walk up to it to stop the checks.',
+        'White’s king reached f6. Now use the long side you kept clear.',
+        'Rc6+ checks from three files away. If the king chases your rook, it must abandon the pawn.',
         'Play Rc6+.',
       ),
-      7: paragraphs('The king stepped forward to e5.', 'Keep checking from the side.', 'Play Rc5+.'),
+      7: paragraphs('The king stepped toward your rook, but that leaves the pawn behind. Keep checking from the long side.', 'Play Rc5+.'),
       9: paragraphs(
-        'To escape the checks, White’s king walked away from its pawn.',
-        'Now nothing guards it.',
+        'The checks forced White’s king away from the pawn. That is the whole purpose of checking distance.',
+        'Now the pawn is unprotected.',
         'Play Rxf5.',
       ),
     },
     visuals: {
-      1: go('f8', 'g7', { squares: [sq('f8', 'blue')], note: 'Blue is the queening square, which your king stays next to.' }),
+      1: go('f8', 'g7', { squares: [sq('h7', 'blue'), sq('c8', 'yellow'), sq('f8', 'red')], note: 'Blue marks the short side for the king. Yellow marks the long-side rook. Red is the promotion square.' }),
       3: go('g7', 'g8'),
-      5: go('c8', 'c6'),
+      5: go('c8', 'c6', { squares: [sq('f5', 'red')], note: 'The rook checks from the long side, three files from the pawn.' }),
       7: go('c6', 'c5'),
       9: go('c5', 'f5'),
     },
@@ -304,8 +283,7 @@ export const vancuraScenes = [
     },
     completionText: paragraphs(
       'A draw: the pawn is gone.',
-      'Your king guarded the short side, and your rook had the whole long side to check from.',
-      'King to the short side, rook to the long side.',
+      'King short, rook long, check from a distance. If the attacking king chases the rook, take the abandoned pawn.',
     ),
   },
   {
@@ -318,14 +296,14 @@ export const vancuraScenes = [
     coachText: {
       1: paragraphs(
         'Same position.',
-        'Test the natural-looking move: king towards the centre, onto the long side.',
+        'Test the common mistake: putting the king on the long side, where your rook needs checking space.',
         'Play Ke8.',
       ),
       3: paragraphs('White’s king came to f6, next to its pawn.', 'Attack the pawn.', 'Play Rc5.'),
       5: paragraphs('White’s rook checks, and your king is pushed further from the pawn.', 'Play Kd7.'),
       7: paragraphs(
         'White’s king has reached g6, guarding the pawn.',
-        'Your king is on the long side, so your rook has no room left to check from the side.',
+        'Your king occupied the long side, so the rook never had enough lateral checking distance.',
         'Try checking from behind instead.',
         'Play Rc1.',
       ),
@@ -354,15 +332,13 @@ export const vancuraScenes = [
     coachText: {
       1: paragraphs(
         'A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.',
-        'A few moves ago Black put the rook on d3, cutting White’s king off, and that should have lost.',
-        'But White’s last move, king to d5, let the win slip.',
-        'Find the Vancura: rook beside the pawn, attacking it from the side, with your king already on g7.',
+        'Check the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.',
+        'Attack the pawn from the side, as Gracs did.',
         'Play Rf6.',
       ),
       3: paragraphs(
         'White’s king came to e5 to attack your rook.',
-        'Slide it along the sixth rank, away from the king.',
-        'On b6 it still attacks the pawn from the side, as Gracs played.',
+        'Follow the checklist: slide along the sixth rank, away from the king, while preserving the sideways attack on a6.',
         'Play Rb6.',
       ),
     },
@@ -372,7 +348,7 @@ export const vancuraScenes = [
     },
     completionText: paragraphs(
       'The game was drawn here.',
-      'Rook beside the pawn, king on g7: the Vancura saved half a point, even after a mistake.',
+      'The position matched the checklist, so the defence was findable: side attack, safe king, lateral checking distance.',
     ),
   },
 ].map((scene, index, all) => ({

@@ -1,9 +1,12 @@
 // Bishop and Knight Mate: the hardest of the basic mates, for the 2000+
-// tier. One anchor position (Black's king in h8, the corner a light-squared
-// bishop can never reach) teaches the whole method:
-//   Scene 1: experiment. Taking g8 away there is stalemate.
+// tier. The course follows the same three phases used in established
+// instruction: drive the king to an edge, use the W manoeuvre to move it
+// from the wrong corner to the bishop-coloured corner, then use the fixed
+// mating pattern. A short corner diagnostic comes first, followed immediately
+// by the finish, so the long W manoeuvre always has a visible goal:
+//   Scene 1: why the apparent finish stalemates in the wrong corner (h8).
 //   Scene 2: the finish in the right corner (a8).
-//   Scene 3: the drive from h8 to b8, ending where Scene 2 starts.
+//   Scene 3: the W manoeuvre from h8 to b8, ending where Scene 1 starts.
 //   Scene 4: the tempting bishop check mid-drive lets the king out.
 //   Scene 5: transfer in a real game, Ivanchuk–Morozevich 2011 (dark bishop, a1).
 //   Scene 6: real game, Firouzja–Duda 2025 (light bishop, h1), finished past
@@ -22,7 +25,7 @@ const paragraphs = (...sentences) => sentences.join('\n\n');
 const go = (from, to, extra = {}) => ({ arrows: [{ from, to, color: 'green' }], ...extra });
 const sq = (square, color) => ({ square, color });
 
-const SUMMARY = 'Bishop and knight: you can only force mate in a corner your bishop controls, so wall the king in and walk it there.';
+const SUMMARY = 'Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.';
 // Black's king in h8, the dark corner a light-squared bishop never reaches.
 const ANCHOR = '7k/8/5KB1/6N1/8/8/8/8 w - - 0 1';
 // After the drive: Black's king on b8, next to the right corner.
@@ -40,7 +43,7 @@ const ANCHOR_WINS = {
   g5e6: 'Ne6', g5h7: 'Nh7', g6h5: 'Bh5', g6e8: 'Be8', f6f5: 'Kf5', f6e5: 'Ke5', f6e6: 'Ke6', f6e7: 'Ke7',
 };
 
-export const bnMateScenes = [
+const bnMateSceneLibrary = [
   {
     id: 'bn-mate-1',
     sceneRole: 'experiment',
@@ -50,10 +53,11 @@ export const bnMateScenes = [
     betterMoves: { 1: Object.fromEntries(Object.entries(ANCHOR_WINS).map(([uci, san]) => [uci, keepsNote(san)])) },
     coachText: {
       1: paragraphs(
-        'Welcome to Bishop and Knight Mate, the hardest of the basic checkmates.',
-        'Black has only a king, but you can force mate only in a corner your bishop controls: one of its own colour.',
-        'Your bishop moves on light squares, and h8 is a dark corner, so this is the wrong one.',
-        'Try to finish here anyway: take away g8, the king’s last free square.',
+        'Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.',
+        'First centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.',
+        'These examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.',
+        'Black is on h8, a dark square: the wrong corner. Your bishop can never check the king there.',
+        'Try the apparent finishing move and see the danger.',
         'Play Bf7.',
       ),
     },
@@ -63,8 +67,8 @@ export const bnMateScenes = [
     completionText: paragraphs(
       'Stalemate: a draw.',
       'Black’s king has no legal move, but it is not in check.',
-      'In the wrong corner your bishop can never give check, so you cannot force mate there.',
-      'Drive the king to a corner your bishop controls.',
+      'In the wrong corner your bishop cannot deliver the final check.',
+      'The rule is simple: match the corner to the bishop. With this light-squared bishop, aim for a8 or h1.',
     ),
   },
   {
@@ -74,30 +78,29 @@ export const bnMateScenes = [
     moves: ['d6c6', 'b8a7', 'e6c5', 'a7a8', 'c6b6', 'a8b8', 'c5d7', 'b8a8', 'a6b7'],
     coachText: {
       1: paragraphs(
-        'Now the right corner.',
-        'Black’s king is on b8, next to a8: a light corner your bishop controls.',
-        'Here mate is possible, but it takes all three of your pieces.',
-        'Bring your king closer first.',
+        'Learn the finish before the long drive. Black’s king is beside a8, a light corner your bishop controls.',
+        'The final pattern has four jobs: your king seals the nearby squares, your knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate.',
+        'Start by bringing your king close enough to build that net.',
         'Play Kc6.',
       ),
       3: paragraphs(
         'Black’s king went to a7, and it attacks your bishop on a6.',
-        'Protect the bishop with the knight: from c5 it guards a6.',
+        'Do not rush checks. First make the net safe: from c5 the knight protects the bishop on a6.',
         'Play Nc5.',
       ),
       5: paragraphs(
         'Black’s king is back in the corner.',
-        'Step your king to b6: it takes a7 and b7, so Black can only go to b8.',
+        'Now the king does the heavy work. Kb6 controls a7 and b7, leaving Black only b8.',
         'Play Kb6.',
       ),
       7: paragraphs(
         'Black’s king went to b8.',
-        'Check it from d7 and drive it back into the corner.',
+        'This is the fixed finish: the knight gives the penultimate check and covers b8, forcing the king into a8.',
         'Play Nd7+.',
       ),
       9: paragraphs(
-        'Now the bishop gives the final check on the light diagonal.',
-        'Black’s king cannot take it, because your king protects b7, and the knight covers b8.',
+        'Now the bishop gives mate in its own-coloured corner.',
+        'The pieces divide the escape squares: king controls a7 and b7, knight controls b8, bishop checks a8.',
         'Play Bb7#.',
       ),
     },
@@ -110,8 +113,8 @@ export const bnMateScenes = [
     },
     completionText: paragraphs(
       'Checkmate in the right corner.',
-      'The bishop gives the last check on a light square, the knight covers the dark ones, and your king guards the rest.',
-      'With a light-squared bishop, the mate happens on a8 or h1.',
+      'Memorise the order, not just the moves: king builds the cage, knight gives the penultimate check, bishop gives mate.',
+      'Every longer line is only a way to reach this pattern.',
     ),
   },
   {
@@ -124,41 +127,39 @@ export const bnMateScenes = [
     ],
     coachText: {
       1: paragraphs(
-        'Back to the wrong corner.',
-        'To mate, you have to walk Black’s king along the back rank from h8 to a8.',
-        'Start with a knight check: from f7 the knight also guards h8, so the king cannot come back.',
+        'Now the main technique: the W manoeuvre. Black has chosen h8, the wrong corner, so you must drive it along the back rank toward a8.',
+        'Use one repeatable rhythm: knight takes the next escape square, king follows to hold the ground, bishop closes the diagonal behind them.',
+        'The knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so Black cannot retreat.',
         'Play Nf7+.',
       ),
       3: paragraphs(
-        'Next the bishop needs to reach h7, where it takes g8.',
-        'Going there straight away would leave it hanging next to Black’s king, so take the long way round.',
+        'Before the next knight step, close the old corner with the bishop. It is heading for h7, where it will control g8.',
+        'Bf5 is the safe route: Bh7 immediately would hang the bishop to the king.',
         'Play Bf5.',
       ),
       5: paragraphs(
-        'Now the bishop goes to h7.',
-        'From there it takes g8, your king takes e7 and g7, and the knight still covers h8.',
-        'Black’s king has only one square left: e8, towards the queenside.',
+        'Now close the gate behind Black.',
+        'Bh7 controls g8; your king controls e7 and g7; the knight controls h8. Black is forced toward the correct corner.',
         'Play Bh7.',
       ),
       7: paragraphs(
-        'The knight has done its job on f7.',
-        'Bring it back towards the centre: from e5 it guards d7, which keeps the king on the back rank.',
+        'Second W checkpoint: move the knight from f7 to e5.',
+        'From e5 it controls d7, preventing the king from escaping off the back rank.',
         'Play Ne5.',
       ),
       9: paragraphs(
-        'Black’s king ran on to d8.',
-        'Follow it with your king: on e6 it takes d7 and e7.',
+        'Now follow the knight with your king—the second part of the rhythm.',
+        'Ke6 controls d7 and e7, preserving the wall the knight created.',
         'Play Ke6.',
       ),
       11: paragraphs(
-        'Black’s king went to c7.',
-        'Now the knight jumps to d7, where it takes b6 and b8 away from the king.',
+        'Third W checkpoint: Nd7.',
+        'It removes b6 and b8, so the king cannot double back toward the wrong corner or escape into the centre.',
         'Play Nd7.',
       ),
       13: paragraphs(
-        'Black’s king went to b7.',
-        'Now swing the bishop over to the queenside.',
-        'From d3 it covers b5 and a6, light squares the king would use to escape.',
+        'The knight has moved the wall; now the bishop must close the light-square exits behind it.',
+        'Bd3 covers b5 and a6, light squares the king would use to escape.',
         'Play Bd3.',
       ),
       15: paragraphs(
@@ -173,15 +174,13 @@ export const bnMateScenes = [
         'Play Bb5.',
       ),
       19: paragraphs(
-        'Black’s king went back to d8.',
-        'The knight’s work on d7 is done.',
-        'Re-route it through c5 to a4, where it will guard b6.',
+        'The cage is moving left. Begin the next bend of the W with Nc5.',
+        'The target is a4, where the knight will control b6 and stop a central escape.',
         'Play Nc5.',
       ),
       21: paragraphs(
-        'Black’s king came back to c7.',
-        'From a4 the knight guards b6.',
-        'With the bishop covering c6 and your king covering d6 and d7, Black’s king is shut in near the a8 corner.',
+        'Na4 completes this part of the W. The pieces now make one connected fence:',
+        'knight controls b6, bishop controls c6, and king controls d6 and d7. Black is confined near a8.',
         'Play Na4.',
       ),
       23: paragraphs(
@@ -190,18 +189,16 @@ export const bnMateScenes = [
         'Play Kd6.',
       ),
       25: paragraphs(
-        'Black’s king went to c8.',
-        'The knight comes back to c5, on its way to e6, where it will check from the other side.',
+        'The king is nearly in the mating zone. Re-route the knight through c5 to e6 for the final steering check.',
         'Play Nc5.',
       ),
       27: paragraphs(
-        'Black’s king returned to d8.',
-        'Check from e6: the knight covers d8 and c7, and your bishop covers e8, so the king must go to c8.',
+        'Ne6+ is not a random check: it removes d8 and c7 while the bishop removes e8. The only move is toward a8.',
         'Play Ne6+.',
       ),
       29: paragraphs(
-        'Now check with the bishop from a6.',
-        'It covers b7 and c8, so the king has to go to b8, right next to the a8 corner.',
+        'Ba6+ closes the final diagonal, covering b7 and c8. Black must go to b8.',
+        'That reaches the exact finishing position from Example 1.',
         'Play Ba6+.',
       ),
     },
@@ -224,8 +221,8 @@ export const bnMateScenes = [
     },
     completionText: paragraphs(
       'Black’s king has been driven from h8 all the way to b8.',
-      'This is the position you finished in the last example.',
-      'Take squares away in turn, push the king along the edge, and keep every piece protected.',
+      'This is the finishing position from Example 1.',
+      'The W is a moving fence: knight leads, king follows, bishop closes the gap. Do not chase with checks; only check when it tightens the fence.',
     ),
   },
   {
@@ -370,12 +367,14 @@ export const bnMateScenes = [
       'With a bishop and a knight, always ask first: which corner does my bishop control?',
     ),
   },
-].map((scene, index, all) => ({
-  name: 'Bishop and Knight Mate',
-  techniqueSummary: SUMMARY,
-  learnerSide: 'white',
-  sequenceId: 'bn-mate-1',
-  sequenceIndex: index + 1,
-  sequenceCount: all.length,
-  ...scene,
+];
+
+export const bnMateScenes = bnMateSceneLibrary.map((scene, index, all) => ({
+    name: 'Bishop and Knight Mate',
+    techniqueSummary: SUMMARY,
+    learnerSide: 'white',
+    sequenceId: 'bn-mate-1',
+    sequenceIndex: index + 1,
+    sequenceCount: all.length,
+    ...scene,
 }));
