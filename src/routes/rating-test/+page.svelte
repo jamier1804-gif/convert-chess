@@ -20,9 +20,8 @@
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, TEST_PRIOR, rateTest, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
-  import { pickFreeLesson } from '$lib/journey/ratingResults';
+  import { journeyPathHref } from '$lib/journey/pathView';
   import { levelById, skillById } from '$lib/levels';
-  import { freeLessonKeys, isFreeLesson } from '$lib/courses/entitlements';
   import type { ExamPositionResult } from '$lib/exam';
   import '$lib/styles/theme.css';
 
@@ -136,32 +135,6 @@
 
   $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
 
-  // The plan: every technique in the tier to work on, with its first lesson
-  // and whether a free account can open it, so pickFreeLesson can choose one.
-  let freeKeys: Set<string> | null = null;
-  let freeKeysLoaded = false;
-  async function loadFreeKeys() {
-    if (freeKeysLoaded) return;
-    try {
-      const response = await fetch('/lesson-catalog.json');
-      if (response.ok) freeKeys = freeLessonKeys(await response.json());
-    } catch { /* fallback shows instead */ } finally {
-      freeKeysLoaded = true;
-    }
-  }
-  $: if (phase === 'summary') void loadFreeKeys();
-  $: plan = (recommendedTier?.skills ?? []).flatMap((skill) => {
-    const lesson = skill.lessons[0];
-    if (!lesson) return [];
-    const tested = rows.filter((row) => row.name === skill.name);
-    return [{
-      name: skill.name,
-      href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn`,
-      missed: tested.some((row) => !row.passed),
-      solved: tested.length > 0 && tested.every((row) => row.passed),
-      free: freeKeys ? isFreeLesson(freeKeys, lesson.courseId, lesson.lessonId) : null,
-    }];
-  });
   $: rows = positions.map((position, i) => {
     const found = skillById(position.skillId);
     const lesson = found?.skill.lessons[0];
@@ -174,8 +147,6 @@
       href: lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : null,
     };
   }).filter((row) => row.graded);
-  // The free lesson to lead with on the results screen.
-  $: freeLessonStep = pickFreeLesson(plan);
 
   // Encouragement while playing: a provisional rating at halfway (scored the
   // same way as the final one) so an impatient player already has a number,
@@ -184,20 +155,14 @@
   $: gradedNote = gradedItems.length === Math.ceil(RATING_TEST_SIZE / 2)
     ? `Halfway there. Your endgame Elo so far: ≈${ratingLabel(rateTest(gradedItems, TEST_PRIOR).rating)}. ${RATING_TEST_SIZE - gradedItems.length} more positions make it accurate.`
     : gradedItems.length === RATING_TEST_SIZE - 2 ? 'Two to go.' : null;
-  async function startJourneyHere() {
-    if (!recommendedTier) return;
-    await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
-    track('rating_test_tier_chosen', { tier: recommendedTier.id, from: fromOnboarding ? 'onboarding' : 'direct' });
-    await goto(`/#chapter-${recommendedTier.id}`);
-  }
-
-  async function startFreeLesson(step: { name: string; href: string } | null) {
-    if (!step || !recommendedTier) return;
-    track('rating_test_free_lesson_clicked', { rating, tier: recommendedTier.id, skill: step.name });
-    try {
-      await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
-    } catch { /* still navigate */ }
-    await goto(step.href);
+  async function startJourney() {
+    if (recommendedTier) {
+      try {
+        await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
+      } catch { /* still navigate */ }
+    }
+    track('rating_test_journey_clicked', { rating, tier: recommendedTier?.id ?? null, from: fromOnboarding ? 'onboarding' : 'direct' });
+    await goto(journeyPathHref(recommendedTier?.id ?? null));
   }
 
   let prepared = false;
@@ -265,16 +230,7 @@
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Test complete'}</h1>
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved</p>
-          {#if freeLessonStep}<p class="quiet">Next: {freeLessonStep.name}</p>{/if}
-          {#if !freeKeysLoaded}
-            <button class="primary" disabled>Start your free lesson →</button>
-          {:else if freeLessonStep}
-            <button class="primary" on:click={() => startFreeLesson(freeLessonStep)}>Start your free lesson →</button>
-          {:else if recommendedTier}
-            <button class="primary" on:click={startJourneyHere}>{fromOnboarding ? `Start at ${recommendedTier.label} Elo` : `Go to your ${recommendedTier.label} Elo tier`}</button>
-          {:else}
-            <a class="primary link" href="/">Back to the journey</a>
-          {/if}
+          <button class="primary" on:click={startJourney}>Start your journey to 2000 Elo →</button>
         {/if}
       </section>
     </main>
