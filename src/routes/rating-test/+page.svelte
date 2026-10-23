@@ -21,7 +21,8 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, TEST_PRIOR, rateTest, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { journeyPathHref } from '$lib/journey/pathView';
-  import { levelById, skillById } from '$lib/levels';
+  import { LEVELS, levelById, skillById } from '$lib/levels';
+  import { GAMES } from '$lib/data/skills';
   import type { ExamPositionResult } from '$lib/exam';
   import '$lib/styles/theme.css';
 
@@ -135,6 +136,20 @@
 
   $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
 
+  // The result screen's one personal line: the techniques missed most
+  // (harder tier first on a tie), at most two.
+  $: gaps = Object.values(rows.filter((row) => !row.passed).reduce((acc, row) => {
+    const entry = acc[row.name] ??= { name: row.name, misses: 0, tier: Number(row.tier) || 0 };
+    entry.misses += 1;
+    return acc;
+  }, {} as Record<string, { name: string; misses: number; tier: number }>))
+    .sort((a, b) => b.misses - a.misses || b.tier - a.tier)
+    .slice(0, 2)
+    .map((gap) => gap.name);
+  // What else is here, counted from the content so it never goes stale.
+  const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
+  const GAME_COUNT = GAMES.length;
+
   $: rows = positions.map((position, i) => {
     const found = skillById(position.skillId);
     const lesson = found?.skill.lessons[0];
@@ -244,11 +259,14 @@
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Test complete'}</h1>
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved</p>
+          {#if gaps.length}
+            <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
+          {/if}
+          <p class="result-line"><strong>There’s more:</strong> {LESSON_COUNT} interactive lessons up to 2000+, Mastery Tests against perfect defence and {GAME_COUNT} arcade games.</p>
           {#if $currentUser}
             <button class="primary" on:click={startJourney}>Start your journey to 2000 Elo →</button>
           {:else}
-            <button class="primary" on:click={saveAndStart}>Save my Elo and start my journey →</button>
-            <button class="text-link" on:click={startJourney}>Continue without saving</button>
+            <button class="primary" on:click={saveAndStart}>Save my Elo and continue&nbsp;→</button>
           {/if}
         {/if}
       </section>
@@ -284,6 +302,8 @@
   .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
   .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .link { display: block; text-decoration: none; }
+  .result-line { margin: 0; color: #b7b2a9; font-size: .95rem; line-height: 1.5; }
+  .result-line strong { color: #f5f3ee; }
   .text-link { align-self: center; padding: 4px; border: 0; background: none; font: inherit; cursor: pointer; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .text-link:hover { color: #d1cdc5; }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
