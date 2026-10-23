@@ -14,6 +14,14 @@
     flip: '<path d="M7 3v18M7 3 3.5 6.5M7 3l3.5 3.5M17 21V3M17 21l-3.5-3.5M17 21l3.5-3.5"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     share: '<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',
+    // Move-review controls (the ⏮◀▶⏭ characters render as colour emoji on iOS).
+    first: '<path d="M6 5v14"/><path d="m18 6-7 6 7 6"/>',
+    prev: '<path d="m15 6-6 6 6 6"/>',
+    next: '<path d="m9 6 6 6-6 6"/>',
+    last: '<path d="M18 5v14"/><path d="m6 6 7 6-7 6"/>',
+    play: '<path d="M8 5.5v13l10-6.5Z"/>',
+    stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
+    replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
   } as const;
   export type IconName = keyof typeof PATHS;
   const TONES = {

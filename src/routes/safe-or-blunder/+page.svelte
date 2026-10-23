@@ -1,6 +1,7 @@
 <script lang="ts">
   import { localYmd } from '$lib/journey/rewards';
   import { goto } from '$app/navigation';
+  import Icon from '$lib/components/Icon.svelte';
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
@@ -1222,7 +1223,7 @@
             </button>
           </div>
           <button class="btn-play-through" on:click={revPlayThrough} disabled={revPlayingThrough || revPreparing}>
-            {revPreparing ? 'Preparing replay…' : revPlayingThrough ? '▶ Playing…' : '▶ Watch it play out'}
+            {#if !revPreparing}<Icon name="play" size={16} tone="inherit" glow={false} />{/if}{revPreparing ? 'Preparing replay…' : revPlayingThrough ? 'Playing…' : 'Watch it play out'}
           </button>
 
           <div class="rv-nav">
@@ -1348,7 +1349,7 @@
                 </button>
               </div>
               <button class="btn-play-through" on:click={playThrough} disabled={playingThrough || sequencePreparing}>
-                {sequencePreparing ? 'Preparing replay…' : playingThrough ? '▶ Playing…' : '▶ Watch it play out'}
+                {#if !sequencePreparing}<Icon name="play" size={16} tone="inherit" glow={false} />{/if}{sequencePreparing ? 'Preparing replay…' : playingThrough ? 'Playing…' : 'Watch it play out'}
               </button>
             </div>
           {/if}
@@ -1636,6 +1637,7 @@
 
   .btn-play-through {
     display: flex;
+    gap: 8px;
     align-items: center;
     justify-content: center;
     padding: 8px 16px;

@@ -5,6 +5,7 @@
   import { createEventDispatcher, onDestroy, onMount, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import Board from '$lib/components/Board.svelte';
+  import Icon from '$lib/components/Icon.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { authedFetch } from '$lib/authedFetch';
@@ -409,7 +410,7 @@
 
 <div class="arena">
   <section class="board-column" aria-label="Position">
-    <div class="board-row" class:reviewing={phase === 'graded' && !!review}>
+    <div class="board-row">
     <!-- Always laid out (hidden while playing) so the board never changes
          size when the review opens: chessground draws arrows from the size
          it measured, and a late resize left them off-centre. -->
@@ -500,14 +501,14 @@
             <p class="review-note">Best play from here.</p>
           {/if}
           <div class="review-nav">
-            <button type="button" aria-label="First position" on:click={() => step(-reviewStep)} disabled={watching || reviewStep === 0}>⏮</button>
-            <button type="button" aria-label="Previous move" on:click={() => step(-1)} disabled={watching || reviewStep === 0}>◀</button>
-            <button type="button" aria-label="Next move" on:click={() => step(1)} disabled={watching || reviewStep >= shownPlies.length}>▶</button>
-            <button type="button" aria-label="Last move" on:click={() => step(shownPlies.length - reviewStep)} disabled={watching || reviewStep >= shownPlies.length}>⏭</button>
+            <button type="button" aria-label="First position" on:click={() => step(-reviewStep)} disabled={watching || reviewStep === 0}><Icon name="first" size={18} tone="inherit" glow={false} /></button>
+            <button type="button" aria-label="Previous move" on:click={() => step(-1)} disabled={watching || reviewStep === 0}><Icon name="prev" size={18} tone="inherit" glow={false} /></button>
+            <button type="button" aria-label="Next move" on:click={() => step(1)} disabled={watching || reviewStep >= shownPlies.length}><Icon name="next" size={18} tone="inherit" glow={false} /></button>
+            <button type="button" aria-label="Last move" on:click={() => step(shownPlies.length - reviewStep)} disabled={watching || reviewStep >= shownPlies.length}><Icon name="last" size={18} tone="inherit" glow={false} /></button>
           </div>
           {#if canWatch}
             <button type="button" class="secondary watch" on:click={watchItPlayOut}>
-              {watching ? '■ Stop' : revealed ? '↺ Watch again' : '▶ Watch it play out'}
+              <Icon name={watching ? 'stop' : revealed ? 'replay' : 'play'} size={16} tone="inherit" glow={false} />{watching ? 'Stop' : revealed ? 'Watch again' : 'Watch it play out'}
             </button>
           {/if}
         </div>
@@ -557,7 +558,8 @@
   .ply:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .review-note{margin:0;color:#b7b2a9;font-size:.86rem;line-height:1.5}
   .review-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .review-nav button{padding:9px 0;border:1px solid #39362f;border-radius:9px;background:#24221e;color:#d1cdc5;font-size:.9rem;cursor:pointer}
+  .watch{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .review-nav button{display:grid;place-items:center;padding:9px 0;border:1px solid #39362f;border-radius:9px;background:#24221e;color:#d1cdc5;font-size:.9rem;cursor:pointer}
   .review-nav button:disabled{opacity:.4;cursor:default}
   .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
@@ -610,16 +612,12 @@
     .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
     .board-row{width:100%}
     .panel{order:1;height:auto;min-height:var(--mobile-panel-height);max-height:none;padding:12px 16px;overflow:visible}
-    /* Phones: the board fills the width while playing. Once the review
-       opens, the eval bar gets its own thin column beside the board instead
-       of sitting on the a/h-file (chessground re-measures on resize); its
-       label is dropped (the colours carry the result, the aria-label says it). */
+    /* Phones: no eval bar. Making room for it when the review opened made
+       the board resize and jitter; the result message already says who
+       stood how, so the board just keeps its full width. */
     .board-column{aspect-ratio:auto}
     .board-row{aspect-ratio:auto}
-    .eval-bar.placeholder{display:none}
-    .board-row.reviewing{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px}
-    .eval-bar{position:static;width:12px;height:auto;gap:0}
-    .eval-label{display:none}
+    .eval-bar{display:none}
     /* Phones: the review is the nav buttons and the board; the move chips
        were clutter on a narrow panel. */
     .move-list{display:none}
