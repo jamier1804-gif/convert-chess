@@ -14,6 +14,13 @@ import { env } from '$env/dynamic/private';
 import { SITE_URL } from '$lib/siteUrl';
 import { ENDGAME_CATEGORIES, type EndgameCategory } from '$lib/endgame/categories';
 
+/**
+ * When the sign-up notice started mentioning retest reminders. Accounts
+ * created before it were promised at most one practice reminder, so they
+ * never get one.
+ */
+export const RETEST_EMAIL_NOTICE_AT = '2026-10-23T21:00:00Z';
+
 /** When the sign-up notice went live. Older accounts never saw it. */
 export const TRAINING_EMAIL_NOTICE_AT = '2026-10-14T10:30:00Z';
 
@@ -52,7 +59,7 @@ export function isComeBackDue(
  */
 export function isRetestDue(input: { createdAt: string; lastTestAt: string }, now: Date = new Date()): boolean {
   const created = Date.parse(input.createdAt);
-  if (!Number.isFinite(created) || created < Date.parse(TRAINING_EMAIL_NOTICE_AT)) return false;
+  if (!Number.isFinite(created) || created < Date.parse(RETEST_EMAIL_NOTICE_AT)) return false;
   const tested = Date.parse(input.lastTestAt);
   if (!Number.isFinite(tested)) return false;
   const age = now.getTime() - tested;

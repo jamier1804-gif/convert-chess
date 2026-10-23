@@ -237,7 +237,7 @@
           </div>
           {#if emailError}<p class="error" role="alert">{emailError}</p>{/if}
         {/if}
-        <p class="legal">By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>. We’ll send a welcome email and at most one practice reminder; unsubscribe anytime.</p>
+        <p class="legal">By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>. We’ll send a welcome email, one practice reminder and, after a rating test, a reminder to retest; unsubscribe anytime.</p>
         <a class="text-btn link" href="/">Skip for now — go to my journey</a>
       {/if}
     </section>

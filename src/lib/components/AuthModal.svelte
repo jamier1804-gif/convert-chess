@@ -39,7 +39,7 @@
       return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required. Want unlimited play? Premium is free for 7 days.`;
     }
     if ($authPromptReason === 'rating-save') {
-      return 'A free account keeps your Elo and your plan on any device, and emails you a reminder to retest in a week. No card required.';
+      return 'A free account keeps your Elo and your journey on any device, and emails you a reminder to retest in a week. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
@@ -129,7 +129,7 @@
       <p class="legal-note">
         By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the
         <a href="/privacy">Privacy Policy</a>. Leaderboard sharing is private by default.
-        We'll send a welcome email and at most one practice reminder; unsubscribe anytime.
+        We'll send a welcome email, one practice reminder and, after a rating test, a reminder to retest; unsubscribe anytime.
       </p>
     {/if}
   </div>

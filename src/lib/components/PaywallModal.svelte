@@ -83,7 +83,7 @@
           <p class="pw-description">Start your free trial to keep playing now. Premium includes unlimited runs in every Arcade game.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
-          <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
+          <p class="pw-sub">{payload.endpoint === 'premium_lesson' ? 'Premium unlocks every lesson, up to 2000+.' : 'Upgrade for unlimited runs on every mode.'}</p>
         {:else}
           <h2 class="pw-title">You've used {periodLabel(payload.limit_kind)} {endpointLabel(payload.endpoint)}.</h2>
           <p class="pw-sub">

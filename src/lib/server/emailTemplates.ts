@@ -162,7 +162,7 @@ export function comeBackEmail(input: { category: EndgameCategory | null; unsubsc
 Start the lesson: ${lessonUrl}
 Play Safe or Blunder: ${playUrl}
 
-You're getting this because you created a ConvertChess account. This is the only reminder we'll send. Unsubscribe: ${input.unsubscribeUrl}`,
+You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       'Five minutes today is enough.',
       `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Five minutes of endgame practice?</td></tr>

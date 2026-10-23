@@ -91,7 +91,6 @@
   });
 
   const FEATURES = [
-    'Unlimited rating tests and Mastery Tests',
     'Every lesson, up to 2000+, including new ones as they come out',
     'Unlimited Endgame Rating Tests and Mastery Tests',
     'Unlimited runs in all five Arcade games',

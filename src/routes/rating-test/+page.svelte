@@ -9,7 +9,7 @@
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import { authedFetch } from '$lib/authedFetch';
-  import { authLoading, currentUser } from '$lib/stores/auth';
+  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { trackRedditEvent } from '$lib/redditPixel';
@@ -161,8 +161,22 @@
         await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
       } catch { /* still navigate */ }
     }
+    setAuthReturnPath(null);
     track('rating_test_journey_clicked', { rating, tier: recommendedTier?.id ?? null, from: fromOnboarding ? 'onboarding' : 'direct' });
     await goto(journeyPathHref(recommendedTier?.id ?? null));
+  }
+
+  // Guests: the one button saves the result (sign-up keeps the guest test)
+  // and lands on the journey afterwards.
+  async function saveAndStart() {
+    if (recommendedTier) {
+      try {
+        await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, false);
+      } catch { /* still ask */ }
+    }
+    track('rating_test_save_clicked', { rating, tier: recommendedTier?.id ?? null });
+    setAuthReturnPath(journeyPathHref(recommendedTier?.id ?? null));
+    showSignInModal('rating-save');
   }
 
   let prepared = false;
@@ -230,7 +244,12 @@
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Test complete'}</h1>
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved</p>
-          <button class="primary" on:click={startJourney}>Start your journey to 2000 Elo →</button>
+          {#if $currentUser}
+            <button class="primary" on:click={startJourney}>Start your journey to 2000 Elo →</button>
+          {:else}
+            <button class="primary" on:click={saveAndStart}>Save my Elo and start my journey →</button>
+            <button class="text-link" on:click={startJourney}>Continue without saving</button>
+          {/if}
         {/if}
       </section>
     </main>
@@ -265,7 +284,7 @@
   .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
   .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .link { display: block; text-decoration: none; }
-  .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .text-link { align-self: center; padding: 4px; border: 0; background: none; font: inherit; cursor: pointer; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .text-link:hover { color: #d1cdc5; }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>

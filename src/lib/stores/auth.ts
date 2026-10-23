@@ -18,7 +18,15 @@ export const authPromptReason = writable<AuthPromptReason>('default');
 // not always the homepage — otherwise a signed-out visitor starting a
 // checkout from pricing gets stranded on / after actually completing auth.
 function currentPath(): string {
+  if (returnPath) return `${window.location.origin}${returnPath}`;
   return `${window.location.origin}${window.location.pathname}${window.location.search}`;
+}
+
+// A page to land on after sign-in instead of the current one (e.g. a guest
+// saving their rating test lands on their journey, not back on the test).
+let returnPath: string | null = null;
+export function setAuthReturnPath(path: string | null): void {
+  returnPath = path && path.startsWith('/') && !path.startsWith('//') ? path : null;
 }
 
 // If the auth service is slow (e.g. a stale session's refresh is hanging and

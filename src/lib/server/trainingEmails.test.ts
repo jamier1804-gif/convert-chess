@@ -69,7 +69,8 @@ describe('training email copy', () => {
 });
 
 describe('retest reminder', () => {
-  const TEST = '2026-10-21T12:00:00.000Z';
+  const CREATED = '2026-10-24T09:00:00.000Z'; // after the retest notice went live
+  const TEST = '2026-10-24T12:00:00.000Z';
   const after = (days: number) => new Date(Date.parse(TEST) + days * 86_400_000);
 
   it('is due 7 to 9 days after the latest test, not before or long after', () => {
@@ -78,8 +79,8 @@ describe('retest reminder', () => {
     expect(isRetestDue({ createdAt: CREATED, lastTestAt: TEST }, after(9.5))).toBe(false);
   });
 
-  it('never emails accounts from before the sign-up notice', () => {
-    expect(isRetestDue({ createdAt: '2026-10-01T00:00:00Z', lastTestAt: TEST }, after(8))).toBe(false);
+  it('never emails accounts created before the notice mentioned retest reminders', () => {
+    expect(isRetestDue({ createdAt: '2026-10-23T16:49:00Z', lastTestAt: TEST }, after(8))).toBe(false);
   });
 
   it('names the last rating and links to the test with an unsubscribe', () => {
