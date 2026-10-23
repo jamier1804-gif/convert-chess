@@ -9,6 +9,7 @@
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
+  import { countStepOnce } from '$lib/funnelCount';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
   import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
@@ -233,6 +234,7 @@
     const target = TIERS.some((tier) => tier.id === hash) ? hash : currentLevel;
     document.getElementById(`chapter-${target}`)?.scrollIntoView({ behavior: 'auto', block: 'start' });
     track('journey_path_viewed', { tier: currentLevel });
+    countStepOnce('journey_path_viewed');
   }
 
   /** Every lesson in the skill finished; what's left is proving it. */
