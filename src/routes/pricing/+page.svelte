@@ -206,7 +206,7 @@
     {/if}
   </section>
 
-  <section class="premium-preview" aria-labelledby="premium-preview-title">
+  <section class="premium-preview" id="personal-training" aria-labelledby="premium-preview-title">
     <div class="preview-copy">
       <span class="preview-kicker">What Premium changes</span>
       <h3 id="premium-preview-title">Your own missed endgames become training rounds.</h3>

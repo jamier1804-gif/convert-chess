@@ -5,6 +5,7 @@
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
+  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
@@ -135,6 +136,14 @@
   }
 
   $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
+  // Start at the first lesson in the measured tier. The first two Journey
+  // lessons in every tier are free, so this handoff cannot dump a new account
+  // straight into a Premium wall.
+  $: recommendedSkill = recommendedTier?.skills[0] ?? null;
+  $: recommendedLesson = recommendedSkill?.lessons[0] ?? null;
+  $: recommendedHref = recommendedLesson
+    ? `/courses/${recommendedLesson.courseId}/${recommendedLesson.lessonId}/learn`
+    : journeyPathHref(recommendedTier?.id ?? null);
 
   // The result screen's one personal line: the techniques missed most
   // (harder tier first on a tie), at most two.
@@ -177,8 +186,13 @@
       } catch { /* still navigate */ }
     }
     setAuthReturnPath(null);
-    track('rating_test_journey_clicked', { rating, tier: recommendedTier?.id ?? null, from: fromOnboarding ? 'onboarding' : 'direct' });
-    await goto(journeyPathHref(recommendedTier?.id ?? null));
+    track('rating_test_journey_clicked', {
+      rating,
+      tier: recommendedTier?.id ?? null,
+      skill: recommendedSkill?.id ?? null,
+      from: fromOnboarding ? 'onboarding' : 'direct',
+    });
+    await goto(recommendedHref);
   }
 
   // Guests: the one button saves the result (sign-up keeps the guest test)
@@ -190,7 +204,8 @@
       } catch { /* still ask */ }
     }
     track('rating_test_save_clicked', { rating, tier: recommendedTier?.id ?? null });
-    setAuthReturnPath(journeyPathHref(recommendedTier?.id ?? null));
+    countStep('rating_test_save_clicked');
+    setAuthReturnPath(recommendedHref);
     showSignInModal('rating-save');
   }
 
@@ -212,6 +227,10 @@
 </svelte:head>
 
 <div class="page">
+  {#if phase === 'intro' || phase === 'summary' || phase === 'unavailable'}
+    <!-- Offer the choice around the test, never over the board or timer. -->
+    <ConsentBanner />
+  {/if}
   <Navbar showStreakAndProfile={true} mobileTitle="Rating Test" mobileBackHref="/" />
 
   {#if phase === 'playing' && sessionId}
@@ -262,11 +281,19 @@
           {#if gaps.length}
             <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
           {/if}
-          <p class="result-line"><strong>There’s more:</strong> {LESSON_COUNT} interactive lessons up to 2000+, Mastery Tests against perfect defence and {GAME_COUNT} arcade games.</p>
+          {#if recommendedSkill && recommendedTier}
+            <div class="next-lesson">
+              <span>Your first lesson</span>
+              <strong>{recommendedSkill.name}</strong>
+              <small>{recommendedTier.label} Elo · chosen from your test</small>
+            </div>
+          {/if}
+          <p class="result-line"><strong>Your free path includes:</strong> a personalised starting lesson, saved Elo and progress across devices. ConvertChess also has {LESSON_COUNT} interactive lessons, Mastery Tests and {GAME_COUNT} arcade games.</p>
           {#if $currentUser}
-            <button class="primary" on:click={startJourney}>Start your journey to 2000 Elo →</button>
+            <button class="primary" on:click={startJourney}>Start {recommendedSkill?.name ?? 'my journey'} →</button>
           {:else}
-            <button class="primary" on:click={saveAndStart}>Save my Elo and continue&nbsp;→</button>
+            <button class="primary" on:click={saveAndStart}>Save my Elo free &amp; start&nbsp;→</button>
+            <p class="save-note">Create a free account to keep this result. No card required.</p>
           {/if}
         {/if}
       </section>
@@ -304,6 +331,11 @@
   .link { display: block; text-decoration: none; }
   .result-line { margin: 0; color: #b7b2a9; font-size: .95rem; line-height: 1.5; }
   .result-line strong { color: #f5f3ee; }
+  .next-lesson { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid rgba(98, 219, 132, .35); border-radius: 12px; background: rgba(98, 219, 132, .07); }
+  .next-lesson span { color: #62db84; font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .next-lesson strong { color: #f5f3ee; font-size: 1.05rem; }
+  .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
+  .save-note { text-align: center; }
   .text-link { align-self: center; padding: 4px; border: 0; background: none; font: inherit; cursor: pointer; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .text-link:hover { color: #d1cdc5; }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }

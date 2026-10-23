@@ -22,6 +22,7 @@ export const FUNNEL_STEPS = [
   'rating_test_viewed',
   'rating_test_started',
   'rating_test_finished',
+  'rating_test_save_clicked',
 ] as const;
 
 export type FunnelStep = (typeof FUNNEL_STEPS)[number];
