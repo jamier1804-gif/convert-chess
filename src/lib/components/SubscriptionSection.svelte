@@ -73,7 +73,12 @@
           <polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/>
         </svg>
         <span class="sub-strip-label">Premium</span>
-        {#if $isInTrial && $tierState.trial_ends_at}
+        {#if $tierState.subscription_status === 'cancelled' && ($tierState.subscription_ends_at || $tierState.trial_ends_at)}
+          <!-- Cancelled: access runs to the end date and nothing renews, so
+               say so (it used to read "Renews …") and offer to keep it. -->
+          <span class="sub-strip-divider">·</span>
+          <span class="sub-strip-meta">Ends {fmtDate(($tierState.subscription_ends_at || $tierState.trial_ends_at)!)} · you won’t be charged</span>
+        {:else if $isInTrial && $tierState.trial_ends_at}
           <span class="sub-strip-divider">·</span>
           <span class="sub-strip-meta">Trial ends {fmtDate($tierState.trial_ends_at)} ({daysUntil($tierState.trial_ends_at)} days)</span>
         {:else if $tierState.subscription_renews_at}
@@ -82,7 +87,7 @@
         {/if}
       </div>
       <button class="sub-strip-manage" disabled={portalLoading} on:click={openCustomerPortal}>
-        {portalLoading ? 'Opening…' : 'Manage'}
+        {portalLoading ? 'Opening…' : $tierState.subscription_status === 'cancelled' ? 'Keep Premium' : 'Manage'}
       </button>
     </div>
     {#if portalError}<p class="sub-error">{portalError}</p>{/if}

@@ -20,6 +20,7 @@ import { env } from '$env/dynamic/private';
 import { sendEmail } from './email';
 import {
   trialEndingEmail,
+  trialEndingCancelledEmail,
   abandonedCheckoutEmail,
   cancellationFeedbackEmail,
   welcomeEmail,
@@ -151,7 +152,7 @@ export async function runTrialEndingScan(now: Date = new Date()): Promise<ScanRe
 
   const { data: rows, error: dbErr } = await supabase
     .from('profiles')
-    .select('user_id, trial_ends_at')
+    .select('user_id, trial_ends_at, subscription_status')
     .not('trial_ends_at', 'is', null)
     .gte('trial_ends_at', windowStart)
     .lte('trial_ends_at', windowEnd);
@@ -167,7 +168,11 @@ export async function runTrialEndingScan(now: Date = new Date()): Promise<ScanRe
     if (!email) { skipped++; continue; }
     if (!await reserveSend({ userId: row.user_id, kind: 'trial_ending', dedupeKey })) { skipped++; continue; }
 
-    const content = trialEndingEmail({ daysLeft, category: 'endgame' });
+    // A cancelled trial won't be charged: the usual "you'll be charged unless
+    // you cancel" would be wrong, so it gets a keep-Premium email instead.
+    const content = row.subscription_status === 'cancelled'
+      ? trialEndingCancelledEmail({ daysLeft })
+      : trialEndingEmail({ daysLeft, category: 'endgame' });
     const result = await sendEmail({ to: email, ...content });
     await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
     if (result.sent) sent++; else skipped++;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { trialEndingEmail, abandonedCheckoutEmail, cancellationFeedbackEmail } from './emailTemplates';
+import { trialEndingEmail, trialEndingCancelledEmail, abandonedCheckoutEmail, cancellationFeedbackEmail } from './emailTemplates';
 
 describe('trialEndingEmail', () => {
   it('says "tomorrow" for one day left, not "in 1 days"', () => {
@@ -40,5 +40,15 @@ describe('cancellationFeedbackEmail', () => {
     const email = cancellationFeedbackEmail({ supportEmail: 'help@example.com' });
     expect(email.html).toContain('help@example.com');
     expect(email.text).toContain('help@example.com');
+  });
+});
+
+describe('trialEndingCancelledEmail', () => {
+  it('says there is no charge and invites them to keep Premium', () => {
+    const email = trialEndingCancelledEmail({ daysLeft: 1 });
+    expect(email.subject).toBe('Your Premium ends tomorrow');
+    expect(email.text).toContain("won't be charged");
+    expect(email.text).not.toContain('unless you cancel');
+    expect(email.html).toContain('Keep Premium');
   });
 });

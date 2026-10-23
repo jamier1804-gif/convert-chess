@@ -56,6 +56,25 @@ export function trialEndingEmail(input: { daysLeft: number; category: string }):
   };
 }
 
+/** For a trial that was cancelled: it simply ends, so invite them to keep it instead. */
+export function trialEndingCancelledEmail(input: { daysLeft: number }): EmailContent {
+  const accountUrl = `${SITE_URL}/account`;
+  const dayWord = input.daysLeft === 1 ? 'tomorrow' : `in ${input.daysLeft} days`;
+  const body = `Your ConvertChess Premium trial ends ${dayWord}. You cancelled it, so you won't be charged, and you'll keep your progress and your rating on a free account. If Premium has been helping, you can keep it with one click from your account: every lesson up to 2000+, unlimited rating tests, Mastery Tests and Arcade games.`;
+  return {
+    subject: `Your Premium ends ${dayWord}`,
+    text: `${body}
+
+Keep Premium: ${accountUrl}`,
+    html: wrap(
+      `Your Premium ends ${dayWord}.`,
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your Premium ends ${dayWord}</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
+       <tr><td style="padding-bottom:12px;">${button('Keep Premium', accountUrl)}</td></tr>`,
+    ),
+  };
+}
+
 export function abandonedCheckoutEmail(input: { category: string | null }): EmailContent {
   const pricingUrl = `${SITE_URL}/pricing`;
   const subjectFocus = input.category ? `${input.category} endgame training` : 'endgame training';
