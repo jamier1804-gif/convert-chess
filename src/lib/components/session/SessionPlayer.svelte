@@ -482,8 +482,8 @@
         {:else}
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
+        {#if gradedNote}<p class="graded-note" role="status">{gradedNote}</p>{/if}
       </div>
-      {#if gradedNote}<p class="graded-note" role="status">{gradedNote}</p>{/if}
       {#if review}
         <div class="review">
           <ol class="move-list" aria-label="Moves">
@@ -500,6 +500,7 @@
           {#if reviewStep > playedCount}
             <p class="review-note">Best play from here.</p>
           {/if}
+          <div class="review-controls">
           <div class="review-nav">
             <button type="button" aria-label="First position" on:click={() => step(-reviewStep)} disabled={watching || reviewStep === 0}><Icon name="first" size={18} tone="inherit" glow={false} /></button>
             <button type="button" aria-label="Previous move" on:click={() => step(-1)} disabled={watching || reviewStep === 0}><Icon name="prev" size={18} tone="inherit" glow={false} /></button>
@@ -508,9 +509,10 @@
           </div>
           {#if canWatch}
             <button type="button" class="secondary watch" on:click={watchItPlayOut}>
-              <Icon name={watching ? 'stop' : revealed ? 'replay' : 'play'} size={16} tone="inherit" glow={false} />{watching ? 'Stop' : revealed ? 'Watch again' : 'Watch it play out'}
+              <Icon name={watching ? 'stop' : revealed ? 'replay' : 'play'} size={16} tone="inherit" glow={false} /><span class="watch-long">{watching ? 'Stop' : revealed ? 'Watch again' : 'Watch it play out'}</span><span class="watch-short">{watching ? 'Stop' : revealed ? 'Again' : 'Watch'}</span>
             </button>
           {/if}
+          </div>
         </div>
       {:else if reviewFailed}
         <p class="small">The move review couldn’t load.</p>
@@ -548,6 +550,8 @@
   .eval-label{width:48px;text-align:center;font-size:.72rem;font-weight:850;color:#d8d6cf}
   .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
+  .review-controls{display:flex;flex-direction:column;gap:10px}
+  .watch-short{display:none}
   .move-list{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;max-height:150px;overflow-y:auto}
   .ply{padding:5px 8px;border:1px solid #34312b;border-radius:8px;background:#1d1c18;color:#8f8b84;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
   .ply.yours{color:#e8e4dc}
@@ -570,7 +574,7 @@
   .pips li.current{background:#5f5b52}
   .pips li.pass,.pips li.done{background:#62db84}
   .pips li.fail{background:#c25454}
-  .graded-note{margin:0;padding:10px 14px;border:1px solid rgba(98,219,132,.35);border-radius:12px;background:#122018;color:#cfe8d3;font-size:.9rem;font-weight:700;line-height:1.45}
+  .graded-note{margin:10px 0 0;padding:10px 14px;border:1px solid rgba(98,219,132,.35);border-radius:12px;background:#122018;color:#cfe8d3;font-size:.9rem;font-weight:700;line-height:1.45}
   .message{padding:20px;border-radius:14px;background:#1d1c18;border:1px solid #302e28}
   .message h1{margin:0 0 9px;font-size:1.35rem}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}
@@ -599,19 +603,30 @@
   @media(max-width:1000px){
     .arena{
       --mobile-nav-height:58px;
-      --mobile-panel-height:clamp(200px,30vh,260px);
-      --mobile-panel-height:clamp(200px,30svh,260px);
+      --mobile-panel-height:clamp(250px,34vh,290px);
+      --mobile-panel-height:clamp(250px,34svh,290px);
       --mobile-bottom-space:max(12px,env(safe-area-inset-bottom,0px));
       --mobile-arena-size:min(100vw,calc(100vh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
       --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);margin:0 auto;border-radius:0;
     }
     /* Phones: panel on top, board at the bottom (thumb reach), like every
-       other mode. The panel's floor keeps the board from jumping as
-       messages change; long copy grows the page instead of hiding. */
+       other mode. */
     .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
     .board-row{width:100%}
-    .panel{order:1;height:auto;min-height:var(--mobile-panel-height);max-height:none;padding:12px 16px;overflow:visible}
+    .panel{order:1;height:var(--mobile-panel-height);min-height:0;max-height:none;padding:12px 16px;overflow:hidden}
+    /* One fixed panel height while playing and reviewing, so the board below
+       never moves. The message is the only part that flexes (and scrolls if
+       a long explanation doesn't fit); the bottom button (Give up / Next
+       position) stays in the same place. */
+    .message{flex:1 1 auto;min-height:0;overflow-y:auto}
+    .review-controls{display:grid;grid-template-columns:repeat(4,minmax(34px,44px)) minmax(0,1fr);gap:6px}
+    .review-nav{display:contents}
+    .watch{padding:8px 10px;font-size:.82rem;white-space:nowrap}
+    .watch-long{display:none}
+    .watch-short{display:inline}
+    .review-note{display:none}
+    .panel>.primary,.panel>.secondary{flex:none;height:40px;padding-top:0;padding-bottom:0}
     /* Phones: no eval bar. Making room for it when the review opened made
        the board resize and jitter; the result message already says who
        stood how, so the board just keeps its full width. */
