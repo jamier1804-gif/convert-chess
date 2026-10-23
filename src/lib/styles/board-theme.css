@@ -44,6 +44,17 @@ cg-board {
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
 }
 
+/* File letters: Chessground's base sizes this strip for its own 9px labels
+   (16px tall, hanging 4px below the board). At our 13px bold size the letters
+   ended up straddling the bottom edge, half cut off. Keep the strip inside
+   the board so the letters sit in the bottom-rank squares, mirroring the
+   rank numbers' inset from the top-left corner. */
+.cg-wrap coords.files {
+  bottom: 2px !important;
+  height: auto !important;
+  line-height: 1 !important;
+}
+
 /* In White orientation, odd rank/file labels sit on dark squares. Flipping
    the board reverses that parity. */
 .orientation-white .ranks :nth-child(odd),
