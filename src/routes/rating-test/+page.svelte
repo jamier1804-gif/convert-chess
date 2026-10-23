@@ -20,9 +20,11 @@
   import { combinedTestRating, estimateEndgameElo, TEST_WINDOW_DAYS, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, TEST_PRIOR, rateTest, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
+  import { pickFreeLesson, saveHeading, stepActionLabel, topMissedSkill } from '$lib/journey/ratingResults';
   import { LEVEL_DISCLAIMER, levelById, skillById } from '$lib/levels';
   import { isPremium } from '$lib/stores/tier';
   import { freeLessonKeys, isFreeLesson } from '$lib/courses/entitlements';
+  import { FREE_DAILY_PLAYS } from '$lib/limits';
   import { shareResult } from '$lib/journey/shareCard';
   import { SITE_URL } from '$lib/siteUrl';
   import type { ExamPositionResult } from '$lib/exam';
@@ -183,6 +185,7 @@
     const found = skillById(position.skillId);
     const lesson = found?.skill.lessons[0];
     return {
+      skillId: position.skillId,
       name: found?.skill.name ?? position.skillId,
       tier: found?.level.label ?? '',
       passed: !!results[i]?.passed,
@@ -191,6 +194,9 @@
     };
   }).filter((row) => row.graded);
   $: missed = rows.filter((row) => !row.passed);
+  // The free lesson to lead with, and the technique most worth a retry, for the keep-going row.
+  $: freeLessonStep = pickFreeLesson(plan);
+  $: missedSkill = topMissedSkill(rows);
 
   // Encouragement while playing: a provisional rating at halfway (scored the
   // same way as the final one) so an impatient player already has a number,
@@ -237,6 +243,15 @@
     await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
     track('rating_test_tier_chosen', { tier: recommendedTier.id, from: fromOnboarding ? 'onboarding' : 'direct' });
     await goto(`/#chapter-${recommendedTier.id}`);
+  }
+
+  async function startFreeLesson(step: { name: string; href: string } | null) {
+    if (!step || !recommendedTier) return;
+    track('rating_test_free_lesson_clicked', { rating, tier: recommendedTier.id, skill: step.name });
+    try {
+      await updateJourneyProfile({ startLevel: recommendedTier.id, focusLevel: recommendedTier.id }, !!$currentUser);
+    } catch { /* still navigate */ }
+    await goto(step.href);
   }
 
   let prepared = false;
@@ -311,6 +326,14 @@
           {/if}
           <p>{results.filter((r) => r?.passed).length} of {rows.length} solved. {#if recommendedTier}That puts you in the <strong>{recommendedTier.label} Elo</strong> tier: {recommendedTier.name}.{/if}</p>
 
+          {#if !$currentUser}
+            <div class="save">
+              <strong>{saveHeading(rating)}</strong>
+              <p>A free account keeps your Elo and your plan on any device, and emails you a reminder to retest in a week. No card needed.</p>
+              <button class="primary" on:click={() => { track('rating_test_save_clicked', { rating }); showSignInModal('rating-save'); }}>Save my result</button>
+            </div>
+          {/if}
+
           {#if recommendedTier && plan.length}
             <section class="plan" aria-label="Your plan">
               <h2>Your plan to {recommendedTier.label} Elo</h2>
@@ -320,24 +343,21 @@
                   <li>
                     <a href={step.href}>
                       <span class="step-name">{step.name}{#if step.missed}<small class="tag missed">Missed in your test</small>{:else if step.solved}<small class="tag solved">Solved in your test</small>{/if}</span>
-                      <span class="step-action">{step.free === false && !$isPremium ? 'Premium' : step.free ? 'Free lesson →' : 'Lesson →'}</span>
+                      <span class="step-action">{stepActionLabel(step.free, $isPremium)}</span>
                     </a>
                   </li>
                 {/each}
               </ol>
+              {#if freeLessonStep}
+                <button class="primary" on:click={() => startFreeLesson(freeLessonStep)}>Start your free lesson: {freeLessonStep.name} →</button>
+              {:else if recommendedTier}
+                <button class="primary" on:click={startJourneyHere}>{fromOnboarding ? `Start at ${recommendedTier.label} Elo` : `Work on the ${recommendedTier.label} Elo tier`}</button>
+              {/if}
               {#if $currentUser && !$isPremium && lockedInPlan}
-                <a class="primary link" href="/pricing?from=rating_plan" on:click={() => track('rating_plan_unlock_clicked', { rating, tier: recommendedTier?.id, locked: lockedInPlan })}>Unlock your full plan: 7 days free</a>
+                <a class={freeLessonStep ? 'secondary link' : 'primary link'} href="/pricing?from=rating_plan" on:click={() => track('rating_plan_unlock_clicked', { rating, tier: recommendedTier?.id, locked: lockedInPlan })}>Unlock your full plan: 7 days free</a>
                 <p class="quiet small-note">Cancel in the first 7 days and you pay nothing.</p>
               {/if}
             </section>
-          {/if}
-
-          {#if !$currentUser}
-            <div class="save">
-              <strong>Save your Elo and your plan</strong>
-              <p>Create a free account to keep this result, track your Elo as you improve and get a reminder to retest in a week. No card needed.</p>
-              <button class="primary" on:click={() => { track('rating_test_save_clicked', { rating }); showSignInModal('rating-save'); }}>Save my result</button>
-            </div>
           {/if}
 
           {#if otherGroups.length}
@@ -353,15 +373,22 @@
           </ol>
           {/if}
 
-          {#if recommendedTier}
-            <button class="primary" on:click={startJourneyHere}>{fromOnboarding ? `Start at ${recommendedTier.label} Elo` : `Work on the ${recommendedTier.label} Elo tier`}</button>
-          {/if}
+          <nav class="keep-going" aria-label="Keep going today">
+            <span class="keep-going-label">Keep going today</span>
+            {#if missedSkill}
+              <a href={`/practice/skill/${missedSkill.skillId}`} on:click={() => track('rating_results_next_clicked', { target: 'mastery' })}>Mastery Test: {missedSkill.name}</a>
+            {/if}
+            <a href="/arcade" on:click={() => track('rating_results_next_clicked', { target: 'arcade' })}>{$isPremium ? 'Arcade' : `Arcade · ${FREE_DAILY_PLAYS} free plays a day`}</a>
+            {#if freeLessonStep && recommendedTier}
+              <button on:click={() => { track('rating_results_next_clicked', { target: 'tier' }); startJourneyHere(); }}>{fromOnboarding ? `Start at ${recommendedTier.label} Elo` : `Your ${recommendedTier.label} Elo tier`}</button>
+            {/if}
+          </nav>
+
           {#if rating !== null}
             <button class="secondary share" on:click={share} disabled={sharing}><Icon name="share" size={16} tone="inherit" glow={false} />{sharing ? 'Making your card…' : 'Share my result'}</button>
             {#if shareNote}<p class="quiet" role="status">{shareNote}</p>{/if}
           {/if}
-          <a class="secondary link" href="/">Back to the journey</a>
-          <p class="quiet">Retest in a week and see your Elo move.{#if !$isPremium}{' Your next free test is tomorrow; Premium retests any time.'}{/if}</p>
+          <p class="quiet">Retest in a week to see your Elo move.</p>
           <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
         {/if}
       </section>
@@ -423,6 +450,10 @@
   .save { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid rgba(98,219,132,.4); border-radius: 14px; background: #122018; }
   .save strong { color: #f5f3ee; font-size: 1.02rem; }
   .save p { margin: 0; color: #b9c9a7; font-size: .9rem; line-height: 1.45; }
+  .keep-going { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 2px 0; }
+  .keep-going-label { width: 100%; color: #8f8b84; font-size: .76rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .keep-going a, .keep-going button { border: 1px solid #2c2a25; border-radius: 999px; background: #171612; color: #c8c5bd; font: inherit; font-size: .82rem; font-weight: 750; padding: 6px 12px; text-decoration: none; cursor: pointer; }
+  .keep-going a:hover, .keep-going button:hover { border-color: #3a3833; color: #eeeae3; }
   .share { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
   .disclaimer { margin-top: 6px; color: #74776f; font-size: .72rem; text-align: center; }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
