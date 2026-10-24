@@ -26,6 +26,7 @@ export const FUNNEL_STEPS = [
   'result_card_shown',
   'result_card_lesson_clicked',
   'result_card_closed',
+  'lesson_end_scan_clicked',
 ] as const;
 
 export type FunnelStep = (typeof FUNNEL_STEPS)[number];
