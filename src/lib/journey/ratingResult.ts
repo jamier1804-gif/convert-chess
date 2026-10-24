@@ -3,6 +3,7 @@ import type { ExamPositionResult } from '$lib/exam';
 import { LEVELS, levelById, skillById, type Level, type LevelSkill } from '$lib/levels';
 import { journeyPathHref } from './pathView';
 import { tierForElo } from './rating';
+import { eloGains, type EstimateInputs } from './estimate';
 
 /**
  * Turns a finished Endgame Rating Test's positions and results into what
@@ -158,14 +159,9 @@ export function isFreeLessonRef(courseId: string, lessonId: string): boolean {
   return freeLessonKeysByTier.has(`${courseId}:${lessonId}`);
 }
 
-/**
- * Techniques the player missed in rating tests whose lesson is Premium,
- * most-missed first, at most `limit` names. The end of a free lesson names
- * these as the reason to try Premium: it's their own result, not a feature list.
- */
-export function premiumGapNames(
+/** Techniques missed in rating tests (latest result per position), most-missed first, as skill ids. */
+export function missedRatingSkills(
   evidence: readonly { skillId: string; positionId: string; passed: boolean; at: string; source: string }[],
-  limit = 2,
 ): string[] {
   const latest = new Map<string, { skillId: string; passed: boolean; at: string }>();
   for (const item of evidence) {
@@ -175,12 +171,52 @@ export function premiumGapNames(
   }
   const misses = new Map<string, number>();
   for (const item of latest.values()) if (!item.passed) misses.set(item.skillId, (misses.get(item.skillId) ?? 0) + 1);
-  return [...misses.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .flatMap(([skillId]) => {
+  return [...misses.entries()].sort((a, b) => b[1] - a[1]).map(([skillId]) => skillId);
+}
+
+/**
+ * Techniques the player missed in rating tests whose lesson is Premium,
+ * most-missed first, at most `limit` names.
+ */
+export function premiumGapNames(
+  evidence: readonly { skillId: string; positionId: string; passed: boolean; at: string; source: string }[],
+  limit = 2,
+): string[] {
+  return missedRatingSkills(evidence)
+    .flatMap((skillId) => {
       const skill = skillById(skillId)?.skill;
       const lesson = skill?.lessons[0];
       return skill && lesson && !isFreeLessonRef(lesson.courseId, lesson.lessonId) ? [skill.name] : [];
     })
     .slice(0, limit);
+}
+
+/** Smallest Elo gain worth naming: below this, "+10" reads as no reason at all. */
+export const MIN_SHOWN_GAIN = 30;
+
+export interface NextGain { skillId: string; name: string; gain: number; free: boolean; href: string }
+
+/**
+ * The player's next biggest Elo gain among techniques they missed in rating
+ * tests: what passing that technique's Mastery Test would add to their
+ * estimate (the same calculation the homepage shows). Null when nothing
+ * missed is worth at least MIN_SHOWN_GAIN.
+ */
+export function nextGain(inputs: EstimateInputs, exclude: readonly string[] = [], now = new Date()): NextGain | null {
+  const candidates = missedRatingSkills(inputs.evidence).filter((id) => !exclude.includes(id));
+  const best = eloGains(inputs, candidates, now).find((gain) => gain.gain >= MIN_SHOWN_GAIN);
+  if (!best) return null;
+  const skill = skillById(best.skillId)?.skill;
+  const lesson = skill?.lessons[0];
+  if (!skill || !lesson) return null;
+  return {
+    skillId: best.skillId, name: skill.name, gain: best.gain,
+    free: isFreeLessonRef(lesson.courseId, lesson.lessonId),
+    href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn`,
+  };
+}
+
+/** What passing one technique's Mastery Test would add to the estimate, or 0. */
+export function gainFor(inputs: EstimateInputs, skillId: string, now = new Date()): number {
+  return eloGains(inputs, [skillId], now)[0]?.gain ?? 0;
 }

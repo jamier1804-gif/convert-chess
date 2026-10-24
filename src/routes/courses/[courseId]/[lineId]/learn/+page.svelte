@@ -20,7 +20,8 @@
   import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { fetchServerJourney } from '$lib/journey/loader';
-  import { premiumGapNames } from '$lib/journey/ratingResult';
+  import { nextGain, type NextGain } from '$lib/journey/ratingResult';
+  import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
@@ -677,13 +678,17 @@
   $: activeStepOverride = line && step ? copyOverrides.lines[line.id]?.steps[String(step.ply)] : undefined;
   $: activeCoachText = activeStepOverride?.coachText ?? step?.coachText ?? '';
   $: activeCoachPrompt = activeStepOverride?.coachPrompt ?? step?.coachPrompt ?? '';
-  // Signed-in free players finishing a lesson: their rating-test gaps that
-  // need Premium (loaded once, when the lesson completes).
-  let premiumGaps: string[] = [];
-  let premiumGapsLoaded = false;
-  $: if (phase === 'complete' && !premiumGapsLoaded && $currentUser && !$isPremium) {
-    premiumGapsLoaded = true;
-    void fetchServerJourney().then((server) => { premiumGaps = premiumGapNames(server.evidence); }).catch(() => {});
+  // Signed-in free players finishing a lesson: their next biggest Elo gain,
+  // when it's a Premium lesson (loaded once, when the lesson completes).
+  let premiumNext: NextGain | null = null;
+  let premiumNextLoaded = false;
+  $: if (phase === 'complete' && !premiumNextLoaded && $currentUser && !$isPremium) {
+    premiumNextLoaded = true;
+    void Promise.all([fetchServerJourney(), loadJourneyProfile(true).catch(() => null)]).then(([server, profile]) => {
+      if (server.partial) return;
+      const found = nextGain({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile?.ratingValue ?? null }, journeySkill ? [journeySkill.skill.id] : []);
+      premiumNext = found && !found.free ? found : null;
+    }).catch(() => {});
   }
   $: completionCopy = line ? copyOverrides.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
   $: coachText = activeCoachText && step
@@ -920,10 +925,10 @@
               {/if}
             </div>
           {/if}
-          {#if premiumGaps.length}
+          {#if premiumNext}
             <!-- The natural moment for the card: they just enjoyed a lesson,
-                 and these are their own rating-test gaps that need Premium. -->
-            <p class="premium-gaps">Your {#each premiumGaps as gap, i}{#if i > 0}{' and '}{/if}<strong>{gap}</strong>{/each} {premiumGaps.length > 1 ? 'gaps are Premium lessons.' : 'gap is a Premium lesson.'} <a href="/pricing?from=lesson_end" on:click={() => track('lesson_end_premium_gaps_clicked', { courseId, gaps: premiumGaps.length })}>Try {premiumGaps.length > 1 ? 'them' : 'it'} free for 7 days →</a></p>
+                 and their next Elo gain is a Premium lesson. -->
+            <p class="premium-gaps">Your next <strong>+{premiumNext.gain}</strong> is {premiumNext.name}, a Premium lesson. <a href="/pricing?from=lesson_end" on:click={() => track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain })}>Try it free for 7 days →</a></p>
           {/if}
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">

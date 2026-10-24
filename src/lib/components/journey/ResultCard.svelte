@@ -5,7 +5,7 @@
   // shared calculations (also used by the rating-test page itself).
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { ratingLabel } from '$lib/journey/rating';
-  import { CONTEXT_BELOW_RATING, CONTEXT_LINE, type RatingTestBreakdownItem } from '$lib/journey/ratingResult';
+  import { CONTEXT_BELOW_RATING, CONTEXT_LINE, MIN_SHOWN_GAIN, type RatingTestBreakdownItem } from '$lib/journey/ratingResult';
 
   export let rating: number | null;
   export let solved: number;
@@ -15,6 +15,8 @@
   export let gapNote: string | null = null;
   export let breakdown: RatingTestBreakdownItem[] = [];
   export let lessonLabel: string;
+  /** Elo the recommended technique's Mastery Test would add (0 = don't say). */
+  export let gain = 0;
   export let lessonHref: string;
 
   const dispatch = createEventDispatcher<{ close: void; lessonclick: void }>();
@@ -49,7 +51,13 @@
   {#if rating !== null && rating < CONTEXT_BELOW_RATING}
     <p class="context">{CONTEXT_LINE}</p>
   {/if}
-  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start my free {lessonLabel} lesson&nbsp;→</a>
+  {#if gain >= MIN_SHOWN_GAIN}
+    <!-- They came for the number: the next step is how to raise it. -->
+    <p class="gain">Master {lessonLabel} and your endgame Elo rises about <strong>+{gain}</strong>.</p>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Raise my Elo&nbsp;→</a>
+  {:else}
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start my free {lessonLabel} lesson&nbsp;→</a>
+  {/if}
   {#if breakdown.length}
     <details class="breakdown">
       <summary>See your results by technique</summary>
@@ -78,6 +86,8 @@
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .result-line { font-size: .95rem; }
   .result-line strong { color: #f5f3ee; }
+  .gain { margin: 0; color: #d1cdc5; font-size: 1rem; line-height: 1.45; }
+  .gain strong { color: #62db84; font-weight: 900; }
   .context { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; }
   .close { position: absolute; top: 14px; right: 14px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #8f8b84; font-size: 1.1rem; cursor: pointer; }
   .close:hover { background: #24231f; color: #eeeae3; }

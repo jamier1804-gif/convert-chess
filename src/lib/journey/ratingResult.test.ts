@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { gapNoteFor, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { gainFor, gapNoteFor, MIN_SHOWN_GAIN, nextGain, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
@@ -141,5 +141,35 @@ describe('premiumGapNames', () => {
   it('ignores practice results, solved positions and positions solved later', () => {
     expect(premiumGapNames([ev('ladder-mates', 'a', false, 'practice'), ev('philidor', 'c', true)])).toEqual([]);
     expect(premiumGapNames([ev('ladder-mates', 'a', false), ev('ladder-mates', 'a', true, 'rating', '2026-10-25T10:00:00Z')])).toEqual([]);
+  });
+});
+
+describe('nextGain / gainFor', () => {
+  const at = '2026-10-24T10:00:00.000Z';
+  const later = new Date('2026-10-24T11:00:00.000Z');
+  const ev = (skillId: string, positionId: string, passed: boolean) => ({ skillId, positionId, passed, at, source: 'rating' as const });
+  // A ≈1060 player who missed Philidor twice and the rule of the square once.
+  const inputs = {
+    evidence: [ev('philidor', 'p1', false), ev('philidor', 'p2', false), ev('square', 's1', false), ev('queen-mate', 'q1', true)],
+    exams: new Map(),
+    tests: [{ at, rating: 1060 }],
+    ratingValue: null,
+  };
+
+  it('values a missed technique by what its Mastery Test would add', () => {
+    expect(gainFor(inputs, 'philidor', later)).toBeGreaterThanOrEqual(MIN_SHOWN_GAIN);
+  });
+
+  it('suggests the biggest missed gain, never an excluded or passed technique', () => {
+    const next = nextGain(inputs, [], later)!;
+    expect(next.skillId).toBe('philidor');
+    expect(next.free).toBe(true);
+    expect(next.href).toContain('/learn');
+    expect(nextGain(inputs, ['philidor', 'square'], later)).toBeNull(); // queen-mate was solved
+  });
+
+  it('never names a gain below MIN_SHOWN_GAIN', () => {
+    const next = nextGain(inputs, ['philidor'], later);
+    if (next) expect(next.gain).toBeGreaterThanOrEqual(MIN_SHOWN_GAIN);
   });
 });

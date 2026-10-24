@@ -19,7 +19,7 @@
   import { combinedTestRating, estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { isPathView } from '$lib/journey/pathView';
-  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { gainFor, summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import type { SkillEvidence } from '$lib/journey/mastery';
@@ -173,6 +173,8 @@
   // test) has loaded, so the card's number can never disagree with the
   // dashboard behind it.
   $: resultRating = resultExam && progressReady ? combinedTestRating(tests)?.rating ?? resultExam.rating : null;
+  // What passing the recommended technique's Mastery Test adds to the estimate.
+  $: resultGain = resultSummary?.recommendedSkill ? gainFor({ evidence, exams, tests, ratingValue }, resultSummary.recommendedSkill.id) : 0;
   $: resultSummary = resultExam && progressReady
     ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
     : null;
@@ -385,6 +387,7 @@
     total={resultSummary.total}
     gaps={resultSummary.gaps}
     gapNote={resultSummary.gapNote}
+    gain={resultGain}
     breakdown={resultSummary.breakdown}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     lessonHref={resultSummary.recommendedHref}
