@@ -158,7 +158,7 @@
     <section class="plain">
       <h2>No single losing move confirmed</h2>
       <p>We verified missed wins, but couldn't prove one particular move was responsible. This earlier report doesn't include a position preview. Run a fresh scan for a verified example board.</p>
-      <a class="inline-scan-link" href="/">Scan my games again →</a>
+      <a class="inline-scan-link" href="/profile">Scan my games again →</a>
     </section>
   {/if}
 
