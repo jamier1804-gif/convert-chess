@@ -10,17 +10,21 @@
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
+  import { authedFetch } from '$lib/authedFetch';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
-  import { loadJourneyProfile, readLocalProfile } from '$lib/journey/profileStore';
+  import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { buildJourney, journeyTotals, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
-  import { estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
+  import { combinedTestRating, estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { isPathView } from '$lib/journey/pathView';
+  import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
+  import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import type { SkillEvidence } from '$lib/journey/mastery';
   import { LEVEL_DISCLAIMER, type LevelId } from '$lib/levels';
+  import type { ExamPositionResult } from '$lib/exam';
   import type { LessonInfo } from './+page.server';
   import '$lib/styles/theme.css';
 
@@ -46,6 +50,13 @@
   let lastCenteredTier: number | null = null;
   let pathView = false;
   let landed = false;
+
+  // The rating test's result, overlaid on load when the URL carries
+  // ?result=<examId> (the rating test redirects here when it finishes).
+  let resultExamId: string | null = null;
+  let resultExam: { positions: { skillId: string }[]; results: (ExamPositionResult | null)[]; rating: number | null } | null = null;
+  let showResultCard = false;
+  let resultCardTracked = false;
 
   const TIER_HINT_KEY = 'cc-tier-swipe-hint-seen';
   // One tab per tier with lessons, including Expert Technique (2000+), so
@@ -130,10 +141,9 @@
     : selectedChapter?.hasContent
       ? [selectedChapter]
       : [];
-  $: recommendedSkillId = 'skillId' in journey.next ? journey.next.skillId : null;
+  $: recommendedSkillId = resultSummary?.recommendedSkill?.id ?? ('skillId' in journey.next ? journey.next.skillId : null);
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
-  $: upNext = describeNext(journey);
   $: totals = journeyTotals(journey);
   // Estimated endgame Elo from graded positions and challenges, falling back
   // to the onboarding rating as a first guess. Only trusted once both the
@@ -156,6 +166,66 @@
     if (next.kind === 'rating') return { title: 'Endgame Rating Test', level, href: next.href, boss: true, review: false };
     const skill = chapter.skills.find((s) => s.id === next.skillId);
     return skill ? { title: skill.name, level, href: next.href, boss: false, review: next.kind === 'review' } : null;
+  }
+
+  // The rating test redirects here with ?result=<examId> when it finishes.
+  // Held back until the server's progress (which already includes this very
+  // test) has loaded, so the card's number can never disagree with the
+  // dashboard behind it.
+  $: resultRating = resultExam && progressReady ? combinedTestRating(tests)?.rating ?? resultExam.rating : null;
+  $: resultSummary = resultExam && progressReady
+    ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
+    : null;
+  $: if (showResultCard && resultSummary && !resultCardTracked) {
+    resultCardTracked = true;
+    track('result_card_shown', { rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
+    countStep('result_card_shown');
+  }
+  // The dashboard's "Up next" agrees with the card: the same recommended
+  // free lesson, so closing the card can't point somewhere else.
+  $: upNext = resultSummary
+    ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultSummary.recommendedHref, boss: false, review: false }
+    : describeNext(journey);
+
+  async function loadResult(examId: string) {
+    resultExamId = examId;
+    const response = await authedFetch(`/api/levels/exam/${examId}`, { cache: 'no-store' }).catch(() => null);
+    if (!response?.ok) return;
+    const body = await response.json() as { positions: { skillId: string }[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
+    if (!body.finished) return; // an unfinished or unknown session: nothing to show
+    resultExam = { positions: body.positions, results: body.results, rating: body.rating };
+    showResultCard = true;
+  }
+
+  function syncResultParam() {
+    const id = new URLSearchParams(location.search).get('result');
+    if (id && id !== resultExamId) void loadResult(id);
+  }
+
+  function removeResultParam() {
+    const url = new URL(location.href);
+    url.searchParams.delete('result');
+    history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  function closeResultCard() {
+    const tier = resultSummary?.recommendedTier;
+    track('result_card_closed', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
+    countStep('result_card_closed');
+    showResultCard = false;
+    removeResultParam();
+    if (tier) {
+      pickedTier = true;
+      selectedLevel = tier.id;
+      void tick().then(() => document.querySelector('.tier-picker')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }
+
+  function clickResultLesson() {
+    const tier = resultSummary?.recommendedTier;
+    if (tier) void updateJourneyProfile({ startLevel: tier.id, focusLevel: tier.id }, !!$currentUser);
+    track('result_card_lesson_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
+    countStep('result_card_lesson_clicked');
   }
 
   // Reactive so the tabs update when progress finishes loading: a plain
@@ -214,6 +284,7 @@
   afterNavigate(() => {
     const next = isPathView(location.search);
     if (next !== pathView) { pathView = next; landed = false; }
+    syncResultParam();
   });
 
   // In path view the sticky tier bar follows the tier being read.
@@ -291,6 +362,7 @@
   onMount(() => {
     readLocal();
     pathView = isPathView(location.search);
+    syncResultParam();
     const landTimer = window.setTimeout(() => { landTimeout = true; }, 1500);
     showTierHint = localStorage.getItem(TIER_HINT_KEY) !== '1';
     const hash = Number(location.hash.match(/chapter-(\d+)/)?.[1]);
@@ -305,6 +377,21 @@
 
 <svelte:window on:scroll|passive={spyTiers} />
 <svelte:head><title>Chess Endgame Lessons and Rating Test — ConvertChess</title><meta name="description" content="Learn the chess endgames that decide games, move by move, then take the 10-position Endgame Rating Test to find your endgame Elo." /></svelte:head>
+
+{#if showResultCard && resultSummary}
+  <ResultCard
+    rating={resultRating}
+    solved={resultSummary.solved}
+    total={resultSummary.total}
+    gaps={resultSummary.gaps}
+    breakdown={resultSummary.breakdown}
+    lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
+    lessonHref={resultSummary.recommendedHref}
+    on:close={closeResultCard}
+    on:lessonclick={clickResultLesson}
+  />
+{/if}
+
 <Navbar showStreakAndProfile={true} sticky />
 
 <main class="journey">
@@ -420,7 +507,7 @@
   .personal-training{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:28px;align-items:center;margin:0 0 28px;padding:24px 26px;border:1px solid rgba(240,202,97,.3);border-radius:18px;background:radial-gradient(circle at 10% 0,rgba(240,202,97,.09),transparent 42%),#11120f}
   .personal-copy>span{color:#f0ca61;font-size:.68rem;font-weight:900;letter-spacing:.11em;text-transform:uppercase}.personal-copy h2{max-width:680px;margin:6px 0 8px;color:#fff;font-size:clamp(1.35rem,2.6vw,2rem);line-height:1.12;letter-spacing:-.025em}.personal-copy p{max-width:680px;margin:0;color:#a1a1aa;font-size:.9rem;line-height:1.55}.personal-copy a{display:inline-flex;margin-top:14px;color:#f0ca61;font-size:.84rem;font-weight:900;text-decoration:none}.personal-copy a:hover{text-decoration:underline;text-underline-offset:3px}
   .personal-steps{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}.personal-steps li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #2b2c27;border-radius:12px;background:rgba(9,10,8,.65)}.personal-steps b{display:grid;width:25px;height:25px;flex:none;place-items:center;border-radius:50%;background:#2b2515;color:#f0ca61;font-size:.7rem}.personal-steps span{display:flex;min-width:0;flex-direction:column}.personal-steps strong{color:#eeeae3;font-size:.78rem}.personal-steps small{color:#858980;font-size:.66rem}
-  .tier-picker{position:relative;margin:0 0 26px}.tier-swipe-hint{display:none}
+  .tier-picker{position:relative;margin:0 0 26px;scroll-margin-top:74px}.tier-swipe-hint{display:none}
   .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
   .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:#a1a1aa;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
   .tier-tabs button:hover{color:#fff}.tier-tabs button.cleared{color:#7fdc84}.tier-tabs button.selected{background:#44cc44;color:#0a1f0a}
@@ -445,7 +532,7 @@
   .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}.lesson-card.pro-card .card-action{color:#f0ca61}
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:980px){.lesson-grid{grid-template-columns:1fr}.personal-training{grid-template-columns:1fr}.personal-steps{display:grid;grid-template-columns:repeat(3,1fr)}}
-  @media(max-width:640px){.tier-picker.path{top:48px}.tier-block.path{scroll-margin-top:112px}}
+  @media(max-width:640px){.tier-picker{scroll-margin-top:64px}.tier-picker.path{top:48px}.tier-block.path{scroll-margin-top:112px}}
   @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding:24px 0 48px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.continue{flex-wrap:wrap}.continue-cta{width:100%;padding:10px 14px;text-align:center}.product-loop{display:grid;grid-template-columns:1fr;padding:12px 14px;gap:8px;text-align:left}.product-loop>span{width:100%}.product-loop i{display:none}.product-loop small{white-space:normal}.personal-training{padding:18px 16px}.personal-steps{display:flex}.tier-picker{margin:0 -16px 22px}.tier-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 16px 7px;color:#8f9189;font-size:.68rem;font-style:normal;font-weight:750;letter-spacing:.02em}.tier-swipe-hint span{color:#d6d8d1}.tier-swipe-hint i{font-style:normal;color:#555850}.tier-swipe-hint b{color:#65dc70;font-size:.82rem;animation:tier-nudge 1.4s ease-in-out infinite}.tier-picker::before,.tier-picker::after{content:'';position:absolute;z-index:2;bottom:0;width:42px;height:47px;pointer-events:none;opacity:0;transition:opacity .15s}.tier-picker::before{left:0;background:linear-gradient(90deg,#0a0a09 12%,transparent)}.tier-picker::after{right:0;background:linear-gradient(270deg,#0a0a09 12%,transparent)}.tier-picker.canScrollTierLeft::before,.tier-picker.canScrollTierRight::after{opacity:1}.tier-tabs{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px 48px 4px 12px;border-radius:0;border-left:0;border-right:0;scroll-padding-inline:48px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.tier-tabs button{min-height:36px;padding:8px 14px;border:1px solid #30322d;background:#1a1b17;scroll-snap-align:center}.tier-tabs button.selected{border-color:#44cc44;box-shadow:0 0 0 1px rgba(68,204,68,.18)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @keyframes tier-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
   @media(prefers-reduced-motion:reduce){.lesson-card,.continue{transition:none}}

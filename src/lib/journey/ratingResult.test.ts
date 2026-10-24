@@ -1,0 +1,73 @@
+import { describe, expect, it } from 'vitest';
+import type { ExamPositionResult } from '$lib/exam';
+import { summarizeRatingTest } from './ratingResult';
+
+const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
+const fail: ExamPositionResult = { passed: false, reason: 'move_cap', userMoves: 12 };
+
+describe('summarizeRatingTest', () => {
+  it('counts solved out of total from graded positions only', () => {
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'queen-mate' }, { skillId: 'rook-mate' }, { skillId: 'lucena' }],
+      results: [pass, fail, null],
+      rating: 1200,
+    });
+    expect(summary.solved).toBe(1);
+    expect(summary.total).toBe(2);
+  });
+
+  it('names the techniques missed most, harder tier first on a tie, at most two', () => {
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'queen-mate' }, { skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'corresponding-squares' }],
+      results: [fail, fail, fail, fail],
+      rating: 1200,
+    });
+    // queen-mate missed twice outranks the single misses, then the harder
+    // tier (1800 corresponding-squares over 1600 lucena) breaks the tie.
+    expect(summary.gaps).toEqual(['Queen Checkmate', 'Corresponding Squares']);
+  });
+
+  it('builds a breakdown line per technique in first-seen order', () => {
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'lucena' }, { skillId: 'philidor' }, { skillId: 'lucena' }],
+      results: [pass, fail, fail],
+      rating: 1600,
+    });
+    expect(summary.breakdown).toEqual([
+      { name: 'The Lucena Position', tier: '1600', solved: 1, total: 2 },
+      { name: 'The Philidor Defence', tier: '1600', solved: 0, total: 1 },
+    ]);
+  });
+
+  it('recommends the biggest gap that has a free lesson', () => {
+    // pawn-race is the 4th (non-free) skill in the 1200 tier; square is free
+    // (it's first) but wasn't missed, so the gap pawn-race is skipped for a
+    // free skill in the same tier that WAS missed instead, if any — here
+    // only pawn-race was missed, so the tier's first lesson (free) wins.
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'pawn-race' }],
+      results: [fail],
+      rating: 1300,
+    });
+    expect(summary.recommendedTier?.id).toBe(1400);
+    expect(summary.recommendedSkill?.id).toBe('kp-draws');
+    expect(summary.recommendedHref).toBe('/courses/advanced-pawn-endgames/pawn-draws-1/learn');
+  });
+
+  it('recommends the missed skill itself when its lesson is free', () => {
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'opposition' }],
+      results: [fail],
+      rating: 1300,
+    });
+    expect(summary.recommendedSkill?.id).toBe('opposition');
+    expect(summary.recommendedHref).toBe('/courses/pawn-endgame-fundamentals/opposition-white-to-move/learn');
+  });
+
+  it('falls back to the path view with no rating and nothing graded', () => {
+    const summary = summarizeRatingTest({ positions: [], results: [], rating: null });
+    expect(summary.recommendedTier).toBeNull();
+    expect(summary.recommendedSkill).toBeNull();
+    expect(summary.recommendedHref).toBe('/?path=1');
+  });
+});
