@@ -141,7 +141,7 @@
     : selectedChapter?.hasContent
       ? [selectedChapter]
       : [];
-  $: recommendedSkillId = 'skillId' in journey.next ? journey.next.skillId : null;
+  $: recommendedSkillId = resultSummary?.recommendedSkill?.id ?? ('skillId' in journey.next ? journey.next.skillId : null);
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
   $: totals = journeyTotals(journey);
