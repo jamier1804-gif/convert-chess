@@ -1,9 +1,11 @@
 <script lang="ts">
-  // Try Premium's headline feature for free: scan a public Lichess or
-  // Chess.com account (no sign-up, no card) and open the verified report of
-  // endgames that slipped. Uses the no-auth public scan (/api/public-scan).
+  // Premium feature: scan a public Lichess or Chess.com account and open
+  // the verified report of endgames that slipped. Calls the Premium-gated
+  // /api/public-scan via authedFetch — the caller is responsible for only
+  // rendering this card once gameScanAccess() says 'open'.
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
+  import { authedFetch } from '$lib/authedFetch';
 
   /** Where this card sits, for analytics. */
   export let from: string;
@@ -15,6 +17,8 @@
     rate_limited: 'Too many scans from here in the last hour. Try again later.',
     scan_timeout: 'That took too long. Try again in a minute.',
     upstream_busy: 'That chess site is busy right now. Try again in a minute.',
+    sign_in_required: 'Sign in to scan your games.',
+    premium_required: 'Scanning your games is a Premium feature.',
   };
 
   let platform: 'lichess' | 'chesscom' = 'lichess';
@@ -29,7 +33,7 @@
     scanning = true;
     track('game_scan_started', { from, platform });
     try {
-      const response = await fetch('/api/public-scan', {
+      const response = await authedFetch('/api/public-scan', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ platform, username: name }),
@@ -56,7 +60,7 @@
   <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your username" disabled={scanning} />
   <button class="go" type="submit" disabled={scanning || !username.trim()}>{scanning ? 'Scanning your recent games…' : 'Scan my games'}{#if !scanning}&nbsp;→{/if}</button>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
-  <p class="note">Free, no sign-up, no card. Only public games are read.</p>
+  <p class="note">Only public games are read.</p>
 </form>
 
 <style>

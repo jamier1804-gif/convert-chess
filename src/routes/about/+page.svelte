@@ -12,10 +12,10 @@
 <main class="about">
   <p class="eyebrow">About ConvertChess</p>
   <h1>Stop throwing away won games.</h1>
-  <p>ConvertChess is a practical chess endgame trainer. Enter your public Lichess or Chess.com username to see exactly verifiable endgames you could have won, and discover the decisions that made the difference.</p>
+  <p>ConvertChess is a practical chess endgame trainer. Premium members can scan their public Lichess or Chess.com games to see exactly verifiable endgames they could have won, and discover the decisions that made the difference.</p>
   <p>Then train with interactive endgame lessons and the five Arcade games: Safe or Blunder, Mate Rush, Convert It, Hold the Draw and Endgame Puzzle Rush.</p>
-  <p>You can scan public games and try the Arcade without a credit card. Premium unlocks every lesson, unlimited runs and ongoing personal-game training.</p>
-  <a class="cta" href="/">Scan my public games →</a>
+  <p>You can try the Arcade without a credit card. Premium unlocks every lesson, unlimited runs, and scanning your own public games for the endgames you let slip.</p>
+  <a class="cta" href="/pricing">See Premium →</a>
 </main>
 <Footer />
 

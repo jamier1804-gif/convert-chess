@@ -4,17 +4,26 @@ import { USERNAME_RE } from '$lib/import';
 import type { Platform } from '$lib/import/types';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { createPublicScan } from '$lib/server/publicScan';
+import { getUserFromRequest } from '$lib/server/auth';
+import { getEffectiveTier } from '$lib/server/quotas';
 
 // Leave a margin for the browser's 43-second deadline and hosting proxies.
 // A scan MUST return a response or a retry message, not spin for minutes.
 const PUBLIC_SCAN_TIMEOUT_MS = 35_000;
 
-export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+// Premium-only. Checked before any body parsing beyond auth, and before the
+// rate-limit counter is touched, so a signed-out or Free caller never costs
+// a Premium user's allowance or triggers scan work.
+export const POST: RequestHandler = async ({ request }) => {
+  const user = await getUserFromRequest(request);
+  if (!user) return json({ error: 'sign_in_required' }, { status: 401 });
+  if ((await getEffectiveTier(user.id)) !== 'premium') return json({ error: 'premium_required' }, { status: 403 });
+
   const body = await request.json().catch(() => null);
   const username = typeof body?.username === 'string' ? body.username.trim() : '';
   const platform: Platform | null = body?.platform === 'lichess' || body?.platform === 'chesscom' ? body.platform : null;
   if (!platform || !USERNAME_RE.test(username)) return json({ error: 'invalid_username' }, { status: 400 });
-  if (!checkRateLimit(`public-scan:${getClientAddress()}`, 4, 60 * 60 * 1000)) {
+  if (!checkRateLimit(`public-scan:${user.id}`, 4, 60 * 60 * 1000)) {
     return json({ error: 'rate_limited' }, { status: 429 });
   }
 

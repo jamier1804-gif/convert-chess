@@ -6,9 +6,11 @@
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
+  import GameScanCard from '$lib/components/GameScanCard.svelte';
   import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
+  import { gameScanAccess } from '$lib/gameScanAccess';
   import { onMount } from 'svelte';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
@@ -50,6 +52,14 @@
 
 
   $: playedCards = gameCards.filter((g) => g.played);
+
+  // ── GAME SCAN ACCESS (Premium-only) ──────────────────────────────────────
+  $: scanAccess = gameScanAccess({
+    authLoading: $authLoading,
+    signedIn: !!$currentUser,
+    tierLoaded: $tierState.loaded,
+    isPremium: $isPremium,
+  });
 
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
@@ -434,6 +444,31 @@
         </section>
       </div>
 
+      <!-- ── SCAN YOUR GAMES (Premium) ─────────────────────────────────────────
+           'loading' renders nothing so Premium members don't see the locked
+           card flash before their tier resolves. -->
+      {#if scanAccess !== 'loading'}
+        <section class="scan-section card" class:locked={scanAccess === 'locked'}>
+          {#if scanAccess === 'open'}
+            <div class="scan-head">
+              <h2 class="scan-title">Scan your games</h2>
+              <p class="scan-sub">Find the endgames you let slip in your public games.</p>
+            </div>
+            <GameScanCard from="profile" />
+          {:else}
+            <div class="scan-locked-row">
+              <h2 class="scan-title">Scan your games</h2>
+              <span class="scan-premium-badge">
+                <svg class="scan-lock-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10" width="13" height="10" rx="2.2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path><circle cx="12" cy="15" r="1"></circle></svg>
+                Premium
+              </span>
+            </div>
+            <p class="scan-sub">Find the endgames you let slip in your games.</p>
+            <a class="scan-upgrade-btn" href="/pricing?from=profile-scan">Unlock with Premium →</a>
+          {/if}
+        </section>
+      {/if}
+
     <!-- ── ENDGAME ELO ─────────────────────────────────────────────────────── -->
     <EloProgressSection />
 
@@ -560,6 +595,36 @@
     border-radius: 20px;
     padding: 32px;
   }
+
+  /* ── SCAN YOUR GAMES ─────────────────────────────────────────────────────── */
+  .scan-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+    gap: 14px;
+  }
+  .scan-head { display: flex; flex-direction: column; gap: 2px; }
+  .scan-title { margin: 0; font-size: 1.15rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
+  .scan-sub { margin: 0; color: #85827a; font-size: 0.85rem; }
+  .scan-section.locked { padding: 24px 28px; gap: 10px; }
+  .scan-locked-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .scan-premium-badge {
+    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+    background: rgba(68,204,68,0.12); color: #65f58c;
+    border: 1px solid rgba(68,204,68,0.3);
+    border-radius: 999px; padding: 3px 10px;
+    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .scan-lock-glyph { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .scan-upgrade-btn {
+    display: inline-block; align-self: flex-start; white-space: nowrap;
+    background: #44cc44; color: #0a0a09;
+    border-radius: 10px; padding: 11px 20px;
+    font-size: 0.9rem; font-weight: 800; text-decoration: none;
+    transition: background 120ms;
+  }
+  .scan-upgrade-btn:hover { background: #5ad95a; }
 
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
@@ -910,6 +975,7 @@
     .piece-toggle { flex-wrap: wrap; }
     .privacy-setting { flex-direction: column; }
     .privacy-toggle { align-self: flex-start; }
+    .scan-section.locked { padding: 18px 18px; }
   }
 
 </style>

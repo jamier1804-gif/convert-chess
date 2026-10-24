@@ -66,14 +66,6 @@
     goto('/pricing');
   }
 
-  // Premium's headline feature, tried before any card: the free public scan
-  // on the pricing page.
-  function tryOwnGames() {
-    track('paywall_try_own_games_clicked', { endpoint: payload?.endpoint ?? null });
-    dismissPaywall();
-    goto('/pricing#personal-training');
-  }
-
   function exploreFreeModes() {
     dismissPaywall();
     goto('/arcade');
@@ -112,7 +104,6 @@
           <button class="pw-cta" onclick={viewPremiumPlans}>Start my 7-day free trial →</button>
           <p class="pw-fineprint">{displayedPrice} after your trial.</p>
           <p class="pw-disclosure">No payment today. Card required; cancel before the trial ends to avoid a charge.</p>
-          <button class="pw-try" onclick={tryOwnGames}>See it on your own games first, free →</button>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}
@@ -257,5 +248,4 @@
     .pw-features li + li { margin-top: 5px; }
     .pw-cta { padding: 13px 10px; }
   }
-  .pw-try { display: block; margin: 10px auto 0; padding: 4px; border: 0; background: none; color: #b9c9a7; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 </style>

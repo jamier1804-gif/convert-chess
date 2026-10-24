@@ -1,6 +1,5 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import GameScanCard from '$lib/components/GameScanCard.svelte';
   import { page } from '$app/state';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
@@ -95,6 +94,7 @@
     'Every lesson, up to 2000+, including new ones as they come out',
     'Unlimited Endgame Rating Tests and Mastery Tests',
     'Unlimited runs in all five Arcade games',
+    'Scan your own Lichess or Chess.com games for missed wins',
     'Endgames you let slip in your own games, rescanned every 3 days, as rounds to win back',
     'Cancel anytime — no charge in the first 7 days',
   ];
@@ -223,10 +223,6 @@
       <li><span>2</span><div><strong>We find the turning point</strong><small>The position where the result changed</small></div></li>
       <li><span>3</span><div><strong>Play it again</strong><small>Convert the win or hold the draw</small></div></li>
     </ol>
-    <div class="preview-try">
-      <strong>See it on your own games first</strong>
-      <GameScanCard from="pricing" />
-    </div>
   </section>
 
   <section class="compare">
@@ -396,8 +392,6 @@
   .preview-copy .preview-note {
     margin-top: 12px; color: #77776f; font-size: 0.78rem;
   }
-  .preview-try { display: flex; flex-direction: column; gap: 10px; grid-column: 1 / -1; margin-top: 6px; padding: 16px; border: 1px solid rgba(98,219,132,.35); border-radius: 14px; background: #122018; }
-  .preview-try strong { color: #f5f3ee; font-size: 1rem; }
   .preview-steps {
     list-style: none; margin: 0; padding: 0; display: grid; gap: 10px;
   }
