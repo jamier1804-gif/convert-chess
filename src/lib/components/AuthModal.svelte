@@ -28,6 +28,7 @@
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
+    if ($authPromptReason === 'free-sample') return 'Get your free endgame';
     return 'Save your progress';
   };
 
@@ -53,6 +54,9 @@
     }
     if ($authPromptReason === 'premium-trial') {
       return 'Choose Google or email, then we’ll return you here and continue securely to checkout. You won’t be charged until day 8.';
+    }
+    if ($authPromptReason === 'free-sample') {
+      return 'Create a free account, then enter your Lichess or Chess.com username. No card required.';
     }
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };

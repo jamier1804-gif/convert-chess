@@ -8,9 +8,13 @@
   import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
   import GameScanCard from '$lib/components/GameScanCard.svelte';
   import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
-  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
+  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
-  import { gameScanAccess } from '$lib/gameScanAccess';
+  import { profileScanState } from '$lib/profileScanState';
+  import { fetchMyGamesState, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
+  import type { MyGames } from '$lib/myGames/types';
+  import { USERNAME_RE, type PackSpeed } from '$lib/import';
+  import { track } from '$lib/analytics';
   import { onMount } from 'svelte';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
@@ -53,13 +57,108 @@
 
   $: playedCards = gameCards.filter((g) => g.played);
 
-  // ── GAME SCAN ACCESS (Premium-only) ──────────────────────────────────────
-  $: scanAccess = gameScanAccess({
+  // ── SCAN YOUR GAMES: Premium full scan, or Free's one sample ─────────────
+  // my-games state is only needed for signed-in non-Premium users (Premium
+  // renders the existing GameScanCard, which manages its own state).
+  let myGames: MyGames | null = null;
+  let myGamesCanScan = false;
+  let myGamesAdditional = 0;
+  let myGamesLoaded = false;
+  let myGamesLoadedFor: string | null = null;
+
+  async function loadMyGames() {
+    const state = await fetchMyGamesState();
+    myGames = state.games;
+    myGamesCanScan = state.canScan;
+    myGamesAdditional = state.additionalCount;
+    myGamesLoaded = true;
+  }
+
+  $: if ($currentUser && $tierState.loaded && !$isPremium && myGamesLoadedFor !== $currentUser.id) {
+    myGamesLoadedFor = $currentUser.id;
+    void loadMyGames();
+  }
+  $: if (!$currentUser && myGamesLoadedFor !== null) {
+    myGamesLoadedFor = null;
+    myGamesLoaded = false;
+    myGames = null;
+  }
+
+  $: scanState = profileScanState({
     authLoading: $authLoading,
     signedIn: !!$currentUser,
     tierLoaded: $tierState.loaded,
     isPremium: $isPremium,
+    myGamesLoaded,
+    canScan: myGamesCanScan,
+    hasSample: !!myGames?.positions?.length,
   });
+
+  $: samplePosition = myGames?.positions?.[0] ?? null;
+  $: sampleHref = samplePosition?.kind === 'hold' ? '/hold-the-draw' : '/convert-it';
+  $: sampleLabel = samplePosition
+    ? `${samplePosition.meta.opponent ? `vs ${samplePosition.meta.opponent}` : 'Imported game'}${samplePosition.meta.speed ? ` · ${titleCase(samplePosition.meta.speed)}` : ''}`
+    : '';
+
+  function titleCase(value: string): string {
+    return value ? value[0].toUpperCase() + value.slice(1) : value;
+  }
+
+  const FREE_SAMPLE_SPEEDS: PackSpeed[] = ['blitz', 'rapid'];
+
+  const SCAN_ERRORS: Record<ScanError['code'], string> = {
+    user_not_found: 'We couldn’t find that account. Check the spelling and the site.',
+    rate_limited: 'Too many scans just now. Try again in a few minutes.',
+    fetch_failed: 'We couldn’t reach the site to fetch your games. Try again in a moment.',
+    save_failed: 'The scan finished but couldn’t be saved. Try again.',
+    premium_required: 'Scanning your games is part of Premium.',
+  };
+
+  let scanPlatform: 'lichess' | 'chesscom' = 'lichess';
+  let scanUsername = '';
+  let scanning = false;
+  let scanStage: ScanStage = 'games';
+  let scanDone = 0;
+  let scanTotal = 0;
+  let scanFormError = '';
+  let scanFoundZero = false;
+
+  $: scanStageLabel = scanStage === 'games'
+    ? 'Checking your games…'
+    : scanStage === 'scan'
+      ? `Checking your games… ${scanDone} / ${scanTotal}`
+      : 'Saving…';
+  $: scanPct = scanStage === 'scan' && scanTotal ? Math.round((scanDone / scanTotal) * 100) : scanStage === 'save' ? 100 : 4;
+
+  function startFreeSampleSignIn() {
+    track('profile_free_sample_clicked', { state: 'guest' });
+    setAuthReturnPath('/profile');
+    showSignInModal('free-sample');
+  }
+
+  async function startFreeScan() {
+    const name = scanUsername.trim();
+    if (!USERNAME_RE.test(name)) { scanFormError = 'That doesn’t look like a username.'; return; }
+    scanFormError = '';
+    scanFoundZero = false;
+    scanning = true;
+    scanStage = 'games';
+    track('my_games_scan_started', { platform: scanPlatform, from: 'profile' });
+    try {
+      const result = await scanMyGames(
+        { platform: scanPlatform, username: name, speeds: FREE_SAMPLE_SPEEDS },
+        myGames,
+        (s, done = 0, total = 0) => { scanStage = s; scanDone = done; scanTotal = total; },
+      );
+      track('my_games_scan_finished', { found: result.found, endgames: result.endgames, from: 'profile' });
+      await loadMyGames();
+      if (!myGames?.positions?.length) scanFoundZero = true;
+    } catch (e) {
+      scanFormError = e instanceof ScanError ? SCAN_ERRORS[e.code] : 'Something went wrong during the scan. Try again.';
+    } finally {
+      scanning = false;
+    }
+  }
 
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
@@ -444,27 +543,73 @@
         </section>
       </div>
 
-      <!-- ── SCAN YOUR GAMES (Premium) ─────────────────────────────────────────
-           'loading' renders nothing so Premium members don't see the locked
-           card flash before their tier resolves. -->
-      {#if scanAccess !== 'loading'}
-        <section class="scan-section card" class:locked={scanAccess === 'locked'}>
-          {#if scanAccess === 'open'}
+      <!-- ── SCAN YOUR GAMES ──────────────────────────────────────────────────
+           'loading' renders nothing so members don't see the wrong state
+           flash before auth/tier/my-games resolve. Premium keeps the full
+           scan (GameScanCard); Free is steered through the one free sample. -->
+      {#if scanState !== 'loading'}
+        <section class="scan-section card">
+          {#if scanState === 'premium'}
             <div class="scan-head">
               <h2 class="scan-title">Scan your games</h2>
               <p class="scan-sub">Find the endgames you let slip in your public games.</p>
             </div>
             <GameScanCard from="profile" />
-          {:else}
-            <div class="scan-locked-row">
+          {:else if scanState === 'guest'}
+            <div class="scan-head">
               <h2 class="scan-title">Scan your games</h2>
-              <span class="scan-premium-badge">
-                <svg class="scan-lock-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10" width="13" height="10" rx="2.2"></rect><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path><circle cx="12" cy="15" r="1"></circle></svg>
-                Premium
-              </span>
+              <p class="scan-sub">Free account: 1 real endgame you let slip, from your own games.</p>
             </div>
-            <p class="scan-sub">Find the endgames you let slip in your games.</p>
-            <a class="scan-upgrade-btn" href="/pricing?from=profile-scan">Unlock with Premium →</a>
+            <button class="scan-upgrade-btn" on:click={startFreeSampleSignIn}>Get my free endgame →</button>
+          {:else if scanState === 'free-get-sample'}
+            <div class="scan-head">
+              <h2 class="scan-title">Scan your games</h2>
+              <p class="scan-sub">Enter your username. We’ll find 1 endgame you let slip — free.</p>
+            </div>
+            {#if scanning}
+              <div class="scan-progress" aria-live="polite">
+                <div class="scan-bar"><span style="width: {scanPct}%"></span></div>
+                <p class="scan-stage">{scanStageLabel}</p>
+              </div>
+            {:else}
+              <form class="scan-form" on:submit|preventDefault={startFreeScan}>
+                <div class="scan-row">
+                  <div class="scan-seg" role="radiogroup" aria-label="Chess site">
+                    <button type="button" role="radio" aria-checked={scanPlatform === 'lichess'} class:active={scanPlatform === 'lichess'} on:click={() => (scanPlatform = 'lichess')}>Lichess</button>
+                    <button type="button" role="radio" aria-checked={scanPlatform === 'chesscom'} class:active={scanPlatform === 'chesscom'} on:click={() => (scanPlatform = 'chesscom')}>Chess.com</button>
+                  </div>
+                  <input
+                    class="scan-input"
+                    type="text"
+                    aria-label={scanPlatform === 'lichess' ? 'Lichess username' : 'Chess.com username'}
+                    placeholder="Your username"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    bind:value={scanUsername}
+                  />
+                </div>
+                <button class="scan-upgrade-btn" type="submit">Get my free endgame →</button>
+              </form>
+              {#if scanFoundZero}<p class="scan-note">No slipped endgame in your recent games yet. Try again after a few more games.</p>{/if}
+            {/if}
+            {#if scanFormError}<p class="scan-error">{scanFormError}</p>{/if}
+          {:else if scanState === 'free-has-sample'}
+            <div class="scan-head">
+              <h2 class="scan-title">Scan your games</h2>
+              <p class="scan-sub">
+                Your free endgame:
+                <a class="scan-sample-link" href={sampleHref} on:click={() => track('profile_free_sample_clicked', { state: 'play' })}>{sampleLabel} · Play it →</a>
+              </p>
+              {#if myGamesAdditional > 0}<p class="scan-more">+{myGamesAdditional} more found</p>{/if}
+            </div>
+            <a class="scan-upgrade-btn" href="/pricing?from=profile-scan" on:click={() => track('profile_free_sample_clicked', { state: 'upgrade' })}>Unlock all your missed endgames with Premium →</a>
+          {:else if scanState === 'free-used'}
+            <div class="scan-head">
+              <h2 class="scan-title">Scan your games</h2>
+              <p class="scan-sub">Find the endgames you let slip in your games.</p>
+            </div>
+            <a class="scan-upgrade-btn" href="/pricing?from=profile-scan" on:click={() => track('profile_free_sample_clicked', { state: 'upgrade' })}>Unlock all your missed endgames with Premium →</a>
           {/if}
         </section>
       {/if}
@@ -607,24 +752,40 @@
   .scan-head { display: flex; flex-direction: column; gap: 2px; }
   .scan-title { margin: 0; font-size: 1.15rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
   .scan-sub { margin: 0; color: #85827a; font-size: 0.85rem; }
-  .scan-section.locked { padding: 24px 28px; gap: 10px; }
-  .scan-locked-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .scan-premium-badge {
-    display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-    background: rgba(68,204,68,0.12); color: #65f58c;
-    border: 1px solid rgba(68,204,68,0.3);
-    border-radius: 999px; padding: 3px 10px;
-    font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-  }
-  .scan-lock-glyph { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .scan-more { margin: 2px 0 0; color: #65f58c; font-size: 0.76rem; font-weight: 700; }
+  .scan-sample-link { color: #65f58c; font-weight: 700; text-decoration: none; }
+  .scan-sample-link:hover { text-decoration: underline; }
   .scan-upgrade-btn {
     display: inline-block; align-self: flex-start; white-space: nowrap;
-    background: #44cc44; color: #0a0a09;
+    background: #44cc44; color: #0a0a09; border: none;
     border-radius: 10px; padding: 11px 20px;
-    font-size: 0.9rem; font-weight: 800; text-decoration: none;
-    transition: background 120ms;
+    font: inherit; font-size: 0.9rem; font-weight: 800; text-decoration: none;
+    cursor: pointer; transition: background 120ms;
   }
   .scan-upgrade-btn:hover { background: #5ad95a; }
+
+  /* Free sample form (platform toggle + username) */
+  .scan-form { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .scan-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; }
+  .scan-seg { display: inline-flex; flex-shrink: 0; background: #1a1917; border: 1px solid #2a2928; border-radius: 10px; padding: 3px; }
+  .scan-seg button {
+    border: none; background: none; color: #9a978f; font: inherit; font-size: 0.85rem; font-weight: 800;
+    padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .scan-seg button.active { background: #2c2a26; color: #f2f0ec; }
+  .scan-input {
+    flex: 1 1 160px; min-width: 0; box-sizing: border-box; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #2a2928; background: #1a1917; color: #f2f0ec; font: inherit; font-size: 0.95rem;
+  }
+  .scan-input:focus { outline: none; border-color: #44cc44; }
+  .scan-note { margin: 0; color: #77746d; font-size: 0.78rem; line-height: 1.4; }
+  .scan-error { margin: 0; color: #f87171; font-size: 0.85rem; }
+
+  /* Scanning progress */
+  .scan-progress { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .scan-bar { height: 8px; border-radius: 999px; background: #1f1e1b; overflow: hidden; }
+  .scan-bar span { display: block; height: 100%; background: #57e07c; transition: width 0.3s ease; }
+  .scan-stage { margin: 0; color: #d8d5cd; font-size: 0.85rem; }
 
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
@@ -975,7 +1136,10 @@
     .piece-toggle { flex-wrap: wrap; }
     .privacy-setting { flex-direction: column; }
     .privacy-toggle { align-self: flex-start; }
-    .scan-section.locked { padding: 18px 18px; }
+    .scan-row { flex-direction: column; align-items: stretch; }
+    .scan-seg { align-self: stretch; justify-content: center; }
+    .scan-upgrade-btn { align-self: stretch; text-align: center; white-space: normal; line-height: 1.3; }
+    .scan-input { flex: 0 1 auto; }
   }
 
 </style>
