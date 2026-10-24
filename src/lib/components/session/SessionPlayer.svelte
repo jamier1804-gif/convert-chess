@@ -87,7 +87,7 @@
     rook_won: 'Their rook is gone and the win is safe.',
     pawn_won: 'Their pawn is gone and the win is safe.',
     held: `You held the draw for ${DRAW_HOLD_MOVES} moves.`,
-    theoretical_draw: 'Held: nothing left that can win, so it’s a dead draw.',
+    theoretical_draw: 'Held: they can’t win from here. It’s a dead draw.',
   };
 
   function showPosition(fen: string) {

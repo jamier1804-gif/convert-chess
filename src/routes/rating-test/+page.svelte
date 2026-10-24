@@ -20,7 +20,7 @@
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { RATING_TEST_SIZE, TEST_PRIOR, rateTest, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
+  import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
   import { journeyPathHref } from '$lib/journey/pathView';
   import { LEVELS, levelById, skillById } from '$lib/levels';
   import { FREE_LESSONS_PER_TIER } from '$lib/courses/entitlements';
@@ -201,7 +201,7 @@
   // and a nudge near the end.
   $: gradedItems = positions.flatMap((position, i) => results[i] ? [{ skillId: position.skillId, passed: !!results[i]?.passed }] : []);
   $: gradedNote = gradedItems.length === Math.ceil(RATING_TEST_SIZE / 2)
-    ? `Halfway there. Your endgame Elo so far: ≈${ratingLabel(rateTest(gradedItems, TEST_PRIOR).rating)}. ${RATING_TEST_SIZE - gradedItems.length} more positions make it accurate.`
+    ? `Halfway there. ${RATING_TEST_SIZE - gradedItems.length} to go.`
     : gradedItems.length === RATING_TEST_SIZE - 2 ? 'Two to go.' : null;
   async function startJourney() {
     if (recommendedTier) {
@@ -310,7 +310,7 @@
           <!-- Where the number came from, for anyone who wants it; closed by
                default so the screen stays one number and one button. -->
           <details class="breakdown">
-            <summary>See your {rows.length} positions</summary>
+            <summary>See your results by technique</summary>
             <ul>
               {#each breakdown as item (item.name)}
                 <li><span class="mark" class:ok={item.solved === item.total}>{item.solved === item.total ? '✓' : '✗'}</span>{item.name}<small>{item.tier} Elo{item.total > 1 ? ` · ${item.solved} of ${item.total}` : ''}</small></li>

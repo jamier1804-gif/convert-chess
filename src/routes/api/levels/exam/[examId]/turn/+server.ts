@@ -52,7 +52,11 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   // on the server (vs. network or the page).
   const started = performance.now();
   const response = await withExamLock(params.examId, () => takeTurn(body, index, moves as string[], params.examId, request, cookies));
-  response.headers.set('Server-Timing', `turn;dur=${Math.round(performance.now() - started)}`);
+  const duration = Math.round(performance.now() - started);
+  response.headers.set('Server-Timing', `turn;dur=${duration}`);
+  // A slow turn is what players see as "Checking your move…" or
+  // "Reconnecting…"; leave a trace in the logs to find out why.
+  if (duration > 2500) console.warn(`[levels] slow turn: ${duration}ms exam=${params.examId} status=${response.status} rss=${Math.round(process.memoryUsage().rss / 1048576)}MB`);
   return response;
 };
 
