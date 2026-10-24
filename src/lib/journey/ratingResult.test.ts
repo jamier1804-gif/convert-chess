@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { summarizeRatingTest } from './ratingResult';
+import { summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
 const fail: ExamPositionResult = { passed: false, reason: 'move_cap', userMoves: 12 };
+
+describe('tierLabelToNumber', () => {
+  it('reads the leading digits of a tier label, treating "2000+" as 2000', () => {
+    expect(tierLabelToNumber('2000+')).toBe(2000);
+    expect(tierLabelToNumber('1800')).toBe(1800);
+    expect(tierLabelToNumber('')).toBe(0);
+  });
+});
 
 describe('summarizeRatingTest', () => {
   it('counts solved out of total from graded positions only', () => {
@@ -69,5 +77,27 @@ describe('summarizeRatingTest', () => {
     expect(summary.recommendedTier).toBeNull();
     expect(summary.recommendedSkill).toBeNull();
     expect(summary.recommendedHref).toBe('/?path=1');
+  });
+
+  it('keeps the top tier (2000+) in the gaps instead of sorting it as the easiest', () => {
+    // A real guest shape: corresponding-squares missed twice outranks the
+    // single misses, then the 2000+ vancura tier must beat the 1600
+    // philidor tier on the tie — not fall to the bottom as tier 0.
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'vancura' }, { skillId: 'corresponding-squares' }, { skillId: 'corresponding-squares' }, { skillId: 'philidor' }],
+      results: [fail, fail, fail, fail],
+      rating: 1600,
+    });
+    expect(summary.gaps).toEqual(['Corresponding Squares', 'The Vancura and Short-Side Defence']);
+    expect(summary.recommendedSkill?.id).toBe('corresponding-squares');
+  });
+
+  it('breaks a pure tie (one miss each) in favor of the harder 2000+ tier', () => {
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'philidor' }, { skillId: 'vancura' }],
+      results: [fail, fail],
+      rating: 1600,
+    });
+    expect(summary.gaps[0]).toBe('The Vancura and Short-Side Defence');
   });
 });
