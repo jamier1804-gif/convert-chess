@@ -359,6 +359,10 @@
     moves = played;
     statusText = 'Checking your move…';
     const reply = await requestTurn({ index, moves: played });
+    // null = this request was cancelled on purpose (e.g. Give up pressed while
+    // the reply was pending); the newer request handles the outcome. Treating
+    // it as an error showed "The test stopped working".
+    if (reply === null) return;
     if (positions[index] !== position || phase !== 'playing') return;
     if (reply?.error === 400) {
       moves = played.slice(0, -1);
@@ -556,6 +560,9 @@
   .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
   .review-controls{display:flex;flex-direction:column;gap:10px}
+  /* The bottom button (Give up / Next position) sits at the panel's foot, so
+     the move review loading in above it can't shift it under the cursor. */
+  .panel>.primary,.panel>.secondary{margin-top:auto}
   .watch-short{display:none}
   .move-list{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;max-height:150px;overflow-y:auto}
   .ply{padding:5px 8px;border:1px solid #34312b;border-radius:8px;background:#1d1c18;color:#8f8b84;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}

@@ -55,7 +55,7 @@
       <summary>See your results by technique</summary>
       <ul>
         {#each breakdown as item (item.name)}
-          <li><span class="mark" class:ok={item.solved === item.total}>{item.solved === item.total ? '✓' : '✗'}</span>{item.name}<small>{item.tier} Elo{item.total > 1 ? ` · ${item.solved} of ${item.total}` : ''}</small></li>
+          <li><span class="mark" class:ok={item.solved === item.total}>{item.solved === item.total ? '✓' : '✗'}</span>{item.name}<small>{item.tier} level{item.total > 1 ? ` · ${item.solved} of ${item.total}` : ''}</small></li>
         {/each}
       </ul>
     </details>
