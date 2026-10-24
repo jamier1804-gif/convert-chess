@@ -384,6 +384,7 @@
     solved={resultSummary.solved}
     total={resultSummary.total}
     gaps={resultSummary.gaps}
+    gapNote={resultSummary.gapNote}
     breakdown={resultSummary.breakdown}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     lessonHref={resultSummary.recommendedHref}

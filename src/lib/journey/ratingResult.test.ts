@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { gapNoteFor, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
 const fail: ExamPositionResult = { passed: false, reason: 'move_cap', userMoves: 12 };
@@ -99,5 +100,28 @@ describe('summarizeRatingTest', () => {
       rating: 1600,
     });
     expect(summary.gaps[0]).toBe('The Vancura and Short-Side Defence');
+  });
+});
+
+describe('gapNoteFor', () => {
+  const rook = skillById('rook-mate')!.skill;
+  const positions = [{ skillId: 'rook-mate' }, { skillId: 'rook-mate' }, { skillId: 'queen-mate' }];
+  const miss = (reason: string) => ({ passed: false, reason, userMoves: 10 }) as never;
+
+  it('says the win was there but not finished, for running out of moves or repeating', () => {
+    expect(gapNoteFor(rook, positions, [miss('move_cap'), miss('repetition'), miss('result_changed')])).toBe(
+      'You had Rook Checkmate won but didn’t finish it in time. The free lesson shows the quick way.',
+    );
+  });
+
+  it('names stalemate and a slipped result', () => {
+    expect(gapNoteFor(rook, positions, [miss('stalemate'), null, null])).toContain('but stalemated');
+    expect(gapNoteFor(rook, positions, [miss('result_changed'), null, null])).toBe('One move let Rook Checkmate slip. The free lesson shows the safe way.');
+  });
+
+  it('says nothing when the technique was only given up or not missed', () => {
+    expect(gapNoteFor(rook, positions, [miss('resigned'), null, null])).toBeNull();
+    expect(gapNoteFor(rook, positions, [{ passed: true, reason: 'checkmate', userMoves: 8 } as never, null, null])).toBeNull();
+    expect(gapNoteFor(null, positions, [miss('move_cap'), null, null])).toBeNull();
   });
 });

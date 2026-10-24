@@ -5,12 +5,14 @@
   // shared calculations (also used by the rating-test page itself).
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { ratingLabel } from '$lib/journey/rating';
-  import type { RatingTestBreakdownItem } from '$lib/journey/ratingResult';
+  import { CONTEXT_BELOW_RATING, CONTEXT_LINE, type RatingTestBreakdownItem } from '$lib/journey/ratingResult';
 
   export let rating: number | null;
   export let solved: number;
   export let total: number;
   export let gaps: string[] = [];
+  /** Why the recommended technique was missed, if the test shows it. */
+  export let gapNote: string | null = null;
   export let breakdown: RatingTestBreakdownItem[] = [];
   export let lessonLabel: string;
   export let lessonHref: string;
@@ -39,8 +41,13 @@
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Result'}</h2>
   <p>{solved} of {total} solved</p>
-  {#if gaps.length}
+  {#if gapNote}
+    <p class="result-line">{gapNote}</p>
+  {:else if gaps.length}
     <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
+  {/if}
+  {#if rating !== null && rating < CONTEXT_BELOW_RATING}
+    <p class="context">{CONTEXT_LINE}</p>
   {/if}
   <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start my free {lessonLabel} lesson&nbsp;→</a>
   {#if breakdown.length}
@@ -71,6 +78,7 @@
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .result-line { font-size: .95rem; }
   .result-line strong { color: #f5f3ee; }
+  .context { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; }
   .close { position: absolute; top: 14px; right: 14px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #8f8b84; font-size: 1.1rem; cursor: pointer; }
   .close:hover { background: #24231f; color: #eeeae3; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; }

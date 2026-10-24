@@ -32,7 +32,19 @@ export interface RatingTestSummary {
   recommendedSkill: LevelSkill | null;
   /** Always a free lesson (or the path view, if nothing graded yet). */
   recommendedHref: string;
+  /**
+   * Why the recommended technique was missed, when the test shows it, e.g.
+   * "You had Rook Checkmate won but didn't finish it in time." Low scorers
+   * mostly had the win and didn't finish, so saying so frames the lesson as
+   * the fix for something they nearly did, not a basic they don't know.
+   */
+  gapNote: string | null;
 }
+
+/** Below this, the result card adds one honest line of context. */
+export const CONTEXT_BELOW_RATING = 1400;
+/** True from the finished tests (bot runs excluded): 51% under 1400 on 24 Oct 2026. */
+export const CONTEXT_LINE = 'About half of players score under 1400. The points are in a few techniques.';
 
 /** `courseId:lessonId` for every lesson a free account can open. */
 const freeLessonKeysByTier = new Set(
@@ -98,6 +110,28 @@ function recommendedLesson(rating: number | null, gapSkills: readonly string[]):
   return { tier, skill, href };
 }
 
+/** The reason line for the recommended skill's misses; null when nothing clear (e.g. only given up). */
+export function gapNoteFor(
+  skill: LevelSkill | null,
+  positions: readonly { skillId: string }[],
+  results: readonly (ExamPositionResult | null | undefined)[],
+): string | null {
+  if (!skill) return null;
+  let unfinished = 0, stalemate = 0, slipped = 0;
+  positions.forEach((position, i) => {
+    const result = results[i];
+    if (!result || result.passed || position.skillId !== skill.id) return;
+    if (result.reason === 'move_cap' || result.reason === 'repetition') unfinished += 1;
+    else if (result.reason === 'stalemate') stalemate += 1;
+    else if (result.reason === 'result_changed') slipped += 1;
+  });
+  const top = Math.max(unfinished, stalemate, slipped);
+  if (top === 0) return null;
+  if (unfinished === top) return `You had ${skill.name} won but didn’t finish it in time. The free lesson shows the quick way.`;
+  if (stalemate === top) return `You had ${skill.name} won but stalemated. The free lesson shows how to avoid it.`;
+  return `One move let ${skill.name} slip. The free lesson shows the safe way.`;
+}
+
 export function summarizeRatingTest(params: {
   positions: readonly { skillId: string }[];
   results: readonly (ExamPositionResult | null | undefined)[];
@@ -115,5 +149,6 @@ export function summarizeRatingTest(params: {
     recommendedTier: tier,
     recommendedSkill: skill,
     recommendedHref: href,
+    gapNote: gapNoteFor(skill, params.positions, params.results),
   };
 }
