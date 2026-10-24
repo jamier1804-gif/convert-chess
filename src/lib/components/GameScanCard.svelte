@@ -4,6 +4,7 @@
   // endgames that slipped. Uses the no-auth public scan (/api/public-scan).
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
+  import { markScanned } from '$lib/gameScanStatus';
 
   /** Where this card sits, for analytics. */
   export let from: string;
@@ -37,6 +38,7 @@
       const body = await response.json().catch(() => null);
       if (response.ok && body?.url) {
         track('game_scan_completed', { from, platform });
+        markScanned();
         await goto(body.url);
         return;
       }

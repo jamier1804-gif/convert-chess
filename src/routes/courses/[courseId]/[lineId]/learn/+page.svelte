@@ -15,10 +15,12 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
+  import GameScanCard from '$lib/components/GameScanCard.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { countStep, countStepOnce } from '$lib/funnelCount';
+  import { hasScanned } from '$lib/gameScanStatus';
   import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
@@ -134,6 +136,9 @@
   let skillMasterySolved = 0;
   let boardFlipped = false;
   let trainingModeChosen = false;
+  // Lesson-end "find these mistakes in your own games" scan, shown inline
+  // once tapped; reset per lesson in loadLine() like the other phase state.
+  let showScan = false;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -582,6 +587,7 @@
     correctAlternativeSan = null;
     betterMoveText = null;
     lastStageBreakAt = 0;
+    showScan = false;
 
     // Board only exists in the DOM once phase leaves 'loading' — flip
     // first, then tick, so boardEl is actually bound before we mount.
@@ -906,6 +912,22 @@
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); setAuthReturnPath(`/practice/skill/${journeySkill?.skill.id}`); showSignInModal('lesson-save'); }}>Save your progress &amp; take the Mastery Test →</button>
               {:else}
                 <a class="btn btn-primary" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Test →</a>
+              {/if}
+            </div>
+          {/if}
+          {#if !hasScanned()}
+            <div class="lesson-scan">
+              {#if showScan}
+                <GameScanCard from="lesson_end" />
+              {:else}
+                <button
+                  class="btn btn-ghost"
+                  on:click={() => {
+                    showScan = true;
+                    countStep('lesson_end_scan_clicked');
+                    track('lesson_end_scan_clicked', { courseId, lineId: line?.sequenceId ?? lineId });
+                  }}
+                >Find these mistakes in your own games →</button>
               {/if}
             </div>
           {/if}
@@ -1365,7 +1387,8 @@
     .arena-panel .lesson-head { order: 0; }
     .arena-panel .coach-row,
     .arena-panel > .bubble,
-    .arena-panel .lesson-footer-actions { order: 1; }
+    .arena-panel .lesson-footer-actions,
+    .arena-panel .lesson-scan { order: 1; }
     .arena-panel .utility-bar { order: 2; margin-top: 0; padding-top: 0; }
     .arena-panel .mode-stack { order: 3; }
   }
