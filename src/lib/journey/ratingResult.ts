@@ -54,11 +54,16 @@ export function ratingTestRows(
   });
 }
 
+/** Turns a tier label ("1600", "2000+") into its leading number; non-numeric or empty -> 0. */
+export function tierLabelToNumber(label: string): number {
+  return parseInt(label, 10) || 0;
+}
+
 /** Missed techniques, most-missed first (harder tier first on a tie), as skill ids. */
 function gapSkillIds(rows: readonly RatingTestRow[]): string[] {
   return Object.values(
     rows.filter((row) => !row.passed).reduce((acc, row) => {
-      const entry = (acc[row.skillId] ??= { id: row.skillId, misses: 0, tier: Number(row.tier) || 0 });
+      const entry = (acc[row.skillId] ??= { id: row.skillId, misses: 0, tier: tierLabelToNumber(row.tier) });
       entry.misses += 1;
       return acc;
     }, {} as Record<string, { id: string; misses: number; tier: number }>),
