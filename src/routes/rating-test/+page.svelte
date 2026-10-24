@@ -20,10 +20,9 @@
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { RATING_TEST_SIZE, ratingLabel, ratingPrior, tierForElo } from '$lib/journey/rating';
-  import { journeyPathHref } from '$lib/journey/pathView';
-  import { LEVELS, levelById, skillById } from '$lib/levels';
-  import { FREE_LESSONS_PER_TIER } from '$lib/courses/entitlements';
+  import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
+  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { LEVELS, skillById } from '$lib/levels';
   import { GAMES } from '$lib/data/skills';
   import type { ExamPositionResult } from '$lib/exam';
   import '$lib/styles/theme.css';
@@ -119,7 +118,7 @@
     phase = 'playing';
   }
 
-  function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[]; rating: number | null }>) {
+  async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[]; rating: number | null }>) {
     results = event.detail.results;
     testRating = event.detail.rating;
     // What you're rated is the average of your recent tests, not just this one.
@@ -133,68 +132,29 @@
     trackRedditEvent('Custom', { customEventName: 'RatingTestComplete' });
     countStep('rating_test_finished');
     if (sessionId) void recordActivity({ kind: 'session', sessionId });
+    // Land on the homepage with the result overlaid, so there's something to
+    // explore right behind it. Fall back to the on-page summary if that
+    // navigation fails for any reason.
+    if (sessionId) {
+      try {
+        await goto(`/?result=${encodeURIComponent(sessionId)}`);
+        return;
+      } catch { /* fall through to the summary below */ }
+    }
     void show('summary');
   }
 
-  $: recommendedTier = rating !== null ? levelById(tierForElo(rating)) : null;
-  // Start at the first lesson in the measured tier. The first two Journey
-  // lessons in every tier are free, so this handoff cannot dump a new account
-  // straight into a Premium wall.
-  // Prefer the biggest gap whose lesson a free account can open (the first
-  // FREE_LESSONS_PER_TIER lessons of each tier), so the lesson matches the
-  // result; otherwise the tier's first lesson, which is always free.
-  $: freeLessonKeysByTier = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons).slice(0, FREE_LESSONS_PER_TIER).map((lesson) => `${lesson.courseId}:${lesson.lessonId}`)));
-  $: freeGapSkill = gapSkills.map((id) => skillById(id)?.skill).find((skill) => {
-    const lesson = skill?.lessons[0];
-    return !!lesson && freeLessonKeysByTier.has(`${lesson.courseId}:${lesson.lessonId}`);
-  }) ?? null;
-  $: recommendedSkill = freeGapSkill ?? recommendedTier?.skills[0] ?? null;
-  $: recommendedLesson = recommendedSkill?.lessons[0] ?? null;
-  $: recommendedHref = recommendedLesson
-    ? `/courses/${recommendedLesson.courseId}/${recommendedLesson.lessonId}/learn`
-    : journeyPathHref(recommendedTier?.id ?? null);
-
-  // Missed techniques, most-missed first (harder tier first on a tie), as ids.
-  $: gapSkills = Object.values(rows.filter((row) => !row.passed).reduce((acc, row) => {
-    const entry = acc[row.skillId] ??= { id: row.skillId, misses: 0, tier: Number(row.tier) || 0 };
-    entry.misses += 1;
-    return acc;
-  }, {} as Record<string, { id: string; misses: number; tier: number }>))
-    .sort((a, b) => b.misses - a.misses || b.tier - a.tier)
-    .map((gap) => gap.id);
-  // The result screen's one personal line: the techniques missed most
-  // (harder tier first on a tie), at most two.
-  $: gaps = Object.values(rows.filter((row) => !row.passed).reduce((acc, row) => {
-    const entry = acc[row.name] ??= { name: row.name, misses: 0, tier: Number(row.tier) || 0 };
-    entry.misses += 1;
-    return acc;
-  }, {} as Record<string, { name: string; misses: number; tier: number }>))
-    .sort((a, b) => b.misses - a.misses || b.tier - a.tier)
-    .slice(0, 2)
-    .map((gap) => gap.name);
-  // The collapsed breakdown: one line per technique, in the order first seen.
-  $: breakdown = rows.reduce((list, row) => {
-    const item = list.find((entry) => entry.name === row.name);
-    if (item) { item.total += 1; if (row.passed) item.solved += 1; }
-    else list.push({ name: row.name, tier: row.tier, solved: row.passed ? 1 : 0, total: 1 });
-    return list;
-  }, [] as { name: string; tier: string; solved: number; total: number }[]);
+  // Shared with the homepage's result card (see $lib/journey/ratingResult.ts)
+  // so the two screens can never disagree.
+  $: summary = summarizeRatingTest({ positions, results, rating });
+  $: recommendedTier = summary.recommendedTier;
+  $: recommendedSkill = summary.recommendedSkill;
+  $: recommendedHref = summary.recommendedHref;
+  $: gaps = summary.gaps;
+  $: breakdown = summary.breakdown;
   // What else is here, counted from the content so it never goes stale.
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
-
-  $: rows = positions.map((position, i) => {
-    const found = skillById(position.skillId);
-    const lesson = found?.skill.lessons[0];
-    return {
-      skillId: position.skillId,
-      name: found?.skill.name ?? position.skillId,
-      tier: found?.level.label ?? '',
-      passed: !!results[i]?.passed,
-      graded: !!results[i],
-      href: lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : null,
-    };
-  }).filter((row) => row.graded);
 
   // Encouragement while playing: a provisional rating at halfway (scored the
   // same way as the final one) so an impatient player already has a number,
@@ -287,7 +247,7 @@
         {:else if phase === 'summary'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Test complete'}</h1>
-          <p>{results.filter((r) => r?.passed).length} of {rows.length} solved</p>
+          <p>{summary.solved} of {summary.total} solved</p>
           {#if gaps.length}
             <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
           {/if}
