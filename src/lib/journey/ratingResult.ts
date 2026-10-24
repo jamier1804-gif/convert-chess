@@ -152,3 +152,35 @@ export function summarizeRatingTest(params: {
     gapNote: gapNoteFor(skill, params.positions, params.results),
   };
 }
+
+/** True when a free account can open this lesson (the first lessons of each tier). */
+export function isFreeLessonRef(courseId: string, lessonId: string): boolean {
+  return freeLessonKeysByTier.has(`${courseId}:${lessonId}`);
+}
+
+/**
+ * Techniques the player missed in rating tests whose lesson is Premium,
+ * most-missed first, at most `limit` names. The end of a free lesson names
+ * these as the reason to try Premium: it's their own result, not a feature list.
+ */
+export function premiumGapNames(
+  evidence: readonly { skillId: string; positionId: string; passed: boolean; at: string; source: string }[],
+  limit = 2,
+): string[] {
+  const latest = new Map<string, { skillId: string; passed: boolean; at: string }>();
+  for (const item of evidence) {
+    if (item.source !== 'rating') continue;
+    const seen = latest.get(item.positionId);
+    if (!seen || item.at > seen.at) latest.set(item.positionId, item);
+  }
+  const misses = new Map<string, number>();
+  for (const item of latest.values()) if (!item.passed) misses.set(item.skillId, (misses.get(item.skillId) ?? 0) + 1);
+  return [...misses.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .flatMap(([skillId]) => {
+      const skill = skillById(skillId)?.skill;
+      const lesson = skill?.lessons[0];
+      return skill && lesson && !isFreeLessonRef(lesson.courseId, lesson.lessonId) ? [skill.name] : [];
+    })
+    .slice(0, limit);
+}

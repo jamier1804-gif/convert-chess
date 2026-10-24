@@ -18,6 +18,9 @@
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
   import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
+  import { fetchServerJourney } from '$lib/journey/loader';
+  import { premiumGapNames } from '$lib/journey/ratingResult';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
@@ -674,6 +677,14 @@
   $: activeStepOverride = line && step ? copyOverrides.lines[line.id]?.steps[String(step.ply)] : undefined;
   $: activeCoachText = activeStepOverride?.coachText ?? step?.coachText ?? '';
   $: activeCoachPrompt = activeStepOverride?.coachPrompt ?? step?.coachPrompt ?? '';
+  // Signed-in free players finishing a lesson: their rating-test gaps that
+  // need Premium (loaded once, when the lesson completes).
+  let premiumGaps: string[] = [];
+  let premiumGapsLoaded = false;
+  $: if (phase === 'complete' && !premiumGapsLoaded && $currentUser && !$isPremium) {
+    premiumGapsLoaded = true;
+    void fetchServerJourney().then((server) => { premiumGaps = premiumGapNames(server.evidence); }).catch(() => {});
+  }
   $: completionCopy = line ? copyOverrides.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
   $: coachText = activeCoachText && step
       ? displayCoachText(activeCoachText, step.moveSan, {
@@ -908,6 +919,11 @@
                 <a class="btn btn-primary" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Test →</a>
               {/if}
             </div>
+          {/if}
+          {#if premiumGaps.length}
+            <!-- The natural moment for the card: they just enjoyed a lesson,
+                 and these are their own rating-test gaps that need Premium. -->
+            <p class="premium-gaps">Your {#each premiumGaps as gap, i}{#if i > 0}{' and '}{/if}<strong>{gap}</strong>{/each} {premiumGaps.length > 1 ? 'gaps are Premium lessons.' : 'gap is a Premium lesson.'} <a href="/pricing?from=lesson_end" on:click={() => track('lesson_end_premium_gaps_clicked', { courseId, gaps: premiumGaps.length })}>Try {premiumGaps.length > 1 ? 'them' : 'it'} free for 7 days →</a></p>
           {/if}
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
@@ -1375,4 +1391,7 @@
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */
   @media (max-width: 640px){.promotion-menu,.promotion-menu-bottom{left:50%!important;transform:translateX(-50%);width:auto;flex-direction:row;border-radius:0 0 10px 10px}.promotion-menu-bottom{border-radius:10px 10px 0 0}.promotion-choice,.promotion-cancel{width:52px;height:52px}}
+  .premium-gaps { margin: 10px 0 0; color: #b7b2a9; font-size: .9rem; line-height: 1.5; text-align: center; }
+  .premium-gaps strong { color: #f5f3ee; }
+  .premium-gaps a { color: #62db84; font-weight: 800; text-decoration: none; white-space: nowrap; }
 </style>

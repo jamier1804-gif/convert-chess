@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { gapNoteFor, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { gapNoteFor, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
@@ -123,5 +123,23 @@ describe('gapNoteFor', () => {
     expect(gapNoteFor(rook, positions, [miss('resigned'), null, null])).toBeNull();
     expect(gapNoteFor(rook, positions, [{ passed: true, reason: 'checkmate', userMoves: 8 } as never, null, null])).toBeNull();
     expect(gapNoteFor(null, positions, [miss('move_cap'), null, null])).toBeNull();
+  });
+});
+
+describe('premiumGapNames', () => {
+  const ev = (skillId: string, positionId: string, passed: boolean, source = 'rating', at = '2026-10-24T10:00:00Z') => ({ skillId, positionId, passed, at, source });
+
+  it('lists missed rating-test techniques whose lesson is Premium, most-missed first', () => {
+    // queen-mate and philidor are free lessons; ladder-mates and pawn-race are Premium.
+    const names = premiumGapNames([
+      ev('ladder-mates', 'a', false), ev('ladder-mates', 'b', false),
+      ev('pawn-race', 'c', false), ev('queen-mate', 'd', false), ev('philidor', 'e', false),
+    ]);
+    expect(names).toEqual(['The Ladder Mate', 'Pawn Races']);
+  });
+
+  it('ignores practice results, solved positions and positions solved later', () => {
+    expect(premiumGapNames([ev('ladder-mates', 'a', false, 'practice'), ev('philidor', 'c', true)])).toEqual([]);
+    expect(premiumGapNames([ev('ladder-mates', 'a', false), ev('ladder-mates', 'a', true, 'rating', '2026-10-25T10:00:00Z')])).toEqual([]);
   });
 });
