@@ -55,6 +55,18 @@ export function clearScanProgress(): void {
   }
 }
 
+/** True when the saved scan still has endgames left to check. */
+export function savedScanIncomplete(now = Date.now()): boolean {
+  try {
+    const raw = localStorage.getItem(KEY);
+    const saved = raw ? (JSON.parse(raw) as ScanProgress) : null;
+    if (!saved || now - saved.savedAt > MAX_AGE_MS || !Array.isArray(saved.candidates)) return false;
+    return !saved.candidates.length || saved.candidates.some((c) => !(candidateId(c) in (saved.scanned ?? {})));
+  } catch {
+    return false;
+  }
+}
+
 /** The account of an unfinished scan, if there's one to pick back up. */
 export function unfinishedScan(now = Date.now()): { platform: string; username: string; speeds: string[] } | null {
   try {

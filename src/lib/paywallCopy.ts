@@ -1,8 +1,10 @@
-export const ENDGAME_LESSON_COUNT = 31;
+import { LESSON_COUNTS } from '$lib/lessonCounts';
+
+export const ENDGAME_LESSON_COUNT = LESSON_COUNTS.total;
 
 export const PREMIUM_BENEFITS = [
   'Unlimited rating tests, Mastery Tests and Arcade runs',
-  `All ${ENDGAME_LESSON_COUNT} endgame lessons, up to 2000+`,
+  `All ${ENDGAME_LESSON_COUNT} lessons up to 2000+ (${LESSON_COUNTS.free} free, ${LESSON_COUNTS.premium} Premium)`,
   'Training built from the endgames you lose in your own games',
 ] as const;
 

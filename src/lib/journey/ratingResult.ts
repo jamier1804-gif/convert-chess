@@ -1,4 +1,4 @@
-import { FREE_LESSONS_PER_TIER } from '$lib/courses/entitlements';
+import { FREE_LESSON_KEYS } from '$lib/lessonCounts';
 import type { ExamPositionResult } from '$lib/exam';
 import { LEVELS, levelById, skillById, type Level, type LevelSkill } from '$lib/levels';
 import { journeyPathHref } from './pathView';
@@ -48,12 +48,7 @@ export interface RatingTestSummary {
 }
 
 
-/** `courseId:lessonId` for every lesson a free account can open. */
-const freeLessonKeysByTier = new Set(
-  LEVELS.flatMap((level) =>
-    level.skills.flatMap((skill) => skill.lessons).slice(0, FREE_LESSONS_PER_TIER).map((lesson) => `${lesson.courseId}:${lesson.lessonId}`),
-  ),
-);
+const freeLessonKeysByTier = FREE_LESSON_KEYS;
 
 /** One row per graded position; ungraded positions (a test cut short) are skipped. */
 export function ratingTestRows(

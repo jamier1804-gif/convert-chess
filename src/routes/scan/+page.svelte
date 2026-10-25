@@ -14,6 +14,7 @@
   import { isPremium } from '$lib/stores/tier';
   import { USERNAME_RE, type PackSpeed } from '$lib/import';
   import { findSlips, ScanError, type FoundSlips, type ScanStage } from '$lib/myGames/client';
+  import { savedScanIncomplete, unfinishedScan } from '$lib/myGames/scanCache';
   import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
 
   // The same time controls the profile scan uses, so its cached progress
@@ -57,7 +58,16 @@
     return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([category, count]) => ({ label: CATEGORY_LABEL[category], count }));
   }
 
+  /** A scan that was left part-way: its progress is saved, so offer to finish it. */
+  let resumable: string | null = null;
+
   onMount(() => {
+    const pending = unfinishedScan();
+    if (pending && savedScanIncomplete() && SPEEDS.every((speed) => pending.speeds.includes(speed)) && pending.speeds.length === SPEEDS.length) {
+      platform = pending.platform === 'chesscom' ? 'chesscom' : 'lichess';
+      username = pending.username;
+      resumable = pending.username;
+    }
     countStepOnce('scan_page_viewed');
     track('scan_page_viewed', {});
   });
@@ -124,7 +134,7 @@
           <div class="bar"><span style="width: {pct}%"></span></div>
           <p>{stageLabel}</p>
           {#if stage === 'scan'}<p class="so-far" class:hit={foundSoFar > 0}>Thrown-away wins found so far: <b>{foundSoFar}</b></p>{/if}
-          <p class="note">About a minute. Keep this tab open.</p>
+          <p class="note">About a minute. If you leave, it picks up where it stopped when you come back.</p>
         </div>
       {:else}
         <form on:submit|preventDefault={scan}>
@@ -133,7 +143,8 @@
             <button type="button" role="radio" aria-checked={platform === 'chesscom'} class:on={platform === 'chesscom'} on:click={() => (platform = 'chesscom')}>Chess.com</button>
           </div>
           <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your username" />
-          <button class="go" type="submit" disabled={!username.trim()}>Scan my games →</button>
+          <button class="go" type="submit" disabled={!username.trim()}>{resumable && username.trim().toLowerCase() === resumable.toLowerCase() ? 'Finish my scan →' : 'Scan my games →'}</button>
+          {#if resumable && username.trim().toLowerCase() === resumable.toLowerCase()}<p class="note">Your scan of {resumable} stopped part-way. It carries on from there.</p>{/if}
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <p class="note">Free · only public games are read · no password</p>
         </form>

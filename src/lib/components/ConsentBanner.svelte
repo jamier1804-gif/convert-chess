@@ -8,6 +8,27 @@
     visible = getAnalyticsConsent() === null;
   });
 
+  // Desktop: the banner floats at the bottom, so reserve its height at the
+  // end of the page; otherwise it sits on top of the last section (pricing
+  // benefits, CTAs). Phones dock it in the flow above the page instead.
+  function reserveSpace(node: HTMLElement) {
+    const update = () => {
+      const floating = getComputedStyle(node).position === 'fixed';
+      document.body.style.paddingBottom = floating ? `${node.offsetHeight + 24}px` : '';
+    };
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    window.addEventListener('resize', update);
+    update();
+    return {
+      destroy() {
+        observer.disconnect();
+        window.removeEventListener('resize', update);
+        document.body.style.paddingBottom = '';
+      },
+    };
+  }
+
   function choose(state: 'accepted' | 'declined') {
     setAnalyticsConsent(state);
     visible = false;
@@ -17,7 +38,7 @@
 {#if visible}
   <!-- Slim bar: the old card covered about half a phone screen, including the
        lesson board. Full details live in the privacy policy. -->
-  <div class="consent-banner" role="region" aria-label="Analytics consent">
+  <div class="consent-banner" role="region" aria-label="Analytics consent" use:reserveSpace>
     <p>
       Optional analytics, including Google and Reddit ad measurement, help us improve ConvertChess.
       Under 13? Ask a parent. <a href="/privacy">Privacy</a>

@@ -14,6 +14,7 @@
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { LEVELS } from '$lib/levels';
+  import { LESSON_COUNT_LINE } from '$lib/lessonCounts';
   import { isFreeLessonRef, missedRatingSkills } from '$lib/journey/ratingResult';
   import { fetchServerJourney } from '$lib/journey/loader';
   import '$lib/styles/theme.css';
@@ -44,7 +45,6 @@
       premiumLessons: skill.lessons.filter((lesson) => !isFreeLessonRef(lesson.courseId, lesson.lessonId)).length,
     })).filter((skill) => skill.premiumLessons > 0),
   })).filter((tier) => tier.skills.length);
-  const PREMIUM_LESSON_COUNT = PREMIUM_TIERS.reduce((sum, tier) => sum + tier.skills.reduce((n, skill) => n + skill.premiumLessons, 0), 0);
   let gapSkills = $state<Set<string>>(new Set());
   let gapCount = $derived(PREMIUM_TIERS.reduce((sum, tier) => sum + tier.skills.filter((skill) => gapSkills.has(skill.id)).length, 0));
   // Premium members see their plan, not a trial button — a second checkout
@@ -111,7 +111,7 @@
   });
 
   const FEATURES = [
-    `Every example of all ${PREMIUM_LESSON_COUNT} Premium lessons, up to 2000+, plus new ones as they come out`,
+    `Every example of every lesson up to 2000+ (${LESSON_COUNT_LINE}), plus new ones as they come out`,
     'Unlimited Mastery Tests: prove each technique on fresh positions, and watch your endgame Elo rise',
     'Unlimited Endgame Rating Tests and Arcade games',
     'The endgames you threw away in your own Lichess or Chess.com games, as rounds to win back, rescanned every 3 days',
@@ -261,8 +261,8 @@
   </section>
 
   <section class="library" aria-labelledby="library-title">
-    <h3 id="library-title">The {PREMIUM_LESSON_COUNT} Premium lessons</h3>
-    {#if gapCount}<p class="library-sub"><span class="gap-mark">Your gap</span> marks {gapCount === 1 ? 'a technique' : `${gapCount} techniques`} you missed in your rating test.</p>{:else}<p class="library-sub">On top of the free lessons in every tier, grouped by technique.</p>{/if}
+    <h3 id="library-title">{LESSON_COUNT_LINE}</h3>
+    {#if gapCount}<p class="library-sub"><span class="gap-mark">Your gap</span> marks {gapCount === 1 ? 'a technique' : `${gapCount} techniques`} you missed in your rating test.</p>{:else}<p class="library-sub">The Premium ones, by Elo tier and technique.</p>{/if}
     <div class="library-tiers">
       {#each PREMIUM_TIERS as tier (tier.label)}
         <div class="library-tier">

@@ -849,8 +849,9 @@
         {/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={startRun} disabled={!engineReady}>
-          {engineReady ? 'Start' : 'Loading engine…'}
+          {engineReady ? 'Start' : 'Loading the engine…'}
         </button>
+        {#if !engineReady}<p class="engine-note" role="status">Usually takes 3–5 seconds the first time.</p>{/if}
 
       {:else if phase === 'playing' && currentConfig}
         <div class="mr-meta">
@@ -1152,4 +1153,5 @@
       min-height: calc(100dvh - 48px);
     }
   }
+  .engine-note { margin: 8px 0 0; color: #8f8b84; font-size: .8rem; text-align: center; }
 </style>
