@@ -340,6 +340,10 @@
   // function the template calls doesn't re-run when `journey` changes.
   $: tierCleared = (id: number) => !!journey.chapters.find((chapter) => chapter.level.id === id)?.cleared;
 
+  // The level after the one shown, if it has lessons.
+  $: nextTier = TIERS.slice(TIERS.findIndex((tier) => tier.id === selectedLevel) + 1)
+    .find((tier) => journey.chapters.find((chapter) => chapter.level.id === tier.id)?.hasContent) ?? null;
+
   function selectTier(id: number) {
     pickedTier = true;
     selectedLevel = id;
@@ -580,7 +584,7 @@
         <button type="button" data-tier={tier.id} class:selected={tier.id === selectedLevel} class:cleared aria-pressed={tier.id === selectedLevel} on:click={() => selectTier(tier.id)}>
           {#if cleared}<Icon name="check" size={13} tone="inherit" glow={false} label="Cleared" />{:else if tier.id === currentLevel}<span class="focus-dot" title="You are here"></span>{/if}
           {tier.label}
-          {#if !cleared && progress.done > 0}<span class="tier-count" aria-label={`${progress.done} of ${progress.total} done`}>{progress.done}/{progress.total}</span>{/if}
+          {#if !cleared && progress.done > 0}<span class="tier-count" aria-label={`${progress.done} of ${progress.total} done`}>{progress.done}/{progress.total}</span>{:else if !cleared && progress.total}<span class="tier-courses">{progress.total} {progress.total === 1 ? 'course' : 'courses'}</span>{/if}
         </button>
       {/each}
     </nav>
@@ -613,6 +617,10 @@
           </a>
         {/each}
       </section>
+      {#if !pathView && nextTier}
+        <!-- The cards above are one level; say so, and make the next one a click away. -->
+        <button type="button" class="next-tier" on:click={() => { selectTier(nextTier.id); tierTabs?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>Next: {nextTier.label} lessons&nbsp;→</button>
+      {/if}
     </div>
   {:else}
     {#if !pathView}<section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>{/if}
@@ -648,12 +656,17 @@
   .personal-strip{display:block;margin:6px 0 24px;padding:14px 18px;border:1px solid rgba(240,202,97,.28);border-radius:14px;background:#11120f;color:#d6d3cb;font-size:.92rem;font-weight:700;text-decoration:none}
   .personal-strip span{margin-right:8px;color:#f0ca61;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
   .personal-strip:hover{border-color:rgba(240,202,97,.55);color:#fff}
+  .tier-tabs{gap:6px}
+  .tier-courses{color:#7f8279;font-size:.68rem;font-weight:750}
+  .tier-tabs button.selected .tier-courses{color:#0a1f0a;opacity:.7}
+  .next-tier{display:block;margin:18px auto 0;padding:12px 20px;border:1px solid rgba(68,204,68,.5);border-radius:999px;background:#131a12;color:#8ce88f;font:inherit;font-size:.9rem;font-weight:850;cursor:pointer}
+  .next-tier:hover{background:#17301b;border-color:#44cc44}
   .tier-caption{margin:0 0 10px;color:#8f8b84;font-size:.82rem;font-weight:700;text-align:center}
   @media(max-width:560px){.tier-caption{display:none}}
   .tier-picker{position:relative;margin:0 0 26px;scroll-margin-top:74px}.tier-swipe-hint{display:none}
   .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
-  .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:transparent;color:#a1a1aa;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
-  .tier-tabs button:hover{color:#fff}.tier-tabs button.cleared{color:#7fdc84}.tier-tabs button.selected{background:#44cc44;color:#0a1f0a}
+  .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:1px solid #30322d;border-radius:999px;background:#1a1b17;color:#d4d4d8;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
+  .tier-tabs button:hover{color:#fff;border-color:rgba(68,204,68,.6)}.tier-tabs button.cleared{color:#7fdc84}.tier-tabs button.selected{background:#44cc44;color:#0a1f0a}
   .rung{width:10px;height:2px;flex:none;border-radius:2px;background:#2c2d29}.rung.lit{background:#44cc44;box-shadow:0 0 6px rgba(68,204,68,.6)}
   .focus-dot{width:7px;height:7px;border-radius:50%;background:#44cc44;box-shadow:0 0 6px #44cc44}.selected .focus-dot{background:#0a1f0a;box-shadow:none}
   .tier-block.path{margin:0 0 34px;scroll-margin-top:124px}.tier-picker.path{position:sticky;top:58px;z-index:5;padding:8px 0;background:#090a08}
