@@ -354,7 +354,7 @@ export async function buildReview(input: ReviewInput): Promise<PositionReview> {
   // Mate distances last, all at once: some may need a network lookup.
   const all: { fen: string; verdict: Outcome | null; mate?: number | null }[] = [start, ...plies, ...continuation];
   const queue = [...all];
-  await Promise.all(Array.from({ length: 2 }, async () => {
+  await Promise.all(Array.from({ length: 6 }, async () => {
     for (let item = queue.shift(); item; item = queue.shift()) item.mate = await mateFor(item.fen, item.verdict, learner, input);
   }));
   return { start, plies, continuation };

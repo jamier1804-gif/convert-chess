@@ -54,7 +54,9 @@
   type Phase = 'playing' | 'graded';
   const engine = createTrainerEngine();
   /** How long the board shows the position before the opponent's opening move. */
-  const SETUP_PAUSE_MS = 700;
+  // How long the starting position shows before the opponent's first move,
+  // so you see it happen, like a puzzle (0.12s read as no move at all).
+  const SETUP_PAUSE_MS = 1000;
   let boardEl: HTMLDivElement | null = null;
   let phase: Phase = 'playing';
   let index = Math.max(0, results.findIndex((result) => !result));
@@ -298,8 +300,12 @@
     } else {
       showPosition(position.fen);
     }
+    const shownAt = Date.now();
+    const opponentFirst = !resumed && new Chess(position.fen).turn() !== position.sideToPlay[0];
     if (new Chess(resumed ?? position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
     const reply = await firstTurn.catch(() => undefined);
+    // The server plays the opponent's first move: let the position be seen first.
+    if (opponentFirst && reply?.turn?.reply) await new Promise((resolve) => setTimeout(resolve, Math.max(0, SETUP_PAUSE_MS - (Date.now() - shownAt))));
     busy = false;
     // null = cancelled on purpose (a newer request owns the outcome).
     if (reply === null) return;

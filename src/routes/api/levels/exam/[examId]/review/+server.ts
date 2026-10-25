@@ -2,9 +2,9 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { examPositionViews, findExam, guestHash, lineOf, ownsExam } from '$lib/server/levelExams';
-import { lookupMateInfo, lookupPracticeTablebase } from '$lib/server/practiceTablebase';
-import { buildReview, ReviewError } from '$lib/practice/review';
+import { findExam, guestHash, ownsExam } from '$lib/server/levelExams';
+import { reviewFor } from '$lib/server/reviewCache';
+import { ReviewError } from '$lib/practice/review';
 import { MOVE_CAP } from '$lib/practice/finish';
 
 // POST /api/levels/exam/:examId/review  { index, moves }
@@ -29,23 +29,14 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   if (!exam || !ownsExam(exam, owner)) return json({ error: 'not_found' }, { status: 404 });
   const result = exam.results[String(index)];
   if (!result) return json({ error: 'not_graded' }, { status: 409 });
-  const view = (await examPositionViews(exam)).find((position) => position.index === index);
-  if (!view) return json({ error: 'not_found' }, { status: 404 });
-
   try {
-    const review = await buildReview({
-      fen: view.fen,
-      sideToPlay: view.sideToPlay,
-      // The line the server accepted; older sessions didn't store one.
-      moves: lineOf(exam, index).length ? lineOf(exam, index) : moves as string[],
-      lookup: lookupPracticeTablebase,
-      mateInfo: lookupMateInfo,
-      // A solved position needs no "what happens next".
-      continuationPlies: result.passed ? 0 : undefined,
-    });
+    // Usually already started (or finished) by the turn that graded it.
+    const review = await reviewFor(exam, index, moves as string[]);
+    if (!review) return json({ error: 'not_graded' }, { status: 409 });
     return json(review, { headers: { 'cache-control': 'no-store' } });
   } catch (cause) {
     if (cause instanceof ReviewError) return json({ error: 'invalid_moves' }, { status: 400 });
+    if (cause instanceof Error && cause.message === 'position_not_found') return json({ error: 'not_found' }, { status: 404 });
     console.warn('[levels] review failed:', cause instanceof Error ? cause.message : cause);
     return json({ error: 'review_unavailable' }, { status: 503 });
   }

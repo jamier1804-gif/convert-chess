@@ -1,5 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
+import { reviewFor } from '$lib/server/reviewCache';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { examPositionViews, findExam, gradePosition, guestHash, lineOf, ownsExam, resultsArray, saveLine, sessionSize, withExamLock } from '$lib/server/levelExams';
@@ -138,6 +139,9 @@ async function takeTurn(
   });
   if (saved === undefined) return json({ error: 'exam_unavailable' }, { status: 503 });
   if (!saved) return json({ error: 'already_graded' }, { status: 409 });
+
+  // Start the review now, so it's ready when the board asks for it.
+  reviewFor(saved, index)?.catch(() => {});
 
   const results = resultsArray(saved);
   // A rating test deals its next position as each one is graded.
