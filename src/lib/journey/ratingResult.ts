@@ -3,7 +3,7 @@ import type { ExamPositionResult } from '$lib/exam';
 import { LEVELS, levelById, skillById, type Level, type LevelSkill } from '$lib/levels';
 import { journeyPathHref } from './pathView';
 import { tierForElo } from './rating';
-import { eloGains, type EstimateInputs } from './estimate';
+import { eloGains, withMastered, type EstimateInputs } from './estimate';
 
 /**
  * Turns a finished Endgame Rating Test's positions and results into what
@@ -220,7 +220,44 @@ export function nextGain(inputs: EstimateInputs, exclude: readonly string[] = []
   };
 }
 
+/** The biggest gain among missed techniques whose lesson is Premium (see nextGain). */
+export function nextPremiumGain(inputs: EstimateInputs, exclude: readonly string[] = [], now = new Date()): NextGain | null {
+  const free = LEVELS.flatMap((level) => level.skills)
+    .filter((skill) => skill.lessons[0] && isFreeLessonRef(skill.lessons[0].courseId, skill.lessons[0].lessonId))
+    .map((skill) => skill.id);
+  return nextGain(inputs, [...exclude, ...free], now);
+}
+
 /** What passing one technique's Mastery Test would add to the estimate, or 0. */
 export function gainFor(inputs: EstimateInputs, skillId: string, now = new Date()): number {
   return eloGains(inputs, [skillId], now)[0]?.gain ?? 0;
+}
+
+export interface PathStep { skillId: string; name: string; gain: number; free: boolean; href: string }
+
+/**
+ * The player's quickest route up: up to `limit` techniques, biggest gain
+ * first, each gain counted on top of the ones before it, so the steps add up
+ * to exactly what learning all of them would add (independent gains overlap
+ * and would overstate the total). Steps under 10 Elo are left out.
+ */
+export function eloPath(inputs: EstimateInputs, candidates: readonly string[], limit = 3, now = new Date()): PathStep[] {
+  const steps: PathStep[] = [];
+  let current = inputs;
+  let left = [...new Set(candidates)];
+  while (steps.length < limit) {
+    const best = eloGains(current, left, now)[0];
+    if (!best || best.gain < 10) break;
+    const skill = skillById(best.skillId)?.skill;
+    const lesson = skill?.lessons[0];
+    left = left.filter((id) => id !== best.skillId);
+    if (!skill || !lesson) continue;
+    steps.push({
+      skillId: best.skillId, name: skill.name, gain: best.gain,
+      free: isFreeLessonRef(lesson.courseId, lesson.lessonId),
+      href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn`,
+    });
+    current = withMastered(current, best.skillId, now);
+  }
+  return steps;
 }

@@ -33,6 +33,7 @@
   let funnelSource = $derived(page.url.searchParams.get('from'));
   let diagnosedSkill = $derived(page.url.searchParams.get('skill'));
   let fromDiagnosis = $derived(funnelSource === 'mastery_next_gap' || funnelSource === 'lesson_end');
+  let pathTarget = $derived(funnelSource === 'result_path' ? Number(page.url.searchParams.get('target')) || 0 : 0);
   let reportWins = $derived(funnelSource === 'report' || funnelSource === 'scan' ? Number(page.url.searchParams.get('wins')) || 0 : 0);
 
   // What Premium actually adds, named: every lesson beyond the free ones,
@@ -162,6 +163,10 @@
       <span class="diagnosis-kicker">Your training plan</span>
       <h1>Keep fixing the gaps your test found.</h1>
       <p class="sub">{diagnosedSkill ? `Your next focus is ${diagnosedSkill}. ` : ''}Premium unlocks every diagnosed lesson, fresh Mastery Test positions and training from your own games.</p>
+    {:else if pathTarget > 0}
+      <span class="diagnosis-kicker">Your path</span>
+      <h1>Reach {pathTarget} endgame Elo.</h1>
+      <p class="sub">Premium unlocks every lesson on your path, unlimited Mastery Tests to prove each one, and a rating test whenever you want to see the gain.</p>
     {:else if funnelSource === 'lesson_preview'}
       <span class="diagnosis-kicker">You've had the preview</span>
       <h1>Finish {diagnosedSkill ?? 'the lesson'}, and every other one.</h1>

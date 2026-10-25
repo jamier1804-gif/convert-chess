@@ -197,12 +197,17 @@ export interface EloGain { skillId: string; gain: number }
  */
 export function eloGains(inputs: EstimateInputs, skillIds: readonly string[], now = new Date()): EloGain[] {
   const base = estimateEndgameElo(inputs)?.elo ?? ESTIMATE_FLOOR;
-  const at = now.toISOString();
   return skillIds.flatMap((skillId) => {
-    const proof = [1, 2, 3].map((n): SkillEvidence => ({ skillId, positionId: `what-if:${skillId}:${n}`, passed: true, at, source: 'practice' }));
-    const after = estimateEndgameElo({ ...inputs, evidence: [...inputs.evidence, ...proof] })?.elo ?? base;
+    const after = estimateEndgameElo(withMastered(inputs, skillId, now))?.elo ?? base;
     return after > base ? [{ skillId, gain: after - base }] : [];
   }).sort((a, b) => b.gain - a.gain);
+}
+
+/** The inputs as if the player had just passed this technique's Mastery Test. */
+export function withMastered(inputs: EstimateInputs, skillId: string, now = new Date()): EstimateInputs {
+  const at = now.toISOString();
+  const proof = [1, 2, 3].map((n): SkillEvidence => ({ skillId, positionId: `what-if:${skillId}:${n}`, passed: true, at, source: 'practice' }));
+  return { ...inputs, evidence: [...inputs.evidence, ...proof] };
 }
 
 export interface SkillRecord { skillId: string; solved: number; attempted: number }

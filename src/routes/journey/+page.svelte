@@ -20,7 +20,8 @@
   import { combinedTestRating, estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { isPathView } from '$lib/journey/pathView';
-  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { eloPath, summarizeRatingTest, type PathStep } from '$lib/journey/ratingResult';
+  import { tierForElo } from '$lib/journey/rating';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -201,6 +202,17 @@
   $: resultLessonHref = resultSummary && resultExamId
     ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result${correctionOutcome ? `&outcome=${correctionOutcome}` : ''}`
     : resultSummary?.recommendedHref ?? '/?path=1';
+  // Their quickest route up, for the result card: what this test missed,
+  // then anything else unmastered at (or just above) their level.
+  let resultPath: PathStep[] = [];
+  $: resultPath = resultExam && progressReady && resultRating !== null
+    ? eloPath({ evidence, exams, tests, ratingValue }, [
+        ...resultExam.positions.filter((_, i) => resultExam?.results[i] && !resultExam.results[i]?.passed).map((p) => p.skillId),
+        ...journey.chapters.flatMap((c) => c.skills)
+          .filter((s) => s.status.measurable && s.status.state !== 'mastered' && s.levelId <= tierForElo(resultRating ?? 900) + 200)
+          .map((s) => s.id),
+      ])
+    : [];
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
     resultCardShownAt = performance.now();
@@ -273,6 +285,18 @@
     if (tier) void updateJourneyProfile({ startLevel: tier.id, focusLevel: tier.id }, !!$currentUser);
     track('result_card_lesson_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
     countStepOnce('result_card_lesson_clicked');
+  }
+
+  function clickResultPath(event: CustomEvent<{ skillId: string; locked: boolean }>) {
+    finishResultCardPath();
+    countStep(event.detail.locked ? 'result_path_locked_clicked' : 'result_path_lesson_clicked');
+    track('result_path_clicked', { rating: resultRating, skill: event.detail.skillId, locked: event.detail.locked });
+  }
+
+  function clickResultOffer() {
+    finishResultCardPath();
+    countStep('result_path_offer_clicked');
+    track('result_path_offer_clicked', { rating: resultRating, steps: resultPath.length, gain: resultPath.reduce((sum, step) => sum + step.gain, 0) });
   }
 
   // Leaving without an account: the free sign-up keeps this result and sends
@@ -535,7 +559,11 @@
     on:lessonclick={clickResultLesson}
     on:retryclick={startCorrection}
     on:remind={remindByEmail}
+    on:pathclick={clickResultPath}
+    on:offerclick={clickResultOffer}
     guest={!$authLoading && !$currentUser}
+    path={resultPath}
+    premium={hasPremium}
   />
 {/if}
 

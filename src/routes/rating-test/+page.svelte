@@ -52,31 +52,10 @@
     heading?.focus();
   }
 
-  // The test in progress, so a reload picks it up instead of spending
-  // another daily attempt on a fresh one.
-  const storageKey = 'cc-rating-test-session';
-
-  function remember(id: string | null) {
-    try { if (id) localStorage.setItem(storageKey, id); else localStorage.removeItem(storageKey); } catch { /* optional */ }
-  }
-
-  /** True if an unfinished test was found and is now playing. */
-  async function resume(): Promise<boolean> {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem(storageKey); } catch { /* optional */ }
-    if (!saved) return false;
-    const response = await authedFetch(`/api/levels/exam/${saved}`, { cache: 'no-store' }).catch(() => null);
-    if (!response?.ok) { remember(null); return false; }
-    const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; startedAt?: string };
-    if (body.finished || !body.positions.length) { remember(null); return false; }
-    sessionId = saved;
-    startedAt = body.startedAt ?? null;
-    positions = body.positions;
-    results = body.results;
-    rating = null;
-    phase = 'playing';
-    return true;
-  }
+  // Quitting a test drops it: coming back starts from the intro. Unfinished
+  // tests never count towards the rating. (Older builds saved the test here
+  // to resume it; clear that.)
+  const staleResumeKey = 'cc-rating-test-session';
 
   async function prepare() {
     const [journey, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
@@ -84,7 +63,6 @@
     ratingValue = profile.ratingValue;
     estimate = estimateEndgameElo({ evidence: journey.evidence, exams: journey.exams, tests: journey.tests, ratingValue });
     startRating = estimate?.elo ?? ratingPrior(profile.ratingValue).mean;
-    if (await resume()) return;
     void show('intro');
   }
 
@@ -108,7 +86,6 @@
     sessionId = body.sessionId;
     if (typeof body.startRating === 'number') startRating = body.startRating; // where the server started it
     startedAt = body.startedAt ?? new Date().toISOString();
-    remember(sessionId);
     positions = body.positions;
     results = positions.map(() => null);
     rating = null;
@@ -127,7 +104,6 @@
       ? combinedTestRating([...(server?.tests ?? []), { at: new Date().toISOString(), rating: testRating }])
       : null;
     rating = combined?.rating ?? testRating;
-    remember(null);
     if (rating !== null) recordEstimate(rating);
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
     trackRedditEvent('Custom', { customEventName: 'RatingTestComplete' });
@@ -189,6 +165,7 @@
 
   let prepared = false;
   onMount(() => {
+    try { localStorage.removeItem(staleResumeKey); } catch { /* optional */ }
     countStepOnce('rating_test_viewed');
     fromOnboarding = new URLSearchParams(location.search).get('from') === 'onboarding';
     return authLoading.subscribe((loading) => {

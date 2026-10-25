@@ -20,7 +20,7 @@
   import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { fetchServerJourney } from '$lib/journey/loader';
-  import { nextGain, type NextGain } from '$lib/journey/ratingResult';
+  import { nextPremiumGain, type NextGain } from '$lib/journey/ratingResult';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
@@ -741,15 +741,15 @@
   $: activeStepOverride = line && step ? copyOverrides.lines[line.id]?.steps[String(step.ply)] : undefined;
   $: activeCoachText = activeStepOverride?.coachText ?? step?.coachText ?? '';
   $: activeCoachPrompt = activeStepOverride?.coachPrompt ?? step?.coachPrompt ?? '';
-  // Signed-in free players finishing a lesson: their next biggest Elo gain,
+  // Free players and guests finishing a lesson: their next biggest Elo gain,
   // when it's a Premium lesson (loaded once, when the lesson completes).
   let premiumNext: NextGain | null = null;
   let premiumNextLoaded = false;
-  $: if (phase === 'complete' && !premiumNextLoaded && $currentUser && !$isPremium) {
+  $: if (phase === 'complete' && !premiumNextLoaded && !$authLoading && !$isPremium) {
     premiumNextLoaded = true;
-    void Promise.all([fetchServerJourney(), loadJourneyProfile(true).catch(() => null)]).then(([server, profile]) => {
+    void Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser).catch(() => null)]).then(([server, profile]) => {
       if (server.partial) return;
-      const found = nextGain({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile?.ratingValue ?? null }, journeySkill ? [journeySkill.skill.id] : []);
+      const found = nextPremiumGain({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile?.ratingValue ?? null }, journeySkill ? [journeySkill.skill.id] : []);
       premiumNext = found && !found.free ? found : null;
     }).catch(() => {});
   }
@@ -1004,7 +1004,11 @@
             </div>
           {/if}
           {#if premiumNext}
-            <p class="premium-gaps">Another gap your test found is <strong>{premiumNext.name}</strong>. Premium unlocks that lesson and the rest of your training path. <a href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain })}>Try it free for 7 days →</a></p>
+            <a class="premium-next" href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => { countStep('lesson_end_premium_clicked'); track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain }); }}>
+              <span class="premium-next-label">Next for you</span>
+              <span class="premium-next-row"><strong>{premiumNext.name}</strong><span class="premium-next-gain">▲ +{premiumNext.gain}</span></span>
+              <span class="premium-next-cta">Unlock it · 7 days free →</span>
+            </a>
           {/if}
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
@@ -1495,7 +1499,8 @@
     .arena-panel .lesson-head { order: 0; }
     .arena-panel .coach-row,
     .arena-panel > .bubble,
-    .arena-panel .lesson-footer-actions { order: 1; }
+    .arena-panel .lesson-footer-actions,
+    .arena-panel .premium-next { order: 1; }
     .arena-panel .utility-bar { order: 2; margin-top: 0; padding-top: 0; }
     .arena-panel .mode-stack { order: 3; }
   }
@@ -1508,7 +1513,10 @@
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */
   @media (max-width: 640px){.promotion-menu,.promotion-menu-bottom{left:50%!important;transform:translateX(-50%);width:auto;flex-direction:row;border-radius:0 0 10px 10px}.promotion-menu-bottom{border-radius:10px 10px 0 0}.promotion-choice,.promotion-cancel{width:52px;height:52px}}
-  .premium-gaps { margin: 10px 0 0; color: #b7b2a9; font-size: .9rem; line-height: 1.5; text-align: center; }
-  .premium-gaps strong { color: #f5f3ee; }
-  .premium-gaps a { color: #62db84; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .premium-next { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(245, 196, 81, .45); border-radius: 12px; background: #23221d; color: #eeeae3; text-decoration: none; }
+  .premium-next:hover { border-color: #f5c451; }
+  .premium-next-label { color: #f5c451; font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .premium-next-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.05rem; }
+  .premium-next-gain { color: #62db84; font-weight: 900; white-space: nowrap; }
+  .premium-next-cta { color: #62db84; font-weight: 850; }
 </style>

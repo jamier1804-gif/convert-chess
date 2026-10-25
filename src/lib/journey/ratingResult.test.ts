@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { gainFor, gapNoteFor, MIN_SHOWN_GAIN, nextGain, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
@@ -192,5 +192,46 @@ describe('nextGain / gainFor', () => {
   it('never names a gain below MIN_SHOWN_GAIN', () => {
     const next = nextGain(inputs, ['philidor'], later);
     if (next) expect(next.gain).toBeGreaterThanOrEqual(MIN_SHOWN_GAIN);
+  });
+});
+
+describe('nextPremiumGain', () => {
+  const at = '2026-10-24T10:00:00.000Z';
+  const later = new Date('2026-10-24T11:00:00.000Z');
+  const ev = (skillId: string, positionId: string, passed: boolean) => ({ skillId, positionId, passed, at, source: 'rating' as const });
+  it('skips free lessons, even when they gain more', () => {
+    const inputs = { evidence: [ev('philidor', 'p1', false), ev('square', 's1', false), ev('passed-pawns', 'x1', false), ev('passed-pawns', 'x2', false)], exams: new Map(), tests: [{ at, rating: 1000 }], ratingValue: null };
+    const next = nextPremiumGain(inputs, [], later);
+    expect(next?.free).toBe(false);
+  });
+});
+
+describe('eloPath', () => {
+  const at = '2026-10-24T10:00:00.000Z';
+  const later = new Date('2026-10-24T11:00:00.000Z');
+  const ev = (skillId: string, positionId: string, passed: boolean) => ({ skillId, positionId, passed, at, source: 'rating' as const });
+  const inputs = {
+    evidence: [ev('philidor', 'p1', false), ev('philidor', 'p2', false), ev('square', 's1', false), ev('lucena', 'l1', false), ev('queen-mate', 'q1', true)],
+    exams: new Map(),
+    tests: [{ at, rating: 1060 }],
+    ratingValue: null,
+  };
+
+  it('chains gains so the steps add up to learning all of them', async () => {
+    const { estimateEndgameElo, withMastered } = await import('./estimate');
+    const path = eloPath(inputs, ['philidor', 'square', 'lucena'], 3, later);
+    expect(path.length).toBeGreaterThan(0);
+    const base = estimateEndgameElo(inputs)!.elo;
+    const all = path.reduce((acc, step) => withMastered(acc, step.skillId, later), inputs as Parameters<typeof withMastered>[0]);
+    expect(path.reduce((sum, step) => sum + step.gain, 0)).toBe(estimateEndgameElo(all)!.elo - base);
+    expect(new Set(path.map((step) => step.skillId)).size).toBe(path.length);
+    for (const step of path) expect(step.gain).toBeGreaterThanOrEqual(10);
+  });
+
+  it('flags each step free or Premium by its lesson', () => {
+    for (const step of eloPath(inputs, ['philidor', 'square', 'lucena'], 3, later)) {
+      const [, courseId, lessonId] = step.href.match(/^\/courses\/([^/]+)\/([^/]+)\/learn$/)!;
+      expect(step.free).toBe(isFreeLessonRef(courseId, lessonId));
+    }
   });
 });
