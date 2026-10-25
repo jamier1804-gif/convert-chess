@@ -477,11 +477,6 @@
     showFeaturePaywall('premium_lesson');
   }
 
-  function openPersonalTraining() {
-    countStep('premium_offer_clicked');
-    track('premium_offer_clicked', { source: 'journey_personal_games' });
-  }
-
   function lessonInfo(skill: JourneySkill) {
     const lesson = skill.lessons[0];
     return lesson ? data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`] : null;
@@ -625,11 +620,6 @@
     {#if !pathView}<section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>{/if}
   {/each}
 
-  {#if !hasPremium}
-    <!-- Premium's own-games training, one line under the lessons: it used to
-         sit between the level tabs and the lesson cards as a big panel. -->
-    <a class="personal-strip" href="/pricing?from=personal-games#personal-training" on:click={openPersonalTraining}><span>Premium</span> Replay the endgames you let slip in your own Lichess or Chess.com games&nbsp;→</a>
-  {/if}
 
   {#if serverLoaded && serverPartial}<p class="warn" role="status">Some live progress could not load. Refresh to try again.</p>{/if}
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
@@ -652,9 +642,6 @@
   
   
   
-  .personal-strip{display:block;margin:6px 0 24px;padding:14px 18px;border:1px solid rgba(240,202,97,.28);border-radius:14px;background:#11120f;color:#d6d3cb;font-size:.92rem;font-weight:700;text-decoration:none}
-  .personal-strip span{margin-right:8px;color:#f0ca61;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
-  .personal-strip:hover{border-color:rgba(240,202,97,.55);color:#fff}
   .tier-tabs{gap:6px}
   .tier-courses{color:#7f8279;font-size:.68rem;font-weight:750}
   .tier-tabs button.selected .tier-courses{color:#0a1f0a;opacity:.7}
