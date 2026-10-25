@@ -5,6 +5,7 @@ import type { AuthedUser } from './auth';
 import {
   authorizeLessonRequest,
   mayReadLesson,
+  ratingExamUnlocksLesson,
   PRIVATE_LESSON_HEADERS,
   PUBLIC_LESSON_HEADERS,
 } from './lessonEntitlements';
@@ -48,6 +49,22 @@ describe('Premium lesson authorization', () => {
     });
 
     expect(premium).toEqual({ allowed: true, actor: { userId: user.id, tier: 'premium' } });
+  });
+});
+
+describe('personalized rating-result sample', () => {
+  const exam = {
+    id: '00000000-0000-0000-0000-000000000001', user_id: null, guest_token_hash: 'a'.repeat(64),
+    level: 1200, kind: 'rating', positions: [{ id: 'p1', skillId: 'pawn-race' }],
+    results: { '0': { passed: false, reason: 'move_cap', userMoves: 8 } }, lines: {}, score: 1250,
+    passed: null, perfect: null, started_at: '2026-10-25T09:00:00.000Z', finished_at: '2026-10-25T09:05:00.000Z',
+  } as Parameters<typeof ratingExamUnlocksLesson>[0];
+
+  it('unlocks only the first lesson for a technique actually missed in the completed test', () => {
+    expect(ratingExamUnlocksLesson(exam, 'pawn-endgame-fundamentals', 'pawn-race-1')).toBe(true);
+    expect(ratingExamUnlocksLesson(exam, 'pawn-endgame-fundamentals', 'rule-of-the-square-box')).toBe(false);
+    expect(ratingExamUnlocksLesson({ ...exam, finished_at: null }, 'pawn-endgame-fundamentals', 'pawn-race-1')).toBe(false);
+    expect(ratingExamUnlocksLesson({ ...exam, results: { '0': { passed: true, reason: 'promoted', userMoves: 8 } } }, 'pawn-endgame-fundamentals', 'pawn-race-1')).toBe(false);
   });
 });
 

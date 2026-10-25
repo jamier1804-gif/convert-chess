@@ -5,7 +5,7 @@
   // shared calculations (also used by the rating-test page itself).
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { ratingLabel } from '$lib/journey/rating';
-  import { MIN_SHOWN_GAIN, type RatingTestBreakdownItem } from '$lib/journey/ratingResult';
+  import type { RatingTestBreakdownItem } from '$lib/journey/ratingResult';
 
   export let rating: number | null;
   export let solved: number;
@@ -16,8 +16,6 @@
   export let breakdown: RatingTestBreakdownItem[] = [];
   export let lessonLabel: string;
   export let lessonHref: string;
-  /** Elo the recommended technique's Mastery Test would add (0 = don't say). */
-  export let gain = 0;
   export let canRetry = false;
   export let correctionLabel: string | null = null;
   export let retrying = false;
@@ -54,30 +52,31 @@
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Result'}</h2>
-  {#if correctionOutcome === 'solved' && gain >= MIN_SHOWN_GAIN && rating !== null}
-    <!-- The number lands after a small win, when it reads as earned, not as marketing. -->
-    <p class="climb">You found it.</p>
-    <p class="result-line">Master {lessonLabel.replace(/^The /, 'the ')}: <span class="nowrap"><strong class="gain">+{gain}</strong> → ≈{ratingLabel(rating + gain)}</span></p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Raise my Elo&nbsp;→</a>
-  {:else if correctionOutcome === 'solved'}
-    <p class="climb">You found it.</p>
-    <p class="result-line">{correctionName ? `That’s the ${correctionName} idea.` : 'That’s the idea.'} Keep going with your free next lesson.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start {lessonLabel}&nbsp;→</a>
+  {#if correctionOutcome === 'solved'}
+    <p class="climb">You fixed it.</p>
+    <p class="result-line">Now learn the {correctionName ?? lessonLabel.replace(/^The /, '')} pattern, then prove it on a fresh position.</p>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel}&nbsp;→</a>
+    <p class="proof">Your personalised lesson · free · no card</p>
   {:else if correctionOutcome === 'missed'}
-    <p class="climb">That one is worth revisiting.</p>
-    <p class="result-line">Your free path starts with {lessonLabel}, taught move by move.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start the free lesson&nbsp;→</a>
+    <p class="climb">That’s the gap to fix first.</p>
+    <p class="result-line">The {correctionName ?? lessonLabel.replace(/^The /, '')} lesson teaches this exact pattern move by move.</p>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Show me how&nbsp;→</a>
+    <p class="proof">Your personalised lesson · free · no card</p>
   {:else if canRetry}
     <p class="why">{solved} of {total} solved.{reasonShort ? ` ${reasonShort}` : ''}</p>
-    <p class="climb">Can you fix {correctionName ? `that ${correctionName} position` : 'one you missed'}?</p>
+    <p class="climb">Fix one result now.</p>
+    <p class="result-line">Replay the exact {correctionName ? `${correctionName} position` : 'position'} you missed—not another test.</p>
     <button class="primary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
-      {retrying ? 'Preparing position…' : 'Try it again — about 30 seconds →'}
+      {retrying ? 'Preparing position…' : 'Replay my mistake →'}
     </button>
+    <p class="proof">1 position · about 30 seconds · no sign-up</p>
     {#if retryError}<p class="retry-error" role="alert">{retryError}</p>{/if}
   {:else}
     <p>{solved} of {total} solved</p>
     {#if reasonShort}<p class="result-line">{reasonShort}</p>{/if}
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start my free {lessonLabel} lesson&nbsp;→</a>
+    <p class="climb">Start with the gap your test found.</p>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel}&nbsp;→</a>
+    <p class="proof">Personalised from your test · free · no card</p>
   {/if}
   {#if breakdown.length}
     <details class="breakdown">
@@ -107,10 +106,9 @@
   h2.rating { font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .result-line { font-size: .95rem; }
-  .nowrap { white-space: nowrap; }
-  .gain { color: #62db84; font-weight: 950; }
   .climb { margin: 0; color: #f5f3ee; font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
   .why { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; text-align: center; }
+  .proof { margin-top: -4px; color: #8f8b84; font-size: .78rem; font-weight: 700; text-align: center; }
   .retry-error { color: #ffaaa2; font-size: .82rem; text-align: center; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; cursor: pointer; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }

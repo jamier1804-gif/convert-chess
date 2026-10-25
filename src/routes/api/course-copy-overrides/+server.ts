@@ -15,7 +15,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { findCatalogLesson } from '$lib/server/lessonCatalog';
-import { authorizeLessonRequest, PRIVATE_LESSON_HEADERS } from '$lib/server/lessonEntitlements';
+import { authorizeLessonRequest, authorizeRatingResultLesson, PRIVATE_LESSON_HEADERS } from '$lib/server/lessonEntitlements';
 import { protectedLessonCourse } from '$lib/server/protectedLessonContent';
 import { filterCopyOverrides } from '$lib/courses/copyOverrides';
 
@@ -25,7 +25,7 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 
 const ID_RE = /^[a-z0-9-]{1,100}$/;
 
-export const GET: RequestHandler = async ({ request, url, setHeaders }) => {
+export const GET: RequestHandler = async ({ request, cookies, url, setHeaders }) => {
   setHeaders(PRIVATE_LESSON_HEADERS);
   const courseId = url.searchParams.get('courseId') ?? '';
   const lineId = url.searchParams.get('lineId') ?? '';
@@ -34,7 +34,10 @@ export const GET: RequestHandler = async ({ request, url, setHeaders }) => {
 
   const catalogLesson = findCatalogLesson(courseId, lineId);
   if (!catalogLesson) throw error(404, 'Lesson not found');
-  const access = await authorizeLessonRequest(request, catalogLesson.isFree);
+  const resultAccess = !catalogLesson.isFree && await authorizeRatingResultLesson(
+    request, cookies, url.searchParams.get('result'), courseId, lineId,
+  );
+  const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree);
   if (!access.allowed) throw error(403, 'Premium required');
 
   const course = await protectedLessonCourse(courseId, lineId);

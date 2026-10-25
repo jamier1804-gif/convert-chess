@@ -57,7 +57,12 @@
   };
 
   const courseId = $page.params.courseId as string;
-  const initialLessonUrl = `/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent($page.params.lineId as string)}`;
+  // A finished rating test may grant this exact diagnosed lesson as a single
+  // personalized sample. The API verifies ownership and the missed skill;
+  // this query value is only a reference, never authorization by itself.
+  const resultExamId = $page.url.searchParams.get('result');
+  const resultAccessQuery = resultExamId ? `?result=${encodeURIComponent(resultExamId)}` : '';
+  const initialLessonUrl = `/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent($page.params.lineId as string)}${resultAccessQuery}`;
   // Mutable: continueSequence() below advances this (and `line`) in place,
   // without a route change, when the current Line is one example of a
   // multi-example custom level (see Line.sequenceId in $lib/courses/types).
@@ -237,6 +242,7 @@
         const followingLine = completedIndex >= 0 ? learnLines[completedIndex + 1] : null;
         if (followingLine) rememberCourseHref(`/courses/${courseId}/${followingLine.id}/learn`);
         countStep('lesson_completed');
+        if (resultExamId) countStepOnce('rating_result_lesson_completed');
         track('course_learn_completed', { courseId, lineId: progressLineId });
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
         if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
@@ -513,6 +519,9 @@
     : 0;
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
   $: journeyHref = journeySkill ? `/#chapter-${journeySkill.level.id}` : '/';
+  $: masteryHref = journeySkill
+    ? `/practice/skill/${journeySkill.skill.id}${resultExamId ? '?from=rating_result' : ''}`
+    : journeyHref;
   $: showTrackCrumb = data.trackTitle.trim().toLowerCase() !== data.course.title.trim().toLowerCase();
   // Where this screen sits: an example within a multi-position lesson, or a
   // lesson within its skill. Nothing when it is the only one.
@@ -524,7 +533,7 @@
 
   async function loadCopyOverrides() {
     try {
-      const res = await authedFetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent($page.params.lineId as string)}`);
+      const res = await authedFetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent($page.params.lineId as string)}${resultExamId ? `&result=${encodeURIComponent(resultExamId)}` : ''}`);
       if (!res.ok) return;
       const body = await res.json() as { overrides: { lineId: string; ply: number; field: string; value: string }[] };
       const lines: Record<string, LineCopyOverride> = {};
@@ -604,6 +613,7 @@
     track('course_learn_opened', { courseId, lineId, accessible: true });
     if (isInitial) {
       countStep('lesson_started');
+      if (resultExamId) countStepOnce('rating_result_lesson_started');
       track('activation_started', { kind: 'course', course_id: courseId, line_id: lineId });
     }
     await playAutoSteps();
@@ -626,7 +636,7 @@
       const requestedLineId = lineId;
       const lessonUrl = requestedLineId === ($page.params.lineId as string)
         ? initialLessonUrl
-        : `/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent(requestedLineId)}`;
+        : `/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent(requestedLineId)}${resultAccessQuery}`;
       // Free lesson content is intentionally public and edge-cacheable. Avoid
       // attaching a session header so browsers/CDNs can reuse that response;
       // Premium lessons still go through the authenticated server check.
@@ -919,16 +929,14 @@
                      rating test and lesson progress come with the account). One
                      button; "Skip for now" in the sign-up box leaves them the
                      plain Mastery Test button below. -->
-                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); setAuthReturnPath(`/practice/skill/${journeySkill?.skill.id}`); showSignInModal('lesson-save'); }}>Save your progress &amp; take the Mastery Test →</button>
+                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(masteryHref); showSignInModal('lesson-save'); }}>Save my result &amp; prove it →</button>
               {:else}
-                <a class="btn btn-primary" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>Start Mastery Test →</a>
+                <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Prove it on fresh positions →</a>
               {/if}
             </div>
           {/if}
           {#if premiumNext}
-            <!-- The natural moment for the card: they just enjoyed a lesson,
-                 and their next Elo gain is a Premium lesson. -->
-            <p class="premium-gaps">Your next <strong>+{premiumNext.gain}</strong> is {premiumNext.name}, a Premium lesson. <a href="/pricing?from=lesson_end" on:click={() => track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain })}>Try it free for 7 days →</a></p>
+            <p class="premium-gaps">Another gap your test found is <strong>{premiumNext.name}</strong>. Premium unlocks that lesson and the rest of your training path. <a href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain })}>Try it free for 7 days →</a></p>
           {/if}
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
@@ -987,7 +995,7 @@
             <div class="mode-card active" aria-current="page">
               <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn <em>Recommended</em></strong><small>Discover the technique</small></span><b>{skillLessonsDone}/{journeySkill.skill.lessons.length}</b>
             </div>
-            <a class="mode-card" href={`/practice/skill/${journeySkill.skill.id}`} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId })}>
+            <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
               <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Test yourself first</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
             </a>
           </div>

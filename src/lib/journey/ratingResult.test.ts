@@ -48,7 +48,7 @@ describe('summarizeRatingTest', () => {
     ]);
   });
 
-  it('offers an exact miss from the recommended skill, then falls back to the first miss', () => {
+  it('offers an exact miss from the recommended skill', () => {
     const preferred = summarizeRatingTest({
       positions: [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'lucena' }],
       results: [fail, fail, fail],
@@ -58,31 +58,29 @@ describe('summarizeRatingTest', () => {
     expect(preferred.correctionIndex).toBe(1);
     expect(preferred.correctionLabel).toBe('The Lucena Position');
 
-    const fallback = summarizeRatingTest({
+    const premiumGap = summarizeRatingTest({
       positions: [{ skillId: 'pawn-race' }],
       results: [fail],
       rating: 1300,
     });
-    expect(fallback.recommendedSkill?.id).not.toBe('pawn-race');
-    expect(fallback.correctionIndex).toBe(0);
+    expect(premiumGap.recommendedSkill?.id).toBe('pawn-race');
+    expect(premiumGap.correctionIndex).toBe(0);
+    expect(premiumGap.correctionLabel).toBe('Pawn Races');
     const perfect = summarizeRatingTest({ positions: [{ skillId: 'queen-mate' }], results: [pass], rating: 1000 });
     expect(perfect.correctionIndex).toBeNull();
     expect(perfect.correctionLabel).toBeNull();
   });
 
-  it('recommends the biggest gap that has a free lesson', () => {
-    // pawn-race is the 4th (non-free) skill in the 1200 tier; square is free
-    // (it's first) but wasn't missed, so the gap pawn-race is skipped for a
-    // free skill in the same tier that WAS missed instead, if any — here
-    // only pawn-race was missed, so the tier's first lesson (free) wins.
+  it('recommends the exact biggest gap even when its personalized sample is normally Premium', () => {
     const summary = summarizeRatingTest({
       positions: [{ skillId: 'pawn-race' }],
       results: [fail],
       rating: 1300,
     });
-    expect(summary.recommendedTier?.id).toBe(1400);
-    expect(summary.recommendedSkill?.id).toBe('kp-draws');
-    expect(summary.recommendedHref).toBe('/courses/advanced-pawn-endgames/pawn-draws-1/learn');
+    expect(summary.recommendedTier?.id).toBe(1200);
+    expect(summary.recommendedSkill?.id).toBe('pawn-race');
+    expect(summary.recommendedHref).toBe('/courses/pawn-endgame-fundamentals/pawn-race-1/learn');
+    expect(summary.recommendedIsFree).toBe(false);
   });
 
   it('recommends the missed skill itself when its lesson is free', () => {
@@ -93,6 +91,7 @@ describe('summarizeRatingTest', () => {
     });
     expect(summary.recommendedSkill?.id).toBe('opposition');
     expect(summary.recommendedHref).toBe('/courses/pawn-endgame-fundamentals/opposition-white-to-move/learn');
+    expect(summary.recommendedIsFree).toBe(true);
   });
 
   it('falls back to the path view with no rating and nothing graded', () => {
@@ -132,13 +131,13 @@ describe('gapNoteFor', () => {
 
   it('says the win was there but not finished, for running out of moves or repeating', () => {
     expect(gapNoteFor(rook, positions, [miss('move_cap'), miss('repetition'), miss('result_changed')])).toBe(
-      'You had Rook Checkmate won but didn’t finish it in time. The free lesson shows the quick way.',
+      'You had Rook Checkmate won but didn’t finish it in time. The lesson shows the quick way.',
     );
   });
 
   it('names stalemate and a slipped result', () => {
     expect(gapNoteFor(rook, positions, [miss('stalemate'), null, null])).toContain('but stalemated');
-    expect(gapNoteFor(rook, positions, [miss('result_changed'), null, null])).toBe('One move let Rook Checkmate slip. The free lesson shows the safe way.');
+    expect(gapNoteFor(rook, positions, [miss('result_changed'), null, null])).toBe('One move let Rook Checkmate slip. The lesson shows the safe way.');
   });
 
   it('says nothing when the technique was only given up or not missed', () => {

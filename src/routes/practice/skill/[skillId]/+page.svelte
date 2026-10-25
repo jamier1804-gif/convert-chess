@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
@@ -16,6 +17,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import type { ExamPositionResult } from '$lib/exam';
+  import { countStepOnce } from '$lib/funnelCount';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -44,6 +46,7 @@
   let eloAfter: number | null = null;
   let next: NextGain | null = null;
   const inputsOf = (server: ServerJourney) => ({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue });
+  const fromRatingResult = $page.url.searchParams.get('from') === 'rating_result';
 
   $: solved = results.filter((result) => result?.passed).length;
   $: journeyHref = `/#chapter-${data.level.id}`;
@@ -91,6 +94,7 @@
     results = positions.map(() => null);
     reward = null;
     track('skill_practice_started', { skill: data.skill.id });
+    if (fromRatingResult) countStepOnce('rating_result_mastery_started');
     phase = 'playing';
     eloBefore = eloAfter = null;
     next = null;
@@ -103,6 +107,7 @@
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
     track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length });
+    if (fromRatingResult) countStepOnce('rating_result_mastery_completed');
     void show('summary');
     if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
     const server = await fetchServerJourney();
@@ -166,13 +171,13 @@
               {#if eloAfter > eloBefore}<span class="up">▲{eloAfter - eloBefore}</span>{:else if eloAfter < eloBefore}<span class="down">▼{eloBefore - eloAfter}</span>{/if}
             </p>
           {/if}
-          <!-- One clear next step: the next Elo gain if there is one (a free
-               lesson, or Premium's trial for a Premium one), else the journey. -->
+          <!-- One concrete next skill. The Elo change above is observed from
+               this test; we do not present the model's next increment as a promise. -->
           {#if next && (next.free || $isPremium)}
-            <a class="primary link" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next: +{next.gain} from {next.name}&nbsp;→</a>
+            <a class="primary link" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next lesson: {next.name}&nbsp;→</a>
           {:else if next}
-            <a class="primary link" href="/pricing?from=mastery_next_gain" on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: true })}>Get +{next.gain} with {next.name}&nbsp;→</a>
-            <p class="note">Premium lesson · 7 days free</p>
+            <a class="primary link" href={`/pricing?from=mastery_next_gap&skill=${encodeURIComponent(next.name)}`} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: true })}>Train my next weak spot: {next.name}&nbsp;→</a>
+            <p class="note">Unlock every gap from your test · 7 days free</p>
           {:else}
             <a class="primary link" href={journeyHref}>Continue journey</a>
           {/if}

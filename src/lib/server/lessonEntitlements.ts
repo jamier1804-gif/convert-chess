@@ -1,5 +1,8 @@
+import type { Cookies } from '@sveltejs/kit';
 import { getUserFromRequest, type AuthedUser } from '$lib/server/auth';
 import { getEffectiveTier, type Tier } from '$lib/server/quotas';
+import { skillForLesson } from '$lib/levels';
+import { findExam, guestHash, ownsExam, type ExamRow } from '$lib/server/levelExams';
 
 export interface LessonAccessActor {
   userId: string | null;
@@ -40,6 +43,37 @@ export async function authorizeLessonRequest(
   const tier = await dependencies.getTier(user.id);
   const actor = { userId: user.id, tier };
   return { allowed: mayReadLesson(false, actor), actor };
+}
+
+/**
+ * A completed rating test unlocks one personalized sample: the first lesson
+ * for a technique that test actually found the player missed. This keeps the
+ * diagnosis and treatment honest without exposing the rest of Premium.
+ */
+export function ratingExamUnlocksLesson(exam: ExamRow, courseId: string, lineId: string): boolean {
+  if (exam.kind !== 'rating' || !exam.finished_at) return false;
+  const found = skillForLesson(courseId, lineId);
+  const firstLesson = found?.skill.lessons[0];
+  if (!found || !firstLesson || firstLesson.courseId !== courseId || firstLesson.lessonId !== lineId) return false;
+  return exam.positions.some((position, index) =>
+    position.skillId === found.skill.id && exam.results[String(index)]?.passed === false,
+  );
+}
+
+/** Server-verified access for the one personalized lesson linked from a result card. */
+export async function authorizeRatingResultLesson(
+  request: Request,
+  cookies: Cookies,
+  resultExamId: string | null,
+  courseId: string,
+  lineId: string,
+): Promise<boolean> {
+  if (!resultExamId) return false;
+  const exam = await findExam(resultExamId).catch(() => null);
+  if (!exam) return false;
+  const user = exam.user_id ? await getUserFromRequest(request) : null;
+  const owner = { userId: user?.id ?? null, guestHash: exam.user_id ? null : guestHash(cookies, false) };
+  return ownsExam(exam, owner) && ratingExamUnlocksLesson(exam, courseId, lineId);
 }
 
 export const PRIVATE_LESSON_HEADERS = {

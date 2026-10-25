@@ -9,7 +9,7 @@ import { eloGains, type EstimateInputs } from './estimate';
  * Turns a finished Endgame Rating Test's positions and results into what
  * both the rating-test result screen and the homepage result card show:
  * the techniques missed most, the collapsed per-technique breakdown, and
- * the one free lesson to recommend next. Shared so the two screens can
+ * the one lesson that directly teaches the biggest miss. Shared so the two screens can
  * never disagree.
  */
 
@@ -31,8 +31,10 @@ export interface RatingTestSummary {
   breakdown: RatingTestBreakdownItem[];
   recommendedTier: Level | null;
   recommendedSkill: LevelSkill | null;
-  /** Always a free lesson (or the path view, if nothing graded yet). */
+  /** The first lesson for the biggest missed technique (or the path view). */
   recommendedHref: string;
+  /** Whether that lesson is already part of the ordinary free catalogue. */
+  recommendedIsFree: boolean;
   /**
    * Why the recommended technique was missed, when the test shows it, e.g.
    * "You had Rook Checkmate won but didn't finish it in time." Low scorers
@@ -94,20 +96,20 @@ function breakdownFromRows(rows: readonly RatingTestRow[]): RatingTestBreakdownI
 }
 
 /**
- * The biggest gap with a free lesson (the first FREE_LESSONS_PER_TIER
- * lessons of each tier), else the rated tier's first lesson, which is
- * always free — so the recommendation can never land on a Premium wall.
+ * The biggest measured gap and its first lesson. A result-card visitor gets
+ * one server-authorized sample of this exact lesson even when it normally
+ * belongs to Premium; substituting an unrelated free lesson destroys the
+ * connection between diagnosis and treatment.
  */
-function recommendedLesson(rating: number | null, gapSkills: readonly string[]): { tier: Level | null; skill: LevelSkill | null; href: string } {
-  const tier = rating !== null ? levelById(tierForElo(rating)) : null;
-  const freeGapSkill = gapSkills.map((id) => skillById(id)?.skill).find((skill) => {
-    const lesson = skill?.lessons[0];
-    return !!lesson && freeLessonKeysByTier.has(`${lesson.courseId}:${lesson.lessonId}`);
-  }) ?? null;
-  const skill = freeGapSkill ?? tier?.skills[0] ?? null;
+function recommendedLesson(rating: number | null, gapSkills: readonly string[]): { tier: Level | null; skill: LevelSkill | null; href: string; isFree: boolean } {
+  const measuredGap = gapSkills.map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0]) ?? null;
+  const ratedTier = rating !== null ? levelById(tierForElo(rating)) : null;
+  const tier = measuredGap?.level ?? ratedTier;
+  const skill = measuredGap?.skill ?? ratedTier?.skills[0] ?? null;
   const lesson = skill?.lessons[0];
   const href = lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : journeyPathHref(tier?.id ?? null);
-  return { tier, skill, href };
+  const isFree = !!lesson && freeLessonKeysByTier.has(`${lesson.courseId}:${lesson.lessonId}`);
+  return { tier, skill, href, isFree };
 }
 
 /** The reason line for the recommended skill's misses; null when nothing clear (e.g. only given up). */
@@ -127,9 +129,9 @@ export function gapNoteFor(
   });
   const top = Math.max(unfinished, stalemate, slipped);
   if (top === 0) return null;
-  if (unfinished === top) return `You had ${skill.name} won but didn’t finish it in time. The free lesson shows the quick way.`;
-  if (stalemate === top) return `You had ${skill.name} won but stalemated. The free lesson shows how to avoid it.`;
-  return `One move let ${skill.name} slip. The free lesson shows the safe way.`;
+  if (unfinished === top) return `You had ${skill.name} won but didn’t finish it in time. The lesson shows the quick way.`;
+  if (stalemate === top) return `You had ${skill.name} won but stalemated. The lesson shows how to avoid it.`;
+  return `One move let ${skill.name} slip. The lesson shows the safe way.`;
 }
 
 export function summarizeRatingTest(params: {
@@ -140,7 +142,7 @@ export function summarizeRatingTest(params: {
   const rows = ratingTestRows(params.positions, params.results);
   const gapSkills = gapSkillIds(rows);
   const gaps = gapSkills.slice(0, 2).map((id) => skillById(id)?.skill.name ?? id);
-  const { tier, skill, href } = recommendedLesson(params.rating, gapSkills);
+  const { tier, skill, href, isFree } = recommendedLesson(params.rating, gapSkills);
   const correctionIndex = params.results.findIndex((result, index) =>
     !!result && !result.passed && (!skill || params.positions[index]?.skillId === skill.id),
   );
@@ -154,6 +156,7 @@ export function summarizeRatingTest(params: {
     recommendedTier: tier,
     recommendedSkill: skill,
     recommendedHref: href,
+    recommendedIsFree: isFree,
     gapNote: gapNoteFor(skill, params.positions, params.results),
     correctionIndex: pickedCorrectionIndex,
     correctionLabel: pickedCorrectionIndex === null ? null : skillById(params.positions[pickedCorrectionIndex]?.skillId)?.skill.name ?? null,

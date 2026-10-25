@@ -9,7 +9,7 @@
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
-  import { countStep } from '$lib/funnelCount';
+  import { countStep, countStepOnce } from '$lib/funnelCount';
   import { authedFetch } from '$lib/authedFetch';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
@@ -19,7 +19,7 @@
   import { combinedTestRating, estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { isPathView } from '$lib/journey/pathView';
-  import { gainFor, summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -184,12 +184,15 @@
   // test) has loaded, so the card's number can never disagree with the
   // dashboard behind it.
   $: resultRating = resultExam && progressReady ? combinedTestRating(tests)?.rating ?? resultExam.rating : null;
-  // What passing the recommended technique's Mastery Test adds to the
-  // estimate: shown only after a solved retry.
-  $: resultGain = resultSummary?.recommendedSkill ? gainFor({ evidence, exams, tests, ratingValue }, resultSummary.recommendedSkill.id) : 0;
   $: resultSummary = resultExam && progressReady
     ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
     : null;
+  // The result id is only a reference. The lesson API verifies exam ownership,
+  // completion and that this exact skill was missed before serving a normally
+  // Premium lesson as the visitor's one personalized sample.
+  $: resultLessonHref = resultSummary && resultExamId
+    ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result${correctionOutcome ? `&outcome=${correctionOutcome}` : ''}`
+    : resultSummary?.recommendedHref ?? '/?path=1';
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
     resultCardShownAt = performance.now();
@@ -197,10 +200,11 @@
     track('result_card_shown', { rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
-  // The dashboard's "Up next" agrees with the card: the same recommended
-  // free lesson, so closing the card can't point somewhere else.
+  // The dashboard's "Up next" agrees with the card: the same diagnosed
+  // lesson and result-based sample access, so closing the card cannot send
+  // the player somewhere unrelated or into a surprise paywall.
   $: upNext = resultSummary
-    ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultSummary.recommendedHref, boss: false, review: false }
+    ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultLessonHref, boss: false, review: false }
     : describeNext(journey);
 
   async function loadResult(examId: string) {
@@ -260,7 +264,7 @@
     const tier = resultSummary?.recommendedTier;
     if (tier) void updateJourneyProfile({ startLevel: tier.id, focusLevel: tier.id }, !!$currentUser);
     track('result_card_lesson_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
-    countStep('result_card_lesson_clicked');
+    countStepOnce('result_card_lesson_clicked');
   }
 
   async function startCorrection() {
@@ -269,7 +273,7 @@
     correctionStarting = true;
     correctionError = '';
     finishResultCardPath();
-    countStep('result_card_retry_clicked');
+    countStepOnce('result_card_retry_clicked');
     track('result_card_retry_clicked', { rating: resultRating, skill: resultSummary?.recommendedSkill?.id ?? null, index });
     const response = await authedFetch(`/api/levels/exam/${resultExamId}/correction`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ index }),
@@ -290,7 +294,7 @@
   function finishCorrection(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     correctionResults = event.detail.results;
     correctionOutcome = event.detail.results.some((result) => result?.passed) ? 'solved' : 'missed';
-    countStep(correctionOutcome === 'solved' ? 'result_correction_solved' : 'result_correction_missed');
+    countStepOnce(correctionOutcome === 'solved' ? 'result_correction_solved' : 'result_correction_missed');
     track('result_correction_finished', { outcome: correctionOutcome, skill: resultSummary?.recommendedSkill?.id ?? null });
     correctionSessionId = null;
     showResultCard = true;
@@ -483,8 +487,7 @@
     gapNote={resultSummary.gapNote}
     breakdown={resultSummary.breakdown}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
-    lessonHref={resultSummary.recommendedHref}
-    gain={resultGain}
+    lessonHref={resultLessonHref}
     canRetry={resultSummary.correctionIndex !== null}
     correctionLabel={resultSummary.correctionLabel}
     retrying={correctionStarting}

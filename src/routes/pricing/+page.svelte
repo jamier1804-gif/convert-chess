@@ -27,6 +27,8 @@
   let resumeStarted = $state(false);
   let returnTo = $derived('/profile');
   let funnelSource = $derived(page.url.searchParams.get('from'));
+  let diagnosedSkill = $derived(page.url.searchParams.get('skill'));
+  let fromDiagnosis = $derived(funnelSource === 'mastery_next_gap' || funnelSource === 'lesson_end');
   // Premium members see their plan, not a trial button — a second checkout
   // would start a second subscription (the server refuses it too).
   let hasPremium = $derived(!!$currentUser && $isPremium);
@@ -138,8 +140,14 @@
 
 <div class="page">
   <header class="header">
-    <h1>Master the endgames that decide your games.</h1>
-    <p class="sub">Learn each technique, prove it against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free.</p>
+    {#if fromDiagnosis}
+      <span class="diagnosis-kicker">Your training plan</span>
+      <h1>Keep fixing the gaps your test found.</h1>
+      <p class="sub">{diagnosedSkill ? `Your next focus is ${diagnosedSkill}. ` : ''}Premium unlocks every diagnosed lesson, fresh Mastery Test positions and training from your own games.</p>
+    {:else}
+      <h1>Master the endgames that decide your games.</h1>
+      <p class="sub">Learn each technique, prove it against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free.</p>
+    {/if}
 
     {#if !hasPremium}
     <div class="toggle" role="tablist">
@@ -195,7 +203,7 @@
       class="cta"
       disabled={loading}
       onclick={() => startTrial(billing)}
-    >{loading ? 'Starting…' : 'Start 7-day free trial'}</button>
+    >{loading ? 'Starting…' : fromDiagnosis ? 'Continue my training — 7 days free' : 'Start 7-day free trial'}</button>
 
     <p class="fineprint">
       You won't be charged until day 8 — cancel any time before then for free. The trial asks for a card.
@@ -287,6 +295,7 @@
     margin: 0 0 10px;
   }
   .sub { color: #9a9a93; margin: 0 0 24px; font-size: 1rem; }
+  .diagnosis-kicker { display: block; margin-bottom: 8px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
 
   .toggle {
     display: inline-flex; background: #141412;
