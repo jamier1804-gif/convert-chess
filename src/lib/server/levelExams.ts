@@ -39,12 +39,13 @@ export interface ExamOwner { userId: string | null; guestHash: string | null }
  * is the adaptive Endgame Rating Test: it starts with one position and the
  * server appends each next one as the last is graded; its `score` is the
  * resulting rating. `exam` rows are the retired per-tier Final Challenges
- * (they fed level_progress and still count). `placement`, `workout` and
- * `skill` (a Mastery Test) share the grading but never award anything.
+ * (they fed level_progress and still count). `placement`, `workout`, `skill`
+ * (a Mastery Test), and one-position `correction` retries share the grading
+ * but never award anything.
  */
 // `workout` is retired (the daily workout was removed); kept so past
 // sessions still load and count.
-export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating';
+export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating' | 'correction';
 
 export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
 
@@ -198,6 +199,34 @@ export async function startRatingTest(owner: ExamOwner, startRating: number): Pr
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
   const positions = await views(inserted.data.positions, new Map([[row.id, row]]));
+  cacheExam(inserted.data, positions);
+  return { exam: inserted.data, positions };
+}
+
+/**
+ * Copy one missed position from a completed rating test into a fresh,
+ * one-position session. The original remains immutable and the correction
+ * is excluded from journey evidence below, since the player may just have
+ * seen the answer during the test review.
+ */
+export async function startRatingCorrection(source: ExamRow, index: number): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
+  const position = source.positions[index];
+  const result = source.results[String(index)];
+  if (source.kind !== 'rating' || !source.finished_at || !position || !result || result.passed) {
+    throw new Error('invalid_correction');
+  }
+  const rows = await positionsByIds([position.id]);
+  const row = rows.get(position.id);
+  if (!row) throw new Error('position_unavailable');
+  const inserted = await db.from('level_exams').insert({
+    user_id: source.user_id,
+    guest_token_hash: source.user_id ? null : source.guest_token_hash,
+    level: tierOfSkill(position.skillId) ?? source.level,
+    kind: 'correction',
+    positions: [position],
+  }).select('*').single<ExamRow>();
+  if (inserted.error) throw new Error(inserted.error.message);
+  const positions = await views([position], rows);
   cacheExam(inserted.data, positions);
   return { exam: inserted.data, positions };
 }
@@ -474,7 +503,7 @@ export function ratingTests(rows: Pick<ExamRow, 'kind' | 'score' | 'finished_at'
 }
 
 export function examEvidence(rows: Pick<ExamRow, 'kind' | 'positions' | 'results' | 'started_at' | 'finished_at'>[]): SkillEvidence[] {
-  return rows.flatMap((row) => row.positions.flatMap((position, index) => {
+  return rows.flatMap((row) => row.kind === 'correction' ? [] : row.positions.flatMap((position, index) => {
     const graded = row.results[String(index)];
     return graded ? [{
       skillId: position.skillId,

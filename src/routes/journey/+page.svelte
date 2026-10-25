@@ -22,8 +22,10 @@
   import { gainFor, summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
+  import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
+  import type { SessionPosition } from '$lib/components/session/types';
   import type { SkillEvidence } from '$lib/journey/mastery';
-  import { LEVEL_DISCLAIMER, type LevelId } from '$lib/levels';
+  import { LEVEL_DISCLAIMER, skillById, type LevelId } from '$lib/levels';
   import type { ExamPositionResult } from '$lib/exam';
   import type { LessonInfo } from './+page.server';
   import '$lib/styles/theme.css';
@@ -57,6 +59,15 @@
   let resultExam: { positions: { skillId: string }[]; results: (ExamPositionResult | null)[]; rating: number | null } | null = null;
   let showResultCard = false;
   let resultCardTracked = false;
+  let resultCardShownAt = 0;
+  let resultCardExitTracked = false;
+  let postCloseAwaitingEngagement = false;
+  let correctionStarting = false;
+  let correctionError = '';
+  let correctionSessionId: string | null = null;
+  let correctionPositions: SessionPosition[] = [];
+  let correctionResults: (ExamPositionResult | null)[] = [];
+  let correctionOutcome: 'solved' | 'missed' | null = null;
 
   const TIER_HINT_KEY = 'cc-tier-swipe-hint-seen';
   // One tab per tier with lessons, including Expert Technique (2000+), so
@@ -173,13 +184,16 @@
   // test) has loaded, so the card's number can never disagree with the
   // dashboard behind it.
   $: resultRating = resultExam && progressReady ? combinedTestRating(tests)?.rating ?? resultExam.rating : null;
-  // What passing the recommended technique's Mastery Test adds to the estimate.
+  // What passing the recommended technique's Mastery Test adds to the
+  // estimate: shown only after a solved retry.
   $: resultGain = resultSummary?.recommendedSkill ? gainFor({ evidence, exams, tests, ratingValue }, resultSummary.recommendedSkill.id) : 0;
   $: resultSummary = resultExam && progressReady
     ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
     : null;
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
+    resultCardShownAt = performance.now();
+    resultCardExitTracked = false;
     track('result_card_shown', { rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
@@ -191,11 +205,14 @@
 
   async function loadResult(examId: string) {
     resultExamId = examId;
+    resultCardTracked = false;
     const response = await authedFetch(`/api/levels/exam/${examId}`, { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) return;
     const body = await response.json() as { positions: { skillId: string }[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
     if (!body.finished) return; // an unfinished or unknown session: nothing to show
     resultExam = { positions: body.positions, results: body.results, rating: body.rating };
+    correctionOutcome = null;
+    correctionError = '';
     showResultCard = true;
   }
 
@@ -210,11 +227,26 @@
     history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
   }
 
+  function finishResultCardPath() {
+    if (resultCardExitTracked || !resultCardShownAt) return;
+    resultCardExitTracked = true;
+    const seconds = (performance.now() - resultCardShownAt) / 1000;
+    countStep(seconds < 3 ? 'result_card_dwell_lt3' : seconds < 10 ? 'result_card_dwell_3_10' : seconds < 30 ? 'result_card_dwell_10_30' : 'result_card_dwell_30_plus');
+  }
+
+  function abandonResultCard() {
+    if (!showResultCard || resultCardExitTracked || correctionOutcome) return;
+    finishResultCardPath();
+    countStep('result_card_abandoned');
+  }
+
   function closeResultCard() {
+    finishResultCardPath();
     const tier = resultSummary?.recommendedTier;
     track('result_card_closed', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
     countStep('result_card_closed');
     showResultCard = false;
+    postCloseAwaitingEngagement = true;
     removeResultParam();
     if (tier) {
       pickedTier = true;
@@ -224,10 +256,62 @@
   }
 
   function clickResultLesson() {
+    finishResultCardPath();
     const tier = resultSummary?.recommendedTier;
     if (tier) void updateJourneyProfile({ startLevel: tier.id, focusLevel: tier.id }, !!$currentUser);
     track('result_card_lesson_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
     countStep('result_card_lesson_clicked');
+  }
+
+  async function startCorrection() {
+    const index = resultSummary?.correctionIndex;
+    if (correctionStarting || !resultExamId || index === null || index === undefined) return;
+    correctionStarting = true;
+    correctionError = '';
+    finishResultCardPath();
+    countStep('result_card_retry_clicked');
+    track('result_card_retry_clicked', { rating: resultRating, skill: resultSummary?.recommendedSkill?.id ?? null, index });
+    const response = await authedFetch(`/api/levels/exam/${resultExamId}/correction`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ index }),
+    }).catch(() => null);
+    correctionStarting = false;
+    if (!response?.ok) {
+      correctionError = 'That position couldn’t be prepared just now. Please try again.';
+      track('result_card_retry_failed', { status: response?.status ?? 0 });
+      return;
+    }
+    const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
+    correctionSessionId = body.sessionId;
+    correctionPositions = body.positions;
+    correctionResults = body.positions.map(() => null);
+    showResultCard = false;
+  }
+
+  function finishCorrection(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
+    correctionResults = event.detail.results;
+    correctionOutcome = event.detail.results.some((result) => result?.passed) ? 'solved' : 'missed';
+    countStep(correctionOutcome === 'solved' ? 'result_correction_solved' : 'result_correction_missed');
+    track('result_correction_finished', { outcome: correctionOutcome, skill: resultSummary?.recommendedSkill?.id ?? null });
+    correctionSessionId = null;
+    showResultCard = true;
+  }
+
+  function cancelCorrection() {
+    correctionSessionId = null;
+    showResultCard = true;
+  }
+
+  function correctionUnavailable() {
+    correctionError = 'That position stopped loading. Please try again.';
+    cancelCorrection();
+  }
+
+  function trackPostCloseEngagement(event: MouseEvent) {
+    if (!postCloseAwaitingEngagement) return;
+    const target = event.target as Element | null;
+    if (!target?.closest('main a, main button')) return;
+    postCloseAwaitingEngagement = false;
+    countStep('result_card_post_close_engaged');
   }
 
   // Reactive so the tabs update when progress finishes loading: a plain
@@ -370,10 +454,20 @@
     const hash = Number(location.hash.match(/chapter-(\d+)/)?.[1]);
     if (TIERS.some((tier) => tier.id === hash)) { pickedTier = true; selectedLevel = hash; }
     const resync = () => readLocal();
+    const pagehide = () => abandonResultCard();
+    const click = (event: MouseEvent) => trackPostCloseEngagement(event);
     window.addEventListener('cc-progress-synced', resync);
     window.addEventListener('storage', resync);
+    window.addEventListener('pagehide', pagehide);
+    document.addEventListener('click', click, true);
     track('journey_viewed', {});
-    return () => { window.clearTimeout(landTimer); window.removeEventListener('cc-progress-synced', resync); window.removeEventListener('storage', resync); };
+    return () => {
+      window.clearTimeout(landTimer);
+      window.removeEventListener('cc-progress-synced', resync);
+      window.removeEventListener('storage', resync);
+      window.removeEventListener('pagehide', pagehide);
+      document.removeEventListener('click', click, true);
+    };
   });
 </script>
 
@@ -387,13 +481,36 @@
     total={resultSummary.total}
     gaps={resultSummary.gaps}
     gapNote={resultSummary.gapNote}
-    gain={resultGain}
     breakdown={resultSummary.breakdown}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     lessonHref={resultSummary.recommendedHref}
+    gain={resultGain}
+    canRetry={resultSummary.correctionIndex !== null}
+    correctionLabel={resultSummary.correctionLabel}
+    retrying={correctionStarting}
+    retryError={correctionError}
+    {correctionOutcome}
     on:close={closeResultCard}
     on:lessonclick={clickResultLesson}
+    on:retryclick={startCorrection}
   />
+{/if}
+
+{#if correctionSessionId}
+  <div class="correction-overlay">
+    <button type="button" class="correction-back" on:click={cancelCorrection}>← Back to result</button>
+    <SessionPlayer
+      sessionId={correctionSessionId}
+      bind:positions={correctionPositions}
+      bind:results={correctionResults}
+      total={1}
+      title="Fix one you missed"
+      showScore={false}
+      skillName={(id) => skillById(id)?.skill.name ?? ''}
+      on:done={finishCorrection}
+      on:unavailable={correctionUnavailable}
+    />
+  </div>
 {/if}
 
 <Navbar showStreakAndProfile={true} sticky />
@@ -498,6 +615,10 @@
 
 <style>
   :global(body){background:#090a08}
+  /* Above the consent banner (600), which would hide the way back on phones. */
+  .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
+  .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
   .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}.hero.compact .continue{margin-top:20px}

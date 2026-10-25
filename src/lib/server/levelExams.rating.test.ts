@@ -76,7 +76,7 @@ vi.mock('./practicePositions', () => {
   };
 });
 
-const { startRatingTest, gradePosition, examPositionViews, findExam, saveLine, sessionSize, withExamLock, lineOf } = await import('./levelExams');
+const { startRatingTest, startRatingCorrection, gradePosition, examPositionViews, findExam, saveLine, sessionSize, withExamLock, lineOf } = await import('./levelExams');
 const { RATING_MAX, RATING_TEST_SIZE, tierOfSkill } = await import('$lib/journey/rating');
 
 describe('adaptive rating test', () => {
@@ -153,6 +153,33 @@ describe('rating test prior', () => {
       current = (await gradePosition(current, index, { passed: true, reason: 'checkmate', userMoves: 5 }))!;
     }
     expect(current.score).toBe(RATING_MAX);
+  });
+});
+
+describe('rating correction evidence', () => {
+  it('copies an exact miss into a fresh one-position correction session', async () => {
+    const now = '2026-10-25T09:00:00.000Z';
+    const source = {
+      id: '00000000-0000-0000-0000-000000000999', user_id: null, guest_token_hash: 'f'.repeat(64),
+      level: 1600, kind: 'rating', positions: [{ id: 'lucena-2', skillId: 'lucena' }],
+      results: { '0': { passed: false, reason: 'move_cap', userMoves: 12 } }, lines: {}, score: 1500,
+      passed: null, perfect: null, started_at: now, finished_at: now,
+    } as Parameters<typeof startRatingCorrection>[0];
+    const correction = await startRatingCorrection(source, 0);
+    expect(correction.exam.kind).toBe('correction');
+    expect(correction.exam.positions).toEqual(source.positions);
+    expect(correction.positions).toHaveLength(1);
+    expect(correction.exam.guest_token_hash).toBe(source.guest_token_hash);
+  });
+
+  it('does not let an immediate correction change Elo or mastery evidence', async () => {
+    const { examEvidence } = await import('./levelExams');
+    const now = '2026-10-25T09:00:00.000Z';
+    expect(examEvidence([{
+      kind: 'correction', positions: [{ id: 'same-position', skillId: 'lucena' }],
+      results: { '0': { passed: true, reason: 'promoted', userMoves: 3 } },
+      started_at: now, finished_at: now,
+    }])).toEqual([]);
   });
 });
 

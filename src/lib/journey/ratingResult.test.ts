@@ -48,6 +48,28 @@ describe('summarizeRatingTest', () => {
     ]);
   });
 
+  it('offers an exact miss from the recommended skill, then falls back to the first miss', () => {
+    const preferred = summarizeRatingTest({
+      positions: [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'lucena' }],
+      results: [fail, fail, fail],
+      rating: 1600,
+    });
+    expect(preferred.recommendedSkill?.id).toBe('lucena');
+    expect(preferred.correctionIndex).toBe(1);
+    expect(preferred.correctionLabel).toBe('The Lucena Position');
+
+    const fallback = summarizeRatingTest({
+      positions: [{ skillId: 'pawn-race' }],
+      results: [fail],
+      rating: 1300,
+    });
+    expect(fallback.recommendedSkill?.id).not.toBe('pawn-race');
+    expect(fallback.correctionIndex).toBe(0);
+    const perfect = summarizeRatingTest({ positions: [{ skillId: 'queen-mate' }], results: [pass], rating: 1000 });
+    expect(perfect.correctionIndex).toBeNull();
+    expect(perfect.correctionLabel).toBeNull();
+  });
+
   it('recommends the biggest gap that has a free lesson', () => {
     // pawn-race is the 4th (non-free) skill in the 1200 tier; square is free
     // (it's first) but wasn't missed, so the gap pawn-race is skipped for a

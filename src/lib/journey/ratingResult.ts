@@ -40,6 +40,9 @@ export interface RatingTestSummary {
    * the fix for something they nearly did, not a basic they don't know.
    */
   gapNote: string | null;
+  /** Exact missed position to offer as the immediate post-result correction. */
+  correctionIndex: number | null;
+  correctionLabel: string | null;
 }
 
 
@@ -138,6 +141,11 @@ export function summarizeRatingTest(params: {
   const gapSkills = gapSkillIds(rows);
   const gaps = gapSkills.slice(0, 2).map((id) => skillById(id)?.skill.name ?? id);
   const { tier, skill, href } = recommendedLesson(params.rating, gapSkills);
+  const correctionIndex = params.results.findIndex((result, index) =>
+    !!result && !result.passed && (!skill || params.positions[index]?.skillId === skill.id),
+  );
+  const firstMiss = params.results.findIndex((result) => !!result && !result.passed);
+  const pickedCorrectionIndex = correctionIndex >= 0 ? correctionIndex : firstMiss >= 0 ? firstMiss : null;
   return {
     solved: rows.filter((row) => row.passed).length,
     total: rows.length,
@@ -147,6 +155,8 @@ export function summarizeRatingTest(params: {
     recommendedSkill: skill,
     recommendedHref: href,
     gapNote: gapNoteFor(skill, params.positions, params.results),
+    correctionIndex: pickedCorrectionIndex,
+    correctionLabel: pickedCorrectionIndex === null ? null : skillById(params.positions[pickedCorrectionIndex]?.skillId)?.skill.name ?? null,
   };
 }
 

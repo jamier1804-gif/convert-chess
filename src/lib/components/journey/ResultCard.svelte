@@ -15,9 +15,17 @@
   export let gapNote: string | null = null;
   export let breakdown: RatingTestBreakdownItem[] = [];
   export let lessonLabel: string;
+  export let lessonHref: string;
   /** Elo the recommended technique's Mastery Test would add (0 = don't say). */
   export let gain = 0;
-  export let lessonHref: string;
+  export let canRetry = false;
+  export let correctionLabel: string | null = null;
+  export let retrying = false;
+  export let retryError = '';
+  export let correctionOutcome: 'solved' | 'missed' | null = null;
+
+  // "that Philidor Defence position", not "that The Philidor Defence position".
+  $: correctionName = correctionLabel?.replace(/^The /, '') ?? null;
 
   // One short reason: the first sentence of the why-you-missed note, else
   // the biggest gaps.
@@ -25,7 +33,7 @@
     ? gapNote.split('. ')[0].replace(/\.?$/, '.')
     : gaps.length ? `Biggest ${gaps.length > 1 ? 'gaps' : 'gap'}: ${gaps.join(' and ')}.` : '';
 
-  const dispatch = createEventDispatcher<{ close: void; lessonclick: void }>();
+  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
 
@@ -42,17 +50,30 @@
 
 <svelte:window on:keydown={onKeydown} />
 
-<!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
-<div class="scrim" on:click={() => dispatch('close')}></div>
+<div class="scrim"></div>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
-  <button type="button" class="close" aria-label="Close" on:click={() => dispatch('close')}>✕</button>
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Result'}</h2>
-  {#if gain >= MIN_SHOWN_GAIN && rating !== null}
-    <!-- They came for the number, so the headline is how to raise it. -->
-    <p class="climb">Master {lessonLabel}: <span class="nowrap"><strong>+{gain}</strong> → ≈{ratingLabel(rating + gain)}</span></p>
+  {#if correctionOutcome === 'solved' && gain >= MIN_SHOWN_GAIN && rating !== null}
+    <!-- The number lands after a small win, when it reads as earned, not as marketing. -->
+    <p class="climb">You found it.</p>
+    <p class="result-line">Master {lessonLabel.replace(/^The /, 'the ')}: <span class="nowrap"><strong class="gain">+{gain}</strong> → ≈{ratingLabel(rating + gain)}</span></p>
     <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Raise my Elo&nbsp;→</a>
+  {:else if correctionOutcome === 'solved'}
+    <p class="climb">You found it.</p>
+    <p class="result-line">{correctionName ? `That’s the ${correctionName} idea.` : 'That’s the idea.'} Keep going with your free next lesson.</p>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start {lessonLabel}&nbsp;→</a>
+  {:else if correctionOutcome === 'missed'}
+    <p class="climb">That one is worth revisiting.</p>
+    <p class="result-line">Your free path starts with {lessonLabel}, taught move by move.</p>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start the free lesson&nbsp;→</a>
+  {:else if canRetry}
     <p class="why">{solved} of {total} solved.{reasonShort ? ` ${reasonShort}` : ''}</p>
+    <p class="climb">Can you fix {correctionName ? `that ${correctionName} position` : 'one you missed'}?</p>
+    <button class="primary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
+      {retrying ? 'Preparing position…' : 'Try it again — about 30 seconds →'}
+    </button>
+    {#if retryError}<p class="retry-error" role="alert">{retryError}</p>{/if}
   {:else}
     <p>{solved} of {total} solved</p>
     {#if reasonShort}<p class="result-line">{reasonShort}</p>{/if}
@@ -68,6 +89,7 @@
       </ul>
     </details>
   {/if}
+  <button type="button" class="dismiss" on:click={() => dispatch('close')}>{correctionOutcome ? 'Explore the site' : 'Not now — explore the site'}</button>
 </div>
 
 <style>
@@ -85,15 +107,17 @@
   h2.rating { font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .result-line { font-size: .95rem; }
+  .nowrap { white-space: nowrap; }
+  .gain { color: #62db84; font-weight: 950; }
   .climb { margin: 0; color: #f5f3ee; font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
-  .climb .nowrap { white-space: nowrap; }
-  .climb strong { color: #62db84; font-weight: 950; }
   .why { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; text-align: center; }
-  .close { position: absolute; top: 14px; right: 14px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #8f8b84; font-size: 1.1rem; cursor: pointer; }
-  .close:hover { background: #24231f; color: #eeeae3; }
-  .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; }
+  .retry-error { color: #ffaaa2; font-size: .82rem; text-align: center; }
+  .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; cursor: pointer; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
-  .primary:focus-visible, .close:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
+  .primary:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
+  .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }
   .breakdown { margin-top: 2px; color: #8f8b84; font-size: .86rem; }
   .breakdown summary { cursor: pointer; text-align: center; font-weight: 700; list-style-position: inside; }
   .breakdown ul { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
