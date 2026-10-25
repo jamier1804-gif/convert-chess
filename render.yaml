@@ -11,6 +11,9 @@ services:
     name: convertchess
     runtime: node
     plan: starter         # paid Starter plan: always on (no idle sleep), 0.5 CPU, 512MB
+    # Next to the Supabase database (EU): every move makes several DB trips,
+    # and from Oregon each one crossed the Atlantic (~0.4s per move live).
+    region: frankfurt
     # The endgame tablebase (~940 MB, scripts/fetch-syzygy.sh) is fetched by
     # package.json's `postbuild` whenever RENDER=true, so it runs even if the
     # dashboard's build command differs from this one.
