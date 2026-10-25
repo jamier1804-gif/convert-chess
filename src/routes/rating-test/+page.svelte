@@ -6,6 +6,7 @@
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import ConsentBanner from '$lib/components/ConsentBanner.svelte';
+  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
@@ -152,6 +153,9 @@
   $: recommendedHref = summary.recommendedHref;
   $: gaps = summary.gaps;
   $: breakdown = summary.breakdown;
+  // The intro's board: a Lucena where Rd4 wins (tablebase-checked).
+  const TEASER_FEN = '1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1';
+
   // What else is here, counted from the content so it never goes stale.
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
@@ -201,8 +205,10 @@
 </svelte:head>
 
 <div class="page">
-  {#if phase === 'intro' || phase === 'summary' || phase === 'unavailable'}
-    <!-- Offer the choice around the test, never over the board or timer. -->
+  {#if phase === 'summary' || phase === 'unavailable'}
+    <!-- Offer the choice around the test, never over the board or timer, and
+         not on the intro: on phones it pushed the first screen an ad
+         visitor sees below a cookie notice. -->
     <ConsentBanner />
   {/if}
   <Navbar showStreakAndProfile={true} mobileTitle="Rating Test" mobileBackHref="/" />
@@ -232,16 +238,15 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
           <h1 bind:this={heading} tabindex="-1">What’s your endgame Elo?</h1>
-          <p>{RATING_TEST_SIZE} endgame positions that adapt to you: solve one and the next gets harder, miss one and it gets easier.</p>
-          <ul class="facts">
-            <li>Free{#if !$currentUser}, no sign-up{/if}</li>
-            <li>About 5–10 minutes</li>
-            <li>Get your endgame Elo (800 to 2000+) and what to work on next</li>
-          </ul>
-          {#if estimate && !estimate.fromRating}<p class="quiet">Current estimate: about {ratingLabel(estimate.elo)}.</p>{/if}
+          <!-- A board first: they clicked a chess ad. Tablebase-checked: Rd4
+               (building the bridge) wins here. Tapping it starts the test. -->
+          <button type="button" class="teaser" on:click={start} disabled={phase === 'starting'} aria-label="Start the test">
+            <MiniBoard fen={TEASER_FEN} orientation="white" size={300} />
+            <span class="teaser-caption">White to play and win</span>
+          </button>
+          <p class="one-line">{RATING_TEST_SIZE} positions · adapts to your level · free{#if !$currentUser}, no sign-up{/if}</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
-          <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test'}</button>
-          <a class="text-link" href="/">Explore the lessons first</a>
+          <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}
           <h1 bind:this={heading} tabindex="-1">The test stopped working</h1>
           <p>We couldn’t reach the server. Your answers so far are saved; try again in a minute and you’ll pick up where you left off.</p>
@@ -290,12 +295,17 @@
 <style>
   .page { min-height: 100vh; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
   .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
+  .teaser { position: relative; align-self: center; display: block; width: min(100%, 300px, 40svh); padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+  .teaser :global(.mini-board) { width: 100% !important; height: auto !important; aspect-ratio: 1; }
+  .teaser-caption { display: block; padding: 8px 10px; background: #1d1c18; color: #f5f3ee; font-size: .95rem; font-weight: 850; text-align: center; }
+  .one-line { color: #aaa69e; font-size: .92rem; text-align: center; }
+  /* Short phones (iPhone SE): keep the Start button on the first screen. */
+  @media (max-height: 620px) { .teaser { width: min(100%, 34svh); } }
   .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 560px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.1rem); letter-spacing: -.02em; line-height: 1.12; outline: none; }
   h1.rating { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
-  .quiet { color: #8f8b84; font-size: .9rem; }
   .loading-intro { display: flex; flex-direction: column; gap: 13px; min-height: 218px; }
   .skeleton { overflow: hidden; position: relative; border-radius: 8px; background: #25241f; }
   .skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); animation: shimmer 1.35s infinite; }
@@ -306,7 +316,6 @@
   .spinner { width: 16px; height: 16px; border: 2px solid #34332d; border-top-color: #62db84; border-radius: 50%; animation: spin .8s linear infinite; }
   @keyframes shimmer { to { transform: translateX(100%); } }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .facts { margin: 0; padding-left: 18px; color: #c8c5bd; font-size: .92rem; line-height: 1.7; }
   .error { color: #f98b8b; }
   .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
   .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
@@ -330,7 +339,5 @@
   .next-lesson strong { color: #f5f3ee; font-size: 1.05rem; }
   .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
   .save-note { text-align: center; }
-  .text-link { align-self: center; padding: 4px; border: 0; background: none; font: inherit; cursor: pointer; color: #8f8b84; font-size: .88rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-  .text-link:hover { color: #d1cdc5; }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>
