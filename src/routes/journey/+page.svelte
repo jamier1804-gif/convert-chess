@@ -574,7 +574,6 @@
   <EndgameProgress {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
 
   <div class="tier-picker" class:path={pathView} class:canScrollTierLeft class:canScrollTierRight>
-    {#if !pathView}<p class="tier-caption">Lessons by level: pick one to see its lessons</p>{/if}
     {#if showTierHint}<p class="tier-swipe-hint"><span>Tap a tier</span><i aria-hidden="true">·</i> Swipe to explore <b aria-hidden="true">→</b></p>{/if}
     <nav bind:this={tierTabs} class="tier-tabs" id={pathView ? undefined : `chapter-${selectedLevel}`} aria-label="Endgame Elo tiers" on:scroll={updateTierScrollEdges} on:touchstart={beginTierSwipe} on:touchmove={continueTierSwipe}>
       {#each TIERS as tier, index (tier.id)}
@@ -661,8 +660,6 @@
   .tier-tabs button.selected .tier-courses{color:#0a1f0a;opacity:.7}
   .next-tier{display:block;margin:18px auto 0;padding:12px 20px;border:1px solid rgba(68,204,68,.5);border-radius:999px;background:#131a12;color:#8ce88f;font:inherit;font-size:.9rem;font-weight:850;cursor:pointer}
   .next-tier:hover{background:#17301b;border-color:#44cc44}
-  .tier-caption{margin:0 0 10px;color:#8f8b84;font-size:.82rem;font-weight:700;text-align:center}
-  @media(max-width:560px){.tier-caption{display:none}}
   .tier-picker{position:relative;margin:0 0 26px;scroll-margin-top:74px}.tier-swipe-hint{display:none}
   .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
   .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:1px solid #30322d;border-radius:999px;background:#1a1b17;color:#d4d4d8;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
