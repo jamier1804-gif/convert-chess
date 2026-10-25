@@ -1171,7 +1171,7 @@
     text-transform: uppercase; color: #62db84; background: rgba(68,204,68,0.14);
     border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin:0;color:#eeeae3;font-size:1rem;line-height:1.38;white-space:pre-line; }
+  .bubble-text p { margin:0;color:#eeeae3;font-size:1.2rem;line-height:1.42;white-space:pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
   /* The move to play: green, so it stands out from the explanation. */
@@ -1267,7 +1267,7 @@
     .coach-scroll-arrow { color: #62db84; font-size: 0.9rem; line-height: 1; }
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
-    .bubble-text p { font-size: 0.95rem; line-height: 1.42; }
+    .bubble-text p { font-size: 1.12rem; line-height: 1.42; }
     .btn { padding: 10px 12px; }
   }
 
@@ -1345,7 +1345,7 @@
     .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
       color: #f0ede6;
-      font-size: 1rem;
+      font-size: 1.1rem;
       line-height: 1.42;
       overflow-wrap: normal;
     }
@@ -1460,6 +1460,17 @@
     /* Mid-lesson, the coach's words need the room: the Learn / Mastery Test
        switch squeezed them out entirely. The lesson ends on "Prove it". */
     .arena-panel-active .mode-stack { display: none; }
+    /* The coach box fits the panel and scrolls inside it, with the move to
+       play pinned at its bottom. Without this it grew past the panel and was
+       cropped, hiding "Play X." on phones. */
+    .arena-panel-active .coach-row { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+    .arena-panel-active .coach-bubble-wrap { position: relative; display: flex; flex: 1 1 auto; min-height: 0; height: auto; }
+    .arena-panel-active .coach-bubble-wrap .bubble { height: auto; min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; }
+    .arena-panel-active .coach-immediate { position: sticky; bottom: -12px; margin-top: 14px !important; margin-bottom: -12px !important; padding-bottom: 12px; background: #1b1a18; box-shadow: 0 -12px 0 #1b1a18; }
+    .arena-panel-active .bubble-wrong .coach-immediate { background: #241718; box-shadow: 0 -12px 0 #241718; }
+    .arena-panel-active .bubble-better .coach-immediate { background: #172119; box-shadow: 0 -12px 0 #172119; }
+    /* "Scroll for more" sits just above the pinned move, not on top of it. */
+    .has-prompt .coach-scroll-cue { bottom: 56px; height: 34px; padding-top: 10px; border-radius: 0; }
     .arena-panel .lesson-head { justify-content: space-between; }
     .arena-panel .lesson-name { display: block; }
     .bubble,
@@ -1471,7 +1482,7 @@
     .bubble.bubble-complete,
     .bubble.bubble-stage-break,
     .bubble.bubble-better { border-color: #2f5938; background: #172119; }
-    .bubble-text p { color: #eeeae3; font-size: 1rem; line-height: 1.38; }
+    .bubble-text p { color: #eeeae3; font-size: 1.1rem; line-height: 1.4; }
     .bubble-text strong { color: #fff; }
     .utility-bar span { display: none; }
   }
