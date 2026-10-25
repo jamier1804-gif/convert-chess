@@ -46,7 +46,7 @@
 <div class="scrim"></div>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
-  <h2 id="result-card-title" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Result'}</h2>
+  <h2 id="result-card-title" class="rating">{rating !== null ? `= ${ratingLabel(rating)}` : 'Result'}</h2>
   {#if askingReminder}
     <p class="line">Want a reminder to retest in a week?</p>
     <button class="primary" type="button" on:click={() => dispatch('remind')}>Email me a reminder&nbsp;→</button>

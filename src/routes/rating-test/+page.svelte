@@ -249,7 +249,7 @@
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
-          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Test complete'}</h1>
+          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `= ${ratingLabel(rating)}` : 'Test complete'}</h1>
           <p>{summary.solved} of {summary.total} solved</p>
           {#if gaps.length}
             <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>

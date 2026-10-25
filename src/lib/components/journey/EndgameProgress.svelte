@@ -49,7 +49,7 @@
         <span class="elo skeleton" aria-hidden="true"></span>
       {:else if estimate}
         <span class="elo-row">
-          <strong class="elo">≈{ratingLabel(estimate.elo)}</strong>
+          <strong class="elo">= {ratingLabel(estimate.elo)}</strong>
           {#if change}
             <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} this week</span>
           {/if}
