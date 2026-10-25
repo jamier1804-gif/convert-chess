@@ -70,11 +70,22 @@
   $: month = historyChange(history, new Date(), 30);
   const nameOf = (id: string) => skillById(id)?.skill.name ?? id;
   const tierOf = (id: string) => skillById(id)?.level.label ?? '';
-  const revisitNote = (r: RevisitSkill) => {
-    const tests = r.testAttempted ? `${r.testSolved} of ${r.testAttempted} in rating tests` : '';
-    if (r.needsReview) return tests ? `Needs review · ${tests}` : 'Needs review: recent results slipped';
-    return `Mastered, but ${tests}`;
-  };
+  interface Step { skillId: string; name: string; reason: string; action: string; href: string; warn: boolean }
+  // Slipping techniques first (prove them again), then weak ones (relearn),
+  // then the next lessons at their level. At most four, no repeats.
+  $: steps = ((): Step[] => {
+    const out: Step[] = [];
+    const seen = new Set<string>();
+    const add = (step: Step) => { if (!seen.has(step.skillId) && out.length < 4) { seen.add(step.skillId); out.push(step); } };
+    for (const r of revisit) add({
+      skillId: r.skillId, name: nameOf(r.skillId), warn: true, action: 'Practise', href: `/practice/skill/${r.skillId}`,
+      reason: r.testAttempted ? `Slipping: ${r.testSolved} of ${r.testAttempted} in rating tests` : 'Slipping in recent results',
+    });
+    for (const r of weak) add({ skillId: r.skillId, name: nameOf(r.skillId), warn: true, action: 'Relearn', href: lessonOf(r.skillId), reason: `${r.solved} of ${r.attempted} solved` });
+    for (const g of gains) add({ skillId: g.skillId, name: nameOf(g.skillId), warn: false, action: 'Learn', href: lessonOf(g.skillId), reason: `${tierOf(g.skillId)} Elo lesson` });
+    return out;
+  })();
+
   const lessonOf = (id: string) => {
     const lesson = skillById(id)?.skill.lessons[0];
     return lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : '/';
@@ -109,60 +120,20 @@
     </div>
   {/if}
 
-  {#if loaded && (gains.length || weak.length || revisit.length)}
+  {#if loaded && steps.length}
+    <!-- One short list, most useful first: one reason and one button each. -->
     <div class="insights">
-      <div class="insights-head">
-        <div>
-          <h3>Your next steps</h3>
-          <p>Recommended from your current level and recent results.</p>
-        </div>
-      </div>
-
-      {#if revisit.length}
-        <div class="revisit">
-          <span class="summary-label review">Revisit</span>
-          <p class="revisit-why">You finished these, but they aren’t holding up in rating tests.</p>
-          <ul class="lesson-list">
-            {#each revisit as r (r.skillId)}
-              <li>
-                <div class="revisit-row">
-                  <span class="name">{nameOf(r.skillId)}<small>{revisitNote(r)}</small></span>
-                  <span class="revisit-actions">
-                    <a href={lessonOf(r.skillId)}>Lesson</a>
-                    <a class="primary" href={`/practice/skill/${r.skillId}`}>Mastery Test →</a>
-                  </span>
-                </div>
-              </li>
-            {/each}
-          </ul>
-        </div>
-      {/if}
-
-      {#if gains.length}
-        <ul class="lesson-list">
-          {#each gains as g (g.skillId)}
-            <li>
-              <a href={lessonOf(g.skillId)}>
-                <span class="name">{nameOf(g.skillId)}<small>{tierOf(g.skillId)} Elo lesson</small></span>
-                <span class="row-action">Learn →</span>
-              </a>
-            </li>
-          {/each}
-        </ul>
-      {/if}
-
-      {#if weak.length}
-        <div class="skill-summary">
-          <div class="skill-group">
-            <span class="summary-label review">Review</span>
-            <div class="skill-links">
-              {#each weak as r (r.skillId)}
-                <a href={lessonOf(r.skillId)}>{nameOf(r.skillId)} <small>{r.solved}/{r.attempted}</small></a>
-              {/each}
-            </div>
-          </div>
-        </div>
-      {/if}
+      <h3>Your next steps</h3>
+      <ul class="steps">
+        {#each steps as step (step.skillId)}
+          <li>
+            <a href={step.href}>
+              <span class="name">{step.name}<small class:warn={step.warn}>{step.reason}</small></span>
+              <span class="row-action">{step.action}&nbsp;→</span>
+            </a>
+          </li>
+        {/each}
+      </ul>
     </div>
   {/if}
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
@@ -185,32 +156,16 @@
   .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #34322c; border-radius: 12px; text-align: center; }
   .empty p { margin: 0; max-width: 46ch; color: #9a978f; font-size: .88rem; line-height: 1.5; }
   .insights { margin-top:20px;padding:16px;border:1px solid #29271f;border-radius:14px;background:#151410; }
-  .insights-head { display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px; }
   h3 { margin:0;color:#dcd9d1;font-size:.86rem;font-weight:900; }
-  .insights-head p { margin:3px 0 0;color:#77746d;font-size:.72rem;line-height:1.4; }
-  .lesson-list { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0;padding:0;list-style:none; }
-  .lesson-list li { min-width:0;border-radius:10px;background:#1a1915; }
-  .lesson-list a { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px;color:inherit;text-decoration:none; }
-  .lesson-list li:hover { background:#201f1a; }
   .name { display: flex; flex-direction: column; color: #eeeae3; font-size: .88rem; font-weight: 750; }
   .name small { color: #8f8b84; font-size: .7rem; font-weight: 700; }
+  .insights h3 { margin:0 0 10px; }
+  .steps { display:grid;gap:6px;margin:0;padding:0;list-style:none; }
+  .steps li { border-radius:10px;background:#1a1915; }
+  .steps li:hover { background:#201f1a; }
+  .steps a { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;color:inherit;text-decoration:none; }
+  .name small.warn { color:#f8b84a; }
   .row-action { flex:none;color:#8ce88f;font-size:.72rem;font-weight:850;white-space:nowrap; }
-  .skill-summary { display:flex;flex-direction:column;gap:9px;margin-top:12px;padding-top:12px;border-top:1px solid #29271f; }
-  .skill-group { display:grid;grid-template-columns:90px minmax(0,1fr);align-items:start;gap:10px; }
-  .summary-label { padding-top:4px;font-size:.64rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase; }
-  .summary-label.review { color:#f8b84a; }
-  .revisit { display:grid;gap:7px;margin-bottom:14px; }
-  .revisit-why { margin:0;color:#8f8b84;font-size:.78rem; }
-  .revisit .lesson-list { grid-template-columns:1fr; }
-  .revisit-row { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 11px; }
-  .revisit-actions { display:flex;flex:none;gap:6px; }
-  .revisit-actions a { padding:6px 10px;border:1px solid #34322e;border-radius:8px;color:#d1cdc5;font-size:.72rem;font-weight:850;text-decoration:none;white-space:nowrap; }
-  .revisit-actions a.primary { border-color:rgba(68,204,68,.45);color:#8ce88f; }
-  .revisit-actions a:hover { background:#24221e; }
-  .skill-links { display:flex;flex-wrap:wrap;gap:6px; }
-  .skill-links a { padding:4px 8px;border:1px solid #302e28;border-radius:999px;background:#1a1915;color:#d8d5cd;font-size:.7rem;font-weight:750;text-decoration:none; }
-  .skill-links a:hover { border-color:#625632;color:#f8cf77; }
-  .skill-links small { color:#77746d;font-size:.62rem; }
   .disclaimer { margin: 16px 0 0; color: #74776f; font-size: .68rem; }
-  @media (max-width: 720px) { .elo { padding:18px 16px; }.lesson-list { grid-template-columns:1fr; }.skill-group { grid-template-columns:1fr;gap:5px; } }
+  @media (max-width: 720px) { .elo { padding:18px 16px; } }
 </style>
