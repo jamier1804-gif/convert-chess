@@ -543,6 +543,17 @@ async function sessionsStartedSince(owner: ExamOwner, kind: SessionKind, since: 
   return result.count ?? 0;
 }
 
+/** Rating tests this owner finished since the start of the UTC day (quitting one doesn't count). */
+export async function ratingTestsFinishedToday(owner: ExamOwner): Promise<number> {
+  if (!owner.userId && !owner.guestHash) return 0;
+  const today = new Date().toISOString().slice(0, 10);
+  let query = db.from('level_exams').select('id', { count: 'exact', head: true }).eq('kind', 'rating').gte('finished_at', `${today}T00:00:00Z`);
+  query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+  const result = await query;
+  if (result.error) throw new Error(result.error.message);
+  return result.count ?? 0;
+}
+
 /** Sessions of one kind this owner started since the start of the UTC day. */
 export async function sessionsStartedToday(owner: ExamOwner, kind: SessionKind): Promise<number> {
   const today = new Date().toISOString().slice(0, 10);

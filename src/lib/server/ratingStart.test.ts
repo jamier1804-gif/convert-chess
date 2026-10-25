@@ -17,7 +17,7 @@ vi.mock('$lib/server/auth', () => ({
     return id ? { id } : null;
   },
 }));
-vi.mock('$lib/server/quotas', () => ({ enforceQuota: async () => undefined, periodResetAt: () => new Date().toISOString() }));
+vi.mock('$lib/server/quotas', () => ({ enforceQuota: async () => undefined, getEffectiveTier: async () => 'premium', periodResetAt: () => new Date().toISOString(), dayKey: () => 'd:test' }));
 vi.mock('$lib/server/rateLimit', () => ({ checkRateLimit: () => true }));
 vi.mock('@supabase/supabase-js', () => {
   const read = (row: Record<string, any>, column: string) => {

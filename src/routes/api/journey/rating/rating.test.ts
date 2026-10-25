@@ -2,22 +2,24 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { FREE_RATING_TESTS_PER_DAY } from '$lib/limits';
 
 const state = vi.hoisted(() => ({
-  sessionsStartedToday: vi.fn(),
+  ratingTestsFinishedToday: vi.fn(),
   startRatingTest: vi.fn(),
 }));
 
 vi.mock('$lib/server/auth', () => ({ getUserFromRequest: async () => null }));
 vi.mock('$lib/server/levelExams', () => ({
   guestHash: () => 'a'.repeat(64),
-  sessionsStartedToday: state.sessionsStartedToday,
+  ratingTestsFinishedToday: state.ratingTestsFinishedToday,
   startRatingTest: state.startRatingTest,
   journeyEvidenceFor: async () => ({ evidence: [], tests: [] }),
 }));
 vi.mock('$lib/server/quotas', () => ({
-  enforceQuota: vi.fn(),
+  getEffectiveTier: async () => 'free',
   periodResetAt: () => '2026-10-23T00:00:00.000Z',
   dayKey: () => 'd:2026-10-22',
 }));
+
+vi.mock('$lib/server/ratingStart', () => ({ serverStartRating: async () => 900 }));
 
 const { POST } = await import('./+server');
 
@@ -30,32 +32,40 @@ const event = (ip = `203.0.113.${++ipSeq}`) => ({
 }) as never;
 
 beforeEach(() => {
-  state.sessionsStartedToday.mockReset();
+  state.ratingTestsFinishedToday.mockReset();
   state.startRatingTest.mockReset();
 });
 
 describe('POST /api/journey/rating for a guest', () => {
-  it('answers 503 rating_unavailable when the weekly count cannot be read, without starting a test', async () => {
-    state.sessionsStartedToday.mockRejectedValue(new Error('database down'));
+  it('answers 503 rating_unavailable when the daily count cannot be read, without starting a test', async () => {
+    state.ratingTestsFinishedToday.mockRejectedValue(new Error('database down'));
     const response = await POST(event());
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: 'rating_unavailable' });
     expect(state.startRatingTest).not.toHaveBeenCalled();
   });
 
-  it('refuses once the weekly allowance is spent, as quota_exceeded with the allowance used', async () => {
-    state.sessionsStartedToday.mockResolvedValue(FREE_RATING_TESTS_PER_DAY);
+  it('refuses once the daily allowance is spent, as quota_exceeded with the allowance used', async () => {
+    state.ratingTestsFinishedToday.mockResolvedValue(FREE_RATING_TESTS_PER_DAY);
     const response = await POST(event());
     expect(response.status).toBe(429);
     expect(await response.json()).toMatchObject({ error: 'quota_exceeded', used: FREE_RATING_TESTS_PER_DAY, limit: FREE_RATING_TESTS_PER_DAY, limit_kind: 'daily' });
   });
 
+  it('lets a guest who quit start again: only finished tests count', async () => {
+    state.ratingTestsFinishedToday.mockResolvedValue(0);
+    state.startRatingTest.mockResolvedValue({ exam: { id: 'x', started_at: '2026-10-22T00:00:00Z' }, positions: [] });
+    const ip = '198.51.100.8';
+    expect((await POST(event(ip))).status).toBe(200);
+    expect((await POST(event(ip))).status).toBe(200);
+  });
+
   it('reads as spent when the connection limit refuses a fresh cookie', async () => {
-    state.sessionsStartedToday.mockResolvedValue(0);
+    state.ratingTestsFinishedToday.mockResolvedValue(0);
     state.startRatingTest.mockResolvedValue({ exam: { id: 'x', started_at: '2026-10-22T00:00:00Z' }, positions: [] });
     const ip = '198.51.100.7';
-    for (let i = 0; i < FREE_RATING_TESTS_PER_DAY; i++) await POST(event(ip));
-    const response = await POST(event(ip));
+    let response = await POST(event(ip));
+    for (let i = 0; i < 20 && response.status === 200; i++) response = await POST(event(ip));
     expect(response.status).toBe(429);
     expect(await response.json()).toMatchObject({ used: FREE_RATING_TESTS_PER_DAY, limit: FREE_RATING_TESTS_PER_DAY, limit_kind: 'daily' });
   });
