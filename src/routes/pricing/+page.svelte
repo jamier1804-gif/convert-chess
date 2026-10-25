@@ -13,6 +13,9 @@
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
+  import { LEVELS } from '$lib/levels';
+  import { isFreeLessonRef, missedRatingSkills } from '$lib/journey/ratingResult';
+  import { fetchServerJourney } from '$lib/journey/loader';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
@@ -29,6 +32,21 @@
   let funnelSource = $derived(page.url.searchParams.get('from'));
   let diagnosedSkill = $derived(page.url.searchParams.get('skill'));
   let fromDiagnosis = $derived(funnelSource === 'mastery_next_gap' || funnelSource === 'lesson_end');
+  let reportWins = $derived(funnelSource === 'report' ? Number(page.url.searchParams.get('wins')) || 0 : 0);
+
+  // What Premium actually adds, named: every lesson beyond the free ones,
+  // by Elo tier. Techniques the visitor missed in a rating test are marked.
+  const PREMIUM_TIERS = LEVELS.map((level) => ({
+    label: level.label,
+    skills: level.skills.map((skill) => ({
+      id: skill.id,
+      name: skill.name,
+      premiumLessons: skill.lessons.filter((lesson) => !isFreeLessonRef(lesson.courseId, lesson.lessonId)).length,
+    })).filter((skill) => skill.premiumLessons > 0),
+  })).filter((tier) => tier.skills.length);
+  const PREMIUM_LESSON_COUNT = PREMIUM_TIERS.reduce((sum, tier) => sum + tier.skills.reduce((n, skill) => n + skill.premiumLessons, 0), 0);
+  let gapSkills = $state<Set<string>>(new Set());
+  let gapCount = $derived(PREMIUM_TIERS.reduce((sum, tier) => sum + tier.skills.filter((skill) => gapSkills.has(skill.id)).length, 0));
   // Premium members see their plan, not a trial button — a second checkout
   // would start a second subscription (the server refuses it too).
   let hasPremium = $derived(!!$currentUser && $isPremium);
@@ -93,11 +111,10 @@
   });
 
   const FEATURES = [
-    'Every lesson, up to 2000+, including new ones as they come out',
-    'Unlimited Endgame Rating Tests and Mastery Tests',
-    'Unlimited runs in all five Arcade games',
-    'Scan your own Lichess or Chess.com games for missed wins',
-    'Endgames you let slip in your own games, rescanned every 3 days, as rounds to win back',
+    'Replay every won endgame you threw away in your own Lichess or Chess.com games, against an engine that fights back',
+    'Your games rescanned every 3 days, so you can see whether you’ve stopped throwing them away',
+    `All ${PREMIUM_LESSON_COUNT} Premium lessons, up to 2000+, plus new ones as they come out`,
+    'Unlimited Endgame Rating Tests, Mastery Tests and Arcade games',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
@@ -109,11 +126,12 @@
     { feature: 'Lessons', free: 'First 2 in every Elo tier', premium: 'Every lesson' },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
-    { feature: 'Endgames from your own games', free: '1 sample position', premium: 'All of them · rescanned every 3 days' },
+    { feature: 'Your own games', free: 'Scan report + 1 position to replay', premium: 'Replay all of them · rescanned every 3 days' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
 
   onMount(() => {
+    void fetchServerJourney().then((server) => { gapSkills = new Set(missedRatingSkills(server.evidence)); }).catch(() => {});
     countStep('pricing_viewed');
     track('pricing_viewed', {
       default_billing: billing,
@@ -144,9 +162,13 @@
       <span class="diagnosis-kicker">Your training plan</span>
       <h1>Keep fixing the gaps your test found.</h1>
       <p class="sub">{diagnosedSkill ? `Your next focus is ${diagnosedSkill}. ` : ''}Premium unlocks every diagnosed lesson, fresh Mastery Test positions and training from your own games.</p>
+    {:else if reportWins > 0}
+      <span class="diagnosis-kicker">From your scan</span>
+      <h1>Win back your {reportWins} missed {reportWins === 1 ? 'win' : 'wins'}.</h1>
+      <p class="sub">Play every one of them again against an engine that fights back, learn the technique behind them, and see on each rescan whether you’ve stopped throwing them away.</p>
     {:else}
-      <h1>Master the endgames that decide your games.</h1>
-      <p class="sub">Learn each technique, prove it against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free.</p>
+      <h1>Stop throwing away won endgames.</h1>
+      <p class="sub">ConvertChess finds the wins you threw away in your own games, teaches the technique behind them, and makes you prove it against an engine that fights back. 7 days free.</p>
     {/if}
 
     {#if !hasPremium}
@@ -225,12 +247,30 @@
         engine that fights back.
       </p>
       <p class="preview-note">No chess-site password needed. Nothing is posted to your account.</p>
+      <a class="preview-try" href="/scan" onclick={() => track('scan_cta_clicked', { from: 'pricing' })}>See how many you threw away, free →</a>
     </div>
     <ol class="preview-steps">
       <li><span>1</span><div><strong>Connect a public profile</strong><small>Lichess or Chess.com username</small></div></li>
       <li><span>2</span><div><strong>We find the turning point</strong><small>The position where the result changed</small></div></li>
       <li><span>3</span><div><strong>Play it again</strong><small>Convert the win or hold the draw</small></div></li>
     </ol>
+  </section>
+
+  <section class="library" aria-labelledby="library-title">
+    <h3 id="library-title">The {PREMIUM_LESSON_COUNT} Premium lessons</h3>
+    {#if gapCount}<p class="library-sub"><span class="gap-mark">Your gap</span> marks {gapCount === 1 ? 'a technique' : `${gapCount} techniques`} you missed in your rating test.</p>{:else}<p class="library-sub">On top of the free lessons in every tier, grouped by technique.</p>{/if}
+    <div class="library-tiers">
+      {#each PREMIUM_TIERS as tier (tier.label)}
+        <div class="library-tier">
+          <strong>{tier.label} Elo</strong>
+          <ul>
+            {#each tier.skills as skill (skill.id)}
+              <li class:gap={gapSkills.has(skill.id)}>{skill.name}{#if skill.premiumLessons > 1}<small>&nbsp;· {skill.premiumLessons} lessons</small>{/if}{#if gapSkills.has(skill.id)} <span class="gap-mark">Your gap</span>{/if}</li>
+            {/each}
+          </ul>
+        </div>
+      {/each}
+    </div>
   </section>
 
   <section class="compare">
@@ -272,7 +312,7 @@
       <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day. You also get one sample position from your own games, synced progress and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
-      <dd>Connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. Free accounts get one sample position; Premium uses every one and keeps rescanning.</dd>
+      <dd>Anyone can <a href="/scan">scan their games</a> for free and see how many won endgames slipped. To replay them, connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. Free accounts get one sample position; Premium uses every one and keeps rescanning.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from Account settings before then to avoid the charge.</dd>
@@ -417,6 +457,17 @@
   .preview-steps strong { color: #e8e8e3; font-size: 0.82rem; }
   .preview-steps small { color: #85857e; font-size: 0.72rem; line-height: 1.35; }
 
+  .preview-try { display: inline-block; margin-top: 12px; color: #72e992; font-size: .88rem; font-weight: 800; text-decoration: none; }
+  .library { margin: 0 0 40px; }
+  .library-sub { margin: -6px 0 14px; color: #85857e; font-size: .86rem; }
+  .library-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .library-tier { padding: 14px 16px; border: 1px solid #2a2a27; border-radius: 12px; background: #141412; }
+  .library-tier strong { color: #62db84; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
+  .library-tier ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+  .library-tier li { color: #c9c8c2; font-size: .88rem; line-height: 1.35; }
+  .library-tier li.gap { color: #f3f2ed; font-weight: 700; }
+  .library-tier li small { color: #85857e; font-size: .78rem; font-weight: 600; }
+  .gap-mark { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-size: .66rem; font-weight: 900; vertical-align: 1px; }
   .compare { margin: 0 0 40px; }
   .compare h3, .why h3, .faq h3 {
     font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;

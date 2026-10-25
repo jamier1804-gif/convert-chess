@@ -100,6 +100,8 @@
     '/profile',
     '/leaderboard',
     '/rating-test',
+    // The free game scan works without an account.
+    '/scan',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/journey',

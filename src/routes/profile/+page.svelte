@@ -548,7 +548,7 @@
            flash before auth/tier/my-games resolve. Premium keeps the full
            scan (GameScanCard); Free is steered through the one free sample. -->
       {#if scanState !== 'loading'}
-        <section class="scan-section card">
+        <section class="scan-section card" id="your-games">
           {#if scanState === 'premium'}
             <div class="scan-head">
               <h2 class="scan-title">Scan your games</h2>

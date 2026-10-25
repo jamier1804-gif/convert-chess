@@ -522,7 +522,7 @@
   <!-- Everyone sees what the site is; returning players also get their next step. -->
   <header class="hero" class:compact={showProgress}>
     <h1>Master Chess Endgames</h1>
-    <p>Interactive endgame lessons, from basic checkmates to rook endings. Learn each technique move by move, prove it against the engine in a Mastery Test, and take the Endgame Rating Test to find your Elo.</p>
+    <p>Find out which endgames you throw away, learn the technique move by move, and prove it against an engine that fights back. From basic checkmates to 2000+ rook endings.</p>
     <!-- Shown from first paint: a new visitor shouldn't wait on the server to
          see what to do. It gives way to the progress panel once progress loads. -->
     {#if !showProgress}
@@ -532,6 +532,9 @@
         <span class="continue-cta">Find my Elo →</span>
       </a>
     {/if}
+    <!-- The second way in, for new and returning players: their own games.
+         Quieter than the test, which the ads promise. -->
+    <a class="scan-link" href="/scan" on:click={() => track('scan_cta_clicked', { from: 'hero', returning: showProgress })}>{showProgress ? 'Scan your Lichess / Chess.com games for wins you threw away →' : 'Or scan your Lichess / Chess.com games for wins you threw away →'}</a>
   </header>
 
   {#if showProgress}
@@ -624,6 +627,7 @@
   .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
+  .scan-link{display:inline-block;margin-top:14px;color:#8fdca2;font-size:.92rem;font-weight:750;text-decoration:none}.scan-link:hover{color:#b6f0c4;text-decoration:underline;text-underline-offset:3px}
   .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}.hero.compact .continue{margin-top:20px}
   .continue{display:flex;align-items:center;gap:14px;width:min(560px,100%);padding:12px 14px 12px 12px;border:1px solid rgba(68,204,68,.45);border-radius:16px;background:linear-gradient(135deg,rgba(68,204,68,.12),rgba(24,24,27,.85));color:inherit;text-align:left;text-decoration:none;box-shadow:0 0 24px rgba(68,204,68,.08);transition:border-color .18s,transform .18s}
   .continue:hover{transform:translateY(-1px);border-color:rgba(68,204,68,.75)}

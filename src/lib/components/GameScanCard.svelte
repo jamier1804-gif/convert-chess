@@ -1,11 +1,12 @@
 <script lang="ts">
-  // Premium feature: scan a public Lichess or Chess.com account and open
-  // the verified report of endgames that slipped. Calls the Premium-gated
-  // /api/public-scan via authedFetch — the caller is responsible for only
-  // rendering this card once gameScanAccess() says 'open'.
+  // Scan a public Lichess or Chess.com account and open the verified report
+  // of endgames that slipped. Free for everyone (rate limited server-side);
+  // replaying the positions is Premium. authedFetch so Premium members get
+  // their own allowance instead of the shared free one.
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
   import { authedFetch } from '$lib/authedFetch';
+  import { countStep } from '$lib/funnelCount';
 
   /** Where this card sits, for analytics. */
   export let from: string;
@@ -41,6 +42,7 @@
       const body = await response.json().catch(() => null);
       if (response.ok && body?.url) {
         track('game_scan_completed', { from, platform });
+        countStep('scan_completed');
         await goto(body.url);
         return;
       }
@@ -60,7 +62,7 @@
   <input bind:value={username} placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your username" disabled={scanning} />
   <button class="go" type="submit" disabled={scanning || !username.trim()}>{scanning ? 'Scanning your recent games…' : 'Scan my games'}{#if !scanning}&nbsp;→{/if}</button>
   {#if error}<p class="error" role="alert">{error}</p>{/if}
-  <p class="note">Only public games are read.</p>
+  <p class="note">{scanning ? 'Checking every endgame against the tablebase. This takes up to 30 seconds.' : 'Free · only public games are read · no password'}</p>
 </form>
 
 <style>

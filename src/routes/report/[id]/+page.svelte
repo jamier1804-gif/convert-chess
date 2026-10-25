@@ -9,6 +9,10 @@
   import type { PublicScanReport } from '$lib/publicScan/types';
   import { placementFor } from '$lib/exam';
   import { levelById } from '$lib/levels';
+  import { onMount } from 'svelte';
+  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
+  import { countStep, countStepOnce } from '$lib/funnelCount';
 
   export let data: { report: PublicScanReport };
 
@@ -21,6 +25,20 @@
   const report = data.report;
   const reportUrl = `${SITE_URL}/report/${report.id}`;
   const shareText = `At least ${report.missedWins} verified missed ${report.missedWins === 1 ? 'win' : 'wins'} in my recent games — ConvertChess`;
+  const wins = report.missedWins;
+  // Only where wins actually slipped: "at least 0 not won" rows are noise.
+  const slipped = report.breakdown.filter((row) => row.missed > 0);
+  const winsLabel = `${wins} missed ${wins === 1 ? 'win' : 'wins'}`;
+  const premiumHref = `/pricing?from=report&wins=${wins}`;
+  const signupHref = `/onboarding?source=scan&report=${report.id}&platform=${report.platform}&username=${encodeURIComponent(report.username)}`;
+  onMount(() => {
+    countStepOnce('report_viewed');
+    track('report_viewed', { wins, games: report.gamesScanned });
+  });
+  function premiumClicked() {
+    countStep('report_premium_clicked');
+    track('report_premium_clicked', { wins });
+  }
   let copied = false;
   let shareFeedback = '';
   let showManualCopy = false;
@@ -108,6 +126,7 @@
     <p>We scanned {report.gamesScanned} recent {report.platform === 'chesscom' ? 'Chess.com' : 'Lichess'} games. Only exact tablebase-confirmed wins are counted. This is a conservative lower bound, not a full engine review of every position.</p>
     <div class="share"><button type="button" on:click={copyLink}>{copied ? 'Copied ✓' : 'Copy link'}</button><button type="button" on:click={share}>{copied ? 'Link copied ✓' : 'Share report'}</button></div>
     {#if shareFeedback}<p class="share-feedback" role="status" aria-live="polite">{shareFeedback}</p>{/if}
+    <a class="own-scan" href="/scan" on:click={() => track('report_own_scan_clicked', {})}>Scan your own games, free →</a>
     {#if showManualCopy}<input class="manual-copy" type="text" readonly value={reportUrl} aria-label="Select and copy report URL" on:focus={(e) => e.currentTarget.select()} />{/if}
   </header>
 
@@ -119,9 +138,9 @@
 
   {#if report.winningEndgames === 0}
     <section class="plain"><h2>Not enough verified data yet</h2><p>We couldn't verify a winning endgame from the positions checked. That doesn't mean you had none — some games and positions may be unverified. We won't guess.</p></section>
-  {:else}
+  {:else if slipped.length}
     <section class="breakdown"><h2>Where the wins slipped</h2>
-      {#each report.breakdown as row}
+      {#each slipped as row}
         <article>
           <div><h3>{CATEGORY_LABEL[row.category]}</h3><p>At least {row.missed} not won out of {row.winning} verified winning {row.winning === 1 ? 'endgame' : 'endgames'} checked.</p></div>
           <nav aria-label={`Training for ${CATEGORY_LABEL[row.category]}`}>
@@ -175,12 +194,31 @@
         <p>There isn't a clear pattern in these games, so take the rating test and see where you stand.</p>
       {/if}
       <p class="small-note">This is only a starting point. The Endgame Rating Test measures where you stand.{#if data.report.skippedScrambles} We left out {data.report.skippedScrambles} bullet or time-scramble {data.report.skippedScrambles === 1 ? 'game' : 'games'}: running out of clock isn't a technique problem.{/if}</p>
-      <a class="placement-cta" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'report', suggested: suggested?.id ?? null })}>Find your endgame Elo: take the rating test →</a>
+      <a class="placement-link" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'report', suggested: suggested?.id ?? null })}>Find your endgame Elo: take the rating test →</a>
   </section>
-  <section class="cta"><h2>Save this report and replay your positions.</h2><p>Create a free account after seeing the evidence. No card required.</p><a href={`/onboarding?source=scan&report=${report.id}&platform=${report.platform}&username=${encodeURIComponent(report.username)}`}>Create a free account →</a></section>
+  <!-- One offer: replaying the wins that slipped is what Premium sells. -->
+  {#if $authLoading}
+    <section class="cta cta-placeholder" aria-hidden="true"></section>
+  {:else if $isPremium}
+    <section class="cta"><h2>Win them back.</h2><p>Your missed endgames are waiting as Convert It and Hold the Draw rounds.</p><a href="/profile#your-games">Replay my endgames →</a></section>
+  {:else if wins > 0}
+    <section class="cta">
+      <p class="eyebrow">Premium</p>
+      <h2>Win back your {winsLabel}.</h2>
+      <p>Play {wins === 1 ? 'that position' : 'each of these positions'} again against an engine that fights back, until you convert it. Learn the technique behind {wins === 1 ? 'it' : 'them'}, then we rescan your games every 3 days so you can see whether you've stopped throwing them away.</p>
+      <a href={premiumHref} on:click={premiumClicked}>Replay my {winsLabel} · 7 days free →</a>
+      {#if !$currentUser}
+        <p class="cta-alt">Not ready? <a href={signupHref} on:click={() => { countStep('report_signup_clicked'); track('report_signup_clicked', {}); }}>Create a free account</a> and replay one endgame you let slip, free.</p>
+      {:else}
+        <p class="cta-alt">Your free account includes one endgame you let slip: <a href="/profile#your-games">play it on your profile</a>.</p>
+      {/if}
+    </section>
+  {:else if !$currentUser}
+    <section class="cta"><h2>Save this report.</h2><p>Create a free account to keep it and track your endgames. No card required.</p><a href={signupHref} on:click={() => { countStep('report_signup_clicked'); track('report_signup_clicked', {}); }}>Create a free account →</a></section>
+  {/if}
 </main>
 <Footer />
 
 <style>
-  .report{max-width:980px;margin:auto;padding:48px 20px 20px;color:#eeeae3;font-family:Inter,sans-serif}header{text-align:center;max-width:720px;margin:auto}.eyebrow{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1;margin:8px 0 15px;letter-spacing:-.05em}header>p:not(.eyebrow),.plain p,.worst p,.cta p{color:#aaa69e;line-height:1.55}.share{display:flex;justify-content:center;gap:8px;margin-top:20px}.share button{border:1px solid #3b443c;border-radius:9px;padding:10px 15px;background:#171a17;color:#dce3dc;font:inherit;font-weight:800;cursor:pointer}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:34px 0 12px}.summary article,.plain,.breakdown article,.worst,.cta{border:1px solid #302f2a;border-radius:15px;background:#141310}.summary article{padding:20px;text-align:center}.summary strong{display:block;font-size:2.5rem}.summary span{color:#9d9991;font-size:.82rem;line-height:1.35}.summary .danger strong{color:#ff8c8c}.scan-method{max-width:740px;margin:0 auto 25px;color:#a6a9a0;font-size:.85rem;line-height:1.6;text-align:center}.share-feedback{color:#b6e8c0!important;font-size:.82rem;margin:10px 0!important}.manual-copy{width:min(100%,620px);padding:10px;color:#e9f5eb;background:#101711;border:1px solid #62db84;border-radius:8px;box-sizing:border-box}.board-caption{text-align:center;color:#c4dec8!important;font-size:.86rem;margin:10px 0 0!important}.inline-scan-link{color:#72e992}.plain,.cta{padding:25px;text-align:center}.breakdown{margin-top:38px}.breakdown>h2{font-size:1.5rem}.breakdown article{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px;margin:10px 0}.breakdown h3{margin:0}.breakdown p{margin:5px 0 0;color:#949087}.breakdown nav{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.breakdown a,.worst a{color:#72e992;font-weight:800;text-decoration:none;white-space:nowrap}.worst{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:28px;align-items:center;margin-top:38px;padding:24px}.board{width:100%;overflow:hidden}.board :global(.mini-board){width:100%!important;height:auto!important;aspect-ratio:1}.worst h2{font-size:clamp(1.6rem,4vw,2.5rem);margin:6px 0}.cta{margin-top:38px}.cta a{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}.placement{margin-top:38px;padding:25px;border:1px solid #326a40;border-radius:15px;background:#111a13;text-align:center}.placement h2{margin:6px 0}.placement p{color:#aaa69e;line-height:1.55}.placement .small-note{font-size:.85rem}.placement-cta{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}@media(max-width:680px){.report{padding-top:30px}.summary{grid-template-columns:1fr}.breakdown article,.worst{grid-template-columns:1fr;display:grid}.breakdown nav{align-items:flex-start}.board{max-width:360px;margin:auto}}
+  .report{max-width:980px;margin:auto;padding:48px 20px 20px;color:#eeeae3;font-family:Inter,sans-serif}header{text-align:center;max-width:720px;margin:auto}.eyebrow{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(2.2rem,7vw,4.4rem);line-height:1;margin:8px 0 15px;letter-spacing:-.05em}header>p:not(.eyebrow),.plain p,.worst p,.cta p{color:#aaa69e;line-height:1.55}.share{display:flex;justify-content:center;gap:8px;margin-top:20px}.share button{border:1px solid #3b443c;border-radius:9px;padding:10px 15px;background:#171a17;color:#dce3dc;font:inherit;font-weight:800;cursor:pointer}.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:34px 0 12px}.summary article,.plain,.breakdown article,.worst,.cta{border:1px solid #302f2a;border-radius:15px;background:#141310}.summary article{padding:20px;text-align:center}.summary strong{display:block;font-size:2.5rem}.summary span{color:#9d9991;font-size:.82rem;line-height:1.35}.summary .danger strong{color:#ff8c8c}.scan-method{max-width:740px;margin:0 auto 25px;color:#a6a9a0;font-size:.85rem;line-height:1.6;text-align:center}.share-feedback{color:#b6e8c0!important;font-size:.82rem;margin:10px 0!important}.manual-copy{width:min(100%,620px);padding:10px;color:#e9f5eb;background:#101711;border:1px solid #62db84;border-radius:8px;box-sizing:border-box}.board-caption{text-align:center;color:#c4dec8!important;font-size:.86rem;margin:10px 0 0!important}.inline-scan-link{color:#72e992}.plain,.cta{padding:25px;text-align:center}.breakdown{margin-top:38px}.breakdown>h2{font-size:1.5rem}.breakdown article{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px;margin:10px 0}.breakdown h3{margin:0}.breakdown p{margin:5px 0 0;color:#949087}.breakdown nav{display:flex;flex-direction:column;align-items:flex-end;gap:7px}.breakdown a,.worst a{color:#72e992;font-weight:800;text-decoration:none;white-space:nowrap}.worst{display:grid;grid-template-columns:minmax(240px,320px) 1fr;gap:28px;align-items:center;margin-top:38px;padding:24px}.board{width:100%;overflow:hidden}.board :global(.mini-board){width:100%!important;height:auto!important;aspect-ratio:1}.worst h2{font-size:clamp(1.6rem,4vw,2.5rem);margin:6px 0}.cta{margin-top:38px}.cta a{display:inline-block;margin-top:8px;padding:13px 18px;border-radius:10px;background:#62db84;color:#07140a;font-weight:900;text-decoration:none}.placement{margin-top:38px;padding:25px;border:1px solid #326a40;border-radius:15px;background:#111a13;text-align:center}.placement h2{margin:6px 0}.placement p{color:#aaa69e;line-height:1.55}.placement .small-note{font-size:.85rem}.placement-link{display:inline-block;margin-top:6px;color:#72e992;font-weight:800;text-decoration:none}.own-scan{display:inline-block;margin-top:12px;color:#72e992;font-size:.88rem;font-weight:800;text-decoration:none}.cta .eyebrow{margin:0}.cta h2{margin:6px 0 8px;font-size:clamp(1.5rem,4vw,2.1rem)}.cta-alt{margin:12px 0 0;font-size:.86rem}.cta-alt a{display:inline;margin:0;padding:0;background:none;color:#72e992;font-weight:800}.cta-placeholder{min-height:180px;border-color:transparent;background:none}@media(max-width:680px){.report{padding-top:30px}.summary{grid-template-columns:1fr}.breakdown article,.worst{grid-template-columns:1fr;display:grid}.breakdown nav{align-items:flex-start}.board{max-width:360px;margin:auto}}
 </style>

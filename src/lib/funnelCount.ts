@@ -32,6 +32,8 @@ export function countStepOnce(step: FunnelStep): void {
 /** Adds one to today's count for `step`. Fire-and-forget; never throws. */
 export function countStep(step: FunnelStep): void {
   if (!browser || import.meta.env.DEV) return;
+  // A production build run locally (QA scripts) must not count as real visitors.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   try {
     const body = JSON.stringify({ step, campaign: landingCampaign() });
     const sent = navigator.sendBeacon?.('/api/metrics/step', new Blob([body], { type: 'application/json' }));
