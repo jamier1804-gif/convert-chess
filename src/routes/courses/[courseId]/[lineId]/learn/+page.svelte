@@ -1171,12 +1171,12 @@
     text-transform: uppercase; color: #62db84; background: rgba(68,204,68,0.14);
     border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin:0;color:#eeeae3;font-size:1.2rem;line-height:1.42;white-space:pre-line; }
+  .bubble-text p { margin:0;color:#eeeae3;font-size:1rem;line-height:1.5;white-space:pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
   /* The move to play: green, so it stands out from the explanation. */
   .bubble-text .coach-prompt strong, .bubble-text .coach-immediate strong { color: #62db84; }
-  .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
+  .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.82rem !important; }
   .bubble-text strong { color:#fff;font-size:1em; }
   .coach-immediate{margin-top:10px!important;padding-top:9px;border-top:1px solid #34322e;color:#62db84!important}
 
@@ -1267,7 +1267,7 @@
     .coach-scroll-arrow { color: #62db84; font-size: 0.9rem; line-height: 1; }
     .bubble { min-height: 72px; padding: 12px 14px; }
     .bubble-text { overflow-wrap: anywhere; }
-    .bubble-text p { font-size: 1.12rem; line-height: 1.42; }
+    .bubble-text p { font-size: 0.98rem; line-height: 1.48; }
     .btn { padding: 10px 12px; }
   }
 
@@ -1345,8 +1345,8 @@
     .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
       color: #f0ede6;
-      font-size: 1.1rem;
-      line-height: 1.42;
+      font-size: 0.95rem;
+      line-height: 1.48;
       overflow-wrap: normal;
     }
     .bubble-text p + p { margin-top: 6px; }
@@ -1482,7 +1482,7 @@
     .bubble.bubble-complete,
     .bubble.bubble-stage-break,
     .bubble.bubble-better { border-color: #2f5938; background: #172119; }
-    .bubble-text p { color: #eeeae3; font-size: 1.1rem; line-height: 1.4; }
+    .bubble-text p { color: #eeeae3; font-size: 0.95rem; line-height: 1.48; }
     .bubble-text strong { color: #fff; }
     .utility-bar span { display: none; }
   }
