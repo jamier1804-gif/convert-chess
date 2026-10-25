@@ -1,6 +1,6 @@
 // Shared types for the game-import pipeline behind adaptive endgame focus:
 // pull a player's recent games (server, $lib/import/lichess + chesscom), cut
-// out the endgame portion of the ones they didn't win (endgame.ts), and let
+// out each endgame portion (endgame.ts), and let
 // the browser's engine find the move where it went wrong (blunderScan.ts).
 
 import type { EndgameCategory } from '$lib/endgame/categories';
@@ -121,6 +121,10 @@ export interface ReplayableEndgame {
    * the product can explain the repeated decision, not merely say "blunder". */
   bestMoveUci?: string;
   bestMoveSan?: string;
+  /** Short engine continuation, converted to SAN for the scan report. */
+  bestLineSan?: string[];
+  /** How a holdable position was established. */
+  verdictSource?: 'tablebase' | 'engine';
   /** Side the player had in the original game — the side they replay. */
   playerColor: 'white' | 'black';
   /** How the game originally ended for the player. */
@@ -129,8 +133,7 @@ export interface ReplayableEndgame {
   originalPlies: number;
   /**
    * 'lost'    — a drawn or lost endgame (the primary case).
-   * 'long-win' — a long endgame the player won, used only to fill the list
-   *              when they have few losses to work from.
+   * 'long-win' — an endgame the player nearly threw away but recovered and won.
    */
   tier: 'lost' | 'long-win';
   sourceUrl: string;

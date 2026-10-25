@@ -11,7 +11,7 @@ import type { Platform, PlayerResult } from '$lib/import/types';
 import type { PackSpeed } from '$lib/import';
 
 /** Most positions kept from the player's games at once. */
-export const MAX_GAME_POSITIONS = 12;
+export const MAX_GAME_POSITIONS = 30;
 /** Convert: keep the win for this many of your moves past the slip. */
 export const CONVERT_KEEP_MOVES = 6;
 /** Hold: survive this many of your moves to keep the draw. */
@@ -20,6 +20,8 @@ export const HOLD_SURVIVE_MOVES = 10;
 export const RETRY_HOURS = 20;
 /** Premium accounts are rescanned automatically once the last scan is this old. */
 export const AUTO_RESCAN_DAYS = 3;
+/** Free accounts can refresh their complete report weekly. */
+export const FREE_RESCAN_DAYS = 7;
 
 export interface GamePositionMeta {
   source: 'game';
@@ -31,6 +33,9 @@ export interface GamePositionMeta {
   /** The move the player chose in the game, and the one that kept it. */
   playedSan?: string;
   bestSan?: string | null;
+  /** Short best continuation, including bestSan as its first move. */
+  bestLineSan?: string[];
+  verdictSource?: 'tablebase' | 'engine';
   originalResult?: PlayerResult | null;
 }
 
@@ -64,6 +69,15 @@ export interface MyGames {
   id: string;
   scannedAt: string;
   account: LinkedAccount | null;
+  /** The complete free report, including positions that are not trainable today. */
+  reportPositions: GamePosition[];
+  /** Positions currently available to the training modes. */
   positions: GamePosition[];
   results: Record<string, GamePositionResult>;
+  trainingAllowance: {
+    used: number;
+    limit: number | null;
+    remaining: number | null;
+    resetAt: string | null;
+  };
 }

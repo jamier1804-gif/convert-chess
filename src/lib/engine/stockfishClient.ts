@@ -9,6 +9,8 @@ export interface StockfishMoveResult {
   uci: string;
   cp: number | null;
   mate: number | null;
+  /** Principal variation, beginning with `uci`, when Stockfish supplied one. */
+  pv?: string[];
 }
 
 export interface StockfishLine {

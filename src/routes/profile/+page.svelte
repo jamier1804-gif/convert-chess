@@ -551,12 +551,9 @@
         </section>
       </div>
 
-      <!-- ── SCAN YOUR GAMES ──────────────────────────────────────────────────
-           'loading' renders nothing so members don't see the wrong state
-           flash before auth/tier/my-games resolve. Premium keeps the full
-           games section (YourGamesSection); Free is steered through the one free sample. -->
-      {#if scanState === 'premium'}
-        <!-- Link the account, replay every slip, rescan every 3 days. -->
+      <!-- The full report belongs to every signed-in player. Training volume
+           and rescan cadence are the tier boundary inside this section. -->
+      {#if $currentUser}
         <YourGamesSection />
       {:else if scanState !== 'loading'}
         <section class="scan-section card" id="your-games">

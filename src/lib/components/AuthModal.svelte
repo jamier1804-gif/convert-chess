@@ -1,6 +1,9 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { signInWithGoogle, signInWithEmail, continueAsGuest, authPromptReason } from '$lib/stores/auth';
   import { FREE_RUNS_COPY } from '$lib/limits';
+  import { countStep } from '$lib/funnelCount';
+  import { track } from '$lib/analytics';
 
   let email = $state('');
   let emailSent = $state(false);
@@ -9,6 +12,8 @@
   let googleError = $state('');
 
   async function handleGoogle() {
+    countStep('auth_google_clicked');
+    track('auth_google_clicked', { reason: $authPromptReason });
     googleLoading = true;
     googleError = '';
     const { error } = await signInWithGoogle();
@@ -28,7 +33,7 @@
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
-    if ($authPromptReason === 'free-sample') return 'Get your free endgame';
+    if ($authPromptReason === 'free-sample') return 'Save your game report';
     return 'Save your progress';
   };
 
@@ -44,7 +49,10 @@
       return 'A free account keeps your lessons, your endgame Elo and your Mastery Test results on any device. No card required.';
     }
     if ($authPromptReason === 'rating-save') {
-      return 'A free account keeps your Elo and your journey on any device, and emails you a reminder to retest in a week. No card required.';
+      return 'A free account keeps your Elo on every device, then takes you to scan your own Lichess or Chess.com games. No card required.';
+    }
+    if ($authPromptReason === 'free-sample') {
+      return 'A free account keeps your complete game report and unlocks 3 training positions a day. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
@@ -55,9 +63,6 @@
     if ($authPromptReason === 'premium-trial') {
       return 'Choose Google or email, then we’ll return you here and continue securely to checkout. You won’t be charged until day 8.';
     }
-    if ($authPromptReason === 'free-sample') {
-      return 'Create a free account, then enter your Lichess or Chess.com username. No card required.';
-    }
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };
 
@@ -67,6 +72,8 @@
       emailError = 'Please enter a valid email address.';
       return;
     }
+    countStep('auth_email_submitted');
+    track('auth_email_submitted', { reason: $authPromptReason });
     emailLoading = true;
     emailError = '';
     const { error } = await signInWithEmail(trimmed);
@@ -77,6 +84,11 @@
       emailSent = true;
     }
   }
+
+  onMount(() => {
+    countStep('auth_modal_shown');
+    track('auth_modal_shown', { reason: $authPromptReason });
+  });
 </script>
 
 <div class="backdrop" role="dialog" aria-modal="true" aria-label="Sign in">

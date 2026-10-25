@@ -12,7 +12,7 @@
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
-  import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
+  import { FREE_DAILY_PLAYS, FREE_MY_GAMES_TRAINING_PER_DAY, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { LEVELS } from '$lib/levels';
   import { LESSON_COUNT_LINE } from '$lib/lessonCounts';
   import { isFreeLessonRef, missedRatingSkills } from '$lib/journey/ratingResult';
@@ -127,7 +127,7 @@
     { feature: 'Lessons', free: 'First 2 in every Elo tier, plus the first example of the rest', premium: 'Every example of every lesson' },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
-    { feature: 'Your own games', free: 'Scan report + 1 position to replay', premium: 'Replay all of them · rescanned every 3 days' },
+    { feature: 'Your own games', free: `Full report + ${FREE_MY_GAMES_TRAINING_PER_DAY} training positions a day`, premium: 'Unlimited training · rescanned every 3 days' },
     { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
   ];
 
@@ -309,8 +309,8 @@
       that fights back.
     </p>
     <p>
-      Free accounts get the first two lessons in every Elo tier and {FREE_RUNS_COPY},
-      plus one sample position from your own games.
+      Free accounts get the first two lessons in every Elo tier, {FREE_RUNS_COPY},
+      their complete game report and {FREE_MY_GAMES_TRAINING_PER_DAY} report positions to train each day.
     </p>
   </section>
 
@@ -318,10 +318,10 @@
     <h3>Frequently asked</h3>
     <dl>
       <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day. You also get one sample position from your own games, synced progress and your stats.</dd>
+      <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day. You also get your complete game report, {FREE_MY_GAMES_TRAINING_PER_DAY} report positions to train each day, synced progress and your stats.</dd>
 
       <dt>How do my own games get in?</dt>
-      <dd>Anyone can <a href="/scan">scan their games</a> for free and see how many won endgames slipped. To replay them, connect your Lichess or Chess.com username on your profile. We read your public games, find the endgames where you were winning or holding a draw and let it go, and each one becomes the last round of a Convert It or Hold the Draw run. Your games are rescanned every three days, so it's always your latest mistakes. Free accounts get one sample position; Premium uses every one and keeps rescanning.</dd>
+      <dd>Anyone can <a href="/scan">scan their games</a> for free. With a free account, the full report is saved and {FREE_MY_GAMES_TRAINING_PER_DAY} positions a day become rounds in Convert It or Hold the Draw. Premium removes that daily training limit and automatically rescans your latest public games every three days.</dd>
 
       <dt>What happens after the 7 days?</dt>
       <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from Account settings before then to avoid the charge.</dd>

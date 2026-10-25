@@ -1,7 +1,7 @@
 // Client-side blunder sweep.
 //
-// Given the endgame portions of a player's lost/drawn games (from the server's
-// `analyzeAccount`), find the FIRST move in each where the player went from
+// Given the endgame portions of a player's recent games (from the server's
+// `analyzeAccount`), find up to three well-spaced moves in each where the player went from
 // winning-or-holding to something worse — and hand back a position to replay
 // from just before that move, with a truthful goal ("you were winning, win it"
 // / "this was holdable, hold it").
@@ -49,12 +49,15 @@ export interface BlunderFinding {
   blunderSan: string;
   bestMoveUci: string | null;
   bestMoveSan: string | null;
+  bestLineSan: string[];
   ply: number;
   moveNumber: number;
   bandBefore: Exclude<EvalBand, 'losing'>;
   bandAfter: EvalBand;
   cpBefore: number | null;
   target: 'win' | 'draw';
+  /** Exact tablebase proof, or a conservative deeper engine verification. */
+  verdictSource: 'tablebase' | 'engine';
 }
 
 /** Player-POV eval of one FEN. `exact` = tablebase-confirmed (≤7 pieces). */
@@ -63,6 +66,8 @@ export interface EvalResult {
   exact: boolean;
   /** Best move for this exact position, when the evaluator returned one. */
   uci?: string | null;
+  /** Engine principal variation in UCI notation, when available. */
+  pv?: string[];
 }
 export type EvalFen = (fen: string) => Promise<EvalResult>;
 
@@ -85,6 +90,7 @@ export function makeEvalFen(
           cp: r.whiteCp == null ? null : playerColor === 'white' ? r.whiteCp : -r.whiteCp,
           exact: !!r.exact,
           uci: r.uci,
+          pv: r.pv,
         }))
         .catch((): EvalResult => ({ cp: null, exact: false, uci: null }));
       cache.set(fen, p);
@@ -107,12 +113,10 @@ export const MAX_SCAN_PLAYER_MOVES = 20;
  * The bulk walk uses the fast `evalFen`. When a hit is found, `verifyFen` (a
  * deeper search) re-checks both positions before the finding is accepted.
  *
- * Crucially, a "hold the draw" drill (`target: 'draw'`) is only ever created
- * from a TABLEBASE-CONFIRMED draw. "You were roughly equal (−0.9) and then
- * blundered" is NOT a fair drill — defending −0.9 against full-strength
- * Stockfish for 40 moves is beyond anyone, theoretical draw or not. So a
- * holdable-but-not-tablebase-confirmed start is skipped. "Win it" drills come
- * from clearly-winning starts (there's eval margin for imperfect play).
+ * A "hold the draw" drill (`target: 'draw') is created from a tablebase draw,
+ * or from an 8–12 piece position where the deeper verification search sees a
+ * near-level start (within half a pawn) and a decisive fall. Wider, ambiguous
+ * engine bands are skipped. "Win it" drills come from clearly-winning starts.
  */
 interface WalkResult {
   finding: BlunderFinding | null;
@@ -128,16 +132,38 @@ interface WalkResult {
   sawAnyEval: boolean;
 }
 
-export async function walkCandidate(
+interface WalkManyResult extends Omit<WalkResult, 'finding'> {
+  findings: BlunderFinding[];
+}
+
+/** Avoid filling a report with near-identical positions from one sequence. */
+export const MAX_FINDINGS_PER_GAME = 3;
+export const MIN_FINDING_PLY_GAP = 4;
+
+/** Outside seven-man tablebases, only accept a likely thrown draw when the
+ * deeper search sees a near-level start and a decisive fall. Restricting this
+ * to 8–12 pieces targets the common late endgames without making broad claims
+ * about complex middlegames. */
+export function isEngineVerifiedHold(fen: string, beforeCp: number | null, afterCp: number | null): boolean {
+  const pieces = (fen.split(' ')[0].match(/[prnbqk]/gi) ?? []).length;
+  return pieces >= 8 && pieces <= 12
+    && beforeCp !== null && Math.abs(beforeCp) <= 50
+    && afterCp !== null && afterCp <= -150;
+}
+
+export async function walkCandidateMany(
   cand: EndgameSweepCandidate,
   evalFen: EvalFen,
   verifyFen?: EvalFen,
-): Promise<WalkResult> {
+): Promise<WalkManyResult> {
   const { line } = cand;
   const verify = verifyFen ?? evalFen;
+  const findings: BlunderFinding[] = [];
   let playerMoves = 0;
   let sawEdge = false;
   let sawAnyEval = false;
+  let lastFindingPly = -Infinity;
+
   for (let k = 0; k < line.length - 1; k++) {
     if (!line[k].byPlayer || !line[k].uci) continue;
     if (++playerMoves > MAX_SCAN_PLAYER_MOVES) break;
@@ -149,39 +175,45 @@ export async function walkCandidate(
     const shallowAfter = bandFromCp((await evalFen(line[k + 1].fen)).cp);
     if (!shallowAfter || RANK[shallowAfter] >= RANK[shallowBefore]) continue;
 
-    // Confirm with a deeper look.
     const before = await verify(line[k].fen);
     const after = await verify(line[k + 1].fen);
     const bandBefore = bandFromCp(before.cp);
     const bandAfter = bandFromCp(after.cp);
     if (bandBefore !== 'winning' && bandBefore !== 'holdable') continue;
     if (!bandAfter || RANK[bandAfter] >= RANK[bandBefore]) continue;
+    if (bandBefore === 'holdable' && !before.exact
+        && !isEngineVerifiedHold(line[k].fen, before.cp, after.cp)) continue;
+    if (line[k].ply - lastFindingPly < MIN_FINDING_PLY_GAP) continue;
 
-    // A "hold the draw" drill has to be a provable draw, not just "close".
-    if (bandBefore === 'holdable' && !before.exact) continue;
-
-    return {
-      sawEdge,
-      sawAnyEval,
-      finding: {
-        lineIndex: k,
-        fen: line[k].fen,
-        blunderUci: line[k].uci,
-        blunderSan: line[k].san,
-        bestMoveUci: before.uci ?? null,
-        bestMoveSan: sanForUci(line[k].fen, before.uci ?? null),
-        ply: line[k].ply,
-        moveNumber: Math.floor(line[k].ply / 2) + 1,
-        bandBefore,
-        bandAfter,
-        // Only meaningful for 'win' drills — a 'draw' drill is tablebase-exact,
-        // so the raw number (0 / a DTZ sentinel) is noise.
-        cpBefore: bandBefore === 'winning' ? before.cp : null,
-        target: bandBefore === 'winning' ? 'win' : 'draw',
-      },
-    };
+    findings.push({
+      lineIndex: k,
+      fen: line[k].fen,
+      blunderUci: line[k].uci,
+      blunderSan: line[k].san,
+      bestMoveUci: before.uci ?? null,
+      bestMoveSan: sanForUci(line[k].fen, before.uci ?? null),
+      bestLineSan: sanLineForUci(line[k].fen, before.pv ?? (before.uci ? [before.uci] : [])),
+      ply: line[k].ply,
+      moveNumber: Math.floor(line[k].ply / 2) + 1,
+      bandBefore,
+      bandAfter,
+      cpBefore: bandBefore === 'winning' ? before.cp : null,
+      target: bandBefore === 'winning' ? 'win' : 'draw',
+      verdictSource: before.exact ? 'tablebase' : 'engine',
+    });
+    lastFindingPly = line[k].ply;
+    if (findings.length >= MAX_FINDINGS_PER_GAME) break;
   }
-  return { finding: null, sawEdge, sawAnyEval };
+  return { findings, sawEdge, sawAnyEval };
+}
+
+export async function walkCandidate(
+  cand: EndgameSweepCandidate,
+  evalFen: EvalFen,
+  verifyFen?: EvalFen,
+): Promise<WalkResult> {
+  const { findings, sawEdge, sawAnyEval } = await walkCandidateMany(cand, evalFen, verifyFen);
+  return { finding: findings[0] ?? null, sawEdge, sawAnyEval };
 }
 
 function sanForUci(fen: string, uci: string | null): string | null {
@@ -194,6 +226,22 @@ function sanForUci(fen: string, uci: string | null): string | null {
     })?.san ?? null;
   } catch {
     return null;
+  }
+}
+
+/** Turn a short engine continuation into readable moves for the free report. */
+function sanLineForUci(fen: string, moves: readonly string[], maxPlies = 6): string[] {
+  try {
+    const chess = new Chess(fen);
+    const san: string[] = [];
+    for (const uci of moves.slice(0, maxPlies)) {
+      const move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] ?? 'q' });
+      if (!move) break;
+      san.push(move.san);
+    }
+    return san;
+  } catch {
+    return [];
   }
 }
 
@@ -235,10 +283,12 @@ function toReplayable(cand: EndgameSweepCandidate, f: BlunderFinding): Replayabl
     blunderSan: f.blunderSan,
     bestMoveUci: f.bestMoveUci ?? undefined,
     bestMoveSan: f.bestMoveSan ?? undefined,
+    bestLineSan: f.bestLineSan.length ? f.bestLineSan : undefined,
+    verdictSource: f.verdictSource,
     playerColor: cand.playerColor,
     originalResult: cand.playerResult,
     originalPlies: cand.line.length,
-    tier: 'lost',
+    tier: cand.playerResult === 'win' ? 'long-win' : 'lost',
     sourceUrl: cand.game.url,
     speed: cand.game.speed,
     playedAt: cand.game.playedAt,
@@ -254,7 +304,7 @@ export interface SweepOpts {
   concurrency?: number;
   /** Called as each candidate finishes scanning (not for ones the time budget
    *  skipped), so a caller can save progress and resume later. */
-  onScanned?: (index: number, replayable: ReplayableEndgame | null) => void;
+  onScanned?: (index: number, replayable: ReplayableEndgame[]) => void;
 }
 
 export interface SweepResult {
@@ -278,7 +328,7 @@ export async function sweepEndgames(
 ): Promise<SweepResult> {
   const { onProgress, onScanned, timeBudgetMs = 45_000, concurrency = 3 } = opts;
   const started = Date.now();
-  const replayable: (ReplayableEndgame | null)[] = new Array(candidates.length).fill(null);
+  const replayable: ReplayableEndgame[][] = Array.from({ length: candidates.length }, () => []);
   const unexplained: (UnexplainedLoss | null)[] = new Array(candidates.length).fill(null);
   let next = 0;
   let done = 0;
@@ -290,19 +340,19 @@ export async function sweepEndgames(
       if (Date.now() - started > timeBudgetMs) { done = candidates.length; onProgress?.(done, candidates.length); return; }
       const cand = candidates[i];
       try {
-        const { finding, sawEdge, sawAnyEval } = await walkCandidate(
+        const { findings, sawEdge, sawAnyEval } = await walkCandidateMany(
           cand,
           makeEvalFen(engine, cand.playerColor, { movetimeMs: 40 }),
-          makeEvalFen(engine, cand.playerColor, { movetimeMs: 250 }),
+          makeEvalFen(engine, cand.playerColor, { movetimeMs: 350 }),
         );
-        if (finding) replayable[i] = toReplayable(cand, finding);
+        if (findings.length) replayable[i] = findings.map((finding) => toReplayable(cand, finding));
         // No finding AND no real eval data at all (engine gave us nothing) —
         // we don't know what happened here, so say nothing rather than guess.
         else if (sawAnyEval) unexplained[i] = toUnexplained(cand, sawEdge);
         onScanned?.(i, replayable[i]);
       } catch {
         /* skip this game — genuinely unknown, not worth a false claim */
-        onScanned?.(i, null);
+        onScanned?.(i, []);
       }
       done += 1;
       onProgress?.(done, candidates.length);
@@ -311,7 +361,7 @@ export async function sweepEndgames(
 
   await Promise.all(Array.from({ length: Math.max(1, concurrency) }, worker));
   return {
-    replayable: replayable.filter((r): r is ReplayableEndgame => r != null),
+    replayable: replayable.flat(),
     unexplained: unexplained.filter((u): u is UnexplainedLoss => u != null),
   };
 }

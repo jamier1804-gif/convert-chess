@@ -31,6 +31,9 @@ export function isGamePosition(d: any): d is GamePosition {
   const meta = d.meta;
   if (!meta || meta.source !== 'game' || !asEndgameCategory(meta.category)
       || (meta.originalResult != null && !RESULTS.has(meta.originalResult))) return false;
+  if (meta.bestLineSan != null && (!Array.isArray(meta.bestLineSan) || meta.bestLineSan.length > 8
+      || meta.bestLineSan.some((move: unknown) => !isStr(move, 30)))) return false;
+  if (meta.verdictSource != null && meta.verdictSource !== 'tablebase' && meta.verdictSource !== 'engine') return false;
   return (d.preFen == null || isFen(d.preFen)) && isOptUci(d.openingUci)
     && Number.isInteger(d.moveCap) && d.moveCap >= 1 && d.moveCap <= 80;
 }

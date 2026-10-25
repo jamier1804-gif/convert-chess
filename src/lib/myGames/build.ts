@@ -6,6 +6,7 @@ import { Chess } from 'chess.js';
 import { ENDGAME_CATEGORIES, classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
 import type { ReplayableEndgame } from '$lib/import/types';
 import { MAX_GAME_POSITIONS, RETRY_HOURS, type GamePosition, type GamePositionResult, type MyGames } from './types';
+import { FREE_MY_GAMES_TRAINING_PER_DAY } from '$lib/limits';
 
 /** Move cap for a position from a game; the mode's own rule ends it sooner. */
 const GAME_MOVE_CAP = 24;
@@ -54,22 +55,25 @@ export function gamePositionFrom(r: ReplayableEndgame): GamePosition | null {
       opponent: r.opponent,
       playedSan: r.blunderSan,
       bestSan: r.bestMoveSan ?? null,
+      bestLineSan: r.bestLineSan,
+      verdictSource: r.verdictSource,
       originalResult: r.originalResult ?? null,
     },
   };
 }
 
 /** Positions from the previous scan the player hasn't beaten yet. */
-export function unbeatenPositions(previous: Pick<MyGames, 'positions' | 'results'> | null): GamePosition[] {
+export function unbeatenPositions(previous: Pick<MyGames, 'positions' | 'reportPositions' | 'results'> | null): GamePosition[] {
   if (!previous) return [];
-  return previous.positions.filter((d) => previous.results[d.id]?.correct !== true);
+  const report = Array.isArray(previous.reportPositions) ? previous.reportPositions : previous.positions;
+  return report.filter((d) => previous.results[d.id]?.correct !== true);
 }
 
 /** What the slip cost in the real game: a whole point for a won game that
  * was lost, half for one drawn or a draw that was lost. */
 function slipCost(d: GamePosition): number {
   const r = d.meta.originalResult;
-  if (d.kind === 'convert') return r === 'loss' ? 1 : 0.5;
+  if (d.kind === 'convert') return r === 'loss' ? 1 : r === 'draw' ? 0.5 : 0;
   return r === 'loss' ? 0.5 : 0;
 }
 
@@ -101,6 +105,24 @@ export function selectFreeGameSample(positions: readonly GamePosition[]): GamePo
     const bTime = b.meta.playedAt ? Date.parse(b.meta.playedAt) : 0;
     return bTime - aTime || a.id.localeCompare(b.id);
   })[0] ?? null;
+}
+
+/** Stable UTC-day rotation for the free report. `used` advances through the
+ * day's three positions as completed replays consume the server quota. */
+export function selectFreeDailyTraining(
+  positions: readonly GamePosition[],
+  used: number,
+  now: Date = new Date(),
+  limit: number = FREE_MY_GAMES_TRAINING_PER_DAY,
+  results: Readonly<Record<string, GamePositionResult>> = {},
+): GamePosition[] {
+  if (!positions.length || used >= limit) return [];
+  const eligible = positions.filter((position) => positionState(results[position.id], now) === 'open');
+  if (!eligible.length) return [];
+  const day = Math.floor(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) / 86_400_000);
+  const start = (day * limit) % eligible.length;
+  const rotated = [...eligible.slice(start), ...eligible.slice(0, start)];
+  return rotated.slice(0, Math.min(limit - Math.max(0, used), eligible.length));
 }
 
 /** Apply one attempt to a position's stored result. Once beaten it stays beaten. */

@@ -3,6 +3,8 @@
   import { page } from '$app/stores';
   import { isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
   import { isPremium, tierState } from '$lib/stores/tier';
+  import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { countStep } from '$lib/funnelCount';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -31,6 +33,11 @@
   $: onLeaderboard = isLeaderboardPath($page.url.pathname);
   // The full row of site links is on screen (no tab bar to carry them).
   $: linksInHeader = showStreakAndProfile && !inGame && !backHref && !centerBrand && !tabBarShown;
+
+  function signIn() {
+    countStep('nav_signin_clicked');
+    showSignInModal();
+  }
 
 </script>
 
@@ -86,7 +93,11 @@
         <a href="/" class="nav-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Journey</a>
         <a href="/arcade" class="nav-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
         <a href="/leaderboard" class="nav-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined}>Leaderboards</a>
-        <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
+        {#if $currentUser}
+          <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
+        {:else}
+          <button type="button" class="nav-link nav-button" on:click={signIn}>Sign in</button>
+        {/if}
         <!-- Premium members don't need the way in; everyone else should find it. -->
         {#if !($tierState.loaded && $isPremium)}
           <a href="/pricing" class="nav-link" class:active={$page.url.pathname.startsWith('/pricing')} aria-current={$page.url.pathname.startsWith('/pricing') ? 'page' : undefined}>Pricing</a>
@@ -210,6 +221,7 @@
     transition: color 0.2s;
   }
   .nav-link:hover { color: #fff; }
+  .nav-button { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
   .nav-link.active { color: #f2f0ec; }
   .nav-link.active::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: -3px; height: 2px; border-radius: 999px; background: #44cc44; box-shadow: 0 0 8px rgba(68, 204, 68, .7); }
 

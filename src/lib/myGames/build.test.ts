@@ -7,6 +7,7 @@ import {
   pickWeakness,
   positionSource,
   positionState,
+  selectFreeDailyTraining,
   selectPositions,
   selectFreeGameSample,
   unbeatenPositions,
@@ -29,7 +30,11 @@ function pos(id: string, opts: Partial<GamePosition> & { playedAt?: string; resu
 }
 
 function games(positions: GamePosition[], results: MyGames['results'] = {}): MyGames {
-  return { id: 'scan', scannedAt: '2026-10-01T00:00:00.000Z', account: null, positions, results };
+  return {
+    id: 'scan', scannedAt: '2026-10-01T00:00:00.000Z', account: null,
+    reportPositions: positions, positions, results,
+    trainingAllowance: { used: 0, limit: null, remaining: null, resetAt: null },
+  };
 }
 
 describe('pickWeakness', () => {
@@ -54,6 +59,7 @@ describe('gamePositionFrom', () => {
     blunderUci: 'e2e4',
     blunderSan: 'e4',
     bestMoveSan: 'Kd3',
+    bestLineSan: ['Kd3', 'Kd5', 'Kc3'],
     playerColor: 'white',
     originalResult: 'draw',
     originalPlies: 20,
@@ -69,7 +75,7 @@ describe('gamePositionFrom', () => {
     expect(d.kind).toBe('convert');
     expect(d.openingUci).toBe('d5e5');
     expect(d.preFen).toBe(base.fenBefore);
-    expect(d.meta).toMatchObject({ source: 'game', playedSan: 'e4', bestSan: 'Kd3', opponent: 'xay', originalResult: 'draw' });
+    expect(d.meta).toMatchObject({ source: 'game', playedSan: 'e4', bestSan: 'Kd3', bestLineSan: ['Kd3', 'Kd5', 'Kc3'], opponent: 'xay', originalResult: 'draw' });
     expect(isGamePosition(d)).toBe(true);
   });
 
@@ -122,6 +128,32 @@ describe('selectFreeGameSample', () => {
     expect(selectFreeGameSample([draw, oldWin, newWin])?.id).toBe('new-win');
     expect(selectFreeGameSample([draw])?.id).toBe('draw');
     expect(selectFreeGameSample([])).toBeNull();
+  });
+});
+
+describe('selectFreeDailyTraining', () => {
+  const report = Array.from({ length: 8 }, (_, index) => pos(`p${index}`));
+  const day = new Date('2026-10-25T12:00:00Z');
+
+  it('offers three stable report positions per UTC day', () => {
+    const first = selectFreeDailyTraining(report, 0, day);
+    expect(first).toHaveLength(3);
+    expect(selectFreeDailyTraining(report, 0, day).map((p) => p.id)).toEqual(first.map((p) => p.id));
+  });
+
+  it('advances through the daily allowance as positions are used', () => {
+    const all = selectFreeDailyTraining(report, 0, day);
+    const results = { [all[0].id]: { correct: true, at: day.toISOString() } };
+    const remaining = selectFreeDailyTraining(report, 1, day, 3, results);
+    expect(remaining).toHaveLength(2);
+    expect(remaining.some((position) => position.id === all[0].id)).toBe(false);
+    expect(selectFreeDailyTraining(report, 3, day)).toEqual([]);
+  });
+
+  it('rotates the report on the next UTC day', () => {
+    const tomorrow = new Date('2026-10-26T12:00:00Z');
+    expect(selectFreeDailyTraining(report, 0, tomorrow).map((p) => p.id))
+      .not.toEqual(selectFreeDailyTraining(report, 0, day).map((p) => p.id));
   });
 });
 

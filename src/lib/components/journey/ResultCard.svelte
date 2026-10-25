@@ -16,7 +16,7 @@
   export let retrying = false;
   export let retryError = '';
   export let correctionOutcome: 'solved' | 'missed' | null = null;
-  /** Not signed in: "Not now" first offers a retest reminder by email. */
+  /** Not signed in: lead with a free account while intent is highest. */
   export let guest = false;
   /** Their quickest route up: the techniques worth the most Elo, in order. */
   export let path: PathStep[] = [];
@@ -29,14 +29,11 @@
   $: offerHref = `/pricing?from=result_path${target !== null ? `&target=${target}` : ''}`;
 
   $: lessonName = lessonLabel.replace(/^The /, 'the ');
-  let askingReminder = false;
-
-  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; remind: void; pathclick: { skillId: string; locked: boolean }; offerclick: void }>();
+  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; saveclick: void; pathclick: { skillId: string; locked: boolean }; offerclick: void }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
 
   function notNow() {
-    if (guest && !askingReminder) { askingReminder = true; return; }
     dispatch('close');
   }
 
@@ -57,10 +54,18 @@
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? `= ${ratingLabel(rating)}` : 'Result'}</h2>
-  {#if askingReminder}
-    <p class="line">Want a reminder to retest in a week?</p>
-    <button class="primary" type="button" on:click={() => dispatch('remind')}>Email me a reminder&nbsp;→</button>
-    <button type="button" class="dismiss" on:click={() => dispatch('close')}>No thanks</button>
+  {#if guest}
+    <p class="line">{solved} of {total} solved</p>
+    <p>Keep this Elo on every device, then scan your own Lichess or Chess.com games. Free account, no card.</p>
+    <button class="primary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo &amp; scan my games&nbsp;→</button>
+    {#if canRetry && !correctionOutcome}
+      <button class="secondary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
+        {retrying ? 'Setting it up…' : 'Win back the one I lost first →'}
+      </button>
+    {:else}
+      <a class="secondary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Try {lessonName} first&nbsp;→</a>
+    {/if}
+    <button type="button" class="dismiss" on:click={notNow}>Not now</button>
   {:else}
     {#if correctionOutcome === 'solved'}
       <p class="line">You fixed it.</p>

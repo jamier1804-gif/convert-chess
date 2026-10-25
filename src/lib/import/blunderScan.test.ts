@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { bandFromCp, scanCandidateForBlunder, scanForBlunders, sweepEndgames, walkCandidate } from './blunderScan';
+import { bandFromCp, isEngineVerifiedHold, scanCandidateForBlunder, scanForBlunders, sweepEndgames, walkCandidate, walkCandidateMany } from './blunderScan';
 import { endgameLine } from './endgame';
 import type { EndgameSweepCandidate, RawGame } from './types';
 
@@ -19,6 +19,16 @@ describe('bandFromCp', () => {
   });
   it('is null with no eval', () => {
     expect(bandFromCp(null)).toBeNull();
+  });
+});
+
+describe('isEngineVerifiedHold', () => {
+  const eightPieces = '4k3/8/8/3r4/4R3/8/2PPPP2/4K3 w - - 0 1';
+  it('accepts only a large verified fall from a near-level 8–12 piece endgame', () => {
+    expect(isEngineVerifiedHold(eightPieces, 40, -220)).toBe(true);
+    expect(isEngineVerifiedHold(eightPieces, 80, -220)).toBe(false);
+    expect(isEngineVerifiedHold(eightPieces, 20, -120)).toBe(false);
+    expect(isEngineVerifiedHold('4k3/8/8/8/8/8/4P3/4K3 w - - 0 1', 0, -300)).toBe(false);
   });
 });
 
@@ -72,6 +82,7 @@ describe('scanCandidateForBlunder', () => {
     expect(f!.fen).toBe('F3');
     expect(f!.bandBefore).toBe('holdable');
     expect(f!.target).toBe('draw');
+    expect(f!.verdictSource).toBe('tablebase');
     expect(f!.cpBefore).toBeNull(); // eval number is noise for a proven draw
   });
 
@@ -121,6 +132,42 @@ describe('walkCandidate (sawEdge / sawAnyEval classification)', () => {
     const r = await walkCandidate(candidate(line), ev);
     expect(r.finding).toBeNull();
     expect(r.sawAnyEval).toBe(false);
+  });
+});
+
+describe('walkCandidateMany', () => {
+  it('keeps multiple well-spaced slips from the same game', async () => {
+    const line = Array.from({ length: 11 }, (_, ply) => ({
+      fen: `F${ply}`,
+      uci: ply === 10 ? '' : 'a1a2',
+      san: ply === 10 ? '' : 'Ra2',
+      ply,
+      byPlayer: ply % 2 === 1,
+    }));
+    const cp: Record<string, number> = {
+      F1: 300, F2: 0,
+      F3: 0, F4: 0,
+      F5: 320, F6: 20,
+      F7: 20, F8: 20,
+      F9: 350, F10: 30,
+    };
+    const evaluate = async (fen: string) => ({ cp: cp[fen] ?? null, exact: false });
+    const result = await walkCandidateMany(candidate(line), evaluate);
+    expect(result.findings.map((finding) => finding.ply)).toEqual([1, 5, 9]);
+  });
+
+  it('drops near-duplicate slips fewer than four plies apart', async () => {
+    const line = Array.from({ length: 7 }, (_, ply) => ({
+      fen: `N${ply}`,
+      uci: ply === 6 ? '' : 'a1a2',
+      san: ply === 6 ? '' : 'Ra2',
+      ply,
+      byPlayer: ply % 2 === 1,
+    }));
+    const cp: Record<string, number> = { N1: 300, N2: 0, N3: 300, N4: 0, N5: 300, N6: 0 };
+    const evaluate = async (fen: string) => ({ cp: cp[fen] ?? null, exact: false });
+    const result = await walkCandidateMany(candidate(line), evaluate);
+    expect(result.findings.map((finding) => finding.ply)).toEqual([1, 5]);
   });
 });
 

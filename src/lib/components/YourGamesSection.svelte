@@ -1,8 +1,8 @@
 <script lang="ts">
   // Profile section: link a Lichess or Chess.com account so endgames the
   // player let slip turn up as rounds in Convert It and Hold the Draw.
-  // Free accounts get one saved sample; Premium accounts get every position
-  // and are rescanned every AUTO_RESCAN_DAYS.
+  // The complete report is free. Free accounts can train three report
+  // positions per day; Premium trains everything and rescans more often.
   import { onMount } from 'svelte';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
@@ -13,12 +13,11 @@
   import { describeAgo, positionState } from '$lib/myGames/build';
   import { disconnectGames, fetchMyGamesState, rescanDue, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
   import { unfinishedScan } from '$lib/myGames/scanCache';
-  import { AUTO_RESCAN_DAYS, type MyGames } from '$lib/myGames/types';
+  import { AUTO_RESCAN_DAYS, FREE_RESCAN_DAYS, type MyGames } from '$lib/myGames/types';
 
   let loaded = false;
   let games: MyGames | null = null;
   let canScan = false;
-  let additionalCount = 0;
   let savedReports: Array<{ id: string; username: string; platform: 'lichess' | 'chesscom'; missedWins: number }> = [];
 
   let platform: 'lichess' | 'chesscom' = 'lichess';
@@ -33,9 +32,12 @@
   /** What the last scan found, shown once it finishes. */
   let lastScan: { found: number; endgames: number } | null = null;
   let confirmDisconnect = false;
+  let cachedAccount: { platform: 'lichess' | 'chesscom'; username: string; speeds: PackSpeed[] } | null = null;
 
   async function load() {
-    ({ games, canScan, additionalCount } = await fetchMyGamesState());
+    const state = await fetchMyGamesState();
+    games = state.games;
+    canScan = state.canScan;
     const res = await authedFetch('/api/public-scan/save', { cache: 'no-store' }).catch(() => null);
     if (res?.ok) {
       const payload = await res.json();
@@ -51,8 +53,15 @@
     autoChecked = true;
     if (rescanDue(games)) void scan(games.account);
   }
+  // A visitor who created an account from the public result should not have
+  // to press Scan a second time. Reuse the cached engine work and save it.
+  let cachedSaveStarted = false;
+  $: if (loaded && !cachedSaveStarted && !scanning && !games && canScan && cachedAccount) {
+    cachedSaveStarted = true;
+    void scan(cachedAccount);
+  }
   $: nextScanIn = games
-    ? Math.max(0, Math.ceil((Date.parse(games.scannedAt) + AUTO_RESCAN_DAYS * 86_400_000 - Date.now()) / 86_400_000))
+    ? Math.max(0, Math.ceil((Date.parse(games.scannedAt) + (premium ? AUTO_RESCAN_DAYS : FREE_RESCAN_DAYS) * 86_400_000 - Date.now()) / 86_400_000))
     : 0;
   // Whether to show Premium content: guests and free accounts get the pitch.
   $: premium = !!$currentUser && $isPremium;
@@ -72,14 +81,17 @@
       username = unfinished.username;
       const saved = PACK_SPEEDS.filter((s) => unfinished.speeds.includes(s));
       if (saved.length) speeds = saved;
+      cachedAccount = { platform, username, speeds: saved.length ? saved : speeds };
     }
   });
 
-  $: convertCount = games?.positions.filter((p) => p.kind === 'convert').length ?? 0;
-  $: holdCount = games?.positions.filter((p) => p.kind === 'hold').length ?? 0;
-  $: beatenCount = games?.positions.filter((p) => positionState(games?.results[p.id]) === 'beaten').length ?? 0;
+  $: reportPositions = games?.reportPositions ?? [];
+  $: todayIds = new Set(games?.positions.map((position) => position.id) ?? []);
+  $: convertCount = reportPositions.filter((p) => p.kind === 'convert').length;
+  $: holdCount = reportPositions.filter((p) => p.kind === 'hold').length;
+  $: beatenCount = reportPositions.filter((p) => positionState(games?.results[p.id]) === 'beaten').length;
   $: openOf = (kind: 'convert' | 'hold') =>
-    games?.positions.filter((p) => p.kind === kind && positionState(games?.results[p.id]) !== 'beaten').length ?? 0;
+    reportPositions.filter((p) => p.kind === kind && positionState(games?.results[p.id]) !== 'beaten').length;
   $: countLine = [
     openOf('convert') ? `${openOf('convert')} to win back` : '',
     openOf('hold') ? `${openOf('hold')} to hold` : '',
@@ -147,7 +159,7 @@
 
 <section class="yg card" id="your-games">
   <div class="yg-head">
-    <span class="yg-kicker">Your games · {premium ? 'Premium' : '1 free sample position'}</span>
+    <span class="yg-kicker">Your games · {premium ? 'Premium training' : 'Full report free'}</span>
     <h2>Replay the endgames you let slip</h2>
   </div>
 
@@ -168,7 +180,7 @@
       <p>Connect your account and we’ll find the endgames where you were winning, or holding a draw, and let it go.</p>
       <p>Each one comes back as a round in Convert It or Hold the Draw, starting from the moment it went wrong, against an engine that defends like your opponent should have.</p>
       <p>Beat it and it’s gone. Slip again and it comes back the next day.</p>
-      <p>{premium ? `We rescan your games every ${AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.` : `Your free account includes one sample position from your own games. Premium unlocks all of them and checks your latest games every ${AUTO_RESCAN_DAYS} days.`}</p>
+      <p>{premium ? `We rescan your games every ${AUTO_RESCAN_DAYS} days, so it’s always your latest mistakes.` : `Your full report is free. Train 3 positions a day, or use Premium for unlimited training and automatic rescans.`}</p>
     </div>
   {/if}
 
@@ -210,7 +222,7 @@
               <span>{speed[0].toUpperCase() + speed.slice(1)}</span>
             </label>
           {/each}
-          <button class="yg-submit" type="submit">{premium ? 'Find my endgames' : 'Find my free position'} →</button>
+          <button class="yg-submit" type="submit">Find my endgames →</button>
         </div>
         <p class="yg-note">Public games only. No password, and nothing is ever posted to your account.</p>
       </form>
@@ -236,34 +248,33 @@
       {#if lastScan}
         <p class="yg-result">
           {#if lastScan.found}
-            Found {lastScan.found} {lastScan.found === 1 ? 'endgame' : 'endgames'} you let slip, out of {lastScan.endgames} you didn’t win.
+            Found {lastScan.found} {lastScan.found === 1 ? 'position' : 'positions'} to win back, from {lastScan.endgames} endgames checked.
           {:else if lastScan.endgames}
-            Checked {lastScan.endgames} endgames you didn’t win, and none of them were thrown away. They were already lost or drawn when the endgame started.
+            Checked {lastScan.endgames} endgames and found no clear win or verified hold that slipped.
           {:else}
-            No lost or drawn endgames in your recent games. Play a few more and rescan.
+            No endgames in your recent games. Play a few more and rescan.
           {/if}
         </p>
       {/if}
 
-      {#if games.positions.length}
+      {#if reportPositions.length}
         {#if !premium && games.positions[0]}
-          <a class="yg-submit yg-cta" href={games.positions[0].kind === 'convert' ? '/convert-it' : '/hold-the-draw'} on:click={() => track('my_games_free_sample_started', { kind: games?.positions[0]?.kind })}>Play this position free →</a>
-          <p class="yg-note">This position stays available on your free account.</p>
+          <a class="yg-submit yg-cta" href={games.positions[0].kind === 'convert' ? '/convert-it' : '/hold-the-draw'} on:click={() => track('my_games_free_training_started', { kind: games?.positions[0]?.kind, remaining: games?.trainingAllowance.remaining })}>Train my next position →</a>
+          <p class="yg-note">{games.trainingAllowance.remaining} of {games.trainingAllowance.limit} free training positions left today.</p>
+        {:else if !premium}
+          <p class="yg-limit"><strong>Today’s training complete.</strong> Your full report stays visible below; 3 more positions unlock tomorrow.</p>
         {/if}
         <div class="yg-summary">
           <strong>{countLine}</strong>
           <span>
-            Added to
-            {#if convertCount}<a href="/convert-it">Convert It</a>{/if}
-            {#if convertCount && holdCount}and{/if}
-            {#if holdCount}<a href="/hold-the-draw">Hold the Draw</a>{/if}
+            {premium ? 'All available in training' : 'Every position and move comparison is free to review'}
           </span>
         </div>
         <ul class="yg-list">
-          {#each games.positions as p (p.id)}
+          {#each reportPositions as p (p.id)}
             {@const state = positionState(games.results[p.id])}
             <li>
-              <span class="yg-kind" class:hold={p.kind === 'hold'}>{p.kind === 'convert' ? 'Win' : 'Hold'}</span>
+                <span class="yg-kind" class:hold={p.kind === 'hold'} title={p.kind === 'hold' && p.meta.verdictSource === 'engine' ? 'Verified by a deeper engine search' : undefined}>{p.kind === 'convert' ? 'Win' : 'Hold'}</span>
               <span class="yg-src">
                 <strong>{p.meta.opponent ? `vs ${p.meta.opponent}` : 'Imported game'}</strong>
                 <span>
@@ -274,16 +285,19 @@
                     <span aria-hidden="true"> · </span><a href={p.meta.gameUrl} target="_blank" rel="noopener noreferrer">View original ↗</a>
                   {/if}
                 </span>
+                {#if p.meta.playedSan || p.meta.bestSan}
+                  <span class="yg-line"><b>You played {p.meta.playedSan ?? '—'}</b><i aria-hidden="true">→</i><b>{p.meta.bestLineSan?.length ? `Better line: ${p.meta.bestLineSan.join(' ')}` : `Better move: ${p.meta.bestSan ?? 'engine recommendation'}`}</b></span>
+                {/if}
               </span>
-              <span class="yg-state {state}"><i aria-hidden="true"></i>{state === 'beaten' ? 'Beaten' : state === 'resting' ? 'Back tomorrow' : 'Ready'}</span>
+              <span class="yg-state {state}"><i aria-hidden="true"></i>{state === 'beaten' ? 'Beaten' : premium ? (state === 'resting' ? 'Back tomorrow' : 'Ready') : todayIds.has(p.id) ? 'Ready today' : 'Report'}</span>
             </li>
           {/each}
         </ul>
-        {#if !premium && additionalCount > 0}
+        {#if !premium}
           <div class="yg-upgrade">
-            <strong>{additionalCount} more {additionalCount === 1 ? 'endgame' : 'endgames'} found</strong>
-            <p>Premium unlocks the rest and checks your latest games every 3 days.</p>
-            <a href="/pricing?from=free_sample" on:click={() => track('my_games_upgrade_clicked', { source: 'free_sample', additional_count: additionalCount })}>Unlock all my endgames — try 7 days free →</a>
+            <strong>Your report is free. Premium is the training upgrade.</strong>
+            <p>Train every position now and automatically check your latest games every {AUTO_RESCAN_DAYS} days.</p>
+            <a href="/pricing?from=game_report" on:click={() => track('my_games_upgrade_clicked', { source: 'game_report', report_count: reportPositions.length })}>Train my full report — try 7 days free →</a>
             <small>No payment today. Cancel anytime before the trial ends.</small>
           </div>
         {/if}
@@ -403,8 +417,6 @@
   }
   .yg-summary strong { color: #f2f0ec; font-size: 0.92rem; }
   .yg-summary > span { color: #77746d; }
-  .yg-summary a { color: #72f495; font-weight: 700; text-decoration: none; }
-  .yg-summary a:hover { text-decoration: underline; }
   .yg-list { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   .yg-list li {
     display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
@@ -418,6 +430,10 @@
   .yg-src { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .yg-src strong { overflow: hidden; color: #dedbd4; font-size: 0.84rem; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
   .yg-src > span { color: #77746d; font-size: 0.73rem; }
+  .yg-src > .yg-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; color: #aaa69e; font-size: .76rem; }
+  .yg-line b { color: #d8d5cd; font-weight: 750; }
+  .yg-line b:last-child { color: #72f495; }
+  .yg-line i { color: #69665f; font-style: normal; }
   .yg-src a { color: #9a978f; text-decoration: none; }
   .yg-src a:hover { color: #d8d5cd; text-decoration: underline; }
   .yg-state { display: inline-flex; align-items: center; gap: 6px; color: #9a978f; font-size: 0.73rem; font-weight: 750; }
@@ -425,6 +441,8 @@
   .yg-state.resting i { background: #d4a84e; }
   .yg-state.beaten { color: #72f495; }
   .yg-state.beaten i { background: #65f58c; }
+  .yg-limit { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #3b3525; border-radius: 10px; background: #1b1810; color: #b8b2a5; font-size: .84rem; line-height: 1.5; }
+  .yg-limit strong { color: #f0ca61; }
 
   .yg-actions {
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px;

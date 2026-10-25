@@ -1,5 +1,5 @@
 // Server side of the game import: username → the endgame portions of the
-// player's recent lost and drawn games, ready for the browser's mistake scan
+// player's recent games, ready for the browser's mistake scan
 // (blunderScan.ts). SERVER-SAFE: never import the engine here.
 
 import { endgameLine } from './endgame';
@@ -14,11 +14,12 @@ export type PackSpeed = (typeof PACK_SPEEDS)[number];
 // Lichess: 2–30 [a-zA-Z0-9_-]. Chess.com: 3–25, letters/digits/_/-. Union.
 export const USERNAME_RE = /^[a-zA-Z0-9_-]{2,30}$/;
 
-/** Games pulled per scan, newest first. Lichess streams ~10 games/s, so
- *  this keeps the pull under ~10s; a week's pack never needs more. */
-const MAX_GAMES = 100;
-/** Lost/drawn endgames handed to the browser scan. Its time budget is ~45s. */
-export const MAX_CANDIDATES = 24;
+/** Games pulled per scan, newest first. The deeper history matters for
+ * accounts with long stretches between qualifying late endgames. */
+const MAX_GAMES = 200;
+/** Endgames handed to the browser scan. Won games matter too: a player can
+ * throw away a win, recover later, and still benefit from training the slip. */
+export const MAX_CANDIDATES = 48;
 
 export function asPackSpeeds(value: unknown): PackSpeed[] {
   if (!Array.isArray(value)) return [];
@@ -44,7 +45,7 @@ export async function importEndgameCandidates(
   const games = await fetchRecentGames(username, platform, speeds);
   const candidates = games
     .map((game) => endgameLine(game, username))
-    .filter((c): c is EndgameSweepCandidate => !!c && c.playerResult !== 'win')
+    .filter((c): c is EndgameSweepCandidate => !!c)
     .slice(0, MAX_CANDIDATES);
   return { gamesPulled: games.length, candidates };
 }

@@ -13,8 +13,9 @@ export interface ScanProgress {
   account: string;
   savedAt: number;
   candidates: EndgameSweepCandidate[];
-  /** Candidate id → what the scan found (null: nothing to drill). */
-  scanned: Record<string, ReplayableEndgame | null>;
+  /** Candidate id → what the scan found. The single-object union reads scans
+   * cached by builds from before multiple findings per game. */
+  scanned: Record<string, ReplayableEndgame[] | ReplayableEndgame | null>;
   /** How many recent games the candidates came from (newer saves only). */
   gamesPulled?: number;
 }

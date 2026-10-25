@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { afterNavigate } from '$app/navigation';
+  import { afterNavigate, goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
@@ -54,6 +54,8 @@
   let lastCenteredTier: number | null = null;
   let pathView = false;
   let landed = false;
+  let scanUsername = '';
+  let scanPlatform: 'lichess' | 'chesscom' = 'lichess';
 
   // The rating test's result, overlaid on load when the URL carries
   // ?result=<examId> (the rating test redirects here when it finishes).
@@ -299,14 +301,21 @@
     track('result_path_offer_clicked', { rating: resultRating, steps: resultPath.length, gain: resultPath.reduce((sum, step) => sum + step.gain, 0) });
   }
 
-  // Leaving without an account: the free sign-up keeps this result and sends
-  // the retest reminder a week later (the account's retest email).
-  function remindByEmail() {
-    countStep('result_card_remind_clicked');
-    track('result_card_remind_clicked', { rating: resultRating });
-    setAuthReturnPath('/');
+  // Ask at peak intent: save the result now, then return to scan their games.
+  function saveRatingResult() {
+    countStep('rating_test_save_clicked');
+    track('rating_test_save_clicked', { rating: resultRating, source: 'result_card' });
+    setAuthReturnPath('/scan');
     closeResultCard();
     showSignInModal('rating-save');
+  }
+
+  async function startHomepageScan() {
+    const username = scanUsername.trim();
+    if (!username) return;
+    countStep('homepage_scan_clicked');
+    track('homepage_scan_clicked', { platform: scanPlatform });
+    await goto(`/scan?username=${encodeURIComponent(username)}&platform=${scanPlatform}`);
   }
 
   async function startCorrection() {
@@ -542,7 +551,7 @@
 </script>
 
 <svelte:window on:scroll|passive={spyTiers} />
-<svelte:head><title>Chess Endgame Lessons and Rating Test — ConvertChess</title><meta name="description" content="Learn the chess endgames that decide games, move by move, then take the 10-position Endgame Rating Test to find your endgame Elo." /></svelte:head>
+<svelte:head><title>ConvertChess — find the endgames you threw away</title><meta name="description" content="Scan your Lichess or Chess.com games, find the endgames that slipped, and train the positions you actually reached." /></svelte:head>
 
 {#if showResultCard && resultSummary}
   <ResultCard
@@ -558,7 +567,7 @@
     on:close={closeResultCard}
     on:lessonclick={clickResultLesson}
     on:retryclick={startCorrection}
-    on:remind={remindByEmail}
+    on:saveclick={saveRatingResult}
     on:pathclick={clickResultPath}
     on:offerclick={clickResultOffer}
     guest={!$authLoading && !$currentUser}
@@ -588,8 +597,21 @@
 <main class="journey">
   <!-- Everyone sees what the site is; returning players also get their next step. -->
   <header class="hero compact">
-    <h1>Master Chess Endgames</h1>
-    <p>Find out which endgames you throw away, learn the technique move by move, and prove it against an engine that fights back. From basic checkmates to 2000+ rook endings.</p>
+    <span class="hero-eyebrow">Master chess endgames</span>
+    <h1>Find the endgames you threw away</h1>
+    <p>Enter your Lichess or Chess.com username. We’ll find the winning and drawable endgames that slipped, then show you the move that changed them.</p>
+    <form class="scan-hero" on:submit|preventDefault={startHomepageScan}>
+      <div class="scan-sites" role="radiogroup" aria-label="Chess site">
+        <button type="button" role="radio" aria-checked={scanPlatform === 'lichess'} class:on={scanPlatform === 'lichess'} on:click={() => (scanPlatform = 'lichess')}>Lichess</button>
+        <button type="button" role="radio" aria-checked={scanPlatform === 'chesscom'} class:on={scanPlatform === 'chesscom'} on:click={() => (scanPlatform = 'chesscom')}>Chess.com</button>
+      </div>
+      <div class="scan-row">
+        <input bind:value={scanUsername} aria-label="Your chess username" placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <button type="submit" disabled={!scanUsername.trim()}>Scan my games →</button>
+      </div>
+      <small>Free · No sign-up · Public games only, never your password</small>
+    </form>
+    <a class="rating-alt" href="/rating-test">No games online? Take the 5-minute rating test →</a>
   </header>
 
   <!-- Everyone sees the same dashboard: new visitors get "Not rated yet"
@@ -661,8 +683,13 @@
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
+  .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:6px 0 0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
   .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}
+  .hero-eyebrow{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+  .scan-hero{box-sizing:border-box;width:min(100%,680px);margin:22px auto 0;padding:14px;border:1px solid #34332e;border-radius:16px;background:#141310}
+  .scan-sites{display:flex;gap:6px;margin-bottom:8px}.scan-sites button{padding:6px 10px;border:1px solid #39372f;border-radius:8px;background:#1d1c19;color:#96928a;font:inherit;font-size:.78rem;font-weight:850;cursor:pointer}.scan-sites button.on{border-color:#62db84;background:rgba(98,219,132,.12);color:#72e992}
+  .scan-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.scan-row input{box-sizing:border-box;min-width:0;padding:13px 14px;border:1px solid #403d35;border-radius:11px;background:#0f0e0c;color:#eeeae3;font:inherit}.scan-row input:focus{outline:2px solid #62db84;outline-offset:1px}.scan-row button{padding:13px 18px;border:0;border-radius:11px;background:#62db84;color:#07150a;font:inherit;font-weight:900;cursor:pointer}.scan-row button:disabled{opacity:.55;cursor:default}
+  .scan-hero small{display:block;margin-top:9px;color:#817e77;font-size:.76rem}.rating-alt{margin-top:12px;color:#a8dcb5;font-size:.86rem;font-weight:750;text-decoration:none}.rating-alt:hover{text-decoration:underline;text-underline-offset:3px}
   
   
   
@@ -704,4 +731,5 @@
   @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding:24px 0 48px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.tier-picker{margin:0 -16px 22px}.tier-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 16px 7px;color:#8f9189;font-size:.68rem;font-style:normal;font-weight:750;letter-spacing:.02em}.tier-swipe-hint span{color:#d6d8d1}.tier-swipe-hint i{font-style:normal;color:#555850}.tier-swipe-hint b{color:#65dc70;font-size:.82rem;animation:tier-nudge 1.4s ease-in-out infinite}.tier-picker::before,.tier-picker::after{content:'';position:absolute;z-index:2;bottom:0;width:42px;height:47px;pointer-events:none;opacity:0;transition:opacity .15s}.tier-picker::before{left:0;background:linear-gradient(90deg,#0a0a09 12%,transparent)}.tier-picker::after{right:0;background:linear-gradient(270deg,#0a0a09 12%,transparent)}.tier-picker.canScrollTierLeft::before,.tier-picker.canScrollTierRight::after{opacity:1}.tier-tabs{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px 48px 4px 12px;border-radius:0;border-left:0;border-right:0;scroll-padding-inline:48px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.tier-tabs button{min-height:36px;padding:8px 14px;border:1px solid #30322d;background:#1a1b17;scroll-snap-align:center}.tier-tabs button.selected{border-color:#44cc44;box-shadow:0 0 0 1px rgba(68,204,68,.18)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @keyframes tier-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
   @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}}
+  @media(max-width:560px){.scan-row{grid-template-columns:1fr}.scan-row button{width:100%}}
 </style>

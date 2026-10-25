@@ -21,7 +21,7 @@ export class ScanError extends Error {
 
 export interface MyGamesState {
   games: MyGames | null;
-  /** Premium, or a Free account that has not saved its one sample yet. */
+  /** Premium, or a Free account whose weekly report refresh is due. */
   canScan: boolean;
   premium: boolean;
   additionalCount: number;
@@ -60,20 +60,36 @@ async function setCurrent(games: MyGames | null): Promise<void> {
   current = Promise.resolve({ games, canScan: previous?.canScan ?? false, premium: previous?.premium ?? false, additionalCount: previous?.additionalCount ?? 0 });
 }
 
-/** Record a run's attempt at one position. Updates the local copy at once. */
+/** Record a run's attempt at one position and mirror the authoritative response. */
 export async function recordGameResult(games: MyGames, positionId: string, correct: boolean): Promise<MyGames> {
-  const updated = { ...games, results: { ...games.results, [positionId]: mergeResult(games.results[positionId], correct) } };
-  void setCurrent(updated);
   try {
-    await authedFetch('/api/my-games/result', {
+    const response = await authedFetch('/api/my-games/result', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: games.id, positionId, correct }),
     });
+    if (!response.ok) return games;
+    const body = await response.json().catch(() => null);
+    const results = body?.results && typeof body.results === 'object'
+      ? body.results
+      : { ...games.results, [positionId]: mergeResult(games.results[positionId], correct) };
+    const allowance = games.trainingAllowance;
+    const free = allowance.limit !== null;
+    const consumed = body?.consumed !== false;
+    const used = free && consumed ? Math.min(allowance.limit!, allowance.used + 1) : allowance.used;
+    const updated: MyGames = {
+      ...games,
+      results,
+      positions: free && consumed ? games.positions.filter((position) => position.id !== positionId) : games.positions,
+      trainingAllowance: free
+        ? { ...allowance, used, remaining: Math.max(0, allowance.limit! - used) }
+        : allowance,
+    };
+    void setCurrent(updated);
+    return updated;
   } catch {
-    /* the local copy still moves on; the server copy catches up next attempt */
+    return games;
   }
-  return updated;
 }
 
 /** Forget the linked account and every position found in it. */
@@ -160,15 +176,18 @@ export async function findSlips(
       onProgress: (done) => onProgress('scan', already + done, candidates.length),
       onScanned: (i, found) => {
         progress.scanned[candidateId(todo[i])] = found;
-        if (found) onFound?.(Object.values(progress.scanned).filter(Boolean).length);
+        const count = Object.values(progress.scanned).reduce((sum, value) => sum + (Array.isArray(value) ? value.length : value ? 1 : 0), 0);
+        if (found.length) onFound?.(count);
         progress.savedAt = Date.now();
         saveScanProgress(progress);
       },
     });
   }
   const found = candidates
-    .map((c) => progress.scanned[candidateId(c)])
-    .filter((r): r is NonNullable<typeof r> => !!r)
+    .flatMap((c) => {
+      const saved = progress.scanned[candidateId(c)];
+      return Array.isArray(saved) ? saved : saved ? [saved] : [];
+    })
     .map(gamePositionFrom)
     .filter((d): d is GamePosition => !!d);
   const checked = candidates.filter((c) => candidateId(c) in progress.scanned).length;

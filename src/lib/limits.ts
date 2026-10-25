@@ -14,6 +14,8 @@ export const FREE_RUNS_PER_MODE_PER_DAY = FREE_DAILY_PLAYS;
 export const FREE_RATING_TESTS_PER_DAY = 1;
 /** One-skill practice sessions (Mastery Tests) a free player or guest can start per day. */
 export const FREE_SKILL_SESSIONS_PER_DAY = FREE_DAILY_PLAYS;
+/** Positions from a player's own scan that a free account can train per UTC day. */
+export const FREE_MY_GAMES_TRAINING_PER_DAY = 3;
 /** Positions in a one-skill practice session. */
 export const SKILL_SESSION_SIZE = 3;
 

@@ -70,6 +70,8 @@ export interface DefenderMoveResult {
 
 export interface PositionEvalResult {
   uci: string | null;
+  /** Engine principal variation in UCI notation (engine path only). */
+  pv?: string[];
   // White-positive centipawns (or the same ±100000-scale sentinel used
   // for mate/tablebase results) for the position `fen` describes, from
   // whichever side is actually to move there — not assumed to be either
@@ -188,7 +190,7 @@ export async function evalPosition(
   // silently reading as 0/"equal" is the same class of bug as the
   // tablebase 0-fallback this function's tablebase branch guards against).
   const whiteCp = best.cp ?? (best.mate != null ? Math.sign(best.mate) * 100000 : null);
-  return { uci: best.uci, whiteCp, exact: false, dtz: null, mateInN: best.mate ?? null };
+  return { uci: best.uci, pv: best.pv, whiteCp, exact: false, dtz: null, mateInN: best.mate ?? null };
 }
 
 // Convert-It-specific: always called with the defender (Black) to move,

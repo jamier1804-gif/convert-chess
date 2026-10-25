@@ -60,6 +60,7 @@ over time*, not as an authoritative apply order.
 | `20261009_drop_lesson_reviews.sql` | Drops `review_items` and `email_preferences` (lesson reviews removed). |
 | `20261009_training_packs.sql` | Stores each player's game-derived endgame focus and compatible drill evidence. |
 | `20261011143000_training_focus_refresh.sql` | Moves existing focus refresh timestamps to the three-day cadence. |
+| `20261025_game_scan_reports.sql` | Separates the complete personal-game report from the tier-shaped training set. |
 
 ## Going forward
 
