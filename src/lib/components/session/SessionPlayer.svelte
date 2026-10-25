@@ -240,7 +240,11 @@
     userMoves = 0;
     lastResult = null;
     pendingPromotion = null;
-    statusText = 'Your move.';
+    // Not "Your move." yet: moves are only accepted once the server's first
+    // turn is in (and any opening move has played). Saying it early let
+    // players move into a board that snapped their move back.
+    statusText = 'Getting the position ready…';
+    busy = true; // Give up waits too: cancelling the first turn read as a server error
     phase = 'playing';
     await tick();
     engine.setOrientation(position.sideToPlay);
@@ -271,9 +275,12 @@
       showPosition(position.fen);
     }
     if (new Chess(resumed ?? position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
-    const reply = await firstTurn;
+    const reply = await firstTurn.catch(() => undefined);
+    busy = false;
+    // null = cancelled on purpose (a newer request owns the outcome).
+    if (reply === null) return;
     if (positions[index] !== position || phase !== 'playing') return;
-    await handle(reply);
+    await handle(reply ?? null);
   }
 
   async function reload() {

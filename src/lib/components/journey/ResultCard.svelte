@@ -71,11 +71,11 @@
 </div>
 
 <style>
-  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5, 5, 4, .64); animation: fade .15s ease; }
+  .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5, 5, 4, .72); animation: fade .15s ease; }
   .sheet {
     position: fixed; z-index: 71; left: 50%; top: 50%; display: flex; flex-direction: column; gap: 12px;
     box-sizing: border-box; width: min(92vw, 420px); max-height: 80vh; overflow-y: auto;
-    padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; color: #eeeae3;
+    padding: 26px; border: 1px solid rgba(98, 219, 132, .4); border-radius: 20px; background: #1c1b17; color: #eeeae3; box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .4);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     box-shadow: 0 24px 64px rgba(0, 0, 0, .5); outline: none;
     transform: translate(-50%, -50%); animation: appear .16s cubic-bezier(.2, .8, .2, 1);
