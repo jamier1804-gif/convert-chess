@@ -1,7 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
-import { dev } from '$app/environment';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import type { LevelId } from '$lib/levels';
@@ -98,7 +97,9 @@ export function guestHash(cookies: Cookies, create: boolean): string | null {
   if (!token && create) {
     token = randomBytes(24).toString('hex');
     cookies.set(GUEST_COOKIE, token, {
-      path: '/', httpOnly: true, sameSite: 'lax', secure: !dev, maxAge: GUEST_COOKIE_DAYS * 86_400,
+      // `secure` left to SvelteKit: on everywhere except http://localhost,
+      // where Safari would otherwise drop the cookie and lose the test.
+      path: '/', httpOnly: true, sameSite: 'lax', maxAge: GUEST_COOKIE_DAYS * 86_400,
     });
   }
   return token && /^[a-f0-9]{48}$/.test(token) ? hashToken(token) : null;
