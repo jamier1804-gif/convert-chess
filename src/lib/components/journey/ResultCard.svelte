@@ -61,7 +61,7 @@
     {:else if canRetry}
       <p class="line">{solved} of {total} solved</p>
       <button class="primary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
-        {retrying ? 'Preparing position…' : 'Replay my mistake →'}
+        {retrying ? 'Setting it up…' : 'Win back the one you lost →'}
       </button>
       {#if retryError}<p class="retry-error" role="alert">{retryError}</p>{/if}
     {:else}

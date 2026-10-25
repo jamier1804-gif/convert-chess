@@ -175,7 +175,6 @@
   $: estimateChange = historyChange(eloHistory);
   // The navbar's estimate on other pages reads the latest one from here.
   $: if (progressReady && estimate) recordEstimate(estimate.elo);
-  $: showProgress = hasProgress || !!estimate;
 
   function describeNext(j: Journey): { title: string; level: string; href: string; boss: boolean; review: boolean } | null {
     const next = j.next;
@@ -561,23 +560,14 @@
 
 <main class="journey">
   <!-- Everyone sees what the site is; returning players also get their next step. -->
-  <header class="hero" class:compact={showProgress}>
+  <header class="hero compact">
     <h1>Master Chess Endgames</h1>
     <p>Find out which endgames you throw away, learn the technique move by move, and prove it against an engine that fights back. From basic checkmates to 2000+ rook endings.</p>
-    <!-- Shown from first paint: a new visitor shouldn't wait on the server to
-         see what to do. It gives way to the progress panel once progress loads. -->
-    {#if !showProgress}
-      <a class="continue find-level" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'hero', retake: false })}>
-        <span class="continue-icon"><Icon name="bolt" size={22} /></span>
-        <span class="continue-copy"><small>What's your endgame Elo?</small><strong>Take the 10-position rating test</strong></span>
-        <span class="continue-cta">Find my Elo →</span>
-      </a>
-    {/if}
   </header>
 
-  {#if showProgress}
-    <EndgameProgress {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
-  {/if}
+  <!-- Everyone sees the same dashboard: new visitors get "Not rated yet"
+       with the rating test as its main button. -->
+  <EndgameProgress {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
 
   <div class="tier-picker" class:path={pathView} class:canScrollTierLeft class:canScrollTierRight>
     {#if !pathView}<p class="tier-caption">Lessons by level: pick one to see its lessons</p>{/if}
@@ -596,15 +586,6 @@
     </nav>
   </div>
 
-  {#if !showProgress}
-    <section class="product-loop" aria-label="How ConvertChess training works">
-      <span><b>1</b><span><strong>Learn it</strong><small>Move-by-move lessons</small></span></span>
-      <i aria-hidden="true">→</i>
-      <span><b>2</b><span><strong>Prove it</strong><small>Versus perfect defence</small></span></span>
-      <i aria-hidden="true">→</i>
-      <span><b>3</b><span><strong>Keep it</strong><small>Fresh practice in Arcade</small></span></span>
-    </section>
-  {/if}
 
   {#each shownChapters as chapter (chapter.level.id)}
     <div class="tier-block" class:path={pathView} class:here={pathView && chapter.level.id === currentLevel} id={pathView ? `chapter-${chapter.level.id}` : undefined}>
@@ -637,7 +618,7 @@
     {#if !pathView}<section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>{/if}
   {/each}
 
-  {#if !showProgress && !hasPremium}
+  {#if !hasPremium}
     <!-- Premium's own-games training, one line under the lessons: it used to
          sit between the level tabs and the lesson cards as a big panel. -->
     <a class="personal-strip" href="/pricing?from=personal-games#personal-training" on:click={openPersonalTraining}><span>Premium</span> Replay the endgames you let slip in your own Lichess or Chess.com games&nbsp;→</a>
@@ -656,14 +637,14 @@
   .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
-  .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}.hero.compact .continue{margin-top:20px}
-  .continue{display:flex;align-items:center;gap:14px;width:min(560px,100%);padding:12px 14px 12px 12px;border:1px solid rgba(68,204,68,.45);border-radius:16px;background:linear-gradient(135deg,rgba(68,204,68,.12),rgba(24,24,27,.85));color:inherit;text-align:left;text-decoration:none;box-shadow:0 0 24px rgba(68,204,68,.08);transition:border-color .18s,transform .18s}
-  .continue:hover{transform:translateY(-1px);border-color:rgba(68,204,68,.75)}
-  .continue-icon{display:grid;width:44px;height:44px;flex:none;place-items:center;border-radius:12px;background:#10140f}
-  .continue-copy{display:flex;min-width:0;flex:1;flex-direction:column}.continue-copy small{color:#9a978f;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.continue-copy strong{overflow:hidden;color:#fff;font-size:1.05rem;text-overflow:ellipsis;white-space:nowrap}
-  .continue-cta{flex:none;padding:9px 14px;border-radius:10px;background:#44cc44;color:#0a1f0a;font-size:.8rem;font-weight:900}
-  .product-loop{display:flex;align-items:center;justify-content:center;gap:16px;width:min(760px,100%);margin:-10px auto 24px;padding:13px 18px;border:1px solid #242621;border-radius:16px;background:#11120f}
-  .product-loop>span{display:flex;align-items:center;gap:9px;min-width:0}.product-loop b{display:grid;width:26px;height:26px;flex:none;place-items:center;border-radius:50%;background:#17331b;color:#6de579;font-size:.72rem}.product-loop>span>span{display:flex;min-width:0;flex-direction:column}.product-loop strong{color:#eeeae3;font-size:.82rem}.product-loop small{color:#858980;font-size:.68rem;white-space:nowrap}.product-loop i{color:#3f463b;font-style:normal}
+  .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}
+  
+  
+  
+  
+  
+  
+  
   .personal-strip{display:block;margin:6px 0 24px;padding:14px 18px;border:1px solid rgba(240,202,97,.28);border-radius:14px;background:#11120f;color:#d6d3cb;font-size:.92rem;font-weight:700;text-decoration:none}
   .personal-strip span{margin-right:8px;color:#f0ca61;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
   .personal-strip:hover{border-color:rgba(240,202,97,.55);color:#fff}
@@ -687,7 +668,7 @@
   .mini-board{position:relative;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:8px;background:#0b0c0a;box-shadow:0 8px 22px rgba(0,0,0,.3)}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:8px!important}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
   .lesson-info{display:flex;min-width:0;flex-direction:column;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
   .badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:850;white-space:nowrap}
-  .mastered-badge{background:#132a19;color:#7fdc84}.review-badge,.practice-badge{background:#2d2008;color:#f8b84a}.tier-count{padding:1px 6px;border-radius:999px;background:rgba(68,204,68,.14);color:#8ce88f;font-size:.66rem;font-weight:850}.selected .tier-count{background:rgba(10,31,10,.18);color:#0a1f0a}.find-level{margin:22px auto 0}.up-next{background:#132a19;color:#8ce88f}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}
+  .mastered-badge{background:#132a19;color:#7fdc84}.review-badge,.practice-badge{background:#2d2008;color:#f8b84a}.tier-count{padding:1px 6px;border-radius:999px;background:rgba(68,204,68,.14);color:#8ce88f;font-size:.66rem;font-weight:850}.selected .tier-count{background:rgba(10,31,10,.18);color:#0a1f0a}.up-next{background:#132a19;color:#8ce88f}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}
   .hook{display:-webkit-box;margin-top:6px;overflow:hidden;color:#a1a1aa;font-size:.83rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}
   .smooth-track{position:relative;display:block;height:8px;margin-top:auto;overflow:hidden;border-radius:999px;background:#27272a}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px}
   .progress-fill{background:#44cc44;box-shadow:0 0 8px rgba(68,204,68,.5)}.progress-fill.complete{background:#5ee36a}.practice-fill{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.45)}
@@ -695,7 +676,7 @@
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:980px){.lesson-grid{grid-template-columns:1fr}}
   @media(max-width:640px){.tier-picker{scroll-margin-top:64px}.tier-picker.path{top:48px}.tier-block.path{scroll-margin-top:112px}}
-  @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding:24px 0 48px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.continue{flex-wrap:wrap}.continue-cta{width:100%;padding:10px 14px;text-align:center}.product-loop{display:grid;grid-template-columns:1fr;padding:12px 14px;gap:8px;text-align:left}.product-loop>span{width:100%}.product-loop i{display:none}.product-loop small{white-space:normal}.tier-picker{margin:0 -16px 22px}.tier-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 16px 7px;color:#8f9189;font-size:.68rem;font-style:normal;font-weight:750;letter-spacing:.02em}.tier-swipe-hint span{color:#d6d8d1}.tier-swipe-hint i{font-style:normal;color:#555850}.tier-swipe-hint b{color:#65dc70;font-size:.82rem;animation:tier-nudge 1.4s ease-in-out infinite}.tier-picker::before,.tier-picker::after{content:'';position:absolute;z-index:2;bottom:0;width:42px;height:47px;pointer-events:none;opacity:0;transition:opacity .15s}.tier-picker::before{left:0;background:linear-gradient(90deg,#0a0a09 12%,transparent)}.tier-picker::after{right:0;background:linear-gradient(270deg,#0a0a09 12%,transparent)}.tier-picker.canScrollTierLeft::before,.tier-picker.canScrollTierRight::after{opacity:1}.tier-tabs{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px 48px 4px 12px;border-radius:0;border-left:0;border-right:0;scroll-padding-inline:48px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.tier-tabs button{min-height:36px;padding:8px 14px;border:1px solid #30322d;background:#1a1b17;scroll-snap-align:center}.tier-tabs button.selected{border-color:#44cc44;box-shadow:0 0 0 1px rgba(68,204,68,.18)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding:24px 0 48px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.tier-picker{margin:0 -16px 22px}.tier-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 16px 7px;color:#8f9189;font-size:.68rem;font-style:normal;font-weight:750;letter-spacing:.02em}.tier-swipe-hint span{color:#d6d8d1}.tier-swipe-hint i{font-style:normal;color:#555850}.tier-swipe-hint b{color:#65dc70;font-size:.82rem;animation:tier-nudge 1.4s ease-in-out infinite}.tier-picker::before,.tier-picker::after{content:'';position:absolute;z-index:2;bottom:0;width:42px;height:47px;pointer-events:none;opacity:0;transition:opacity .15s}.tier-picker::before{left:0;background:linear-gradient(90deg,#0a0a09 12%,transparent)}.tier-picker::after{right:0;background:linear-gradient(270deg,#0a0a09 12%,transparent)}.tier-picker.canScrollTierLeft::before,.tier-picker.canScrollTierRight::after{opacity:1}.tier-tabs{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px 48px 4px 12px;border-radius:0;border-left:0;border-right:0;scroll-padding-inline:48px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.tier-tabs button{min-height:36px;padding:8px 14px;border:1px solid #30322d;background:#1a1b17;scroll-snap-align:center}.tier-tabs button.selected{border-color:#44cc44;box-shadow:0 0 0 1px rgba(68,204,68,.18)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @keyframes tier-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-  @media(prefers-reduced-motion:reduce){.lesson-card,.continue{transition:none}}
+  @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}}
 </style>

@@ -480,8 +480,10 @@
 
   <section class="panel" aria-label={title}>
     <div class="head">
-      {#if liveRating}
-        <span class="live-elo" aria-live="polite"><small>Elo</small> ≈{liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
+      <!-- While a position is being played the Elo sits big under the goal;
+           in the review there's no room there, so it moves up here. -->
+      {#if liveRating && phase !== 'playing'}
+        <span class="live-elo" aria-live="polite"><small>Elo</small> = {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
       {:else}<span></span>{/if}
       <span class="count">{Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
     </div>
@@ -494,6 +496,12 @@
     {#if phase === 'playing' && current}
       <div class="message">
         <h1>{goalText}</h1>
+        {#if current.goal === 'draw'}
+          <p class="hold-line">Survive {DRAW_HOLD_MOVES} moves{userMoves > 0 ? ` · ${Math.max(0, DRAW_HOLD_MOVES - userMoves)} to go` : ''}</p>
+        {/if}
+        {#if liveRating}
+          <p class="live-big" aria-live="polite">Elo = {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</p>
+        {/if}
         <!-- Just the goal. Routine status ("Your move.", "Checking…") stays
              out of the way; only a real problem is worth words here. -->
         {#if reconnecting}
@@ -610,6 +618,10 @@
   .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
   .head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
+  .message .hold-line{margin:6px 0 0;color:#d1cdc5;font-size:1rem;font-weight:800}
+  .message .live-big{margin:14px 0 0;color:#f5f3ee;font-size:1.6rem;font-weight:950;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .message .live-big b{margin-left:10px;font-size:1rem}
+  .live-big b.up{color:#7fdc84}.live-big b.down{color:#ff8a8a}
   .live-elo{color:#f5f3ee;font-size:.95rem;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
   .live-elo small{margin-right:4px;color:#62db84;font-size:.68rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .live-elo b{margin-left:6px;font-size:.78rem}
