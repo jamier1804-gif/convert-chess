@@ -78,7 +78,7 @@
   {:else}
     <a class="primary" class:locked={showPro} href={primaryHref} on:click={activate}>
       <span>{primaryLabel}</span>
-      {#if showPro}<span class="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pro</span>{/if}
+      {#if showPro}<span class="pro"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Premium</span>{/if}
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
     </a>
   {/if}

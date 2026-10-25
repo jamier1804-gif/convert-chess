@@ -601,7 +601,7 @@
                 <strong>{skill.name}</strong>
                 <span class="badges">
                   {#if reviewDue}<em class="review-badge"><Icon name="flame" size={12} />Review due</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge">Practice left</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />Up next</em>{/if}
-                  {#if isProGate(skill) || isPreview(skill)}<em class="pro">PRO</em>{/if}
+                  {#if isProGate(skill) || isPreview(skill)}<em class="pro">Premium</em>{/if}
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>

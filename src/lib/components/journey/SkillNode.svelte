@@ -68,7 +68,7 @@
     {#if visualState === 'active'}
       <span class="cue">{actionLabel}<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18" /></svg></span>
     {:else if premium && visualState !== 'locked'}
-      <span class="premium">Pro</span>
+      <span class="premium">Premium</span>
     {/if}
   </span>
 </button>
