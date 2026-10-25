@@ -529,6 +529,10 @@
   $: journeyLessonIndex = journeySkill
     ? Math.max(0, journeySkill.skill.lessons.findIndex((ref) => ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)))
     : 0;
+  // The Learn card counts this lesson's examples, not the skill's lessons.
+  $: examplesDoneHere = phase === 'complete' || (line && readLineProgress(courseId, line.sequenceId ?? lineId).learnCompletedAt)
+    ? (line?.sequenceCount ?? 1)
+    : Math.max(0, (line?.sequenceIndex ?? 1) - 1 + (phase === 'example-complete' || phase === 'preview-end' ? 1 : 0));
   $: skillLessonsDone = journeySkill
     ? journeySkill.skill.lessons.filter((ref) => (phase === 'complete' && ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || !!readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt).length
     : 0;
@@ -1057,7 +1061,7 @@
         {#if journeySkill && !trainingModeChosen && phase !== 'complete'}
           <div class="mode-stack" aria-label="Training modes">
             <div class="mode-card active" aria-current="page">
-              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn <em>Recommended</em></strong><small>Discover the technique</small></span><b>{skillLessonsDone}/{journeySkill.skill.lessons.length}</b>
+              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{examplesDoneHere}/{line?.sequenceCount ?? 1}</b>
             </div>
             <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
               <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Test yourself first</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
@@ -1067,7 +1071,6 @@
 
         {#if journeySkill}
           <div class="utility-bar" aria-label="Board controls">
-            <a href="/profile" aria-label="Settings" title="Settings"><Icon name="gear" size={15} glow={false} /> <span>Settings</span></a>
             <button type="button" on:click={flipLessonBoard} aria-label="Flip board" title="Flip board"><Icon name="flip" size={15} glow={false} /> <span>Flip</span></button>
             <button type="button" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Previous move" title="Previous move">‹</button>
             <button type="button" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Next move" title="Next move">›</button>
@@ -1154,12 +1157,12 @@
   .start-over { margin-left: 6px; padding: 2px 4px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .72rem; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .lesson-progress { padding:3px 8px;border:1px solid #3c3a35;border-radius:999px;color:#aaa7a0;font-size:.7rem;font-weight:850;font-variant-numeric:tabular-nums; }
   .coach-row{display:block;min-width:0}
-  .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #e4e1d9;border-radius:13px;background:#f2f0e9;color:#171713;transition:background .2s,border-color .2s; }
-  .bubble.bubble-wrong { background:#fff0f0;border-color:#e6b7b7; }
-  .bubble.bubble-complete { background:#eef7ef;border-color:#bed9c3; }
+  .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #34322e;border-radius:13px;background:#1b1a18;color:#eeeae3;transition:background .2s,border-color .2s; }
+  .bubble.bubble-wrong { background:#241718;border-color:#5c292c; }
+  .bubble.bubble-complete { background:#172119;border-color:#2f5938; }
   .bubble-complete .bubble-text > p { margin-top: 8px; }
-  .bubble.bubble-stage-break,.bubble.bubble-better { background:#eef7ef;border-color:#bed9c3; }
-  .bubble.bubble-review { background:#f2f0e9;border-color:#e4e1d9; }
+  .bubble.bubble-stage-break,.bubble.bubble-better { background:#172119;border-color:#2f5938; }
+  .bubble.bubble-review { background:#1b1a18;border-color:#34322e; }
   .coach-bubble-wrap { min-width: 0; width: 100%; }
   .coach-scroll-cue { display: none; }
   .bubble-text { min-width: 0; width: 100%; }
@@ -1168,12 +1171,14 @@
     text-transform: uppercase; color: #62db84; background: rgba(68,204,68,0.14);
     border: 1px solid rgba(68,204,68,0.32); border-radius: 999px; padding: 2px 8px;
   }
-  .bubble-text p { margin:0;color:#27251f;font-size:1rem;line-height:1.38;white-space:pre-line; }
+  .bubble-text p { margin:0;color:#eeeae3;font-size:1rem;line-height:1.38;white-space:pre-line; }
   .bubble-text p + p { margin-top: 14px; }
   .bubble-text p.coach-prompt { margin-top: 8px; }
+  /* The move to play: green, so it stands out from the explanation. */
+  .bubble-text .coach-prompt strong, .bubble-text .coach-immediate strong { color: #62db84; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.95rem !important; }
-  .bubble-text strong { color:#11110e;font-size:1em; }
-  .coach-immediate{margin-top:10px!important;padding-top:9px;border-top:1px solid #d3d0c8;color:#111!important}
+  .bubble-text strong { color:#fff;font-size:1em; }
+  .coach-immediate{margin-top:10px!important;padding-top:9px;border-top:1px solid #34322e;color:#62db84!important}
 
 
   .lesson-footer-actions { display: flex; gap: 8px; }
@@ -1194,8 +1199,8 @@
 
   .mode-stack{display:flex;flex-direction:column;gap:7px}
   .mode-card{display:grid;width:100%;min-height:76px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid #34332f;border-radius:12px;background:#201f1b;color:#d7d4cd;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
-  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;box-shadow:0 0 0 1px rgba(68,204,68,.25),0 8px 24px rgba(68,204,68,.14);cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:10px;background:rgba(0,0,0,.28)}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card strong em{display:inline-block;margin-left:5px;padding:2px 6px;border-radius:999px;background:rgba(255,255,255,.14);color:#b8f2bd;font-size:.58rem;font-style:normal;font-weight:900;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}
-  .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar a,.utility-bar button{display:flex;min-width:42px;height:38px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #3d3b36;border-radius:9px;background:#1c1b18;color:#b9b6af;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar a:hover,.utility-bar button:hover:not(:disabled){border-color:#66625a;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
+  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;box-shadow:0 0 0 1px rgba(68,204,68,.25),0 8px 24px rgba(68,204,68,.14);cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:10px;background:rgba(0,0,0,.28)}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}
+  .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:42px;height:38px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #3d3b36;border-radius:9px;background:#1c1b18;color:#b9b6af;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#66625a;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {
     .page {
@@ -1386,17 +1391,17 @@
       height: 50px; padding: 22px 14px 7px;
       display: flex; align-items: flex-end; justify-content: center; gap: 6px;
       border-radius: 0 0 12px 12px;
-      background: linear-gradient(to bottom, rgba(242,240,233,0), rgba(242,240,233,.97) 60%);
-      color: #5d5a52; font-size: .72rem; font-weight: 800; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(27,26,24,0), rgba(27,26,24,.97) 60%);
+      color: #c8c4bb; font-size: .72rem; font-weight: 800; pointer-events: none;
     }
-    .coach-scroll-arrow { color: #2f9e44; font-size: .9rem; line-height: 1; }
+    .coach-scroll-arrow { color: #62db84; font-size: .9rem; line-height: 1; }
     /* The move prompt stays pinned at the bottom of the bubble while the
        explanation above it scrolls. Its 16px backdrop hides text scrolling
        underneath, so the gap above the divider must be wider than that or
        the backdrop paints over the last line's descenders (g, y, p). */
-    .arena-panel-active .coach-immediate { position: sticky; bottom: -14px; margin-top: 20px !important; margin-bottom: -14px !important; padding-bottom: 14px; background: #f2f0e9; box-shadow: 0 -16px 0 #f2f0e9; }
-    .arena-panel-active .bubble-wrong .coach-immediate { background: #fff0f0; box-shadow: 0 -16px 0 #fff0f0; }
-    .arena-panel-active .bubble-better .coach-immediate { background: #eef7ef; box-shadow: 0 -16px 0 #eef7ef; }
+    .arena-panel-active .coach-immediate { position: sticky; bottom: -14px; margin-top: 20px !important; margin-bottom: -14px !important; padding-bottom: 14px; background: #1b1a18; box-shadow: 0 -16px 0 #1b1a18; }
+    .arena-panel-active .bubble-wrong .coach-immediate { background: #241718; box-shadow: 0 -16px 0 #241718; }
+    .arena-panel-active .bubble-better .coach-immediate { background: #172119; box-shadow: 0 -16px 0 #172119; }
     .has-prompt .coach-scroll-cue { bottom: 60px; height: 40px; padding-top: 14px; border-radius: 0; }
   }
   /* Keep the board anchored while the coach copy and available controls
@@ -1459,15 +1464,15 @@
     .arena-panel .lesson-name { display: block; }
     .bubble,
     .bubble.bubble-review {
-      border-color: #e4e1d9;
-      background: #f2f0e9;
+      border-color: #34322e;
+      background: #1b1a18;
     }
-    .bubble.bubble-wrong { border-color: #e6b7b7; background: #fff0f0; }
+    .bubble.bubble-wrong { border-color: #5c292c; background: #241718; }
     .bubble.bubble-complete,
     .bubble.bubble-stage-break,
-    .bubble.bubble-better { border-color: #bed9c3; background: #eef7ef; }
-    .bubble-text p { color: #27251f; font-size: 1rem; line-height: 1.38; }
-    .bubble-text strong { color: #11110e; }
+    .bubble.bubble-better { border-color: #2f5938; background: #172119; }
+    .bubble-text p { color: #eeeae3; font-size: 1rem; line-height: 1.38; }
+    .bubble-text strong { color: #fff; }
     .utility-bar span { display: none; }
   }
 

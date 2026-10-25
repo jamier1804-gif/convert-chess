@@ -136,6 +136,13 @@
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
     />
+  {:else if phase === 'starting' && data.skill.practisable && !notBuilt}
+    <!-- The test's own layout while positions are dealt, so the page doesn't
+         jump from a small card to the full board. -->
+    <div class="sk-arena" aria-busy="true">
+      <div class="sk-board"><div class="sk-squares"></div></div>
+      <div class="sk-panel"><p class="dealing" role="status">Dealing positions…</p></div>
+    </div>
   {:else}
     <main class="wrap">
       <section class="card">
@@ -198,6 +205,17 @@
   .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
+  .sk-arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }
+  .sk-board { box-sizing: border-box; height: var(--stage-size); padding: 30px 0 30px 60px; background: #161512; }
+  .sk-squares { width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1; margin: auto; background: repeating-conic-gradient(#2a2925 0 25%, #222120 0 50%) 0 0 / 25% 25%; animation: sk-pulse 1.2s ease-in-out infinite alternate; }
+  .sk-panel { display: flex; align-items: center; justify-content: center; height: var(--stage-size); background: #181714; }
+  @keyframes sk-pulse { from { opacity: .55; } to { opacity: 1; } }
+  @media (max-width: 1000px) {
+    .sk-arena { width: min(100%, 480px); grid-template-columns: minmax(0, 1fr); margin: 0 auto; border-radius: 0; }
+    .sk-panel { order: 1; height: clamp(250px, 34svh, 290px); }
+    .sk-board { order: 2; height: auto; aspect-ratio: 1; padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sk-squares { animation: none; } }
   .chips { display: flex; gap: 6px; }
   .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
   .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }

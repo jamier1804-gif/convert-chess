@@ -158,8 +158,13 @@ export async function startSession(
   recentSessions = RECENT_EXAMS,
 ): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
   const themes = [...new Set(plan.map((slot) => slot.theme))];
-  const pool = (await Promise.all(themes.map((theme) => approvedPositions(theme, 500)))).flat();
-  const picked = pickExamPositions(pool, plan, await recentlySeen(owner, recentSessions));
+  // Independent reads, so in parallel (they were one after another).
+  const [pools, seen] = await Promise.all([
+    Promise.all(themes.map((theme) => cachedApprovedPositions(theme))),
+    recentlySeen(owner, recentSessions),
+  ]);
+  const pool = pools.flat();
+  const picked = pickExamPositions(pool, plan, seen);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,
@@ -202,6 +207,19 @@ export async function startRatingTest(owner: ExamOwner, startRating: number): Pr
   const positions = await views(inserted.data.positions, new Map([[row.id, row]]));
   cacheExam(inserted.data, positions);
   return { exam: inserted.data, positions };
+}
+
+// A theme's approved positions change only when one is approved in admin,
+// so a few minutes' cache spares a 500-row read on every session start.
+const POOL_CACHE_MS = 5 * 60_000;
+const poolCache = new Map<string, { at: number; rows: Promise<PracticePositionRow[]> }>();
+function cachedApprovedPositions(theme: PracticeThemeId): Promise<PracticePositionRow[]> {
+  const hit = poolCache.get(theme);
+  if (hit && Date.now() - hit.at < POOL_CACHE_MS) return hit.rows;
+  const rows = approvedPositions(theme, 500);
+  poolCache.set(theme, { at: Date.now(), rows });
+  rows.catch(() => poolCache.delete(theme));
+  return rows;
 }
 
 /**

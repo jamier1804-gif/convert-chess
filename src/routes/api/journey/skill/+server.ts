@@ -19,9 +19,14 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   const user = await getUserFromRequest(request);
   if (!checkRateLimit(`skill-session:${user?.id ?? getClientAddress()}`, 40, 86_400_000)) return json({ error: 'rate_limited' }, { status: 429 });
   const owner = { userId: user?.id ?? null, guestHash: user ? null : guestHash(cookies, true) };
-  const premium = user ? (await getEffectiveTier(user.id)) === 'premium' : false;
   try {
-    const used = premium ? 0 : await sessionsStartedToday(owner, 'skill');
+    // Tier and today's count in parallel; the count is ignored for Premium.
+    const [tier, count] = await Promise.all([
+      user ? getEffectiveTier(user.id) : Promise.resolve('free' as const),
+      sessionsStartedToday(owner, 'skill'),
+    ]);
+    const premium = tier === 'premium';
+    const used = premium ? 0 : count;
     if (!premium && used >= FREE_SKILL_SESSIONS_PER_DAY) {
       return json(freeDailyLimitPayload('mastery_test', used, FREE_SKILL_SESSIONS_PER_DAY), { status: 429 });
     }
