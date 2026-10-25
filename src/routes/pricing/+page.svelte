@@ -111,10 +111,10 @@
   });
 
   const FEATURES = [
-    'Replay every won endgame you threw away in your own Lichess or Chess.com games, against an engine that fights back',
-    'Your games rescanned every 3 days, so you can see whether you’ve stopped throwing them away',
-    `All ${PREMIUM_LESSON_COUNT} Premium lessons, up to 2000+, plus new ones as they come out`,
-    'Unlimited Endgame Rating Tests, Mastery Tests and Arcade games',
+    `Every example of all ${PREMIUM_LESSON_COUNT} Premium lessons, up to 2000+, plus new ones as they come out`,
+    'Unlimited Mastery Tests: prove each technique on fresh positions, and watch your endgame Elo rise',
+    'Unlimited Endgame Rating Tests and Arcade games',
+    'The endgames you threw away in your own Lichess or Chess.com games, as rounds to win back, rescanned every 3 days',
     'Cancel anytime — no charge in the first 7 days',
   ];
 
@@ -123,7 +123,7 @@
   // src/lib/courses/entitlements.ts, the Premium-only scan in /api/my-games and
   // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Lessons', free: 'First 2 in every Elo tier', premium: 'Every lesson' },
+    { feature: 'Lessons', free: 'First 2 in every Elo tier, plus the first example of the rest', premium: 'Every example of every lesson' },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
     { feature: 'Your own games', free: 'Scan report + 1 position to replay', premium: 'Replay all of them · rescanned every 3 days' },
@@ -162,13 +162,17 @@
       <span class="diagnosis-kicker">Your training plan</span>
       <h1>Keep fixing the gaps your test found.</h1>
       <p class="sub">{diagnosedSkill ? `Your next focus is ${diagnosedSkill}. ` : ''}Premium unlocks every diagnosed lesson, fresh Mastery Test positions and training from your own games.</p>
+    {:else if funnelSource === 'lesson_preview'}
+      <span class="diagnosis-kicker">You've had the preview</span>
+      <h1>Finish {diagnosedSkill ?? 'the lesson'}, and every other one.</h1>
+      <p class="sub">Premium opens every example of every lesson, unlimited Mastery Tests to prove each technique, and the endgames you threw away in your own games.</p>
     {:else if reportWins > 0}
       <span class="diagnosis-kicker">From your scan</span>
       <h1>Win back your {reportWins} missed {reportWins === 1 ? 'win' : 'wins'}.</h1>
       <p class="sub">Play every one of them again against an engine that fights back, learn the technique behind them, and see on each rescan whether you’ve stopped throwing them away.</p>
     {:else}
-      <h1>Stop throwing away won endgames.</h1>
-      <p class="sub">ConvertChess finds the wins you threw away in your own games, teaches the technique behind them, and makes you prove it against an engine that fights back. 7 days free.</p>
+      <h1>Learn every endgame that decides games.</h1>
+      <p class="sub">Every lesson from basic mates to 2000+ rook endings, proven against an engine that fights back, with your endgame Elo to show it's working. 7 days free.</p>
     {/if}
 
     {#if !hasPremium}
@@ -239,7 +243,7 @@
 
   <section class="premium-preview" id="personal-training" aria-labelledby="premium-preview-title">
     <div class="preview-copy">
-      <span class="preview-kicker">What Premium changes</span>
+      <span class="preview-kicker">Also in Premium</span>
       <h3 id="premium-preview-title">Your own missed endgames become training rounds.</h3>
       <p>
         ConvertChess reads your public games, finds the moment a winning or

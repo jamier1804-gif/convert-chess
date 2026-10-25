@@ -23,7 +23,7 @@
   import { nextGain, type NextGain } from '$lib/journey/ratingResult';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
-  import { markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
+  import { markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
@@ -89,7 +89,7 @@
     lines: Record<string, LineCopyOverride>;
   }
 
-  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'better' | 'stage-break' | 'example-complete' | 'complete';
+  type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'better' | 'stage-break' | 'example-complete' | 'preview-end' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
   // the FEN alone, independently of static/course-review-flags.json (which
@@ -222,9 +222,24 @@
         );
         if (hasNext) {
           phase = 'example-complete';
+          // Save it, so leaving now resumes at the next example rather than
+          // starting the lesson over.
+          markExamplesDone(courseId, line.sequenceId, line.sequenceIndex);
+          rememberCourseHref(`/courses/${courseId}/${line.sequenceId}/learn?example=${line.sequenceIndex + 1}`);
           void resetPanelScroll();
           return;
         }
+      }
+
+      // A free preview ends after its one example: offer the rest, and
+      // don't mark a lesson finished that they've only sampled.
+      if (previewTotal) {
+        phase = 'preview-end';
+        if (line?.sequenceId) markExamplesDone(courseId, line.sequenceId, 1);
+        countStep('lesson_preview_completed');
+        track('lesson_preview_completed', { courseId, lineId: line?.sequenceId ?? lineId, total: previewTotal });
+        void resetPanelScroll();
+        return;
       }
 
       phase = 'complete';
@@ -586,7 +601,9 @@
       return;
     }
 
-    rememberCourseHref(`/courses/${courseId}/${lineId}/learn`);
+    rememberCourseHref(targetLine.sequenceId && targetLine.sequenceIndex && targetLine.sequenceIndex > 1
+      ? `/courses/${courseId}/${targetLine.sequenceId}/learn?example=${targetLine.sequenceIndex}`
+      : `/courses/${courseId}/${targetLine.sequenceId ?? lineId}/learn`);
     userSteps = line.mainLine.filter((s) => s.mover === (line?.sideToMove ?? 'white'));
     stepIndex = 0;
     reviewIndex = 0;
@@ -619,6 +636,32 @@
     await playAutoSteps();
   }
 
+  // A free preview of a Premium lesson: how many examples the full lesson has.
+  let previewTotal = 0;
+  /** Opened part-way through a multi-example lesson (offers "start over"). */
+  let resumedAt = 0;
+
+  // Which example to open: ?example=N, else the one after the last finished
+  // (unless the whole lesson is done, then from the start).
+  function resumeExample(entry: Line): Line {
+    if (!entry.sequenceId || !course) return entry;
+    const asked = Number($page.url.searchParams.get('example'));
+    const progress = readLineProgress(courseId, entry.sequenceId);
+    const target = asked > 1 ? asked : progress.learnCompletedAt ? 1 : (progress.examplesDone ?? 0) + 1;
+    if (target <= 1) return entry;
+    const found = course.lines.find((candidate) => candidate.sequenceId === entry.sequenceId && candidate.sequenceIndex === target);
+    if (found) resumedAt = target;
+    return found ?? entry;
+  }
+
+  async function startOver() {
+    const first = course?.lines.find((candidate) => candidate.sequenceId === line?.sequenceId && candidate.sequenceIndex === 1);
+    if (!first) return;
+    resumedAt = 0;
+    track('lesson_start_over', { courseId, lineId: line?.sequenceId });
+    await loadLine(first, false);
+  }
+
   // Advances from one example of a multi-example custom level to the next
   // (see Line.sequenceId in $lib/courses/types) — triggered by the
   // "Continue" button on the 'example-complete' phase.
@@ -647,7 +690,7 @@
         return;
       }
       if (!response.ok) { phase = 'not-found'; return; }
-      const payload = await response.json() as { course: Course; hasChallenge: boolean };
+      const payload = await response.json() as { course: Course; hasChallenge: boolean; preview?: { totalExamples: number } };
       course = payload.course;
       if (payload.hasChallenge) {
         practiceHref = data.lucenaPracticeEnabled
@@ -655,7 +698,13 @@
           : `/courses/${courseId}/${requestedLineId}/practice`;
       }
       void loadCopyOverrides();
-      const initialLine = course?.lines.find((l) => l.id === lineId) ?? null;
+      if (payload.preview) {
+        previewTotal = payload.preview.totalExamples;
+        countStep('lesson_preview_started');
+        track('lesson_preview_started', { courseId, lineId, total: previewTotal });
+      }
+      const entryLine = course?.lines.find((l) => l.id === lineId) ?? null;
+      const initialLine = entryLine ? resumeExample(entryLine) : null;
       if (!initialLine) {
         // A deployed course rewrite can remove old line ids while Safari's
         // back-forward cache still holds the previous course listing. Recover
@@ -886,7 +935,8 @@
       >
         <div class="lesson-head">
           <strong class="lesson-name">{journeySkill?.skill.name ?? data.lesson.title}</strong>
-          {#if lessonPositionLabel}<span class="lesson-progress">{lessonPositionLabel}</span>{/if}
+          {#if lessonPositionLabel}<span class="lesson-progress">{lessonPositionLabel}{previewTotal ? ' · free preview' : ''}</span>{/if}
+          {#if resumedAt > 1 && line?.sequenceIndex === resumedAt && (phase === 'prompt' || phase === 'auto')}<button type="button" class="start-over" on:click={startOver}>Start over</button>{/if}
         </div>
 
         {#if isReviewing}
@@ -901,6 +951,20 @@
                 {#if reviewedCoachPrompt}<p class="coach-prompt"><strong>{reviewedCoachPrompt}</strong></p>{/if}
               </div>
             </div>
+          </div>
+        {:else if phase === 'preview-end'}
+          <div class="bubble bubble-complete">
+            <div class="bubble-text">
+              <strong>Example 1 of {previewTotal} complete</strong>
+              {#each coachParagraphs(completionCopy) as paragraph}
+                <p>{paragraph}</p>
+              {/each}
+            </div>
+          </div>
+          <div class="lesson-footer-actions stacked">
+            <p class="preview-note">That was the free preview. {previewTotal - 1} more examples finish this technique.</p>
+            <a class="btn btn-primary" href={`/pricing?from=lesson_preview&skill=${encodeURIComponent(journeySkill?.skill.name ?? data.course.title)}`} on:click={() => { countStep('lesson_preview_paywall_clicked'); track('lesson_preview_paywall_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); }}>Unlock the other {previewTotal - 1} · 7 days free →</a>
+            <a class="preview-back" href={journeyHref}>Back to free lessons</a>
           </div>
         {:else if phase === 'example-complete'}
           <div class="bubble bubble-complete">
@@ -1087,6 +1151,7 @@
      overflow on the right rather than preventing it, so the whole board
      reads as shifted left on longer-named levels. */
   .lesson-name { color:#f4f2ed;font-size:1.08rem;font-weight:900;line-height:1.3;min-width:0;overflow-wrap:anywhere; }
+  .start-over { margin-left: 6px; padding: 2px 4px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .72rem; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .lesson-progress { padding:3px 8px;border:1px solid #3c3a35;border-radius:999px;color:#aaa7a0;font-size:.7rem;font-weight:850;font-variant-numeric:tabular-nums; }
   .coach-row{display:block;min-width:0}
   .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #e4e1d9;border-radius:13px;background:#f2f0e9;color:#171713;transition:background .2s,border-color .2s; }
@@ -1113,6 +1178,9 @@
 
   .lesson-footer-actions { display: flex; gap: 8px; }
   .lesson-footer-actions .btn { flex: 1; }
+  .lesson-footer-actions.stacked { flex-direction: column; align-items: stretch; }
+  .preview-note { margin: 0; color: #d1cdc5; font-size: .86rem; font-weight: 700; text-align: center; }
+  .preview-back { align-self: center; padding: 4px; color: #8f8b84; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
   .btn {
     width: 100%; padding: 13px; border-radius: 12px; border: none; cursor: pointer;
@@ -1369,7 +1437,24 @@
   }
 
   @media (max-width: 640px) {
-    .page { --mobile-panel-height: 340px; }
+    /* Board and panel share the visible height, so the whole board is
+       always on screen (it was 19px short on an iPhone 13 and 104px on an
+       SE). The panel gets what a full-width board leaves, 230-340px; the
+       board shrinks only when the panel would drop below 230px. */
+    .page {
+      --mobile-avail: calc(100vh - 48px - 12px - var(--mobile-bottom-space));
+      --mobile-avail: calc(100svh - 48px - 12px - var(--mobile-bottom-space));
+      --mobile-panel-height: clamp(230px, calc(var(--mobile-avail) - min(100vw, 480px) - 8px), 340px);
+      --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height) - 8px)));
+    }
+    .arena-panel-active {
+      height: var(--mobile-panel-height);
+      min-height: var(--mobile-panel-height);
+      max-height: var(--mobile-panel-height);
+    }
+    /* Mid-lesson, the coach's words need the room: the Learn / Mastery Test
+       switch squeezed them out entirely. The lesson ends on "Prove it". */
+    .arena-panel-active .mode-stack { display: none; }
     .arena-panel .lesson-head { justify-content: space-between; }
     .arena-panel .lesson-name { display: block; }
     .bubble,
@@ -1399,7 +1484,10 @@
     .arena-panel .mode-stack { order: 3; }
   }
   @media (max-width: 640px) {
-    .arena-panel .lesson-head { display: none; }
+    /* The nav already shows the lesson name; keep just "Example 3 of 9". */
+    .arena-panel .lesson-head { min-height: 0; }
+    .arena-panel .lesson-name { display: none; }
+    .arena-panel .lesson-head:not(:has(.lesson-progress, .start-over)) { display: none; }
   }
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */

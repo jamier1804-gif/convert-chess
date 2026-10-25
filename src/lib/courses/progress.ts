@@ -23,6 +23,9 @@ export interface LineProgress {
   // number, so a better score on another device is never lost.
   challengeCompletedAt?: string;
   challengeBestFirstTry?: number;
+  // Multi-example lessons: how many examples are finished, so leaving
+  // part-way resumes at the next one instead of starting over.
+  examplesDone?: number;
 }
 
 interface CourseResume {
@@ -87,6 +90,16 @@ export function markLearnComplete(courseId: string, lineId: string): void {
   writeAll(all);
 }
 
+/** Record that examples 1..`count` of a multi-example lesson are finished. */
+export function markExamplesDone(courseId: string, lineId: string, count: number): void {
+  const all = readAll();
+  const key = lineProgressKey(courseId, lineId);
+  const current = all[key] ?? {};
+  if ((current.examplesDone ?? 0) >= count) return;
+  all[key] = { ...current, examplesDone: count };
+  writeAll(all);
+}
+
 export function markChallengeComplete(courseId: string, lineId: string, firstTry: number): void {
   const all = readAll();
   const key = lineProgressKey(courseId, lineId);
@@ -99,10 +112,13 @@ export function markChallengeComplete(courseId: string, lineId: string, firstTry
   writeAll(all);
 }
 
-/** Remember the exact lesson a learner should resume. */
+// A lesson link, optionally pointing at one example of a multi-example lesson.
+const LESSON_HREF_RE = /^\/courses\/[^/]+\/[^/]+\/learn(\?example=\d+)?$/;
+
+/** Remember the exact lesson (and example) a learner should resume. */
 export function rememberCourseHref(href: string): void {
   if (!browser) return;
-  if (!/^\/courses\/[^/]+\/[^/]+\/learn$/.test(href)) return;
+  if (!LESSON_HREF_RE.test(href)) return;
   const resume: CourseResume = { href, at: new Date().toISOString() };
   try { localStorage.setItem(LAST_COURSE_HREF_KEY, JSON.stringify(resume)); } catch { return; }
   import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* ignore */ });
@@ -129,10 +145,19 @@ export function readLastCourseHref(): string {
     // gained a timestamp for cross-device conflict resolution.
     let href = raw;
     try { href = (JSON.parse(raw) as CourseResume)?.href ?? raw; } catch { /* legacy string */ }
-    return /^\/courses\/[^/]+\/[^/]+\/learn$/.test(href) ? href : DEFAULT_COURSE_HREF;
+    return LESSON_HREF_RE.test(href) ? href : DEFAULT_COURSE_HREF;
   } catch {
     return DEFAULT_COURSE_HREF;
   }
+}
+
+/** Examples finished in lessons not yet completed, by `${courseId}.${lineId}`. */
+export function readExamplesInProgress(): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [key, value] of Object.entries(readAll())) {
+    if (value?.examplesDone && !value.learnCompletedAt) out[key] = value.examplesDone;
+  }
+  return out;
 }
 
 /** Every finished lesson, as `${courseId}.${lineId}` keys. */

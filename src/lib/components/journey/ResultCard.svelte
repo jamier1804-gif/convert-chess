@@ -55,7 +55,7 @@
   {#if correctionOutcome === 'solved'}
     <p class="climb">You fixed it.</p>
     <p class="result-line">Now learn the {correctionName ?? lessonLabel.replace(/^The /, '')} pattern, then prove it on a fresh position.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel}&nbsp;→</a>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel.replace(/^The /, "the ")}&nbsp;→</a>
     <p class="proof">Your personalised lesson · free · no card</p>
   {:else if correctionOutcome === 'missed'}
     <p class="climb">That’s the gap to fix first.</p>
@@ -75,7 +75,7 @@
     <p>{solved} of {total} solved</p>
     {#if reasonShort}<p class="result-line">{reasonShort}</p>{/if}
     <p class="climb">Start with the gap your test found.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel}&nbsp;→</a>
+    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel.replace(/^The /, "the ")}&nbsp;→</a>
     <p class="proof">Personalised from your test · free · no card</p>
   {/if}
   {#if breakdown.length}

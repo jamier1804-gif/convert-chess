@@ -13,10 +13,10 @@
   import { authedFetch } from '$lib/authedFetch';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
   import { autoRescan } from '$lib/myGames/client';
-  import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
+  import { readCompletedLessonKeys, readExamplesInProgress, readResumeHref } from '$lib/courses/progress';
   import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { fetchServerJourney } from '$lib/journey/loader';
-  import { buildJourney, journeyTotals, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
+  import { buildJourney, journeyTotals, lessonKeyFromHref, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
   import { combinedTestRating, estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { isPathView } from '$lib/journey/pathView';
@@ -104,8 +104,12 @@
     'queen-vs-rook': 'Use triangles, skewers and forks to separate the rook from its king.',
   };
 
+  // Multi-example lessons part-way through: `${courseId}.${lineId}` → examples done.
+  let examplesInProgress: Record<string, number> = {};
+
   function readLocal() {
     completed = readCompletedLessonKeys();
+    examplesInProgress = readExamplesInProgress();
     resumeHref = readResumeHref();
     const local = readLocalProfile();
     if (!profileLoaded) { focusLevel = local.focusLevel ?? local.startLevel; ratingValue = local.ratingValue; }
@@ -411,8 +415,33 @@
     return { done: skills.filter((skill) => isMastered(skill)).length, total: skills.length };
   };
 
+  /** The lesson this card opens, and how far through its examples the player is. */
+  function openLessonProgress(skill: JourneySkill): { done: number; total: number } | null {
+    const key = lessonKeyFromHref(skill.href);
+    const total = key ? data.lessonInfo[key]?.examples ?? 0 : 0;
+    const done = key ? examplesInProgress[key] ?? 0 : 0;
+    return total > 1 && done > 0 && done < total ? { done, total } : null;
+  }
+
+  /** A Premium lesson a free player can still try: its first example is free. */
+  function hasPreview(skill: JourneySkill) {
+    const lesson = skill.lessons.find((candidate) => !candidate.done) ?? skill.lessons[0];
+    return !!lesson && (data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`]?.examples ?? 0) > 1;
+  }
+
+  /** Premium-only for this player, but with a free first example. */
+  function isPreview(skill: JourneySkill) {
+    return skill.premiumOnly && $tierState.loaded && !hasPremium && hasPreview(skill);
+  }
+
   function actionFor(skill: JourneySkill) {
+    if (isPreview(skill)) {
+      const progress = openLessonProgress(skill);
+      return progress ? `Example ${progress.done + 1} of ${progress.total} · Premium →` : 'Try the first example free →';
+    }
     if (isProGate(skill)) return 'Unlock with Premium →';
+    const progress = openLessonProgress(skill);
+    if (progress && !isMastered(skill)) return `Continue · example ${progress.done + 1} of ${progress.total} →`;
     if (skill.status.state === 'needs_review') return 'Review now →';
     const mastered = isMastered(skill);
     if (mastered) return 'Practise again →';
@@ -425,7 +454,7 @@
   }
 
   function isProGate(skill: JourneySkill) {
-    return skill.premiumOnly && $tierState.loaded && !hasPremium;
+    return skill.premiumOnly && $tierState.loaded && !hasPremium && !hasPreview(skill);
   }
 
   function activateSkill(event: MouseEvent, skill: JourneySkill) {
@@ -537,9 +566,6 @@
         <span class="continue-cta">Find my Elo →</span>
       </a>
     {/if}
-    <!-- The second way in, for new and returning players: their own games.
-         Quieter than the test, which the ads promise. -->
-    <a class="scan-link" href="/scan" on:click={() => track('scan_cta_clicked', { from: 'hero', returning: showProgress })}>{showProgress ? 'Scan your Lichess / Chess.com games for wins you threw away →' : 'Or scan your Lichess / Chess.com games for wins you threw away →'}</a>
   </header>
 
   {#if showProgress}
@@ -604,7 +630,7 @@
                 <strong>{skill.name}</strong>
                 <span class="badges">
                   {#if reviewDue}<em class="review-badge"><Icon name="flame" size={12} />Review due</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge">Practice left</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />Up next</em>{/if}
-                  {#if isProGate(skill)}<em class="pro">PRO</em>{/if}
+                  {#if isProGate(skill) || isPreview(skill)}<em class="pro">PRO</em>{/if}
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
@@ -632,7 +658,6 @@
   .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
-  .scan-link{display:inline-block;margin-top:14px;color:#8fdca2;font-size:.92rem;font-weight:750;text-decoration:none}.scan-link:hover{color:#b6f0c4;text-decoration:underline;text-underline-offset:3px}
   .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}.hero.compact .continue{margin-top:20px}
   .continue{display:flex;align-items:center;gap:14px;width:min(560px,100%);padding:12px 14px 12px 12px;border:1px solid rgba(68,204,68,.45);border-radius:16px;background:linear-gradient(135deg,rgba(68,204,68,.12),rgba(24,24,27,.85));color:inherit;text-align:left;text-decoration:none;box-shadow:0 0 24px rgba(68,204,68,.08);transition:border-color .18s,transform .18s}
   .continue:hover{transform:translateY(-1px);border-color:rgba(68,204,68,.75)}

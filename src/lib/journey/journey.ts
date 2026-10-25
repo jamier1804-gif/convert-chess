@@ -89,7 +89,7 @@ const skillLessonHref = (skill: JourneySkill) => skill.lessons[0]?.href ?? skill
 
 /** `/courses/c/l/learn` -> `c.l`, or null for anything else. */
 export function lessonKeyFromHref(href: string | null): string | null {
-  const match = href?.match(/^\/courses\/([^/]+)\/([^/]+)\/learn$/);
+  const match = href?.match(/^\/courses\/([^/]+)\/([^/]+)\/learn(\?example=\d+)?$/);
   return match ? lessonKey(match[1], match[2]) : null;
 }
 

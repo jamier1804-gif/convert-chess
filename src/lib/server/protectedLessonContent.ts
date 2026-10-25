@@ -56,6 +56,23 @@ export async function protectedLessonCourse(courseId: string, lessonId: string):
   return { ...course, learnLineIds: [lessonId], lines };
 }
 
+/**
+ * The free preview of a Premium lesson: only its first example, for lessons
+ * with more than one (a one-example lesson has nothing left to sell after
+ * it). Null when there's no preview. The rest never leaves the server.
+ */
+export async function previewLessonCourse(courseId: string, lessonId: string): Promise<{ course: Course; totalExamples: number } | null> {
+  const full = await protectedLessonCourse(courseId, lessonId);
+  if (!full || full.lines.length < 2) return null;
+  const first = full.lines.find((line) => line.id === lessonId) ?? full.lines[0];
+  return { course: { ...full, lines: [first] }, totalExamples: full.lines.length };
+}
+
+/** How many examples a lesson has (1 for a single-position lesson, 0 if unknown). */
+export async function lessonExampleCount(courseId: string, lessonId: string): Promise<number> {
+  return (await protectedLessonCourse(courseId, lessonId))?.lines.length ?? 0;
+}
+
 export async function protectedLessonLineIds(courseId: string, lessonId: string): Promise<string[]> {
   return (await protectedLessonCourse(courseId, lessonId))?.lines.map((line) => line.id) ?? [];
 }
