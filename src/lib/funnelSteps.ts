@@ -41,6 +41,8 @@ export const FUNNEL_STEPS = [
   'rating_result_mastery_completed',
   'scan_page_viewed',
   'scan_completed',
+  'scan_premium_clicked',
+  'scan_signup_clicked',
   'report_viewed',
   'report_premium_clicked',
   'report_signup_clicked',

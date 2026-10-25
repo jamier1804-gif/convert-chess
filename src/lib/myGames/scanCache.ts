@@ -15,6 +15,8 @@ export interface ScanProgress {
   candidates: EndgameSweepCandidate[];
   /** Candidate id → what the scan found (null: nothing to drill). */
   scanned: Record<string, ReplayableEndgame | null>;
+  /** How many recent games the candidates came from (newer saves only). */
+  gamesPulled?: number;
 }
 
 export function accountKey(platform: string, username: string, speeds: readonly string[]): string {

@@ -1,7 +1,6 @@
 // Pure logic for which state the "Scan your games" card shows on the
-// profile page. Premium keeps the existing GameScanCard flow; Free accounts
-// are steered through the one-sample flow (see myGames/client.ts) instead
-// of the locked pitch that gameScanAccess.ts still drives elsewhere.
+// profile page. Premium gets YourGamesSection (every slip, rescans); Free
+// accounts are steered through the one-sample flow (see myGames/client.ts).
 
 export type ProfileScanState =
   | 'loading'

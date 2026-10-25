@@ -6,7 +6,8 @@
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
-  import GameScanCard from '$lib/components/GameScanCard.svelte';
+  import YourGamesSection from '$lib/components/YourGamesSection.svelte';
+  import { unfinishedScan } from '$lib/myGames/scanCache';
   import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
@@ -22,6 +23,13 @@
   import '$lib/styles/theme.css';
 
   onMount(() => {
+    // Came from the free scan: the same account, ready to save (its progress
+    // is cached, so saving the free sample doesn't rescan).
+    const pending = unfinishedScan();
+    if (pending) {
+      scanPlatform = pending.platform === 'chesscom' ? 'chesscom' : 'lichess';
+      scanUsername = pending.username;
+    }
     const unsub = currentUser.subscribe(u => {
       // Refresh tier on every visit so a webhook-driven upgrade lands
       // without requiring a hard reload.
@@ -59,7 +67,7 @@
 
   // ── SCAN YOUR GAMES: Premium full scan, or Free's one sample ─────────────
   // my-games state is only needed for signed-in non-Premium users (Premium
-  // renders the existing GameScanCard, which manages its own state).
+  // renders YourGamesSection, which manages its own state).
   let myGames: MyGames | null = null;
   let myGamesCanScan = false;
   let myGamesAdditional = 0;
@@ -546,16 +554,13 @@
       <!-- ── SCAN YOUR GAMES ──────────────────────────────────────────────────
            'loading' renders nothing so members don't see the wrong state
            flash before auth/tier/my-games resolve. Premium keeps the full
-           scan (GameScanCard); Free is steered through the one free sample. -->
-      {#if scanState !== 'loading'}
+           games section (YourGamesSection); Free is steered through the one free sample. -->
+      {#if scanState === 'premium'}
+        <!-- Link the account, replay every slip, rescan every 3 days. -->
+        <YourGamesSection />
+      {:else if scanState !== 'loading'}
         <section class="scan-section card" id="your-games">
-          {#if scanState === 'premium'}
-            <div class="scan-head">
-              <h2 class="scan-title">Scan your games</h2>
-              <p class="scan-sub">Find the endgames you let slip in your public games.</p>
-            </div>
-            <GameScanCard from="profile" />
-          {:else if scanState === 'guest'}
+          {#if scanState === 'guest'}
             <div class="scan-head">
               <h2 class="scan-title">Scan your games</h2>
               <p class="scan-sub">Free account: 1 real endgame you let slip, from your own games.</p>

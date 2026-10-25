@@ -32,7 +32,7 @@
   let funnelSource = $derived(page.url.searchParams.get('from'));
   let diagnosedSkill = $derived(page.url.searchParams.get('skill'));
   let fromDiagnosis = $derived(funnelSource === 'mastery_next_gap' || funnelSource === 'lesson_end');
-  let reportWins = $derived(funnelSource === 'report' ? Number(page.url.searchParams.get('wins')) || 0 : 0);
+  let reportWins = $derived(funnelSource === 'report' || funnelSource === 'scan' ? Number(page.url.searchParams.get('wins')) || 0 : 0);
 
   // What Premium actually adds, named: every lesson beyond the free ones,
   // by Elo tier. Techniques the visitor missed in a rating test are marked.

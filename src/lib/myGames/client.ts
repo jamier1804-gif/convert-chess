@@ -85,7 +85,7 @@ export async function disconnectGames(): Promise<boolean> {
   return true;
 }
 
-async function importGames(account: LinkedAccount): Promise<EndgameSweepCandidate[]> {
+async function importGames(account: LinkedAccount): Promise<{ gamesPulled: number; candidates: EndgameSweepCandidate[] }> {
   const res = await authedFetch('/api/import/games', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -95,28 +95,52 @@ async function importGames(account: LinkedAccount): Promise<EndgameSweepCandidat
     const code = (await res.json().catch(() => null))?.error;
     throw new ScanError(code === 'user_not_found' || code === 'rate_limited' ? code : 'fetch_failed');
   }
-  return (await res.json()).candidates ?? [];
+  const body = await res.json();
+  return { gamesPulled: Number(body.gamesPulled) || 0, candidates: body.candidates ?? [] };
 }
 
 export type ScanStage = 'games' | 'scan' | 'save';
 type OnProgress = (stage: ScanStage, done?: number, total?: number) => void;
 
+// Long enough to check every endgame of an active player on a phone's
+// engine (the 45s default cut real scans off part-way, under-reporting).
+const SCAN_TIME_BUDGET_MS = 150_000;
+
+export interface FoundSlips {
+  /** Every slip found, worst first. */
+  found: GamePosition[];
+  /** Endgames in the recent games, how many were checked, and the games they came from. */
+  endgames: number;
+  checked: number;
+  gamesPulled: number | null;
+}
+
+export interface FindSlipsOptions {
+  engine?: StockfishClient;
+  /** Stop checking after this long (the rest stay cached for the next scan). */
+  timeBudgetMs?: number;
+  /** Called with the running count as each slip is found. */
+  onFound?: (count: number) => void;
+}
+
 /**
- * Scan the account's recent games and save what was found, keeping any
- * unbeaten positions from the previous scan. Progress is cached in the
- * browser, so leaving the page mid-scan picks up where it stopped.
+ * Fetch the account's recent games and find the endgames where the player
+ * was winning, or holding a draw, and let it go. Progress is cached in the
+ * browser, so a later scan of the same account (the free scan, then the
+ * profile once they sign up) picks up where this one stopped.
  */
-export async function scanMyGames(
+export async function findSlips(
   account: LinkedAccount,
-  previous: MyGames | null,
   onProgress: OnProgress = () => {},
-  engine?: StockfishClient,
-): Promise<{ games: MyGames; found: number; endgames: number }> {
+  { engine, timeBudgetMs = SCAN_TIME_BUDGET_MS, onFound }: FindSlipsOptions = {},
+): Promise<FoundSlips> {
   const key = accountKey(account.platform, account.username, account.speeds);
   const progress = loadScanProgress(key) ?? { account: key, savedAt: Date.now(), candidates: [], scanned: {} };
   onProgress('games');
   if (!progress.candidates.length) {
-    progress.candidates = await importGames(account);
+    const imported = await importGames(account);
+    progress.candidates = imported.candidates;
+    progress.gamesPulled = imported.gamesPulled;
     saveScanProgress(progress);
   }
   const candidates = progress.candidates;
@@ -132,9 +156,11 @@ export async function scanMyGames(
       client = shared.client;
     }
     await sweepEndgames(todo, client, {
+      timeBudgetMs,
       onProgress: (done) => onProgress('scan', already + done, candidates.length),
       onScanned: (i, found) => {
         progress.scanned[candidateId(todo[i])] = found;
+        if (found) onFound?.(Object.values(progress.scanned).filter(Boolean).length);
         progress.savedAt = Date.now();
         saveScanProgress(progress);
       },
@@ -145,6 +171,22 @@ export async function scanMyGames(
     .filter((r): r is NonNullable<typeof r> => !!r)
     .map(gamePositionFrom)
     .filter((d): d is GamePosition => !!d);
+  const checked = candidates.filter((c) => candidateId(c) in progress.scanned).length;
+  return { found: selectPositions([], found, Number.POSITIVE_INFINITY), endgames: candidates.length, checked, gamesPulled: progress.gamesPulled ?? null };
+}
+
+/**
+ * Scan the account's recent games and save what was found, keeping any
+ * unbeaten positions from the previous scan. Progress is cached in the
+ * browser, so leaving the page mid-scan picks up where it stopped.
+ */
+export async function scanMyGames(
+  account: LinkedAccount,
+  previous: MyGames | null,
+  onProgress: OnProgress = () => {},
+  engine?: StockfishClient,
+): Promise<{ games: MyGames; found: number; endgames: number }> {
+  const { found, endgames } = await findSlips(account, onProgress, { engine });
   // A different account's positions don't carry over.
   const sameAccount = previous?.account
     && previous.account.platform === account.platform
@@ -165,7 +207,7 @@ export async function scanMyGames(
   const body = await res.json();
   const games: MyGames = body.games;
   current = Promise.resolve({ games, canScan: !!body.canScan, premium: !!body.premium, additionalCount: Number(body.additionalCount) || 0 });
-  return { games, found: found.length, endgames: candidates.length };
+  return { games, found: found.length, endgames };
 }
 
 /** True once the last scan is old enough for the automatic rescan. */

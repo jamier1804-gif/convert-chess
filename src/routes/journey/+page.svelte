@@ -12,6 +12,7 @@
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { authedFetch } from '$lib/authedFetch';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
+  import { autoRescan } from '$lib/myGames/client';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
   import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { fetchServerJourney } from '$lib/journey/loader';
@@ -134,6 +135,10 @@
   }
 
   $: hasPremium = $isPremium;
+  // Premium: keep their own-game positions fresh. Does nothing until the last
+  // scan is AUTO_RESCAN_DAYS old; runs on their device, in the background.
+  let rescanStarted = false;
+  $: if (!rescanStarted && $currentUser && hasPremium) { rescanStarted = true; void autoRescan(); }
   $: canOpenLesson = (key: string) => hasPremium || !!data.lessonInfo[key]?.isFree;
   let journey: Journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel });
   $: journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel, canOpenLesson });

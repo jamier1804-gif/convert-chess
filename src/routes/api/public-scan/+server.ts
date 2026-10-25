@@ -11,32 +11,20 @@ import { getEffectiveTier } from '$lib/server/quotas';
 // A scan MUST return a response or a retry message, not spin for minutes.
 const PUBLIC_SCAN_TIMEOUT_MS = 35_000;
 
-// Open to everyone: the report (how many verified wins slipped, and where)
-// is the free hook; replaying those positions is what Premium sells.
-// Free scans are rate limited per IP and capped site-wide, checked before
-// any scan work, so a burst of free traffic can't starve Premium users or
-// hammer Lichess / Chess.com. Reports are cached per username for 6 hours.
-const FREE_SCANS_PER_IP_PER_HOUR = 3;
-const FREE_SCANS_PER_HOUR_SITEWIDE = 60;
-const PREMIUM_SCANS_PER_HOUR = 4;
-const HOUR_MS = 60 * 60 * 1000;
-
-export const POST: RequestHandler = async ({ request, getClientAddress }) => {
+// Premium-only. Checked before any body parsing beyond auth, and before the
+// rate-limit counter is touched, so a signed-out or Free caller never costs
+// a Premium user's allowance or triggers scan work.
+export const POST: RequestHandler = async ({ request }) => {
   const user = await getUserFromRequest(request);
-  const premium = user ? (await getEffectiveTier(user.id)) === 'premium' : false;
+  if (!user) return json({ error: 'sign_in_required' }, { status: 401 });
+  if ((await getEffectiveTier(user.id)) !== 'premium') return json({ error: 'premium_required' }, { status: 403 });
 
   const body = await request.json().catch(() => null);
   const username = typeof body?.username === 'string' ? body.username.trim() : '';
   const platform: Platform | null = body?.platform === 'lichess' || body?.platform === 'chesscom' ? body.platform : null;
   if (!platform || !USERNAME_RE.test(username)) return json({ error: 'invalid_username' }, { status: 400 });
-
-  if (premium) {
-    if (!checkRateLimit(`public-scan:${user!.id}`, PREMIUM_SCANS_PER_HOUR, HOUR_MS)) return json({ error: 'rate_limited' }, { status: 429 });
-  } else {
-    let ip = 'unknown';
-    try { ip = getClientAddress(); } catch { /* proxied without an address */ }
-    if (!checkRateLimit(`public-scan-free:${ip}`, FREE_SCANS_PER_IP_PER_HOUR, HOUR_MS)) return json({ error: 'rate_limited' }, { status: 429 });
-    if (!checkRateLimit('public-scan-free:all', FREE_SCANS_PER_HOUR_SITEWIDE, HOUR_MS)) return json({ error: 'upstream_busy' }, { status: 503 });
+  if (!checkRateLimit(`public-scan:${user.id}`, 4, 60 * 60 * 1000)) {
+    return json({ error: 'rate_limited' }, { status: 429 });
   }
 
   const started = Date.now();
