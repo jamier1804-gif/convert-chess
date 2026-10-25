@@ -182,7 +182,7 @@ export async function startSession(
 
 /** One fresh position for a slot, never one already in this test. */
 async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent: ReadonlySet<string>): Promise<PracticePositionRow> {
-  const pool = (await approvedPositions(slot.theme, 500)).filter((row) => !exclude.has(row.id));
+  const pool = (await cachedApprovedPositions(slot.theme)).filter((row) => !exclude.has(row.id));
   const [picked] = pickExamPositions(pool, [{ theme: slot.theme, skillId: slot.skillId, count: 1 }], recent);
   return pool.find((row) => row.id === picked.id)!;
 }
@@ -193,9 +193,9 @@ async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent:
  * by gradePosition as each one is graded.
  */
 export async function startRatingTest(owner: ExamOwner, startRating: number): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
-  const available = await stockedThemes();
+  const [available, avoid] = await Promise.all([stockedThemes(), avoidInRatingTest(owner)]);
   const slot = openingSlot(nextTestSlot(startRating, [], Math.random, undefined, null, available), undefined, available);
-  const row = await pickForSlot(slot, new Set(), await avoidInRatingTest(owner));
+  const row = await pickForSlot(slot, new Set(), avoid);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,

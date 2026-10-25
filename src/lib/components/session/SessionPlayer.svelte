@@ -632,7 +632,7 @@
   .pips li.pass,.pips li.done{background:#62db84}
   .pips li.fail{background:#c25454}
   .message{padding:20px;border-radius:14px;background:#1d1c18;border:1px solid #302e28}
-  .message h1{margin:0 0 9px;font-size:1.35rem}
+  .message h1{margin:0 0 9px;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}
   .small{font-size:.82rem;color:#7f7b74!important}
   .message.failed{border-color:#6b2d2d;background:#211515;animation:shake .32s ease}
@@ -700,7 +700,7 @@
        whole board stays on screen below it. */
     .panel{padding:10px 12px;gap:10px;background:#0a0a09}
     .message{padding:12px 14px}
-    .message h1{margin:0 0 4px;font-size:1.15rem}
+    .message h1{margin:0 0 4px;font-size:1.5rem;line-height:1.2}
     .message p{margin:3px 0}
     .primary,.secondary{padding:10px 14px}
   }
