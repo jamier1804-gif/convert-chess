@@ -25,9 +25,8 @@
   export let sessionId: string;
   export let positions: SessionPosition[];
   export let results: (ExamPositionResult | null)[];
-  /** Shown above the panel, e.g. "Level 1600 exam". */
+  /** What this session is, for screen readers (the panel shows only the goal). */
   export let title: string;
-  export let skillName: (skillId: string) => string = (id) => id;
   /** Show the running score (exams). Placement keeps it quiet. */
   export let showScore = true;
   /**
@@ -43,7 +42,6 @@
    */
   export let hasPassMark = false;
   /** A line under a graded position's message (the rating test's halfway note). */
-  export let gradedNote: string | null = null;
 
   const dispatch = createEventDispatcher<{
     graded: { index: number; result: ExamPositionResult; score: ExamScore };
@@ -61,6 +59,7 @@
   let moves: string[] = [];
   let userMoves = 0;
   let statusText = 'Your move.';
+  const ROUTINE_STATUS = new Set(['Your move.', 'Getting the position ready…', 'Checking your move…', 'Opponent to move…', 'Opponent is thinking…']);
   let lastResult: ExamPositionResult | null = null;
   let score: ExamScore | null = null;
   let skills: SkillScore[] | null = null;
@@ -76,9 +75,6 @@
   $: sideToPlay = current?.sideToPlay ?? 'white';
   $: passedSoFar = results.filter((result) => result?.passed).length;
   $: gradedSoFar = results.filter(Boolean).length;
-  $: progressText = current?.goal === 'draw'
-    ? `Held ${userMoves} of ${DRAW_HOLD_MOVES} moves`
-    : `Move ${Math.min(userMoves + 1, MOVE_CAP)} of ${MOVE_CAP}`;
 
   const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate', promote: 'win', 'win-pawn': 'win' } as const;
   const PASS_TEXT: Record<string, string> = {
@@ -119,18 +115,44 @@
   /** The opponent's share of the eval bar, from the top: full for a known forced mate, nearly full for a win. */
   $: opponentShare = shownVerdict === 'win' ? (shownMate !== null ? 0 : 8) : shownVerdict === 'loss' ? (shownMate !== null ? 100 : 92) : 50;
   // Like an engine bar: M4 when you mate in 4, -M4 when you're mated, # once it's on the board.
+  // A number, like an engine: a draw is 0.0 (exact, from the tablebase);
+  // a win or loss with no known mate distance gets the engine's score.
+  $: shownEngine = shownEval ? engineEvals[shownEval.fen] ?? null : null;
   $: verdictLabel = shownMate === 0 ? '#'
     : shownMate !== null ? (shownMate > 0 ? `M${shownMate}` : `-M${-shownMate}`)
-    : shownVerdict === 'win' ? 'Win' : shownVerdict === 'loss' ? 'Loss' : shownVerdict === 'draw' ? 'Draw' : '…';
+    : shownVerdict === 'draw' ? '0.0'
+    : shownEngine?.mate != null ? (shownEngine.mate > 0 ? `M${shownEngine.mate}` : `-M${-shownEngine.mate}`)
+    : shownEngine?.cp != null ? `${shownEngine.cp >= 0 ? '+' : '−'}${(Math.abs(shownEngine.cp) / 100).toFixed(1)}`
+    : '…';
+  $: if (shownEval && shownMate === null && shownVerdict && shownVerdict !== 'draw') void engineEval(shownEval.fen);
   $: verdictSpoken = shownMate === 0 ? 'checkmate'
     : shownMate !== null ? (shownMate > 0 ? `you mate in ${shownMate}` : `you're mated in ${-shownMate}`)
-    : `${verdictLabel.toLowerCase()} for you`;
+    : `${shownVerdict ?? 'unknown'} for you`;
   $: canWatch = !!review && !!lastResult && !lastResult.passed && review.continuation.length > 0;
   // Say what the replay shows: after a mistake it's the punishment, otherwise
   // the line that would have done the job.
   $: watchLabel = lastResult?.reason === 'result_changed'
-    ? (current?.goal === 'draw' ? 'See why it loses' : 'See how they escape')
+    ? 'See how it’s a blunder'
     : current?.goal === 'draw' ? 'See how to hold it' : 'See how to finish it';
+
+  // Engine scores for the eval bar, from the learner's side, cached by FEN.
+  // Desktop only: the bar is hidden on phones, so don't spend their battery.
+  let engineEvals: Record<string, { cp: number | null; mate: number | null }> = {};
+  const engineAsked = new Set<string>();
+  async function engineEval(fen: string) {
+    if (engineAsked.has(fen) || typeof window === 'undefined' || !window.matchMedia('(min-width: 641px)').matches) return;
+    engineAsked.add(fen);
+    try {
+      const { getSharedStockfish } = await import('$lib/engine/sharedStockfish');
+      const shared = getSharedStockfish();
+      await shared.ready;
+      const best = await shared.client.getBestMove(fen, { movetimeMs: 300 });
+      const sign = sideToPlay === 'white' ? 1 : -1; // client scores are White-positive
+      engineEvals = { ...engineEvals, [fen]: { cp: best.cp == null ? null : sign * best.cp, mate: best.mate == null ? null : sign * best.mate } };
+    } catch {
+      engineAsked.delete(fen);
+    }
+  }
 
   function resetReview() {
     reviewToken += 1;
@@ -454,9 +476,8 @@
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" aria-label={title}>
     <div class="head">
-      <span>{title}</span>
       <span class="count">{Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
     </div>
     <ol class="pips" aria-label={showScore ? `${passedSoFar} of ${gradedSoFar} correct so far` : `${gradedSoFar} of ${sessionTotal} done`}>
@@ -467,15 +488,14 @@
 
     {#if phase === 'playing' && current}
       <div class="message">
-        <span class="skill">{skillName(current.skillId)}</span>
         <h1>{goalText}</h1>
+        <!-- Just the goal. Routine status ("Your move.", "Checking…") stays
+             out of the way; only a real problem is worth words here. -->
         {#if reconnecting}
           <p class="reconnecting" role="status">Reconnecting… (attempt {reconnectAttempt})</p>
-          <p class="small">Your opponent only plays moves the tablebase has checked, so it waits rather than guessing.</p>
-        {:else}
+        {:else if !ROUTINE_STATUS.has(statusText)}
           <p aria-live="polite">{statusText}</p>
         {/if}
-        <p class="small">{progressText}</p>
       </div>
       <button class="secondary" on:click={giveUp} disabled={busy}>Give up this position</button>
     {:else if phase === 'graded' && lastResult}
@@ -489,8 +509,6 @@
           {#if lastResult.alternatives?.length}<p>Kept the win: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'result_changed'}
           <h1>{current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
-          <p>You played <strong>{lastResult.played}</strong>.{#if current?.goal === 'mate'} Their king can take your piece, and without it there’s no mate.{/if}</p>
-          {#if lastResult.alternatives?.length}<p>{current?.goal === 'draw' ? 'Held the draw' : 'Kept the win'}: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'repetition'}
           <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
         {:else if lastResult.reason === 'resigned'}
@@ -498,7 +516,6 @@
         {:else}
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
-        {#if gradedNote}<p class="graded-note" role="status">{gradedNote}</p>{/if}
       </div>
       {#if review}
         <div class="review">
@@ -593,7 +610,6 @@
   .pips li.current{background:#5f5b52}
   .pips li.pass,.pips li.done{background:#62db84}
   .pips li.fail{background:#c25454}
-  .graded-note{margin:10px 0 0;padding:10px 14px;border:1px solid rgba(98,219,132,.35);border-radius:12px;background:#122018;color:#cfe8d3;font-size:.9rem;font-weight:700;line-height:1.45}
   .message{padding:20px;border-radius:14px;background:#1d1c18;border:1px solid #302e28}
   .message h1{margin:0 0 9px;font-size:1.35rem}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}

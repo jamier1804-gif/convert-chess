@@ -5,7 +5,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { currentUser, authLoading, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
@@ -276,6 +276,16 @@
     countStepOnce('result_card_lesson_clicked');
   }
 
+  // Leaving without an account: the free sign-up keeps this result and sends
+  // the retest reminder a week later (the account's retest email).
+  function remindByEmail() {
+    countStep('result_card_remind_clicked');
+    track('result_card_remind_clicked', { rating: resultRating });
+    setAuthReturnPath('/');
+    closeResultCard();
+    showSignInModal('rating-save');
+  }
+
   async function startCorrection() {
     const index = resultSummary?.correctionIndex;
     if (correctionStarting || !resultExamId || index === null || index === undefined) return;
@@ -517,19 +527,17 @@
     rating={resultRating}
     solved={resultSummary.solved}
     total={resultSummary.total}
-    gaps={resultSummary.gaps}
-    gapNote={resultSummary.gapNote}
-    breakdown={resultSummary.breakdown}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     lessonHref={resultLessonHref}
     canRetry={resultSummary.correctionIndex !== null}
-    correctionLabel={resultSummary.correctionLabel}
     retrying={correctionStarting}
     retryError={correctionError}
     {correctionOutcome}
     on:close={closeResultCard}
     on:lessonclick={clickResultLesson}
     on:retryclick={startCorrection}
+    on:remind={remindByEmail}
+    guest={!$authLoading && !$currentUser}
   />
 {/if}
 
@@ -543,7 +551,6 @@
       total={1}
       title="Fix one you missed"
       showScore={false}
-      skillName={(id) => skillById(id)?.skill.name ?? ''}
       on:done={finishCorrection}
       on:unavailable={correctionUnavailable}
     />

@@ -1,39 +1,34 @@
 <script lang="ts">
   // The Endgame Rating Test result, shown over the homepage instead of a
   // dead-end results page, so the Elo dashboard and lesson cards are still
-  // visible once it's closed. See $lib/journey/ratingResult.ts for the
-  // shared calculations (also used by the rating-test page itself).
+  // visible once it's closed. Deliberately few words: the number, the score,
+  // one button. See $lib/journey/ratingResult.ts for the calculations.
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { ratingLabel } from '$lib/journey/rating';
-  import type { RatingTestBreakdownItem } from '$lib/journey/ratingResult';
 
   export let rating: number | null;
   export let solved: number;
   export let total: number;
-  export let gaps: string[] = [];
-  /** Why the recommended technique was missed, if the test shows it. */
-  export let gapNote: string | null = null;
-  export let breakdown: RatingTestBreakdownItem[] = [];
   export let lessonLabel: string;
   export let lessonHref: string;
   export let canRetry = false;
-  export let correctionLabel: string | null = null;
   export let retrying = false;
   export let retryError = '';
   export let correctionOutcome: 'solved' | 'missed' | null = null;
+  /** Not signed in: "Not now" first offers a retest reminder by email. */
+  export let guest = false;
 
-  // "that Philidor Defence position", not "that The Philidor Defence position".
-  $: correctionName = correctionLabel?.replace(/^The /, '') ?? null;
+  $: lessonName = lessonLabel.replace(/^The /, 'the ');
+  let askingReminder = false;
 
-  // One short reason: the first sentence of the why-you-missed note, else
-  // the biggest gaps.
-  $: reasonShort = gapNote
-    ? gapNote.split('. ')[0].replace(/\.?$/, '.')
-    : gaps.length ? `Biggest ${gaps.length > 1 ? 'gaps' : 'gap'}: ${gaps.join(' and ')}.` : '';
-
-  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void }>();
+  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; remind: void }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
+
+  function notNow() {
+    if (guest && !askingReminder) { askingReminder = true; return; }
+    dispatch('close');
+  }
 
   function onKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape') dispatch('close');
@@ -52,43 +47,29 @@
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Result'}</h2>
-  {#if correctionOutcome === 'solved'}
-    <p class="climb">You fixed it.</p>
-    <p class="result-line">Now learn the {correctionName ?? lessonLabel.replace(/^The /, '')} pattern, then prove it on a fresh position.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel.replace(/^The /, "the ")}&nbsp;→</a>
-    <p class="proof">Your personalised lesson · free · no card</p>
-  {:else if correctionOutcome === 'missed'}
-    <p class="climb">That’s the gap to fix first.</p>
-    <p class="result-line">The {correctionName ?? lessonLabel.replace(/^The /, '')} lesson teaches this exact pattern move by move.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Show me how&nbsp;→</a>
-    <p class="proof">Your personalised lesson · free · no card</p>
-  {:else if canRetry}
-    <p class="why">{solved} of {total} solved.{reasonShort ? ` ${reasonShort}` : ''}</p>
-    <p class="climb">Fix one result now.</p>
-    <p class="result-line">Replay the exact {correctionName ? `${correctionName} position` : 'position'} you missed—not another test.</p>
-    <button class="primary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
-      {retrying ? 'Preparing position…' : 'Replay my mistake →'}
-    </button>
-    <p class="proof">1 position · about 30 seconds · no sign-up</p>
-    {#if retryError}<p class="retry-error" role="alert">{retryError}</p>{/if}
+  {#if askingReminder}
+    <p class="line">Want a reminder to retest in a week?</p>
+    <button class="primary" type="button" on:click={() => dispatch('remind')}>Email me a reminder&nbsp;→</button>
+    <button type="button" class="dismiss" on:click={() => dispatch('close')}>No thanks</button>
   {:else}
-    <p>{solved} of {total} solved</p>
-    {#if reasonShort}<p class="result-line">{reasonShort}</p>{/if}
-    <p class="climb">Start with the gap your test found.</p>
-    <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Teach me {lessonLabel.replace(/^The /, "the ")}&nbsp;→</a>
-    <p class="proof">Personalised from your test · free · no card</p>
+    {#if correctionOutcome === 'solved'}
+      <p class="line">You fixed it.</p>
+      <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Learn {lessonName}&nbsp;→</a>
+    {:else if correctionOutcome === 'missed'}
+      <p class="line">Not quite. Here’s how it works.</p>
+      <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Learn {lessonName}&nbsp;→</a>
+    {:else if canRetry}
+      <p class="line">{solved} of {total} solved</p>
+      <button class="primary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
+        {retrying ? 'Preparing position…' : 'Replay my mistake →'}
+      </button>
+      {#if retryError}<p class="retry-error" role="alert">{retryError}</p>{/if}
+    {:else}
+      <p class="line">{solved} of {total} solved</p>
+      <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Learn {lessonName}&nbsp;→</a>
+    {/if}
+    <button type="button" class="dismiss" on:click={notNow}>Not now</button>
   {/if}
-  {#if breakdown.length}
-    <details class="breakdown">
-      <summary>See your results by technique</summary>
-      <ul>
-        {#each breakdown as item (item.name)}
-          <li><span class="mark" class:ok={item.solved === item.total}>{item.solved === item.total ? '✓' : '✗'}</span>{item.name}<small>{item.tier} level{item.total > 1 ? ` · ${item.solved} of ${item.total}` : ''}</small></li>
-        {/each}
-      </ul>
-    </details>
-  {/if}
-  <button type="button" class="dismiss" on:click={() => dispatch('close')}>{correctionOutcome ? 'Explore the site' : 'Not now — explore the site'}</button>
 </div>
 
 <style>
@@ -102,13 +83,9 @@
     transform: translate(-50%, -50%); animation: appear .16s cubic-bezier(.2, .8, .2, 1);
   }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  h2 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.1rem); letter-spacing: -.02em; line-height: 1.12; }
   h2.rating { font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
-  .result-line { font-size: .95rem; }
-  .climb { margin: 0; color: #f5f3ee; font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
-  .why { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; text-align: center; }
-  .proof { margin-top: -4px; color: #8f8b84; font-size: .78rem; font-weight: 700; text-align: center; }
+  .line { color: #d1cdc5; font-size: 1.05rem; font-weight: 700; }
   .retry-error { color: #ffaaa2; font-size: .82rem; text-align: center; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; cursor: pointer; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
@@ -116,13 +93,6 @@
   .primary:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
   .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }
-  .breakdown { margin-top: 2px; color: #8f8b84; font-size: .86rem; }
-  .breakdown summary { cursor: pointer; text-align: center; font-weight: 700; list-style-position: inside; }
-  .breakdown ul { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
-  .breakdown li { display: flex; align-items: baseline; gap: 8px; color: #d1cdc5; }
-  .breakdown li small { margin-left: auto; color: #8f8b84; white-space: nowrap; }
-  .breakdown .mark { width: 1em; color: #ff8a8a; font-weight: 900; }
-  .breakdown .mark.ok { color: #7fdc84; }
   @keyframes fade { from { opacity: 0; } }
   @keyframes appear { from { opacity: 0; transform: translate(-50%, -46%); } }
 

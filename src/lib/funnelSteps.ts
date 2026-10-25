@@ -43,6 +43,7 @@ export const FUNNEL_STEPS = [
   'scan_completed',
   'scan_premium_clicked',
   'scan_signup_clicked',
+  'result_card_remind_clicked',
   'lesson_preview_started',
   'lesson_preview_completed',
   'lesson_preview_paywall_clicked',

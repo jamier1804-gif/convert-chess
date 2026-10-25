@@ -156,13 +156,6 @@
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
 
-  // Encouragement while playing: a provisional rating at halfway (scored the
-  // same way as the final one) so an impatient player already has a number,
-  // and a nudge near the end.
-  $: gradedItems = positions.flatMap((position, i) => results[i] ? [{ skillId: position.skillId, passed: !!results[i]?.passed }] : []);
-  $: gradedNote = gradedItems.length === Math.ceil(RATING_TEST_SIZE / 2)
-    ? `Halfway there. ${RATING_TEST_SIZE - gradedItems.length} to go.`
-    : gradedItems.length === RATING_TEST_SIZE - 2 ? 'Two to go.' : null;
   async function startJourney() {
     if (recommendedTier) {
       try {
@@ -209,9 +202,7 @@
       bind:positions
       bind:results
       total={RATING_TEST_SIZE}
-      {gradedNote}
       title="Endgame Rating Test"
-      skillName={(id) => skillById(id)?.skill.name ?? ''}
       on:done={onDone}
       on:unavailable={() => show('unavailable')}
     />

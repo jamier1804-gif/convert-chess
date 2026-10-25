@@ -133,7 +133,6 @@
       {positions}
       {results}
       title={`Mastery Test · ${data.skill.name}`}
-      skillName={() => data.skill.name}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
     />
