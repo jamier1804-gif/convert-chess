@@ -20,10 +20,10 @@
   let loaded = false;
   let estimate: EndgameEstimate | null = null;
   let history: EstimatePoint[] = [];
-  let gains: EloGain[] = [];
   let weak: SkillRecord[] = [];
   let revisit: RevisitSkill[] = [];
   let loadedFor: string | null | undefined = undefined;
+  let boosts: EloGain[] = [];
 
   async function load() {
     const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
@@ -42,7 +42,6 @@
     const tier = tierForElo(estimate?.elo ?? 900);
     const atLevel = unmastered.filter((s) => s.levelId <= tier);
     const candidates = atLevel.length ? atLevel : unmastered.filter((s) => s.levelId <= tier + 200);
-    gains = eloGains(inputs, candidates.map((s) => s.id)).slice(0, 3);
     const records = [...skillRecords(server.evidence).values()].filter((r) => r.attempted >= 2);
     const rate = (r: SkillRecord) => r.solved / r.attempted;
     // Finished skills that aren't holding up in rating tests come first; the
@@ -53,6 +52,9 @@
     ).slice(0, 3);
     const revisiting = new Set(revisit.map((r) => r.skillId));
     weak = records.filter((r) => rate(r) <= 0.5 && !revisiting.has(r.skillId)).sort((a, b) => rate(a) - rate(b) || b.attempted - a.attempted).slice(0, 3);
+    // What each recommendation would add to their Elo, biggest first.
+    const ids = [...new Set([...revisit.map((r) => r.skillId), ...weak.map((r) => r.skillId), ...candidates.map((c) => c.id)])];
+    boosts = eloGains(inputs, ids).sort((a, b) => b.gain - a.gain).slice(0, 3);
     loaded = true;
   }
 
@@ -69,22 +71,14 @@
   $: week = historyChange(history, new Date(), 7);
   $: month = historyChange(history, new Date(), 30);
   const nameOf = (id: string) => skillById(id)?.skill.name ?? id;
-  const tierOf = (id: string) => skillById(id)?.level.label ?? '';
-  interface Step { skillId: string; name: string; reason: string; action: string; href: string; warn: boolean }
-  // Slipping techniques first (prove them again), then weak ones (relearn),
-  // then the next lessons at their level. At most four, no repeats.
-  $: steps = ((): Step[] => {
-    const out: Step[] = [];
-    const seen = new Set<string>();
-    const add = (step: Step) => { if (!seen.has(step.skillId) && out.length < 4) { seen.add(step.skillId); out.push(step); } };
-    for (const r of revisit) add({
-      skillId: r.skillId, name: nameOf(r.skillId), warn: true, action: 'Practise', href: `/practice/skill/${r.skillId}`,
-      reason: r.testAttempted ? `Slipping: ${r.testSolved} of ${r.testAttempted} in rating tests` : 'Slipping in recent results',
-    });
-    for (const r of weak) add({ skillId: r.skillId, name: nameOf(r.skillId), warn: true, action: 'Relearn', href: lessonOf(r.skillId), reason: `${r.solved} of ${r.attempted} solved` });
-    for (const g of gains) add({ skillId: g.skillId, name: nameOf(g.skillId), warn: false, action: 'Learn', href: lessonOf(g.skillId), reason: `${tierOf(g.skillId)} Elo lesson` });
-    return out;
-  })();
+  // Practise what's slipping (the Mastery Test), otherwise learn it.
+  $: practise = new Set(revisit.map((r) => r.skillId));
+  $: steps = boosts.map((g) => ({
+    skillId: g.skillId,
+    name: nameOf(g.skillId),
+    gain: g.gain,
+    href: practise.has(g.skillId) ? `/practice/skill/${g.skillId}` : lessonOf(g.skillId),
+  }));
 
   const lessonOf = (id: string) => {
     const lesson = skillById(id)?.skill.lessons[0];
@@ -121,17 +115,12 @@
   {/if}
 
   {#if loaded && steps.length}
-    <!-- One short list, most useful first: one reason and one button each. -->
+    <!-- Three recommendations, each with what it would add to their Elo. -->
     <div class="insights">
       <h3>Your next steps</h3>
       <ul class="steps">
         {#each steps as step (step.skillId)}
-          <li>
-            <a href={step.href}>
-              <span class="name">{step.name}<small class:warn={step.warn}>{step.reason}</small></span>
-              <span class="row-action">{step.action}&nbsp;→</span>
-            </a>
-          </li>
+          <li><a href={step.href}><span class="name">{step.name}</span><span class="boost">▲ +{step.gain}</span></a></li>
         {/each}
       </ul>
     </div>
@@ -157,15 +146,13 @@
   .empty p { margin: 0; max-width: 46ch; color: #9a978f; font-size: .88rem; line-height: 1.5; }
   .insights { margin-top:20px;padding:16px;border:1px solid #29271f;border-radius:14px;background:#151410; }
   h3 { margin:0;color:#dcd9d1;font-size:.86rem;font-weight:900; }
-  .name { display: flex; flex-direction: column; color: #eeeae3; font-size: .88rem; font-weight: 750; }
-  .name small { color: #8f8b84; font-size: .7rem; font-weight: 700; }
+  .name { color: #eeeae3; font-size: .92rem; font-weight: 800; }
   .insights h3 { margin:0 0 10px; }
   .steps { display:grid;gap:6px;margin:0;padding:0;list-style:none; }
   .steps li { border-radius:10px;background:#1a1915; }
   .steps li:hover { background:#201f1a; }
   .steps a { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;color:inherit;text-decoration:none; }
-  .name small.warn { color:#f8b84a; }
-  .row-action { flex:none;color:#8ce88f;font-size:.72rem;font-weight:850;white-space:nowrap; }
+  .boost { flex:none;color:#7fdc84;font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums; }
   .disclaimer { margin: 16px 0 0; color: #74776f; font-size: .68rem; }
   @media (max-width: 720px) { .elo { padding:18px 16px; } }
 </style>
