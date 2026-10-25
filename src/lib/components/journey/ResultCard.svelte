@@ -5,7 +5,7 @@
   // shared calculations (also used by the rating-test page itself).
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { ratingLabel } from '$lib/journey/rating';
-  import { CONTEXT_BELOW_RATING, CONTEXT_LINE, MIN_SHOWN_GAIN, type RatingTestBreakdownItem } from '$lib/journey/ratingResult';
+  import { MIN_SHOWN_GAIN, type RatingTestBreakdownItem } from '$lib/journey/ratingResult';
 
   export let rating: number | null;
   export let solved: number;
@@ -18,6 +18,12 @@
   /** Elo the recommended technique's Mastery Test would add (0 = don't say). */
   export let gain = 0;
   export let lessonHref: string;
+
+  // One short reason: the first sentence of the why-you-missed note, else
+  // the biggest gaps.
+  $: reasonShort = gapNote
+    ? gapNote.split('. ')[0].replace(/\.?$/, '.')
+    : gaps.length ? `Biggest ${gaps.length > 1 ? 'gaps' : 'gap'}: ${gaps.join(' and ')}.` : '';
 
   const dispatch = createEventDispatcher<{ close: void; lessonclick: void }>();
   let sheet: HTMLDivElement;
@@ -42,20 +48,14 @@
   <button type="button" class="close" aria-label="Close" on:click={() => dispatch('close')}>✕</button>
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? `≈${ratingLabel(rating)}` : 'Result'}</h2>
-  <p>{solved} of {total} solved</p>
-  {#if gapNote}
-    <p class="result-line">{gapNote}</p>
-  {:else if gaps.length}
-    <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
-  {/if}
-  {#if rating !== null && rating < CONTEXT_BELOW_RATING}
-    <p class="context">{CONTEXT_LINE}</p>
-  {/if}
-  {#if gain >= MIN_SHOWN_GAIN}
-    <!-- They came for the number: the next step is how to raise it. -->
-    <p class="gain">Master {lessonLabel} and your endgame Elo rises about <strong>+{gain}</strong>.</p>
+  {#if gain >= MIN_SHOWN_GAIN && rating !== null}
+    <!-- They came for the number, so the headline is how to raise it. -->
+    <p class="climb">Master {lessonLabel}: <span class="nowrap"><strong>+{gain}</strong> → ≈{ratingLabel(rating + gain)}</span></p>
     <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Raise my Elo&nbsp;→</a>
+    <p class="why">{solved} of {total} solved.{reasonShort ? ` ${reasonShort}` : ''}</p>
   {:else}
+    <p>{solved} of {total} solved</p>
+    {#if reasonShort}<p class="result-line">{reasonShort}</p>{/if}
     <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start my free {lessonLabel} lesson&nbsp;→</a>
   {/if}
   {#if breakdown.length}
@@ -85,10 +85,10 @@
   h2.rating { font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .result-line { font-size: .95rem; }
-  .result-line strong { color: #f5f3ee; }
-  .gain { margin: 0; color: #d1cdc5; font-size: 1rem; line-height: 1.45; }
-  .gain strong { color: #62db84; font-weight: 900; }
-  .context { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; }
+  .climb { margin: 0; color: #f5f3ee; font-size: 1.2rem; font-weight: 800; line-height: 1.35; }
+  .climb .nowrap { white-space: nowrap; }
+  .climb strong { color: #62db84; font-weight: 950; }
+  .why { margin: 0; color: #8f8b84; font-size: .86rem; line-height: 1.45; text-align: center; }
   .close { position: absolute; top: 14px; right: 14px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 9px; background: transparent; color: #8f8b84; font-size: 1.1rem; cursor: pointer; }
   .close:hover { background: #24231f; color: #eeeae3; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; }

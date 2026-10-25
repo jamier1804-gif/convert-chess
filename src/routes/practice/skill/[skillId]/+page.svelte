@@ -15,8 +15,6 @@
   import { nextGain, type NextGain } from '$lib/journey/ratingResult';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
-  import { MASTERY_RULES } from '$lib/journey/config';
-  import { SKILL_STATE_LABEL, skillStatus, type SkillStatus } from '$lib/journey/mastery';
   import type { ExamPositionResult } from '$lib/exam';
 
   export let data: {
@@ -33,7 +31,6 @@
   let positions: SessionPosition[] = [];
   let results: (ExamPositionResult | null)[] = [];
   let reward: ActivityResult | null = null;
-  let status: SkillStatus | null = null;
   let error = '';
   /** The skill has graded positions planned, but not enough approved yet to deal a test. */
   let notBuilt = false;
@@ -49,9 +46,6 @@
   const inputsOf = (server: ServerJourney) => ({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue });
 
   $: solved = results.filter((result) => result?.passed).length;
-  // A perfect round right after misses (e.g. from the rating test) is still
-  // 'needs review' by the recent-accuracy rule; don't scold it.
-  $: cleanRound = positions.length > 0 && solved === positions.length;
   $: journeyHref = `/#chapter-${data.level.id}`;
   $: lessonHref = data.lessons[0]?.href ?? journeyHref;
 
@@ -96,7 +90,6 @@
     positions = body.positions;
     results = positions.map(() => null);
     reward = null;
-    status = null;
     track('skill_practice_started', { skill: data.skill.id });
     phase = 'playing';
     eloBefore = eloAfter = null;
@@ -118,10 +111,6 @@
       next = nextGain(inputsOf(server), [data.skill.id]);
       track('skill_practice_elo', { skill: data.skill.id, before: eloBefore, after: eloAfter, next: next?.skillId ?? null, nextGain: next?.gain ?? null });
     }
-    status = skillStatus({
-      lessonsTotal: 0, lessonsDone: 0, measurable: true,
-      evidence: server.evidence.filter((item) => item.skillId === data.skill.id),
-    });
   }
 </script>
 
@@ -177,30 +166,17 @@
               {#if eloAfter > eloBefore}<span class="up">▲{eloAfter - eloBefore}</span>{:else if eloAfter < eloBefore}<span class="down">▼{eloBefore - eloAfter}</span>{/if}
             </p>
           {/if}
-          {#if next}
-            {#if next.free || $isPremium}
-              <a class="next-gain" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next: <strong>+{next.gain}</strong> from {next.name}&nbsp;→</a>
-            {:else}
-              <p class="next-gain">Your next <strong>+{next.gain}</strong> is {next.name}, a Premium lesson. <a href="/pricing?from=mastery_next_gain" on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: true })}>Try it free for 7 days&nbsp;→</a></p>
-            {/if}
+          <!-- One clear next step: the next Elo gain if there is one (a free
+               lesson, or Premium's trial for a Premium one), else the journey. -->
+          {#if next && (next.free || $isPremium)}
+            <a class="primary link" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next: +{next.gain} from {next.name}&nbsp;→</a>
+          {:else if next}
+            <a class="primary link" href="/pricing?from=mastery_next_gain" on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: true })}>Get +{next.gain} with {next.name}&nbsp;→</a>
+            <p class="note">Premium lesson · 7 days free</p>
+          {:else}
+            <a class="primary link" href={journeyHref}>Continue journey</a>
           {/if}
-          {#if status}
-            <div class="mastery" class:mastered={status.state === 'mastered'} class:review={status.state === 'needs_review'}>
-              <strong>{data.skill.name} · {cleanRound && status.state === 'needs_review' ? 'Almost mastered' : SKILL_STATE_LABEL[status.state]}</strong>
-              <div class="bar" role="progressbar" aria-label="Positions proved towards mastery" aria-valuemin="0" aria-valuemax={MASTERY_RULES.distinctPositionsToMaster} aria-valuenow={Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)}>
-                <span style:width={`${Math.min(1, status.distinctSolved / MASTERY_RULES.distinctPositionsToMaster) * 100}%`}></span>
-              </div>
-              <span class="sub">
-                {#if status.state === 'mastered'}Proved on {status.distinctSolved} different positions.
-                {:else if status.state === 'needs_review' && cleanRound}Clean round. One more like it and it’s mastered.
-                {:else if status.state === 'needs_review'}Recent attempts slipped. Another round will bring it back.
-                {:else}{Math.min(status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster)} of {MASTERY_RULES.distinctPositionsToMaster} different positions proved.{/if}
-              </span>
-            </div>
-          {/if}
-          <a class="primary link" href={journeyHref}>Continue journey</a>
-          <button class="secondary" on:click={start}>Practise again</button>
-          <a class="secondary link" href={lessonHref}>Back to the lesson</a>
+          <a class="text-link" href={lessonHref}>Back to the lesson</a>
         {/if}
       </section>
     </main>
@@ -221,14 +197,6 @@
   .chips { display: flex; gap: 6px; }
   .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
   .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
-  .mastery { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid #2d6b3d; border-radius: 14px; background: #111a13; }
-  .mastery.mastered { border-color: #5c4a17; background: #1c170b; }
-  .mastery.review { border-color: #5a4520; }
-  .mastery strong { color: #f5f3ee; }
-  .bar { height: 8px; border-radius: 999px; background: #1f1e1a; overflow: hidden; }
-  .bar span { display: block; height: 100%; background: #62db84; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
-  .mastered .bar span { background: #f2c94c; }
-  .sub { color: #a8a49c; font-size: .84rem; }
   .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
   .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
@@ -236,12 +204,11 @@
   .secondary { background: #24221e; color: #d1cdc5; border: 1px solid #39362f; }
   .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .link { display: block; text-decoration: none; }
-  @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
   .elo-change { color: #d1cdc5; font-size: 1rem; }
   .elo-change strong { color: #f5f3ee; font-variant-numeric: tabular-nums; }
   .elo-change .up { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .8rem; font-weight: 900; }
   .elo-change .down { margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #2e1414; color: #ff7b7b; font-size: .8rem; font-weight: 900; }
-  .next-gain { display: block; padding: 12px 14px; border: 1px solid rgba(98,219,132,.35); border-radius: 12px; background: #122018; color: #cfe8d3; font-size: .92rem; line-height: 1.45; text-decoration: none; }
-  .next-gain strong { color: #62db84; }
-  .next-gain a { color: #62db84; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .note { margin: -4px 0 0; color: #8f8b84; font-size: .82rem; text-align: center; }
+  .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .text-link:hover { color: #d1cdc5; }
 </style>

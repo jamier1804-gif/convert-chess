@@ -42,10 +42,6 @@ export interface RatingTestSummary {
   gapNote: string | null;
 }
 
-/** Below this, the result card adds one honest line of context. */
-export const CONTEXT_BELOW_RATING = 1400;
-/** True from the finished tests (bot runs excluded): 51% under 1400 on 24 Oct 2026. */
-export const CONTEXT_LINE = 'About half of players score under 1400. The points are in a few techniques.';
 
 /** `courseId:lessonId` for every lesson a free account can open. */
 const freeLessonKeysByTier = new Set(
