@@ -27,6 +27,8 @@
   export let results: (ExamPositionResult | null)[];
   /** What this session is, for screen readers (the panel shows only the goal). */
   export let title: string;
+  /** Rating tests: the Elo so far, and how the last position moved it. */
+  export let liveRating: { value: string; delta: number | null } | null = null;
   /** Show the running score (exams). Placement keeps it quiet. */
   export let showScore = true;
   /**
@@ -478,6 +480,9 @@
 
   <section class="panel" aria-label={title}>
     <div class="head">
+      {#if liveRating}
+        <span class="live-elo" aria-live="polite"><small>Elo</small> ≈{liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
+      {:else}<span></span>{/if}
       <span class="count">{Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
     </div>
     <ol class="pips" aria-label={showScore ? `${passedSoFar} of ${gradedSoFar} correct so far` : `${gradedSoFar} of ${sessionTotal} done`}>
@@ -603,8 +608,12 @@
   .review-nav button:disabled{opacity:.4;cursor:default}
   .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
-  .head{display:flex;justify-content:space-between;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+  .head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
+  .live-elo{color:#f5f3ee;font-size:.95rem;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+  .live-elo small{margin-right:4px;color:#62db84;font-size:.68rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+  .live-elo b{margin-left:6px;font-size:.78rem}
+  .live-elo b.up{color:#7fdc84}.live-elo b.down{color:#ff8a8a}
   .pips{display:flex;gap:5px;margin:0;padding:0;list-style:none}
   .pips li{flex:1;height:6px;border-radius:6px;background:#2a2823}
   .pips li.current{background:#5f5b52}

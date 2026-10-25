@@ -20,7 +20,7 @@
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
+  import { RATING_TEST_SIZE, rateTest, ratingLabel, ratingPrior, TEST_PRIOR } from '$lib/journey/rating';
   import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import { LEVELS, skillById } from '$lib/levels';
   import { GAMES } from '$lib/data/skills';
@@ -156,6 +156,17 @@
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
 
+  // Live Elo while playing: the same calculation the server scores the test
+  // with, so it lands on this test's final number. Shown from the second
+  // position, once there's something to move.
+  $: gradedSoFar = positions.flatMap((position, i) => results[i] ? [{ skillId: position.skillId, passed: !!results[i]?.passed }] : []);
+  $: liveRating = gradedSoFar.length
+    ? {
+        value: ratingLabel(rateTest(gradedSoFar, TEST_PRIOR).rating),
+        delta: gradedSoFar.length > 1 ? rateTest(gradedSoFar, TEST_PRIOR).rating - rateTest(gradedSoFar.slice(0, -1), TEST_PRIOR).rating : null,
+      }
+    : null;
+
   async function startJourney() {
     if (recommendedTier) {
       try {
@@ -202,6 +213,7 @@
       bind:positions
       bind:results
       total={RATING_TEST_SIZE}
+      {liveRating}
       title="Endgame Rating Test"
       on:done={onDone}
       on:unavailable={() => show('unavailable')}
