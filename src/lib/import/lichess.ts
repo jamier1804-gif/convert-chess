@@ -108,10 +108,16 @@ async function fetchLichessGamesUnqueued(
   if (ratedOnly) params.set('rated', 'true');
   if (since) params.set('since', String(since));
 
-  const res = await fetchImpl(
-    `https://lichess.org/api/games/user/${encodeURIComponent(name)}?${params}`,
-    { headers: { Accept: 'application/x-ndjson', 'User-Agent': USER_AGENT }, signal },
-  );
+  let res: Response;
+  try {
+    res = await fetchImpl(
+      `https://lichess.org/api/games/user/${encodeURIComponent(name)}?${params}`,
+      { headers: { Accept: 'application/x-ndjson', 'User-Agent': USER_AGENT }, signal },
+    );
+  } catch (cause) {
+    if (signal?.aborted) throw cause; // let timeout handling see the original abort
+    throw new Error('Lichess: network error (upstream_busy)', { cause });
+  }
   if (res.status === 404) {
     // Endpoint 404s a real user when User-Agent is missing (browser fetch)
     // or when the user genuinely doesn't exist. Distinguish for the caller.
@@ -121,9 +127,15 @@ async function fetchLichessGamesUnqueued(
     throw new Error('Lichess: rate limited — retry after a minute, and never send concurrent requests');
   }
   if (!res.ok) {
-    throw new Error(`Lichess games fetch failed: ${res.status} ${res.statusText}`);
+    throw new Error(`Lichess games fetch failed: ${res.status} ${res.statusText} (upstream_busy)`);
   }
-  const text = await res.text();
+  let text: string;
+  try {
+    text = await res.text();
+  } catch (cause) {
+    if (signal?.aborted) throw cause;
+    throw new Error('Lichess: network error (upstream_busy)', { cause });
+  }
   return parseNdjsonGames(text);
 }
 
