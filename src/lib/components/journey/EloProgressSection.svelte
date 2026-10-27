@@ -24,6 +24,8 @@
   let revisit: RevisitSkill[] = [];
   let loadedFor: string | null | undefined = undefined;
   let boosts: EloGain[] = [];
+  /** Rating-test record per technique the player missed positions in, weakest first. */
+  let testWeak: SkillRecord[] = [];
 
   async function load() {
     const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser)]);
@@ -52,9 +54,20 @@
     ).slice(0, 3);
     const revisiting = new Set(revisit.map((r) => r.skillId));
     weak = records.filter((r) => rate(r) <= 0.5 && !revisiting.has(r.skillId)).sort((a, b) => rate(a) - rate(b) || b.attempted - a.attempted).slice(0, 3);
-    // What each recommendation would add to their Elo, biggest first.
-    const ids = [...new Set([...revisit.map((r) => r.skillId), ...weak.map((r) => r.skillId), ...candidates.map((c) => c.id)])];
-    boosts = eloGains(inputs, ids).sort((a, b) => b.gain - a.gain).slice(0, 3);
+    // Their weakest techniques in the rating test lead: most positions
+    // missed (by rate, then count). Mastered ones are only listed via revisit.
+    const mastered = new Set(journey.chapters.flatMap((c) => c.skills).filter((s) => s.status.state === 'mastered').map((s) => s.id));
+    testWeak = [...skillRecords(server.evidence.filter((e) => e.source === 'rating')).values()]
+      .filter((r) => r.solved < r.attempted && !mastered.has(r.skillId))
+      .sort((a, b) => rate(a) - rate(b) || (b.attempted - b.solved) - (a.attempted - a.solved));
+    // What mastering each would add to their Elo. Rating-test weaknesses
+    // keep their weakest-first order; the rest fill in by biggest gain.
+    const gainOf = new Map(eloGains(inputs, [...new Set([
+      ...testWeak.map((r) => r.skillId), ...revisit.map((r) => r.skillId), ...weak.map((r) => r.skillId), ...candidates.map((c) => c.id),
+    ])]).map((g) => [g.skillId, g.gain]));
+    const fromTest = testWeak.filter((r) => gainOf.has(r.skillId)).map((r) => r.skillId);
+    const rest = [...gainOf.keys()].filter((id) => !fromTest.includes(id)).sort((a, b) => gainOf.get(b)! - gainOf.get(a)!);
+    boosts = [...fromTest, ...rest].slice(0, 3).map((skillId) => ({ skillId, gain: gainOf.get(skillId)! }));
     loaded = true;
   }
 
@@ -73,12 +86,19 @@
   const nameOf = (id: string) => skillById(id)?.skill.name ?? id;
   // Practise what's slipping (the Mastery Test), otherwise learn it.
   $: practise = new Set(revisit.map((r) => r.skillId));
-  $: steps = boosts.map((g) => ({
-    skillId: g.skillId,
-    name: nameOf(g.skillId),
-    gain: g.gain,
-    href: practise.has(g.skillId) ? `/practice/skill/${g.skillId}` : lessonOf(g.skillId),
-  }));
+  $: testRecord = new Map(testWeak.map((r) => [r.skillId, r]));
+  $: steps = boosts.map((g) => {
+    const record = testRecord.get(g.skillId);
+    return {
+      skillId: g.skillId,
+      name: nameOf(g.skillId),
+      gain: g.gain,
+      why: record
+        ? `Your rating test: ${record.solved} of ${record.attempted} solved`
+        : practise.has(g.skillId) ? 'Slipping since you mastered it' : 'Next at your level',
+      href: practise.has(g.skillId) ? `/practice/skill/${g.skillId}` : lessonOf(g.skillId),
+    };
+  });
 
   const lessonOf = (id: string) => {
     const lesson = skillById(id)?.skill.lessons[0];
@@ -117,10 +137,13 @@
   {#if loaded && steps.length}
     <!-- Three recommendations, each with what it would add to their Elo. -->
     <div class="insights">
-      <h3>Your next steps</h3>
+      <h3>{testWeak.length ? 'Fix your weakest endgames' : 'Your next steps'}</h3>
       <ul class="steps">
-        {#each steps as step (step.skillId)}
-          <li><a href={step.href}><span class="name">{step.name}</span><span class="boost">▲ +{step.gain}</span></a></li>
+        {#each steps as step, i (step.skillId)}
+          <li class:top={i === 0}><a href={step.href}>
+            <span class="step-copy"><span class="name">{step.name}</span><small>{step.why}</small></span>
+            <span class="boost"><b>≈ +{step.gain}</b><small>Elo if mastered</small></span>
+          </a></li>
         {/each}
       </ul>
     </div>
@@ -129,30 +152,36 @@
 </section>
 
 <style>
-  .elo { margin: 28px 0; padding: 22px 24px; border: 1px solid #24221e; border-radius: 20px; background: #12110e; font-family: Inter, sans-serif; }
+  .elo { margin: 20px 0; padding: 22px; border: 1px solid #1e1e1c; border-radius: 16px; background: #0d0d0c; font-family: Inter, sans-serif; }
   .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
   h2 { margin: 0; color: #f5f3ee; font-size: 1.25rem; }
   .now { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-  .now strong { color: #fff; font-size: 2.4rem; font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .now strong { color: #fff; font-size: 2rem; font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1; }
   .delta { padding: 3px 9px; border-radius: 999px; background: #132a19; color: #7fdc84; font-size: .75rem; font-weight: 850; }
   .delta.down { background: #2e1414; color: #ff7b7b; }
   .test { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; border: 1px solid rgba(68, 204, 68, .45); border-radius: 999px; color: #8ce88f; font-size: .8rem; font-weight: 850; text-decoration: none; white-space: nowrap; }
   .test:hover { border-color: rgba(68, 204, 68, .8); background: rgba(68, 204, 68, .08); }
-  .skeleton { height: 220px; border-radius: 12px; background: #1a1915; }
+  .skeleton { height: 160px; border-radius: 12px; background: #151514; }
   .legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 10px 0 0; color: #8f8b84; font-size: .72rem; font-weight: 700; }
   .key-line { width: 16px; height: 2px; border-radius: 2px; background: #44cc44; }
   .key-dot { width: 9px; height: 9px; border: 2px solid #44cc44; border-radius: 50%; background: #fff; box-sizing: border-box; margin-left: 6px; }
-  .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #34322c; border-radius: 12px; text-align: center; }
+  .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #2a2927; border-radius: 12px; text-align: center; }
   .empty p { margin: 0; max-width: 46ch; color: #9a978f; font-size: .88rem; line-height: 1.5; }
-  .insights { margin-top:20px;padding:16px;border:1px solid #29271f;border-radius:14px;background:#151410; }
+  .insights { margin-top:20px;padding-top:18px;border-top:1px solid #1e1e1c; }
   h3 { margin:0;color:#dcd9d1;font-size:.86rem;font-weight:900; }
   .name { color: #eeeae3; font-size: .92rem; font-weight: 800; }
   .insights h3 { margin:0 0 10px; }
   .steps { display:grid;gap:6px;margin:0;padding:0;list-style:none; }
-  .steps li { border-radius:10px;background:#1a1915; }
-  .steps li:hover { background:#201f1a; }
+  .steps li { border:1px solid #1c1c1a;border-radius:10px;background:#121211;transition:background .15s,border-color .15s; }
+  .steps li:hover { border-color:#2c2b28;background:#171716; }
   .steps a { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;color:inherit;text-decoration:none; }
-  .boost { flex:none;color:#7fdc84;font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums; }
-  .disclaimer { margin: 16px 0 0; color: #74776f; font-size: .68rem; }
+  .steps li.top { border-color:rgba(68,204,68,.32);background:#0f1810; }
+  .steps li.top:hover { border-color:rgba(68,204,68,.5);background:#122014; }
+  .step-copy { display:flex;min-width:0;flex-direction:column;gap:3px; }
+  .step-copy small { color:#7d7a74;font-size:.74rem;font-weight:700; }
+  .boost { display:flex;flex:none;flex-direction:column;align-items:flex-end;gap:2px;color:#7fdc84;font-variant-numeric:tabular-nums; }
+  .boost b { font-size:.95rem;font-weight:900; }
+  .boost small { color:#6f8f72;font-size:.66rem;font-weight:800; }
+  .disclaimer { margin: 16px 0 0; color: #5f5d58; font-size: .68rem; }
   @media (max-width: 720px) { .elo { padding:18px 16px; } }
 </style>

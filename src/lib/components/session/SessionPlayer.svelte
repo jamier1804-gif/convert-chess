@@ -31,6 +31,8 @@
   export let liveRating: { value: string; delta: number | null } | null = null;
   /** Show the running score (exams). Placement keeps it quiet. */
   export let showScore = true;
+  /** The adaptive rating test uses a quieter, purpose-built test layout. */
+  export let ratingTest = false;
   /**
    * Positions in the whole session. An adaptive rating test starts with one
    * and the server deals each next position as the last is graded.
@@ -43,12 +45,20 @@
    * every position, even a solved one.
    */
   export let hasPassMark = false;
+  /**
+   * Stop before this position (0-based) and hand control back with a
+   * `pause` event, so the page can show something between positions (the
+   * Mastery Test's Safe or Blunder bonus round). Remounting with the same
+   * results carries on from the first unplayed position.
+   */
+  export let pauseBefore: number | null = null;
   /** A line under a graded position's message (the rating test's halfway note). */
 
   const dispatch = createEventDispatcher<{
     graded: { index: number; result: ExamPositionResult; score: ExamScore };
     done: { results: (ExamPositionResult | null)[]; score: ExamScore | null; skills: SkillScore[] | null; rating: number | null };
     unavailable: void;
+    pause: { results: (ExamPositionResult | null)[] };
   }>();
 
   type Phase = 'playing' | 'graded';
@@ -128,7 +138,7 @@
     : shownEngine?.mate != null ? (shownEngine.mate > 0 ? `M${shownEngine.mate}` : `-M${-shownEngine.mate}`)
     : shownEngine?.cp != null ? `${shownEngine.cp >= 0 ? '+' : '−'}${(Math.abs(shownEngine.cp) / 100).toFixed(1)}`
     : '…';
-  $: if (shownEval && shownMate === null && shownVerdict && shownVerdict !== 'draw') void engineEval(shownEval.fen);
+  $: if (!ratingTest && shownEval && shownMate === null && shownVerdict && shownVerdict !== 'draw') void engineEval(shownEval.fen);
   $: verdictSpoken = shownMate === 0 ? 'checkmate'
     : shownMate !== null ? (shownMate > 0 ? `you mate in ${shownMate}` : `you're mated in ${-shownMate}`)
     : `${shownVerdict ?? 'unknown'} for you`;
@@ -425,6 +435,7 @@
   function nextPosition() {
     const nextIndex = results.findIndex((result) => !result);
     if (nextIndex < 0 || score?.complete) { dispatch('done', { results, score, skills, rating }); return; }
+    if (nextIndex === pauseBefore) { dispatch('pause', { results }); return; }
     index = nextIndex;
     void beginPosition();
   }
@@ -448,19 +459,37 @@
   $: promotionMenuStyle = pendingPromotion
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
   $: goalText = current ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to ${GOAL_TEXT[current.goal]}` : '';
+  $: ratingGoalText = current
+    ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to move · ${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}`
+    : '';
   $: sessionTotal = Math.max(total, positions.length);
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
 </script>
 
 <svelte:window on:keydown={onReviewKey} />
 
-<div class="arena">
+<div class="arena" class:rating-test={ratingTest}>
+  {#if ratingTest}
+    <header class="arena-header">
+      <div>
+        <span class="test-name">{title}</span>
+      </div>
+      <div class="header-progress">
+        <span>Position {Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
+        <ol class="pips" aria-label={`${gradedSoFar} of ${sessionTotal} positions completed`}>
+          {#each Array(sessionTotal) as _, i}
+            <li class:current={i === index && phase === 'playing'} class:pass={results[i]?.passed} class:fail={results[i] && !results[i]?.passed}></li>
+          {/each}
+        </ol>
+      </div>
+    </header>
+  {/if}
   <section class="board-column" aria-label="Position">
     <div class="board-row">
     <!-- Always laid out (hidden while playing) so the board never changes
          size when the review opens: chessground draws arrows from the size
          it measured, and a late resize left them off-centre. -->
-    {#if phase === 'graded' && review}
+    {#if !ratingTest && phase === 'graded' && review}
       <div class="eval-bar" class:learner-black={sideToPlay === 'black'} role="img" aria-label={`Tablebase: ${verdictSpoken}`}>
         <div class="eval-track"><div class="eval-fill" style:height={`${opponentShare}%`}></div><div class="eval-mid"></div></div>
         <span class="eval-label">{verdictLabel}</span>
@@ -469,7 +498,7 @@
       <div class="eval-bar placeholder" aria-hidden="true"><div class="eval-track"></div><span class="eval-label">&nbsp;</span></div>
     {/if}
     <div class="board-square" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
-      <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={phase === 'graded' && !lastResult?.passed} />
+      <Board bind:el={boardEl} success={!ratingTest && phase === 'graded' && !!lastResult?.passed} failed={!ratingTest && phase === 'graded' && !lastResult?.passed} />
       {#if pendingPromotion}
         <div class="promotion-menu cg-wrap" class:promotion-menu-bottom={!promotionMenuFromTop} style={promotionMenuStyle} aria-label="Choose promotion piece">
           {#each promotionChoices as choice}
@@ -485,11 +514,11 @@
   </section>
 
   <section class="panel" aria-label={title}>
-    <div class="head">
+    {#if !ratingTest}<div class="head">
       <!-- While a position is being played the Elo sits big under the goal;
            in the review there's no room there, so it moves up here. -->
       {#if liveRating && phase !== 'playing'}
-        <span class="live-elo" aria-live="polite"><small>Elo</small> = {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
+        <span class="live-elo" aria-live="polite"><small>Elo</small> {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
       {:else}<span></span>{/if}
       <span class="count">{Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
     </div>
@@ -497,16 +526,27 @@
       {#each Array(sessionTotal) as _, i}
         <li class:current={i === index && phase === 'playing'} class:pass={showScore && results[i]?.passed} class:fail={showScore && results[i] && !results[i]?.passed} class:done={!showScore && results[i]}></li>
       {/each}
-    </ol>
+    </ol>{/if}
+
+    {#if ratingTest && liveRating}
+      <div class="panel-elo" aria-live="polite">
+        <span>Estimated Elo</span>
+        <strong>{liveRating.value}</strong>
+        {#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'} {Math.abs(liveRating.delta)}</b>{/if}
+      </div>
+    {/if}
 
     {#if phase === 'playing' && current}
       <div class="message">
-        <h1>{goalText}</h1>
+        <h1>{ratingTest ? ratingGoalText : goalText}</h1>
+        <!-- The board flips for Black; say so, or the 1→8 ranks read as a bug. -->
+        {#if sideToPlay === 'black'}<p class="side-chip"><span aria-hidden="true"></span>You're playing Black · board flipped</p>{/if}
+        {#if ratingTest}<p class="prompt-copy">Play out the position against best defence.</p>{/if}
         {#if current.goal === 'draw'}
           <p class="hold-line">Survive {DRAW_HOLD_MOVES} moves{userMoves > 0 ? ` · ${Math.max(0, DRAW_HOLD_MOVES - userMoves)} to go` : ''}</p>
         {/if}
-        {#if liveRating}
-          <p class="live-big" aria-live="polite">Elo = {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</p>
+        {#if liveRating && !ratingTest}
+          <p class="live-big" aria-live="polite">Elo {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</p>
         {/if}
         <!-- Just the goal. Routine status ("Your move.", "Checking…") stays
              out of the way; only a real problem is worth words here. -->
@@ -516,20 +556,24 @@
           <p aria-live="polite">{statusText}</p>
         {/if}
       </div>
-      <button class="secondary" on:click={giveUp} disabled={busy}>Give up this position</button>
+      {#if ratingTest}
+        <p class="test-note">The test adapts as you go: the next position depends on how this one goes. There's no clock, so take your time.</p>
+      {/if}
+      <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
+      <button class="give-up" on:click={giveUp} disabled={busy}>Give up this position</button>
     {:else if phase === 'graded' && lastResult}
       <div class="message" class:failed={!lastResult.passed} class:success={lastResult.passed} role="status">
         {#if lastResult.passed}
-          <h1>{current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
+          <h1>{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
           <p>{current?.goal === 'mate' ? `You mated in ${lastResult.userMoves} moves.` : PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
         {:else if lastResult.reason === 'stalemate'}
-          <h1>Stalemate</h1>
+          <h1>{ratingTest ? 'Not quite — stalemate' : 'Stalemate'}</h1>
           <p><strong>{lastResult.played}</strong> leaves their king out of check but with no legal move, so it’s a draw.</p>
           {#if lastResult.alternatives?.length}<p>Kept the win: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'result_changed'}
-          <h1>{current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
+          <h1>{ratingTest ? `Not quite — ${current?.goal === 'draw' ? 'that loses' : 'win lost'}` : current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
         {:else if lastResult.reason === 'repetition'}
-          <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
+          <h1>{ratingTest ? 'Not quite — repetition' : 'Draw by repetition'}</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
         {:else if lastResult.reason === 'resigned'}
           <h1>Position given up</h1><p>It counts as a miss.</p>
         {:else}
@@ -538,6 +582,7 @@
       </div>
       {#if review}
         <div class="review">
+          <span class="review-title">Review the line</span>
           <ol class="move-list" aria-label="Moves">
             {#each shownPlies as ply, i}
               <li>
@@ -587,7 +632,12 @@
     margin:auto;display:grid;grid-template-columns:var(--stage-size) 440px;gap:0;
     overflow:hidden;border-radius:4px;background:#262421
   }
+  .arena.rating-test{--stage-size:min(85vh,calc(100vw - 472px));width:calc(var(--stage-size) + 440px);grid-template-columns:var(--stage-size) 440px;grid-template-rows:auto var(--stage-size);border:1px solid #292a26;border-radius:16px;background:#151512;box-shadow:0 22px 60px rgba(0,0,0,.3)}
+  .arena-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 18px;border-bottom:1px solid #2b2b27;background:#121310}
+  .arena-header>div:first-child{display:flex;align-items:center;gap:12px}.test-name{color:#f1efe9;font-size:.82rem;font-weight:900}
+  .header-progress{display:flex;min-width:420px;align-items:center;gap:14px}.header-progress>span{flex:none;color:#aaa79f;font-size:.69rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.header-progress .pips{width:100%}
   .board-column{position:relative;display:flex;box-sizing:border-box;width:100%;height:var(--stage-size);min-width:0;align-items:center;justify-content:center;padding:30px 0 30px 60px;background:#161512}
+  .rating-test .board-column{padding:30px;background:#11120f}
   .board-row{position:relative;width:100%;max-height:100%;aspect-ratio:1}
   .board-square{position:relative;width:100%;height:100%;min-width:0;aspect-ratio:1;background:#171612}
   /* Same look as Convert It's bar, from the tablebase: the learner's colour fills from the bottom. */
@@ -602,10 +652,11 @@
   .eval-label{width:48px;text-align:center;font-size:.72rem;font-weight:850;color:#d8d6cf}
   .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
+  .review-title{color:#898d84;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .review-controls{display:flex;flex-direction:column;gap:10px}
   /* The bottom button (Give up / Next position) sits at the panel's foot, so
      the move review loading in above it can't shift it under the cursor. */
-  .panel>.primary,.panel>.secondary{margin-top:auto}
+  .panel>.primary{margin-top:auto}
   .watch-short{display:none}
   .move-list{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none;max-height:150px;overflow-y:auto}
   .ply{padding:5px 8px;border:1px solid #34312b;border-radius:8px;background:#1d1c18;color:#8f8b84;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer}
@@ -622,6 +673,9 @@
   .review-nav button:disabled{opacity:.4;cursor:default}
   .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
+  .rating-test .panel{padding:22px;background:#181815;border-left:1px solid #292a26}
+  .rating-test .panel>.primary{margin-top:0}
+  .panel-elo{display:flex;align-items:baseline;gap:9px;padding:11px 14px;border:1px solid rgba(68,204,68,.24);border-radius:11px;background:rgba(68,204,68,.06);font-variant-numeric:tabular-nums}.panel-elo span{color:#76d77e;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.panel-elo strong{color:#fff;font-size:1.35rem;font-weight:950;letter-spacing:-.03em}.panel-elo b{font-size:.78rem}.panel-elo b.up{color:#7fdc84}.panel-elo b.down{color:#ff8a8a}
   .head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
   .message .hold-line{margin:6px 0 0;color:#d1cdc5;font-size:1rem;font-weight:800}
@@ -638,10 +692,12 @@
   .pips li.pass,.pips li.done{background:#62db84}
   .pips li.fail{background:#c25454}
   .message{padding:20px;border-radius:14px;background:#1d1c18;border:1px solid #302e28}
+  .rating-test .message{padding:22px;background:#1b1c18}.prompt-copy{color:#8f938a!important;font-size:.88rem}
   .message h1{margin:0 0 9px;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}
   .small{font-size:.82rem;color:#7f7b74!important}
   .message.failed{border-color:#6b2d2d;background:#211515;animation:shake .32s ease}
+  .rating-test .message.failed{border-color:rgba(239,68,68,.38);background:linear-gradient(145deg,rgba(83,28,28,.28),#1b1917);animation:none}
   .message.success{border-color:#2d6b3d;background:#122018;animation:pop .28s ease}
   .skill{display:block;margin-bottom:6px;color:#62db84;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
   .note-inline{margin:0;color:#e8c46a;font-size:.84rem;line-height:1.5}
@@ -651,6 +707,9 @@
   .primary:active{transform:translateY(2px);box-shadow:0 2px 0 #2b7a45}
   .secondary{background:#24221e;color:#d1cdc5;border:1px solid #39362f}
   .secondary:disabled{opacity:.5}
+  .give-up{align-self:center;margin-top:auto;padding:6px 8px;border:0;background:none;color:#7d7a73;font:inherit;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.give-up:hover{color:#c9c5bd}.give-up:disabled{opacity:.5;cursor:default}
+.side-chip{display:inline-flex;align-items:center;gap:7px;width:fit-content;margin:8px 0 0!important;padding:4px 10px;border:1px solid #3a3833;border-radius:999px;background:#121210;color:#d6d2ca!important;font-size:.76rem!important;font-weight:800}.side-chip span{width:10px;height:10px;border-radius:50%;background:#111;box-shadow:0 0 0 1.5px #8a867e}
+  .test-note{margin:0;padding:12px 14px;border:1px solid #292a26;border-radius:11px;color:#8f938a;font-size:.84rem;line-height:1.5}
   .primary:focus-visible,.secondary:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   /* Same picker as the lesson board. The piece must reset chessground's
      global piece styling (absolute, 12.5% wide), or it escapes its button. */
@@ -663,6 +722,7 @@
   @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.01)}}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
   @media(max-width:1000px){
+    .test-note{display:none}.give-up{flex:none;padding:4px 8px}
     .arena{
       --mobile-nav-height:58px;
       --mobile-panel-height:clamp(250px,34vh,290px);
@@ -672,6 +732,11 @@
       --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);margin:0 auto;border-radius:0;
     }
+    .arena.rating-test{
+      --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - 58px - var(--mobile-bottom-space)));
+      width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;border-radius:12px
+    }
+    .arena-header{padding:10px 12px;gap:10px}.arena-header>div:first-child{flex-direction:column;align-items:flex-start;gap:5px}.header-progress{min-width:0;flex:1;flex-direction:column;align-items:flex-end;gap:5px}.header-progress .pips{width:100%}
     /* Phones: panel on top, board at the bottom (thumb reach), like every
        other mode. */
     .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
@@ -688,7 +753,7 @@
     .watch-long{display:none}
     .watch-short{display:inline}
     .review-note{display:none}
-    .panel>.primary,.panel>.secondary{flex:none;height:40px;padding-top:0;padding-bottom:0}
+    .panel>.primary{flex:none;height:40px;padding-top:0;padding-bottom:0}
     /* Phones: no eval bar. Making room for it when the review opened made
        the board resize and jitter; the result message already says who
        stood how, so the board just keeps its full width. */
@@ -705,6 +770,7 @@
     /* Compact enough that an in-play panel fits its reserved slot, so the
        whole board stays on screen below it. */
     .panel{padding:10px 12px;gap:10px;background:#0a0a09}
+    .rating-test .panel{padding:10px 12px;background:#10110e}.rating-test .board-column{padding:8px}.rating-test .message{padding:13px 14px}
     .message{padding:12px 14px}
     .message h1{margin:0 0 4px;font-size:1.5rem;line-height:1.2}
     .message p{margin:3px 0}

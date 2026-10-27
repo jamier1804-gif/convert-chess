@@ -7,7 +7,7 @@
   $: visible = showsTabBar(path);
   let hidden = false;
   $: tabs = [
-    { href: '/', label: 'Journey', active: isJourneyPath(path), icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
+    { href: '/', label: 'Courses', active: isJourneyPath(path), icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
     { href: '/arcade', label: 'Arcade', active: isPracticePath(path), icon: '<polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"/>' },
     { href: '/leaderboard', label: 'Leaderboards', active: isLeaderboardPath(path), icon: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 13v4M8.5 20h7M10 17h4l.5 3h-5l.5-3Z"/>' },
     { href: '/profile', label: 'Profile', active: isProfilePath(path), icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },

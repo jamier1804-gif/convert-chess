@@ -2,10 +2,14 @@
 // intentionally carry today's live base price, so the storefront stays
 // aligned with Lemon Squeezy even if an old experiment flag is still set.
 //
+// Yearly is the only plan on sale (since 2026-10-27). The monthly variant
+// stays active in Lemon Squeezy for an existing subscriber, so the webhook
+// still recognises it, but nothing offers or sells it any more.
+//
 // To run a future pricing test:
-//   1. Create matching monthly/yearly variants at the new price in the
+//   1. Create matching yearly variants at the new price in the
 //      Lemon Squeezy dashboard.
-//   2. Set LEMONSQUEEZY_MONTHLY_VARIANT_ID_HIGH / _YEARLY_..._HIGH in
+//   2. Set LEMONSQUEEZY_YEARLY_VARIANT_ID_HIGH in
 //      Render to those variant IDs (see routes/api/checkout/create).
 //   3. Update PRICE_DISPLAY.high below to the prices actually configured on
 //      those variants — this is copy only, not what gets charged, so a
@@ -26,37 +30,21 @@ export type PricingVariant = 'control' | 'high';
 const ENABLED = env.PUBLIC_PRICING_EXPERIMENT_ENABLED === '1';
 
 export const PRICE_DISPLAY: Record<PricingVariant, {
-  monthly: { amount: string };
   yearly: { amount: string; effective: string };
 }> = {
   control: {
-    monthly: { amount: '£4.99' },
-    yearly: { amount: '£39', effective: '£3.25/month, billed annually' },
+    yearly: { amount: '£29', effective: 'About £2.42/month, billed annually' },
   },
-  // Kept aligned with the new base price so a stale experiment flag can
-  // never display or charge a different amount. Use a fresh bucket name and
+  // Kept aligned with the base price so a stale experiment flag can never
+  // display or charge a different amount. Use a fresh bucket name and
   // matching Lemon Squeezy variants for the next pricing experiment.
   high: {
-    monthly: { amount: '£4.99' },
-    yearly: { amount: '£39', effective: '£3.25/month, billed annually' },
+    yearly: { amount: '£29', effective: 'About £2.42/month, billed annually' },
   },
 };
 
-function pounds(amount: string): number {
-  return Number(amount.replace(/[^0-9.]/g, ''));
-}
-
-export function yearlySavingsPercent(variant: PricingVariant): number {
-  const plan = PRICE_DISPLAY[variant];
-  const monthlyYear = pounds(plan.monthly.amount) * 12;
-  const yearly = pounds(plan.yearly.amount);
-  if (!monthlyYear || !yearly) return 0;
-  return Math.round((1 - yearly / monthlyYear) * 100);
-}
-
 export function priceSummary(variant: PricingVariant): string {
-  const plan = PRICE_DISPLAY[variant];
-  return `${plan.monthly.amount}/month or ${plan.yearly.amount}/year`;
+  return `${PRICE_DISPLAY[variant].yearly.amount}/year`;
 }
 
 function hashToUnit(input: string): number {

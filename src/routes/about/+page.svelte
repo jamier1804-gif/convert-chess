@@ -5,7 +5,7 @@
 
 <svelte:head>
   <title>About ConvertChess — Chess Endgame Training</title>
-  <meta name="description" content="ConvertChess finds the won endgames you threw away in your own games, teaches the technique behind them, and makes you prove it against an engine that fights back." />
+  <meta name="description" content="ConvertChess teaches practical chess endgames move by move, then makes you prove the technique against an engine that fights back." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -15,29 +15,25 @@
   <p>Hi, I'm Jamie.</p>
   <p>I built ConvertChess because endgames were where my games went to die. I'd outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. Or worse.</p>
   <p>The usual advice is to watch videos or read an endgame book. I tried. I'd nod along to the Lucena position, feel like I understood it, and then a week later have no idea what to do with it on the board.</p>
-  <p>Watching someone else play an endgame isn't the same as playing it yourself. So I made the thing I wanted: you learn a technique move by move, then you have to actually win it against an engine that fights back. And it finds the endgames you've thrown away in your own games, so you practise the ones that are really costing you points.</p>
+  <p>Watching someone else play an endgame isn't the same as playing it yourself. So I made the thing I wanted: you learn a technique move by move, then you have to actually win it against an engine that fights back.</p>
   <p class="signoff">— Jamie</p>
 
   <h2>How it works</h2>
   <ol>
-    <li><strong>Find your gaps.</strong> Take the 10-position Endgame Rating Test, or <a href="/scan">scan your public Lichess or Chess.com games</a> for wins that slipped.</li>
+    <li><strong>Find your gaps.</strong> Take the 10-position Endgame Rating Test to see which techniques need work.</li>
     <li><strong>Learn the technique.</strong> Short, move-by-move lessons, from basic checkmates to 2000+ rook endings.</li>
     <li><strong>Prove it.</strong> Mastery Tests on fresh positions, against an engine that fights back, until the technique is yours.</li>
   </ol>
 
   <h2>Nothing is guessed</h2>
-  <p>Every position you're graded on, and every missed win a scan reports, is checked against an endgame tablebase: a complete database of perfect play. If I can't prove a position is won or drawn, it doesn't count.</p>
+  <p>Every position you're graded on is checked against an endgame tablebase: a complete database of perfect play. If I can't prove a position is won or drawn, it doesn't count.</p>
 
   <h2>What's free</h2>
-  <p>The rating test, the game scan report, the first lessons in every Elo tier and a few plays a day of every Mastery Test and Arcade game, with no card. Premium lets you replay every endgame you threw away in your own games, opens every lesson and removes the daily limits.</p>
-
-  <h2>Your games, your privacy</h2>
-  <p>ConvertChess only reads public games. It never asks for your chess-site password and never posts anything to your account.</p>
+  <p>The rating test, the first lessons in every Elo tier and a few plays a day of every Mastery Test and Arcade game, with no card.</p>
 
   <p class="contact">Questions, feedback or an endgame that drove you mad? Email me at <a href="mailto:support@convertchess.com">support@convertchess.com</a>.</p>
   <div class="ctas">
     <a class="cta" href="/rating-test">Find my endgame Elo →</a>
-    <a class="cta secondary" href="/pricing">See Premium</a>
   </div>
 </main>
 <Footer />

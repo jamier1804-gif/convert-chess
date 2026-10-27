@@ -59,7 +59,7 @@
   }
 
   async function switchAccount() {
-    await signOut();
+    await signOut({ redirectTo: window.location.pathname });
     report = null;
     errorMessage = '';
   }

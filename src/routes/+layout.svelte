@@ -89,7 +89,6 @@
   // no build step here to generate one from this list automatically.
   const PUBLIC_ROUTES = new Set([
     '/',
-    '/pricing',
     '/privacy',
     '/terms',
     '/support',
@@ -100,8 +99,8 @@
     '/profile',
     '/leaderboard',
     '/rating-test',
-    // The free game scan works without an account.
-    '/scan',
+    // The reset link signs the player in itself; never cover it with sign-in.
+    '/reset-password',
   ]);
   const PUBLIC_ROUTE_PREFIXES = [
     '/journey',
@@ -109,7 +108,6 @@
     '/practice',
     '/levels',
     '/onboarding',
-    '/report/',
     '/mate-rush',
     '/safe-or-blunder',
     '/convert-it',
@@ -154,11 +152,9 @@
        over each page's specific one. -->
   <meta property="og:site_name" content="ConvertChess" />
   <meta property="og:type" content="website" />
-  {#if !$page.url.pathname.startsWith('/report/')}
-    <meta property="og:image" content="{SITE_URL}/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-  {/if}
+  <meta property="og:image" content="{SITE_URL}/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <!-- Canonical origin, not $page.url.origin — Render also serves this app
        on its own onrender.com domain, and we never want that showing up as
        the canonical URL in a social preview or search result. -->

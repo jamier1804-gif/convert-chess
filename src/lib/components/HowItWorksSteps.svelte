@@ -6,7 +6,7 @@
       title: 'Pick your level',
       body: 'Choose the Elo tier that fits you, from 1000 to 2000+. Every tier stays open, so you can jump up or go back whenever you like.',
       href: '/',
-      linkLabel: 'Open the Journey',
+      linkLabel: 'Browse the courses',
     },
     {
       n: '02',

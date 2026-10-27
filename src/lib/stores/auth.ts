@@ -11,7 +11,7 @@ export const isGuest = writable<boolean>(false);
 // from the automatic route guard. Public routes suppress the latter, but must
 // still be able to open auth when the visitor asks for an account-bound action.
 export const authModalRequested = writable<boolean>(false);
-export type AuthPromptReason = 'default' | 'profile-edit' | 'training-continue' | 'first-completed-run' | 'guest-limit' | 'premium-trial' | 'rating-save' | 'lesson-save' | 'free-sample';
+export type AuthPromptReason = 'default' | 'nav-signup' | 'profile-edit' | 'training-continue' | 'first-completed-run' | 'guest-limit' | 'premium-trial' | 'rating-save' | 'lesson-save' | 'sign-in';
 export const authPromptReason = writable<AuthPromptReason>('default');
 
 // Return the user to wherever they triggered sign-in from (e.g. /pricing),
@@ -46,18 +46,81 @@ export async function signInWithGoogle(): Promise<{ error: string | null }> {
   return Promise.race([attempt, timeout]);
 }
 
-export async function signInWithEmail(email: string): Promise<{ error: string | null }> {
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: currentPath() },
-  });
-  return { error: error?.message ?? null };
+// A brand-new account sees the pricing page once, straight after signing
+// up (Google or email). "Continue on the free plan" there carries on to
+// wherever they were heading (?next=).
+const NEW_ACCOUNT_MS = 10 * 60_000;
+const PRICING_SKIP_PREFIXES = ['/pricing', '/onboarding', '/reset-password', '/admin', '/account'];
+let redirectingToPricing = false;
+
+function showPricingAfterSignup(event: string, user: User): void {
+  if (event !== 'SIGNED_IN') return;
+  const created = Date.parse(user.created_at ?? '');
+  if (!Number.isFinite(created) || Date.now() - created > NEW_ACCOUNT_MS) return;
+  const path = window.location.pathname;
+  if (PRICING_SKIP_PREFIXES.some((prefix) => path.startsWith(prefix))) return;
+  const key = `cc_signup_pricing_${user.id}`;
+  try {
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+  } catch { return; }
+  redirectingToPricing = true;
+  const next = returnPath ?? `${path}${window.location.search}`;
+  window.location.assign(`/pricing?from=signup&next=${encodeURIComponent(next)}`);
 }
 
-/** Password login used by the private reporting page's dedicated viewer. */
+/** Where the page should go once a password sign-in succeeds (no redirect happens, unlike Google). */
+function goToReturnPath(): void {
+  if (redirectingToPricing) return;
+  if (returnPath && returnPath !== `${window.location.pathname}${window.location.search}`) {
+    window.location.assign(currentPath());
+  }
+}
+
+/** Plain-language versions of Supabase's auth errors. */
+function friendlyAuthError(message: string): string {
+  const m = message.toLowerCase();
+  if (m.includes('invalid login credentials')) return 'That email and password don’t match. Try again, or reset your password.';
+  if (m.includes('already registered') || m.includes('already been registered')) return 'There’s already an account with that email. Sign in instead.';
+  if (m.includes('email not confirmed')) return 'Confirm your email first: we sent you a link when you signed up.';
+  if (m.includes('password should be') || m.includes('weak password')) return 'Choose a longer password (at least 8 characters).';
+  if (m.includes('rate limit') || m.includes('too many')) return 'Too many attempts. Wait a minute and try again.';
+  return message;
+}
+
+/**
+ * Create an account with email and password. `confirm` is true when the
+ * Supabase project requires email confirmation, so there's no session yet.
+ */
+export async function signUpWithPassword(email: string, password: string): Promise<{ error: string | null; confirm: boolean }> {
+  const { data, error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: currentPath() } });
+  if (error) return { error: friendlyAuthError(error.message), confirm: false };
+  // An existing, confirmed email comes back with no identities (Supabase
+  // doesn't reveal it as an error); say so rather than "check your inbox".
+  if (data.user && (data.user.identities?.length ?? 0) === 0) {
+    return { error: 'There’s already an account with that email. Sign in instead.', confirm: false };
+  }
+  if (!data.session) return { error: null, confirm: true };
+  goToReturnPath();
+  return { error: null, confirm: false };
+}
+
 export async function signInWithPassword(email: string, password: string): Promise<{ error: string | null }> {
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  return { error: error?.message ?? null };
+  if (error) return { error: friendlyAuthError(error.message) };
+  goToReturnPath();
+  return { error: null };
+}
+
+/** Email a link to /reset-password, where the player chooses a new password. */
+export async function sendPasswordReset(email: string): Promise<{ error: string | null }> {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/reset-password` });
+  return { error: error ? friendlyAuthError(error.message) : null };
+}
+
+export async function updatePassword(password: string): Promise<{ error: string | null }> {
+  const { error } = await supabase.auth.updateUser({ password });
+  return { error: error ? friendlyAuthError(error.message) : null };
 }
 
 export function continueAsGuest(): void {
@@ -74,13 +137,21 @@ export function showSignInModal(reason: AuthPromptReason = 'default'): void {
   authModalRequested.set(true);
 }
 
-export async function signOut(): Promise<void> {
+export async function signOut(options: { flush?: boolean; redirectTo?: string | null } = {}): Promise<void> {
+  const { flush = true, redirectTo = '/' } = options;
+  // Save the last unsynced progress while still signed in, then remove the
+  // account's data from this browser (it's all on the server and comes back
+  // on sign-in). A full reload resets the in-memory stores too, so nothing
+  // from the old session is shown or written back.
+  const { flushProgress, clearLocalProgress } = await import('./progressSync');
+  if (flush) await flushProgress();
   await supabase.auth.signOut();
+  clearLocalProgress();
   localStorage.removeItem('guestMode');
   isGuest.set(false);
   authModalRequested.set(false);
   authPromptReason.set('default');
-  // currentUser will be updated by onAuthStateChange listener
+  if (redirectTo !== null) window.location.assign(redirectTo);
 }
 
 // Call once from +layout.svelte onMount.
@@ -95,7 +166,7 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
   // onAuthStateChange fires immediately with the current session,
   // and again after an OAuth redirect (Supabase parses the URL hash automatically).
   const { data: { subscription } } = supabase.auth.onAuthStateChange(
-    (_event, session) => {
+    (event, session) => {
       const user = session?.user ?? null;
       currentUser.set(user);
       authLoading.set(false);
@@ -106,6 +177,7 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
         authModalRequested.set(false);
         authPromptReason.set('default');
         onUserReady(user.id);
+        showPricingAfterSignup(event, user);
       }
     }
   );

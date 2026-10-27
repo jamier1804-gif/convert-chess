@@ -57,6 +57,9 @@ export interface CourseLevelListing {
   title: string;
   description: string;
   startFen: string;
+  // Number of playable examples in this lesson. A one-example lesson is
+  // completely free; longer lessons let free players try example one.
+  examples: number;
 }
 
 export interface Course {

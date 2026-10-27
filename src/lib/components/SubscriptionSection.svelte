@@ -103,7 +103,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every lesson, the endgames you let slip in your own games (rescanned every 3 days), and unlimited practice runs. Try Premium free for 7 days.
+        Unlock every lesson and unlimited practice runs. Try Premium free for 7 days.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
@@ -120,14 +120,14 @@
   .section-block {
     background: #0d0d0c;
     border: 1px solid #1e1e1c;
-    border-radius: 20px;
-    padding: 32px;
+    border-radius: 16px;
+    padding: 22px;
   }
   .section-head {
     display: flex;
     align-items: baseline;
     gap: 16px;
-    margin-bottom: 28px;
+    margin-bottom: 14px;
     flex-wrap: wrap;
   }
   .section-title {
@@ -145,7 +145,7 @@
   .sub-section { background: #0d100c; border-color: #1f261c; }
   .sub-pitch {
     color: #b0b0a8; font-size: 0.95rem; line-height: 1.6;
-    margin: 14px 0 18px;
+    margin: 8px 0 14px;
   }
   .sub-btn-primary {
     display: inline-block;

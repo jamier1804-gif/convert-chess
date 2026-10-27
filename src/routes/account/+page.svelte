@@ -8,10 +8,17 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
-  import { currentUser, authLoading, signOut } from '$lib/stores/auth';
+  import { currentUser, authLoading, sendPasswordReset, signOut } from '$lib/stores/auth';
   import { authedFetch } from '$lib/authedFetch';
   import { setAnalyticsConsent } from '$lib/consent';
   import '$lib/styles/theme.css';
+
+  let resetSent = false;
+  async function sendReset() {
+    if (!$currentUser?.email) return;
+    const { error } = await sendPasswordReset($currentUser.email);
+    resetSent = !error;
+  }
 
   let deleting = false;
   let deleteError = '';
@@ -32,7 +39,8 @@
         deleting = false;
         return;
       }
-      await signOut();
+      // The account is gone: nothing to save, and we clear and redirect below.
+      await signOut({ flush: false, redirectTo: null });
       // Account deletion should also remove this origin's locally stored
       // profile/progress, not leave a child's name or stats on a shared device.
       localStorage.clear();
@@ -85,8 +93,17 @@
         </div>
         <div class="row">
           <div class="row-label">Sign-in method</div>
-          <div class="row-value">{$currentUser.app_metadata?.provider === 'google' ? 'Google' : 'Magic link (email)'}</div>
+          <div class="row-value">{$currentUser.app_metadata?.provider === 'google' ? 'Google' : 'Email and password'}</div>
         </div>
+        {#if $currentUser.app_metadata?.provider !== 'google' && $currentUser.email}
+          <!-- Accounts made with the old email links have no password yet; this sets one. -->
+          <div class="row">
+            <div class="row-label">Password</div>
+            <div class="row-value">
+              {#if resetSent}Check your inbox for the link.{:else}<button class="text-action" on:click={sendReset}>Email me a link to set or change it</button>{/if}
+            </div>
+          </div>
+        {/if}
       </section>
 
       <section class="card">
@@ -120,6 +137,8 @@
 </div>
 
 <style>
+  .text-action { padding: 0; border: 0; background: none; color: #62db84; font: inherit; font-weight: 700; cursor: pointer; }
+  .text-action:hover { text-decoration: underline; }
   .page { min-height: 100vh; background: #050505; color: #e8e8e6; }
   .content {
     max-width: 720px;

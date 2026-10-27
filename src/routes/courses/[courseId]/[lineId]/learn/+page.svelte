@@ -19,6 +19,7 @@
   import { track } from '$lib/analytics';
   import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
+  import { showFeaturePaywall } from '$lib/stores/paywall';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { nextPremiumGain, type NextGain } from '$lib/journey/ratingResult';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
@@ -54,6 +55,7 @@
     metaDescription: string;
     guide: PublicLessonGuide | null;
     lucenaPracticeEnabled: boolean;
+    courseExampleCounts?: Record<string, number>;
   };
 
   const courseId = $page.params.courseId as string;
@@ -226,6 +228,10 @@
           // starting the lesson over.
           markExamplesDone(courseId, line.sequenceId, line.sequenceIndex);
           rememberCourseHref(`/courses/${courseId}/${line.sequenceId}/learn?example=${line.sequenceIndex + 1}`);
+          if (line.sequenceCount >= 5 && line.sequenceIndex % PART_SIZE === 0) {
+            celebrateLessonComplete();
+            track('lesson_part_completed', { courseId, lineId: line.sequenceId, part: line.sequenceIndex / PART_SIZE, parts: Math.ceil(line.sequenceCount / PART_SIZE) });
+          }
           void resetPanelScroll();
           return;
         }
@@ -529,10 +535,34 @@
   $: journeyLessonIndex = journeySkill
     ? Math.max(0, journeySkill.skill.lessons.findIndex((ref) => ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)))
     : 0;
-  // The Learn card counts this lesson's examples, not the skill's lessons.
+  // Long lessons are played in parts of PART_SIZE examples, each ending on a
+  // checkpoint with a clean place to stop: a 9-example lesson in one sitting
+  // is what most players abandoned. Short lessons stay one part.
+  const PART_SIZE = 3;
+  $: partCount = (line?.sequenceCount ?? 1) >= 5 ? Math.ceil((line?.sequenceCount ?? 1) / PART_SIZE) : 1;
+  $: partIndex = Math.ceil((line?.sequenceIndex ?? 1) / PART_SIZE);
+  $: atCheckpoint = phase === 'example-complete' && partCount > 1 && (line?.sequenceIndex ?? 0) % PART_SIZE === 0;
+  $: resumeNextHref = line?.sequenceId && line.sequenceIndex ? `/courses/${courseId}/${line.sequenceId}/learn?example=${line.sequenceIndex + 1}` : journeyHref;
+
+  // This lesson's examples done so far.
   $: examplesDoneHere = phase === 'complete' || (line && readLineProgress(courseId, line.sequenceId ?? lineId).learnCompletedAt)
     ? (line?.sequenceCount ?? 1)
     : Math.max(0, (line?.sequenceIndex ?? 1) - 1 + (phase === 'example-complete' || phase === 'preview-end' ? 1 : 0));
+  // The Learn card counts every example in the course (all its lessons),
+  // the same total the course card on the Courses page shows.
+  $: courseExamples = (() => {
+    const here = `${courseId}.${line?.sequenceId ?? lineId}`;
+    let done = 0;
+    let total = 0;
+    for (const [key, count] of Object.entries(data.courseExampleCounts ?? {})) {
+      total += count;
+      if (key === here) { done += Math.min(count, examplesDoneHere); continue; }
+      const [refCourse, refLesson] = key.split('.');
+      const progress = readLineProgress(refCourse, refLesson);
+      done += progress.learnCompletedAt ? count : Math.min(count, progress.examplesDone ?? 0);
+    }
+    return total ? { done, total } : { done: examplesDoneHere, total: line?.sequenceCount ?? 1 };
+  })();
   $: skillLessonsDone = journeySkill
     ? journeySkill.skill.lessons.filter((ref) => (phase === 'complete' && ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || !!readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt).length
     : 0;
@@ -544,7 +574,9 @@
   $: showTrackCrumb = data.trackTitle.trim().toLowerCase() !== data.course.title.trim().toLowerCase();
   // Where this screen sits: an example within a multi-position lesson, or a
   // lesson within its skill. Nothing when it is the only one.
-  $: lessonPositionLabel = line?.sequenceCount && line.sequenceCount > 1
+  $: lessonPositionLabel = line?.sequenceCount && line.sequenceCount > 1 && partCount > 1
+    ? `Part ${partIndex} of ${partCount} · example ${(((line.sequenceIndex ?? 1) - 1) % PART_SIZE) + 1} of ${Math.min(PART_SIZE, line.sequenceCount - (partIndex - 1) * PART_SIZE)}`
+    : line?.sequenceCount && line.sequenceCount > 1
     ? `Example ${line.sequenceIndex} of ${line.sequenceCount}`
     : journeySkill && journeySkill.skill.lessons.length > 1
       ? `Lesson ${journeyLessonIndex + 1} of ${journeySkill.skill.lessons.length}`
@@ -870,7 +902,7 @@
             <ul>{#each data.guide.keyIdeas as idea}<li>{idea}</li>{/each}</ul>
           </div>
         {/if}
-        <p>This interactive lesson and its practice are included with Premium. Monthly plans start at {PRICE_DISPLAY[pricingVariant()].monthly.amount}/month, with a 7-day free trial. Card required.</p>
+        <p>This interactive lesson and its practice are included with Premium. Premium is {PRICE_DISPLAY[pricingVariant()].yearly.amount}/year, with a 7-day free trial. Card required.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Start my 7-day free trial →</a>
         <p class="trial-disclosure">No payment today. Cancel anytime before the trial ends.</p>
         <a class="empty-secondary" href="/" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
@@ -967,20 +999,34 @@
           </div>
           <div class="lesson-footer-actions stacked">
             <p class="preview-note">That was the free preview. {previewTotal - 1} more examples finish this technique.</p>
-            <a class="btn btn-primary" href={`/pricing?from=lesson_preview&skill=${encodeURIComponent(journeySkill?.skill.name ?? data.course.title)}`} on:click={() => { countStep('lesson_preview_paywall_clicked'); track('lesson_preview_paywall_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); }}>Unlock the other {previewTotal - 1} · 7 days free →</a>
+            <button class="btn btn-primary" type="button" on:click={() => { countStep('lesson_preview_paywall_clicked'); track('lesson_preview_paywall_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); showFeaturePaywall('premium_lesson'); }}>Continue →</button>
             <a class="preview-back" href={journeyHref}>Back to free lessons</a>
           </div>
         {:else if phase === 'example-complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
+              {#if atCheckpoint}
+                <span class="bubble-checkpoint">Part {partIndex} of {partCount} done</span>
+              {/if}
               <strong>Example {line?.sequenceIndex} of {line?.sequenceCount} complete</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}
+              {#if atCheckpoint}
+                <p class="part-note">Good place for a break. Your place is saved, so you can pick up at part {partIndex + 1} any time.</p>
+              {/if}
             </div>
           </div>
-          <div class="lesson-footer-actions">
-            <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
+          <div class="lesson-footer-actions" class:stacked={atCheckpoint}>
+            <button class="btn btn-primary" on:click={continueSequence}>{atCheckpoint ? `Start part ${partIndex + 1} →` : 'Continue →'}</button>
+            {#if atCheckpoint}
+              {#if !$authLoading && !$currentUser && !$isGuest}
+                <!-- A finished part is a win: the moment to offer saving it. -->
+                <button class="btn btn-ghost" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_part' }); setAuthReturnPath(resumeNextHref); showSignInModal('lesson-save'); }}>Save my progress, free</button>
+              {:else}
+                <a class="btn btn-ghost" href={journeyHref}>Take a break</a>
+              {/if}
+            {/if}
           </div>
         {:else if phase === 'complete'}
           <div class="coach-row" role="status">
@@ -1065,7 +1111,7 @@
         {#if journeySkill && !trainingModeChosen && phase !== 'complete'}
           <div class="mode-stack" aria-label="Training modes">
             <div class="mode-card active" aria-current="page">
-              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{examplesDoneHere}/{line?.sequenceCount ?? 1}</b>
+              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{courseExamples.done}/{courseExamples.total}</b>
             </div>
             <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
               <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Test yourself first</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
@@ -1188,6 +1234,7 @@
   .lesson-footer-actions { display: flex; gap: 8px; }
   .lesson-footer-actions .btn { flex: 1; }
   .lesson-footer-actions.stacked { flex-direction: column; align-items: stretch; }
+  .part-note { color: #a8c9a9 !important; font-size: .9rem !important; }
   .preview-note { margin: 0; color: #d1cdc5; font-size: .86rem; font-weight: 700; text-align: center; }
   .preview-back { align-self: center; padding: 4px; color: #8f8b84; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1204,7 +1251,7 @@
   .mode-stack{display:flex;flex-direction:column;gap:7px}
   .mode-card{display:grid;width:100%;min-height:76px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid #34332f;border-radius:12px;background:#201f1b;color:#d7d4cd;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
   .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;box-shadow:0 0 0 1px rgba(68,204,68,.25),0 8px 24px rgba(68,204,68,.14);cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:10px;background:rgba(0,0,0,.28)}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}
-  .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:42px;height:38px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #3d3b36;border-radius:9px;background:#1c1b18;color:#b9b6af;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#66625a;color:#fff}.utility-bar button:disabled{opacity:.32;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
+  .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:46px;height:40px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #57534b;border-radius:9px;background:#24221e;color:#ece9e2;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#8a857b;background:#2d2b26;color:#fff}.utility-bar button:disabled{opacity:.45;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {
     .page {
@@ -1386,9 +1433,10 @@
     .arena-panel-active .mode-stack,
     .arena-panel-active .utility-bar,
     .arena-panel-active .lesson-footer-actions { flex: none; }
-    /* Like chessreps: the bubble fills the panel's free height, then scrolls. */
-    .arena-panel-active .coach-row { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
-    .arena-panel-active .coach-bubble-wrap { position: relative; display: flex; min-height: 0; height: 100%; }
+    /* The bubble is as tall as its words (no empty box), and only scrolls
+       once they outgrow the panel's free height. */
+    .arena-panel-active .coach-row { display: flex; flex: 0 1 auto; min-height: 0; }
+    .arena-panel-active .coach-bubble-wrap { position: relative; display: flex; min-height: 0; max-height: 100%; }
     .arena-panel-active .coach-bubble-wrap .bubble { min-height: 0; width: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
     .coach-scroll-cue {
       position: absolute; z-index: 2; left: 1px; right: 1px; bottom: 1px;

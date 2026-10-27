@@ -71,7 +71,7 @@ describe('summarizeRatingTest', () => {
     expect(perfect.correctionLabel).toBeNull();
   });
 
-  it('recommends the exact biggest gap even when its personalized sample is normally Premium', () => {
+  it('recommends the exact biggest gap through its free first example', () => {
     const summary = summarizeRatingTest({
       positions: [{ skillId: 'pawn-race' }],
       results: [fail],
@@ -80,10 +80,10 @@ describe('summarizeRatingTest', () => {
     expect(summary.recommendedTier?.id).toBe(1200);
     expect(summary.recommendedSkill?.id).toBe('pawn-race');
     expect(summary.recommendedHref).toBe('/courses/pawn-endgame-fundamentals/pawn-race-1/learn');
-    expect(summary.recommendedIsFree).toBe(false);
+    expect(summary.recommendedIsFree).toBe(true);
   });
 
-  it('recommends the missed skill itself when its lesson is free', () => {
+  it('recommends the missed skill itself through its free first example', () => {
     const summary = summarizeRatingTest({
       positions: [{ skillId: 'opposition' }],
       results: [fail],
@@ -151,12 +151,13 @@ describe('premiumGapNames', () => {
   const ev = (skillId: string, positionId: string, passed: boolean, source = 'rating', at = '2026-10-24T10:00:00Z') => ({ skillId, positionId, passed, at, source });
 
   it('lists missed rating-test techniques whose lesson is Premium, most-missed first', () => {
-    // queen-mate and philidor are free lessons; ladder-mates and pawn-race are Premium.
+    // The one-example ladder lesson is fully free; the longer lessons have
+    // free previews but require Premium to finish.
     const names = premiumGapNames([
       ev('ladder-mates', 'a', false), ev('ladder-mates', 'b', false),
       ev('pawn-race', 'c', false), ev('queen-mate', 'd', false), ev('philidor', 'e', false),
     ]);
-    expect(names).toEqual(['The Ladder Mate', 'Pawn Races']);
+    expect(names).toEqual(['Pawn Races', 'The Philidor Defence']);
   });
 
   it('ignores practice results, solved positions and positions solved later', () => {
@@ -184,7 +185,7 @@ describe('nextGain / gainFor', () => {
   it('suggests the biggest missed gain, never an excluded or passed technique', () => {
     const next = nextGain(inputs, [], later)!;
     expect(next.skillId).toBe('philidor');
-    expect(next.free).toBe(true);
+    expect(next.free).toBe(false);
     expect(next.href).toContain('/learn');
     expect(nextGain(inputs, ['philidor', 'square'], later)).toBeNull(); // queen-mate was solved
   });
@@ -228,10 +229,10 @@ describe('eloPath', () => {
     for (const step of path) expect(step.gain).toBeGreaterThanOrEqual(10);
   });
 
-  it('flags each step free or Premium by its lesson', () => {
+  it('lets every path step open through its free first example', () => {
     for (const step of eloPath(inputs, ['philidor', 'square', 'lucena'], 3, later)) {
-      const [, courseId, lessonId] = step.href.match(/^\/courses\/([^/]+)\/([^/]+)\/learn$/)!;
-      expect(step.free).toBe(isFreeLessonRef(courseId, lessonId));
+      expect(step.href).toMatch(/^\/courses\/[^/]+\/[^/]+\/learn$/);
+      expect(step.free).toBe(true);
     }
   });
 });

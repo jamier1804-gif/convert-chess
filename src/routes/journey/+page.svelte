@@ -1,24 +1,24 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import { afterNavigate, goto } from '$app/navigation';
+  import { afterNavigate } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { currentUser, authLoading, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { authedFetch } from '$lib/authedFetch';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
-  import { autoRescan } from '$lib/myGames/client';
   import { readCompletedLessonKeys, readExamplesInProgress, readResumeHref } from '$lib/courses/progress';
   import { loadJourneyProfile, readLocalProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { buildJourney, journeyTotals, lessonKeyFromHref, type ExamRecord, type Journey, type JourneyChapter, type JourneySkill } from '$lib/journey/journey';
   import { combinedTestRating, estimateEndgameElo, estimateHistory, historyChange, type RatingTestResult } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
+  import { celebrateLessonComplete } from '$lib/confetti';
   import { isPathView } from '$lib/journey/pathView';
   import { eloPath, summarizeRatingTest, type PathStep } from '$lib/journey/ratingResult';
   import { tierForElo } from '$lib/journey/rating';
@@ -45,17 +45,8 @@
   let serverPartial = false;
   let profileLoaded = false;
   let loadedFor: string | null | undefined = undefined;
-  let selectedLevel: number | null = null;
-  let tierTabs: HTMLElement | null = null;
-  let showTierHint = false;
-  let tierTouchStartX: number | null = null;
-  let canScrollTierLeft = false;
-  let canScrollTierRight = true;
-  let lastCenteredTier: number | null = null;
   let pathView = false;
   let landed = false;
-  let scanUsername = '';
-  let scanPlatform: 'lichess' | 'chesscom' = 'lichess';
 
   // The rating test's result, overlaid on load when the URL carries
   // ?result=<examId> (the rating test redirects here when it finishes).
@@ -73,7 +64,6 @@
   let correctionResults: (ExamPositionResult | null)[] = [];
   let correctionOutcome: 'solved' | 'missed' | null = null;
 
-  const TIER_HINT_KEY = 'cc-tier-swipe-hint-seen';
   // One tab per tier with lessons, including Expert Technique (2000+), so
   // lesson pages' /#chapter-2000 links land on it.
   const TIERS = [
@@ -142,42 +132,60 @@
   }
 
   $: hasPremium = $isPremium;
-  // Premium: keep their own-game positions fresh. Does nothing until the last
-  // scan is AUTO_RESCAN_DAYS old; runs on their device, in the background.
-  let rescanStarted = false;
-  $: if (!rescanStarted && $currentUser && hasPremium) { rescanStarted = true; void autoRescan(); }
-  $: canOpenLesson = (key: string) => hasPremium || !!data.lessonInfo[key]?.isFree;
+  // Every published lesson is openable: single-example lessons are free in
+  // full, and longer lessons serve example one before showing the paywall.
+  $: canOpenLesson = (key: string) => hasPremium || (data.lessonInfo[key]?.examples ?? 0) > 0;
   let journey: Journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel });
   $: journey = buildJourney({ completedLessons: completed, resumeHref, evidence, exams, focusLevel, canOpenLesson });
   // Where the player actually is: the level of their next step. Tabs follow it
   // as progress loads, until the player picks a tab themselves.
   $: currentLevel = Math.max(1000, Math.min(journey.next.kind === 'graduated' ? journey.focusLevel : journey.next.levelId, 2000));
-  let pickedTier = false;
-  $: if (!pickedTier) selectedLevel = currentLevel;
-  $: selectedChapter = journey.chapters.find((chapter) => chapter.level.id === selectedLevel) ?? null;
-  // In path view every tier with content shows at once, in TIERS order; everyone
-  // else still sees only their selected tab's chapter.
-  $: shownChapters = pathView
-    ? TIERS.map((tier) => journey.chapters.find((chapter) => chapter.level.id === tier.id)).filter(
-        (chapter): chapter is JourneyChapter => !!chapter && chapter.hasContent,
-      )
-    : selectedChapter?.hasContent
-      ? [selectedChapter]
-      : [];
+  // The homepage is the complete library. Elo headings provide the structure;
+  // no second level-filter bar is needed above them.
+  $: shownChapters = TIERS.map((tier) => journey.chapters.find((chapter) => chapter.level.id === tier.id)).filter(
+    (chapter): chapter is JourneyChapter => !!chapter && chapter.hasContent,
+  );
   $: recommendedSkillId = resultSummary?.recommendedSkill?.id ?? ('skillId' in journey.next ? journey.next.skillId : null);
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
   $: totals = journeyTotals(journey);
+  // Library totals: every Learn example counts as one lesson, and every
+  // Mastery Test position as one mastered (3 per course).
+  $: allCourses = journey.chapters.flatMap((chapter) => chapter.skills);
+  $: libraryLearned = allCourses.reduce((sum, skill) => {
+    const learned = examplesLearned(skill);
+    return { done: sum.done + learned.done, total: sum.total + learned.total };
+  }, { done: 0, total: 0 });
+  $: libraryMastered = { done: allCourses.reduce((sum, skill) => sum + masteredPositions(skill), 0), total: allCourses.length * 3 };
   // Estimated endgame Elo from graded positions and challenges, falling back
   // to the onboarding rating as a first guess. Only trusted once both the
   // server results and the profile have loaded, so it never flashes a guess.
   $: progressReady = serverLoaded && profileLoaded;
   $: estimate = estimateEndgameElo({ evidence, exams, tests, ratingValue });
-  // The history comes from server-graded positions, so it matches on every device.
   $: eloHistory = progressReady ? estimateHistory({ evidence, exams, tests, ratingValue }) : [];
   $: estimateChange = historyChange(eloHistory);
   // The navbar's estimate on other pages reads the latest one from here.
   $: if (progressReady && estimate) recordEstimate(estimate.elo);
+
+  // Crossing into a new 200-point tier is a moment: say so once. The first
+  // tier we ever see is stored silently, so only real climbs celebrate.
+  const TIER_KEY = 'cc-tier-celebrated';
+  let tierUp: number | null = null;
+  let tierChecked = false;
+  $: if (!tierChecked && progressReady && estimate && !estimate.fromRating) {
+    tierChecked = true;
+    const reached = [2000, 1800, 1600, 1400, 1200, 1000].find((t) => estimate!.elo >= t) ?? null;
+    let seen: number | null = null;
+    try { seen = Number(localStorage.getItem(TIER_KEY)) || null; } catch { /* no storage */ }
+    if (reached !== null && seen !== null && reached > seen) {
+      tierUp = reached;
+      celebrateLessonComplete();
+      track('tier_reached', { tier: reached, from: seen });
+    }
+    if (reached !== null && (seen === null || reached > seen)) {
+      try { localStorage.setItem(TIER_KEY, String(reached)); } catch { /* no storage */ }
+    }
+  }
 
   function describeNext(j: Journey): { title: string; level: string; href: string; boss: boolean; review: boolean } | null {
     const next = j.next;
@@ -222,13 +230,9 @@
     track('result_card_shown', { rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
-  // The dashboard's "Up next" agrees with the card: the same diagnosed
-  // lesson and result-based sample access, so closing the card cannot send
-  // the player somewhere unrelated or into a surprise paywall.
   $: upNext = resultSummary
     ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultLessonHref, boss: false, review: false }
     : describeNext(journey);
-
   async function loadResult(examId: string) {
     resultExamId = examId;
     resultCardTracked = false;
@@ -275,9 +279,7 @@
     postCloseAwaitingEngagement = true;
     removeResultParam();
     if (tier) {
-      pickedTier = true;
-      selectedLevel = tier.id;
-      void tick().then(() => document.querySelector('.tier-picker')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      void tick().then(() => document.getElementById(`chapter-${tier.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     }
   }
 
@@ -301,21 +303,12 @@
     track('result_path_offer_clicked', { rating: resultRating, steps: resultPath.length, gain: resultPath.reduce((sum, step) => sum + step.gain, 0) });
   }
 
-  // Ask at peak intent: save the result now, then return to scan their games.
+  // Ask at peak intent: save the result now.
   function saveRatingResult() {
     countStep('rating_test_save_clicked');
     track('rating_test_save_clicked', { rating: resultRating, source: 'result_card' });
-    setAuthReturnPath('/scan');
     closeResultCard();
     showSignInModal('rating-save');
-  }
-
-  async function startHomepageScan() {
-    const username = scanUsername.trim();
-    if (!username) return;
-    countStep('homepage_scan_clicked');
-    track('homepage_scan_clicked', { platform: scanPlatform });
-    await goto(`/scan?username=${encodeURIComponent(username)}&platform=${scanPlatform}`);
   }
 
   async function startCorrection() {
@@ -369,54 +362,6 @@
     countStep('result_card_post_close_engaged');
   }
 
-  // Reactive so the tabs update when progress finishes loading: a plain
-  // function the template calls doesn't re-run when `journey` changes.
-  $: tierCleared = (id: number) => !!journey.chapters.find((chapter) => chapter.level.id === id)?.cleared;
-
-  // The level after the one shown, if it has lessons.
-  $: nextTier = TIERS.slice(TIERS.findIndex((tier) => tier.id === selectedLevel) + 1)
-    .find((tier) => journey.chapters.find((chapter) => chapter.level.id === tier.id)?.hasContent) ?? null;
-
-  function selectTier(id: number) {
-    pickedTier = true;
-    selectedLevel = id;
-    history.replaceState(null, '', `#chapter-${id}`);
-    track('journey_level_jump', { level: id });
-    if (pathView) document.getElementById(`chapter-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  function updateTierScrollEdges() {
-    if (!tierTabs) return;
-    canScrollTierLeft = tierTabs.scrollLeft > 4;
-    canScrollTierRight = tierTabs.scrollLeft + tierTabs.clientWidth < tierTabs.scrollWidth - 4;
-  }
-
-  function centerSelectedTier(behavior: ScrollBehavior = 'smooth') {
-    if (!tierTabs || selectedLevel === null) return;
-    tierTabs.querySelector<HTMLElement>(`[data-tier="${selectedLevel}"]`)?.scrollIntoView({ behavior, block: 'nearest', inline: 'center' });
-    window.setTimeout(updateTierScrollEdges, behavior === 'smooth' ? 350 : 0);
-  }
-
-  function dismissTierHint() {
-    if (!showTierHint) return;
-    showTierHint = false;
-    localStorage.setItem(TIER_HINT_KEY, '1');
-  }
-
-  function beginTierSwipe(event: TouchEvent) {
-    tierTouchStartX = event.touches[0]?.clientX ?? null;
-  }
-
-  function continueTierSwipe(event: TouchEvent) {
-    const currentX = event.touches[0]?.clientX;
-    if (tierTouchStartX !== null && currentX !== undefined && Math.abs(currentX - tierTouchStartX) > 8) dismissTierHint();
-  }
-
-  $: if (tierTabs && selectedLevel !== null && selectedLevel !== lastCenteredTier) {
-    lastCenteredTier = selectedLevel;
-    void tick().then(() => centerSelectedTier(pickedTier ? 'smooth' : 'auto'));
-  }
-
   // Path view lands the player on their own tier (or the hash tier, if given)
   // once progress has loaded, so the panel above can't push it out of place.
   // A slow server still lands them after a short wait.
@@ -432,18 +377,6 @@
     syncResultParam();
   });
 
-  // In path view the sticky tier bar follows the tier being read.
-  function spyTiers() {
-    if (!pathView || !landed) return;
-    const line = 140;
-    let inView: number | null = null;
-    for (const tier of TIERS) {
-      const top = document.getElementById(`chapter-${tier.id}`)?.getBoundingClientRect().top;
-      if (top !== undefined && top <= line) inView = tier.id;
-    }
-    if (inView !== null && inView !== selectedLevel) { pickedTier = true; selectedLevel = inView; }
-  }
-
   async function landInPathView() {
     await tick();
     const hash = Number(location.hash.match(/chapter-(\d+)/)?.[1]);
@@ -454,12 +387,6 @@
 
   /** Every lesson in the skill finished; what's left is proving it. */
   const lessonsComplete = (skill: JourneySkill) => skill.status.lessonsTotal > 0 && skill.status.lessonsDone >= skill.status.lessonsTotal;
-
-  /** Skills in a tier that are fully finished (lessons and Mastery Test), for the tier tabs. */
-  $: tierProgress = (id: number) => {
-    const skills = journey.chapters.find((c) => c.level.id === id)?.skills ?? [];
-    return { done: skills.filter((skill) => isMastered(skill)).length, total: skills.length };
-  };
 
   /** The lesson this card opens, and how far through its examples the player is. */
   function openLessonProgress(skill: JourneySkill): { done: number; total: number } | null {
@@ -475,16 +402,7 @@
     return !!lesson && (data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`]?.examples ?? 0) > 1;
   }
 
-  /** Premium-only for this player, but with a free first example. */
-  function isPreview(skill: JourneySkill) {
-    return skill.premiumOnly && $tierState.loaded && !hasPremium && hasPreview(skill);
-  }
-
   function actionFor(skill: JourneySkill) {
-    if (isPreview(skill)) {
-      const progress = openLessonProgress(skill);
-      return progress ? `Example ${progress.done + 1} of ${progress.total} · Premium →` : 'Try the first example free →';
-    }
     if (isProGate(skill)) return 'Unlock with Premium →';
     const progress = openLessonProgress(skill);
     if (progress && !isMastered(skill)) return `Continue · example ${progress.done + 1} of ${progress.total} →`;
@@ -516,22 +434,28 @@
   }
 
   const masteredPositions = (skill: JourneySkill) => isMastered(skill) ? 3 : Math.min(3, skill.status.distinctSolved);
-  // Two-colour bar: green is lessons finished (full once the course is
-  // completed); orange, drawn over it, is Mastery Test progress, so a
-  // mastered course is a full orange bar.
-  const lessonWidth = (skill: JourneySkill) => isMastered(skill) || lessonsComplete(skill)
+  /** Learn examples across every lesson in the course: done / total. */
+  function examplesLearned(skill: JourneySkill): { done: number; total: number } {
+    let done = 0;
+    let total = 0;
+    for (const lesson of skill.lessons) {
+      const key = `${lesson.courseId}.${lesson.lessonId}`;
+      const count = Math.max(1, data.lessonInfo[key]?.examples ?? 1);
+      total += count;
+      done += lesson.done || isMastered(skill) ? count : Math.min(count, examplesInProgress[key] ?? 0);
+    }
+    return { done, total };
+  }
+  // One bar for the whole course: the lessons fill the first half, the
+  // 3 Mastery Test positions the second. Labelled above, so no legend.
+  const courseWidth = (skill: JourneySkill) => isMastered(skill)
     ? 100
-    : Math.round((skill.status.lessonsDone / Math.max(1, skill.status.lessonsTotal)) * 100);
-  const practiceWidth = (skill: JourneySkill) => isMastered(skill) ? 100 : Math.round((masteredPositions(skill) / 3) * 100);
-
+    : Math.round(50 * (examplesLearned(skill).done / Math.max(1, examplesLearned(skill).total)) + 50 * (masteredPositions(skill) / 3));
   onMount(() => {
     readLocal();
     pathView = isPathView(location.search);
     syncResultParam();
     const landTimer = window.setTimeout(() => { landTimeout = true; }, 1500);
-    showTierHint = localStorage.getItem(TIER_HINT_KEY) !== '1';
-    const hash = Number(location.hash.match(/chapter-(\d+)/)?.[1]);
-    if (TIERS.some((tier) => tier.id === hash)) { pickedTier = true; selectedLevel = hash; }
     const resync = () => readLocal();
     const pagehide = () => abandonResultCard();
     const click = (event: MouseEvent) => trackPostCloseEngagement(event);
@@ -550,8 +474,7 @@
   });
 </script>
 
-<svelte:window on:scroll|passive={spyTiers} />
-<svelte:head><title>ConvertChess — find the endgames you threw away</title><meta name="description" content="Scan your Lichess or Chess.com games, find the endgames that slipped, and train the positions you actually reached." /></svelte:head>
+<svelte:head><title>Chess Endgame Courses — ConvertChess</title><meta name="description" content="Master chess endgames with 19 interactive courses across six levels, from essential checkmates to expert technique." /></svelte:head>
 
 {#if showResultCard && resultSummary}
   <ResultCard
@@ -560,9 +483,6 @@
     total={resultSummary.total}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     lessonHref={resultLessonHref}
-    canRetry={resultSummary.correctionIndex !== null}
-    retrying={correctionStarting}
-    retryError={correctionError}
     {correctionOutcome}
     on:close={closeResultCard}
     on:lessonclick={clickResultLesson}
@@ -595,76 +515,68 @@
 <Navbar showStreakAndProfile={true} sticky />
 
 <main class="journey">
-  <!-- Everyone sees what the site is; returning players also get their next step. -->
+  <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
-    <span class="hero-eyebrow">Master chess endgames</span>
-    <h1>Find the endgames you threw away</h1>
-    <p>Enter your Lichess or Chess.com username. We’ll find the winning and drawable endgames that slipped, then show you the move that changed them.</p>
-    <form class="scan-hero" on:submit|preventDefault={startHomepageScan}>
-      <div class="scan-sites" role="radiogroup" aria-label="Chess site">
-        <button type="button" role="radio" aria-checked={scanPlatform === 'lichess'} class:on={scanPlatform === 'lichess'} on:click={() => (scanPlatform = 'lichess')}>Lichess</button>
-        <button type="button" role="radio" aria-checked={scanPlatform === 'chesscom'} class:on={scanPlatform === 'chesscom'} on:click={() => (scanPlatform = 'chesscom')}>Chess.com</button>
-      </div>
-      <div class="scan-row">
-        <input bind:value={scanUsername} aria-label="Your chess username" placeholder="Your username" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        <button type="submit" disabled={!scanUsername.trim()}>Scan my games →</button>
-      </div>
-      <small>Free · No sign-up · Public games only, never your password</small>
-    </form>
-    <a class="rating-alt" href="/rating-test">No games online? Take the 5-minute rating test →</a>
+    <h1>Master chess endgames</h1>
+    <p>A clear course path from essential checkmates to expert technique.</p>
   </header>
 
-  <!-- Everyone sees the same dashboard: new visitors get "Not rated yet"
-       with the rating test as its main button. -->
-  <EndgameProgress {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
+  {#if tierUp}
+    <div class="moment tier-up" role="status">
+      <span class="moment-icon" aria-hidden="true">🏆</span>
+      <span><strong>You've reached {tierUp === 2000 ? '2000+' : tierUp} endgame Elo.</strong> A new tier. The {tierUp === 2000 ? '2000+' : tierUp} courses are your level now.</span>
+      <button type="button" class="moment-close" aria-label="Dismiss" on:click={() => { tierUp = null; }}>×</button>
+    </div>
+  {/if}
 
-  <div class="tier-picker" class:path={pathView} class:canScrollTierLeft class:canScrollTierRight>
-    {#if showTierHint}<p class="tier-swipe-hint"><span>Tap a tier</span><i aria-hidden="true">·</i> Swipe to explore <b aria-hidden="true">→</b></p>{/if}
-    <nav bind:this={tierTabs} class="tier-tabs" id={pathView ? undefined : `chapter-${selectedLevel}`} aria-label="Endgame Elo tiers" on:scroll={updateTierScrollEdges} on:touchstart={beginTierSwipe} on:touchmove={continueTierSwipe}>
-      {#each TIERS as tier, index (tier.id)}
-        {@const cleared = tierCleared(tier.id)}
-        {#if index > 0}<span class="rung" class:lit={tierCleared(TIERS[index - 1].id)} aria-hidden="true"></span>{/if}
-        {@const progress = tierProgress(tier.id)}
-        <button type="button" data-tier={tier.id} class:selected={tier.id === selectedLevel} class:cleared aria-pressed={tier.id === selectedLevel} on:click={() => selectTier(tier.id)}>
-          {#if cleared}<Icon name="check" size={13} tone="inherit" glow={false} label="Cleared" />{:else if tier.id === currentLevel}<span class="focus-dot" title="You are here"></span>{/if}
-          {tier.label}
-          {#if !cleared && progress.done > 0}<span class="tier-count" aria-label={`${progress.done} of ${progress.total} done`}>{progress.done}/{progress.total}</span>{:else if !cleared && progress.total}<span class="tier-courses">{progress.total} {progress.total === 1 ? 'course' : 'courses'}</span>{/if}
-        </button>
-      {/each}
-    </nav>
+  <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
+  <div class="elo-test-action">
+    <a class="hero-level-test" href="/rating-test">Take the endgame Elo test →</a>
+    {#if estimate}
+      <a class="my-level-link" href={`#chapter-${currentLevel}`}>Go to my {currentLevel === 2000 ? '2000+' : currentLevel} Elo courses ↓</a>
+    {:else if progressReady}
+      <!-- First visit: a lighter first taste than a 10-position test. -->
+      <a class="my-level-link" href="/safe-or-blunder" on:click={() => track('first_taste_clicked', { mode: 'safe-or-blunder', source: 'home' })}>Or play Safe or Blunder, no sign-up →</a>
+    {/if}
   </div>
 
+  <section class="catalog-intro" id="course-library" aria-labelledby="catalog-title">
+    <div>
+      <h2 id="catalog-title">Endgame course library</h2>
+    </div>
+    <div class="catalog-progress" aria-label="Library progress">
+      <span><Icon name="book" size={15} /><strong>{libraryLearned.done}/{libraryLearned.total}</strong> lessons learned</span>
+      <span><Icon name="badge" size={15} /><strong>{libraryMastered.done}/{libraryMastered.total}</strong> mastered</span>
+    </div>
+  </section>
 
   {#each shownChapters as chapter (chapter.level.id)}
-    <div class="tier-block" class:path={pathView} class:here={pathView && chapter.level.id === currentLevel} id={pathView ? `chapter-${chapter.level.id}` : undefined}>
-      {#if pathView}<h2 class="tier-head"><span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span> <small>{chapter.level.name}</small>{#if chapter.level.id === currentLevel}<em class="here-pill">You're here</em>{/if}</h2>{/if}
+    <div class="tier-block path" class:here={hasProgress && chapter.level.id === currentLevel} id={`chapter-${chapter.level.id}`}>
+      <h2 class="tier-head"><span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span> <small>{chapter.level.name}</small>{#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">Your level</em>{/if}<b>{chapter.skills.length} {chapter.skills.length === 1 ? 'course' : 'courses'}</b></h2>
       <section class="lesson-grid" aria-label={`${chapter.level.name} lessons`}>
         {#each chapter.skills as skill (skill.id)}
           {@const info = lessonInfo(skill)}
+          {@const learned = examplesLearned(skill)}
           {@const mastered = isMastered(skill)}
           {@const reviewDue = skill.status.state === 'needs_review'}
           {@const current = !mastered && skill.id === recommendedSkillId}
-          <a class="lesson-card" class:mastered class:review-due={reviewDue} class:current class:pro-card={isProGate(skill)} href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
+          <a class="lesson-card" class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
             <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}</span>
             <span class="lesson-info">
               <span class="lesson-title-row">
                 <strong>{skill.name}</strong>
                 <span class="badges">
-                  {#if reviewDue}<em class="review-badge"><Icon name="flame" size={12} />Review due</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge">Practice left</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />Up next</em>{/if}
-                  {#if isProGate(skill) || isPreview(skill)}<em class="pro">Premium</em>{/if}
+                  {#if reviewDue}<em class="review-badge"><Icon name="book" size={12} />Review</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge"><Icon name="target" size={12} />Practice</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />{progressReady && !estimate ? 'Start here' : 'Up next'}</em>{/if}
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
-              <span class="smooth-track" role="img" aria-label={`Lessons ${skill.status.lessonsDone} of ${skill.status.lessonsTotal}; Mastery Test ${masteredPositions(skill)} of 3`}><i class:complete={mastered} class="progress-fill" style:width={`${lessonWidth(skill)}%`}></i><i class="practice-fill" style:width={`${practiceWidth(skill)}%`}></i></span>
+              <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery Test <b>{masteredPositions(skill)}/3</b></span></span>
+              <span class="smooth-track" role="img" aria-label={`Examples ${learned.done} of ${learned.total}; Mastery Test ${masteredPositions(skill)} of 3`}><i class:complete={mastered} class="progress-fill" style:width={`${courseWidth(skill)}%`}></i></span>
               <span class="card-action">{actionFor(skill)}</span>
             </span>
           </a>
         {/each}
       </section>
-      {#if !pathView && nextTier}
-        <!-- The cards above are one level; say so, and make the next one a click away. -->
-        <button type="button" class="next-tier" on:click={() => { selectTier(nextTier.id); tierTabs?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }}>Next: {nextTier.label} lessons&nbsp;→</button>
-      {/if}
     </div>
   {:else}
     {#if !pathView}<section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>{/if}
@@ -682,54 +594,34 @@
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
-  .journey{width:min(1152px,calc(100% - 48px));margin:0 auto;padding:46px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .hero{max-width:850px;margin:0 auto 30px;text-align:center}.hero h1{margin:6px 0 0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03}.hero p{margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55}
-  .hero p{max-width:640px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2rem,4vw,2.7rem)}
-  .hero-eyebrow{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-  .scan-hero{box-sizing:border-box;width:min(100%,680px);margin:22px auto 0;padding:14px;border:1px solid #34332e;border-radius:16px;background:#141310}
-  .scan-sites{display:flex;gap:6px;margin-bottom:8px}.scan-sites button{padding:6px 10px;border:1px solid #39372f;border-radius:8px;background:#1d1c19;color:#96928a;font:inherit;font-size:.78rem;font-weight:850;cursor:pointer}.scan-sites button.on{border-color:#62db84;background:rgba(98,219,132,.12);color:#72e992}
-  .scan-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.scan-row input{box-sizing:border-box;min-width:0;padding:13px 14px;border:1px solid #403d35;border-radius:11px;background:#0f0e0c;color:#eeeae3;font:inherit}.scan-row input:focus{outline:2px solid #62db84;outline-offset:1px}.scan-row button{padding:13px 18px;border:0;border-radius:11px;background:#62db84;color:#07150a;font:inherit;font-weight:900;cursor:pointer}.scan-row button:disabled{opacity:.55;cursor:default}
-  .scan-hero small{display:block;margin-top:9px;color:#817e77;font-size:.76rem}.rating-alt{margin-top:12px;color:#a8dcb5;font-size:.86rem;font-weight:750;text-decoration:none}.rating-alt:hover{text-decoration:underline;text-underline-offset:3px}
-  
-  
-  
-  
-  
-  
-  
-  .tier-tabs{gap:6px}
-  .tier-courses{color:#7f8279;font-size:.68rem;font-weight:750}
-  .tier-tabs button.selected .tier-courses{color:#0a1f0a;opacity:.7}
-  .next-tier{display:block;margin:18px auto 0;padding:12px 20px;border:1px solid rgba(68,204,68,.5);border-radius:999px;background:#131a12;color:#8ce88f;font:inherit;font-size:.9rem;font-weight:850;cursor:pointer}
-  .next-tier:hover{background:#17301b;border-color:#44cc44}
-  .tier-picker{position:relative;margin:0 0 26px;scroll-margin-top:74px}.tier-swipe-hint{display:none}
-  .tier-tabs{display:flex;width:max-content;max-width:100%;align-items:center;margin:0 auto;overflow-x:auto;padding:4px;border:1px solid #27272a;border-radius:999px;background:#131411;scrollbar-width:none}.tier-tabs::-webkit-scrollbar{display:none}
-  .tier-tabs button{display:inline-flex;flex:none;align-items:center;gap:6px;padding:8px 14px;border:1px solid #30322d;border-radius:999px;background:#1a1b17;color:#d4d4d8;font:inherit;font-size:.78rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:color .15s,background .15s}
-  .tier-tabs button:hover{color:#fff;border-color:rgba(68,204,68,.6)}.tier-tabs button.cleared{color:#7fdc84}.tier-tabs button.selected{background:#44cc44;color:#0a1f0a}
-  .rung{width:10px;height:2px;flex:none;border-radius:2px;background:#2c2d29}.rung.lit{background:#44cc44;box-shadow:0 0 6px rgba(68,204,68,.6)}
-  .focus-dot{width:7px;height:7px;border-radius:50%;background:#44cc44;box-shadow:0 0 6px #44cc44}.selected .focus-dot{background:#0a1f0a;box-shadow:none}
-  .tier-block.path{margin:0 0 34px;scroll-margin-top:124px}.tier-picker.path{position:sticky;top:58px;z-index:5;padding:8px 0;background:#090a08}
+  .journey{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:24px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}.hero p{margin:8px auto 0;color:#a9aaa5;font-size:.96rem;line-height:1.4}
+  .hero p{max-width:720px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}.hero.compact h1{font-size:clamp(2.25rem,4.2vw,3.2rem)}
+  .hero-level-test{display:inline-flex;margin-top:14px;padding:12px 20px;border-radius:11px;background:#62db84;color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c;transition:background .15s,transform .15s}.hero-level-test:hover{background:#7ce899;transform:translateY(-1px)}
+  .elo-test-action{display:flex;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #343730;border-radius:11px;color:#aeb2aa;font-size:.76rem;font-weight:800;text-decoration:none;transition:border-color .15s,color .15s,background .15s}.my-level-link:hover{border-color:rgba(68,204,68,.5);background:rgba(68,204,68,.06);color:#86e58d}
+  .catalog-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 14px;scroll-margin-top:82px}.catalog-intro h2{margin:0 0 3px;color:#fff;font-size:1.35rem;letter-spacing:-.025em;line-height:1.1}
+  .catalog-progress{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.catalog-progress>span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #30322d;border-radius:9px;background:#141512;color:#b2b5ad;font-size:.72rem;font-weight:750;white-space:nowrap}.catalog-progress strong{color:#f1f3ed;font-size:.78rem;font-variant-numeric:tabular-nums}
+  .tier-block.path{position:relative;margin:0 0 34px;padding-top:19px;border-top:1px solid #22241f;scroll-margin-top:76px}
+  .tier-block.path::before{content:'';position:absolute;top:-1px;left:0;width:82px;height:2px;border-radius:999px;background:linear-gradient(90deg,#44cc44,rgba(68,204,68,0))}
   .tier-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 14px;color:#fff;font-size:1.15rem;font-weight:900}
-  .tier-head span,.here-pill{white-space:nowrap}.tier-head small{color:#858980;font-size:.8rem;font-weight:700}
+  .tier-head span,.here-pill{white-space:nowrap}.tier-head small{color:#858980;font-size:.8rem;font-weight:700}.tier-head b{margin-left:auto;color:#6f726a;font-size:.68rem;font-weight:800;text-transform:uppercase}
   .here-pill{padding:4px 10px;border-radius:999px;background:#44cc44;color:#0a1f0a;font-size:.68rem;font-style:normal;font-weight:900}
   .tier-block.here .tier-head span{color:#6de579}
   .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .lesson-card{display:grid;min-height:204px;grid-template-columns:176px minmax(0,1fr);gap:16px;padding:14px;overflow:hidden;border:1px solid #292a27;border-radius:16px;background:rgba(24,24,27,.8);color:inherit;text-decoration:none;transition:border-color .18s,background .18s,transform .18s;cursor:pointer}
-  .lesson-card:hover{transform:translateY(-2px);border-color:#3f3f46;background:#18181b}.lesson-card.current{border-color:rgba(68,204,68,.6);box-shadow:0 0 0 1px rgba(68,204,68,.16),0 0 28px rgba(68,204,68,.07)}.lesson-card.review-due{border-color:rgba(245,158,11,.42);box-shadow:0 0 24px rgba(245,158,11,.05)}
-  .lesson-card.pro-card{border-color:rgba(240,202,97,.35);background:linear-gradient(160deg,rgba(240,202,97,.07),rgba(24,24,27,.85))}.lesson-card.pro-card:hover{border-color:rgba(240,202,97,.6)}
+  .lesson-card:hover{transform:translateY(-2px);border-color:#3f3f46;background:#18181b}.lesson-card.current{border-color:rgba(68,204,68,.6);box-shadow:0 0 0 1px rgba(68,204,68,.16),0 0 28px rgba(68,204,68,.07)}.lesson-card.review-due{border-color:rgba(68,204,68,.45)}
+.moment{display:flex;align-items:center;gap:12px;margin:0 auto 14px;padding:12px 16px;border-radius:14px;color:#e8e5de;font-size:.9rem;line-height:1.45;text-decoration:none;text-align:left}.moment strong{color:#fff}.moment-icon{flex:none;font-size:1.2rem}.moment-close{margin-left:auto;flex:none;border:0;background:none;color:#9a978f;font-size:1.3rem;line-height:1;cursor:pointer}.moment-close:hover{color:#fff}.tier-up{border:1px solid rgba(68,204,68,.45);background:#0f1a11}
   .mini-board{position:relative;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:8px;background:#0b0c0a;box-shadow:0 8px 22px rgba(0,0,0,.3)}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:8px!important}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
   .lesson-info{display:flex;min-width:0;flex-direction:column;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
   .badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:850;white-space:nowrap}
-  .mastered-badge{background:#132a19;color:#7fdc84}.review-badge,.practice-badge{background:#2d2008;color:#f8b84a}.tier-count{padding:1px 6px;border-radius:999px;background:rgba(68,204,68,.14);color:#8ce88f;font-size:.66rem;font-weight:850}.selected .tier-count{background:rgba(10,31,10,.18);color:#0a1f0a}.up-next{background:#132a19;color:#8ce88f}.badges .pro{background:#2b2412;color:#f0ca61;letter-spacing:.06em}
+  .mastered-badge{background:#1f1f1d;color:#a9a69f}.review-badge,.practice-badge,.up-next{background:#132a19;color:#8ce88f;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
   .hook{display:-webkit-box;margin-top:6px;overflow:hidden;color:#a1a1aa;font-size:.83rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}
-  .smooth-track{position:relative;display:block;height:8px;margin-top:auto;overflow:hidden;border-radius:999px;background:#27272a}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px}
-  .progress-fill{background:#44cc44;box-shadow:0 0 8px rgba(68,204,68,.5)}.progress-fill.complete{background:#5ee36a}.practice-fill{background:#f59e0b;box-shadow:0 0 8px rgba(245,158,11,.45)}
-  .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}.lesson-card.pro-card .card-action{color:#f0ca61}
+  .track-label{display:flex;justify-content:space-between;gap:10px;margin-top:auto;margin-bottom:7px;color:#8f8c85;font-size:.74rem;font-weight:700}.track-label b{color:#e4e1da;font-weight:850}.smooth-track{position:relative;display:block;height:8px;overflow:hidden;border-radius:999px;background:#27272a}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px}
+  .progress-fill{background:#44cc44;box-shadow:0 0 8px rgba(68,204,68,.5)}.progress-fill.complete{background:#5ee36a}
+  .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
-  @media(max-width:980px){.lesson-grid{grid-template-columns:1fr}}
-  @media(max-width:640px){.tier-picker{scroll-margin-top:64px}.tier-picker.path{top:48px}.tier-block.path{scroll-margin-top:112px}}
-  @media(max-width:560px){.journey{width:min(100% - 32px,1152px);padding:24px 0 48px}.hero{margin-bottom:22px}.hero h1{font-size:2.1rem}.hero p{font-size:.94rem}.tier-picker{margin:0 -16px 22px}.tier-swipe-hint{display:flex;align-items:center;justify-content:flex-end;gap:5px;margin:0 16px 7px;color:#8f9189;font-size:.68rem;font-style:normal;font-weight:750;letter-spacing:.02em}.tier-swipe-hint span{color:#d6d8d1}.tier-swipe-hint i{font-style:normal;color:#555850}.tier-swipe-hint b{color:#65dc70;font-size:.82rem;animation:tier-nudge 1.4s ease-in-out infinite}.tier-picker::before,.tier-picker::after{content:'';position:absolute;z-index:2;bottom:0;width:42px;height:47px;pointer-events:none;opacity:0;transition:opacity .15s}.tier-picker::before{left:0;background:linear-gradient(90deg,#0a0a09 12%,transparent)}.tier-picker::after{right:0;background:linear-gradient(270deg,#0a0a09 12%,transparent)}.tier-picker.canScrollTierLeft::before,.tier-picker.canScrollTierRight::after{opacity:1}.tier-tabs{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:4px 48px 4px 12px;border-radius:0;border-left:0;border-right:0;scroll-padding-inline:48px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}.tier-tabs button{min-height:36px;padding:8px 14px;border:1px solid #30322d;background:#1a1b17;scroll-snap-align:center}.tier-tabs button.selected{border-color:#44cc44;box-shadow:0 0 0 1px rgba(68,204,68,.18)}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
-  @keyframes tier-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+  @media(max-width:1080px){.lesson-grid{grid-template-columns:1fr}}
+  @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:18px 0 48px}.hero{margin-bottom:20px}.hero.compact h1{font-size:2.05rem}.hero p{font-size:.9rem}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{padding:8px 12px}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}}
-  @media(max-width:560px){.scan-row{grid-template-columns:1fr}.scan-row button{width:100%}}
 </style>

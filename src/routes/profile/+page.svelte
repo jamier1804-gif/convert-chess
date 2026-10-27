@@ -4,18 +4,9 @@
   import { localYmd } from '$lib/journey/rewards';
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
-  import SubscriptionSection from '$lib/components/SubscriptionSection.svelte';
   import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
-  import YourGamesSection from '$lib/components/YourGamesSection.svelte';
-  import { unfinishedScan } from '$lib/myGames/scanCache';
   import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
-  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
-  import { loadUserTier, isPremium, tierState } from '$lib/stores/tier';
-  import { profileScanState } from '$lib/profileScanState';
-  import { fetchMyGamesState, scanMyGames, ScanError, type ScanStage } from '$lib/myGames/client';
-  import type { MyGames } from '$lib/myGames/types';
-  import { USERNAME_RE, type PackSpeed } from '$lib/import';
-  import { track } from '$lib/analytics';
+  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { onMount } from 'svelte';
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
@@ -23,17 +14,7 @@
   import '$lib/styles/theme.css';
 
   onMount(() => {
-    // Came from the free scan: the same account, ready to save (its progress
-    // is cached, so saving the free sample doesn't rescan).
-    const pending = unfinishedScan();
-    if (pending) {
-      scanPlatform = pending.platform === 'chesscom' ? 'chesscom' : 'lichess';
-      scanUsername = pending.username;
-    }
-    const unsub = currentUser.subscribe(u => {
-      // Refresh tier on every visit so a webhook-driven upgrade lands
-      // without requiring a hard reload.
-      if (u?.id) loadUserTier(u.id);
+    const unsub = currentUser.subscribe(() => {
       gameCards = buildGameCards(); // refresh arcade stats from localStorage
     });
     return unsub;
@@ -64,109 +45,6 @@
 
 
   $: playedCards = gameCards.filter((g) => g.played);
-
-  // ── SCAN YOUR GAMES: Premium full scan, or Free's one sample ─────────────
-  // my-games state is only needed for signed-in non-Premium users (Premium
-  // renders YourGamesSection, which manages its own state).
-  let myGames: MyGames | null = null;
-  let myGamesCanScan = false;
-  let myGamesAdditional = 0;
-  let myGamesLoaded = false;
-  let myGamesLoadedFor: string | null = null;
-
-  async function loadMyGames() {
-    const state = await fetchMyGamesState();
-    myGames = state.games;
-    myGamesCanScan = state.canScan;
-    myGamesAdditional = state.additionalCount;
-    myGamesLoaded = true;
-  }
-
-  $: if ($currentUser && $tierState.loaded && !$isPremium && myGamesLoadedFor !== $currentUser.id) {
-    myGamesLoadedFor = $currentUser.id;
-    void loadMyGames();
-  }
-  $: if (!$currentUser && myGamesLoadedFor !== null) {
-    myGamesLoadedFor = null;
-    myGamesLoaded = false;
-    myGames = null;
-  }
-
-  $: scanState = profileScanState({
-    authLoading: $authLoading,
-    signedIn: !!$currentUser,
-    tierLoaded: $tierState.loaded,
-    isPremium: $isPremium,
-    myGamesLoaded,
-    canScan: myGamesCanScan,
-    hasSample: !!myGames?.positions?.length,
-  });
-
-  $: samplePosition = myGames?.positions?.[0] ?? null;
-  $: sampleHref = samplePosition?.kind === 'hold' ? '/hold-the-draw' : '/convert-it';
-  $: sampleLabel = samplePosition
-    ? `${samplePosition.meta.opponent ? `vs ${samplePosition.meta.opponent}` : 'Imported game'}${samplePosition.meta.speed ? ` · ${titleCase(samplePosition.meta.speed)}` : ''}`
-    : '';
-
-  function titleCase(value: string): string {
-    return value ? value[0].toUpperCase() + value.slice(1) : value;
-  }
-
-  const FREE_SAMPLE_SPEEDS: PackSpeed[] = ['blitz', 'rapid'];
-
-  const SCAN_ERRORS: Record<ScanError['code'], string> = {
-    user_not_found: 'We couldn’t find that account. Check the spelling and the site.',
-    rate_limited: 'Too many scans just now. Try again in a few minutes.',
-    fetch_failed: 'We couldn’t reach the site to fetch your games. Try again in a moment.',
-    save_failed: 'The scan finished but couldn’t be saved. Try again.',
-    premium_required: 'Scanning your games is part of Premium.',
-  };
-
-  let scanPlatform: 'lichess' | 'chesscom' = 'lichess';
-  let scanUsername = '';
-  let scanning = false;
-  let scanStage: ScanStage = 'games';
-  let scanDone = 0;
-  let scanTotal = 0;
-  let scanFormError = '';
-  let scanFoundZero = false;
-
-  $: scanStageLabel = scanStage === 'games'
-    ? 'Checking your games…'
-    : scanStage === 'scan'
-      ? `Checking your games… ${scanDone} / ${scanTotal}`
-      : 'Saving…';
-  $: scanPct = scanStage === 'scan' && scanTotal ? Math.round((scanDone / scanTotal) * 100) : scanStage === 'save' ? 100 : 4;
-
-  function startFreeSampleSignIn() {
-    track('profile_free_sample_clicked', { state: 'guest' });
-    setAuthReturnPath('/profile');
-    showSignInModal('free-sample');
-  }
-
-  async function startFreeScan() {
-    const name = scanUsername.trim();
-    if (!USERNAME_RE.test(name)) { scanFormError = 'That doesn’t look like a username.'; return; }
-    scanFormError = '';
-    scanFoundZero = false;
-    scanning = true;
-    scanStage = 'games';
-    track('my_games_scan_started', { platform: scanPlatform, from: 'profile' });
-    try {
-      const result = await scanMyGames(
-        { platform: scanPlatform, username: name, speeds: FREE_SAMPLE_SPEEDS },
-        myGames,
-        (s, done = 0, total = 0) => { scanStage = s; scanDone = done; scanTotal = total; },
-      );
-      track('my_games_scan_finished', { found: result.found, endgames: result.endgames, from: 'profile' });
-      await loadMyGames();
-      if (!myGames?.positions?.length) scanFoundZero = true;
-    } catch (e) {
-      scanFormError = e instanceof ScanError ? SCAN_ERRORS[e.code] : 'Something went wrong during the scan. Try again.';
-    } finally {
-      scanning = false;
-    }
-  }
 
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
@@ -312,18 +190,9 @@
 
   <main class="content">
 
-    <!-- ── SUBSCRIPTION ───────────────────────────────────────────────────────
-         Free users still see the upgrade pitch here (primary conversion
-         surface). Premium users get their management strip on /account
-         instead, so the profile stays clean for happy paying customers. -->
-    <!-- Wait for the tier to load: before that everyone reads as Free, so
-         Premium users saw the upgrade card flash up and vanish. -->
-    {#if $tierState.loaded && !$isPremium}
-      <SubscriptionSection />
-    {/if}
-
     <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
     <div class="hero-grid">
+      <div class="profile-column">
 
       <!-- Identity -->
       <div class="identity-card card">
@@ -448,45 +317,26 @@
           {#if $currentUser}
             <div class="privacy-setting">
               <div>
-                <strong>Leaderboard privacy</strong>
+                <strong id="leaderboard-switch-label">Show me on leaderboards</strong>
                 <p>
                   {#if $leaderboardOptIn}
-                    Your display name, avatar and arcade scores are currently visible to everyone.
+                    Your display name, avatar and Arcade scores are visible to everyone.
                   {:else}
-                    Your profile is private. Your display name, avatar and scores are not published.
+                    Off: your name, avatar and scores stay private.
                   {/if}
                 </p>
               </div>
               <button
-                class="privacy-toggle"
-                class:public={$leaderboardOptIn}
-                class:private={!$leaderboardOptIn}
-                aria-pressed={$leaderboardOptIn}
-                aria-label={$leaderboardOptIn ? 'Profile is public. Click to make it private.' : 'Profile is private. Click to make it public.'}
-                title={$leaderboardOptIn ? 'Click to make private' : 'Click to make public'}
+                type="button"
+                class="switch"
+                class:on={$leaderboardOptIn}
+                role="switch"
+                aria-checked={$leaderboardOptIn}
+                aria-labelledby="leaderboard-switch-label"
                 on:click={() => leaderboardOptIn.set(!$leaderboardOptIn)}
-              >
-                {#if $leaderboardOptIn}
-                  <svg class="privacy-status-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <circle cx="12" cy="12" r="8.5"></circle>
-                    <path d="M3.8 12h16.4M12 3.5c2.4 2.3 3.7 5.1 3.7 8.5S14.4 18.2 12 20.5M12 3.5C9.6 5.8 8.3 8.6 8.3 12s1.3 6.2 3.7 8.5"></path>
-                  </svg>
-                  <span>Public</span>
-                {:else}
-                  <svg class="privacy-status-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="5.5" y="10" width="13" height="10" rx="2.2"></rect>
-                    <path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"></path>
-                    <circle cx="12" cy="15" r="1"></circle>
-                  </svg>
-                  <span>Private</span>
-                {/if}
-              </button>
+              ><span class="switch-knob"></span></button>
             </div>
           {/if}
-          <div class="preferences-heading">
-            <span>Appearance preferences</span>
-            <small>Pieces and board theme</small>
-          </div>
           <div class="appearance-inline">
           <div class="settings-row">
             <div class="settings-label">Piece Style</div>
@@ -551,74 +401,6 @@
         </section>
       </div>
 
-      <!-- The full report belongs to every signed-in player. Training volume
-           and rescan cadence are the tier boundary inside this section. -->
-      {#if $currentUser}
-        <YourGamesSection />
-      {:else if scanState !== 'loading'}
-        <section class="scan-section card" id="your-games">
-          {#if scanState === 'guest'}
-            <div class="scan-head">
-              <h2 class="scan-title">Scan your games</h2>
-              <p class="scan-sub">Free account: 1 real endgame you let slip, from your own games.</p>
-            </div>
-            <button class="scan-upgrade-btn" on:click={startFreeSampleSignIn}>Get my free endgame →</button>
-          {:else if scanState === 'free-get-sample'}
-            <div class="scan-head">
-              <h2 class="scan-title">Scan your games</h2>
-              <p class="scan-sub">Enter your username. We’ll find 1 endgame you let slip — free.</p>
-            </div>
-            {#if scanning}
-              <div class="scan-progress" aria-live="polite">
-                <div class="scan-bar"><span style="width: {scanPct}%"></span></div>
-                <p class="scan-stage">{scanStageLabel}</p>
-              </div>
-            {:else}
-              <form class="scan-form" on:submit|preventDefault={startFreeScan}>
-                <div class="scan-row">
-                  <div class="scan-seg" role="radiogroup" aria-label="Chess site">
-                    <button type="button" role="radio" aria-checked={scanPlatform === 'lichess'} class:active={scanPlatform === 'lichess'} on:click={() => (scanPlatform = 'lichess')}>Lichess</button>
-                    <button type="button" role="radio" aria-checked={scanPlatform === 'chesscom'} class:active={scanPlatform === 'chesscom'} on:click={() => (scanPlatform = 'chesscom')}>Chess.com</button>
-                  </div>
-                  <input
-                    class="scan-input"
-                    type="text"
-                    aria-label={scanPlatform === 'lichess' ? 'Lichess username' : 'Chess.com username'}
-                    placeholder="Your username"
-                    autocomplete="off"
-                    autocapitalize="off"
-                    spellcheck="false"
-                    bind:value={scanUsername}
-                  />
-                </div>
-                <button class="scan-upgrade-btn" type="submit">Get my free endgame →</button>
-              </form>
-              {#if scanFoundZero}<p class="scan-note">No slipped endgame in your recent games yet. Try again after a few more games.</p>{/if}
-            {/if}
-            {#if scanFormError}<p class="scan-error">{scanFormError}</p>{/if}
-          {:else if scanState === 'free-has-sample'}
-            <div class="scan-head">
-              <h2 class="scan-title">Scan your games</h2>
-              <p class="scan-sub">
-                Your free endgame:
-                <a class="scan-sample-link" href={sampleHref} on:click={() => track('profile_free_sample_clicked', { state: 'play' })}>{sampleLabel} · Play it →</a>
-              </p>
-              {#if myGamesAdditional > 0}<p class="scan-more">+{myGamesAdditional} more found</p>{/if}
-            </div>
-            <a class="scan-upgrade-btn" href="/pricing?from=profile-scan" on:click={() => track('profile_free_sample_clicked', { state: 'upgrade' })}>Unlock all your missed endgames with Premium →</a>
-          {:else if scanState === 'free-used'}
-            <div class="scan-head">
-              <h2 class="scan-title">Scan your games</h2>
-              <p class="scan-sub">Find the endgames you let slip in your games.</p>
-            </div>
-            <a class="scan-upgrade-btn" href="/pricing?from=profile-scan" on:click={() => track('profile_free_sample_clicked', { state: 'upgrade' })}>Unlock all your missed endgames with Premium →</a>
-          {/if}
-        </section>
-      {/if}
-
-    <!-- ── ENDGAME ELO ─────────────────────────────────────────────────────── -->
-    <EloProgressSection />
-
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <!-- Only games actually played: the Arcade page is where you pick one. -->
     {#if playedCards.length}
@@ -655,6 +437,12 @@
       </div>
     </section>
     {/if}
+      </div>
+
+      <div class="profile-column">
+      <!-- ── ENDGAME ELO ─────────────────────────────────────────────────── -->
+      <EloProgressSection />
+      </div>
     </div>
 
   </main>
@@ -727,83 +515,39 @@
 
   /* ── CONTENT ─────────────────────────────────────────────────────────────── */
   .content {
-    max-width: 1040px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 40px 32px 80px;
+    padding: 24px 28px 64px;
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 20px;
   }
 
   /* ── CARDS ───────────────────────────────────────────────────────────────── */
   .card {
     background: #0d0d0c;
     border: 1px solid #1e1e1c;
-    border-radius: 20px;
-    padding: 32px;
+    border-radius: 16px;
+    padding: 22px;
   }
-
-  /* ── SCAN YOUR GAMES ─────────────────────────────────────────────────────── */
-  .scan-section {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    text-align: left;
-    gap: 14px;
-  }
-  .scan-head { display: flex; flex-direction: column; gap: 2px; }
-  .scan-title { margin: 0; font-size: 1.15rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
-  .scan-sub { margin: 0; color: #85827a; font-size: 0.85rem; }
-  .scan-more { margin: 2px 0 0; color: #65f58c; font-size: 0.76rem; font-weight: 700; }
-  .scan-sample-link { color: #65f58c; font-weight: 700; text-decoration: none; }
-  .scan-sample-link:hover { text-decoration: underline; }
-  .scan-upgrade-btn {
-    display: inline-block; align-self: flex-start; white-space: nowrap;
-    background: #44cc44; color: #0a0a09; border: none;
-    border-radius: 10px; padding: 11px 20px;
-    font: inherit; font-size: 0.9rem; font-weight: 800; text-decoration: none;
-    cursor: pointer; transition: background 120ms;
-  }
-  .scan-upgrade-btn:hover { background: #5ad95a; }
-
-  /* Free sample form (platform toggle + username) */
-  .scan-form { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-  .scan-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; width: 100%; }
-  .scan-seg { display: inline-flex; flex-shrink: 0; background: #1a1917; border: 1px solid #2a2928; border-radius: 10px; padding: 3px; }
-  .scan-seg button {
-    border: none; background: none; color: #9a978f; font: inherit; font-size: 0.85rem; font-weight: 800;
-    padding: 7px 12px; border-radius: 8px; cursor: pointer;
-  }
-  .scan-seg button.active { background: #2c2a26; color: #f2f0ec; }
-  .scan-input {
-    flex: 1 1 160px; min-width: 0; box-sizing: border-box; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid #2a2928; background: #1a1917; color: #f2f0ec; font: inherit; font-size: 0.95rem;
-  }
-  .scan-input:focus { outline: none; border-color: #44cc44; }
-  .scan-note { margin: 0; color: #77746d; font-size: 0.78rem; line-height: 1.4; }
-  .scan-error { margin: 0; color: #f87171; font-size: 0.85rem; }
-
-  /* Scanning progress */
-  .scan-progress { display: flex; flex-direction: column; gap: 8px; width: 100%; }
-  .scan-bar { height: 8px; border-radius: 999px; background: #1f1e1b; overflow: hidden; }
-  .scan-bar span { display: block; height: 100%; background: #57e07c; transition: width 0.3s ease; }
-  .scan-stage { margin: 0; color: #d8d5cd; font-size: 0.85rem; }
 
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    width: min(100%, 820px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
     margin: 0 auto;
-    gap: 24px;
+    gap: 20px;
     align-items: start;
   }
+  .profile-column { display:flex;min-width:0;flex-direction:column;gap:20px; }
+  .hero-grid :global(.elo) { margin: 0; }
 
   /* Identity card */
   .identity-card {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 16px;
     background:
       radial-gradient(70% 55% at 0% 0%, rgba(68,204,68,.055), transparent 68%),
       #0d0d0c;
@@ -811,14 +555,14 @@
   .id-top-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 16px;
   }
   .id-avatar-wrap {
     position: relative;
     flex-shrink: 0;
   }
   .id-avatar {
-    width: 110px; height: 110px;
+    width: 82px; height: 82px;
     border-radius: 50%;
     background: radial-gradient(circle at 40% 35%, #2e2e2a, #111);
     border: 3px solid #44cc44;
@@ -835,7 +579,7 @@
     box-shadow: 0 0 44px rgba(68,204,68,0.4);
   }
   .avatar-piece {
-    font-size: 62px;
+    font-size: 46px;
     line-height: 1;
     user-select: none;
     color: #f0f0ec;
@@ -946,7 +690,7 @@
     align-items: center;
     gap: 8px;
   }
-  .id-name { font-size: 1.8rem; font-weight: 900; margin: 0 0 4px; letter-spacing: -1px; }
+  .id-name { font-size: 1.5rem; font-weight: 900; margin: 0 0 3px; letter-spacing: -.7px; }
   .id-edit-btn {
     background: none;
     border: none;
@@ -981,60 +725,49 @@
   .id-streak {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 11px;
     background: rgba(255,136,0,0.06);
     border: 1px solid rgba(255,136,0,0.15);
-    border-radius: 14px;
-    padding: 16px 20px;
+    border-radius: 12px;
+    padding: 11px 14px;
   }
-  .fire-svg { width: 28px; height: 28px; flex-shrink: 0; animation: pulse 2s infinite ease-in-out; }
+  .fire-svg { width: 23px; height: 23px; flex-shrink: 0; animation: pulse 2s infinite ease-in-out; }
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15);filter:brightness(1.3)} }
-  .streak-big { font-size: 3.2rem; font-weight: 900; color: #FF8800; line-height: 1; letter-spacing: -2px; text-shadow: 0 0 30px rgba(255,136,0,0.4); }
+  .streak-big { font-size: 2.35rem; font-weight: 900; color: #FF8800; line-height: 1; letter-spacing: -1px; text-shadow: 0 0 30px rgba(255,136,0,0.4); }
   .streak-label { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: #FF8800; text-transform: uppercase; }
   .streak-sub { display: block; font-size: 0.78rem; color: #85827a; margin-top: 2px; }
 
   .cal-row { display: flex; gap: 6px; }
   .cal-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .cal-dot { width: 32px; height: 32px; border-radius: 50%; background: #1a1917; border: 2px solid #222; transition: all 0.2s; }
+  .cal-dot { width: 24px; height: 24px; border-radius: 50%; background: #1a1917; border: 2px solid #222; transition: all 0.2s; }
   .cal-dot.active { background: #FF8800; border-color: #FF8800; box-shadow: 0 0 12px rgba(255,136,0,0.4); }
   .cal-label { font-size: 0.62rem; color: #716e67; font-weight: 700; }
 
-  .preferences { margin-top: 2px; padding-top: 18px; border-top: 1px solid #25241f; }
-  .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid #25241f; }
+  .preferences { margin-top: 0; padding-top: 14px; border-top: 1px solid #25241f; }
+  .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 0 0 14px; margin-bottom: 14px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
-  .privacy-toggle {
-    display: inline-flex; align-items: center; gap: 6px;
-    flex-shrink: 0; border-radius: 999px; padding: 7px 12px;
-    font: inherit; font-size: 0.72rem; font-weight: 850; white-space: nowrap; cursor: pointer;
-    transition: background .15s, border-color .15s, color .15s, transform .15s;
-  }
-  .privacy-toggle:hover { transform: translateY(-1px); }
-  .privacy-toggle.public { color:#66dc84;border:1px solid rgba(67,199,106,.45);background:rgba(67,199,106,.09); }
-  .privacy-toggle.public:hover { border-color:rgba(67,199,106,.8);background:rgba(67,199,106,.15); }
-  .privacy-toggle.private { color:#ff8585;border:1px solid rgba(239,68,68,.5);background:rgba(239,68,68,.1); }
-  .privacy-toggle.private:hover { border-color:rgba(239,68,68,.85);background:rgba(239,68,68,.17); }
-  .privacy-status-icon {
-    width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8;
-    stroke-linecap: round; stroke-linejoin: round;
-  }
-  .preferences-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; color: #d2cfc7; font-size: 0.8rem; font-weight: 800; }
-  .preferences-heading small { margin-left: auto; color: #77746d; font-size: 0.68rem; font-weight: 600; }
-  .appearance-inline { margin-top: 16px; display: flex; flex-direction: column; gap: 20px; }
-  .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .switch { position: relative; flex-shrink: 0; width: 44px; height: 26px; padding: 0; border: 1px solid #3d3b36; border-radius: 999px; background: #26251f; cursor: pointer; transition: background .15s, border-color .15s; }
+  .switch:hover { border-color: #5a574f; }
+  .switch:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .switch-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #a8a49c; transition: transform .18s, background .18s; }
+  .switch.on { border-color: rgba(67,199,106,.7); background: #1d4a2a; }
+  .switch.on .switch-knob { transform: translateX(18px); background: #66dc84; }
+  .appearance-inline { display: grid; grid-template-columns: .75fr 1.25fr; gap: 14px; }
+  .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 8px; }
 
   /* ── GAME STATS (one card per minigame) ───────────────────────────────────── */
   .game-stats { margin: 0; }
-  .gs-title { font-size: 1.4rem; font-weight: 900; color: #fff; margin: 0 0 16px; letter-spacing: -0.4px; }
+  .gs-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 0 0 13px; letter-spacing: -0.3px; }
 
-  .gs-intro { margin: -10px 0 18px; color: #8f8c85; font-size: 0.86rem; }
-  .gs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .gs-intro { margin: -8px 0 14px; color: #8f8c85; font-size: 0.8rem; }
+  .gs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .gs-card {
     display: flex; flex-direction: column; gap: 14px;
-    min-height: 148px;               /* uniform footprint across played/unplayed */
+    min-height: 112px;
     background: linear-gradient(145deg, #171613, #121110);
     border: 1px solid color-mix(in srgb, var(--accent) 24%, #2a2926);
-    border-radius: 14px; padding: 18px 18px 16px; text-decoration: none;
+    border-radius: 13px; padding: 14px; text-decoration: none;
     transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
   }
   .gs-card:hover {
@@ -1044,12 +777,12 @@
   }
   .gs-head { display: flex; align-items: center; gap: 12px; }
   .gs-icon {
-    flex-shrink: 0; width: 40px; height: 40px; border-radius: 11px;
+    flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
     display: flex; align-items: center; justify-content: center; color: var(--accent);
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   }
-  .gs-icon svg { width: 22px; height: 22px; }
+  .gs-icon svg { width: 19px; height: 19px; }
   .gs-name { font-size: 1rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
   .gs-play { margin-left: auto; font-size: 0.74rem; font-weight: 850; color: var(--accent); opacity: 0.95; white-space: nowrap; }
 
@@ -1090,16 +823,17 @@
   }
   .piece-toggle {
     display: flex;
-    gap: 10px;
+    gap: 7px;
+    flex-wrap: wrap;
   }
   .piece-btn {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 7px;
     background: #111110;
     border: 1px solid #2a2a28;
     border-radius: 10px;
-    padding: 10px 16px;
+    padding: 7px 10px;
     cursor: pointer;
     color: #888;
     font-size: 0.85rem;
@@ -1110,12 +844,12 @@
   .piece-btn:hover { border-color: #444; color: #ccc; }
   .piece-btn.active { border-color: #44cc44; color: #fff; background: rgba(68,204,68,0.08); }
   .piece-preview {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
   }
   .board-swatch {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     border-radius: 4px;
     flex-shrink: 0;
     background-image: repeating-conic-gradient(var(--sq-light) 0 25%, var(--sq-dark) 0 50%);
@@ -1130,18 +864,16 @@
   @media (max-width: 1024px) {
     .content { padding: 32px 24px 60px; }
   }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; width:min(100%,820px); }
+  }
   @media (max-width: 640px) {
     .content { padding: 16px 16px 60px; }
     .card { padding: 20px; }
     .streak-big { font-size: 2.4rem; letter-spacing: -1px; }
     .id-name { font-size: 1.4rem; }
     .piece-toggle { flex-wrap: wrap; }
-    .privacy-setting { flex-direction: column; }
-    .privacy-toggle { align-self: flex-start; }
-    .scan-row { flex-direction: column; align-items: stretch; }
-    .scan-seg { align-self: stretch; justify-content: center; }
-    .scan-upgrade-btn { align-self: stretch; text-align: center; white-space: normal; line-height: 1.3; }
-    .scan-input { flex: 0 1 auto; }
+    .appearance-inline { grid-template-columns: 1fr; }
   }
 
 </style>

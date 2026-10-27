@@ -125,9 +125,9 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const weak = input.category ? CATEGORY_LABEL[input.category].toLowerCase() : null;
   const intro = weak
-    ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free ${lesson.title} lesson. It takes about five minutes.`
-    : `A good first step is the free ${lesson.title} lesson. It takes about five minutes.`;
-  const allowance = `Your free account includes the first two lessons in every Elo tier and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
+    ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free first example of ${lesson.title}. It takes about five minutes.`
+    : `A good first step is the free first example of ${lesson.title}. It takes about five minutes.`;
+  const allowance = `Your free account includes the first example of every lesson and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
     text: `Thanks for signing up to ConvertChess.

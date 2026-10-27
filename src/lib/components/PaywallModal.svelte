@@ -8,6 +8,7 @@
   import { track } from '$lib/analytics';
   import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
+  import Icon from '$lib/components/Icon.svelte';
 
   const displayedPrice = priceSummary(pricingVariant());
 
@@ -62,8 +63,9 @@
 
   function viewPremiumPlans() {
     track('paywall_upgrade_clicked', { endpoint: payload?.endpoint ?? null });
+    const href = payload?.endpoint === 'premium_lesson' ? '/pricing?from=lesson_preview' : '/pricing';
     dismissPaywall();
-    goto('/pricing');
+    goto(href);
   }
 
   function exploreFreeModes() {
@@ -74,16 +76,21 @@
 
 {#if payload}
   <div class="pw-backdrop" role="dialog" aria-modal="true" aria-label="Upgrade required">
-    <div class="pw-modal">
+    <div class="pw-modal" class:pw-lesson-modal={payload.endpoint === 'premium_lesson' && featureLocked}>
       <button class="pw-close" aria-label="Close" onclick={dismissPaywall}>×</button>
 
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">You've used today's {payload.limit} free {practiceMode} runs.</h2>
           <p class="pw-description">Start your free trial to keep playing now. Premium includes unlimited runs in every Arcade game.</p>
+        {:else if featureLocked && payload.endpoint === 'premium_lesson'}
+          <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
+          <span class="pw-eyebrow">Example complete</span>
+          <h2 class="pw-title pw-lesson-title">Great work on your first example.</h2>
+          <p class="pw-sub pw-lesson-sub">Keep going with every example in this lesson—and every endgame course up to 2000+ Elo.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
-          <p class="pw-sub">{payload.endpoint === 'premium_lesson' ? 'Premium unlocks every lesson, up to 2000+.' : 'Upgrade for unlimited runs on every mode.'}</p>
+          <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
         {:else}
           <h2 class="pw-title">You've used {periodLabel(payload.limit_kind)} {endpointLabel(payload.endpoint)}.</h2>
           <p class="pw-sub">
@@ -94,14 +101,14 @@
           </p>
         {/if}
 
-        <div class="pw-cta-block">
-          <h3 class="pw-cta-title">Try Premium free for 7 days</h3>
+        <div class="pw-cta-block" class:pw-lesson-offer={payload.endpoint === 'premium_lesson' && featureLocked}>
+          <h3 class="pw-cta-title">{payload.endpoint === 'premium_lesson' && featureLocked ? 'Your 7-day trial includes' : 'Try Premium free for 7 days'}</h3>
           <ul class="pw-features">
             {#each PREMIUM_BENEFITS as benefit, index}
               <li class:pw-feature-primary={index === 0}>{benefit}</li>
             {/each}
           </ul>
-          <button class="pw-cta" onclick={viewPremiumPlans}>Start my 7-day free trial →</button>
+          <button class="pw-cta" onclick={viewPremiumPlans}>{payload.endpoint === 'premium_lesson' && featureLocked ? 'Continue →' : 'Start my 7-day free trial →'}</button>
           <p class="pw-fineprint">{displayedPrice} after your trial.</p>
           <p class="pw-disclosure">No payment today. Card required; cancel before the trial ends to avoid a charge.</p>
         </div>
@@ -159,6 +166,16 @@
     color: #e8e8e6;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   }
+  .pw-lesson-modal { max-width: 500px; padding: 38px 36px 28px; text-align: center; }
+  .pw-complete-mark {
+    display: grid; width: 58px; height: 58px; place-items: center; margin: 0 auto 14px;
+    border: 1px solid rgba(98,219,132,.48); border-radius: 18px;
+    background: radial-gradient(circle at 50% 35%,rgba(98,219,132,.3),rgba(21,55,28,.7));
+    color: #75ef98; box-shadow: 0 0 28px rgba(98,219,132,.2),inset 0 0 18px rgba(98,219,132,.1);
+  }
+  .pw-eyebrow { display:block;margin-bottom:8px;color:#75e895;font-size:.7rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase; }
+  .pw-lesson-title { margin-bottom:10px;font-size:1.65rem;letter-spacing:-.025em; }
+  .pw-lesson-sub { max-width:39ch;margin:0 auto 24px;line-height:1.55; }
   .pw-close {
     position: absolute; top: 12px; right: 14px;
     background: none; border: none; color: #6a6a66;
@@ -187,6 +204,9 @@
     padding: 20px;
     margin-bottom: 12px;
   }
+  .pw-lesson-offer { margin-bottom:10px;text-align:left;background:#171914;border-color:#30352b; }
+  .pw-lesson-offer .pw-cta-title { color:#f0f0ec; }
+  .pw-lesson-offer .pw-cta { margin-top:4px;text-align:center; }
   .pw-cta-title {
     font-size: 1.1rem; font-weight: 700; margin: 0 0 12px;
     color: #c8d8a0;
@@ -239,7 +259,7 @@
 
   @media (max-width: 520px) {
     .pw-backdrop { padding: 14px; }
-    .pw-modal { padding: 27px 20px 20px; border-radius: 14px; }
+    .pw-modal, .pw-lesson-modal { padding: 27px 20px 20px; border-radius: 14px; }
     .pw-title { padding-right: 22px; font-size: 1.23rem; }
     .pw-description { font-size: 0.9rem; margin-bottom: 15px; }
     .pw-cta-block { padding: 17px 16px; }

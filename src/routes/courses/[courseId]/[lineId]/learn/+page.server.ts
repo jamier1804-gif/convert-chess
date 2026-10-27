@@ -4,6 +4,8 @@ import { findCatalogCourse, findCatalogLesson } from '$lib/server/lessonCatalog'
 import { lessonMetaDescription, lessonSeoTitle } from '$lib/seo/lessonSeo';
 import { publicLessonGuide } from '$lib/content/publicLessonGuides';
 import { LUCENA_COURSE_ID, LUCENA_LESSON_SLUG, lucenaPracticeEnabled } from '$lib/server/lucenaPractice';
+import { lessonExampleCount } from '$lib/server/protectedLessonContent';
+import { skillForLesson } from '$lib/levels';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
   // This response contains only the intentionally public catalogue. The
@@ -15,6 +17,14 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
 
   const found = findCatalogLesson(params.courseId, params.lineId);
   if (!found) throw redirect(307, `/courses/${encodeURIComponent(catalogCourse.course.id)}`);
+
+  // Example count of every lesson in this lesson's course (journey skill),
+  // so the Learn card can count the whole course, like the course card.
+  const skillLessons = skillForLesson(params.courseId, params.lineId)?.skill.lessons ?? [];
+  const courseExampleCounts: Record<string, number> = {};
+  for (const ref of skillLessons) {
+    courseExampleCounts[`${ref.courseId}.${ref.lessonId}`] = Math.max(1, await lessonExampleCount(ref.courseId, ref.lessonId));
+  }
 
   // Only intentionally public catalogue fields are serialized into HTML.
   // Playable moves and coaching copy arrive later from the entitlement-
@@ -28,6 +38,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
       levels: found.course.levels ?? [],
     },
     lesson: found.lesson,
+    courseExampleCounts,
     lessonIndex: found.lessonIndex,
     previousLesson: found.course.levels?.[found.lessonIndex - 1] ?? null,
     nextLesson: found.nextLesson,

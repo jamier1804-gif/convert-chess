@@ -2,10 +2,8 @@
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
-  import { currentUser, signInWithEmail, signInWithGoogle } from '$lib/stores/auth';
+  import { currentUser, showSignInModal, signInWithGoogle } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
-  import { USERNAME_RE } from '$lib/import';
-  import { ONBOARDING_STORAGE_KEY } from '$lib/onboarding';
   import { RATING_BANDS, RATING_SOURCES, recommendedStartLevel, type RatingSource, type RatingType } from '$lib/journey/startLevel';
   import { updateJourneyProfile } from '$lib/journey/profileStore';
   import { LEVEL_DISCLAIMER, levelById, levelsWithContent, topContentLevel, type LevelId } from '$lib/levels';
@@ -27,14 +25,12 @@
   let ratingType: RatingType | null = null;
   let band: number | null = null;
   let exact = '';
-  /** Arrived to create an account (from a scan report or the pricing page). */
+  /** Arrived to create an account (from the pricing page). */
   let accountIntent = false;
 
 
-  // Account step (scan / pricing arrivals only)
-  let email = '';
+  // Account step (pricing arrivals only)
   let emailError = '';
-  let emailSent = false;
   let authBusy = false;
 
   $: exactNumber = /^\d{3,4}$/.test(exact.trim()) ? Number(exact.trim()) : null;
@@ -96,15 +92,11 @@
     authBusy = false;
   }
 
-  async function submitEmail() {
-    if (!email.includes('@')) { emailError = 'Enter a valid email address.'; return; }
-    authBusy = true;
-    emailError = '';
+  // Email sign-up uses the shared email + password form; once the account
+  // exists, the block below carries on to /onboarding/complete.
+  function emailSignUp() {
     track('authentication_prompted', { trigger: 'onboarding_plan', provider: 'email' });
-    const { error } = await signInWithEmail(email.trim());
-    authBusy = false;
-    if (error) emailError = error;
-    else emailSent = true;
+    showSignInModal('nav-signup');
   }
 
   // Signing in from the account step returns here; carry on to save everything.
@@ -113,19 +105,7 @@
   onMount(() => {
     const params = new URLSearchParams(location.search);
     const from = params.get('source');
-    accountIntent = from === 'scan' || from === 'pricing';
-    if (from === 'scan') {
-      const reportId = params.get('report') ?? '';
-      if (/^[0-9a-f-]{36}$/i.test(reportId)) {
-        try { sessionStorage.setItem('cc_pending_scan_report', reportId); } catch { /* storage unavailable */ }
-      }
-      const username = params.get('username') ?? '';
-      const platform = params.get('platform');
-      if (USERNAME_RE.test(username) && (platform === 'lichess' || platform === 'chesscom')) {
-        try { localStorage.setItem(ONBOARDING_STORAGE_KEY, JSON.stringify({ version: 2, platform, username })); } catch { /* optional */ }
-        source = platform;
-      }
-    }
+    accountIntent = from === 'pricing';
     track('onboarding_started', { source: from ?? 'direct' });
   });
 </script>
@@ -206,7 +186,6 @@
             <span>See every chapter and pick one.</span>
           </button>
         </div>
-        <p class="aside">Want a more personalised starting point? <a href="/#scan">Check your recent games</a>.</p>
         <button type="button" class="text-btn" on:click={() => go('rating')}>Back</button>
       {:else if step === 'choose'}
         <span class="eyebrow">Choose your level</span>
@@ -226,17 +205,10 @@
         <span class="eyebrow">Almost there</span>
         <h1 bind:this={heading} tabindex="-1">Save your journey to an account.</h1>
         <p class="lead">Keep your progress on every device. Free, no card required.</p>
-        {#if emailSent}
-          <p class="sent">Check your inbox — we sent a sign-in link to <strong>{email}</strong>.</p>
-        {:else}
-          <button class="google" disabled={authBusy} on:click={google}>Continue with Google</button>
-          <div class="divider"><span>or</span></div>
-          <div class="email-row">
-            <input type="email" autocomplete="email" placeholder="you@example.com" aria-label="Email" bind:value={email} />
-            <button disabled={authBusy} on:click={submitEmail}>Send me a sign-in link</button>
-          </div>
-          {#if emailError}<p class="error" role="alert">{emailError}</p>{/if}
-        {/if}
+        <button class="google" disabled={authBusy} on:click={google}>Continue with Google</button>
+        <div class="divider"><span>or</span></div>
+        <button class="email-signup" disabled={authBusy} on:click={emailSignUp}>Sign up with email</button>
+        {#if emailError}<p class="error" role="alert">{emailError}</p>{/if}
         <p class="legal">By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the <a href="/privacy">Privacy Policy</a>. We’ll send a welcome email, one practice reminder and, after a rating test, a reminder to retest; unsubscribe anytime.</p>
         <a class="text-btn link" href="/">Skip for now — go to my journey</a>
       {/if}
@@ -265,8 +237,6 @@
   input:focus-visible { outline: 2px solid #62db84; outline-offset: 1px; }
   .error { margin: 0; color: #f98b8b; font-size: .86rem; line-height: 1.45; }
   .note { margin: 0; color: #8f8b84; font-size: .82rem; line-height: 1.5; }
-  .aside { margin: 4px 0 0; color: #a8a49c; font-size: .88rem; }
-  .aside a { color: #62db84; font-weight: 800; }
 
   .primary, .google { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; text-align: center; }
   .primary { margin-top: 8px; background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
@@ -298,16 +268,9 @@
 
   .divider { display: flex; align-items: center; gap: 12px; color: #6f6b64; }
   .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: #34322d; }
-  .email-row { display: flex; gap: 9px; }
-  .email-row input { flex: 1; box-sizing: border-box; padding: 13px; border: 1px solid #34322d; border-radius: 11px; background: #151410; color: #fff; font: inherit; }
-  .email-row button { padding: 0 15px; border: 0; border-radius: 11px; background: #62db84; color: #07140a; font: inherit; font-weight: 850; cursor: pointer; }
-  .sent { margin: 0; padding: 13px; border-radius: 10px; background: #1a2b1e; color: #ccebd4; }
+  .email-signup { box-sizing: border-box; width: 100%; padding: 15px; border: 0; border-radius: 14px; background: #62db84; color: #07140a; font: inherit; font-size: 1rem; font-weight: 950; cursor: pointer; }
   .legal { margin: 0; color: #77736c; font-size: .78rem; line-height: 1.5; }
   .legal a { color: #aaa69e; }
 
 
-  @media (max-width: 560px) {
-    .email-row { flex-direction: column; }
-    .email-row button { padding: 13px; }
-  }
 </style>

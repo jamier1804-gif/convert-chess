@@ -33,6 +33,10 @@ export function modeBest(gameKey: string): string | null {
       }
     } else if (gameKey === 'safe-or-blunder') {
       n = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0;
+      // Only full runs set a best; someone who has only done the check-up
+      // has still played, so show their solve rate instead of nothing.
+      const s = readJson('sob-stats');
+      if (!n && s?.totalPlayed > 0) return `${Math.round((100 * (s.totalCorrect || 0)) / s.totalPlayed)}% solved`;
     } else if (gameKey === 'mate-rush' || gameKey === 'convert-it' || gameKey === 'hold-the-draw') {
       n = readJson(`${gameKey}-stats`)?.bestScore || 0;
     }

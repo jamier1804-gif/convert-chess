@@ -18,11 +18,9 @@ export interface MateRushLog {
   rounds: MoveRoundLog[];
 }
 
-/** Convert It and Hold the Draw: a round from the static pool (poolId) or
- * from the player's own games (gamePositionId). */
+/** Convert It and Hold the Draw: a round from the static pool (poolId). */
 export interface PoolRoundLog extends MoveRoundLog {
   poolId: string | null;
-  gamePositionId: string | null;
 }
 
 export interface PoolRunLog {

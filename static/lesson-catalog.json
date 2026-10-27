@@ -25,43 +25,50 @@
               "id": "rule-of-the-square-box",
               "title": "Rule of the Square",
               "description": "Picture the pawn’s square, watch it shrink after every push, and see an outside king lose the race.",
-              "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1"
+              "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
+              "examples": 2
             },
             {
               "id": "opposition-white-to-move",
               "title": "Opposition",
               "description": "The opposition decides who has to give way, and the side to move changes everything.",
-              "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1"
+              "startFen": "8/5k2/8/5K2/5P2/8/8/8 w - - 0 1",
+              "examples": 2
             },
             {
               "id": "distant-opposition-1",
               "title": "Distant Opposition",
               "description": "Use distant opposition to force the enemy king to give way.",
-              "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1"
+              "startFen": "8/8/8/3kp3/8/8/8/4K3 w - - 0 1",
+              "examples": 9
             },
             {
               "id": "pawn-breakthroughs",
               "title": "Pawn Breakthroughs",
               "description": "Learn when sacrificing a pawn creates something more valuable: an unstoppable passed pawn.",
-              "startFen": "7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1"
+              "startFen": "7k/1p6/8/PP6/8/8/8/6K1 w - - 0 1",
+              "examples": 8
             },
             {
               "id": "creating-passed-pawn-1",
               "title": "Creating a Passed Pawn",
               "description": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-              "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1"
+              "startFen": "8/k7/8/6p1/8/8/6PP/K7 w - - 0 1",
+              "examples": 9
             },
             {
               "id": "promoting-passed-pawn-1",
               "title": "Promoting a Passed Pawn",
               "description": "Learn when a passed pawn should advance, and when your king must improve first.",
-              "startFen": "8/8/8/6k1/4P2p/5K2/6P1/8 w - - 1 91"
+              "startFen": "8/8/8/6k1/4P2p/5K2/6P1/8 w - - 1 91",
+              "examples": 6
             },
             {
               "id": "pawn-race-1",
               "title": "Pawn Race",
               "description": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
-              "startFen": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58"
+              "startFen": "8/8/2P3k1/3K4/8/7p/8/8 b - - 0 58",
+              "examples": 6
             }
           ]
         }
@@ -96,61 +103,71 @@
               "id": "pawn-draws-1",
               "title": "Drawing King and Pawn Endings",
               "description": "Keep your king ahead of the pawn, face the attacking king, and never let it past.",
-              "startFen": "8/8/8/8/4k3/4p3/4K3/8 w - - 0 1"
+              "startFen": "8/8/8/8/4k3/4p3/4K3/8 w - - 0 1",
+              "examples": 6
             },
             {
               "id": "outflank-round-1",
               "title": "Outflanking the King",
               "description": "Take the opposition; when the enemy king steps aside, go round it on the other side.",
-              "startFen": "4k3/8/8/4PK2/8/8/8/8 w - - 0 1"
+              "startFen": "4k3/8/8/4PK2/8/8/8/8 w - - 0 1",
+              "examples": 12
             },
             {
               "id": "triangulation-tempo-1",
               "title": "Triangulation",
               "description": "When the right square comes with the wrong side to move, take a longer king route so your opponent has to move instead.",
-              "startFen": "8/3k4/8/4P3/4P3/3K4/8/8 w - - 5 62"
+              "startFen": "8/3k4/8/4P3/4P3/3K4/8/8 w - - 5 62",
+              "examples": 4
             },
             {
               "id": "king-sixth-1",
               "title": "The Sixth-Rank Rule",
               "description": "A king on the sixth rank ahead of its pawn wins whoever is to move, unless it is a rook pawn; with a knight pawn, beware of stalemate.",
-              "startFen": "3k4/8/4K3/4P3/8/8/8/8 w - - 1 2"
+              "startFen": "3k4/8/4K3/4P3/8/8/8/8 w - - 1 2",
+              "examples": 8
             },
             {
               "id": "corresponding-squares-1",
               "title": "Corresponding Squares",
               "description": "Related squares, often called corresponding squares, are squares of mutual zugzwang: keep access to your square, and make the enemy king step onto its square first.",
-              "startFen": "8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1"
+              "startFen": "8/8/4p3/3kP1K1/8/8/8/8 b - - 1 1",
+              "examples": 9
             },
             {
               "id": "shoulder-check-1",
               "title": "Shouldering the Enemy King",
               "description": "Do not just take the shortest route: put your king in the enemy king’s path, so it has to go the long way round.",
-              "startFen": "8/8/4k3/1K6/P7/8/8/8 w - - 0 1"
+              "startFen": "8/8/4k3/1K6/P7/8/8/8 w - - 0 1",
+              "examples": 8
             },
             {
               "id": "connected-pawns-1",
               "title": "Connected Passed Pawns",
               "description": "Connected passed pawns protect each other: the rear pawn cannot be taken without letting the front one run, so your king is free for other jobs.",
-              "startFen": "8/8/8/6P1/5k2/8/8/K7 w - - 0 2"
+              "startFen": "8/8/8/6P1/5k2/8/8/K7 w - - 0 2",
+              "examples": 11
             },
             {
               "id": "outside-passer-1",
               "title": "The Outside Passed Pawn",
               "description": "An outside passed pawn is a decoy: push it until the enemy king has to chase it, then win the other wing with your king.",
-              "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1"
+              "startFen": "8/8/4k1p1/4p1Pp/P3K2P/8/8/8 w - - 0 1",
+              "examples": 7
             },
             {
               "id": "rook-pawn-draws-1",
               "title": "Drawing with a Rook Pawn",
               "description": "Against a rook pawn, get to the corner in front of it, or keep the attacking king boxed in there: stalemate saves you.",
-              "startFen": "8/8/8/8/7k/7p/7K/8 w - - 0 1"
+              "startFen": "8/8/8/8/7k/7p/7K/8 w - - 0 1",
+              "examples": 7
             },
             {
               "id": "reti-1",
               "title": "Réti’s Double Threat",
               "description": "Move the king diagonally toward both pawns: every step gets closer to both goals, so the opponent has to choose which threat to stop.",
-              "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1"
+              "startFen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+              "examples": 7
             }
           ]
         }
@@ -177,19 +194,22 @@
               "id": "queen-pawn-1",
               "title": "Queen vs. an Advanced Pawn",
               "description": "Every move, ask whether the pawn threatens to queen: if not, bring your king closer; if it does, check, attack the pawn, or pin it.",
-              "startFen": "Q7/8/8/6K1/8/2k5/3p4/8 w - - 0 1"
+              "startFen": "Q7/8/8/6K1/8/2k5/3p4/8 w - - 0 1",
+              "examples": 2
             },
             {
               "id": "queen-rook-pawn-1",
               "title": "Queen vs. a Rook Pawn",
               "description": "A rook pawn on the second rank draws if your king is far away; with your king close, force Black’s king out of the corner and let the pawn queen into mate.",
-              "startFen": "7K/8/8/8/8/Q7/p7/1k6 w - - 0 1"
+              "startFen": "7K/8/8/8/8/Q7/p7/1k6 w - - 0 1",
+              "examples": 4
             },
             {
               "id": "queen-bishop-pawn-1",
               "title": "Queen vs. a Bishop Pawn",
               "description": "A c- or f-pawn on the second rank can save Black by stalemate; you need your king nearby to avoid it and set up mate.",
-              "startFen": "7K/8/8/8/8/2Q5/2p5/1k6 w - - 0 1"
+              "startFen": "7K/8/8/8/8/2Q5/2p5/1k6 w - - 0 1",
+              "examples": 9
             }
           ]
         },
@@ -210,25 +230,29 @@
               "id": "rook-passive-1",
               "title": "Passive Rook Defence",
               "description": "With a passive rook on the back rank, the pawn’s file decides: a- and b-pawns leave the defender stalemate and sixth-rank checks; a c-pawn shields the king.",
-              "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1"
+              "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
+              "examples": 7
             },
             {
               "id": "rook-lucena-1",
               "title": "Lucena: Building the Bridge",
               "description": "Lucena: rook to the fourth rank, walk the king out, block the side check with the rook, and queen the pawn.",
-              "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1"
+              "startFen": "1K6/1P1k4/8/8/8/8/r7/4R3 w - - 0 1",
+              "examples": 8
             },
             {
               "id": "rook-philidor-1",
               "title": "Philidor: The Third-Rank Wall",
               "description": "Philidor: keep your rook on the third rank so the king cannot cross; when the pawn steps onto it, go to the back rank and check from behind.",
-              "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1"
+              "startFen": "7R/8/8/8/3kp3/8/r7/4K3 w - - 0 1",
+              "examples": 4
             },
             {
               "id": "rook-seventh-1",
               "title": "Rook in Front of the Pawn",
               "description": "With the attacking rook in front of a seventh-rank pawn, the defender draws with the rook behind the pawn and the king on g7/h7; a rook move away with check wins.",
-              "startFen": "R7/Pr3k2/8/8/8/8/6K1/8 w - - 0 1"
+              "startFen": "R7/Pr3k2/8/8/8/8/6K1/8 w - - 0 1",
+              "examples": 9
             }
           ]
         }
@@ -256,25 +280,29 @@
               "id": "queen-rook-ladder",
               "title": "Queen and Rook — The Fast Ladder",
               "description": "Use the queen and rook as a protected ladder to drive the king straight to the edge.",
-              "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1"
+              "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
+              "examples": 1
             },
             {
               "id": "two-rook-ladder",
               "title": "Two Rooks — The Ladder Mate",
               "description": "Alternate the rooks to close one rank at a time until the king has nowhere left to run.",
-              "startFen": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1"
+              "startFen": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
+              "examples": 1
             },
             {
               "id": "queen-shrink-the-box",
               "title": "Queen Mate — Build the Box",
               "description": "Build a box with the queen, shrink it around the bare king, then bring your king up to finish.",
-              "startFen": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1"
+              "startFen": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1",
+              "examples": 1
             },
             {
               "id": "rook-build-the-barrier",
               "title": "Rook Mate — Build the Box",
               "description": "Hold the rook wall, walk your king forward, and squeeze the box one rank at a time toward the board edge.",
-              "startFen": "8/8/3k4/5R2/4K3/8/8/8 w - - 0 1"
+              "startFen": "8/8/3k4/5R2/4K3/8/8/8 w - - 0 1",
+              "examples": 1
             }
           ]
         }
@@ -301,19 +329,22 @@
               "id": "bn-mate-1",
               "title": "Bishop and Knight Mate",
               "description": "Use three phases: box the king onto an edge, use the W manoeuvre to drive it to a corner your bishop controls, then finish with the fixed knight-check and bishop-mate pattern.",
-              "startFen": "7k/8/5KB1/6N1/8/8/8/8 w - - 0 1"
+              "startFen": "7k/8/5KB1/6N1/8/8/8/8 w - - 0 1",
+              "examples": 6
             },
             {
               "id": "vancura-1",
               "title": "Vancura and Short-Side Defence",
               "description": "Use two checklists: in the Vancura, attack a sixth-rank rook pawn from the side and check the king laterally; against other pawns, put your king on the short side and your rook on the long side with checking distance.",
-              "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1"
+              "startFen": "R7/6k1/P7/8/1K6/8/8/5r2 b - - 0 1",
+              "examples": 7
             },
             {
               "id": "qvr-1",
               "title": "Queen against Rook",
               "description": "Queen against rook: reach the Philidor position, hand the move to Black with a queen triangle, and the rook has to leave its king and gets forked.",
-              "startFen": "1k6/3K4/8/8/4Q3/1r6/8/8 w - - 0 1"
+              "startFen": "1k6/3K4/8/8/4Q3/1r6/8/8 w - - 0 1",
+              "examples": 4
             }
           ]
         }

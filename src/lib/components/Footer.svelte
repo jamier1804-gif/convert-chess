@@ -1,4 +1,4 @@
-<!-- Site footer for the content pages (homepage, pricing, courses, legal,
+<!-- Site footer for the content pages (homepage, courses, legal,
      profile…). Deliberately left off the full-screen board pages — the five
      modes, lessons and /train — where it would only add scroll mid-game. -->
 <script lang="ts">
@@ -8,7 +8,6 @@
 <footer class="site-footer">
   <div class="site-footer-inner">
     <nav class="footer-links" aria-label="Footer">
-      <a href="/pricing">Pricing</a>
       <a href="/about">About</a>
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>

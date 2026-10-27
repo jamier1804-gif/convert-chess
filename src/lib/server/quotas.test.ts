@@ -62,11 +62,6 @@ describe('LIMITS (tier configuration)', () => {
     expect(LIMITS.free.arcade_run).toEqual({ kind: 'daily', limit: 3 });
   });
 
-  it('free accounts can train 3 positions from their game report per day', () => {
-    expect(LIMITS.free.my_games_training).toEqual({ kind: 'daily', limit: 3 });
-    expect(LIMITS.premium.my_games_training).toEqual({ kind: 'unlimited', limit: 0 });
-  });
-
   it('premium is configured as a daily limit, not unlimited — the 9999 cap is an abuse circuit-breaker, not a real restriction', () => {
     expect(LIMITS.premium.arcade_run?.kind).toBe('daily');
     expect(LIMITS.premium.arcade_run?.limit).toBeGreaterThan(1000);

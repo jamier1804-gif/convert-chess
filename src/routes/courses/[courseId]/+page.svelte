@@ -77,7 +77,7 @@
 
 <main class="page-root">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
-    <a href="/">Journey</a>
+    <a href="/">Courses</a>
     <span aria-hidden="true">›</span>
     <span aria-current="page">{data.course.title}</span>
   </nav>
@@ -96,7 +96,7 @@
           <p class="section-kicker">Course syllabus</p>
           <h2 id="syllabus-title">Learn the technique step by step</h2>
         </div>
-        <span>{data.lessons.length} {data.lessons.length === 1 ? 'lesson' : 'lessons'}</span>
+        <span>{data.lessons.length} {data.lessons.length === 1 ? 'lesson' : 'lessons'} · first example free</span>
       </div>
 
       <div class="lines-list">
@@ -107,7 +107,6 @@
             <div class="line-info">
               <div class="line-name-row">
                 <h3>{lesson.title}</h3>
-                {#if lesson.isFree}<span class="access-badge free">Free</span>{:else}<span class="access-badge">Premium</span>{/if}
                 {#if completedLessonIds.has(lesson.id)}<span class="completion-tick" aria-label="Completed">✓</span>{/if}
               </div>
               <p>{lesson.description}</p>
@@ -164,8 +163,6 @@
   .line-name-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
   .line-name-row h3 { margin: 0; font-size: 1.12rem; font-weight: 800; color: #f2f0ec; }
   .line-info p { margin: 6px 0 0; color: #aeaba2; font-size: 0.92rem; line-height: 1.55; }
-  .access-badge { padding: 3px 8px; border-radius: 999px; background: #2b281d; color: #cfc389; font-size: 0.66rem; font-weight: 850; text-transform: uppercase; letter-spacing: 0.04em; }
-  .access-badge.free { background: #16331e; color: #7ee29a; }
   .completion-tick { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #06140a; background: #43c76a; font-size: 0.78rem; font-weight: 1000; }
   .line-arrow { color: #6f6c66; font-size: 1.8rem; }
   .practice-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 34px; padding: 24px; border: 1px solid #263824; border-radius: 16px; background: #11170d; }

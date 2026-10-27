@@ -127,8 +127,8 @@ STOCKFISH_DEPTH     = 15
 SAFE_THRESHOLD_CP   = 40    # centipawns — max eval drop that counts as "safe"
 
 # Player-POV cp bands used to decide whether a "blunder" actually changed the
-# result. The win cut matches WIN_CP in src/lib/import/blunderScan.ts. The loss
-# cut is deliberately -200, not blunderScan's -90 (which counted e.g. -150 ->
+# result. The win cut is +150 (the old game scan's WIN_CP). The loss
+# cut is deliberately -200, not the old scan's -90 (which counted e.g. -150 ->
 # mated as "no band change") and not -300 (which counted e.g. 0 -> -269 as
 # "no band change", dropping genuine blunders such as sob:394 and sob:1161).
 # Positions at or below _ALREADY_LOST_CP before the move are rejected outright.

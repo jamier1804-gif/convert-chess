@@ -1,15 +1,9 @@
-// Which lessons a free account can open.
-//
-// The first FREE_LESSONS_PER_TIER lessons of every Elo tier on the homepage
-// Journey are free, so a free player can start each tier and try each kind of
-// endgame. Everything else is Premium. "First" follows the skill order in
-// LEVELS (src/lib/levels.ts), so reordering a tier moves its free lessons with
-// it. The catalog only filters out lessons that aren't published yet.
+// Which lessons a free account can open in full. Every lesson can be sampled:
+// one-example lessons are completely free, while longer lessons expose their
+// first example through the preview endpoint before asking for Premium.
 
 import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
-
-export const FREE_LESSONS_PER_TIER = 2;
 
 const lessonKey = (courseId: string, lineId: string) => `${courseId}:${lineId}`;
 
@@ -21,21 +15,23 @@ interface TierLesson {
 
 /** Each tier's published lessons, in Journey order. */
 function journeyLessonsByTier(tracks: TracksFile): TierLesson[][] {
-  const titles = new Map<string, string>();
+  const lessons = new Map<string, { title: string; examples: number }>();
   for (const track of tracks.tracks) {
     for (const course of track.courses) {
       if (!course.available) continue;
-      for (const level of course.levels ?? []) titles.set(lessonKey(course.id, level.id), level.title);
+      for (const level of course.levels ?? []) {
+        lessons.set(lessonKey(course.id, level.id), { title: level.title, examples: level.examples });
+      }
     }
   }
   return LEVELS.map((tier) => {
     const seen = new Set<string>();
     return tier.skills.flatMap((skill) => skill.lessons).flatMap(({ courseId, lessonId }) => {
       const key = lessonKey(courseId, lessonId);
-      const title = titles.get(key);
-      if (title === undefined || seen.has(key)) return [];
+      const lesson = lessons.get(key);
+      if (!lesson || lesson.examples !== 1 || seen.has(key)) return [];
       seen.add(key);
-      return [{ courseId, lineId: lessonId, title }];
+      return [{ courseId, lineId: lessonId, title: lesson.title }];
     });
   });
 }
@@ -59,7 +55,7 @@ export interface FreeLessonRef {
 /** Every free lesson, in Journey order. */
 export function freeLessonsInOrder(tracks: TracksFile): FreeLessonRef[] {
   return journeyLessonsByTier(tracks).flatMap((lessons) =>
-    lessons.slice(0, FREE_LESSONS_PER_TIER).map((l) => ({ ...l, href: `/courses/${l.courseId}/${l.lineId}/learn` })),
+    lessons.map((l) => ({ ...l, href: `/courses/${l.courseId}/${l.lineId}/learn` })),
   );
 }
 

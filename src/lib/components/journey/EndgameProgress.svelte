@@ -17,6 +17,9 @@
   export let ready = true;
   /** Tiers whose every course is mastered. */
   export let clearedTiers: number[] = [];
+  /** Condensed course-library treatment: keep the Elo and ladder without
+   * pushing the first course cards out of the initial viewport. */
+  export let compact = false;
 
   // One segment per tier, 1000 to 2000+ (each tier's band is the 200 below it).
   const LADDER_TIERS = [1000, 1200, 1400, 1600, 1800, 2000];
@@ -41,7 +44,7 @@
   $: testLabel = daysSinceTest === null ? 'Take the rating test' : daysSinceTest >= 7 ? `${daysSinceTest} days since your last test: retest` : 'Retake the rating test';
 </script>
 
-<section class="progress" aria-labelledby="endgame-progress-title">
+<section class="progress" class:compact aria-labelledby="endgame-progress-title">
   <div class="standing">
     <div class="estimate">
       <span class="eyebrow" id="endgame-progress-title">Estimated endgame Elo</span>
@@ -49,7 +52,7 @@
         <span class="elo skeleton" aria-hidden="true"></span>
       {:else if estimate}
         <span class="elo-row">
-          <strong class="elo">= {ratingLabel(estimate.elo)}</strong>
+          <strong class="elo">{ratingLabel(estimate.elo)}</strong>
           {#if change}
             <span class="change" class:down={change < 0}>{change > 0 ? '▲' : '▼'} {Math.abs(change)} this week</span>
           {/if}
@@ -150,12 +153,33 @@
   .next.boss .next-cta { background: #f8c24a; color: #2a1c04; }
   .next.review .next-cta { background: #f8c24a; color: #2a1c04; }
 
+  .progress.compact { grid-template-columns: 1fr; gap: 0; margin-bottom: 22px; padding: 17px 20px; border-radius: 16px; }
+  .compact .standing { display: grid; grid-template-columns: auto minmax(360px, 1fr); align-items: center; gap: 28px; }
+  .compact .estimate { min-width: 205px; gap: 2px; }
+  .compact .eyebrow { font-size: .64rem; }
+  .compact .elo-row { align-items: flex-start; }
+  .compact .elo { font-size: 1.8rem; }
+  .compact .elo.pending { font-size: 1.42rem; }
+  .compact .change { margin-top: 2px; }
+  .compact .elo.skeleton { width: 140px; height: 28px; }
+  .compact .source, .compact .test-link, .compact .side { display: none; }
+  .compact .ladder { margin-top: 9px; }
+  .compact .track { height: 11px; }
+  .compact .marker { top: -6px; height: 23px; }
+  .compact .ticks { height: 14px; margin-top: 6px; }
+  .compact .ticks span { font-size: .62rem; }
+
   @media (max-width: 860px) { .progress { grid-template-columns: 1fr; gap: 20px; } }
   @media (max-width: 560px) {
     .progress { padding: 18px 16px; border-radius: 16px; }
     .stats dd { font-size: 1.15rem; }
     .stats div { padding: 8px 10px; }
     .next-cta { display: none; }
+    .progress.compact { padding: 11px 13px; }
+    .compact .standing { grid-template-columns: 1fr; gap: 6px; }
+    .compact .estimate { min-width: 0; }
+    .compact .elo { font-size: 1.4rem; }
+    .compact .ladder { margin-top: 7px; }
   }
   @media (prefers-reduced-motion: reduce) { .segment i, .marker, .next { transition: none; } }
 </style>

@@ -38,11 +38,27 @@ export const tierState = writable<TierState>(initial);
 // was shown Free/upgrade UI because this store didn't know about
 // subscription_ends_at or past_due at all).
 //
-// DEV OVERRIDE: in `vite dev` builds we always return true so local testing
-// can hit Premium-gated screens without a paid account. Production builds
-// (import.meta.env.DEV === false) keep the real check.
+// DEV OVERRIDE: in `vite dev` builds we return true so local testing can hit
+// Premium-gated screens without a paid account. To see the free experience
+// locally, open any page with ?as=free (?as=premium switches back); the
+// choice is remembered in this browser. Production builds
+// (import.meta.env.DEV === false) keep the real check and ignore all of this.
+const DEV_AS_FREE_KEY = 'cc-dev-as-free';
+export function devForcesPremium(): boolean {
+  if (!import.meta.env.DEV) return false;
+  if (typeof window === 'undefined') return true;
+  try {
+    const as = new URLSearchParams(window.location.search).get('as');
+    if (as === 'free') localStorage.setItem(DEV_AS_FREE_KEY, '1');
+    if (as === 'premium') localStorage.removeItem(DEV_AS_FREE_KEY);
+    return localStorage.getItem(DEV_AS_FREE_KEY) !== '1';
+  } catch {
+    return true;
+  }
+}
+
 export const isPremium = derived(tierState, ($s): boolean => {
-  if (import.meta.env.DEV) return true;
+  if (devForcesPremium()) return true;
   if (!$s.loaded) return false;
   return resolveTier($s) === 'premium';
 });

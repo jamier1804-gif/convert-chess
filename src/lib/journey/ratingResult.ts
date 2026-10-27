@@ -33,7 +33,7 @@ export interface RatingTestSummary {
   recommendedSkill: LevelSkill | null;
   /** The first lesson for the biggest missed technique (or the path view). */
   recommendedHref: string;
-  /** Whether that lesson is already part of the ordinary free catalogue. */
+  /** Whether a free player can open the recommendation (all published lessons have a preview). */
   recommendedIsFree: boolean;
   /**
    * Why the recommended technique was missed, when the test shows it, e.g.
@@ -92,9 +92,8 @@ function breakdownFromRows(rows: readonly RatingTestRow[]): RatingTestBreakdownI
 
 /**
  * The biggest measured gap and its first lesson. A result-card visitor gets
- * one server-authorized sample of this exact lesson even when it normally
- * belongs to Premium; substituting an unrelated free lesson destroys the
- * connection between diagnosis and treatment.
+ * the exact lesson for that gap. Every published lesson can now be opened at
+ * its first example, so diagnosis always leads directly into treatment.
  */
 function recommendedLesson(rating: number | null, gapSkills: readonly string[]): { tier: Level | null; skill: LevelSkill | null; href: string; isFree: boolean } {
   const measuredGap = gapSkills.map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0]) ?? null;
@@ -103,7 +102,7 @@ function recommendedLesson(rating: number | null, gapSkills: readonly string[]):
   const skill = measuredGap?.skill ?? ratedTier?.skills[0] ?? null;
   const lesson = skill?.lessons[0];
   const href = lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : journeyPathHref(tier?.id ?? null);
-  const isFree = !!lesson && freeLessonKeysByTier.has(`${lesson.courseId}:${lesson.lessonId}`);
+  const isFree = !!lesson;
   return { tier, skill, href, isFree };
 }
 
@@ -158,7 +157,7 @@ export function summarizeRatingTest(params: {
   };
 }
 
-/** True when a free account can open this lesson (the first lessons of each tier). */
+/** True when the entire lesson is free (its catalogue entry has one example). */
 export function isFreeLessonRef(courseId: string, lessonId: string): boolean {
   return freeLessonKeysByTier.has(`${courseId}:${lessonId}`);
 }
@@ -254,7 +253,9 @@ export function eloPath(inputs: EstimateInputs, candidates: readonly string[], l
     if (!skill || !lesson) continue;
     steps.push({
       skillId: best.skillId, name: skill.name, gain: best.gain,
-      free: isFreeLessonRef(lesson.courseId, lesson.lessonId),
+      // Every lesson path can be entered for free; longer lessons show the
+      // Premium offer only after example one has delivered value.
+      free: true,
       href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn`,
     });
     current = withMastered(current, best.skillId, now);

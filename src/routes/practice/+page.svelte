@@ -7,7 +7,15 @@
   import { modeBest } from '$lib/arcade/modeBest';
   import '$lib/styles/theme.css';
 
-  const availableGames = GAMES.filter((game) => game.available);
+  // The two best modes lead, as the wide top row.
+  const FEATURED = ['safe-or-blunder', 'convert-it'];
+  const availableGames = GAMES.filter((game) => game.available).sort(
+    (a, b) => rank(a.key) - rank(b.key),
+  );
+  function rank(key: string) {
+    const i = FEATURED.indexOf(key);
+    return i === -1 ? FEATURED.length : i;
+  }
   let best: Record<string, string | null> = {};
 
   onMount(() => {
@@ -31,14 +39,7 @@
     <p>Train one skill at a time, chase a personal best, and jump straight back in whenever you have a few minutes.</p>
   </header>
 
-  <section aria-labelledby="modes-title">
-    <div class="section-head">
-      <div>
-        <span class="section-kicker">Pick your challenge</span>
-        <h2 id="modes-title">Choose a game</h2>
-      </div>
-      <p>Your best score is saved for every mode.</p>
-    </div>
+  <section aria-label="Arcade games">
     <div class="modes">
       {#each availableGames as game (game.key)}
         <GameCard {game} stat={best[game.key] ?? null} />
@@ -55,19 +56,14 @@
   h1 { margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03; }
   .head p { max-width:640px;margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55; }
   section { margin-top: 34px; }
-  .section-head { display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:14px; }
-  .section-kicker { display:block;margin-bottom:3px;color:#6f716a;font-size:.62rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  h2 { margin: 0; color: #f5f3ee; font-size: 1.25rem;letter-spacing:-.02em; }
-  .section-head p { margin:0;color:#77746d;font-size:.76rem; }
-  /* Five modes: three across, then two wider cards beneath. */
+  /* Five modes: the two featured ones wide on top, then three across. */
   .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .modes > :global(*) { grid-column: span 2; }
-  .modes > :global(:nth-child(4)), .modes > :global(:nth-child(5)) { grid-column: span 3; }
+  .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)) { grid-column: span 3; }
   @media (max-width: 820px) {
     .practice { padding-top:24px; }
-    .section-head { align-items:flex-start;flex-direction:column;gap:4px; }
     .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modes > :global(*), .modes > :global(:nth-child(4)) { grid-column: span 1; }
+    .modes > :global(*), .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)) { grid-column: span 1; }
     .modes > :global(:nth-child(5)) { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
@@ -76,6 +72,6 @@
     .head p { font-size:.94rem; }
     section { margin-top:26px; }
     .modes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .modes > :global(*), .modes > :global(:nth-child(5)) { grid-column: auto; }
+    .modes > :global(*), .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)), .modes > :global(:nth-child(5)) { grid-column: auto; }
   }
 </style>

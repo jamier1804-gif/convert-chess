@@ -26,6 +26,8 @@ export const USER_TABLES = [
   'review_items',
   // Email opt-outs (lifecycle and training emails).
   'email_preferences',
+  // Game scan was removed 2026-10-26; this stays until
+  // 20261026_drop_game_scan.sql has run (missing tables are skipped).
   'training_packs',
   'level_exams',
   'level_progress',

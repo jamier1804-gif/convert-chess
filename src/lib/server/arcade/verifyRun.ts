@@ -6,8 +6,7 @@
 //
 //  - start positions must come from the real pool (Convert It, Hold the
 //    Draw, Endgame Rush, Safe or Blunder) or be a legal Mate Rush start
-//    with the right material; a round from the player's own games must be
-//    one of the positions stored for them;
+//    with the right material;
 //  - every move must be legal, and a scoring result (mate, a held draw, a
 //    solved puzzle, a correct call and refutation) must actually happen;
 //  - clocks the game reports are checked against the server's own clock
@@ -31,7 +30,6 @@ import { ENDGAME_CONFIGS, computeRoundScore, hasMateInOne, type EndgameType } fr
 import { computeConvertRoundScore, type ConvertPoolEntry } from '$lib/endgame/convertIt';
 import { isSoftDefence } from '$lib/endgame/softDefence';
 import { computeHoldRoundScore, positionKey, surviveTarget, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
-import { CONVERT_KEEP_MOVES, HOLD_SURVIVE_MOVES, type GamePosition } from '$lib/myGames/types';
 import {
   DIFFICULTY_FLOOR,
   QUESTION_TIME,
@@ -66,7 +64,6 @@ export interface VerifyContext {
   holdPool: HoldPoolEntry[];
   countdownPool: CountdownDrill[];
   sobDrills: (ids: number[]) => Promise<SobDrillRow[]>;
-  gamePositions: () => Promise<GamePosition[]>;
   random?: () => number;
 }
 
@@ -83,8 +80,6 @@ export const MATE_RUSH_ROUNDS = 10;
 export const CONVERT_ROUNDS = 5;
 export const HOLD_ROUNDS = 5;
 // Same as the games' own constants (see the mode pages).
-const CONVERT_GAME_ROUND_TIME_SECS = 100;
-const HOLD_GAME_ROUND_DIFFICULTY = 0.5;
 export const COUNTDOWN_TIME_SECS = 120;
 const MAX_SOB_ANSWERS = 400;
 const MAX_COUNTDOWN_SOLVES = 300;
@@ -276,9 +271,9 @@ async function verifyMateRush(log: { rounds?: unknown }, ctx: VerifyContext): Pr
 
 // ── Convert It / Hold the Draw ────────────────────────────────────────
 
-interface PoolRound { fen: string; moves: string[]; elapsedMs: number; poolId: string | null; gamePositionId: string | null }
+interface PoolRound { fen: string; moves: string[]; elapsedMs: number; poolId: string | null }
 
-interface RoundSpec { fen: string; preFen: string | null; timeLimitSecs: number; moveCap: number; difficulty: number; fromGame: boolean }
+interface RoundSpec { fen: string; preFen: string | null; timeLimitSecs: number; moveCap: number; difficulty: number }
 
 /** Is `fen` the spec's position, or (when allowed) one legal move on from its predecessor? */
 function startsAt(fen: string, spec: RoundSpec, anyOpening: boolean): boolean {
@@ -299,28 +294,10 @@ function startsAt(fen: string, spec: RoundSpec, anyOpening: boolean): boolean {
 async function roundSpecs(
   list: PoolRound[],
   kind: 'convert' | 'hold',
-  maxRounds: number,
   ctx: VerifyContext,
 ): Promise<RoundSpec[]> {
-  let games: GamePosition[] | null = null;
   const specs: RoundSpec[] = [];
-  for (const [i, round] of list.entries()) {
-    if (round?.gamePositionId != null) {
-      // One round from the player's own games, and only ever the last one.
-      if (i !== maxRounds - 1 || typeof round.gamePositionId !== 'string') reject('bad game round');
-      games ??= await ctx.gamePositions();
-      const position = games.find((g) => g.id === round.gamePositionId && g.kind === kind);
-      if (!position) reject('unknown game position');
-      specs.push({
-        fen: position!.fen,
-        preFen: position!.preFen,
-        timeLimitSecs: CONVERT_GAME_ROUND_TIME_SECS, // Hold the Draw has no clock
-        moveCap: kind === 'convert' ? CONVERT_KEEP_MOVES : HOLD_SURVIVE_MOVES,
-        difficulty: HOLD_GAME_ROUND_DIFFICULTY,
-        fromGame: true,
-      });
-      continue;
-    }
+  for (const round of list) {
     const entry = kind === 'convert'
       ? ctx.convertPool.find((e) => e.id === round?.poolId)
       : ctx.holdPool.find((e) => e.id === round?.poolId);
@@ -332,7 +309,6 @@ async function roundSpecs(
       // Hold the Draw is won by surviving a number of moves, not a clock.
       moveCap: kind === 'hold' ? surviveTarget(entry as HoldPoolEntry) : entry!.moveCap,
       difficulty: entry!.difficulty,
-      fromGame: false,
     });
   }
   return specs;
@@ -343,7 +319,7 @@ const LOSS_CATEGORIES = new Set(['loss', 'syzygy-loss', 'maybe-loss', 'blessed-l
 
 async function verifyConvertIt(log: { rounds?: unknown }, ctx: VerifyContext): Promise<VerifyResult> {
   const list = rounds<PoolRound>(log, CONVERT_ROUNDS);
-  const specs = await roundSpecs(list, 'convert', CONVERT_ROUNDS, ctx);
+  const specs = await roundSpecs(list, 'convert', ctx);
   const scores: number[] = [];
   const opponent: OpponentPly[] = [];
   let clock = 0;
@@ -357,20 +333,9 @@ async function verifyConvertIt(log: { rounds?: unknown }, ctx: VerifyContext): P
     clock += elapsed;
     const { chess, fens } = replay(round.fen, round.moves);
     const player = round.fen.split(' ')[1];
-    const playerMoves = Math.ceil(round.moves.length / 2);
     const inTime = elapsed <= spec.timeLimitSecs * 1000;
 
-    let converted = false;
-    if (!spec.fromGame) {
-      converted = chess.isCheckmate() && chess.turn() !== player;
-    } else if (playerMoves >= CONVERT_KEEP_MOVES && !chess.isGameOver()) {
-      // Won back by keeping the win for a few moves. The game judges that
-      // with its engine; here only a tablebase position can be confirmed.
-      const final = fens[fens.length - 1];
-      const tb = pieceCount(final) <= 7 ? await ctx.tablebase(final) : null;
-      const playerToMove = chess.turn() === player;
-      converted = !tb || (playerToMove ? WIN_CATEGORIES.has(tb.category) : LOSS_CATEGORIES.has(tb.category));
-    }
+    const converted = chess.isCheckmate() && chess.turn() !== player;
     const score = converted && inTime ? computeConvertRoundScore('converted', elapsed, spec.timeLimitSecs) : 0;
     scores.push(score);
     if (score > 0) {
@@ -393,7 +358,7 @@ async function verifyConvertIt(log: { rounds?: unknown }, ctx: VerifyContext): P
 
 async function verifyHoldTheDraw(log: { rounds?: unknown }, ctx: VerifyContext): Promise<VerifyResult> {
   const list = rounds<PoolRound>(log, HOLD_ROUNDS);
-  const specs = await roundSpecs(list, 'hold', HOLD_ROUNDS, ctx);
+  const specs = await roundSpecs(list, 'hold', ctx);
   const scores: number[] = [];
   const playerPlies: OpponentPly[] = [];
   let clock = 0;

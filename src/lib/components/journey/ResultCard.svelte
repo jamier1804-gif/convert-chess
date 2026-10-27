@@ -12,9 +12,6 @@
   export let total: number;
   export let lessonLabel: string;
   export let lessonHref: string;
-  export let canRetry = false;
-  export let retrying = false;
-  export let retryError = '';
   export let correctionOutcome: 'solved' | 'missed' | null = null;
   /** Not signed in: lead with a free account while intent is highest. */
   export let guest = false;
@@ -53,18 +50,12 @@
 <div class="scrim"></div>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
-  <h2 id="result-card-title" class="rating">{rating !== null ? `= ${ratingLabel(rating)}` : 'Result'}</h2>
+  <h2 id="result-card-title" class="rating">{rating !== null ? ratingLabel(rating) : 'Result'}</h2>
   {#if guest}
     <p class="line">{solved} of {total} solved</p>
-    <p>Keep this Elo on every device, then scan your own Lichess or Chess.com games. Free account, no card.</p>
-    <button class="primary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo &amp; scan my games&nbsp;→</button>
-    {#if canRetry && !correctionOutcome}
-      <button class="secondary" type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
-        {retrying ? 'Setting it up…' : 'Win back the one I lost first →'}
-      </button>
-    {:else}
-      <a class="secondary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Try {lessonName} first&nbsp;→</a>
-    {/if}
+    <p>Keep this Elo on every device and watch it climb. Free account, no card.</p>
+    <button class="primary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo&nbsp;→</button>
+    <a class="secondary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start with {lessonName}&nbsp;→</a>
     <button type="button" class="dismiss" on:click={notNow}>Not now</button>
   {:else}
     {#if correctionOutcome === 'solved'}
@@ -90,14 +81,7 @@
     {#if offer}
       <a class="primary" href={offerHref} on:click={() => dispatch('offerclick')}>Unlock my path · 7 days free&nbsp;→</a>
     {/if}
-    {#if canRetry && !correctionOutcome}
-      <button class={offer ? 'secondary' : 'primary'} type="button" disabled={retrying} on:click={() => dispatch('retryclick')}>
-        {retrying ? 'Setting it up…' : 'Win back the one you lost →'}
-      </button>
-      {#if retryError}<p class="retry-error" role="alert">{retryError}</p>{/if}
-    {:else}
-      <a class={offer ? 'secondary' : 'primary'} href={lessonHref} on:click={() => dispatch('lessonclick')}>Learn {lessonName}&nbsp;→</a>
-    {/if}
+    <a class={offer ? 'secondary' : 'primary'} href={lessonHref} on:click={() => dispatch('lessonclick')}>Start with {lessonName}&nbsp;→</a>
     <button type="button" class="dismiss" on:click={notNow}>Not now</button>
   {/if}
 </div>
@@ -116,7 +100,6 @@
   h2.rating { margin: 0; line-height: 1; font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .line { color: #d1cdc5; font-size: 1.05rem; font-weight: 700; }
-  .retry-error { color: #ffaaa2; font-size: .82rem; text-align: center; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; cursor: pointer; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }

@@ -1,12 +1,18 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { signInWithGoogle, signInWithEmail, continueAsGuest, authPromptReason } from '$lib/stores/auth';
+  import { signInWithGoogle, signUpWithPassword, signInWithPassword, sendPasswordReset, continueAsGuest, authPromptReason } from '$lib/stores/auth';
   import { FREE_RUNS_COPY } from '$lib/limits';
   import { countStep } from '$lib/funnelCount';
   import { track } from '$lib/analytics';
 
+  // signup: create an account · signin: existing account · reset: email a
+  // password-reset link. Sign-up comes first: most people opening this are new.
+  let mode = $state<'signup' | 'signin' | 'reset'>($authPromptReason === 'sign-in' ? 'signin' : 'signup');
   let email = $state('');
-  let emailSent = $state(false);
+  let password = $state('');
+  // Set when an email went out: a reset link, or (if the project requires
+  // it) the sign-up confirmation.
+  let sentNotice = $state('');
   let emailError = $state('');
   let googleLoading = $state(false);
   let googleError = $state('');
@@ -26,6 +32,7 @@
   let emailLoading = $state(false);
 
   const promptTitle = () => {
+    if ($authPromptReason === 'nav-signup') return 'Start training free';
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
     if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
@@ -33,11 +40,13 @@
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
-    if ($authPromptReason === 'free-sample') return 'Save your game report';
     return 'Save your progress';
   };
 
   const promptDescription = () => {
+    if ($authPromptReason === 'nav-signup') {
+      return 'Create a free account to save your endgame Elo, lesson progress and Arcade scores on every device. No card required.';
+    }
     if ($authPromptReason === 'profile-edit') {
       return 'Sign in to change your display name or profile picture and keep it synced across devices.';
     }
@@ -49,10 +58,7 @@
       return 'A free account keeps your lessons, your endgame Elo and your Mastery Test results on any device. No card required.';
     }
     if ($authPromptReason === 'rating-save') {
-      return 'A free account keeps your Elo on every device, then takes you to scan your own Lichess or Chess.com games. No card required.';
-    }
-    if ($authPromptReason === 'free-sample') {
-      return 'A free account keeps your complete game report and unlocks 3 training positions a day. No card required.';
+      return 'A free account keeps your Elo on every device so you can watch it climb. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
@@ -66,23 +72,44 @@
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };
 
+  function switchMode(next: 'signup' | 'signin' | 'reset') {
+    mode = next;
+    emailError = '';
+    password = '';
+  }
+
   async function handleEmail() {
     const trimmed = email.trim();
     if (!trimmed || !trimmed.includes('@')) {
       emailError = 'Please enter a valid email address.';
       return;
     }
+    if (mode !== 'reset' && password.length < 8) {
+      emailError = 'Use at least 8 characters for your password.';
+      return;
+    }
     countStep('auth_email_submitted');
-    track('auth_email_submitted', { reason: $authPromptReason });
+    track('auth_email_submitted', { reason: $authPromptReason, mode });
     emailLoading = true;
     emailError = '';
-    const { error } = await signInWithEmail(trimmed);
-    emailLoading = false;
-    if (error) {
-      emailError = error;
-    } else {
-      emailSent = true;
+    if (mode === 'reset') {
+      const { error } = await sendPasswordReset(trimmed);
+      emailLoading = false;
+      if (error) emailError = error;
+      else sentNotice = `We sent a link to reset your password to ${trimmed}.`;
+      return;
     }
+    if (mode === 'signup') {
+      const { error, confirm } = await signUpWithPassword(trimmed, password);
+      emailLoading = false;
+      if (error) emailError = error;
+      else if (confirm) sentNotice = `Confirm your email to finish: we sent a link to ${trimmed}.`;
+      // Otherwise the session is live and the modal closes itself.
+      return;
+    }
+    const { error } = await signInWithPassword(trimmed, password);
+    emailLoading = false;
+    if (error) emailError = error;
   }
 
   onMount(() => {
@@ -97,15 +124,15 @@
       <span class="logo-cg">Convert</span><span class="logo-cw">Chess</span>
     </div>
 
-    <h2 class="modal-title">{promptTitle()}</h2>
-    <p class="modal-sub">{promptDescription()}</p>
+    <h2 class="modal-title">{mode === 'signin' ? 'Welcome back' : mode === 'reset' ? 'Reset your password' : promptTitle()}</h2>
+    <p class="modal-sub">{mode === 'signin' ? 'Sign in to pick up your lessons, Elo and Arcade scores where you left off.' : mode === 'reset' ? 'Enter your email and we’ll send you a link to choose a new password.' : promptDescription()}</p>
 
-    {#if emailSent}
+    {#if sentNotice}
       <div class="email-sent">
         <div class="email-sent-icon">✉</div>
-        <p>Check your inbox — we sent a magic link to <strong>{email}</strong>.</p>
-        <button class="btn-ghost" onclick={() => { emailSent = false; email = ''; }}>
-          Use a different email
+        <p>{sentNotice}</p>
+        <button class="btn-ghost" onclick={() => { sentNotice = ''; switchMode('signin'); }}>
+          Back to sign in
         </button>
       </div>
     {:else}
@@ -122,7 +149,7 @@
 
       <div class="divider"><span>or</span></div>
 
-      <div class="email-group">
+      <form class="email-group" onsubmit={(e) => { e.preventDefault(); void handleEmail(); }}>
         <label class="sr-only" for="auth-email">Email address</label>
         <input
           id="auth-email"
@@ -132,16 +159,39 @@
           bind:value={email}
           class="email-input"
           class:input-error={!!emailError}
-          onkeydown={(e) => e.key === 'Enter' && handleEmail()}
           disabled={emailLoading}
         />
+        {#if mode !== 'reset'}
+          <label class="sr-only" for="auth-password">Password</label>
+          <input
+            id="auth-password"
+            type="password"
+            autocomplete={mode === 'signup' ? 'new-password' : 'current-password'}
+            placeholder={mode === 'signup' ? 'Choose a password (8+ characters)' : 'Password'}
+            bind:value={password}
+            class="email-input"
+            class:input-error={!!emailError}
+            disabled={emailLoading}
+          />
+        {/if}
         {#if emailError}
           <p class="error-msg">{emailError}</p>
         {/if}
-        <button class="btn-email" onclick={handleEmail} disabled={emailLoading}>
-          {emailLoading ? 'Sending…' : 'Send magic link'}
+        <button type="submit" class="btn-email" disabled={emailLoading}>
+          {emailLoading ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'signin' ? 'Sign in' : 'Email me a reset link'}
         </button>
-      </div>
+        <p class="mode-switch">
+          {#if mode === 'signup'}
+            Already have an account? <button type="button" onclick={() => switchMode('signin')}>Sign in</button>
+          {:else if mode === 'signin'}
+            <button type="button" onclick={() => switchMode('reset')}>Forgot password?</button>
+            <span aria-hidden="true">·</span>
+            New here? <button type="button" onclick={() => switchMode('signup')}>Create an account</button>
+          {:else}
+            <button type="button" onclick={() => switchMode('signin')}>Back to sign in</button>
+          {/if}
+        </p>
+      </form>
 
       <button class="btn-skip" onclick={continueAsGuest}>
         Skip for now
@@ -156,6 +206,10 @@
 </div>
 
 <style>
+  .mode-switch { margin: 2px 0 0; color: #8f8b84; font-size: .84rem; text-align: center; }
+  .mode-switch button { padding: 0; border: 0; background: none; color: #62db84; font: inherit; font-weight: 800; cursor: pointer; }
+  .mode-switch button:hover { text-decoration: underline; }
+  .mode-switch span { margin: 0 6px; }
   .backdrop {
     position: fixed;
     inset: 0;
@@ -334,7 +388,6 @@
     font-size: 0.92rem;
     line-height: 1.5;
   }
-  .email-sent strong { color: #44cc44; }
 
   .btn-ghost {
     background: none;

@@ -1,5 +1,5 @@
 // POST /api/checkout/create — returns a Lemon Squeezy hosted checkout URL
-// for the signed-in user, for either the monthly or yearly Premium variant.
+// for the signed-in user, for the yearly Premium variant (the only plan on sale).
 // The client then redirects window.location to the returned URL.
 
 import { json, error } from '@sveltejs/kit';
@@ -39,7 +39,9 @@ export const POST: RequestHandler = async ({ request, url }) => {
   try { body = await request.json(); }
   catch { throw error(400, 'Invalid JSON'); }
 
-  const cadence = body.variant === 'yearly' ? 'yearly' : 'monthly';
+  // Yearly is the only plan on sale. The monthly variant stays active in
+  // Lemon Squeezy for an existing subscriber, but new checkouts never use it.
+  const cadence = 'yearly' as const;
   const priceBucket = asPricingBucket(body.priceVariant);
   const variantId = resolveVariantId(
     {

@@ -6,7 +6,6 @@
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import ConsentBanner from '$lib/components/ConsentBanner.svelte';
-  import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
@@ -129,9 +128,6 @@
   $: recommendedHref = summary.recommendedHref;
   $: gaps = summary.gaps;
   $: breakdown = summary.breakdown;
-  // The intro's board: a Lucena where Rd4 wins (tablebase-checked).
-  const TEASER_FEN = '1K6/1P2k3/8/8/8/8/r7/3R4 w - - 0 1';
-
   // What else is here, counted from the content so it never goes stale.
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
@@ -198,6 +194,7 @@
       total={RATING_TEST_SIZE}
       {liveRating}
       title="Endgame Rating Test"
+      ratingTest
       on:done={onDone}
       on:unavailable={() => show('unavailable')}
     />
@@ -215,13 +212,13 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
           <h1 bind:this={heading} tabindex="-1">What’s your endgame Elo?</h1>
-          <!-- A board first: they clicked a chess ad. Tablebase-checked: Rd4
-               (building the bridge) wins here. Tapping it starts the test. -->
-          <button type="button" class="teaser" on:click={start} disabled={phase === 'starting'} aria-label="Start the test">
-            <MiniBoard fen={TEASER_FEN} orientation="white" size={300} />
-            <span class="teaser-caption">White to play and win</span>
-          </button>
-          <p class="one-line">{RATING_TEST_SIZE} positions · adapts to your level · free{#if !$currentUser}, no sign-up{/if}</p>
+          <p class="intro-copy">Solve {RATING_TEST_SIZE} endgame positions, one at a time. The test gets harder after a correct answer and easier after a miss, then gives you an endgame Elo and the right course to study next.</p>
+          <div class="test-facts" aria-label="Test details">
+            <span><Icon name="target" size={17} /><strong>{RATING_TEST_SIZE} positions</strong></span>
+            <span><Icon name="bolt" size={17} /><strong>About 5 minutes</strong></span>
+            <span><Icon name="badge" size={17} /><strong>Instant result</strong></span>
+          </div>
+          <p class="one-line">Free{#if !$currentUser} · no sign-up required{/if}</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}
@@ -231,7 +228,7 @@
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
-          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? `= ${ratingLabel(rating)}` : 'Test complete'}</h1>
+          <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? ratingLabel(rating) : 'Test complete'}</h1>
           <p>{summary.solved} of {summary.total} solved</p>
           {#if gaps.length}
             <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
@@ -271,14 +268,13 @@
 
 <style>
   .page { min-height: 100vh; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
-  .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
-  .teaser { position: relative; align-self: center; display: block; width: min(100%, 300px, 40svh); padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: none; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
-  .teaser :global(.mini-board) { width: 100% !important; height: auto !important; aspect-ratio: 1; }
-  .teaser-caption { display: block; padding: 8px 10px; background: #1d1c18; color: #f5f3ee; font-size: .95rem; font-weight: 850; text-align: center; }
+  .wrap { display: grid; place-items: start center; padding: 52px 16px 72px; }
+  .intro-copy { color:#b7b2a9; font-size:.96rem; line-height:1.6; }
+  .test-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:4px 0; }
+  .test-facts span { display:flex; min-width:0; flex-direction:column; align-items:center; gap:7px; padding:13px 8px; border:1px solid #302f29; border-radius:11px; background:#1b1a16; color:#d8d5ce; text-align:center; }
+  .test-facts strong { font-size:.76rem; line-height:1.25; }
   .one-line { color: #aaa69e; font-size: .92rem; text-align: center; }
-  /* Short phones (iPhone SE): keep the Start button on the first screen. */
-  @media (max-height: 620px) { .teaser { width: min(100%, 34svh); } }
-  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 560px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
+  .card { display: flex; flex-direction: column; gap: 14px; width: min(100%, 600px); padding: 30px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; box-shadow:0 18px 50px rgba(0,0,0,.28); }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.1rem); letter-spacing: -.02em; line-height: 1.12; outline: none; }
   h1.rating { font-size: clamp(2.6rem, 8vw, 3.4rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
@@ -316,5 +312,6 @@
   .next-lesson strong { color: #f5f3ee; font-size: 1.05rem; }
   .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
   .save-note { text-align: center; }
+  @media (max-width: 560px) { .wrap { padding:24px 14px 48px; }.card { padding:22px 18px; }.test-facts { grid-template-columns:1fr; }.test-facts span { flex-direction:row; justify-content:center; padding:10px; } }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>

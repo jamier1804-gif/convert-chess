@@ -37,7 +37,7 @@ export const POST: RequestHandler = async ({ request }) => {
     return json({ error: 'Invalid, expired, or already-used session' }, { status: 403 });
   }
 
-  const result = await verifyRun(mode, log, verifyContext(user.id, session.iat));
+  const result = await verifyRun(mode, log, verifyContext(session.iat));
   if (!result.ok) {
     console.warn(`[arcade-score] rejected ${mode} run for ${user.id}: ${result.reason}`);
     return json({ error: 'Run could not be verified', reason: result.reason }, { status: 422 });

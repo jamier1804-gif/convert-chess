@@ -100,7 +100,8 @@ export function readGameStats(gameKey: string): GameStatDetail {
     return {
       ...base, played: true, metric: 'score',
       tiles: [
-        { label: 'Best run', value: String(num('sob-best-run')) },
+        // A best is only set by a full run, not the check-up.
+        { label: 'Best run', value: num('sob-best-run') > 0 ? String(num('sob-best-run')) : '—' },
         { label: 'Solve rate', value: pct(s.totalCorrect, s.totalPlayed) },
         { label: 'Best streak', value: String(s.bestStreak ?? 0) },
       ],

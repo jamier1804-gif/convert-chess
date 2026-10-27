@@ -74,11 +74,15 @@ describe("homepage course summaries", () => {
             const line = course.lines.find(
               (candidate) => candidate.id === lineId,
             );
+            const sequenceLines = line?.sequenceId
+              ? course.lines.filter((candidate) => candidate.id === lineId || candidate.sequenceId === line.sequenceId)
+              : line ? [line] : [];
             return {
               id: line?.id,
               title: line?.name,
               description: line?.techniqueSummary,
               startFen: line?.startFen,
+              examples: sequenceLines.length,
             };
           }),
         );

@@ -25,20 +25,6 @@
 
   <HowItWorksSteps />
 
-  <!-- ── Your own games promo ──────────────────────────────────────────── -->
-  <section class="weakness">
-    <div class="weakness-copy">
-      <span class="connect-eyebrow">Your own games · Premium</span>
-      <h2>Replay the endgames you let slip.</h2>
-      <p>Connect your Lichess or Chess.com account on your profile. We find the endgames where you were winning, or holding a draw, and let it go. Each one comes back as a round in Convert It or Hold the Draw, from the moment it went wrong. We rescan every three days, so it's always your latest mistakes.</p>
-      <a
-        class="weakness-cta"
-        href="/profile"
-        on:click={() => track('my_games_promo_clicked', { source: 'how_it_works' })}
-      >Connect your games →</a>
-    </div>
-  </section>
-
   <section class="final-cta">
     <a
       class="final-cta-btn"
@@ -58,17 +44,6 @@
   .connect-eyebrow { display: block; margin-bottom: 9px; color: #62db84; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
   .intro h1 { margin: 0 0 10px; color: #f5f3ee; font-size: clamp(1.8rem, 3.6vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 950; }
   .intro p { margin: 0; color: #b5b1a8; font-size: 1rem; line-height: 1.55; }
-
-  /* ── Your own games promo ────────────────────────────────────────────── */
-  .weakness { width: 100%; margin: 32px 0 8px; }
-  .weakness-copy {
-    max-width: 640px; margin: 0 auto; text-align: center; padding: 32px 28px;
-    border-radius: 18px; border: 1px solid #24221f; background: linear-gradient(158deg, #171613, #121110);
-  }
-  .weakness-copy h2 { margin: 8px 0 12px; font-size: 1.5rem; font-weight: 900; color: #f2f0ec; letter-spacing: -0.02em; }
-  .weakness-copy p { margin: 0 0 18px; color: #9a9791; font-size: 0.94rem; line-height: 1.6; }
-  .weakness-cta { color: #62db84; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
-  .weakness-cta:hover { text-decoration: underline; }
 
   /* ── Final CTA ────────────────────────────────────────────────────────── */
   .final-cta { display: flex; justify-content: center; padding: 32px 0 8px; }

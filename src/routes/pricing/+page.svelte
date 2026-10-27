@@ -6,26 +6,23 @@
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import Icon, { type IconName } from '$lib/components/Icon.svelte';
   import { onMount } from 'svelte';
   import { track, anonymousId } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { trackRedditEvent } from '$lib/redditPixel';
   import { getAnalyticsConsent } from '$lib/consent';
-  import { pricingVariant, PRICE_DISPLAY, yearlySavingsPercent } from '$lib/experiments/pricing';
-  import { FREE_DAILY_PLAYS, FREE_MY_GAMES_TRAINING_PER_DAY, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
-  import { LEVELS } from '$lib/levels';
-  import { LESSON_COUNT_LINE } from '$lib/lessonCounts';
-  import { isFreeLessonRef, missedRatingSkills } from '$lib/journey/ratingResult';
-  import { fetchServerJourney } from '$lib/journey/loader';
+  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
   // change mid-session. See $lib/experiments/pricing.ts.
+  let { data }: { data: { lessonTotal: number } } = $props();
+
   const priceVariant = pricingVariant();
   const price = PRICE_DISPLAY[priceVariant];
-  const yearlySavings = yearlySavingsPercent(priceVariant);
 
-  let billing      = $state<'monthly' | 'yearly'>('yearly');
   let loading      = $state(false);
   let errorMessage = $state('');
   let resumeStarted = $state(false);
@@ -34,25 +31,14 @@
   let diagnosedSkill = $derived(page.url.searchParams.get('skill'));
   let fromDiagnosis = $derived(funnelSource === 'mastery_next_gap' || funnelSource === 'lesson_end');
   let pathTarget = $derived(funnelSource === 'result_path' ? Number(page.url.searchParams.get('target')) || 0 : 0);
-  let reportWins = $derived(funnelSource === 'report' || funnelSource === 'scan' ? Number(page.url.searchParams.get('wins')) || 0 : 0);
 
-  // What Premium actually adds, named: every lesson beyond the free ones,
-  // by Elo tier. Techniques the visitor missed in a rating test are marked.
-  const PREMIUM_TIERS = LEVELS.map((level) => ({
-    label: level.label,
-    skills: level.skills.map((skill) => ({
-      id: skill.id,
-      name: skill.name,
-      premiumLessons: skill.lessons.filter((lesson) => !isFreeLessonRef(lesson.courseId, lesson.lessonId)).length,
-    })).filter((skill) => skill.premiumLessons > 0),
-  })).filter((tier) => tier.skills.length);
-  let gapSkills = $state<Set<string>>(new Set());
-  let gapCount = $derived(PREMIUM_TIERS.reduce((sum, tier) => sum + tier.skills.filter((skill) => gapSkills.has(skill.id)).length, 0));
   // Premium members see their plan, not a trial button — a second checkout
   // would start a second subscription (the server refuses it too).
   let hasPremium = $derived(!!$currentUser && $isPremium);
 
-  async function startTrial(variant: 'monthly' | 'yearly', resumed = false) {
+  // Yearly is the only plan on sale; `variant` stays in the events and the
+  // ?checkout= resume param so existing analytics keep their shape.
+  async function startTrial(variant: 'yearly' = 'yearly', resumed = false) {
     errorMessage = '';
     if (!resumed) countStep('trial_cta_clicked');
     track(resumed ? 'checkout_resumed_after_auth' : 'trial_cta_clicked', {
@@ -105,437 +91,204 @@
   $effect(() => {
     const pending = page.url.searchParams.get('checkout');
     const user = $currentUser;
+    // An old ?checkout=monthly link resumes as yearly: monthly isn't sold.
     if (!user || hasPremium || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
     resumeStarted = true;
-    billing = pending;
-    void startTrial(pending, true);
+    void startTrial('yearly', true);
   });
 
-  const FEATURES = [
-    `Every example of every lesson up to 2000+ (${LESSON_COUNT_LINE}), plus new ones as they come out`,
-    'Unlimited Mastery Tests: prove each technique on fresh positions, and watch your endgame Elo rise',
-    'Unlimited Endgame Rating Tests and Arcade games',
-    'The endgames you threw away in your own Lichess or Chess.com games, as rounds to win back, rescanned every 3 days',
-    'Cancel anytime — no charge in the first 7 days',
-  ];
+  // What Premium unlocks, one card each. Neon line icons, not emoji, so it
+  // looks the same on every device.
+  const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
+    { icon: 'book', title: `All ${data.lessonTotal} lessons`, text: 'Basic mates to 2000+.' },
+    { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
+    { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your Elo climb.' },
+    { icon: 'trophy', title: 'Unlimited Arcade', text: 'Every game, no daily cap.' },
+    { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
+  ]);
+  const perMonth = `£${(Number(price.yearly.amount.replace(/[^0-9.]/g, '')) / 12).toFixed(2)}`;
+
+  // The trial timeline's real dates. Filled in the browser so they're the
+  // visitor's own dates (the server's could be a day off). The reminder is
+  // real: lifecycleEmails.ts emails about a day before the trial ends.
+  let reminderDate = $state('Day 6');
+  let endDate = $state('Day 7');
+  onMount(() => {
+    const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+    reminderDate = day(6);
+    endDate = day(7);
+  });
+
+  // Just signed up (?from=signup): the free-plan link carries on to where
+  // they were going.
+  let nextHref = $derived.by(() => {
+    const next = page.url.searchParams.get('next');
+    return next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
+  });
 
   // Side-by-side comparison rows. Keep in sync with the free daily plays in
   // src/lib/limits.ts, the free lessons in
-  // src/lib/courses/entitlements.ts, the Premium-only scan in /api/my-games and
-  // AUTO_RESCAN_DAYS in src/lib/myGames/types.ts.
-  const COMPARISON: Array<{ feature: string; free: string; premium: string }> = [
-    { feature: 'Lessons', free: 'First 2 in every Elo tier, plus the first example of the rest', premium: 'Every example of every lesson' },
+  // src/lib/courses/entitlements.ts.
+  const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
+    { feature: 'Lessons', free: 'A free preview of every course', premium: `All ${data.lessonTotal} lessons` },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
-    { feature: 'Your own games', free: `Full report + ${FREE_MY_GAMES_TRAINING_PER_DAY} training positions a day`, premium: 'Unlimited training · rescanned every 3 days' },
-    { feature: 'Progress synced across devices', free: '✓', premium: '✓' },
-  ];
+  ]);
 
   onMount(() => {
-    void fetchServerJourney().then((server) => { gapSkills = new Set(missedRatingSkills(server.evidence)); }).catch(() => {});
     countStep('pricing_viewed');
     track('pricing_viewed', {
-      default_billing: billing,
+      default_billing: 'yearly',
       price_variant: priceVariant,
       source: funnelSource,
     });
     trackRedditEvent('ViewContent');
   });
 
-  function chooseBilling(value: 'monthly' | 'yearly') {
-    billing = value;
-    track('pricing_billing_changed', { variant: value });
-  }
 </script>
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Learn practical chess endgames, prove them against an engine that fights back, and replay the endgames you let slip in your own games. 7 days free." />
+  <meta name="description" content="Learn practical chess endgames, and prove them against an engine that fights back. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Learn the endgames that decide games, then replay the ones you let slip." />
+  <meta property="og:description" content="Learn the endgames that decide games, and prove them against an engine that fights back." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 
 <div class="page">
-  <header class="header">
-    {#if fromDiagnosis}
-      <span class="diagnosis-kicker">Your training plan</span>
-      <h1>Keep fixing the gaps your test found.</h1>
-      <p class="sub">{diagnosedSkill ? `Your next focus is ${diagnosedSkill}. ` : ''}Premium unlocks every diagnosed lesson, fresh Mastery Test positions and training from your own games.</p>
-    {:else if pathTarget > 0}
-      <span class="diagnosis-kicker">Your path</span>
-      <h1>Reach {pathTarget} endgame Elo.</h1>
-      <p class="sub">Premium unlocks every lesson on your path, unlimited Mastery Tests to prove each one, and a rating test whenever you want to see the gain.</p>
-    {:else if funnelSource === 'lesson_preview'}
-      <span class="diagnosis-kicker">You've had the preview</span>
-      <h1>Finish {diagnosedSkill ?? 'the lesson'}, and every other one.</h1>
-      <p class="sub">Premium opens every example of every lesson, unlimited Mastery Tests to prove each technique, and the endgames you threw away in your own games.</p>
-    {:else if reportWins > 0}
-      <span class="diagnosis-kicker">From your scan</span>
-      <h1>Win back your {reportWins} missed {reportWins === 1 ? 'win' : 'wins'}.</h1>
-      <p class="sub">Play every one of them again against an engine that fights back, learn the technique behind them, and see on each rescan whether you’ve stopped throwing them away.</p>
-    {:else}
-      <h1>Learn every endgame that decides games.</h1>
-      <p class="sub">Every lesson from basic mates to 2000+ rook endings, proven against an engine that fights back, with your endgame Elo to show it's working. 7 days free.</p>
-    {/if}
+  <section class="hero">
+    <div class="hero-copy">
+      {#if fromDiagnosis}
+        <span class="kicker">{diagnosedSkill ? `Next up: ${diagnosedSkill}` : 'Keep fixing the gaps your test found'}</span>
+      {:else if pathTarget > 0}
+        <span class="kicker">Your path to {pathTarget} endgame Elo</span>
+      {:else if funnelSource === 'lesson_preview'}
+        <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
+      {/if}
+      <h1>Stop throwing away <span class="accent">won endgames.</span></h1>
+      <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working.</p>
 
-    {#if !hasPremium}
-    <div class="toggle" role="tablist">
-      <button
-        role="tab"
-        aria-selected={billing === 'monthly'}
-        class="toggle-btn"
-        class:active={billing === 'monthly'}
-        onclick={() => chooseBilling('monthly')}
-      >Monthly <span class="toggle-price">{price.monthly.amount}</span></button>
-      <button
-        role="tab"
-        aria-selected={billing === 'yearly'}
-        class="toggle-btn"
-        class:active={billing === 'yearly'}
-        onclick={() => chooseBilling('yearly')}
-      >Yearly <span class="toggle-price">{price.yearly.amount}</span> <span class="save-pill">save {yearlySavings}%</span></button>
-    </div>
-    {/if}
-  </header>
+      <p class="price-line"><strong>7 days free</strong>, then {price.yearly.amount}/year <span>(about {perMonth} a month)</span></p>
 
-  <section class="card">
-    <div class="card-head">
-      <h2>Premium</h2>
-      {#if billing === 'monthly'}
-        <p class="price"><span class="amount">{price.monthly.amount}</span><span class="cadence">/month</span></p>
-        <p class="effective">or {price.yearly.amount}/year — save {yearlySavings}%</p>
+      {#if hasPremium}
+        <p class="have-premium">You already have Premium. Everything is unlocked.</p>
+        <a class="cta" href="/account">Manage your plan</a>
       {:else}
-        <p class="price"><span class="amount">{price.yearly.amount}</span><span class="cadence">/year</span></p>
-        <p class="effective">{price.yearly.effective} · or {price.monthly.amount} billed monthly</p>
+        {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
+        <button class="cta" disabled={loading} onclick={() => startTrial()}>{loading ? 'Starting…' : 'Start my free week'}</button>
+        <p class="free-alt">
+          {#if $currentUser}
+            <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
+          {:else}
+            <a href="/onboarding?source=pricing&intent=free" onclick={() => track('pricing_free_plan_clicked', { authenticated: false, source: funnelSource })}>Create a free account</a>
+          {/if}
+        </p>
       {/if}
     </div>
 
-    <ul class="features">
-      {#each FEATURES as f}
-        <li>{f}</li>
-      {/each}
-    </ul>
-
-    <p class="library-note">
-      Your membership grows with the library. New courses and lessons are added over time and are included with Premium at no extra cost.
-    </p>
-
-    {#if hasPremium}
-      <p class="have-premium">You already have Premium — everything above is unlocked.</p>
-      <a class="cta" href="/account">Manage your plan</a>
-    {:else}
-    {#if errorMessage}
-      <p class="error">{errorMessage}</p>
-    {/if}
-
-    <button
-      class="cta"
-      disabled={loading}
-      onclick={() => startTrial(billing)}
-    >{loading ? 'Starting…' : fromDiagnosis ? 'Continue my training — 7 days free' : 'Start 7-day free trial'}</button>
-
-    <p class="fineprint">
-      You won't be charged until day 8 — cancel any time before then for free. The trial asks for a card.
-    </p>
-    <p class="free-alt">
-      Not ready to add a card? <a href={$currentUser ? '/' : '/onboarding?source=pricing&intent=free'} onclick={() => track('pricing_free_plan_clicked', { authenticated: !!$currentUser })}>{$currentUser ? 'Continue on the free plan' : 'Create a free account'}</a>:
-      {FREE_RUNS_COPY} and the first 2 lessons in every Elo tier. No card, no time limit.
-    </p>
-    {/if}
+    <aside class="trial" aria-label="How the free trial works">
+      <h2>How your free week works</h2>
+      <ol class="steps">
+        <li><span class="step-dot"><Icon name="bolt" size={16} /></span><div><strong>Today</strong><small>Everything unlocks straight away</small></div></li>
+        <li><span class="step-dot"><Icon name="book" size={16} /></span><div><strong>{reminderDate}</strong><small>We email you a reminder</small></div></li>
+        <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>{endDate}</strong><small>Your yearly plan starts, unless you cancel</small></div></li>
+      </ol>
+    </aside>
   </section>
 
-  <section class="premium-preview" id="personal-training" aria-labelledby="premium-preview-title">
-    <div class="preview-copy">
-      <span class="preview-kicker">Also in Premium</span>
-      <h3 id="premium-preview-title">Your own missed endgames become training rounds.</h3>
-      <p>
-        ConvertChess reads your public games, finds the moment a winning or
-        drawable endgame slipped, and gives you the position back against an
-        engine that fights back.
-      </p>
-      <p class="preview-note">No chess-site password needed. Nothing is posted to your account.</p>
-      <a class="preview-try" href="/scan" onclick={() => track('scan_cta_clicked', { from: 'pricing' })}>See how many you threw away, free →</a>
-    </div>
-    <ol class="preview-steps">
-      <li><span>1</span><div><strong>Connect a public profile</strong><small>Lichess or Chess.com username</small></div></li>
-      <li><span>2</span><div><strong>We find the turning point</strong><small>The position where the result changed</small></div></li>
-      <li><span>3</span><div><strong>Play it again</strong><small>Convert the win or hold the draw</small></div></li>
-    </ol>
-  </section>
-
-  <section class="library" aria-labelledby="library-title">
-    <h3 id="library-title">{LESSON_COUNT_LINE}</h3>
-    {#if gapCount}<p class="library-sub"><span class="gap-mark">Your gap</span> marks {gapCount === 1 ? 'a technique' : `${gapCount} techniques`} you missed in your rating test.</p>{:else}<p class="library-sub">The Premium ones, by Elo tier and technique.</p>{/if}
-    <div class="library-tiers">
-      {#each PREMIUM_TIERS as tier (tier.label)}
-        <div class="library-tier">
-          <strong>{tier.label} Elo</strong>
-          <ul>
-            {#each tier.skills as skill (skill.id)}
-              <li class:gap={gapSkills.has(skill.id)}>{skill.name}{#if skill.premiumLessons > 1}<small>&nbsp;· {skill.premiumLessons} lessons</small>{/if}{#if gapSkills.has(skill.id)} <span class="gap-mark">Your gap</span>{/if}</li>
-            {/each}
-          </ul>
-        </div>
-      {/each}
-    </div>
-  </section>
-
-  <section class="compare">
-    <h3>Free vs Premium</h3>
-    <div class="cmp-table">
-      <div class="cmp-row cmp-head">
-        <div class="cmp-cell cmp-cell-feature">Feature</div>
-        <div class="cmp-cell">Free</div>
-        <div class="cmp-cell cmp-cell-prem">Premium</div>
+  <section class="perks" aria-label="What Premium unlocks">
+    {#each PERKS as perk}
+      <div class="perk">
+        <span class="perk-icon"><Icon name={perk.icon} size={22} /></span>
+        <strong>{perk.title}</strong>
+        <span>{perk.text}</span>
       </div>
+    {/each}
+  </section>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <h3 id="compare-title">Free or Premium</h3>
+    <div class="compare-grid">
+      <span class="col-head"></span><span class="col-head">Free</span><span class="col-head prem">Premium</span>
       {#each COMPARISON as row}
-        <div class="cmp-row">
-          <div class="cmp-cell cmp-cell-feature">{row.feature}</div>
-          <div class="cmp-cell">{row.free}</div>
-          <div class="cmp-cell cmp-cell-prem">{row.premium}</div>
-        </div>
+        <span class="row-label">{row.feature}</span>
+        <span class="row-free">{row.free}</span>
+        <span class="row-prem"><Icon name="check" size={14} tone="green" glow={false} />{row.premium}</span>
       {/each}
     </div>
   </section>
 
-  <section class="why">
-    <h3>Why we charge for Premium</h3>
-    <p>
-      Knowing an endgame rule is not the same as being able to play it. Premium
-      unlocks every lesson, the endgames you let slip in your own games
-      (rescanned every three days), and unlimited practice against an engine
-      that fights back.
-    </p>
-    <p>
-      Free accounts get the first two lessons in every Elo tier, {FREE_RUNS_COPY},
-      their complete game report and {FREE_MY_GAMES_TRAINING_PER_DAY} report positions to train each day.
-    </p>
-  </section>
-
-  <section class="faq">
-    <h3>Frequently asked</h3>
-    <dl>
-      <dt>What does the free tier get me?</dt>
-      <dd>The first two lessons in every Elo tier, {FREE_DAILY_PLAYS} plays a day of every Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day. You also get your complete game report, {FREE_MY_GAMES_TRAINING_PER_DAY} report positions to train each day, synced progress and your stats.</dd>
-
-      <dt>How do my own games get in?</dt>
-      <dd>Anyone can <a href="/scan">scan their games</a> for free. With a free account, the full report is saved and {FREE_MY_GAMES_TRAINING_PER_DAY} positions a day become rounds in Convert It or Hold the Draw. Premium removes that daily training limit and automatically rescans your latest public games every three days.</dd>
-
-      <dt>What happens after the 7 days?</dt>
-      <dd>You'll be charged {price.monthly.amount} (monthly) or {price.yearly.amount} (yearly) on day 8. Cancel anytime from Account settings before then to avoid the charge.</dd>
-
-      <dt>Can I cancel after I'm charged?</dt>
-      <dd>Yes — you keep Premium access until the end of the period you've paid for, then drop back to Free.</dd>
-    </dl>
+  <section class="faq" aria-labelledby="faq-title">
+    <h3 id="faq-title">Questions</h3>
+    <div class="faq-grid">
+      <div><strong>What do I get for free?</strong><p>A free preview of every course, {FREE_DAILY_PLAYS} plays a day of each Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day.</p></div>
+      <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel during the free week and you pay nothing; after that, Premium lasts until the end of the year you’ve paid for.</p></div>
+    </div>
   </section>
   <Footer />
 </div>
 
 <style>
   .page {
-    max-width: 720px; margin: 0 auto; padding: 40px 24px 80px;
+    max-width: 1060px; margin: 0 auto; padding: 48px 24px 80px;
     color: #e8e8e6;
   }
-  .header { text-align: center; margin-bottom: 32px; }
-  .header h1 {
-    font-size: 2rem; font-weight: 800; letter-spacing: -0.02em;
-    margin: 0 0 10px;
-  }
-  .sub { color: #9a9a93; margin: 0 0 24px; font-size: 1rem; }
-  .diagnosis-kicker { display: block; margin-bottom: 8px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-
-  .toggle {
-    display: inline-flex; background: #141412;
-    border: 1px solid #2a2a26; border-radius: 999px; padding: 4px;
-  }
-  .toggle-btn {
-    background: none; border: none; color: #8a8a83;
-    padding: 8px 18px; border-radius: 999px;
-    font-size: 0.92rem; font-weight: 600; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px;
-    transition: all 120ms;
-  }
-  .toggle-btn.active { background: #1c2a10; color: #c8d8a0; }
-  .toggle-price { font-weight: 800; color: inherit; }
-  .free-alt {
-    text-align: center; color: #9a9a93;
-    font-size: 0.88rem; margin: 10px 0 0;
-  }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); gap: 64px; align-items: center; margin: 16px 0 56px; }
+  .kicker { display: block; margin-bottom: 14px; color: #62db84; font-size: .74rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 950; line-height: 1.04; letter-spacing: -.035em; }
+  .hero h1 .accent { color: #62db84; text-shadow: 0 0 28px rgba(98, 219, 132, .35); }
+  .lead { max-width: 520px; margin: 18px 0 0; color: #a9a8a1; font-size: 1.08rem; line-height: 1.6; }
+  .price-line { margin: 26px 0 16px; color: #d9d8d2; font-size: 1.1rem; }
+  .price-line strong { color: #8ce88f; font-weight: 900; }
+  .price-line span { color: #8a8a83; }
+  .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
+  .cta:hover:not(:disabled) { background: #5ad95a; transform: translateY(-1px); }
+  .cta:disabled { opacity: .7; cursor: wait; }
+  .free-alt { max-width: 440px; margin: 12px 0 0; font-size: .86rem; text-align: center; }
   .free-alt a { color: #c8d8a0; font-weight: 700; }
-  .save-pill {
-    background: #44cc44; color: #0a0a09;
-    font-size: 0.7rem; font-weight: 800; padding: 2px 7px;
-    border-radius: 999px; letter-spacing: 0.4px;
-  }
-  .card {
-    background: #141412; border: 1px solid #2a2a26;
-    border-radius: 16px; padding: 32px 28px;
-    margin-bottom: 32px;
-  }
-  .card-head { text-align: center; margin-bottom: 24px; }
-  .card-head h2 {
-    font-size: 1.3rem; font-weight: 700; color: #c8d8a0;
-    letter-spacing: 0.5px; margin: 0 0 12px;
-  }
-  .price { margin: 0; }
-  .price .amount {
-    font-size: 3.2rem; font-weight: 800; color: #f0f0ec;
-    letter-spacing: -0.02em;
-  }
-  .price .cadence {
-    font-size: 1rem; color: #9a9a93; margin-left: 4px;
-  }
-  .effective { color: #6a7d4d; font-size: 0.88rem; margin: 4px 0 0; }
-  .features {
-    list-style: none; padding: 0; margin: 0 0 28px;
-    font-size: 0.98rem; line-height: 1.7; color: #d0d0c8;
-  }
-  .features li {
-    padding: 4px 0 4px 26px; position: relative;
-  }
-  .features li::before {
-    content: '✓'; position: absolute; left: 0; color: #6a8d3d; font-weight: 800;
-  }
-  .library-note {
-    margin: -8px 0 24px; padding: 12px 14px;
-    border: 1px solid #2f4322; border-radius: 10px;
-    background: #182014; color: #b9c9a7;
-    font-size: 0.88rem; line-height: 1.5;
-  }
-  .have-premium {
-    margin: 0 0 16px; color: #b9c9a7; font-size: 0.95rem; text-align: center;
-  }
-  a.cta { box-sizing: border-box; text-align: center; text-decoration: none; }
-  .error {
-    background: #2a1818; border: 1px solid #5a3030;
-    color: #f0c8c8; padding: 10px 14px; border-radius: 8px;
-    margin: 0 0 16px; font-size: 0.92rem;
-  }
-  .cta {
-    display: block; width: 100%;
-    background: #44cc44; color: #0a0a09;
-    border: none; border-radius: 10px;
-    padding: 16px;
-    font-size: 1.02rem; font-weight: 800; letter-spacing: 0.4px;
-    cursor: pointer;
-    transition: background 120ms;
-  }
-  .cta:hover:not(:disabled) { background: #5ad95a; }
-  .cta:disabled { opacity: 0.7; cursor: wait; }
-  .fineprint {
-    text-align: center; color: #6a7d4d;
-    font-size: 0.82rem; margin: 14px 0 0;
-  }
+  .have-premium { margin: 0 0 14px; color: #b9c9a7; font-size: .95rem; }
+  .error { max-width: 440px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #5a3030; border-radius: 8px; background: #2a1818; color: #f0c8c8; font-size: .92rem; }
 
-  .premium-preview {
-    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px;
-    padding: 26px; margin: 0 0 32px;
-    border: 1px solid #2a2a26; border-radius: 16px;
-    background: #10100e;
-  }
-  .preview-kicker {
-    display: block; margin-bottom: 8px; color: #79b64c;
-    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.11em;
-    text-transform: uppercase;
-  }
-  .premium-preview h3 {
-    margin: 0 0 10px; color: #f0f0ec; font-size: 1.22rem;
-    line-height: 1.25;
-  }
-  .preview-copy > p {
-    margin: 0; color: #aaa9a2; font-size: 0.9rem; line-height: 1.58;
-  }
-  .preview-copy .preview-note {
-    margin-top: 12px; color: #77776f; font-size: 0.78rem;
-  }
-  .preview-steps {
-    list-style: none; margin: 0; padding: 0; display: grid; gap: 10px;
-  }
-  .preview-steps li {
-    display: flex; align-items: center; gap: 10px; padding: 10px;
-    border: 1px solid #282824; border-radius: 10px; background: #171714;
-  }
-  .preview-steps li > span {
-    display: grid; place-items: center; flex: 0 0 28px; height: 28px;
-    border-radius: 50%; background: #213019; color: #8dcc5c;
-    font-size: 0.78rem; font-weight: 800;
-  }
-  .preview-steps div { display: grid; gap: 2px; }
-  .preview-steps strong { color: #e8e8e3; font-size: 0.82rem; }
-  .preview-steps small { color: #85857e; font-size: 0.72rem; line-height: 1.35; }
+  .trial h2 { margin: 0 0 22px; color: #f1f0ec; font-size: 1.1rem; font-weight: 850; }
+  .steps { position: relative; display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
+  .steps::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: linear-gradient(#2c4a30, #1e211c); }
+  .steps li { position: relative; z-index: 1; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; align-items: start; }
+  .step-dot { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #0d0f0c; box-shadow: inset 0 0 0 1px #2a2c27; }
+  .steps li div { display: grid; gap: 3px; padding-top: 2px; }
+  .steps strong { color: #f1f0ec; font-size: .98rem; }
+  .steps small { color: #8f8f88; font-size: .88rem; line-height: 1.4; }
 
-  .preview-try { display: inline-block; margin-top: 12px; color: #72e992; font-size: .88rem; font-weight: 800; text-decoration: none; }
-  .library { margin: 0 0 40px; }
-  .library-sub { margin: -6px 0 14px; color: #85857e; font-size: .86rem; }
-  .library-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .library-tier { padding: 14px 16px; border: 1px solid #2a2a27; border-radius: 12px; background: #141412; }
-  .library-tier strong { color: #62db84; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; }
-  .library-tier ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 5px; }
-  .library-tier li { color: #c9c8c2; font-size: .88rem; line-height: 1.35; }
-  .library-tier li.gap { color: #f3f2ed; font-weight: 700; }
-  .library-tier li small { color: #85857e; font-size: .78rem; font-weight: 600; }
-  .gap-mark { display: inline-block; padding: 1px 7px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-size: .66rem; font-weight: 900; vertical-align: 1px; }
-  .compare { margin: 0 0 40px; }
-  .compare h3, .why h3, .faq h3 {
-    font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;
-    color: #c8d8a0; letter-spacing: 0.4px;
-  }
-  .cmp-table {
-    background: #141412; border: 1px solid #2a2a26;
-    border-radius: 12px; overflow: hidden;
-  }
-  .cmp-row {
-    display: grid; grid-template-columns: 1.6fr 1fr 1fr;
-    border-bottom: 1px solid #1f1f1c;
-  }
-  .cmp-row:last-child { border-bottom: none; }
-  .cmp-row.cmp-head {
-    background: #1a1a17;
-    font-size: 0.78rem; letter-spacing: 0.5px; text-transform: uppercase;
-    color: #c5c5bd; font-weight: 700;
-  }
-  .cmp-cell {
-    padding: 12px 14px;
-    font-size: 0.95rem;
-    color: #d0d0c8;
-    border-left: 1px solid #1f1f1c;
-  }
-  .cmp-cell:first-child { border-left: none; }
-  .cmp-cell-feature { color: #e8e8e6; font-weight: 600; }
-  .cmp-cell-prem {
-    color: #44cc44;
-    font-weight: 700;
-    text-shadow: 0 0 12px rgba(68, 204, 68, 0.35);
-  }
-  .cmp-row.cmp-head .cmp-cell { color: #8a8a83; }
-  .cmp-row.cmp-head .cmp-cell-prem {
-    color: #44cc44;
-    text-shadow: 0 0 10px rgba(68, 204, 68, 0.4);
-  }
+  .perks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0 0 64px; }
+  .perk { display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; border: 1px solid #1e1f1b; border-radius: 16px; background: #10100e; }
+  .perk-icon { display: grid; width: 42px; height: 42px; margin-bottom: 6px; place-items: center; border-radius: 12px; background: #0a0b09; box-shadow: inset 0 0 0 1px #24251f; }
+  .perk strong { color: #f1f0ec; font-size: .95rem; line-height: 1.25; }
+  .perk span:last-child { color: #8f8f88; font-size: .84rem; line-height: 1.45; }
 
-  .why { margin: 0 0 40px; padding: 0 4px; }
-  .why p {
-    color: #b0b0a8; font-size: 0.95rem; line-height: 1.65;
-    margin: 0 0 14px;
-  }
+  .compare, .faq { margin: 0 0 56px; }
+  .compare h3, .faq h3 { margin: 0 0 18px; color: #f1f0ec; font-size: 1.3rem; font-weight: 900; letter-spacing: -.01em; }
+  .compare-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
+  .compare-grid > span { padding: 14px 4px; border-bottom: 1px solid #1d1e1a; font-size: .95rem; }
+  .col-head { color: #7d7d76; font-size: .76rem !important; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+  .col-head.prem { color: #62db84; }
+  .row-label { color: #e8e7e2; font-weight: 700; }
+  .row-free { color: #9a9a93; }
+  .row-prem { display: flex; align-items: center; gap: 8px; color: #8ce88f; font-weight: 800; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; }
+  .faq-grid strong { display: block; margin-bottom: 6px; color: #ecebe6; font-size: 1rem; }
+  .faq-grid p { margin: 0; color: #9e9e97; font-size: .93rem; line-height: 1.6; }
 
-  .faq { padding: 0 8px; }
-  .faq h3 {
-    font-size: 1.05rem; font-weight: 700; margin: 0 0 16px;
-    color: #c8d8a0; letter-spacing: 0.4px;
-  }
-  .faq dt {
-    font-weight: 700; color: #e8e8e6; margin: 18px 0 6px;
-    font-size: 0.98rem;
-  }
-  .faq dd {
-    margin: 0; color: #b0b0a8; font-size: 0.94rem; line-height: 1.6;
+  @media (max-width: 860px) {
+    .page { max-width: 720px; }
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .perk:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .cta, .free-alt, .error { max-width: none; }
   }
   @media (max-width: 560px) {
     .page { padding: 28px 16px 60px; }
-    .premium-preview { grid-template-columns: 1fr; padding: 20px; gap: 18px; }
-    .cmp-cell { padding: 10px 8px; font-size: 0.8rem; }
+    .faq-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1.2fr 1fr 1fr; }
+    .compare-grid > span { padding: 12px 2px; font-size: .84rem; }
   }
 </style>

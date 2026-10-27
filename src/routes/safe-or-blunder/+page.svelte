@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { COURSE_RECOMMENDATION } from '$lib/skill/diagnostics';
   import { localYmd } from '$lib/journey/rewards';
   import { goto } from '$app/navigation';
   import Icon from '$lib/components/Icon.svelte';
@@ -977,8 +978,7 @@
   async function handleResultPrimary() {
     if (isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS) {
       if ($isPremium) {
-        track('my_games_promo_clicked', { source: 'checkup_result' });
-        await goto('/profile#your-games');
+        await goto(onboardingNextStep.href);
         return;
       }
       countStep('premium_offer_clicked');
@@ -1067,7 +1067,7 @@
           ]}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
-            ? ($isPremium ? 'Train from my games' : 'Start my 7-day Premium trial')
+            ? ($isPremium ? `Start ${onboardingNextStep.title}` : 'Start my 7-day Premium trial')
             : 'Retry the check-up')
         : 'Play again'}
       primaryLoading={startingRun}
@@ -1104,10 +1104,8 @@
             {:else}
               <strong>No weak spots this time</strong>
             {/if}
-            {#if $isPremium}
-              <p>Connect your Lichess or Chess.com account. ConvertChess finds the winning and drawn endgames you let slip and turns them into positions to replay.</p>
-            {:else}
-              <p><strong class="offer-title">Train the endgames that are costing you games.</strong> Connect your Lichess or Chess.com account and turn the winning and drawn endgames you let slip into positions to replay.</p>
+            {#if !$isPremium}
+              <p><strong class="offer-title">Train the endgames that are costing you games.</strong> Premium unlocks every lesson and unlimited practice.</p>
               <span class="premium-tag">Premium · 7 days free</span>
               <a class="free-lesson" href={onboardingNextStep.href}>Or start with a free lesson: {onboardingNextStep.title} →</a>
             {/if}
@@ -1335,6 +1333,13 @@
                   <p class="result-pattern-header">{patternMessage}</p>
                 {:else}
                   <p class="result-pattern-header">The opponent can punish this move. Watch the refutation to see what changes.</p>
+                {/if}
+              {/if}
+              {#if !timedOutQuestion}
+                <!-- A miss points at the course that teaches this kind of endgame. -->
+                {@const lessonRec = COURSE_RECOMMENDATION[asEndgameCategory(drill.endgame_category) ?? classifyEndgame(drill.fen)]}
+                {#if lessonRec.courseId}
+                  <a class="result-learn" href={`/courses/${lessonRec.courseId}`} on:click={() => track('sob_miss_lesson_clicked', { course: lessonRec.courseId })}>Learn this: {lessonRec.title} →</a>
                 {/if}
               {/if}
             </div>
@@ -1896,6 +1901,8 @@
     margin: 0 0 4px;
   }
 
+  .result-learn { display: inline-block; margin-top: 8px; color: #8ce88f; font-size: .82rem; font-weight: 800; text-decoration: none; }
+  .result-learn:hover { text-decoration: underline; }
   .result-explanation {
     font-size: 0.78rem;
     color: #aaa;

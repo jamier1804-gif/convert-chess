@@ -30,10 +30,6 @@
   import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
-  import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
-  import { nextGamePosition, positionSource } from '$lib/myGames/build';
-  import { CONVERT_KEEP_MOVES, type GamePosition, type MyGames } from '$lib/myGames/types';
-  import GameRoundVerdict from '$lib/components/GameRoundVerdict.svelte';
   import {
     CONVERT_CONFIGS,
     pickRoundOrder,
@@ -84,28 +80,11 @@
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
 
-  // A signed-in player who linked their account on /profile gets one
-  // endgame they let slip in their own games as the run's last round. It's
-  // won back by keeping the win for CONVERT_KEEP_MOVES moves past the slip,
-  // not by mating inside the clock.
-  let myGames: MyGames | null = null;
-  // Every signed-in player can receive one Free sample; Premium receives all positions.
-  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
-  /** Picked at run start; played as the last round. */
-  let runGamePosition: GamePosition | null = null;
-  /** The position the current round is playing, when it's from their games. */
-  let gameRound: GamePosition | null = null;
-  // Positions from the player's own games have no pool budget; these sit
-  // in the middle of the pool's range.
-  const GAME_ROUND_TIME_SECS = 100;
 
-  // Everything a round needs, whether it came from the pool or their games.
+  // Everything a round needs.
   interface RoundSpec {
     fen: string;
     preFen: string | null;
-    // The opponent's exact opening move (a position from the player's own
-    // game); otherwise the engine chooses it from preFen.
-    openingUci: string | null;
     playerColor: 'white' | 'black';
     startCp: number | null;
     timeLimitSecs: number;
@@ -114,7 +93,6 @@
   }
 
   type RoundOutcome = 'converted' | 'blundered' | 'timeout' | 'mated';
-  // type is null for a round from the player's own game.
   interface RoundResult { type: ConvertType | null; outcome: RoundOutcome; score: number; }
   interface LoggedMove {
     san: string; uci: string; fenBefore: string;
@@ -270,9 +248,7 @@
   $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? CONVERT_CONFIGS[currentType] : null;
-  // A round from the player's own game has no archetype, so "is a round
-  // set up" can't hang off currentConfig alone.
-  $: roundReady = !!currentConfig || !!gameRound;
+  $: roundReady = !!currentConfig;
   // The starting-eval pill reads from the player's side: a Black player who
   // is winning sees "+3.0", not White's "-3.0".
   $: povSign = roundPlayerColor === 'black' ? -1 : 1;
@@ -415,9 +391,6 @@
     roundIdx = 0;
     roundOrder = pickRoundOrder(ROUNDS);
     recentPoolIds = loadRecentPoolIds();
-    // The server already limits Free accounts to one saved personal position.
-    // Let that free sample appear as a real final round too.
-    runGamePosition = nextGamePosition(myGames, 'convert');
     savedRoundCount = 0;
     runStatStarted = false;
     historyPointSaved = false;
@@ -436,8 +409,7 @@
 
   async function startRound() {
     clearLiveTimer();
-    gameRound = runGamePosition && roundIdx === ROUNDS - 1 ? runGamePosition : null;
-    currentType = gameRound ? null : roundOrder[roundIdx];
+    currentType = roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
     // Positions come from the static pool (see convertIt.ts's file-level
@@ -446,11 +418,11 @@
     // entries for this type at all, which shouldn't happen with the
     // shipped pool; fall back to any entry rather than getting stuck.
     const excludedPoolIds = new Set(recentPoolIds);
-    const picked = gameRound || !currentType
+    const picked = !currentType
       ? null
       : pickFromPool(currentType, pool, excludedPoolIds) ?? pickFromPool(pool[0]?.type, pool, excludedPoolIds);
-    const round: RoundSpec | null = gameRound ? await gameRoundSpec(gameRound) : (picked && {
-      fen: picked.fen, preFen: picked.preFen, openingUci: null, playerColor: picked.playerColor,
+    const round: RoundSpec | null = (picked && {
+      fen: picked.fen, preFen: picked.preFen, playerColor: picked.playerColor,
       startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
       contentId: picked.id, type: currentType,
     });
@@ -491,14 +463,11 @@
     awaitingOpeningMove = !!preFen;
 
     let openingApplied = false;
-    if (preFen && (round.openingUci || stockfish)) {
+    if (preFen && stockfish) {
       try {
-        let openingUci = round.openingUci;
-        if (!openingUci) {
-          const result = await getDefenderMove(preFen, stockfish!, { movetimeMs: 500 });
-          // Only play the defender's computed opening move if it provably keeps the player (White) winning.
-          if (shouldPlayOpening(result.attackerCp, playerColor)) openingUci = result.uci;
-        }
+        const result = await getDefenderMove(preFen, stockfish, { movetimeMs: 500 });
+        // Only play the defender's computed opening move if it provably keeps the player (White) winning.
+        const openingUci = shouldPlayOpening(result.attackerCp, playerColor) ? result.uci : null;
         if (openingUci) {
           const from = openingUci.slice(0, 2);
           const to = openingUci.slice(2, 4);
@@ -902,13 +871,6 @@
       }
     }
 
-    // From their game: past the moment it went wrong and still clearly
-    // winning for long enough — it's won back. Playing on to mate isn't the test.
-    if (gameRound && moveCount >= CONVERT_KEEP_MOVES && result.attackerCp !== null && result.attackerCp >= STILL_WINNING_CP) {
-      finishRound('converted');
-      return;
-    }
-
     if (!result.uci) { boardLocked = false; engine.enableUserMoves(); resumeClock(); return; }
     // Still clearly winning, in tablebase range: the eased defender picks
     // among its decent moves instead of always the most stubborn one.
@@ -1000,8 +962,7 @@
       fen: roundHistoryFens[0],
       moves: roundHistory.map((m) => m.uci),
       elapsedMs,
-      poolId: gameRound ? null : roundContentId,
-      gamePositionId: gameRound?.id ?? null,
+      poolId: roundContentId,
     }];
     totalScore += score;
     saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
@@ -1021,10 +982,6 @@
     }
 
     playSound(outcome === 'converted' ? 'success' : 'fail');
-    if (gameRound && myGames) {
-      void recordGameResult(myGames, gameRound.id, outcome === 'converted').then((g) => { myGames = g; });
-      track('game_round_graded', { mode: 'convert-it', won: outcome === 'converted' });
-    }
     if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
@@ -1075,24 +1032,6 @@
     roundIdx += 1;
     phase = 'playing';
     startRound();
-  }
-
-  /** A round from the player's own game: the opponent's real move opens it. */
-  async function gameRoundSpec(d: GamePosition): Promise<RoundSpec> {
-    let startCp: number | null = null;
-    if (stockfish) {
-      try { startCp = (await evalPosition(d.fen, stockfish, { movetimeMs: 400 })).whiteCp; } catch { /* no eval pill */ }
-    }
-    return {
-      fen: d.fen,
-      preFen: d.preFen,
-      openingUci: d.openingUci,
-      playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
-      startCp,
-      timeLimitSecs: GAME_ROUND_TIME_SECS,
-      contentId: null,
-      type: null,
-    };
   }
 
   function endRun() {
@@ -1245,18 +1184,12 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{gameRound ? 'From your game · Convert It' : 'Convert It'}</span>
+        <span class="header-label">Convert It</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
         {/if}
       </div>
 
-      {#if gameRound && (phase === 'playing' || phase === 'round-end')}
-        <p class="game-source">
-          {positionSource(gameRound)} You let this win slip. Keep it for {CONVERT_KEEP_MOVES} moves to win it back.
-          {#if gameRound.meta.gameUrl}<a href={gameRound.meta.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
-        </p>
-      {/if}
 
       {#if phase === 'lobby'}
         <p class="ci-intro">
@@ -1290,7 +1223,7 @@
                 {currentConfig?.label ?? "You're winning"}
               {/if}
             </div>
-            <span class="ci-move-count">{gameRound ? `Keep the win: ${Math.min(moveCount, CONVERT_KEEP_MOVES)} / ${CONVERT_KEEP_MOVES}` : `Move ${moveCount}`}</span>
+            <span class="ci-move-count">Move {moveCount}</span>
           </div>
         {/if}
 
@@ -1317,16 +1250,10 @@
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
-          {#if gameRound}
-            <GameRoundVerdict position={gameRound} won={roundOutcome === 'converted'} firstSan={roundHistory[0]?.san ?? null} practice={retrying} />
-          {:else}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {/if}
-          {#if gameRound}
-            <!-- GameRoundVerdict says what happened. -->
-          {:else if roundOutcome === 'timeout'}
+          {#if roundOutcome === 'timeout'}
             <p class="ci-slip">Still winning, just didn't finish in time.</p>
           {:else if roundOutcome === 'mated'}
             <p class="ci-slip">The defender turned it around. Step back through the game to find the moment.</p>
@@ -1349,7 +1276,7 @@
               <p class="ci-analysis-hint">Move either side to test another line.</p>
             </div>
           {/if}
-          {#if retrying && !gameRound}
+          {#if retrying}
             <p class="ci-round-note">{roundOutcome === 'converted' ? 'Converted on the retry.' : ''} Retries are practice: no points.</p>
           {:else if !retrying}
             {#if roundOutcome === 'converted'}
@@ -1400,7 +1327,7 @@
           {#each roundResults as r, i}
             <div class="ci-result-row">
               <span class="ci-rr-idx">{i + 1}</span>
-              <span class="ci-rr-type">{r.type ? CONVERT_CONFIGS[r.type].label : 'Your game'}</span>
+              <span class="ci-rr-type">{r.type ? CONVERT_CONFIGS[r.type].label : '—'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome === 'converted'} class:bad={r.outcome !== 'converted'}>
                 {outcomeLabel(r.outcome)}
               </span>
@@ -1583,8 +1510,5 @@
       min-height: calc(100dvh - 48px);
     }
   }
-  .game-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
-  .game-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
-  .game-source a:hover { text-decoration: underline; }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
 </style>

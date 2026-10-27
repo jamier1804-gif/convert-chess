@@ -53,7 +53,6 @@ function ctx(over: Partial<VerifyContext> = {}): VerifyContext {
     holdPool: [holdEntry],
     countdownPool: [{ id: 'p1', steps: [{ auto: true }, {}, { auto: true }, {}] }],
     sobDrills: async () => [],
-    gamePositions: async () => [],
     random: () => 0.5,
     ...over,
   };
@@ -107,7 +106,7 @@ describe('verifyRun: mate-rush', () => {
 });
 
 describe('verifyRun: convert-it', () => {
-  const round = (over = {}) => ({ fen: KQ_START, moves: KQ_MATE, elapsedMs: 30_000, poolId: 'c1', gamePositionId: null, ...over });
+  const round = (over = {}) => ({ fen: KQ_START, moves: KQ_MATE, elapsedMs: 30_000, poolId: 'c1', ...over });
 
   it('scores a mate inside the time limit', async () => {
     const res = await verifyRun('convert-it', { rounds: [round()] }, ctx());
@@ -145,17 +144,10 @@ describe('verifyRun: convert-it', () => {
     const res = await verifyRun('convert-it', { rounds: [round()] }, ctx({ tablebase: defenderTablebase(3) }));
     expect(res).toMatchObject({ ok: true, score: 0 });
   });
-
-  it('only allows a game round as the last round, from the player’s own positions', async () => {
-    const game = round({ poolId: null, gamePositionId: 'g1' });
-    expect(await verifyRun('convert-it', { rounds: [game] }, ctx())).toMatchObject({ ok: false, reason: 'bad game round' });
-    const four = [round(), round(), round(), round()];
-    expect(await verifyRun('convert-it', { rounds: [...four, game] }, ctx())).toMatchObject({ ok: false, reason: 'unknown game position' });
-  });
 });
 
 describe('verifyRun: hold-the-draw', () => {
-  const round = (moves: string[], over = {}) => ({ fen: HOLD_START, moves, elapsedMs: 20_000, poolId: 'h1', gamePositionId: null, ...over });
+  const round = (moves: string[], over = {}) => ({ fen: HOLD_START, moves, elapsedMs: 20_000, poolId: 'h1', ...over });
   const held = computeHoldRoundScore('held', 0.5);
 
   it('scores a hold the tablebase confirms is still drawn', async () => {

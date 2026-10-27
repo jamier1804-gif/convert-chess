@@ -6,6 +6,7 @@
 // just see the fetch as a failure and the modal pops up automatically.
 
 import { writable } from 'svelte/store';
+import { devForcesPremium } from './tier';
 
 export type Tier = 'free' | 'premium';
 
@@ -31,8 +32,9 @@ export function dismissPaywall(): void {
 
 export function showPaywall(payload: QuotaExceededPayload): void {
   // DEV OVERRIDE: suppress paywall modal on local dev so quota_exceeded
-  // responses don't block testing. Production keeps the real modal.
-  if (import.meta.env.DEV) return;
+  // responses don't block testing, unless previewing as free (?as=free, see
+  // $lib/stores/tier). Production keeps the real modal.
+  if (devForcesPremium()) return;
   paywall.set(payload);
 }
 
@@ -40,10 +42,9 @@ export function showPaywall(payload: QuotaExceededPayload): void {
 // clicks a locked course). Synthesizes a payload that renders the same
 // modal as a server 429 would.
 //
-// DEV OVERRIDE: in `vite dev` builds we suppress this so locked courses /
-// premium gates don't block local testing. Production keeps the real modal.
+// Explicit clicks on Premium-only features should show the same offer in
+// development and production, so the conversion path can be tested locally.
 export function showFeaturePaywall(endpoint: string): void {
-  if (import.meta.env.DEV) return;
   paywall.set({
     error:      'quota_exceeded',
     endpoint,

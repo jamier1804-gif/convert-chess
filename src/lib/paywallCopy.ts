@@ -4,8 +4,7 @@ export const ENDGAME_LESSON_COUNT = LESSON_COUNTS.total;
 
 export const PREMIUM_BENEFITS = [
   'Unlimited rating tests, Mastery Tests and Arcade runs',
-  `All ${ENDGAME_LESSON_COUNT} lessons up to 2000+ (${LESSON_COUNTS.free} free, ${LESSON_COUNTS.premium} Premium)`,
-  'Training built from the endgames you lose in your own games',
+  `Every example in all ${ENDGAME_LESSON_COUNT} lessons up to 2000+ Elo`,
 ] as const;
 
 const PRACTICE_MODE_LABEL: Record<string, string> = {

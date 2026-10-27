@@ -20,6 +20,9 @@ const STAT_KEYS = [
 ];
 // Endgame Rush bests are stored under `countdown-best-mixed--<time>`.
 const COUNTDOWN_PREFIX = 'countdown-best-';
+// Other single-number bests, synced in the same max-wins map.
+const BEST_KEYS = ['sob-best-run'];
+const isBestKey = (k: string) => k.startsWith(COUNTDOWN_PREFIX) || BEST_KEYS.includes(k);
 
 // Per-mode trend history (src/lib/skill/history.ts) — kept as one JSON object
 // keyed by game, each value a capped list of {t, v} points. Must match that
@@ -48,7 +51,7 @@ function countdownBests(): Record<string, number> {
   const out: Record<string, number> = {};
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (k && k.startsWith(COUNTDOWN_PREFIX)) {
+    if (k && isBestKey(k)) {
       const v = parseInt(localStorage.getItem(k) ?? '');
       if (!Number.isNaN(v)) out[k] = v;
     }
@@ -178,7 +181,7 @@ function applyBlob(blob: ProgressBlob): void {
   }
   if (blob.countdownBests) {
     for (const [k, v] of Object.entries(blob.countdownBests)) {
-      if (k.startsWith(COUNTDOWN_PREFIX) && typeof v === 'number') {
+      if (isBestKey(k) && typeof v === 'number') {
         const cur = parseInt(localStorage.getItem(k) ?? '');
         if (Number.isNaN(cur) || v > cur) localStorage.setItem(k, String(v));
       }
@@ -227,6 +230,48 @@ export async function pullProgress(): Promise<void> {
   } catch { /* offline / guest → keep local only */ }
   pulled = true;
   pushProgress(); // persist the merged union back to the server
+}
+
+/** Write the current progress to the server now (sign-out), skipping the debounce. */
+export async function flushProgress(): Promise<void> {
+  if (!browser || !pulled) return;
+  if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+  try {
+    const { authedFetch } = await import('$lib/authedFetch');
+    await authedFetch('/api/progress', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ data: buildProgressBlob() }),
+    });
+  } catch { /* offline: nothing more we can do before signing out */ }
+}
+
+// Everything in this browser that belongs to the signed-in account. It's
+// all on the server (progress blob, profile, graded results), so signing
+// out clears it: the next person on this browser shouldn't see it, and a
+// different account signing in mustn't merge it into theirs. Device
+// preferences (pieces, board theme, consent) stay.
+const ACCOUNT_KEYS = [
+  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY,
+  'cc-review-schedule', 'cc-endgame-evidence', 'loginDates',
+  'cc-journey-profile', 'cc-journey-focus', 'cc-endgame-estimate-history', 'cc-tier-celebrated',
+  'cc_level_claimed_v1', 'xp-celebrate-baseline',
+  'userId', 'userName', 'avatarPiece', 'customAvatarUrl', 'leaderboardOptIn', 'memberSince',
+  'playerRating', 'puzzleStreak', 'lastVisited',
+];
+
+export function clearLocalProgress(): void {
+  if (!browser) return;
+  pulled = false;
+  if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
+  try {
+    const prefixed: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith(COUNTDOWN_PREFIX)) prefixed.push(k);
+    }
+    for (const k of [...ACCOUNT_KEYS, ...prefixed]) localStorage.removeItem(k);
+  } catch { /* storage unavailable */ }
 }
 
 /** Debounced write of the current progress to the server. No-op until pulled. */

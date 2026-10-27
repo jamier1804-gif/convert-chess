@@ -3,7 +3,6 @@ import {
   NotEnoughPositionsError,
   pickExamPositions,
   levelForRating,
-  placementFor,
   scoreExam,
   skillBreakdown,
   type ExamPositionResult,
@@ -86,29 +85,8 @@ describe('pickExamPositions', () => {
   });
 });
 
-describe('placement', () => {
-  const rook = (missed: number) => ({ category: 'rook' as const, missed });
-  const pawn = (missed: number) => ({ category: 'pawn' as const, missed });
-
+describe('levelForRating', () => {
   it('maps a rating to the rung at or below it', () => {
     expect([null, 650, 1000, 1399, 1500, 1999, 3250].map(levelForRating)).toEqual([null, 1000, 1000, 1200, 1400, 1800, 2000]);
-  });
-
-  it('a GM with one bad rook ending is placed by rating, not dragged down', () => {
-    expect(placementFor([rook(1)], 3200)).toMatchObject({ level: 2000, reason: 'rating', category: null });
-  });
-
-  it('a repeated slip below the rating rung becomes the suggestion', () => {
-    expect(placementFor([pawn(3), rook(1)], 1500)).toMatchObject({ level: 1200, reason: 'pattern', category: 'pawn', missed: 3 });
-  });
-
-  it('a pattern above the rating rung is noted but the rating rung is suggested', () => {
-    expect(placementFor([rook(4)], 1250)).toMatchObject({ level: 1200, reason: 'rating', category: 'rook', missed: 4 });
-  });
-
-  it('without a rating, only a pattern places', () => {
-    expect(placementFor([rook(2)], null)).toMatchObject({ level: 1600, reason: 'pattern' });
-    expect(placementFor([rook(1)], null)).toMatchObject({ level: null, reason: 'none' });
-    expect(placementFor([{ category: 'other', missed: 5 }], null).level).toBeNull();
   });
 });

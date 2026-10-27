@@ -29,10 +29,6 @@
   import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
-  import { fetchMyGames, recordGameResult } from '$lib/myGames/client';
-  import { nextGamePosition, positionSource } from '$lib/myGames/build';
-  import { HOLD_SURVIVE_MOVES, type GamePosition, type MyGames } from '$lib/myGames/types';
-  import GameRoundVerdict from '$lib/components/GameRoundVerdict.svelte';
   import {
     HOLD_CONFIGS,
     pickRoundOrder,
@@ -70,18 +66,7 @@
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
 
-  // A signed-in player who linked their account on /profile gets one draw
-  // they let slip in their own games as the run's last round, won back by
-  // surviving the critical stretch after the slip (HOLD_SURVIVE_MOVES), not
-  // a full 40-move grind.
-  let myGames: MyGames | null = null;
-  // Premium only.
-  $: if ($currentUser) void fetchMyGames().then((g) => { myGames = g; });
-  /** Picked at run start; played as the last round. */
-  let runGamePosition: GamePosition | null = null;
-  /** The position the current round is playing, when it's from their games. */
-  let gameRound: GamePosition | null = null;
-  // Everything a round needs, whether it came from the pool or their games.
+  // Everything a round needs.
   interface RoundSpec {
     id: string | null;
     type: HoldType | null;
@@ -93,11 +78,9 @@
     moveCap: number;
     difficulty: number;
   }
-  // Pool positions always have White defending; one from the player's own
-  // game can have them defending with Black.
+  // Pool positions always have White defending.
   let roundPlayerColor: 'white' | 'black' = 'white';
 
-  // type is null for a round from the player's own game.
   interface RoundResult { type: HoldType | null; outcome: HoldOutcome; score: number; }
 
   const engine = createTrainerEngine();
@@ -183,9 +166,7 @@
   $: if (phase === 'round-end') void resetPanelScroll();
 
   $: currentConfig = currentType ? HOLD_CONFIGS[currentType] : null;
-  // A round from the player's own game has no archetype, so "is a round
-  // set up" can't hang off currentConfig alone.
-  $: roundReady = !!currentConfig || !!gameRound;
+  $: roundReady = !!currentConfig;
   // No clock: the round is won by surviving currentMoveCap of your moves.
   $: movesToGo = roundReady ? Math.max(0, currentMoveCap - moveCount) : 0;
   $: survivedPct = roundReady && currentMoveCap > 0 ? Math.min(100, (moveCount / currentMoveCap) * 100) : 0;
@@ -294,9 +275,6 @@
     roundIdx = 0;
     recentPoolIds = loadRecentPoolIds();
     roundOrder = pickRoundOrder(ROUNDS, runTypes(pool));
-    // The server already limits Free accounts to one saved personal position.
-    // Let that free sample appear as a real final round too.
-    runGamePosition = nextGamePosition(myGames, 'hold');
     savedRoundCount = 0;
     runStatStarted = false;
     historyPointSaved = false;
@@ -337,16 +315,15 @@
   }
 
   async function startRound() {
-    gameRound = runGamePosition && roundIdx === ROUNDS - 1 ? runGamePosition : null;
-    currentType = gameRound ? null : roundOrder[roundIdx];
+    currentType = roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
     const excludedPoolIds = new Set(recentPoolIds);
-    const picked = gameRound || !currentType
+    const picked = !currentType
       ? null
       : pickFromPool(currentType, pool, excludedPoolIds) ?? pickFromPool(pool[0]?.archetype, pool, excludedPoolIds);
     if (picked) rememberPoolPosition(picked.id);
-    const round: RoundSpec | null = gameRound ? gameRoundSpec(gameRound) : (picked && { ...picked, type: currentType });
+    const round: RoundSpec | null = picked && { ...picked, type: currentType };
     if (!round) return;
     const { fen, preFen, openingMove, savingMoves } = round;
     roundPlayerColor = round.playerColor;
@@ -698,18 +675,13 @@
       fen: roundHistoryFens[0],
       moves: roundHistory.map((m) => m.uci),
       elapsedMs,
-      poolId: gameRound ? null : roundContentId,
-      gamePositionId: gameRound?.id ?? null,
+      poolId: roundContentId,
     }];
     totalScore += score;
     saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
 
     const held = outcome !== 'cracked';
     playSound(held ? 'success' : 'fail');
-    if (gameRound && myGames) {
-      void recordGameResult(myGames, gameRound.id, held).then((g) => { myGames = g; });
-      track('game_round_graded', { mode: 'hold-the-draw', won: held });
-    }
     if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
 
     // Cross-mode endgame-category signal: did the player hold this round?
@@ -738,21 +710,6 @@
     roundIdx += 1;
     phase = 'playing';
     startRound();
-  }
-
-  /** A round from the player's own game: the opponent's real move opens it. */
-  function gameRoundSpec(d: GamePosition): RoundSpec {
-    return {
-      id: null,
-      type: null,
-      fen: d.fen,
-      preFen: d.preFen,
-      openingMove: d.openingUci,
-      playerColor: d.fen.split(' ')[1] === 'b' ? 'black' : 'white',
-      savingMoves: [],
-      moveCap: HOLD_SURVIVE_MOVES,
-      difficulty: 0.5,
-    };
   }
 
   function endRun() {
@@ -895,18 +852,12 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">{gameRound ? 'From your game · Hold the Draw' : 'Hold the Draw'}</span>
+        <span class="header-label">Hold the Draw</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
         {/if}
       </div>
 
-      {#if gameRound && (phase === 'playing' || phase === 'round-end')}
-        <p class="game-source">
-          {positionSource(gameRound)} This was a draw and you let it go. Survive {HOLD_SURVIVE_MOVES} moves to win it back.
-          {#if gameRound.meta.gameUrl}<a href={gameRound.meta.gameUrl} target="_blank" rel="noopener noreferrer">See the game</a>{/if}
-        </p>
-      {/if}
 
       {#if phase === 'lobby'}
         <p class="ci-intro">
@@ -938,18 +889,10 @@
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
-          {#if gameRound}
-            <GameRoundVerdict position={gameRound} won={roundOutcome !== 'cracked'} firstSan={roundHistory[0]?.san ?? null} />
-          {:else}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {/if}
-          {#if gameRound}
-            {#if roundOutcome === 'cracked' && crackHeldSans.length}
-              <p class="ci-slip">Held instead: <strong>{crackHeldSans.join(', ')}</strong>.</p>
-            {/if}
-          {:else if roundOutcome === 'cracked'}
+          {#if roundOutcome === 'cracked'}
             <p class="ci-slip">
               {#if crackMoveSan}<strong>{crackMoveSan}</strong> let the win in.{/if}
               {#if crackHeldSans.length}
@@ -1012,7 +955,7 @@
           {#each roundResults as r, i}
             <div class="ci-result-row">
               <span class="ci-rr-idx">{i + 1}</span>
-              <span class="ci-rr-type">{r.type ? HOLD_CONFIGS[r.type].label : 'Your game'}</span>
+              <span class="ci-rr-type">{r.type ? HOLD_CONFIGS[r.type].label : '—'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome !== 'cracked'} class:bad={r.outcome === 'cracked'}>
                 {outcomeLabel(r.outcome)}
               </span>
@@ -1165,8 +1108,5 @@
       min-height: calc(100dvh - 48px);
     }
   }
-  .game-source { margin: 0 0 10px; color: #8f8c85; font-size: 0.8rem; line-height: 1.4; }
-  .game-source a { margin-left: 4px; color: #72f495; font-weight: 700; text-decoration: none; }
-  .game-source a:hover { text-decoration: underline; }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
 </style>

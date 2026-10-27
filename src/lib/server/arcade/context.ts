@@ -10,7 +10,6 @@ import holdPool from '../../../../static/pools/hold-the-draw-pool.json';
 import countdownPool from '../../../../static/endgame-rush-pool.json';
 import type { ConvertPoolEntry } from '$lib/endgame/convertIt';
 import type { HoldPoolEntry } from '$lib/endgame/holdTheDraw';
-import { latestMyGames } from '$lib/server/myGames';
 import { lichessTablebase } from './tablebase';
 import type { CountdownDrill, SobDrillRow, VerifyContext } from './verifyRun';
 
@@ -27,7 +26,7 @@ async function sobDrills(ids: number[]): Promise<SobDrillRow[]> {
   return (data ?? []) as SobDrillRow[];
 }
 
-export function verifyContext(userId: string, issuedAt: number): VerifyContext {
+export function verifyContext(issuedAt: number): VerifyContext {
   return {
     issuedAt,
     now: Date.now(),
@@ -36,6 +35,5 @@ export function verifyContext(userId: string, issuedAt: number): VerifyContext {
     holdPool: holdPool as unknown as HoldPoolEntry[],
     countdownPool: countdownPool as CountdownDrill[],
     sobDrills,
-    gamePositions: async () => (await latestMyGames(userId))?.positions ?? [],
   };
 }
