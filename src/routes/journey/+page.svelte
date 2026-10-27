@@ -32,7 +32,7 @@
   import type { LessonInfo } from './+page.server';
   import '$lib/styles/theme.css';
 
-  export let data: { lessonInfo: LessonInfo };
+  export let data: { lessonInfo: LessonInfo; testsThisWeek?: number | null };
 
   let completed = new Set<string>();
   let resumeHref: string | null = null;
@@ -474,7 +474,7 @@
   });
 </script>
 
-<svelte:head><title>Chess Endgame Courses — ConvertChess</title><meta name="description" content="Master chess endgames with 19 interactive courses across six levels, from essential checkmates to expert technique." /></svelte:head>
+<svelte:head><title>Stop Throwing Away Won Endgames — ConvertChess</title><meta name="description" content="Find your endgame Elo for free, then learn the techniques costing you games. Premium is £29/year after a 7-day free trial." /></svelte:head>
 
 {#if showResultCard && resultSummary}
   <ResultCard
@@ -517,8 +517,11 @@
 <main class="journey">
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
-    <h1>Master chess endgames</h1>
-    <p>A clear course path from essential checkmates to expert technique.</p>
+    <h1>Stop throwing away won endgames.</h1>
+    <p>Find your endgame Elo free, then fix the techniques costing you games. Premium is £29/year after a 7-day free trial.</p>
+    {#if data.testsThisWeek !== null && data.testsThisWeek >= 10}
+      <span class="proof">{data.testsThisWeek.toLocaleString('en-GB')} endgame Elo tests started in the last 7 days</span>
+    {/if}
   </header>
 
   {#if tierUp}
@@ -530,6 +533,7 @@
   {/if}
 
   <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
+  {#if !$currentUser && hasProgress}<p class="local-progress-note">Progress shown here is saved on this browser.</p>{/if}
   <div class="elo-test-action">
     <a class="hero-level-test" href="/rating-test">Take the endgame Elo test →</a>
     {#if estimate}
@@ -595,7 +599,7 @@
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:24px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}.hero p{margin:8px auto 0;color:#a9aaa5;font-size:.96rem;line-height:1.4}
+  .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}.hero p{margin:8px auto 0;color:#a9aaa5;font-size:.96rem;line-height:1.4}.proof{display:inline-flex;margin-top:10px;color:#8fc95f;font-size:.76rem;font-weight:800}.local-progress-note{margin:-14px auto 18px;color:#777a72;font-size:.7rem;text-align:center}
   .hero p{max-width:720px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}.hero.compact h1{font-size:clamp(2.25rem,4.2vw,3.2rem)}
   .hero-level-test{display:inline-flex;margin-top:14px;padding:12px 20px;border-radius:11px;background:#62db84;color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c;transition:background .15s,transform .15s}.hero-level-test:hover{background:#7ce899;transform:translateY(-1px)}
   .elo-test-action{display:flex;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #343730;border-radius:11px;color:#aeb2aa;font-size:.76rem;font-weight:800;text-decoration:none;transition:border-color .15s,color .15s,background .15s}.my-level-link:hover{border-color:rgba(68,204,68,.5);background:rgba(68,204,68,.06);color:#86e58d}

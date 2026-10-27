@@ -8,13 +8,24 @@
 // caller still receives the failed Response (so existing `!res.ok` paths
 // keep working) and doesn't need to know about quotas.
 
-import { supabase } from './supabase';
+import { get } from 'svelte/store';
 import { showPaywall, type QuotaExceededPayload } from './stores/paywall';
-import { showSignInModal } from './stores/auth';
+import { authAccessToken, authLoading, showSignInModal } from './stores/auth';
+
+async function accessTokenWhenReady(): Promise<string | null> {
+  if (!get(authLoading)) return get(authAccessToken);
+  return new Promise((resolve) => {
+    const unsubscribe = authLoading.subscribe((loading) => {
+      if (!loading) {
+        resolve(get(authAccessToken));
+        queueMicrotask(unsubscribe);
+      }
+    });
+  });
+}
 
 export async function authedFetch(input: RequestInfo | URL, init: RequestInit = {}): Promise<Response> {
-  const { data } = await supabase.auth.getSession();
-  const token = data.session?.access_token;
+  const token = await accessTokenWhenReady();
 
   const headers = new Headers(init.headers ?? {});
   if (token && !headers.has('authorization')) {

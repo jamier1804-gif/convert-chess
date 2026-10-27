@@ -83,6 +83,7 @@
   let reconnectAttempt = 0;
   let turnAbort: AbortController | null = null;
   let busy = false;
+  let resigning = false;
   let mounted = false;
 
   $: current = positions[index];
@@ -422,12 +423,14 @@
   }
 
   async function giveUp() {
-    if (busy || phase !== 'playing' || !current) return;
+    if (resigning || phase !== 'playing' || !current) return;
+    resigning = true;
     busy = true;
     engine.disableUserMoves();
     const position = current;
     const reply = await requestTurn({ index, resign: true });
     busy = false;
+    resigning = false;
     if (positions[index] !== position) return;
     await handle(reply);
   }
@@ -560,7 +563,7 @@
         <p class="test-note">The test adapts as you go: the next position depends on how this one goes. There's no clock, so take your time.</p>
       {/if}
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
-      <button class="give-up" on:click={giveUp} disabled={busy}>Give up this position</button>
+      <button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
     {:else if phase === 'graded' && lastResult}
       <div class="message" class:failed={!lastResult.passed} class:success={lastResult.passed} role="status">
         {#if lastResult.passed}

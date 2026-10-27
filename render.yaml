@@ -64,10 +64,6 @@ services:
         sync: false
       - key: PUBLIC_SENTRY_DSN
         sync: false
-      # Optional Reddit Pixel id (t2_... or a2_...). The tag remains completely
-      # inert when this is unset and loads only after analytics consent.
-      - key: PUBLIC_REDDIT_PIXEL_ID
-        sync: false
       - key: SENTRY_DSN
         sync: false
       - key: SCORE_SESSION_SECRET

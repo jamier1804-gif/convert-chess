@@ -1,17 +1,7 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { getAnalyticsConsent, setAnalyticsConsent, type ConsentState } from '$lib/consent';
   import '$lib/styles/theme.css';
-
-  let consent: ConsentState = null;
-  onMount(() => { consent = getAnalyticsConsent(); });
-
-  function choose(state: 'accepted' | 'declined') {
-    setAnalyticsConsent(state);
-    consent = state;
-  }
 </script>
 
 <svelte:head>
@@ -25,7 +15,7 @@
   <main class="content">
     <header class="page-head">
       <h1>Privacy Policy</h1>
-      <p class="page-sub">Last updated 12 October 2026</p>
+      <p class="page-sub">Last updated 27 October 2026</p>
     </header>
 
     <section class="card">
@@ -54,8 +44,7 @@
         <li><strong>Training activity.</strong> Course progress, attempts, scores, streaks, accuracy, recommendations and arcade results.</li>
         <li><strong>Public information you choose to share.</strong> Leaderboard sharing is off by default. If you turn it on, your display name, chess-piece avatar, membership month and arcade results can appear publicly. Do not use your real name if you want to remain private. Turning sharing off hides your profile and scores.</li>
         <li><strong>Billing records.</strong> Lemon Squeezy is the merchant of record. We receive customer and subscription identifiers, plan, status, trial, renewal and cancellation dates, but not full card details.</li>
-        <li><strong>Optional product and advertising analytics.</strong> If you consent, we record page paths, events, referrer and campaign information, device category, timestamps and stable browser/session identifiers. After sign-in these can be linked to your account, so they are pseudonymous rather than anonymous. When configured, Google Analytics and the Reddit Pixel also receive limited visit and conversion events.</li>
-        <li><strong>Anonymous step counts.</strong> For every visitor, with or without analytics turned on, we count how many times key steps happen (for example a check-up finished or the pricing page opened), as daily totals per ad campaign. Nothing is stored on your device, no identifier is created or sent, and a single visit can't be picked out of the totals.</li>
+        <li><strong>Anonymous step counts.</strong> We count how many times key steps happen (for example a check-up finished or the pricing page opened), as daily totals per campaign. Nothing is stored on your device for this purpose, no identifier is created or sent, and a single visit can't be picked out of the totals.</li>
         <li><strong>Service and security information.</strong> Request, quota and anti-abuse records, and minimised crash reports such as a stack trace, page, browser/device details and IP information processed by our infrastructure. We do not use session replay.</li>
         <li><strong>Email records.</strong> Administrative message type, time, delivery status and provider message ID.</li>
       </ul>
@@ -65,67 +54,32 @@
       <h2>Why we collect it, and our legal basis</h2>
       <ul>
         <li><strong>Providing the service</strong> — authentication, saved progress, recommendations, subscriptions and features you request. Legal basis: performance of our contract with you, or steps requested before entering it.</li>
-        <li><strong>Product and advertising analytics</strong> — understanding usage, measuring which campaigns lead to meaningful product activity, and improving the product and campaign delivery. Legal basis: your consent, which you give or decline separately from these terms (see "Cookies and similar technologies" below) and can change at any time.</li>
         <li><strong>Security and reliability</strong> — preventing abuse, enforcing limits and fixing faults. Legal basis: our legitimate interests in securing and operating ConvertChess. We balance those interests against your rights and minimise what is collected.</li>
         <li><strong>Administrative emails</strong> — account confirmation and password-reset emails, support replies and billing/trial notices. Legal basis: contract performance.</li>
         <li><strong>Training emails</strong> — when you create an account we send one welcome email (with your check-up weak spot and a free lesson) if you haven't been back after a few days, one practice reminder; and a week after an Endgame Rating Test, one reminder to retest (one per test you take). We tell you about this when you sign up, and every one of these emails has a one-click unsubscribe link. Legal basis: our legitimate interests in helping you use the service, under the "soft opt-in" rules for electronic marketing (PECR). We do not send abandoned-checkout emails.</li>
         <li><strong>Legal and accounting duties</strong> — responding to lawful requests and retaining records where required. Legal basis: legal obligation.</li>
       </ul>
-      <p>We use optional, consented events to measure advertising performance. We do not sell personal data, send advertising providers your email address or account ID, or use session replay.</p>
+      <p>We do not sell personal data or use session replay.</p>
     </section>
 
     <section class="card">
       <h2>Cookies and similar technologies</h2>
       <p>
-        Before you turn analytics on, ConvertChess does not load analytics or advertising-measurement cookies. It uses browser local/session storage for
-        sign-in, security, your privacy choice, game progress and preferences such as board theme.
+        ConvertChess does not load product analytics or advertising-measurement cookies. It uses browser local/session storage for
+        sign-in, security, game progress and preferences such as board theme.
         These are needed to provide the features you request or remember your settings.
       </p>
       <p>
-        Our own first-party analytics uses a similar browser-storage identifier to tell repeat
-        visits apart from new ones. Its identifiers and events are created only after you choose
-        analytics “on”. Turning it off stops future collection, clears analytics identifiers and
-        queued events from this browser, and leaves essential storage untouched. We do not use
-        advertising networks or sell this information.
+        We retain anonymous daily totals for key actions. These counters do not use cookies,
+        browser identifiers or session identifiers and cannot distinguish one visitor from another.
       </p>
-      <p>
-        With analytics on, we use Google Analytics to measure visits, page views and
-        conversions (new account signups, verified free trial starts and subscription payments).
-        These events may include the sign-in method, the type of subscription event, the price,
-        currency and a transaction reference for payment de-duplication. We do not send names,
-        email addresses or Supabase account IDs to Google Analytics. Google sets its
-        <code>_ga</code> cookies and receives these analytics events only after you opt in.
-        The event data may be used to measure which Google Ads campaigns lead to trials or
-        subscribers, but not for personalised advertising or session replay; advertising
-        personalisation and Google signals remain turned off. You can withdraw your analytics
-        consent at any time to stop future collection and clear Google Analytics cookies.
-      </p>
-      <p>
-        When a Reddit Pixel ID is configured, turning analytics on also loads the Reddit Pixel.
-        We send page visits, check-up completion, Premium-offer clicks, new account signups,
-        verified trial starts and verified payments so Reddit can attribute and optimise our ads.
-        Purchase events may include price, currency and a transaction reference for
-        de-duplication. We do not send Reddit names, email addresses, phone numbers or Supabase
-        account IDs, and we do not enable automated advanced matching in our code. Turning
-        analytics off stops future Reddit Pixel events from ConvertChess.
-      </p>
-      <div class="consent-toggle">
-        {#if consent === 'accepted'}
-          <span class="consent-status">Analytics: <strong>on</strong>.</span>
-          <button type="button" on:click={() => choose('declined')}>Turn off</button>
-        {:else}
-          <span class="consent-status">Analytics: <strong>off</strong>{consent === null ? ' (not yet chosen)' : ''}.</span>
-          <button type="button" on:click={() => choose('accepted')}>Turn on</button>
-        {/if}
-      </div>
     </section>
 
     <section class="card">
       <h2>Who we share it with</h2>
       <ul>
         <li><strong>Supabase</strong> — database, authentication, file storage and account data.</li>
-        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and Google Analytics, only if you turn analytics on.</li>
-        <li><strong>Reddit</strong> — ad visit and conversion measurement, only if the Reddit Pixel is configured and you turn analytics on.</li>
+        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”.</li>
         <li><strong>Render and Cloudflare</strong> — application hosting, delivery, security and network logs.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
         <li><strong>Resend</strong> — administrative and account emails.</li>
@@ -144,12 +98,11 @@
       <p>
         Under UK GDPR you have the right to access, correct, delete, restrict, or export
         (portability) the personal data we hold about you, and to object to processing based on
-        our legitimate interests. You can withdraw analytics consent at any time using the toggle
-        above — as easily as you gave it.
+        our legitimate interests.
       </p>
       <p>
         You can delete your account from <a href="/account">Account</a>. This cancels an active
-        subscription and removes active account, profile, progress, score and user-linked analytics
+        subscription and removes active account, profile, progress and score
         records. Providers may retain limited backups, security logs, delivery records or transaction
         records for the periods described below or where legally required. If you'd rather we
         do it for you, or you want a copy of your data first, email
@@ -165,8 +118,8 @@
     <section class="card">
       <h2>Data retention</h2>
       <p>
-        Account, profile and training data are kept while your account is active. Optional analytics
-        and cost telemetry are deleted after 12 months; our own email-send ledger after 12 months;
+        Account, profile and training data are kept while your account is active. Cost telemetry is
+        deleted after 12 months; our own email-send ledger after 12 months;
         security and quota incident logs after 90 days; and single-use arcade security records after
         30 days. Sentry error reports are retained for no more than its hosted plan's 90-day maximum.
         Email and hosting providers may retain their service records under their published terms,
@@ -179,9 +132,9 @@
     <section class="card">
       <h2>Children</h2>
       <p>
-        Children may use ConvertChess. Privacy is high by default: analytics is off unless chosen,
-        leaderboard sharing is off, and session replay is not used. A parent or guardian should help
-        a child under 13 create or manage an account and make any consent choice. Purchases must be
+        Children may use ConvertChess. Privacy is high by default: product and advertising analytics
+        are not used, leaderboard sharing is off, and session replay is not used. A parent or guardian should help
+        a child under 13 create or manage an account. Purchases must be
         made or approved by an adult. Children and parents can contact us to access or delete an
         account. Do not put a child's real name or photo in a public profile.
       </p>
@@ -245,15 +198,4 @@
   .card a { color: #8fc95f; }
   .card a:hover { text-decoration: underline; }
 
-  .consent-toggle {
-    display: flex; align-items: center; gap: 12px; margin-top: 4px;
-    padding-top: 14px; border-top: 1px solid #1e1e1c;
-  }
-  .consent-status { color: #b0b0a8; font-size: 0.9rem; }
-  .consent-status strong { color: #e0e0d8; }
-  .consent-toggle button {
-    padding: 7px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 800;
-    cursor: pointer; border: 1px solid #34312c; background: #1d1b18; color: #d8d5cd;
-  }
-  .consent-toggle button:hover { border-color: #4a4640; color: #fff; }
 </style>

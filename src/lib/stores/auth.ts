@@ -6,6 +6,8 @@ import type { User } from '@supabase/supabase-js';
 // undefined = still loading, null = confirmed not logged in
 export const currentUser = writable<User | null | undefined>(undefined);
 export const authLoading = writable<boolean>(true);
+/** Current JWT from Supabase's auth event stream; avoids refreshing storage on every API call. */
+export const authAccessToken = writable<string | null>(null);
 export const isGuest = writable<boolean>(false);
 // Separate an explicit user action ("save progress", gated replay, profile)
 // from the automatic route guard. Public routes suppress the latter, but must
@@ -46,32 +48,8 @@ export async function signInWithGoogle(): Promise<{ error: string | null }> {
   return Promise.race([attempt, timeout]);
 }
 
-// A brand-new account sees the pricing page once, straight after signing
-// up (Google or email). "Continue on the free plan" there carries on to
-// wherever they were heading (?next=).
-const NEW_ACCOUNT_MS = 10 * 60_000;
-const PRICING_SKIP_PREFIXES = ['/pricing', '/onboarding', '/reset-password', '/admin', '/account'];
-let redirectingToPricing = false;
-
-function showPricingAfterSignup(event: string, user: User): void {
-  if (event !== 'SIGNED_IN') return;
-  const created = Date.parse(user.created_at ?? '');
-  if (!Number.isFinite(created) || Date.now() - created > NEW_ACCOUNT_MS) return;
-  const path = window.location.pathname;
-  if (PRICING_SKIP_PREFIXES.some((prefix) => path.startsWith(prefix))) return;
-  const key = `cc_signup_pricing_${user.id}`;
-  try {
-    if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, '1');
-  } catch { return; }
-  redirectingToPricing = true;
-  const next = returnPath ?? `${path}${window.location.search}`;
-  window.location.assign(`/pricing?from=signup&next=${encodeURIComponent(next)}`);
-}
-
 /** Where the page should go once a password sign-in succeeds (no redirect happens, unlike Google). */
 function goToReturnPath(): void {
-  if (redirectingToPricing) return;
   if (returnPath && returnPath !== `${window.location.pathname}${window.location.search}`) {
     window.location.assign(currentPath());
   }
@@ -166,8 +144,9 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
   // onAuthStateChange fires immediately with the current session,
   // and again after an OAuth redirect (Supabase parses the URL hash automatically).
   const { data: { subscription } } = supabase.auth.onAuthStateChange(
-    (event, session) => {
+    (_event, session) => {
       const user = session?.user ?? null;
+      authAccessToken.set(session?.access_token ?? null);
       currentUser.set(user);
       authLoading.set(false);
 
@@ -177,7 +156,6 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
         authModalRequested.set(false);
         authPromptReason.set('default');
         onUserReady(user.id);
-        showPricingAfterSignup(event, user);
       }
     }
   );

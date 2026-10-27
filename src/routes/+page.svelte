@@ -1,8 +1,8 @@
 <script lang="ts">
   import JourneyCatalog from './journey/+page.svelte';
-  import type { LessonInfo } from './+page.server';
+  import type { HomePageData } from './+page.server';
 
-  export let data: { lessonInfo: LessonInfo };
+  export let data: HomePageData;
 </script>
 
 <JourneyCatalog {data} />

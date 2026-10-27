@@ -22,17 +22,15 @@ const config = {
 				// 'wasm-unsafe-eval': the in-browser Stockfish engine compiles
 				// WebAssembly (see $lib/engine/stockfishClient.ts) — without it
 				// the engine worker fails to instantiate.
-				// googletagmanager.com: Google Analytics, loaded only after the
-				// visitor turns analytics on (see $lib/googleAnalytics.ts).
-				'script-src': ["'self'", "'wasm-unsafe-eval'", 'https://www.googletagmanager.com', 'https://www.redditstatic.com'],
+				'script-src': ["'self'", "'wasm-unsafe-eval'"],
 				// Plain inline `style="--accent: ..."` attributes are used all
 				// over the arcade/homepage UI for per-card accent colors —
 				// those need 'unsafe-inline' (there's no per-attribute nonce/hash
 				// mechanism in CSP). Svelte's own component styles compile to a
 				// real stylesheet, not inline styles, so this isn't opening up
 				// arbitrary style injection beyond what's already in the markup.
-				'style-src': ["'self'", "'unsafe-inline'", 'https://www.redditstatic.com'],
-				'img-src': ["'self'", 'data:', 'blob:', 'https://*.google-analytics.com', 'https://www.googletagmanager.com', 'https://alb.reddit.com'],
+				'style-src': ["'self'", "'unsafe-inline'"],
+				'img-src': ["'self'", 'data:', 'blob:'],
 				'font-src': ["'self'"],
 				'worker-src': ["'self'"],
 				// Supabase (DB/auth/realtime) and the Lichess tablebase API are
@@ -43,7 +41,7 @@ const config = {
 				// of those lookups without an obvious error, since the client
 				// degrades gracefully on a fetch failure); Sentry's ingest
 				// endpoint only activates when PUBLIC_SENTRY_DSN is set.
-				'connect-src': ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co', 'https://tablebase.lichess.ovh', 'https://*.sentry.io', 'https://*.ingest.sentry.io', 'https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://www.googletagmanager.com', 'https://pixel-config.reddit.com', 'https://ads.reddit.com', 'https://www.redditstatic.com', 'https://alb.reddit.com'],
+				'connect-src': ["'self'", 'https://*.supabase.co', 'wss://*.supabase.co', 'https://tablebase.lichess.ovh', 'https://*.sentry.io', 'https://*.ingest.sentry.io'],
 				'frame-ancestors': ["'none'"],
 				'base-uri': ["'self'"],
 				'form-action': ["'self'"],

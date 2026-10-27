@@ -22,7 +22,6 @@
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { track } from '$lib/analytics';
   import { countStep, countStepOnce } from '$lib/funnelCount';
-  import { trackRedditEvent } from '$lib/redditPixel';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { celebratePersonalBest } from '$lib/confetti';
@@ -914,7 +913,6 @@
         authenticated: !!$currentUser,
         premium: $isPremium,
       });
-      trackRedditEvent('Custom', { customEventName: 'CheckupComplete' });
     }
   }
 
@@ -987,7 +985,6 @@
         weak_spot: weakSpot?.category ?? null,
         authenticated: !!$currentUser,
       });
-      trackRedditEvent('Custom', { customEventName: 'PremiumOfferClick' });
       await goto('/pricing?from=safe-or-blunder-checkup');
       return;
     }

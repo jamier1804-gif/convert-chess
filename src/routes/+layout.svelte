@@ -1,12 +1,10 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
-  import { afterNavigate } from '$app/navigation';
   import { SITE_URL } from '$lib/siteUrl';
   import AuthModal from '$lib/components/AuthModal.svelte';
   import PaywallModal from '$lib/components/PaywallModal.svelte';
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
-  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
   import BottomNav from '$lib/components/BottomNav.svelte';
   import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
@@ -14,28 +12,19 @@
   import { initProfile } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
-  import { track, identify, trackLanding } from '$lib/analytics';
+  import { track, identify } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { initGoogleAnalytics } from '$lib/googleAnalytics';
-  import { initGA4Conversions } from '$lib/googleConversions';
-  import { initRedditPixel, trackRedditPageVisit } from '$lib/redditPixel';
+  import { retireOptionalAnalytics } from '$lib/consent';
   import '$lib/styles/theme.css';
 
   let { children } = $props();
 
   let unsubscribeAuth = () => {};
-  let unsubscribeGA4Conversions = () => {};
-  let unsubscribeRedditPixel = () => {};
-
-  // Reddit's tag does not automatically see SvelteKit client-side route
-  // changes. The helper de-duplicates the initial navigation.
-  afterNavigate(() => trackRedditPageVisit());
 
   onMount(() => {
-    initGoogleAnalytics();
-    unsubscribeRedditPixel = initRedditPixel();
-    unsubscribeGA4Conversions = initGA4Conversions();
-    trackLanding();
+    // Optional visitor analytics has been retired. Remove identifiers and
+    // cookies left by browsers that previously opted in.
+    retireOptionalAnalytics();
     countStep('landing');
 
     unsubscribeAuth = initAuth((uid) => {
@@ -73,70 +62,14 @@
 
   onDestroy(() => {
     unsubscribeAuth();
-    unsubscribeGA4Conversions();
-    unsubscribeRedditPixel();
   });
 
-  // Routes a signed-out visitor should be able to read/browse without an
-  // auth wall slamming down over them — the homepage, training runner, and
-  // legal/support pages. Public so the "no sign-up" promise is real: ask
-  // people to save progress only after they have experienced the product's
-  // value. `?signin=1` forces the modal open anyway (used when a signed-out
-  // visitor takes an action, like starting a trial, that actually requires
-  // an account).
-  // Keep in sync with static/sitemap.xml — that file is static (not derived
-  // from this set) since it needs absolute canonical URLs and SvelteKit has
-  // no build step here to generate one from this list automatically.
-  const PUBLIC_ROUTES = new Set([
-    '/',
-    '/privacy',
-    '/terms',
-    '/support',
-    '/how-it-works',
-    '/about',
-    '/test-login',
-    // Guests see a calm "save your progress" card here instead of a wall.
-    '/profile',
-    '/leaderboard',
-    '/rating-test',
-    // The reset link signs the player in itself; never cover it with sign-in.
-    '/reset-password',
-  ]);
-  const PUBLIC_ROUTE_PREFIXES = [
-    '/journey',
-    '/arcade',
-    '/practice',
-    '/levels',
-    '/onboarding',
-    '/mate-rush',
-    '/safe-or-blunder',
-    '/convert-it',
-    '/hold-the-draw',
-    '/endgame-rush',
-    '/courses/',
-    '/endgames/',
-  ];
-  let onPublicRoute = $derived(
-    PUBLIC_ROUTES.has($page.route.id ?? '')
-      || PUBLIC_ROUTE_PREFIXES.some((prefix) => ($page.route.id ?? '').startsWith(prefix))
-  );
   let signinRequested = $derived($page.url.searchParams.get('signin') === '1');
-  // Consent is still offered on the surrounding browse pages, but never on
-  // top of a board, timer or lesson controls. If a visitor goes straight to
-  // play, they will see the choice when they next return to a browse page.
-  let onImmersiveRoute = $derived(
-    $page.url.pathname === '/rating-test'
-      || $page.url.pathname === '/mate-rush'
-      || $page.url.pathname === '/safe-or-blunder'
-      || $page.url.pathname === '/convert-it'
-      || $page.url.pathname === '/hold-the-draw'
-      || $page.url.pathname.startsWith('/endgame-rush')
-      || $page.url.pathname.startsWith('/practice/')
-      || $page.url.pathname.startsWith('/levels/')
-      || /^\/courses\/[^/]+\/[^/]+\/(learn|practice|practise)$/.test($page.url.pathname)
-  );
+  // Never interrupt a visitor merely because a route was previously marked
+  // private. Account prompts open only after an explicit sign-in request or
+  // an account-only action calls showSignInModal().
   let showModal = $derived(
-    !$authLoading && $currentUser === null && !$isGuest && (!onPublicRoute || signinRequested || $authModalRequested)
+    !$authLoading && $currentUser === null && !$isGuest && (signinRequested || $authModalRequested)
   );
 </script>
 
@@ -172,10 +105,6 @@
 <ScorePopups />
 
 <ToastStack />
-
-{#if !onImmersiveRoute}
-  <ConsentBanner />
-{/if}
 
 <!-- Pages can take a few seconds to load on the current host; show that a
      click registered instead of leaving the page looking unresponsive. -->

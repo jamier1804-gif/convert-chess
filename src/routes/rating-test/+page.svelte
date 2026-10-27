@@ -5,7 +5,6 @@
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
-  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
@@ -13,7 +12,6 @@
   import { authLoading, currentUser, setAuthReturnPath } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
-  import { trackRedditEvent } from '$lib/redditPixel';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { recordActivity } from '$lib/journey/activity';
   import { fetchServerJourney, type ServerJourney } from '$lib/journey/loader';
@@ -89,8 +87,6 @@
     results = positions.map(() => null);
     rating = null;
     track('rating_test_started', { start: startRating, from: fromOnboarding ? 'onboarding' : 'direct' });
-    // Reddit ads can optimise for test starts/finishes (more frequent than sign-ups).
-    trackRedditEvent('Custom', { customEventName: 'RatingTestStart' });
     countStep('rating_test_started');
     phase = 'playing';
   }
@@ -105,7 +101,6 @@
     rating = combined?.rating ?? testRating;
     if (rating !== null) recordEstimate(rating);
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
-    trackRedditEvent('Custom', { customEventName: 'RatingTestComplete' });
     countStep('rating_test_finished');
     if (sessionId) void recordActivity({ kind: 'session', sessionId });
     // Land on the homepage with the result overlaid, so there's something to
@@ -182,7 +177,6 @@
     <!-- Offer the choice around the test, never over the board or timer, and
          not on the intro: on phones it pushed the first screen an ad
          visitor sees below a cookie notice. -->
-    <ConsentBanner />
   {/if}
   <Navbar showStreakAndProfile={true} mobileTitle="Rating Test" mobileBackHref="/" />
 

@@ -8,10 +8,8 @@
   import Footer from '$lib/components/Footer.svelte';
   import Icon, { type IconName } from '$lib/components/Icon.svelte';
   import { onMount } from 'svelte';
-  import { track, anonymousId } from '$lib/analytics';
+  import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { trackRedditEvent } from '$lib/redditPixel';
-  import { getAnalyticsConsent } from '$lib/consent';
   import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import '$lib/styles/theme.css';
@@ -69,8 +67,7 @@
           variant,
           returnTo,
           priceVariant,
-          analyticsConsent: getAnalyticsConsent() === 'accepted',
-          anonymousId: getAnalyticsConsent() === 'accepted' ? anonymousId() : undefined,
+          analyticsConsent: false,
         }),
       });
       if (!res.ok) {
@@ -142,7 +139,6 @@
       price_variant: priceVariant,
       source: funnelSource,
     });
-    trackRedditEvent('ViewContent');
   });
 
 </script>

@@ -1,10 +1,8 @@
 // Anonymous funnel step counts: daily totals per step and ad campaign.
 //
-// Consented analytics only sees the ~6% of visitors who turn analytics on,
-// which is too few to judge the ad funnel. These counts cover everyone but
-// carry nothing about the visitor: no cookie, no device storage, no id —
-// just "this step happened once, from this utm_campaign". The server adds
-// them to a daily counter (see /api/metrics/step).
+// These counts carry nothing about the visitor: no cookie, no device storage,
+// no id — just "this step happened once, from this utm_campaign". The server
+// adds them to a daily counter (see /api/metrics/step).
 
 export const FUNNEL_STEPS = [
   'landing',

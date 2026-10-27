@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { getAnalyticsConsent, setAnalyticsConsent } from './consent';
+import { getAnalyticsConsent, retireOptionalAnalytics, setAnalyticsConsent } from './consent';
 
 function storage(initial: Record<string, string> = {}) {
   const values = new Map(Object.entries(initial));
@@ -18,17 +18,19 @@ describe('analytics consent', () => {
       dataLayer: [{ event: 'page_view' }],
       dispatchEvent: vi.fn(),
     });
+    vi.stubGlobal('document', { cookie: '_ga=old; _rdt_uuid=old' });
+    vi.stubGlobal('location', { hostname: 'convertchess.com' });
     vi.stubGlobal('CustomEvent', class { constructor(public type: string) {} });
   });
 
-  it('records an accepted choice without creating or deleting analytics data', () => {
+  it('cannot be re-enabled by a legacy caller', () => {
     setAnalyticsConsent('accepted');
-    expect(getAnalyticsConsent()).toBe('accepted');
-    expect(localStorage.removeItem).not.toHaveBeenCalled();
+    expect(getAnalyticsConsent()).toBe('declined');
+    expect(localStorage.removeItem).toHaveBeenCalledWith('cc_anon_id');
   });
 
-  it('removes analytics identifiers and cached events on withdrawal', () => {
-    setAnalyticsConsent('declined');
+  it('removes legacy analytics identifiers and cached events', () => {
+    retireOptionalAnalytics();
     expect(getAnalyticsConsent()).toBe('declined');
     expect(localStorage.removeItem).toHaveBeenCalledWith('cc_anon_id');
     expect(localStorage.removeItem).toHaveBeenCalledWith('cc_acq');
