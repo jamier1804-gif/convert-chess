@@ -5,30 +5,64 @@
   // one button. See $lib/journey/ratingResult.ts for the calculations.
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { ratingLabel } from '$lib/journey/rating';
-  import type { PathStep } from '$lib/journey/ratingResult';
+  import { resultCardBlob, resultShareUrl, shareResultText } from '$lib/journey/resultShare';
+  import type { RatingTestRow } from '$lib/journey/ratingResult';
 
   export let rating: number | null;
   export let solved: number;
   export let total: number;
   export let lessonLabel: string;
   export let lessonHref: string;
+  export let courseLabel: string;
+  export let results: RatingTestRow[] = [];
   export let correctionOutcome: 'solved' | 'missed' | null = null;
   /** Not signed in: lead with a free account while intent is highest. */
   export let guest = false;
-  /** Their quickest route up: the techniques worth the most Elo, in order. */
-  export let path: PathStep[] = [];
-  export let premium = false;
-
-  $: pathGain = path.reduce((sum, step) => sum + step.gain, 0);
-  $: target = rating !== null && pathGain ? rating + pathGain : null;
-  // The offer leads only when Premium is what stands between them and the path.
-  $: offer = !premium && target !== null && path.some((step) => !step.free);
-  $: offerHref = `/pricing?from=result_path${target !== null ? `&target=${target}` : ''}`;
-
   $: lessonName = lessonLabel.replace(/^The /, 'the ');
-  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; saveclick: void; pathclick: { skillId: string; locked: boolean }; offerclick: void }>();
+  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; saveclick: void; share: void }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
+  let shareBusy = false;
+  let shareMessage = '';
+
+  async function makeCard(): Promise<{ blob: Blob; file: File } | null> {
+    if (rating === null) return null;
+    const blob = await resultCardBlob({ rating, solved, total });
+    return { blob, file: new File([blob], `convertchess-endgame-elo-${rating}.png`, { type: 'image/png' }) };
+  }
+
+  async function shareCard(): Promise<void> {
+    if (shareBusy || rating === null) return;
+    shareBusy = true;
+    shareMessage = '';
+    try {
+      const card = await makeCard();
+      if (!card) return;
+      const data: ShareData = {
+        title: 'My ConvertChess endgame Elo',
+        text: shareResultText({ rating, solved, total }),
+        url: resultShareUrl(),
+        files: [card.file],
+      };
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: data.files }))) {
+        await navigator.share(data);
+        shareMessage = 'Result shared.';
+        dispatch('share');
+      } else if (navigator.share) {
+        await navigator.share({ title: data.title, text: data.text, url: data.url });
+        shareMessage = 'Result shared.';
+        dispatch('share');
+      } else {
+        await navigator.clipboard.writeText(`${data.text} ${data.url}`);
+        shareMessage = 'Share text and link copied.';
+        dispatch('share');
+      }
+    } catch (cause) {
+      if (!(cause instanceof DOMException && cause.name === 'AbortError')) shareMessage = 'Sharing did not work. Please try again.';
+    } finally {
+      shareBusy = false;
+    }
+  }
 
   function notNow() {
     dispatch('close');
@@ -51,39 +85,43 @@
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
   <h2 id="result-card-title" class="rating">{rating !== null ? ratingLabel(rating) : 'Result'}</h2>
-  {#if guest}
-    <p class="line">{solved} of {total} solved</p>
-    <p>Keep this Elo on every device and watch it climb. Free account, no card.</p>
-    <button class="primary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo&nbsp;→</button>
-    <a class="secondary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start with {lessonName}&nbsp;→</a>
-    <button type="button" class="dismiss" on:click={notNow}>Not now</button>
-  {:else}
-    {#if correctionOutcome === 'solved'}
-      <p class="line">You fixed it.</p>
-    {:else if correctionOutcome === 'missed'}
-      <p class="line">Not quite. Here’s how it works.</p>
-    {:else}
-      <p class="line">{solved} of {total} solved</p>
-    {/if}
-    {#if target !== null}
-      <div class="path">
-        <span class="path-title">Your path to {ratingLabel(target)}</span>
-        {#each path as step (step.skillId)}
-          {@const locked = !premium && !step.free}
-          <a class="step" href={locked ? offerHref : step.href} on:click={() => dispatch('pathclick', { skillId: step.skillId, locked })}>
-            <span class="step-name">{step.name}</span>
-            {#if locked}<span class="tag">Premium</span>{/if}
-            <span class="gain">▲ +{step.gain}</span>
-          </a>
-        {/each}
-      </div>
-    {/if}
-    {#if offer}
-      <a class="primary" href={offerHref} on:click={() => dispatch('offerclick')}>Unlock my path · 7 days free&nbsp;→</a>
-    {/if}
-    <a class={offer ? 'secondary' : 'primary'} href={lessonHref} on:click={() => dispatch('lessonclick')}>Start with {lessonName}&nbsp;→</a>
-    <button type="button" class="dismiss" on:click={notNow}>Not now</button>
+  {#if rating !== null}
+    <button class="share" type="button" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>
+    <p class="share-status" aria-live="polite">{shareMessage}</p>
   {/if}
+  {#if correctionOutcome === 'solved'}
+    <p class="line">You fixed it.</p>
+  {:else if correctionOutcome === 'missed'}
+    <p class="line">Not quite. Here’s how it works.</p>
+  {:else}
+    <p class="line">{solved} of {total} solved</p>
+  {/if}
+
+  {#if results.length}
+    <details class="results">
+      <summary><span>Your {results.length} results</span><small>{solved} right · {total - solved} wrong</small></summary>
+      <ol>
+        {#each results as result, index (`${result.skillId}-${index}`)}
+          <li class:passed={result.passed}>
+            <span class="result-mark" aria-hidden="true">{result.passed ? '✓' : '×'}</span>
+            <span class="result-name">{result.name}</span>
+            <small>{result.tier} Elo</small>
+          </li>
+        {/each}
+      </ol>
+    </details>
+  {/if}
+
+  <div class="recommendation">
+    <span>Recommended next course</span>
+    <strong>{courseLabel}</strong>
+    <small>Start with {lessonName}</small>
+  </div>
+  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start recommended course&nbsp;→</a>
+  {#if guest}
+    <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo</button>
+  {/if}
+  <button type="button" class="dismiss" on:click={notNow}>Not now</button>
 </div>
 
 <style>
@@ -100,20 +138,34 @@
   h2.rating { margin: 0; line-height: 1; font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .line { color: #d1cdc5; font-size: 1.05rem; font-weight: 700; }
+  .share { width: 100%; border: 1px solid #62db84; border-radius: 10px; padding: 10px 12px; background: rgba(98, 219, 132, .12); color: #8ae5a3; font: inherit; font-size: .84rem; font-weight: 900; cursor: pointer; }
+  .share:hover { border-color: #8ae5a3; }
+  .share:disabled { opacity: .6; cursor: wait; }
+  .share-status { min-height: 1.2em; color: #8f8b84; font-size: .72rem; text-align: center; }
+  .results { border: 1px solid #34322e; border-radius: 10px; background: #23221d; overflow: hidden; }
+  .results summary { display: flex; align-items: center; gap: 8px; padding: 12px; cursor: pointer; list-style: none; }
+  .results summary::-webkit-details-marker { display: none; }
+  .results summary::after { content: '⌄'; color: #8f8b84; font-weight: 900; transition: transform .15s ease; }
+  .results[open] summary::after { transform: rotate(180deg); }
+  .results summary span { flex: 1; color: #eeeae3; font-weight: 900; }
+  .results summary small { color: #8f8b84; font-size: .72rem; white-space: nowrap; }
+  .results ol { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0 12px 8px; list-style: none; }
+  .results li { display: flex; align-items: center; gap: 8px; min-height: 34px; border-top: 1px solid #34322e; color: #d1cdc5; }
+  .result-mark { width: 18px; color: #ff8a8a; font-size: 1.1rem; font-weight: 950; text-align: center; }
+  .results li.passed .result-mark { color: #7fdc84; }
+  .result-name { flex: 1; min-width: 0; font-size: .82rem; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .results li small { color: #77736c; font-size: .68rem; white-space: nowrap; }
+  .recommendation { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-left: 3px solid #62db84; border-radius: 4px 10px 10px 4px; background: rgba(98, 219, 132, .08); }
+  .recommendation span { color: #62db84; font-size: .66rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
+  .recommendation strong { color: #eeeae3; font-size: 1rem; }
+  .recommendation small { color: #a9a49b; font-size: .76rem; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; cursor: pointer; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
   .secondary { box-sizing: border-box; display: block; width: 100%; border: 1px solid #3a3832; border-radius: 12px; padding: 12px 16px; background: transparent; color: #eeeae3; font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
   .secondary:hover { border-color: #62db84; }
   .secondary:disabled { opacity: .65; cursor: wait; }
-  .path { display: flex; flex-direction: column; gap: 6px; }
-  .path-title { color: #8f8b84; font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
-  .step { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #34322e; border-radius: 10px; background: #23221d; color: #eeeae3; text-decoration: none; }
-  .step:hover { border-color: #62db84; }
-  .step-name { flex: 1; min-width: 0; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tag { padding: 2px 7px; border-radius: 999px; background: rgba(245, 196, 81, .14); color: #f5c451; font-size: .68rem; font-weight: 900; }
-  .gain { color: #62db84; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .primary:focus-visible, .secondary:focus-visible, .step:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .primary:focus-visible, .secondary:focus-visible, .dismiss:focus-visible, .share:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
   .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }
   @keyframes fade { from { opacity: 0; } }

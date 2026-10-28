@@ -25,12 +25,15 @@ export interface RatingTestBreakdownItem { name: string; tier: string; solved: n
 export interface RatingTestSummary {
   solved: number;
   total: number;
+  /** One row per graded position, preserving test order. */
+  rows: RatingTestRow[];
   /** Techniques missed most (harder tier first on a tie), names, at most two. */
   gaps: string[];
   /** One line per technique, in the order first seen. */
   breakdown: RatingTestBreakdownItem[];
   recommendedTier: Level | null;
   recommendedSkill: LevelSkill | null;
+  recommendedCourseName: string | null;
   /** The first lesson for the biggest missed technique (or the path view). */
   recommendedHref: string;
   /** Whether a free player can open the recommendation (all published lessons have a preview). */
@@ -46,6 +49,15 @@ export interface RatingTestSummary {
   correctionIndex: number | null;
   correctionLabel: string | null;
 }
+
+const COURSE_NAMES: Record<string, string> = {
+  'basic-checkmates': 'Basic Checkmates',
+  'pawn-endgame-fundamentals': 'Pawn Endgame Fundamentals',
+  'advanced-pawn-endgames': 'Advanced Pawn Endgames',
+  'queen-vs-pawn-endgames': 'Queen vs. Pawn Endgames',
+  'rook-endgames': 'Rook Endgames',
+  'expert-endgames': 'Expert Endgames',
+};
 
 
 const freeLessonKeysByTier = FREE_LESSON_KEYS;
@@ -145,10 +157,12 @@ export function summarizeRatingTest(params: {
   return {
     solved: rows.filter((row) => row.passed).length,
     total: rows.length,
+    rows,
     gaps,
     breakdown: breakdownFromRows(rows),
     recommendedTier: tier,
     recommendedSkill: skill,
+    recommendedCourseName: skill?.lessons[0] ? COURSE_NAMES[skill.lessons[0].courseId] ?? skill.lessons[0].courseId : null,
     recommendedHref: href,
     recommendedIsFree: isFree,
     gapNote: gapNoteFor(skill, params.positions, params.results),

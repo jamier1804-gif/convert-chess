@@ -7,6 +7,7 @@
   import Board from '$lib/components/Board.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { validatePosition } from '$lib/trainer/validatePosition';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { authedFetch } from '$lib/authedFetch';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
@@ -101,11 +102,19 @@
     theoretical_draw: 'Held: they can’t win from here. It’s a dead draw.',
   };
 
-  function showPosition(fen: string) {
+  function showPosition(fen: string): boolean {
+    const check = validatePosition(fen);
+    if (!check.valid) {
+      console.error('[session] rejected invalid position', check.reasons, check.parseError);
+      engine.disableUserMoves();
+      dispatch('unavailable');
+      return false;
+    }
     engine.loadFen(fen);
     engine.setAutoArrowsAndSquares([], []);
     engine.setMoveAnnotation(null, null, null);
     engine.syncBoard();
+    return true;
   }
 
   // ── Review: after a position is graded, step through it with the
@@ -197,7 +206,8 @@
     reviewStep = Math.max(0, Math.min(step, shownPlies.length));
     const ply: ReviewPly | undefined = shownPlies[reviewStep - 1];
     const before = reviewStep > 1 ? shownPlies[reviewStep - 2].fen : review.start.fen;
-    engine.loadFen(ply?.fen ?? review.start.fen);
+    const reviewFen = ply?.fen ?? review.start.fen;
+    if (!showPosition(reviewFen)) return;
     engine.syncBoard(ply ? [ply.uci.slice(0, 2) as any, ply.uci.slice(2, 4) as any] : undefined);
     if (withSound && ply) playMoveSound(before, ply.uci.slice(0, 2), ply.uci.slice(2, 4), ply.uci[4]);
     // Badges only on your own moves that were actually played.
@@ -289,6 +299,8 @@
     // Resuming after a reload: carry on from the moves the server kept.
     const resumed = position.line?.length ? fenAfter(position.fen, position.line) : null;
     if (resumed) moves = [...position.line!];
+    const openingFen = resumed ?? position.setup?.fen ?? position.fen;
+    if (!validatePosition(openingFen).valid) { dispatch('unavailable'); return; }
     // Ask for the first turn now; it's ready by the time the opening move has played.
     const firstTurn = requestTurn({ index, moves });
     firstTurn.catch(() => {}); // handled where it's awaited below
@@ -303,6 +315,7 @@
       const { uci } = position.setup;
       const before = engine.getFen();
       if (engine.applyMoveToGame(uci.slice(0, 2), uci.slice(2, 4))) {
+        if (!validatePosition(engine.getFen()).valid) { dispatch('unavailable'); return; }
         engine.syncBoard([uci.slice(0, 2) as any, uci.slice(2, 4) as any]);
         playMoveSound(before, uci.slice(0, 2), uci.slice(2, 4), undefined);
       } else {
@@ -369,6 +382,7 @@
     const before = engine.getFen();
     const [from, to, promotion] = [uci.slice(0, 2), uci.slice(2, 4), uci[4]];
     if (!engine.applyMoveToGame(from, to, promotion)) return;
+    if (!validatePosition(engine.getFen()).valid) { dispatch('unavailable'); return; }
     moves = [...moves, uci];
     engine.syncBoard([from as any, to as any]);
     playMoveSound(before, from, to, promotion);
@@ -401,6 +415,7 @@
     if (!position) return;
     const before = engine.getFen();
     if (!engine.applyMoveToGame(orig, dest, promotion)) { engine.revertToCurrent(); engine.enableUserMoves(); return; }
+    if (!validatePosition(engine.getFen()).valid) { engine.revertToCurrent(); dispatch('unavailable'); return; }
     engine.syncBoard([orig as any, dest as any]);
     playMoveSound(before, orig, dest, promotion);
     const played = [...moves, `${orig}${dest}${promotion ?? ''}`];

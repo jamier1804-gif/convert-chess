@@ -48,6 +48,20 @@ describe('summarizeRatingTest', () => {
     ]);
   });
 
+  it('preserves all position results in test order for the result card', () => {
+    const summary = summarizeRatingTest({
+      positions: [{ skillId: 'lucena' }, { skillId: 'philidor' }, { skillId: 'lucena' }],
+      results: [pass, fail, fail],
+      rating: 1600,
+    });
+    expect(summary.rows.map(({ name, passed }) => ({ name, passed }))).toEqual([
+      { name: 'The Lucena Position', passed: true },
+      { name: 'The Philidor Defence', passed: false },
+      { name: 'The Lucena Position', passed: false },
+    ]);
+    expect(summary.recommendedCourseName).toBe('Rook Endgames');
+  });
+
   it('offers an exact miss from the recommended skill', () => {
     const preferred = summarizeRatingTest({
       positions: [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'lucena' }],

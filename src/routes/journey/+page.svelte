@@ -20,8 +20,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { celebrateLessonComplete } from '$lib/confetti';
   import { isPathView } from '$lib/journey/pathView';
-  import { eloPath, summarizeRatingTest, type PathStep } from '$lib/journey/ratingResult';
-  import { tierForElo } from '$lib/journey/rating';
+  import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -213,17 +212,6 @@
   $: resultLessonHref = resultSummary && resultExamId
     ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result${correctionOutcome ? `&outcome=${correctionOutcome}` : ''}`
     : resultSummary?.recommendedHref ?? '/?path=1';
-  // Their quickest route up, for the result card: what this test missed,
-  // then anything else unmastered at (or just above) their level.
-  let resultPath: PathStep[] = [];
-  $: resultPath = resultExam && progressReady && resultRating !== null
-    ? eloPath({ evidence, exams, tests, ratingValue }, [
-        ...resultExam.positions.filter((_, i) => resultExam?.results[i] && !resultExam.results[i]?.passed).map((p) => p.skillId),
-        ...journey.chapters.flatMap((c) => c.skills)
-          .filter((s) => s.status.measurable && s.status.state !== 'mastered' && s.levelId <= tierForElo(resultRating ?? 900) + 200)
-          .map((s) => s.id),
-      ])
-    : [];
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
     resultCardShownAt = performance.now();
@@ -292,16 +280,9 @@
     countStepOnce('result_card_lesson_clicked');
   }
 
-  function clickResultPath(event: CustomEvent<{ skillId: string; locked: boolean }>) {
-    finishResultCardPath();
-    countStep(event.detail.locked ? 'result_path_locked_clicked' : 'result_path_lesson_clicked');
-    track('result_path_clicked', { rating: resultRating, skill: event.detail.skillId, locked: event.detail.locked });
-  }
-
-  function clickResultOffer() {
-    finishResultCardPath();
-    countStep('result_path_offer_clicked');
-    track('result_path_offer_clicked', { rating: resultRating, steps: resultPath.length, gain: resultPath.reduce((sum, step) => sum + step.gain, 0) });
+  function shareRatingResult() {
+    countStep('result_card_shared');
+    track('result_card_shared', { rating: resultRating });
   }
 
   // Ask at peak intent: save the result now.
@@ -482,18 +463,17 @@
     rating={resultRating}
     solved={resultSummary.solved}
     total={resultSummary.total}
+    results={resultSummary.rows}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
+    courseLabel={resultSummary.recommendedCourseName ?? resultSummary.recommendedSkill?.name ?? 'Your next course'}
     lessonHref={resultLessonHref}
     {correctionOutcome}
     on:close={closeResultCard}
     on:lessonclick={clickResultLesson}
     on:retryclick={startCorrection}
     on:saveclick={saveRatingResult}
-    on:pathclick={clickResultPath}
-    on:offerclick={clickResultOffer}
+    on:share={shareRatingResult}
     guest={!$authLoading && !$currentUser}
-    path={resultPath}
-    premium={hasPremium}
   />
 {/if}
 
