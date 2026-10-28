@@ -214,9 +214,8 @@ describe('lessonVisuals', () => {
         fenAfter: '7k/8/6Q1/8/8/8/8/K7 b - - 1 1',
       }],
     });
-    // Qg6 walls off the g-file and the sixth rank: the box is h7 plus the
-    // king's own h8.
-    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares.map((item) => item.square)).toEqual(['h7', 'h8']);
+    // h7 is queen-defended, so the king's own h8 is its entire box.
+    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares.map((item) => item.square)).toEqual(['h8']);
     const roomy = line({
       id: 'queen-shrink-the-box',
       startFen: '7k/8/8/8/8/8/8/K4Q2 w - - 0 1',
@@ -226,8 +225,8 @@ describe('lessonVisuals', () => {
         fenAfter: '7k/8/5Q2/8/8/8/8/K7 b - - 1 1',
       }],
     });
-    // Qf6 walls off the f-file and the sixth rank: a two-by-two box.
-    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares.map((item) => item.square)).toEqual(['g7', 'g8', 'h7', 'h8']);
+    // g7 is queen-defended; only the genuinely reachable squares are lit.
+    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares.map((item) => item.square)).toEqual(['g8', 'h7', 'h8']);
   });
 
   it('marks the squares between the kings when the move takes the opposition', () => {
@@ -255,8 +254,21 @@ describe('lessonVisuals', () => {
     });
     const squares = lessonVisuals('basic-checkmates', qe4, 0, 0)?.squares.map((item) => item.square) ?? [];
     expect(squares).toContain('d6');
-    expect(squares).toHaveLength(16); // a5-d8
+    expect(squares).toHaveLength(12);
     expect(squares).not.toContain('e4');
+  });
+
+  it('does not include a square defended diagonally by the queen', () => {
+    const boxed = line({
+      id: 'queen-shrink-the-box',
+      startFen: 'k7/3Q4/8/8/8/8/8/K7 w - - 6 4',
+      mainLine: [{
+        ply: 7, mover: 'white', moveSan: 'Ka2', moveUci: 'a1a2',
+        fenBefore: 'k7/3Q4/8/8/8/8/8/K7 w - - 6 4',
+        fenAfter: 'k7/3Q4/8/8/8/8/K7/8 b - - 7 4',
+      }],
+    });
+    expect(lessonVisuals('basic-checkmates', boxed, 0, 0)?.squares.map((item) => item.square)).toEqual(['a8', 'b8']);
   });
 
   it('keeps an authored highlight on a relevant square with a piece on it', () => {

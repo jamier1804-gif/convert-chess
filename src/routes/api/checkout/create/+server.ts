@@ -11,6 +11,7 @@ import { createCheckout } from '$lib/server/lemonsqueezy';
 import { checkoutSuccessPath } from '$lib/checkoutReturn';
 import { asPricingBucket, resolveVariantId } from '$lib/server/pricingVariant';
 import { SITE_URL } from '$lib/siteUrl';
+import { sanitizeAttribution, type CheckoutAttribution } from '$lib/attribution';
 import type { RequestHandler } from './$types';
 
 interface ReqBody {
@@ -19,8 +20,7 @@ interface ReqBody {
   /** Which pricing-experiment bucket the client was shown — see
    *  $lib/experiments/pricing.ts. Anything but 'high' resolves to control. */
   priceVariant?: string;
-  anonymousId?: string;
-  analyticsConsent?: boolean;
+  attribution?: CheckoutAttribution;
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
@@ -72,10 +72,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
       successUrl,
       cadence,
       priceVariant: priceBucket,
-      anonymousId: typeof body.anonymousId === 'string' && body.anonymousId.length <= 64
-        ? body.anonymousId
-        : `user:${user.id}`,
-      analyticsConsent: body.analyticsConsent === true,
+      attribution: sanitizeAttribution(body.attribution),
     });
     return json({ url: checkoutUrl });
   } catch (e: any) {

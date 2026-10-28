@@ -1,16 +1,13 @@
-// Per-level course progress, kept in
-// localStorage alongside the other arcade progress and synced cross-device
-// via $lib/stores/progressSync — same convention as skill/history.ts:
-// read/write localStorage directly (works signed-out
-// too), push a debounced sync after every write (no-op until signed in and
-// pulled at least once).
+// Per-level course progress for signed-in players. Guests keep only the
+// current component's state: these helpers neither read nor write progress
+// until Auth has confirmed a real user.
 //
 // Keys are `${courseId}.${lineId}` — courseId is the COURSE id (e.g.
 // "lucena-position"), not the track. A course's overall progress is the
 // count of its line keys with a timestamp; a track's is the sum across its
 // courses.
 
-import { browser } from '$app/environment';
+import { progressPersistenceEnabled } from '$lib/progressPersistence';
 
 const KEY = 'cc-course-progress';
 const LAST_COURSE_HREF_KEY = 'cc-last-course-href';
@@ -47,7 +44,7 @@ export function lineProgressKey(courseId: string, lineId: string): string {
 }
 
 function readAll(): CourseProgressMap {
-  if (!browser) return {};
+  if (!progressPersistenceEnabled()) return {};
   try {
     const raw = localStorage.getItem(KEY);
     const obj = raw ? JSON.parse(raw) : {};
@@ -69,7 +66,7 @@ function readAll(): CourseProgressMap {
 }
 
 function writeAll(map: CourseProgressMap): void {
-  if (!browser) return;
+  if (!progressPersistenceEnabled()) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(map));
   } catch {
@@ -117,7 +114,7 @@ const LESSON_HREF_RE = /^\/courses\/[^/]+\/[^/]+\/learn(\?example=\d+)?$/;
 
 /** Remember the exact lesson (and example) a learner should resume. */
 export function rememberCourseHref(href: string): void {
-  if (!browser) return;
+  if (!progressPersistenceEnabled()) return;
   if (!LESSON_HREF_RE.test(href)) return;
   const resume: CourseResume = { href, at: new Date().toISOString() };
   try { localStorage.setItem(LAST_COURSE_HREF_KEY, JSON.stringify(resume)); } catch { return; }
@@ -129,7 +126,7 @@ export function rememberCourseHref(href: string): void {
  *  than readLastCourseHref's format check: even a stale/legacy value still
  *  means "not a first-time visitor." */
 export function hasCourseProgress(): boolean {
-  if (!browser) return false;
+  if (!progressPersistenceEnabled()) return false;
   try {
     return !!localStorage.getItem(LAST_COURSE_HREF_KEY);
   } catch {
@@ -138,7 +135,7 @@ export function hasCourseProgress(): boolean {
 }
 
 export function readLastCourseHref(): string {
-  if (!browser) return DEFAULT_COURSE_HREF;
+  if (!progressPersistenceEnabled()) return DEFAULT_COURSE_HREF;
   try {
     const raw = localStorage.getItem(LAST_COURSE_HREF_KEY) ?? '';
     // Accept the short-lived plain-string format written before resume state
@@ -167,7 +164,7 @@ export function readCompletedLessonKeys(): Set<string> {
 
 /** The last lesson the player opened, or null if they never have. */
 export function readResumeHref(): string | null {
-  if (!browser || !hasCourseProgress()) return null;
+  if (!progressPersistenceEnabled() || !hasCourseProgress()) return null;
   const href = readLastCourseHref();
   return href === DEFAULT_COURSE_HREF && !localStorage.getItem(LAST_COURSE_HREF_KEY)?.includes(DEFAULT_COURSE_HREF) ? null : href;
 }

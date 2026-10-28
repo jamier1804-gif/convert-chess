@@ -20,14 +20,7 @@
 // bucketing stays 'control' for everyone, so nothing changes for real
 // visitors until it's deliberately turned on.
 
-import { browser } from '$app/environment';
-import { env } from '$env/dynamic/public';
-import { anonymousId } from '$lib/analytics';
-import { getAnalyticsConsent } from '$lib/consent';
-
 export type PricingVariant = 'control' | 'high';
-
-const ENABLED = env.PUBLIC_PRICING_EXPERIMENT_ENABLED === '1';
 
 export const PRICE_DISPLAY: Record<PricingVariant, {
   yearly: { amount: string; effective: string };
@@ -64,7 +57,5 @@ export function bucketFor(anonId: string): PricingVariant {
  * each call), so a visitor sees the same price across reloads and visits.
  */
 export function pricingVariant(): PricingVariant {
-  if (!browser || !ENABLED) return 'control';
-  if (getAnalyticsConsent() !== 'accepted') return 'control';
-  return bucketFor(anonymousId());
+  return 'control';
 }

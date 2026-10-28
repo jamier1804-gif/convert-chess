@@ -28,6 +28,10 @@ export interface BillingReportRow {
   currency: string | null;
   occurred_at: string;
   test_mode: boolean;
+  affiliate_code?: string | null;
+  utm_source?: string | null;
+  utm_medium?: string | null;
+  utm_campaign?: string | null;
 }
 
 /** Events the dashboard reads. */
@@ -343,6 +347,16 @@ export interface BillingSummary {
   refunds: number;
   refundedAmount: MoneyByCurrency;
   failedPayments: number;
+  sources: BillingSourceSummary[];
+}
+
+export interface BillingSourceSummary {
+  source: string;
+  medium: string;
+  campaign: string;
+  trials: number;
+  newCustomers: number;
+  revenue: MoneyByCurrency;
 }
 
 function add(map: MoneyByCurrency, currency: string | null, cents: number | null): void {
@@ -367,16 +381,27 @@ export function summarizeBilling(rows: BillingReportRow[], start: number, includ
   const summary: BillingSummary = {
     newPayingCustomers: 0, newCustomerRevenue: {},
     recurringPayments: 0, recurringRevenue: {},
-    trialsStarted: 0, refunds: 0, refundedAmount: {}, failedPayments: 0,
+    trialsStarted: 0, refunds: 0, refundedAmount: {}, failedPayments: 0, sources: [],
   };
+  const sources = new Map<string, BillingSourceSummary>();
   for (const r of usable) {
     if (Date.parse(r.occurred_at) < start) continue;
+    const source = r.affiliate_code ? `aff:${r.affiliate_code}` : (r.utm_source ?? '(direct)');
+    const medium = r.utm_medium ?? (r.affiliate_code ? 'affiliate' : '(none)');
+    const campaign = r.utm_campaign ?? '(none)';
+    const sourceKey = `${source}|${medium}|${campaign}`;
+    const sourceRow = sources.get(sourceKey) ?? { source, medium, campaign, trials: 0, newCustomers: 0, revenue: {} };
     if (r.kind === 'payment' && (r.amount_cents ?? 0) > 0) {
-      if (firstRows.has(r)) { summary.newPayingCustomers++; add(summary.newCustomerRevenue, r.currency, r.amount_cents); }
+      if (firstRows.has(r)) {
+        summary.newPayingCustomers++; add(summary.newCustomerRevenue, r.currency, r.amount_cents);
+        sourceRow.newCustomers++; add(sourceRow.revenue, r.currency, r.amount_cents);
+      }
       else { summary.recurringPayments++; add(summary.recurringRevenue, r.currency, r.amount_cents); }
-    } else if (r.kind === 'trial_started') summary.trialsStarted++;
+    } else if (r.kind === 'trial_started') { summary.trialsStarted++; sourceRow.trials++; }
     else if (r.kind === 'refund') { summary.refunds++; add(summary.refundedAmount, r.currency, r.amount_cents); }
     else if (r.kind === 'payment_failed') summary.failedPayments++;
+    if (sourceRow.trials || sourceRow.newCustomers) sources.set(sourceKey, sourceRow);
   }
+  summary.sources = [...sources.values()].sort((a, b) => b.newCustomers - a.newCustomers || b.trials - a.trials);
   return summary;
 }

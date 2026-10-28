@@ -2,6 +2,7 @@ import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
 import { supabase } from '$lib/supabase';
 import type { User } from '@supabase/supabase-js';
+import { setProgressPersistenceEnabled } from '$lib/progressPersistence';
 
 // undefined = still loading, null = confirmed not logged in
 export const currentUser = writable<User | null | undefined>(undefined);
@@ -146,6 +147,7 @@ export function initAuth(onUserReady: (uid: string) => void): () => void {
   const { data: { subscription } } = supabase.auth.onAuthStateChange(
     (_event, session) => {
       const user = session?.user ?? null;
+      setProgressPersistenceEnabled(!!user);
       authAccessToken.set(session?.access_token ?? null);
       currentUser.set(user);
       authLoading.set(false);

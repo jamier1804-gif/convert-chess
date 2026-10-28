@@ -59,8 +59,9 @@ export class ReviewError extends Error {}
 
 /** Long enough to reach the promotion or mate in any pool position. */
 const DEFAULT_CONTINUATION = 40;
-/** A drawn ending shows only how the draw is sealed, not endless shuffling. */
-const DRAWN_CONTINUATION = 6;
+/** A drawn ending needs enough play to show why the win disappeared, while
+ * still stopping before best play turns into repetitive shuffling. */
+const DRAWN_CONTINUATION = 12;
 
 function apply(game: Chess, uci: string): Move | null {
   if (!/^[a-h][1-8][a-h][1-8][qrbn]?$/.test(uci)) return null;

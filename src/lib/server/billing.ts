@@ -9,6 +9,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
+import { sanitizeAttribution, type CheckoutAttribution } from '$lib/attribution';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -33,6 +34,12 @@ export interface BillingRow {
   currency: string | null;
   test_mode: boolean;
   occurred_at: string;
+  affiliate_code: string | null;
+  utm_source: string | null;
+  utm_medium: string | null;
+  utm_campaign: string | null;
+  utm_term: string | null;
+  utm_content: string | null;
 }
 
 function asInt(v: unknown): number | null {
@@ -54,6 +61,7 @@ export function billingRowFromWebhook(event: any, userId: string, now = new Date
   const type: string = event?.data?.type ?? '';
   const id = asText(event?.data?.id);
   const a = event?.data?.attributes ?? {};
+  const attribution: CheckoutAttribution = sanitizeAttribution(event?.meta?.custom_data);
   if (!id) return null;
 
   let kind: BillingKind | null = null;
@@ -83,6 +91,12 @@ export function billingRowFromWebhook(event: any, userId: string, now = new Date
     currency: isMoney ? asText(a.currency, 8) : null,
     test_mode: a.test_mode === true,
     occurred_at: occurred,
+    affiliate_code: attribution.aff ?? null,
+    utm_source: attribution.utm_source ?? null,
+    utm_medium: attribution.utm_medium ?? null,
+    utm_campaign: attribution.utm_campaign ?? null,
+    utm_term: attribution.utm_term ?? null,
+    utm_content: attribution.utm_content ?? null,
   };
 }
 

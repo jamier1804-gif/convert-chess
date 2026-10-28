@@ -120,11 +120,25 @@ export const GET: RequestHandler = async ({ request, url }) => {
   try {
     billing = await fetchPaged<BillingReportRow>((from, to) => supabase
       .from('billing_events')
-      .select('user_id, kind, amount_cents, currency, occurred_at, test_mode')
+      .select('user_id, kind, amount_cents, currency, occurred_at, test_mode, affiliate_code, utm_source, utm_medium, utm_campaign')
       .order('occurred_at', { ascending: true })
       .range(from, to));
   } catch {
     billingAvailable = false;
+  }
+
+  type AggregateEventRow = { event: string; path: string; affiliate: string; utm_source: string; utm_medium: string; utm_campaign: string; count: number };
+  let aggregateEvents: AggregateEventRow[] = [];
+  let aggregateEventsAvailable = true;
+  try {
+    aggregateEvents = await fetchPaged<AggregateEventRow>((from, to) => supabase
+      .from('product_event_counts')
+      .select('event, path, affiliate, utm_source, utm_medium, utm_campaign, count')
+      .gte('day', new Date(windowStart).toISOString().slice(0, 10))
+      .order('count', { ascending: false })
+      .range(from, to));
+  } catch {
+    aggregateEventsAvailable = false;
   }
 
   const everyone = buildJourney(events, billing, { start, excludeVisitors });
@@ -149,5 +163,7 @@ export const GET: RequestHandler = async ({ request, url }) => {
     billingAvailable,
     includeTest,
     billing: billingAvailable ? summarizeBilling(billing, windowStart, includeTest) : null,
+    aggregateEventsAvailable,
+    aggregateEvents,
   });
 };

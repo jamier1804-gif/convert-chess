@@ -1,7 +1,16 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import { aggregateMetricsEnabled, setAggregateMetricsEnabled } from '$lib/analytics';
   import '$lib/styles/theme.css';
+
+  let aggregateMetrics = $state(true);
+  onMount(() => { aggregateMetrics = aggregateMetricsEnabled(); });
+  function changeAggregateMetrics(enabled: boolean) {
+    setAggregateMetricsEnabled(enabled);
+    aggregateMetrics = aggregateMetricsEnabled();
+  }
 </script>
 
 <svelte:head>
@@ -43,8 +52,8 @@
         <li><strong>Profile data.</strong> The display name, chess-piece avatar, optional uploaded profile image, membership month, rating and leaderboard visibility choice you set.</li>
         <li><strong>Training activity.</strong> Course progress, attempts, scores, streaks, accuracy, recommendations and arcade results.</li>
         <li><strong>Public information you choose to share.</strong> Leaderboard sharing is off by default. If you turn it on, your display name, chess-piece avatar, membership month and arcade results can appear publicly. Do not use your real name if you want to remain private. Turning sharing off hides your profile and scores.</li>
-        <li><strong>Billing records.</strong> Lemon Squeezy is the merchant of record. We receive customer and subscription identifiers, plan, status, trial, renewal and cancellation dates, but not full card details.</li>
-        <li><strong>Anonymous step counts.</strong> We count how many times key steps happen (for example a check-up finished or the pricing page opened), as daily totals per campaign. Nothing is stored on your device for this purpose, no identifier is created or sent, and a single visit can't be picked out of the totals.</li>
+        <li><strong>Billing records.</strong> Lemon Squeezy is the merchant of record. We receive customer and subscription identifiers, plan, status, trial, renewal and cancellation dates, but not full card details. If a checkout link contains an <code>aff</code> or UTM campaign tag, we save that tag with the billing record so we can tell which campaign or creator led to the sale.</li>
+        <li><strong>Anonymous product counts.</strong> We count product actions (for example a check-up finished or the pricing page opened) directly into daily totals by page and campaign. We do not retain an individual event record. No identifier is created or sent, and a single visit can't be picked out of the totals.</li>
         <li><strong>Service and security information.</strong> Request, quota and anti-abuse records, and minimised crash reports such as a stack trace, page, browser/device details and IP information processed by our infrastructure. We do not use session replay.</li>
         <li><strong>Email records.</strong> Administrative message type, time, delivery status and provider message ID.</li>
       </ul>
@@ -65,14 +74,20 @@
     <section class="card">
       <h2>Cookies and similar technologies</h2>
       <p>
-        ConvertChess does not load product analytics or advertising-measurement cookies. It uses browser local/session storage for
+        ConvertChess does not load third-party analytics or advertising-measurement cookies. It uses browser local/session storage for
         sign-in, security, game progress and preferences such as board theme.
         These are needed to provide the features you request or remember your settings.
       </p>
       <p>
-        We retain anonymous daily totals for key actions. These counters do not use cookies,
-        browser identifiers or session identifiers and cannot distinguish one visitor from another.
+        We retain anonymous daily totals for product actions, page paths and campaign labels. These counters do not use cookies,
+        browser identifiers, account identifiers or session identifiers and cannot distinguish one visitor from another. We also honour Global Privacy Control and “Do Not Track”.
       </p>
+      <div class="metric-choice">
+        <p><strong>Anonymous product counts:</strong> {aggregateMetrics ? 'On' : 'Off'}</p>
+        <button type="button" onclick={() => changeAggregateMetrics(!aggregateMetrics)}>
+          Turn {aggregateMetrics ? 'off' : 'on'}
+        </button>
+      </div>
     </section>
 
     <section class="card">
@@ -132,7 +147,7 @@
     <section class="card">
       <h2>Children</h2>
       <p>
-        Children may use ConvertChess. Privacy is high by default: product and advertising analytics
+        Children may use ConvertChess. Privacy is high by default: visitor profiles and advertising analytics
         are not used, leaderboard sharing is off, and session replay is not used. A parent or guardian should help
         a child under 13 create or manage an account. Purchases must be
         made or approved by an adult. Children and parents can contact us to access or delete an
@@ -172,6 +187,9 @@
     margin: 0 0 6px; letter-spacing: -0.5px;
   }
   .page-sub { color: #666; font-size: 0.88rem; margin: 0; }
+  .metric-choice { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 14px; border: 1px solid #2a2a26; border-radius: 10px; }
+  .metric-choice p { margin: 0; }
+  .metric-choice button { border: 0; border-radius: 8px; padding: 9px 13px; background: #c8d8a0; color: #11120d; font: inherit; font-weight: 800; cursor: pointer; }
 
   .card {
     background: #0d0d0c;

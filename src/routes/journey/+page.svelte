@@ -47,6 +47,7 @@
   let loadedFor: string | null | undefined = undefined;
   let pathView = false;
   let landed = false;
+  let showAllMobileCourses = false;
 
   // The rating test's result, overlaid on load when the URL carries
   // ?result=<examId> (the rating test redirects here when it finishes).
@@ -518,10 +519,6 @@
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
     <h1>Stop throwing away won endgames.</h1>
-    <p>Find your endgame Elo free, then fix the techniques costing you games. Premium is £29/year after a 7-day free trial.</p>
-    {#if data.testsThisWeek !== null && data.testsThisWeek >= 10}
-      <span class="proof">{data.testsThisWeek.toLocaleString('en-GB')} endgame Elo tests started in the last 7 days</span>
-    {/if}
   </header>
 
   {#if tierUp}
@@ -533,30 +530,28 @@
   {/if}
 
   <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
-  {#if !$currentUser && hasProgress}<p class="local-progress-note">Progress shown here is saved on this browser.</p>{/if}
   <div class="elo-test-action">
-    <a class="hero-level-test" href="/rating-test">Take the endgame Elo test →</a>
+    <a class="hero-level-test" href="/rating-test">Take the Elo test →</a>
     {#if estimate}
       <a class="my-level-link" href={`#chapter-${currentLevel}`}>Go to my {currentLevel === 2000 ? '2000+' : currentLevel} Elo courses ↓</a>
-    {:else if progressReady}
-      <!-- First visit: a lighter first taste than a 10-position test. -->
-      <a class="my-level-link" href="/safe-or-blunder" on:click={() => track('first_taste_clicked', { mode: 'safe-or-blunder', source: 'home' })}>Or play Safe or Blunder, no sign-up →</a>
     {/if}
   </div>
 
   <section class="catalog-intro" id="course-library" aria-labelledby="catalog-title">
     <div>
-      <h2 id="catalog-title">Endgame course library</h2>
+      <h2 id="catalog-title">Courses</h2>
     </div>
-    <div class="catalog-progress" aria-label="Library progress">
-      <span><Icon name="book" size={15} /><strong>{libraryLearned.done}/{libraryLearned.total}</strong> lessons learned</span>
-      <span><Icon name="badge" size={15} /><strong>{libraryMastered.done}/{libraryMastered.total}</strong> mastered</span>
-    </div>
+    {#if $currentUser}
+      <div class="catalog-progress" aria-label="Library progress">
+        <span><Icon name="book" size={15} /><strong>{libraryLearned.done}/{libraryLearned.total}</strong> lessons learned</span>
+        <span><Icon name="badge" size={15} /><strong>{libraryMastered.done}/{libraryMastered.total}</strong> mastered</span>
+      </div>
+    {/if}
   </section>
 
   {#each shownChapters as chapter (chapter.level.id)}
-    <div class="tier-block path" class:here={hasProgress && chapter.level.id === currentLevel} id={`chapter-${chapter.level.id}`}>
-      <h2 class="tier-head"><span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span> <small>{chapter.level.name}</small>{#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">Your level</em>{/if}<b>{chapter.skills.length} {chapter.skills.length === 1 ? 'course' : 'courses'}</b></h2>
+    <div class="tier-block path" class:here={hasProgress && chapter.level.id === currentLevel} class:mobile-collapsed={!$currentUser && !showAllMobileCourses && chapter.level.id !== 1000} id={`chapter-${chapter.level.id}`}>
+      <h2 class="tier-head"><span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span> <small>{chapter.level.name}</small>{#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">Your level</em>{/if}</h2>
       <section class="lesson-grid" aria-label={`${chapter.level.name} lessons`}>
         {#each chapter.skills as skill (skill.id)}
           {@const info = lessonInfo(skill)}
@@ -574,7 +569,7 @@
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
-              <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery Test <b>{masteredPositions(skill)}/3</b></span></span>
+              <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery <b>{masteredPositions(skill)}/3</b></span></span>
               <span class="smooth-track" role="img" aria-label={`Examples ${learned.done} of ${learned.total}; Mastery Test ${masteredPositions(skill)} of 3`}><i class:complete={mastered} class="progress-fill" style:width={`${courseWidth(skill)}%`}></i></span>
               <span class="card-action">{actionFor(skill)}</span>
             </span>
@@ -585,6 +580,12 @@
   {:else}
     {#if !pathView}<section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>{/if}
   {/each}
+
+  {#if !$currentUser && shownChapters.length > 1}
+    <button class="mobile-course-toggle" type="button" on:click={() => { showAllMobileCourses = !showAllMobileCourses; }}>
+      {showAllMobileCourses ? 'Show fewer courses' : 'View all courses'}
+    </button>
+  {/if}
 
 
   {#if serverLoaded && serverPartial}<p class="warn" role="status">Some live progress could not load. Refresh to try again.</p>{/if}
@@ -599,16 +600,17 @@
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
   .journey{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:24px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}.hero p{margin:8px auto 0;color:#a9aaa5;font-size:.96rem;line-height:1.4}.proof{display:inline-flex;margin-top:10px;color:#8fc95f;font-size:.76rem;font-weight:800}.local-progress-note{margin:-14px auto 18px;color:#777a72;font-size:.7rem;text-align:center}
-  .hero p{max-width:720px}.hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}.hero.compact h1{font-size:clamp(2.25rem,4.2vw,3.2rem)}
+  .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}
+  .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}.hero.compact h1{font-size:clamp(2.25rem,4.2vw,3.2rem)}
   .hero-level-test{display:inline-flex;margin-top:14px;padding:12px 20px;border-radius:11px;background:#62db84;color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c;transition:background .15s,transform .15s}.hero-level-test:hover{background:#7ce899;transform:translateY(-1px)}
   .elo-test-action{display:flex;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #343730;border-radius:11px;color:#aeb2aa;font-size:.76rem;font-weight:800;text-decoration:none;transition:border-color .15s,color .15s,background .15s}.my-level-link:hover{border-color:rgba(68,204,68,.5);background:rgba(68,204,68,.06);color:#86e58d}
   .catalog-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 14px;scroll-margin-top:82px}.catalog-intro h2{margin:0 0 3px;color:#fff;font-size:1.35rem;letter-spacing:-.025em;line-height:1.1}
   .catalog-progress{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.catalog-progress>span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #30322d;border-radius:9px;background:#141512;color:#b2b5ad;font-size:.72rem;font-weight:750;white-space:nowrap}.catalog-progress strong{color:#f1f3ed;font-size:.78rem;font-variant-numeric:tabular-nums}
+  .mobile-course-toggle{display:none}
   .tier-block.path{position:relative;margin:0 0 34px;padding-top:19px;border-top:1px solid #22241f;scroll-margin-top:76px}
   .tier-block.path::before{content:'';position:absolute;top:-1px;left:0;width:82px;height:2px;border-radius:999px;background:linear-gradient(90deg,#44cc44,rgba(68,204,68,0))}
   .tier-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 14px;color:#fff;font-size:1.15rem;font-weight:900}
-  .tier-head span,.here-pill{white-space:nowrap}.tier-head small{color:#858980;font-size:.8rem;font-weight:700}.tier-head b{margin-left:auto;color:#6f726a;font-size:.68rem;font-weight:800;text-transform:uppercase}
+  .tier-head span,.here-pill{white-space:nowrap}.tier-head small{color:#858980;font-size:.8rem;font-weight:700}
   .here-pill{padding:4px 10px;border-radius:999px;background:#44cc44;color:#0a1f0a;font-size:.68rem;font-style:normal;font-weight:900}
   .tier-block.here .tier-head span{color:#6de579}
   .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -625,7 +627,7 @@
   .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:1080px){.lesson-grid{grid-template-columns:1fr}}
-  @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}}
-  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:18px 0 48px}.hero{margin-bottom:20px}.hero.compact h1{font-size:2.05rem}.hero p{font-size:.9rem}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{padding:8px 12px}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}.tier-block.mobile-collapsed{display:none}.mobile-course-toggle{display:block;width:100%;margin:4px 0 22px;padding:12px;border:1px solid #343730;border-radius:11px;background:#141512;color:#d9dcd4;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:18px 0 48px}.hero{margin-bottom:20px}.hero.compact h1{font-size:2.05rem}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{padding:8px 12px}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}}
 </style>

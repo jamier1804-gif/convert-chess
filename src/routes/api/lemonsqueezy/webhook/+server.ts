@@ -17,6 +17,7 @@ import { verifyWebhookSignature } from '$lib/server/lemonsqueezy';
 import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
 import { billingRowFromWebhook, isFirstPaidPayment, recordBillingEvent, revenueAnalyticsEvent } from '$lib/server/billing';
 import type { RequestHandler } from './$types';
+import { sanitizeAttribution } from '$lib/attribution';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -24,31 +25,20 @@ const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 
 async function recordRevenueEvent(
   name: string,
-  userId: string,
   custom: Record<string, unknown>,
-  event: any,
 ): Promise<void> {
-  // Subscription state is required to deliver the paid service, but copying
-  // billing events into product analytics is optional and follows the
-  // consent choice carried through this checkout.
-  if (custom.analytics_consent !== true && custom.analytics_consent !== 'true') return;
-  const anonymousId = typeof custom.anonymous_id === 'string'
-    ? custom.anonymous_id.slice(0, 64)
-    : `user:${userId}`;
-  const { error: analyticsError } = await supabase.from('analytics_events').insert({
-    event: name,
-    anonymous_id: anonymousId,
-    user_id: userId,
-    environment: 'production',
-    path: '/api/lemonsqueezy/webhook',
-    props: {
-      cadence: custom.cadence ?? null,
-      price_variant: custom.price_variant ?? 'control',
-      webhook_event_id: event?.meta?.webhook_id ?? event?.data?.id ?? null,
-      variant_id: event?.data?.attributes?.variant_id ?? null,
-    },
+  const a = sanitizeAttribution(custom);
+  const { error: analyticsError } = await supabase.rpc('increment_product_event', {
+    p_event: name,
+    p_path: '/checkout',
+    p_aff: a.aff ?? '(none)',
+    p_utm_source: a.utm_source ?? '(none)',
+    p_utm_medium: a.utm_medium ?? '(none)',
+    p_utm_campaign: a.utm_campaign ?? '(none)',
   });
-  if (analyticsError) console.warn('[ls-webhook] analytics insert failed:', analyticsError.message);
+  if (analyticsError && analyticsError.code !== 'PGRST202' && analyticsError.code !== '42P01') {
+    console.warn('[ls-webhook] aggregate event failed:', analyticsError.message);
+  }
 }
 
 export const POST: RequestHandler = async ({ request }) => {
@@ -167,12 +157,12 @@ export const POST: RequestHandler = async ({ request }) => {
 
   // Reporting only, after the profile is in sync: nothing below affects
   // access. A delivery seen twice is recorded once, and only a newly
-  // recorded one produces a (consent-gated) funnel event.
+  // recorded one produces an anonymous aggregate funnel count.
   const billingRow = billingRowFromWebhook(event, userId);
   const billing = await recordBillingEvent(billingRow);
   const firstPaid = billing === 'inserted' && billingRow?.kind === 'payment' ? await isFirstPaidPayment(billingRow) : false;
   const funnelEvent = revenueAnalyticsEvent(billingRow, billing, firstPaid);
-  if (funnelEvent) await recordRevenueEvent(funnelEvent, userId, customData, event);
+  if (funnelEvent) await recordRevenueEvent(funnelEvent, customData);
 
   return json({ ok: true });
 };

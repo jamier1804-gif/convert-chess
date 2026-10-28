@@ -117,9 +117,16 @@ export function setupCandidates(fen: string, sideToPlay: Side): SetupMove[] {
       }
     }
   }
-  // Rotate so the same position always prefers the same move.
-  const start = candidates.length ? hash(fen) % candidates.length : 0;
-  return [...candidates.slice(start), ...candidates.slice(0, start)];
+  // A pawn push is the clearest possible "last move" and is especially
+  // useful in pawn-ending tests. Keep those ahead of reconstructed king or
+  // piece moves, while retaining a stable order inside each group.
+  const rotate = (items: SetupMove[], salt: string) => {
+    const start = items.length ? hash(`${fen}:${salt}`) % items.length : 0;
+    return [...items.slice(start), ...items.slice(0, start)];
+  };
+  const pawnPushes = candidates.filter((candidate) => game.get(candidate.uci.slice(2, 4) as Square)?.type === 'p');
+  const otherMoves = candidates.filter((candidate) => game.get(candidate.uci.slice(2, 4) as Square)?.type !== 'p');
+  return [...rotate(pawnPushes, 'pawn'), ...rotate(otherMoves, 'piece')];
 }
 
 /** The preferred natural move into `fen`, unchecked (see verifiedSetupMove). */

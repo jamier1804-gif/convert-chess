@@ -1,17 +1,17 @@
-import { browser } from '$app/environment';
 import { authedFetch } from '$lib/authedFetch';
 import { EMPTY_JOURNEY_PROFILE, parseJourneyProfilePatch, type JourneyProfile } from './profile';
+import { progressPersistenceEnabled } from '$lib/progressPersistence';
 
-// The journey profile in the browser. Guests keep it here only; signed-in
-// players' copy lives on the server and this is a cache of it. When a guest
-// signs in, what they chose as a guest fills any gaps on the server.
+// Signed-in players' server-backed journey profile, cached in this browser.
+// Guests can use profile choices on the current screen, but they are not
+// written here and disappear when the screen is left.
 
 const KEY = 'cc-journey-profile';
 // Stage-one builds kept only the focus level, under its own key.
 const LEGACY_FOCUS_KEY = 'cc-journey-focus';
 
 export function readLocalProfile(): JourneyProfile {
-  if (!browser) return { ...EMPTY_JOURNEY_PROFILE };
+  if (!progressPersistenceEnabled()) return { ...EMPTY_JOURNEY_PROFILE };
   try {
     const stored = parseJourneyProfilePatch(JSON.parse(localStorage.getItem(KEY) ?? 'null'));
     const legacyFocus = parseJourneyProfilePatch({ focusLevel: Number(localStorage.getItem(LEGACY_FOCUS_KEY)) }).focusLevel;
@@ -22,7 +22,7 @@ export function readLocalProfile(): JourneyProfile {
 }
 
 function writeLocal(profile: JourneyProfile): void {
-  if (!browser) return;
+  if (!progressPersistenceEnabled()) return;
   try {
     localStorage.setItem(KEY, JSON.stringify(profile));
     localStorage.removeItem(LEGACY_FOCUS_KEY);
@@ -44,8 +44,8 @@ function gapsToFill(server: JourneyProfile, local: JourneyProfile): Partial<Jour
  * reached, so the journey still works offline.
  */
 export async function loadJourneyProfile(signedIn: boolean): Promise<JourneyProfile> {
+  if (!signedIn) return { ...EMPTY_JOURNEY_PROFILE };
   const local = readLocalProfile();
-  if (!signedIn) return local;
   const response = await authedFetch('/api/journey/profile', { cache: 'no-store' }).catch(() => null);
   if (!response?.ok) return local;
   let server = { ...EMPTY_JOURNEY_PROFILE, ...parseJourneyProfilePatch(await response.json()) };
@@ -65,9 +65,9 @@ async function pushPatch(patch: Partial<JourneyProfile>): Promise<JourneyProfile
 
 /** Save fields locally at once, and to the server when signed in. */
 export async function updateJourneyProfile(patch: Partial<JourneyProfile>, signedIn: boolean): Promise<JourneyProfile> {
-  const next = { ...readLocalProfile(), ...patch };
-  writeLocal(next);
+  const next = { ...(signedIn ? readLocalProfile() : EMPTY_JOURNEY_PROFILE), ...patch };
   if (!signedIn) return next;
+  writeLocal(next);
   const saved = await pushPatch(patch);
   if (saved) writeLocal(saved);
   return saved ?? next;

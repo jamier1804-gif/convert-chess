@@ -22,8 +22,17 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
   // so the Learn card can count the whole course, like the course card.
   const skillLessons = skillForLesson(params.courseId, params.lineId)?.skill.lessons ?? [];
   const courseExampleCounts: Record<string, number> = {};
+  const skillExamples: Array<{ courseId: string; lessonId: string; title: string; examples: number }> = [];
   for (const ref of skillLessons) {
-    courseExampleCounts[`${ref.courseId}.${ref.lessonId}`] = Math.max(1, await lessonExampleCount(ref.courseId, ref.lessonId));
+    const examples = Math.max(1, await lessonExampleCount(ref.courseId, ref.lessonId));
+    courseExampleCounts[`${ref.courseId}.${ref.lessonId}`] = examples;
+    const catalog = findCatalogLesson(ref.courseId, ref.lessonId);
+    skillExamples.push({
+      courseId: ref.courseId,
+      lessonId: ref.lessonId,
+      title: catalog?.lesson.title ?? ref.lessonId,
+      examples,
+    });
   }
 
   // Only intentionally public catalogue fields are serialized into HTML.
@@ -39,6 +48,7 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
     },
     lesson: found.lesson,
     courseExampleCounts,
+    skillExamples,
     lessonIndex: found.lessonIndex,
     previousLesson: found.course.levels?.[found.lessonIndex - 1] ?? null,
     nextLesson: found.nextLesson,

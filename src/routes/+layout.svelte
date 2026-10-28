@@ -12,7 +12,7 @@
   import { initProfile } from '$lib/stores/progress';
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
-  import { track, identify } from '$lib/analytics';
+  import { track, identify, trackLanding } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { retireOptionalAnalytics } from '$lib/consent';
   import '$lib/styles/theme.css';
@@ -26,6 +26,7 @@
     // cookies left by browsers that previously opted in.
     retireOptionalAnalytics();
     countStep('landing');
+    trackLanding();
 
     unsubscribeAuth = initAuth((uid) => {
       initProfile(uid);

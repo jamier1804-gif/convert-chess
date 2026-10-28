@@ -7,6 +7,7 @@
 
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { env } from '$env/dynamic/private';
+import type { CheckoutAttribution } from '$lib/attribution';
 
 const API_BASE = 'https://api.lemonsqueezy.com/v1';
 
@@ -26,8 +27,7 @@ export interface CheckoutArgs {
   successUrl: string;
   cadence: 'monthly' | 'yearly';
   priceVariant: 'control' | 'high';
-  anonymousId: string;
-  analyticsConsent: boolean;
+  attribution: CheckoutAttribution;
 }
 
 // The checkout's `custom` payload, echoed back on every webhook — it carries
@@ -35,13 +35,13 @@ export interface CheckoutArgs {
 // row. Lemon Squeezy rejects the whole checkout (422) unless every value is a
 // string, so booleans go through as 'true' / 'false'.
 export function checkoutCustomData(args: CheckoutArgs): Record<string, string> {
-  return {
+  const custom: Record<string, string> = {
     user_id: args.userId,
-    anonymous_id: args.anonymousId,
-    analytics_consent: String(args.analyticsConsent),
     cadence: args.cadence,
     price_variant: args.priceVariant,
   };
+  for (const [key, value] of Object.entries(args.attribution)) if (value) custom[key] = value;
+  return custom;
 }
 
 // Creates a hosted checkout session via the LS API and returns the URL.

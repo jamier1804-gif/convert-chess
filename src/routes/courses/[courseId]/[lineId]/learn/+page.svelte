@@ -56,6 +56,7 @@
     guide: PublicLessonGuide | null;
     lucenaPracticeEnabled: boolean;
     courseExampleCounts?: Record<string, number>;
+    skillExamples?: Array<{ courseId: string; lessonId: string; title: string; examples: number }>;
   };
 
   const courseId = $page.params.courseId as string;
@@ -572,16 +573,6 @@
     ? `/practice/skill/${journeySkill.skill.id}${resultExamId ? '?from=rating_result' : ''}`
     : journeyHref;
   $: showTrackCrumb = data.trackTitle.trim().toLowerCase() !== data.course.title.trim().toLowerCase();
-  // Where this screen sits: an example within a multi-position lesson, or a
-  // lesson within its skill. Nothing when it is the only one.
-  $: lessonPositionLabel = line?.sequenceCount && line.sequenceCount > 1 && partCount > 1
-    ? `Part ${partIndex} of ${partCount} · example ${(((line.sequenceIndex ?? 1) - 1) % PART_SIZE) + 1} of ${Math.min(PART_SIZE, line.sequenceCount - (partIndex - 1) * PART_SIZE)}`
-    : line?.sequenceCount && line.sequenceCount > 1
-    ? `Example ${line.sequenceIndex} of ${line.sequenceCount}`
-    : journeySkill && journeySkill.skill.lessons.length > 1
-      ? `Lesson ${journeyLessonIndex + 1} of ${journeySkill.skill.lessons.length}`
-      : null;
-
   async function loadCopyOverrides() {
     try {
       const res = await authedFetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent($page.params.lineId as string)}${resultExamId ? `&result=${encodeURIComponent(resultExamId)}` : ''}`);
@@ -676,6 +667,90 @@
   let previewTotal = 0;
   /** Opened part-way through a multi-example lesson (offers "start over"). */
   let resumedAt = 0;
+  let changingExample = false;
+  let exampleMenuOpen = false;
+  let examplePicker: HTMLDivElement | null = null;
+
+  $: sequenceExamples = line?.sequenceId && course
+    ? course.lines
+        .filter((candidate) => candidate.sequenceId === line?.sequenceId)
+        .sort((a, b) => (a.sequenceIndex ?? 0) - (b.sequenceIndex ?? 0))
+    : [];
+  $: currentExampleIndex = line?.sequenceIndex ?? 1;
+  $: canChangeExample = !changingExample && phase !== 'loading' && phase !== 'auto' && phase !== 'promotion';
+  $: courseExampleItems = (data.skillExamples?.length ? data.skillExamples : [{
+    courseId,
+    lessonId: lineId,
+    title: data.lesson.title,
+    examples: Math.max(1, data.lesson.examples ?? 1),
+  }]).flatMap((lesson) => {
+    const count = Math.max(1, lesson.examples ?? 1);
+    return Array.from({ length: count }, (_, offset) => {
+      const example = offset + 1;
+      return {
+        courseId: lesson.courseId,
+        lessonId: lesson.lessonId,
+        example,
+        label: count > 1 ? `${lesson.title} · ${example}/${count}` : lesson.title,
+        href: `/courses/${encodeURIComponent(lesson.courseId)}/${encodeURIComponent(lesson.lessonId)}/learn${example > 1 ? `?example=${example}` : ''}`,
+      };
+    });
+  });
+  $: selectedCourseExample = Math.max(0, courseExampleItems.findIndex(
+    (item) => item.courseId === courseId && item.lessonId === lineId && item.example === currentExampleIndex,
+  ));
+
+  async function openExample(index: number) {
+    if (!canChangeExample || !line?.sequenceId) return;
+    const target = sequenceExamples.find((candidate) => candidate.sequenceIndex === index);
+    if (!target || target === line) return;
+    changingExample = true;
+    resumedAt = index;
+    try {
+      await loadLine(target, false);
+    } finally {
+      changingExample = false;
+    }
+  }
+
+  function exampleComplete(item: typeof courseExampleItems[number]) {
+    if (item.courseId === courseId && item.lessonId === lineId) return item.example <= examplesDoneHere;
+    const progress = readLineProgress(item.courseId, item.lessonId);
+    return !!progress.learnCompletedAt || item.example <= (progress.examplesDone ?? 0);
+  }
+
+  async function toggleExampleMenu() {
+    if (!canChangeExample) return;
+    exampleMenuOpen = !exampleMenuOpen;
+    if (exampleMenuOpen) {
+      await tick();
+      examplePicker?.querySelector<HTMLElement>('.example-option.current')?.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  async function openCourseExample(itemIndex: number) {
+    exampleMenuOpen = false;
+    if (!canChangeExample) return;
+    const item = courseExampleItems[itemIndex];
+    if (!item || itemIndex === selectedCourseExample) return;
+    track('lesson_example_navigated', {
+      courseId,
+      from_lesson: lineId,
+      from_example: currentExampleIndex,
+      to_lesson: item.lessonId,
+      to_example: item.example,
+    });
+    if (item.courseId === courseId && item.lessonId === lineId) {
+      const target = sequenceExamples.find((candidate) => candidate.sequenceIndex === item.example);
+      if (target) {
+        await openExample(item.example);
+      } else if (previewTotal && item.example > 1) {
+        showFeaturePaywall('premium_lesson');
+      }
+      return;
+    }
+    window.location.assign(item.href);
+  }
 
   // Which example to open: ?example=N, else the one after the last finished
   // (unless the whole lesson is done, then from the start).
@@ -761,6 +836,21 @@
     const update = () => requestAnimationFrame(updateCoachScrollState);
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
+  });
+
+  onMount(() => {
+    const closeMenu = (event: PointerEvent) => {
+      if (exampleMenuOpen && !examplePicker?.contains(event.target as Node)) exampleMenuOpen = false;
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') exampleMenuOpen = false;
+    };
+    document.addEventListener('pointerdown', closeMenu);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeMenu);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
   });
 
   // Deliberately NOT `$: step = currentStep()` — currentStep() reads
@@ -971,9 +1061,59 @@
       >
         <div class="lesson-head">
           <strong class="lesson-name">{journeySkill?.skill.name ?? data.lesson.title}</strong>
-          {#if lessonPositionLabel}<span class="lesson-progress">{lessonPositionLabel}{previewTotal ? ' · free preview' : ''}</span>{/if}
           {#if resumedAt > 1 && line?.sequenceIndex === resumedAt && (phase === 'prompt' || phase === 'auto')}<button type="button" class="start-over" on:click={startOver}>Start over</button>{/if}
         </div>
+
+        {#if courseExampleItems.length > 1}
+          <nav class="example-nav" aria-label="Lesson examples">
+            <button
+              type="button"
+              aria-label="Previous example"
+              title="Previous example"
+              disabled={!canChangeExample || selectedCourseExample <= 0}
+              on:click={() => void openCourseExample(selectedCourseExample - 1)}
+            >‹</button>
+            <div class="example-picker" bind:this={examplePicker}>
+              <button
+                class="example-trigger"
+                type="button"
+                aria-haspopup="listbox"
+                aria-expanded={exampleMenuOpen}
+                disabled={!canChangeExample}
+                on:click={toggleExampleMenu}
+              >
+                <span>{selectedCourseExample + 1}. {courseExampleItems[selectedCourseExample]?.label}</span>
+                <span class="example-chevron" aria-hidden="true">⌄</span>
+              </button>
+              {#if exampleMenuOpen}
+                <div class="example-menu" role="listbox" aria-label="Choose an example">
+                  {#each courseExampleItems as example, index}
+                    {@const completed = exampleComplete(example)}
+                    <button
+                      class="example-option"
+                      class:current={index === selectedCourseExample}
+                      class:completed
+                      type="button"
+                      role="option"
+                      aria-selected={index === selectedCourseExample}
+                      on:click={() => void openCourseExample(index)}
+                    >
+                      <span>{index + 1}. {example.label}</span>
+                      {#if completed}<span class="example-tick" aria-label="Completed">✓</span>{/if}
+                    </button>
+                  {/each}
+                </div>
+              {/if}
+            </div>
+            <button
+              type="button"
+              aria-label="Next example"
+              title="Next example"
+              disabled={!canChangeExample || selectedCourseExample >= courseExampleItems.length - 1}
+              on:click={() => void openCourseExample(selectedCourseExample + 1)}
+            >›</button>
+          </nav>
+        {/if}
 
         {#if isReviewing}
           <div class="coach-row">
@@ -1205,7 +1345,8 @@
      reads as shifted left on longer-named levels. */
   .lesson-name { color:#f4f2ed;font-size:1.08rem;font-weight:900;line-height:1.3;min-width:0;overflow-wrap:anywhere; }
   .start-over { margin-left: 6px; padding: 2px 4px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .72rem; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
-  .lesson-progress { padding:3px 8px;border:1px solid #3c3a35;border-radius:999px;color:#aaa7a0;font-size:.7rem;font-weight:850;font-variant-numeric:tabular-nums; }
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .example-nav{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:7px;position:relative;z-index:6}.example-nav>button,.example-trigger{height:36px;border:1px solid #45423b;border-radius:9px;background:#24221e;color:#ece9e2;font:inherit;font-weight:800;cursor:pointer}.example-nav>button{display:grid;place-items:center;padding:0;font-size:1.3rem}.example-nav button:hover:not(:disabled){border-color:#6a665d;background:#2d2b26}.example-nav button:disabled{opacity:.4;cursor:default}.example-picker{position:relative;min-width:0}.example-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:0 10px;font-size:.78rem;text-align:left}.example-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.example-chevron{flex:none;color:#aaa7a0;font-size:1rem}.example-menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:100%;max-height:min(360px,calc(100vh - 170px));padding:5px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #4b4841;border-radius:11px;background:#1b1d23;box-shadow:0 16px 38px rgba(0,0,0,.55)}.example-option{display:flex!important;width:100%;height:auto!important;min-height:34px;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#d7d8dc!important;font:inherit!important;font-size:.76rem!important;font-weight:750!important;line-height:1.25;text-align:left;cursor:pointer}.example-option:hover,.example-option.current{background:#282c34!important;color:#fff!important}.example-option.completed{color:#e9ece8!important}.example-tick{flex:none;color:#62db84;font-size:.9rem;font-weight:950}
   .coach-row{display:block;min-width:0}
   .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #34322e;border-radius:13px;background:#1b1a18;color:#eeeae3;transition:background .2s,border-color .2s; }
   .bubble.bubble-wrong { background:#241718;border-color:#5c292c; }
@@ -1369,7 +1510,6 @@
       flex-shrink: 0;
     }
     .arena-panel .lesson-name { display: none; }
-    .lesson-progress { font-size: 0.8rem; color: #96939c; }
     .arena-panel-active > .bubble,
     .arena-panel-active .coach-bubble-wrap {
       flex: 1 1 auto; min-height: 0; margin: 0;
@@ -1556,7 +1696,7 @@
     /* The nav already shows the lesson name; keep just "Example 3 of 9". */
     .arena-panel .lesson-head { min-height: 0; }
     .arena-panel .lesson-name { display: none; }
-    .arena-panel .lesson-head:not(:has(.lesson-progress, .start-over)) { display: none; }
+    .arena-panel .lesson-head:not(:has(.start-over)) { display: none; }
   }
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */

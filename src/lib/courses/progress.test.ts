@@ -10,10 +10,14 @@ vi.stubGlobal('localStorage', {
   removeItem: (key: string) => { store.delete(key); },
 });
 
+const { setProgressPersistenceEnabled } = await import('$lib/progressPersistence');
 const { markExamplesDone, markLearnComplete, readExamplesInProgress, readLastCourseHref, readLineProgress, rememberCourseHref } = await import('./progress');
 const { lessonKeyFromHref } = await import('$lib/journey/journey');
 
-beforeEach(() => store.clear());
+beforeEach(() => {
+  store.clear();
+  setProgressPersistenceEnabled(true);
+});
 
 describe('multi-example lesson progress', () => {
   it('keeps the furthest example finished and never goes back', () => {
@@ -37,6 +41,15 @@ describe('multi-example lesson progress', () => {
 
   it('ignores links that are not lessons', () => {
     rememberCourseHref('/courses/rook-endgames/rook-lucena-1/learn?evil=1');
+    expect(store.has('cc-last-course-href')).toBe(false);
+  });
+
+  it('does not retain progress for a signed-out player', () => {
+    setProgressPersistenceEnabled(false);
+    markExamplesDone('rook-endgames', 'rook-lucena-1', 2);
+    rememberCourseHref('/courses/rook-endgames/rook-lucena-1/learn?example=3');
+    expect(readLineProgress('rook-endgames', 'rook-lucena-1')).toEqual({});
+    expect(store.has('cc-course-progress')).toBe(false);
     expect(store.has('cc-last-course-href')).toBe(false);
   });
 });

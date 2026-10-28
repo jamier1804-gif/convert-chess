@@ -15,6 +15,13 @@ const invoice = (over: Record<string, unknown> = {}) => ({
 });
 
 describe('billingRowFromWebhook', () => {
+  it('copies validated checkout attribution onto the billing row', () => {
+    const event: any = webhook('subscription_payment_success', 'subscription-invoices', '501', invoice());
+    event.meta.custom_data = { user_id: 'u1', aff: 'creator-one', utm_source: 'youtube', email: 'nope@example.com' };
+    expect(billingRowFromWebhook(event, 'u1')).toMatchObject({ affiliate_code: 'creator-one', utm_source: 'youtube' });
+    expect(JSON.stringify(billingRowFromWebhook(event, 'u1'))).not.toContain('example.com');
+  });
+
   it('records a paid invoice with only ids, amount and reason — no email or payload', () => {
     const row = billingRowFromWebhook(webhook('subscription_payment_success', 'subscription-invoices', '501', invoice()), 'u1');
     expect(row).toEqual({
@@ -27,6 +34,12 @@ describe('billingRowFromWebhook', () => {
       currency: 'GBP',
       test_mode: false,
       occurred_at: '2026-10-12T10:00:00.000000Z',
+      affiliate_code: null,
+      utm_source: null,
+      utm_medium: null,
+      utm_campaign: null,
+      utm_term: null,
+      utm_content: null,
     });
     expect(JSON.stringify(row)).not.toContain('example.com');
   });

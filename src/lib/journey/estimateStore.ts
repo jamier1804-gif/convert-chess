@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { progressPersistenceEnabled } from '$lib/progressPersistence';
 
 // The latest estimated endgame Elo in this browser, so the navbar can show
 // it on pages that don't load the journey. The real history (and "this
@@ -11,7 +11,7 @@ const MAX_ENTRIES = 60;
 export interface StoredEstimate { at: string; elo: number }
 
 function read(): StoredEstimate[] {
-  if (!browser) return [];
+  if (!progressPersistenceEnabled()) return [];
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) ?? '[]');
     return Array.isArray(parsed)
@@ -24,6 +24,7 @@ function read(): StoredEstimate[] {
 
 /** Record the current estimate (only when it changed) and return the history. */
 export function recordEstimate(elo: number, now = new Date()): StoredEstimate[] {
+  if (!progressPersistenceEnabled()) return [];
   const history = read();
   if (history.at(-1)?.elo === elo) return history;
   const next = [...history, { at: now.toISOString(), elo }].slice(-MAX_ENTRIES);

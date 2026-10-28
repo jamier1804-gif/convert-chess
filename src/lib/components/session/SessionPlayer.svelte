@@ -542,11 +542,10 @@
     {#if phase === 'playing' && current}
       <div class="message">
         <h1>{ratingTest ? ratingGoalText : goalText}</h1>
-        <!-- The board flips for Black; say so, or the 1→8 ranks read as a bug. -->
-        {#if sideToPlay === 'black'}<p class="side-chip"><span aria-hidden="true"></span>You're playing Black · board flipped</p>{/if}
         {#if ratingTest}<p class="prompt-copy">Play out the position against best defence.</p>{/if}
         {#if current.goal === 'draw'}
-          <p class="hold-line">Survive {DRAW_HOLD_MOVES} moves{userMoves > 0 ? ` · ${Math.max(0, DRAW_HOLD_MOVES - userMoves)} to go` : ''}</p>
+          <p class="hold-line">Survive {DRAW_HOLD_MOVES} moves</p>
+          <p class="hold-progress" aria-live="polite">{Math.min(userMoves, DRAW_HOLD_MOVES)}/{DRAW_HOLD_MOVES}</p>
         {/if}
         {#if liveRating && !ratingTest}
           <p class="live-big" aria-live="polite">Elo {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</p>
@@ -559,9 +558,6 @@
           <p aria-live="polite">{statusText}</p>
         {/if}
       </div>
-      {#if ratingTest}
-        <p class="test-note">The test adapts as you go: the next position depends on how this one goes. There's no clock, so take your time.</p>
-      {/if}
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
       <button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
     {:else if phase === 'graded' && lastResult}
@@ -682,6 +678,7 @@
   .head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
   .message .hold-line{margin:6px 0 0;color:#d1cdc5;font-size:1rem;font-weight:800}
+  .message .hold-progress{margin:2px 0 0;color:#f4f2ed;font-size:2.25rem;font-weight:950;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
   .message .live-big{margin:14px 0 0;color:#f5f3ee;font-size:1.6rem;font-weight:950;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
   .message .live-big b{margin-left:10px;font-size:1rem}
   .live-big b.up{color:#7fdc84}.live-big b.down{color:#ff8a8a}
@@ -711,8 +708,6 @@
   .secondary{background:#24221e;color:#d1cdc5;border:1px solid #39362f}
   .secondary:disabled{opacity:.5}
   .give-up{align-self:center;margin-top:auto;padding:6px 8px;border:0;background:none;color:#7d7a73;font:inherit;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.give-up:hover{color:#c9c5bd}.give-up:disabled{opacity:.5;cursor:default}
-.side-chip{display:inline-flex;align-items:center;gap:7px;width:fit-content;margin:8px 0 0!important;padding:4px 10px;border:1px solid #3a3833;border-radius:999px;background:#121210;color:#d6d2ca!important;font-size:.76rem!important;font-weight:800}.side-chip span{width:10px;height:10px;border-radius:50%;background:#111;box-shadow:0 0 0 1.5px #8a867e}
-  .test-note{margin:0;padding:12px 14px;border:1px solid #292a26;border-radius:11px;color:#8f938a;font-size:.84rem;line-height:1.5}
   .primary:focus-visible,.secondary:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   /* Same picker as the lesson board. The piece must reset chessground's
      global piece styling (absolute, 12.5% wide), or it escapes its button. */
@@ -725,7 +720,7 @@
   @keyframes pop{0%{transform:scale(.98)}60%{transform:scale(1.01)}}
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
   @media(max-width:1000px){
-    .test-note{display:none}.give-up{flex:none;padding:4px 8px}
+    .give-up{flex:none;padding:4px 8px}
     .arena{
       --mobile-nav-height:58px;
       --mobile-panel-height:clamp(250px,34vh,290px);

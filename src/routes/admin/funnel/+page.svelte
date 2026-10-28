@@ -12,6 +12,7 @@
     newPayingCustomers: number; newCustomerRevenue: Money;
     recurringPayments: number; recurringRevenue: Money;
     trialsStarted: number; refunds: number; refundedAmount: Money; failedPayments: number;
+    sources: Array<{ source: string; medium: string; campaign: string; trials: number; newCustomers: number; revenue: Money }>;
   }
   interface Report {
     days: number;
@@ -26,6 +27,8 @@
     accounts: { allNewAccounts: number | null; trackedSignUps: number; returningSignIns: number };
     billingAvailable: boolean;
     billing: Billing | null;
+    aggregateEventsAvailable: boolean;
+    aggregateEvents: Array<{ event: string; path: string; affiliate: string; utm_source: string; utm_medium: string; utm_campaign: string; count: number }>;
   }
 
   let days = 30;
@@ -183,6 +186,44 @@
           <div class="card"><span class="num">{report.billing.refunds}</span><span class="lbl">Refunds</span><span class="sub2">{money(report.billing.refundedAmount)}</span></div>
           <div class="card"><span class="num">{report.billing.failedPayments}</span><span class="lbl">Failed payments</span></div>
         </div>
+        {#if report.billing.sources.length}
+          <h3>Sales by checkout source</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Source</th><th>Medium</th><th>Campaign</th><th>Trials</th><th>Customers</th><th>Revenue</th></tr></thead>
+              <tbody>
+                {#each report.billing.sources as row}
+                  <tr><td>{row.source}</td><td>{row.medium}</td><td>{row.campaign}</td><td>{row.trials}</td><td>{row.newCustomers}</td><td>{money(row.revenue)}</td></tr>
+                {/each}
+              </tbody>
+            </table>
+          </div>
+        {/if}
+      {/if}
+    </section>
+
+    <section>
+      <h2>Anonymous product events</h2>
+      <p class="note">Daily aggregate counts only. No visitor, session or account IDs are retained.</p>
+      {#if !report.aggregateEventsAvailable}
+        <p class="msg">Aggregate events aren't set up yet — run <code>supabase/20261027_aggregate_product_events.sql</code>.</p>
+      {:else if report.aggregateEvents.length}
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Event</th><th>Page</th><th>Affiliate/source</th><th>Campaign</th><th>Count</th></tr></thead>
+            <tbody>
+              {#each report.aggregateEvents as row}
+                <tr>
+                  <td>{row.event}</td><td>{row.path}</td>
+                  <td>{row.affiliate !== '(none)' ? `aff:${row.affiliate}` : row.utm_source}</td>
+                  <td>{row.utm_campaign}</td><td>{row.count.toLocaleString()}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
+      {:else}
+        <p class="msg">No aggregate events in this window.</p>
       {/if}
     </section>
 
@@ -191,15 +232,15 @@
       <p class="note">Since {when(report.since)}, the same period as the visitor journey. Admin accounts are left out.</p>
       <div class="cards">
         <div class="card"><span class="num">{report.accounts.allNewAccounts ?? '—'}</span><span class="lbl">New accounts</span><span class="sub2">Everyone, from sign-in records</span></div>
-        <div class="card"><span class="num">{report.accounts.trackedSignUps}</span><span class="lbl">Tracked sign-ups</span><span class="sub2">New accounts with analytics on</span></div>
-        <div class="card"><span class="num">{report.accounts.returningSignIns}</span><span class="lbl">Returning sign-ins</span><span class="sub2">Existing accounts, analytics on</span></div>
+        <div class="card"><span class="num">{report.accounts.trackedSignUps}</span><span class="lbl">Legacy tracked sign-ups</span><span class="sub2">Historical identified analytics only</span></div>
+        <div class="card"><span class="num">{report.accounts.returningSignIns}</span><span class="lbl">Legacy returning sign-ins</span><span class="sub2">Historical identified analytics only</span></div>
       </div>
     </section>
 
     <section>
-      <h2>Visitor journey{report.source ? ` — ${report.source}` : ''}{report.medium ? ` / ${report.medium}` : ''}</h2>
+      <h2>Historical visitor journey{report.source ? ` — ${report.source}` : ''}{report.medium ? ` / ${report.medium}` : ''}</h2>
       <p class="note">
-        The {report.journey.cohort.toLocaleString()} visitors with analytics on who landed on any page since {when(report.since)}, followed through each step after landing.
+        Legacy consented analytics only; new activity is shown as aggregate product events above. The {report.journey.cohort.toLocaleString()} historical visitors who landed since {when(report.since)} are followed through each step.
         “Of previous step” is the share of people who reached the step above and also did this one.
       </p>
       {#if report.clippedTo === 'baseline'}
@@ -265,8 +306,8 @@
     </section>
 
     <p class="footnote">
-      Visitor journey, tracked sign-ups and sources only include people who turned analytics on in the cookie banner; revenue and “New accounts” include everyone. Revenue covers the full window selected; the other sections start at the date shown.
-      Tag Reddit ads with <code>?utm_source=reddit&amp;utm_medium=paid&amp;utm_campaign=…</code> on the ad's landing URL.
+      Product events are anonymous aggregate counts; revenue and checkout source come from billing records. Revenue covers the full window selected; the other sections start at the date shown.
+      Tag creator links with <code>?aff=name</code>, or campaigns with <code>?utm_source=reddit&amp;utm_medium=paid&amp;utm_campaign=…</code>.
     </p>
   {/if}
 </main>

@@ -221,6 +221,9 @@ describe('summarizeBilling', () => {
       newPayingCustomers: 1, newCustomerRevenue: { GBP: 2900 },
       recurringPayments: 1, recurringRevenue: { GBP: 299 },
       trialsStarted: 1, refunds: 1, refundedAmount: { GBP: 2900 }, failedPayments: 0,
+      sources: [
+        { source: '(direct)', medium: '(none)', campaign: '(none)', trials: 1, newCustomers: 1, revenue: { GBP: 2900 } },
+      ],
     });
   });
 

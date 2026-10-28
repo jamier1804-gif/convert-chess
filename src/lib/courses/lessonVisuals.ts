@@ -1,4 +1,4 @@
-import { Chess } from 'chess.js';
+import { Chess, type Square as ChessSquare } from 'chess.js';
 import type { Arrow, Square } from '$lib/types';
 import type { Line, MainLineStep, StepVisuals, VisualColor } from '$lib/courses/types';
 
@@ -238,35 +238,17 @@ function authoredVisuals(visuals: StepVisuals, step: MainLineStep): LessonVisual
   };
 }
 
-// Mating lessons: gold fills the box the defending king is confined to once
-// your move is played: the region bounded by the files and ranks your queen
-// and rooks control (the walls the lesson talks about). Diagonals are left
-// out on purpose, so the box reads as the clean rectangle being shrunk.
+// Mating lessons: gold fills the squares the defending king can still reach
+// once your move is played. Every attacked square is a wall, including a
+// queen's diagonals; showing one as usable space contradicts the position.
 // Not drawn while the king still roams most of the board.
 const MAX_BOX_SQUARES = 30;
 function kingBoxVisuals(step: MainLineStep): LessonVisuals | null {
   const pieces = piecesFromFen(step.fenAfter);
   const king = pieces.find((piece) => piece.piece === 'k');
   if (!king) return null;
-  // The defending king itself never blocks a wall: a line through it still
-  // cuts the board.
+  const game = new Chess(step.fenAfter);
   const occupied = new Map(pieces.filter((piece) => piece !== king).map((piece) => [piece.square, piece.piece]));
-  const walls = new Set<string>();
-  for (const piece of pieces) {
-    if (piece.piece !== 'Q' && piece.piece !== 'R') continue;
-    walls.add(piece.square);
-    for (const [df, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      let f = fileIndex(piece.square) + df;
-      let r = Number(piece.square[1]) + dr;
-      while (f >= 0 && f <= 7 && r >= 1 && r <= 8) {
-        const next = square(f, r);
-        walls.add(next);
-        if (occupied.has(next)) break;
-        f += df;
-        r += dr;
-      }
-    }
-  }
   const seen = new Set<string>([king.square]);
   const queue = [king.square];
   while (queue.length) {
@@ -276,7 +258,7 @@ function kingBoxVisuals(step: MainLineStep): LessonVisuals | null {
       const r = Number(current[1]) + dr;
       if ((df === 0 && dr === 0) || f < 0 || f > 7 || r < 1 || r > 8) continue;
       const next = square(f, r);
-      if (seen.has(next) || walls.has(next)) continue;
+      if (seen.has(next) || occupied.has(next) || game.isAttacked(next as ChessSquare, 'w')) continue;
       seen.add(next);
       queue.push(next);
     }

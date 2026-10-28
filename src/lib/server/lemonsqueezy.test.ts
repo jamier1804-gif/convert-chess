@@ -11,17 +11,16 @@ const args: CheckoutArgs = {
   successUrl: 'https://convertchess.com/account',
   cadence: 'monthly',
   priceVariant: 'control',
-  anonymousId: 'anon-1',
-  analyticsConsent: true,
+  attribution: { aff: 'creator-one', utm_campaign: 'launch' },
 };
 
 describe('checkoutCustomData', () => {
   it('sends only strings — Lemon Squeezy rejects the checkout otherwise', () => {
-    for (const consent of [true, false]) {
-      const custom = checkoutCustomData({ ...args, analyticsConsent: consent });
-      for (const value of Object.values(custom)) expect(typeof value).toBe('string');
-      expect(custom.analytics_consent).toBe(String(consent));
-    }
+    const custom = checkoutCustomData(args);
+    for (const value of Object.values(custom)) expect(typeof value).toBe('string');
+    expect(custom).toMatchObject({ aff: 'creator-one', utm_campaign: 'launch' });
+    expect(custom).not.toHaveProperty('anonymous_id');
+    expect(custom).not.toHaveProperty('analytics_consent');
   });
 
   it('carries the user id the webhook matches on', () => {

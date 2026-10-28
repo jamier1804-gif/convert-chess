@@ -30,16 +30,13 @@
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
   $: onLeaderboard = isLeaderboardPath($page.url.pathname);
+  $: onPricing = $page.url.pathname === '/pricing';
   // The full row of site links is on screen (no tab bar to carry them).
   $: linksInHeader = showStreakAndProfile && !inGame && !backHref && !centerBrand && !tabBarShown;
 
   function signIn() {
     countStep('nav_signin_clicked');
     showSignInModal('sign-in');
-  }
-
-  function startFree() {
-    showSignInModal('nav-signup');
   }
 
 </script>
@@ -93,17 +90,17 @@
         </a>
       {/if}
       {#if !inGame}
-        <a href="/" class="nav-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Courses</a>
-        <a href="/arcade" class="nav-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
-        <a href="/leaderboard" class="nav-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined}>Leaderboards</a>
+        <a href="/" class="nav-link nav-section-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Courses</a>
+        <a href="/arcade" class="nav-link nav-section-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
+        <a href="/leaderboard" class="nav-link nav-section-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined}>Leaderboards</a>
         {#if $currentUser}
-          <a href="/profile" class="nav-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
+          <a href="/profile" class="nav-link nav-account-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
         {:else}
-          <button type="button" class="nav-link nav-button" on:click={signIn}>Sign in</button>
+          <button type="button" class="nav-link nav-button nav-account-link" class:mobile-hide={!onPricing} on:click={signIn}>Sign in</button>
         {/if}
-        <!-- Signed-out visitors always get the free-account entry point. -->
-        {#if !$currentUser}
-          <button type="button" class="nav-cta nav-button" on:click={startFree}>Start free</button>
+        <!-- Let visitors see the offer before asking them to create an account. -->
+        {#if !$currentUser && !onPricing}
+          <a href="/pricing" class="nav-cta">Start free</a>
         {/if}
       {/if}
     {:else if centerBrand}
@@ -229,9 +226,6 @@
   .nav-link.active::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: -3px; height: 2px; border-radius: 999px; background: #44cc44; box-shadow: 0 0 8px rgba(68, 204, 68, .7); }
   .nav-cta { display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:0;border-radius:9px;background:#62db84;color:#07150a;font-family:inherit;font-size:.78rem;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #28753c;cursor:pointer;transition:background .15s,transform .15s; }
   .nav-cta:hover { background:#79e497;transform:translateY(-1px); }
-  .nav-cta.active { box-shadow:0 3px 0 #28753c,0 0 0 2px rgba(98,219,132,.2); }
-
-
   /* Profile button */
   .profile-btn {
     width: 44px;
@@ -284,18 +278,14 @@
     .navbar.navbar-has-compact { display: none; }
     .navbar-tabbar .nav-link { display: none; }
     .navbar-compact-mobile { display: flex; }
-    /* Five links and the wordmark don't fit a phone: the logo alone links
-       home, and the links scroll sideways rather than sliding under it. */
-    .navbar-links .nav-left { flex-shrink: 0; }
-    .navbar-links .brand-text { display: none; }
-    .navbar-links .nav-right {
-      flex: 1 1 auto; gap: 2px; overflow-x: auto; scrollbar-width: none;
-      justify-content: flex-start; margin-left: 10px;
-    }
-    .navbar-links .nav-right::-webkit-scrollbar { display: none; }
-    .navbar-links .nav-link { flex-shrink: 0; font-size: 0.84rem; padding: 12px 6px; }
+    /* The bottom tab bar owns section navigation on phones. Keep this row to
+       the brand and one account/conversion action. */
+    .navbar-links .nav-section-link,
+    .navbar-links .mobile-hide { display: none; }
+    .navbar-links .nav-left { flex-shrink: 1; }
+    .navbar-links .nav-right { flex: 0 0 auto; overflow: visible; margin-left: 8px; }
+    .navbar-links .nav-account-link { flex-shrink: 0; font-size: .82rem; padding: 8px 6px; }
     .navbar-links .nav-cta { flex-shrink:0;padding:7px 10px;font-size:.72rem; }
-    .navbar-links .nav-link:first-child { margin-left: auto; }
   }
   @media (max-width: 400px) {
     .brand-text { font-size: 1.12rem; }

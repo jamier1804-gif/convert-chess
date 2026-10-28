@@ -40,6 +40,11 @@ describe('setupMove', () => {
     expect(setup?.uci).toBe('d5d6');
   });
 
+  it('prefers a natural pawn push so a rating position shows the opponent’s last move', () => {
+    const fen = '8/8/8/1P6/3k1K2/8/8/8 b - - 0 1';
+    expect(setupCandidates(fen, 'black')[0]?.uci).toBe('b4b5');
+  });
+
   it('skips positions with castling rights or an en passant square', () => {
     expect(setupMove('4k3/8/8/8/8/8/8/R3K3 w Q - 0 1', 'white')).toBeNull();
     expect(setupMove('4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', 'white')).toBeNull();

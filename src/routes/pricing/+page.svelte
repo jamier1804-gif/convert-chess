@@ -12,6 +12,8 @@
   import { countStep } from '$lib/funnelCount';
   import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
+  import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
+  import { ENTRY } from '$lib/entryUrl';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
@@ -50,6 +52,7 @@
       // Preserve the selected billing period and destination through OAuth or
       // magic-link sign-in. The reactive block below resumes automatically.
       const params = new URLSearchParams(page.url.searchParams);
+      addAttribution(params, mergeAttribution(attributionFromSearch(ENTRY.search), attributionFromSearch(page.url.search)));
       params.set('signin', '1');
       params.set('checkout', variant);
       await goto(`/pricing?${params.toString()}`);
@@ -67,7 +70,7 @@
           variant,
           returnTo,
           priceVariant,
-          analyticsConsent: false,
+          attribution: mergeAttribution(attributionFromSearch(ENTRY.search), attributionFromSearch(page.url.search)),
         }),
       });
       if (!res.ok) {
