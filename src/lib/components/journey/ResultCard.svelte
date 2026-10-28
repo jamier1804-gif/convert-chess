@@ -16,10 +16,11 @@
   export let courseLabel: string;
   export let results: RatingTestRow[] = [];
   export let correctionOutcome: 'solved' | 'missed' | null = null;
+  export let error = '';
   /** Not signed in: lead with a free account while intent is highest. */
   export let guest = false;
   $: lessonName = lessonLabel.replace(/^The /, 'the ');
-  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; saveclick: void; share: void }>();
+  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; saveclick: void; share: void; reviewclick: { index: number } }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
   let shareBusy = false;
@@ -96,6 +97,7 @@
   {:else}
     <p class="line">{solved} of {total} solved</p>
   {/if}
+  {#if error}<p class="error" role="alert">{error}</p>{/if}
 
   {#if results.length}
     <details class="results">
@@ -103,12 +105,16 @@
       <ol>
         {#each results as result, index (`${result.skillId}-${index}`)}
           <li class:passed={result.passed}>
-            <span class="result-mark" aria-hidden="true">{result.passed ? '✓' : '×'}</span>
-            <span class="result-name">{result.name}</span>
-            <small>{result.tier} Elo</small>
+            <button type="button" on:click={() => dispatch('reviewclick', { index })} aria-label={`Review round ${index + 1}: ${result.name}`}>
+              <span class="result-mark" aria-hidden="true">{result.passed ? '✓' : '×'}</span>
+              <span class="result-name"><b>Round {index + 1}</b>{result.name}</span>
+              <small>{result.tier} Elo</small>
+              <span class="review-arrow" aria-hidden="true">›</span>
+            </button>
           </li>
         {/each}
       </ol>
+      <p class="review-hint">Choose a round to replay your moves and see the annotated best line.</p>
     </details>
   {/if}
 
@@ -138,6 +144,7 @@
   h2.rating { margin: 0; line-height: 1; font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .line { color: #d1cdc5; font-size: 1.05rem; font-weight: 700; }
+  .error{color:#ff9b9b;font-size:.8rem}
   .share { width: 100%; border: 1px solid #62db84; border-radius: 10px; padding: 10px 12px; background: rgba(98, 219, 132, .12); color: #8ae5a3; font: inherit; font-size: .84rem; font-weight: 900; cursor: pointer; }
   .share:hover { border-color: #8ae5a3; }
   .share:disabled { opacity: .6; cursor: wait; }
@@ -150,11 +157,15 @@
   .results summary span { flex: 1; color: #eeeae3; font-weight: 900; }
   .results summary small { color: #8f8b84; font-size: .72rem; white-space: nowrap; }
   .results ol { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0 12px 8px; list-style: none; }
-  .results li { display: flex; align-items: center; gap: 8px; min-height: 34px; border-top: 1px solid #34322e; color: #d1cdc5; }
+  .results li { border-top: 1px solid #34322e; color: #d1cdc5; }
+  .results li button { display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:5px 0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer }
+  .results li button:hover .result-name,.results li button:focus-visible .result-name{color:#fff}.results li button:focus-visible{outline:2px solid #f5f3ee;outline-offset:-2px;border-radius:5px}
   .result-mark { width: 18px; color: #ff8a8a; font-size: 1.1rem; font-weight: 950; text-align: center; }
   .results li.passed .result-mark { color: #7fdc84; }
-  .result-name { flex: 1; min-width: 0; font-size: .82rem; font-weight: 750; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .result-name { display:flex;flex:1;min-width:0;flex-direction:column;font-size:.82rem;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap }
+  .result-name b{color:#77736c;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
   .results li small { color: #77736c; font-size: .68rem; white-space: nowrap; }
+  .review-arrow{color:#77736c;font-size:1.2rem}.review-hint{margin:0;padding:2px 12px 11px;color:#8f8b84;font-size:.7rem;line-height:1.4}
   .recommendation { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-left: 3px solid #62db84; border-radius: 4px 10px 10px 4px; background: rgba(98, 219, 132, .08); }
   .recommendation span { color: #62db84; font-size: .66rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
   .recommendation strong { color: #eeeae3; font-size: 1rem; }

@@ -51,7 +51,7 @@
   // The rating test's result, overlaid on load when the URL carries
   // ?result=<examId> (the rating test redirects here when it finishes).
   let resultExamId: string | null = null;
-  let resultExam: { positions: { skillId: string }[]; results: (ExamPositionResult | null)[]; rating: number | null } | null = null;
+  let resultExam: { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; rating: number | null } | null = null;
   let showResultCard = false;
   let resultCardTracked = false;
   let resultCardShownAt = 0;
@@ -63,6 +63,9 @@
   let correctionPositions: SessionPosition[] = [];
   let correctionResults: (ExamPositionResult | null)[] = [];
   let correctionOutcome: 'solved' | 'missed' | null = null;
+  let resultReviewIndex: number | null = null;
+  let resultReviewPositions: SessionPosition[] = [];
+  let resultReviewResults: (ExamPositionResult | null)[] = [];
 
   // One tab per tier with lessons, including Expert Technique (2000+), so
   // lesson pages' /#chapter-2000 links land on it.
@@ -227,7 +230,7 @@
     resultCardTracked = false;
     const response = await authedFetch(`/api/levels/exam/${examId}`, { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) return;
-    const body = await response.json() as { positions: { skillId: string }[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
+    const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
     if (!body.finished) return; // an unfinished or unknown session: nothing to show
     resultExam = { positions: body.positions, results: body.results, rating: body.rating };
     correctionOutcome = null;
@@ -283,6 +286,29 @@
   function shareRatingResult() {
     countStep('result_card_shared');
     track('result_card_shared', { rating: resultRating });
+  }
+
+  function openResultReview(event: CustomEvent<{ index: number }>) {
+    const index = event.detail.index;
+    if (!resultExamId || !resultExam?.positions[index] || !resultExam.results[index]) return;
+    finishResultCardPath();
+    countStep('result_card_review_clicked');
+    track('result_card_review_clicked', { index, passed: resultExam.results[index]?.passed ?? null });
+    correctionError = '';
+    resultReviewPositions = resultExam.positions;
+    resultReviewResults = resultExam.results;
+    resultReviewIndex = index;
+    showResultCard = false;
+  }
+
+  function closeResultReview() {
+    resultReviewIndex = null;
+    showResultCard = true;
+  }
+
+  function resultReviewUnavailable() {
+    correctionError = 'That round’s analysis could not load. Please try again.';
+    closeResultReview();
   }
 
   // Ask at peak intent: save the result now.
@@ -467,14 +493,32 @@
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     courseLabel={resultSummary.recommendedCourseName ?? resultSummary.recommendedSkill?.name ?? 'Your next course'}
     lessonHref={resultLessonHref}
+    error={correctionError}
     {correctionOutcome}
     on:close={closeResultCard}
     on:lessonclick={clickResultLesson}
     on:retryclick={startCorrection}
     on:saveclick={saveRatingResult}
     on:share={shareRatingResult}
+    on:reviewclick={openResultReview}
     guest={!$authLoading && !$currentUser}
   />
+{/if}
+
+{#if resultReviewIndex !== null && resultExamId}
+  <div class="correction-overlay">
+    <button type="button" class="correction-back" on:click={closeResultReview}>← Back to all results</button>
+    <SessionPlayer
+      sessionId={resultExamId}
+      bind:positions={resultReviewPositions}
+      bind:results={resultReviewResults}
+      total={resultReviewPositions.length}
+      title={`Round ${resultReviewIndex + 1} analysis`}
+      reviewIndex={resultReviewIndex}
+      on:reviewclose={closeResultReview}
+      on:unavailable={resultReviewUnavailable}
+    />
+  </div>
 {/if}
 
 {#if correctionSessionId}

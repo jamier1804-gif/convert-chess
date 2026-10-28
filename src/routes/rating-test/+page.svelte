@@ -18,7 +18,7 @@
   import { loadJourneyProfile, updateJourneyProfile } from '$lib/journey/profileStore';
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
-  import { RATING_TEST_SIZE, rateTest, ratingLabel, ratingPrior, TEST_PRIOR } from '$lib/journey/rating';
+  import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
   import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import { LEVELS, skillById } from '$lib/levels';
   import { GAMES } from '$lib/data/skills';
@@ -127,17 +127,6 @@
   const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
   const GAME_COUNT = GAMES.length;
 
-  // Live Elo while playing: the same calculation the server scores the test
-  // with, so it lands on this test's final number. Shown from the second
-  // position, once there's something to move.
-  $: gradedSoFar = positions.flatMap((position, i) => results[i] ? [{ skillId: position.skillId, passed: !!results[i]?.passed }] : []);
-  $: liveRating = gradedSoFar.length
-    ? {
-        value: ratingLabel(rateTest(gradedSoFar, TEST_PRIOR).rating),
-        delta: gradedSoFar.length > 1 ? rateTest(gradedSoFar, TEST_PRIOR).rating - rateTest(gradedSoFar.slice(0, -1), TEST_PRIOR).rating : null,
-      }
-    : null;
-
   async function startJourney() {
     if (recommendedTier) {
       try {
@@ -186,7 +175,6 @@
       bind:positions
       bind:results
       total={RATING_TEST_SIZE}
-      {liveRating}
       title="Endgame Rating Test"
       ratingTest
       on:done={onDone}
@@ -206,11 +194,11 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
           <h1 bind:this={heading} tabindex="-1">What’s your endgame Elo?</h1>
-          <p class="intro-copy">Solve {RATING_TEST_SIZE} endgame positions, one at a time. The test gets harder after a correct answer and easier after a miss, then gives you an endgame Elo and the right course to study next.</p>
+          <p class="intro-copy"><strong>This is an adaptive test:</strong> every answer changes what comes next. Solve {RATING_TEST_SIZE} endgame positions, one at a time—the test gets harder after a correct answer and easier after a miss—then get your endgame Elo and recommended course.</p>
           <div class="test-facts" aria-label="Test details">
             <span><Icon name="target" size={17} /><strong>{RATING_TEST_SIZE} positions</strong></span>
             <span><Icon name="bolt" size={17} /><strong>About 5 minutes</strong></span>
-            <span><Icon name="badge" size={17} /><strong>Instant result</strong></span>
+            <span><Icon name="badge" size={17} /><strong>Adaptive difficulty</strong></span>
           </div>
           <p class="one-line">Free{#if !$currentUser} · no sign-up required{/if}</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
@@ -264,6 +252,7 @@
   .page { min-height: 100vh; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
   .wrap { display: grid; place-items: start center; padding: 52px 16px 72px; }
   .intro-copy { color:#b7b2a9; font-size:.96rem; line-height:1.6; }
+  .intro-copy strong { color:#eeeae3; }
   .test-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:4px 0; }
   .test-facts span { display:flex; min-width:0; flex-direction:column; align-items:center; gap:7px; padding:13px 8px; border:1px solid #302f29; border-radius:11px; background:#1b1a16; color:#d8d5ce; text-align:center; }
   .test-facts strong { font-size:.76rem; line-height:1.25; }

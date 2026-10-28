@@ -34,6 +34,8 @@
   export let showScore = true;
   /** The adaptive rating test uses a quieter, purpose-built test layout. */
   export let ratingTest = false;
+  /** Completed-session analysis: open this exact graded round instead of playing. */
+  export let reviewIndex: number | null = null;
   /**
    * Positions in the whole session. An adaptive rating test starts with one
    * and the server deals each next position as the last is graded.
@@ -60,6 +62,7 @@
     done: { results: (ExamPositionResult | null)[]; score: ExamScore | null; skills: SkillScore[] | null; rating: number | null };
     unavailable: void;
     pause: { results: (ExamPositionResult | null)[] };
+    reviewclose: void;
   }>();
 
   type Phase = 'playing' | 'graded';
@@ -68,6 +71,8 @@
   // How long the starting position shows before the opponent's first move,
   // so you see it happen, like a puzzle (0.12s read as no move at all).
   const SETUP_PAUSE_MS = 1000;
+  /** Long enough to register right/wrong without turning each round into a decision screen. */
+  const RATING_ADVANCE_MS = 900;
   let boardEl: HTMLDivElement | null = null;
   let phase: Phase = 'playing';
   let index = Math.max(0, results.findIndex((result) => !result));
@@ -86,6 +91,7 @@
   let busy = false;
   let resigning = false;
   let mounted = false;
+  let ratingAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 
   $: current = positions[index];
   $: sideToPlay = current?.sideToPlay ?? 'white';
@@ -280,6 +286,7 @@
   }
 
   async function beginPosition() {
+    if (ratingAdvanceTimer) { clearTimeout(ratingAdvanceTimer); ratingAdvanceTimer = null; }
     const position = positions[index];
     if (!position) { dispatch('done', { results, score, skills, rating }); return; }
     resetReview();
@@ -337,6 +344,26 @@
     await handle(reply ?? null);
   }
 
+  async function beginCompletedReview() {
+    if (reviewIndex === null) return;
+    const position = positions[reviewIndex];
+    const result = results[reviewIndex];
+    if (!position || !result) { dispatch('unavailable'); return; }
+    index = reviewIndex;
+    resetReview();
+    moves = [...(position.line ?? [])];
+    userMoves = result.userMoves;
+    lastResult = result;
+    pendingPromotion = null;
+    busy = false;
+    phase = 'graded';
+    await tick();
+    engine.setOrientation(position.sideToPlay);
+    engine.disableUserMoves();
+    if (!showPosition(position.fen)) return;
+    await loadReview(reviewIndex, moves);
+  }
+
   async function reload() {
     const response = await authedFetch(`/api/levels/exam/${sessionId}`, { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) { dispatch('unavailable'); return; }
@@ -367,9 +394,16 @@
       rating = reply.rating ?? null;
       if (reply.next) { positions = [...positions, reply.next]; results = [...results, null]; }
       phase = 'graded';
-      void loadReview(index, moves);
       playSound(reply.result.passed ? 'success' : 'fail');
       dispatch('graded', { index, result: reply.result, score: reply.score });
+      if (ratingTest) {
+        ratingAdvanceTimer = setTimeout(() => {
+          ratingAdvanceTimer = null;
+          if (phase === 'graded') nextPosition();
+        }, RATING_ADVANCE_MS);
+      } else {
+        void loadReview(index, moves);
+      }
       return;
     }
     statusText = 'Your move.';
@@ -451,6 +485,7 @@
   }
 
   function nextPosition() {
+    if (ratingAdvanceTimer) { clearTimeout(ratingAdvanceTimer); ratingAdvanceTimer = null; }
     const nextIndex = results.findIndex((result) => !result);
     if (nextIndex < 0 || score?.complete) { dispatch('done', { results, score, skills, rating }); return; }
     if (nextIndex === pauseBefore) { dispatch('pause', { results }); return; }
@@ -464,9 +499,14 @@
       engine.setPremoveEnabled(false);
     }
     mounted = true;
-    void beginPosition();
+    if (reviewIndex !== null) void beginCompletedReview();
+    else void beginPosition();
   });
-  onDestroy(() => { turnAbort?.abort(); if (mounted) engine.destroy(); });
+  onDestroy(() => {
+    turnAbort?.abort();
+    if (ratingAdvanceTimer) clearTimeout(ratingAdvanceTimer);
+    if (mounted) engine.destroy();
+  });
 
   const promotionChoices = [
     { piece: 'q', name: 'queen' }, { piece: 'r', name: 'rook' },
@@ -594,7 +634,9 @@
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
       </div>
-      {#if review}
+      {#if ratingTest}
+        <p class="auto-next" aria-live="polite">{isLast ? 'Calculating your result…' : 'Next position…'}</p>
+      {:else if review}
         <div class="review">
           <span class="review-title">Review the line</span>
           <ol class="move-list" aria-label="Moves">
@@ -631,7 +673,9 @@
       {#if hasPassMark && showScore && score && !score.complete && !score.stillPassable}
         <p class="note-inline">A pass is out of reach this time. Finish the rest for practice, or retry with new positions.</p>
       {/if}
-      <button class="primary" on:click={nextPosition}>{isLast ? 'See your result →' : 'Next position →'}</button>
+      {#if !ratingTest}
+        <button class="primary" on:click={reviewIndex !== null ? () => dispatch('reviewclose') : nextPosition}>{reviewIndex !== null ? 'Back to results' : isLast ? 'See your result →' : 'Next position →'}</button>
+      {/if}
     {/if}
   </section>
 </div>
@@ -667,6 +711,7 @@
   .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
   .review-title{color:#898d84;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
+  .auto-next{margin:auto 0;color:#aeb2aa;font-size:.85rem;font-weight:800;text-align:center}
   .review-controls{display:flex;flex-direction:column;gap:10px}
   /* The bottom button (Give up / Next position) sits at the panel's foot, so
      the move review loading in above it can't shift it under the cursor. */

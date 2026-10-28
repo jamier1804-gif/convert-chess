@@ -23,6 +23,7 @@ export const FUNNEL_STEPS = [
   'rating_test_save_clicked',
   'result_card_shown',
   'result_card_shared',
+  'result_card_review_clicked',
   'result_card_lesson_clicked',
   'result_card_closed',
   'result_card_retry_clicked',

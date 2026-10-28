@@ -5,6 +5,7 @@ describe('anonymous funnel steps', () => {
   it('accepts only known steps', () => {
     expect(isFunnelStep('checkup_completed')).toBe(true);
     expect(isFunnelStep('rating_test_save_clicked')).toBe(true);
+    expect(isFunnelStep('result_card_review_clicked')).toBe(true);
     expect(isFunnelStep('anything_else')).toBe(false);
     expect(isFunnelStep(42)).toBe(false);
   });
