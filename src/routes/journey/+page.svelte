@@ -557,6 +557,7 @@
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
     <h1>Stop throwing away won endgames.</h1>
+    {#if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against an engine that fights back. Your first lesson is free, no account needed.</p>{/if}
   </header>
 
   {#if tierUp}
@@ -637,6 +638,7 @@
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
+  .hero-sub{max-width:640px;margin:10px 0 0;color:#b5b1a8;font-size:.95rem;line-height:1.5}
   .journey{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:24px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}
   .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}.hero.compact h1{font-size:clamp(2.25rem,4.2vw,3.2rem)}

@@ -211,7 +211,7 @@
             <span><Icon name="bolt" size={17} /><strong>About 5 minutes</strong></span>
             <span><Icon name="badge" size={17} /><strong>Adaptive difficulty</strong></span>
           </div>
-          <p class="one-line">Free{#if !$currentUser}&nbsp;· no sign-up required{/if}</p>
+          <p class="one-line">Free{#if !$currentUser}&nbsp;· your first test needs no sign-up; a free account unlocks a second{/if}</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}

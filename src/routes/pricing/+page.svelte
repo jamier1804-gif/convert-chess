@@ -170,7 +170,7 @@
       <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working.</p>
 
       <p class="price-line"><strong>7 days free</strong>, then {price.yearly.amount}/year <span>(about {perMonth} a month)</span></p>
-      <p class="card-note">No payment today. Card required; cancel before the trial ends to avoid a charge.</p>
+      <p class="card-note">No payment today. Card required for the trial only; cancel before it ends to avoid a charge.</p>
 
       {#if hasPremium}
         <p class="have-premium">You already have Premium. Everything is unlocked.</p>
@@ -178,6 +178,7 @@
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
         <button class="cta" disabled={loading} onclick={() => startTrial()}>{loading ? 'Starting…' : 'Start my free week'}</button>
+        <p class="free-note">The free plan needs no card: 2 lessons per level, 3 plays a day per game, and 2 Elo tests to start, then 1 a day.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
@@ -247,6 +248,7 @@
   .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
   .cta:hover:not(:disabled) { background: #5ad95a; transform: translateY(-1px); }
   .cta:disabled { opacity: .7; cursor: wait; }
+  .free-note { max-width: 440px; margin: 10px 0 0; color: #a9a49b; font-size: .8rem; text-align: center; }
   .free-alt { max-width: 440px; margin: 12px 0 0; font-size: .86rem; text-align: center; }
   .free-alt a { color: #c8d8a0; font-weight: 700; }
   .have-premium { margin: 0 0 14px; color: #b9c9a7; font-size: .95rem; }

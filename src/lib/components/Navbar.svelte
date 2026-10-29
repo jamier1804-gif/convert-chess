@@ -92,15 +92,14 @@
       {#if !inGame}
         <a href="/" class="nav-link nav-section-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Courses</a>
         <a href="/arcade" class="nav-link nav-section-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
-        <a href="/leaderboard" class="nav-link nav-section-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined}>Leaderboards</a>
         {#if $currentUser}
           <a href="/profile" class="nav-link nav-account-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
         {:else}
           <button type="button" class="nav-link nav-button nav-account-link" class:mobile-hide={!onPricing} on:click={signIn}>Sign in</button>
         {/if}
-        <!-- Let visitors see the offer before asking them to create an account. -->
+        <!-- The free test is the entry point; pricing is reachable from the nav and the result. -->
         {#if !$currentUser && !onPricing}
-          <a href="/pricing" class="nav-cta">Start free</a>
+          <a href="/rating-test" class="nav-cta">Take the free test</a>
         {/if}
       {/if}
     {:else if centerBrand}
