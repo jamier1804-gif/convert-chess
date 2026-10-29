@@ -505,13 +505,6 @@
     {#if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against an engine that fights back. Your first lesson is free, no account needed.</p>{/if}
   </header>
 
-  {#if challenge && !resultExamId}
-    <a class="moment challenge-banner" href="/rating-test" on:click={() => track('challenge_banner_clicked', { beat: challenge })}>
-      <span class="moment-icon" aria-hidden="true"><Icon name="target" size={22} /></span>
-      <span><strong>A friend scored {challenge} endgame Elo.</strong> Take the test and see if you can beat it →</span>
-    </a>
-  {/if}
-
   {#if tierUp}
     <div class="moment tier-up" role="status">
       <span class="moment-icon" aria-hidden="true"><Icon name="trophy" size={22} /></span>
