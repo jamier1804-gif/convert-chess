@@ -1257,10 +1257,10 @@
         {#if journeySkill && !trainingModeChosen && phase !== 'complete'}
           <div class="mode-stack" aria-label="Training modes">
             <div class="mode-card active" aria-current="page">
-              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{courseExamples.done}/{courseExamples.total}</b>
+              <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><span class="mode-count"><b>{courseExamples.done}/{courseExamples.total}</b><small>discovered</small></span>
             </div>
             <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
-              <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Test yourself first</small></span><b>{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b>
+              <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Perfect every position</small></span><span class="mode-count"><b>{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b><small>perfected</small></span>
             </a>
           </div>
         {/if}
@@ -1398,7 +1398,7 @@
 
   .mode-stack{display:flex;flex-direction:column;gap:7px}
   .mode-card{display:grid;width:100%;min-height:76px;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border:1px solid #34332f;border-radius:12px;background:#201f1b;color:#d7d4cd;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
-  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;box-shadow:0 0 0 1px rgba(68,204,68,.25),0 8px 24px rgba(68,204,68,.14);cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:10px;background:rgba(0,0,0,.28)}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}
+  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;box-shadow:0 0 0 1px rgba(68,204,68,.25),0 8px 24px rgba(68,204,68,.14);cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;width:38px;height:38px;flex:none;place-items:center;border-radius:10px;background:rgba(0,0,0,.28)}.mode-card span:nth-child(2){display:flex;min-width:0;flex-direction:column}.mode-card strong{font-size:.94rem}.mode-card small{margin-top:3px;color:#9a9790;font-size:.72rem}.mode-card.active small{color:rgba(255,255,255,.8)}.mode-card b{color:#e5e3dd;font-size:1.25rem;font-weight:950;letter-spacing:-.04em;white-space:nowrap}.mode-card.active b{color:#fff}.mode-card .mode-count{display:flex;margin-left:auto;flex-direction:column;align-items:flex-end;line-height:1.05}.mode-card .mode-count small{margin-top:2px;font-size:.66rem}
   .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:46px;height:40px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #57534b;border-radius:9px;background:#24221e;color:#ece9e2;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#8a857b;background:#2d2b26;color:#fff}.utility-bar button:disabled{opacity:.45;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {

@@ -1,8 +1,8 @@
 // Skills whose Mastery Test is a fixed, user-supplied set of positions
 // (practice_positions rows seeded by scripts/drills/seed-mastery-positions.mjs).
-// For these skills a test deals every set position the player hasn't solved
-// yet, so a miss comes back in the next test, and the skill is mastered only
-// once the whole set is solved. Other skills keep the theme-pool test.
+// For these skills a test deals up to MASTERY_RUN_SIZE of the positions the
+// player hasn't solved yet, in random order, so a miss comes back in a later
+// test, and the skill is mastered only once the whole set is solved.
 
 const ids = (prefix: string, count: number): readonly string[] =>
   Array.from({ length: count }, (_, i) => `mastery-${prefix}-${String(i + 1).padStart(2, '0')}`);
@@ -36,9 +36,24 @@ export const MASTERY_SETS: Readonly<Record<string, readonly string[]>> = {
   ],
 };
 
-/** The set's ids not yet solved (passed) in `solvedIds`; the whole set once all are. */
-export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>): string[] {
+/** Positions dealt per Mastery Test, so a set isn't one long sitting. */
+export const MASTERY_RUN_SIZE = 10;
+
+function shuffled<T>(values: readonly T[], random: () => number): T[] {
+  const out = [...values];
+  for (let i = out.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
+}
+
+/**
+ * The next test's ids: up to MASTERY_RUN_SIZE random positions not yet
+ * solved (passed) in `solvedIds`; once all are, a random review of the set.
+ */
+export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>, random: () => number = Math.random): string[] {
   const solved = new Set(solvedIds);
   const remaining = set.filter((id) => !solved.has(id));
-  return remaining.length ? remaining : [...set];
+  return shuffled(remaining.length ? remaining : set, random).slice(0, MASTERY_RUN_SIZE);
 }
