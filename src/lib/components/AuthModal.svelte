@@ -84,6 +84,24 @@
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };
 
+  const googleLabel = () => {
+    if (googleLoading) return 'Opening Google…';
+    if ($authPromptReason === 'rating-save') return 'Save my Elo with Google';
+    if ($authPromptReason === 'lesson-save') return 'Save my progress with Google';
+    return 'Continue with Google';
+  };
+
+  const emailButtonLabel = () => {
+    if (emailLoading) return 'One moment…';
+    if (mode === 'signin') return 'Sign in';
+    if (mode === 'reset') return 'Email me a reset link';
+    if ($authPromptReason === 'rating-save') return 'Create free account & save my Elo';
+    if ($authPromptReason === 'lesson-save') return 'Create free account & save progress';
+    return 'Create account';
+  };
+
+  const skipLabel = () => $authPromptReason === 'rating-save' ? 'Back to my result' : 'Skip for now';
+
   function switchMode(next: 'signup' | 'signin' | 'reset') {
     mode = next;
     emailError = '';
@@ -160,7 +178,7 @@
           <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332Z" fill="#FBBC05"/>
           <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58Z" fill="#EA4335"/>
         </svg>
-        {googleLoading ? 'Opening Google…' : 'Continue with Google'}
+        {googleLabel()}
       </button>
       {#if googleError}<p class="error-msg">{googleError}</p>{/if}
 
@@ -195,7 +213,7 @@
           <p class="error-msg">{emailError}</p>
         {/if}
         <button type="submit" class="btn-email" disabled={emailLoading}>
-          {emailLoading ? 'One moment…' : mode === 'signup' ? 'Create account' : mode === 'signin' ? 'Sign in' : 'Email me a reset link'}
+          {emailButtonLabel()}
         </button>
         <p class="mode-switch">
           {#if mode === 'signup'}
@@ -211,7 +229,7 @@
       </form>
 
       <button class="btn-skip" onclick={continueAsGuest}>
-        Skip for now
+        {skipLabel()}
       </button>
       <p class="legal-note">
         By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the

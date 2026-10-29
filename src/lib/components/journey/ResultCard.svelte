@@ -128,13 +128,14 @@
   {/if}
 
   <div class="recommendation">
-    <span>Recommended next course</span>
+    <span>{guest ? 'Your free personalised lesson' : 'Recommended next course'}</span>
     <strong>{courseLabel}</strong>
-    <small>Start with {lessonName}</small>
+    <small>Start with {lessonName}{guest ? ' · about 5 minutes · no account needed' : ''}</small>
   </div>
-  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>{guest ? 'Start my free lesson' : 'Start recommended course'}&nbsp;→</a>
+  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>{guest ? 'Try my free lesson' : 'Start recommended course'}&nbsp;→</a>
   {#if guest}
-    <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo</button>
+    <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
+    <p class="signup-note">Free account · no card required</p>
   {/if}
   <button type="button" class="dismiss" on:click={notNow}>Not now</button>
 </div>
@@ -187,6 +188,7 @@
   .secondary { box-sizing: border-box; display: block; width: 100%; border: 1px solid #3a3832; border-radius: 12px; padding: 12px 16px; background: transparent; color: #eeeae3; font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
   .secondary:hover { border-color: #62db84; }
   .secondary:disabled { opacity: .65; cursor: wait; }
+  .signup-note { margin-top: -6px; color: #8f8b84; font-size: .7rem; text-align: center; }
   .primary:focus-visible, .secondary:focus-visible, .dismiss:focus-visible, .share:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
   .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }

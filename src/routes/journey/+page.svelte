@@ -5,7 +5,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { currentUser, authLoading, showSignInModal } from '$lib/stores/auth';
+  import { currentUser, authLoading, authModalRequested, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
@@ -56,6 +56,7 @@
   let resultCardTracked = false;
   let resultCardShownAt = 0;
   let resultCardExitTracked = false;
+  let resultCardSuspendedForAuth = false;
   let postCloseAwaitingEngagement = false;
   let correctionStarting = false;
   let correctionError = '';
@@ -224,6 +225,12 @@
     track('result_card_shown', { rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
+  // Keep the result URL and restore the card when sign-up is cancelled or
+  // completed. The visitor should never lose the Elo they just asked to save.
+  $: if (resultCardSuspendedForAuth && !$authModalRequested && resultSummary) {
+    resultCardSuspendedForAuth = false;
+    showResultCard = true;
+  }
   $: upNext = resultSummary
     ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultLessonHref, boss: false, review: false }
     : describeNext(journey);
@@ -317,7 +324,10 @@
   function saveRatingResult() {
     countStep('rating_test_save_clicked');
     track('rating_test_save_clicked', { rating: resultRating, source: 'result_card' });
-    closeResultCard();
+    finishResultCardPath();
+    resultCardSuspendedForAuth = true;
+    showResultCard = false;
+    setAuthReturnPath(`${location.pathname}${location.search}`);
     showSignInModal('rating-save');
   }
 
