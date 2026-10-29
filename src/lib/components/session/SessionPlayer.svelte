@@ -18,6 +18,7 @@
   import type { PositionReview, ReviewPly } from '$lib/practice/review';
   import type { ExamPositionResult, ExamScore, SkillScore } from '$lib/exam';
   import { skillById } from '$lib/levels';
+  import { testableTiers } from '$lib/journey/rating';
   import type { SessionPosition } from './types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -531,6 +532,16 @@
     : '';
   $: sessionTotal = Math.max(total, positions.length);
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
+  // Rating tests: say which way the next position moved, so the adaptivity
+  // is visible. A miss at the bottom tier can't step down, which looked like
+  // "1000 Elo every round" with nothing adapting.
+  $: nextLevel = positions[index + 1] ? skillById(positions[index + 1].skillId)?.level ?? null : null;
+  $: autoNextText = isLast ? 'Calculating your result…'
+    : !nextLevel || !themeFound ? 'Next position…'
+      : nextLevel.id > themeFound.level.id ? `Next position: harder (${nextLevel.label} Elo)…`
+        : nextLevel.id < themeFound.level.id ? `Next position: easier (${nextLevel.label} Elo)…`
+          : !lastResult?.passed && nextLevel.id === testableTiers()[0]?.id ? 'Next position: already the easiest level…'
+            : 'Next position…';
 </script>
 
 <svelte:window on:keydown={onReviewKey} />
@@ -646,7 +657,7 @@
         {/if}
       </div>
       {#if ratingTest}
-        <p class="auto-next" aria-live="polite">{isLast ? 'Calculating your result…' : 'Next position…'}</p>
+        <p class="auto-next" aria-live="polite">{autoNextText}</p>
       {:else if review}
         <div class="review">
           <span class="review-title">Review the line</span>

@@ -161,7 +161,7 @@
     const learned = examplesLearned(skill);
     return { done: sum.done + learned.done, total: sum.total + learned.total };
   }, { done: 0, total: 0 });
-  $: libraryMastered = { done: allCourses.reduce((sum, skill) => sum + masteredPositions(skill), 0), total: allCourses.length * 3 };
+  $: libraryMastered = { done: allCourses.reduce((sum, skill) => sum + masteredPositions(skill), 0), total: allCourses.reduce((sum, skill) => sum + toMaster(skill), 0) };
   // Estimated endgame Elo from graded positions and challenges, falling back
   // to the onboarding rating as a first guess. Only trusted once both the
   // server results and the profile have loaded, so it never flashes a guess.
@@ -410,7 +410,8 @@
     return lesson ? data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`] : null;
   }
 
-  const masteredPositions = (skill: JourneySkill) => isMastered(skill) ? 3 : Math.min(3, skill.status.distinctSolved);
+  const toMaster = (skill: JourneySkill) => skill.status.toMaster ?? 3;
+  const masteredPositions = (skill: JourneySkill) => isMastered(skill) ? toMaster(skill) : Math.min(toMaster(skill), skill.status.distinctSolved);
   /** Learn examples across every lesson in the course: done / total. */
   function examplesLearned(skill: JourneySkill): { done: number; total: number } {
     let done = 0;
@@ -427,7 +428,7 @@
   // 3 Mastery Test positions the second. Labelled above, so no legend.
   const courseWidth = (skill: JourneySkill) => isMastered(skill)
     ? 100
-    : Math.round(50 * (examplesLearned(skill).done / Math.max(1, examplesLearned(skill).total)) + 50 * (masteredPositions(skill) / 3));
+    : Math.round(50 * (examplesLearned(skill).done / Math.max(1, examplesLearned(skill).total)) + 50 * (masteredPositions(skill) / toMaster(skill)));
   onMount(() => {
     readLocal();
     pathView = isPathView(location.search);
@@ -551,8 +552,8 @@
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
-              <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery <b>{masteredPositions(skill)}/3</b></span></span>
-              <span class="smooth-track" role="img" aria-label={`Examples ${learned.done} of ${learned.total}; Mastery Test ${masteredPositions(skill)} of 3`}><i class:complete={mastered} class="progress-fill" style:width={`${courseWidth(skill)}%`}></i></span>
+              <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery <b>{masteredPositions(skill)}/{toMaster(skill)}</b></span></span>
+              <span class="smooth-track" role="img" aria-label={`Examples ${learned.done} of ${learned.total}; Mastery Test ${masteredPositions(skill)} of ${toMaster(skill)}`}><i class:complete={mastered} class="progress-fill" style:width={`${courseWidth(skill)}%`}></i></span>
               <span class="card-action">{actionFor(skill)}</span>
             </span>
           </a>

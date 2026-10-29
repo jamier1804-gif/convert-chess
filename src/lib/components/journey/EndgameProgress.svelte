@@ -4,7 +4,7 @@
   // ladder (tiers they've fully mastered lit up), what they've completed,
   // the rating test, and the one next step.
   import Icon from '$lib/components/Icon.svelte';
-  import { ESTIMATE_FLOOR, type EndgameEstimate } from '$lib/journey/estimate';
+  import type { EndgameEstimate } from '$lib/journey/estimate';
   import { ratingLabel } from '$lib/journey/rating';
   import { track } from '$lib/analytics';
 
@@ -24,8 +24,10 @@
   // One segment per tier, 1000 to 2000+ (each tier's band is the 200 below it).
   const LADDER_TIERS = [1000, 1200, 1400, 1600, 1800, 2000];
   const LADDER_TICKS = [800, ...LADDER_TIERS];
+  // The bar starts at 800 (the first tier's band); a lower Elo sits at its left edge.
+  const LADDER_FLOOR = LADDER_TICKS[0];
   const LADDER_TOP = LADDER_TIERS.at(-1)!;
-  const pct = (elo: number) => Math.max(0, Math.min(100, ((elo - ESTIMATE_FLOOR) / (LADDER_TOP - ESTIMATE_FLOOR)) * 100));
+  const pct = (elo: number) => Math.max(0, Math.min(100, ((elo - LADDER_FLOOR) / (LADDER_TOP - LADDER_FLOOR)) * 100));
   $: markerPct = estimate ? pct(estimate.elo) : 0;
   const shortDate = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   // Plain words, and only when they help: how solid the number is, or when
@@ -68,7 +70,7 @@
     <div class="ladder" aria-hidden={!estimate}>
       <div class="track">
         {#each LADDER_TIERS as level, i (level)}
-          {@const fill = estimate && ready ? Math.max(0, Math.min(1, (estimate.elo - (ESTIMATE_FLOOR + i * 200)) / 200)) : 0}
+          {@const fill = estimate && ready ? Math.max(0, Math.min(1, (estimate.elo - (LADDER_FLOOR + i * 200)) / 200)) : 0}
           <span class="segment" class:cleared={clearedTiers.includes(level)} title={clearedTiers.includes(level) ? `${level} tier mastered` : undefined}><i style:width={`${Math.round(fill * 100)}%`}></i></span>
         {/each}
         {#if estimate && ready}

@@ -19,8 +19,13 @@ import type { PracticeThemeId } from '$lib/practice/themes';
 export const RATING_TEST_SIZE = 10;
 const LOGISTIC_SCALE = 200;
 const LN10 = Math.log(10);
-/** The bottom of the displayed range. Below the first tier says little. */
-export const RATING_MIN = 800;
+/**
+ * The bottom of the displayed range. It sits below the first tier's band
+ * (800–1000) so the bottom of the test still separates players: at 800,
+ * missing all ten basic mates, solving one, and solving two all showed 800,
+ * which looked fake. Now they show 600, about 750 and 800.
+ */
+export const RATING_MIN = 600;
 /** A rating can claim at most this much above the hardest position solved. */
 const SHOWN_MARGIN = 200;
 const GRID_MIN = 500;

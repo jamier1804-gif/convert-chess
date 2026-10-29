@@ -1,0 +1,44 @@
+// Skills whose Mastery Test is a fixed, user-supplied set of positions
+// (practice_positions rows seeded by scripts/drills/seed-mastery-positions.mjs).
+// For these skills a test deals every set position the player hasn't solved
+// yet, so a miss comes back in the next test, and the skill is mastered only
+// once the whole set is solved. Other skills keep the theme-pool test.
+
+const ids = (prefix: string, count: number): readonly string[] =>
+  Array.from({ length: count }, (_, i) => `mastery-${prefix}-${String(i + 1).padStart(2, '0')}`);
+// Sets where some of the supplied list was dropped keep the list's numbers.
+const numbered = (prefix: string, numbers: number[]): readonly string[] =>
+  numbers.map((n) => `mastery-${prefix}-${String(n).padStart(2, '0')}`);
+
+export const MASTERY_SETS: Readonly<Record<string, readonly string[]>> = {
+  lucena: ids('lucena', 30),
+  philidor: ids('philidor', 30),
+  square: ids('square', 12),
+  // From scripts/drills/mastery-positions.json (label-mastery-sets.mjs).
+  opposition: ids('opposition', 30),
+  'queen-mate': ids('queen-mate', 8),
+  'rook-mate': ids('rook-mate', 8),
+  'ladder-mates': ids('ladder-mates', 8),
+  'kp-draws': ids('kp-draws', 30),
+  'king-manoeuvres': ids('king-manoeuvres', 30),
+  'pawn-play': ids('pawn-play', 30),
+  'queen-vs-pawn': ids('queen-vs-pawn', 30),
+  'corresponding-squares': ids('corresponding-squares', 30),
+  'queen-vs-pawn-draws': numbered('queen-vs-pawn-draws', [1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]),
+  'bn-mate': ids('bn-mate', 10),
+  'queen-vs-rook': ids('queen-vs-rook', 10),
+  'passed-pawns': ids('passed-pawns', 30),
+  'pawn-race': ids('pawn-race', 30),
+  // Vančura (a-pawn, Seirawan's line) then short-side defence (Tarrasch 1906, Emms).
+  vancura: [
+    ...numbered('vancura-v', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]),
+    ...numbered('vancura-s', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15]),
+  ],
+};
+
+/** The set's ids not yet solved (passed) in `solvedIds`; the whole set once all are. */
+export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>): string[] {
+  const solved = new Set(solvedIds);
+  const remaining = set.filter((id) => !solved.has(id));
+  return remaining.length ? remaining : [...set];
+}

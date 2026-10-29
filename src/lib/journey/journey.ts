@@ -1,4 +1,5 @@
 import { LEVELS, type Level, type LevelId, type LevelSkill } from '$lib/levels';
+import { MASTERY_SETS } from './masterySets';
 import { skillStatus, type SkillEvidence, type SkillStatus } from './mastery';
 
 /**
@@ -106,6 +107,7 @@ function buildSkill(level: Level, skill: LevelSkill, inputs: JourneyInputs, star
     lessonStarted: lessons.some((lesson) => !lesson.done && lessonKey(lesson.courseId, lesson.lessonId) === startedKey),
     measurable: !!skill.examTheme,
     evidence: inputs.evidence.filter((item) => item.skillId === skill.id),
+    masterySet: MASTERY_SETS[skill.id],
   });
   const canOpen = (lesson: JourneyLesson) => inputs.canOpenLesson?.(lessonKey(lesson.courseId, lesson.lessonId)) ?? true;
   const open = lessons.find((lesson) => !lesson.done && canOpen(lesson)) ?? lessons.find((lesson) => !lesson.done) ?? lessons[0];

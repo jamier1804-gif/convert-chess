@@ -121,7 +121,7 @@
             <button type="button" on:click={() => dispatch('reviewclick', { index })} aria-label={`Review round ${index + 1}: ${result.name}`}>
               <span class="result-mark" aria-hidden="true">{result.passed ? '✓' : '×'}</span>
               <span class="result-name"><b>Round {index + 1}</b>{result.name}</span>
-              <small>{result.tier} Elo</small>
+              <small>{result.tier} level</small>
               <span class="review-arrow" aria-hidden="true">›</span>
             </button>
           </li>

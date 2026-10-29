@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { MASTERY_SETS } from '$lib/journey/masterySets';
   // Learn mode: walk the verified main line step by step. The defender's
   // replies (mainLine steps where mover === 'black') play automatically;
   // the player supplies every White (attacking) move. A wrong move gets a
@@ -522,7 +523,10 @@
     const response = await fetch('/api/journey/progress', { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) return;
     const body = await response.json() as { evidence?: { skillId: string; positionId: string; passed: boolean }[] };
-    skillMasterySolved = new Set((body.evidence ?? []).filter((item) => item.skillId === skillId && item.passed).map((item) => item.positionId)).size;
+    const set = MASTERY_SETS[skillId];
+    skillMasterySolved = new Set((body.evidence ?? [])
+      .filter((item) => item.skillId === skillId && item.passed && (!set || set.includes(item.positionId)))
+      .map((item) => item.positionId)).size;
   }
 
   async function continueStage() {
@@ -533,6 +537,8 @@
 
   // Where this lesson sits in the Endgame Journey, for the completion screen.
   $: journeySkill = skillForLesson(courseId, line?.sequenceId ?? lineId);
+  // Positions to solve for mastery: a fixed set's size, else the rule's 3.
+  $: skillMasteryTotal = (journeySkill && MASTERY_SETS[journeySkill.skill.id]?.length) || 3;
   $: journeyLessonIndex = journeySkill
     ? Math.max(0, journeySkill.skill.lessons.findIndex((ref) => ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)))
     : 0;
@@ -1254,7 +1260,7 @@
               <span class="mode-icon"><Icon name="book" size={22} /></span><span><strong>Learn</strong><small>Discover the technique</small></span><b>{courseExamples.done}/{courseExamples.total}</b>
             </div>
             <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
-              <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Test yourself first</small></span><b>{Math.min(3, skillMasterySolved)}/3</b>
+              <span class="mode-icon"><Icon name="target" size={22} /></span><span><strong>Mastery Test</strong><small>Test yourself first</small></span><b>{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b>
             </a>
           </div>
         {/if}

@@ -1,0 +1,3402 @@
+[
+  {
+    "set": "opposition",
+    "n": 1,
+    "fen": "8/3p1p2/8/4P3/3K4/6k1/8/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 2,
+    "fen": "8/3p1p2/8/4P3/5k2/2K5/8/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 3,
+    "fen": "8/3p1p2/8/4P3/3K4/5k2/8/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 4,
+    "fen": "8/3p1p2/8/4P3/8/3K4/6k1/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 5,
+    "fen": "8/3p1p2/8/4P3/8/8/2K5/6k1 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 6,
+    "fen": "8/3p1p2/8/4P3/8/8/5k2/2K5 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 7,
+    "fen": "8/3p1p2/8/4P3/8/5k2/3K4/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 8,
+    "fen": "8/3p1p2/8/4P3/5k2/3K4/8/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 9,
+    "fen": "8/3p1p2/8/4Pk2/3K4/8/8/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 10,
+    "fen": "8/8/8/4p1p1/8/5P2/6K1/3k4 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 11,
+    "fen": "8/8/8/4p1p1/8/5P2/3k4/7K w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 12,
+    "fen": "8/8/8/4p1p1/8/3k1P2/7K/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 13,
+    "fen": "8/8/8/4p1p1/8/4kP1K/8/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 14,
+    "fen": "8/8/8/4p1p1/8/5PK1/4k3/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 15,
+    "fen": "8/8/8/4p1p1/8/5P2/6K1/4k3 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 16,
+    "fen": "8/5k2/8/8/6pP/6P1/4K3/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 17,
+    "fen": "8/8/4k3/8/6pP/3K2P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 18,
+    "fen": "8/8/8/4k3/K5pP/6P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 19,
+    "fen": "8/8/8/K7/4k1pP/6P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 20,
+    "fen": "8/8/K7/4k3/6pP/6P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 21,
+    "fen": "8/K7/4k3/8/6pP/6P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 22,
+    "fen": "8/1K2k3/8/8/6pP/6P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 23,
+    "fen": "8/3k4/1K6/8/6pP/6P1/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 24,
+    "fen": "8/8/8/3k4/Pp3K2/1P6/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 25,
+    "fen": "8/8/8/8/Pp1k2K1/1P6/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 26,
+    "fen": "8/8/k7/8/1K6/1P6/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 27,
+    "fen": "8/8/2k5/8/3K4/8/2P5/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 28,
+    "fen": "8/2k5/8/3K4/8/8/2P5/8 w - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 29,
+    "fen": "2k5/8/2PK4/8/8/8/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "opposition",
+    "n": 30,
+    "fen": "4k3/8/3KP3/8/8/8/8/8 b - - 0 1",
+    "theme": "opposition",
+    "lesson_slug": "opposition-white-to-move",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 1,
+    "fen": "8/8/8/8/2p5/3K2Pk/7P/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 2,
+    "fen": "8/8/8/8/2pK2k1/6P1/7P/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 3,
+    "fen": "8/8/8/7k/2pK3P/6P1/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 4,
+    "fen": "8/8/8/8/2p3kP/4K1P1/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 5,
+    "fen": "8/8/8/7k/2p1K2P/6P1/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 6,
+    "fen": "8/8/7k/8/2p2K1P/6P1/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 7,
+    "fen": "8/8/6k1/8/2p2KPP/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 8,
+    "fen": "8/8/7k/7P/2p2KP1/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 9,
+    "fen": "8/8/8/6kP/2p3P1/5K2/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 10,
+    "fen": "8/8/7k/7P/2p1K1P1/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 11,
+    "fen": "8/7k/8/7P/2p2KP1/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 12,
+    "fen": "8/6k1/8/6PP/2p2K2/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 13,
+    "fen": "8/8/5kP1/7P/2p2K2/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 14,
+    "fen": "8/6k1/6P1/7P/2p1K3/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 15,
+    "fen": "8/8/5kP1/7P/2p5/5K2/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 16,
+    "fen": "8/6k1/6P1/7P/2p2K2/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 17,
+    "fen": "8/6k1/6P1/6KP/8/2p5/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 18,
+    "fen": "6k1/8/6PP/6K1/8/2p5/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 19,
+    "fen": "6k1/8/5KPP/8/8/8/2p5/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 20,
+    "fen": "7k/7P/5KP1/8/8/8/2p5/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 21,
+    "fen": "8/6Pk/5K2/8/8/8/2p5/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 22,
+    "fen": "8/8/2k5/P7/1PKp4/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 23,
+    "fen": "8/1k6/8/PP6/2Kp4/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 24,
+    "fen": "8/8/kP6/P7/2Kp4/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 25,
+    "fen": "8/1k6/1P6/P7/1K1p4/8/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 26,
+    "fen": "8/1k6/1P6/PK6/8/3p4/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 27,
+    "fen": "1k6/8/PP6/1K6/8/3p4/8/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 28,
+    "fen": "1k6/8/PPK5/8/8/8/3p4/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 29,
+    "fen": "k7/P7/1PK5/8/8/8/3p4/8 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "passed-pawns",
+    "n": 30,
+    "fen": "k7/P1K5/1P6/8/8/8/8/3q4 w - - 0 1",
+    "theme": "passed-pawn",
+    "lesson_slug": "promoting-passed-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 1,
+    "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 2,
+    "fen": "8/6K1/k1P5/8/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 3,
+    "fen": "8/8/1kP2K2/8/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 4,
+    "fen": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 5,
+    "fen": "8/8/1kPK4/8/8/8/7p/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 6,
+    "fen": "8/1kP5/3K4/8/8/8/7p/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 7,
+    "fen": "8/6K1/1kP5/7p/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 8,
+    "fen": "8/8/k1P2K2/8/8/7p/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 9,
+    "fen": "8/8/k1P1K3/8/8/8/7p/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 10,
+    "fen": "8/8/2k5/4K3/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 11,
+    "fen": "8/6p1/k1P2p1p/7K/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 12,
+    "fen": "8/6p1/1kP2pKp/8/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 13,
+    "fen": "8/6K1/1kP2p2/7p/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 14,
+    "fen": "8/6p1/k1P2pK1/7p/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 15,
+    "fen": "8/6K1/k1P2p2/8/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 16,
+    "fen": "8/6p1/k1P3Kp/5p2/8/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 17,
+    "fen": "8/6K1/k1P4p/8/5p2/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 18,
+    "fen": "8/8/k1P2K1p/8/8/5p2/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 19,
+    "fen": "8/4K3/k1P4p/8/8/8/5p2/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 20,
+    "fen": "8/2P1K3/k6p/8/8/8/8/5q2 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 21,
+    "fen": "8/2p5/8/7K/4k3/8/P7/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 22,
+    "fen": "8/2p5/8/8/6K1/3k4/P7/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 23,
+    "fen": "8/8/8/2p2K2/8/3k4/P7/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 24,
+    "fen": "8/8/8/2p2K2/P1k5/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 25,
+    "fen": "8/8/8/2p5/Pk2K3/8/8/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 26,
+    "fen": "8/8/5p2/8/4P1P1/8/5k1K/8 w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 27,
+    "fen": "8/8/5p2/8/4P1P1/8/8/5k1K w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 28,
+    "fen": "8/8/8/4p3/6P1/8/8/5k1K w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 29,
+    "fen": "8/8/8/6P1/4p3/8/8/5k1K w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-race",
+    "n": 30,
+    "fen": "8/8/6P1/8/8/4p3/8/5k1K w - - 0 1",
+    "theme": "pawn-race",
+    "lesson_slug": "pawn-race-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 1,
+    "fen": "R7/6k1/P4r2/8/2K5/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 2,
+    "fen": "R7/6k1/P4r2/1K6/8/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 3,
+    "fen": "R7/6k1/P1K2r2/8/8/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 4,
+    "fen": "R7/6k1/P4r2/3K4/8/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 5,
+    "fen": "R7/6k1/P3Kr2/8/8/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 6,
+    "fen": "R7/6k1/P4r2/4K3/8/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 7,
+    "fen": "R7/6k1/Pr6/4K3/8/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 8,
+    "fen": "R7/6k1/Pr6/3K4/8/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 9,
+    "fen": "R7/6k1/P4r2/3K4/8/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 10,
+    "fen": "R7/6k1/P4r2/8/3K4/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 11,
+    "fen": "R7/6k1/Pr6/8/3K4/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 12,
+    "fen": "R7/6k1/Pr6/2K5/8/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 13,
+    "fen": "R7/6k1/P4r2/2K5/8/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 14,
+    "fen": "8/R5k1/P4r2/2K5/8/8/8/8 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-v",
+    "n": 15,
+    "fen": "8/R7/P4rk1/2K5/8/8/8/8 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 1,
+    "fen": "4K3/4P1k1/8/8/8/8/r7/5R2 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 2,
+    "fen": "r3K3/4P1k1/8/8/8/8/8/5R2 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 3,
+    "fen": "r7/3KP1k1/8/8/8/8/8/5R2 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 4,
+    "fen": "8/r2KP1k1/8/8/8/8/8/5R2 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 5,
+    "fen": "8/r3P1k1/3K4/8/8/8/8/5R2 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 6,
+    "fen": "8/4P1k1/r2K4/8/8/8/8/5R2 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 7,
+    "fen": "8/4P1k1/r7/3K4/8/8/8/5R2 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 8,
+    "fen": "5k2/R7/8/5PK1/8/8/8/1r6 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 9,
+    "fen": "5k2/R7/6K1/5P2/8/8/8/1r6 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 10,
+    "fen": "5k2/R7/6K1/5P2/8/8/8/5r2 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 11,
+    "fen": "5k2/R7/5K2/5P2/8/8/8/5r2 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 12,
+    "fen": "6k1/R7/5K2/5P2/8/8/8/5r2 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 14,
+    "fen": "R7/7k/5K2/5P2/8/8/8/5r2 w - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "vancura-s",
+    "n": 15,
+    "fen": "5R2/7k/5K2/5P2/8/8/8/5r2 b - - 0 1",
+    "theme": "vancura",
+    "lesson_slug": "vancura-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 1,
+    "fen": "7k/8/8/3K4/8/8/8/q7 b - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 2,
+    "fen": "8/8/2k5/5Q2/8/8/8/K7 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 3,
+    "fen": "8/2k5/5Q2/8/8/8/8/K7 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 4,
+    "fen": "2k5/8/3Q4/8/8/8/8/K7 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 5,
+    "fen": "k7/3Q4/8/8/8/8/8/K7 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 6,
+    "fen": "k7/3Q4/8/8/8/2K5/8/8 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 7,
+    "fen": "k7/3Q4/8/3K4/8/8/8/8 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-mate",
+    "n": 8,
+    "fen": "1k6/3Q4/2K5/8/8/8/8/8 w - - 0 1",
+    "theme": "queen-mate",
+    "lesson_slug": "queen-shrink-the-box",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 1,
+    "fen": "5k2/7R/8/8/8/8/8/4K3 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 2,
+    "fen": "6k1/7R/8/8/8/8/4K3/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 3,
+    "fen": "5k2/R7/8/8/8/8/4K3/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 4,
+    "fen": "4k3/R7/8/8/8/4K3/8/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 5,
+    "fen": "3k4/R7/8/8/4K3/8/8/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 6,
+    "fen": "2k5/R7/8/3K4/8/8/8/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 7,
+    "fen": "1k6/6R1/3K4/8/8/8/8/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "rook-mate",
+    "n": 8,
+    "fen": "k7/6R1/2K5/8/8/8/8/8 w - - 0 1",
+    "theme": "rook-mate",
+    "lesson_slug": "rook-build-the-barrier",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 1,
+    "fen": "8/8/8/1p6/1k6/8/8/1K6 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 2,
+    "fen": "8/8/8/1p6/2k5/8/1K6/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 3,
+    "fen": "8/8/8/8/1pk5/8/2K5/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 4,
+    "fen": "8/8/8/8/3pk3/8/4K3/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 5,
+    "fen": "8/8/8/8/4k3/3p4/3K4/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 6,
+    "fen": "8/8/8/8/8/3pk3/8/3K4 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 7,
+    "fen": "8/8/8/8/8/4k3/3p4/4K3 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 8,
+    "fen": "2k5/8/8/8/1PK5/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 9,
+    "fen": "1k6/8/8/2K5/1P6/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 10,
+    "fen": "1k6/8/8/1K6/1P6/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 11,
+    "fen": "8/8/K7/8/8/3k4/P7/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 12,
+    "fen": "8/8/K7/8/P1k5/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 13,
+    "fen": "8/8/K7/P7/2k5/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": true
+  },
+  {
+    "set": "kp-draws",
+    "n": 14,
+    "fen": "8/K7/2k5/P7/8/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 15,
+    "fen": "K7/2k5/8/P7/8/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 16,
+    "fen": "K1k5/8/P7/8/8/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 17,
+    "fen": "K7/P1k5/8/8/8/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 18,
+    "fen": "2k5/8/2K5/2P5/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 19,
+    "fen": "2k5/8/2K5/2P5/8/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 20,
+    "fen": "3k4/8/3K4/2P5/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 21,
+    "fen": "2k5/8/2PK4/8/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 22,
+    "fen": "8/1kP5/3K4/8/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 23,
+    "fen": "6k1/8/6K1/6P1/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 24,
+    "fen": "8/7k/5K2/6P1/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 25,
+    "fen": "7k/5K2/8/6P1/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 26,
+    "fen": "3k4/8/3KP3/8/8/8/8/8 b - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 27,
+    "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 28,
+    "fen": "8/4Pk2/3K4/8/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 29,
+    "fen": "4k3/8/5K2/4P3/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "kp-draws",
+    "n": 30,
+    "fen": "3k4/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    "theme": "kp-draw",
+    "lesson_slug": "pawn-draws-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 1,
+    "fen": "5k2/8/8/8/8/2P5/8/3K4 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 2,
+    "fen": "5k2/8/8/8/8/2P5/2K5/8 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 3,
+    "fen": "8/4k3/8/8/8/2P5/2K5/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 4,
+    "fen": "8/4k3/8/8/8/1KP5/8/8 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 5,
+    "fen": "8/8/3k4/8/8/1KP5/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 6,
+    "fen": "8/8/3k4/8/1K6/2P5/8/8 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 7,
+    "fen": "8/8/2k5/8/1K6/2P5/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 8,
+    "fen": "8/8/2k5/8/2K5/2P5/8/8 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 9,
+    "fen": "8/8/3k4/8/2K5/2P5/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 10,
+    "fen": "8/8/1k6/8/2K5/2P5/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 11,
+    "fen": "8/p4K2/P7/8/8/8/1k6/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 12,
+    "fen": "8/p7/P3K3/8/8/2k5/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 13,
+    "fen": "8/p7/P7/3K4/8/3k4/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 14,
+    "fen": "8/p7/P1K5/8/4k3/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 15,
+    "fen": "8/pK6/P7/3k4/8/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 16,
+    "fen": "8/1p6/8/8/8/8/1P6/K6k w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 17,
+    "fen": "8/1p6/8/8/8/8/1P4k1/1K6 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 18,
+    "fen": "8/1p6/8/8/8/5k2/1PK5/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 19,
+    "fen": "8/1p6/8/8/5k2/3K4/1P6/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 20,
+    "fen": "8/1p6/8/5k2/3K4/8/1P6/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 21,
+    "fen": "8/1p1k4/1P6/2PK4/8/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 22,
+    "fen": "8/1p6/1Pk5/2P1K3/8/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 23,
+    "fen": "8/1p1k4/1P6/2P5/3K4/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 24,
+    "fen": "2k5/1p6/1P6/2PK4/8/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 25,
+    "fen": "3k4/1p6/1P2K3/2P5/8/8/8/8 w - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 26,
+    "fen": "8/8/8/8/4k2p/5p1P/8/5K2 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 27,
+    "fen": "8/8/8/5k2/7p/5p1P/8/6K1 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 28,
+    "fen": "8/8/8/4k3/7p/5p1P/8/5K2 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 29,
+    "fen": "8/8/8/8/4k2p/5p1P/5K2/8 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "king-manoeuvres",
+    "n": 30,
+    "fen": "8/8/8/8/5k1p/5p1P/8/5K2 b - - 0 1",
+    "theme": "king-manoeuvre",
+    "lesson_slug": "outflank-round-1",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 1,
+    "fen": "8/4k1pp/8/4KPPP/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 2,
+    "fen": "8/4k1p1/6Pp/4KP1P/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 3,
+    "fen": "8/6p1/5kPp/3K1P1P/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 4,
+    "fen": "8/4k1p1/6Pp/5P1P/4K3/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 5,
+    "fen": "5k2/6p1/6Pp/4KP1P/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 6,
+    "fen": "4k3/6p1/4K1Pp/5P1P/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 7,
+    "fen": "5k2/6p1/3K2Pp/5P1P/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 8,
+    "fen": "8/8/8/8/2p5/3K2Pk/7P/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 9,
+    "fen": "8/8/8/7k/2p1K2P/6P1/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 10,
+    "fen": "8/8/7k/8/2p2K1P/6P1/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 11,
+    "fen": "8/8/6k1/8/2p2KPP/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 12,
+    "fen": "8/8/7k/7P/2p1K1P1/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 13,
+    "fen": "8/6k1/8/6PP/2p2K2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 14,
+    "fen": "8/6k1/6P1/7P/2p2K2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 15,
+    "fen": "7k/7P/5KP1/8/8/8/2p5/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 16,
+    "fen": "8/8/3k4/2p2p2/P1K2P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 17,
+    "fen": "8/8/2k5/P1p2p2/2K2P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 18,
+    "fen": "8/8/Pk6/2p2p2/2K2P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 19,
+    "fen": "8/k7/8/2p2p2/2K2P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 20,
+    "fen": "8/1k6/8/2K2p2/5P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 21,
+    "fen": "2k5/8/3K4/5p2/5P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 22,
+    "fen": "3k4/8/4K3/5p2/5P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 23,
+    "fen": "8/4k3/8/5K2/5P2/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 24,
+    "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 25,
+    "fen": "8/6K1/k1P5/8/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 26,
+    "fen": "8/8/1kP2K2/8/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 27,
+    "fen": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 28,
+    "fen": "8/8/1kPK4/8/8/8/7p/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 29,
+    "fen": "8/1kP5/3K4/8/8/8/7p/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "pawn-play",
+    "n": 30,
+    "fen": "8/8/2k5/4K3/7p/8/8/8 w - - 0 1",
+    "theme": "pawn-majority",
+    "lesson_slug": "outside-passer-1",
+    "side_to_play": "white",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 1,
+    "fen": "3Q4/1K6/8/8/8/8/3kp3/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 2,
+    "fen": "3Q4/1K6/8/8/8/4k3/4p3/8 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 3,
+    "fen": "8/1K6/8/8/7Q/4k3/4p3/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 4,
+    "fen": "8/1K6/8/8/7Q/8/3kp3/8 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 5,
+    "fen": "8/1K6/8/8/3Q4/8/3kp3/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 6,
+    "fen": "8/1K6/8/8/3Q4/8/2k1p3/8 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 7,
+    "fen": "8/1K6/8/8/8/4Q3/2k1p3/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 8,
+    "fen": "8/1K6/8/8/8/4Q3/4p3/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 9,
+    "fen": "8/1K6/8/8/8/3Q4/4p3/3k4 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 10,
+    "fen": "8/1K6/8/8/8/3Q4/4p3/4k3 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 11,
+    "fen": "8/8/2K5/8/8/3Q4/4p3/4k3 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 12,
+    "fen": "8/8/2K5/8/8/3Q4/4pk2/8 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 13,
+    "fen": "8/8/2K5/8/8/8/3Qpk2/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 14,
+    "fen": "8/8/2K5/8/8/8/3Qp3/5k2 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 15,
+    "fen": "8/8/2K5/8/5Q2/8/4p3/5k2 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 16,
+    "fen": "8/8/2K5/8/5Q2/8/4p3/6k1 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 17,
+    "fen": "8/8/2K5/8/8/4Q3/4p3/6k1 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 18,
+    "fen": "8/8/2K5/8/8/4Q3/4p3/5k2 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 19,
+    "fen": "8/8/2K5/8/8/5Q2/4p3/5k2 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 20,
+    "fen": "8/8/2K5/8/8/5Q2/4p3/4k3 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 21,
+    "fen": "8/8/8/3K4/8/5Q2/4p3/4k3 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 22,
+    "fen": "8/8/8/3K4/8/5Q2/3kp3/8 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 23,
+    "fen": "8/8/8/3K4/8/8/3kpQ2/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 24,
+    "fen": "8/8/8/3K4/8/8/4pQ2/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 25,
+    "fen": "8/8/8/3K4/3Q4/8/4p3/3k4 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 26,
+    "fen": "8/8/8/3K4/3Q4/8/2k1p3/8 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 27,
+    "fen": "8/8/8/3K4/8/4Q3/2k1p3/8 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 28,
+    "fen": "8/8/8/3K4/8/4Q3/4p3/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 29,
+    "fen": "8/8/8/3K4/8/3Q4/4p3/3k4 b - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn",
+    "n": 30,
+    "fen": "8/8/8/3K4/8/3Q4/4p3/4k3 w - - 0 1",
+    "theme": "queen-vs-pawn",
+    "lesson_slug": "queen-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 1,
+    "fen": "8/8/8/8/2p2k2/3P4/2P5/4K3 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 2,
+    "fen": "8/8/8/8/2p5/3P1k2/2P5/4K3 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": true
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 3,
+    "fen": "8/8/8/8/2p5/3P1k2/2P5/3K4 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 4,
+    "fen": "8/8/8/8/2p5/3Pk3/2P5/3K4 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 5,
+    "fen": "8/8/8/8/2p5/3Pk3/2P5/2K5 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 6,
+    "fen": "8/8/8/8/2pk4/3P4/2P5/2K5 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 7,
+    "fen": "8/8/8/8/2pk4/3P4/2P5/1K6 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 8,
+    "fen": "8/8/8/2k5/2p5/3P4/2P5/1K6 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 9,
+    "fen": "8/8/8/2k5/2p5/3P4/2P5/K7 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 10,
+    "fen": "8/8/8/1k6/2p5/3P4/2P5/K7 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 11,
+    "fen": "8/8/8/1k6/2p5/3P4/K1P5/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 12,
+    "fen": "8/8/8/8/1kp5/3P4/K1P5/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 13,
+    "fen": "8/8/8/8/1kpP4/8/K1P5/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 14,
+    "fen": "8/8/8/8/2kP4/8/K1P5/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": true
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 15,
+    "fen": "8/8/8/3P4/2k5/8/K1P5/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": true
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 16,
+    "fen": "8/8/8/1p6/1P6/3P1k2/3K4/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 17,
+    "fen": "8/8/8/1p6/1P6/3P1k2/2K5/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 18,
+    "fen": "8/8/8/1p6/1P3k2/3P4/2K5/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 19,
+    "fen": "8/8/8/1p6/1P3k2/1K1P4/8/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 20,
+    "fen": "8/8/8/1p6/1P6/1K1P1k2/8/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 21,
+    "fen": "8/8/8/1p6/1P6/3P1k2/1K6/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 22,
+    "fen": "8/8/8/1p6/1P3k2/3P4/1K6/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 23,
+    "fen": "8/8/8/1p6/1P3k2/3P4/2K5/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 24,
+    "fen": "8/8/8/1p6/1P6/3P1k2/2K5/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 25,
+    "fen": "8/8/8/1p6/1P6/3P1k2/3K4/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 26,
+    "fen": "8/8/8/1p6/1P3k2/3P4/3K4/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 27,
+    "fen": "8/8/8/1p6/1P3k2/3P4/4K3/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 28,
+    "fen": "8/8/8/1p3k2/1P6/3P4/4K3/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 29,
+    "fen": "8/8/8/1p3k2/1P6/3PK3/8/8 b - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "corresponding-squares",
+    "n": 30,
+    "fen": "8/8/8/1p2k3/1P6/3PK3/8/8 w - - 0 1",
+    "theme": "corresponding-squares",
+    "lesson_slug": "corresponding-squares-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 1,
+    "fen": "3Q4/1K6/8/8/8/8/pk6/8 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 2,
+    "fen": "8/1K6/8/8/3Q4/8/pk6/8 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 4,
+    "fen": "8/1K6/8/8/8/Q7/p1k5/8 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 5,
+    "fen": "8/1K6/8/8/8/1Q6/p7/1k6 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 6,
+    "fen": "3Q4/8/8/8/4K3/8/1kp5/8 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 7,
+    "fen": "8/8/1Q6/8/4K3/8/1kp5/8 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 9,
+    "fen": "8/8/8/8/1Q2K3/8/2p5/1k6 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 10,
+    "fen": "8/8/8/8/4K3/2Q5/2p5/k7 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 11,
+    "fen": "8/8/8/8/4K3/1Q6/2p5/1k6 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 12,
+    "fen": "8/8/8/3K4/8/1Q6/2p5/1k6 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 13,
+    "fen": "8/8/8/3K4/8/4Q3/2p5/k7 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 14,
+    "fen": "8/8/8/3K4/4Q3/8/2p5/1k6 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 15,
+    "fen": "8/8/8/3K4/8/8/1kp1Q3/8 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "black",
+    "expected_result": "draw",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 16,
+    "fen": "3Q4/8/8/3K4/8/8/pk6/8 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 17,
+    "fen": "8/8/5Q2/3K4/8/8/pk6/8 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 18,
+    "fen": "8/8/5Q2/3K4/8/8/p7/1k6 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 19,
+    "fen": "8/8/8/3K4/8/8/pk6/5Q2 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 20,
+    "fen": "8/8/8/3K4/8/8/p3Q3/1k6 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 21,
+    "fen": "8/8/8/8/2K5/8/p3Q3/1k6 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 22,
+    "fen": "8/8/8/8/6K1/6Q1/2p5/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 23,
+    "fen": "8/8/8/8/6K1/1Q6/2pk4/8 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 24,
+    "fen": "8/8/8/8/6K1/8/1Qp5/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 25,
+    "fen": "8/8/8/8/8/5K2/1Qpk4/8 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 26,
+    "fen": "8/8/8/8/8/8/1Qp2K2/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 27,
+    "fen": "8/8/8/8/3Q4/8/2p2K2/2k5 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 28,
+    "fen": "8/8/8/8/1Q6/8/2p2K2/2k5 b - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-pawn-draws",
+    "n": 29,
+    "fen": "8/8/8/8/1Q6/8/2p2K2/3k4 w - - 0 1",
+    "theme": "queen-vs-pawn-draw",
+    "lesson_slug": "queen-rook-pawn-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 1,
+    "fen": "7k/8/5K2/4N3/8/3B4/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 2,
+    "fen": "6k1/5N2/5K2/8/8/3B4/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 3,
+    "fen": "3k4/7B/5K2/4N3/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 4,
+    "fen": "8/2k4B/4K3/4N3/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 5,
+    "fen": "8/1k1N3B/4K3/8/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 6,
+    "fen": "3k4/3N4/3K4/7B/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 7,
+    "fen": "1k6/1N6/1K2B3/8/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 8,
+    "fen": "k7/8/1K2B3/2N5/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 9,
+    "fen": "1k6/3B4/1K6/2N5/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "bn-mate",
+    "n": 10,
+    "fen": "k7/3B4/NK6/8/8/8/8/8 w - - 0 1",
+    "theme": "bn-mate",
+    "lesson_slug": "bn-mate-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 1,
+    "fen": "3k4/5Q2/1r6/3K4/8/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 2,
+    "fen": "8/3k4/1r6/3K4/5Q2/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 3,
+    "fen": "8/2k5/1r6/3K4/Q7/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 4,
+    "fen": "8/Qrk5/8/3K4/8/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 5,
+    "fen": "1k6/1r6/8/2QK4/8/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 6,
+    "fen": "1k6/1r6/3K4/8/1Q6/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 7,
+    "fen": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 8,
+    "fen": "7Q/k7/2K5/8/8/8/8/1r6 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 9,
+    "fen": "1k6/2r5/Q1K5/8/8/8/8/8 w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "queen-vs-rook",
+    "n": 10,
+    "fen": "8/8/8/8/6K1/6Q1/7r/7k w - - 0 1",
+    "theme": "queen-vs-rook",
+    "lesson_slug": "qvr-1",
+    "side_to_play": "white",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 1,
+    "fen": "1r5k/q7/4K3/8/8/8/8/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 2,
+    "fen": "7k/q7/1r6/3K4/8/8/8/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 3,
+    "fen": "7k/8/1r6/q7/3K4/8/8/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 4,
+    "fen": "7k/8/8/q7/1r6/2K5/8/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 5,
+    "fen": "7k/8/8/8/1r6/q7/2K5/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 6,
+    "fen": "7k/8/8/8/8/q7/1r6/2K5 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 7,
+    "fen": "1r5k/r7/4K3/8/8/8/8/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  },
+  {
+    "set": "ladder-mates",
+    "n": 8,
+    "fen": "7k/8/1r6/r7/2K5/8/8/8 b - - 0 1",
+    "theme": "ladder-mate",
+    "lesson_slug": "two-rook-ladder",
+    "side_to_play": "black",
+    "expected_result": "win",
+    "flipped": false
+  }
+]

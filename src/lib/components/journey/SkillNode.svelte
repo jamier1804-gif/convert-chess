@@ -19,15 +19,18 @@
 
   $: state = skill.status.state;
   $: stateLabel = SKILL_STATE_LABEL[state];
-  $: solved = Math.min(skill.status.distinctSolved, MASTERY_RULES.distinctPositionsToMaster);
+  $: toMaster = skill.status.toMaster ?? MASTERY_RULES.distinctPositionsToMaster;
+  $: solved = Math.min(skill.status.distinctSolved, toMaster);
   $: lessonComplete = skill.status.lessonsTotal > 0 && skill.status.lessonsDone >= skill.status.lessonsTotal;
-  $: completedSegments = state === 'mastered' || state === 'needs_review' ? 4 : (lessonComplete ? 1 : 0) + solved;
+  // Four segments: the lesson, then three for the Mastery Test, filled in
+  // proportion however many positions it takes.
+  $: completedSegments = state === 'mastered' || state === 'needs_review' ? 4 : (lessonComplete ? 1 : 0) + Math.floor((3 * solved) / toMaster);
   $: actionLabel = state === 'mastered'
     ? 'Review'
     : state === 'needs_review'
       ? 'Review'
       : lessonComplete && skill.status.measurable
-        ? `Mastery ${solved}/${MASTERY_RULES.distinctPositionsToMaster}`
+        ? `Mastery ${solved}/${toMaster}`
         : skill.status.lessonsDone > 0
           ? 'Continue'
           : cue;

@@ -22,7 +22,14 @@ describe('rating model', () => {
 
   it('sits at the bottom of the ladder when nothing is solved', () => {
     const { rating } = rateTest(['queen-mate', 'rook-mate', 'ladder-mates'].map((skillId) => ({ skillId, passed: false })), prior);
-    expect(rating).toBe(800);
+    expect(rating).toBe(600);
+  });
+
+  it('tells apart zero, one and two solved at the bottom tier', () => {
+    const run = (solved: number) => rateTest(Array.from({ length: 10 }, (_, i) => ({ skillId: 'rook-mate', passed: i < solved })), TEST_PRIOR).rating;
+    const [none, one, two] = [run(0), run(1), run(2)];
+    expect(none).toBeLessThan(one);
+    expect(one).toBeLessThan(two);
   });
 
   it('gets more certain with more results', () => {

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MASTERY_SETS } from './masterySets';
 import { LEVELS, levelsWithContent, topContentLevel } from '$lib/levels';
 import { buildJourney, journeyTotals, lessonKey, type ExamRecord, type JourneyInputs } from './journey';
 import { skillStatus, type SkillEvidence } from './mastery';
@@ -118,7 +119,11 @@ describe('buildJourney', () => {
   });
 
   it('clears a chapter once every skill in it is mastered, and moves on', () => {
-    const mastered = ['queen-mate', 'rook-mate', 'ladder-mates'].flatMap((id, s) => [1, 2, 3].map((n) => attempt(id, `${id}-${n}`, true, s * 3 + n)));
+    // A skill with a fixed Mastery Test set is mastered by solving all of it;
+    // one without, by any three distinct positions.
+    const solveAll = (id: string, s: number) => (MASTERY_SETS[id] ?? [1, 2, 3].map((n) => `${id}-${n}`))
+      .map((positionId, n) => attempt(id, positionId, true, s * 40 + n));
+    const mastered = ['queen-mate', 'rook-mate', 'ladder-mates'].flatMap(solveAll);
     const journey = buildJourney(inputs({ completedLessons: new Set(allLessonKeys(1000)), evidence: mastered }));
     expect(journey.chapters.find((c) => c.level.id === 1000)!.cleared).toBe(true);
     expect(journey.next).toMatchObject({ kind: 'lesson', levelId: 1200 });
@@ -183,12 +188,24 @@ describe('buildJourney', () => {
     expect(journey.next).toMatchObject({ kind: 'prove', skillId: 'queen-mate' });
   });
 
-  it('puts a skill needing review ahead of new lessons', () => {
+  it('keeps a fixed-set skill mastered when later attempts slip', () => {
+    // Every skill now has a fixed Mastery Test set, mastered by solving all of
+    // it; recent form (needs review) only applies without one (see skillStatus).
+    const set = MASTERY_SETS['ladder-mates'];
     const evidence = [
-      ...['a', 'b', 'c'].map((id, i) => attempt('opposition', id, true, i)),
-      ...['d', 'e', 'f'].map((id, i) => attempt('opposition', id, false, 10 + i)),
+      ...set.map((id, i) => attempt('ladder-mates', id, true, i)),
+      ...set.slice(0, 5).map((id, i) => attempt('ladder-mates', id, false, 20 + i)),
     ];
-    const journey = buildJourney(inputs({ focusLevel: 1200, evidence }));
-    expect(journey.next).toMatchObject({ kind: 'review', skillId: 'opposition', href: '/courses/pawn-endgame-fundamentals/opposition-white-to-move/learn' });
+    const skill = buildJourney(inputs({ evidence })).chapters.flatMap((c) => c.skills).find((s) => s.id === 'ladder-mates')!;
+    expect(skill.status.state).toBe('mastered');
+  });
+
+  it('masters a skill with a fixed set only once the whole set is solved', () => {
+    const set = MASTERY_SETS.opposition;
+    const skill = (evidence: SkillEvidence[]) => buildJourney(inputs({ evidence })).chapters
+      .flatMap((c) => c.skills).find((s) => s.id === 'opposition')!.status;
+    expect(skill(set.slice(0, 3).map((id, i) => attempt('opposition', id, true, i))).state).not.toBe('mastered');
+    const all = skill(set.map((id, i) => attempt('opposition', id, true, i)));
+    expect(all).toMatchObject({ state: 'mastered', distinctSolved: set.length, toMaster: set.length });
   });
 });

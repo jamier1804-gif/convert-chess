@@ -130,6 +130,10 @@
   // so the two screens can never disagree.
   $: summary = summarizeRatingTest({ positions, results, rating });
   $: recommendedTier = summary.recommendedTier;
+  // Tiers are named for the top of their band, so an 800 result's first
+  // course is "1000": say it's the goal rather than show two numbers that clash.
+  $: lessonLevel = recommendedSkill ? skillById(recommendedSkill.id)?.level ?? recommendedTier : recommendedTier;
+  $: lessonTag = !lessonLevel ? '' : rating !== null && rating < lessonLevel.id ? `Gets you to ${lessonLevel.label} Elo` : `${lessonLevel.label} Elo course`;
   $: recommendedSkill = summary.recommendedSkill;
   $: recommendedHref = summary.recommendedHref;
   $: gaps = summary.gaps;
@@ -231,7 +235,7 @@
             <div class="next-lesson">
               <span>Your first lesson</span>
               <strong>{recommendedSkill.name}</strong>
-              <small>{skillById(recommendedSkill.id)?.level.label ?? recommendedTier.label} Elo · chosen from your test</small>
+              <small>{lessonTag} · chosen from your test</small>
             </div>
           {/if}
           <p class="result-line"><strong>Your free path includes:</strong> a personalised starting lesson, saved Elo and progress across devices. ConvertChess also has {LESSON_COUNT} interactive lessons, Mastery Tests and {GAME_COUNT} arcade games.</p>

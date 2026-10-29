@@ -29,6 +29,11 @@ export interface SkillProgressInput {
   /** False when the skill has no validated position pool to measure it with. */
   measurable: boolean;
   evidence: readonly SkillEvidence[];
+  /**
+   * A fixed Mastery Test set (masterySets.ts): only solves of these
+   * positions count, and the skill is mastered once all are solved.
+   */
+  masterySet?: readonly string[];
 }
 
 export interface SkillStatus {
@@ -37,6 +42,8 @@ export interface SkillStatus {
   lessonsTotal: number;
   /** Distinct validated positions solved. */
   distinctSolved: number;
+  /** Distinct solves needed to master: the rule, or the size of a fixed set. */
+  toMaster: number;
   attempts: number;
   /** Accuracy over the recent window, or null with no attempts. */
   recentAccuracy: number | null;
@@ -44,13 +51,21 @@ export interface SkillStatus {
 }
 
 export function skillStatus(input: SkillProgressInput, rules = MASTERY_RULES): SkillStatus {
-  const attempts = [...input.evidence].sort((a, b) => a.at.localeCompare(b.at));
+  const set = input.masterySet ? new Set(input.masterySet) : null;
+  const attempts = [...input.evidence]
+    .filter((a) => !set || set.has(a.positionId))
+    .sort((a, b) => a.at.localeCompare(b.at));
   const distinctSolved = new Set(attempts.filter((a) => a.passed).map((a) => a.positionId)).size;
   const recent = attempts.slice(-rules.recentWindow);
   const recentAccuracy = recent.length ? recent.filter((a) => a.passed).length / recent.length : null;
+  const toMaster = set ? set.size : rules.distinctPositionsToMaster;
 
   let state: SkillState;
-  if (input.measurable && distinctSolved >= rules.distinctPositionsToMaster) {
+  if (set && input.measurable && distinctSolved >= toMaster) {
+    // A fixed set is mastered by solving all of it; a test only deals
+    // what's left, so there's no recent form to fall below.
+    state = 'mastered';
+  } else if (!set && input.measurable && distinctSolved >= toMaster) {
     state = (recentAccuracy ?? 0) >= rules.minRecentAccuracy ? 'mastered' : 'needs_review';
   } else if (attempts.length > 0 || (input.lessonsTotal > 0 && input.lessonsDone >= input.lessonsTotal)) {
     state = 'practising';
@@ -65,6 +80,7 @@ export function skillStatus(input: SkillProgressInput, rules = MASTERY_RULES): S
     lessonsDone: input.lessonsDone,
     lessonsTotal: input.lessonsTotal,
     distinctSolved,
+    toMaster,
     attempts: attempts.length,
     recentAccuracy,
     measurable: input.measurable,
@@ -76,7 +92,7 @@ export function skillProgressFraction(status: SkillStatus, rules = MASTERY_RULES
   if (status.state === 'mastered') return 1;
   const lessonPart = status.lessonsTotal ? status.lessonsDone / status.lessonsTotal : 0;
   if (!status.measurable) return lessonPart;
-  const positionPart = Math.min(1, status.distinctSolved / rules.distinctPositionsToMaster);
+  const positionPart = Math.min(1, status.distinctSolved / (status.toMaster ?? rules.distinctPositionsToMaster));
   // Lessons teach, positions prove: weight the proof more.
   return Math.min(0.95, lessonPart * 0.4 + positionPart * 0.6);
 }

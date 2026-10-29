@@ -158,11 +158,16 @@ export async function startSession(
   plan: SessionSlot[],
   owner: ExamOwner,
   recentSessions = RECENT_EXAMS,
+  // A fixed set of position ids to deal from instead of the themes'
+  // approved pools (a skill's Mastery Test set, see masterySets.ts).
+  fixedPool?: string[],
 ): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
   const themes = [...new Set(plan.map((slot) => slot.theme))];
   // Independent reads, so in parallel (they were one after another).
   const [pools, seen] = await Promise.all([
-    Promise.all(themes.map((theme) => cachedApprovedPositions(theme))),
+    fixedPool
+      ? positionsByIds(fixedPool).then((rows) => [[...rows.values()]])
+      : Promise.all(themes.map((theme) => cachedApprovedPositions(theme))),
     recentlySeen(owner, recentSessions),
   ]);
   const pool = pools.flat();
