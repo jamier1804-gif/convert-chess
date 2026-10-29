@@ -53,6 +53,18 @@
   // A first-time guest sees one path (test, fix, retest) instead of 30+ cards.
   // The library opens once they've done anything, or when they ask for it.
   let catalogRevealed = false;
+  // Someone who has taken the test (or has progress) before. A guest's
+  // progress is never kept in this browser, so it only arrives from the server
+  // a moment after load; this one-character marker is what stops the
+  // new-visitor page flashing up for them in the meantime. It holds no
+  // progress, only that they have been here.
+  const RETURNING_KEY = 'cc-returning';
+  let returning = false;
+  try { returning = typeof localStorage !== 'undefined' && localStorage.getItem(RETURNING_KEY) === '1'; } catch { /* storage unavailable */ }
+  function markReturning() {
+    returning = true;
+    try { localStorage.setItem(RETURNING_KEY, '1'); } catch { /* storage unavailable */ }
+  }
   // A friend's rating from a ?beat= link; kept in storage so it survives the test.
   let challenge: number | null = null;
 
@@ -156,7 +168,8 @@
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
   $: totals = journeyTotals(journey);
-  $: freshGuest = !$authLoading && !$currentUser && !hasProgress && tests.length === 0 && !catalogRevealed && !pathView && !resultExamId;
+  $: if (hasProgress || tests.length > 0 || resultExamId) markReturning();
+  $: freshGuest = !$authLoading && !$currentUser && !returning && !hasProgress && tests.length === 0 && !catalogRevealed && !pathView && !resultExamId;
   $: community = data.community ?? null;
   function browseLibrary() {
     catalogRevealed = true;
