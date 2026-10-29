@@ -80,6 +80,7 @@
         return;
       }
       const { url } = await res.json();
+      countStep('checkout_created');
       track('checkout_created', { variant, price_variant: priceVariant });
       window.location.href = url;
     } catch (e: any) {

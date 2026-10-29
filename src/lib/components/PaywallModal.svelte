@@ -6,6 +6,7 @@
   import { paywall, dismissPaywall } from '$lib/stores/paywall';
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
+  import { countStep } from '$lib/funnelCount';
   import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
   import Icon from '$lib/components/Icon.svelte';
@@ -68,6 +69,12 @@
     goto(href);
   }
 
+  function closePaywall() {
+    countStep('paywall_dismissed');
+    track('paywall_dismissed', { endpoint: payload?.endpoint ?? null });
+    dismissPaywall();
+  }
+
   function exploreFreeModes() {
     dismissPaywall();
     goto('/arcade');
@@ -77,7 +84,7 @@
 {#if payload}
   <div class="pw-backdrop" role="dialog" aria-modal="true" aria-label="Upgrade required">
     <div class="pw-modal" class:pw-lesson-modal={payload.endpoint === 'premium_lesson' && featureLocked}>
-      <button class="pw-close" aria-label="Close" onclick={dismissPaywall}>×</button>
+      <button class="pw-close" aria-label="Close" onclick={closePaywall}>×</button>
 
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
@@ -120,7 +127,7 @@
             Your {practiceMode} runs reset at midnight UTC{resetRemaining ? ` (in approximately ${resetRemaining})` : ''}.
           </p>
         {:else}
-          <button class="pw-secondary" onclick={dismissPaywall}>Maybe later</button>
+          <button class="pw-secondary" onclick={closePaywall}>Maybe later</button>
         {/if}
       {:else}
         <h2 class="pw-title">You've hit {periodLabel(payload.limit_kind)} limit for {endpointLabel(payload.endpoint)}.</h2>
@@ -134,7 +141,7 @@
           Premium has very generous limits — if you've hit one, something might be wrong on our side.
           Email <a href="mailto:support@convertchess.com">support@convertchess.com</a> and we'll get you sorted.
         </p>
-        <button class="pw-secondary" onclick={dismissPaywall}>Close</button>
+        <button class="pw-secondary" onclick={closePaywall}>Close</button>
       {/if}
     </div>
   </div>

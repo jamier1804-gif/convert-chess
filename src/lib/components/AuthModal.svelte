@@ -18,7 +18,17 @@
   let googleLoading = $state(false);
   let googleError = $state('');
 
+  function recordAuthError(method: 'google' | 'email', kind: string) {
+    countStep('auth_error');
+    track('auth_error', { reason: $authPromptReason, method, kind });
+  }
+
+  function rememberAuthAttempt() {
+    try { sessionStorage.setItem('cc-auth-attempt', '1'); } catch { /* optional browser storage */ }
+  }
+
   async function handleGoogle() {
+    rememberAuthAttempt();
     countStep('auth_google_clicked');
     track('auth_google_clicked', { reason: $authPromptReason });
     googleLoading = true;
@@ -28,6 +38,7 @@
     if (error) {
       googleLoading = false;
       googleError = "Couldn't reach Google sign-in just now. Please try again, or use your email below.";
+      recordAuthError('google', error === 'timeout' ? 'timeout' : 'provider');
     }
   }
   let emailLoading = $state(false);
@@ -83,34 +94,37 @@
     const trimmed = email.trim();
     if (!trimmed || !trimmed.includes('@')) {
       emailError = 'Please enter a valid email address.';
+      recordAuthError('email', 'invalid_email');
       return;
     }
     if (mode !== 'reset' && password.length < 8) {
       emailError = 'Use at least 8 characters for your password.';
+      recordAuthError('email', 'short_password');
       return;
     }
     countStep('auth_email_submitted');
     track('auth_email_submitted', { reason: $authPromptReason, mode });
+    if (mode !== 'reset') rememberAuthAttempt();
     emailLoading = true;
     emailError = '';
     if (mode === 'reset') {
       const { error } = await sendPasswordReset(trimmed);
       emailLoading = false;
-      if (error) emailError = error;
+      if (error) { emailError = error; recordAuthError('email', 'reset_failed'); }
       else sentNotice = `We sent a link to reset your password to ${trimmed}.`;
       return;
     }
     if (mode === 'signup') {
       const { error, confirm } = await signUpWithPassword(trimmed, password);
       emailLoading = false;
-      if (error) emailError = error;
+      if (error) { emailError = error; recordAuthError('email', 'signup_failed'); }
       else if (confirm) sentNotice = `Confirm your email to finish: we sent a link to ${trimmed}.`;
       // Otherwise the session is live and the modal closes itself.
       return;
     }
     const { error } = await signInWithPassword(trimmed, password);
     emailLoading = false;
-    if (error) emailError = error;
+    if (error) { emailError = error; recordAuthError('email', 'signin_failed'); }
   }
 
   onMount(() => {

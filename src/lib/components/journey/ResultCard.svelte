@@ -15,6 +15,8 @@
   export let lessonLabel: string;
   export let lessonHref: string;
   export let courseLabel: string;
+  export let gaps: string[] = [];
+  export let gapNote: string | null = null;
   export let results: RatingTestRow[] = [];
   export let correctionOutcome: 'solved' | 'missed' | null = null;
   export let error = '';
@@ -99,6 +101,11 @@
   {:else}
     <p class="line">{solved} of {total} solved</p>
   {/if}
+  {#if gapNote}
+    <p class="diagnosis"><strong>Your biggest gap:</strong> {gapNote}</p>
+  {:else if gaps.length}
+    <p class="diagnosis"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
+  {/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 
   {#if results.length}
@@ -125,7 +132,7 @@
     <strong>{courseLabel}</strong>
     <small>Start with {lessonName}</small>
   </div>
-  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>Start recommended course&nbsp;→</a>
+  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>{guest ? 'Start my free lesson' : 'Start recommended course'}&nbsp;→</a>
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Save my Elo</button>
   {/if}
@@ -146,6 +153,8 @@
   h2.rating { margin: 0; line-height: 1; font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .line { color: #d1cdc5; font-size: 1.05rem; font-weight: 700; }
+  .diagnosis { padding: 10px 12px; border-radius: 10px; background: #23221d; color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
+  .diagnosis strong { color: #eeeae3; }
   .error{color:#ff9b9b;font-size:.8rem}
   .share { width: 100%; border: 1px solid #62db84; border-radius: 10px; padding: 10px 12px; background: rgba(98, 219, 132, .12); color: #8ae5a3; font: inherit; font-size: .84rem; font-weight: 900; cursor: pointer; }
   .share:hover { border-color: #8ae5a3; }

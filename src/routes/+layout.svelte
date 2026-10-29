@@ -46,7 +46,9 @@
       // account on any page, not just the journey, so a sign-up straight from
       // the rating test result keeps it. Once per session; the server is idempotent.
       if (u) void claimGuestLevelsOnce(u.id);
-      if (u && prevUser === null) {
+      let authAttempted = false;
+      try { authAttempted = sessionStorage.getItem('cc-auth-attempt') === '1'; } catch { /* optional browser storage */ }
+      if (u && (prevUser === null || authAttempted)) {
         const createdMs = u.created_at ? Date.parse(u.created_at) : NaN;
         const isLikelyNew = Number.isFinite(createdMs) && Date.now() - createdMs < 60_000;
         identify(u);
@@ -54,6 +56,8 @@
           provider: u.app_metadata?.provider ?? 'unknown',
           is_likely_new_account: isLikelyNew, // HEURISTIC — not authoritative
         });
+        countStep('auth_completed');
+        try { sessionStorage.removeItem('cc-auth-attempt'); } catch { /* optional browser storage */ }
       }
       prevUser = u;
     });

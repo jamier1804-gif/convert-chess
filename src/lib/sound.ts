@@ -17,6 +17,17 @@ const SOUNDS = {
   fail: '/sounds/error.mp3',
 };
 
+// The two chess-piece clips contain roughly 58 ms of silence before their
+// transient. Starting the decoded buffer at the audible sample keeps the
+// click aligned with the piece landing without rewriting the source assets.
+// error.mp3 starts immediately, so fail has no offset.
+const START_OFFSETS: Record<keyof typeof SOUNDS, number> = {
+  move: 0.058,
+  capture: 0.058,
+  success: 0.058,
+  fail: 0,
+};
+
 let ctx: AudioContext | null = null;
 const buffers: Partial<Record<string, AudioBuffer>> = {};
 const loading: Partial<Record<string, Promise<AudioBuffer | null>>> = {};
@@ -65,6 +76,16 @@ if (typeof window !== 'undefined') {
 
 // Playback is gated behind a resumed AudioContext, which browsers only allow
 // inside a user gesture — call this from a click handler once per session.
+function warmAudioOutput(context: AudioContext): void {
+  if (context.state !== 'running') return;
+  try {
+    const warmup = context.createBufferSource();
+    warmup.buffer = context.createBuffer(1, 1, context.sampleRate);
+    warmup.connect(context.destination);
+    warmup.start(0);
+  } catch { /* audio is optional */ }
+}
+
 export const unlockAudio = async (): Promise<void> => {
   const context = getContext();
   if (!context) return;
@@ -73,16 +94,21 @@ export const unlockAudio = async (): Promise<void> => {
   // the standard `suspended` state.
   if (context.state !== 'running' && context.state !== 'closed') {
     await context.resume().catch(() => {});
+    // Waking the output route with a silent single-sample buffer avoids iOS
+    // paying its hardware start-up cost on the first audible move/error.
+    warmAudioOutput(context);
   }
 };
 
 // iOS Safari suspends or "interrupts" the context (backgrounding, calls, the
-// ringer switch) and only lets it resume inside a touch or click. Re-arm it on
-// every gesture so moves made by the opponent's reply still make a sound.
+// ringer switch) and only lets it resume inside a user gesture. Re-arm it at
+// the start of the gesture, before a dragged piece lands and renders, so the
+// sound is ready by move completion. touchstart is the older-iOS fallback;
+// keydown covers keyboard-operated controls.
 if (typeof window !== 'undefined') {
-  for (const type of ['touchend', 'click'] as const) {
-    window.addEventListener(type, () => { void unlockAudio(); }, { passive: true });
-  }
+  window.addEventListener('pointerdown', () => { void unlockAudio(); }, { passive: true, capture: true });
+  window.addEventListener('touchstart', () => { void unlockAudio(); }, { passive: true, capture: true });
+  window.addEventListener('keydown', () => { void unlockAudio(); }, { capture: true });
 }
 
 async function startSound(type: keyof typeof SOUNDS): Promise<void> {
@@ -104,7 +130,7 @@ async function startSound(type: keyof typeof SOUNDS): Promise<void> {
     const gain = context.createGain();
     gain.gain.value = 0.5;
     source.connect(gain).connect(context.destination);
-    source.start(0);
+    source.start(0, START_OFFSETS[type]);
   } catch {
     // Never let sound break a game.
   }

@@ -494,6 +494,8 @@
     results={resultSummary.rows}
     lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
     courseLabel={resultSummary.recommendedCourseName ?? resultSummary.recommendedSkill?.name ?? 'Your next course'}
+    gaps={resultSummary.gaps}
+    gapNote={resultSummary.gapNote}
     lessonHref={resultLessonHref}
     error={correctionError}
     {correctionOutcome}

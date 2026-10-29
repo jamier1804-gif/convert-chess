@@ -6,6 +6,10 @@ describe('anonymous funnel steps', () => {
     expect(isFunnelStep('checkup_completed')).toBe(true);
     expect(isFunnelStep('rating_test_save_clicked')).toBe(true);
     expect(isFunnelStep('result_card_review_clicked')).toBe(true);
+    expect(isFunnelStep('auth_completed')).toBe(true);
+    expect(isFunnelStep('auth_error')).toBe(true);
+    expect(isFunnelStep('checkout_created')).toBe(true);
+    expect(isFunnelStep('paywall_dismissed')).toBe(true);
     expect(isFunnelStep('anything_else')).toBe(false);
     expect(isFunnelStep(42)).toBe(false);
   });
