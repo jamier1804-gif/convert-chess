@@ -97,9 +97,9 @@
         {:else}
           <button type="button" class="nav-link nav-button nav-account-link" class:mobile-hide={!onPricing} on:click={signIn}>Sign in</button>
         {/if}
-        <!-- The free test is the entry point; pricing is reachable from the nav and the result. -->
+        <!-- Let visitors see the offer before asking them to create an account. -->
         {#if !$currentUser && !onPricing}
-          <a href="/rating-test" class="nav-cta">Take the free test</a>
+          <a href="/pricing" class="nav-cta">Try 7 days free</a>
         {/if}
       {/if}
     {:else if centerBrand}
