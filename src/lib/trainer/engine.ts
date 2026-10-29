@@ -306,6 +306,14 @@ export function createTrainerEngine() {
       highlight: { custom: toHighlightMap() },
       ...(lastMove ? { lastMove } : {})
     });
+    // iOS Safari can fail to repaint a piece after a long slide (the move's
+    // squares light up but the piece is blank). Rebuilding the piece layer
+    // once the 200ms animation has finished forces it to paint.
+    if (lastMove) {
+      setTimeout(() => {
+        if (cg && !cg.state.draggable.current) cg.redrawAll();
+      }, 260);
+    }
   }
 
   function setTurn(color: 'white' | 'black') {

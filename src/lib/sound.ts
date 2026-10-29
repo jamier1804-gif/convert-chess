@@ -76,6 +76,15 @@ export const unlockAudio = async (): Promise<void> => {
   }
 };
 
+// iOS Safari suspends or "interrupts" the context (backgrounding, calls, the
+// ringer switch) and only lets it resume inside a touch or click. Re-arm it on
+// every gesture so moves made by the opponent's reply still make a sound.
+if (typeof window !== 'undefined') {
+  for (const type of ['touchend', 'click'] as const) {
+    window.addEventListener(type, () => { void unlockAudio(); }, { passive: true });
+  }
+}
+
 async function startSound(type: keyof typeof SOUNDS): Promise<void> {
   const context = getContext();
   if (!context) return;
