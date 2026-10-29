@@ -11,21 +11,10 @@
 import { Chess } from 'chess.js';
 
 const SOUNDS = {
-  move: '/sounds/move.mp3',
-  capture: '/sounds/capture.mp3',
-  success: '/sounds/move.mp3',
-  fail: '/sounds/error.mp3',
-};
-
-// The two chess-piece clips contain roughly 58 ms of silence before their
-// transient. Starting the decoded buffer at the audible sample keeps the
-// click aligned with the piece landing without rewriting the source assets.
-// error.mp3 starts immediately, so fail has no offset.
-const START_OFFSETS: Record<keyof typeof SOUNDS, number> = {
-  move: 0.058,
-  capture: 0.058,
-  success: 0.058,
-  fail: 0,
+  move: '/sounds/move.wav',
+  capture: '/sounds/capture.wav',
+  success: '/sounds/move.wav',
+  fail: '/sounds/error.wav',
 };
 
 let ctx: AudioContext | null = null;
@@ -76,16 +65,6 @@ if (typeof window !== 'undefined') {
 
 // Playback is gated behind a resumed AudioContext, which browsers only allow
 // inside a user gesture — call this from a click handler once per session.
-function warmAudioOutput(context: AudioContext): void {
-  if (context.state !== 'running') return;
-  try {
-    const warmup = context.createBufferSource();
-    warmup.buffer = context.createBuffer(1, 1, context.sampleRate);
-    warmup.connect(context.destination);
-    warmup.start(0);
-  } catch { /* audio is optional */ }
-}
-
 export const unlockAudio = async (): Promise<void> => {
   const context = getContext();
   if (!context) return;
@@ -94,9 +73,6 @@ export const unlockAudio = async (): Promise<void> => {
   // the standard `suspended` state.
   if (context.state !== 'running' && context.state !== 'closed') {
     await context.resume().catch(() => {});
-    // Waking the output route with a silent single-sample buffer avoids iOS
-    // paying its hardware start-up cost on the first audible move/error.
-    warmAudioOutput(context);
   }
 };
 
@@ -130,7 +106,7 @@ async function startSound(type: keyof typeof SOUNDS): Promise<void> {
     const gain = context.createGain();
     gain.gain.value = 0.5;
     source.connect(gain).connect(context.destination);
-    source.start(0, START_OFFSETS[type]);
+    source.start(0);
   } catch {
     // Never let sound break a game.
   }
