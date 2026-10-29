@@ -551,20 +551,17 @@
       <p class="start-note">5 minutes · no account needed</p>
       <ol class="start-steps">
         <li><span>1</span><div><strong>Take the test</strong><small>Find your endgame Elo and the technique costing you games.</small></div></li>
-        <li><span>2</span><div><strong>Fix your biggest gap</strong><small>A 30-second drill on the exact position you missed.</small></div></li>
+        <li><span>2</span><div><strong>Train your weak spots</strong><small>Three short puzzles a day on the techniques you missed.</small></div></li>
         <li><span>3</span><div><strong>Retest and watch it climb</strong><small>Learn the technique, prove it against an engine that fights back.</small></div></li>
       </ol>
       <DailyCard />
       <button type="button" class="browse-library" on:click={browseLibrary}>Or browse all courses ↓</button>
     </section>
   {:else}
-  <DailyCard />
   <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
   <div class="elo-test-action">
     <a class="hero-level-test" href="/rating-test">Take the Elo test →</a>
-    {#if estimate}
-      <a class="my-level-link" href={`#chapter-${currentLevel}`}>{belowLadder ? `Go to the ${currentLevel} Elo courses to start ↓` : `Go to my ${currentLevel === 2000 ? '2000+' : currentLevel} Elo courses ↓`}</a>
-    {/if}
+    <DailyCard />
   </div>
 
   <section class="catalog-intro" id="course-library" aria-labelledby="catalog-title">
@@ -653,7 +650,7 @@
   .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}
   .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:22px}.hero.compact h1{font-size:clamp(2.25rem,4.2vw,3.2rem)}
   .hero-level-test{display:inline-flex;margin-top:14px;padding:12px 20px;border-radius:11px;background:#62db84;color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c;transition:background .15s,transform .15s}.hero-level-test:hover{background:#7ce899;transform:translateY(-1px)}
-  .elo-test-action{display:flex;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{display:inline-flex;align-items:center;padding:10px 14px;border:1px solid #343730;border-radius:11px;color:#aeb2aa;font-size:.76rem;font-weight:800;text-decoration:none;transition:border-color .15s,color .15s,background .15s}.my-level-link:hover{border-color:rgba(68,204,68,.5);background:rgba(68,204,68,.06);color:#86e58d}
+  .elo-test-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}
   .catalog-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 14px;scroll-margin-top:82px}.catalog-intro h2{margin:0 0 3px;color:#fff;font-size:1.35rem;letter-spacing:-.025em;line-height:1.1}
   .catalog-progress{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.catalog-progress>span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #30322d;border-radius:9px;background:#141512;color:#b2b5ad;font-size:.72rem;font-weight:750;white-space:nowrap}.catalog-progress strong{color:#f1f3ed;font-size:.78rem;font-variant-numeric:tabular-nums}
   .mobile-course-toggle{display:none}
@@ -678,6 +675,6 @@
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:767px){.lesson-grid{grid-template-columns:1fr}}
   @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}.tier-block.mobile-collapsed{display:none}.mobile-course-toggle{display:block;width:100%;margin:4px 0 22px;padding:12px;border:1px solid #343730;border-radius:11px;background:#141512;color:#d9dcd4;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}}
-  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:18px 0 48px}.hero{margin-bottom:20px}.hero.compact h1{font-size:2.05rem}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.my-level-link{padding:8px 12px}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:18px 0 48px}.hero{margin-bottom:20px}.hero.compact h1{font-size:2.05rem}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @media(prefers-reduced-motion:reduce){.lesson-card{transition:none}}
 </style>
