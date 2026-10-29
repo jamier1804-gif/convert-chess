@@ -1,0 +1,228 @@
+<script lang="ts">
+  import { onMount, tick } from 'svelte';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
+  import type { SessionPosition } from '$lib/components/session/types';
+  import { authedFetch } from '$lib/authedFetch';
+  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
+  import { unlockAudio } from '$lib/sound';
+  import Icon from '$lib/components/Icon.svelte';
+  import { track } from '$lib/analytics';
+  import { recordActivity, type ActivityResult } from '$lib/journey/activity';
+  import { dailyShareText, formatCountdown, msUntilNextDaily, type DailyStreak } from '$lib/journey/daily';
+  import { skillById } from '$lib/levels';
+  import { SITE_URL } from '$lib/siteUrl';
+  import type { ExamPositionResult } from '$lib/exam';
+
+  type Phase = 'starting' | 'playing' | 'summary' | 'failed';
+  let phase: Phase = 'starting';
+  let sessionId: string | null = null;
+  let number = 0;
+  let positions: SessionPosition[] = [];
+  let results: (ExamPositionResult | null)[] = [];
+  let streak: DailyStreak = { current: 0, longest: 0, doneToday: false };
+  let community: { played: number; perfectPct: number } | null = null;
+  /** Built from the player's weakest skills (they have taken a rating test). */
+  let personal = false;
+  let reward: ActivityResult | null = null;
+  let error = '';
+  let heading: HTMLHeadingElement;
+  let shareMessage = '';
+  let countdown = '';
+
+  $: solvedCount = results.filter((result) => result?.passed).length;
+  $: allSolved = positions.length > 0 && solvedCount === positions.length;
+  /** The distinct skills missed, in play order. */
+  $: missed = [...new Map(positions.flatMap((position, i) => results[i] && !results[i]!.passed ? [[position.skillId, skillById(position.skillId)?.skill] as const] : [])).values()].filter((skill): skill is NonNullable<typeof skill> => !!skill);
+  $: weakSpots = [...new Set(positions.map((position) => skillById(position.skillId)?.skill.name).filter((name): name is string => !!name))];
+  $: firstMissed = missed[0] ?? null;
+  $: lessonHref = firstMissed?.lessons[0] ? `/courses/${firstMissed.lessons[0].courseId}/${firstMissed.lessons[0].lessonId}/learn` : '/';
+
+  async function refreshSummary() {
+    const response = await authedFetch('/api/journey/daily', { cache: 'no-store' }).catch(() => null);
+    if (!response?.ok) return;
+    const body = await response.json();
+    streak = body.streak;
+    community = body.community;
+    personal = !!body.personal;
+  }
+
+  async function show(next: Phase) {
+    phase = next;
+    await tick();
+    heading?.focus();
+  }
+
+  async function start() {
+    unlockAudio();
+    phase = 'starting';
+    error = '';
+    const started = await authedFetch('/api/journey/daily', { method: 'POST' }).catch(() => null);
+    if (!started?.ok) {
+      error = 'Today’s endgame couldn’t load just now. Please try again in a minute.';
+      void show('failed');
+      return;
+    }
+    const body = await started.json() as { sessionId: string; number: number; finished: boolean; personal: boolean };
+    sessionId = body.sessionId;
+    personal = body.personal;
+    number = body.number;
+    const exam = await authedFetch(`/api/levels/exam/${body.sessionId}`, { cache: 'no-store' }).catch(() => null);
+    if (!exam?.ok) {
+      error = 'Today’s endgame couldn’t load just now. Please try again in a minute.';
+      void show('failed');
+      return;
+    }
+    const loaded = await exam.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean };
+    positions = loaded.positions;
+    results = loaded.results;
+    track('daily_started', { number, resumed: loaded.results.some(Boolean) || loaded.finished });
+    if (loaded.finished) {
+      void refreshSummary();
+      void show('summary');
+      return;
+    }
+    phase = 'playing';
+    void refreshSummary();
+  }
+
+  async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
+    results = event.detail.results;
+    track('daily_finished', { number, solved: solvedCount, total: positions.length });
+    void show('summary');
+    if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
+    await refreshSummary();
+  }
+
+  async function share() {
+    const text = dailyShareText({ number, results: positions.map((_, i) => !!results[i]?.passed), streak: streak.current, personal });
+    const url = `${SITE_URL}/daily?utm_source=daily&utm_medium=share`;
+    track('daily_shared', { number, solved: solvedCount });
+    try {
+      if (navigator.share) await navigator.share({ title: `Daily #${number}`, text, url });
+      else { await navigator.clipboard.writeText(`${text} ${url}`); shareMessage = 'Copied. Paste it anywhere.'; }
+    } catch (cause) {
+      if (!(cause instanceof DOMException && cause.name === 'AbortError')) shareMessage = 'Sharing did not work. Please try again.';
+    }
+  }
+
+  // Wait for auth so a signed-in player's streak is credited to them.
+  let started = false;
+  onMount(() => {
+    const tickClock = () => { countdown = formatCountdown(msUntilNextDaily()); };
+    tickClock();
+    const timer = setInterval(tickClock, 60_000);
+    const unsubscribe = authLoading.subscribe((loading) => {
+      if (loading || started) return;
+      started = true;
+      void start();
+    });
+    return () => { clearInterval(timer); unsubscribe(); };
+  });
+</script>
+
+<svelte:head>
+  <title>Daily Endgame — ConvertChess</title>
+  <meta name="description" content="One endgame position a day, the same for everyone. Solve it, keep your streak, and see how many others got it." />
+</svelte:head>
+
+<div class="page">
+  <Navbar showStreakAndProfile={true} mobileTitle="Daily Endgame" mobileBackHref="/" />
+
+  {#if phase === 'playing' && sessionId}
+    <SessionPlayer
+      {sessionId}
+      {positions}
+      {results}
+      total={positions.length}
+      title={personal ? `Daily #${number} · your weak spots` : `Daily Endgame #${number}`}
+      on:done={onDone}
+      on:unavailable={() => { error = 'The connection dropped. Nothing was lost; reload to carry on.'; void show('failed'); }}
+    />
+  {:else if phase === 'starting'}
+    <div class="arena" aria-busy="true">
+      <div class="board"><div class="squares"></div></div>
+      <div class="panel"><p class="dealing" role="status">Loading today’s endgame…</p></div>
+    </div>
+  {:else}
+    <main class="wrap">
+      <section class="card">
+        {#if phase === 'failed'}
+          <h1 bind:this={heading} tabindex="-1">Daily Endgame</h1>
+          <p class="error" role="alert">{error}</p>
+          <button class="primary" on:click={start}>Try again</button>
+        {:else}
+          <span class="eyebrow">Daily Endgame #{number}</span>
+          <h1 bind:this={heading} tabindex="-1">{allSolved ? 'Clean sweep.' : `${solvedCount} of ${positions.length} solved`}</h1>
+          <div class="squares" aria-hidden="true">{#each positions as _, i}<span class:ok={results[i]?.passed}></span>{/each}</div>
+          <div class="chips">
+            {#if streak.current > 0}<span class="chip-streak"><Icon name="flame" size={14} />{streak.current}-day streak</span>{/if}
+            {#if reward && reward.awarded > 0}<span class="chip-xp">+{reward.awarded} XP</span>{/if}
+          </div>
+          {#if personal}
+            <p>Built from your weak spots: <strong>{weakSpots.join(', ')}</strong>. Tomorrow’s adjusts as you improve.</p>
+          {:else}
+            <p>Everyone gets this set. <a class="inline" href="/rating-test" on:click={() => track('daily_test_nudge_clicked', { number })}>Take the Elo test</a> and your daily will target your weakest endgames.</p>
+          {/if}
+          {#if community}
+            <p class="stat"><strong>{community.perfectPct}%</strong> of {community.played.toLocaleString('en-GB')} players got all three today.</p>
+          {/if}
+          {#if missed.length}
+            <p>You missed <strong>{missed.map((skill) => skill.name).join(', ')}</strong>. The lesson shows the technique in a couple of minutes.</p>
+          {/if}
+          <button class="primary" type="button" on:click={share}>Share your result</button>
+          {#if shareMessage}<p class="note" aria-live="polite">{shareMessage}</p>{/if}
+          {#if firstMissed}
+            <a class="secondary link" href={lessonHref} on:click={() => track('daily_lesson_clicked', { number, skill: firstMissed?.id })}>Learn {firstMissed.name}</a>
+          {/if}
+          {#if !$currentUser}
+            <button class="secondary" type="button" on:click={() => showSignInModal('daily-streak')}>Create a free account · keep your streak</button>
+          {/if}
+          <p class="next">Next endgame in {countdown}</p>
+          <a class="text-link" href="/">Back to courses</a>
+        {/if}
+      </section>
+    </main>
+  {/if}
+</div>
+
+<style>
+  .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-anchor: none; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
+  .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
+  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 480px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
+  .eyebrow { color: #f5c542; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: -.02em; line-height: 1.1; outline: none; }
+  p { margin: 0; color: #b7b2a9; line-height: 1.55; }
+  p strong { color: #fff; }
+  .squares { display: flex; gap: 8px; }
+  .squares span { width: 44px; height: 14px; border-radius: 7px; background: #5a2a2a; }
+  .squares span.ok { background: #62db84; }
+  .inline { color: #62db84; font-weight: 800; }
+  .stat strong { color: #62db84; font-size: 1.15rem; }
+  .error { color: #f98b8b; }
+  .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
+  .chip-streak { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
+  .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
+  .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
+  .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
+  .secondary { background: transparent; color: #eeeae3; border: 1px solid #39362f; }
+  .secondary:hover { border-color: #62db84; }
+  .primary:focus-visible, .secondary:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .link { display: block; text-decoration: none; }
+  .note { margin: -4px 0 0; color: #8f8b84; font-size: .82rem; text-align: center; }
+  .next { color: #8f8b84; font-size: .86rem; text-align: center; }
+  .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }
+  .board { box-sizing: border-box; height: var(--stage-size); padding: 30px 0 30px 60px; background: #161512; }
+  .squares { width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1; margin: auto; background: repeating-conic-gradient(#2a2925 0 25%, #222120 0 50%) 0 0 / 25% 25%; animation: pulse 1.2s ease-in-out infinite alternate; }
+  .panel { display: flex; align-items: center; justify-content: center; height: var(--stage-size); background: #181714; }
+  @keyframes pulse { from { opacity: .55; } to { opacity: 1; } }
+  @media (max-width: 1000px) {
+    .arena { width: min(100%, 480px); grid-template-columns: minmax(0, 1fr); margin: 0 auto; border-radius: 0; }
+    .panel { order: 1; height: clamp(250px, 34svh, 290px); }
+    .board { order: 2; height: auto; aspect-ratio: 1; padding: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .squares { animation: none; } }
+</style>

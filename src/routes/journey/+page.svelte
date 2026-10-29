@@ -5,6 +5,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import DailyCard from '$lib/components/DailyCard.svelte';
   import { currentUser, authLoading, authModalRequested, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
@@ -29,9 +30,11 @@
   import { LEVEL_DISCLAIMER, skillById, type LevelId } from '$lib/levels';
   import type { ExamPositionResult } from '$lib/exam';
   import type { LessonInfo } from './+page.server';
+  import type { CommunityStats } from '$lib/journey/community';
+  import { clearChallenge, parseBeat, readChallenge, storeChallenge } from '$lib/journey/challenge';
   import '$lib/styles/theme.css';
 
-  export let data: { lessonInfo: LessonInfo; testsThisWeek?: number | null };
+  export let data: { lessonInfo: LessonInfo; testsThisWeek?: number | null; community?: CommunityStats | null };
 
   let completed = new Set<string>();
   let resumeHref: string | null = null;
@@ -47,6 +50,11 @@
   let pathView = false;
   let landed = false;
   let showAllMobileCourses = false;
+  // A first-time guest sees one path (test, fix, retest) instead of 30+ cards.
+  // The library opens once they've done anything, or when they ask for it.
+  let catalogRevealed = false;
+  // A friend's rating from a ?beat= link; kept in storage so it survives the test.
+  let challenge: number | null = null;
 
   // The rating test's result, overlaid on load when the URL carries
   // ?result=<examId> (the rating test redirects here when it finishes).
@@ -58,12 +66,7 @@
   let resultCardExitTracked = false;
   let resultCardSuspendedForAuth = false;
   let postCloseAwaitingEngagement = false;
-  let correctionStarting = false;
-  let correctionError = '';
-  let correctionSessionId: string | null = null;
-  let correctionPositions: SessionPosition[] = [];
-  let correctionResults: (ExamPositionResult | null)[] = [];
-  let correctionOutcome: 'solved' | 'missed' | null = null;
+  let resultError = '';
   let resultReviewIndex: number | null = null;
   let resultReviewPositions: SessionPosition[] = [];
   let resultReviewResults: (ExamPositionResult | null)[] = [];
@@ -153,6 +156,13 @@
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
   $: totals = journeyTotals(journey);
+  $: freshGuest = !$authLoading && !$currentUser && !hasProgress && tests.length === 0 && !catalogRevealed && !pathView && !resultExamId;
+  $: community = data.community ?? null;
+  function browseLibrary() {
+    catalogRevealed = true;
+    track('home_browse_library_clicked', {});
+    void tick().then(() => document.getElementById('course-library')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
   // Library totals: every Learn example counts as one lesson, and every
   // Mastery Test position as one mastered (3 per course).
   $: allCourses = journey.chapters.flatMap((chapter) => chapter.skills);
@@ -216,13 +226,14 @@
   // completion and that this exact skill was missed before serving a normally
   // Premium lesson as the visitor's one personalized sample.
   $: resultLessonHref = resultSummary && resultExamId
-    ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result${correctionOutcome ? `&outcome=${correctionOutcome}` : ''}`
+    ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result`
     : resultSummary?.recommendedHref ?? '/?path=1';
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
     resultCardShownAt = performance.now();
     resultCardExitTracked = false;
-    track('result_card_shown', { rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
+    if (challenge) clearChallenge(); // one challenge, one answer
+    track('result_card_shown', { challenge, rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
   // Keep the result URL and restore the card when sign-up is cancelled or
@@ -242,8 +253,7 @@
     const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
     if (!body.finished) return; // an unfinished or unknown session: nothing to show
     resultExam = { positions: body.positions, results: body.results, rating: body.rating };
-    correctionOutcome = null;
-    correctionError = '';
+    resultError = '';
     showResultCard = true;
   }
 
@@ -266,7 +276,7 @@
   }
 
   function abandonResultCard() {
-    if (!showResultCard || resultCardExitTracked || correctionOutcome) return;
+    if (!showResultCard || resultCardExitTracked) return;
     finishResultCardPath();
     countStep('result_card_abandoned');
   }
@@ -277,6 +287,7 @@
     track('result_card_closed', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
     countStep('result_card_closed');
     showResultCard = false;
+    catalogRevealed = true;
     postCloseAwaitingEngagement = true;
     removeResultParam();
     if (tier) {
@@ -284,12 +295,11 @@
     }
   }
 
-  function clickResultLesson() {
+  function clickResultDaily() {
     finishResultCardPath();
     const tier = resultSummary?.recommendedTier;
     if (tier) void updateJourneyProfile({ startLevel: tier.id, focusLevel: tier.id }, !!$currentUser);
-    track('result_card_lesson_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
-    countStepOnce('result_card_lesson_clicked');
+    track('result_card_daily_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
   }
 
   function shareRatingResult() {
@@ -303,7 +313,7 @@
     finishResultCardPath();
     countStep('result_card_review_clicked');
     track('result_card_review_clicked', { index, passed: resultExam.results[index]?.passed ?? null });
-    correctionError = '';
+    resultError = '';
     resultReviewPositions = resultExam.positions;
     resultReviewResults = resultExam.results;
     resultReviewIndex = index;
@@ -316,7 +326,7 @@
   }
 
   function resultReviewUnavailable() {
-    correctionError = 'That round’s analysis could not load. Please try again.';
+    resultError = 'That round’s analysis could not load. Please try again.';
     closeResultReview();
   }
 
@@ -329,49 +339,6 @@
     showResultCard = false;
     setAuthReturnPath(`${location.pathname}${location.search}`);
     showSignInModal('rating-save');
-  }
-
-  async function startCorrection() {
-    const index = resultSummary?.correctionIndex;
-    if (correctionStarting || !resultExamId || index === null || index === undefined) return;
-    correctionStarting = true;
-    correctionError = '';
-    finishResultCardPath();
-    countStepOnce('result_card_retry_clicked');
-    track('result_card_retry_clicked', { rating: resultRating, skill: resultSummary?.recommendedSkill?.id ?? null, index });
-    const response = await authedFetch(`/api/levels/exam/${resultExamId}/correction`, {
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ index }),
-    }).catch(() => null);
-    correctionStarting = false;
-    if (!response?.ok) {
-      correctionError = 'That position couldn’t be prepared just now. Please try again.';
-      track('result_card_retry_failed', { status: response?.status ?? 0 });
-      return;
-    }
-    const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
-    correctionSessionId = body.sessionId;
-    correctionPositions = body.positions;
-    correctionResults = body.positions.map(() => null);
-    showResultCard = false;
-  }
-
-  function finishCorrection(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
-    correctionResults = event.detail.results;
-    correctionOutcome = event.detail.results.some((result) => result?.passed) ? 'solved' : 'missed';
-    countStepOnce(correctionOutcome === 'solved' ? 'result_correction_solved' : 'result_correction_missed');
-    track('result_correction_finished', { outcome: correctionOutcome, skill: resultSummary?.recommendedSkill?.id ?? null });
-    correctionSessionId = null;
-    showResultCard = true;
-  }
-
-  function cancelCorrection() {
-    correctionSessionId = null;
-    showResultCard = true;
-  }
-
-  function correctionUnavailable() {
-    correctionError = 'That position stopped loading. Please try again.';
-    cancelCorrection();
   }
 
   function trackPostCloseEngagement(event: MouseEvent) {
@@ -474,6 +441,13 @@
   onMount(() => {
     readLocal();
     pathView = isPathView(location.search);
+    if (location.hash) catalogRevealed = true;
+    const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
+    if (linked) {
+      storeChallenge(linked);
+      track('challenge_landed', { beat: linked });
+    }
+    challenge = linked ?? readChallenge();
     syncResultParam();
     const landTimer = window.setTimeout(() => { landTimeout = true; }, 1500);
     const resync = () => readLocal();
@@ -502,20 +476,16 @@
     solved={resultSummary.solved}
     total={resultSummary.total}
     results={resultSummary.rows}
-    lessonLabel={resultSummary.recommendedSkill?.name ?? 'next'}
-    courseLabel={resultSummary.recommendedCourseName ?? resultSummary.recommendedSkill?.name ?? 'Your next course'}
     gaps={resultSummary.gaps}
-    gapNote={resultSummary.gapNote}
-    lessonHref={resultLessonHref}
-    error={correctionError}
-    {correctionOutcome}
+    error={resultError}
     on:close={closeResultCard}
-    on:lessonclick={clickResultLesson}
-    on:retryclick={startCorrection}
+    on:dailyclick={clickResultDaily}
     on:saveclick={saveRatingResult}
     on:share={shareRatingResult}
     on:reviewclick={openResultReview}
     guest={!$authLoading && !$currentUser}
+    {community}
+    {challenge}
   />
 {/if}
 
@@ -535,21 +505,7 @@
   </div>
 {/if}
 
-{#if correctionSessionId}
-  <div class="correction-overlay">
-    <button type="button" class="correction-back" on:click={cancelCorrection}>← Back to result</button>
-    <SessionPlayer
-      sessionId={correctionSessionId}
-      bind:positions={correctionPositions}
-      bind:results={correctionResults}
-      total={1}
-      title="Fix one you missed"
-      showScore={false}
-      on:done={finishCorrection}
-      on:unavailable={correctionUnavailable}
-    />
-  </div>
-{/if}
+
 
 <Navbar showStreakAndProfile={true} sticky />
 
@@ -557,17 +513,52 @@
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
     <h1>Stop throwing away won endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against an engine that fights back. Your first lesson is free, no account needed.</p>{/if}
+    {#if freshGuest}<p class="hero-sub">For club players who win the middlegame and lose the ending.</p>{:else if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against an engine that fights back. Your first lesson is free, no account needed.</p>{/if}
   </header>
+
+  {#if challenge && !freshGuest && !resultExamId}
+    <a class="moment challenge-banner" href="/rating-test" on:click={() => track('challenge_banner_clicked', { beat: challenge })}>
+      <span class="moment-icon" aria-hidden="true"><Icon name="target" size={22} /></span>
+      <span><strong>A friend scored {challenge} endgame Elo.</strong> Take the test and see if you can beat it →</span>
+    </a>
+  {/if}
 
   {#if tierUp}
     <div class="moment tier-up" role="status">
-      <span class="moment-icon" aria-hidden="true">🏆</span>
+      <span class="moment-icon" aria-hidden="true"><Icon name="trophy" size={22} /></span>
       <span><strong>You've reached {tierUp === 2000 ? '2000+' : tierUp} endgame Elo.</strong> A new tier. The {tierUp === 2000 ? '2000+' : tierUp} courses are your level now.</span>
       <button type="button" class="moment-close" aria-label="Dismiss" on:click={() => { tierUp = null; }}>×</button>
     </div>
   {/if}
 
+  {#if freshGuest}
+    <section class="start" aria-labelledby="start-title">
+      {#if challenge}
+        <div class="beat-it challenge">
+          <span class="beat-label">A friend challenged you</span>
+          <strong class="beat-number">{challenge}</strong>
+          <span class="beat-sub">That’s their endgame Elo. Can you beat it?{#if community}{' '}The average is {community.average}.{/if}</span>
+        </div>
+      {:else if community}
+        <div class="beat-it">
+          <span class="beat-label">Average endgame Elo</span>
+          <strong class="beat-number">{community.average}</strong>
+          <span class="beat-sub">{community.tests.toLocaleString('en-GB')} players have taken the test. Can you beat it?</span>
+        </div>
+      {/if}
+      <h2 id="start-title" class="sr-only">How it works</h2>
+      <a class="hero-level-test start-cta" href="/rating-test" on:click={() => track('home_start_test_clicked', { has_community: !!community })}>Take the free Elo test →</a>
+      <p class="start-note">5 minutes · no account needed</p>
+      <ol class="start-steps">
+        <li><span>1</span><div><strong>Take the test</strong><small>Find your endgame Elo and the technique costing you games.</small></div></li>
+        <li><span>2</span><div><strong>Fix your biggest gap</strong><small>A 30-second drill on the exact position you missed.</small></div></li>
+        <li><span>3</span><div><strong>Retest and watch it climb</strong><small>Learn the technique, prove it against an engine that fights back.</small></div></li>
+      </ol>
+      <DailyCard />
+      <button type="button" class="browse-library" on:click={browseLibrary}>Or browse all courses ↓</button>
+    </section>
+  {:else}
+  <DailyCard />
   <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
   <div class="elo-test-action">
     <a class="hero-level-test" href="/rating-test">Take the Elo test →</a>
@@ -625,7 +616,7 @@
       {showAllMobileCourses ? 'Show fewer courses' : 'View all courses'}
     </button>
   {/if}
-
+  {/if}
 
   {#if serverLoaded && serverPartial}<p class="warn" role="status">Some live progress could not load. Refresh to try again.</p>{/if}
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
@@ -638,6 +629,25 @@
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .start{display:flex;flex-direction:column;align-items:center;max-width:640px;margin:0 auto 40px;text-align:center}
+  .beat-it{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;box-sizing:border-box;margin:0 0 20px;padding:18px 20px;border:1px solid rgba(98,219,132,.35);border-radius:16px;background:linear-gradient(180deg,rgba(98,219,132,.09),rgba(98,219,132,.03))}
+  .beat-it.challenge{border-color:rgba(245,197,66,.45);background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(245,197,66,.03))}
+  .beat-it.challenge .beat-label{color:#f5c542}
+  .challenge-banner{border:1px solid rgba(245,197,66,.45);background:#1d1a0e;color:#e8e5de}
+  .beat-label{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+  .beat-number{color:#fff;font-size:clamp(2.8rem,9vw,3.8rem);font-weight:950;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .beat-sub{color:#b5b1a8;font-size:.92rem}
+  .start-cta{margin-top:0;padding:15px 28px;font-size:1.02rem}
+  .start-note{margin:8px 0 26px;color:#8f8b84;font-size:.78rem}
+  .start-steps{display:grid;gap:12px;width:100%;margin:0 0 20px;padding:0;list-style:none;text-align:left}
+  .start-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid #292a27;border-radius:12px;background:rgba(24,24,27,.6)}
+  .start-steps li>span{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:#132a19;color:#8ce88f;font-weight:900;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
+  .start-steps strong{display:block;color:#fff;font-size:.95rem}
+  .start-steps small{display:block;margin-top:2px;color:#a1a1aa;font-size:.8rem;line-height:1.4}
+  .browse-library{padding:8px 12px;border:0;background:transparent;color:#a9a49b;font:inherit;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .browse-library:hover{color:#eeeae3}
+  .browse-library:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px;border-radius:6px}
   .hero-sub{max-width:640px;margin:10px 0 0;color:#b5b1a8;font-size:.95rem;line-height:1.5}
   .journey{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:24px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}

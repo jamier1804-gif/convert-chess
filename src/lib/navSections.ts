@@ -14,6 +14,10 @@ export function isPracticePath(path: string): boolean {
   return path === '/arcade' || startsWithAny(path, PRACTICE_PREFIXES);
 }
 
+export function isDailyPath(path: string): boolean {
+  return startsWithAny(path, ['/daily']);
+}
+
 export function isLeaderboardPath(path: string): boolean {
   return startsWithAny(path, ['/leaderboard']);
 }

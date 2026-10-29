@@ -16,6 +16,9 @@
   import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
   import { ENTRY } from '$lib/entryUrl';
   import '$lib/styles/theme.css';
+  import type { CommunityStats } from '$lib/journey/community';
+
+  let { data }: { data: { community: CommunityStats | null } } = $props();
 
   // Rolled once per page load, not reactive — a visitor's price must not
   // change mid-session. See $lib/experiments/pricing.ts.
@@ -198,6 +201,14 @@
     </aside>
   </section>
 
+  {#if data.community}
+    <section class="proof" aria-label="How other players did">
+      <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have taken the Endgame Rating Test</span></div>
+      <div class="proof-stat"><strong>{data.community.average}</strong><span>average endgame Elo. Think you can beat it?</span></div>
+      {#if !hasPremium}<a class="proof-link" href="/rating-test" onclick={() => track('pricing_proof_test_clicked', { authenticated: !!$currentUser })}>Take the free test →</a>{/if}
+    </section>
+  {/if}
+
   <section class="perks" aria-label="What Premium unlocks">
     {#each PERKS as perk}
       <div class="perk">
@@ -252,6 +263,12 @@
   .have-premium { margin: 0 0 14px; color: #b9c9a7; font-size: .95rem; }
   .error { max-width: 440px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #5a3030; border-radius: 8px; background: #2a1818; color: #f0c8c8; font-size: .92rem; }
 
+  .proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; margin: 0 0 40px; padding: 18px 24px; border: 1px solid rgba(98, 219, 132, .3); border-radius: 16px; background: rgba(98, 219, 132, .05); }
+  .proof-stat { display: flex; align-items: center; gap: 12px; }
+  .proof-stat strong { color: #fff; font-size: 1.9rem; font-weight: 950; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .proof-stat span { max-width: 190px; color: #a9a8a1; font-size: .86rem; line-height: 1.35; }
+  .proof-link { color: #8ce88f; font-size: .9rem; font-weight: 800; text-decoration: none; }
+  .proof-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .trial h2 { margin: 0 0 22px; color: #f1f0ec; font-size: 1.1rem; font-weight: 850; }
   .steps { position: relative; display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
   .steps::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: linear-gradient(#2c4a30, #1e211c); }

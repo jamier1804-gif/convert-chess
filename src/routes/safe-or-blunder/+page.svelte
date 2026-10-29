@@ -25,6 +25,7 @@
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { celebratePersonalBest } from '$lib/confetti';
+  import { bestLine } from '$lib/arcadeFeel';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import '$lib/styles/theme.css';
@@ -197,6 +198,8 @@
 
   // Combo multiplier grows every 3 correct in a row (x1 → x5).
   $: comboMult = comboMultiplier(streak);
+  // bestRunScore only changes when a run ends, so it is steady to chase mid-run.
+  $: chase = bestLine(runScore, bestRunScore);
 
   // A moment to read the position before the clock moves.
   const READ_GRACE_MS = 1000;
@@ -511,10 +514,12 @@
     streak = award.nextStreak;
     longestCombo = Math.max(longestCombo, streak);
     const mult = comboMultiplier(streak);
+    const scoreBefore = runScore;
     runScore += award.totalPoints;
     popScore(`+${award.callPoints}`, { color: '#44cc44', big: mult >= 2 });
     if (award.refutationBonus > 0) popScore(`+${award.refutationBonus} refutation!`, { big: true, color: '#f5c542' });
     if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
+    if (!isOnboarding && bestRunScore > 0 && scoreBefore <= bestRunScore && runScore > bestRunScore) setTimeout(() => popScore('New best!', { big: true, color: '#f5c542', ttl: 1100 }), 380);
     awardRating(2);
     saveSobStat(true, drill.is_safe, drill.pattern_tag, streak, drill.endgame_category ?? undefined);
   }
@@ -582,7 +587,7 @@
     } else {
       streak = 0;
       wasCorrect = false;
-      popScore(timedOut ? '⏱ Time!' : '✗ Wrong', { color: '#ef4444' });
+      popScore(timedOut ? 'Time!' : '✗ Wrong', { color: '#ef4444' });
       awardRating(-1);
       saveSobStat(false, drill.is_safe, drill.pattern_tag, 0, drill.endgame_category ?? undefined);
       phase = 'result';
@@ -1195,6 +1200,7 @@
           <span class="hud-lbl">streak</span>
         </div>
       </div>
+      {#if !isOnboarding}<div class="hud-best {chase.state}">{chase.text}</div>{/if}
       {/if}
 
       {#if runOver && reviewing}
@@ -1930,6 +1936,8 @@
 
 
   /* ── Stats footer ───────────────────────────────────────────────── */
+  .hud-best { margin-top: 6px; color: #a9a49b; font-size: .76rem; font-weight: 650; text-align: center; }
+  .hud-best.tied, .hud-best.beaten { color: #f5c542; font-weight: 850; }
   .stats-footer {
     margin-top: auto;
     display: flex;

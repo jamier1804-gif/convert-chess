@@ -20,6 +20,8 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
+  import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
+  import RunHud from '$lib/components/RunHud.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -81,6 +83,9 @@
   let roundPlan: { type: EndgameType; defenderPiece: DefenderPiece | null }[] = [];
   let roundResults: RoundResult[] = [];
   let totalScore = 0;
+  // Combo and the "beat your best" line; visual only, never part of the score.
+  let feel: FeelState = freshFeel();
+  let bestAtStart = 0;
   let bestScore = 0;
   let isNewBest = false;
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
@@ -188,6 +193,8 @@
     bestRunWasImproved = false;
     roundResults = [];
     totalScore = 0;
+    feel = freshFeel();
+    bestAtStart = bestScore;
     phase = 'playing';
     await tick();
     startRound();
@@ -425,6 +432,9 @@
       },
     ];
     totalScore += score;
+    const feelNext = feelAfterRound(feel, { won: outcome === 'mated', score: totalScore, bestAtStart });
+    feel = feelNext.state;
+    playFeel(feelNext.pops);
     saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
 
     if (roundContentId && roundCategory) {
@@ -764,6 +774,7 @@
       newBest={isNewBest}
       stats={[
         { label: 'Score', value: String(totalScore), sub: 'total points' },
+        { label: 'Best combo', value: String(feel.longest), sub: 'in a row' },
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
       ]}
       primaryLabel="Play again"
@@ -835,6 +846,10 @@
           <span class="mr-round-tag">Reviewing round {reviewIdx + 1}</span>
         {/if}
       </div>
+
+      {#if phase === 'playing' || phase === 'round-end'}
+        <RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={mrGame.accent} />
+      {/if}
 
       {#if phase === 'lobby'}
         <p class="mr-intro">

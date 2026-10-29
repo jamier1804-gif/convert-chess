@@ -22,6 +22,8 @@
   import { celebratePersonalBest } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
+  import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
+  import RunHud from '$lib/components/RunHud.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -125,6 +127,9 @@
   // Each scored round as played, for the leaderboard server to re-score.
   let roundLogs: PoolRoundLog[] = [];
   let totalScore = 0;
+  // Combo and the "beat your best" line; visual only, never part of the score.
+  let feel: FeelState = freshFeel();
+  let bestAtStart = 0;
   let bestScore = 0;
   let isNewBest = false;
   $: convertedCount = roundResults.filter((r) => r.outcome === 'converted').length;
@@ -398,6 +403,8 @@
     roundResults = [];
     roundLogs = [];
     totalScore = 0;
+    feel = freshFeel();
+    bestAtStart = bestScore;
     phase = 'playing';
     await tick();
     startRound();
@@ -965,6 +972,9 @@
       poolId: roundContentId,
     }];
     totalScore += score;
+    const feelNext = feelAfterRound(feel, { won: outcome === 'converted', score: totalScore, bestAtStart });
+    feel = feelNext.state;
+    playFeel(feelNext.pops);
     saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
 
     // Cross-mode endgame-category signal: did the player convert this round?
@@ -1201,6 +1211,7 @@
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
+        <RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={ciGame.accent} />
         {#if roundReady}
           <div class="ci-tag-row">
             <div class="ci-type-tag" title={roundStartCp !== null ? "Your starting advantage, in pawns, by the engine's count" : currentConfig?.label ?? ''}>
@@ -1306,6 +1317,7 @@
       newBest={isNewBest}
       stats={[
         { label: 'Score', value: String(totalScore), sub: 'total points' },
+        { label: 'Best combo', value: String(feel.longest), sub: 'in a row' },
         { label: 'Best', value: String(bestScore), sub: 'personal best' },
         { label: 'Converted', value: `${convertedCount}/${ROUNDS}`, sub: 'rounds' },
         { label: 'Rounds', value: String(roundResults.length), sub: 'played' },

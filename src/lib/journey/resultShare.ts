@@ -5,10 +5,13 @@ export interface ShareResult {
   rating: number;
   solved: number;
   total: number;
+  /** Share of players this beats, when enough have taken the test. */
+  percentile?: number | null;
 }
 
 export function shareResultText(result: ShareResult): string {
-  return `My estimated endgame Elo is ${ratingLabel(result.rating)}. Can you beat it?`;
+  const better = result.percentile ? ` That beats ${result.percentile}% of players.` : '';
+  return `My estimated endgame Elo is ${ratingLabel(result.rating)}.${better} Can you beat it?`;
 }
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number): void {
@@ -104,6 +107,8 @@ export async function resultCardBlob(result: ShareResult): Promise<Blob> {
   });
 }
 
-export function resultShareUrl(): string {
-  return `${SITE_URL}/rating-test?utm_source=result_card&utm_medium=share`;
+/** The link a shared result carries: the homepage, with the rating to beat. */
+export function resultShareUrl(beat?: number | null): string {
+  const challenge = beat ? `beat=${Math.round(beat)}&` : '';
+  return `${SITE_URL}/?${challenge}utm_source=result_card&utm_medium=share`;
 }

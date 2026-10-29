@@ -1,29 +1,33 @@
 <script lang="ts">
   // The Endgame Rating Test result, shown over the homepage instead of a
   // dead-end results page, so the Elo dashboard and lesson cards are still
-  // visible once it's closed. Deliberately few words: the number, the score,
-  // one button. See $lib/journey/ratingResult.ts for the calculations.
+  // visible once it's closed. Deliberately few words: the number, how you
+  // compare, the rounds to review, and one button into the daily puzzles that
+  // train the weak spots. See $lib/journey/ratingResult.ts for the calculations.
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
   import { ratingLabel } from '$lib/journey/rating';
   import { resultCardBlob, resultShareUrl, shareResultText } from '$lib/journey/resultShare';
   import type { RatingTestRow } from '$lib/journey/ratingResult';
+  import { challengeVerdict } from '$lib/journey/challenge';
+  import { percentileBeaten, versusAverage, type CommunityStats } from '$lib/journey/community';
 
   export let rating: number | null;
   export let solved: number;
   export let total: number;
-  export let lessonLabel: string;
-  export let lessonHref: string;
-  export let courseLabel: string;
   export let gaps: string[] = [];
-  export let gapNote: string | null = null;
   export let results: RatingTestRow[] = [];
-  export let correctionOutcome: 'solved' | 'missed' | null = null;
   export let error = '';
   /** Not signed in: lead with a free account while intent is highest. */
   export let guest = false;
-  $: lessonName = lessonLabel.replace(/^The /, 'the ');
-  const dispatch = createEventDispatcher<{ close: void; lessonclick: void; retryclick: void; saveclick: void; share: void; reviewclick: { index: number } }>();
+  /** How everyone else did, for the "beats X% of players" line. */
+  export let community: CommunityStats | null = null;
+  /** A friend's rating from a challenge link, if this player came from one. */
+  export let challenge: number | null = null;
+  $: duel = rating !== null && challenge ? challengeVerdict(rating, challenge) : null;
+  $: versus = rating !== null && community ? versusAverage(rating, community) : null;
+  $: beaten = rating !== null && community ? percentileBeaten(rating, community) : null;
+  const dispatch = createEventDispatcher<{ close: void; dailyclick: void; saveclick: void; share: void; reviewclick: { index: number } }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
   let shareBusy = false;
@@ -44,8 +48,8 @@
       if (!card) return;
       const data: ShareData = {
         title: 'My ConvertChess endgame Elo',
-        text: shareResultText({ rating, solved, total }),
-        url: resultShareUrl(),
+        text: shareResultText({ rating, solved, total, percentile: beaten }),
+        url: resultShareUrl(rating),
         files: [card.file],
       };
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: data.files }))) {
@@ -89,22 +93,22 @@
 <div class="scrim"></div>
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <span class="eyebrow">Your endgame Elo</span>
-  <h2 id="result-card-title" class="rating">{rating !== null ? ratingLabel(rating) : 'Result'}</h2>
-  {#if rating !== null}
-    <button class="share" type="button" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>
-    <p class="share-status" aria-live="polite">{shareMessage}</p>
-  {/if}
-  {#if correctionOutcome === 'solved'}
-    <p class="line">You fixed it.</p>
-  {:else if correctionOutcome === 'missed'}
-    <p class="line">Not quite. Here’s how it works.</p>
-  {:else}
-    <p class="line">{solved} of {total} solved</p>
-  {/if}
-  {#if gapNote}
-    <p class="diagnosis"><strong>Your biggest gap:</strong> {gapNote}</p>
-  {:else if gaps.length}
-    <p class="diagnosis"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
+  <div class="rating-row">
+    <h2 id="result-card-title" class="rating">{rating !== null ? ratingLabel(rating) : 'Result'}</h2>
+    <span class="solved">{solved} of {total} solved</span>
+  </div>
+  <!-- One comparison, not two: a friend's score if they came from a challenge, otherwise the crowd. -->
+  {#if duel && challenge}
+    <p class="duel" class:won={duel.beaten}>
+      {#if duel.beaten}<strong>You beat your friend’s {challenge}</strong> by {duel.diff}.
+      {:else if duel.tied}<strong>Dead level with your friend’s {challenge}.</strong> Retest to break the tie.
+      {:else}<strong>Your friend’s {challenge} leads by {duel.diff}.</strong> Train your weak spots and retest to take it.{/if}
+    </p>
+  {:else if versus && beaten !== null && community}
+    <p class="versus" class:beats={versus.beats}>
+      <strong>Better than {beaten}% of players.</strong>
+      {#if versus.beats}Average is {community.average}.{:else if versus.diff === 0}Right on the average of {community.average}.{:else}Average is {community.average}. Can you beat it?{/if}
+    </p>
   {/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 
@@ -127,18 +131,18 @@
     </details>
   {/if}
 
-  <div class="recommendation">
-    <span>{guest ? 'Your free personalised lesson' : 'Recommended next course'}</span>
-    <strong>{courseLabel}</strong>
-    <small>Start with {lessonName}{guest ? ' · about 5 minutes · no account needed' : ''}</small>
-  </div>
-  <p class="retest-note">{guest ? 'Then create a free account to retest and see your Elo move.' : 'Then retest free to see your Elo move.'}</p>
-  <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>{guest ? 'Try my free lesson' : 'Start recommended course'}&nbsp;→</a>
+  <a class="primary" href="/daily?from=result" on:click={() => dispatch('dailyclick')}>Train my weak spots&nbsp;→</a>
+  <p class="drill-note">
+    {#if gaps.length}Three puzzles a day, starting with {gaps.join(' and ')}.{:else}Three puzzles a day from your weakest endgames.{/if}
+  </p>
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
-    <p class="signup-note">Free account · no card required</p>
   {/if}
-  <button type="button" class="dismiss" on:click={notNow}>Not now</button>
+  <div class="footer-row">
+    {#if rating !== null}<button type="button" class="dismiss" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>{/if}
+    <button type="button" class="dismiss" on:click={notNow}>Not now</button>
+  </div>
+  <p class="share-status" aria-live="polite">{shareMessage}</p>
 </div>
 
 <style>
@@ -151,17 +155,23 @@
     outline: none;
     transform: translate(-50%, -50%); animation: appear .16s cubic-bezier(.2, .8, .2, 1);
   }
+  .sheet > * { flex-shrink: 0; }
+  .rating-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .solved { color: #b7b2a9; font-size: .86rem; font-weight: 700; }
+  .footer-row { display: flex; justify-content: center; gap: 18px; }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h2.rating { margin: 0; line-height: 1; font-size: clamp(2.2rem, 7vw, 2.9rem); font-weight: 950; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
-  .line { color: #d1cdc5; font-size: 1.05rem; font-weight: 700; }
-  .diagnosis { padding: 10px 12px; border-radius: 10px; background: #23221d; color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
-  .diagnosis strong { color: #eeeae3; }
   .error{color:#ff9b9b;font-size:.8rem}
-  .share { width: 100%; border: 1px solid #62db84; border-radius: 10px; padding: 10px 12px; background: rgba(98, 219, 132, .12); color: #8ae5a3; font: inherit; font-size: .84rem; font-weight: 900; cursor: pointer; }
-  .share:hover { border-color: #8ae5a3; }
-  .share:disabled { opacity: .6; cursor: wait; }
-  .share-status { min-height: 1.2em; color: #8f8b84; font-size: .72rem; text-align: center; }
+  .duel { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(245, 197, 66, .4); background: rgba(245, 197, 66, .08); color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
+  .duel strong { color: #f5c542; }
+  .duel.won { border-color: rgba(98, 219, 132, .5); background: rgba(98, 219, 132, .08); }
+  .duel.won strong { color: #62db84; }
+  .versus { padding: 10px 12px; border-radius: 10px; background: #23221d; color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
+  .versus strong { color: #eeeae3; }
+  .versus.beats strong { color: #62db84; }
+  .drill-note { margin-top: -4px; color: #a9a49b; font-size: .78rem; text-align: center; }
+  .share-status { min-height: 0; margin-top: -8px; color: #8f8b84; font-size: .72rem; text-align: center; }
   .results { border: 1px solid #34322e; border-radius: 10px; background: #23221d; overflow: hidden; }
   .results summary { display: flex; align-items: center; gap: 8px; padding: 12px; cursor: pointer; list-style: none; }
   .results summary::-webkit-details-marker { display: none; }
@@ -179,19 +189,13 @@
   .result-name b{color:#77736c;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase}
   .results li small { color: #77736c; font-size: .68rem; white-space: nowrap; }
   .review-arrow{color:#77736c;font-size:1.2rem}.review-hint{margin:0;padding:2px 12px 11px;color:#8f8b84;font-size:.7rem;line-height:1.4}
-  .recommendation { display: flex; flex-direction: column; gap: 3px; padding: 12px; border-left: 3px solid #62db84; border-radius: 4px 10px 10px 4px; background: rgba(98, 219, 132, .08); }
-  .recommendation span { color: #62db84; font-size: .66rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; }
-  .recommendation strong { color: #eeeae3; font-size: 1rem; }
-  .recommendation small { color: #a9a49b; font-size: .76rem; }
   .primary { box-sizing: border-box; display: block; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; cursor: pointer; }
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
   .secondary { box-sizing: border-box; display: block; width: 100%; border: 1px solid #3a3832; border-radius: 12px; padding: 12px 16px; background: transparent; color: #eeeae3; font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
   .secondary:hover { border-color: #62db84; }
   .secondary:disabled { opacity: .65; cursor: wait; }
-  .retest-note { margin: -4px 0 0; color: #a9a49b; font-size: .78rem; text-align: center; }
-  .signup-note { margin-top: -6px; color: #8f8b84; font-size: .7rem; text-align: center; }
-  .primary:focus-visible, .secondary:focus-visible, .dismiss:focus-visible, .share:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .primary:focus-visible, .secondary:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
   .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }
   @keyframes fade { from { opacity: 0; } }

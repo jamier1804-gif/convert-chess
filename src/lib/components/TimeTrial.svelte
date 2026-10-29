@@ -22,6 +22,7 @@
   import { countStepOnce } from '$lib/funnelCount';
   import { puzzleSolverSide } from '$lib/arcade/puzzleSide';
   import { track } from '$lib/analytics';
+  import { bestLine } from '$lib/arcadeFeel';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -82,6 +83,8 @@
   let penaltySource: 'move' | 'hint' = 'move';
 
   let personalBest: number | null = null;
+  // The record only changes when a run ends, so it is steady to chase mid-run.
+  $: chase = bestLine(score, personalBest ?? 0);
   let isNewBest = false;
   let showLeaderboard = false;
   let leaderboardKey = 0;
@@ -347,6 +350,7 @@
       score++;
       solvedIds = [...solvedIds, currentDrill.id];
       popScore('+1', { color: '#44cc44' });
+      if (personalBest && score === personalBest + 1) setTimeout(() => popScore('New best!', { big: true, color: '#f5c542', ttl: 1100 }), 380);
       totalSolveTime += (Date.now() - puzzleStartTime) / 1000;
 
       // Endgame Rush 'mixed': record first-try accuracy on the rated
@@ -731,6 +735,7 @@
         <div class="stat-block">
           <div class="stat-label">PERSONAL BEST</div>
           <div class="stat-value pb-val">{personalBest ?? '—'}</div>
+          <div class="best-line {chase.state}">{chase.text}</div>
         </div>
 
         {#if recentResults.some(r => r === 'correct')}
@@ -940,6 +945,8 @@
   }
 
   .pb-val { color: #44cc44; }
+  .best-line { margin-top: 3px; color: #a9a49b; font-size: .74rem; font-weight: 650; }
+  .best-line.tied, .best-line.beaten { color: #f5c542; font-weight: 850; }
 
   /* ── Board area ──────────────────────────────────────────────────── */
   @keyframes pulse {

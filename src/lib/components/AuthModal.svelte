@@ -49,6 +49,7 @@
     if ($authPromptReason === 'training-continue') return 'Save your results';
     if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
     if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
+    if ($authPromptReason === 'daily-streak') return 'Keep your daily streak';
     if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
@@ -72,6 +73,9 @@
     }
     if ($authPromptReason === 'rating-save') {
       return 'A free account keeps your Elo on every device and unlocks one more Elo test so you can measure your improvement. No card required.';
+    }
+    if ($authPromptReason === 'daily-streak') {
+      return 'A free account keeps your streak on every device, and carries over the dailies you have already played. No card required.';
     }
     if ($authPromptReason === 'rating-retest') {
       return 'Your first Elo test was free. Create a free account to take your second, save both results and track your improvement. No card required.';

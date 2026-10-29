@@ -5,9 +5,11 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { LEVELS } from '$lib/levels';
 import { findCatalogLesson } from '$lib/server/lessonCatalog';
 import { lessonExampleCount } from '$lib/server/protectedLessonContent';
+import { ratingCommunityStats } from '$lib/server/ratingCommunity';
+import type { CommunityStats } from '$lib/journey/community';
 
 export type LessonInfo = Record<string, { title: string; isFree: boolean; fen: string; orientation: 'white' | 'black'; examples: number }>;
-export type HomePageData = { lessonInfo: LessonInfo; testsThisWeek: number | null };
+export type HomePageData = { lessonInfo: LessonInfo; testsThisWeek: number | null; community: CommunityStats | null };
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -46,5 +48,6 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
       }
     }
   }
-  return { lessonInfo, testsThisWeek: await ratingTestsStartedThisWeek() } satisfies HomePageData;
+  const [testsThisWeek, community] = await Promise.all([ratingTestsStartedThisWeek(), ratingCommunityStats()]);
+  return { lessonInfo, testsThisWeek, community } satisfies HomePageData;
 };

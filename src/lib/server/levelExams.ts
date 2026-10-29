@@ -3,8 +3,9 @@ import type { Cookies } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import type { LevelId } from '$lib/levels';
-import { pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
+import { skillById, type LevelId } from '$lib/levels';
+import { missedRatingSkills } from '$lib/journey/ratingResult';
+import { NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
 import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
 import { approvedCount, approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
@@ -12,6 +13,7 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
+import { DAILY_EPOCH, DAILY_SIZE, dailyIndex, dailyNumber, utcDate } from '$lib/journey/daily';
 import { fitRating, nextTestSlot, openingSlot, rateTest, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
@@ -568,4 +570,139 @@ export async function ratingTestsFinishedTotal(owner: ExamOwner): Promise<number
 export async function sessionsStartedToday(owner: ExamOwner, kind: SessionKind): Promise<number> {
   const today = new Date().toISOString().slice(0, 10);
   return sessionsStartedSince(owner, kind, `${today}T00:00:00Z`);
+}
+
+// ── Daily Endgame ───────────────────────────────────────────────────────
+// A short set of puzzles a day (DAILY_SIZE), stored as a `workout` row (the
+// retired daily workout's kind, so no migration). Players with a rating test
+// get puzzles from their weakest skills; everyone else gets the same shared
+// set. Rows before DAILY_EPOCH are old workouts and never count.
+
+/** The daily draws from the tiers a club player can reach; 2000+ is for the test. */
+const DAILY_MAX_LEVEL = 1800;
+
+interface DailyPick { level: LevelId; skillId: string; positionId: string }
+let dailyPicks: { date: string; picks: DailyPick[] } | null = null;
+
+/** The shared set for a date: DAILY_SIZE different skills, one position each. */
+async function pickTodaysShared(date: string): Promise<DailyPick[]> {
+  if (dailyPicks?.date === date) return dailyPicks.picks;
+  const stocked = await stockedThemes();
+  const candidates = testableTiers().filter((level) => level.id <= DAILY_MAX_LEVEL).flatMap((level) =>
+    level.skills.flatMap((skill) => skill.examTheme && stocked(skill.examTheme) ? [{ level: level.id, skillId: skill.id, theme: skill.examTheme }] : []));
+  if (!candidates.length) throw new NotEnoughPositionsError('daily');
+  const day = dailyNumber(date);
+  const picks: DailyPick[] = [];
+  for (let slot = 0; slot < Math.min(DAILY_SIZE, candidates.length); slot += 1) {
+    const chosen = candidates[dailyIndex((day - 1) * DAILY_SIZE + slot + 1, candidates.length)];
+    const pool = [...(await cachedApprovedPositions(chosen.theme))].sort((a, b) => a.id.localeCompare(b.id));
+    picks.push({ level: chosen.level, skillId: chosen.skillId, positionId: pool[(day - 1) % pool.length].id });
+  }
+  dailyPicks = { date, picks };
+  return picks;
+}
+
+// Typed loosely: supabase-js's query builder generics are too deep to thread through a helper.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function ownedBy(query: any, owner: ExamOwner): any {
+  return owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+}
+
+/**
+ * The skills this player's rating tests say they are weakest at, most-missed
+ * first, limited to ones with enough approved positions to deal from.
+ */
+async function weakestDailySkills(owner: ExamOwner): Promise<{ skillId: string; theme: PracticeThemeId; level: LevelId }[]> {
+  const [evidence, stocked] = await Promise.all([skillEvidenceFor(owner), stockedThemes()]);
+  return missedRatingSkills(evidence).flatMap((skillId) => {
+    const found = skillById(skillId);
+    const theme = found?.skill.examTheme;
+    return found && theme && stocked(theme) ? [{ skillId, theme, level: found.level.id }] : [];
+  });
+}
+
+/** Whether the player's daily is aimed at their weak spots (they have taken a rating test). */
+export async function dailyIsPersonal(owner: ExamOwner): Promise<boolean> {
+  if (!owner.userId && !owner.guestHash) return false;
+  return (await weakestDailySkills(owner)).length > 0;
+}
+
+/**
+ * Today's daily for this player: the one they already started, or a new one.
+ * With a rating test it is DAILY_SIZE puzzles spread over their weakest
+ * skills (the most-missed one gets the extra puzzle when they have fewer
+ * weak skills than puzzles), never positions they just saw.
+ */
+export async function startDailySession(owner: ExamOwner, date: string): Promise<{ exam: ExamRow; created: boolean; personal: boolean }> {
+  const existing = await ownedBy(db.from('level_exams').select('*').eq('kind', 'workout').gte('started_at', `${date}T00:00:00Z`), owner)
+    .order('started_at', { ascending: false }).limit(1);
+  if (existing.error) throw new Error(existing.error.message);
+  const found = (existing.data as ExamRow[] | null)?.[0];
+  if (found) return { exam: found, created: false, personal: await dailyIsPersonal(owner) };
+
+  const weak = await weakestDailySkills(owner);
+  if (weak.length) {
+    const targets = weak.slice(0, DAILY_SIZE);
+    const slots = targets.map((target) => ({ theme: target.theme, skillId: target.skillId, count: 1 }));
+    for (let extra = targets.length; extra < DAILY_SIZE; extra += 1) slots[extra % targets.length].count += 1;
+    const { exam } = await startSession('workout', targets[0].level, slots, owner, 6);
+    return { exam, created: true, personal: true };
+  }
+
+  const picks = await pickTodaysShared(date);
+  const rows = await positionsByIds(picks.map((pick) => pick.positionId));
+  if (picks.some((pick) => !rows.has(pick.positionId))) throw new Error('position_unavailable');
+  const dealt = picks.map(({ positionId, skillId }) => ({ id: positionId, skillId }));
+  const inserted = await db.from('level_exams').insert({
+    user_id: owner.userId,
+    guest_token_hash: owner.userId ? null : owner.guestHash,
+    level: picks[0].level,
+    kind: 'workout',
+    positions: dealt,
+  }).select('*').single<ExamRow>();
+  if (inserted.error) throw new Error(inserted.error.message);
+  cacheExam(inserted.data, await views(dealt, rows));
+  return { exam: inserted.data, created: true, personal: false };
+}
+
+interface DailyRow { started_at: string; finished_at: string | null; results: Record<string, ExamPositionResult> | null; positions: unknown[] }
+
+const solvedIn = (row: DailyRow) => Object.values(row.results ?? {}).filter((result) => result?.passed).length;
+
+/** The UTC dates this player finished a daily, and today's row if there is one. */
+export async function dailyHistory(owner: ExamOwner): Promise<{ finishedDates: string[]; today: DailyRow | null }> {
+  if (!owner.userId && !owner.guestHash) return { finishedDates: [], today: null };
+  const since = new Date(Date.now() - 120 * 86_400_000).toISOString();
+  const result = await ownedBy(db.from('level_exams').select('started_at, finished_at, results, positions').eq('kind', 'workout')
+    .gte('started_at', `${DAILY_EPOCH}T00:00:00Z`).gte('started_at', since), owner)
+    .order('started_at', { ascending: false }).limit(400);
+  if (result.error) throw new Error(result.error.message);
+  const rows = (result.data ?? []) as DailyRow[];
+  const today = utcDate();
+  return {
+    finishedDates: rows.filter((row) => row.finished_at).map((row) => row.started_at.slice(0, 10)),
+    today: rows.find((row) => row.started_at.slice(0, 10) === today) ?? null,
+  };
+}
+
+/** What the summary shows of a started daily. */
+export function dailyProgress(row: DailyRow | null): { finished: boolean; solved: number; total: number } | null {
+  return row ? { finished: !!row.finished_at, solved: solvedIn(row), total: row.positions.length } : null;
+}
+
+const COMMUNITY_TTL_MS = 5 * 60_000;
+const MIN_DAILY_PLAYERS = 10;
+let dailyCommunityCache: { date: string; at: number; value: { played: number; perfectPct: number } | null } | null = null;
+
+/** How many finished today's daily, and what share got every puzzle; null until enough have. */
+export async function dailyCommunity(date: string): Promise<{ played: number; perfectPct: number } | null> {
+  if (dailyCommunityCache?.date === date && Date.now() - dailyCommunityCache.at < COMMUNITY_TTL_MS) return dailyCommunityCache.value;
+  const result = await db.from('level_exams').select('results, positions').eq('kind', 'workout').not('finished_at', 'is', null)
+    .gte('started_at', `${date}T00:00:00Z`).limit(5000);
+  if (result.error) return dailyCommunityCache?.value ?? null;
+  const rows = (result.data ?? []) as DailyRow[];
+  const perfect = rows.filter((row) => solvedIn(row) === row.positions.length).length;
+  const value = rows.length >= MIN_DAILY_PLAYERS ? { played: rows.length, perfectPct: Math.round((perfect / rows.length) * 100) } : null;
+  dailyCommunityCache = { date, at: Date.now(), value };
+  return value;
 }

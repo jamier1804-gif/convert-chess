@@ -1,0 +1,40 @@
+<script lang="ts">
+  // One compact line for a run in progress: score, the combo, and where the
+  // run stands against the player's best. Shared by the round-based modes.
+  import { bestLine } from '$lib/arcadeFeel';
+
+  export let score: number;
+  export let combo: number;
+  /** The record when this run started (not the live one). */
+  export let bestAtStart: number;
+  export let accent = '#62db84';
+
+  $: line = bestLine(score, bestAtStart);
+</script>
+
+<div class="run-hud" style="--accent: {accent}" aria-label="Run progress">
+  <div class="hud-top">
+    <span class="hud-score"><b>{score}</b> pts</span>
+    {#key combo}
+      <span class="hud-combo" class:on={combo >= 2} class:hot={combo >= 5} aria-live="polite">
+        {#if combo >= 2}{combo} in a row{:else}&nbsp;{/if}
+      </span>
+    {/key}
+  </div>
+  <div class="hud-best {line.state}">{line.text}</div>
+</div>
+
+<style>
+  .run-hud { display: flex; flex-direction: column; gap: 3px; padding: 8px 0 2px; }
+  .hud-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 26px; }
+  .hud-score { color: #9a978f; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .hud-score b { color: #fff; font-size: 1.15rem; font-weight: 900; }
+  .hud-combo { padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 900; letter-spacing: .02em; }
+  .hud-combo.on { background: rgba(245, 197, 66, .14); color: #f5c542; box-shadow: inset 0 0 0 1px rgba(245, 197, 66, .4); animation: hud-bump .35s cubic-bezier(.2, .9, .3, 1.4); }
+  .hud-combo.hot { background: rgba(245, 197, 66, .24); box-shadow: inset 0 0 0 1px rgba(245, 197, 66, .7), 0 0 14px rgba(245, 197, 66, .3); }
+  .hud-best { color: #8f8b84; font-size: .76rem; font-weight: 650; }
+  .hud-best.chasing { color: #a9a49b; }
+  .hud-best.tied, .hud-best.beaten { color: #f5c542; font-weight: 850; }
+  @keyframes hud-bump { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .hud-combo.on { animation: none; } }
+</style>
