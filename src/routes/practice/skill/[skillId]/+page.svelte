@@ -52,14 +52,27 @@
 
   $: solved = results.filter((result) => result?.passed).length;
 
+  // A skill with a fixed set (all of them now) deals its unperfected
+  // positions one at a time: each solved one is perfected at once, a miss or
+  // leaving keeps it on the list. The count is the set's, not the run's.
+  let perfected = 0;
+  let setSize = 0;
+  let reviewing = false; // every position already perfected: the run is a review
+  $: counter = setSize ? `${Math.min(perfected, setSize)}/${setSize} perfected` : null;
+
+  function onGraded(event: CustomEvent<{ index: number; result: ExamPositionResult }>) {
+    if (setSize && !reviewing && event.detail.result.passed) perfected += 1;
+  }
+
   // Variety: one Safe or Blunder drill from the course's own lessons, after
-  // the first graded position. It's numbered and scored as one of the test's
-  // positions (graded in the browser, so not part of the skill's mastery set).
+  // the first graded position. With a perfected count it's extra practice;
+  // otherwise it's numbered and scored as one of the test's positions.
+  // (Graded in the browser, so it's never part of the skill's mastery set.)
   const BONUS_AFTER = 1;
   let bonus: { item: SafeOrBlunderItem; lessonTitle: string } | null = null;
   let bonusDone = false;
   let bonusSolved: boolean | null = null;
-  $: inserted = bonus ? { at: BONUS_AFTER, solved: bonusSolved } : null;
+  $: inserted = bonus && !setSize ? { at: BONUS_AFTER, solved: bonusSolved } : null;
   $: testTotal = positions.length + (bonus ? 1 : 0);
   $: testSolved = solved + (bonusSolved ? 1 : 0);
   $: pauseBefore = bonus && !bonusDone && positions.length > BONUS_AFTER ? BONUS_AFTER : null;
@@ -124,9 +137,12 @@
       void show('failed');
       return;
     }
-    const body = await response.json() as { sessionId: string; positions: SessionPosition[] };
+    const body = await response.json() as { sessionId: string; positions: SessionPosition[]; perfected?: number; setSize?: number };
     sessionId = body.sessionId;
     positions = body.positions;
+    setSize = body.setSize ?? 0;
+    perfected = body.perfected ?? 0;
+    reviewing = !!setSize && perfected >= setSize;
     results = positions.map(() => null);
     reward = null;
     void loadBonus();
@@ -143,7 +159,7 @@
 
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
-    track('skill_practice_finished', { skill: data.skill.id, solved: testSolved, total: testTotal });
+    track('skill_practice_finished', { skill: data.skill.id, solved: testSolved, total: testTotal, perfected, setSize });
     if (fromRatingResult) countStepOnce('rating_result_mastery_completed');
     void show('summary');
     if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
@@ -172,12 +188,14 @@
       title={`Mastery Test · ${data.skill.name}`}
       {pauseBefore}
       {inserted}
+      {counter}
+      on:graded={onGraded}
       on:pause={onPause}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
     />
   {:else if phase === 'bonus' && bonus}
-    <SobBonusRound item={bonus.item} lessonTitle={bonus.lessonTitle} number={BONUS_AFTER + 1} total={testTotal} on:done={onBonusDone} />
+    <SobBonusRound item={bonus.item} lessonTitle={bonus.lessonTitle} number={setSize ? null : BONUS_AFTER + 1} total={setSize ? null : testTotal} on:done={onBonusDone} />
   {:else if phase === 'starting' && data.skill.practisable && !notBuilt}
     <!-- The test's own layout while positions are dealt, so the page doesn't
          jump from a small card to the full board. -->
@@ -206,7 +224,12 @@
           <p>We couldn’t reach the server. Nothing was lost; try again in a minute.</p>
           <a class="primary link" href={journeyHref}>Back to the journey</a>
         {:else if phase === 'summary'}
-          <h1 bind:this={heading} tabindex="-1">{testSolved}/{testTotal} solved</h1>
+          {#if setSize}
+            <h1 bind:this={heading} tabindex="-1">{Math.min(perfected, setSize)}/{setSize} perfected</h1>
+            <p>{perfected >= setSize ? `Every position perfected: ${data.skill.name} is mastered.` : 'Any you missed stay on your list. Come back to perfect the rest.'}</p>
+          {:else}
+            <h1 bind:this={heading} tabindex="-1">{testSolved}/{testTotal} solved</h1>
+          {/if}
           {#if reward && (reward.awarded > 0 || reward.current > 0)}
             <div class="chips">
               {#if reward.awarded > 0}<span class="chip-xp">+{reward.awarded} XP</span>{/if}

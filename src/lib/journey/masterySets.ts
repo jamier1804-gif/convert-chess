@@ -1,8 +1,9 @@
 // Skills whose Mastery Test is a fixed, user-supplied set of positions
 // (practice_positions rows seeded by scripts/drills/seed-mastery-positions.mjs).
-// For these skills a test deals up to MASTERY_RUN_SIZE of the positions the
-// player hasn't solved yet, in random order, so a miss comes back in a later
-// test, and the skill is mastered only once the whole set is solved.
+// For these skills a test deals the positions the player hasn't solved yet,
+// one at a time in random order: each one solved counts as perfected at once,
+// a miss (or leaving) keeps it on the list, and the skill is mastered once the
+// whole set is perfected.
 
 const ids = (prefix: string, count: number): readonly string[] =>
   Array.from({ length: count }, (_, i) => `mastery-${prefix}-${String(i + 1).padStart(2, '0')}`);
@@ -36,9 +37,6 @@ export const MASTERY_SETS: Readonly<Record<string, readonly string[]>> = {
   ],
 };
 
-/** Positions dealt per Mastery Test, so a set isn't one long sitting. */
-export const MASTERY_RUN_SIZE = 10;
-
 function shuffled<T>(values: readonly T[], random: () => number): T[] {
   const out = [...values];
   for (let i = out.length - 1; i > 0; i -= 1) {
@@ -49,11 +47,17 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 }
 
 /**
- * The next test's ids: up to MASTERY_RUN_SIZE random positions not yet
- * solved (passed) in `solvedIds`; once all are, a random review of the set.
+ * The next test's ids, in random order: every position not yet solved
+ * (passed) in `solvedIds`; once all are, the whole set again as a review.
  */
 export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>, random: () => number = Math.random): string[] {
   const solved = new Set(solvedIds);
   const remaining = set.filter((id) => !solved.has(id));
-  return shuffled(remaining.length ? remaining : set, random).slice(0, MASTERY_RUN_SIZE);
+  return shuffled(remaining.length ? remaining : set, random);
+}
+
+/** How many of the set's positions are solved (passed) in `solvedIds`. */
+export function perfectedCount(set: readonly string[], solvedIds: Iterable<string>): number {
+  const solved = new Set(solvedIds);
+  return set.filter((id) => solved.has(id)).length;
 }

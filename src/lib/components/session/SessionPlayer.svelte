@@ -70,6 +70,11 @@
    * the pips; the positions after it are numbered one higher.
    */
   export let inserted: { at: number; solved: boolean | null } | null = null;
+  /**
+   * Replaces the "N of M" count and the run's pips, e.g. "12/30 perfected"
+   * (a fixed-set Mastery Test, which you can leave at any point).
+   */
+  export let counter: string | null = null;
   /** A line under a graded position's message (the rating test's halfway note). */
 
   const dispatch = createEventDispatcher<{
@@ -611,9 +616,9 @@
       {#if liveRating && phase !== 'playing'}
         <span class="live-elo" aria-live="polite"><small>Elo</small> {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
       {:else}<span></span>{/if}
-      <span class="count">{shownNumber} of {shownTotal}</span>
+      <span class="count">{counter ?? `${shownNumber} of ${shownTotal}`}</span>
     </div>
-    <ol class="pips" aria-label={`${shownNumber - (phase === 'playing' ? 1 : 0)} of ${shownTotal} done`}>
+    {#if !counter}<ol class="pips" aria-label={`${shownNumber - (phase === 'playing' ? 1 : 0)} of ${shownTotal} done`}>
       {#each pipSlots as slot}
         {#if slot.inserted}
           <li class:pass={showScore && slot.solved === true} class:fail={showScore && slot.solved === false} class:done={!showScore && slot.solved !== null}></li>
@@ -621,7 +626,7 @@
           <li class:current={slot.i === index && phase === 'playing'} class:pass={showScore && results[slot.i]?.passed} class:fail={showScore && results[slot.i] && !results[slot.i]?.passed} class:done={!showScore && results[slot.i]}></li>
         {/if}
       {/each}
-    </ol>{/if}
+    </ol>{/if}{/if}
 
     {#if ratingTest && liveRating}
       <div class="panel-elo" aria-live="polite">

@@ -4,7 +4,7 @@ import { getUserFromRequest } from '$lib/server/auth';
 import { freeDailyLimitPayload, getEffectiveTier } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
 import { guestHash, sessionsStartedToday, skillEvidenceFor, startSession } from '$lib/server/levelExams';
-import { MASTERY_SETS, nextMasteryRun } from '$lib/journey/masterySets';
+import { MASTERY_SETS, nextMasteryRun, perfectedCount } from '$lib/journey/masterySets';
 import { NotEnoughPositionsError } from '$lib/exam';
 import { skillById } from '$lib/levels';
 import { FREE_SKILL_SESSIONS_PER_DAY, SKILL_SESSION_SIZE } from '$lib/limits';
@@ -33,13 +33,16 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
     }
     const set = MASTERY_SETS[found.skill.id];
     if (set) {
-      // A fixed set: deal every position not solved yet (all of it at first,
-      // and all of it again for review once mastered).
+      // A fixed set: deal every position not perfected yet, one at a time in
+      // random order (the whole set again for review once all are).
       const solved = (await skillEvidenceFor(owner)).filter((item) => item.passed).map((item) => item.positionId);
       const run = nextMasteryRun(set, solved);
       const slot = { theme: found.skill.examTheme, skillId: found.skill.id, count: run.length };
       const { exam, positions } = await startSession('skill', found.level.id, [slot], owner, 6, run);
-      return json({ sessionId: exam.id, positions }, { headers: { 'cache-control': 'no-store' } });
+      return json(
+        { sessionId: exam.id, positions, perfected: perfectedCount(set, solved), setSize: set.length },
+        { headers: { 'cache-control': 'no-store' } },
+      );
     }
     const slot = { theme: found.skill.examTheme, skillId: found.skill.id, count: SKILL_SESSION_SIZE };
     const { exam, positions } = await startSession('skill', found.level.id, [slot], owner, 6);

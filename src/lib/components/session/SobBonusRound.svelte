@@ -25,9 +25,9 @@
   /** The lesson the drill comes from, named in the panel. */
   export let lessonTitle: string;
   export let isLast = false;
-  /** Its place in the Mastery Test: "2 of 31". */
-  export let number: number;
-  export let total: number;
+  /** Its place in the Mastery Test ("2 of 31"), when the test is counted that way. */
+  export let number: number | null = null;
+  export let total: number | null = null;
 
   const dispatch = createEventDispatcher<{ done: { solved: boolean } }>();
   const engine = createTrainerEngine();
@@ -159,7 +159,7 @@
   </section>
 
   <section class="panel" aria-label="Safe or Blunder">
-    <div class="head"><span class="tag">Safe or Blunder</span><span class="from">From {lessonTitle} · {number} of {total}</span></div>
+    <div class="head"><span class="tag">Safe or Blunder</span><span class="from">From {lessonTitle}{#if number && total} · {number} of {total}{/if}</span></div>
 
     {#if stage === 'call' || stage === 'busy'}
       <div class="message">
