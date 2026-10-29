@@ -3,6 +3,7 @@ import { FREE_RATING_TESTS_PER_DAY } from '$lib/limits';
 
 const state = vi.hoisted(() => ({
   ratingTestsFinishedToday: vi.fn(),
+  ratingTestsFinishedTotal: vi.fn(),
   startRatingTest: vi.fn(),
 }));
 
@@ -10,6 +11,7 @@ vi.mock('$lib/server/auth', () => ({ getUserFromRequest: async () => null }));
 vi.mock('$lib/server/levelExams', () => ({
   guestHash: () => 'a'.repeat(64),
   ratingTestsFinishedToday: state.ratingTestsFinishedToday,
+  ratingTestsFinishedTotal: state.ratingTestsFinishedTotal,
   startRatingTest: state.startRatingTest,
   journeyEvidenceFor: async () => ({ evidence: [], tests: [] }),
 }));
@@ -33,6 +35,8 @@ const event = (ip = `203.0.113.${++ipSeq}`) => ({
 
 beforeEach(() => {
   state.ratingTestsFinishedToday.mockReset();
+  state.ratingTestsFinishedTotal.mockReset();
+  state.ratingTestsFinishedTotal.mockResolvedValue(0);
   state.startRatingTest.mockReset();
 });
 
@@ -42,6 +46,15 @@ describe('POST /api/journey/rating for a guest', () => {
     const response = await POST(event());
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: 'rating_unavailable' });
+    expect(state.startRatingTest).not.toHaveBeenCalled();
+  });
+
+  it('asks a guest who has finished their one introductory test to make an account', async () => {
+    state.ratingTestsFinishedToday.mockResolvedValue(0);
+    state.ratingTestsFinishedTotal.mockResolvedValue(1);
+    const response = await POST(event());
+    expect(response.status).toBe(403);
+    expect(await response.json()).toMatchObject({ error: 'account_required', benefit: 'second_rating_test' });
     expect(state.startRatingTest).not.toHaveBeenCalled();
   });
 
