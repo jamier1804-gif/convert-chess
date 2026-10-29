@@ -17,6 +17,7 @@
   import { fenAfter } from '$lib/practice/line';
   import type { PositionReview, ReviewPly } from '$lib/practice/review';
   import type { ExamPositionResult, ExamScore, SkillScore } from '$lib/exam';
+  import { skillById } from '$lib/levels';
   import type { SessionPosition } from './types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -34,6 +35,12 @@
   export let showScore = true;
   /** The adaptive rating test uses a quieter, purpose-built test layout. */
   export let ratingTest = false;
+  /**
+   * Where the position's technique is named: 'always' in practice, where
+   * knowing the theme is the point; 'after' in a test, where naming it
+   * before the move would be a hint; 'never' when the page already says.
+   */
+  export let themeMode: 'always' | 'after' | 'never' = 'never';
   /** Completed-session analysis: open this exact graded round instead of playing. */
   export let reviewIndex: number | null = null;
   /**
@@ -98,6 +105,8 @@
   $: passedSoFar = results.filter((result) => result?.passed).length;
   $: gradedSoFar = results.filter(Boolean).length;
 
+  $: themeFound = current ? skillById(current.skillId) : null;
+  $: themeTag = themeFound ? `${themeFound.skill.name} · ${themeFound.level.label} Elo` : null;
   const GOAL_TEXT = { win: 'win', draw: 'hold the draw', mate: 'checkmate', promote: 'win', 'win-pawn': 'win' } as const;
   const PASS_TEXT: Record<string, string> = {
     promoted: 'The pawn promoted and it’s still winning.',
@@ -596,6 +605,7 @@
 
     {#if phase === 'playing' && current}
       <div class="message">
+        {#if themeMode === 'always' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
         <h1>{ratingTest ? ratingGoalText : goalText}</h1>
         {#if ratingTest}<p class="prompt-copy">Play out the position against best defence.</p>{/if}
         {#if current.goal === 'draw'}
@@ -617,6 +627,7 @@
       <button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
     {:else if phase === 'graded' && lastResult}
       <div class="message" class:failed={!lastResult.passed} class:success={lastResult.passed} role="status">
+        {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
         {#if lastResult.passed}
           <h1>{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
           <p>{current?.goal === 'mate' ? `You mated in ${lastResult.userMoves} moves.` : PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
@@ -735,6 +746,7 @@
   .rating-test .panel{padding:22px;background:#181815;border-left:1px solid #292a26}
   .rating-test .panel>.primary{margin-top:0}
   .panel-elo{display:flex;align-items:baseline;gap:9px;padding:11px 14px;border:1px solid rgba(68,204,68,.24);border-radius:11px;background:rgba(68,204,68,.06);font-variant-numeric:tabular-nums}.panel-elo span{color:#76d77e;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.panel-elo strong{color:#fff;font-size:1.35rem;font-weight:950;letter-spacing:-.03em}.panel-elo b{font-size:.78rem}.panel-elo b.up{color:#7fdc84}.panel-elo b.down{color:#ff8a8a}
+  .theme-tag{display:block;margin-bottom:8px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
   .message .hold-line{margin:6px 0 0;color:#d1cdc5;font-size:1rem;font-weight:800}

@@ -135,6 +135,7 @@
       {positions}
       {results}
       total={positions.length}
+      themeMode="always"
       title={personal ? `Daily #${number} · your weak spots` : `Daily Endgame #${number}`}
       on:done={onDone}
       on:unavailable={() => { error = 'The connection dropped. Nothing was lost; reload to carry on.'; void show('failed'); }}

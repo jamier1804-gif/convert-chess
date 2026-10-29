@@ -188,6 +188,7 @@
       total={RATING_TEST_SIZE}
       title="Endgame Rating Test"
       ratingTest
+      themeMode="after"
       on:done={onDone}
       on:unavailable={() => show('unavailable')}
     />
