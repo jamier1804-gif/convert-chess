@@ -20,7 +20,8 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
   import { summarizeRatingTest } from '$lib/journey/ratingResult';
-  import { LEVELS, skillById } from '$lib/levels';
+  import { skillById } from '$lib/levels';
+  import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
   import { GAMES } from '$lib/data/skills';
   import type { ExamPositionResult } from '$lib/exam';
   import '$lib/styles/theme.css';
@@ -124,7 +125,7 @@
   $: gaps = summary.gaps;
   $: breakdown = summary.breakdown;
   // What else is here, counted from the content so it never goes stale.
-  const LESSON_COUNT = new Set(LEVELS.flatMap((level) => level.skills.flatMap((skill) => skill.lessons.map((l) => `${l.courseId}:${l.lessonId}`)))).size;
+  const LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
   const GAME_COUNT = GAMES.length;
 
   async function startJourney() {
@@ -200,7 +201,7 @@
             <span><Icon name="bolt" size={17} /><strong>About 5 minutes</strong></span>
             <span><Icon name="badge" size={17} /><strong>Adaptive difficulty</strong></span>
           </div>
-          <p class="one-line">Free{#if !$currentUser} · no sign-up required{/if}</p>
+          <p class="one-line">Free{#if !$currentUser}&nbsp;· no sign-up required{/if}</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}

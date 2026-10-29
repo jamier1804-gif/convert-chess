@@ -693,7 +693,7 @@
   .arena.rating-test{--stage-size:min(85vh,calc(100vw - 472px));width:calc(var(--stage-size) + 440px);grid-template-columns:var(--stage-size) 440px;grid-template-rows:auto var(--stage-size);border:1px solid #292a26;border-radius:16px;background:#151512;box-shadow:0 22px 60px rgba(0,0,0,.3)}
   .arena-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 18px;border-bottom:1px solid #2b2b27;background:#121310}
   .arena-header>div:first-child{display:flex;align-items:center;gap:12px}.test-name{color:#f1efe9;font-size:.82rem;font-weight:900}
-  .header-progress{display:flex;min-width:420px;align-items:center;gap:14px}.header-progress>span{flex:none;color:#aaa79f;font-size:.69rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.header-progress .pips{width:100%}
+  .header-progress{display:flex;min-width:420px;align-items:center;gap:14px}.header-progress>span{flex:none;min-width:15ch;text-align:right;font-variant-numeric:tabular-nums;color:#aaa79f;font-size:.69rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.header-progress .pips{width:100%}
   .board-column{position:relative;display:flex;box-sizing:border-box;width:100%;height:var(--stage-size);min-width:0;align-items:center;justify-content:center;padding:30px 0 30px 60px;background:#161512}
   .rating-test .board-column{padding:30px;background:#11120f}
   .board-row{position:relative;width:100%;max-height:100%;aspect-ratio:1}
@@ -791,6 +791,8 @@
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);margin:0 auto;border-radius:0;
     }
     .arena.rating-test{
+      --mobile-panel-height:clamp(200px,28vh,240px);
+      --mobile-panel-height:clamp(200px,28svh,240px);
       --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - 58px - var(--mobile-bottom-space)));
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;border-radius:12px
     }

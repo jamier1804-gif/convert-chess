@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { lockBodyScroll } from '$lib/scrollLock';
   import { signInWithGoogle, signUpWithPassword, signInWithPassword, sendPasswordReset, continueAsGuest, authPromptReason } from '$lib/stores/auth';
   import { FREE_RUNS_COPY } from '$lib/limits';
   import { countStep } from '$lib/funnelCount';
@@ -115,11 +116,13 @@
   onMount(() => {
     countStep('auth_modal_shown');
     track('auth_modal_shown', { reason: $authPromptReason });
+    return lockBodyScroll();
   });
 </script>
 
 <div class="backdrop" role="dialog" aria-modal="true" aria-label="Sign in">
   <div class="modal">
+    <button class="modal-close" aria-label="Close" onclick={continueAsGuest}>×</button>
     <div class="modal-logo">
       <span class="logo-cg">Convert</span><span class="logo-cw">Chess</span>
     </div>
@@ -215,10 +218,10 @@
     inset: 0;
     background: rgba(0, 0, 0, 0.78);
     display: flex;
-    align-items: center;
-    justify-content: center;
     z-index: 1000;
     padding: 16px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .modal {
@@ -228,6 +231,8 @@
     padding: 40px 32px 32px;
     width: 100%;
     max-width: 400px;
+    position: relative;
+    margin: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -359,8 +364,10 @@
   .btn-skip {
     background: none;
     border: none;
-    color: #555;
-    font-size: 0.85rem;
+    color: #a8a49c;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
     cursor: pointer;
     padding: 8px;
     margin-top: 4px;
@@ -368,7 +375,10 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .btn-skip:hover { color: #888; }
+  .btn-skip:hover { color: #d1cdc5; }
+  .modal-close { position: absolute; top: 8px; right: 8px; display: grid; width: 44px; height: 44px; place-items: center; border: 0; background: none; color: #8f8b84; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+  .modal-close:hover { color: #e8e8e6; }
+  .modal-close:focus-visible { outline: 2px solid #7ee29a; outline-offset: -4px; border-radius: 10px; }
 
   .email-sent {
     width: 100%;

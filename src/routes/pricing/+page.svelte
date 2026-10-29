@@ -13,12 +13,12 @@
   import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
+  import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
   import { ENTRY } from '$lib/entryUrl';
   import '$lib/styles/theme.css';
 
   // Rolled once per page load, not reactive — a visitor's price must not
   // change mid-session. See $lib/experiments/pricing.ts.
-  let { data }: { data: { lessonTotal: number } } = $props();
 
   const priceVariant = pricingVariant();
   const price = PRICE_DISPLAY[priceVariant];
@@ -100,7 +100,7 @@
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
   // looks the same on every device.
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
-    { icon: 'book', title: `All ${data.lessonTotal} lessons`, text: 'Basic mates to 2000+.' },
+    { icon: 'book', title: `All ${LESSON_EXAMPLE_TOTAL} lessons`, text: 'Basic mates to 2000+.' },
     { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
     { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your Elo climb.' },
     { icon: 'trophy', title: 'Unlimited Arcade', text: 'Every game, no daily cap.' },
@@ -130,7 +130,7 @@
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
-    { feature: 'Lessons', free: 'A free preview of every course', premium: `All ${data.lessonTotal} lessons` },
+    { feature: 'Lessons', free: 'A free preview of every course', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
   ]);
@@ -153,7 +153,7 @@
   <meta property="og:description" content="Learn the endgames that decide games, and prove them against an engine that fights back." />
 </svelte:head>
 
-<Navbar showStreakAndProfile={true} />
+<Navbar showStreakAndProfile={true} sticky />
 
 <div class="page">
   <section class="hero">
@@ -169,6 +169,7 @@
       <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working.</p>
 
       <p class="price-line"><strong>7 days free</strong>, then {price.yearly.amount}/year <span>(about {perMonth} a month)</span></p>
+      <p class="card-note">No payment today. Card required; cancel before the trial ends to avoid a charge.</p>
 
       {#if hasPremium}
         <p class="have-premium">You already have Premium. Everything is unlocked.</p>
@@ -225,7 +226,7 @@
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel during the free week and you pay nothing; after that, Premium lasts until the end of the year you’ve paid for.</p></div>
     </div>
   </section>
-  <Footer />
+  <Footer flush />
 </div>
 
 <style>
@@ -241,6 +242,7 @@
   .price-line { margin: 26px 0 16px; color: #d9d8d2; font-size: 1.1rem; }
   .price-line strong { color: #8ce88f; font-weight: 900; }
   .price-line span { color: #8a8a83; }
+  .card-note { margin: -8px 0 16px; color: #8a8a83; font-size: .86rem; }
   .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
   .cta:hover:not(:disabled) { background: #5ad95a; transform: translateY(-1px); }
   .cta:disabled { opacity: .7; cursor: wait; }

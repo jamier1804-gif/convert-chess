@@ -4,6 +4,7 @@
   // visible once it's closed. Deliberately few words: the number, the score,
   // one button. See $lib/journey/ratingResult.ts for the calculations.
   import { createEventDispatcher, onMount, tick } from 'svelte';
+  import { lockBodyScroll } from '$lib/scrollLock';
   import { ratingLabel } from '$lib/journey/rating';
   import { resultCardBlob, resultShareUrl, shareResultText } from '$lib/journey/resultShare';
   import type { RatingTestRow } from '$lib/journey/ratingResult';
@@ -75,8 +76,9 @@
 
   onMount(() => {
     returnFocus = document.activeElement as HTMLElement | null;
-    void tick().then(() => sheet?.focus());
-    return () => returnFocus?.focus();
+    void tick().then(() => sheet?.focus({ preventScroll: true }));
+    const unlock = lockBodyScroll();
+    return () => { unlock(); returnFocus?.focus({ preventScroll: true }); };
   });
 </script>
 
@@ -134,7 +136,7 @@
   .scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5, 5, 4, .72); animation: fade .15s ease; }
   .sheet {
     position: fixed; z-index: 71; left: 50%; top: 50%; display: flex; flex-direction: column; gap: 12px;
-    box-sizing: border-box; width: min(92vw, 420px); max-height: 80vh; overflow-y: auto;
+    box-sizing: border-box; width: min(92vw, 420px); max-height: 90vh; max-height: 90dvh; overflow-y: auto; overscroll-behavior: contain;
     padding: 26px; border: 1px solid rgba(98, 219, 132, .4); border-radius: 20px; background: #1c1b17; color: #eeeae3; box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .4);
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     outline: none;
@@ -185,7 +187,7 @@
   /* Phones: a bottom sheet, tall enough for the path without scrolling. */
   @media (max-width: 640px) {
     .sheet {
-      left: 0; top: auto; bottom: 0; width: 100%; max-width: none; max-height: 85vh;
+      left: 0; top: auto; bottom: 0; width: 100%; max-width: none; max-height: 90vh; max-height: 90dvh;
       border-radius: 20px 20px 0 0; border-bottom: 0; padding: 20px 18px 24px;
       transform: none; animation: slide-up .18s cubic-bezier(.2, .8, .2, 1);
     }

@@ -18,3 +18,10 @@ export const LESSON_COUNTS = {
 
 /** "31 lessons: every first example free" */
 export const LESSON_COUNT_LINE = `${LESSON_COUNTS.total} lessons: every first example free`;
+
+/**
+ * Every example across the library, which is how the course pages and the
+ * pricing page count a "lesson". Public copy quotes this one number; a test
+ * checks it against content/courses.
+ */
+export const LESSON_EXAMPLE_TOTAL = 185;

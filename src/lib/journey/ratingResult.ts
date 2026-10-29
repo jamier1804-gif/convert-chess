@@ -51,7 +51,7 @@ export interface RatingTestSummary {
 }
 
 const COURSE_NAMES: Record<string, string> = {
-  'basic-checkmates': 'Basic Checkmates',
+  'basic-checkmates': 'Essential Mates',
   'pawn-endgame-fundamentals': 'Pawn Endgame Fundamentals',
   'advanced-pawn-endgames': 'Advanced Pawn Endgames',
   'queen-vs-pawn-endgames': 'Queen vs. Pawn Endgames',

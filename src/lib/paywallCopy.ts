@@ -1,6 +1,6 @@
-import { LESSON_COUNTS } from '$lib/lessonCounts';
+import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
 
-export const ENDGAME_LESSON_COUNT = LESSON_COUNTS.total;
+export const ENDGAME_LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
 
 export const PREMIUM_BENEFITS = [
   'Unlimited rating tests, Mastery Tests and Arcade runs',

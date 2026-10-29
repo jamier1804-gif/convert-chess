@@ -72,7 +72,7 @@
           <span class="segment" class:cleared={clearedTiers.includes(level)} title={clearedTiers.includes(level) ? `${level} tier mastered` : undefined}><i style:width={`${Math.round(fill * 100)}%`}></i></span>
         {/each}
         {#if estimate && ready}
-          <span class="marker" style:left={`${markerPct}%`} title={`About ${estimate.elo}`}><span>You</span></span>
+          <span class="marker" class:edge-left={markerPct < 6} class:edge-right={markerPct > 94} style:left={`${markerPct}%`} title={`About ${estimate.elo}`}><span>You</span></span>
         {/if}
       </div>
       <div class="ticks">
@@ -166,6 +166,8 @@
   .compact .ladder { margin-top: 9px; }
   .compact .track { height: 11px; }
   .compact .marker { top: -6px; height: 23px; }
+  .marker.edge-left span { left: -2px; transform: none; }
+  .marker.edge-right span { left: auto; right: -2px; transform: none; }
   .compact .ticks { height: 14px; margin-top: 6px; }
   .compact .ticks span { font-size: .62rem; }
 
@@ -179,7 +181,8 @@
     .compact .standing { grid-template-columns: 1fr; gap: 6px; }
     .compact .estimate { min-width: 0; }
     .compact .elo { font-size: 1.4rem; }
-    .compact .ladder { margin-top: 7px; }
+    /* Room for the "You" pill above the track so it never covers the number. */
+    .compact .ladder { margin-top: 36px; }
   }
   @media (prefers-reduced-motion: reduce) { .segment i, .marker, .next { transition: none; } }
 </style>

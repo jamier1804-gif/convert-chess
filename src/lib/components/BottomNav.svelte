@@ -1,11 +1,14 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
+  import { authModalRequested } from '$lib/stores/auth';
   import { isJourneyPath, isLeaderboardPath, isPracticePath, isProfilePath, showsTabBar } from '$lib/navSections';
 
   $: path = $page.url.pathname;
   $: visible = showsTabBar(path);
   let hidden = false;
+  // Closing the sign-in sheet shouldn't leave the tab bar stuck away.
+  $: if (!$authModalRequested) hidden = false;
   $: tabs = [
     { href: '/', label: 'Courses', active: isJourneyPath(path), icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
     { href: '/arcade', label: 'Arcade', active: isPracticePath(path), icon: '<polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"/>' },

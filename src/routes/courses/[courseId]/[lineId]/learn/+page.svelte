@@ -1060,7 +1060,7 @@
         bind:this={panelEl}
       >
         <div class="lesson-head">
-          <strong class="lesson-name">{journeySkill?.skill.name ?? data.lesson.title}</strong>
+          <strong class="lesson-name">{#if journeySkill && journeySkill.skill.name !== data.lesson.title}<small class="lesson-course">{journeySkill.skill.name}</small>{/if}{data.lesson.title}</strong>
           {#if resumedAt > 1 && line?.sequenceIndex === resumedAt && (phase === 'prompt' || phase === 'auto')}<button type="button" class="start-over" on:click={startOver}>Start over</button>{/if}
         </div>
 
@@ -1300,7 +1300,7 @@
     background: #262421; border-radius: 4px; overflow: hidden;
   }
   .arena-board-container {
-    position: relative; background: #161512; width: 85vh; height: 85vh;
+    position: relative; background: #161512; width: min(85vh, calc(100vw - 440px)); height: min(85vh, calc(100vw - 440px));
     display: flex; align-items: center; justify-content: center; padding: 30px 24px;
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
@@ -1343,6 +1343,7 @@
      shift: body has overflow-x: hidden (see app.html), which crops that
      overflow on the right rather than preventing it, so the whole board
      reads as shifted left on longer-named levels. */
+  .lesson-course { display:block;margin-bottom:2px;color:#8f8b84;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase; }
   .lesson-name { color:#f4f2ed;font-size:1.08rem;font-weight:900;line-height:1.3;min-width:0;overflow-wrap:anywhere; }
   .start-over { margin-left: 6px; padding: 2px 4px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .72rem; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -1662,7 +1663,11 @@
     .arena-panel-active .bubble-wrong .coach-immediate { background: #241718; box-shadow: 0 -12px 0 #241718; }
     .arena-panel-active .bubble-better .coach-immediate { background: #172119; box-shadow: 0 -12px 0 #172119; }
     /* "Scroll for more" sits just above the pinned move, not on top of it. */
-    .has-prompt .coach-scroll-cue { bottom: 56px; height: 34px; padding-top: 10px; border-radius: 0; }
+    .has-prompt .coach-scroll-cue { bottom: 56px; height: 20px; padding: 0 12px 1px; justify-content: flex-end; border-radius: 0; background: linear-gradient(to bottom, rgba(27,26,24,0), rgba(27,26,24,0.9)); }
+    /* The words overlapped the copy in the short slot; the arrow says it. */
+    .has-prompt .coach-scroll-cue > span:first-child { display: none; }
+    .arena-panel-active .coach-bubble-wrap .bubble { scrollbar-width: none; }
+    .arena-panel-active .coach-bubble-wrap .bubble::-webkit-scrollbar { display: none; }
     .arena-panel .lesson-head { justify-content: space-between; }
     .arena-panel .lesson-name { display: block; }
     .bubble,
@@ -1691,6 +1696,22 @@
     .arena-panel .premium-next { order: 1; }
     .arena-panel .utility-bar { order: 2; margin-top: 0; padding-top: 0; }
     .arena-panel .mode-stack { order: 3; }
+  }
+  /* Tablet portrait has room the phone slot doesn't: let the panel grow to
+     its content and use the full width, so the coach text isn't squeezed to
+     a line with the controls on top of it. */
+  @media (min-width: 641px) and (max-width: 1000px) {
+    .arena-grid { max-width: min(100%, 720px); width: min(100%, 720px); }
+    .arena-panel-active {
+      height: auto; min-height: 0; max-height: none; overflow: visible;
+    }
+    .arena-panel-active .coach-row,
+    .arena-panel-active .coach-bubble-wrap { flex: 0 0 auto; overflow: visible; }
+    .arena-panel-active > .bubble,
+    .arena-panel-active .coach-row > .bubble,
+    .arena-panel-active .coach-bubble-wrap .bubble { height: auto; overflow: visible; }
+    .coach-scroll-cue { display: none; }
+    .arena-panel-active .coach-immediate { position: static; box-shadow: none; margin-bottom: 0 !important; }
   }
   @media (max-width: 640px) {
     /* The nav already shows the lesson name; keep just "Example 3 of 9". */

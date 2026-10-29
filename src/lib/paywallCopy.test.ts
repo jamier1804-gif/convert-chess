@@ -23,7 +23,7 @@ describe('paywall copy', () => {
     const lessonCount = readdirSync(courseDir)
       .filter((name) => name.endsWith('.json'))
       .map((name) => JSON.parse(readFileSync(resolve(courseDir, name), 'utf8')))
-      .reduce((sum, course) => sum + (course.learnLineIds?.length ?? course.lines.length), 0);
+      .reduce((sum, course) => sum + (course.lines.length), 0);
 
     expect(PREMIUM_BENEFITS[0]).toBe('Unlimited rating tests, Mastery Tests and Arcade runs');
     expect(ENDGAME_LESSON_COUNT).toBe(lessonCount);
