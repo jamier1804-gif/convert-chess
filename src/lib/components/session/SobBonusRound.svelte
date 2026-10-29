@@ -2,9 +2,10 @@
   // One Safe or Blunder drill, dropped into a Mastery Test between its graded
   // positions for variety. The drill comes from one of the course's own
   // lessons (content/challenges, verdict and refutations computed from the
-  // tablebase at build time). It's a bonus round: graded here in the
-  // browser, it never touches the server session, so it doesn't count
-  // towards mastery or the Elo estimate. One try, then the answer.
+  // tablebase at build time). It's numbered and scored as one of the test's
+  // positions, but graded here in the browser: it never touches the server
+  // session, so it doesn't count towards the skill's mastery set or the Elo
+  // estimate. One try, then the answer.
   import { createEventDispatcher, onDestroy, onMount, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import Board from '$lib/components/Board.svelte';
@@ -24,6 +25,9 @@
   /** The lesson the drill comes from, named in the panel. */
   export let lessonTitle: string;
   export let isLast = false;
+  /** Its place in the Mastery Test: "2 of 31". */
+  export let number: number;
+  export let total: number;
 
   const dispatch = createEventDispatcher<{ done: { solved: boolean } }>();
   const engine = createTrainerEngine();
@@ -154,8 +158,8 @@
     </div>
   </section>
 
-  <section class="panel" aria-label="Bonus round">
-    <div class="head"><span class="tag">Bonus round · Safe or Blunder</span><span class="from">From {lessonTitle}</span></div>
+  <section class="panel" aria-label="Safe or Blunder">
+    <div class="head"><span class="tag">Safe or Blunder</span><span class="from">From {lessonTitle} · {number} of {total}</span></div>
 
     {#if stage === 'call' || stage === 'busy'}
       <div class="message">
@@ -182,7 +186,6 @@
           {#each coachParagraphs(wrongText) as paragraph}<p>{paragraph}</p>{/each}
         {/if}
       </div>
-      <p class="note">Bonus rounds are for practice: they don't change your Mastery Test score.</p>
       <button class="primary" on:click={() => dispatch('done', { solved: stage === 'right' })}>{isLast ? 'See your result →' : 'Next position →'}</button>
     {/if}
   </section>
@@ -210,7 +213,6 @@
   .call.safe:hover:not(:disabled){background:#173520}
   .call.blunder{border-color:rgba(239,68,68,.45);background:#2a1414;color:#ff8a8a}
   .call.blunder:hover:not(:disabled){background:#361919}
-  .note{margin:0;color:#7d7a73;font-size:.78rem}
   .primary{box-sizing:border-box;width:100%;margin-top:auto;border:0;border-radius:11px;padding:13px 16px;background:#43c76a;color:#06140a;font:inherit;font-weight:900;cursor:pointer}
   .primary:hover{background:#56d67d}
   @media(max-width:1000px){
@@ -220,7 +222,6 @@
     .panel{order:1;height:var(--mobile-panel-height);padding:12px 16px}
     .message{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px}
     .message h1{font-size:1.3rem}
-    .note{display:none}
     .primary{flex:none;height:40px;padding-top:0;padding-bottom:0}
   }
   @media(max-width:640px){

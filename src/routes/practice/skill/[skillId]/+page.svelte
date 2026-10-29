@@ -53,16 +53,21 @@
   $: solved = results.filter((result) => result?.passed).length;
 
   // Variety: one Safe or Blunder drill from the course's own lessons, after
-  // the first graded position. It's extra: every graded position still
-  // plays, and the bonus never counts towards the score or mastery.
+  // the first graded position. It's numbered and scored as one of the test's
+  // positions (graded in the browser, so not part of the skill's mastery set).
   const BONUS_AFTER = 1;
   let bonus: { item: SafeOrBlunderItem; lessonTitle: string } | null = null;
   let bonusDone = false;
+  let bonusSolved: boolean | null = null;
+  $: inserted = bonus ? { at: BONUS_AFTER, solved: bonusSolved } : null;
+  $: testTotal = positions.length + (bonus ? 1 : 0);
+  $: testSolved = solved + (bonusSolved ? 1 : 0);
   $: pauseBefore = bonus && !bonusDone && positions.length > BONUS_AFTER ? BONUS_AFTER : null;
 
   async function loadBonus() {
     bonus = null;
     bonusDone = false;
+    bonusSolved = null;
     const response = await authedFetch(`/api/journey/skill/bonus?skillId=${encodeURIComponent(data.skill.id)}`).catch(() => null);
     if (response?.status !== 200) return; // 204: this course has no Safe or Blunder drills
     const body = await response.json().catch(() => null) as { item?: SafeOrBlunderItem; lessonTitle?: string } | null;
@@ -77,6 +82,7 @@
   function onBonusDone(event: CustomEvent<{ solved: boolean }>) {
     track('mastery_bonus_round_finished', { skill: data.skill.id, solved: event.detail.solved, drill: bonus?.item.id });
     bonusDone = true;
+    bonusSolved = event.detail.solved;
     phase = 'playing';
   }
   $: journeyHref = `/#chapter-${data.level.id}`;
@@ -137,7 +143,7 @@
 
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
-    track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length });
+    track('skill_practice_finished', { skill: data.skill.id, solved: testSolved, total: testTotal });
     if (fromRatingResult) countStepOnce('rating_result_mastery_completed');
     void show('summary');
     if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
@@ -165,12 +171,13 @@
       {results}
       title={`Mastery Test · ${data.skill.name}`}
       {pauseBefore}
+      {inserted}
       on:pause={onPause}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
     />
   {:else if phase === 'bonus' && bonus}
-    <SobBonusRound item={bonus.item} lessonTitle={bonus.lessonTitle} on:done={onBonusDone} />
+    <SobBonusRound item={bonus.item} lessonTitle={bonus.lessonTitle} number={BONUS_AFTER + 1} total={testTotal} on:done={onBonusDone} />
   {:else if phase === 'starting' && data.skill.practisable && !notBuilt}
     <!-- The test's own layout while positions are dealt, so the page doesn't
          jump from a small card to the full board. -->
@@ -199,7 +206,7 @@
           <p>We couldn’t reach the server. Nothing was lost; try again in a minute.</p>
           <a class="primary link" href={journeyHref}>Back to the journey</a>
         {:else if phase === 'summary'}
-          <h1 bind:this={heading} tabindex="-1">{solved}/{positions.length} solved</h1>
+          <h1 bind:this={heading} tabindex="-1">{testSolved}/{testTotal} solved</h1>
           {#if reward && (reward.awarded > 0 || reward.current > 0)}
             <div class="chips">
               {#if reward.awarded > 0}<span class="chip-xp">+{reward.awarded} XP</span>{/if}
