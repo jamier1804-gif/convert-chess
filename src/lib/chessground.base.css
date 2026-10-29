@@ -228,3 +228,13 @@ piece.fading {
 .cg-wrap coords.squares.rank8 {
   transform: translateX(700%);
 }
+
+/* iOS Safari only: a promoted (will-change) piece layer can fail to paint
+   after a long slide, leaving the squares lit but the piece blank. Letting
+   WebKit manage the layers itself avoids it; desktop keeps the hint. */
+@supports (-webkit-touch-callout: none) {
+  .cg-wrap piece,
+  cg-board square.last-move {
+    will-change: auto;
+  }
+}
