@@ -50,21 +50,6 @@
   let pathView = false;
   let landed = false;
   let showAllMobileCourses = false;
-  // A first-time guest sees one path (test, fix, retest) instead of 30+ cards.
-  // The library opens once they've done anything, or when they ask for it.
-  let catalogRevealed = false;
-  // Someone who has taken the test (or has progress) before. A guest's
-  // progress is never kept in this browser, so it only arrives from the server
-  // a moment after load; this one-character marker is what stops the
-  // new-visitor page flashing up for them in the meantime. It holds no
-  // progress, only that they have been here.
-  const RETURNING_KEY = 'cc-returning';
-  let returning = false;
-  try { returning = typeof localStorage !== 'undefined' && localStorage.getItem(RETURNING_KEY) === '1'; } catch { /* storage unavailable */ }
-  function markReturning() {
-    returning = true;
-    try { localStorage.setItem(RETURNING_KEY, '1'); } catch { /* storage unavailable */ }
-  }
   // A friend's rating from a ?beat= link; kept in storage so it survives the test.
   let challenge: number | null = null;
 
@@ -168,14 +153,7 @@
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
   $: totals = journeyTotals(journey);
-  $: if (hasProgress || tests.length > 0 || resultExamId) markReturning();
-  $: freshGuest = !$authLoading && !$currentUser && !returning && !hasProgress && tests.length === 0 && !catalogRevealed && !pathView && !resultExamId;
   $: community = data.community ?? null;
-  function browseLibrary() {
-    catalogRevealed = true;
-    track('home_browse_library_clicked', {});
-    void tick().then(() => document.getElementById('course-library')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  }
   // Library totals: every Learn example counts as one lesson, and every
   // Mastery Test position as one mastered (3 per course).
   $: allCourses = journey.chapters.flatMap((chapter) => chapter.skills);
@@ -300,7 +278,6 @@
     track('result_card_closed', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
     countStep('result_card_closed');
     showResultCard = false;
-    catalogRevealed = true;
     postCloseAwaitingEngagement = true;
     removeResultParam();
     if (tier) {
@@ -454,7 +431,6 @@
   onMount(() => {
     readLocal();
     pathView = isPathView(location.search);
-    if (location.hash) catalogRevealed = true;
     const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
     if (linked) {
       storeChallenge(linked);
@@ -526,10 +502,10 @@
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
     <h1>Stop throwing away won endgames.</h1>
-    {#if freshGuest}<p class="hero-sub">For club players who win the middlegame and lose the ending.</p>{:else if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against an engine that fights back. Your first lesson is free, no account needed.</p>{/if}
+    {#if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against an engine that fights back. Your first lesson is free, no account needed.</p>{/if}
   </header>
 
-  {#if challenge && !freshGuest && !resultExamId}
+  {#if challenge && !resultExamId}
     <a class="moment challenge-banner" href="/rating-test" on:click={() => track('challenge_banner_clicked', { beat: challenge })}>
       <span class="moment-icon" aria-hidden="true"><Icon name="target" size={22} /></span>
       <span><strong>A friend scored {challenge} endgame Elo.</strong> Take the test and see if you can beat it →</span>
@@ -544,33 +520,6 @@
     </div>
   {/if}
 
-  {#if freshGuest}
-    <section class="start" aria-labelledby="start-title">
-      {#if challenge}
-        <div class="beat-it challenge">
-          <span class="beat-label">A friend challenged you</span>
-          <strong class="beat-number">{challenge}</strong>
-          <span class="beat-sub">That’s their endgame Elo. Can you beat it?{#if community}{' '}The average is {community.average}.{/if}</span>
-        </div>
-      {:else if community}
-        <div class="beat-it">
-          <span class="beat-label">Average endgame Elo</span>
-          <strong class="beat-number">{community.average}</strong>
-          <span class="beat-sub">{community.tests.toLocaleString('en-GB')} players have taken the test. Can you beat it?</span>
-        </div>
-      {/if}
-      <h2 id="start-title" class="sr-only">How it works</h2>
-      <a class="hero-level-test start-cta" href="/rating-test" on:click={() => track('home_start_test_clicked', { has_community: !!community })}>Take the free Elo test →</a>
-      <p class="start-note">5 minutes · no account needed</p>
-      <ol class="start-steps">
-        <li><span>1</span><div><strong>Take the test</strong><small>Find your endgame Elo and the technique costing you games.</small></div></li>
-        <li><span>2</span><div><strong>Train your weak spots</strong><small>Three short puzzles a day on the techniques you missed.</small></div></li>
-        <li><span>3</span><div><strong>Retest and watch it climb</strong><small>Learn the technique, prove it against an engine that fights back.</small></div></li>
-      </ol>
-      <DailyCard />
-      <button type="button" class="browse-library" on:click={browseLibrary}>Or browse all courses ↓</button>
-    </section>
-  {:else}
   <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
   <div class="elo-test-action">
     <a class="hero-level-test" href="/rating-test">Take the Elo test →</a>
@@ -626,7 +575,6 @@
       {showAllMobileCourses ? 'Show fewer courses' : 'View all courses'}
     </button>
   {/if}
-  {/if}
 
   {#if serverLoaded && serverPartial}<p class="warn" role="status">Some live progress could not load. Refresh to try again.</p>{/if}
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
@@ -639,25 +587,6 @@
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}
-  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  .start{display:flex;flex-direction:column;align-items:center;max-width:640px;margin:0 auto 40px;text-align:center}
-  .beat-it{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;box-sizing:border-box;margin:0 0 20px;padding:18px 20px;border:1px solid rgba(98,219,132,.35);border-radius:16px;background:linear-gradient(180deg,rgba(98,219,132,.09),rgba(98,219,132,.03))}
-  .beat-it.challenge{border-color:rgba(245,197,66,.45);background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(245,197,66,.03))}
-  .beat-it.challenge .beat-label{color:#f5c542}
-  .challenge-banner{border:1px solid rgba(245,197,66,.45);background:#1d1a0e;color:#e8e5de}
-  .beat-label{color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-  .beat-number{color:#fff;font-size:clamp(2.8rem,9vw,3.8rem);font-weight:950;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-  .beat-sub{color:#b5b1a8;font-size:.92rem}
-  .start-cta{margin-top:0;padding:15px 28px;font-size:1.02rem}
-  .start-note{margin:8px 0 26px;color:#8f8b84;font-size:.78rem}
-  .start-steps{display:grid;gap:12px;width:100%;margin:0 0 20px;padding:0;list-style:none;text-align:left}
-  .start-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid #292a27;border-radius:12px;background:rgba(24,24,27,.6)}
-  .start-steps li>span{display:grid;width:34px;height:34px;place-items:center;border-radius:50%;background:#132a19;color:#8ce88f;font-weight:900;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
-  .start-steps strong{display:block;color:#fff;font-size:.95rem}
-  .start-steps small{display:block;margin-top:2px;color:#a1a1aa;font-size:.8rem;line-height:1.4}
-  .browse-library{padding:8px 12px;border:0;background:transparent;color:#a9a49b;font:inherit;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-  .browse-library:hover{color:#eeeae3}
-  .browse-library:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px;border-radius:6px}
   .hero-sub{max-width:640px;margin:10px 0 0;color:#b5b1a8;font-size:.95rem;line-height:1.5}
   .journey{width:min(1320px,calc(100% - 48px));margin:0 auto;padding:24px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero{max-width:880px;margin:0 auto 22px;text-align:center}.hero h1{margin:3px 0 0;color:#fff;font-size:clamp(2.25rem,4.2vw,3.2rem);font-weight:950;letter-spacing:-.05em;line-height:1}

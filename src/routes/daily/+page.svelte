@@ -14,7 +14,7 @@
   import { SITE_URL } from '$lib/siteUrl';
   import type { ExamPositionResult } from '$lib/exam';
 
-  type Phase = 'starting' | 'playing' | 'summary' | 'failed';
+  type Phase = 'starting' | 'playing' | 'summary' | 'failed' | 'gate';
   let phase: Phase = 'starting';
   let sessionId: string | null = null;
   let number = 0;
@@ -57,6 +57,13 @@
     unlockAudio();
     phase = 'starting';
     error = '';
+    // The daily is built from a rating test, so it waits for one.
+    const info = await authedFetch('/api/journey/daily', { cache: 'no-store' }).catch(() => null);
+    if (info?.ok && !(await info.json()).hasTest) {
+      track('daily_gate_viewed', {});
+      void show('gate');
+      return;
+    }
     const started = await authedFetch('/api/journey/daily', { method: 'POST' }).catch(() => null);
     if (!started?.ok) {
       error = 'Today’s endgame couldn’t load just now. Please try again in a minute.';
@@ -148,7 +155,13 @@
   {:else}
     <main class="wrap">
       <section class="card">
-        {#if phase === 'failed'}
+        {#if phase === 'gate'}
+          <span class="eyebrow">Daily puzzles</span>
+          <h1 bind:this={heading} tabindex="-1">Take the Elo test first</h1>
+          <p>Your daily puzzles are built from the endgames the test finds you weakest at.</p>
+          <a class="primary link" href="/rating-test" on:click={() => track('daily_gate_test_clicked', {})}>Take the Elo test&nbsp;→</a>
+          <a class="text-link" href="/">Back to courses</a>
+        {:else if phase === 'failed'}
           <h1 bind:this={heading} tabindex="-1">Daily Endgame</h1>
           <p class="error" role="alert">{error}</p>
           <button class="primary" on:click={start}>Try again</button>

@@ -8,6 +8,7 @@
   import type { DailyStreak } from '$lib/journey/daily';
 
   interface DailySummary {
+    hasTest: boolean;
     streak: DailyStreak;
     today: { finished: boolean; solved: number; total: number } | null;
   }
@@ -27,13 +28,12 @@
   }
 
   $: done = !!summary?.today?.finished;
-  $: started = !!summary?.today && !done;
-  $: label = done ? 'Daily done' : started ? 'Resume daily' : 'Daily puzzles';
+  $: label = done ? 'Done for today' : 'Daily puzzles';
 </script>
 
-{#if summary}
+{#if summary?.hasTest}
   <a class="daily" class:done href="/daily" on:click={() => track('daily_card_clicked', { done, streak: summary?.streak.current ?? 0 })}>
-    {#if summary.streak.current > 0}<span class="streak" title="Days in a row"><Icon name="flame" size={14} />{summary.streak.current}</span>{/if}
+    {#if summary && summary.streak.current > 0}<span class="streak" title="Days in a row"><Icon name="flame" size={14} />{summary.streak.current}</span>{/if}
     <span>{label}{done ? '' : ' →'}</span>
   </a>
 {/if}

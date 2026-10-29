@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { dailyCommunity, dailyHistory, dailyIsPersonal, dailyProgress, guestHash, startDailySession, type ExamOwner } from '$lib/server/levelExams';
+import { dailyCommunity, dailyHistory, dailyIsPersonal, dailyProgress, guestHash, ratingTestsFinishedTotal, startDailySession, type ExamOwner } from '$lib/server/levelExams';
 import { NotEnoughPositionsError } from '$lib/exam';
 import { dailyNumber, dailyStreak, utcDate } from '$lib/journey/daily';
 
@@ -21,7 +21,7 @@ export const GET: RequestHandler = async ({ request, cookies, getClientAddress }
   if (!checkRateLimit(`daily-get:${user?.id ?? getClientAddress()}`, 120, 3_600_000)) return json({ error: 'rate_limited' }, { status: 429 });
   const date = utcDate();
   try {
-    const [history, community, personal] = await Promise.all([dailyHistory(owner), dailyCommunity(date), dailyIsPersonal(owner)]);
+    const [history, community, personal, tests] = await Promise.all([dailyHistory(owner), dailyCommunity(date), dailyIsPersonal(owner), ratingTestsFinishedTotal(owner)]);
     return json({
       number: dailyNumber(date),
       date,
@@ -29,6 +29,8 @@ export const GET: RequestHandler = async ({ request, cookies, getClientAddress }
       // today: not started (null), or how far through and how many solved.
       today: dailyProgress(history.today),
       // Personal dailies are different for every player, so the shared solve rate would mislead.
+      // The daily is built from a rating test, so the pages hold it back until one is finished.
+      hasTest: tests > 0,
       personal,
       community: personal ? null : community,
     }, { headers: { 'cache-control': 'no-store' } });
