@@ -8,7 +8,15 @@
 		     critical reset that exposes its white body margin and serif defaults. -->
 		<style>
 			*, *::before, *::after { box-sizing: border-box; }
-			html, body { margin: 0; min-height: 100%; background: #0a0a09; color: #fff; }
+			html, body {
+				margin: 0;
+				min-height: 100%;
+				background: #0a0a09;
+				color: #fff;
+				/* Chrome on Android otherwise flashes a translucent blue overlay
+				   across large interactive surfaces (notably the chessboard). */
+				-webkit-tap-highlight-color: transparent;
+			}
 			body {
 				max-width: 100%;
 				overflow-x: hidden;

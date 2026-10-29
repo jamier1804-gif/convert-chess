@@ -17,6 +17,14 @@
     width: 100%;
     height: 100%;
     box-sizing: border-box;
+    /* Keep Android Chrome's tap feedback from washing the entire interactive
+       board blue. This is explicit here as well as on the page shell because
+       the Chessground subtree owns the pointer handlers. */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .board :global(cg-board) {
+    -webkit-tap-highlight-color: transparent;
   }
 
   /* Apply ring effects to chessground's `cg-container` (not `.board`).
