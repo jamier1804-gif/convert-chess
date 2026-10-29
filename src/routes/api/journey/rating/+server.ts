@@ -3,10 +3,10 @@ import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { dayKey, getEffectiveTier, periodResetAt } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { guestHash, ratingTestsFinishedToday, startRatingTest } from '$lib/server/levelExams';
+import { guestHash, ratingTestsFinishedToday, ratingTestsFinishedTotal, startRatingTest } from '$lib/server/levelExams';
 import { NotEnoughPositionsError } from '$lib/exam';
 import { serverStartRating } from '$lib/server/ratingStart';
-import { FREE_RATING_TESTS_PER_DAY } from '$lib/limits';
+import { FREE_INTRO_RATING_TESTS, FREE_RATING_TESTS_PER_DAY, GUEST_INTRO_RATING_TESTS } from '$lib/limits';
 
 /** Starts a guest may make on one connection a day: room to quit and restart, not to farm tests by clearing cookies. */
 const GUEST_STARTS_PER_IP_PER_DAY = 5;
@@ -17,7 +17,9 @@ const GUEST_STARTS_PER_IP_PER_DAY = 5;
 // (older clients sent one) is ignored: trusting it let a forged value pick
 // the tier the test starts at. Free accounts and guests get one completed
 // test a day (see limits.ts): a test they quit doesn't count, so they can
-// start again. Premium is unlimited.
+// start again. A guest gets the first test; an account unlocks the second
+// introductory test immediately. After two completed tests the usual daily
+// allowance applies. Premium is unlimited.
 export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
   await request.json().catch(() => null); // tolerated, and ignored
   const user = await getUserFromRequest(request);
@@ -27,15 +29,31 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   const tier = user ? await getEffectiveTier(user.id) : 'free';
   if (tier !== 'premium') {
     // Fail closed: a database error used to count as "none used today".
-    const used = await ratingTestsFinishedToday(owner).catch(() => null);
-    if (used === null) return json({ error: 'rating_unavailable' }, { status: 503 });
+    const counts = await Promise.all([
+      ratingTestsFinishedToday(owner),
+      ratingTestsFinishedTotal(owner),
+    ]).catch(() => null);
+    if (!counts) return json({ error: 'rating_unavailable' }, { status: 503 });
+    const [usedToday, usedTotal] = counts;
+
+    // The second introductory test is an account benefit, not another guest
+    // cookie allowance. This makes creating an account useful at the exact
+    // moment someone wants to measure their improvement.
+    if (!user && usedTotal >= GUEST_INTRO_RATING_TESTS) {
+      return json({
+        error: 'account_required', benefit: 'second_rating_test', used: usedTotal,
+        limit: GUEST_INTRO_RATING_TESTS,
+      }, { status: 403 });
+    }
+
     // The IP check stops a guest dodging the limit by clearing cookies.
     const ipAllowed = user || checkRateLimit(`rating-test:${getClientAddress()}:${dayKey()}`, GUEST_STARTS_PER_IP_PER_DAY, 86_400_000);
-    if (used >= FREE_RATING_TESTS_PER_DAY || !ipAllowed) {
+    const hasIntroTest = !!user && usedTotal < FREE_INTRO_RATING_TESTS;
+    if ((!hasIntroTest && usedToday >= FREE_RATING_TESTS_PER_DAY) || !ipAllowed) {
       // Refused either way, so the allowance reads as spent (a fresh cookie on
       // a connection that has used it would otherwise say "0 of 1 used").
       return json({
-        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used: Math.max(used, FREE_RATING_TESTS_PER_DAY), limit: FREE_RATING_TESTS_PER_DAY,
+        error: 'quota_exceeded', endpoint: 'level_exam', tier: 'free', used: Math.max(usedToday, FREE_RATING_TESTS_PER_DAY), limit: FREE_RATING_TESTS_PER_DAY,
         limit_kind: 'daily', reset_at: periodResetAt('daily'), upgrade_to: 'premium',
       }, { status: 429 });
     }

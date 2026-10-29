@@ -9,7 +9,7 @@
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import { authedFetch } from '$lib/authedFetch';
-  import { authLoading, currentUser, setAuthReturnPath } from '$lib/stores/auth';
+  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
   import { track } from '$lib/analytics';
   import { countStep, countStepOnce } from '$lib/funnelCount';
@@ -73,6 +73,16 @@
       method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
     }).catch(() => null);
     if (!response?.ok) {
+      if (response?.status === 403) {
+        const body = await response.clone().json().catch(() => null);
+        if (body?.error === 'account_required') {
+          setAuthReturnPath('/rating-test');
+          track('rating_retest_gate_shown', {});
+          showSignInModal('rating-retest');
+          void show('intro');
+          return;
+        }
+      }
       // A 429 also opens the upgrade sheet (via authedFetch).
       error = response?.status === 429
         ? `You’ve used today’s free rating test. Premium can retest any time; or come back tomorrow.`

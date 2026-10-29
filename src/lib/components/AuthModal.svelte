@@ -48,6 +48,7 @@
     if ($authPromptReason === 'profile-edit') return 'Create an account to customise your profile';
     if ($authPromptReason === 'training-continue') return 'Save your results';
     if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
+    if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
     if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
@@ -70,7 +71,10 @@
       return 'A free account keeps your lessons, your endgame Elo and your Mastery Test results on any device. No card required.';
     }
     if ($authPromptReason === 'rating-save') {
-      return 'A free account keeps your Elo on every device so you can watch it climb. No card required.';
+      return 'A free account keeps your Elo on every device and unlocks one more Elo test so you can measure your improvement. No card required.';
+    }
+    if ($authPromptReason === 'rating-retest') {
+      return 'Your first Elo test was free. Create a free account to take your second, save both results and track your improvement. No card required.';
     }
     if ($authPromptReason === 'training-continue') {
       return 'Create a free account to keep this check-up, track your accuracy by endgame type and keep playing on any device.';
@@ -87,6 +91,7 @@
   const googleLabel = () => {
     if (googleLoading) return 'Opening Google…';
     if ($authPromptReason === 'rating-save') return 'Save my Elo with Google';
+    if ($authPromptReason === 'rating-retest') return 'Unlock my second test with Google';
     if ($authPromptReason === 'lesson-save') return 'Save my progress with Google';
     return 'Continue with Google';
   };
@@ -96,11 +101,12 @@
     if (mode === 'signin') return 'Sign in';
     if (mode === 'reset') return 'Email me a reset link';
     if ($authPromptReason === 'rating-save') return 'Create free account & save my Elo';
+    if ($authPromptReason === 'rating-retest') return 'Create free account & unlock test';
     if ($authPromptReason === 'lesson-save') return 'Create free account & save progress';
     return 'Create account';
   };
 
-  const skipLabel = () => $authPromptReason === 'rating-save' ? 'Back to my result' : 'Skip for now';
+  const skipLabel = () => $authPromptReason === 'rating-save' ? 'Back to my result' : $authPromptReason === 'rating-retest' ? 'Maybe later' : 'Skip for now';
 
   function switchMode(next: 'signup' | 'signin' | 'reset') {
     mode = next;

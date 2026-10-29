@@ -132,6 +132,7 @@
     <strong>{courseLabel}</strong>
     <small>Start with {lessonName}{guest ? ' · about 5 minutes · no account needed' : ''}</small>
   </div>
+  <p class="retest-note">{guest ? 'Then create a free account to retest and see your Elo move.' : 'Then retest free to see your Elo move.'}</p>
   <a class="primary" href={lessonHref} on:click={() => dispatch('lessonclick')}>{guest ? 'Try my free lesson' : 'Start recommended course'}&nbsp;→</a>
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
@@ -188,6 +189,7 @@
   .secondary { box-sizing: border-box; display: block; width: 100%; border: 1px solid #3a3832; border-radius: 12px; padding: 12px 16px; background: transparent; color: #eeeae3; font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
   .secondary:hover { border-color: #62db84; }
   .secondary:disabled { opacity: .65; cursor: wait; }
+  .retest-note { margin: -4px 0 0; color: #a9a49b; font-size: .78rem; text-align: center; }
   .signup-note { margin-top: -6px; color: #8f8b84; font-size: .7rem; text-align: center; }
   .primary:focus-visible, .secondary:focus-visible, .dismiss:focus-visible, .share:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }

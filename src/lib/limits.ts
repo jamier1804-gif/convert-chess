@@ -13,6 +13,10 @@ export const FREE_RUNS_PER_MODE_PER_DAY = FREE_DAILY_PLAYS;
 
 /** Free and guest Endgame Rating Tests per day (UTC). */
 export const FREE_RATING_TESTS_PER_DAY = 1;
+/** New accounts get two introductory tests in total; guests must sign up after the first. */
+export const FREE_INTRO_RATING_TESTS = 2;
+/** A guest can finish one test before an account is required for the second. */
+export const GUEST_INTRO_RATING_TESTS = 1;
 /** One-skill practice sessions (Mastery Tests) a free player or guest can start per day. */
 export const FREE_SKILL_SESSIONS_PER_DAY = FREE_DAILY_PLAYS;
 /** Positions in a one-skill practice session. */

@@ -556,7 +556,7 @@
       <div class="eval-bar placeholder" aria-hidden="true"><div class="eval-track"></div><span class="eval-label">&nbsp;</span></div>
     {/if}
     <div class="board-square" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
-      <Board bind:el={boardEl} success={!ratingTest && phase === 'graded' && !!lastResult?.passed} failed={!ratingTest && phase === 'graded' && !lastResult?.passed} />
+      <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={!ratingTest && phase === 'graded' && !lastResult?.passed} />
       {#if pendingPromotion}
         <div class="promotion-menu cg-wrap" class:promotion-menu-bottom={!promotionMenuFromTop} style={promotionMenuStyle} aria-label="Choose promotion piece">
           {#each promotionChoices as choice}

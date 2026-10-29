@@ -554,6 +554,16 @@ export async function ratingTestsFinishedToday(owner: ExamOwner): Promise<number
   return result.count ?? 0;
 }
 
+/** Every rating test this owner has finished. Used for one-time introductory allowances. */
+export async function ratingTestsFinishedTotal(owner: ExamOwner): Promise<number> {
+  if (!owner.userId && !owner.guestHash) return 0;
+  let query = db.from('level_exams').select('id', { count: 'exact', head: true }).eq('kind', 'rating').not('finished_at', 'is', null);
+  query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+  const result = await query;
+  if (result.error) throw new Error(result.error.message);
+  return result.count ?? 0;
+}
+
 /** Sessions of one kind this owner started since the start of the UTC day. */
 export async function sessionsStartedToday(owner: ExamOwner, kind: SessionKind): Promise<number> {
   const today = new Date().toISOString().slice(0, 10);
