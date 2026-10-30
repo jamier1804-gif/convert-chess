@@ -3,7 +3,7 @@
   // every course, graded on the server. Its result is your measured endgame
   // Elo and feeds the journey's running estimate.
   import { onMount, tick } from 'svelte';
-  import { goto } from '$app/navigation';
+  import { goto, preloadData } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -203,6 +203,7 @@
       title="Endgame Rating Test"
       ratingTest
       themeMode="after"
+      on:graded={(event) => { if (event.detail.score?.complete && sessionId) void preloadData(`/?result=${encodeURIComponent(sessionId)}`).catch(() => {}); }}
       on:done={onDone}
       on:unavailable={() => show('unavailable')}
     />

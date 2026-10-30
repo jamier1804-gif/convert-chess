@@ -146,7 +146,8 @@ export function getConsent(): 'granted' | 'denied' | null {
   if (!browser) return null;
   try {
     const stored = localStorage.getItem('cc_analytics_consent');
-    if (stored === 'granted' || stored === 'declined') return stored;
+    if (stored === 'granted') return 'granted';
+    if (stored === 'declined') return 'denied';
   } catch {
     /* optional browser storage */
   }

@@ -82,9 +82,13 @@
   /** How long the board shows the position before the opponent's opening move. */
   // How long the starting position shows before the opponent's first move,
   // so you see it happen, like a puzzle (0.12s read as no move at all).
-  const SETUP_PAUSE_MS = 1000;
+  const SETUP_PAUSE_MS = 700;
   /** Long enough to register right/wrong without turning each round into a decision screen. */
-  const RATING_ADVANCE_MS = 1800;
+  const RATING_ADVANCE_MS = 1200;
+  /** After the last position there's nothing left to read: go to the result. */
+  const RATING_FINISH_MS = 600;
+  /** The reply lands at least this long after your move, so it reads as a move, not a jump. */
+  const REPLY_GAP_MS = 250;
   let boardEl: HTMLDivElement | null = null;
   let phase: Phase = 'playing';
   let index = Math.max(0, results.findIndex((result) => !result));
@@ -390,7 +394,7 @@
     await beginPosition();
   }
 
-  async function handle(reply: any) {
+  async function handle(reply: any, movedAt?: number) {
     if (!reply || reply.error) {
       if (reply?.error === 409) { await reload(); return; }
       dispatch('unavailable');
@@ -398,7 +402,7 @@
     }
     const turn = reply.turn as TurnResult;
     userMoves = turn.userMoves;
-    if (turn.status !== 'ready' && turn.reply) await showReply(turn.reply.uci);
+    if (turn.status !== 'ready' && turn.reply) await showReply(turn.reply.uci, movedAt);
     if (reply.result) {
       results[index] = reply.result;
       results = results;
@@ -421,7 +425,7 @@
         ratingAdvanceTimer = setTimeout(() => {
           ratingAdvanceTimer = null;
           if (phase === 'graded') nextPosition();
-        }, RATING_ADVANCE_MS);
+        }, reply.score?.complete ? RATING_FINISH_MS : RATING_ADVANCE_MS);
       } else {
         void loadReview(index, moves);
       }
@@ -431,9 +435,11 @@
     engine.enableUserMoves();
   }
 
-  async function showReply(uci: string) {
-    // A beat so the reply reads as a move, not a jump.
-    await new Promise((resolve) => setTimeout(resolve, 120));
+  async function showReply(uci: string, movedAt?: number) {
+    // A beat so the reply reads as a move, not a jump. The server's round
+    // trip already counts towards it, so a quick reply isn't held back twice.
+    const wait = movedAt === undefined ? 120 : REPLY_GAP_MS - (Date.now() - movedAt);
+    if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     const before = engine.getFen();
     const [from, to, promotion] = [uci.slice(0, 2), uci.slice(2, 4), uci[4]];
     if (!engine.applyMoveToGame(from, to, promotion)) return;
@@ -476,6 +482,7 @@
     const played = [...moves, `${orig}${dest}${promotion ?? ''}`];
     moves = played;
     statusText = 'Checking your move…';
+    const movedAt = Date.now();
     const reply = await requestTurn({ index, moves: played });
     // null = this request was cancelled on purpose (e.g. Give up pressed while
     // the reply was pending); the newer request handles the outcome. Treating
@@ -489,7 +496,7 @@
       engine.enableUserMoves();
       return;
     }
-    await handle(reply);
+    await handle(reply, movedAt);
   }
 
   async function giveUp() {
