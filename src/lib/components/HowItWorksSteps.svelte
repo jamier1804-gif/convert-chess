@@ -11,7 +11,7 @@
     {
       n: '02',
       title: 'Learn each skill',
-      body: 'Each tier is a handful of skills, from queen mates to the Lucena and Philidor. Learn one in a short interactive lesson, then pass its Mastery Test against the engine.',
+      body: 'Each tier is a handful of skills, from queen mates to the Lucena and Philidor. Learn one in a short interactive lesson, then pass its Mastery Test against Maia, a human-like chess AI.',
       href: '/',
       linkLabel: 'Start a lesson',
     },

@@ -95,6 +95,24 @@ export function bestMoves(lookup: TablebaseLookup): string[] {
   return lookup.moves.filter((move) => move.verdict === best.verdict).map((move) => move.uci);
 }
 
+/** With Maia choosing, a losing opponent keeps at least this share of its
+ *  longest resistance (distance to zeroing). */
+export const HUMAN_RESISTANCE_SHARE = 0.75;
+
+/** The defending opponent's moves a human-like pick may choose between:
+ *  those keeping its best result and, when it is losing, still holding out
+ *  at least HUMAN_RESISTANCE_SHARE as long as its most stubborn move.
+ *  Without distances only the top move qualifies. */
+export function humanDefenceMoves(lookup: TablebaseLookup): string[] {
+  const best = bestMoves(lookup);
+  if (best.length <= 1 || lookup.moves[0].verdict !== 'win') return best.slice(0, 1);
+  const kept = lookup.moves.filter((move) => best.includes(move.uci));
+  if (kept.some((move) => move.dtz == null)) return best.slice(0, 1);
+  const longest = Math.max(...kept.map((move) => Math.abs(move.dtz!)));
+  const floor = Math.ceil(longest * HUMAN_RESISTANCE_SHARE);
+  return kept.filter((move) => Math.abs(move.dtz!) >= floor).map((move) => move.uci);
+}
+
 /** Among the opponent's best moves, a pawn push if there is one (a queen
  *  if it promotes), else its top move. */
 export function preferPawnPush(fen: string, lookup: TablebaseLookup): string | null {

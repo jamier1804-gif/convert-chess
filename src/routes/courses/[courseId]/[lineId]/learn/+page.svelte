@@ -140,6 +140,8 @@
   const engine = createTrainerEngine();
   let wrongAttempts = 0;
   let correctAlternativeSan: string | null = null;
+  let wrongSan: string | null = null;
+  let boardFailFlash = false;
   let copyOverrides: CourseCopyOverrides = { version: 1, courseId, lines: {} };
   // Set when this lesson has a Lesson Challenge; the completion screen then
   // offers it as an optional extra next to the usual next-lesson button.
@@ -147,6 +149,7 @@
   let skillMasterySolved = 0;
   let boardFlipped = false;
   let trainingModeChosen = false;
+  let trialOfferCelebrated = false;
 
   const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -339,7 +342,7 @@
     // move. Keep that explanation on screen, but do not turn it into a
     // modal acknowledgement: the learner can immediately play the move
     // the example is designed to demonstrate.
-    if (phase !== 'prompt' && phase !== 'better') return;
+    if (phase !== 'prompt' && phase !== 'better' && phase !== 'wrong') return;
     betterMoveText = null;
     trainingModeChosen = true;
     // Claim the input synchronously. Without this, another drag/click can be
@@ -439,17 +442,17 @@
       // A genuine wrong move: show the explanation, then return to this exact
       // decision. Earlier correct moves stay completed; making the learner
       // replay the whole level turns one slip into unnecessary busywork.
+      // The message stays up until the next try, and the board takes that
+      // try straight away, so it can't vanish before it has been read.
       wrongAttempts++;
+      wrongSan = acceptedMoveSan(step, orig + dest + (promotion ?? ''));
       phase = 'wrong';
+      boardFailFlash = true;
+      setTimeout(() => { boardFailFlash = false; }, 900);
       playSound('fail');
       showMoveEffect(dest, false);
+      engine.enableUserMoves();
       void resetPanelScroll();
-      await delay(2400);
-      if (currentStep() === step && phase === 'wrong') {
-        phase = 'prompt';
-        engine.enableUserMoves();
-        void resetPanelScroll();
-      }
       return;
     }
     const fenBeforeMove = engine.getFen();
@@ -459,6 +462,8 @@
     playMoveSound(fenBeforeMove, orig, dest, promotion);
     showMoveEffect(dest, true);
     engine.setAutoArrowsAndSquares([], []);
+    wrongAttempts = 0;
+    wrongSan = null;
     userStepNumber++;
     stepIndex++;
     reviewIndex = stepIndex;
@@ -533,6 +538,16 @@
     if (phase !== 'stage-break') return;
     phase = 'auto';
     await playAutoSteps();
+  }
+
+  function openLessonTrialOffer() {
+    countStep('lesson_preview_paywall_clicked');
+    track('lesson_preview_paywall_clicked', { courseId, lineId: line?.sequenceId ?? lineId });
+    if (!trialOfferCelebrated) {
+      trialOfferCelebrated = true;
+      celebrateLessonComplete();
+    }
+    showFeaturePaywall('premium_lesson');
   }
 
   // Where this lesson sits in the Endgame Journey, for the completion screen.
@@ -890,6 +905,7 @@
       })
     : (step && step.mover === (line?.sideToMove ?? 'white') ? `Play ${step.moveSan}.` : null);
   $: coachSplit = splitPlayLine(coachParagraphs(coachText));
+  $: reviewLocked = phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better';
   $: playerTurn = !!step && step.mover === (line?.sideToMove ?? 'white') && !['wrong', 'refuted', 'alternative', 'better', 'auto'].includes(phase);
   $: coachScrollKey = `${line?.id ?? ''}:${stepIndex}:${phase}`;
   $: coachScrollKey, void resetCoachScroll();
@@ -1030,7 +1046,7 @@
           class:board-blue={$boardTheme === 'blue'}
           class:board-pink={$boardTheme === 'pink'}
         >
-          <Board bind:el={boardEl} failed={phase === 'wrong'} />
+          <Board bind:el={boardEl} failed={phase === 'wrong' && boardFailFlash} />
           {#if pendingPromotion}
             <div
               class="promotion-menu cg-wrap"
@@ -1145,7 +1161,7 @@
           </div>
           <div class="lesson-footer-actions stacked">
             <p class="preview-note">That was the free preview. {previewTotal - 1} more examples finish this technique.</p>
-            <button class="btn btn-primary" type="button" on:click={() => { countStep('lesson_preview_paywall_clicked'); track('lesson_preview_paywall_clicked', { courseId, lineId: line?.sequenceId ?? lineId }); showFeaturePaywall('premium_lesson'); }}>Continue →</button>
+            <button class="btn btn-primary" type="button" on:click={openLessonTrialOffer}>Continue →</button>
             <a class="preview-back" href={journeyHref}>Back to free lessons</a>
           </div>
         {:else if phase === 'example-complete'}
@@ -1178,7 +1194,7 @@
           <div class="coach-row" role="status">
             <div class="bubble bubble-complete">
               <div class="bubble-text">
-                <p><strong>Boom! You’ve got the technique down. Ready to prove it against the engine?</strong></p>
+                <p><strong>Boom! You’ve got the technique down. Ready to prove it against Maia?</strong></p>
               </div>
             </div>
           </div>
@@ -1225,9 +1241,9 @@
                 <div class="bubble-text">
                   {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
                   {#if phase === 'wrong'}
-                    <p><strong>Not quite.</strong></p>
+                    <p><strong>{wrongSan ? `${wrongSan} isn’t the move here.` : 'Not quite.'}</strong></p>
                     {#each coachSplit.body as paragraph}<p>{paragraph}</p>{/each}
-                    <p class="bubble-hint">Try this position again.</p>
+                    <p class="coach-immediate"><strong>{wrongAttempts >= 2 && step ? `Play ${step.moveSan}.` : 'Reread the idea above and try again.'}</strong></p>
                   {:else if phase === 'refuted' && refutedText}
                     {#each coachParagraphs(refutedText) as paragraph}<p>{paragraph}</p>{/each}
                   {:else if phase === 'better' && betterMoveText}
@@ -1268,8 +1284,8 @@
         {#if journeySkill}
           <div class="utility-bar" aria-label="Board controls">
             <button type="button" on:click={flipLessonBoard} aria-label="Flip board" title="Flip board"><Icon name="flip" size={15} glow={false} /> <span>Flip</span></button>
-            <button type="button" on:click={reviewBackward} disabled={reviewIndex <= 0 || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Previous move" title="Previous move">‹</button>
-            <button type="button" on:click={reviewForward} disabled={reviewIndex >= stepIndex || phase === 'auto' || phase === 'wrong' || phase === 'alternative' || phase === 'better'} aria-label="Next move" title="Next move">›</button>
+            <button type="button" on:click={reviewBackward} disabled={reviewIndex <= 0 || reviewLocked} aria-label="Previous move" title="Previous move">‹</button>
+            <button type="button" on:click={reviewForward} disabled={reviewIndex >= stepIndex || reviewLocked} aria-label="Next move" title="Next move">›</button>
           </div>
         {/if}
       </div>
@@ -1656,9 +1672,20 @@
       min-height: var(--mobile-panel-height);
       max-height: var(--mobile-panel-height);
     }
-    /* Mid-lesson, the coach's words need the room: the Learn / Mastery Test
-       switch squeezed them out entirely. The lesson ends on "Prove it". */
-    .arena-panel-active .mode-stack { display: none; }
+    /* Mid-lesson, every pixel of the panel goes to the coach's words: the
+       Learn / Mastery Test cards, example picker and board controls are
+       hidden on phones. The lesson's end screen offers the Mastery Test. */
+    .arena-panel-active .mode-stack,
+    .arena-panel-active .example-nav,
+    .arena-panel-active .utility-bar { display: none; }
+    /* The coach box spans the whole screen width, not just the board's. */
+    .arena-grid { width: 100%; max-width: 480px; }
+    .arena-board-container { width: var(--mobile-arena-size); max-width: 100%; margin: 0 auto; }
+    .arena-panel-active { padding: 8px 10px; }
+    /* A right gutter for the "scroll for more" arrow, so it never sits on a word. */
+    .arena-panel-active .bubble { padding: 12px 26px 12px 14px; }
+    .arena-panel-active .bubble-text p { font-size: 0.9rem; line-height: 1.45; }
+    .arena-panel-active .bubble-text p + p { margin-top: 8px; }
     /* The coach box fits the panel and scrolls inside it, with the move to
        play pinned at its bottom. Without this it grew past the panel and was
        cropped, hiding "Play X." on phones. */
@@ -1724,6 +1751,11 @@
     .arena-panel .lesson-head { min-height: 0; }
     .arena-panel .lesson-name { display: none; }
     .arena-panel .lesson-head:not(:has(.start-over)) { display: none; }
+  }
+  @media (max-width: 640px) {
+    /* The explanation remains a stable, internally scrolling slot while the
+       board uses all available phone width. */
+    .arena-grid { width: min(100%, 480px); max-width: 480px; }
   }
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */

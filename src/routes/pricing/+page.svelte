@@ -135,7 +135,7 @@
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
     { feature: 'Lessons', free: 'A free preview of every course', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
-    { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day`, premium: 'Unlimited' },
+    { feature: 'Rating tests', free: `Your first free, then ${FREE_RATING_TESTS_PER_DAY} a day with a free account`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
   ]);
 
@@ -152,9 +152,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Learn practical chess endgames, and prove them against an engine that fights back. 7 days free." />
+  <meta name="description" content="Learn practical chess endgames, and prove them against Maia, a human-like chess AI that fights back. 7 days free." />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Learn the endgames that decide games, and prove them against an engine that fights back." />
+  <meta property="og:description" content="Learn the endgames that decide games, and prove them against Maia, a human-like chess AI that fights back." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} sticky />
@@ -234,7 +234,7 @@
   <section class="faq" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>A free preview of every course, {FREE_DAILY_PLAYS} plays a day of each Arcade game and Mastery Test, and {FREE_RATING_TESTS_PER_DAY} rating test a day.</p></div>
+      <div><strong>What do I get for free?</strong><p>A free preview of every course, {FREE_DAILY_PLAYS} plays a day of each Arcade game and Mastery Test, and a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel during the free week and you pay nothing; after that, Premium lasts until the end of the year you’ve paid for.</p></div>
     </div>
   </section>

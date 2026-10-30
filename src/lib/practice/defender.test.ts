@@ -134,3 +134,35 @@ describe('chooseDefenderMove', () => {
     expect(chooseDefenderMove(candidates, { consecutiveChecks: 0, random: () => 0.9 })?.uci).toBe('a1b1');
   });
 });
+
+describe('chooseDefenderMove with Maia', () => {
+  it('plays the human move among equally good ones', () => {
+    const humanProbabilities = new Map([['a1a2', 0.05], ['a1b1', 0.9]]);
+    const chosen = chooseDefenderMove([
+      move({ uci: 'a1a2', dtz: 30 }),
+      move({ uci: 'a1b1', dtz: 30 }),
+    ], { consecutiveChecks: 0, random: () => 0.5, humanProbabilities });
+    expect(chosen?.uci).toBe('a1b1');
+  });
+
+  it('may give up a little resistance, never a lot', () => {
+    // Longest 40: the human band keeps dtz >= 30, the old band dtz >= 36.
+    const candidates = [
+      move({ uci: 'a1a2', dtz: 40 }),
+      move({ uci: 'a1b1', dtz: 31 }),
+      move({ uci: 'a1c1', dtz: 8 }),
+    ];
+    const humanFavours = (uci: string) => new Map([['a1a2', 0.01], ['a1b1', 0.01], ['a1c1', 0.01], [uci, 0.97]]);
+    expect(chooseDefenderMove(candidates, { consecutiveChecks: 0, random: () => 0.5, humanProbabilities: humanFavours('a1b1') })?.uci).toBe('a1b1');
+    expect(chooseDefenderMove(candidates, { consecutiveChecks: 0, random: () => 0.5, humanProbabilities: humanFavours('a1c1') })?.uci).not.toBe('a1c1');
+    expect(chooseDefenderMove(candidates, { consecutiveChecks: 0, random: () => 0.5 })?.uci).toBe('a1a2');
+  });
+
+  it('never trades its result for a human-looking move', () => {
+    const chosen = chooseDefenderMove([
+      move({ uci: 'a1a2', category: 'win', dtz: 90 }),
+      move({ uci: 'a1b1', category: 'draw', dtz: 0 }),
+    ], { consecutiveChecks: 0, random: () => 0.5, humanProbabilities: new Map([['a1a2', 0.99], ['a1b1', 0.01]]) });
+    expect(chosen?.uci).toBe('a1b1');
+  });
+});

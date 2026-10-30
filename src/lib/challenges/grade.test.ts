@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TablebaseLookup } from '$lib/courses/tablebase';
 import {
+  humanDefenceMoves,
   bestMoves,
   challengeSummary,
   chooseTrickiestMove,
@@ -181,5 +182,34 @@ describe('challenge session', () => {
     let records = recordAnswer(newRecords(1), 0, true);
     records = recordAnswer(records, 0, false);
     expect(records[0]).toEqual({ attempts: 1, solved: true, firstTry: true });
+  });
+});
+
+describe('humanDefenceMoves', () => {
+  // Verdicts are the learner's: 'win' means the opponent is losing.
+  const lookup = (moves: TablebaseLookup['moves']): TablebaseLookup => ({ verdict: 'loss', moves });
+
+  it('keeps moves holding out at least three quarters as long as the best', () => {
+    expect(humanDefenceMoves(lookup([
+      { uci: 'a1a2', verdict: 'win', dtz: 40 },
+      { uci: 'b1b2', verdict: 'win', dtz: 30 },
+      { uci: 'c1c2', verdict: 'win', dtz: 29 },
+      { uci: 'd1d2', verdict: 'draw', dtz: 0 },
+    ]))).toEqual(['a1a2', 'b1b2']);
+  });
+
+  it('never leaves the best result', () => {
+    expect(humanDefenceMoves(lookup([
+      { uci: 'd1d2', verdict: 'draw', dtz: 0 },
+      { uci: 'a1a2', verdict: 'win', dtz: 40 },
+    ]))).toEqual(['d1d2']);
+  });
+
+  it('falls back to the top move without distances', () => {
+    expect(humanDefenceMoves(lookup([
+      { uci: 'a1a2', verdict: 'win' },
+      { uci: 'b1b2', verdict: 'win' },
+    ]))).toEqual(['a1a2']);
+    expect(humanDefenceMoves(lookup([]))).toEqual([]);
   });
 });

@@ -25,6 +25,8 @@ interface TablebaseMove {
   uci: string;
   category: TablebaseCategory;
   dtz?: number | null;
+  /** Distance to mate after this move, in plies, when the tables carry it. */
+  dtm?: number | null;
 }
 
 interface TablebaseResponse {

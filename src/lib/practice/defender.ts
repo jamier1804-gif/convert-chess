@@ -1,4 +1,5 @@
 import { outcomeForMoveMaker, outcomeRank, type Outcome } from './tablebase';
+import { pickHumanMove } from '$lib/engine/humanPick';
 
 /**
  * The computer side in a practice play-out. In win themes (Lucena) it is the
@@ -27,6 +28,12 @@ export interface DefenderChoiceContext {
   /** Checks the computer has given on its immediately preceding turns. */
   consecutiveChecks: number;
   random?: () => number;
+  /**
+   * Maia's chance of a human playing each move (see $lib/server/maia). When
+   * given, the losing band widens to HUMAN_DTZ_SLACK_RATIO and the final
+   * pick among the survivors follows these instead of a uniform draw.
+   */
+  humanProbabilities?: ReadonlyMap<string, number> | null;
 }
 
 /** After this many checks in a row, prefer a quiet move with the same result. */
@@ -37,6 +44,12 @@ export const MAX_CONSECUTIVE_CHECKS = 2;
  * move with DTZ 1 tie with the best move at DTZ 3 when promotion is close.
  */
 export const DTZ_SLACK_RATIO = 0.1;
+/**
+ * With Maia choosing, a losing computer may play any move that keeps at
+ * least this much of the longest resistance: room for a natural move, not
+ * room to give up.
+ */
+export const HUMAN_DTZ_SLACK_RATIO = 0.25;
 /** Draw-theme moves within this share of the most testing ratio are near-equal. */
 export const PRESSURE_SLACK = 0.1;
 
@@ -48,7 +61,8 @@ const absDtz = (candidate: DefenderCandidate) => Math.abs(candidate.dtz ?? 0);
  * 2. After MAX_CONSECUTIVE_CHECKS checks, prefer quiet moves that keep it.
  * 3. Losing: prefer the longest DTZ (most stubborn). Winning: the shortest.
  *    Drawing: prefer moves that leave the learner the fewest holding replies.
- * 4. Random tie-break among the near-equal survivors.
+ * 4. Among the near-equal survivors, the move Maia says a human would
+ *    play (uniformly random without Maia).
  */
 export function chooseDefenderMove(
   candidates: DefenderCandidate[],
@@ -80,7 +94,8 @@ export function chooseDefenderMove(
 
   if (best === 'loss') {
     const longest = Math.max(...pool.map(absDtz));
-    const slack = Math.floor(longest * DTZ_SLACK_RATIO);
+    const ratio = context.humanProbabilities ? HUMAN_DTZ_SLACK_RATIO : DTZ_SLACK_RATIO;
+    const slack = Math.floor(longest * ratio);
     pool = pool.filter((candidate) => absDtz(candidate) >= longest - slack);
   } else if (best === 'win') {
     const shortest = Math.min(...pool.map(absDtz));
@@ -101,6 +116,6 @@ export function chooseDefenderMove(
     }
   }
 
-  const index = Math.min(pool.length - 1, Math.floor(random() * pool.length));
-  return pool[index] ?? null;
+  const uci = pickHumanMove(pool.map((candidate) => candidate.uci), context.humanProbabilities, random);
+  return pool.find((candidate) => candidate.uci === uci) ?? null;
 }

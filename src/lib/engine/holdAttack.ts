@@ -34,6 +34,10 @@ export interface AttackerMoveOptions {
   // still-winning-enough candidates: same sound moves, but it no longer
   // hunts for the defender's weakest spot every turn. Default on.
   steer?: boolean;
+  // With steer off: how to pick among those candidates (e.g. the move a
+  // human would play, via Maia). Only ever given sound moves; uniform
+  // random when absent or when it returns nothing usable.
+  chooseAmong?: (ucis: string[]) => Promise<string | null>;
 }
 
 export interface AttackerMoveResult {
@@ -124,7 +128,10 @@ export async function chooseAttackerMove(
   const shortlist = candidates.length ? candidates : [best];
 
   if (opts.steer === false) {
-    const pick = shortlist[Math.floor(Math.random() * shortlist.length)];
+    const chosen = opts.chooseAmong
+      ? await opts.chooseAmong(shortlist.map((l) => l.uci)).catch(() => null)
+      : null;
+    const pick = shortlist.find((l) => l.uci === chosen) ?? shortlist[Math.floor(Math.random() * shortlist.length)];
     return { uci: pick.uci ?? null, whiteCp: pick.cp ?? null, defenderHolds: -1 };
   }
 

@@ -24,7 +24,7 @@
 
 import { Chess } from 'chess.js';
 import { getTablebaseCategoryAndMove } from './tablebase';
-import type { StockfishClient } from './stockfishClient';
+import type { StockfishClient, StockfishLine } from './stockfishClient';
 
 // Structural, not the full StockfishClient — evalPosition only ever calls
 // getBestMove. This lets other callers (e.g. convertIt.ts's position
@@ -270,4 +270,27 @@ export async function isEngineTopMove(
   } catch {
     return false;
   }
+}
+
+/**
+ * How far below the engine's best line (in centipawns, for the side to move)
+ * a move may score and still count as a sound human alternative, outside
+ * tablebase range.
+ */
+export const HUMAN_ENGINE_MARGIN_CP = 25;
+
+/**
+ * The moves from a MultiPV search (best first, for the side to move) that
+ * a human-like computer may choose between: those within
+ * HUMAN_ENGINE_MARGIN_CP of the best. Any mate score on the board means
+ * precision matters, so only the best line survives then.
+ */
+export function humanEngineOptions(lines: Pick<StockfishLine, 'uci' | 'cp' | 'mate'>[], marginCp = HUMAN_ENGINE_MARGIN_CP): string[] {
+  const best = lines[0];
+  if (!best?.uci) return [];
+  if (best.cp === null || lines.some((line) => line.mate !== null)) return [best.uci];
+  const bestCp = best.cp;
+  return lines
+    .filter((line) => line.uci && line.cp !== null && Math.abs(line.cp - bestCp) <= marginCp)
+    .map((line) => line.uci);
 }

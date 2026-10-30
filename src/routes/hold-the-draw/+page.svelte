@@ -9,6 +9,7 @@
   import { evalPosition } from '$lib/engine/convertDefense';
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
+  import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { recordModeScore } from '$lib/skill/history';
@@ -27,6 +28,7 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
@@ -566,6 +568,8 @@
 
     // chess.js terminal draws are an immediate hold.
     if (engine.isStalemate() || engine.isDraw()) { finishRound('held'); return; }
+    // Ask Maia now, so its answer arrives while the move is judged.
+    const humanProbabilities = requestHumanProbabilities(fenAfterPlayer);
 
     // Tracks the saving-move UCIs for fenBeforePlayerMove specifically, so
     // recordCrack() below always gets a list computed for THIS position —
@@ -605,7 +609,13 @@
     try {
       // Eased: the attacker plays sound moves but doesn't hunt for the
       // defender's weakest spot every turn (full steering was too hard).
-      reply = await chooseAttackerMove(fenAfterPlayer, stockfish, { movetimeMs: 650, steer: false });
+      // Among those sound moves it plays the one a human at the player's
+      // rating would (Maia).
+      reply = await chooseAttackerMove(fenAfterPlayer, stockfish, {
+        movetimeMs: 650,
+        steer: false,
+        chooseAmong: (ucis) => chooseHumanMove(fenAfterPlayer, ucis, humanProbabilities),
+      });
     } catch {
       // Do not hand the player control of Black when the engine fails on
       // Black's turn. Treat the technical failure as a successful hold.
@@ -629,9 +639,15 @@
       finishRound('held');
       return;
     }
-    const verifiedReply = attackerTb
+    let verifiedReply = attackerTb
       ? chooseDrawPreservingMove(attackerTb.category, attackerTb.moves, reply.uci)
       : reply.uci;
+    // The engine's pick would have handed over the draw: play the most
+    // human of the exact drawing moves rather than the first one listed.
+    if (attackerTb && verifiedReply && verifiedReply !== reply.uci) {
+      const drawing = attackerTb.moves.filter((move) => move.category === 'draw').map((move) => move.uci);
+      verifiedReply = (await chooseHumanMove(fenAfterPlayer, drawing, humanProbabilities)) ?? verifiedReply;
+    }
 
     if (!verifiedReply) {
       finishRound('held');
@@ -810,9 +826,9 @@
 
 <svelte:head>
   <title>Hold the Draw — ConvertChess</title>
-  <meta name="description" content="Defend a tablebase-verified draw against Stockfish without cracking." />
+  <meta name="description" content="Defend a tablebase-verified draw against Maia, a human-like chess AI, without cracking." />
   <meta property="og:title" content="Hold the Draw — ConvertChess" />
-  <meta property="og:description" content="Defend a tablebase-verified draw against Stockfish without cracking." />
+  <meta property="og:description" content="Defend a tablebase-verified draw against Maia, a human-like chess AI, without cracking." />
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
   <link rel="preload" href="/pools/hold-the-draw-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
@@ -854,7 +870,7 @@
             class:board-blue={$boardTheme === 'blue'}
             class:board-pink={$boardTheme === 'pink'}
           >
-            <div bind:this={boardEl} class="board-el"></div>
+            <Board bind:el={boardEl} />
           </div>
         </div>
       </div>
@@ -864,21 +880,21 @@
       <div class="panel-top">
         <span class="header-label">Hold the Draw</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+          <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
         {/if}
       </div>
 
 
       {#if phase === 'lobby'}
         <p class="ci-intro">
-          It looks lost, but it's a draw. Hold it against Stockfish.
+          It looks lost, but it's a draw. Hold it against Maia, a human-like AI.
         </p>
         {#if !loadFailed && !(autoStartTried && !startingRun)}
           <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
-        <RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={htdGame.accent} />
+        <div class="ci-run-card"><RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={htdGame.accent} /></div>
         {#if roundReady}
           <div class="ci-tag-row">
             <span class="ci-move-count">Survived {moveCount} / {currentMoveCap}</span>
@@ -896,7 +912,7 @@
               <div class="ci-clock-fill" style="width: {survivedPct}%"></div>
             </div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Stockfish is pressing…'}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Maia is pressing…'}</div>
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
@@ -983,23 +999,23 @@
 
 <style>
   .page-container { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
-  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 380px; background: #262421; border-radius: 4px; overflow: hidden; }
+  .arena-grid { margin:auto;display:grid;grid-template-columns:auto 400px;border:1px solid #282d34;background:#191b1e;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025); }
   .arena-board-container { position: relative; background: #161512; width: 85vh; height: 85vh; display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
   .ci-board-row { display: flex; align-items: stretch; justify-content: center; gap: 14px; width: 100%; height: 100%; }
   .board-wrapper { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
-  .board-el { width: 100%; height: 100%; }
-
   .ci-eval-bar-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 42px; padding: 4px 0; }
   .ci-eval-bar-track { flex: 1; width: 100%; background: #f0ede8; border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; position: relative; border: 1px solid #5a574c; box-shadow: 0 0 0 1px rgba(0,0,0,0.5), 0 0 8px rgba(0,0,0,0.4); }
   .ci-eval-bar-fill-black { background: #2b2a26; width: 100%; transition: height 0.5s cubic-bezier(0.4,0,0.2,1); }
   .ci-eval-bar-mid { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(96,165,250,0.6); z-index: 1; pointer-events: none; }
   .ci-eval-bar-cp { font-size: 0.72rem; font-weight: 800; color: #d8d6cf; white-space: nowrap; text-align: center; flex-shrink: 0; }
 
-  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 12px; font-family: 'Inter', sans-serif; }
-  .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #1e1e1c; }
+  .arena-panel { position:relative;padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #2d3239;background:radial-gradient(circle at 50% 48%,rgba(96,165,250,.05),transparent 40%),linear-gradient(180deg,#22252a,#1b1d21);font-family:'Inter',sans-serif;box-shadow:inset 1px 0 rgba(255,255,255,.025); }
+  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#60a5fa,rgba(96,165,250,.16) 70%,transparent);pointer-events:none}
+  .panel-top { display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #30343a; }
   .header-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #60a5fa; }
   .ci-round-tag { font-size: 0.75rem; color: #888; font-weight: 700; }
+  .ci-round-progress{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ci-round-pips{display:flex;gap:4px}.ci-round-pips i{display:block;width:18px;height:4px;border-radius:999px;background:#343941}.ci-round-pips i.done{background:#385f91}.ci-round-pips i.current{background:#60a5fa;box-shadow:0 0 10px rgba(96,165,250,.5)}
 
   .board-loading { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: #8f8b84; font-size: 0.82rem; font-weight: 600; }
   .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #44cc44; animation: board-loading-pulse 1s ease-in-out infinite; }
@@ -1007,12 +1023,13 @@
   @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
 
-  .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ci-run-card{padding:2px 13px 10px;border:1px solid #343941;border-radius:11px;background:rgba(8,10,13,.25)}
+  .ci-tag-row { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #343941;border-radius:10px;background:rgba(8,10,13,.2); }
   .ci-move-count { font-size: 0.8rem; color: #9a978f; }
 
-  .ci-clock-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
-  .ci-clock-icon { width: 44px; height: 44px; color: #5a584f; transition: color 0.2s; }
-  .ci-clock-time { font-size: 4.6rem; font-weight: 900; color: #e8e6df; font-variant-numeric: tabular-nums; line-height: 1; transition: color 0.2s; }
+  .ci-clock-hero { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0; }
+  .ci-clock-icon { width:36px;height:36px;color:#53677f;filter:drop-shadow(0 0 14px rgba(96,165,250,.16)); }
+  .ci-clock-time { font-size:5.4rem;font-weight:950;color:#f0f3f7;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.06em; }
   .ci-clock-track { width: 78%; height: 8px; border-radius: 999px; background: #1e1e1c; overflow: hidden; flex-shrink: 0; }
   .ci-clock-fill { height: 100%; width: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.2s linear, background 0.2s; }
   .ci-clock-label { margin-top: -8px; color: #9a978f; font-size: 0.9rem; font-weight: 700; }
@@ -1119,6 +1136,27 @@
       min-height: calc(100vh - 48px);
       min-height: calc(100dvh - 48px);
     }
+  }
+
+  @media (max-width: 900px) {
+    .page-container {
+      min-height: calc(100dvh - 58px);
+      padding: 8px 0 max(12px, env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+    .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    .arena-panel,
+    .arena-panel.round-end-panel { width: 100%; height: auto; max-height: none; min-height: 0; overflow: visible; }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; }
+    .arena-panel:not(.round-end-panel) .ci-clock-hero { flex: none; gap: 5px; padding: 3px 0; }
+    .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 20px; height: 20px; }
+    .arena-panel:not(.round-end-panel) .ci-clock-time { font-size: 2.8rem; }
+    .arena-panel:not(.round-end-panel) .ci-clock-label { margin-top: -2px; font-size: .72rem; }
+    .arena-panel:not(.round-end-panel) .ci-clock-track { width: 100%; height: 5px; }
+  }
+
+  @media (max-width: 640px) {
+    .page-container { min-height: calc(100dvh - 48px); }
   }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
 </style>

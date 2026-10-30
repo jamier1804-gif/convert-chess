@@ -138,14 +138,14 @@ export const GAMES: GameDef[] = [
     objective: "You're winning. Now actually win it.",
     format: '5 rounds · escalating',
     rules: [
-      "You're winning. Convert it against Stockfish before the clock runs out.",
+      "You're winning. Convert it against Maia, a human-like AI, before the clock runs out.",
       'Let the advantage slip and the round ends. You can retry for practice.',
       'Five rounds. Faster wins score more.',
     ],
     accent: ACCENT.orange,
     icon: ICONS.trophy,
     description:
-      "You're winning. Now convert it against an engine that fights back.",
+      "You're winning. Now convert it against Maia, a human-like AI that fights back.",
     available: true,
     producesReliableEvidence: false, // speed/cleanliness scoring against a generated position, not diagnostic
     gameType: 'competitive',
@@ -178,14 +178,14 @@ export const GAMES: GameDef[] = [
     objective: "It looks grim. It's a draw. Hold it.",
     format: '5 rounds · defensive',
     rules: [
-      "It looks lost, but it's a draw. Hold it against Stockfish.",
+      "It looks lost, but it's a draw. Hold it against Maia, a human-like AI.",
       'One losing move ends the round, and you see the move that held.',
       'Survive the set number of moves to bank the round. No clock.',
     ],
     accent: ACCENT.blue,
     icon: ICONS.shield,
     description:
-      "The position looks grim; the tablebase says draw. Hold it against the engine.",
+      "The position looks grim; the tablebase says draw. Hold it against Maia, a human-like AI.",
     available: true,
     producesReliableEvidence: false, // defensive-accuracy scoring, not yet a calibrated diagnostic
     gameType: 'competitive',

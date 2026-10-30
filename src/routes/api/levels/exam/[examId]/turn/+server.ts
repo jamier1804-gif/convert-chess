@@ -8,6 +8,8 @@ import { checkLine } from '$lib/practice/line';
 import { lookupPracticeTablebase, prefetchPracticeTablebase } from '$lib/server/practiceTablebase';
 import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
 import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
+import { difficultyOf, tierOfSkill } from '$lib/journey/rating';
+import { clampElo, humanMoveProbabilities, playerMaiaElo } from '$lib/server/maia';
 
 // POST /api/levels/exam/:examId/turn  { index, moves, resign? }
 // Judges the learner's latest move in one exam position against the
@@ -98,6 +100,7 @@ async function takeTurn(
       const resent: TurnResult = { status: 'continue', userMoves: check.userMoves, reply: check.reply };
       return json({ turn: resent }, { headers: { 'cache-control': 'no-store' } });
     }
+    const kind = exam.kind;
     try {
       turn = await playTurn({
         position: { fen: view.fen, sideToPlay: view.sideToPlay, goal: view.goal },
@@ -106,6 +109,7 @@ async function takeTurn(
         prefetch: prefetchPracticeTablebase,
         lookaheadCandidates: LOOKAHEAD_CANDIDATES,
         lookaheadMaxPieces: 5,
+        humanProbabilities: async (fen) => humanMoveProbabilities(fen, await maiaElo(kind, slot.skillId, owner)),
       });
     } catch (cause) {
       if (cause instanceof TurnError && cause.code === 'invalid_moves') return json({ error: 'invalid_moves' }, { status: 400 });
@@ -156,4 +160,15 @@ async function takeTurn(
     next,
     rating: saved.kind === 'rating' && saved.finished_at ? saved.score : null,
   }, { headers: { 'cache-control': 'no-store' } });
+}
+
+/**
+ * The rating the computer imitates. A rating test measures the player, so
+ * there it plays like someone at the position's own tier rather than at the
+ * estimate the test is meant to replace; every other session plays like the
+ * player.
+ */
+async function maiaElo(kind: string, skillId: string, owner: { userId: string | null; guestHash: string | null }): Promise<number> {
+  const tier = kind === 'rating' ? tierOfSkill(skillId) : null;
+  return tier ? clampElo(difficultyOf(tier)) : playerMaiaElo(owner);
 }

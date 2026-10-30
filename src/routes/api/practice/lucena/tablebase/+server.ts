@@ -4,6 +4,7 @@ import { Chess } from 'chess.js';
 import { chooseDefenderMove } from '$lib/practice/defender';
 import { lucenaPracticeEnabled } from '$lib/server/lucenaPractice';
 import { lookupPracticeTablebase } from '$lib/server/practiceTablebase';
+import { humanMoveProbabilities, requestMaiaElo } from '$lib/server/maia';
 
 function attackerVerdict(category: string): 'win' | 'draw' | 'loss' | 'unknown' {
   if (category === 'loss') return 'win';
@@ -23,7 +24,7 @@ function safeGame(fen: unknown): Chess | null {
   }
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, cookies }) => {
   if (!lucenaPracticeEnabled()) return json({ error: 'not_found' }, { status: 404 });
   const body = await request.json().catch(() => null);
   const game = safeGame(body?.fen);
@@ -51,10 +52,12 @@ export const POST: RequestHandler = async ({ request }) => {
         return [];
       }
     });
+    const humanProbabilities = await humanMoveProbabilities(game.fen(), await requestMaiaElo(request, cookies)).catch(() => null);
     const choice = chooseDefenderMove(candidates, {
       consecutiveChecks: Number.isInteger(body?.consecutiveChecks)
         ? Math.max(0, Math.min(20, body.consecutiveChecks))
         : 0,
+      humanProbabilities,
     });
     return json({
       attackerVerdict: attackerVerdict(lookup.category),

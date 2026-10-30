@@ -120,7 +120,7 @@
     <aside class="practice-callout">
       <div>
         <h2>Keep it sharp in the Arcade</h2>
-        <p>Play quick endgame games against the engine to test calculation, conversion and defence in fresh positions.</p>
+        <p>Play quick endgame games against Maia, a human-like chess AI, to test calculation, conversion and defence in fresh positions.</p>
       </div>
       <a href="/arcade">Play the Arcade →</a>
     </aside>

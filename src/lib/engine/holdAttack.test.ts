@@ -87,3 +87,24 @@ describe('chooseAttackerMove', () => {
     expect(res.uci).toBe(easyMove);
   });
 });
+
+describe('chooseAttackerMove with chooseAmong', () => {
+  const root = 'k7/8/8/8/8/8/7r/6RK b - - 0 1';
+
+  it('lets the chooser pick among the sound candidates only', async () => {
+    const engine = stubEngine({ [root]: [line('h2h8', -200), line('a8b7', -190), line('h2g2', 400)] });
+    let offered: string[] = [];
+    const res = await chooseAttackerMove(root, engine, {
+      steer: false,
+      chooseAmong: async (ucis) => { offered = ucis; return 'a8b7'; },
+    });
+    expect(offered).toEqual(['h2h8', 'a8b7']);
+    expect(res.uci).toBe('a8b7');
+  });
+
+  it('ignores a chooser answer outside the candidates', async () => {
+    const engine = stubEngine({ [root]: [line('h2h8', -200), line('h2g2', 400)] });
+    const res = await chooseAttackerMove(root, engine, { steer: false, chooseAmong: async () => 'h2g2' });
+    expect(res.uci).toBe('h2h8');
+  });
+});

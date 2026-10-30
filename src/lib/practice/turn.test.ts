@@ -54,6 +54,20 @@ describe('playTurn — win theme', () => {
     expect(prefetch).toHaveBeenCalledWith(after(LUCENA, 'f2f4', 'a2a1'));
   });
 
+  it('with Maia, a human reply within the stubborn band', async () => {
+    // Longest resistance 25: Ra8 (19) keeps over three quarters of it, Ke7 (10) doesn't.
+    const humanProbabilities = vi.fn(async () => new Map([['a2a8', 0.6], ['a2a1', 0.1], ['d7e7', 0.3]]));
+    const result = await playTurn({ position: lucena, moves: ['f2f4'], lookup: lucenaTable(), random: () => 0.5, humanProbabilities });
+    expect(result).toMatchObject({ status: 'continue', reply: { uci: 'a2a8' } });
+    expect(humanProbabilities).toHaveBeenCalledWith(after(LUCENA, 'f2f4'));
+  });
+
+  it('a Maia outage just means the usual reply', async () => {
+    const humanProbabilities = vi.fn(async () => { throw new Error('down'); });
+    const result = await playTurn({ position: lucena, moves: ['f2f4'], lookup: lucenaTable(), random: () => 0, humanProbabilities });
+    expect(result).toMatchObject({ status: 'continue', reply: { uci: 'a2a1' } });
+  });
+
   it('a move that throws the win fails at once and names the alternatives', async () => {
     const result = await playTurn({ position: lucena, moves: ['f2f1'], lookup: lucenaTable() });
     expect(result).toEqual({

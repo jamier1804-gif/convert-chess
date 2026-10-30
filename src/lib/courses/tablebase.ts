@@ -17,7 +17,8 @@ export type Verdict = 'win' | 'draw' | 'loss' | 'unknown';
 
 export interface TablebaseLookup {
   verdict: Verdict;
-  moves: { uci: string; verdict: Verdict }[];
+  /** dtz: distance to zeroing after the move, when the tablebase gave one. */
+  moves: { uci: string; verdict: Verdict; dtz?: number | null }[];
 }
 
 function normalizeCategory(category: string | null | undefined): Verdict {
@@ -58,7 +59,7 @@ export function lookupPosition(fen: string, timeoutMs = 3000): Promise<Tablebase
     if (!res) { cache.delete(key); return null; }
     return {
       verdict: normalizeCategory(res.category),
-      moves: res.moves.map((m) => ({ uci: m.uci, verdict: normalizeCategory(m.category) })),
+      moves: res.moves.map((m) => ({ uci: m.uci, verdict: normalizeCategory(m.category), dtz: m.dtz ?? null })),
     };
   });
   cache.set(key, p);

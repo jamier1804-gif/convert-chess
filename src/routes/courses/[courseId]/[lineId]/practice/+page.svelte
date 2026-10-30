@@ -19,6 +19,7 @@
   import { validatePosition } from '$lib/trainer/validatePosition';
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import { authedFetch } from '$lib/authedFetch';
+  import { chooseHumanMove, requestHumanProbabilities, type HumanProbabilities } from '$lib/engine/humanMove';
   import { markChallengeComplete } from '$lib/courses/progress';
   import { recordActivity } from '$lib/journey/activity';
   import { coachParagraphs } from '$lib/courses/coachCopy';
@@ -31,6 +32,7 @@
     countPosition,
     gradeCall,
     gradeRefutation,
+    humanDefenceMoves,
     keepsResult,
     learnerResultAfterMove,
     movesKeeping,
@@ -339,10 +341,10 @@
   }
 
   // The opponent never throws its result away; the Convert It and Mate Rush
-  // defender plays the tablebase's most stubborn move, Hold the Draw's
-  // attacker the trickiest.
-  async function opponentMove(drill: PlayItem, fen: string, lookup: TablebaseLookup): Promise<string | null> {
-    if (drill.kind !== 'hold-the-draw') return bestMoves(lookup)[0] ?? null;
+  // defender plays, of its nearly-most-stubborn moves, the one a human at
+  // the player's rating would (Maia); Hold the Draw's attacker the trickiest.
+  async function opponentMove(drill: PlayItem, fen: string, lookup: TablebaseLookup, humanProbabilities: Promise<HumanProbabilities>): Promise<string | null> {
+    if (drill.kind !== 'hold-the-draw') return (await chooseHumanMove(fen, humanDefenceMoves(lookup), humanProbabilities)) ?? bestMoves(lookup)[0] ?? null;
     if (drill.attacker === 'prefer-pawn-push') return preferPawnPush(fen, lookup);
     return chooseTrickiestMove(fen, lookup, drill.result, lookupPosition);
   }
@@ -356,6 +358,8 @@
     const seenBefore = new Map(seen);
     const occurrences = countPosition(seen, fenAfter);
     const finished = game.isGameOver() || occurrences >= 3;
+    // Asked alongside the tablebase lookup, for the opponent's reply.
+    const humanProbabilities = !finished && drill.kind !== 'hold-the-draw' ? requestHumanProbabilities(fenAfter) : Promise.resolve(null);
     const lookup: TablebaseLookup | null = finished ? null : await lookupPosition(fenAfter);
     const result = learnerResultAfterMove(fenAfter, lookup, occurrences);
     if (result === null) {
@@ -404,7 +408,7 @@
       return;
     }
 
-    const reply = lookup ? await opponentMove(drill, fenAfter, lookup) : null;
+    const reply = lookup ? await opponentMove(drill, fenAfter, lookup, humanProbabilities) : null;
     if (phase !== 'item') return;
     if (!reply) {
       showPosition(fenBefore);
@@ -845,6 +849,11 @@
   }
   @media (max-width: 640px) {
     .page { --nav-height: 48px; }
+  }
+  @media (max-width: 1000px) {
+    /* Preserve the fixed coach slot (so board coordinates do not jump), but
+       keep the board at the device width instead of height-shrinking it. */
+    .arena-grid { width: min(100%, 480px); max-width: 480px; }
   }
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */

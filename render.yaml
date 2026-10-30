@@ -30,6 +30,10 @@ services:
       # Free tier has little CPU/RAM — one engine instance is plenty.
       - key: STOCKFISH_POOL_SIZE
         value: "1"
+      # Maia (src/lib/server/maia.ts) runs on the CPU: stop onnxruntime-node's
+      # npm install from downloading its multi-GB CUDA libraries on Linux.
+      - key: ONNXRUNTIME_NODE_INSTALL
+        value: skip
       # adapter-node needs its public URL to accept POSTs (CSRF). After the first
       # deploy, set this to your real URL, e.g. https://convertchess.onrender.com
       - key: ORIGIN

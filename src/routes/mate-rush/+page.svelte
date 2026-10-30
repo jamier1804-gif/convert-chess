@@ -5,6 +5,7 @@
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getTablebaseAll, type TablebaseCategory } from '$lib/engine/tablebase';
+  import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { Chess } from 'chess.js';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
@@ -26,6 +27,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { weakestRunGroup } from '$lib/runInsight';
   import {
@@ -305,6 +307,8 @@
   async function playBotMove() {
     if (!stockfish) return;
     const fenAtRequest = engine.getFen();
+    // Ask Maia alongside the tablebase; it only matters when moves tie.
+    const humanProbabilities = requestHumanProbabilities(fenAtRequest);
 
     // The tablebase both chooses the best defence and tells us whether the
     // player's last move preserved a forced win. This matters in defended
@@ -335,8 +339,20 @@
       return;
     }
 
-    let uci = tablebase?.moves?.[0]?.uci ?? null;
-    const afterBotCategory = tablebase?.moves?.[0]?.category ?? null;
+    // The defence stays perfect: only moves exactly as good as the best
+    // (same result, same distances to zeroing and to mate, which is what the
+    // run verifier checks). When several tie, the bot plays the one a human
+    // at the player's rating would (Maia).
+    const bestDefence = tablebase?.moves?.[0];
+    const equallyBest = bestDefence && bestDefence.dtm != null
+      ? tablebase!.moves.filter((m) => m.category === bestDefence.category && m.dtz === bestDefence.dtz && m.dtm === bestDefence.dtm).map((m) => m.uci)
+      : [];
+    let uci = bestDefence?.uci ?? null;
+    if (equallyBest.length > 1) {
+      uci = (await chooseHumanMove(fenAtRequest, equallyBest, humanProbabilities)) ?? uci;
+      if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
+    }
+    const afterBotCategory = bestDefence?.category ?? null;
 
     if (!uci) {
       let result;
@@ -832,7 +848,7 @@
           class:board-blue={$boardTheme === 'blue'}
           class:board-pink={$boardTheme === 'pink'}
         >
-          <div bind:this={boardEl} class="board-el"></div>
+          <Board bind:el={boardEl} />
         </div>
       </div>
     </div>
@@ -848,7 +864,7 @@
       </div>
 
       {#if phase === 'playing' || phase === 'round-end'}
-        <RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={mrGame.accent} />
+        <div class="mr-run-card"><RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={mrGame.accent} /></div>
       {/if}
 
       {#if phase === 'lobby'}
@@ -940,8 +956,8 @@
 
   /* ── Shared arena layout (same pattern as guess-the-elo / TimeTrial) ── */
   .arena-grid {
-    margin: auto; display: grid; grid-template-columns: auto 380px;
-    background: #262421; border-radius: 4px; overflow: hidden;
+    margin:auto;display:grid;grid-template-columns:auto 400px;
+    border:1px solid #32282c;background:#1b1819;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025);
   }
   .arena-board-container {
     background: #161512; width: 85vh; height: 85vh;
@@ -954,9 +970,10 @@
   .board-wrapper.reviewing { min-width: 0; }
   .board-wrapper.reviewing .board-square { height: auto; width: 100%; max-height: 100%; }
   .arena-panel {
-    background: #161512; display: flex; flex-direction: column;
-    padding: 20px; gap: 14px; overflow-y: auto; height: 85vh;
+    position:relative;background:radial-gradient(circle at 50% 46%,rgba(251,113,133,.05),transparent 40%),linear-gradient(180deg,#242022,#1c191a);display:flex;flex-direction:column;
+    padding:22px 24px;gap:14px;overflow-y:auto;height:85vh;border-left:1px solid #332b2e;
   }
+  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#fb7185,rgba(251,113,133,.16) 70%,transparent);pointer-events:none}
   .panel-top {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding-bottom: 12px; border-bottom: 1px solid #1e1e1c;
@@ -970,6 +987,7 @@
     letter-spacing: 0.05em; color: #7a776f;
   }
   .mr-spacer { flex: 1; min-height: 8px; }
+  .mr-run-card{padding:2px 13px 10px;border:1px solid #3a3034;border-radius:11px;background:rgba(10,8,9,.25)}
 
   .board-loading { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: #8f8b84; font-size: 0.82rem; font-weight: 600; }
   .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #44cc44; animation: board-loading-pulse 1s ease-in-out infinite; }
@@ -979,7 +997,7 @@
   .mr-best-row { font-size: 0.85rem; color: #9a978f; }
   .mr-best-row strong { color: #fb7185; font-weight: 900; }
 
-  .mr-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mr-meta { display:flex;flex-wrap:wrap;gap:6px;padding:9px 10px;border:1px solid #3a3034;border-radius:10px;background:rgba(10,8,9,.2); }
   .mr-chip {
     font-size: 0.74rem; font-weight: 700; color: #fbc2cb;
     background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.3);
@@ -995,7 +1013,7 @@
     font-variant-numeric: tabular-nums; text-align: center; margin-top: 8px;
   }
   .mr-moves { font-size: 0.85rem; color: #9a978f; text-align: center; }
-  .mr-clock { display: flex; flex-direction: column; gap: 14px; }
+  .mr-clock { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border-radius:16px;background:radial-gradient(circle,rgba(251,113,133,.045),transparent 62%); }
   .mr-thinking { font-size: 0.8rem; color: #7a776f; text-align: center; font-style: italic; }
   .mr-thinking.hidden { visibility: hidden; }
 
@@ -1167,6 +1185,25 @@
       min-height: calc(100vh - 48px);
       min-height: calc(100dvh - 48px);
     }
+  }
+
+  @media (max-width: 900px) {
+    .page-container {
+      min-height: calc(100dvh - 58px);
+      padding: 8px 0 max(12px, env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+    .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    .arena-panel,
+    .arena-panel.round-end-panel { width: 100%; height: auto; max-height: none; min-height: 0; overflow: visible; }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; }
+    .arena-panel:not(.round-end-panel) .mr-clock { flex: none; margin: 2px 0; gap: 4px; padding: 4px 0; }
+    .arena-panel:not(.round-end-panel) .mr-timer { margin: 0; font-size: 2.55rem; }
+    .arena-panel:not(.round-end-panel) .mr-thinking { position: static; }
+  }
+
+  @media (max-width: 640px) {
+    .page-container { min-height: calc(100dvh - 48px); }
   }
   .engine-note { margin: 8px 0 0; color: #8f8b84; font-size: .8rem; text-align: center; }
 </style>

@@ -9,12 +9,13 @@
 // X-Content-Type-Options, Referrer-Policy, X-Frame-Options) have no such
 // coupling and are set here.
 
-import { dev } from '$app/environment';
+import { building, dev } from '$app/environment';
 import { SENTRY_DSN } from '$env/static/private';
 import { handleErrorWithSentry, sentryHandle } from '@sentry/sveltekit';
 import * as Sentry from '@sentry/sveltekit';
 import { sequence } from '@sveltejs/kit/hooks';
-import type { Handle } from '@sveltejs/kit';
+import type { Handle, ServerInit } from '@sveltejs/kit';
+import { warmMaia } from '$lib/server/maia';
 
 const sentryActive = !!SENTRY_DSN && !dev;
 
@@ -50,3 +51,9 @@ export const handle = sentryActive
 // `handleErrorWithSentry` falls through to SvelteKit's default reporter
 // when no client is configured, so it's safe to export unconditionally.
 export const handleError = handleErrorWithSentry();
+
+// Load the Maia model at startup, in the background, so no player's move
+// waits for it. Not while building: there's nothing to serve.
+export const init: ServerInit = () => {
+  if (!building) warmMaia();
+};

@@ -115,7 +115,7 @@
   }
 
   async function tablebase(fen: string): Promise<Response> {
-    return fetch('/api/practice/lucena/tablebase', {
+    return authedFetch('/api/practice/lucena/tablebase', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ fen, consecutiveChecks }),

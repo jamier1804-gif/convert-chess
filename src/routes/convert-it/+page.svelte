@@ -6,7 +6,8 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
-  import { getDefenderMove, isEngineTopMove, evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
+  import { getDefenderMove, isEngineTopMove, evalPosition, humanEngineOptions, type PositionEvalResult } from '$lib/engine/convertDefense';
+  import { chooseHumanMove, likeliestMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { softDefenceUcis } from '$lib/endgame/softDefence';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
@@ -19,7 +20,7 @@
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { CONVERT_CONCEPT } from '$lib/endgame/concepts';
   import { gradeMoveQuality } from '$lib/endgame/convertGrading';
-  import { celebratePersonalBest } from '$lib/confetti';
+  import { celebratePersonalBest, stopConfetti } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
@@ -28,6 +29,7 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
@@ -322,7 +324,8 @@
 
   onDestroy(() => {
     clearLiveTimer();
-    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
+    stopConfetti();
+    if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun(false);
     engine.destroy();
   });
 
@@ -823,6 +826,8 @@
   async function playDefenderMove() {
     if (!stockfish || !roundReady) return;
     const fenAtRequest = engine.getFen();
+    // Ask Maia now, so its answer arrives while the engine searches.
+    const humanProbabilities = requestHumanProbabilities(fenAtRequest);
     let result;
     try {
       // evalPosition rather than getDefenderMove (the same search, renamed)
@@ -879,15 +884,28 @@
     }
 
     if (!result.uci) { boardLocked = false; engine.enableUserMoves(); resumeClock(); return; }
-    // Still clearly winning, in tablebase range: the eased defender picks
-    // among its decent moves instead of always the most stubborn one.
+    // Still clearly winning. The defender plays like a human at the
+    // player's rating (Maia), but only among moves already shown sound: in
+    // tablebase range the eased defender's decent moves (the set the run
+    // verifier accepts), otherwise the engine lines within a few
+    // centipawns of its best.
     let defenderUci: string = result.uci;
+    let options: string[] = [];
     if (evalCache.get(fenAtRequest)?.exact) {
       const listing = await getTablebaseAll(fenAtRequest).catch(() => null);
-      if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
-      const options = listing ? softDefenceUcis(listing.moves) : [];
-      if (options.length) defenderUci = options[Math.floor(Math.random() * options.length)];
+      options = listing ? softDefenceUcis(listing.moves) : [];
+    } else {
+      // The extra search only runs when Maia would rather play something
+      // other than the engine's best; otherwise the best already is the
+      // human move.
+      const likeliest = likeliestMove(await humanProbabilities);
+      if (likeliest && likeliest !== result.uci) {
+        const lines = await stockfish.analyze(fenAtRequest, { movetimeMs: 200, multipv: 3 }).catch(() => []);
+        options = humanEngineOptions(lines);
+      }
     }
+    if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
+    if (options.length) defenderUci = (await chooseHumanMove(fenAtRequest, options, humanProbabilities)) ?? defenderUci;
     const from = defenderUci.slice(0, 2);
     const to = defenderUci.slice(2, 4);
     const promotion = defenderUci.length >= 5 ? defenderUci[4] : 'q';
@@ -1050,8 +1068,8 @@
     phase = 'results';
   }
 
-  function finalizeRun() {
-    saveStat(true);
+  function finalizeRun(celebrate = true) {
+    saveStat(true, celebrate);
     if (totalScore > 0) submitScore();
   }
 
@@ -1063,7 +1081,7 @@
   let historyPointSaved = false;
   let bestRunWasImproved = false;
 
-  function saveStat(final = false) {
+  function saveStat(final = false, celebrate = true) {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('convert-it-stats');
     const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
@@ -1099,7 +1117,7 @@
       recordModeScore('convert-it', totalScore);
       const gain = Math.min(45, Math.round(totalScore / 12));
       if (gain > 0) addRatingGain(gain);
-      if (bestRunWasImproved && totalScore > 0) celebratePersonalBest();
+      if (celebrate && bestRunWasImproved && totalScore > 0) celebratePersonalBest();
     }
   }
 
@@ -1142,9 +1160,9 @@
 
 <svelte:head>
   <title>Convert It — ConvertChess</title>
-  <meta name="description" content="You're up material in a won endgame. Convert it cleanly against Stockfish before the moves run out." />
+  <meta name="description" content="You're up material in a won endgame. Convert it cleanly against Maia, a human-like chess AI, before the moves run out." />
   <meta property="og:title" content="Convert It — ConvertChess" />
-  <meta property="og:description" content="You're up material in a won endgame. Convert it cleanly against Stockfish." />
+  <meta property="og:description" content="You're up material in a won endgame. Convert it cleanly against Maia, a human-like chess AI." />
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
   <link rel="preload" href="/convert-it-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
@@ -1186,7 +1204,7 @@
             class:board-blue={$boardTheme === 'blue'}
             class:board-pink={$boardTheme === 'pink'}
           >
-            <div bind:this={boardEl} class="board-el"></div>
+            <Board bind:el={boardEl} />
           </div>
         </div>
       </div>
@@ -1196,14 +1214,17 @@
       <div class="panel-top">
         <span class="header-label">Convert It</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+          <span class="ci-round-progress">
+            <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+            <span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>
+          </span>
         {/if}
       </div>
 
 
       {#if phase === 'lobby'}
         <p class="ci-intro">
-          You're winning. Convert it against Stockfish before the clock runs
+          You're winning. Convert it against Maia, a human-like AI, before the clock runs
           out. The number by the board is your advantage in pawns.
         </p>
         {#if !loadFailed && !(autoStartTried && !startingRun)}
@@ -1211,7 +1232,7 @@
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
-        <RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={ciGame.accent} />
+        <div class="ci-run-card"><RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={ciGame.accent} /></div>
         {#if roundReady}
           <div class="ci-tag-row">
             <div class="ci-type-tag" title={roundStartCp !== null ? "Your starting advantage, in pawns, by the engine's count" : currentConfig?.label ?? ''}>
@@ -1240,13 +1261,14 @@
 
         {#if phase === 'playing'}
           <div class="ci-clock-hero">
-            <svg class="ci-clock-icon" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 7v5l3.2 3.2" />
-              <path d="M12 2.5v1.2M12 20.3v1.2M2.5 12h1.2M20.3 12h1.2" />
-            </svg>
-            <div class="ci-clock-time" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8}>
-              {timeRemainingSecs}s
+            <div class="ci-clock-ring" class:ci-timer-warning={timeRemainingSecs <= 20} class:ci-timer-critical={timeRemainingSecs <= 8} style={`--clock-angle: ${clockPct * 3.6}deg`}>
+              <div class="ci-clock-core">
+                <svg class="ci-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3.2 3.2" />
+                </svg>
+                <div class="ci-clock-time">{timeRemainingSecs}<small>seconds left</small></div>
+              </div>
             </div>
             <div class="ci-clock-track">
               <div
@@ -1257,7 +1279,7 @@
               ></div>
             </div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : 'Stockfish is defending…'}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : 'Maia is defending…'}</div>
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
@@ -1355,7 +1377,7 @@
 
 <style>
   .page-container { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
-  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 380px; background: #262421; border-radius: 4px; overflow: hidden; }
+  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 400px; border:1px solid #2c2924;background:#1a1916;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025); }
   .arena-board-container { position: relative; background: #161512; width: 85vh; height: 85vh; display: flex; align-items: center; justify-content: center; padding: 30px 24px; }
   /* Bar and board are one visual unit — stretched to the same height by
      the row, sitting flush with a deliberate gap, instead of the bar
@@ -1364,8 +1386,6 @@
   .ci-board-row { display: flex; align-items: stretch; justify-content: center; gap: 14px; width: 100%; height: 100%; }
   .board-wrapper { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
-  .board-el { width: 100%; height: 100%; }
-
   .ci-eval-bar-wrap { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 42px; padding: 4px 0; }
   /* Both the fill and the page behind the board are near-black — a plain
      1px border is nearly invisible, so the track needs its own outer glow
@@ -1379,10 +1399,12 @@
      horizontally at this width. */
   .ci-eval-bar-cp { font-size: 0.72rem; font-weight: 800; color: #d8d6cf; white-space: nowrap; text-align: center; flex-shrink: 0; }
 
-  .arena-panel { padding: 20px; display: flex; flex-direction: column; gap: 12px; font-family: 'Inter', sans-serif; }
-  .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #1e1e1c; }
+  .arena-panel { position:relative;padding:22px 24px;display:flex;flex-direction:column;gap:14px;border-left:1px solid #302d28;background:radial-gradient(circle at 50% 42%,rgba(251,146,60,.055),transparent 38%),linear-gradient(180deg,#24221f,#1d1c19);font-family:'Inter',sans-serif;box-shadow:inset 1px 0 rgba(255,255,255,.025); }
+  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#fb923c,rgba(251,146,60,.18) 70%,transparent);pointer-events:none}
+  .panel-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #34312c; }
   .header-label { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #fb923c; }
   .ci-round-tag { font-size: 0.75rem; color: #888; font-weight: 700; }
+  .ci-round-progress{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ci-round-pips{display:flex;gap:4px}.ci-round-pips i{display:block;width:18px;height:4px;border-radius:999px;background:#3a3732;transition:background .2s,box-shadow .2s}.ci-round-pips i.done{background:#8a572c}.ci-round-pips i.current{background:#fb923c;box-shadow:0 0 10px rgba(251,146,60,.55)}
 
   .board-loading { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; color: #8f8b84; font-size: 0.82rem; font-weight: 600; }
   .board-loading-dot { width: 8px; height: 8px; border-radius: 50%; background: #44cc44; animation: board-loading-pulse 1s ease-in-out infinite; }
@@ -1390,7 +1412,8 @@
   @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
 
-  .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .ci-run-card{padding:2px 13px 10px;border:1px solid #37332d;border-radius:11px;background:rgba(10,10,9,.25)}
+  .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;padding:10px 11px;border:1px solid #39352f;border-radius:10px;background:rgba(10,10,9,.2); }
   .ci-type-tag { display: inline-block; padding: 4px 10px; border-radius: 20px; background: rgba(251,146,60,0.12); border: 1px solid rgba(251,146,60,0.3); color: #fb923c; font-size: 0.75rem; font-weight: 800; width: fit-content; font-variant-numeric: tabular-nums; }
   .ci-move-count { font-size: 0.8rem; color: #9a978f; }
 
@@ -1399,13 +1422,13 @@
      miss until it was nearly too late. It's now the dominant thing in the
      panel while a round is live, filling the space that otherwise sits
      empty once the intro copy and move/eval tag are done. */
-  .ci-clock-hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 0; }
-  .ci-clock-icon { width: 44px; height: 44px; color: #5a584f; transition: color 0.2s; }
-  .ci-clock-time { font-size: 4.6rem; font-weight: 900; color: #e8e6df; font-variant-numeric: tabular-nums; line-height: 1; transition: color 0.2s; }
+  .ci-clock-hero { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0; }
+  .ci-clock-ring{display:grid;width:210px;height:210px;place-items:center;border-radius:50%;background:conic-gradient(#fb923c var(--clock-angle),#34312c 0);box-shadow:0 0 38px rgba(251,146,60,.09),inset 0 0 0 1px rgba(255,255,255,.04);transition:background .2s}.ci-clock-ring::before{content:'';position:absolute}.ci-clock-core{display:flex;width:190px;height:190px;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2d2a25,#1c1b18 70%);box-shadow:inset 0 0 0 1px #3b3731,0 8px 24px rgba(0,0,0,.35)}
+  .ci-clock-icon { width:30px;height:30px;margin-bottom:8px;color:#6e6960;transition:color .2s; }
+  .ci-clock-time { display:flex;flex-direction:column;align-items:center;font-size:4.15rem;font-weight:950;color:#f2f0e9;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.06em;transition:color .2s; }.ci-clock-time small{margin-top:10px;color:#87837a;font-size:.64rem;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
   .ci-clock-track { width: 78%; height: 8px; border-radius: 999px; background: #1e1e1c; overflow: hidden; flex-shrink: 0; }
   .ci-clock-fill { height: 100%; width: 100%; border-radius: 999px; background: #fb923c; transition: width 0.2s linear, background 0.2s; }
-  .ci-clock-icon.ci-timer-warning, .ci-clock-time.ci-timer-warning { color: #f5c542; }
-  .ci-clock-icon.ci-timer-critical, .ci-clock-time.ci-timer-critical { color: #ef4444; }
+  .ci-clock-ring.ci-timer-warning{background:conic-gradient(#f5c542 var(--clock-angle),#34312c 0);box-shadow:0 0 38px rgba(245,197,66,.13)}.ci-clock-ring.ci-timer-critical{background:conic-gradient(#ef4444 var(--clock-angle),#34312c 0);box-shadow:0 0 40px rgba(239,68,68,.2)}.ci-clock-ring.ci-timer-warning .ci-clock-icon,.ci-clock-ring.ci-timer-warning .ci-clock-time{color:#f5c542}.ci-clock-ring.ci-timer-critical .ci-clock-icon,.ci-clock-ring.ci-timer-critical .ci-clock-time{color:#ef4444}
   .ci-clock-fill.ci-timer-warning { background: #f5c542; }
   .ci-clock-fill.ci-timer-critical { background: #ef4444; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
@@ -1487,8 +1510,11 @@
     .arena-panel:not(.round-end-panel) { padding: 10px 12px; gap: 6px; overflow-y: auto; }
     .arena-panel:not(.round-end-panel) .panel-top { padding-bottom: 6px; }
     .arena-panel:not(.round-end-panel) .ci-clock-hero { gap: 8px; }
-    .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 32px; height: 32px; }
-    .arena-panel:not(.round-end-panel) .ci-clock-time { font-size: 3.2rem; }
+    .arena-panel:not(.round-end-panel) .ci-clock-ring { width: 112px; height: 112px; }
+    .arena-panel:not(.round-end-panel) .ci-clock-core { width: 100px; height: 100px; }
+    .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 17px; height: 17px; margin-bottom: 3px; }
+    .arena-panel:not(.round-end-panel) .ci-clock-time { font-size: 2.35rem; }
+    .arena-panel:not(.round-end-panel) .ci-clock-time small { margin-top: 4px; font-size: .48rem; }
     .arena-panel:not(.round-end-panel) .ci-clock-track { height: 6px; }
     .arena-panel.round-end-panel {
       padding: 9px 12px;
@@ -1521,6 +1547,78 @@
       min-height: calc(100vh - 48px);
       min-height: calc(100dvh - 48px);
     }
+  }
+
+  /* A phone is too narrow to make the board and a desktop-sized sidebar
+     share a fixed viewport budget. Keep the board genuinely full-width and
+     let short screens scroll through a compact HUD instead. */
+  @media (max-width: 900px) {
+    .page-container {
+      min-height: calc(100dvh - 58px);
+      padding: 8px 0 max(12px, env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+    .arena-grid {
+      width: min(100%, 480px);
+      max-width: 480px;
+      grid-template-rows: auto auto;
+      border-radius: 0 0 12px 12px;
+    }
+    .arena-panel,
+    .arena-panel.round-end-panel {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+    }
+    .arena-board-container {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      padding: 6px;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-hero {
+      flex: none;
+      gap: 6px;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-ring {
+      width: 100%;
+      height: 58px;
+      border-radius: 10px;
+      background: rgba(10, 10, 9, .28);
+      box-shadow: inset 0 0 0 1px #38342e;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-ring.ci-timer-warning,
+    .arena-panel:not(.round-end-panel) .ci-clock-ring.ci-timer-critical {
+      background: rgba(10, 10, 9, .28);
+      box-shadow: inset 0 0 0 1px #38342e;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-core {
+      width: 100%;
+      height: 100%;
+      flex-direction: row;
+      gap: 7px;
+      border-radius: 10px;
+      background: transparent;
+      box-shadow: none;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-icon { display: none; }
+    .arena-panel:not(.round-end-panel) .ci-clock-time {
+      flex-direction: row;
+      gap: 7px;
+      font-size: 2.15rem;
+      line-height: 1;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-time small {
+      margin: 0;
+      font-size: .5rem;
+    }
+    .arena-panel:not(.round-end-panel) .ci-clock-track { width: 100%; height: 5px; }
+  }
+
+  @media (max-width: 640px) {
+    .page-container { min-height: calc(100dvh - 48px); }
   }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
 </style>

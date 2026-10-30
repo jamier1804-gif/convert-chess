@@ -37,6 +37,11 @@ export interface TurnInput {
    * Lichess, and the look-ahead's extra probes made each move take seconds.
    */
   lookaheadMaxPieces?: number;
+  /**
+   * Optional Maia lookup: how likely a human is to play each move in a
+   * position. The computer then picks the most human of its sound moves.
+   */
+  humanProbabilities?: (fen: string) => Promise<ReadonlyMap<string, number> | null>;
 }
 
 export interface ComputerReply { uci: string; san: string; givesCheck: boolean }
@@ -136,6 +141,12 @@ async function computerReply(
   computerChecks: number,
 ): Promise<{ reply: ComputerReply; game: Chess }> {
   const fen = game.fen();
+  // Maia runs alongside the tablebase lookup. It only re-ranks moves the
+  // tablebase allows; if it can't answer, the computer picks as it did
+  // without it.
+  const humanPromise = input.humanProbabilities
+    ? input.humanProbabilities(fen).catch(() => null)
+    : Promise.resolve(null);
   const lookup = await safeLookup(input.lookup, fen);
   let candidates: DefenderCandidate[] = lookup.moves.flatMap((move) => {
     const child = new Chess(fen);
@@ -173,7 +184,8 @@ async function computerReply(
     });
   }
 
-  const choice = chooseDefenderMove(candidates, { consecutiveChecks: computerChecks, random: input.random });
+  const humanProbabilities = await humanPromise;
+  const choice = chooseDefenderMove(candidates, { consecutiveChecks: computerChecks, random: input.random, humanProbabilities });
   if (!choice) throw new TurnError('tablebase_unavailable', 'no tablebase-backed computer move');
   const played = applyUci(game, choice.uci);
   if (!played) throw new TurnError('tablebase_unavailable', 'computer move was illegal');

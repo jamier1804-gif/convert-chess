@@ -315,3 +315,28 @@ describe('evalPosition — mateInN', () => {
     expect(result.mateInN).toBeNull();
   });
 });
+
+describe('humanEngineOptions', () => {
+  it('keeps lines within the margin of the best, either colour to move', async () => {
+    const { humanEngineOptions } = await import('./convertDefense');
+    // White to move: best is the highest cp.
+    expect(humanEngineOptions([
+      { uci: 'a1a2', cp: 50, mate: null }, { uci: 'b1b2', cp: 30, mate: null }, { uci: 'c1c2', cp: -40, mate: null },
+    ])).toEqual(['a1a2', 'b1b2']);
+    // Black to move: best is the lowest cp.
+    expect(humanEngineOptions([
+      { uci: 'a7a6', cp: 400, mate: null }, { uci: 'b7b6', cp: 420, mate: null }, { uci: 'c7c6', cp: 600, mate: null },
+    ])).toEqual(['a7a6', 'b7b6']);
+  });
+
+  it('plays only the best line when a mate is on the board', async () => {
+    const { humanEngineOptions } = await import('./convertDefense');
+    expect(humanEngineOptions([
+      { uci: 'a7a6', cp: null, mate: 5 }, { uci: 'b7b6', cp: null, mate: 3 },
+    ])).toEqual(['a7a6']);
+    expect(humanEngineOptions([
+      { uci: 'a7a6', cp: 900, mate: null }, { uci: 'b7b6', cp: null, mate: 2 },
+    ])).toEqual(['a7a6']);
+    expect(humanEngineOptions([])).toEqual([]);
+  });
+});
