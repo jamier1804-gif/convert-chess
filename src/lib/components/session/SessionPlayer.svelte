@@ -57,20 +57,6 @@
    */
   export let hasPassMark = false;
   /**
-   * Stop before this position (0-based) and hand control back with a
-   * `pause` event, so the page can show something between positions (the
-   * Mastery Test's Safe or Blunder bonus round). Remounting with the same
-   * results carries on from the first unplayed position.
-   */
-  export let pauseBefore: number | null = null;
-  /**
-   * A round played outside this session but numbered in it (the Mastery
-   * Test's Safe or Blunder round): its 0-based slot in the run, and whether
-   * it was solved (null until played). It takes a place in the count and
-   * the pips; the positions after it are numbered one higher.
-   */
-  export let inserted: { at: number; solved: boolean | null } | null = null;
-  /**
    * Replaces the "N of M" count and the run's pips, e.g. "12/30 perfected"
    * (a fixed-set Mastery Test, which you can leave at any point).
    */
@@ -81,7 +67,6 @@
     graded: { index: number; result: ExamPositionResult; score: ExamScore };
     done: { results: (ExamPositionResult | null)[]; score: ExamScore | null; skills: SkillScore[] | null; rating: number | null };
     unavailable: void;
-    pause: { results: (ExamPositionResult | null)[] };
     reviewclose: void;
   }>();
 
@@ -510,7 +495,6 @@
     if (ratingAdvanceTimer) { clearTimeout(ratingAdvanceTimer); ratingAdvanceTimer = null; }
     const nextIndex = results.findIndex((result) => !result);
     if (nextIndex < 0 || score?.complete) { dispatch('done', { results, score, skills, rating }); return; }
-    if (nextIndex === pauseBefore) { dispatch('pause', { results }); return; }
     index = nextIndex;
     void beginPosition();
   }
@@ -543,12 +527,6 @@
     ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to move · ${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}`
     : '';
   $: sessionTotal = Math.max(total, positions.length);
-  $: shownTotal = sessionTotal + (inserted ? 1 : 0);
-  $: shownNumber = Math.min(index + 1, sessionTotal) + (inserted && index >= inserted.at ? 1 : 0);
-  // Pips in run order: each session position, with the inserted round in its slot.
-  $: pipSlots = Array.from({ length: shownTotal }, (_, slot) => (inserted && slot === inserted.at
-    ? { inserted: true as const, solved: inserted.solved }
-    : { inserted: false as const, i: slot - (inserted && slot > inserted.at ? 1 : 0) }));
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
   // Rating tests: say which way the next position moved, so the adaptivity
   // is visible. A miss at the bottom tier can't step down, which looked like
@@ -616,15 +594,11 @@
       {#if liveRating && phase !== 'playing'}
         <span class="live-elo" aria-live="polite"><small>Elo</small> {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</span>
       {:else}<span></span>{/if}
-      <span class="count">{counter ?? `${shownNumber} of ${shownTotal}`}</span>
+      <span class="count">{counter ?? `${Math.min(index + 1, sessionTotal)} of ${sessionTotal}`}</span>
     </div>
-    {#if !counter}<ol class="pips" aria-label={`${shownNumber - (phase === 'playing' ? 1 : 0)} of ${shownTotal} done`}>
-      {#each pipSlots as slot}
-        {#if slot.inserted}
-          <li class:pass={showScore && slot.solved === true} class:fail={showScore && slot.solved === false} class:done={!showScore && slot.solved !== null}></li>
-        {:else}
-          <li class:current={slot.i === index && phase === 'playing'} class:pass={showScore && results[slot.i]?.passed} class:fail={showScore && results[slot.i] && !results[slot.i]?.passed} class:done={!showScore && results[slot.i]}></li>
-        {/if}
+    {#if !counter}<ol class="pips" aria-label={showScore ? `${passedSoFar} of ${gradedSoFar} correct so far` : `${gradedSoFar} of ${sessionTotal} done`}>
+      {#each Array(sessionTotal) as _, i}
+        <li class:current={i === index && phase === 'playing'} class:pass={showScore && results[i]?.passed} class:fail={showScore && results[i] && !results[i]?.passed} class:done={!showScore && results[i]}></li>
       {/each}
     </ol>{/if}{/if}
 
