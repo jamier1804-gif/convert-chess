@@ -301,8 +301,8 @@ export type HoldOutcome = 'held' | 'cracked' | 'moveCap';
 // a player hold by not moving at all. The target covers the moves that need
 // real accuracy (min_accurate_moves, from the pool generator) plus a little
 // margin, and never drops below the 10 used for positions from your games.
-export const MIN_SURVIVE_MOVES = 10;
-const SURVIVE_MARGIN = 2;
+export const MIN_SURVIVE_MOVES = 7;
+const SURVIVE_MARGIN = 1;
 
 export function surviveTarget(entry: Pick<HoldPoolEntry, 'min_accurate_moves'>): number {
   return Math.max(MIN_SURVIVE_MOVES, (entry.min_accurate_moves ?? 0) + SURVIVE_MARGIN);

@@ -18,7 +18,7 @@ export type PracticeGoal = 'win' | 'draw' | 'mate' | 'promote' | 'win-pawn';
 /** Hard cap on learner moves. Reaching it without passing is a fail. */
 export const MOVE_CAP = 40;
 /** Draw themes pass once the learner has held the draw for this many moves. */
-export const DRAW_HOLD_MOVES = 12;
+export const DRAW_HOLD_MOVES = 8;
 
 export type PassReason = 'promoted' | 'checkmate' | 'rook_won' | 'pawn_won' | 'held' | 'theoretical_draw';
 /**

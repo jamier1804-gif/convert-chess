@@ -2,7 +2,7 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
-  import { isPremium } from '$lib/stores/tier';
+  import { isPremium, tierState } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -39,6 +39,9 @@
   // Premium members see their plan, not a trial button — a second checkout
   // would start a second subscription (the server refuses it too).
   let hasPremium = $derived(!!$currentUser && $isPremium);
+  // Signed-in but the tier fetch hasn't resolved yet: hasPremium reads false
+  // in that window, which flashed the trial CTA at Premium members.
+  let tierLoading = $derived(!!$currentUser && !$tierState.loaded);
 
   // Yearly is the only plan on sale; `variant` stays in the events and the
   // ?checkout= resume param so existing analytics keep their shape.
@@ -184,7 +187,9 @@
       <p class="price-line"><strong>7 days free</strong>, then {price.yearly.amount}/year <span>(about {perMonth} a month)</span></p>
       <p class="card-note">No payment today. Card required to start the trial; cancel before it ends to avoid a charge.</p>
 
-      {#if hasPremium}
+      {#if tierLoading}
+        <!-- Tier not resolved yet: say nothing rather than guess wrong. -->
+      {:else if hasPremium}
         <p class="have-premium">You already have Premium. Everything is unlocked.</p>
         <a class="cta" href="/account">Manage your plan</a>
       {:else}
@@ -214,7 +219,7 @@
     <section class="proof" aria-label="How other players did">
       <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have taken the Endgame Rating Test</span></div>
       <div class="proof-stat"><strong>{data.community.average}</strong><span>average endgame Elo. Think you can beat it?</span></div>
-      {#if !hasPremium}<a class="proof-link" href="/rating-test" onclick={() => track('pricing_proof_test_clicked', { authenticated: !!$currentUser })}>Take the free test →</a>{/if}
+      {#if !hasPremium && !tierLoading}<a class="proof-link" href="/rating-test" onclick={() => track('pricing_proof_test_clicked', { authenticated: !!$currentUser })}>Take the free test →</a>{/if}
     </section>
   {/if}
 

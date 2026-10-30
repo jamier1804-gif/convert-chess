@@ -94,11 +94,13 @@
         <a href="/arcade" class="nav-link nav-section-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
         {#if $currentUser}
           <a href="/profile" class="nav-link nav-account-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
-        {:else}
+        {:else if $currentUser === null}
+          <!-- $currentUser is undefined (not null) until auth resolves: a
+               signed-in Premium visitor must not flash "Sign in" first. -->
           <button type="button" class="nav-link nav-button nav-account-link" class:mobile-hide={!onPricing} on:click={signIn}>Sign in</button>
         {/if}
         <!-- Let visitors see the offer before asking them to create an account. -->
-        {#if !$currentUser && !onPricing}
+        {#if $currentUser === null && !onPricing}
           <a href="/pricing" class="nav-cta">Try 7 days free</a>
         {/if}
       {/if}

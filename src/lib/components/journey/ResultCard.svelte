@@ -11,6 +11,7 @@
   import type { RatingTestRow } from '$lib/journey/ratingResult';
   import { challengeVerdict } from '$lib/journey/challenge';
   import { percentileBeaten, versusAverage, type CommunityStats } from '$lib/journey/community';
+  import { track } from '$lib/analytics';
 
   export let rating: number | null;
   export let solved: number;
@@ -75,6 +76,10 @@
     dispatch('close');
   }
 
+  function convertItClick() {
+    track('result_convert_it_clicked', { rating, guest });
+  }
+
   function onKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape') dispatch('close');
   }
@@ -133,13 +138,13 @@
     </details>
   {/if}
 
-  <button class="primary" type="button" on:click={notNow}>View my courses&nbsp;→</button>
+  <a class="primary" href="/convert-it" on:click={convertItClick}>Convert 5 won positions vs Maia&nbsp;→</a>
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
   {/if}
   <div class="footer-row">
     {#if rating !== null}<button type="button" class="dismiss" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>{/if}
-    <button type="button" class="dismiss" on:click={notNow}>Not now</button>
+    <button type="button" class="dismiss" on:click={notNow}>View my courses</button>
   </div>
   <p class="share-status" aria-live="polite">{shareMessage}</p>
 </div>

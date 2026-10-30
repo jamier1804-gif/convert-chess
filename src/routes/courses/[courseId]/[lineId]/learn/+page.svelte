@@ -765,7 +765,9 @@
       const target = sequenceExamples.find((candidate) => candidate.sequenceIndex === item.example);
       if (target) {
         await openExample(item.example);
-      } else if (previewTotal && item.example > 1) {
+      } else if (previewTotal && item.example > 1 && examplesDoneHere >= 1) {
+        // The paywall's copy congratulates finishing example 1, so it must
+        // not fire from jumping ahead in the picker before that's true.
         showFeaturePaywall('premium_lesson');
       }
       return;

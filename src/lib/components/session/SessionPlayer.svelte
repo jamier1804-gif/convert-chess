@@ -5,6 +5,7 @@
   import { createEventDispatcher, onDestroy, onMount, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import Board from '$lib/components/Board.svelte';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { validatePosition } from '$lib/trainer/validatePosition';
@@ -106,6 +107,15 @@
   let turnAbort: AbortController | null = null;
   let busy = false;
   let resigning = false;
+  // A brief ring + sparkle on the square a move just landed on, so every
+  // move gets feedback, not only the one that ends the position (which
+  // used to leave multi-move draw holds reading as silent until the end).
+  let moveEffect: { dest: string; correct: boolean; id: number } | null = null;
+  function showMoveEffect(dest: string, correct: boolean) {
+    const id = Date.now();
+    moveEffect = { dest, correct, id };
+    setTimeout(() => { if (moveEffect?.id === id) moveEffect = null; }, 500);
+  }
   let mounted = false;
   let ratingAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -496,6 +506,7 @@
       engine.enableUserMoves();
       return;
     }
+    showMoveEffect(dest, reply?.turn?.status !== 'fail');
     await handle(reply, movedAt);
   }
 
@@ -597,6 +608,11 @@
     {/if}
     <div class="board-square" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
       <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={!ratingTest && phase === 'graded' && !lastResult?.passed} />
+      {#if moveEffect}
+        {#key moveEffect.id}
+          <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={sideToPlay} />
+        {/key}
+      {/if}
       {#if pendingPromotion}
         <div class="promotion-menu cg-wrap" class:promotion-menu-bottom={!promotionMenuFromTop} style={promotionMenuStyle} aria-label="Choose promotion piece">
           {#each promotionChoices as choice}
