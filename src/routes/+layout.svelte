@@ -16,7 +16,6 @@
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { track, identify, trackLanding } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { retireOptionalAnalytics } from '$lib/consent';
   import { initGtag, trackPageView, track as trackGa, grantConsent as grantGaConsent } from '$lib/analytics/gtag';
   import '$lib/styles/theme.css';
 
@@ -28,9 +27,6 @@
     // Initialize GA4 with CSP nonce from the page's current script
     initGtag();
 
-    // Optional visitor analytics has been retired. Remove identifiers and
-    // cookies left by browsers that previously opted in.
-    retireOptionalAnalytics();
     countStep('landing');
     trackLanding();
 
