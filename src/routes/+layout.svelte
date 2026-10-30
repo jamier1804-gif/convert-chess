@@ -1,11 +1,13 @@
 <script>
   import { onMount, onDestroy } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
   import { SITE_URL } from '$lib/siteUrl';
   import AuthModal from '$lib/components/AuthModal.svelte';
   import PaywallModal from '$lib/components/PaywallModal.svelte';
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
   import BottomNav from '$lib/components/BottomNav.svelte';
+  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
   import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
@@ -15,6 +17,7 @@
   import { track, identify, trackLanding } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { retireOptionalAnalytics } from '$lib/consent';
+  import { initGtag, trackPageView, track as trackGa, grantConsent as grantGaConsent } from '$lib/analytics/gtag';
   import '$lib/styles/theme.css';
 
   let { children } = $props();
@@ -22,6 +25,9 @@
   let unsubscribeAuth = () => {};
 
   onMount(() => {
+    // Initialize GA4 with CSP nonce from the page's current script
+    initGtag();
+
     // Optional visitor analytics has been retired. Remove identifiers and
     // cookies left by browsers that previously opted in.
     retireOptionalAnalytics();
@@ -57,12 +63,31 @@
           is_likely_new_account: isLikelyNew, // HEURISTIC — not authoritative
         });
         countStep('auth_completed');
+        // Fire GA4 sign_up event for new accounts
+        if (isLikelyNew) {
+          const storagKey = `cc_ga_signup_sent_${u.id}`;
+          let alreadySent = false;
+          try { alreadySent = localStorage.getItem(storagKey) === '1'; } catch { /* optional */ }
+          if (!alreadySent) {
+            trackGa('sign_up', {
+              method: u.app_metadata?.provider === 'google' ? 'google' : 'email',
+            });
+            try { localStorage.setItem(storagKey, '1'); } catch { /* optional */ }
+          }
+        }
         try { sessionStorage.removeItem('cc-auth-attempt'); } catch { /* optional browser storage */ }
       }
       prevUser = u;
     });
     const prevDestroy = unsubscribeAuth;
     unsubscribeAuth = () => { prevDestroy(); unsubUser(); };
+  });
+
+  // Fire page_view on navigation (since send_page_view is false in gtag config)
+  afterNavigate(({ to }) => {
+    if (to?.route.id) {
+      trackPageView(to.url.pathname);
+    }
   });
 
   onDestroy(() => {
@@ -100,6 +125,8 @@
   <link rel="canonical" href="{SITE_URL}{$page.url.pathname}" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
+
+<ConsentBanner />
 
 {#if showModal}
   <AuthModal />

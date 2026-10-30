@@ -70,6 +70,8 @@ services:
         sync: false
       - key: SENTRY_DSN
         sync: false
+      - key: PUBLIC_GA4_ID
+        sync: false
       - key: SCORE_SESSION_SECRET
         sync: false
       # Comma-separated emails allowed into /admin/* routes (funnel, etc.).

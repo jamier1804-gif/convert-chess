@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
   import { loadStats, type ActivityResult } from '$lib/journey/activity';
   import { localYmd } from '$lib/journey/rewards';
@@ -11,9 +12,26 @@
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
   import { validateProfileName } from '$lib/profile/namePolicy';
+  import { track as trackGa } from '$lib/analytics/gtag';
   import '$lib/styles/theme.css';
 
   onMount(() => {
+    // Fire trial_start event when returning from checkout
+    const welcome = $page.url.searchParams.get('welcome');
+    if (welcome === 'premium' && $currentUser) {
+      const storageKey = `cc_ga_trial_sent_${$currentUser.id}`;
+      let alreadySent = false;
+      try { alreadySent = localStorage.getItem(storageKey) === '1'; } catch { /* optional */ }
+      if (!alreadySent) {
+        trackGa('trial_start', {
+          currency: 'GBP',
+          value: 29,
+        });
+        try { localStorage.setItem(storageKey, '1'); } catch { /* optional */ }
+      }
+      try { sessionStorage.removeItem('cc_checkout_pending'); } catch { /* optional */ }
+    }
+
     const unsub = currentUser.subscribe(() => {
       gameCards = buildGameCards(); // refresh arcade stats from localStorage
     });

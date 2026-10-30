@@ -9,6 +9,7 @@
   import Icon, { type IconName } from '$lib/components/Icon.svelte';
   import { onMount } from 'svelte';
   import { track } from '$lib/analytics';
+  import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
   import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
@@ -85,6 +86,14 @@
       const { url } = await res.json();
       countStep('checkout_created');
       track('checkout_created', { variant, price_variant: priceVariant });
+      const price = variant === 'yearly' ? 29 : 29; // Same price both ways for now
+      trackGa('begin_checkout', {
+        currency: 'GBP',
+        value: price,
+        items: [{ item_id: `premium_${variant}`, item_name: 'ConvertChess Premium', price }],
+        transport_type: 'beacon',
+      });
+      try { sessionStorage.setItem('cc_checkout_pending', variant); } catch { /* optional */ }
       window.location.href = url;
     } catch (e: any) {
       errorMessage = e?.message ?? 'Could not start checkout';

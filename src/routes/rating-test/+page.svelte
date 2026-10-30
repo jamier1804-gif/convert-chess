@@ -14,6 +14,7 @@
   import { celebrateRatingComplete } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import { track } from '$lib/analytics';
+  import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { recordActivity } from '$lib/journey/activity';
   import { fetchServerJourney, type ServerJourney } from '$lib/journey/loader';
@@ -123,6 +124,11 @@
     // navigation fails for any reason.
     if (sessionId) {
       try {
+        trackGa('rating_test_complete', {
+          rating: rating ?? undefined,
+          solved: results.filter((r) => r?.passed).length,
+          transport_type: 'beacon',
+        });
         await goto(`/?result=${encodeURIComponent(sessionId)}`);
         return;
       } catch { /* fall through to the summary below */ }
