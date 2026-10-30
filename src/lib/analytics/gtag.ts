@@ -57,6 +57,22 @@ export function initGtag(nonce?: string): void {
     ad_personalization: 'denied',
     wait_for_update: 500,
   });
+  window.gtag('js', new Date());
+
+  // A returning visitor who already granted consent shouldn't have to
+  // re-accept the banner every session.
+  try {
+    if (localStorage.getItem('cc_analytics_consent') === 'granted') {
+      window.gtag('consent', 'update', {
+        analytics_storage: 'granted',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+      });
+    }
+  } catch {
+    /* optional browser storage */
+  }
 
   // Load the gtag script
   const script = document.createElement('script');
@@ -67,8 +83,10 @@ export function initGtag(nonce?: string): void {
     gtagLoaded = true;
     // Configure after script loads
     if (window.gtag && PUBLIC_GA4_ID) {
+      const debugMode = new URLSearchParams(window.location.search).get('debug_mode') === '1';
       window.gtag('config', PUBLIC_GA4_ID, {
         send_page_view: false, // We'll send page_view on navigation
+        ...(debugMode ? { debug_mode: true } : {}),
       });
     }
   };
