@@ -12,6 +12,8 @@
   import { dailyShareText, formatCountdown, msUntilNextDaily, type DailyStreak } from '$lib/journey/daily';
   import { skillById } from '$lib/levels';
   import { SITE_URL } from '$lib/siteUrl';
+  import { celebratePerfectDaily } from '$lib/confetti';
+  import { popScore } from '$lib/juice';
   import type { ExamPositionResult } from '$lib/exam';
 
   type Phase = 'starting' | 'playing' | 'summary' | 'failed' | 'gate';
@@ -95,7 +97,15 @@
 
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
-    track('daily_finished', { number, solved: solvedCount, total: positions.length });
+    const solved = event.detail.results.filter((result) => result?.passed).length;
+    const perfect = event.detail.results.length > 0 && solved === event.detail.results.length;
+    popScore(perfect ? 'Clean sweep!' : `${solved}/${event.detail.results.length} solved`, {
+      big: true,
+      color: perfect ? '#f5c542' : '#62db84',
+      ttl: 1250,
+    });
+    if (perfect) celebratePerfectDaily();
+    track('daily_finished', { number, solved, total: positions.length });
     void show('summary');
     if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
     await refreshSummary();
@@ -149,12 +159,12 @@
     />
   {:else if phase === 'starting'}
     <div class="arena" aria-busy="true">
-      <div class="board"><div class="squares"></div></div>
+      <div class="board"><div class="board-skeleton"></div></div>
       <div class="panel"><p class="dealing" role="status">Loading today’s endgame…</p></div>
     </div>
   {:else}
     <main class="wrap">
-      <section class="card">
+      <section class="card" class:perfect={phase === 'summary' && allSolved}>
         {#if phase === 'gate'}
           <span class="eyebrow">Daily puzzles</span>
           <h1 bind:this={heading} tabindex="-1">Take the Elo test first</h1>
@@ -202,24 +212,29 @@
 
 <style>
   .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-anchor: none; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
-  .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
-  .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 480px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
+  .wrap { position:relative;display: grid; place-items: start center; padding: 36px 16px 60px; }
+  .wrap::before{content:'';position:absolute;top:-130px;left:50%;width:min(760px,100vw);height:430px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(245,197,66,.075),transparent 68%);pointer-events:none}
+  .card { position:relative;display: flex; flex-direction: column; gap: 12px; width: min(100%, 480px); padding: 28px; overflow:hidden;border: 1px solid #2e2d27; border-radius: 22px; background: linear-gradient(155deg,#181714,#12130f); box-sizing: border-box;box-shadow:0 24px 65px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.025); }
+  .card.perfect{border-color:rgba(245,197,66,.4);background:radial-gradient(90% 70% at 0% 0%,rgba(245,197,66,.1),transparent 62%),linear-gradient(155deg,#1b1913,#12130f);box-shadow:0 24px 65px rgba(0,0,0,.34),0 0 42px rgba(245,197,66,.06)}
+  .card.perfect::before{content:'';position:absolute;top:0;left:28px;width:84px;height:2px;border-radius:0 0 999px 999px;background:#f5c542;box-shadow:0 0 18px rgba(245,197,66,.7)}
   .eyebrow { color: #f5c542; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.4rem); letter-spacing: -.02em; line-height: 1.1; outline: none; }
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   p strong { color: #fff; }
   .squares { display: flex; gap: 8px; }
-  .squares span { width: 44px; height: 14px; border-radius: 7px; background: #5a2a2a; }
-  .squares span.ok { background: #62db84; }
+  .squares span { width: 44px; height: 14px; border-radius: 7px; background: #5a2a2a;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);animation:result-pop .35s cubic-bezier(.2,.9,.3,1.3) both }
+  .squares span:nth-child(2){animation-delay:.07s}.squares span:nth-child(3){animation-delay:.14s}
+  .squares span.ok { background:linear-gradient(180deg,#77e594,#4fc875);box-shadow:0 0 12px rgba(98,219,132,.22),inset 0 1px 0 rgba(255,255,255,.18); }
   .inline { color: #62db84; font-weight: 800; }
   .stat strong { color: #62db84; font-size: 1.15rem; }
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
-  .chip-streak { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
+  .chip-xp { padding: 5px 12px; border-radius: 999px; background:linear-gradient(180deg,#72e293,#55c879); color: #07150a; font-weight: 950; font-size: .82rem;box-shadow:0 5px 16px rgba(98,219,132,.13) }
+  .chip-streak { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border:1px solid rgba(245,197,66,.18);border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem;box-shadow:0 5px 16px rgba(245,197,66,.08) }
   .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
-  .primary { background: #62db84; color: #07150a; box-shadow: 0 4px 0 #2b7a45; }
+  .primary { position:relative;overflow:hidden;background:linear-gradient(180deg,#72e293,#55c879); color: #07150a; box-shadow: 0 4px 0 #2b7a45,0 12px 24px rgba(68,204,68,.1);transition:transform .15s,filter .15s,box-shadow .15s }
+  .primary:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 0 #2b7a45,0 15px 28px rgba(68,204,68,.16)}
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .secondary { background: transparent; color: #eeeae3; border: 1px solid #39362f; }
   .secondary:hover { border-color: #62db84; }
@@ -230,13 +245,14 @@
   .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }
   .board { box-sizing: border-box; height: var(--stage-size); padding: 30px 0 30px 60px; background: #161512; }
-  .squares { width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1; margin: auto; background: repeating-conic-gradient(#2a2925 0 25%, #222120 0 50%) 0 0 / 25% 25%; animation: pulse 1.2s ease-in-out infinite alternate; }
+  .board-skeleton { width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1; margin: auto; background: repeating-conic-gradient(#2a2925 0 25%, #222120 0 50%) 0 0 / 25% 25%; animation: pulse 1.2s ease-in-out infinite alternate; }
   .panel { display: flex; align-items: center; justify-content: center; height: var(--stage-size); background: #181714; }
+  @keyframes result-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
   @keyframes pulse { from { opacity: .55; } to { opacity: 1; } }
   @media (max-width: 1000px) {
     .arena { width: min(100%, 480px); grid-template-columns: minmax(0, 1fr); margin: 0 auto; border-radius: 0; }
     .panel { order: 1; height: clamp(250px, 34svh, 290px); }
     .board { order: 2; height: auto; aspect-ratio: 1; padding: 12px; }
   }
-  @media (prefers-reduced-motion: reduce) { .squares { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .board-skeleton,.squares span { animation: none; }.primary:hover{transform:none} }
 </style>

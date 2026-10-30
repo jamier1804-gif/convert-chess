@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
@@ -161,6 +161,21 @@ describe('gapNoteFor', () => {
   });
 });
 
+describe('missedRatingSkills', () => {
+  const ev = (skillId: string, positionId: string, passed: boolean) => ({ skillId, positionId, passed, at: '2026-10-24T10:00:00Z', source: 'rating' });
+
+  it('orders ties the same way as the result card, so the daily opens on the first gap it names', () => {
+    const missed = missedRatingSkills([ev('king-manoeuvres', 'a', false), ev('pawn-play', 'b', false), ev('philidor', 'c', false)]);
+    const card = summarizeRatingTest({
+      positions: [{ skillId: 'king-manoeuvres' }, { skillId: 'pawn-play' }, { skillId: 'philidor' }],
+      results: [{ passed: false }, { passed: false }, { passed: false }] as ExamPositionResult[],
+      rating: 1200,
+    }).gaps;
+    expect(missed[0]).toBe('philidor');
+    expect(card[0]).toBe(skillById(missed[0])?.skill.name);
+  });
+});
+
 describe('premiumGapNames', () => {
   const ev = (skillId: string, positionId: string, passed: boolean, source = 'rating', at = '2026-10-24T10:00:00Z') => ({ skillId, positionId, passed, at, source });
 
@@ -171,7 +186,8 @@ describe('premiumGapNames', () => {
       ev('ladder-mates', 'a', false), ev('ladder-mates', 'b', false),
       ev('pawn-race', 'c', false), ev('queen-mate', 'd', false), ev('philidor', 'e', false),
     ]);
-    expect(names).toEqual(['Pawn Races', 'The Philidor Defence']);
+    // One miss each, so the harder tier (Philidor) comes first.
+    expect(names).toEqual(['The Philidor Defence', 'Pawn Races']);
   });
 
   it('ignores practice results, solved positions and positions solved later', () => {

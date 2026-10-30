@@ -23,6 +23,7 @@
   import { puzzleSolverSide } from '$lib/arcade/puzzleSide';
   import { track } from '$lib/analytics';
   import { bestLine } from '$lib/arcadeFeel';
+  import Board from '$lib/components/Board.svelte';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -601,7 +602,7 @@
           class:board-blue={$boardTheme === 'blue'}
           class:board-pink={$boardTheme === 'pink'}
         >
-          <div bind:this={boardEl} class="board-el"></div>
+          <Board bind:el={boardEl} />
 
           {#if moveEffect}
             {@const file = moveEffect.dest.charCodeAt(0) - 97}
@@ -705,8 +706,7 @@
       {:else}
         <div class="panel-top"><span class="header-label">{game?.name ?? 'Countdown'}</span></div>
         <p class="puzzle-instruction">
-          <strong>{playerColor === 'white' ? 'White' : 'Black'} to move.</strong>
-          Find the strongest continuation. Correct solutions gain points; wrong moves cost 3 seconds.
+          <strong>{playerColor === 'white' ? 'White' : 'Black'} to move</strong>
         </p>
 
         <!-- Timer — the heartbeat of the mode, given panel prominence -->
@@ -851,11 +851,13 @@
   .puzzle-instruction strong { color: #a9f1b8; }
   .playing-layout {
     display: grid;
-    grid-template-columns: auto 380px;
-    background: #262421;
-    border-radius: 4px;
+    grid-template-columns:auto 400px;
+    border:1px solid #263027;
+    background:#181b18;
+    border-radius:14px;
     overflow: hidden;
     height: 85vh;
+    box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025);
     transition: background 0.2s;
     position: relative;
   }
@@ -886,30 +888,32 @@
   }
 
   .arena-panel {
-    background: #121110;
-    border-left: 1px solid #1e1e1c;
-    padding: 20px 16px;
+    position:relative;
+    background:radial-gradient(circle at 50% 40%,rgba(68,204,68,.045),transparent 40%),linear-gradient(180deg,#20231f,#181a17);
+    border-left:1px solid #293029;
+    padding:22px 24px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     overflow-y: auto;
   }
+  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#44cc44,rgba(68,204,68,.14) 70%,transparent);pointer-events:none}
   .panel-top { display: flex; align-items: center; justify-content: space-between; }
-  .header-label { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #6a6a6a; }
+  .header-label { font-size:0.7rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase;color:#62db84; }
   .green { color: #44cc44; }
 
   /* Timer — panel centrepiece */
   .time-block {
-    background: #1a1917;
-    border: 1px solid #2a2928;
-    border-radius: 12px;
-    padding: 14px 16px;
+    background:rgba(8,10,8,.26);
+    border:1px solid #30372f;
+    border-radius:16px;
+    padding:22px 16px;
     text-align: center;
     position: relative;
     transition: border-color 0.2s, background 0.2s;
   }
   .time-label { font-size: 0.65rem; font-weight: 800; color: #9ca3af; letter-spacing: 1.5px; margin-bottom: 6px; }
-  .time-val { font-size: 3rem; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; transition: color 0.2s; }
+  .time-val { font-size:4.4rem;font-weight:950;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:color .2s; }
   .time-unit { font-size: 1.1rem; font-weight: 800; margin-left: 2px; opacity: 0.7; }
   .time-block.urgent .time-val { animation: pulse 0.8s infinite ease-in-out; }
   .time-block.critical { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.06); }
@@ -917,8 +921,8 @@
   .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .stat-block {
-    background: #1a1917;
-    border: 1px solid #2a2928;
+    background:rgba(8,10,8,.22);
+    border:1px solid #30372f;
     border-radius: 10px;
     padding: 12px 14px;
   }
@@ -1006,7 +1010,6 @@
     position: relative;
   }
 
-  .board-el { width: 100%; height: 100%; }
 
   /* Chessground floors `cg-container` to a multiple of 8 device pixels so the
      squares render crisp — that means `.cg-wrap` (which fills the parent) is a
@@ -1473,5 +1476,31 @@
       min-height: calc(100vh - 56px);
       min-height: calc(100dvh - 56px);
     }
+  }
+
+  @media (max-width: 900px) {
+    .countdown-container {
+      min-height: calc(100dvh - 58px);
+      padding: 8px 0 max(12px, env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+    .playing-layout { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    .arena-panel {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+    }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; }
+    .board-wrapper { padding: 6px; }
+    .arena-panel:not(.review-panel) .time-block { padding: 7px 10px; }
+    .arena-panel:not(.review-panel) .time-val { font-size: 2.35rem; }
+    .arena-panel:not(.review-panel) .stat-block { padding: 6px 8px; }
+    .arena-panel:not(.review-panel) .recent-results { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .countdown-container { min-height: calc(100dvh - 56px); }
   }
 </style>

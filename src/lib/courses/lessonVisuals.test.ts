@@ -204,7 +204,7 @@ describe('lessonVisuals', () => {
     }
   });
 
-  it('fills the box the defending king is trapped in after a mating move', () => {
+  it('shows the queen rank-and-file fence that builds the box', () => {
     const mate = line({
       id: 'queen-shrink-the-box',
       startFen: '7k/8/8/8/8/8/8/K5Q1 w - - 0 1',
@@ -214,8 +214,7 @@ describe('lessonVisuals', () => {
         fenAfter: '7k/8/6Q1/8/8/8/8/K7 b - - 1 1',
       }],
     });
-    // h7 is queen-defended, so the king's own h8 is its entire box.
-    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares.map((item) => item.square)).toEqual(['h8']);
+    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares.map((item) => item.square)).toEqual(['g7', 'g8', 'h6']);
     const roomy = line({
       id: 'queen-shrink-the-box',
       startFen: '7k/8/8/8/8/8/8/K4Q2 w - - 0 1',
@@ -225,8 +224,7 @@ describe('lessonVisuals', () => {
         fenAfter: '7k/8/5Q2/8/8/8/8/K7 b - - 1 1',
       }],
     });
-    // g7 is queen-defended; only the genuinely reachable squares are lit.
-    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares.map((item) => item.square)).toEqual(['g8', 'h7', 'h8']);
+    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares.map((item) => item.square)).toEqual(['f7', 'f8', 'g6', 'h6']);
   });
 
   it('marks the squares between the kings when the move takes the opposition', () => {
@@ -242,7 +240,7 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('pawn-endgame-fundamentals', opposition, 0, 0)?.squares).toEqual([{ square: 'e6', brush: 'b', fill: true }]);
   });
 
-  it('lights the defending king inside the box, as in the Qe4 screenshot', () => {
+  it('draws the two queen fence lines in the Qe4 position', () => {
     const qe4 = line({
       id: 'queen-shrink-the-box',
       startFen: '8/8/3k4/8/8/8/8/K3Q3 w - - 0 1',
@@ -253,12 +251,10 @@ describe('lessonVisuals', () => {
       }],
     });
     const squares = lessonVisuals('basic-checkmates', qe4, 0, 0)?.squares.map((item) => item.square) ?? [];
-    expect(squares).toContain('d6');
-    expect(squares).toHaveLength(12);
-    expect(squares).not.toContain('e4');
+    expect(squares).toEqual(['a4', 'b4', 'c4', 'd4', 'e5', 'e6', 'e7', 'e8']);
   });
 
-  it('does not include a square defended diagonally by the queen', () => {
+  it('keeps showing the queen fence while the king approaches', () => {
     const boxed = line({
       id: 'queen-shrink-the-box',
       startFen: 'k7/3Q4/8/8/8/8/8/K7 w - - 6 4',
@@ -268,7 +264,7 @@ describe('lessonVisuals', () => {
         fenAfter: 'k7/3Q4/8/8/8/8/K7/8 b - - 7 4',
       }],
     });
-    expect(lessonVisuals('basic-checkmates', boxed, 0, 0)?.squares.map((item) => item.square)).toEqual(['a8', 'b8']);
+    expect(lessonVisuals('basic-checkmates', boxed, 0, 0)?.squares.map((item) => item.square)).toEqual(['a7', 'b7', 'c7', 'd8']);
   });
 
   it('keeps an authored highlight on a relevant square with a piece on it', () => {

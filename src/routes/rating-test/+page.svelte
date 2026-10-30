@@ -11,6 +11,8 @@
   import { authedFetch } from '$lib/authedFetch';
   import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
+  import { celebrateRatingComplete } from '$lib/confetti';
+  import { popScore } from '$lib/juice';
   import { track } from '$lib/analytics';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { recordActivity } from '$lib/journey/activity';
@@ -111,6 +113,8 @@
       : null;
     rating = combined?.rating ?? testRating;
     if (rating !== null) recordEstimate(rating);
+    celebrateRatingComplete();
+    if (rating !== null) popScore(`${ratingLabel(rating)} Elo`, { big: true, color: '#f5c542', ttl: 1400 });
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
     countStep('rating_test_finished');
     if (sessionId) void recordActivity({ kind: 'session', sessionId });

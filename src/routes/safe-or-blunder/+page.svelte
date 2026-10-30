@@ -1172,7 +1172,7 @@
     <!-- Panel column -->
     <div
       bind:this={panelEl}
-      class="arena-panel"
+      class="arena-panel arcade-panel"
       class:question-phase={phase === 'question' && !!drill && !reviewing}
       class:refutation-phase={phase === 'refutation' && !reviewing}
       class:result-phase={phase === 'result' && !reviewing}
@@ -1290,7 +1290,7 @@
             {#if refUserTotal > 1}
               <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
-            <p class="refutation-warn">Your blunder call counts as right, but only a completed refutation earns points or a solved mark.</p>
+            <p class="refutation-warn">Finish the line to earn the points.</p>
           </div>
 
         <!-- Phase: result -->
@@ -1581,9 +1581,11 @@
   .arena-grid {
     display: grid;
     grid-template-columns: auto 380px;
-    background: #262421;
-    border-radius: 4px;
+    border:1px solid #263027;
+    background:#181b18;
+    border-radius:14px;
     overflow: hidden;
+    box-shadow:0 24px 70px rgba(0,0,0,.48),0 0 0 1px rgba(255,255,255,.025);
   }
 
   /* ── Board column ───────────────────────────────────────────────── */
@@ -1704,14 +1706,17 @@
 
   /* ── Panel column ───────────────────────────────────────────────── */
   .arena-panel {
-    background: #161512;
+    position:relative;
+    background:radial-gradient(circle at 50% 42%,rgba(68,204,68,.045),transparent 40%),linear-gradient(180deg,#20231f,#191b18);
     display: flex;
     flex-direction: column;
     padding: 20px;
     gap: 14px;
     overflow-y: auto;
     height: 85vh;
+    border-left:1px solid #293029;
   }
+  .arena-panel::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#44cc44,rgba(68,204,68,.14) 70%,transparent);pointer-events:none}
 
   /* Drill meta (shown in result panel) */
   .result-meta {
@@ -1846,18 +1851,23 @@
   }
 
   .refutation-progress {
-    font-size: 0.78rem;
-    font-weight: 800;
-    color: #f5c542;
-    margin: 8px 0 0;
-    letter-spacing: 0.02em;
+    width:fit-content;
+    padding:4px 8px;
+    border:1px solid #343832;
+    border-radius:7px;
+    background:rgba(255,255,255,.025);
+    color:#d7dad4;
+    font-size:.72rem;
+    font-weight:800;
+    margin:8px 0 0;
+    letter-spacing:.02em;
   }
 
   .refutation-warn {
     font-size: 0.72rem;
-    color: #b98a3a;
+    color: #747870;
     margin: 10px 0 0;
-    font-weight: 700;
+    font-weight: 650;
     letter-spacing: 0.02em;
   }
 
@@ -2071,5 +2081,32 @@
       min-height: calc(100vh - 48px);
       min-height: calc(100dvh - 48px);
     }
+  }
+
+  @media (max-width: 900px) {
+    .page-container {
+      min-height: calc(100dvh - 58px);
+      padding: 8px 0 max(12px, env(safe-area-inset-bottom, 0px));
+      overflow-y: auto;
+    }
+    .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    .arena-panel,
+    .arena-panel.question-phase,
+    .arena-panel.refutation-phase,
+    .arena-panel.result-phase,
+    .arena-panel.reviewing-phase {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+    }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; }
+    .board-wrapper { padding: 6px; }
+    .question-phase .question-section { margin-top: 2px; }
+  }
+
+  @media (max-width: 640px) {
+    .page-container { min-height: calc(100dvh - 48px); }
   }
 </style>

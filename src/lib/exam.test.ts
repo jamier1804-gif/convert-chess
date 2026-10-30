@@ -62,6 +62,11 @@ describe('pickExamPositions', () => {
     { theme: 'philidor' as const, skillId: 'philidor', count: 5 },
   ];
 
+  it('keeps the plan order when not interleaving', () => {
+    const picked = pickExamPositions(pool, [...plan].reverse(), new Set(), Math.random, false);
+    expect(picked.map((p) => p.skillId)).toEqual([...Array(5).fill('philidor'), ...Array(5).fill('lucena')]);
+  });
+
   it('takes the planned count per skill, with no repeats', () => {
     const picked = pickExamPositions(pool, plan, new Set());
     expect(picked).toHaveLength(10);

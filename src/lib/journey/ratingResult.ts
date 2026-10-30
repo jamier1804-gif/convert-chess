@@ -176,7 +176,7 @@ export function isFreeLessonRef(courseId: string, lessonId: string): boolean {
   return freeLessonKeysByTier.has(`${courseId}:${lessonId}`);
 }
 
-/** Techniques missed in rating tests (latest result per position), most-missed first, as skill ids. */
+/** Techniques missed in rating tests (latest result per position), most-missed first (harder tier first on a tie), as skill ids. */
 export function missedRatingSkills(
   evidence: readonly { skillId: string; positionId: string; passed: boolean; at: string; source: string }[],
 ): string[] {
@@ -188,7 +188,9 @@ export function missedRatingSkills(
   }
   const misses = new Map<string, number>();
   for (const item of latest.values()) if (!item.passed) misses.set(item.skillId, (misses.get(item.skillId) ?? 0) + 1);
-  return [...misses.entries()].sort((a, b) => b[1] - a[1]).map(([skillId]) => skillId);
+  // Harder tier first on a tie, the same order as the result card's gaps.
+  const tier = (skillId: string) => skillById(skillId)?.level.id ?? 0;
+  return [...misses.entries()].sort((a, b) => b[1] - a[1] || tier(b[0]) - tier(a[0])).map(([skillId]) => skillId);
 }
 
 /**

@@ -5,6 +5,7 @@ import confetti from 'canvas-confetti';
 // the browser blocks that worker and leaves every effect invisible. Keep one
 // main-thread instance so course feedback and celebrations actually render.
 let mainThreadConfetti: ReturnType<typeof confetti.create> | null = null;
+let celebrationGeneration = 0;
 
 function fireConfetti(options: confetti.Options) {
   mainThreadConfetti ??= confetti.create(undefined, { resize: true, useWorker: false });
@@ -24,6 +25,7 @@ function fullScreenCelebration(opts: {
   fireworksDurationMs: number;
   fireworksParticleCount: number;
 }) {
+  const generation = ++celebrationGeneration;
   const base = { colors: opts.colors, zIndex: 9999, disableForReducedMotion: true } as const;
 
   fireConfetti({ ...base, particleCount: opts.cannonParticleCount, angle: 60, spread: 85, startVelocity: opts.cannonVelocity, origin: { x: 0, y: 0.9 } });
@@ -40,8 +42,14 @@ function fullScreenCelebration(opts: {
       scalar: 1,
       origin: { x: Math.random(), y: Math.random() * 0.7 },
     });
-    if (Date.now() < end) requestAnimationFrame(frame);
+    if (generation === celebrationGeneration && Date.now() < end) requestAnimationFrame(frame);
   })();
+}
+
+/** Stop an in-flight celebration when its page is being left. */
+export function stopConfetti() {
+  celebrationGeneration += 1;
+  mainThreadConfetti?.reset();
 }
 
 // --- WIN CONFETTI: Triggers when the entire course (every practice level) is completed ---
@@ -75,6 +83,31 @@ export function celebrateLessonComplete() {
   fullScreenCelebration({
     colors: ['#44cc44', '#3b82f6', '#ffd700', '#ffffff'],
     cannonParticleCount: 55,
+    cannonVelocity: 60,
+    fireworksDurationMs: 700,
+    fireworksParticleCount: 6,
+  });
+}
+
+// --- PERFECT DAILY: a crisp reward for a flawless three-position set.
+// Shorter than lesson/course completion so a daily win feels special without
+// turning a repeatable habit into a full-screen interruption.
+export function celebratePerfectDaily() {
+  fullScreenCelebration({
+    colors: ['#62db84', '#f5c542', '#ffffff'],
+    cannonParticleCount: 38,
+    cannonVelocity: 52,
+    fireworksDurationMs: 420,
+    fireworksParticleCount: 4,
+  });
+}
+
+// --- RATING TEST COMPLETE: ten adaptive positions is a real milestone.
+// This bridges the final position into the Elo reveal that follows.
+export function celebrateRatingComplete() {
+  fullScreenCelebration({
+    colors: ['#62db84', '#4de3ff', '#f5c542', '#ffffff'],
+    cannonParticleCount: 54,
     cannonVelocity: 60,
     fireworksDurationMs: 700,
     fireworksParticleCount: 6,

@@ -9,6 +9,7 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { popScore } from '$lib/juice';
   import { authedFetch } from '$lib/authedFetch';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { AbortedError, fetchWithReconnect } from '$lib/practice/retry';
@@ -77,7 +78,7 @@
   // so you see it happen, like a puzzle (0.12s read as no move at all).
   const SETUP_PAUSE_MS = 1000;
   /** Long enough to register right/wrong without turning each round into a decision screen. */
-  const RATING_ADVANCE_MS = 900;
+  const RATING_ADVANCE_MS = 1800;
   let boardEl: HTMLDivElement | null = null;
   let phase: Phase = 'playing';
   let index = Math.max(0, results.findIndex((result) => !result));
@@ -402,6 +403,13 @@
       if (reply.next) { positions = [...positions, reply.next]; results = [...results, null]; }
       phase = 'graded';
       playSound(reply.result.passed ? 'success' : 'fail');
+      if (reply.result.passed) {
+        popScore(current?.goal === 'draw' ? 'Held!' : current?.goal === 'mate' ? 'Checkmate!' : 'Solved!', {
+          big: true,
+          color: '#62db84',
+          ttl: 1050,
+        });
+      }
       dispatch('graded', { index, result: reply.result, score: reply.score });
       if (ratingTest) {
         ratingAdvanceTimer = setTimeout(() => {
@@ -613,8 +621,22 @@
     {#if phase === 'playing' && current}
       <div class="message">
         {#if themeMode === 'always' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
-        <h1>{ratingTest ? ratingGoalText : goalText}</h1>
-        {#if ratingTest}<p class="prompt-copy">Play out the position against best defence.</p>{/if}
+        {#if ratingTest}
+          <div class="mission-heading">
+            <span class="mission-icon" aria-hidden="true"><Icon name="target" size={22} tone="inherit" /></span>
+            <span class="mission-title">
+              <small>Your mission</small>
+              <h1>{ratingGoalText}</h1>
+            </span>
+          </div>
+          <p class="prompt-copy">Find the cleanest line. Your opponent will defend perfectly.</p>
+          <div class="mission-meta" aria-label="Test conditions">
+            <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Best defence</span>
+            <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No technique hint</span>
+          </div>
+        {:else}
+          <h1>{goalText}</h1>
+        {/if}
         {#if current.goal === 'draw'}
           <p class="hold-line">Survive {DRAW_HOLD_MOVES} moves</p>
           <p class="hold-progress" aria-live="polite">{Math.min(userMoves, DRAW_HOLD_MOVES)}/{DRAW_HOLD_MOVES}</p>
@@ -630,6 +652,12 @@
           <p aria-live="polite">{statusText}</p>
         {/if}
       </div>
+      {#if ratingTest}
+        <div class="test-note">
+          <span class="test-note-icon"><Icon name="bolt" size={18} tone="inherit" glow={false} /></span>
+          <span><strong>Adaptive test</strong><small>Your next position gets harder or easier based on this result.</small></span>
+        </div>
+      {/if}
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
       <button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
     {:else if phase === 'graded' && lastResult}
@@ -750,7 +778,7 @@
   .review-nav button:disabled{opacity:.4;cursor:default}
   .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
-  .rating-test .panel{padding:22px;background:#181815;border-left:1px solid #292a26}
+  .rating-test .panel{padding:24px;background:radial-gradient(110% 70% at 12% 0%,rgba(98,219,132,.075),transparent 52%),linear-gradient(155deg,#191a16,#151613 68%);border-left:1px solid #292d27}
   .rating-test .panel>.primary{margin-top:0}
   .panel-elo{display:flex;align-items:baseline;gap:9px;padding:11px 14px;border:1px solid rgba(68,204,68,.24);border-radius:11px;background:rgba(68,204,68,.06);font-variant-numeric:tabular-nums}.panel-elo span{color:#76d77e;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.panel-elo strong{color:#fff;font-size:1.35rem;font-weight:950;letter-spacing:-.03em}.panel-elo b{font-size:.78rem}.panel-elo b.up{color:#7fdc84}.panel-elo b.down{color:#ff8a8a}
   .theme-tag{display:block;margin-bottom:8px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
@@ -771,7 +799,15 @@
   .pips li.pass,.pips li.done{background:#62db84}
   .pips li.fail{background:#c25454}
   .message{padding:20px;border-radius:14px;background:#1d1c18;border:1px solid #302e28}
-  .rating-test .message{padding:22px;background:#1b1c18}.prompt-copy{color:#8f938a!important;font-size:.88rem}
+  .rating-test .message{position:relative;min-height:220px;padding:24px;overflow:hidden;border-color:#343a31;border-radius:17px;background:linear-gradient(145deg,rgba(31,35,29,.98),rgba(24,25,22,.96));box-shadow:0 16px 38px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.025)}
+  .rating-test .message::before{content:'';position:absolute;top:0;left:24px;width:72px;height:2px;border-radius:0 0 999px 999px;background:#62db84;box-shadow:0 0 16px rgba(98,219,132,.7)}
+  .rating-test .message::after{content:'';position:absolute;right:-50px;bottom:-70px;width:170px;height:170px;border-radius:50%;background:rgba(98,219,132,.055);filter:blur(20px);pointer-events:none}
+  .mission-heading{position:relative;z-index:1;display:flex;align-items:flex-start;gap:14px}
+  .mission-icon{display:grid;width:44px;height:44px;flex:none;place-items:center;border:1px solid rgba(98,219,132,.24);border-radius:13px;background:rgba(98,219,132,.08);color:#76e294;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 8px 22px rgba(0,0,0,.16)}
+  .mission-title{display:flex;min-width:0;flex-direction:column;gap:4px}.mission-title small{color:#77d88e;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.mission-title h1{margin:0!important;color:#f5f6f1;font-size:clamp(1.75rem,2.2vw,2.2rem)!important;line-height:1.08!important;letter-spacing:-.035em!important;text-wrap:balance}
+  .prompt-copy{position:relative;z-index:1;margin:18px 0 0!important;max-width:32ch;color:#a9ada4!important;font-size:.88rem;line-height:1.55!important}
+  .mission-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.mission-meta span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #373b34;border-radius:999px;background:rgba(10,12,9,.32);color:#bfc2b9;font-size:.68rem;font-weight:800;white-space:nowrap}.mission-meta span:first-child{color:#d5d8d0}
+  .test-note{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #2c302a;border-radius:13px;background:rgba(10,12,9,.28);color:#b9bcb3}.test-note-icon{display:grid;width:34px;height:34px;flex:none;place-items:center;border-radius:10px;background:rgba(245,197,66,.09);color:#e7c45c}.test-note>span:last-child{display:flex;min-width:0;flex-direction:column;gap:2px}.test-note strong{color:#e6e8e1;font-size:.79rem}.test-note small{color:#898d84;font-size:.72rem;line-height:1.4}
   .message h1{margin:0 0 9px;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}
   .small{font-size:.82rem;color:#7f7b74!important}
@@ -786,7 +822,7 @@
   .primary:active{transform:translateY(2px);box-shadow:0 2px 0 #2b7a45}
   .secondary{background:#24221e;color:#d1cdc5;border:1px solid #39362f}
   .secondary:disabled{opacity:.5}
-  .give-up{align-self:center;margin-top:auto;padding:6px 8px;border:0;background:none;color:#7d7a73;font:inherit;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.give-up:hover{color:#c9c5bd}.give-up:disabled{opacity:.5;cursor:default}
+  .give-up{align-self:center;margin-top:auto;padding:7px 10px;border:0;background:none;color:#777a72;font:inherit;font-size:.78rem;font-weight:750;text-decoration:none;cursor:pointer;transition:color .15s,background .15s}.give-up:hover{border-radius:8px;background:rgba(255,255,255,.035);color:#c9cdc4}.give-up:disabled{opacity:.5;cursor:default}
   .primary:focus-visible,.secondary:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   /* Same picker as the lesson board. The piece must reset chessground's
      global piece styling (absolute, 12.5% wide), or it escapes its button. */
@@ -826,6 +862,7 @@
        a long explanation doesn't fit); the bottom button (Give up / Next
        position) stays in the same place. */
     .message{flex:1 1 auto;min-height:0;overflow-y:auto}
+    .rating-test .message{min-height:0;padding:16px 18px}.rating-test .message::before{left:18px}.test-note{display:none}.mission-heading{gap:11px}.mission-icon{width:38px;height:38px}.mission-title h1{font-size:1.55rem!important}.prompt-copy{margin-top:10px!important}.mission-meta{margin-top:10px}
     .review-controls{display:grid;grid-template-columns:repeat(4,minmax(34px,44px)) minmax(0,1fr);gap:6px}
     .review-nav{display:contents}
     .watch{padding:8px 10px;font-size:.82rem;white-space:nowrap}
@@ -849,11 +886,17 @@
     /* Compact enough that an in-play panel fits its reserved slot, so the
        whole board stays on screen below it. */
     .panel{padding:10px 12px;gap:10px;background:#0a0a09}
-    .rating-test .panel{padding:10px 12px;background:#10110e}.rating-test .board-column{padding:8px}.rating-test .message{padding:13px 14px}
+    .rating-test .panel{padding:10px 12px;background:#10110e}.rating-test .board-column{padding:8px}.rating-test .message{min-height:0;padding:13px 14px}.rating-test .message::before{left:14px;width:48px}.rating-test .message::after,.test-note{display:none}.mission-heading{gap:10px}.mission-icon{width:34px;height:34px;border-radius:10px}.mission-title{gap:1px}.mission-title small{font-size:.56rem}.mission-title h1{font-size:1.38rem!important;line-height:1.15!important}.prompt-copy{margin:8px 0 0!important;font-size:.76rem}.mission-meta{gap:5px;margin-top:8px}.mission-meta span{padding:4px 7px;font-size:.61rem}
     .message{padding:12px 14px}
     .message h1{margin:0 0 4px;font-size:1.5rem;line-height:1.2}
     .message p{margin:3px 0}
     .primary,.secondary{padding:10px 14px}
+  }
+  @media(max-width:1000px){
+    /* Keep the stable-height prompt, but never pay for it by shrinking the
+       chessboard. Short phones can scroll the stage by a few pixels. */
+    .arena,
+    .arena.rating-test{width:min(100%,480px);max-width:480px}
   }
   @media(prefers-reduced-motion:reduce){.message.failed,.message.success{animation:none}}
   /* Phones: one square-wide column gave ~36px buttons down five squares of

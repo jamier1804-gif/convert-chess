@@ -75,13 +75,15 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 /**
  * Choose an exam's positions: the planned count per skill, preferring
  * positions the player hasn't seen recently (so a retry uses different
- * positions), then shuffled so skills are interleaved.
+ * positions), then shuffled so skills are interleaved (unless `interleave`
+ * is false, which keeps the plan's order).
  */
 export function pickExamPositions(
   pool: readonly PoolPosition[],
   plan: readonly PlannedSlot[],
   recentlySeen: ReadonlySet<string>,
   random: () => number = Math.random,
+  interleave = true,
 ): PickedPosition[] {
   const picked: PickedPosition[] = [];
   for (const slot of plan) {
@@ -93,7 +95,7 @@ export function pickExamPositions(
     const seen = candidates.filter((position) => recentlySeen.has(position.id));
     picked.push(...[...fresh, ...seen].slice(0, slot.count).map((position) => ({ ...position, skillId: slot.skillId })));
   }
-  return shuffled(picked, random);
+  return interleave ? shuffled(picked, random) : picked;
 }
 
 /**

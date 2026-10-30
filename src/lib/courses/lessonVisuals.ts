@@ -238,15 +238,44 @@ function authoredVisuals(visuals: StepVisuals, step: MainLineStep): LessonVisual
   };
 }
 
-// Mating lessons: gold fills the squares the defending king can still reach
-// once your move is played. Every attacked square is a wall, including a
-// queen's diagonals; showing one as usable space contradicts the position.
-// Not drawn while the king still roams most of the board.
+// Mating lessons: show the fence that creates the box. For a queen this is
+// the pair of rank/file rays between her and the board edges on the king's
+// side. Highlighting the king's currently legal region instead produced a
+// patchwork with diagonal holes: technically legal-move information, but it
+// did not visually explain the lesson's "build the box" idea.
 const MAX_BOX_SQUARES = 30;
 function kingBoxVisuals(step: MainLineStep): LessonVisuals | null {
   const pieces = piecesFromFen(step.fenAfter);
   const king = pieces.find((piece) => piece.piece === 'k');
   if (!king) return null;
+  const queen = pieces.find((piece) => piece.piece === 'Q');
+  if (queen) {
+    const queenFile = fileIndex(queen.square);
+    const queenRank = Number(queen.square[1]);
+    const kingFile = fileIndex(king.square);
+    const kingRank = Number(king.square[1]);
+    const fence = new Set<string>();
+
+    const fileDirection = Math.sign(kingFile - queenFile);
+    for (let file = queenFile + fileDirection; fileDirection && file >= 0 && file <= 7; file += fileDirection) {
+      fence.add(square(file, queenRank));
+    }
+    const rankDirection = Math.sign(kingRank - queenRank);
+    for (let rank = queenRank + rankDirection; rankDirection && rank >= 1 && rank <= 8; rank += rankDirection) {
+      fence.add(square(queenFile, rank));
+    }
+
+    const squares = Array.from(fence).sort();
+    if (!squares.length) return null;
+    return {
+      arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
+      squares: squares.map((sq) => ({ square: sq, brush: 'y' as const, fill: true })),
+      note: 'Gold shows the queen’s rank-and-file fence around the king.',
+    };
+  }
+
+  // Rook and other basic mating lessons retain the reachable-region model:
+  // without a queen there is not a two-sided rank/file corner to draw.
   const game = new Chess(step.fenAfter);
   const occupied = new Map(pieces.filter((piece) => piece !== king).map((piece) => [piece.square, piece.piece]));
   const seen = new Set<string>([king.square]);
@@ -271,7 +300,7 @@ function kingBoxVisuals(step: MainLineStep): LessonVisuals | null {
   return {
     arrows: [{ orig: step.moveUci.slice(0, 2), dest: step.moveUci.slice(2, 4), brush: 'g' }],
     squares: squares.map((sq) => ({ square: sq, brush: 'y' as const, fill: true })),
-    note: 'The highlighted squares show the box the enemy king is trapped in.',
+    note: 'Gold shows the box the enemy king is trapped in.',
   };
 }
 

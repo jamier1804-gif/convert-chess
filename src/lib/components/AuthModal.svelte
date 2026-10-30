@@ -66,7 +66,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. No card required. Want unlimited play? Premium is free for 7 days.`;
+      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium has a 7-day free trial (card needed, cancel any time).`;
     }
     if ($authPromptReason === 'lesson-save') {
       return 'A free account keeps your lessons, your endgame Elo and your Mastery Test results on any device. No card required.';

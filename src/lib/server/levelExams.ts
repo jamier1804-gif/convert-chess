@@ -161,6 +161,8 @@ export async function startSession(
   // A fixed set of position ids to deal from instead of the themes'
   // approved pools (a skill's Mastery Test set, see masterySets.ts).
   fixedPool?: string[],
+  // False deals in the plan's order instead of mixing the skills up.
+  interleave = true,
 ): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
   const themes = [...new Set(plan.map((slot) => slot.theme))];
   // Independent reads, so in parallel (they were one after another).
@@ -171,7 +173,7 @@ export async function startSession(
     recentlySeen(owner, recentSessions),
   ]);
   const pool = pools.flat();
-  const picked = pickExamPositions(pool, plan, seen);
+  const picked = pickExamPositions(pool, plan, seen, Math.random, interleave);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,
@@ -650,7 +652,8 @@ export async function startDailySession(owner: ExamOwner, date: string): Promise
     const targets = weak.slice(0, DAILY_SIZE);
     const slots = targets.map((target) => ({ theme: target.theme, skillId: target.skillId, count: 1 }));
     for (let extra = targets.length; extra < DAILY_SIZE; extra += 1) slots[extra % targets.length].count += 1;
-    const { exam } = await startSession('workout', targets[0].level, slots, owner, 6);
+    // Weakest first, so it opens on the skill the result card names first.
+    const { exam } = await startSession('workout', targets[0].level, slots, owner, 6, undefined, false);
     return { exam, created: true, personal: true };
   }
 

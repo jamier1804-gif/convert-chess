@@ -189,6 +189,11 @@
   <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content">
+    <header class="page-head">
+      <span>Player dashboard</span>
+      <h1>Your progress</h1>
+      <p>Your rating, training rhythm and personal bests—all in one place.</p>
+    </header>
 
     <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
     <div class="hero-grid">
@@ -222,7 +227,7 @@
                 <span class="avatar-piece">{$avatarPiece}</span>
               {/if}
             </button>
-            <span class="avatar-edit-hint" aria-hidden="true">✎</span>
+            <span class="avatar-edit-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="m14.8 6.4 2.8 2.8"/></svg></span>
 
             <!-- Hidden file input -->
             <input
@@ -275,7 +280,7 @@
             {:else}
               <div class="id-name-row">
                 <h1 class="id-name">{$currentUser ? $userName : 'Local player'}</h1>
-                <button class="id-edit-btn" on:click={startEditName} title="Edit name" aria-label="Edit name">✎</button>
+                <button class="id-edit-btn" on:click={startEditName} title="Edit name" aria-label="Edit name"><svg viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.9-10.9a2.1 2.1 0 0 0-3-3L5.2 16 4 20Z"/><path d="m14.8 6.4 2.8 2.8"/></svg></button>
               </div>
             {/if}
             <p class="id-since">{$currentUser ? `Member since ${$memberSince || 'recently'}` : 'Progress stored on this device'}</p>
@@ -313,7 +318,12 @@
           {/each}
         </div>
 
-        <section class="preferences">
+        <details class="preferences">
+          <summary>
+            <span><strong>Profile & appearance</strong><small>Leaderboard privacy, pieces and board theme</small></span>
+            <span class="summary-arrow" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="preferences-body">
           {#if $currentUser}
             <div class="privacy-setting">
               <div>
@@ -398,15 +408,18 @@
             </div>
           </div>
           </div>
-        </section>
+          </div>
+        </details>
       </div>
 
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <!-- Only games actually played: the Arcade page is where you pick one. -->
     {#if playedCards.length}
     <section class="game-stats">
-      <h2 class="gs-title">Your Arcade bests</h2>
-      <p class="gs-intro">Personal bests and trends. Choose a game for details.</p>
+      <div class="gs-title-row">
+        <div><h2 class="gs-title">Arcade bests</h2><p class="gs-intro">Personal records and recent form.</p></div>
+        <a href="/arcade">Play Arcade →</a>
+      </div>
       <div class="gs-grid">
         {#each playedCards as g (g.key)}
           <a class="gs-card" href={g.played ? `/profile/stats/${g.key}` : g.route} style="--accent: {g.accent}">
@@ -508,33 +521,38 @@
 
   .page {
     min-height: 100vh;
-    background: #0a0a09;
+    background: #090a08;
     font-family: 'Inter', sans-serif;
     color: #fff;
   }
 
   /* ── CONTENT ─────────────────────────────────────────────────────────────── */
   .content {
+    position:relative;
+    isolation:isolate;
     max-width: 1280px;
     margin: 0 auto;
-    padding: 24px 28px 64px;
+    padding: 34px 28px 72px;
     display: flex;
     flex-direction: column;
     gap: 20px;
   }
+  .content::before{content:'';position:absolute;z-index:-1;top:-180px;left:50%;width:min(980px,100vw);height:560px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(68,204,68,.07),rgba(68,204,68,.018) 42%,transparent 70%);pointer-events:none}
+  .page-head{margin:0 0 4px}.page-head>span{display:block;margin-bottom:7px;color:#78dc90;font-size:.67rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.page-head h1{margin:0;color:#f7f8f4;font-size:clamp(2rem,4vw,2.8rem);font-weight:950;letter-spacing:-.05em;line-height:1}.page-head p{margin:9px 0 0;color:#92958e;font-size:.9rem}
 
   /* ── CARDS ───────────────────────────────────────────────────────────────── */
   .card {
-    background: #0d0d0c;
-    border: 1px solid #1e1e1c;
-    border-radius: 16px;
-    padding: 22px;
+    background:linear-gradient(150deg,#151612,#0f100e);
+    border: 1px solid #282a25;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow:0 16px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.022);
   }
 
   /* ── HERO GRID ───────────────────────────────────────────────────────────── */
   .hero-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
     width: 100%;
     margin: 0 auto;
     gap: 20px;
@@ -549,8 +567,8 @@
     flex-direction: column;
     gap: 16px;
     background:
-      radial-gradient(70% 55% at 0% 0%, rgba(68,204,68,.055), transparent 68%),
-      #0d0d0c;
+      radial-gradient(80% 62% at 0% 0%, rgba(68,204,68,.09), transparent 66%),
+      linear-gradient(150deg,#151612,#0f100e);
   }
   .id-top-row {
     display: flex;
@@ -598,13 +616,13 @@
     background: #44cc44;
     color: #000;
     border-radius: 50%;
-    font-size: 12px;
     display: flex; align-items: center; justify-content: center;
     font-weight: 900;
     pointer-events: none;
     box-shadow: 0 2px 8px rgba(0,0,0,0.6);
     z-index: 1;
   }
+  .avatar-edit-hint svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   /* Piece picker popover */
   .piece-picker-popover {
@@ -695,7 +713,6 @@
     background: none;
     border: none;
     color: #444;
-    font-size: 14px;
     cursor: pointer;
     padding: 4px;
     border-radius: 6px;
@@ -703,6 +720,7 @@
     line-height: 1;
     margin-bottom: 4px;
   }
+  .id-edit-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .id-edit-btn:hover { color: #44cc44; background: rgba(68,204,68,0.08); }
   .id-name-edit-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 4px; }
   .id-name-input {
@@ -726,10 +744,10 @@
     display: flex;
     align-items: center;
     gap: 11px;
-    background: rgba(255,136,0,0.06);
-    border: 1px solid rgba(255,136,0,0.15);
-    border-radius: 12px;
-    padding: 11px 14px;
+    background:linear-gradient(135deg,rgba(255,136,0,.1),rgba(255,136,0,.035));
+    border: 1px solid rgba(255,136,0,0.19);
+    border-radius: 14px;
+    padding: 12px 14px;
   }
   .fire-svg { width: 23px; height: 23px; flex-shrink: 0; animation: pulse 2s infinite ease-in-out; }
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15);filter:brightness(1.3)} }
@@ -737,14 +755,16 @@
   .streak-label { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: #FF8800; text-transform: uppercase; }
   .streak-sub { display: block; font-size: 0.78rem; color: #85827a; margin-top: 2px; }
 
-  .cal-row { display: flex; gap: 6px; }
+  .cal-row { display: flex; gap: 7px;padding:0 3px; }
   .cal-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .cal-dot { width: 24px; height: 24px; border-radius: 50%; background: #1a1917; border: 2px solid #222; transition: all 0.2s; }
-  .cal-dot.active { background: #FF8800; border-color: #FF8800; box-shadow: 0 0 12px rgba(255,136,0,0.4); }
+  .cal-dot { width: 24px; height: 24px; border-radius: 8px; background: #191a17; border: 1px solid #292a26; transition: all 0.2s; }
+  .cal-dot.active { background:linear-gradient(145deg,#ff9c2e,#ef7410); border-color:#ff9a2a; box-shadow: 0 0 14px rgba(255,136,0,0.28),inset 0 1px 0 rgba(255,255,255,.18); }
   .cal-label { font-size: 0.62rem; color: #716e67; font-weight: 700; }
 
-  .preferences { margin-top: 0; padding-top: 14px; border-top: 1px solid #25241f; }
-  .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 0 0 14px; margin-bottom: 14px; border-bottom: 1px solid #25241f; }
+  .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
+  .preferences summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;cursor:pointer;list-style:none}.preferences summary::-webkit-details-marker{display:none}.preferences summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.preferences summary strong{color:#dedfd9;font-size:.82rem}.preferences summary small{color:#777a73;font-size:.7rem}.summary-arrow{color:#787b74;font-size:1rem;font-weight:900;transition:transform .18s}.preferences[open] .summary-arrow{transform:rotate(180deg)}.preferences summary:hover{background:rgba(255,255,255,.02)}.preferences summary:focus-visible{outline:2px solid #f5f3ee;outline-offset:-2px}
+  .preferences-body{padding:0 14px 14px;border-top:1px solid #242620}
+  .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding:14px 0; margin-bottom:14px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
   .switch { position: relative; flex-shrink: 0; width: 44px; height: 26px; padding: 0; border: 1px solid #3d3b36; border-radius: 999px; background: #26251f; cursor: pointer; transition: background .15s, border-color .15s; }
@@ -757,17 +777,18 @@
   .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 8px; }
 
   /* ── GAME STATS (one card per minigame) ───────────────────────────────────── */
-  .game-stats { margin: 0; }
-  .gs-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin: 0 0 13px; letter-spacing: -0.3px; }
+  .game-stats { margin:0;padding:2px 0; }
+  .gs-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}.gs-title-row>a{flex:none;color:#7edc94;font-size:.75rem;font-weight:850;text-decoration:none}.gs-title-row>a:hover{color:#a0edb2}
+  .gs-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin:0; letter-spacing: -0.3px; }
 
-  .gs-intro { margin: -8px 0 14px; color: #8f8c85; font-size: 0.8rem; }
-  .gs-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .gs-intro { margin:4px 0 0; color: #7f827b; font-size: 0.76rem; }
+  .gs-grid { display: grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 10px; }
   .gs-card {
     display: flex; flex-direction: column; gap: 14px;
-    min-height: 112px;
+    min-height: 132px;
     background: linear-gradient(145deg, #171613, #121110);
     border: 1px solid color-mix(in srgb, var(--accent) 24%, #2a2926);
-    border-radius: 13px; padding: 14px; text-decoration: none;
+    border-radius: 15px; padding: 14px; text-decoration: none;
     transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
   }
   .gs-card:hover {
@@ -775,7 +796,7 @@
     border-color: color-mix(in srgb, var(--accent) 65%, #3d3b37);
     box-shadow: 0 12px 30px rgba(0,0,0,0.5);
   }
-  .gs-head { display: flex; align-items: center; gap: 12px; }
+  .gs-head { display: flex; align-items: center; gap: 9px; }
   .gs-icon {
     flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
     display: flex; align-items: center; justify-content: center; color: var(--accent);
@@ -783,18 +804,18 @@
     border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   }
   .gs-icon svg { width: 19px; height: 19px; }
-  .gs-name { font-size: 1rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
-  .gs-play { margin-left: auto; font-size: 0.74rem; font-weight: 850; color: var(--accent); opacity: 0.95; white-space: nowrap; }
+  .gs-name { font-size: .9rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
+  .gs-play { margin-left: auto; font-size: 0; font-weight: 850; color: var(--accent); opacity: 0.95; white-space: nowrap; }.gs-play::after{content:'→';font-size:.9rem}
 
-  .gs-tiles { display: flex; gap: 10px; margin-top: auto; }  /* anchor stats to the bottom */
+  .gs-tiles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:auto; }
   .gs-tile {
     flex: 1; display: flex; flex-direction: column; gap: 2px;
-    padding: 10px 12px; border-radius: 10px;
+    min-width:0;padding:8px 9px;border-radius:9px;
     background: color-mix(in srgb, var(--accent) 6%, #0e0d0c);
     border: 1px solid #211f1c;      /* neutral tile edge — icon + value carry colour */
   }
-  .gs-val { font-size: 1.3rem; font-weight: 900; color: var(--accent); line-height: 1; }
-  .gs-label { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #909090; }
+  .gs-val { overflow:hidden;font-size:1.05rem;font-weight:900;color:var(--accent);line-height:1;text-overflow:ellipsis;white-space:nowrap }
+  .gs-label { overflow:hidden;font-size:.56rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase;color:#81837e;text-overflow:ellipsis;white-space:nowrap }
   .gs-empty {
     flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px;
   }
@@ -868,12 +889,15 @@
     .hero-grid { grid-template-columns: 1fr; width:min(100%,820px); }
   }
   @media (max-width: 640px) {
-    .content { padding: 16px 16px 60px; }
+    .content { padding: 24px 16px 60px; }
+    .page-head h1{font-size:2rem}.page-head p{font-size:.82rem}
     .card { padding: 20px; }
     .streak-big { font-size: 2.4rem; letter-spacing: -1px; }
     .id-name { font-size: 1.4rem; }
     .piece-toggle { flex-wrap: wrap; }
     .appearance-inline { grid-template-columns: 1fr; }
+    .gs-grid{grid-template-columns:1fr}.gs-card{min-height:112px}.gs-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
+  @media(prefers-reduced-motion:reduce){.fire-svg,.summary-arrow,.gs-card{animation:none;transition:none}.gs-card:hover{transform:none}}
 
 </style>

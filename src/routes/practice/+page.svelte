@@ -35,6 +35,7 @@
 
 <main class="practice">
   <header class="head">
+    <span class="eyebrow">Play · improve · repeat</span>
     <h1>Arcade</h1>
     <p>Train one skill at a time, chase a personal best, and jump straight back in whenever you have a few minutes.</p>
   </header>
@@ -51,9 +52,11 @@
 <Footer />
 
 <style>
-  .practice { max-width: 1080px; margin: 0 auto; padding: 34px 24px 64px; font-family: 'Inter', sans-serif; color: #eeeae3; }
+  .practice { position:relative;isolation:isolate;max-width: 1080px; margin: 0 auto; padding: 42px 24px 72px; font-family: 'Inter', sans-serif; color: #eeeae3; }
+  .practice::before{content:'';position:absolute;z-index:-1;top:-130px;left:50%;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(77,227,255,.055),rgba(98,219,132,.035) 35%,transparent 70%);pointer-events:none}
   .head { max-width:850px;margin:0 auto;text-align:center; }
-  h1 { margin:0;color:#fff;font-size:clamp(2.35rem,5vw,3.35rem);font-weight:950;letter-spacing:-.05em;line-height:1.03; }
+  .eyebrow{display:inline-flex;margin-bottom:8px;color:#7edc94;font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
+  h1 { margin:0;color:#f7f8f4;font-size:clamp(2.5rem,5vw,3.55rem);font-weight:950;letter-spacing:-.055em;line-height:1.03;text-shadow:0 1px 0 rgba(255,255,255,.06) }
   .head p { max-width:640px;margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55; }
   section { margin-top: 34px; }
   /* Five modes: the two featured ones wide on top, then three across. */

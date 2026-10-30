@@ -121,7 +121,7 @@ export const LEVELS: readonly Level[] = [
       },
       {
         id: 'pawn-play',
-        name: 'Pawn Breakthroughs', glyph: 'P',
+        name: 'Pawn Majorities', glyph: 'P',
         lessons: [
           lesson('pawn-endgame-fundamentals', 'pawn-breakthroughs'),
           lesson('advanced-pawn-endgames', 'connected-pawns-1'),

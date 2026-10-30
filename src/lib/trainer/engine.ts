@@ -163,10 +163,10 @@ export function createTrainerEngine() {
         visible: true,
         autoShapes: toAutoShapes(),
         brushes: {
-          green:  { key: 'g', color: '#15781B', opacity: 1,   lineWidth: 10 },
-          red:    { key: 'r', color: '#cc2222', opacity: 0.8, lineWidth: 10 },
-          blue:   { key: 'b', color: '#3b82f6', opacity: 0.8, lineWidth: 10 },
-          yellow: { key: 'y', color: '#eab308', opacity: 0.9, lineWidth: 10 },
+          green:  { key: 'g', color: '#2f8f4e', opacity: 0.82, lineWidth: 7 },
+          red:    { key: 'r', color: '#d64b4b', opacity: 0.74, lineWidth: 7 },
+          blue:   { key: 'b', color: '#4f83d8', opacity: 0.72, lineWidth: 7 },
+          yellow: { key: 'y', color: '#d9a928', opacity: 0.76, lineWidth: 7 },
         }
       }
     });
@@ -186,6 +186,7 @@ export function createTrainerEngine() {
   function loadFen(fen: string) {
   game.load(fen);
   positionLoaded = true;
+  shownLastMove = undefined;
   if (cg) cg.set({ lastMove: [] });
   // Don't call syncBoard here - caller is responsible
 }
@@ -291,8 +292,13 @@ export function createTrainerEngine() {
     });
   }
 
+  // The last move the board was told to highlight, so a rejected move's
+  // highlight can be put back to it.
+  let shownLastMove: [Key, Key] | undefined;
+
   function syncBoard(lastMove?: [Key, Key]) {
     if (!cg) return;
+    if (lastMove) shownLastMove = lastMove;
     cg.set({
       fen: boardFen(),
       turnColor: game.turn() === 'w' ? 'white' : 'black',
@@ -488,8 +494,11 @@ export function createTrainerEngine() {
     return 1;
   }
 
+  // Undo a move the player dragged that the trainer rejected, including the
+  // highlight Chessground put on its squares.
   function revertToCurrent() {
     syncBoard();
+    cg?.set({ lastMove: shownLastMove, selected: undefined });
   }
 
   // Chessground memoizes the board's viewport bounds for pointer math. A

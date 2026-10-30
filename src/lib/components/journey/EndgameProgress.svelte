@@ -102,7 +102,8 @@
 </section>
 
 <style>
-  .progress { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 0 auto 28px; padding: 22px 24px; border: 1px solid #292a27; border-radius: 20px; background: radial-gradient(120% 140% at 0% 0%, rgba(68, 204, 68, .1), rgba(24, 24, 27, .88) 55%); text-align: left; }
+  .progress { position:relative;display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 0 auto 28px; padding: 22px 24px; overflow:hidden;border: 1px solid #2b2d28; border-radius: 20px; background: radial-gradient(100% 180% at 0% 0%, rgba(68, 204, 68, .13), rgba(24, 24, 22, .92) 52%,rgba(18,19,17,.96));box-shadow:0 18px 44px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.025); text-align: left; }
+  .progress::after{content:'';position:absolute;right:-90px;top:-120px;width:260px;height:260px;border-radius:50%;background:rgba(68,204,68,.06);filter:blur(38px);pointer-events:none}
   .eyebrow { color: #8fc95f; font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
   .estimate { display: flex; flex-direction: column; gap: 4px; }
   .elo-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -119,7 +120,7 @@
   .segment { position: relative; overflow: hidden; border-radius: 3px; background: #27272a; }
   .segment:first-child { border-radius: 999px 3px 3px 999px; }
   .segment:last-of-type { border-radius: 3px 999px 999px 3px; }
-  .segment i { position: absolute; inset: 0 auto 0 0; background: #44cc44; box-shadow: 0 0 8px rgba(68, 204, 68, .45); transition: width .6s ease; }
+  .segment i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg,#39ba5f,#73e690); box-shadow: 0 0 10px rgba(68, 204, 68, .5); transition: width .7s cubic-bezier(.2,.8,.2,1); }
   .segment.cleared { background: rgba(94, 227, 106, .35); }
   .segment.cleared i { background: #5ee36a; }
   .test-link { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin-top: 8px; padding: 7px 12px; border: 1px solid rgba(68, 204, 68, .45); border-radius: 999px; color: #8ce88f; font-size: .78rem; font-weight: 850; text-decoration: none; transition: border-color .15s, background .15s; }
@@ -127,7 +128,7 @@
   .test-link.primary { margin-top: 12px; padding: 12px 18px; border: 0; background: #44cc44; color: #07140a; font-size: .95rem; box-shadow: 0 4px 0 #2b7a45; }
   .test-link.primary:hover { background: #56d67d; }
   .test-link.nudge { border-color: rgba(248, 184, 74, .55); color: #f8c86a; }
-  .marker { position: absolute; top: -7px; width: 4px; height: 26px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, .6); transition: left .6s ease; }
+  .marker { position: absolute; top: -7px; width: 4px; height: 26px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 12px rgba(255, 255, 255, .7); transition: left .7s cubic-bezier(.2,.8,.2,1); }
   .marker span { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 2px 6px; border-radius: 6px; background: #fff; color: #0a0a0a; font-size: .62rem; font-weight: 900; white-space: nowrap; }
   .ticks { position: relative; height: 16px; margin-top: 7px; }
   .ticks span { position: absolute; transform: translateX(-50%); color: #74776f; font-size: .66rem; font-weight: 750; font-variant-numeric: tabular-nums; }
@@ -155,7 +156,7 @@
   .next.boss .next-cta { background: #f8c24a; color: #2a1c04; }
   .next.review .next-cta { background: #f8c24a; color: #2a1c04; }
 
-  .progress.compact { grid-template-columns: 1fr; gap: 0; margin-bottom: 22px; padding: 17px 20px; border-radius: 16px; }
+  .progress.compact { grid-template-columns: 1fr; gap: 0; margin-bottom: 22px; padding: 17px 20px; border-radius: 17px; }
   .compact .standing { display: grid; grid-template-columns: auto minmax(360px, 1fr); align-items: center; gap: 28px; }
   .compact .estimate { min-width: 205px; gap: 2px; }
   .compact .eyebrow { font-size: .64rem; }

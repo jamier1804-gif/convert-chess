@@ -39,8 +39,8 @@
 {/if}
 
 <style>
-  .daily { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px solid rgba(245, 197, 66, .55); border-radius: 11px; background: rgba(245, 197, 66, .08); color: #f5c542; font-size: .9rem; font-weight: 900; text-decoration: none; transition: border-color .15s, background .15s, transform .15s; }
-  .daily:hover { border-color: #f5c542; background: rgba(245, 197, 66, .14); transform: translateY(-1px); }
+  .daily { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 1px solid rgba(245, 197, 66, .52); border-radius: 11px; background: linear-gradient(180deg,rgba(245,197,66,.11),rgba(245,197,66,.055)); color: #f5c542; font-size: .9rem; font-weight: 900; text-decoration: none; box-shadow:0 10px 26px rgba(0,0,0,.1);transition: border-color .15s, background .15s, box-shadow .15s,transform .15s; }
+  .daily:hover { border-color: #f5c542; background: linear-gradient(180deg,rgba(245,197,66,.17),rgba(245,197,66,.09));box-shadow:0 13px 28px rgba(0,0,0,.16),0 0 20px rgba(245,197,66,.06);transform: translateY(-1px); }
   .daily:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .daily.done { border-color: #343730; background: transparent; color: #8f8b84; }
   .streak { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-size: .78rem; }
