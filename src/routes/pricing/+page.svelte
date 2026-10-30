@@ -82,11 +82,28 @@
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
-        errorMessage = body?.message ?? `Checkout failed (${res.status})`;
+        console.error('[pricing] checkout creation failed', res.status, body);
+        errorMessage = res.status === 401
+          ? 'Your session expired — please sign in again and try once more.'
+          : body?.message ?? `Checkout failed (${res.status})`;
         loading = false;
         return;
       }
-      const { url } = await res.json();
+      let url: string;
+      try {
+        ({ url } = await res.json());
+      } catch (e) {
+        console.error('[pricing] checkout response was not valid JSON', e);
+        errorMessage = 'Checkout started oddly — please try again.';
+        loading = false;
+        return;
+      }
+      if (typeof url !== 'string' || !url) {
+        console.error('[pricing] checkout response had no url', url);
+        errorMessage = 'Checkout did not return a payment link — please try again.';
+        loading = false;
+        return;
+      }
       countStep('checkout_created');
       track('checkout_created', { variant, price_variant: priceVariant });
       const price = variant === 'yearly' ? 29 : 29; // Same price both ways for now
@@ -99,6 +116,7 @@
       try { sessionStorage.setItem('cc_checkout_pending', variant); } catch { /* optional */ }
       window.location.href = url;
     } catch (e: any) {
+      console.error('[pricing] checkout request threw', e);
       errorMessage = e?.message ?? 'Could not start checkout';
       loading = false;
     }

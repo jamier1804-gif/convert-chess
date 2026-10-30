@@ -31,12 +31,22 @@ export async function authedFetch(input: RequestInfo | URL, init: RequestInit = 
   if (token && !headers.has('authorization')) {
     headers.set('Authorization', `Bearer ${token}`);
   }
+  if (!token) {
+    // Every call here is guaranteed a 401 server-side with no Authorization
+    // header at all — worth a trace, since from the caller's view this
+    // looks identical to the server silently rejecting a valid session.
+    console.error('[authedFetch] sending request with no access token', input);
+  }
+
   const res = await fetch(input, { ...init, headers });
 
   // Authenticated product endpoints must never silently degrade into an
   // unlimited guest mode. Open the existing sign-in prompt and let callers
   // stop before beginning the run.
-  if (res.status === 401) showSignInModal();
+  if (res.status === 401) {
+    console.error('[authedFetch] 401 from', input, '— session invalid or expired, reopening sign-in');
+    showSignInModal();
+  }
 
   if (res.status === 429) {
     // SvelteKit serialises thrown errors as { message: "<our-payload>" }.

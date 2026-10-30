@@ -24,20 +24,35 @@ interface ReqBody {
 }
 
 export const POST: RequestHandler = async ({ request, url }) => {
-  const user = await requireUser(request);
+  // SvelteKit's `error()` throws are "expected" errors: the framework's
+  // handleError hook (and so the server logs) never sees them. That made
+  // every failure below invisible in Render's logs — add our own trace at
+  // each one so a silent checkout drop-off is diagnosable after the fact.
+  let user;
+  try {
+    user = await requireUser(request);
+  } catch (e) {
+    console.error('[checkout] rejected: no valid session', e instanceof Error ? e.message : e);
+    throw e;
+  }
   if (!user.email) {
+    console.error('[checkout] rejected: user has no email on file', { userId: user.id });
     throw error(400, 'Account email required for checkout — please verify your email.');
   }
   // A second checkout would start a second subscription and bill twice.
   // Premium (paid, mid-trial, or cancelled but still paid up) manages its
   // plan in the Lemon Squeezy portal instead.
   if (await getEffectiveTier(user.id) === 'premium') {
+    console.error('[checkout] rejected: already Premium', { userId: user.id });
     throw error(409, 'You already have Premium. Manage your plan from your Account page.');
   }
 
   let body: ReqBody;
   try { body = await request.json(); }
-  catch { throw error(400, 'Invalid JSON'); }
+  catch (e) {
+    console.error('[checkout] rejected: invalid JSON body', { userId: user.id }, e);
+    throw error(400, 'Invalid JSON');
+  }
 
   // Yearly is the only plan on sale. The monthly variant stays active in
   // Lemon Squeezy for an existing subscriber, but new checkouts never use it.
@@ -55,6 +70,12 @@ export const POST: RequestHandler = async ({ request, url }) => {
     cadence,
   );
   if (!variantId) {
+    console.error('[checkout] rejected: no Lemon Squeezy variant id configured', {
+      userId: user.id,
+      priceBucket,
+      hasControlYearly: !!env.LEMONSQUEEZY_YEARLY_VARIANT_ID,
+      hasControlMonthly: !!env.LEMONSQUEEZY_MONTHLY_VARIANT_ID,
+    });
     throw error(500, 'Checkout not configured — Lemon Squeezy variant IDs missing.');
   }
 
@@ -76,7 +97,7 @@ export const POST: RequestHandler = async ({ request, url }) => {
     });
     return json({ url: checkoutUrl });
   } catch (e: any) {
-    console.error('[checkout] LS error:', e?.message ?? e);
+    console.error('[checkout] Lemon Squeezy call failed:', { userId: user.id, variantId }, e?.message ?? e);
     throw error(502, 'Could not create checkout session — please try again.');
   }
 };
