@@ -1189,7 +1189,7 @@
       <div class="run-hud">
         <div class="hud-cell">
           <span class="hud-val hud-score">{runScore}</span>
-          <span class="hud-lbl">score</span>
+          <span class="hud-lbl">{isOnboarding ? 'score' : chase.text}</span>
         </div>
         <div class="hud-cell">
           <span class="hud-val">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)}/{isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>
@@ -1200,7 +1200,6 @@
           <span class="hud-lbl">streak</span>
         </div>
       </div>
-      {#if !isOnboarding}<div class="hud-best {chase.state}">{chase.text}</div>{/if}
       {/if}
 
       {#if runOver && reviewing}
@@ -1282,15 +1281,9 @@
               Correct — it's a blunder!
             </div>
             <p class="refutation-heading">Play the refutation</p>
-            <p class="refutation-sub">
-              {refUserTotal > 1
-                ? `Punish ${blunderSide === 'white' ? 'White' : 'Black'} — play the whole line, move by move.`
-                : `Play the move that punishes ${blunderSide === 'white' ? 'White' : 'Black'}.`}
-            </p>
             {#if refUserTotal > 1}
               <p class="refutation-progress">Move {Math.min(refUserDone + 1, refUserTotal)} of {refUserTotal}</p>
             {/if}
-            <p class="refutation-warn">Finish the line to earn the points.</p>
           </div>
 
         <!-- Phase: result -->
@@ -1844,12 +1837,6 @@
     letter-spacing: -0.5px;
   }
 
-  .refutation-sub {
-    font-size: 0.85rem;
-    color: #666;
-    margin: 0;
-  }
-
   .refutation-progress {
     width:fit-content;
     padding:4px 8px;
@@ -1861,14 +1848,6 @@
     font-weight:800;
     margin:8px 0 0;
     letter-spacing:.02em;
-  }
-
-  .refutation-warn {
-    font-size: 0.72rem;
-    color: #747870;
-    margin: 10px 0 0;
-    font-weight: 650;
-    letter-spacing: 0.02em;
   }
 
   /* ── Result phase ───────────────────────────────────────────────── */
@@ -2030,9 +2009,7 @@
     .refutation-phase .refutation-section { flex: 0; gap: 5px; }
     .refutation-phase .refutation-correct-badge { padding: 4px 8px; font-size: 0.7rem; }
     .refutation-phase .refutation-heading { font-size: 1.05rem; }
-    .refutation-phase .refutation-sub { font-size: 0.74rem; line-height: 1.25; }
-    .refutation-phase .refutation-progress,
-    .refutation-phase .refutation-warn { margin-top: 2px; }
+    .refutation-phase .refutation-progress { margin-top: 2px; }
     .arena-panel.result-phase,
     .arena-panel.reviewing-phase {
       padding: 8px 10px;

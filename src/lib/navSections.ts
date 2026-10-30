@@ -1,4 +1,4 @@
-// The app's four destinations, and which routes belong to each. The
+// The app's main destinations, and which routes belong to each. The
 // header links and the mobile tab bar both read from here.
 
 const PRACTICE_PREFIXES = ['/practice', '/mate-rush', '/endgame-rush', '/convert-it', '/safe-or-blunder', '/hold-the-draw'];
@@ -12,10 +12,6 @@ export function isJourneyPath(path: string): boolean {
 
 export function isPracticePath(path: string): boolean {
   return path === '/arcade' || startsWithAny(path, PRACTICE_PREFIXES);
-}
-
-export function isDailyPath(path: string): boolean {
-  return startsWithAny(path, ['/daily']);
 }
 
 export function isLeaderboardPath(path: string): boolean {

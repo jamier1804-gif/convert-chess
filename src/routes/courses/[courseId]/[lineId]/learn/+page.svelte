@@ -1205,9 +1205,9 @@
                      rating test and lesson progress come with the account). One
                      button; "Skip for now" in the sign-up box leaves them the
                      plain Mastery Test button below. -->
-                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(masteryHref); showSignInModal('lesson-save'); }}>Save my result &amp; prove it →</button>
+                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(masteryHref); showSignInModal('lesson-save'); }}>Save &amp; start practice →</button>
               {:else}
-                <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Prove it on fresh positions →</a>
+                <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Start practice mode →</a>
               {/if}
             </div>
           {/if}
@@ -1374,6 +1374,7 @@
   .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #34322e;border-radius:13px;background:#1b1a18;color:#eeeae3;transition:background .2s,border-color .2s; }
   .bubble.bubble-wrong { background:#241718;border-color:#5c292c; }
   .bubble.bubble-complete { background:#172119;border-color:#2f5938; }
+  .arena-panel:not(.arena-panel-active) .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }
   .bubble-complete .bubble-text > p { margin-top: 8px; }
   .bubble.bubble-stage-break,.bubble.bubble-better { background:#172119;border-color:#2f5938; }
   .bubble.bubble-review { background:#1b1a18;border-color:#34322e; }
@@ -1556,6 +1557,7 @@
     .bubble.bubble-complete,
     .bubble.bubble-stage-break,
     .bubble.bubble-better { background: #172119; border-color: #2f5938; }
+    .arena-panel:not(.arena-panel-active) .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }
     .bubble.bubble-review { background: #1b1a18; border-color: #34322e; }
     .bubble-text p {
       color: #f0ede6;
@@ -1712,6 +1714,7 @@
     .bubble.bubble-complete,
     .bubble.bubble-stage-break,
     .bubble.bubble-better { border-color: #2f5938; background: #172119; }
+    .arena-panel:not(.arena-panel-active) .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }
     .bubble-text p { color: #eeeae3; font-size: 0.95rem; line-height: 1.48; }
     .bubble-text strong { color: #fff; }
     .utility-bar span { display: none; }

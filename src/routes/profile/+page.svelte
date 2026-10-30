@@ -807,7 +807,7 @@
   .gs-name { font-size: .9rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
   .gs-play { margin-left: auto; font-size: 0; font-weight: 850; color: var(--accent); opacity: 0.95; white-space: nowrap; }.gs-play::after{content:'→';font-size:.9rem}
 
-  .gs-tiles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:auto; }
+  .gs-tiles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
   .gs-tile {
     flex: 1; display: flex; flex-direction: column; gap: 2px;
     min-width:0;padding:8px 9px;border-radius:9px;

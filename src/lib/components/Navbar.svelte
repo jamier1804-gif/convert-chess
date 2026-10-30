@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
-  import { isDailyPath, isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
+  import { isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { countStep } from '$lib/funnelCount';
 
@@ -29,7 +29,6 @@
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
   $: onJourney = isJourneyPath($page.url.pathname);
   $: onPractice = isPracticePath($page.url.pathname);
-  $: onDaily = isDailyPath($page.url.pathname);
   $: onLeaderboard = isLeaderboardPath($page.url.pathname);
   $: onPricing = $page.url.pathname === '/pricing';
   // The full row of site links is on screen (no tab bar to carry them).
@@ -92,7 +91,6 @@
       {/if}
       {#if !inGame}
         <a href="/" class="nav-link nav-section-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Courses</a>
-        <a href="/daily" class="nav-link nav-section-link" class:active={onDaily} aria-current={onDaily ? 'page' : undefined}>Daily</a>
         <a href="/arcade" class="nav-link nav-section-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
         {#if $currentUser}
           <a href="/profile" class="nav-link nav-account-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>

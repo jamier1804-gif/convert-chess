@@ -5,7 +5,6 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import DailyCard from '$lib/components/DailyCard.svelte';
   import { currentUser, authLoading, authModalRequested, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
@@ -285,13 +284,6 @@
     }
   }
 
-  function clickResultDaily() {
-    finishResultCardPath();
-    const tier = resultSummary?.recommendedTier;
-    if (tier) void updateJourneyProfile({ startLevel: tier.id, focusLevel: tier.id }, !!$currentUser);
-    track('result_card_daily_clicked', { rating: resultRating, tier: tier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
-  }
-
   function shareRatingResult() {
     countStep('result_card_shared');
     track('result_card_shared', { rating: resultRating });
@@ -466,10 +458,8 @@
     solved={resultSummary.solved}
     total={resultSummary.total}
     results={resultSummary.rows}
-    gaps={resultSummary.gaps}
     error={resultError}
     on:close={closeResultCard}
-    on:dailyclick={clickResultDaily}
     on:saveclick={saveRatingResult}
     on:share={shareRatingResult}
     on:reviewclick={openResultReview}
@@ -518,7 +508,6 @@
   <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
   <div class="elo-test-action">
     <a class="hero-level-test" href="/rating-test">Take the Elo test →</a>
-    <DailyCard />
   </div>
 
   <section class="catalog-intro" id="course-library" aria-labelledby="catalog-title">

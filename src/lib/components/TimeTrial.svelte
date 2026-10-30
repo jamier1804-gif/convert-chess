@@ -22,7 +22,6 @@
   import { countStepOnce } from '$lib/funnelCount';
   import { puzzleSolverSide } from '$lib/arcade/puzzleSide';
   import { track } from '$lib/analytics';
-  import { bestLine } from '$lib/arcadeFeel';
   import Board from '$lib/components/Board.svelte';
 
   export let drills: Drill[];
@@ -84,8 +83,6 @@
   let penaltySource: 'move' | 'hint' = 'move';
 
   let personalBest: number | null = null;
-  // The record only changes when a run ends, so it is steady to chase mid-run.
-  $: chase = bestLine(score, personalBest ?? 0);
   let isNewBest = false;
   let showLeaderboard = false;
   let leaderboardKey = 0;
@@ -705,10 +702,6 @@
         </button>
       {:else}
         <div class="panel-top"><span class="header-label">{game?.name ?? 'Countdown'}</span></div>
-        <p class="puzzle-instruction">
-          <strong>{playerColor === 'white' ? 'White' : 'Black'} to move</strong>
-        </p>
-
         <!-- Timer — the heartbeat of the mode, given panel prominence -->
         <div class="time-block" class:critical={timerCritical} class:urgent={timerUrgent}>
           <div class="time-label">TIME LEFT</div>
@@ -733,9 +726,8 @@
         </div>
 
         <div class="stat-block">
-          <div class="stat-label">PERSONAL BEST</div>
+          <div class="stat-label">BEST</div>
           <div class="stat-value pb-val">{personalBest ?? '—'}</div>
-          <div class="best-line {chase.state}">{chase.text}</div>
         </div>
 
         {#if recentResults.some(r => r === 'correct')}
@@ -847,8 +839,6 @@
 
   /* ── Playing layout (curriculum-style centred card) ──────────── */
   /* ── Layout: 2-column arena, identical to Safe or Blunder ───────── */
-  .puzzle-instruction { margin: 8px 12px 12px; color: #d4d9cf; font-size: .83rem; line-height: 1.45; }
-  .puzzle-instruction strong { color: #a9f1b8; }
   .playing-layout {
     display: grid;
     grid-template-columns:auto 400px;
@@ -949,8 +939,6 @@
   }
 
   .pb-val { color: #44cc44; }
-  .best-line { margin-top: 3px; color: #a9a49b; font-size: .74rem; font-weight: 650; }
-  .best-line.tied, .best-line.beaten { color: #f5c542; font-weight: 850; }
 
   /* ── Board area ──────────────────────────────────────────────────── */
   @keyframes pulse {

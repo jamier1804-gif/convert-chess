@@ -530,10 +530,8 @@
     ? (sideToPlay === 'white' ? pendingPromotion.dest[1] === '8' : pendingPromotion.dest[1] === '1') : true;
   $: promotionMenuStyle = pendingPromotion
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
-  $: goalText = current ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to ${GOAL_TEXT[current.goal]}` : '';
-  $: ratingGoalText = current
-    ? `${current.sideToPlay === 'white' ? 'White' : 'Black'} to move · ${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}`
-    : '';
+  $: goalText = current ? `${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}` : '';
+  $: ratingGoalText = goalText;
   $: sessionTotal = Math.max(total, positions.length);
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
   // Rating tests: say which way the next position moved, so the adaptivity

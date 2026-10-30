@@ -7,9 +7,9 @@ describe('bestLine', () => {
   });
 
   it('counts down to the record, then flags a tie and a new best', () => {
-    expect(bestLine(300, 500)).toEqual({ state: 'chasing', text: '200 to beat your best of 500' });
-    expect(bestLine(500, 500).state).toBe('tied');
-    expect(bestLine(540, 500)).toEqual({ state: 'beaten', text: 'New best! 40 past your record of 500' });
+    expect(bestLine(300, 500)).toEqual({ state: 'chasing', text: 'Best: 500' });
+    expect(bestLine(500, 500)).toEqual({ state: 'tied', text: 'Best: 500' });
+    expect(bestLine(540, 500)).toEqual({ state: 'beaten', text: 'Best: 540' });
   });
 });
 

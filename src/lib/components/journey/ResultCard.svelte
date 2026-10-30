@@ -2,8 +2,8 @@
   // The Endgame Rating Test result, shown over the homepage instead of a
   // dead-end results page, so the Elo dashboard and lesson cards are still
   // visible once it's closed. Deliberately few words: the number, how you
-  // compare, the rounds to review, and one button into the daily puzzles that
-  // train the weak spots. See $lib/journey/ratingResult.ts for the calculations.
+  // compare, the rounds to review, and one button back into their courses.
+  // See $lib/journey/ratingResult.ts for the calculations.
   import { createEventDispatcher, onMount, tick } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
   import { ratingLabel } from '$lib/journey/rating';
@@ -15,7 +15,6 @@
   export let rating: number | null;
   export let solved: number;
   export let total: number;
-  export let gaps: string[] = [];
   export let results: RatingTestRow[] = [];
   export let error = '';
   /** Not signed in: lead with a free account while intent is highest. */
@@ -27,7 +26,7 @@
   $: duel = rating !== null && challenge ? challengeVerdict(rating, challenge) : null;
   $: versus = rating !== null && community ? versusAverage(rating, community) : null;
   $: beaten = rating !== null && community ? percentileBeaten(rating, community) : null;
-  const dispatch = createEventDispatcher<{ close: void; dailyclick: void; saveclick: void; share: void; reviewclick: { index: number } }>();
+  const dispatch = createEventDispatcher<{ close: void; saveclick: void; share: void; reviewclick: { index: number } }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
   let shareBusy = false;
@@ -134,10 +133,7 @@
     </details>
   {/if}
 
-  <a class="primary" href="/daily?from=result" on:click={() => dispatch('dailyclick')}>Train my weak spots&nbsp;→</a>
-  <p class="drill-note">
-    {#if gaps.length}Three puzzles a day, starting with {gaps.join(' and ')}.{:else}Three puzzles a day from your weakest endgames.{/if}
-  </p>
+  <button class="primary" type="button" on:click={notNow}>View my courses&nbsp;→</button>
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
   {/if}
@@ -177,7 +173,6 @@
   .versus { padding: 10px 12px; border-radius: 10px; background: #23221d; color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
   .versus strong { color: #eeeae3; }
   .versus.beats strong { color: #62db84; }
-  .drill-note { margin-top: -4px; color: #a9a49b; font-size: .78rem; text-align: center; }
   .share-status { min-height: 0; margin-top: -8px; color: #8f8b84; font-size: .72rem; text-align: center; }
   .results { border: 1px solid #343630; border-radius: 12px; background: rgba(35,34,29,.82); overflow: hidden; transition:border-color .18s,background .18s;}
   .results:hover{border-color:#464a41;background:#25251f}

@@ -751,6 +751,7 @@
   }
   .bubble.bubble-wrong { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.28); }
   .bubble.bubble-complete { background: rgba(67,199,106,0.08); border-color: rgba(67,199,106,0.28); }
+  .arena-panel-done .bubble.bubble-complete { background:#1b1a18; border-color:#34322e; }
   .bubble-text { min-width: 0; }
   .bubble-text strong { display: block; font-size: 1.08rem; color: #fff; margin-bottom: 6px; }
   .bubble-text p { margin: 0; font-size: 1.05rem; color: #f0ede6; line-height: 1.58; white-space: pre-line; }

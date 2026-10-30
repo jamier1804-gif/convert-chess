@@ -89,19 +89,6 @@ export function celebrateLessonComplete() {
   });
 }
 
-// --- PERFECT DAILY: a crisp reward for a flawless three-position set.
-// Shorter than lesson/course completion so a daily win feels special without
-// turning a repeatable habit into a full-screen interruption.
-export function celebratePerfectDaily() {
-  fullScreenCelebration({
-    colors: ['#62db84', '#f5c542', '#ffffff'],
-    cannonParticleCount: 38,
-    cannonVelocity: 52,
-    fireworksDurationMs: 420,
-    fireworksParticleCount: 4,
-  });
-}
-
 // --- RATING TEST COMPLETE: ten adaptive positions is a real milestone.
 // This bridges the final position into the Elo reveal that follows.
 export function celebrateRatingComplete() {

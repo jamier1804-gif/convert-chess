@@ -25,10 +25,10 @@ export interface BestLine {
  * after every round and the live record would otherwise move under the run.
  */
 export function bestLine(score: number, bestAtStart: number): BestLine {
-  if (bestAtStart <= 0) return { state: 'first', text: 'Finish the run to set your first best' };
-  if (score > bestAtStart) return { state: 'beaten', text: `New best! ${score - bestAtStart} past your record of ${bestAtStart}` };
-  if (score === bestAtStart) return { state: 'tied', text: `Level with your best of ${bestAtStart}` };
-  return { state: 'chasing', text: `${bestAtStart - score} to beat your best of ${bestAtStart}` };
+  if (bestAtStart <= 0) return { state: 'first', text: 'Best: —' };
+  if (score > bestAtStart) return { state: 'beaten', text: `Best: ${score}` };
+  if (score === bestAtStart) return { state: 'tied', text: `Best: ${bestAtStart}` };
+  return { state: 'chasing', text: `Best: ${bestAtStart}` };
 }
 
 export interface FeelPop { text: string; big?: boolean; color: string }

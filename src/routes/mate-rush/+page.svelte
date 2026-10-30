@@ -108,6 +108,7 @@
   const READ_GRACE_MS = 1000;
   let elapsedMs = 0;
   let boardLocked = false;
+  let awaitingOpeningMove = false;
   let roundOutcome: RoundOutcome | null = null;
   let lastRoundScore = 0;
   let roundHistory: HistoryMove[] = [];
@@ -117,6 +118,7 @@
 
   let liveTimer: ReturnType<typeof setInterval> | undefined;
   let botThinkStartMs = 0;
+  let roundSeq = 0;
 
   $: currentConfig = currentType ? ENDGAME_CONFIGS[currentType] : null;
 
@@ -199,12 +201,13 @@
     bestAtStart = bestScore;
     phase = 'playing';
     await tick();
-    startRound();
+    await startRound();
     return true;
   }
 
-  function startRound() {
+  async function startRound() {
     clearLiveTimer();
+    const roundToken = ++roundSeq;
 
     currentType = roundPlan[roundIdx].type;
     currentDefenderPiece = roundPlan[roundIdx].defenderPiece;
@@ -212,18 +215,69 @@
     let hash = 2166136261;
     for (let i = 0; i < fen.length; i++) hash = Math.imul(hash ^ fen.charCodeAt(i), 16777619);
     roundContentId = `${currentType}-${currentDefenderPiece ?? 'none'}-${(hash >>> 0).toString(36)}`;
-    roundCategory = classifyEndgame(fen);
-
     engine.cancelPremove(); // drop any premove left over from the previous round
-    engine.loadFen(fen);
+    const preFenParts = fen.split(' ');
+    preFenParts[1] = playerColor === 'white' ? 'b' : 'w';
+    const preFen = preFenParts.join(' ');
+    engine.loadFen(preFen);
     engine.setOrientation(playerColor);
     engine.syncBoard();
+    engine.lockBoard();
 
     moveCount = 0;
     roundOutcome = null;
     roundHistory = [];
+    roundFens = [];
+    boardLocked = true;
+    awaitingOpeningMove = true;
+
+    // Show the opponent creating the puzzle before handing over control.
+    // Prefer a tablebase-verified reply that preserves the player's win.
+    let openingApplied = false;
+    try {
+      const tablebase = await getTablebaseAll(preFen);
+      if (roundSeq !== roundToken || phase !== 'playing') return;
+      const verified = tablebase?.moves.filter((move) => playerStillHasForcedWin(move.category, true) === true) ?? [];
+      let openingUci: string | null = verified[Math.floor(Math.random() * verified.length)]?.uci ?? null;
+
+      if (!openingUci) {
+        const scratch = new Chess(preFen);
+        const quietMoves = scratch.moves({ verbose: true }).filter((move) => {
+          if (move.captured) return false;
+          const child = new Chess(preFen);
+          child.move({ from: move.from, to: move.to, promotion: move.promotion ?? 'q' });
+          return !child.isGameOver() && whiteHasMatingPiece(child.fen());
+        });
+        const fallback = quietMoves[Math.floor(Math.random() * quietMoves.length)];
+        openingUci = fallback ? `${fallback.from}${fallback.to}${fallback.promotion ?? ''}` : null;
+      }
+
+      if (openingUci) {
+        await new Promise((resolve) => setTimeout(resolve, 240));
+        if (roundSeq !== roundToken || phase !== 'playing') return;
+        const from = openingUci.slice(0, 2);
+        const to = openingUci.slice(2, 4);
+        const promotion = openingUci[4] ?? 'q';
+        if (engine.applyMoveToGame(from, to, promotion) && !engine.isGameOver()) {
+          engine.syncBoard([from as any, to as any]);
+          playMoveSound(preFen, from, to, promotion);
+          openingApplied = true;
+          await new Promise((resolve) => setTimeout(resolve, 420));
+        }
+      }
+    } catch { /* fall through to the generated player-to-move position */ }
+
+    if (roundSeq !== roundToken || phase !== 'playing') return;
+    if (!openingApplied) {
+      engine.loadFen(fen);
+      engine.syncBoard();
+    }
+
+    roundCategory = classifyEndgame(engine.getFen());
     roundFens = [engine.getFen()];
+    awaitingOpeningMove = false;
     boardLocked = false;
+    engine.enableUserMoves();
     // A moment to read the position before the clock moves.
     roundStartMs = Date.now() + READ_GRACE_MS;
     elapsedMs = 0;
@@ -475,7 +529,7 @@
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
-    startRound();
+    void startRound();
   }
 
   function endRun() {
@@ -895,7 +949,7 @@
           <div class="mr-timer">{(elapsedMs / 1000).toFixed(1)}s</div>
           <div class="mr-moves">Move {moveCount} / {currentConfig.moveCap}</div>
           <!-- Always rendered so the clock doesn't shift each bot move. -->
-          <div class="mr-thinking" class:hidden={!boardLocked}>Bot is thinking…</div>
+          <div class="mr-thinking" class:hidden={!boardLocked}>{awaitingOpeningMove ? 'Opponent moves first…' : 'Opponent thinking…'}</div>
         </div>
 
       {:else if phase === 'round-end' && currentConfig}
