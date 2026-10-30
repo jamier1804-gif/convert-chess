@@ -39,8 +39,15 @@
   export let insightCategory: string | null = null;
   export let insightAttempts = 0;
   export let evidenceSufficient = false;
+  /** How many times this run's player retried mid-position (e.g. Convert
+      It's "retry from slip"). A guest who's done this a few times is
+      visibly hooked but stuck — worth a save-progress nudge even if
+      they've already dismissed the general first-run one. */
+  export let retryCount = 0;
   let showFirstRunSave = false;
+  let showRetrySave = false;
   const dispatch = createEventDispatcher();
+  const RETRY_NUDGE_THRESHOLD = 2;
 
   onMount(() => {
     try {
@@ -48,6 +55,10 @@
         showFirstRunSave = true;
         localStorage.setItem('cc_first_run_save_prompt_shown_v1', '1');
         track('save_progress_offer_viewed', { source: 'first_completed_run', mode: game.key });
+      } else if ($isGuest && retryCount >= RETRY_NUDGE_THRESHOLD && !localStorage.getItem('cc_retry_save_prompt_shown_v1')) {
+        showRetrySave = true;
+        localStorage.setItem('cc_retry_save_prompt_shown_v1', '1');
+        track('save_progress_offer_viewed', { source: 'high_engagement_retry', mode: game.key, retry_count: retryCount });
       }
     } catch { /* storage unavailable */ }
   });
@@ -60,6 +71,18 @@
   function dismissFirstRun() {
     showFirstRunSave = false;
     track('save_progress_offer_dismissed', { source: 'first_completed_run', mode: game.key });
+  }
+
+  function saveRetryRun() {
+    track('save_progress_offer_clicked', { source: 'high_engagement_retry', mode: game.key, retry_count: retryCount });
+    // Reuses 'first-completed-run''s modal copy ("Save your progress" /
+    // "keep this run") — it already fits this moment with no changes needed.
+    showSignInModal('first-completed-run');
+  }
+
+  function dismissRetrySave() {
+    showRetrySave = false;
+    track('save_progress_offer_dismissed', { source: 'high_engagement_retry', mode: game.key, retry_count: retryCount });
   }
 </script>
 
@@ -104,6 +127,12 @@
         <strong>Save this run and keep your progress.</strong>
         <p>Create a free account to keep your score and history, continue on any device, and get {FREE_RUNS_COPY}.</p>
         <div><button class="save-primary" type="button" on:click={saveFirstRun}>Save my progress free</button><button class="save-later" type="button" on:click={dismissFirstRun}>Not now</button></div>
+      </div>
+    {:else if showRetrySave}
+      <div class="save-run">
+        <strong>Save your progress — it's free.</strong>
+        <p>You've kept at this one. Create a free account and nothing you've worked out here gets lost.</p>
+        <div><button class="save-primary" type="button" on:click={saveRetryRun}>Save my progress free</button><button class="save-later" type="button" on:click={dismissRetrySave}>Not now</button></div>
       </div>
     {/if}
 

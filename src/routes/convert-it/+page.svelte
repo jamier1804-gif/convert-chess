@@ -150,6 +150,9 @@
   // archetype value — see convertIt.ts's ConvertPoolEntry/pickFromPool.
   let currentTimeLimitSecs = 0;
   let moveCount = 0;
+  // How many times this run's player has used "retry from slip" — a proxy
+  // for being hooked but stuck, the moment the save-progress nudge targets.
+  let slipRetryCount = 0;
   let roundStartMs = 0;
   let elapsedMs = 0;
   let boardLocked = false;
@@ -397,6 +400,7 @@
     }
 
     roundIdx = 0;
+    slipRetryCount = 0;
     roundOrder = pickRoundOrder(ROUNDS);
     recentPoolIds = loadRecentPoolIds();
     savedRoundCount = 0;
@@ -1043,6 +1047,7 @@
     isSuccess = false;
     isFailed = false;
     retrying = true;
+    slipRetryCount += 1;
     track('convert_it_retry_from_slip', { move: moveCount + 1 });
     engine.loadFen(roundHistoryFens[at]);
     engine.syncBoard();
@@ -1346,6 +1351,7 @@
       ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
+      retryCount={slipRetryCount}
       backHref="/practice"
       backLabel="Back to training area"
       insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
