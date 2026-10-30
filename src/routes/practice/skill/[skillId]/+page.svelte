@@ -150,6 +150,7 @@
       {results}
       title={`Mastery Test · ${data.skill.name}`}
       {counter}
+      mastery={setSize ? { name: data.skill.name, done: Math.min(perfected, setSize), total: setSize } : null}
       on:graded={onGraded}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}

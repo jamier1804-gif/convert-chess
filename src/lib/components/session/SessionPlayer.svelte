@@ -62,6 +62,12 @@
    * (a fixed-set Mastery Test, which you can leave at any point).
    */
   export let counter: string | null = null;
+  /**
+   * A fixed-set Mastery Test: the skill's name and how many of its positions
+   * are mastered. Shown as the panel's header with a progress bar, and the
+   * goal as a mission card, in place of `counter`.
+   */
+  export let mastery: { name: string; done: number; total: number } | null = null;
   /** A line under a graded position's message (the rating test's halfway note). */
 
   const dispatch = createEventDispatcher<{
@@ -532,6 +538,11 @@
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
   $: goalText = current ? `${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}` : '';
   $: ratingGoalText = goalText;
+  $: missionCard = ratingTest || !!mastery;
+  $: masteryBrief = !current ? ''
+    : current.goal === 'mate' ? `Deliver checkmate within ${MOVE_CAP} moves. Solve it once and it’s mastered.`
+    : current.goal === 'draw' ? `Hold the draw for ${DRAW_HOLD_MOVES} moves. Solve it once and it’s mastered.`
+    : `Keep the win and finish it within ${MOVE_CAP} moves. Solve it once and it’s mastered.`;
   $: sessionTotal = Math.max(total, positions.length);
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
   // Rating tests: say which way the next position moved, so the adaptivity
@@ -594,7 +605,18 @@
   </section>
 
   <section class="panel" aria-label={title}>
-    {#if !ratingTest}<div class="head">
+    {#if mastery && !ratingTest}
+      <header class="mastery-head">
+        <span class="mastery-eyebrow">Mastery Test</span>
+        <h2 class="mastery-name">{mastery.name}</h2>
+        <div class="mastery-progress">
+          <span class="mastery-count"><strong>{mastery.done}</strong> of {mastery.total} positions mastered</span>
+          <ol class="mastery-bar" aria-hidden="true">
+            {#each Array(mastery.total) as _, i}<li class:done={i < mastery.done}></li>{/each}
+          </ol>
+        </div>
+      </header>
+    {:else if !ratingTest}<div class="head">
       <!-- While a position is being played the Elo sits big under the goal;
            in the review there's no room there, so it moves up here. -->
       {#if liveRating && phase !== 'playing'}
@@ -617,19 +639,19 @@
     {/if}
 
     {#if phase === 'playing' && current}
-      <div class="message">
+      <div class="message" class:mastery-message={mastery && !ratingTest}>
         {#if themeMode === 'always' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
-        {#if ratingTest}
+        {#if missionCard}
           <div class="mission-heading">
             <span class="mission-icon" aria-hidden="true"><Icon name="target" size={22} tone="inherit" /></span>
             <span class="mission-title">
-              <small>Your mission</small>
+              <small>{ratingTest ? 'Your mission' : 'Your goal'}</small>
               <h1>{ratingGoalText}</h1>
             </span>
           </div>
-          <p class="prompt-copy">Find the cleanest line. Your opponent will defend perfectly.</p>
+          <p class="prompt-copy">{ratingTest ? 'Find the cleanest line. Maia, a human-like AI, defends and never gives the result away.' : masteryBrief}</p>
           <div class="mission-meta" aria-label="Test conditions">
-            <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Best defence</span>
+            <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
             <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No technique hint</span>
           </div>
         {:else}
@@ -782,6 +804,15 @@
   .theme-tag{display:block;margin-bottom:8px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#62db84;font-size:.72rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
   .count{color:#bbb6ae;font-variant-numeric:tabular-nums}
+  .mastery-head{display:flex;flex-direction:column;gap:4px;padding:2px 2px 4px}
+  .mastery-eyebrow{color:#62db84;font-size:.68rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+  .mastery-name{margin:0;color:#f5f3ee;font-size:1.3rem;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+  .mastery-progress{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px 14px;border:1px solid #2c302a;border-radius:12px;background:rgba(10,12,9,.28)}
+  .mastery-count{color:#a9ada4;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .mastery-count strong{color:#fff;font-size:1rem;font-weight:950}
+  .mastery-bar{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+  .mastery-bar li{flex:1;height:7px;border-radius:7px;background:#2a2823}
+  .mastery-bar li.done{background:#62db84;box-shadow:0 0 8px rgba(98,219,132,.35)}
   .message .hold-line{margin:6px 0 0;color:#d1cdc5;font-size:1rem;font-weight:800}
   .message .hold-progress{margin:2px 0 0;color:#f4f2ed;font-size:2.25rem;font-weight:950;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
   .message .live-big{margin:14px 0 0;color:#f5f3ee;font-size:1.6rem;font-weight:950;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -860,6 +891,12 @@
        a long explanation doesn't fit); the bottom button (Give up / Next
        position) stays in the same place. */
     .message{flex:1 1 auto;min-height:0;overflow-y:auto}
+    .mastery-eyebrow,.mastery-name{display:none}
+    .mastery-head{padding:0}
+    .mastery-progress{margin-top:0;padding:0;border:0;background:none;gap:6px}
+    .mastery-count{font-size:.74rem}.mastery-count strong{font-size:.86rem}
+    .mastery-message .prompt-copy{margin-top:10px!important;font-size:.84rem}.mastery-message .mission-meta{margin-top:10px}
+    .mastery-message .mission-icon{width:38px;height:38px}.mastery-message .mission-title h1{font-size:1.55rem!important}
     .rating-test .message{min-height:0;padding:16px 18px}.rating-test .message::before{left:18px}.test-note{display:none}.mission-heading{gap:11px}.mission-icon{width:38px;height:38px}.mission-title h1{font-size:1.55rem!important}.prompt-copy{margin-top:10px!important}.mission-meta{margin-top:10px}
     .review-controls{display:grid;grid-template-columns:repeat(4,minmax(34px,44px)) minmax(0,1fr);gap:6px}
     .review-nav{display:contents}
