@@ -77,7 +77,7 @@ const CLOCK_SLACK_MS = 30_000;
 const SPOT_CHECKS_PER_RUN = 3;
 
 export const MATE_RUSH_ROUNDS = 10;
-export const CONVERT_ROUNDS = 5;
+export const CONVERT_ROUNDS = 3;
 export const HOLD_ROUNDS = 5;
 // Same as the games' own constants (see the mode pages).
 export const COUNTDOWN_TIME_SECS = 120;

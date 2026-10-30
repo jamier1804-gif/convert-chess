@@ -51,7 +51,7 @@
 
   const ciGame = GAME_BY_KEY['convert-it'];
 
-  const ROUNDS = 5;
+  const ROUNDS = 3;
   // Keep roughly eight runs out of the random pool's immediate rotation.
   // The smallest eligible archetype has 16 positions, so a global history
   // of 40 still leaves plenty of choices in every category. If it ever

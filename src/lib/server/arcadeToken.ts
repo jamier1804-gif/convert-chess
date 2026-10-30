@@ -18,7 +18,7 @@ export const MODE_MAX_SCORE: Record<string, number> = {
   'safe-or-blunder': 10000,
   'countdown': 2000, // puzzles solved in one run
   'mate-rush': 1000, // 10 rounds x 100 max points — a perfect run hits this exactly
-  'convert-it': 750, // 5 rounds x 150 max points, no margin — a perfect run hits this exactly
+  'convert-it': 450, // 3 rounds x 150 max points, no margin — a perfect run hits this exactly
   'hold-the-draw': 700, // 5 rounds x 130 max (difficulty-scaled base) + margin
 };
 

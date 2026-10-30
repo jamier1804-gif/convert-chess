@@ -138,7 +138,7 @@
     </details>
   {/if}
 
-  <a class="primary" href="/convert-it" on:click={convertItClick}>Convert 5 won positions vs Maia&nbsp;→</a>
+  <a class="primary" href="/convert-it" on:click={convertItClick}>Convert 3 won positions vs Maia&nbsp;→</a>
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
   {/if}

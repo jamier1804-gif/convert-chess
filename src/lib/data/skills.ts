@@ -136,11 +136,11 @@ export const GAMES: GameDef[] = [
     name: 'Convert It',
     route: '/convert-it',
     objective: "You're winning. Now actually win it.",
-    format: '5 rounds · escalating',
+    format: '3 rounds · escalating',
     rules: [
       "You're winning. Convert it against Maia, a human-like AI, before the clock runs out.",
       'Let the advantage slip and the round ends. You can retry for practice.',
-      'Five rounds. Faster wins score more.',
+      'Three rounds. Faster wins score more.',
     ],
     accent: ACCENT.orange,
     icon: ICONS.trophy,
