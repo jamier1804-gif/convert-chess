@@ -3,6 +3,13 @@
   import { getConsent, grantConsent } from '$lib/analytics/gtag';
 
   let isVisible = $state(false);
+  // Fixed-position, so it covers whatever sits at the bottom of the page
+  // underneath it unless something reserves that space — on a short mobile
+  // viewport (e.g. the rating-test intro, exactly tall enough to fill one
+  // screen) that was the primary "Start" button itself, unclickable under
+  // the banner on first visit. A spacer the same height as the banner,
+  // same technique as BottomNav's, pushes real content up instead.
+  let bannerHeight = $state(0);
 
   onMount(() => {
     const consent = getConsent();
@@ -21,7 +28,8 @@
 </script>
 
 {#if isVisible}
-  <div class="consent-banner" role="region" aria-label="Cookie consent">
+  <div class="consent-spacer" style:height="{bannerHeight}px" aria-hidden="true"></div>
+  <div class="consent-banner" bind:clientHeight={bannerHeight} role="region" aria-label="Cookie consent">
     <div class="consent-content">
       <div class="consent-text">
         <p>
@@ -38,6 +46,11 @@
 {/if}
 
 <style>
+  .consent-spacer {
+    display: block;
+    width: 100%;
+  }
+
   .consent-banner {
     position: fixed;
     bottom: 0;

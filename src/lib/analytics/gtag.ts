@@ -1,6 +1,7 @@
 import { dev } from '$app/environment';
 import { browser } from '$app/environment';
 import { PUBLIC_GA4_ID } from '$env/static/public';
+import { landingAttribution } from '$lib/attribution';
 
 declare global {
   interface Window {
@@ -104,11 +105,17 @@ export function track(name: string, params?: Record<string, unknown>): void {
   if (!browser || !PUBLIC_GA4_ID || dev || isOptedOut() || typeof window.gtag !== 'function') {
     return;
   }
-  const eventParams = params || {};
+  const eventParams: Record<string, unknown> = { ...params };
+  // The search term and match type behind this visit, if it came from Google
+  // Ads — same sessionStorage-cached capture the product counter uses, so
+  // the two line up when comparing funnels per keyword.
+  const { kw, mt } = landingAttribution();
+  if (kw) eventParams.kw = kw;
+  if (mt) eventParams.mt = mt;
   // Add debug_mode if ?debug_mode=1 is present
   const searchParams = new URLSearchParams(window.location.search);
   if (searchParams.get('debug_mode') === '1') {
-    (eventParams as Record<string, unknown>).debug_mode = true;
+    eventParams.debug_mode = true;
   }
   window.gtag('event', name, eventParams);
 }

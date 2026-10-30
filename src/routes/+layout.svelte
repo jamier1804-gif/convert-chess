@@ -68,6 +68,9 @@
             trackGa('sign_up', {
               method: u.app_metadata?.provider === 'google' ? 'google' : 'email',
             });
+            track('sign_up', {
+              method: u.app_metadata?.provider === 'google' ? 'google' : 'email',
+            });
             try { localStorage.setItem(storagKey, '1'); } catch { /* optional */ }
           }
         }

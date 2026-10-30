@@ -2,7 +2,7 @@
 // no event row, cookie, browser/session ID, account ID or arbitrary props.
 
 import { env as pubEnv } from '$env/dynamic/public';
-import { attributionFromSearch, mergeAttribution } from './attribution';
+import { landingAttribution, landingAttributionFromSearch } from './attribution';
 import { ENTRY, utmFromSearch } from './entryUrl';
 
 export { utmFromSearch };
@@ -30,10 +30,10 @@ function safePath(path: string): string {
 function send(event: string, path = location.pathname): void {
   if (!NETWORK_ENABLED || optedOut() || !/^[a-z][a-z0-9_]{1,63}$/.test(event)) return;
   try {
-    const attribution = mergeAttribution(
-      attributionFromSearch(ENTRY.search),
-      attributionFromSearch(location.search),
-    );
+    // landingAttribution() is sessionStorage-backed (survives a hard reload,
+    // e.g. an OAuth round trip); a current-page param overrides it, same
+    // precedence the old ENTRY.search-based merge had.
+    const attribution = { ...landingAttribution(), ...landingAttributionFromSearch(location.search) };
     const body = JSON.stringify({ event, path: safePath(path), attribution });
     const beaconed = navigator.sendBeacon?.('/api/metrics/event', new Blob([body], { type: 'application/json' }));
     if (!beaconed) {

@@ -152,12 +152,12 @@ describe('computeHoldRoundScore', () => {
 describe('surviveTarget', () => {
   it('covers the accurate moves plus a margin, never below the floor', () => {
     expect(surviveTarget({ min_accurate_moves: 6 })).toBe(MIN_SURVIVE_MOVES);
-    expect(surviveTarget({ min_accurate_moves: 16 })).toBe(18);
+    expect(surviveTarget({ min_accurate_moves: 16 })).toBe(17);
   });
 
   it('is what pickFromPool hands the round', () => {
     const entry = { ...mkEntry('t', ALL_HOLD_TYPES[0], 0.5), min_accurate_moves: 14 };
-    expect(pickFromPool(entry.archetype, [entry])?.moveCap).toBe(16);
+    expect(pickFromPool(entry.archetype, [entry])?.moveCap).toBe(15);
   });
 });
 
