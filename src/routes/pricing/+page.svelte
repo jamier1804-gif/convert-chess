@@ -233,6 +233,11 @@
     </aside>
   </section>
 
+  <section class="founder" aria-label="Who makes ConvertChess">
+    <p class="founder-quote">“I built ConvertChess because endgames were where my games went to die. I’d outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. So I made the thing I wanted: learn the technique, then win it against an opponent that fights back.”</p>
+    <p class="founder-name">Jamie, founder · <a href="/about">Why I built it</a> · <a href="mailto:support@convertchess.com">support@convertchess.com</a></p>
+  </section>
+
   {#if data.community}
     <section class="proof" aria-label="How other players did">
       <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have taken the Endgame Rating Test</span></div>
@@ -295,6 +300,11 @@
   .have-premium { margin: 0 0 14px; color: #b9c9a7; font-size: .95rem; }
   .error { max-width: 440px; margin: 0 0 14px; padding: 10px 14px; border: 1px solid #5a3030; border-radius: 8px; background: #2a1818; color: #f0c8c8; font-size: .92rem; }
 
+  .founder { margin: 0 0 40px; padding: 22px 24px; border-left: 3px solid #62db84; border-radius: 0 14px 14px 0; background: #10110e; }
+  .founder-quote { margin: 0; color: #d9d8d2; font-size: 1.02rem; line-height: 1.6; }
+  .founder-name { margin: 12px 0 0; color: #8a8a83; font-size: .86rem; }
+  .founder-name a { color: #8ce88f; text-decoration: none; }
+  .founder-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .proof { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 36px; margin: 0 0 40px; padding: 18px 24px; border: 1px solid rgba(98, 219, 132, .3); border-radius: 16px; background: rgba(98, 219, 132, .05); }
   .proof-stat { display: flex; align-items: center; gap: 12px; }
   .proof-stat strong { color: #fff; font-size: 1.9rem; font-weight: 950; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }

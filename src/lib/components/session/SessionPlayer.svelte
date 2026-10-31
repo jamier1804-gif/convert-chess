@@ -625,6 +625,11 @@
       {/if}
     </div>
     </div>
+    {#if phase === 'playing' && current}
+      <!-- Phones: below the board, so the first thing under the goal is the
+           position, not an invitation to quit. The panel's copy is hidden there. -->
+      <button class="give-up give-up-below" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
+    {/if}
   </section>
 
   <section class="panel" aria-label={title}>
@@ -672,7 +677,7 @@
               <h1>{ratingGoalText}</h1>
             </span>
           </div>
-          <p class="prompt-copy">{ratingTest ? 'Find the cleanest line. Maia, a human-like AI, defends and never gives the result away.' : masteryBrief}</p>
+          {#if !ratingTest}<p class="prompt-copy">{masteryBrief}</p>{/if}
           <div class="mission-meta" aria-label="Test conditions">
             <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
             <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No technique hint</span>
@@ -874,6 +879,7 @@
   .primary:active{transform:translateY(2px);box-shadow:0 2px 0 #2b7a45}
   .secondary{background:#24221e;color:#d1cdc5;border:1px solid #39362f}
   .secondary:disabled{opacity:.5}
+  .give-up-below{display:none}
   .give-up{align-self:center;margin-top:auto;padding:7px 10px;border:0;background:none;color:#777a72;font:inherit;font-size:.78rem;font-weight:750;text-decoration:none;cursor:pointer;transition:color .15s,background .15s}.give-up:hover{border-radius:8px;background:rgba(255,255,255,.035);color:#c9cdc4}.give-up:disabled{opacity:.5;cursor:default}
   .primary:focus-visible,.secondary:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   /* Same picker as the lesson board. The piece must reset chessground's
@@ -888,6 +894,11 @@
   @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
   @media(max-width:1000px){
     .give-up{flex:none;padding:4px 8px}
+    .panel .give-up{display:none}
+    .give-up-below{display:block;margin:4px auto 0}
+    /* Draw positions: "Survive 8 moves 3/8" on one line, not two tall ones. */
+    .rating-test .message .hold-line{display:inline-block;margin:10px 8px 0 0;font-size:.85rem}
+    .rating-test .message .hold-progress{display:inline-block;margin:0;font-size:1.05rem}
     .arena{
       --mobile-nav-height:58px;
       --mobile-panel-height:clamp(250px,34vh,290px);
@@ -897,16 +908,18 @@
       --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - var(--mobile-bottom-space)));
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);margin:0 auto;border-radius:0;
     }
+    /* Sized so the full board fits under it on a 568px-tall iPhone SE:
+       just the goal and the pills. */
     .arena.rating-test{
-      --mobile-panel-height:clamp(200px,28vh,240px);
-      --mobile-panel-height:clamp(200px,28svh,240px);
+      --mobile-panel-height:clamp(150px,23vh,185px);
+      --mobile-panel-height:clamp(150px,23svh,185px);
       --mobile-arena-size:min(100vw,calc(100svh - var(--mobile-nav-height) - var(--mobile-panel-height) - 58px - var(--mobile-bottom-space)));
       width:max(280px,var(--mobile-arena-size));max-width:min(100%,480px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;border-radius:12px
     }
     .arena-header{padding:10px 12px;gap:10px}.arena-header>div:first-child{flex-direction:column;align-items:flex-start;gap:5px}.header-progress{min-width:0;flex:1;flex-direction:column;align-items:flex-end;gap:5px}.header-progress .pips{width:100%}
     /* Phones: panel on top, board at the bottom (thumb reach), like every
        other mode. */
-    .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box}
+    .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box;flex-direction:column}
     .board-row{width:100%}
     .panel{order:1;height:var(--mobile-panel-height);min-height:0;max-height:none;padding:12px 16px;overflow:hidden}
     /* One fixed panel height while playing and reviewing, so the board below

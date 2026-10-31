@@ -494,7 +494,7 @@
   <header class="hero compact">
     <span class="hero-kicker"><span aria-hidden="true">♟</span> Endgame training that sticks</span>
     <h1>Stop throwing away won endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">For club players who win the middlegame and lose the ending. Take the free 5-minute test to get your endgame Elo, then learn the exact techniques you’re missing and prove them against Maia, a human-like chess AI that fights back. The first example of every lesson is free, no account needed.</p>{/if}
+    {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Take the free 5-minute test, learn the endgames you’re missing, and prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
   </header>
 
   {#if tierUp}
