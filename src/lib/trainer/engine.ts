@@ -26,6 +26,7 @@ export function createTrainerEngine() {
   const boardFen = () => (positionLoaded ? game.fen() : EMPTY_FEN);
   let cg: Api | null = null;
   let mounted = false;
+  let unbindBoundsRefresh: (() => void) | null = null;
 
   let userColor: 'white' | 'black' = 'white';
   let autoArrows: Arrow[] = [];
@@ -109,6 +110,7 @@ export function createTrainerEngine() {
     onUserMove?: (orig: string, dest: string) => void,
     onSelect?: (square: string) => void,
   ) {
+    unbindBoundsRefresh?.();
     cg = Chessground(el, {
       fen: boardFen(),
       orientation: userColor,
@@ -171,7 +173,26 @@ export function createTrainerEngine() {
       }
     });
 
+    unbindBoundsRefresh = bindBoundsRefresh(el);
     mounted = true;
+  }
+
+  // Chessground caches the board's viewport rect and only clears it on
+  // window scroll/resize. When a panel above the board changes height
+  // (mobile layouts stack the HUD over the board), the board moves without
+  // resizing and taps land a rank off. Clearing the cache on capture-phase
+  // pointerdown runs before Chessground's own mousedown/touchstart handlers
+  // read it, so every mode gets fresh bounds for every tap and drag.
+  function bindBoundsRefresh(el: HTMLElement): () => void {
+    const onPointerDown = () => refreshBounds();
+    el.addEventListener('pointerdown', onPointerDown, { capture: true });
+    // A board that resizes (rotation, sidebar collapse) also changes rect.
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => refreshBounds()) : null;
+    observer?.observe(el);
+    return () => {
+      el.removeEventListener('pointerdown', onPointerDown, { capture: true });
+      observer?.disconnect();
+    };
   }
 
   function isMounted() {
@@ -179,6 +200,8 @@ export function createTrainerEngine() {
   }
 
   function destroy() {
+    unbindBoundsRefresh?.();
+    unbindBoundsRefresh = null;
     cg = null;
     mounted = false;
   }
