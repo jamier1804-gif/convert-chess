@@ -739,7 +739,9 @@
     const ply = index - 1;
     const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
     const annotation = onOriginalLine ? moveAnnotations[ply] : null;
-    engine.setMoveAnnotation(annotation?.origin ?? null, annotation?.dest ?? null, annotation?.quality ?? null);
+    // No "??" (blunder) badge on the player's move: beginner-friendly, no verdicts.
+    const badge = annotation && annotation.quality !== 'blunder' ? annotation : null;
+    engine.setMoveAnnotation(badge?.origin ?? null, badge?.dest ?? null, badge?.quality ?? null);
     const showRecommendation = annotation && ['blunder', 'mistake', 'inaccuracy'].includes(annotation.quality);
     const bestUci = showRecommendation ? annotation.bestUci : null;
     engine.setAutoArrows(bestUci && bestUci.length >= 4
@@ -1234,17 +1236,26 @@
     } catch { /* leaderboard submission should never break the game */ }
   }
 
+  // Kind, neutral wording with no chess reasoning (not "why" it slipped or
+  // timed out). The round-end heading already carries the encouragement.
   function outcomeLabel(o: RoundOutcome): string {
     if (o === 'converted') return 'Converted!';
-    if (o === 'blundered') return 'The win slipped away';
+    if (o === 'blundered') return 'So close. Have another go.';
     if (o === 'mated') return 'Checkmated';
-    return 'Out of time';
+    return 'Time’s up. Nice effort.';
   }
 
-  // Generic encouragement only, no reasoning — not "why" it slipped, timed
-  // out, or got mated.
-  function kindMissLine(o: RoundOutcome): string {
-    return o === 'blundered' ? 'So close! Have another go.' : 'Nearly! Try again.';
+  // Shorter labels for the results table rows.
+  function outcomeShort(o: RoundOutcome): string {
+    if (o === 'converted') return 'Converted';
+    if (o === 'blundered') return 'So close';
+    if (o === 'mated') return 'Checkmated';
+    return 'Time’s up';
+  }
+
+  // Only the checkmated heading needs a kind line under it.
+  function kindMissLine(o: RoundOutcome): string | null {
+    return o === 'mated' ? 'Nearly! Try again.' : null;
   }
 
 
@@ -1388,7 +1399,7 @@
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if roundOutcome !== 'converted'}
+          {#if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
             <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
           {/if}
           {#if roundOutcome === 'converted' && !retrying}
@@ -1420,7 +1431,7 @@
             {#if roundOutcome === 'converted'}
               <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
             {:else}
-              <p class="ci-round-note">No points: only converted rounds score.</p>
+              <p class="ci-round-note">Points come from converted rounds. You’ll get the next one.</p>
             {/if}
           {/if}
           {#if roundOutcome === 'blundered' && slipFen && timeRemainingSecs > 0}
@@ -1471,7 +1482,7 @@
               <span class="ci-rr-idx">{i + 1}</span>
               <span class="ci-rr-type">{r.type ? CONVERT_CONFIGS[r.type].label : '—'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome === 'converted'} class:bad={r.outcome !== 'converted'}>
-                {outcomeLabel(r.outcome)}
+                {outcomeShort(r.outcome)}
               </span>
               <span class="ci-rr-score">+{r.score}</span>
             </div>
@@ -1546,7 +1557,8 @@
 
   .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }
   .ci-outcome.good { color: #44cc44; }
-  .ci-outcome.bad { color: #ef4444; }
+  /* Neutral, not alarm red: a missed round is part of practice. */
+  .ci-outcome.bad { color: #e9e6df; }
   .ci-slip { font-size: 0.8rem; color: #9a978f; text-align: center; margin: 6px 0 0; }
 
   /* The per-round win moment: a static badge, popping in unless the player
@@ -1579,7 +1591,7 @@
   .ci-rr-idx { color: #666; }
   .ci-rr-type { color: #e8e6df; font-weight: 700; }
   .ci-rr-outcome.good { color: #44cc44; }
-  .ci-rr-outcome.bad { color: #ef4444; }
+  .ci-rr-outcome.bad { color: #b9b4aa; }
   .ci-rr-score { color: #fb923c; font-weight: 800; }
 
   @media (max-width: 900px) {

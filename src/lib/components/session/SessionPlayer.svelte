@@ -38,6 +38,8 @@
   export let showScore = true;
   /** The adaptive rating test uses a quieter, purpose-built test layout. */
   export let ratingTest = false;
+  /** Rating-test round review: no "??" badge on the player's own move. */
+  export let hideBlunderBadge = false;
   /**
    * Where the position's technique is named: 'always' in practice, where
    * knowing the theme is the point; 'after' in a test, where naming it
@@ -246,7 +248,8 @@
     if (withSound && ply) playMoveSound(before, ply.uci.slice(0, 2), ply.uci.slice(2, 4), ply.uci[4]);
     // Badges only on your own moves that were actually played.
     const graded = ply && ply.byLearner && ply.quality && reviewStep <= playedCount ? ply : null;
-    engine.setMoveAnnotation(graded ? graded.uci.slice(0, 2) : null, graded ? graded.uci.slice(2, 4) : null, graded?.quality ?? null);
+    const badge = graded && !(hideBlunderBadge && graded.quality === 'blunder') ? graded : null;
+    engine.setMoveAnnotation(badge ? badge.uci.slice(0, 2) : null, badge ? badge.uci.slice(2, 4) : null, badge?.quality ?? null);
     const better = graded?.quality === 'blunder' ? graded.better?.uci : null;
     engine.setAutoArrows(better ? [{ orig: better.slice(0, 2), dest: better.slice(2, 4), brush: 'g' }] : []);
   }

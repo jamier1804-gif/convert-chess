@@ -466,6 +466,7 @@
       total={resultReviewPositions.length}
       title={`Round ${resultReviewIndex + 1} analysis`}
       reviewIndex={resultReviewIndex}
+      hideBlunderBadge
       on:reviewclose={closeResultReview}
       on:unavailable={resultReviewUnavailable}
     />
