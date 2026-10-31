@@ -12,7 +12,7 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, openingSlot, rateTest, stopsEarly, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, openingSlot, rateTest, stopsEarly, testableTiers, tierOfSkill, difficultyOf, warmupSlot, warmupTier, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -201,7 +201,8 @@ async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent:
  */
 export async function startRatingTest(owner: ExamOwner, startRating: number): Promise<{ exam: ExamRow; positions: ExamPositionView[] }> {
   const [available, avoid] = await Promise.all([stockedThemes(), avoidInRatingTest(owner)]);
-  const slot = openingSlot(nextTestSlot(startRating, [], Math.random, undefined, null, available), undefined, available);
+  const tier = warmupTier(startRating, undefined, available);
+  const slot = openingSlot(warmupSlot(tier, [], Math.random, undefined, available), undefined, available);
   const row = await pickForSlot(slot, new Set(), avoid);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
@@ -266,9 +267,14 @@ export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
   return rateTest(graded, TEST_PRIOR).rating;
 }
 
-/** The latest graded position of a rating test, which the staircase steps from. */
+/**
+ * The latest graded position of a rating test, which the staircase steps
+ * from. Warm-up indices (see WARMUP_ITEMS) are ignored, so the staircase
+ * never anchors on an easy warm-up answer: the item right after the warm-up
+ * is dealt from the tier nearest the current fit instead.
+ */
 export function previousAnswer(exam: Pick<ExamRow, 'positions'>, results: Record<string, ExamPositionResult>): PreviousAnswer | null {
-  for (let index = exam.positions.length - 1; index >= 0; index--) {
+  for (let index = exam.positions.length - 1; index >= WARMUP_ITEMS; index--) {
     const result = results[String(index)];
     const tier = tierOfSkill(exam.positions[index].skillId);
     if (result && tier) return { tier, passed: result.passed };
@@ -278,13 +284,20 @@ export function previousAnswer(exam: Pick<ExamRow, 'positions'>, results: Record
 
 /** The next position for an unfinished rating test, chosen from its results so far. */
 async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: { id: string; skillId: string }; row: PracticePositionRow }> {
-  const graded = exam.positions.flatMap((position, index) => {
-    const tier = tierOfSkill(position.skillId);
-    const result = results[String(index)];
-    return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
-  });
-  const current = fitRating(graded, TEST_PRIOR).rating;
-  const slot = nextTestSlot(current, exam.positions.map((position) => position.skillId), Math.random, undefined, previousAnswer(exam, results), await stockedThemes());
+  const usedSkillIds = exam.positions.map((position) => position.skillId);
+  const available = await stockedThemes();
+  // Still inside the warm-up: deal the next easy position from the same
+  // tier item 1 opened at (exam.level), not from the adaptive staircase.
+  const slot = exam.positions.length < WARMUP_ITEMS
+    ? warmupSlot(exam.level, usedSkillIds, Math.random, undefined, available)
+    : nextTestSlot(
+        fitRating(exam.positions.flatMap((position, index) => {
+          const tier = tierOfSkill(position.skillId);
+          const result = results[String(index)];
+          return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
+        }), TEST_PRIOR).rating,
+        usedSkillIds, Math.random, undefined, previousAnswer(exam, results), available,
+      );
   const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await avoidInRatingTest(owner));
   return { position: { id: row.id, skillId: slot.skillId }, row };
 }

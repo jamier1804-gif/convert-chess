@@ -76,8 +76,8 @@ vi.mock('./practicePositions', () => {
   };
 });
 
-const { startRatingTest, startRatingCorrection, gradePosition, examPositionViews, findExam, saveLine, sessionSize, withExamLock, lineOf } = await import('./levelExams');
-const { RATING_MAX, RATING_TEST_SIZE, tierOfSkill } = await import('$lib/journey/rating');
+const { startRatingTest, startRatingCorrection, gradePosition, examPositionViews, findExam, saveLine, sessionSize, withExamLock, lineOf, previousAnswer } = await import('./levelExams');
+const { RATING_MAX, RATING_MIN, RATING_TEST_SIZE, tierOfSkill, fitRating, nextTestSlot, difficultyOf, TEST_PRIOR } = await import('$lib/journey/rating');
 
 describe('adaptive rating test', () => {
   it('starts with one position, grows as each is graded, and finishes with a rating', async () => {
@@ -86,7 +86,7 @@ describe('adaptive rating test', () => {
     expect(exam.kind).toBe('rating');
     expect(positions).toHaveLength(1);
     expect(sessionSize(exam)).toBe(RATING_TEST_SIZE);
-    expect(tierOfSkill(positions[0].skillId)).toBe(1400); // nearest tier to 1300
+    expect(tierOfSkill(positions[0].skillId)).toBe(1200); // warm-up: one tier below the nearest tier to 1300 (1400)
 
     // Solve everything below 1600, miss everything from 1600 up.
     let current = exam;
@@ -129,6 +129,56 @@ describe('adaptive rating test', () => {
     expect(graded.slice(-3).every((p) => tierOfSkill(p.skillId) === 1000)).toBe(true);
     expect(current.score).not.toBeNull();
     expect(current.score!).toBeLessThan(1000);
+  });
+});
+
+describe('warm-up items', () => {
+  it('deals item 2 from the same easy tier as item 1, with a different skill', async () => {
+    const owner = { userId: null, guestHash: 'w'.repeat(64) };
+    const { exam } = await startRatingTest(owner, 1300); // nextTestSlot(1300) picks 1400; warm-up tier is 1200
+    expect(tierOfSkill(exam.positions[0].skillId)).toBe(1200);
+    const current = (await gradePosition(exam, 0, { passed: true, reason: 'checkmate', userMoves: 3 }))!;
+    expect(tierOfSkill(current.positions[1].skillId)).toBe(1200);
+    expect(current.positions[1].skillId).not.toBe(current.positions[0].skillId);
+  });
+
+  it('does not let the staircase anchor on a warm-up answer: item 3 goes to the tier nearest the fit', async () => {
+    const owner = { userId: null, guestHash: 'x'.repeat(64) };
+    const { exam } = await startRatingTest(owner, 1300);
+    let current = (await gradePosition(exam, 0, { passed: true, reason: 'checkmate', userMoves: 3 }))!;
+    current = (await gradePosition(current, 1, { passed: true, reason: 'checkmate', userMoves: 3 }))!;
+    expect(current.positions).toHaveLength(3);
+    // Expected: nextTestSlot from the fit of two passed 1200-tier results, with
+    // no `previous` (the staircase ignores warm-up indices), not "one tier
+    // harder than 1200" (what anchoring on item 2 would have produced).
+    const graded = current.positions.slice(0, 2).map((position) => ({ difficulty: difficultyOf(tierOfSkill(position.skillId)!), passed: true, weight: 1 }));
+    const fit = fitRating(graded, TEST_PRIOR).rating;
+    const expected = nextTestSlot(fit, current.positions.map((p) => p.skillId), () => 0).tier;
+    expect(tierOfSkill(current.positions[2].skillId)).toBe(expected);
+  });
+
+  it('previousAnswer ignores warm-up indices', () => {
+    const exam = { positions: [{ id: 'a', skillId: 'ladder-mates' }, { id: 'b', skillId: 'queen-mate' }, { id: 'c', skillId: 'rook-mate' }] };
+    const resultsWithOnlyWarmupGraded = { '0': { passed: true, reason: 'checkmate', userMoves: 3 }, '1': { passed: true, reason: 'checkmate', userMoves: 3 } };
+    expect(previousAnswer(exam, resultsWithOnlyWarmupGraded as any)).toBeNull();
+    const resultsWithItem3Graded = { ...resultsWithOnlyWarmupGraded, '2': { passed: false, reason: 'move_cap', userMoves: 10 } };
+    expect(previousAnswer(exam, resultsWithItem3Graded as any)).toEqual({ tier: tierOfSkill('rook-mate'), passed: false });
+  });
+
+  it('still reaches RATING_MAX on a perfect run and RATING_MIN on an all-miss run', async () => {
+    const perfectOwner = { userId: null, guestHash: 'p'.repeat(64) };
+    let perfect = (await startRatingTest(perfectOwner, 900)).exam;
+    for (let index = 0; !perfect.finished_at; index++) {
+      perfect = (await gradePosition(perfect, index, { passed: true, reason: 'checkmate', userMoves: 3 }))!;
+    }
+    expect(perfect.score).toBe(RATING_MAX);
+
+    const missOwner = { userId: null, guestHash: 'q'.repeat(64) };
+    let missed = (await startRatingTest(missOwner, 900)).exam;
+    for (let index = 0; !missed.finished_at; index++) {
+      missed = (await gradePosition(missed, index, { passed: false, reason: 'move_cap', userMoves: 40 }))!;
+    }
+    expect(missed.score).toBe(RATING_MIN);
   });
 });
 

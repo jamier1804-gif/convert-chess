@@ -156,8 +156,8 @@ describe('the rating test start rating comes from the server, never the request'
     const forged = await startVia('strong-forged', { startRating: 800 });
     expect(honest.startRating).toBe(1900);
     expect(forged.startRating).toBe(1900);
-    expect(tierOfSkill(forged.positions[0].skillId)).toBe(2000);
-    expect(tierOfSkill(honest.positions[0].skillId)).toBe(2000);
+    expect(tierOfSkill(forged.positions[0].skillId)).toBe(1800); // warm-up: one tier below the nearest tier to 1900 (2000)
+    expect(tierOfSkill(honest.positions[0].skillId)).toBe(1800);
     const a = await play(honest.sessionId, 1800);
     const b = await play(forged.sessionId, 1800);
     expect(b.tiers).toEqual(a.tiers);

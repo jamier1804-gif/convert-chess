@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, stopsEarly, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, stopsEarly, testableTiers, tierOfSkill, warmupSlot, warmupTier, RATING_MAX, TEST_PRIOR, WARMUP_ITEMS } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -51,6 +51,36 @@ describe('adaptive test', () => {
     const second = nextTestSlot(900, [first.skillId], () => 0);
     expect(second.skillId).not.toBe(first.skillId);
     expect(second.tier).toBe(1000);
+  });
+});
+
+describe('warm-up', () => {
+  it('floors at the lowest tier for a guest start', () => {
+    expect(warmupTier(900)).toBe(1000); // nextTestSlot already picks the bottom tier for 900
+  });
+
+  it('is one tier below where nextTestSlot would otherwise start', () => {
+    expect(warmupTier(1300)).toBe(1200); // nextTestSlot(1300) picks 1400
+    expect(warmupTier(1900)).toBe(1800); // nextTestSlot(1900) picks 2000 (the hardest tier)
+  });
+
+  it('deals two different skills from the same warm-up tier', () => {
+    const tier = warmupTier(900);
+    const first = warmupSlot(tier, [], () => 0);
+    const second = warmupSlot(tier, [first.skillId], () => 0);
+    expect(first.tier).toBe(tier);
+    expect(second.tier).toBe(tier);
+    expect(second.skillId).not.toBe(first.skillId);
+  });
+
+  it('opens a bottom-tier warm-up with the ladder mate, same as before', () => {
+    const tier = warmupTier(900);
+    const slot = openingSlot(warmupSlot(tier, [], () => 0));
+    expect(slot).toEqual({ tier: 1000, skillId: 'ladder-mates', theme: 'ladder-mate' });
+  });
+
+  it('has exactly two warm-up items', () => {
+    expect(WARMUP_ITEMS).toBe(2);
   });
 });
 
