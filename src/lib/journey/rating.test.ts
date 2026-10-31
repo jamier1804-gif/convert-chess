@@ -261,7 +261,7 @@ describe('old vs new policy: Monte-Carlo accuracy at the guest start (900)', () 
       const newMean = solvedCount(simulateWarmup, truth);
       expect(newMean, `true ${truth}: old mean solved ${oldMean.toFixed(2)}, new ${newMean.toFixed(2)}`).toBeGreaterThanOrEqual(oldMean);
     }
-  });
+  }, 20_000); // Grid-search fitRating over RUNS*3*2 simulated tests is real compute; under load this can pass 5s.
 });
 
 describe('unstocked themes', () => {
