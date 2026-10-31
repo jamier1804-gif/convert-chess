@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
 import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, ratingTestRows, strongestSolved, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
-import { skillById } from '$lib/levels';
+import { levelById, skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
 const fail: ExamPositionResult = { passed: false, reason: 'move_cap', userMoves: 12 };
@@ -80,7 +80,7 @@ describe('summarizeRatingTest', () => {
   it('offers an exact miss from the recommended skill', () => {
     const preferred = summarizeRatingTest({
       positions: [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'lucena' }],
-      results: [fail, fail, fail],
+      results: [pass, fail, fail],
       rating: 1600,
     });
     expect(preferred.recommendedSkill?.id).toBe('lucena');
@@ -140,7 +140,8 @@ describe('summarizeRatingTest', () => {
       rating: 1600,
     });
     expect(summary.gaps).toEqual(['Corresponding Squares', 'The Vancura and Short-Side Defence']);
-    expect(summary.recommendedSkill?.id).toBe('corresponding-squares');
+    // Every round failed, so the lesson is the easiest miss, not the gap label.
+    expect(summary.recommendedSkill?.id).toBe('philidor');
   });
 
   it('breaks a pure tie (one miss each) in favor of the harder 2000+ tier', () => {
@@ -150,6 +151,42 @@ describe('summarizeRatingTest', () => {
       rating: 1600,
     });
     expect(summary.gaps[0]).toBe('The Vancura and Short-Side Defence');
+  });
+});
+
+describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
+  const pick = (skills: string[], results: unknown[], rating: number | null = 1500) =>
+    summarizeRatingTest({ positions: skills.map((skillId) => ({ skillId })), results: results as never, rating });
+
+  it('normal: the single most-missed technique wins regardless of tier', () => {
+    const summary = pick(['queen-mate', 'lucena', 'lucena', 'square'], [fail, fail, fail, pass]);
+    expect(summary.recommendedSkill?.id).toBe('lucena');
+    expect(summary.recommendedHref).toBe(`/courses/${summary.recommendedSkill!.lessons[0].courseId}/${summary.recommendedSkill!.lessons[0].lessonId}/learn`);
+  });
+
+  it('tie: the easiest missed technique wins, not the hardest', () => {
+    const summary = pick(['vancura', 'square', 'queen-mate', 'lucena'], [fail, fail, pass, fail]);
+    expect(summary.recommendedSkill?.id).toBe('square');
+    expect(summary.recommendedTier?.id).toBe(1200);
+    // The "biggest gaps" label keeps its existing harder-first order.
+    expect(summary.gaps[0]).toBe('The Vancura and Short-Side Defence');
+  });
+
+  it('all failed: the easiest missed technique, even if a harder one was missed more', () => {
+    const summary = pick(['lucena', 'lucena', 'rook-mate', 'corresponding-squares'], [fail, fail, fail, fail], 600);
+    expect(summary.recommendedSkill?.id).toBe('rook-mate');
+    expect(summary.recommendedTier?.id).toBe(1000);
+  });
+
+  it('all solved: the next technique up from the hardest one solved, never one already shown', () => {
+    const summary = pick(['queen-mate', 'square', 'lucena'], [pass, pass, pass], 1700);
+    expect(summary.recommendedSkill?.id).toBe('philidor');
+    expect(['queen-mate', 'square', 'lucena']).not.toContain(summary.recommendedSkill?.id);
+  });
+
+  it('all solved at the very top: falls back to the rated tier default', () => {
+    const summary = pick(['queen-vs-rook'], [pass], 2100);
+    expect(summary.recommendedSkill?.id).toBe(levelById(2000)!.skills[0].id);
   });
 });
 

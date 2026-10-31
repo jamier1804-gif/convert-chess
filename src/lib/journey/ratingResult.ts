@@ -112,13 +112,50 @@ function breakdownFromRows(rows: readonly RatingTestRow[]): RatingTestBreakdownI
   }, [] as RatingTestBreakdownItem[]);
 }
 
+/** Every journey technique, easiest first: tier order, then the order the tier lists them. */
+const SKILLS_BY_DIFFICULTY: readonly { level: Level; skill: LevelSkill }[] = LEVELS.flatMap((level) => level.skills.map((skill) => ({ level, skill })));
+
+function difficultyIndex(skillId: string): number {
+  const index = SKILLS_BY_DIFFICULTY.findIndex((entry) => entry.skill.id === skillId);
+  return index < 0 ? Number.MAX_SAFE_INTEGER : index;
+}
+
 /**
- * The biggest measured gap and its first lesson. A result-card visitor gets
- * the exact lesson for that gap. Every published lesson can now be opened at
- * its first example, so diagnosis always leads directly into treatment.
+ * The techniques to recommend from, best first. Unlike the "biggest gaps"
+ * label order, a beginner is pointed at the easiest thing to fix:
+ * - every graded round failed: easiest missed technique first;
+ * - otherwise most-missed first, easiest first on a tie.
  */
-function recommendedLesson(rating: number | null, gapSkills: readonly string[]): { tier: Level | null; skill: LevelSkill | null; href: string; isFree: boolean } {
-  const measuredGap = gapSkills.map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0]) ?? null;
+export function recommendationOrder(rows: readonly RatingTestRow[]): string[] {
+  const misses = new Map<string, number>();
+  for (const row of rows) if (!row.passed) misses.set(row.skillId, (misses.get(row.skillId) ?? 0) + 1);
+  const allFailed = rows.length > 0 && rows.every((row) => !row.passed);
+  return [...misses.entries()]
+    .sort((a, b) => (allFailed ? 0 : b[1] - a[1]) || difficultyIndex(a[0]) - difficultyIndex(b[0]))
+    .map(([skillId]) => skillId);
+}
+
+/**
+ * Everything solved: the next technique (with a lesson) above the hardest
+ * one they solved, rather than re-teaching a skill they just showed. Null
+ * when nothing was solved or they solved the hardest technique there is.
+ */
+export function nextStepAfterSolved(rows: readonly RatingTestRow[]): { level: Level; skill: LevelSkill } | null {
+  const solved = rows.filter((row) => row.passed).map((row) => difficultyIndex(row.skillId)).filter((i) => i !== Number.MAX_SAFE_INTEGER);
+  if (!solved.length) return null;
+  return SKILLS_BY_DIFFICULTY.slice(Math.max(...solved) + 1).find((entry) => !!entry.skill.lessons[0]) ?? null;
+}
+
+/**
+ * The recommended technique and its first lesson: the easiest-to-fix
+ * measured gap, or the next step up when everything was solved. The result
+ * card and homepage Up next both read this, so they always agree. Every
+ * published lesson opens at its first example, so diagnosis always leads
+ * directly into treatment.
+ */
+function recommendedLesson(rating: number | null, rows: readonly RatingTestRow[]): { tier: Level | null; skill: LevelSkill | null; href: string; isFree: boolean } {
+  const measuredGap = recommendationOrder(rows).map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0])
+    ?? (rows.length > 0 && rows.every((row) => row.passed) ? nextStepAfterSolved(rows) : null);
   const ratedTier = rating !== null ? levelById(tierForElo(rating)) : null;
   const tier = measuredGap?.level ?? ratedTier;
   const skill = measuredGap?.skill ?? ratedTier?.skills[0] ?? null;
@@ -158,7 +195,7 @@ export function summarizeRatingTest(params: {
   const rows = ratingTestRows(params.positions, params.results);
   const gapSkills = gapSkillIds(rows);
   const gaps = gapSkills.slice(0, 2).map((id) => skillById(id)?.skill.name ?? id);
-  const { tier, skill, href, isFree } = recommendedLesson(params.rating, gapSkills);
+  const { tier, skill, href, isFree } = recommendedLesson(params.rating, rows);
   const correctionIndex = params.results.findIndex((result, index) =>
     !!result && !result.passed && (!skill || params.positions[index]?.skillId === skill.id),
   );
