@@ -12,25 +12,45 @@
   import { GAMES } from '$lib/data/skills';
   import { readGameStats, type StatTile } from '$lib/skill/gameStats';
   import { validateProfileName } from '$lib/profile/namePolicy';
-  import { track as trackGa } from '$lib/analytics/gtag';
+  import { track as trackGa, getConsent } from '$lib/analytics/gtag';
+  import { authedFetch } from '$lib/authedFetch';
+  import type { GA4BillingConversion } from '$lib/ga4ConversionRules';
+  import { get } from 'svelte/store';
   import '$lib/styles/theme.css';
 
-  onMount(() => {
-    // Fire trial_start event when returning from checkout
-    const welcome = $page.url.searchParams.get('welcome');
-    if (welcome === 'premium' && $currentUser) {
-      const storageKey = `cc_ga_trial_sent_${$currentUser.id}`;
-      let alreadySent = false;
-      try { alreadySent = localStorage.getItem(storageKey) === '1'; } catch { /* optional */ }
-      if (!alreadySent) {
-        trackGa('trial_start', {
-          currency: 'GBP',
-          value: 29,
-        });
-        try { localStorage.setItem(storageKey, '1'); } catch { /* optional */ }
-      }
-      try { sessionStorage.removeItem('cc_checkout_pending'); } catch { /* optional */ }
+  // trial_start only for a trial Lemon Squeezy actually confirmed. The URL
+  // alone proves nothing: ?welcome=premium is just where a finished checkout
+  // returns to, and loading it any other way (history, autocomplete, an
+  // abandoned checkout) used to fire the conversion. The proof is the
+  // billing row the signed subscription_created webhook writes, read back
+  // through /api/analytics/conversions. The redirect can land before the
+  // webhook does, so it checks a few times before giving up.
+  async function reportVerifiedTrial() {
+    try { sessionStorage.removeItem('cc_checkout_pending'); } catch { /* optional */ }
+    if (getConsent() === 'denied') return; // trackGa wouldn't send it anyway
+    await new Promise<void>((resolve) => {
+      const stop = authLoading.subscribe((loading) => { if (!loading) { resolve(); queueMicrotask(() => stop()); } });
+    });
+    const user = get(currentUser);
+    if (!user) return;
+    const userKey = `cc_ga_trial_sent_${user.id}`;
+    try { if (localStorage.getItem(userKey) === '1') return; } catch { /* optional */ }
+    for (let attempt = 0; attempt < TRIAL_CHECKS; attempt++) {
+      if (attempt) await new Promise((resolve) => setTimeout(resolve, TRIAL_CHECK_GAP_MS));
+      const res = await authedFetch('/api/analytics/conversions').catch(() => null);
+      if (!res?.ok) continue;
+      const { events } = (await res.json()) as { events: GA4BillingConversion[] };
+      if (!events.some((event) => event.name === 'start_trial')) continue;
+      trackGa('trial_start', { currency: 'GBP', value: 29 });
+      try { localStorage.setItem(userKey, '1'); } catch { /* optional */ }
+      return;
     }
+  }
+  const TRIAL_CHECKS = 8;
+  const TRIAL_CHECK_GAP_MS = 2_500;
+
+  onMount(() => {
+    if ($page.url.searchParams.get('welcome') === 'premium') void reportVerifiedTrial();
 
     const unsub = currentUser.subscribe(() => {
       gameCards = buildGameCards(); // refresh arcade stats from localStorage

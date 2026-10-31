@@ -1,5 +1,7 @@
 // Authenticated, read-only feed of verified billing conversions for GA4.
-// The browser calls this ONLY after optional analytics consent is granted.
+// The profile page calls this only on the checkout return (?welcome=premium)
+// and only when analytics isn't declined, so trial_start fires for a trial
+// the Lemon Squeezy webhook confirmed, never for a redirect alone.
 // Do not expose user IDs, emails, checkout payloads or provider credentials.
 import { json } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
