@@ -583,9 +583,16 @@
       <div>
         <span class="test-name">{title}</span>
       </div>
-      <div class="header-progress">
-        <span>Position {Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
-        <ol class="pips" aria-label={`${gradedSoFar} of ${sessionTotal} positions completed`}>
+      <div
+        class="header-progress"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax={sessionTotal}
+        aria-valuenow={gradedSoFar}
+        aria-valuetext={`${Math.min(index + 1, sessionTotal)} of ${sessionTotal}`}
+      >
+        <span aria-hidden="true">Position {Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
+        <ol class="pips" aria-hidden="true">
           {#each Array(sessionTotal) as _, i}
             <li class:current={i === index && phase === 'playing'} class:pass={results[i]?.passed} class:fail={results[i] && !results[i]?.passed}></li>
           {/each}
@@ -712,16 +719,21 @@
       <div class="message" class:failed={!lastResult.passed} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
         {#if lastResult.passed}
-          <h1>{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
+          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
           <p>{current?.goal === 'mate' ? `You mated in ${lastResult.userMoves} moves.` : PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
+        {:else if ratingTest}
+          <!-- Rating test misses stay generic: no chess reasoning, win-the-room
+               neutrality, no matter the actual reason (stalemate, resigned, …). -->
+          <h1>Nice try</h1>
+          <p>On to the next one.</p>
         {:else if lastResult.reason === 'stalemate'}
-          <h1>{ratingTest ? 'Not quite — stalemate' : 'Stalemate'}</h1>
+          <h1>Stalemate</h1>
           <p><strong>{lastResult.played}</strong> leaves their king out of check but with no legal move, so it’s a draw.</p>
           {#if lastResult.alternatives?.length}<p>Kept the win: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'result_changed'}
-          <h1>{ratingTest ? `Not quite — ${current?.goal === 'draw' ? 'that loses' : 'win lost'}` : current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
+          <h1>{current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
         {:else if lastResult.reason === 'repetition'}
-          <h1>{ratingTest ? 'Not quite — repetition' : 'Draw by repetition'}</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
+          <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
         {:else if lastResult.reason === 'resigned'}
           <h1>Position given up</h1><p>It counts as a miss.</p>
         {:else}
@@ -788,6 +800,8 @@
   .arena-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 18px;border-bottom:1px solid #2b2b27;background:#121310}
   .arena-header>div:first-child{display:flex;align-items:center;gap:12px}.test-name{color:#f1efe9;font-size:.82rem;font-weight:900}
   .header-progress{display:flex;min-width:420px;align-items:center;gap:14px}.header-progress>span{flex:none;min-width:15ch;text-align:right;font-variant-numeric:tabular-nums;color:#aaa79f;font-size:.69rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.header-progress .pips{width:100%}
+  /* Missed positions read as neutral here, not alarm red: a kinder test. */
+  .header-progress .pips li.fail{background:#4a473f}
   .board-column{position:relative;display:flex;box-sizing:border-box;width:100%;height:var(--stage-size);min-width:0;align-items:center;justify-content:center;padding:30px 0 30px 60px;background:#161512}
   .rating-test .board-column{padding:30px;background:#11120f}
   .board-row{position:relative;width:100%;max-height:100%;aspect-ratio:1}
@@ -871,6 +885,8 @@
   .message.failed{border-color:#6b2d2d;background:#211515;animation:shake .32s ease}
   .rating-test .message.failed{border-color:rgba(239,68,68,.38);background:linear-gradient(145deg,rgba(83,28,28,.28),#1b1917);animation:none}
   .message.success{border-color:#2d6b3d;background:#122018;animation:pop .28s ease}
+  .rating-check-pop{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;margin-right:.3em;border-radius:50%;background:rgba(98,219,132,.16);transform:scale(1);vertical-align:-.28em;animation:check-pop .4s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes check-pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
   .skill{display:block;margin-bottom:6px;color:#62db84;font-size:.7rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
   .note-inline{margin:0;color:#e8c46a;font-size:.84rem;line-height:1.5}
   .reconnecting{color:#e8c46a!important;font-weight:800}
@@ -969,7 +985,7 @@
     .arena,
     .arena.rating-test{width:min(100%,480px);max-width:480px}
   }
-  @media(prefers-reduced-motion:reduce){.message.failed,.message.success{animation:none}}
+  @media(prefers-reduced-motion:reduce){.message.failed,.message.success,.rating-check-pop{animation:none}}
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */
   @media (max-width: 640px){.promotion-menu,.promotion-menu-bottom{left:50%!important;transform:translateX(-50%);width:auto;flex-direction:row;border-radius:0 0 10px 10px}.promotion-menu-bottom{border-radius:10px 10px 0 0}.promotion-choice,.promotion-cancel{width:52px;height:52px}}

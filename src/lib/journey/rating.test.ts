@@ -183,7 +183,7 @@ function simulateWarmup(start: number, answer: (item: number, tier: number) => b
   const tiers: number[] = [];
   const tier = warmupTier(start);
   let slot = warmupSlot(tier, [], random);
-  let previous: { tier: number; passed: boolean } | null = null;
+  let previous: { tier: typeof slot.tier; passed: boolean } | null = null;
   for (let item = 0; item < 10; item++) {
     const passed = answer(item, slot.tier);
     graded.push({ skillId: slot.skillId, passed });
