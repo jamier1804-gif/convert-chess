@@ -9,6 +9,12 @@ import {
   CONVERT_CONFIGS,
   CONVERT_LEVELS,
   pickForLevel,
+  pickGentleFirstPosition,
+  isGentleFirstRun,
+  isFirstEverRun,
+  applyRunCounts,
+  completedRuns,
+  nextRunLevel,
   startLevel,
   nextLevel,
   levelOf,
@@ -139,6 +145,56 @@ describe('pickForLevel', () => {
   });
 });
 
+describe('isGentleFirstRun', () => {
+  it('is true with no completed runs, no known Elo, or a below-ladder Elo', () => {
+    expect(isGentleFirstRun(null, 1500)).toBe(true);
+    expect(isGentleFirstRun({ runsPlayed: 0 }, 1500)).toBe(true);
+    expect(isGentleFirstRun({ runsPlayed: 2 }, null)).toBe(true);
+    expect(isGentleFirstRun({ runsPlayed: 2 }, 900)).toBe(true);
+  });
+
+  it('is false once a run is logged and the Elo clears the bottom rung', () => {
+    expect(isGentleFirstRun({ runsPlayed: 1 }, 1000)).toBe(false);
+    expect(isGentleFirstRun({ runsPlayed: 3 }, 1800)).toBe(false);
+  });
+});
+
+describe('pickGentleFirstPosition', () => {
+  const entry = (id: string, extra: Partial<ConvertPoolEntry> = {}): ConvertPoolEntry => ({
+    id, type: 'queen-mate', level: 1000, fen: `FEN_${id}`, preFen: null, startCp: 99900, difficulty: 0.5, timeLimitSecs: 90, moveCap: 60, ...extra,
+  });
+
+  it('picks the lowest-difficulty entry at the level', () => {
+    const pool = [entry('hard', { difficulty: 0.9 }), entry('easy', { difficulty: 0.1 }), entry('mid', { difficulty: 0.5 })];
+    expect(pickGentleFirstPosition(pool, 1000)?.id).toBe('easy');
+  });
+
+  it('breaks a difficulty tie with the largest startCp, then the most time', () => {
+    const pool = [
+      entry('low-cp', { difficulty: 0.3, startCp: 300 }),
+      entry('high-cp', { difficulty: 0.3, startCp: 900 }),
+      entry('more-time', { difficulty: 0.3, startCp: 900, timeLimitSecs: 120 }),
+    ];
+    expect(pickGentleFirstPosition(pool, 1000)?.id).toBe('more-time');
+  });
+
+  it('defaults to the bottom rung', () => {
+    const pool = [entry('a', { level: 1000 }), entry('b', { level: 1200, difficulty: 0 })];
+    expect(pickGentleFirstPosition(pool)?.level).toBe(CONVERT_LEVELS[0]);
+    expect(pickGentleFirstPosition(pool)?.id).toBe('a');
+  });
+
+  it('returns null when nothing is at that level', () => {
+    expect(pickGentleFirstPosition([entry('a', { level: 1200 })], 1000)).toBeNull();
+  });
+
+  it('is deterministic: same pool, same pick, no random tie-break', () => {
+    const pool = [entry('a'), entry('b'), entry('c')];
+    const picks = new Set(Array.from({ length: 10 }, () => pickGentleFirstPosition(pool, 1000)?.id));
+    expect(picks.size).toBe(1);
+  });
+});
+
 describe('computeConvertRoundScore', () => {
   it('scores nothing for a missed round', () => {
     expect(computeConvertRoundScore('failed', 1000, 90, 2000)).toBe(0);
@@ -247,5 +303,56 @@ describe('static/convert-it-levels.json (the level positions)', () => {
   it('ids are unique across both files (the server looks rounds up by id)', () => {
     const ids = all.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('nextRunLevel (gentle first run)', () => {
+  it('a first-ever run stays on the bottom rung however the rounds go', () => {
+    expect(nextRunLevel(1000, true, true)).toBe(1000);
+    expect(nextRunLevel(1000, false, true)).toBe(1000);
+    // Two conversions in a row would otherwise reach 1400 by round 3.
+    expect(nextRunLevel(nextRunLevel(1000, true, true), true, true)).toBe(1000);
+  });
+
+  it('later runs use the normal one-up/one-down ladder', () => {
+    expect(nextRunLevel(1000, true, false)).toBe(nextLevel(1000, true));
+    expect(nextRunLevel(nextRunLevel(1000, true, false), true, false)).toBe(1400);
+    expect(nextRunLevel(1400, false, false)).toBe(1200);
+  });
+
+  it('isFirstEverRun only looks at completed runs, not a missing Elo', () => {
+    expect(isFirstEverRun(null)).toBe(true);
+    expect(isFirstEverRun({ runsPlayed: 0 })).toBe(true);
+    expect(isFirstEverRun({ runsPlayed: 1 })).toBe(false);
+  });
+});
+
+describe('gentle first run is used up only by a finished run', () => {
+  it('quitting after round 1 keeps it: runsPlayed counts, runsCompleted does not', () => {
+    const st = applyRunCounts({ runsPlayed: 0, runsCompleted: 0 }, true, false);
+    expect(st).toEqual({ runsPlayed: 1, runsCompleted: 0 });
+    expect(isFirstEverRun(st)).toBe(true);
+    expect(isGentleFirstRun(st, 1500)).toBe(true);
+  });
+
+  it('round checkpoints then the last round: counted once as played and once as completed', () => {
+    const st: { runsPlayed?: number; runsCompleted?: number } = {};
+    applyRunCounts(st, true, false); // round 1 checkpoint
+    applyRunCounts(st, false, false); // round 2 checkpoint
+    applyRunCounts(st, false, true); // round 3 finished
+    expect(st).toEqual({ runsPlayed: 1, runsCompleted: 1 });
+    expect(isFirstEverRun(st)).toBe(false);
+    expect(isGentleFirstRun(st, 1500)).toBe(false);
+  });
+
+  it('an abandoned run then a finished one: 2 played, 1 completed', () => {
+    const st = applyRunCounts(applyRunCounts({ runsPlayed: 0, runsCompleted: 0 }, true, false), true, true);
+    expect(st).toEqual({ runsPlayed: 2, runsCompleted: 1 });
+  });
+
+  it('older stats without runsCompleted keep counting their runs as completed', () => {
+    expect(completedRuns({ runsPlayed: 3 })).toBe(3);
+    expect(applyRunCounts({ runsPlayed: 3 }, true, false)).toEqual({ runsPlayed: 4, runsCompleted: 3 });
+    expect(completedRuns(null)).toBe(0);
   });
 });

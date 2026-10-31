@@ -5,7 +5,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { currentUser, authLoading, authModalRequested, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { currentUser, authLoading } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
@@ -60,7 +60,6 @@
   let resultCardTracked = false;
   let resultCardShownAt = 0;
   let resultCardExitTracked = false;
-  let resultCardSuspendedForAuth = false;
   let postCloseAwaitingEngagement = false;
   let resultError = '';
   let resultReviewIndex: number | null = null;
@@ -215,7 +214,7 @@
   // The result id is only a reference. The lesson API verifies exam ownership,
   // completion and that this exact skill was missed before serving a normally
   // Premium lesson as the visitor's one personalized sample.
-  $: resultLessonHref = resultSummary && resultExamId
+  $: resultLessonHref = resultSummary && resultExamId && resultSummary.recommendedAction === 'lesson'
     ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result`
     : resultSummary?.recommendedHref ?? '/?path=1';
   $: if (showResultCard && resultSummary && !resultCardTracked) {
@@ -226,13 +225,10 @@
     track('result_card_shown', { challenge, rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
-  // Keep the result URL and restore the card when sign-up is cancelled or
-  // completed. The visitor should never lose the Elo they just asked to save.
-  $: if (resultCardSuspendedForAuth && !$authModalRequested && resultSummary) {
-    resultCardSuspendedForAuth = false;
-    showResultCard = true;
-  }
-  $: upNext = resultSummary
+  // Everything solved and no free lesson fits: Up next matches the card's Convert It button.
+  $: upNext = resultSummary?.recommendedAction === 'convert-it'
+    ? { title: 'Convert It', level: 'Ready for a challenge', href: resultSummary.recommendedHref, boss: false, review: false }
+    : resultSummary
     ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultLessonHref, boss: false, review: false }
     : describeNext(journey);
   async function loadResult(examId: string) {
@@ -310,17 +306,6 @@
   function resultReviewUnavailable() {
     resultError = 'That round’s analysis could not load. Please try again.';
     closeResultReview();
-  }
-
-  // Ask at peak intent: save the result now.
-  function saveRatingResult() {
-    countStep('rating_test_save_clicked');
-    track('rating_test_save_clicked', { rating: resultRating, source: 'result_card' });
-    finishResultCardPath();
-    resultCardSuspendedForAuth = true;
-    showResultCard = false;
-    setAuthReturnPath(`${location.pathname}${location.search}`);
-    showSignInModal('rating-save');
   }
 
   function trackPostCloseEngagement(event: MouseEvent) {
@@ -460,7 +445,6 @@
     results={resultSummary.rows}
     error={resultError}
     on:close={closeResultCard}
-    on:saveclick={saveRatingResult}
     on:share={shareRatingResult}
     on:reviewclick={openResultReview}
     guest={!$authLoading && !$currentUser}
@@ -468,6 +452,7 @@
     {challenge}
     lessonHref={resultSummary ? resultLessonHref : null}
     lessonName={resultSummary?.recommendedSkill?.name ?? null}
+    mainAction={resultSummary?.recommendedAction ?? 'lesson'}
   />
 {/if}
 
@@ -481,6 +466,7 @@
       total={resultReviewPositions.length}
       title={`Round ${resultReviewIndex + 1} analysis`}
       reviewIndex={resultReviewIndex}
+      hideBlunderBadge
       on:reviewclose={closeResultReview}
       on:unavailable={resultReviewUnavailable}
     />

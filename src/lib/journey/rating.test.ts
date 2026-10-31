@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, stopsEarly, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, solveChance, stopsEarly, testableTiers, tierOfSkill, warmupSlot, warmupTier, RATING_MAX, RATING_MIN, TEST_PRIOR, WARMUP_ITEMS } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -51,6 +51,36 @@ describe('adaptive test', () => {
     const second = nextTestSlot(900, [first.skillId], () => 0);
     expect(second.skillId).not.toBe(first.skillId);
     expect(second.tier).toBe(1000);
+  });
+});
+
+describe('warm-up', () => {
+  it('floors at the lowest tier for a guest start', () => {
+    expect(warmupTier(900)).toBe(1000); // nextTestSlot already picks the bottom tier for 900
+  });
+
+  it('is one tier below where nextTestSlot would otherwise start', () => {
+    expect(warmupTier(1300)).toBe(1200); // nextTestSlot(1300) picks 1400
+    expect(warmupTier(1900)).toBe(1800); // nextTestSlot(1900) picks 2000 (the hardest tier)
+  });
+
+  it('deals two different skills from the same warm-up tier', () => {
+    const tier = warmupTier(900);
+    const first = warmupSlot(tier, [], () => 0);
+    const second = warmupSlot(tier, [first.skillId], () => 0);
+    expect(first.tier).toBe(tier);
+    expect(second.tier).toBe(tier);
+    expect(second.skillId).not.toBe(first.skillId);
+  });
+
+  it('opens a bottom-tier warm-up with the ladder mate, same as before', () => {
+    const tier = warmupTier(900);
+    const slot = openingSlot(warmupSlot(tier, [], () => 0));
+    expect(slot).toEqual({ tier: 1000, skillId: 'ladder-mates', theme: 'ladder-mate' });
+  });
+
+  it('has exactly two warm-up items', () => {
+    expect(WARMUP_ITEMS).toBe(2);
   });
 });
 
@@ -142,6 +172,96 @@ describe('staircase dealing (one miss costs the same wherever it falls)', () => 
     expect(range(9).min).toBeGreaterThan(range(3).max);
     expect(range(8).min).toBeGreaterThan(range(3).max);
   });
+});
+
+// Plays a whole test with the new warm-up policy, the way nextRatingPosition
+// does: items 1-2 from the fixed warm-up tier, item 3 from the tier nearest
+// the fit with no staircase (previous ignored), items 4-10 with the normal
+// staircase from the last answer.
+function simulateWarmup(start: number, answer: (item: number, tier: number) => boolean, random: () => number = () => 0) {
+  const graded: { skillId: string; passed: boolean }[] = [];
+  const tiers: number[] = [];
+  const tier = warmupTier(start);
+  let slot = warmupSlot(tier, [], random);
+  let previous: { tier: typeof slot.tier; passed: boolean } | null = null;
+  for (let item = 0; item < 10; item++) {
+    const passed = answer(item, slot.tier);
+    graded.push({ skillId: slot.skillId, passed });
+    tiers.push(slot.tier);
+    const usedSkills = graded.map((g) => g.skillId);
+    if (item + 1 < WARMUP_ITEMS) {
+      slot = warmupSlot(tier, usedSkills, random);
+    } else {
+      const fit = fitRating(graded.map((g) => ({ difficulty: difficultyOf(tierOfSkill(g.skillId)!), passed: g.passed, weight: 1 })), TEST_PRIOR);
+      slot = nextTestSlot(fit.rating, usedSkills, random, undefined, item + 1 === WARMUP_ITEMS ? null : previous);
+    }
+    previous = { tier: slot.tier, passed };
+  }
+  return { rating: rateTest(graded, TEST_PRIOR).rating, tiers };
+}
+
+/** A seeded player of true rating `truth`, answering on the model's own logistic curve. */
+function seededPlayer(truth: number, random: () => number) {
+  return (_item: number, tier: number) => random() < solveChance(truth, difficultyOf(tier as 1000));
+}
+
+describe('old vs new policy: Monte-Carlo accuracy at the guest start (900)', () => {
+  const START = 900;
+  const RUNS = 500;
+  const TRUTHS = [700, 1000, 1300, 1500, 1800, 2100];
+
+  function makeRand(seed: number) {
+    let s = seed;
+    return () => (s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31;
+  }
+
+  function stats(truth: number, policy: (start: number, answer: (item: number, tier: number) => boolean, random: () => number) => { rating: number }) {
+    let errSum = 0, biasSum = 0;
+    for (let run = 0; run < RUNS; run++) {
+      // Same seed per run for both policies: paired comparison, not luck.
+      const random = makeRand(truth * 100_003 + run);
+      const { rating } = policy(START, seededPlayer(truth, random), random);
+      errSum += Math.abs(rating - truth);
+      biasSum += rating - truth;
+    }
+    return { mae: errSum / RUNS, bias: biasSum / RUNS };
+  }
+
+  for (const truth of TRUTHS) {
+    it(`is not meaningfully less accurate than the old policy for a true ${truth}`, () => {
+      const old = stats(truth, simulate);
+      const warm = stats(truth, simulateWarmup);
+      expect(warm.mae, `true ${truth}: old MAE ${old.mae.toFixed(1)}, new MAE ${warm.mae.toFixed(1)}`).toBeLessThanOrEqual(old.mae + 40);
+      expect(Math.abs(warm.bias), `true ${truth}: new bias ${warm.bias.toFixed(1)}`).toBeLessThan(80);
+    });
+  }
+
+  it('still reaches RATING_MAX on an all-pass run and RATING_MIN on an all-miss run', () => {
+    expect(simulateWarmup(START, () => true).rating).toBe(RATING_MAX);
+    expect(simulateWarmup(START, () => false).rating).toBe(RATING_MIN);
+  });
+
+  it('raises the mean number solved for mid-strength players', () => {
+    const solvedCount = (policy: typeof simulate, truth: number) => {
+      let total = 0;
+      for (let run = 0; run < RUNS; run++) {
+        const random = makeRand(truth * 100_003 + run);
+        const graded: boolean[] = [];
+        policy(START, (item, tier) => {
+          const passed = seededPlayer(truth, random)(item, tier);
+          graded.push(passed);
+          return passed;
+        }, random);
+        total += graded.filter(Boolean).length;
+      }
+      return total / RUNS;
+    };
+    for (const truth of [1000, 1300, 1500]) {
+      const oldMean = solvedCount(simulate, truth);
+      const newMean = solvedCount(simulateWarmup, truth);
+      expect(newMean, `true ${truth}: old mean solved ${oldMean.toFixed(2)}, new ${newMean.toFixed(2)}`).toBeGreaterThanOrEqual(oldMean);
+    }
+  }, 20_000); // Grid-search fitRating over RUNS*3*2 simulated tests is real compute; under load this can pass 5s.
 });
 
 describe('unstocked themes', () => {

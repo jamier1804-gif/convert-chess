@@ -8,7 +8,7 @@
   import { lockBodyScroll } from '$lib/scrollLock';
   import { ratingLabel } from '$lib/journey/rating';
   import { resultCardBlob, resultShareUrl, shareResultText } from '$lib/journey/resultShare';
-  import type { RatingTestRow } from '$lib/journey/ratingResult';
+  import { convertItHref, strongestSolved, type RatingTestRow } from '$lib/journey/ratingResult';
   import { challengeVerdict } from '$lib/journey/challenge';
   import { percentileBeaten, versusAverage, type CommunityStats } from '$lib/journey/community';
   import { track } from '$lib/analytics';
@@ -18,7 +18,7 @@
   export let total: number;
   export let results: RatingTestRow[] = [];
   export let error = '';
-  /** Not signed in: lead with a free account while intent is highest. */
+  /** Not signed in: included on the events below, no sign-up ask on the card itself. */
   export let guest = false;
   /** How everyone else did, for the "beats X% of players" line. */
   export let community: CommunityStats | null = null;
@@ -27,16 +27,20 @@
   /** The lesson this result recommends, and its skill's name. */
   export let lessonHref: string | null = null;
   export let lessonName: string | null = null;
-  // Below the first rung (basic mates): Convert It's easiest positions are the
-  // mates they just missed, and "better than 3% of players" helps nobody.
-  // Beginners finish lessons, so that's the next step.
-  $: beginner = rating !== null && rating < 1000 && !!lessonHref;
+  /**
+   * 'convert-it' when everything was solved and no free lesson fits: the one
+   * main button becomes Convert It and the text link below is hidden.
+   */
+  export let mainAction: 'lesson' | 'convert-it' = 'lesson';
   // "The Ladder Mate" reads as "the Ladder Mate" mid-sentence.
   $: lessonTitle = lessonName?.replace(/^the\s+/i, '') ?? 'basic checkmates';
   $: duel = rating !== null && challenge ? challengeVerdict(rating, challenge) : null;
   $: versus = rating !== null && community ? versusAverage(rating, community) : null;
   $: beaten = rating !== null && community ? percentileBeaten(rating, community) : null;
-  const dispatch = createEventDispatcher<{ close: void; saveclick: void; share: void; reviewclick: { index: number } }>();
+  // One positive line, never a discouraging comparison: the hardest technique
+  // solved, omitted if nothing was.
+  $: strength = strongestSolved(results);
+  const dispatch = createEventDispatcher<{ close: void; share: void; reviewclick: { index: number } }>();
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
   let shareBusy = false;
@@ -89,8 +93,16 @@
     track('result_convert_it_clicked', { rating, guest });
   }
 
+  // track() sends only the event name, so a property alone would be lost: a
+  // separate event marks that this Convert It click came from the main button.
+  function convertItMainClick() {
+    track('result_convert_it_clicked', { rating, guest, source: 'main_button' });
+    track('result_convert_it_main_clicked', { rating, guest });
+  }
+
   function lessonClick() {
     track('result_lesson_clicked', { rating, guest });
+    track('result_first_lesson_clicked', { rating, guest });
   }
 
   function onKeydown(event: KeyboardEvent) {
@@ -111,27 +123,25 @@
 <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="result-card-title" tabindex="-1" bind:this={sheet}>
   <div class="result-hero">
     <span class="result-glow" aria-hidden="true"></span>
-    <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟</span>Your endgame Elo</span>
+    <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟</span>{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
     <div class="rating-row">
       <h2 id="result-card-title" class="rating">{rating !== null ? ratingLabel(rating) : 'Result'}</h2>
       <span class="solved"><strong>{solved}</strong>/{total} solved</span>
     </div>
   </div>
-  <!-- One comparison, not two: a friend's score if they came from a challenge, otherwise the crowd. -->
-  {#if beginner}
-    <p class="versus"><strong>Your starting point: the {lessonTitle}.</strong> Learn it in a few minutes, then come back and beat this score.</p>
-  {:else if duel && challenge}
+  <!-- One comparison, not two: a friend's score if they came from a challenge,
+       otherwise the crowd -- and only when it's good news. -->
+  {#if duel && challenge}
     <p class="duel" class:won={duel.beaten}>
       {#if duel.beaten}<strong>You beat your friend’s {challenge}</strong> by {duel.diff}.
       {:else if duel.tied}<strong>Dead level with your friend’s {challenge}.</strong> Retest to break the tie.
       {:else}<strong>Your friend’s {challenge} leads by {duel.diff}.</strong> Train your weak spots and retest to take it.{/if}
     </p>
-  {:else if versus && beaten !== null && community}
-    <p class="versus" class:beats={versus.beats}>
-      <strong>Better than {beaten}% of players.</strong>
-      {#if versus.beats}Average is {community.average}.{:else if versus.diff === 0}Right on the average of {community.average}.{:else}Average is {community.average}. Can you beat it?{/if}
-    </p>
+  {:else if versus?.beats && beaten !== null && community}
+    <p class="versus beats"><strong>Better than {beaten}% of players.</strong> Average is {community.average}.</p>
   {/if}
+  <!-- One positive frame, never a weakness callout. -->
+  {#if strength}<p class="strength">Strength: <strong>{strength.name}</strong></p>{/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
 
   {#if results.length}
@@ -153,13 +163,16 @@
     </details>
   {/if}
 
-  {#if beginner && lessonHref}
-    <a class="primary" href={lessonHref} on:click={lessonClick}>Learn the {lessonTitle}&nbsp;→</a>
+  <!-- The existing "learn next" line, right above the one button. -->
+  {#if mainAction === 'convert-it'}
+    <p class="next-line challenge-kicker">Ready for a challenge?</p>
+    <a class="primary" href={convertItHref(rating)} on:click={convertItMainClick}>Try Convert&nbsp;It&nbsp;→</a>
   {:else}
-    <a class="primary" href={rating !== null ? `/convert-it?elo=${rating}` : '/convert-it'} on:click={convertItClick}>Convert 3 won positions at your level&nbsp;→</a>
-  {/if}
-  {#if guest}
-    <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
+    {#if lessonHref}<p class="next-line">Learn next: <strong>{lessonTitle}</strong></p>{/if}
+    {#if lessonHref}
+      <a class="primary" href={lessonHref} on:click={lessonClick}>Start your first lesson&nbsp;→</a>
+    {/if}
+    <a class="secondary-link" href={convertItHref(rating)} on:click={convertItClick}>Want a challenge? Try Convert It</a>
   {/if}
   <div class="footer-row">
     {#if rating !== null}<button type="button" class="dismiss" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>{/if}
@@ -197,6 +210,11 @@
   .versus { padding: 10px 12px; border-radius: 10px; background: #23221d; color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
   .versus strong { color: #eeeae3; }
   .versus.beats strong { color: #62db84; }
+  .strength { padding: 10px 12px; border-radius: 10px; background: rgba(98,219,132,.08); color: #c9c5bd; font-size: .86rem; line-height: 1.45; }
+  .strength strong { color: #62db84; }
+  .next-line { color: #9f9b93; font-size: .82rem; }
+  .next-line strong { color: #eeeae3; }
+  .challenge-kicker { text-align: center; }
   .share-status { min-height: 0; margin-top: -8px; color: #8f8b84; font-size: .72rem; text-align: center; }
   .results { border: 1px solid #343630; border-radius: 12px; background: rgba(35,34,29,.82); overflow: hidden; transition:border-color .18s,background .18s;}
   .results:hover{border-color:#464a41;background:#25251f}
@@ -220,10 +238,9 @@
   .primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}.primary:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 0 #2b7a45,0 16px 30px rgba(68,204,68,.18)}.primary:hover::after{transform:translateX(130%)}
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
-  .secondary { box-sizing: border-box; display: block; width: 100%; border: 1px solid #3a3832; border-radius: 12px; padding: 12px 16px; background: transparent; color: #eeeae3; font: inherit; font-weight: 800; text-align: center; text-decoration: none; cursor: pointer; }
-  .secondary:hover { border-color: #62db84; }
-  .secondary:disabled { opacity: .65; cursor: wait; }
-  .primary:focus-visible, .secondary:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .secondary-link { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; border: 0; background: transparent; color: #9f9b93; font: inherit; font-size: .85rem; font-weight: 750; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .secondary-link:hover { color: #d1cdc5; }
+  .primary:focus-visible, .secondary-link:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
   .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }
   @keyframes fade { from { opacity: 0; } }

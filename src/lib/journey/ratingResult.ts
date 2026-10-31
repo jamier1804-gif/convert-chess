@@ -39,6 +39,13 @@ export interface RatingTestSummary {
   /** Whether a free player can open the recommendation (all published lessons have a preview). */
   recommendedIsFree: boolean;
   /**
+   * What the one main button does. 'lesson' opens recommendedHref (a lesson
+   * or the path). 'convert-it' happens only when every round was solved and no
+   * free-in-full lesson fits: recommendedSkill is null and recommendedHref is
+   * the Convert It link.
+   */
+  recommendedAction: 'lesson' | 'convert-it';
+  /**
    * Why the recommended technique was missed, when the test shows it, e.g.
    * "You had Rook Checkmate won but didn't finish it in time." Low scorers
    * mostly had the win and didn't finish, so saying so frames the lesson as
@@ -93,6 +100,16 @@ function gapSkillIds(rows: readonly RatingTestRow[]): string[] {
     .map((gap) => gap.id);
 }
 
+/**
+ * The result card's one strength line: the hardest-tier technique the
+ * player solved. Null when nothing was solved, so the card can omit the
+ * line rather than praise a zero.
+ */
+export function strongestSolved(rows: readonly RatingTestRow[]): { name: string; tier: string } | null {
+  return rows.filter((row) => row.passed)
+    .reduce((best: RatingTestRow | null, row) => !best || tierLabelToNumber(row.tier) > tierLabelToNumber(best.tier) ? row : best, null);
+}
+
 function breakdownFromRows(rows: readonly RatingTestRow[]): RatingTestBreakdownItem[] {
   return rows.reduce((list, row) => {
     const item = list.find((entry) => entry.name === row.name);
@@ -102,20 +119,85 @@ function breakdownFromRows(rows: readonly RatingTestRow[]): RatingTestBreakdownI
   }, [] as RatingTestBreakdownItem[]);
 }
 
+/** Every journey technique, easiest first: tier order, then the order the tier lists them. */
+const SKILLS_BY_DIFFICULTY: readonly { level: Level; skill: LevelSkill }[] = LEVELS.flatMap((level) => level.skills.map((skill) => ({ level, skill })));
+
+function difficultyIndex(skillId: string): number {
+  const index = SKILLS_BY_DIFFICULTY.findIndex((entry) => entry.skill.id === skillId);
+  return index < 0 ? Number.MAX_SAFE_INTEGER : index;
+}
+
 /**
- * The biggest measured gap and its first lesson. A result-card visitor gets
- * the exact lesson for that gap. Every published lesson can now be opened at
- * its first example, so diagnosis always leads directly into treatment.
+ * The techniques to recommend from, best first. Unlike the "biggest gaps"
+ * label order, a beginner is pointed at the easiest thing to fix:
+ * - every graded round failed: easiest missed technique first;
+ * - otherwise most-missed first, easiest first on a tie.
  */
-function recommendedLesson(rating: number | null, gapSkills: readonly string[]): { tier: Level | null; skill: LevelSkill | null; href: string; isFree: boolean } {
-  const measuredGap = gapSkills.map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0]) ?? null;
+export function recommendationOrder(rows: readonly RatingTestRow[]): string[] {
+  const misses = new Map<string, number>();
+  for (const row of rows) if (!row.passed) misses.set(row.skillId, (misses.get(row.skillId) ?? 0) + 1);
+  const allFailed = rows.length > 0 && rows.every((row) => !row.passed);
+  return [...misses.entries()]
+    .sort((a, b) => (allFailed ? 0 : b[1] - a[1]) || difficultyIndex(a[0]) - difficultyIndex(b[0]))
+    .map(([skillId]) => skillId);
+}
+
+/** The Convert It link for a rating, the same one the result card's text link uses. */
+export function convertItHref(rating: number | null): string {
+  return rating !== null ? `/convert-it?elo=${rating}` : '/convert-it';
+}
+
+/** The first lesson of a skill that is free in full (one-example lessons), if any. */
+function freeLessonOf(skill: LevelSkill): LevelSkill['lessons'][number] | null {
+  return skill.lessons.find((lesson) => isFreeLessonRef(lesson.courseId, lesson.lessonId)) ?? null;
+}
+
+/**
+ * Everything solved: a free-in-full lesson for a technique this test didn't
+ * already show they can do, as long as it fits their level, meaning at most one
+ * tier below their rated tier (or their hardest solved tier with no rating).
+ * "First example free" Premium lessons don't count. The fitting technique closest
+ * to their level wins. Null when none fits, so the card offers Convert It instead
+ * of re-teaching something solved or showing a Premium paywall.
+ */
+export function freeStepAfterSolved(
+  rating: number | null,
+  rows: readonly RatingTestRow[],
+): { level: Level; skill: LevelSkill; lesson: LevelSkill['lessons'][number] } | null {
+  const solvedIds = new Set(rows.filter((row) => row.passed).map((row) => row.skillId));
+  const solvedTiers = rows.filter((row) => row.passed).map((row) => skillById(row.skillId)?.level.id ?? 0);
+  const anchor = rating !== null ? tierForElo(rating) : Math.max(0, ...solvedTiers);
+  if (!anchor) return null;
+  const floor = anchor - 200;
+  for (const entry of [...SKILLS_BY_DIFFICULTY].reverse()) {
+    if (solvedIds.has(entry.skill.id) || entry.level.id < floor) continue;
+    const lesson = freeLessonOf(entry.skill);
+    if (lesson) return { ...entry, lesson };
+  }
+  return null;
+}
+
+/**
+ * The recommended technique and its lesson: the easiest-to-fix measured gap,
+ * or, when everything was solved, a fitting free lesson they haven't shown or
+ * else Convert It. The result card and homepage Up next both read this, so they
+ * always agree. Every published lesson opens at its first example, so diagnosis
+ * always leads directly into treatment.
+ */
+function recommendedLesson(rating: number | null, rows: readonly RatingTestRow[]): { tier: Level | null; skill: LevelSkill | null; href: string; isFree: boolean; action: 'lesson' | 'convert-it' } {
   const ratedTier = rating !== null ? levelById(tierForElo(rating)) : null;
+  if (rows.length > 0 && rows.every((row) => row.passed)) {
+    const step = freeStepAfterSolved(rating, rows);
+    if (!step) return { tier: ratedTier, skill: null, href: convertItHref(rating), isFree: true, action: 'convert-it' };
+    return { tier: step.level, skill: step.skill, href: `/courses/${step.lesson.courseId}/${step.lesson.lessonId}/learn`, isFree: true, action: 'lesson' };
+  }
+  const measuredGap = recommendationOrder(rows).map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0]) ?? null;
   const tier = measuredGap?.level ?? ratedTier;
   const skill = measuredGap?.skill ?? ratedTier?.skills[0] ?? null;
   const lesson = skill?.lessons[0];
   const href = lesson ? `/courses/${lesson.courseId}/${lesson.lessonId}/learn` : journeyPathHref(tier?.id ?? null);
   const isFree = !!lesson;
-  return { tier, skill, href, isFree };
+  return { tier, skill, href, isFree, action: 'lesson' };
 }
 
 /** The reason line for the recommended skill's misses; null when nothing clear (e.g. only given up). */
@@ -148,7 +230,7 @@ export function summarizeRatingTest(params: {
   const rows = ratingTestRows(params.positions, params.results);
   const gapSkills = gapSkillIds(rows);
   const gaps = gapSkills.slice(0, 2).map((id) => skillById(id)?.skill.name ?? id);
-  const { tier, skill, href, isFree } = recommendedLesson(params.rating, gapSkills);
+  const { tier, skill, href, isFree, action } = recommendedLesson(params.rating, rows);
   const correctionIndex = params.results.findIndex((result, index) =>
     !!result && !result.passed && (!skill || params.positions[index]?.skillId === skill.id),
   );
@@ -165,6 +247,7 @@ export function summarizeRatingTest(params: {
     recommendedCourseName: skill?.lessons[0] ? COURSE_NAMES[skill.lessons[0].courseId] ?? skill.lessons[0].courseId : null,
     recommendedHref: href,
     recommendedIsFree: isFree,
+    recommendedAction: action,
     gapNote: gapNoteFor(skill, params.positions, params.results),
     correctionIndex: pickedCorrectionIndex,
     correctionLabel: pickedCorrectionIndex === null ? null : skillById(params.positions[pickedCorrectionIndex]?.skillId)?.skill.name ?? null,

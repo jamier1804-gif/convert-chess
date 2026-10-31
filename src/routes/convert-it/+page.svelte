@@ -20,7 +20,7 @@
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { CONVERT_CONCEPT } from '$lib/endgame/concepts';
   import { gradeMoveQuality } from '$lib/endgame/convertGrading';
-  import { celebratePersonalBest, stopConfetti } from '$lib/confetti';
+  import { celebrateLessonComplete, celebratePersonalBest, stopConfetti } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
@@ -37,9 +37,15 @@
   import { latestEstimate } from '$lib/journey/estimateStore';
   import {
     CONVERT_CONFIGS,
+    CONVERT_LEVELS,
     pickForLevel,
+    pickGentleFirstPosition,
+    isGentleFirstRun,
+    isFirstEverRun,
+    applyRunCounts,
+    type ConvertRunCounts,
+    nextRunLevel,
     startLevel,
-    nextLevel,
     computeConvertRoundScore,
     moveLostWinningAdvantage,
     shouldPlayOpening,
@@ -64,7 +70,11 @@
   let runLevel = startLevel(null);
   let roundLevel = runLevel;
   let runTypes = new Set<ConvertType>();
-  $: upcomingLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
+  // Set once per run at startRun(); only round 1 reads it (see startRound).
+  let firstRoundGentle = false;
+  // No completed run in this browser yet: the whole run stays on the bottom rung (see nextRunLevel).
+  let firstEverRun = false;
+  $: upcomingLevel = nextRunLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted', firstEverRun);
   let recentPoolIds: string[] = [];
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
   // the cp axis with real centipawns but aren't real material — dividing
@@ -252,6 +262,32 @@
   // during normal defender replies, so the UI can say "Black moves first"
   // instead of "Stockfish is defending" (which would be a lie here).
   let awaitingOpeningMove = false;
+  // One hint per round: highlights only the piece to move (not where it
+  // goes), no written explanation. hintPending guards the brief window
+  // while an eval is in flight so a double-click can't ask twice.
+  let hintUsedThisRound = false;
+  let hintPending = false;
+
+  async function useHint() {
+    if (hintUsedThisRound || hintPending || phase !== 'playing' || boardLocked || !roundReady || !stockfish) return;
+    hintPending = true;
+    const fen = engine.getFen();
+    try {
+      let ev = evalCache.get(fen);
+      if (!ev) {
+        cancelPrefetch();
+        ev = await evalPosition(fen, stockfish, { movetimeMs: 400 });
+        if (engine.getFen() !== fen || phase !== 'playing') return;
+        evalCache.set(fen, ev);
+      }
+      if (!ev.uci) return;
+      hintUsedThisRound = true;
+      engine.circleSquare(ev.uci.slice(0, 2));
+      track('convert_it_hint_used', { round: roundIdx + 1 });
+    } finally {
+      hintPending = false;
+    }
+  }
 
   async function resetPanelScroll() {
     await tick();
@@ -305,11 +341,19 @@
     return formatEvalBarCp(cp);
   }
 
-  onMount(async () => {
+  // Null when there's no saved stats or storage is unavailable (private
+  // mode) — isGentleFirstRun treats that the same as "no completed runs".
+  function readConvertItStats(): (ConvertRunCounts & { bestScore?: number }) | null {
     try {
       const raw = localStorage.getItem('convert-it-stats');
-      if (raw) bestScore = JSON.parse(raw).bestScore ?? 0;
-    } catch { /* ignore */ }
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  onMount(async () => {
+    bestScore = readConvertItStats()?.bestScore ?? 0;
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
@@ -418,11 +462,18 @@
 
     roundIdx = 0;
     slipRetryCount = 0;
-    runLevel = startLevel(playerElo());
+    const elo = playerElo();
+    // A new or struggling player's first round is the gentlest the ladder
+    // has (lowest rung, most forgiving position), not the usual adaptive
+    // pick — see pickGentleFirstPosition in startRound.
+    firstRoundGentle = isGentleFirstRun(readConvertItStats(), elo);
+    firstEverRun = isFirstEverRun(readConvertItStats());
+    runLevel = firstRoundGentle ? CONVERT_LEVELS[0] : startLevel(elo);
     runTypes = new Set();
     recentPoolIds = loadRecentPoolIds();
     savedRoundCount = 0;
     runStatStarted = false;
+    runCompletedSaved = false;
     historyPointSaved = false;
     bestRunWasImproved = false;
     roundResults = [];
@@ -445,8 +496,11 @@
 
     // Positions come from the static pools (see convertIt.ts) — already
     // verified offline, no live validation or reroll needed. pickForLevel
-    // only returns null for an empty pool.
-    const picked = pickForLevel(runLevel, pool, new Set(recentPoolIds), runTypes);
+    // only returns null for an empty pool. Round 1 of a gentle first run
+    // gets the single most forgiving position at the rung instead of the
+    // usual adaptive pick.
+    const picked = (roundIdx === 0 && firstRoundGentle && pickGentleFirstPosition(pool, runLevel))
+      || pickForLevel(runLevel, pool, new Set(recentPoolIds), runTypes);
     currentType = picked?.type ?? null;
     if (picked) {
       roundLevel = picked.level;
@@ -534,6 +588,8 @@
     roundHistory = [];
     roundHistoryFens = [engine.getFen()];
     evalCache = new Map();
+    hintUsedThisRound = false;
+    engine.clearShapes();
 
     awaitingOpeningMove = false;
     boardLocked = false;
@@ -690,7 +746,9 @@
     const ply = index - 1;
     const onOriginalLine = ply >= 0 && ply < roundHistory.length && analysisSans[ply] === roundHistory[ply]?.san;
     const annotation = onOriginalLine ? moveAnnotations[ply] : null;
-    engine.setMoveAnnotation(annotation?.origin ?? null, annotation?.dest ?? null, annotation?.quality ?? null);
+    // No "??" (blunder) badge on the player's move: beginner-friendly, no verdicts.
+    const badge = annotation && annotation.quality !== 'blunder' ? annotation : null;
+    engine.setMoveAnnotation(badge?.origin ?? null, badge?.dest ?? null, badge?.quality ?? null);
     const showRecommendation = annotation && ['blunder', 'mistake', 'inaccuracy'].includes(annotation.quality);
     const bestUci = showRecommendation ? annotation.bestUci : null;
     engine.setAutoArrows(bestUci && bestUci.length >= 4
@@ -814,6 +872,7 @@
       return;
     }
 
+    engine.clearShapes();
     const fenBeforeMove = engine.getFen();
     let san = '';
     let promotion: string | undefined;
@@ -1045,6 +1104,13 @@
     if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
+    // The per-round win moment: checkmark + "+1 converted" + streak (see
+    // the ci-reward block below). Confetti respects prefers-reduced-motion
+    // itself (canvas-confetti's disableForReducedMotion, see confetti.ts).
+    if (outcome === 'converted') {
+      celebrateLessonComplete();
+      track('reward_shown', { mode: 'convert-it', combo: feel.combo });
+    }
 
     phase = 'round-end';
     // Any failure gets a free analysis board (see enterAnalysisMode) —
@@ -1092,7 +1158,7 @@
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     // The round's own result, not a practice retry's (those never reach
     // roundResults), moves the next position a rung up or down.
-    runLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
+    runLevel = nextRunLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted', firstEverRun);
     roundIdx += 1;
     phase = 'playing';
     startRound();
@@ -1114,18 +1180,21 @@
   // rounds on a later checkpoint or the normal end-of-run save.
   let savedRoundCount = 0;
   let runStatStarted = false;
+  let runCompletedSaved = false;
   let historyPointSaved = false;
   let bestRunWasImproved = false;
 
   function saveStat(final = false, celebrate = true) {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('convert-it-stats');
-    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, runsCompleted: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
     const newRounds = roundResults.slice(savedRoundCount);
-    if (newRounds.length && !runStatStarted) {
-      st.runsPlayed = (st.runsPlayed ?? 0) + 1;
-      runStatStarted = true;
-    }
+    const startsRun = newRounds.length > 0 && !runStatStarted;
+    // Only a run with every round finished uses up the gentle first run.
+    const completesRun = !runCompletedSaved && roundResults.length >= ROUNDS;
+    applyRunCounts(st, startsRun, completesRun);
+    runStatStarted ||= startsRun;
+    runCompletedSaved ||= completesRun;
     const isBest = totalScore > (st.bestScore ?? 0);
     bestRunWasImproved ||= isBest && totalScore > 0;
     isNewBest = bestRunWasImproved;
@@ -1177,11 +1246,26 @@
     } catch { /* leaderboard submission should never break the game */ }
   }
 
+  // Kind, neutral wording with no chess reasoning (not "why" it slipped or
+  // timed out). The round-end heading already carries the encouragement.
   function outcomeLabel(o: RoundOutcome): string {
     if (o === 'converted') return 'Converted!';
-    if (o === 'blundered') return 'The win slipped away';
+    if (o === 'blundered') return 'So close. Have another go.';
     if (o === 'mated') return 'Checkmated';
-    return 'Out of time';
+    return 'Time’s up. Nice effort.';
+  }
+
+  // Shorter labels for the results table rows.
+  function outcomeShort(o: RoundOutcome): string {
+    if (o === 'converted') return 'Converted';
+    if (o === 'blundered') return 'So close';
+    if (o === 'mated') return 'Checkmated';
+    return 'Time’s up';
+  }
+
+  // Only the checkmated heading needs a kind line under it.
+  function kindMissLine(o: RoundOutcome): string | null {
+    return o === 'mated' ? 'Nearly! Try again.' : null;
   }
 
 
@@ -1317,18 +1401,23 @@
             </div>
             {#if boardLocked}
               <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : 'Maia is defending…'}</div>
+            {:else if !hintUsedThisRound}
+              <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if roundOutcome === 'timeout'}
-            <p class="ci-slip">Still winning, just didn't finish in time.</p>
-          {:else if roundOutcome === 'mated'}
-            <p class="ci-slip">The defender turned it around. Step back through the game to find the moment.</p>
-          {:else if roundOutcome === 'blundered'}
-            <p class="ci-slip">You let the advantage go. See why here.</p>
+          {#if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
+            <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
+          {/if}
+          {#if roundOutcome === 'converted' && !retrying}
+            <div class="ci-reward">
+              <span class="ci-reward-check" aria-hidden="true">✓</span>
+              <span>+1 converted</span>
+              {#if feel.combo >= 2}<span class="ci-reward-streak">{feel.combo} in a row</span>{/if}
+            </div>
           {/if}
           {#if analysisMode}
             <div class="ci-seq-controls">
@@ -1352,7 +1441,7 @@
             {#if roundOutcome === 'converted'}
               <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
             {:else}
-              <p class="ci-round-note">No points: only converted rounds score.</p>
+              <p class="ci-round-note">Points come from converted rounds. You’ll get the next one.</p>
             {/if}
           {/if}
           {#if roundOutcome === 'blundered' && slipFen && timeRemainingSecs > 0}
@@ -1384,6 +1473,8 @@
       primaryLabel="Play again"
       primaryLoading={startingRun}
       retryCount={slipRetryCount}
+      firstRunStorageKey="cc-convert-it-first-run-save-v1"
+      firstRunPromptEvents
       backHref="/practice"
       backLabel="Back to training area"
       insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
@@ -1401,7 +1492,7 @@
               <span class="ci-rr-idx">{i + 1}</span>
               <span class="ci-rr-type">{r.type ? CONVERT_CONFIGS[r.type].label : '—'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome === 'converted'} class:bad={r.outcome !== 'converted'}>
-                {outcomeLabel(r.outcome)}
+                {outcomeShort(r.outcome)}
               </span>
               <span class="ci-rr-score">+{r.score}</span>
             </div>
@@ -1470,11 +1561,23 @@
   .ci-clock-fill.ci-timer-warning { background: #f5c542; }
   .ci-clock-fill.ci-timer-critical { background: #ef4444; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
+  .ci-hint { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 20px; border-radius: 10px; border: 1px solid #fb923c66; background: none; color: #fdba74; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+  .ci-hint:hover:not(:disabled) { background: #fb923c14; }
+  .ci-hint:disabled { opacity: 0.5; cursor: wait; }
 
   .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }
   .ci-outcome.good { color: #44cc44; }
-  .ci-outcome.bad { color: #ef4444; }
+  /* Neutral, not alarm red: a missed round is part of practice. */
+  .ci-outcome.bad { color: #e9e6df; }
   .ci-slip { font-size: 0.8rem; color: #9a978f; text-align: center; margin: 6px 0 0; }
+
+  /* The per-round win moment: a static badge, popping in unless the player
+     asked for less motion. */
+  .ci-reward { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; color: #44cc44; font-weight: 800; font-size: 0.95rem; animation: ci-reward-pop .4s cubic-bezier(.34,1.56,.64,1); }
+  .ci-reward-check { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: rgba(68,204,68,.16); }
+  .ci-reward-streak { padding: 3px 9px; border-radius: 999px; background: rgba(245,197,66,.12); color: #f5c542; font-size: 0.78rem; }
+  @keyframes ci-reward-pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ci-reward { animation: none; } }
 
   .ci-seq-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
   .ci-seq-nav { display: flex; align-items: center; gap: 10px; background: #161614; border: 1px solid #2a2a28; border-radius: 8px; padding: 8px 12px; }
@@ -1498,7 +1601,7 @@
   .ci-rr-idx { color: #666; }
   .ci-rr-type { color: #e8e6df; font-weight: 700; }
   .ci-rr-outcome.good { color: #44cc44; }
-  .ci-rr-outcome.bad { color: #ef4444; }
+  .ci-rr-outcome.bad { color: #b9b4aa; }
   .ci-rr-score { color: #fb923c; font-weight: 800; }
 
   @media (max-width: 900px) {

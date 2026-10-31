@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, ratingTestRows, strongestSolved, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
@@ -11,6 +11,21 @@ describe('tierLabelToNumber', () => {
     expect(tierLabelToNumber('2000+')).toBe(2000);
     expect(tierLabelToNumber('1800')).toBe(1800);
     expect(tierLabelToNumber('')).toBe(0);
+  });
+});
+
+describe('strongestSolved', () => {
+  it('is the hardest-tier technique solved', () => {
+    const rows = ratingTestRows(
+      [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'rook-mate' }],
+      [pass, pass, fail],
+    );
+    expect(strongestSolved(rows)?.name).toBe(skillById('lucena')?.skill.name);
+  });
+
+  it('is null when nothing was solved', () => {
+    const rows = ratingTestRows([{ skillId: 'queen-mate' }], [fail]);
+    expect(strongestSolved(rows)).toBeNull();
   });
 });
 
@@ -65,7 +80,7 @@ describe('summarizeRatingTest', () => {
   it('offers an exact miss from the recommended skill', () => {
     const preferred = summarizeRatingTest({
       positions: [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'lucena' }],
-      results: [fail, fail, fail],
+      results: [pass, fail, fail],
       rating: 1600,
     });
     expect(preferred.recommendedSkill?.id).toBe('lucena');
@@ -125,7 +140,8 @@ describe('summarizeRatingTest', () => {
       rating: 1600,
     });
     expect(summary.gaps).toEqual(['Corresponding Squares', 'The Vancura and Short-Side Defence']);
-    expect(summary.recommendedSkill?.id).toBe('corresponding-squares');
+    // Every round failed, so the lesson is the easiest miss, not the gap label.
+    expect(summary.recommendedSkill?.id).toBe('philidor');
   });
 
   it('breaks a pure tie (one miss each) in favor of the harder 2000+ tier', () => {
@@ -135,6 +151,69 @@ describe('summarizeRatingTest', () => {
       rating: 1600,
     });
     expect(summary.gaps[0]).toBe('The Vancura and Short-Side Defence');
+  });
+});
+
+describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
+  const pick = (skills: string[], results: unknown[], rating: number | null = 1500) =>
+    summarizeRatingTest({ positions: skills.map((skillId) => ({ skillId })), results: results as never, rating });
+
+  it('normal: the single most-missed technique wins regardless of tier', () => {
+    const summary = pick(['queen-mate', 'lucena', 'lucena', 'square'], [fail, fail, fail, pass]);
+    expect(summary.recommendedSkill?.id).toBe('lucena');
+    expect(summary.recommendedHref).toBe(`/courses/${summary.recommendedSkill!.lessons[0].courseId}/${summary.recommendedSkill!.lessons[0].lessonId}/learn`);
+  });
+
+  it('tie: the easiest missed technique wins, not the hardest', () => {
+    const summary = pick(['vancura', 'square', 'queen-mate', 'lucena'], [fail, fail, pass, fail]);
+    expect(summary.recommendedSkill?.id).toBe('square');
+    expect(summary.recommendedTier?.id).toBe(1200);
+    // The "biggest gaps" label keeps its existing harder-first order.
+    expect(summary.gaps[0]).toBe('The Vancura and Short-Side Defence');
+  });
+
+  it('all failed: the easiest missed technique, even if a harder one was missed more', () => {
+    const summary = pick(['lucena', 'lucena', 'rook-mate', 'corresponding-squares'], [fail, fail, fail, fail], 600);
+    expect(summary.recommendedSkill?.id).toBe('rook-mate');
+    expect(summary.recommendedTier?.id).toBe(1000);
+  });
+
+  it('all solved with a fitting free lesson they did not solve: that free-in-full lesson', () => {
+    const summary = pick(['queen-mate', 'rook-mate'], [pass, pass], 1100);
+    expect(summary.recommendedAction).toBe('lesson');
+    expect(summary.recommendedSkill?.id).toBe('ladder-mates');
+    const lesson = summary.recommendedSkill!.lessons.find((l) => summary.recommendedHref === `/courses/${l.courseId}/${l.lessonId}/learn`);
+    expect(lesson).toBeTruthy();
+    expect(isFreeLessonRef(lesson!.courseId, lesson!.lessonId)).toBe(true);
+  });
+
+  it('all solved with no fitting free lesson: the main action is Convert It', () => {
+    // Philidor (the old "next step") is Premium, so it no longer counts.
+    const summary = pick(['queen-mate', 'square', 'lucena'], [pass, pass, pass], 1700);
+    expect(summary.recommendedAction).toBe('convert-it');
+    expect(summary.recommendedSkill).toBeNull();
+    expect(summary.recommendedHref).toBe('/convert-it?elo=1700');
+    expect(summary.recommendedTier?.id).toBe(1800);
+  });
+
+  it('realistic all-solved run reaching queen vs rook: Convert It, never a solved or Premium lesson', () => {
+    const skills = ['ladder-mates', 'rook-mate', 'lucena', 'queen-vs-pawn-draws', 'queen-vs-rook', 'vancura', 'bn-mate', 'bn-mate'];
+    skills.forEach((id) => expect(skillById(id), id).toBeTruthy());
+    const summary = pick(skills, skills.map(() => pass), 2100);
+    expect(summary.recommendedAction).toBe('convert-it');
+    expect(summary.recommendedSkill).toBeNull();
+    expect(summary.recommendedHref).toBe('/convert-it?elo=2100');
+    expect(summary.correctionIndex).toBeNull();
+  });
+
+  it('all solved without a rating: anchors on the hardest solved tier', () => {
+    expect(pick(['queen-mate'], [pass], null).recommendedSkill?.id).toBe('ladder-mates');
+    expect(pick(['lucena'], [pass], null).recommendedAction).toBe('convert-it');
+    expect(pick(['lucena'], [pass], null).recommendedHref).toBe('/convert-it');
+  });
+
+  it('a mixed result is unaffected: still a lesson for the miss', () => {
+    expect(pick(['queen-vs-rook', 'lucena'], [pass, fail], 2100).recommendedAction).toBe('lesson');
   });
 });
 

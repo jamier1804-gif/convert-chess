@@ -22,7 +22,7 @@
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
-  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { strongestSolved, summarizeRatingTest } from '$lib/journey/ratingResult';
   import { skillById } from '$lib/levels';
   import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
   import { GAMES } from '$lib/data/skills';
@@ -152,6 +152,7 @@
   $: recommendedHref = summary.recommendedHref;
   $: gaps = summary.gaps;
   $: breakdown = summary.breakdown;
+  $: strength = strongestSolved(summary.rows);
   // What else is here, counted from the content so it never goes stale.
   const LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
   const GAME_COUNT = GAMES.length;
@@ -242,9 +243,10 @@
           <button class="primary" on:click={() => location.reload()}>Try again</button>
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
-          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
+          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? ratingLabel(rating) : 'Test complete'}</h1>
           <p>{summary.solved} of {summary.total} solved</p>
+          {#if strength}<p class="result-line strength">Strength: <strong>{strength.name}</strong></p>{/if}
           {#if gaps.length}
             <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
           {/if}
@@ -256,7 +258,10 @@
             </div>
           {/if}
           <p class="result-line"><strong>Your free path includes:</strong> a personalised starting lesson, saved Elo and progress across devices. ConvertChess also has {LESSON_COUNT} interactive lessons, Mastery Tests and {GAME_COUNT} arcade games.</p>
-          {#if $currentUser}
+          {#if summary.recommendedAction === 'convert-it'}
+            <p class="challenge-kicker">Ready for a challenge?</p>
+            <button class="primary" on:click={startJourney}>Try Convert&nbsp;It&nbsp;→</button>
+          {:else if $currentUser}
             <button class="primary" on:click={startJourney}>Start {recommendedSkill?.name ?? 'my journey'} →</button>
           {:else}
             <!-- Value before the ask: guests go straight into their free
@@ -326,6 +331,7 @@
   .next-lesson strong { color: #f5f3ee; font-size: 1.05rem; }
   .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
   .save-note { text-align: center; }
+  .challenge-kicker { margin-bottom: -4px; color: #918d85; font-size: .82rem; text-align: center; }
   @media (max-width: 560px) { .wrap { padding:24px 14px 48px; }.card { padding:22px 18px; }.test-facts { grid-template-columns:1fr; }.test-facts span { flex-direction:row; justify-content:center; padding:10px; } }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>

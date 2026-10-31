@@ -249,6 +249,84 @@ export function pickForLevel(
   };
 }
 
+/** The run counters kept in localStorage 'convert-it-stats'. */
+export interface ConvertRunCounts { runsPlayed?: number; runsCompleted?: number }
+
+/**
+ * Runs played to the end (all rounds finished) in this browser. runsPlayed
+ * ticks up after a run's first round, so a run quit early still counts there;
+ * runsCompleted only ticks once the last round is done. Stats saved before
+ * runsCompleted existed fall back to runsPlayed: those runs predate the gentle
+ * first run, so there's nothing to give back.
+ */
+export function completedRuns(stats: ConvertRunCounts | null): number {
+  return stats?.runsCompleted ?? stats?.runsPlayed ?? 0;
+}
+
+/**
+ * Update the counters on a save: `startsRun` the first time this run saves a
+ * round, `completesRun` once (when every round is finished). Pins
+ * runsCompleted first so older stats keep their fallback value.
+ */
+export function applyRunCounts<T extends ConvertRunCounts>(st: T, startsRun: boolean, completesRun: boolean): T {
+  st.runsCompleted = completedRuns(st);
+  if (startsRun) st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+  if (completesRun) st.runsCompleted += 1;
+  return st;
+}
+
+/**
+ * A new or struggling player: no completed Convert It run in this browser
+ * yet (completedRuns is 0), no known Elo, or an Elo below the bottom
+ * rung. Their first round should be the gentlest the ladder has, not
+ * whatever the normal adaptive pick would deal.
+ */
+export function isGentleFirstRun(stats: ConvertRunCounts | null, elo: number | null): boolean {
+  return completedRuns(stats) === 0 || elo === null || elo < CONVERT_LEVELS[0];
+}
+
+/**
+ * The rung for the next round. A browser's very first run (no completed run
+ * yet) stays on the bottom rung, the basic mates (queen, rook, ladder: a
+ * different one each round), instead of climbing to 1400 by round 3. Every
+ * rung above holds pawn and rook endings whose forced mates run to Mate in
+ * 10-25 moves, which is a steep jump on someone's first go. From the second
+ * run the normal one-up/one-down ladder applies.
+ */
+export function nextRunLevel(level: number, converted: boolean, firstRun: boolean): number {
+  return firstRun ? CONVERT_LEVELS[0] : nextLevel(level, converted);
+}
+
+/**
+ * No completed Convert It run in this browser yet (unlike isGentleFirstRun, a
+ * missing Elo alone doesn't count). Quitting part-way doesn't use it up.
+ */
+export function isFirstEverRun(stats: ConvertRunCounts | null): boolean {
+  return completedRuns(stats) === 0;
+}
+
+/**
+ * The single most forgiving position at `level` (the lowest rung by
+ * default): lowest offline-computed difficulty first (see ConvertPoolEntry),
+ * then largest startCp, then most time — ties broken deterministically
+ * (not randomly) so a beginner's very first round is reliably the easiest
+ * the pool has, not a random comfortable-enough one.
+ */
+export function pickGentleFirstPosition(
+  pool: readonly ConvertPoolEntry[],
+  level: number = CONVERT_LEVELS[0],
+): ValidatedConvertPosition | null {
+  const candidates = pool.filter((e) => levelOf(e) === level);
+  if (!candidates.length) return null;
+  const entry = [...candidates].sort((a, b) =>
+    a.difficulty - b.difficulty || (b.startCp ?? 0) - (a.startCp ?? 0) || b.timeLimitSecs - a.timeLimitSecs,
+  )[0];
+  return {
+    id: entry.id, type: entry.type, level, fen: entry.fen, playerColor: 'white', preFen: entry.preFen,
+    startCp: entry.startCp, timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,
+  };
+}
+
 // 50 for converting plus up to 100 for the time left, scaled by the
 // position's level (half at 1000, full at 2000) so converting easy mates
 // fast can't outscore converting hard endings. A 2000 round still tops out

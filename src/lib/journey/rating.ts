@@ -75,7 +75,8 @@ export function ratingLabel(rating: number, format: (n: number) => string = Stri
   return rating >= RATING_TOP_LABEL ? `${format(RATING_TOP_LABEL)}+` : format(rating);
 }
 
-const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
+/** The chance a player of `rating` solves a position of `difficulty`, on the same logistic curve `fitRating` scores against. */
+export const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
 
 /**
  * The prior every rating test is scored against: the middle of the ladder,
@@ -146,6 +147,40 @@ export interface PreviousAnswer { tier: LevelId; passed: boolean }
  * out, so an unstocked tier can't break a test partway through. If nothing
  * passes (say the counts couldn't be read), every testable tier is kept.
  */
+/** The tested tiers and their dealable skills, given which themes are stocked. */
+function tierPool(
+  levels: readonly Level[],
+  available: (theme: PracticeThemeId) => boolean,
+): { tiers: Level[]; dealable: (skill: Level['skills'][number]) => boolean } {
+  const usable = (skill: Level['skills'][number]) => !!skill.examTheme && available(skill.examTheme);
+  const stocked = testableTiers(levels).filter((level) => level.skills.some(usable));
+  const tiers = stocked.length ? stocked : testableTiers(levels);
+  const dealable = stocked.length ? usable : (skill: Level['skills'][number]) => !!skill.examTheme;
+  return { tiers, dealable };
+}
+
+/** The index of the tier whose difficulty is nearest `rating` (earliest on a tie). */
+function nearestTierIndex(rating: number, tiers: readonly Level[]): number {
+  return tiers.reduce(
+    (best, tier, i) => (Math.abs(difficultyOf(tier.id) - rating) < Math.abs(difficultyOf(tiers[best].id) - rating) ? i : best),
+    0,
+  );
+}
+
+/** A skill from `tier` the player has had fewest times in this test, breaking ties with `random`. */
+function fewestUsedSkill(
+  tier: Level,
+  dealable: (skill: Level['skills'][number]) => boolean,
+  usedSkills: readonly string[],
+  random: () => number,
+): Level['skills'][number] {
+  const skills = tier.skills.filter(dealable);
+  const uses = (id: string) => usedSkills.filter((used) => used === id).length;
+  const fewest = Math.min(...skills.map((skill) => uses(skill.id)));
+  const candidates = skills.filter((skill) => uses(skill.id) === fewest);
+  return candidates[Math.floor(random() * candidates.length)] ?? candidates[0];
+}
+
 export function nextTestSlot(
   currentRating: number,
   usedSkills: readonly string[],
@@ -154,12 +189,8 @@ export function nextTestSlot(
   previous?: PreviousAnswer | null,
   available: (theme: PracticeThemeId) => boolean = () => true,
 ): TestSlot {
-  const usable = (skill: Level['skills'][number]) => !!skill.examTheme && available(skill.examTheme);
-  const stocked = testableTiers(levels).filter((level) => level.skills.some(usable));
-  const tiers = stocked.length ? stocked : testableTiers(levels);
-  const dealable = stocked.length ? usable : (skill: Level['skills'][number]) => !!skill.examTheme;
-  const nearest = [...tiers].sort((a, b) => Math.abs(difficultyOf(a.id) - currentRating) - Math.abs(difficultyOf(b.id) - currentRating))[0];
-  let index = tiers.indexOf(nearest);
+  const { tiers, dealable } = tierPool(levels, available);
+  let index = nearestTierIndex(currentRating, tiers);
   const last = previous ? tiers.findIndex((level) => level.id === previous.tier) : -1;
   if (previous && last >= 0) {
     index = previous.passed
@@ -167,12 +198,51 @@ export function nextTestSlot(
       : Math.min(index, Math.max(0, last - 1));
   }
   const tier = tiers[index];
-  const skills = tier.skills.filter(dealable);
-  const uses = (id: string) => usedSkills.filter((used) => used === id).length;
-  const fewest = Math.min(...skills.map((skill) => uses(skill.id)));
-  const candidates = skills.filter((skill) => uses(skill.id) === fewest);
-  const skill = candidates[Math.floor(random() * candidates.length)] ?? candidates[0];
+  const skill = fewestUsedSkill(tier, dealable, usedSkills, random);
   return { tier: tier.id, skillId: skill.id, theme: skill.examTheme! };
+}
+
+/**
+ * How many positions open a rating test before the adaptive staircase takes
+ * over. A guest who passed item 1 (the ladder mate) used to jump straight to
+ * the fit of TEST_PRIOR after one pass, about 1400, so item 2 of a first-ever
+ * test could be a 1400-tier position. Two gentle positions first mean
+ * everyone starts with wins, win or lose the staircase proper.
+ */
+export const WARMUP_ITEMS = 2;
+
+/**
+ * The tier warm-up positions are dealt from: one tier below where
+ * `nextTestSlot` would otherwise start, floored at the lowest testable tier.
+ * A guest (900) is already at the floor; a returning player resuming higher
+ * still gets two positions a notch below their estimate.
+ */
+export function warmupTier(
+  startRating: number,
+  levels: readonly Level[] = LEVELS,
+  available: (theme: PracticeThemeId) => boolean = () => true,
+): LevelId {
+  const { tiers } = tierPool(levels, available);
+  const index = nearestTierIndex(startRating, tiers);
+  return tiers[Math.max(0, index - 1)].id;
+}
+
+/**
+ * A warm-up position: a skill at the fixed `tier`, chosen by the same
+ * fewest-used logic as `nextTestSlot` but without the staircase, so both
+ * warm-up items stay on the same easy tier.
+ */
+export function warmupSlot(
+  tier: LevelId,
+  usedSkills: readonly string[],
+  random: () => number = Math.random,
+  levels: readonly Level[] = LEVELS,
+  available: (theme: PracticeThemeId) => boolean = () => true,
+): TestSlot {
+  const { dealable } = tierPool(levels, available);
+  const level = levels.find((candidate) => candidate.id === tier)!;
+  const skill = fewestUsedSkill(level, dealable, usedSkills, random);
+  return { tier: level.id, skillId: skill.id, theme: skill.examTheme! };
 }
 
 /**
