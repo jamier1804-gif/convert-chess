@@ -382,6 +382,15 @@ export function createTrainerEngine() {
     });
   }
 
+  function circleSquare(square: string) {
+    if (!cg) return;
+    cg.set({
+      drawable: {
+        shapes: [{ orig: square as Key, brush: 'green' }]
+      }
+    });
+  }
+
   function turn() {
     return game.turn() === 'w' ? 'white' : 'black';
   }
@@ -539,6 +548,7 @@ export function createTrainerEngine() {
     cancelPremove,
     clearShapes,
     drawArrow,
+    circleSquare,
     resolveStepMove,
     playStep,
     tryUserMove,

@@ -257,8 +257,8 @@
   // during normal defender replies, so the UI can say "Black moves first"
   // instead of "Stockfish is defending" (which would be a lie here).
   let awaitingOpeningMove = false;
-  // One hint per round: highlights the engine's best move's from/to
-  // squares, no written explanation. hintPending guards the brief window
+  // One hint per round: highlights only the piece to move (not where it
+  // goes), no written explanation. hintPending guards the brief window
   // while an eval is in flight so a double-click can't ask twice.
   let hintUsedThisRound = false;
   let hintPending = false;
@@ -277,7 +277,7 @@
       }
       if (!ev.uci) return;
       hintUsedThisRound = true;
-      engine.drawArrow(ev.uci.slice(0, 2), ev.uci.slice(2, 4));
+      engine.circleSquare(ev.uci.slice(0, 2));
       track('convert_it_hint_used', { round: roundIdx + 1 });
     } finally {
       hintPending = false;
