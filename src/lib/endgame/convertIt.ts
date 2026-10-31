@@ -249,6 +249,38 @@ export function pickForLevel(
   };
 }
 
+/**
+ * A new or struggling player: no completed Convert It run in this browser
+ * yet (stats.runsPlayed falsy), no known Elo, or an Elo below the bottom
+ * rung. Their first round should be the gentlest the ladder has, not
+ * whatever the normal adaptive pick would deal.
+ */
+export function isGentleFirstRun(stats: { runsPlayed?: number } | null, elo: number | null): boolean {
+  return !stats?.runsPlayed || elo === null || elo < CONVERT_LEVELS[0];
+}
+
+/**
+ * The single most forgiving position at `level` (the lowest rung by
+ * default): lowest offline-computed difficulty first (see ConvertPoolEntry),
+ * then largest startCp, then most time — ties broken deterministically
+ * (not randomly) so a beginner's very first round is reliably the easiest
+ * the pool has, not a random comfortable-enough one.
+ */
+export function pickGentleFirstPosition(
+  pool: readonly ConvertPoolEntry[],
+  level: number = CONVERT_LEVELS[0],
+): ValidatedConvertPosition | null {
+  const candidates = pool.filter((e) => levelOf(e) === level);
+  if (!candidates.length) return null;
+  const entry = [...candidates].sort((a, b) =>
+    a.difficulty - b.difficulty || (b.startCp ?? 0) - (a.startCp ?? 0) || b.timeLimitSecs - a.timeLimitSecs,
+  )[0];
+  return {
+    id: entry.id, type: entry.type, level, fen: entry.fen, playerColor: 'white', preFen: entry.preFen,
+    startCp: entry.startCp, timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,
+  };
+}
+
 // 50 for converting plus up to 100 for the time left, scaled by the
 // position's level (half at 1000, full at 2000) so converting easy mates
 // fast can't outscore converting hard endings. A 2000 round still tops out
