@@ -75,7 +75,8 @@ export function ratingLabel(rating: number, format: (n: number) => string = Stri
   return rating >= RATING_TOP_LABEL ? `${format(RATING_TOP_LABEL)}+` : format(rating);
 }
 
-const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
+/** The chance a player of `rating` solves a position of `difficulty`, on the same logistic curve `fitRating` scores against. */
+export const solveChance = (rating: number, difficulty: number) => 1 / (1 + 10 ** ((difficulty - rating) / LOGISTIC_SCALE));
 
 /**
  * The prior every rating test is scored against: the middle of the ladder,
