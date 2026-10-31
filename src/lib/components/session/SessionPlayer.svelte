@@ -883,7 +883,8 @@
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}
   .small{font-size:.82rem;color:#7f7b74!important}
   .message.failed{border-color:#6b2d2d;background:#211515;animation:shake .32s ease}
-  .rating-test .message.failed{border-color:rgba(239,68,68,.38);background:linear-gradient(145deg,rgba(83,28,28,.28),#1b1917);animation:none}
+  /* Neutral, not alarm red: a miss here is a kind "try again", not a warning. */
+  .rating-test .message.failed{border-color:#343a31;background:linear-gradient(145deg,rgba(31,35,29,.98),rgba(24,25,22,.96));animation:none}
   .message.success{border-color:#2d6b3d;background:#122018;animation:pop .28s ease}
   .rating-check-pop{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;margin-right:.3em;border-radius:50%;background:rgba(98,219,132,.16);transform:scale(1);vertical-align:-.28em;animation:check-pop .4s cubic-bezier(.34,1.56,.64,1)}
   @keyframes check-pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
