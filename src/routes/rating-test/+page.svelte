@@ -259,7 +259,8 @@
           {/if}
           <p class="result-line"><strong>Your free path includes:</strong> a personalised starting lesson, saved Elo and progress across devices. ConvertChess also has {LESSON_COUNT} interactive lessons, Mastery Tests and {GAME_COUNT} arcade games.</p>
           {#if summary.recommendedAction === 'convert-it'}
-            <button class="primary" on:click={startJourney}>Ready for a challenge? Try Convert&nbsp;It&nbsp;→</button>
+            <p class="challenge-kicker">Ready for a challenge?</p>
+            <button class="primary" on:click={startJourney}>Try Convert&nbsp;It&nbsp;→</button>
           {:else if $currentUser}
             <button class="primary" on:click={startJourney}>Start {recommendedSkill?.name ?? 'my journey'} →</button>
           {:else}
@@ -330,6 +331,7 @@
   .next-lesson strong { color: #f5f3ee; font-size: 1.05rem; }
   .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
   .save-note { text-align: center; }
+  .challenge-kicker { margin-bottom: -4px; color: #918d85; font-size: .82rem; text-align: center; }
   @media (max-width: 560px) { .wrap { padding:24px 14px 48px; }.card { padding:22px 18px; }.test-facts { grid-template-columns:1fr; }.test-facts span { flex-direction:row; justify-content:center; padding:10px; } }
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>

@@ -165,7 +165,8 @@
 
   <!-- The existing "learn next" line, right above the one button. -->
   {#if mainAction === 'convert-it'}
-    <a class="primary" href={convertItHref(rating)} on:click={convertItMainClick}>Ready for a challenge? Try Convert&nbsp;It&nbsp;→</a>
+    <p class="next-line challenge-kicker">Ready for a challenge?</p>
+    <a class="primary" href={convertItHref(rating)} on:click={convertItMainClick}>Try Convert&nbsp;It&nbsp;→</a>
   {:else}
     {#if lessonHref}<p class="next-line">Learn next: <strong>{lessonTitle}</strong></p>{/if}
     {#if lessonHref}
@@ -213,6 +214,7 @@
   .strength strong { color: #62db84; }
   .next-line { color: #9f9b93; font-size: .82rem; }
   .next-line strong { color: #eeeae3; }
+  .challenge-kicker { text-align: center; }
   .share-status { min-height: 0; margin-top: -8px; color: #8f8b84; font-size: .72rem; text-align: center; }
   .results { border: 1px solid #343630; border-radius: 12px; background: rgba(35,34,29,.82); overflow: hidden; transition:border-color .18s,background .18s;}
   .results:hover{border-color:#464a41;background:#25251f}
