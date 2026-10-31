@@ -260,6 +260,23 @@ export function isGentleFirstRun(stats: { runsPlayed?: number } | null, elo: num
 }
 
 /**
+ * The rung for the next round. A browser's very first run (no completed run
+ * yet) stays on the bottom rung, the basic mates (queen, rook, ladder: a
+ * different one each round), instead of climbing to 1400 by round 3. Every
+ * rung above holds pawn and rook endings whose forced mates run to Mate in
+ * 10-25 moves, which is a steep jump on someone's first go. From the second
+ * run the normal one-up/one-down ladder applies.
+ */
+export function nextRunLevel(level: number, converted: boolean, firstRun: boolean): number {
+  return firstRun ? CONVERT_LEVELS[0] : nextLevel(level, converted);
+}
+
+/** No completed Convert It run in this browser yet (unlike isGentleFirstRun, a missing Elo alone doesn't count). */
+export function isFirstEverRun(stats: { runsPlayed?: number } | null): boolean {
+  return !stats?.runsPlayed;
+}
+
+/**
  * The single most forgiving position at `level` (the lowest rung by
  * default): lowest offline-computed difficulty first (see ConvertPoolEntry),
  * then largest startCp, then most time — ties broken deterministically

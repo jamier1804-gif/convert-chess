@@ -41,8 +41,9 @@
     pickForLevel,
     pickGentleFirstPosition,
     isGentleFirstRun,
+    isFirstEverRun,
+    nextRunLevel,
     startLevel,
-    nextLevel,
     computeConvertRoundScore,
     moveLostWinningAdvantage,
     shouldPlayOpening,
@@ -69,7 +70,9 @@
   let runTypes = new Set<ConvertType>();
   // Set once per run at startRun(); only round 1 reads it (see startRound).
   let firstRoundGentle = false;
-  $: upcomingLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
+  // No completed run in this browser yet: the whole run stays on the bottom rung (see nextRunLevel).
+  let firstEverRun = false;
+  $: upcomingLevel = nextRunLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted', firstEverRun);
   let recentPoolIds: string[] = [];
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
   // the cp axis with real centipawns but aren't real material — dividing
@@ -462,6 +465,7 @@
     // has (lowest rung, most forgiving position), not the usual adaptive
     // pick — see pickGentleFirstPosition in startRound.
     firstRoundGentle = isGentleFirstRun(readConvertItStats(), elo);
+    firstEverRun = isFirstEverRun(readConvertItStats());
     runLevel = firstRoundGentle ? CONVERT_LEVELS[0] : startLevel(elo);
     runTypes = new Set();
     recentPoolIds = loadRecentPoolIds();
@@ -1151,7 +1155,7 @@
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     // The round's own result, not a practice retry's (those never reach
     // roundResults), moves the next position a rung up or down.
-    runLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
+    runLevel = nextRunLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted', firstEverRun);
     roundIdx += 1;
     phase = 'playing';
     startRound();

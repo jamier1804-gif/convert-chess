@@ -11,6 +11,8 @@ import {
   pickForLevel,
   pickGentleFirstPosition,
   isGentleFirstRun,
+  isFirstEverRun,
+  nextRunLevel,
   startLevel,
   nextLevel,
   levelOf,
@@ -299,5 +301,26 @@ describe('static/convert-it-levels.json (the level positions)', () => {
   it('ids are unique across both files (the server looks rounds up by id)', () => {
     const ids = all.map((e) => e.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('nextRunLevel (gentle first run)', () => {
+  it('a first-ever run stays on the bottom rung however the rounds go', () => {
+    expect(nextRunLevel(1000, true, true)).toBe(1000);
+    expect(nextRunLevel(1000, false, true)).toBe(1000);
+    // Two conversions in a row would otherwise reach 1400 by round 3.
+    expect(nextRunLevel(nextRunLevel(1000, true, true), true, true)).toBe(1000);
+  });
+
+  it('later runs use the normal one-up/one-down ladder', () => {
+    expect(nextRunLevel(1000, true, false)).toBe(nextLevel(1000, true));
+    expect(nextRunLevel(nextRunLevel(1000, true, false), true, false)).toBe(1400);
+    expect(nextRunLevel(1400, false, false)).toBe(1200);
+  });
+
+  it('isFirstEverRun only looks at completed runs, not a missing Elo', () => {
+    expect(isFirstEverRun(null)).toBe(true);
+    expect(isFirstEverRun({ runsPlayed: 0 })).toBe(true);
+    expect(isFirstEverRun({ runsPlayed: 1 })).toBe(false);
   });
 });
