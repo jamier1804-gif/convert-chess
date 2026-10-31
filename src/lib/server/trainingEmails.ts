@@ -36,8 +36,11 @@ export function isWelcomeDue(createdAt: string, now: Date = new Date()): boolean
 }
 
 /**
- * One nudge, 3-7 days after sign-up, only if the account hasn't synced any
- * progress since its first day (i.e. they never came back).
+ * The one practice reminder the sign-up notice promises. Normally 20-48
+ * hours after sign-up, while they're still warm, unless they've been on the
+ * site in the last 12 hours. Anyone active then who still never came back
+ * after their first day gets it 3-7 days in instead. One dedupe key covers
+ * both windows, so it's never more than one.
  */
 export function isComeBackDue(
   input: { createdAt: string; lastActiveAt: string | null },
@@ -46,8 +49,11 @@ export function isComeBackDue(
   const created = Date.parse(input.createdAt);
   if (!Number.isFinite(created) || created < Date.parse(TRAINING_EMAIL_NOTICE_AT)) return false;
   const age = now.getTime() - created;
-  if (age < 3 * DAY || age > 7 * DAY) return false;
   const lastActive = input.lastActiveAt ? Date.parse(input.lastActiveAt) : NaN;
+  if (age >= 20 * HOUR && age <= 48 * HOUR) {
+    return !Number.isFinite(lastActive) || now.getTime() - lastActive >= 12 * HOUR;
+  }
+  if (age < 3 * DAY || age > 7 * DAY) return false;
   return !Number.isFinite(lastActive) || lastActive < created + DAY;
 }
 

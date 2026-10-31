@@ -10,6 +10,8 @@ import { SITE_URL } from '$lib/siteUrl';
 import { FREE_RUNS_COPY } from '$lib/limits';
 import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
 import { nextStepForCategory } from '$lib/arcade/sobOnboarding';
+import { ratingLabel } from '$lib/journey/rating';
+import { startLevel } from '$lib/endgame/convertIt';
 
 export interface EmailContent {
   subject: string;
@@ -120,7 +122,56 @@ function unsubscribeFooter(url: string): string {
        </td></tr>`;
 }
 
-export function welcomeEmail(input: { category: EndgameCategory | null; unsubscribeUrl: string }): EmailContent {
+/** What a player's latest finished rating test says (see summarizeRatingTest). */
+export interface EmailTest {
+  rating: number;
+  /** The recommended skill's name and its lesson's site-relative link. */
+  skillName: string | null;
+  lessonHref: string | null;
+}
+
+/** Site link tagged so a return from an email shows up in the funnel. */
+function emailLink(href: string, campaign: string): string {
+  return `${SITE_URL}${href}${href.includes('?') ? '&' : '?'}utm_source=email&utm_medium=email&utm_campaign=${campaign}`;
+}
+
+// Below 1000 the player missed basic mates: the lesson is the next step,
+// not Convert It (the same split as the rating test's result screen).
+const isBeginner = (test: EmailTest) => test.rating < 1000;
+
+function welcomeFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent {
+  const rating = ratingLabel(test.rating);
+  const lessonUrl = test.lessonHref && test.skillName ? emailLink(test.lessonHref, 'welcome') : null;
+  const convertUrl = emailLink(`/convert-it?elo=${test.rating}`, 'welcome');
+  const intro = isBeginner(test) && lessonUrl
+    ? `Your rating test put you at ${rating}, and that's your starting line. First step: ${test.skillName}. The lesson takes about five minutes, move by move.`
+    : lessonUrl
+      ? `Your rating test put you at ${rating}. Biggest gap: ${test.skillName}, and its lesson takes about five minutes. Then put it to work in Convert It: three won positions at your level, against Maia, a human-like AI.`
+      : `Your rating test put you at ${rating}. Put it to work in Convert It: three won positions at your level, against Maia, a human-like AI.`;
+  const primary = lessonUrl ? { label: 'Start the lesson', url: lessonUrl } : { label: 'Play Convert It at your level', url: convertUrl };
+  const secondary = lessonUrl && !isBeginner(test) ? { label: 'Or play Convert It at your level →', url: convertUrl } : null;
+  return {
+    subject: `Your endgame Elo: ${rating}`,
+    text: `Thanks for signing up to ConvertChess.
+
+${intro}
+
+${primary.label}: ${primary.url}${secondary ? `\n${secondary.label.replace(' →', '')}: ${secondary.url}` : ''}
+
+You're getting this because you created a ConvertChess account. Unsubscribe: ${unsubscribeUrl}`,
+    html: wrap(
+      intro,
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your endgame Elo: ${rating}</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${intro}</td></tr>
+       <tr><td style="padding-bottom:${secondary ? 12 : 20}px;">${button(primary.label, primary.url)}</td></tr>
+       ${secondary ? `<tr><td style="padding-bottom:16px;"><a href="${secondary.url}" style="color:#c8d8a0;font-size:0.9rem;">${secondary.label}</a></td></tr>` : ''}
+       ${unsubscribeFooter(unsubscribeUrl)}`,
+    ),
+  };
+}
+
+export function welcomeEmail(input: { category: EndgameCategory | null; unsubscribeUrl: string; test?: EmailTest | null }): EmailContent {
+  if (input.test) return welcomeFromTest(input.test, input.unsubscribeUrl);
   const lesson = nextStepForCategory(input.category ?? 'pawn');
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const weak = input.category ? CATEGORY_LABEL[input.category].toLowerCase() : null;
@@ -150,7 +201,39 @@ You're getting this because you created a ConvertChess account. Unsubscribe: ${i
   };
 }
 
-export function comeBackEmail(input: { category: EndgameCategory | null; unsubscribeUrl: string }): EmailContent {
+function reminderFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent {
+  const rating = ratingLabel(test.rating);
+  const lessonUrl = test.lessonHref && test.skillName ? emailLink(test.lessonHref, 'reminder') : null;
+  const beginner = isBeginner(test) && lessonUrl;
+  const level = startLevel(test.rating);
+  const subject = beginner ? `Your next step: ${test.skillName}` : `Three positions at the ${level} level`;
+  const body = beginner
+    ? `Your rating test put you at ${rating}. The quickest way up is ${test.skillName}: one short lesson, move by move, about five minutes.`
+    : `Your rating test put you at ${rating}, so Convert It starts you at the ${level} level: three won positions against Maia, a human-like AI. Convert one and the next gets harder. About five minutes.`;
+  const primary = beginner
+    ? { label: 'Start the lesson', url: lessonUrl! }
+    : { label: 'Play your three positions', url: emailLink(`/convert-it?elo=${test.rating}`, 'reminder') };
+  const secondary = !beginner && lessonUrl ? { label: 'Or start with the lesson on your biggest gap →', url: lessonUrl } : null;
+  return {
+    subject,
+    text: `${body}
+
+${primary.label}: ${primary.url}${secondary ? `\n${secondary.label.replace(' →', '')}: ${secondary.url}` : ''}
+
+You're getting this because you created a ConvertChess account. Unsubscribe: ${unsubscribeUrl}`,
+    html: wrap(
+      body,
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">${subject}</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
+       <tr><td style="padding-bottom:${secondary ? 12 : 20}px;">${button(primary.label, primary.url)}</td></tr>
+       ${secondary ? `<tr><td style="padding-bottom:16px;"><a href="${secondary.url}" style="color:#c8d8a0;font-size:0.9rem;">${secondary.label}</a></td></tr>` : ''}
+       ${unsubscribeFooter(unsubscribeUrl)}`,
+    ),
+  };
+}
+
+export function comeBackEmail(input: { category: EndgameCategory | null; unsubscribeUrl: string; test?: EmailTest | null }): EmailContent {
+  if (input.test) return reminderFromTest(input.test, input.unsubscribeUrl);
   const lesson = nextStepForCategory(input.category ?? 'pawn');
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const playUrl = `${SITE_URL}/safe-or-blunder`;

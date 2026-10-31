@@ -26,6 +26,7 @@ import {
   welcomeEmail,
   comeBackEmail,
   retestEmail,
+  type EmailTest,
 } from './emailTemplates';
 import {
   TRAINING_EMAIL_NOTICE_AT,
@@ -39,6 +40,8 @@ import {
   welcomeDedupeKey,
 } from './trainingEmails';
 import type { EndgameCategory } from '$lib/endgame/categories';
+import type { ExamPositionResult } from '$lib/exam';
+import { summarizeRatingTest } from '$lib/journey/ratingResult';
 
 const supabase: SupabaseClient = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -275,6 +278,29 @@ async function progressFor(userId: string): Promise<{ category: EndgameCategory 
   return { category: weakestCategory(stats?.['sob-stats']), updatedAt: data?.updated_at ?? null };
 }
 
+/**
+ * The player's latest finished rating test, as the emails use it: rating
+ * plus the same recommended lesson the result screen shows. The lesson link
+ * carries ?result= like the result screen's, so it opens even when the
+ * lesson is Premium. Null if they haven't finished one.
+ */
+async function latestTestFor(userId: string): Promise<EmailTest | null> {
+  const { data } = await supabase.from('level_exams').select('id, score, positions, results')
+    .eq('kind', 'rating').eq('user_id', userId).not('finished_at', 'is', null)
+    .order('finished_at', { ascending: false }).limit(1).maybeSingle();
+  if (!data || typeof data.score !== 'number') return null;
+  const positions = (data.positions ?? []) as { skillId: string }[];
+  const stored = (data.results ?? {}) as Record<string, ExamPositionResult>;
+  const summary = summarizeRatingTest({ positions, results: positions.map((_, i) => stored[String(i)] ?? null), rating: data.score });
+  const skillName = summary.recommendedSkill?.name ?? null;
+  const href = skillName ? summary.recommendedHref : null;
+  return {
+    rating: data.score,
+    skillName,
+    lessonHref: href ? `${href}${href.includes('?') ? '&' : '?'}result=${encodeURIComponent(data.id)}` : null,
+  };
+}
+
 async function sendTrainingEmail(input: {
   userId: string;
   email: string;
@@ -309,9 +335,10 @@ export async function runWelcomeScan(now: Date = new Date()): Promise<ScanResult
   for (const u of users) {
     if (!isWelcomeDue(u.created_at, now)) { skipped++; continue; }
     const { category } = await progressFor(u.id);
+    const test = await latestTestFor(u.id);
     const ok = await sendTrainingEmail({
       userId: u.id, email: u.email, kind: 'training_welcome', dedupeKey: welcomeDedupeKey(u.id),
-      build: welcomeEmail, category,
+      build: (args) => welcomeEmail({ ...args, test }), category,
     });
     if (ok) sent++; else skipped++;
   }
@@ -327,9 +354,10 @@ export async function runComeBackScan(now: Date = new Date()): Promise<ScanResul
     if (!isComeBackDue({ createdAt: u.created_at, lastActiveAt: updatedAt }, now)) { skipped++; continue; }
     const { data: profile } = await supabase.from('profiles').select('tier').eq('user_id', u.id).maybeSingle();
     if (profile?.tier === 'premium') { skipped++; continue; }
+    const test = await latestTestFor(u.id);
     const ok = await sendTrainingEmail({
       userId: u.id, email: u.email, kind: 'training_come_back', dedupeKey: comeBackDedupeKey(u.id),
-      build: comeBackEmail, category,
+      build: (args) => comeBackEmail({ ...args, test }), category,
     });
     if (ok) sent++; else skipped++;
   }

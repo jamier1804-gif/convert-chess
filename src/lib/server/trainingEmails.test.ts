@@ -28,8 +28,15 @@ describe('training email windows', () => {
     expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: null }, at(4 * 24))).toBe(true);
     expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: at(2).toISOString() }, at(4 * 24))).toBe(true);
     expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: at(30).toISOString() }, at(4 * 24))).toBe(false);
-    expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: null }, at(2 * 24))).toBe(false);
+    expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: null }, at(60))).toBe(false);
     expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: null }, at(8 * 24))).toBe(false);
+  });
+
+  it('sends the one reminder on day 1 instead, unless they were on the site in the last 12 hours', () => {
+    expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: null }, at(24))).toBe(true);
+    expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: at(1).toISOString() }, at(30))).toBe(true);
+    expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: at(25).toISOString() }, at(30))).toBe(false);
+    expect(isComeBackDue({ createdAt: CREATED, lastActiveAt: null }, at(10))).toBe(false); // too soon
   });
 });
 
@@ -88,5 +95,39 @@ describe('retest reminder', () => {
     expect(email.text).toContain('about 1440');
     expect(email.text).toContain('/rating-test?utm_source=email');
     expect(email.html).toContain('https://x/unsub');
+  });
+});
+
+describe('emails built from the rating test', () => {
+  const unsub = 'https://x/unsub';
+  const test = { rating: 1240, skillName: 'Passed Pawns', lessonHref: '/courses/pawn-endgame-fundamentals/promoting-passed-pawn-1/learn?result=e1' };
+  const beginner = { rating: 640, skillName: 'The Ladder Mate', lessonHref: '/courses/basic-checkmates/two-rook-ladder/learn?result=e2' };
+
+  it('welcome leads with their rating and gap, then Convert It at their level', () => {
+    const email = welcomeEmail({ category: null, unsubscribeUrl: unsub, test });
+    expect(email.subject).toBe('Your endgame Elo: 1240');
+    expect(email.text).toContain('Biggest gap: Passed Pawns');
+    expect(email.html).toContain('/courses/pawn-endgame-fundamentals/promoting-passed-pawn-1/learn?result=e1&amp;utm_source=email'.replace('&amp;', '&'));
+    expect(email.html).toContain('/convert-it?elo=1240&utm_source=email');
+  });
+
+  it('sends beginners to the lesson only', () => {
+    for (const email of [welcomeEmail({ category: null, unsubscribeUrl: unsub, test: beginner }), comeBackEmail({ category: null, unsubscribeUrl: unsub, test: beginner })]) {
+      expect(email.html).toContain('two-rook-ladder');
+      expect(email.html).not.toContain('/convert-it');
+    }
+  });
+
+  it('reminder offers three positions at their Convert It level', () => {
+    const email = comeBackEmail({ category: null, unsubscribeUrl: unsub, test });
+    expect(email.subject).toBe('Three positions at the 1200 level');
+    expect(email.html).toContain('/convert-it?elo=1240&utm_source=email&utm_medium=email&utm_campaign=reminder');
+  });
+
+  it('always carries the unsubscribe link', () => {
+    for (const email of [welcomeEmail({ category: null, unsubscribeUrl: unsub, test }), comeBackEmail({ category: null, unsubscribeUrl: unsub, test }), comeBackEmail({ category: null, unsubscribeUrl: unsub, test: beginner })]) {
+      expect(email.text).toContain(unsub);
+      expect(email.html).toContain(unsub);
+    }
   });
 });
