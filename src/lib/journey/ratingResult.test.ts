@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
 import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, ratingTestRows, strongestSolved, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
-import { levelById, skillById } from '$lib/levels';
+import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
 const fail: ExamPositionResult = { passed: false, reason: 'move_cap', userMoves: 12 };
@@ -178,15 +178,42 @@ describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
     expect(summary.recommendedTier?.id).toBe(1000);
   });
 
-  it('all solved: the next technique up from the hardest one solved, never one already shown', () => {
-    const summary = pick(['queen-mate', 'square', 'lucena'], [pass, pass, pass], 1700);
-    expect(summary.recommendedSkill?.id).toBe('philidor');
-    expect(['queen-mate', 'square', 'lucena']).not.toContain(summary.recommendedSkill?.id);
+  it('all solved with a fitting free lesson they did not solve: that free-in-full lesson', () => {
+    const summary = pick(['queen-mate', 'rook-mate'], [pass, pass], 1100);
+    expect(summary.recommendedAction).toBe('lesson');
+    expect(summary.recommendedSkill?.id).toBe('ladder-mates');
+    const lesson = summary.recommendedSkill!.lessons.find((l) => summary.recommendedHref === `/courses/${l.courseId}/${l.lessonId}/learn`);
+    expect(lesson).toBeTruthy();
+    expect(isFreeLessonRef(lesson!.courseId, lesson!.lessonId)).toBe(true);
   });
 
-  it('all solved at the very top: falls back to the rated tier default', () => {
-    const summary = pick(['queen-vs-rook'], [pass], 2100);
-    expect(summary.recommendedSkill?.id).toBe(levelById(2000)!.skills[0].id);
+  it('all solved with no fitting free lesson: the main action is Convert It', () => {
+    // Philidor (the old "next step") is Premium, so it no longer counts.
+    const summary = pick(['queen-mate', 'square', 'lucena'], [pass, pass, pass], 1700);
+    expect(summary.recommendedAction).toBe('convert-it');
+    expect(summary.recommendedSkill).toBeNull();
+    expect(summary.recommendedHref).toBe('/convert-it?elo=1700');
+    expect(summary.recommendedTier?.id).toBe(1800);
+  });
+
+  it('realistic all-solved run reaching queen vs rook: Convert It, never a solved or Premium lesson', () => {
+    const skills = ['ladder-mates', 'rook-mate', 'lucena', 'queen-vs-pawn-draws', 'queen-vs-rook', 'vancura', 'bn-mate', 'bn-mate'];
+    skills.forEach((id) => expect(skillById(id), id).toBeTruthy());
+    const summary = pick(skills, skills.map(() => pass), 2100);
+    expect(summary.recommendedAction).toBe('convert-it');
+    expect(summary.recommendedSkill).toBeNull();
+    expect(summary.recommendedHref).toBe('/convert-it?elo=2100');
+    expect(summary.correctionIndex).toBeNull();
+  });
+
+  it('all solved without a rating: anchors on the hardest solved tier', () => {
+    expect(pick(['queen-mate'], [pass], null).recommendedSkill?.id).toBe('ladder-mates');
+    expect(pick(['lucena'], [pass], null).recommendedAction).toBe('convert-it');
+    expect(pick(['lucena'], [pass], null).recommendedHref).toBe('/convert-it');
+  });
+
+  it('a mixed result is unaffected: still a lesson for the miss', () => {
+    expect(pick(['queen-vs-rook', 'lucena'], [pass, fail], 2100).recommendedAction).toBe('lesson');
   });
 });
 

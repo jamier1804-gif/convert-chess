@@ -258,7 +258,9 @@
             </div>
           {/if}
           <p class="result-line"><strong>Your free path includes:</strong> a personalised starting lesson, saved Elo and progress across devices. ConvertChess also has {LESSON_COUNT} interactive lessons, Mastery Tests and {GAME_COUNT} arcade games.</p>
-          {#if $currentUser}
+          {#if summary.recommendedAction === 'convert-it'}
+            <button class="primary" on:click={startJourney}>Ready for a challenge? Try Convert It&nbsp;→</button>
+          {:else if $currentUser}
             <button class="primary" on:click={startJourney}>Start {recommendedSkill?.name ?? 'my journey'} →</button>
           {:else}
             <!-- Value before the ask: guests go straight into their free

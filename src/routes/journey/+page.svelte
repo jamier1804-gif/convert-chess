@@ -214,7 +214,7 @@
   // The result id is only a reference. The lesson API verifies exam ownership,
   // completion and that this exact skill was missed before serving a normally
   // Premium lesson as the visitor's one personalized sample.
-  $: resultLessonHref = resultSummary && resultExamId
+  $: resultLessonHref = resultSummary && resultExamId && resultSummary.recommendedAction === 'lesson'
     ? `${resultSummary.recommendedHref}${resultSummary.recommendedHref.includes('?') ? '&' : '?'}result=${encodeURIComponent(resultExamId)}&from=rating_result`
     : resultSummary?.recommendedHref ?? '/?path=1';
   $: if (showResultCard && resultSummary && !resultCardTracked) {
@@ -225,7 +225,10 @@
     track('result_card_shown', { challenge, rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
     countStep('result_card_shown');
   }
-  $: upNext = resultSummary
+  // Everything solved and no free lesson fits: Up next matches the card's Convert It button.
+  $: upNext = resultSummary?.recommendedAction === 'convert-it'
+    ? { title: 'Convert It', level: 'Ready for a challenge', href: resultSummary.recommendedHref, boss: false, review: false }
+    : resultSummary
     ? { title: resultSummary.recommendedSkill?.name ?? 'Continue', level: `${resultSummary.recommendedTier?.label ?? ''} Elo`, href: resultLessonHref, boss: false, review: false }
     : describeNext(journey);
   async function loadResult(examId: string) {
@@ -449,6 +452,7 @@
     {challenge}
     lessonHref={resultSummary ? resultLessonHref : null}
     lessonName={resultSummary?.recommendedSkill?.name ?? null}
+    mainAction={resultSummary?.recommendedAction ?? 'lesson'}
   />
 {/if}
 

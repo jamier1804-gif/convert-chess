@@ -8,7 +8,7 @@
   import { lockBodyScroll } from '$lib/scrollLock';
   import { ratingLabel } from '$lib/journey/rating';
   import { resultCardBlob, resultShareUrl, shareResultText } from '$lib/journey/resultShare';
-  import { strongestSolved, type RatingTestRow } from '$lib/journey/ratingResult';
+  import { convertItHref, strongestSolved, type RatingTestRow } from '$lib/journey/ratingResult';
   import { challengeVerdict } from '$lib/journey/challenge';
   import { percentileBeaten, versusAverage, type CommunityStats } from '$lib/journey/community';
   import { track } from '$lib/analytics';
@@ -27,6 +27,11 @@
   /** The lesson this result recommends, and its skill's name. */
   export let lessonHref: string | null = null;
   export let lessonName: string | null = null;
+  /**
+   * 'convert-it' when everything was solved and no free lesson fits: the one
+   * main button becomes Convert It and the text link below is hidden.
+   */
+  export let mainAction: 'lesson' | 'convert-it' = 'lesson';
   // "The Ladder Mate" reads as "the Ladder Mate" mid-sentence.
   $: lessonTitle = lessonName?.replace(/^the\s+/i, '') ?? 'basic checkmates';
   $: duel = rating !== null && challenge ? challengeVerdict(rating, challenge) : null;
@@ -86,6 +91,13 @@
 
   function convertItClick() {
     track('result_convert_it_clicked', { rating, guest });
+  }
+
+  // track() sends only the event name, so a property alone would be lost: a
+  // separate event marks that this Convert It click came from the main button.
+  function convertItMainClick() {
+    track('result_convert_it_clicked', { rating, guest, source: 'main_button' });
+    track('result_convert_it_main_clicked', { rating, guest });
   }
 
   function lessonClick() {
@@ -152,11 +164,15 @@
   {/if}
 
   <!-- The existing "learn next" line, right above the one button. -->
-  {#if lessonHref}<p class="next-line">Learn next: <strong>{lessonTitle}</strong></p>{/if}
-  {#if lessonHref}
-    <a class="primary" href={lessonHref} on:click={lessonClick}>Start your first lesson&nbsp;→</a>
+  {#if mainAction === 'convert-it'}
+    <a class="primary" href={convertItHref(rating)} on:click={convertItMainClick}>Ready for a challenge? Try Convert It&nbsp;→</a>
+  {:else}
+    {#if lessonHref}<p class="next-line">Learn next: <strong>{lessonTitle}</strong></p>{/if}
+    {#if lessonHref}
+      <a class="primary" href={lessonHref} on:click={lessonClick}>Start your first lesson&nbsp;→</a>
+    {/if}
+    <a class="secondary-link" href={convertItHref(rating)} on:click={convertItClick}>Want a challenge? Try Convert It</a>
   {/if}
-  <a class="secondary-link" href={rating !== null ? `/convert-it?elo=${rating}` : '/convert-it'} on:click={convertItClick}>Want a challenge? Try Convert It</a>
   <div class="footer-row">
     {#if rating !== null}<button type="button" class="dismiss" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>{/if}
     <button type="button" class="dismiss" on:click={notNow}>View my courses</button>
