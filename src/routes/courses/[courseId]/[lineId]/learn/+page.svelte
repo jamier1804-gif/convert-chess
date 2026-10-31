@@ -18,7 +18,7 @@
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
-  import { authLoading, currentUser, isGuest, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { fetchServerJourney } from '$lib/journey/loader';
@@ -1184,7 +1184,7 @@
           <div class="lesson-footer-actions" class:stacked={atCheckpoint}>
             <button class="btn btn-primary" on:click={continueSequence}>{atCheckpoint ? `Start part ${partIndex + 1} →` : 'Continue →'}</button>
             {#if atCheckpoint}
-              {#if !$authLoading && !$currentUser && !$isGuest}
+              {#if !$authLoading && !$currentUser}
                 <!-- A finished part is a win: the moment to offer saving it. -->
                 <button class="btn btn-ghost" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_part' }); setAuthReturnPath(resumeNextHref); showSignInModal('lesson-save'); }}>Save my progress, free</button>
               {:else}
@@ -1201,13 +1201,14 @@
             </div>
           </div>
           {#if journeySkill}
-            <div class="lesson-footer-actions">
-              {#if !$authLoading && !$currentUser && !$isGuest}
+            <div class="lesson-footer-actions" class:stacked={!$authLoading && !$currentUser}>
+              {#if !$authLoading && !$currentUser}
                 <!-- A guest's first win: the moment to ask them to save (their
-                     rating test and lesson progress come with the account). One
-                     button; "Skip for now" in the sign-up box leaves them the
-                     plain Mastery Test button below. -->
+                     rating test and lesson progress come with the account),
+                     including anyone who closed a sign-up box earlier. The
+                     second link is the way on for anyone who'd rather not. -->
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(masteryHref); showSignInModal('lesson-save'); }}>Save &amp; start practice →</button>
+                <a class="btn btn-ghost" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_no_save' })}>Practise without saving</a>
               {:else}
                 <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Start practice mode →</a>
               {/if}

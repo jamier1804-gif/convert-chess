@@ -9,7 +9,7 @@
   // "Back to arcade" link. Only the CONTENT differs between modes.
   import { createEventDispatcher, onMount } from 'svelte';
   import type { GameDef } from '$lib/data/skills';
-  import { isGuest, showSignInModal } from '$lib/stores/auth';
+  import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { track } from '$lib/analytics';
   import { FREE_RUNS_COPY } from '$lib/limits';
   import RunInsight from '$lib/components/RunInsight.svelte';
@@ -48,14 +48,17 @@
   let showRetrySave = false;
   const dispatch = createEventDispatcher();
   const RETRY_NUDGE_THRESHOLD = 2;
+  // Anyone not signed in. Not $isGuest: that only means they once closed a
+  // sign-in box, so most visitors (who never opened one) were never asked.
+  $: signedOut = !$authLoading && $currentUser === null;
 
   onMount(() => {
     try {
-      if ($isGuest && !localStorage.getItem('cc_first_run_save_prompt_shown_v1')) {
+      if (signedOut && !localStorage.getItem('cc_first_run_save_prompt_shown_v1')) {
         showFirstRunSave = true;
         localStorage.setItem('cc_first_run_save_prompt_shown_v1', '1');
         track('save_progress_offer_viewed', { source: 'first_completed_run', mode: game.key });
-      } else if ($isGuest && retryCount >= RETRY_NUDGE_THRESHOLD && !localStorage.getItem('cc_retry_save_prompt_shown_v1')) {
+      } else if (signedOut && retryCount >= RETRY_NUDGE_THRESHOLD && !localStorage.getItem('cc_retry_save_prompt_shown_v1')) {
         showRetrySave = true;
         localStorage.setItem('cc_retry_save_prompt_shown_v1', '1');
         track('save_progress_offer_viewed', { source: 'high_engagement_retry', mode: game.key, retry_count: retryCount });
@@ -103,7 +106,7 @@
       </span>
     {/if}
 
-    {#if $isGuest && showGuestNudge}
+    {#if signedOut && showGuestNudge}
       <div class="result-guest-nudge">
         <span>This browser keeps your local result.</span>
         <button type="button" on:click={() => showSignInModal()}>Sign up to sync it and join the leaderboard →</button>
