@@ -38,7 +38,9 @@
   export let showScore = true;
   /** The adaptive rating test uses a quieter, purpose-built test layout. */
   export let ratingTest = false;
-  /** Rating-test round review: no "??" badge on the player's own move. */
+  /** Rating-test round review: no "??" verdict on the player's own move (board badge,
+   *  move list), and no red miss styling (board ring, message panel). The green
+   *  better-move arrow stays. */
   export let hideBlunderBadge = false;
   /**
    * Where the position's technique is named: 'always' in practice, where
@@ -168,6 +170,8 @@
   let reviewToken = 0;
 
   $: shownPlies = review ? [...review.plies, ...review.continuation.slice(0, revealed)] : [];
+  // A played move graded "blunder", unless the "??" verdict is hidden (rating-test review).
+  $: isMarkedBlunder = (ply: ReviewPly, i: number) => !hideBlunderBadge && i < playedCount && ply.quality === 'blunder';
   $: playedCount = review?.plies.length ?? 0;
   $: shownEval = review ? (reviewStep === 0 ? review.start : shownPlies[reviewStep - 1] ?? null) : null;
   $: shownVerdict = shownEval?.verdict ?? null;
@@ -617,7 +621,7 @@
       <div class="eval-bar placeholder" aria-hidden="true"><div class="eval-track"></div><span class="eval-label">&nbsp;</span></div>
     {/if}
     <div class="board-square" class:pieces-custom={$pieceSet === 'custom'} class:board-brown={$boardTheme === 'brown'} class:board-blue={$boardTheme === 'blue'} class:board-pink={$boardTheme === 'pink'}>
-      <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={!ratingTest && phase === 'graded' && !lastResult?.passed} />
+      <Board bind:el={boardEl} success={phase === 'graded' && !!lastResult?.passed} failed={!ratingTest && !hideBlunderBadge && phase === 'graded' && !lastResult?.passed} />
       {#if moveEffect}
         {#key moveEffect.id}
           <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={sideToPlay} />
@@ -719,7 +723,7 @@
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
       <button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
     {:else if phase === 'graded' && lastResult}
-      <div class="message" class:failed={!lastResult.passed} class:success={lastResult.passed} role="status">
+      <div class="message" class:failed={!lastResult.passed} class:soft={hideBlunderBadge} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
         {#if lastResult.passed}
           <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
@@ -752,10 +756,10 @@
             {#each shownPlies as ply, i}
               <li>
                 <button type="button" class="ply" class:active={reviewStep === i + 1} class:yours={ply.byLearner} class:after={i >= playedCount}
-                  class:q-blunder={i < playedCount && ply.quality === 'blunder'} class:q-best={i < playedCount && ply.quality === 'best'}
+                  class:q-blunder={isMarkedBlunder(ply, i)} class:q-best={i < playedCount && ply.quality === 'best'}
                   disabled={watching} on:click={() => showReviewStep(i + 1, false)}
-                  aria-label={`${ply.san}${i < playedCount && ply.quality ? `, ${ply.quality === 'blunder' ? 'changed the result' : ply.quality === 'best' ? 'only move' : 'good'}` : ''}`}
-                >{ply.san}{#if i < playedCount && ply.quality === 'blunder'}??{:else if i < playedCount && ply.quality === 'best'}!{/if}</button>
+                  aria-label={`${ply.san}${i < playedCount && ply.quality && !(hideBlunderBadge && ply.quality === 'blunder') ? `, ${ply.quality === 'blunder' ? 'changed the result' : ply.quality === 'best' ? 'only move' : 'good'}` : ''}`}
+                >{ply.san}{#if isMarkedBlunder(ply, i)}??{:else if i < playedCount && ply.quality === 'best'}!{/if}</button>
               </li>
             {/each}
           </ol>
@@ -887,7 +891,7 @@
   .small{font-size:.82rem;color:#7f7b74!important}
   .message.failed{border-color:#6b2d2d;background:#211515;animation:shake .32s ease}
   /* Neutral, not alarm red: a miss here is a kind "try again", not a warning. */
-  .rating-test .message.failed{border-color:#343a31;background:linear-gradient(145deg,rgba(31,35,29,.98),rgba(24,25,22,.96));animation:none}
+  .rating-test .message.failed,.message.failed.soft{border-color:#343a31;background:linear-gradient(145deg,rgba(31,35,29,.98),rgba(24,25,22,.96));animation:none}
   .message.success{border-color:#2d6b3d;background:#122018;animation:pop .28s ease}
   .rating-check-pop{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;margin-right:.3em;border-radius:50%;background:rgba(98,219,132,.16);transform:scale(1);vertical-align:-.28em;animation:check-pop .4s cubic-bezier(.34,1.56,.64,1)}
   @keyframes check-pop{0%{transform:scale(0)}60%{transform:scale(1.2)}100%{transform:scale(1)}}
