@@ -22,7 +22,7 @@
   import { combinedTestRating, estimateEndgameElo, type EndgameEstimate } from '$lib/journey/estimate';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { RATING_TEST_SIZE, ratingLabel, ratingPrior } from '$lib/journey/rating';
-  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { strongestSolved, summarizeRatingTest } from '$lib/journey/ratingResult';
   import { skillById } from '$lib/levels';
   import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
   import { GAMES } from '$lib/data/skills';
@@ -152,6 +152,7 @@
   $: recommendedHref = summary.recommendedHref;
   $: gaps = summary.gaps;
   $: breakdown = summary.breakdown;
+  $: strength = strongestSolved(summary.rows);
   // What else is here, counted from the content so it never goes stale.
   const LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
   const GAME_COUNT = GAMES.length;
@@ -245,6 +246,7 @@
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? ratingLabel(rating) : 'Test complete'}</h1>
           <p>{summary.solved} of {summary.total} solved</p>
+          {#if strength}<p class="result-line strength">Strength: <strong>{strength.name}</strong></p>{/if}
           {#if gaps.length}
             <p class="result-line"><strong>Your biggest {gaps.length > 1 ? 'gaps' : 'gap'}:</strong> {gaps.join(' and ')}.</p>
           {/if}

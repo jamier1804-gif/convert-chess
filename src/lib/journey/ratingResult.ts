@@ -93,6 +93,16 @@ function gapSkillIds(rows: readonly RatingTestRow[]): string[] {
     .map((gap) => gap.id);
 }
 
+/**
+ * The result card's one strength line: the hardest-tier technique the
+ * player solved. Null when nothing was solved, so the card can omit the
+ * line rather than praise a zero.
+ */
+export function strongestSolved(rows: readonly RatingTestRow[]): { name: string; tier: string } | null {
+  return rows.filter((row) => row.passed)
+    .reduce((best: RatingTestRow | null, row) => !best || tierLabelToNumber(row.tier) > tierLabelToNumber(best.tier) ? row : best, null);
+}
+
 function breakdownFromRows(rows: readonly RatingTestRow[]): RatingTestBreakdownItem[] {
   return rows.reduce((list, row) => {
     const item = list.find((entry) => entry.name === row.name);

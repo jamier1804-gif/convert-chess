@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ExamPositionResult } from '$lib/exam';
-import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
+import { eloPath, gainFor, nextPremiumGain, gapNoteFor, isFreeLessonRef, MIN_SHOWN_GAIN, nextGain, missedRatingSkills, premiumGapNames, ratingTestRows, strongestSolved, summarizeRatingTest, tierLabelToNumber } from './ratingResult';
 import { skillById } from '$lib/levels';
 
 const pass: ExamPositionResult = { passed: true, reason: 'checkmate', userMoves: 4 };
@@ -11,6 +11,21 @@ describe('tierLabelToNumber', () => {
     expect(tierLabelToNumber('2000+')).toBe(2000);
     expect(tierLabelToNumber('1800')).toBe(1800);
     expect(tierLabelToNumber('')).toBe(0);
+  });
+});
+
+describe('strongestSolved', () => {
+  it('is the hardest-tier technique solved', () => {
+    const rows = ratingTestRows(
+      [{ skillId: 'queen-mate' }, { skillId: 'lucena' }, { skillId: 'rook-mate' }],
+      [pass, pass, fail],
+    );
+    expect(strongestSolved(rows)?.name).toBe(skillById('lucena')?.skill.name);
+  });
+
+  it('is null when nothing was solved', () => {
+    const rows = ratingTestRows([{ skillId: 'queen-mate' }], [fail]);
+    expect(strongestSolved(rows)).toBeNull();
   });
 });
 
