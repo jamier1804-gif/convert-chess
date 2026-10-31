@@ -24,7 +24,7 @@
   <main class="content">
     <header class="page-head">
       <h1>Privacy Policy</h1>
-      <p class="page-sub">Last updated 27 October 2026</p>
+      <p class="page-sub">Last updated 31 October 2026</p>
     </header>
 
     <section class="card">
@@ -78,9 +78,9 @@
         These are needed to provide the features you request or remember your settings.
       </p>
       <p>
-        With your consent, we load Google Analytics and Google Ads tags to measure how you use the site and improve marketing performance.
-        These set cookies (_ga, _gat, _gid and _gac) and identifiers to track individual visitors across sessions. You can withdraw consent at any time
-        from the consent banner or the privacy settings below. We also honour Global Privacy Control and “Do Not Track”.
+        We load Google Analytics and Google Ads tags in a cookieless mode to measure how many visits lead to sign-ups and trials.
+        They set no cookies and store no identifiers on your device, and they are never used to personalise ads. We don’t send them anything
+        if your browser sends Global Privacy Control or “Do Not Track”.
       </p>
       <p>
         We retain anonymous daily totals for product actions, page paths and campaign labels. These counters do not use cookies,
@@ -98,7 +98,7 @@
       <h2>Who we share it with</h2>
       <ul>
         <li><strong>Supabase</strong> — database, authentication, file storage and account data.</li>
-        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and with your consent, Google Analytics and Google Ads for performance measurement and marketing.</li>
+        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and cookieless Google Analytics and Google Ads measurement of visits, sign-ups and trials.</li>
         <li><strong>Render and Cloudflare</strong> — application hosting, delivery, security and network logs.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
         <li><strong>Resend</strong> — administrative and account emails.</li>

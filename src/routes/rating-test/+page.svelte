@@ -188,7 +188,7 @@
 
 <svelte:head>
   <title>Endgame Rating Test — ConvertChess</title>
-  <meta name="description" content="Ten endgame positions that adapt to you, checked against the tablebase. Find your endgame Elo." />
+  <meta name="description" content="Ten quick endgame rounds that adapt to you, checked against the tablebase. Find your endgame Elo in about 3 minutes." />
 </svelte:head>
 
 <div class="page">
@@ -225,16 +225,16 @@
           </div>
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
-          <h1 bind:this={heading} tabindex="-1">Free 5-minute endgame check</h1>
-          <p class="intro-copy">All levels welcome. {RATING_TEST_SIZE} quick positions, no sign-up needed — then we’ll recommend lessons built for your level.</p>
+          <h1 bind:this={heading} tabindex="-1">Free 3-minute endgame check</h1>
+          <p class="intro-copy">All levels welcome. {RATING_TEST_SIZE} quick rounds: puzzles, safe-or-blunder calls and short play-outs. No sign-up needed — then we’ll recommend lessons built for your level.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
           <!-- Below the button, not blocking it: the adaptive-test detail and
                pills are useful context, not the thing a beginner needs to
                see before they can start. -->
           <div class="test-facts" aria-label="Test details">
-            <span><Icon name="target" size={17} /><strong>{RATING_TEST_SIZE} positions</strong></span>
-            <span><Icon name="bolt" size={17} /><strong>About 5 minutes</strong></span>
+            <span><Icon name="target" size={17} /><strong>{RATING_TEST_SIZE} quick rounds</strong></span>
+            <span><Icon name="bolt" size={17} /><strong>About 3 minutes</strong></span>
             <span><Icon name="badge" size={17} /><strong>Adaptive difficulty</strong></span>
           </div>
         {:else if phase === 'unavailable'}

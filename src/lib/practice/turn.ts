@@ -42,6 +42,8 @@ export interface TurnInput {
    * position. The computer then picks the most human of its sound moves.
    */
   humanProbabilities?: (fen: string) => Promise<ReadonlyMap<string, number> | null>;
+  /** A quick round: passes once the learner has kept the result for this many moves. */
+  keepMoves?: number;
 }
 
 export interface ComputerReply { uci: string; san: string; givesCheck: boolean }
@@ -228,6 +230,7 @@ export async function playTurn(input: TurnInput): Promise<TurnResult> {
       userMoves,
       promoted: !!last.promotion,
       facts: boardFacts(game, attacker),
+      keepMoves: input.keepMoves,
     });
     if (verdict.status === 'fail') {
       return {

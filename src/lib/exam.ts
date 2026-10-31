@@ -9,9 +9,10 @@ import type { PracticeThemeId } from '$lib/practice/themes';
  * server owns the exam record; this module only computes from it.
  */
 
+// `safe` answers a safe-or-blunder round: whether the arrowed move kept the result.
 export type ExamPositionResult =
-  | { passed: true; reason: PassReason; userMoves: number }
-  | { passed: false; reason: FailReason | 'resigned'; userMoves: number; played?: string; alternatives?: string[] };
+  | { passed: true; reason: PassReason; userMoves: number; safe?: boolean }
+  | { passed: false; reason: FailReason | 'resigned'; userMoves: number; played?: string; alternatives?: string[]; safe?: boolean };
 
 export interface ExamScore {
   graded: number;

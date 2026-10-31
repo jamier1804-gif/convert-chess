@@ -33,7 +33,7 @@
   // Plain words, and only when they help: how solid the number is, or when
   // they last tested. The statistical ± lives in the profile chart tooltip.
   $: sourceLine = !estimate
-    ? '10 positions, about 5 minutes. No sign-up.'
+    ? '10 quick rounds, about 3 minutes. No sign-up.'
     : estimate.fromRating
       ? 'A starting guess from the rating you gave us. Take the rating test to measure it.'
       : estimate.confidence === 'rough'

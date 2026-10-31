@@ -7,7 +7,6 @@
   import ScorePopups from '$lib/components/ScorePopups.svelte';
   import ToastStack from '$lib/components/ToastStack.svelte';
   import BottomNav from '$lib/components/BottomNav.svelte';
-  import ConsentBanner from '$lib/components/ConsentBanner.svelte';
   import { page, navigating } from '$app/stores';
   import { initAuth, currentUser, authLoading, isGuest, authModalRequested } from '$lib/stores/auth';
   import { claimGuestLevelsOnce } from '$lib/levelClaim';
@@ -16,7 +15,7 @@
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { track, identify, trackLanding } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { initGtag, trackPageView, track as trackGa, grantConsent as grantGaConsent } from '$lib/analytics/gtag';
+  import { initGtag, trackPageView, track as trackGa } from '$lib/analytics/gtag';
   import '$lib/styles/theme.css';
 
   let { children } = $props();
@@ -124,8 +123,6 @@
   <link rel="canonical" href="{SITE_URL}{$page.url.pathname}" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>
-
-<ConsentBanner />
 
 {#if showModal}
   <AuthModal />

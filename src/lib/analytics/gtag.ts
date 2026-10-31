@@ -12,19 +12,11 @@ declare global {
 
 let gtagLoaded = false;
 
-/** Returns true if the user has opted out of analytics via GPC, DNT, or localStorage. */
+/** Returns true if the user has opted out of analytics via GPC or DNT. */
 function isOptedOut(): boolean {
   if (!browser) return true;
-  try {
-    const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-    return (
-      nav.globalPrivacyControl === true ||
-      nav.doNotTrack === '1' ||
-      localStorage.getItem('cc_analytics_consent') === 'declined'
-    );
-  } catch {
-    return false;
-  }
+  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
+  return nav.globalPrivacyControl === true || nav.doNotTrack === '1';
 }
 
 /** Load gtag.js once, before any gtag calls. Pass the CSP nonce if available. */
@@ -50,26 +42,28 @@ export function initGtag(nonce?: string): void {
     window.dataLayer?.push(arguments);
   };
 
-  // Set defaults and config before loading the script
+  // Cookieless only: the consent banner was removed (31 Oct 2026) because on
+  // phones it covered the board for every ad visitor. Google's tags run in
+  // consent mode with everything denied, so they set no cookies or device
+  // identifiers and only send cookieless pings; nothing ever grants it.
   window.gtag('consent', 'default', {
     analytics_storage: 'denied',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
-    wait_for_update: 500,
   });
   window.gtag('js', new Date());
 
-  // A returning visitor who already granted consent shouldn't have to
-  // re-accept the banner every session.
+  // Visitors who accepted the old banner have Google cookies left over: clear them.
   try {
-    if (localStorage.getItem('cc_analytics_consent') === 'granted') {
-      window.gtag('consent', 'update', {
-        analytics_storage: 'granted',
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-      });
+    localStorage.removeItem('cc_analytics_consent');
+    for (const raw of document.cookie.split(';')) {
+      const name = raw.split('=')[0].trim();
+      if (!/^(_ga|_ga_.*|_gid|_gat.*|_gac_.*|_gcl_.*)$/.test(name)) continue;
+      const host = location.hostname.replace(/^www\./, '');
+      for (const domain of ['', location.hostname, `.${host}`]) {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      }
     }
   } catch {
     /* optional browser storage */
@@ -130,38 +124,7 @@ export function trackPageView(path: string): void {
   });
 }
 
-/** Grant or deny consent and persist to localStorage. */
-export function grantConsent(granted: boolean): void {
-  if (!browser) return;
-  try {
-    localStorage.setItem('cc_analytics_consent', granted ? 'granted' : 'declined');
-  } catch {
-    /* optional browser storage */
-  }
-  if (typeof window.gtag === 'function') {
-    window.gtag('consent', 'update', {
-      analytics_storage: granted ? 'granted' : 'denied',
-      ad_storage: granted ? 'granted' : 'denied',
-      ad_user_data: granted ? 'granted' : 'denied',
-      ad_personalization: granted ? 'granted' : 'denied',
-    });
-  }
-}
-
-/** Return the current consent state: 'granted', 'denied', or null (not set). */
-export function getConsent(): 'granted' | 'denied' | null {
-  if (!browser) return null;
-  try {
-    const stored = localStorage.getItem('cc_analytics_consent');
-    if (stored === 'granted') return 'granted';
-    if (stored === 'declined') return 'denied';
-  } catch {
-    /* optional browser storage */
-  }
-  // Check GPC/DNT
-  const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  if (nav.globalPrivacyControl === true || nav.doNotTrack === '1') {
-    return 'denied';
-  }
-  return null; // Not yet set
+/** 'denied' when the browser opts out (GPC or DNT): no event is sent at all. */
+export function getConsent(): 'denied' | null {
+  return isOptedOut() ? 'denied' : null;
 }

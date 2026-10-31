@@ -3,16 +3,18 @@ import type { Cookies } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import { skillById, type LevelId } from '$lib/levels';
+import { LEVELS, skillById, type LevelId } from '$lib/levels';
 import { NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
-import { goalFor, isPracticeThemeId, type PracticeThemeId } from '$lib/practice/themes';
+import type { PracticeThemeId } from '$lib/practice/themes';
 import { approvedCount, approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
 import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, openingSlot, rateTest, stopsEarly, testableTiers, tierOfSkill, difficultyOf, warmupSlot, warmupTier, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, openingSlot, rateTest, roundWeight, stopsEarly, testableTiers, tierOfSkill, difficultyOf, warmupSlot, warmupTier, QUICK_PLAY_MOVES, RATING_ROUND_PLAN, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS, type PreviousAnswer, type RoundFormat, type TestSlot } from '$lib/journey/rating';
+import { Chess } from 'chess.js';
+import { goalOf, judgeRound, puzzleFor, supportsFormat } from './ratingRounds';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -48,13 +50,27 @@ export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating' 
 
 export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
 
+/**
+ * One dealt position. `format` is how it's played (absent: a full play-out).
+ * A safe-or-blunder round also keeps the arrowed move and the position it's
+ * judged in (the learner to move), with the opponent's move into it.
+ */
+export interface RoundEntry {
+  id: string;
+  skillId: string;
+  format?: RoundFormat;
+  move?: string;
+  fen?: string;
+  setupUci?: string | null;
+}
+
 export interface ExamRow {
   id: string;
   user_id: string | null;
   guest_token_hash: string | null;
   level: LevelId;
   kind: SessionKind;
-  positions: { id: string; skillId: string }[];
+  positions: RoundEntry[];
   results: Record<string, ExamPositionResult>;
   /** Moves played so far in each position, both sides, as the server accepted them. */
   lines?: Record<string, string[]>;
@@ -75,6 +91,11 @@ export interface ExamPositionView {
   skillId: string;
   /** Puzzle-style start: the board opens one opponent move earlier (display only). */
   setup: SetupMove | null;
+  format: RoundFormat;
+  /** A safe-or-blunder round's arrowed move. */
+  candidate: { uci: string; san: string } | null;
+  /** A quick convert or hold: passes after this many moves. */
+  keepMoves: number | null;
 }
 
 const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
@@ -187,11 +208,59 @@ export async function startSession(
 }
 
 
-/** One fresh position for a slot, never one already in this test. */
-async function pickForSlot(slot: TestSlot, exclude: ReadonlySet<string>, recent: ReadonlySet<string>): Promise<PracticePositionRow> {
-  const pool = (await cachedApprovedPositions(slot.theme)).filter((row) => !exclude.has(row.id));
+/** One fresh position for a slot, never one already in this test, that can be played as `format`. */
+async function pickForSlot(
+  slot: Pick<TestSlot, 'theme' | 'skillId'>,
+  exclude: ReadonlySet<string>,
+  recent: ReadonlySet<string>,
+  format: RoundFormat = 'play',
+): Promise<PracticePositionRow | null> {
+  const pool = (await cachedApprovedPositions(slot.theme)).filter((row) => !exclude.has(row.id) && supportsFormat(row, format));
+  if (!pool.length) return null;
   const [picked] = pickExamPositions(pool, [{ theme: slot.theme, skillId: slot.skillId, count: 1 }], recent);
   return pool.find((row) => row.id === picked.id)!;
+}
+
+/**
+ * Deal rating-test round `round` for a slot: the format RATING_ROUND_PLAN
+ * asks for, from the slot's skill or, failing that, another skill of the
+ * same tier (so the staircase is never bent to fit a format), else a puzzle,
+ * else a safe-or-blunder call, which every position can be.
+ */
+async function dealRound(
+  slot: TestSlot,
+  round: number,
+  usedSkills: readonly string[],
+  exclude: ReadonlySet<string>,
+  recent: ReadonlySet<string>,
+  available: (theme: PracticeThemeId) => boolean,
+): Promise<{ position: RoundEntry; row: PracticePositionRow }> {
+  const wanted = RATING_ROUND_PLAN[round] ?? 'puzzle';
+  const uses = (id: string) => usedSkills.filter((used) => used === id).length;
+  const others = (LEVELS.find((level) => level.id === slot.tier)?.skills ?? [])
+    .filter((skill) => skill.id !== slot.skillId && skill.examTheme && available(skill.examTheme))
+    .sort((a, b) => uses(a.id) - uses(b.id) || Math.random() - 0.5)
+    .map((skill) => ({ skillId: skill.id, theme: skill.examTheme! }));
+  const tries: [{ skillId: string; theme: PracticeThemeId }, RoundFormat][] = [
+    [slot, wanted],
+    ...others.map((other) => [other, wanted] as [typeof other, RoundFormat]),
+    [slot, 'puzzle'],
+    [slot, 'judge'],
+    // The tablebase was unreachable for a judge round: a full play-out still works.
+    [slot, 'play'],
+  ];
+  for (const [choice, format] of tries) {
+    const row = await pickForSlot(choice, exclude, recent, format);
+    if (!row) continue;
+    const position: RoundEntry = { id: row.id, skillId: choice.skillId, format };
+    if (format === 'judge') {
+      const judged = await judgeRound(row, difficultyOf(slot.tier)).catch(() => null);
+      if (!judged) continue;
+      Object.assign(position, { move: judged.move, fen: judged.fen, setupUci: judged.setupUci });
+    }
+    return { position, row };
+  }
+  throw new NotEnoughPositionsError(`${slot.theme}: nothing to deal`);
 }
 
 /**
@@ -203,13 +272,13 @@ export async function startRatingTest(owner: ExamOwner, startRating: number): Pr
   const [available, avoid] = await Promise.all([stockedThemes(), avoidInRatingTest(owner)]);
   const tier = warmupTier(startRating, undefined, available);
   const slot = openingSlot(warmupSlot(tier, [], Math.random, undefined, available), undefined, available);
-  const row = await pickForSlot(slot, new Set(), avoid);
+  const { position, row } = await dealRound(slot, 0, [], new Set(), avoid, available);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,
     level: slot.tier,
     kind: 'rating',
-    positions: [{ id: row.id, skillId: slot.skillId }],
+    positions: [position],
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
   const positions = await views(inserted.data.positions, new Map([[row.id, row]]));
@@ -262,7 +331,7 @@ export async function startRatingCorrection(source: ExamRow, index: number): Pro
 export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
   const graded = exam.positions.flatMap((position, index) => {
     const result = exam.results[String(index)];
-    return result ? [{ skillId: position.skillId, passed: result.passed }] : [];
+    return result ? [{ skillId: position.skillId, passed: result.passed, format: position.format }] : [];
   });
   return rateTest(graded, TEST_PRIOR).rating;
 }
@@ -283,35 +352,52 @@ export function previousAnswer(exam: Pick<ExamRow, 'positions'>, results: Record
 }
 
 /** The next position for an unfinished rating test, chosen from its results so far. */
-async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: { id: string; skillId: string }; row: PracticePositionRow }> {
-  const usedSkillIds = exam.positions.map((position) => position.skillId);
-  const available = await stockedThemes();
+async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: RoundEntry; row: PracticePositionRow }> {
+  const usedSkills = exam.positions.map((position) => position.skillId);
+  const [available, avoid] = await Promise.all([stockedThemes(), avoidInRatingTest(owner)]);
   // Still inside the warm-up: deal the next easy position from the same
   // tier item 1 opened at (exam.level), not from the adaptive staircase.
   const slot = exam.positions.length < WARMUP_ITEMS
-    ? warmupSlot(exam.level, usedSkillIds, Math.random, undefined, available)
+    ? warmupSlot(exam.level, usedSkills, Math.random, undefined, available)
     : nextTestSlot(
         fitRating(exam.positions.flatMap((position, index) => {
           const tier = tierOfSkill(position.skillId);
           const result = results[String(index)];
-          return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: 1 }] : [];
+          return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: roundWeight(position.format) }] : [];
         }), TEST_PRIOR).rating,
-        usedSkillIds, Math.random, undefined, previousAnswer(exam, results), available,
+        usedSkills, Math.random, undefined, previousAnswer(exam, results), available,
       );
-  const row = await pickForSlot(slot, new Set(exam.positions.map((position) => position.id)), await avoidInRatingTest(owner));
-  return { position: { id: row.id, skillId: slot.skillId }, row };
+  return dealRound(slot, exam.positions.length, usedSkills, new Set(exam.positions.map((position) => position.id)), avoid, available);
 }
 
-async function views(picked: { id: string; skillId: string }[], rows: Map<string, PracticePositionRow>): Promise<ExamPositionView[]> {
+async function views(picked: RoundEntry[], rows: Map<string, PracticePositionRow>): Promise<ExamPositionView[]> {
   const built = await Promise.all(picked.map(async (position, index): Promise<ExamPositionView | null> => {
     const row = rows.get(position.id);
-    return row ? {
-      index, id: row.id, fen: row.fen, sideToPlay: row.side_to_play,
+    if (!row) return null;
+    const format = position.format ?? 'play';
+    const base = {
+      index, id: row.id, sideToPlay: row.side_to_play,
       // The theme can tighten the stored result: mate themes are wins that must end in mate.
-      goal: isPracticeThemeId(row.theme) ? goalFor(row.theme, row.expected_result) : row.expected_result,
-      theme: row.theme, skillId: position.skillId,
+      goal: goalOf(row),
+      theme: row.theme, skillId: position.skillId, format, candidate: null, keepMoves: null,
+    };
+    const puzzle = format === 'puzzle' ? puzzleFor(row.id) : null;
+    if (puzzle) {
+      return { ...base, fen: puzzle.fen, setup: puzzle.setup ?? await verifiedSetupMove(puzzle.fen, row.side_to_play, lookupPracticeTablebase) };
+    }
+    if (format === 'judge' && position.fen && position.move) {
+      const game = new Chess(position.fen);
+      const san = game.move({ from: position.move.slice(0, 2), to: position.move.slice(2, 4), promotion: position.move[4] }).san;
+      return {
+        ...base, fen: position.fen, candidate: { uci: position.move, san },
+        setup: position.setupUci ? { fen: row.fen, uci: position.setupUci } : await verifiedSetupMove(position.fen, row.side_to_play, lookupPracticeTablebase),
+      };
+    }
+    return {
+      ...base, fen: row.fen,
+      keepMoves: format === 'convert' || format === 'hold' ? QUICK_PLAY_MOVES : null,
       setup: await verifiedSetupMove(row.fen, row.side_to_play, lookupPracticeTablebase),
-    } : null;
+    };
   }));
   return built.filter((view): view is ExamPositionView => view !== null);
 }

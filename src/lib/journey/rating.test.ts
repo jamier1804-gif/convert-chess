@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, solveChance, stopsEarly, testableTiers, tierOfSkill, warmupSlot, warmupTier, RATING_MAX, RATING_MIN, TEST_PRIOR, WARMUP_ITEMS } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, solveChance, stopsEarly, testableTiers, tierOfSkill, warmupSlot, warmupTier, RATING_MAX, RATING_MIN, RATING_ROUND_PLAN, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -325,5 +325,22 @@ describe('stopsEarly', () => {
   it('only counts misses on the lowest tier', () => {
     expect(stopsEarly([miss('square'), miss('opposition'), miss('pawn-race')])).toBe(false);
     expect(stopsEarly([miss('square'), miss('queen-mate'), miss('rook-mate')])).toBe(false);
+  });
+});
+
+describe('mixed rounds', () => {
+  it('plans a round for every position: mostly puzzles and calls, three short play-outs', () => {
+    expect(RATING_ROUND_PLAN).toHaveLength(RATING_TEST_SIZE);
+    const count = (format: string) => RATING_ROUND_PLAN.filter((f) => f === format).length;
+    expect([count('puzzle'), count('judge'), count('convert'), count('hold')]).toEqual([4, 3, 2, 1]);
+  });
+
+  it('a safe-or-blunder call counts half as much as a solved position', () => {
+    const tier = testableTiers()[2];
+    const skillId = tier.skills.find((skill) => skill.examTheme)!.id;
+    const judged = rateTest([{ skillId, passed: true, format: 'judge' }], TEST_PRIOR).rating;
+    const solved = rateTest([{ skillId, passed: true, format: 'puzzle' }], TEST_PRIOR).rating;
+    expect(judged).toBeLessThan(solved);
+    expect(judged).toBeGreaterThan(TEST_PRIOR.mean);
   });
 });

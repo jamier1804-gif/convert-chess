@@ -17,6 +17,31 @@ import type { PracticeThemeId } from '$lib/practice/themes';
  */
 
 export const RATING_TEST_SIZE = 10;
+
+/**
+ * How a round is played. `play` is the original full play-out (Mastery
+ * Tests, and rating tests from before the mixed format). The rating test
+ * mixes quicker rounds so the whole thing takes about three minutes:
+ * `puzzle` finds the one move that keeps the result, `judge` calls an
+ * arrowed move safe or a blunder, and `convert` / `hold` play just
+ * QUICK_PLAY_MOVES moves against the computer.
+ */
+export type RoundFormat = 'play' | 'puzzle' | 'judge' | 'convert' | 'hold';
+
+/** The rating test's rounds, in order. A round its tier can't stock falls back to a puzzle, then a judge. */
+export const RATING_ROUND_PLAN: readonly RoundFormat[] = [
+  'puzzle', 'judge', 'convert', 'puzzle', 'judge', 'hold', 'puzzle', 'judge', 'convert', 'puzzle',
+];
+
+/** Learner moves a quick convert or hold round lasts. */
+export const QUICK_PLAY_MOVES = 3;
+
+/**
+ * How much a round counts towards the rating. A safe-or-blunder call is
+ * right half the time by guessing, so it counts half as much.
+ */
+export const roundWeight = (format: RoundFormat | undefined) => format === 'judge' ? 0.5 : 1;
+
 const LOGISTIC_SCALE = 200;
 const LN10 = Math.log(10);
 /**
@@ -291,12 +316,12 @@ export function stopsEarly(
 
 /** Score a finished (or partial) rating test from its graded positions. */
 export function rateTest(
-  graded: readonly { skillId: string; passed: boolean }[],
+  graded: readonly { skillId: string; passed: boolean; format?: RoundFormat }[],
   prior: RatingPrior,
 ): { rating: number; sd: number } {
   const results: RatedResult[] = graded.flatMap((item) => {
     const tier = tierOfSkill(item.skillId);
-    return tier ? [{ difficulty: difficultyOf(tier), passed: item.passed, weight: 1 }] : [];
+    return tier ? [{ difficulty: difficultyOf(tier), passed: item.passed, weight: roundWeight(item.format) }] : [];
   });
   const fit = fitRating(results, prior);
   return { rating: Math.round(capRating(fit.rating, results) / 10) * 10, sd: fit.sd };

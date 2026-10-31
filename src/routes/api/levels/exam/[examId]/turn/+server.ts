@@ -10,8 +10,11 @@ import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
 import { scoreExam, skillBreakdown, type ExamPositionResult } from '$lib/exam';
 import { difficultyOf, tierOfSkill } from '$lib/journey/rating';
 import { clampElo, humanMoveProbabilities, playerMaiaElo } from '$lib/server/maia';
+import { keepsGoal, puzzleFor } from '$lib/server/ratingRounds';
+import { Chess } from 'chess.js';
 
-// POST /api/levels/exam/:examId/turn  { index, moves, resign? }
+// POST /api/levels/exam/:examId/turn  { index, moves, resign?, answer? }
+// (`answer`: 'safe' | 'blunder', for a rating test's safe-or-blunder round.)
 // Judges the learner's latest move in one exam position against the
 // tablebase, replies for the computer, and records the position's result
 // the moment it passes or fails. The tablebase answers never leave the server.
@@ -89,11 +92,51 @@ async function takeTurn(
 
   const stored = lineOf(exam, index);
   let turn: TurnResult;
+  let safe: boolean | undefined;
+  const view = body?.resign === true ? null : (await examPositionViews(exam)).find((position) => position.index === index);
   if (body?.resign === true) {
     turn = { status: 'fail', reason: 'move_cap', userMoves: 0, played: '', alternatives: [] };
+  } else if (!view) {
+    return json({ error: 'exam_unavailable' }, { status: 503 });
+  } else if (view.format === 'judge' && view.candidate) {
+    // Safe or blunder: nothing is played, the call is judged against the tablebase.
+    const answer = (body as { answer?: unknown }).answer;
+    if (answer !== 'safe' && answer !== 'blunder') {
+      return json({ turn: { status: 'ready', userMoves: 0 } }, { headers: { 'cache-control': 'no-store' } });
+    }
+    try {
+      const lookup = await lookupPracticeTablebase(view.fen);
+      const entry = lookup.moves.find((move) => move.uci === view.candidate!.uci);
+      if (!entry) throw new Error('no verdict for the candidate');
+      safe = keepsGoal(view.fen, entry.uci, entry.category, view.goal);
+      // Our own tablebase answers without SAN, so name the moves here.
+      const alternatives = safe ? [] : lookup.moves
+        .filter((move) => keepsGoal(view.fen, move.uci, move.category, view.goal))
+        .slice(0, 3).map((move) => new Chess(view.fen).move({ from: move.uci.slice(0, 2), to: move.uci.slice(2, 4), promotion: move.uci[4] }).san);
+      turn = (answer === 'safe') === safe
+        ? { status: 'pass', reason: 'judged', userMoves: 0, reply: null }
+        : { status: 'fail', reason: 'misjudged', userMoves: 0, played: view.candidate.san, alternatives };
+    } catch (cause) {
+      console.warn('[levels] judge failed:', cause instanceof Error ? cause.message : cause);
+      return json({ error: 'tablebase_unavailable' }, { status: 503 });
+    }
+  } else if (view.format === 'puzzle') {
+    // One move, checked against the puzzle's answers; the computer never replies.
+    const check = checkLine(view.fen, view.sideToPlay, stored, moves as string[]);
+    if (check.status !== 'ok' || moves.length > 1) return json({ error: 'out_of_sync', line: stored }, { status: 409 });
+    if (!moves.length) return json({ turn: { status: 'ready', userMoves: 0 } }, { headers: { 'cache-control': 'no-store' } });
+    const game = new Chess(view.fen);
+    const san = (uci: string) => new Chess(view.fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] })?.san ?? uci;
+    try {
+      game.move({ from: moves[0].slice(0, 2), to: moves[0].slice(2, 4), promotion: moves[0][4] });
+    } catch {
+      return json({ error: 'invalid_moves' }, { status: 400 });
+    }
+    const answers = puzzleFor(view.id)?.answers ?? [];
+    turn = answers.includes(moves[0])
+      ? { status: 'pass', reason: 'found', userMoves: 1, reply: null }
+      : { status: 'fail', reason: 'missed', userMoves: 1, played: san(moves[0]), alternatives: answers.map(san) };
   } else {
-    const view = (await examPositionViews(exam)).find((position) => position.index === index);
-    if (!view) return json({ error: 'exam_unavailable' }, { status: 503 });
     const check = checkLine(view.fen, view.sideToPlay, stored, moves as string[]);
     if (check.status === 'mismatch') return json({ error: 'out_of_sync', line: stored }, { status: 409 });
     if (check.status === 'resend') {
@@ -110,6 +153,7 @@ async function takeTurn(
         lookaheadCandidates: LOOKAHEAD_CANDIDATES,
         lookaheadMaxPieces: 5,
         humanProbabilities: async (fen) => humanMoveProbabilities(fen, await maiaElo(kind, slot.skillId, owner)),
+        keepMoves: view.keepMoves ?? undefined,
       });
     } catch (cause) {
       if (cause instanceof TurnError && cause.code === 'invalid_moves') return json({ error: 'invalid_moves' }, { status: 400 });
@@ -119,7 +163,10 @@ async function takeTurn(
   }
 
   const reply = turn.status === 'ready' ? null : turn.reply ?? null;
-  const line = body?.resign === true ? stored : [...(moves as string[]), ...(reply ? [reply.uci] : [])];
+  // A safe-or-blunder round keeps the arrowed move as its line, so the review shows it played.
+  const line = body?.resign === true ? stored
+    : view?.format === 'judge' && view.candidate ? [view.candidate.uci]
+    : [...(moves as string[]), ...(reply ? [reply.uci] : [])];
 
   if (turn.status === 'ready' || turn.status === 'continue') {
     if (line.length !== stored.length) {
@@ -133,8 +180,8 @@ async function takeTurn(
   const result: ExamPositionResult = body?.resign === true
     ? { passed: false, reason: 'resigned', userMoves: 0 }
     : turn.status === 'pass'
-      ? { passed: true, reason: turn.reason, userMoves: turn.userMoves }
-      : { passed: false, reason: turn.reason, userMoves: turn.userMoves, played: turn.played, alternatives: turn.alternatives };
+      ? { passed: true, reason: turn.reason, userMoves: turn.userMoves, ...(safe === undefined ? {} : { safe }) }
+      : { passed: false, reason: turn.reason, userMoves: turn.userMoves, played: turn.played, alternatives: turn.alternatives, ...(safe === undefined ? {} : { safe }) };
   const saved = await gradePosition(exam, index, result, line).catch((cause: unknown) => {
     // A database or dealing error (e.g. no approved positions for the next
     // tier) isn't "already graded": say so; nothing was recorded.

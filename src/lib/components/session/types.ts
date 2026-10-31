@@ -1,3 +1,5 @@
+import type { RoundFormat } from '$lib/journey/rating';
+
 /** One position in a graded session, as the server deals it. */
 export interface SessionPosition {
   index: number;
@@ -14,4 +16,10 @@ export interface SessionPosition {
   setup?: { fen: string; uci: string } | null;
   /** Moves already played here (both sides), when resuming after a reload. */
   line?: string[];
+  /** How the round is played (see RoundFormat); absent means a full play-out. */
+  format?: RoundFormat;
+  /** A safe-or-blunder round's arrowed move. */
+  candidate?: { uci: string; san: string } | null;
+  /** A quick convert or hold: passes after this many moves. */
+  keepMoves?: number | null;
 }

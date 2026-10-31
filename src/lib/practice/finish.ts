@@ -20,12 +20,17 @@ export const MOVE_CAP = 40;
 /** Draw themes pass once the learner has held the draw for this many moves. */
 export const DRAW_HOLD_MOVES = 8;
 
-export type PassReason = 'promoted' | 'checkmate' | 'rook_won' | 'pawn_won' | 'held' | 'theoretical_draw';
+/**
+ * `kept`: a quick round's moves were all played and the result still stands.
+ * `found`: a puzzle's only move. `judged`: a safe-or-blunder call was right.
+ */
+export type PassReason = 'promoted' | 'checkmate' | 'rook_won' | 'pawn_won' | 'held' | 'theoretical_draw' | 'kept' | 'found' | 'judged';
 /**
  * `repetition`: a win theme reached threefold repetition, a draw by rule.
  * `stalemate`: the learner's move stalemated a lost king.
+ * `missed`: a puzzle answered with another move. `misjudged`: a wrong safe-or-blunder call.
  */
-export type FailReason = 'result_changed' | 'move_cap' | 'repetition' | 'stalemate';
+export type FailReason = 'result_changed' | 'move_cap' | 'repetition' | 'stalemate' | 'missed' | 'misjudged';
 
 export type FinishVerdict =
   | { status: 'continue' }
@@ -58,6 +63,8 @@ export interface UserMoveInput {
   promoted: boolean;
   facts: BoardFacts;
   holdMoves?: number;
+  /** A quick round: passes once this many moves keep the result. */
+  keepMoves?: number;
 }
 
 /** Does this outcome still meet the goal? Draw themes accept a win too. */
@@ -97,6 +104,7 @@ export function afterUserMove(input: UserMoveInput): FinishVerdict {
     if (input.userMoves >= (input.holdMoves ?? DRAW_HOLD_MOVES)) return { status: 'pass', reason: 'held' };
   }
 
+  if (input.keepMoves && input.userMoves >= input.keepMoves) return { status: 'pass', reason: 'kept' };
   if (input.userMoves >= MOVE_CAP) return { status: 'fail', reason: 'move_cap' };
   return { status: 'continue' };
 }

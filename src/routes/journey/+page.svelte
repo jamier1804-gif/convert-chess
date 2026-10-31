@@ -448,6 +448,7 @@
     on:share={shareRatingResult}
     on:reviewclick={openResultReview}
     guest={!$authLoading && !$currentUser}
+    offerTrial={!!$currentUser && $tierState.loaded && !$isPremium}
     {community}
     {challenge}
     lessonHref={resultSummary ? resultLessonHref : null}
@@ -482,7 +483,7 @@
   <header class="hero compact">
     <span class="hero-kicker"><span aria-hidden="true">♟</span> Endgame training that sticks</span>
     <h1>Stop throwing away won endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Take the free 5-minute test, learn the endgames you’re missing, and prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
+    {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Take the free 3-minute test, learn the endgames you’re missing, and prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
   </header>
 
   {#if tierUp}
@@ -555,7 +556,6 @@
 
 <style>
   :global(body){background:#090a08}
-  /* Above the consent banner (600), which would hide the way back on phones. */
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
   .correction-back:hover{border-color:#55594f;color:#fff}

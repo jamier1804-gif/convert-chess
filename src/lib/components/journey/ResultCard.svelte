@@ -32,6 +32,8 @@
    * main button becomes Convert It and the text link below is hidden.
    */
   export let mainAction: 'lesson' | 'convert-it' = 'lesson';
+  /** Signed in on the free plan: offer the trial under the main button. */
+  export let offerTrial = false;
   // "The Ladder Mate" reads as "the Ladder Mate" mid-sentence.
   $: lessonTitle = lessonName?.replace(/^the\s+/i, '') ?? 'basic checkmates';
   $: duel = rating !== null && challenge ? challengeVerdict(rating, challenge) : null;
@@ -105,6 +107,10 @@
     track('result_first_lesson_clicked', { rating, guest });
   }
 
+  function trialClick() {
+    track('result_trial_clicked', { rating });
+  }
+
   function onKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape') dispatch('close');
   }
@@ -174,6 +180,12 @@
     {/if}
     <a class="secondary-link" href={convertItHref(rating)} on:click={convertItClick}>Want a challenge? Try Convert It</a>
   {/if}
+  {#if offerTrial}
+    <!-- Signed-in free players were never shown the offer: nobody reaches a
+         limit on a first visit, so it goes where they're most engaged. -->
+    <a class="trial" href="/pricing?from=result_card" on:click={trialClick}>Try Premium free for 7 days</a>
+    <p class="trial-note">Every lesson at your level, unlimited Elo tests and games. Then £29/year, cancel any time.</p>
+  {/if}
   <div class="footer-row">
     {#if rating !== null}<button type="button" class="dismiss" on:click={shareCard} disabled={shareBusy}>{shareBusy ? 'Making card…' : 'Share result'}</button>{/if}
     <button type="button" class="dismiss" on:click={notNow}>View my courses</button>
@@ -240,7 +252,10 @@
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
   .secondary-link { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; border: 0; background: transparent; color: #9f9b93; font: inherit; font-size: .85rem; font-weight: 750; text-align: center; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .secondary-link:hover { color: #d1cdc5; }
-  .primary:focus-visible, .secondary-link:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .trial { box-sizing: border-box; display: block; width: 100%; border: 1px solid #3a3832; border-radius: 12px; padding: 12px 16px; color: #eeeae3; font-weight: 800; text-align: center; text-decoration: none; }
+  .trial:hover { border-color: #62db84; }
+  .trial-note { margin-top: -6px; color: #8f8b84; font-size: .74rem; line-height: 1.4; text-align: center; }
+  .primary:focus-visible, .secondary-link:focus-visible, .trial:focus-visible, .dismiss:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   .dismiss { align-self:center;padding:7px 10px;border:0;background:transparent;color:#8f8b84;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer }
   .dismiss:hover { color:#d1cdc5;text-decoration:underline;text-underline-offset:3px }
   @keyframes fade { from { opacity: 0; } }

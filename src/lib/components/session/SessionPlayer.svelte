@@ -90,6 +90,8 @@
   const SETUP_PAUSE_MS = 700;
   /** Long enough to register right/wrong without turning each round into a decision screen. */
   const RATING_ADVANCE_MS = 1200;
+  /** A miss names the move that was right: long enough to read it. */
+  const RATING_MISS_ADVANCE_MS = 2200;
   /** After the last position there's nothing left to read: go to the result. */
   const RATING_FINISH_MS = 600;
   /** The reply lands at least this long after your move, so it reads as a move, not a jump. */
@@ -100,7 +102,7 @@
   let moves: string[] = [];
   let userMoves = 0;
   let statusText = 'Your move.';
-  const ROUTINE_STATUS = new Set(['Your move.', 'Getting the position ready…', 'Checking your move…', 'Opponent to move…', 'Opponent is thinking…']);
+  const ROUTINE_STATUS = new Set(['Your move.', 'Your call.', 'Getting the position ready…', 'Checking your move…', 'Checking your call…', 'Opponent to move…', 'Opponent is thinking…']);
   let lastResult: ExamPositionResult | null = null;
   let score: ExamScore | null = null;
   let skills: SkillScore[] | null = null;
@@ -124,6 +126,11 @@
   let ratingAdvanceTimer: ReturnType<typeof setTimeout> | null = null;
 
   $: current = positions[index];
+  $: format = current?.format ?? 'play';
+  /** Moves a round lasts when it's counted on screen: a quick round's, or a full draw hold's. */
+  $: countedMoves = current?.keepMoves ?? (format === 'play' && current?.goal === 'draw' ? DRAW_HOLD_MOVES : null);
+  /** What the goal is, in a word, for the safe-or-blunder copy. */
+  $: stakes = current?.goal === 'draw' ? 'draw' : 'win';
   $: sideToPlay = current?.sideToPlay ?? 'white';
   $: passedSoFar = results.filter((result) => result?.passed).length;
   $: gradedSoFar = results.filter(Boolean).length;
@@ -431,7 +438,7 @@
       phase = 'graded';
       playSound(reply.result.passed ? 'success' : 'fail');
       if (reply.result.passed) {
-        popScore(current?.goal === 'draw' ? 'Held!' : current?.goal === 'mate' ? 'Checkmate!' : 'Solved!', {
+        popScore(format === 'judge' ? 'Correct!' : current?.goal === 'mate' ? 'Checkmate!' : current?.goal === 'draw' && format !== 'puzzle' ? 'Held!' : 'Solved!', {
           big: true,
           color: '#62db84',
           ttl: 1050,
@@ -442,14 +449,46 @@
         ratingAdvanceTimer = setTimeout(() => {
           ratingAdvanceTimer = null;
           if (phase === 'graded') nextPosition();
-        }, reply.score?.complete ? RATING_FINISH_MS : RATING_ADVANCE_MS);
+        }, reply.score?.complete ? RATING_FINISH_MS : reply.result.passed ? RATING_ADVANCE_MS : RATING_MISS_ADVANCE_MS);
       } else {
         void loadReview(index, moves);
       }
       return;
     }
+    if (current?.format === 'judge' && current.candidate) {
+      // Nothing to play: the arrowed move is the question.
+      statusText = 'Your call.';
+      const { uci } = current.candidate;
+      engine.setAutoArrows([{ orig: uci.slice(0, 2), dest: uci.slice(2, 4), brush: 'y' }]);
+      return;
+    }
     statusText = 'Your move.';
     engine.enableUserMoves();
+  }
+
+  /** Safe or blunder: send the call, then play the arrowed move so the verdict has something to point at. */
+  async function answer(call: 'safe' | 'blunder') {
+    const position = current;
+    if (busy || phase !== 'playing' || !position?.candidate) return;
+    unlockAudio();
+    busy = true;
+    statusText = 'Checking your call…';
+    const reply = await requestTurn({ index, answer: call });
+    busy = false;
+    if (reply === null) return;
+    if (positions[index] !== position || phase !== 'playing') return;
+    if (reply?.result) {
+      const { uci } = position.candidate;
+      const before = engine.getFen();
+      engine.setAutoArrows([]);
+      if (engine.applyMoveToGame(uci.slice(0, 2), uci.slice(2, 4), uci[4])) {
+        moves = [uci];
+        engine.syncBoard([uci.slice(0, 2) as any, uci.slice(2, 4) as any]);
+        playMoveSound(before, uci.slice(0, 2), uci.slice(2, 4), uci[4]);
+        showMoveEffect(uci.slice(2, 4), !!reply.result.safe);
+      }
+    }
+    await handle(reply);
   }
 
   async function showReply(uci: string, movedAt?: number) {
@@ -562,7 +601,12 @@
   $: promotionMenuStyle = pendingPromotion
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
   $: goalText = current ? `${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}` : '';
-  $: ratingGoalText = goalText;
+  $: ratingGoalText = format === 'puzzle'
+    ? (current?.goal === 'mate' ? 'Checkmate in one' : current?.goal === 'draw' ? 'Find the only move that holds' : 'Find the only winning move')
+    : format === 'judge' ? 'Safe or blunder?'
+    : format === 'convert' ? `Keep the win for ${countedMoves} moves`
+    : format === 'hold' ? `Hold the draw for ${countedMoves} moves`
+    : goalText;
   $: missionCard = ratingTest || !!mastery;
   $: masteryBrief = !current ? ''
     : current.goal === 'mate' ? `Deliver checkmate within ${MOVE_CAP} moves. Solve it once and it’s mastered.`
@@ -598,7 +642,7 @@
         aria-valuenow={gradedSoFar}
         aria-valuetext={`${Math.min(index + 1, sessionTotal)} of ${sessionTotal}`}
       >
-        <span aria-hidden="true">Position {Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
+        <span aria-hidden="true">Round {Math.min(index + 1, sessionTotal)} of {sessionTotal}</span>
         <ol class="pips" aria-hidden="true">
           {#each Array(sessionTotal) as _, i}
             <li class:current={i === index && phase === 'playing'} class:pass={results[i]?.passed} class:fail={results[i] && !results[i]?.passed}></li>
@@ -639,7 +683,7 @@
       {/if}
     </div>
     </div>
-    {#if phase === 'playing' && current}
+    {#if phase === 'playing' && current && format !== 'judge'}
       <!-- Phones: below the board, so the first thing under the goal is the
            position, not an invitation to quit. The panel's copy is hidden there. -->
       <button class="give-up give-up-below" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
@@ -692,16 +736,29 @@
             </span>
           </div>
           {#if !ratingTest}<p class="prompt-copy">{masteryBrief}</p>{/if}
-          <div class="mission-meta" aria-label="Test conditions">
-            <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
-            <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No technique hint</span>
-          </div>
+          {#if format === 'judge' && current.candidate}
+            <p class="judge-copy">Does <strong>{current.candidate.san}</strong> keep the {stakes}, or throw it away?</p>
+            <div class="judge-buttons">
+              <button type="button" class="judge safe" on:click={() => answer('safe')} disabled={busy}>Safe</button>
+              <button type="button" class="judge blunder" on:click={() => answer('blunder')} disabled={busy}>Blunder</button>
+            </div>
+          {:else}
+            <div class="mission-meta" aria-label="Test conditions">
+              {#if format === 'puzzle'}
+                <span><Icon name="target" size={13} tone="inherit" glow={false} />One move</span>
+              {:else}
+                <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
+              {/if}
+              <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No technique hint</span>
+            </div>
+          {/if}
         {:else}
           <h1>{goalText}</h1>
         {/if}
-        {#if current.goal === 'draw'}
-          <p class="hold-line">Survive {DRAW_HOLD_MOVES} moves</p>
-          <p class="hold-progress" aria-live="polite">{Math.min(userMoves, DRAW_HOLD_MOVES)}/{DRAW_HOLD_MOVES}</p>
+        {#if countedMoves}
+          <!-- A quick round's goal already says how many moves. -->
+          <p class="hold-line">{current.keepMoves ? 'Moves' : `Survive ${countedMoves} moves`}</p>
+          <p class="hold-progress" aria-live="polite">{Math.min(userMoves, countedMoves)}/{countedMoves}</p>
         {/if}
         {#if liveRating && !ratingTest}
           <p class="live-big" aria-live="polite">Elo {liveRating.value}{#if liveRating.delta}<b class:up={liveRating.delta > 0} class:down={liveRating.delta < 0}>{liveRating.delta > 0 ? '▲' : '▼'}{Math.abs(liveRating.delta)}</b>{/if}</p>
@@ -721,11 +778,25 @@
         </div>
       {/if}
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
-      <button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
+      {#if format !== 'judge'}<button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>{/if}
     {:else if phase === 'graded' && lastResult}
       <div class="message" class:failed={!lastResult.passed} class:soft={hideBlunderBadge} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
-        {#if lastResult.passed}
+        {#if lastResult.reason === 'judged' || lastResult.reason === 'misjudged'}
+          <h1>{#if lastResult.passed}{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {lastResult.safe ? 'it’s safe' : 'it’s a blunder'}{:else}Nice try — {lastResult.safe ? 'it was safe' : 'it was a blunder'}{/if}</h1>
+          <p><strong>{current?.candidate?.san}</strong> {lastResult.safe ? `keeps the ${stakes}.` : `throws away the ${stakes}.`}</p>
+          {#if !lastResult.safe && !lastResult.passed && lastResult.alternatives?.length}<p>Kept it: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
+        {:else if lastResult.reason === 'found'}
+          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'mate' ? 'checkmate' : 'the only move'}</h1>
+          <p>{current?.goal === 'mate' ? 'Mate in one, found.' : `Every other move ${current?.goal === 'draw' ? 'loses' : 'lets the win slip'}.`}</p>
+        {:else if lastResult.reason === 'missed'}
+          <!-- Kind, like every rating-test miss, but a one-move round shows the move. -->
+          <h1>Nice try</h1>
+          <p>{current?.goal === 'mate' ? 'Mate in one was' : 'The only move was'} <strong>{lastResult.alternatives?.join(' or ')}</strong>.</p>
+        {:else if lastResult.reason === 'kept'}
+          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'draw' ? 'held' : 'still winning'}</h1>
+          <p>You kept the {stakes} for {lastResult.userMoves} moves.</p>
+        {:else if lastResult.passed}
           <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
           <p>{current?.goal === 'mate' ? `You mated in ${lastResult.userMoves} moves.` : PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
         {:else if ratingTest}
@@ -886,6 +957,13 @@
   .prompt-copy{position:relative;z-index:1;margin:18px 0 0!important;max-width:32ch;color:#a9ada4!important;font-size:.88rem;line-height:1.55!important}
   .mission-meta{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:7px;margin-top:17px}.mission-meta span{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid #373b34;border-radius:999px;background:rgba(10,12,9,.32);color:#bfc2b9;font-size:.68rem;font-weight:800;white-space:nowrap}.mission-meta span:first-child{color:#d5d8d0}
   .test-note{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #2c302a;border-radius:13px;background:rgba(10,12,9,.28);color:#b9bcb3}.test-note-icon{display:grid;width:34px;height:34px;flex:none;place-items:center;border-radius:10px;background:rgba(245,197,66,.09);color:#e7c45c}.test-note>span:last-child{display:flex;min-width:0;flex-direction:column;gap:2px}.test-note strong{color:#e6e8e1;font-size:.79rem}.test-note small{color:#898d84;font-size:.72rem;line-height:1.4}
+  .judge-copy{position:relative;z-index:1;margin:16px 0 0!important;color:#c9ccc3!important;font-size:.95rem}.judge-copy strong{color:#f5c542}
+  .judge-buttons{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .judge{padding:14px 10px;border:0;border-radius:12px;font:inherit;font-size:1.02rem;font-weight:950;cursor:pointer;transition:transform .1s,filter .15s}
+  .judge.safe{background:#62db84;color:#07150a;box-shadow:0 4px 0 #2b7a45}
+  .judge.blunder{background:#ef5f5f;color:#1c0505;box-shadow:0 4px 0 #8f2b2b}
+  .judge:hover{filter:brightness(1.07)}.judge:active{transform:translateY(2px)}.judge:disabled{opacity:.6;cursor:progress}
+  .judge:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   .message h1{margin:0 0 9px;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}
   .small{font-size:.82rem;color:#7f7b74!important}
@@ -981,7 +1059,7 @@
     /* Compact enough that an in-play panel fits its reserved slot, so the
        whole board stays on screen below it. */
     .panel{padding:10px 12px;gap:10px;background:#0a0a09}
-    .rating-test .panel{padding:10px 12px;background:#10110e}.rating-test .board-column{padding:8px}.rating-test .message{min-height:0;padding:13px 14px}.rating-test .message::before{left:14px;width:48px}.rating-test .message::after,.test-note{display:none}.mission-heading{gap:10px}.mission-icon{width:34px;height:34px;border-radius:10px}.mission-title{gap:1px}.mission-title small{font-size:.56rem}.mission-title h1{font-size:1.38rem!important;line-height:1.15!important}.prompt-copy{margin:8px 0 0!important;font-size:.76rem}.mission-meta{gap:5px;margin-top:8px}.mission-meta span{padding:4px 7px;font-size:.61rem}
+    .rating-test .panel{padding:10px 12px;background:#10110e}.rating-test .board-column{padding:8px}.rating-test .message{min-height:0;padding:13px 14px}.rating-test .message::before{left:14px;width:48px}.rating-test .message::after,.test-note{display:none}.mission-heading{gap:10px}.mission-icon{width:34px;height:34px;border-radius:10px}.mission-title{gap:1px}.mission-title small{font-size:.56rem}.mission-title h1{font-size:1.38rem!important;line-height:1.15!important}.prompt-copy{margin:8px 0 0!important;font-size:.76rem}.mission-meta{gap:5px;margin-top:8px}.mission-meta span{padding:4px 7px;font-size:.61rem}.judge-copy{margin-top:6px!important;font-size:.8rem}.judge-buttons{margin-top:8px;gap:8px}.judge{padding:9px 8px;font-size:.92rem}
     .message{padding:12px 14px}
     .message h1{margin:0 0 4px;font-size:1.5rem;line-height:1.2}
     .message p{margin:3px 0}

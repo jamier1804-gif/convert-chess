@@ -214,3 +214,22 @@ describe('boardFacts', () => {
     expect(boardFacts(game, 'white').stalemate).toBe(true);
   });
 });
+
+describe('afterUserMove — quick rounds (keepMoves)', () => {
+  const win = { goal: 'win' as const, outcomeAfter: 'win' as const, promoted: false, facts: facts(), keepMoves: 3 };
+
+  it('passes once the result has been kept for the round\'s moves', () => {
+    expect(afterUserMove({ ...win, userMoves: 2 })).toEqual({ status: 'continue' });
+    expect(afterUserMove({ ...win, userMoves: 3 })).toEqual({ status: 'pass', reason: 'kept' });
+  });
+
+  it('still fails a move that throws the result away on the last move', () => {
+    expect(afterUserMove({ ...win, userMoves: 3, outcomeAfter: 'draw' })).toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+
+  it('a quick hold passes after its own count, not the full DRAW_HOLD_MOVES', () => {
+    const hold = { goal: 'draw' as const, outcomeAfter: 'draw' as const, promoted: false, facts: facts(), keepMoves: 3 };
+    expect(afterUserMove({ ...hold, userMoves: 3 })).toEqual({ status: 'pass', reason: 'kept' });
+    expect(afterUserMove({ ...hold, userMoves: 3, outcomeAfter: 'loss' })).toEqual({ status: 'fail', reason: 'result_changed' });
+  });
+});
