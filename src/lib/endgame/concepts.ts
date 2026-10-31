@@ -153,6 +153,18 @@ export const CONVERT_CONCEPT: Record<ConvertType, EndgameConcept> = {
   'up-pawn-rook-endgame': 'rook-behind-pawn',
   'up-exchange-pieces': 'rook-vs-knight',
   'queen-vs-rook': 'queen-vs-rook',
+  'queen-mate': 'queen-coordination',
+  'rook-mate': 'cutting-off-the-king',
+  'ladder-mate': 'cutting-off-the-king',
+  'passed-pawn': 'square-of-the-pawn',
+  'pawn-race': 'square-of-the-pawn',
+  square: 'square-of-the-pawn',
+  opposition: 'opposition',
+  'king-manoeuvre': 'opposition',
+  'kp-win': 'opposition',
+  'pawn-majority': 'square-of-the-pawn',
+  'queen-vs-pawn': 'queen-vs-pawn',
+  'corresponding-squares': 'triangulation',
 };
 
 export const HOLD_CONCEPT: Record<HoldType, EndgameConcept> = {

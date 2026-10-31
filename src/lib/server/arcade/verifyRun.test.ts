@@ -113,6 +113,13 @@ describe('verifyRun: convert-it', () => {
     expect(res).toMatchObject({ ok: true, score: computeConvertRoundScore('converted', 30_000, 60) });
   });
 
+  it('scores a level position by its level, so easy conversions score less', async () => {
+    const easy: ConvertPoolEntry = { ...convertEntry, id: 'lvl-qm', type: 'queen-mate', level: 1000, preFen: null };
+    const res = await verifyRun('convert-it', { rounds: [round({ poolId: 'lvl-qm' })] }, ctx({ convertPool: [convertEntry, easy] }));
+    expect(res).toMatchObject({ ok: true, score: computeConvertRoundScore('converted', 30_000, 60, 1000) });
+    expect(computeConvertRoundScore('converted', 30_000, 60, 1000)).toBeLessThan(computeConvertRoundScore('converted', 30_000, 60, 2000));
+  });
+
   it('scores nothing past the time limit or without mate', async () => {
     expect(await verifyRun('convert-it', { rounds: [round({ elapsedMs: 61_000 })] }, ctx())).toMatchObject({ score: 0 });
     expect(await verifyRun('convert-it', { rounds: [round({ moves: KQ_MATE.slice(0, 2) })] }, ctx())).toMatchObject({ score: 0 });

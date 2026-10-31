@@ -1,26 +1,26 @@
-// Convert It round-metadata + pool-picking tests.
-//
-// The heavy lifting (position generation, difficulty banding, legality)
-// used to live here as a live procedural generator with its own
-// validation. That's gone — positions now come from a static pool built
-// offline by scripts/generate_convert_it_pool.py (real games, verified
-// once at build time; see that script and convertIt.ts's file-level
-// comment for why). This file now covers what's actually still client
-// logic: round-order selection and picking an entry out of a pool.
+// Convert It round-metadata + pool-picking tests: the adaptive level
+// ladder (start level, one rung per result, picking by level), level-scaled
+// scoring, and sanity checks on the two shipped position files.
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import {
   CONVERT_CONFIGS,
-  CONVERT_TYPE_POOL,
-  pickRoundOrder,
-  pickFromPool,
+  CONVERT_LEVELS,
+  pickForLevel,
+  startLevel,
+  nextLevel,
+  levelOf,
+  computeConvertRoundScore,
   MIN_START_CP,
   moveLostWinningAdvantage,
   type ConvertType,
   type ConvertPoolEntry,
 } from './convertIt';
+
+// The four mined archetypes in static/convert-it-pool.json.
+const MINED_TYPES: ConvertType[] = ['rook-pawn-vs-rook', 'up-pawn-rook-endgame', 'up-exchange-pieces', 'queen-vs-rook'];
 
 describe('moveLostWinningAdvantage', () => {
   it('flags a move that crosses the clear-win floor', () => {
@@ -45,103 +45,112 @@ describe('moveLostWinningAdvantage', () => {
 });
 
 describe('CONVERT_CONFIGS', () => {
-  it('has an entry for every type in CONVERT_TYPE_POOL', () => {
-    for (const type of CONVERT_TYPE_POOL) {
-      expect(CONVERT_CONFIGS[type]).toBeDefined();
-      expect(CONVERT_CONFIGS[type].type).toBe(type);
-    }
-  });
-
-  it('every config has a label', () => {
-    for (const type of CONVERT_TYPE_POOL) {
-      expect(CONVERT_CONFIGS[type].label.length).toBeGreaterThan(0);
+  it('every type has a matching, labelled config', () => {
+    for (const [type, config] of Object.entries(CONVERT_CONFIGS)) {
+      expect(config.type).toBe(type);
+      expect(config.label.length).toBeGreaterThan(0);
     }
   });
 });
 
-describe('pickRoundOrder', () => {
-  it('returns the requested count, all valid types', () => {
-    for (let i = 0; i < 50; i++) {
-      const order = pickRoundOrder(5);
-      expect(order).toHaveLength(5);
-      for (const t of order) expect(CONVERT_TYPE_POOL).toContain(t);
-    }
+describe('startLevel', () => {
+  it('starts at the highest rung at or below the player\'s Elo', () => {
+    expect(startLevel(1130)).toBe(1000);
+    expect(startLevel(1200)).toBe(1200);
+    expect(startLevel(1799)).toBe(1600);
+    expect(startLevel(2450)).toBe(2000);
   });
 
-  it('a 5-round order from a 4-type pool has exactly one repeat, never back-to-back', () => {
-    for (let i = 0; i < 50; i++) {
-      const order = pickRoundOrder(5);
-      const counts = new Map<ConvertType, number>();
-      for (const t of order) counts.set(t, (counts.get(t) ?? 0) + 1);
-      // 4 distinct types across 5 slots means exactly one type appears
-      // twice, the rest exactly once.
-      expect(counts.size).toBe(4);
-      expect([...counts.values()].sort()).toEqual([1, 1, 1, 2]);
-      for (let j = 1; j < order.length; j++) {
-        expect(order[j]).not.toBe(order[j - 1]);
-      }
-    }
+  it('starts below-ladder players on the bottom rung', () => {
+    expect(startLevel(700)).toBe(1000);
   });
 
-  it('is randomized across runs, not a fixed sequence', () => {
-    const runs = Array.from({ length: 20 }, () => pickRoundOrder(5).join(','));
-    expect(new Set(runs).size).toBeGreaterThan(1);
+  it('starts at 1200 with no rating to go on', () => {
+    expect(startLevel(null)).toBe(1200);
+    expect(startLevel(Number.NaN)).toBe(1200);
   });
 });
 
-describe('pickFromPool', () => {
-  const fakePool: ConvertPoolEntry[] = [
-    { id: 'a', type: 'queen-vs-rook', fen: 'FEN_A', preFen: 'PRE_A', startCp: 500, difficulty: 0.2, timeLimitSecs: 90, moveCap: 50 },
-    { id: 'b', type: 'queen-vs-rook', fen: 'FEN_B', preFen: 'PRE_B', startCp: 600, difficulty: 0.8, timeLimitSecs: 150, moveCap: 65 },
-    { id: 'c', type: 'rook-pawn-vs-rook', fen: 'FEN_C', preFen: 'PRE_C', startCp: 99900, difficulty: 0.5, timeLimitSecs: 120, moveCap: 55 },
+describe('nextLevel', () => {
+  it('moves one rung up after a conversion and one down after a miss', () => {
+    expect(nextLevel(1200, true)).toBe(1400);
+    expect(nextLevel(1200, false)).toBe(1000);
+  });
+
+  it('stays within the ladder', () => {
+    expect(nextLevel(2000, true)).toBe(2000);
+    expect(nextLevel(1000, false)).toBe(1000);
+  });
+});
+
+describe('levelOf', () => {
+  it('uses an entry\'s own level, else its mined archetype\'s', () => {
+    expect(levelOf({ type: 'queen-mate', level: 1000 })).toBe(1000);
+    expect(levelOf({ type: 'rook-pawn-vs-rook' })).toBe(1600);
+    expect(levelOf({ type: 'queen-vs-rook' })).toBe(2000);
+  });
+});
+
+describe('pickForLevel', () => {
+  const entry = (id: string, type: ConvertType, level: number, extra: Partial<ConvertPoolEntry> = {}): ConvertPoolEntry => ({
+    id, type, level, fen: `FEN_${id}`, preFen: null, startCp: 99900, difficulty: 0.5, timeLimitSecs: 90, moveCap: 60, ...extra,
+  });
+  const pool: ConvertPoolEntry[] = [
+    entry('qm1', 'queen-mate', 1000),
+    entry('rm1', 'rook-mate', 1000),
+    entry('pp1', 'passed-pawn', 1200),
+    { ...entry('lu1', 'rook-pawn-vs-rook', 1600), level: undefined },
   ];
 
-  it('only returns entries matching the requested type', () => {
+  it('picks at the requested level and reports the type and level', () => {
     for (let i = 0; i < 20; i++) {
-      const result = pickFromPool('queen-vs-rook', fakePool);
-      expect(result).not.toBeNull();
-      expect(['FEN_A', 'FEN_B']).toContain(result!.fen);
+      const picked = pickForLevel(1000, pool)!;
+      expect(['qm1', 'rm1']).toContain(picked.id);
+      expect(picked.level).toBe(1000);
+      expect(['queen-mate', 'rook-mate']).toContain(picked.type);
     }
   });
 
-  it('maps the pool entry fields onto a ValidatedConvertPosition shape', () => {
-    const result = pickFromPool('rook-pawn-vs-rook', fakePool);
-    expect(result).toEqual({
-      id: 'c', fen: 'FEN_C', playerColor: 'white', preFen: 'PRE_C', startCp: 99900,
-      timeLimitSecs: 120, moveCap: 55,
-    });
+  it('counts mined archetypes at their implied level', () => {
+    expect(pickForLevel(1600, pool)!.id).toBe('lu1');
   });
 
-  it('returns null when the pool has no entries for the requested type', () => {
-    expect(pickFromPool('up-exchange-pieces', fakePool)).toBeNull();
+  it('falls back to the nearest level the pool has, the lower one on a tie', () => {
+    expect(pickForLevel(1400, pool)!.level).toBe(1200);
+    expect(pickForLevel(1800, pool)!.level).toBe(1600);
   });
 
-  it('returns null on an empty pool', () => {
-    expect(pickFromPool('queen-vs-rook', [])).toBeNull();
+  it('prefers a type the run has not had yet', () => {
+    for (let i = 0; i < 20; i++) expect(pickForLevel(1000, pool, new Set(), new Set(['queen-mate']))!.id).toBe('rm1');
   });
 
-  it('skips entries that start below MIN_START_CP', () => {
-    const mixed: ConvertPoolEntry[] = [
-      { ...fakePool[0], id: 'low', fen: 'FEN_LOW', startCp: MIN_START_CP - 1, difficulty: 1 },
-      { ...fakePool[0], id: 'ok', fen: 'FEN_OK', startCp: MIN_START_CP, difficulty: 0 },
-    ];
-    for (let i = 0; i < 20; i++) expect(pickFromPool('queen-vs-rook', mixed)!.fen).toBe('FEN_OK');
+  it('prefers positions not played recently, but never comes back empty', () => {
+    for (let i = 0; i < 20; i++) expect(pickForLevel(1000, pool, new Set(['qm1']))!.id).toBe('rm1');
+    expect(['qm1', 'rm1']).toContain(pickForLevel(1000, pool, new Set(['qm1', 'rm1']))!.id);
   });
 
-  it('still returns something when every entry of a type is below MIN_START_CP', () => {
-    const low: ConvertPoolEntry[] = [{ ...fakePool[0], startCp: 120 }];
-    expect(pickFromPool('queen-vs-rook', low)).not.toBeNull();
+  it('skips positions that start below MIN_START_CP when it can', () => {
+    const mixed = [entry('low', 'queen-mate', 1000, { startCp: MIN_START_CP - 1 }), entry('ok', 'queen-mate', 1000)];
+    for (let i = 0; i < 20; i++) expect(pickForLevel(1000, mixed)!.id).toBe('ok');
   });
 
-  it('excludes recently played entries when another eligible position exists', () => {
-    for (let i = 0; i < 20; i++) {
-      expect(pickFromPool('queen-vs-rook', fakePool, new Set(['a']))?.id).toBe('b');
-    }
+  it('returns null only for an empty pool', () => {
+    expect(pickForLevel(1000, [])).toBeNull();
+  });
+});
+
+describe('computeConvertRoundScore', () => {
+  it('scores nothing for a missed round', () => {
+    expect(computeConvertRoundScore('failed', 1000, 90, 2000)).toBe(0);
   });
 
-  it('relaxes recent-position exclusions when they cover the whole archetype', () => {
-    const result = pickFromPool('queen-vs-rook', fakePool, new Set(['a', 'b']));
-    expect(['a', 'b']).toContain(result?.id);
+  it('gives full marks at 2000 and half at 1000', () => {
+    expect(computeConvertRoundScore('converted', 0, 90, 2000)).toBe(150);
+    expect(computeConvertRoundScore('converted', 0, 90, 1000)).toBe(75);
+  });
+
+  it('never exceeds 150 a round, so the 3-round cap of 450 holds', () => {
+    for (const level of CONVERT_LEVELS) expect(computeConvertRoundScore('converted', 0, 90, level)).toBeLessThanOrEqual(150);
   });
 });
 
@@ -165,14 +174,14 @@ describe('static/convert-it-pool.json (the shipped pool)', () => {
   });
 
   it('every archetype has at least one pool entry', () => {
-    for (const type of CONVERT_TYPE_POOL) {
+    for (const type of MINED_TYPES) {
       const count = pool.filter((e) => e.type === type).length;
       expect(count, `expected at least 1 entry for ${type}`).toBeGreaterThan(0);
     }
   });
 
   it('every archetype has enough entries at or above MIN_START_CP', () => {
-    for (const type of CONVERT_TYPE_POOL) {
+    for (const type of MINED_TYPES) {
       const count = pool.filter((e) => e.type === type && (e.startCp === null || e.startCp >= MIN_START_CP)).length;
       expect(count, `expected at least 10 comfortable entries for ${type}`).toBeGreaterThanOrEqual(10);
     }
@@ -209,5 +218,34 @@ describe('static/convert-it-pool.json (the shipped pool)', () => {
         expect(Math.abs(entry.startCp)).toBeLessThanOrEqual(500);
       }
     }
+  });
+});
+
+describe('static/convert-it-levels.json (the level positions)', () => {
+  const levelsPath = fileURLToPath(new URL('../../../static/convert-it-levels.json', import.meta.url));
+  const minedPath = fileURLToPath(new URL('../../../static/convert-it-pool.json', import.meta.url));
+  const levels: ConvertPoolEntry[] = JSON.parse(readFileSync(levelsPath, 'utf-8'));
+  const mined: ConvertPoolEntry[] = JSON.parse(readFileSync(minedPath, 'utf-8'));
+  const all = [...mined, ...levels];
+
+  it('every entry is a known type, on a ladder rung, White to move', () => {
+    for (const e of levels) {
+      expect(CONVERT_CONFIGS[e.type], e.id).toBeDefined();
+      expect(CONVERT_LEVELS as readonly number[]).toContain(e.level);
+      expect(e.fen.split(' ')[1], e.id).toBe('w');
+      expect(e.timeLimitSecs).toBeGreaterThan(0);
+    }
+  });
+
+  it('every rung has enough positions across both files', () => {
+    for (const level of CONVERT_LEVELS) {
+      const count = all.filter((e) => levelOf(e) === level).length;
+      expect(count, `positions at ${level}`).toBeGreaterThanOrEqual(30);
+    }
+  });
+
+  it('ids are unique across both files (the server looks rounds up by id)', () => {
+    const ids = all.map((e) => e.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

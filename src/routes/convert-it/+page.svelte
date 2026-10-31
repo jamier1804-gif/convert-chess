@@ -34,10 +34,12 @@
   import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
+  import { latestEstimate } from '$lib/journey/estimateStore';
   import {
     CONVERT_CONFIGS,
-    pickRoundOrder,
-    pickFromPool,
+    pickForLevel,
+    startLevel,
+    nextLevel,
     computeConvertRoundScore,
     moveLostWinningAdvantage,
     shouldPlayOpening,
@@ -52,16 +54,17 @@
   const ciGame = GAME_BY_KEY['convert-it'];
 
   const ROUNDS = 3;
-  // Keep roughly eight runs out of the random pool's immediate rotation.
-  // The smallest eligible archetype has 16 positions, so a global history
-  // of 40 still leaves plenty of choices in every category. If it ever
-  // covers a whole category, pickFromPool safely relaxes the exclusion.
+  // Keep recent runs' positions out of the immediate rotation. Every level
+  // has at least 34 positions; if the history ever covers a level,
+  // pickForLevel relaxes the exclusion.
   const RECENT_POOL_KEY = 'convert-it-recent-pool-v1';
   const RECENT_POOL_LIMIT = 40;
-  // Order picked by pickRoundOrder (convertIt.ts) — 4 archetypes for 5
-  // rounds, so one repeats each run (randomized which, never back-to-back),
-  // sorted into an ascending difficulty curve rather than fully shuffled.
-  let roundOrder: ConvertType[] = [];
+  // Adaptive, like the rating test: a run starts at the player's level and
+  // each round moves a rung up after a conversion or down after a miss.
+  let runLevel = startLevel(null);
+  let roundLevel = runLevel;
+  let runTypes = new Set<ConvertType>();
+  $: upcomingLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
   let recentPoolIds: string[] = [];
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
   // the cp axis with real centipawns but aren't real material — dividing
@@ -312,17 +315,22 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
 
-    fetch('/convert-it-pool.json')
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch ${r.status}`))))
-      .then((data: ConvertPoolEntry[]) => {
-        if (!data.length) throw new Error('pool fetch succeeded but returned no entries');
-        pool = data;
+    const loadPool = (url: string) => fetch(url)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch ${r.status}`)))) as Promise<ConvertPoolEntry[]>;
+    // Mined archetypes (1600-2000) plus the level positions below them.
+    Promise.all([loadPool('/convert-it-pool.json'), loadPool('/convert-it-levels.json')])
+      .then(([mined, levels]) => {
+        if (!mined.length || !levels.length) throw new Error('pool fetch succeeded but returned no entries');
+        pool = [...mined, ...levels];
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
+    // This mode never plays a queued premove, so one made while the
+    // defender thinks would just show a move that never happens.
+    engine.setPremoveEnabled(false);
   });
 
   onDestroy(() => {
@@ -384,6 +392,15 @@
     void startRun();
   }
 
+  // The rating test's result screen links here with ?elo=; otherwise the
+  // last estimate this browser saw (signed-in players only — guest progress
+  // isn't kept), and failing both, startLevel's default.
+  function playerElo(): number | null {
+    const fromLink = Number(new URLSearchParams(location.search).get('elo'));
+    if (Number.isFinite(fromLink) && fromLink >= 400 && fromLink <= 3000) return fromLink;
+    return latestEstimate();
+  }
+
   async function startRun(): Promise<boolean> {
     if (!readyToPlay) return false;
     unlockAudio();
@@ -401,7 +418,8 @@
 
     roundIdx = 0;
     slipRetryCount = 0;
-    roundOrder = pickRoundOrder(ROUNDS);
+    runLevel = startLevel(playerElo());
+    runTypes = new Set();
     recentPoolIds = loadRecentPoolIds();
     savedRoundCount = 0;
     runStatStarted = false;
@@ -423,22 +441,21 @@
 
   async function startRound() {
     clearLiveTimer();
-    currentType = roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
-    // Positions come from the static pool (see convertIt.ts's file-level
-    // comment) — already verified offline, no live validation or reroll
-    // needed. pickFromPool only returns null if the pool genuinely has no
-    // entries for this type at all, which shouldn't happen with the
-    // shipped pool; fall back to any entry rather than getting stuck.
-    const excludedPoolIds = new Set(recentPoolIds);
-    const picked = !currentType
-      ? null
-      : pickFromPool(currentType, pool, excludedPoolIds) ?? pickFromPool(pool[0]?.type, pool, excludedPoolIds);
+    // Positions come from the static pools (see convertIt.ts) — already
+    // verified offline, no live validation or reroll needed. pickForLevel
+    // only returns null for an empty pool.
+    const picked = pickForLevel(runLevel, pool, new Set(recentPoolIds), runTypes);
+    currentType = picked?.type ?? null;
+    if (picked) {
+      roundLevel = picked.level;
+      runTypes = new Set([...runTypes, picked.type]);
+    }
     const round: RoundSpec | null = (picked && {
       fen: picked.fen, preFen: picked.preFen, playerColor: picked.playerColor,
       startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
-      contentId: picked.id, type: currentType,
+      contentId: picked.id, type: picked.type,
     });
     if (roundSeq !== roundToken) return;
     if (!round) return; // pool is empty — nothing playable, bail out of the round
@@ -488,6 +505,9 @@
           const promotion = openingUci.length >= 5 ? openingUci[4] : 'q';
           if (engine.applyMoveToGame(from, to, promotion) && !engine.isCheckmate() && !engine.isStalemate()) {
             engine.syncBoard([from as any, to as any]);
+            // syncBoard hands the player their moves straight back; keep
+            // them locked through the pause below, until the round is ready.
+            engine.lockBoard();
             playMoveSound(preFen, from, to, promotion);
             openingApplied = true;
             await new Promise((resolve) => setTimeout(resolve, 650));
@@ -784,7 +804,15 @@
   function onUserMove(orig: string, dest: string) {
     void chargeRunOnFirstMove();
     if (analysisMode) { onAnalysisMove(orig, dest); return; }
-    if (phase !== 'playing' || boardLocked || !roundReady) return;
+    if (phase !== 'playing' || boardLocked || !roundReady) {
+      // The board let a move through while the round wasn't taking one.
+      // Put the piece back: left as it was, the board showed the move as
+      // played, flipped to the defender's turn, and the round sat frozen
+      // with no reply coming until the clock ran out.
+      engine.syncBoard();
+      engine.lockBoard();
+      return;
+    }
 
     const fenBeforeMove = engine.getFen();
     let san = '';
@@ -978,7 +1006,7 @@
     }
 
     const score = roundReady ? computeConvertRoundScore(
-      outcome === 'converted' ? 'converted' : 'failed', elapsedMs, currentTimeLimitSecs,
+      outcome === 'converted' ? 'converted' : 'failed', elapsedMs, currentTimeLimitSecs, roundLevel,
     ) : 0;
     roundOutcome = outcome;
     lastRoundScore = score;
@@ -1062,6 +1090,9 @@
 
   function nextRound() {
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
+    // The round's own result, not a practice retry's (those never reach
+    // roundResults), moves the next position a rung up or down.
+    runLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
     roundIdx += 1;
     phase = 'playing';
     startRound();
@@ -1170,6 +1201,7 @@
   <meta property="og:description" content="You're up material in a won endgame. Convert it cleanly against Maia, a human-like chess AI." />
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
   <link rel="preload" href="/convert-it-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
+  <link rel="preload" href="/convert-it-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="page-container">
@@ -1220,7 +1252,7 @@
         <span class="header-label">Convert It</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-progress">
-            <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+            <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS} · {roundLevel} level</span>
             <span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>
           </span>
         {/if}
@@ -1328,7 +1360,7 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
+            {roundIdx + 1 >= ROUNDS ? 'See results' : upcomingLevel > roundLevel ? `Next round: harder (${upcomingLevel}) →` : upcomingLevel < roundLevel ? `Next round: easier (${upcomingLevel}) →` : 'Next round →'}
           </button>
         {/if}
 

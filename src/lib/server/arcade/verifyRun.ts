@@ -27,7 +27,7 @@
 
 import { Chess } from 'chess.js';
 import { ENDGAME_CONFIGS, computeRoundScore, hasMateInOne, type EndgameType } from '$lib/endgame/generate';
-import { computeConvertRoundScore, type ConvertPoolEntry } from '$lib/endgame/convertIt';
+import { computeConvertRoundScore, levelOf, type ConvertPoolEntry } from '$lib/endgame/convertIt';
 import { isSoftDefence } from '$lib/endgame/softDefence';
 import { computeHoldRoundScore, positionKey, surviveTarget, type HoldPoolEntry } from '$lib/endgame/holdTheDraw';
 import {
@@ -273,7 +273,7 @@ async function verifyMateRush(log: { rounds?: unknown }, ctx: VerifyContext): Pr
 
 interface PoolRound { fen: string; moves: string[]; elapsedMs: number; poolId: string | null }
 
-interface RoundSpec { fen: string; preFen: string | null; timeLimitSecs: number; moveCap: number; difficulty: number }
+interface RoundSpec { fen: string; preFen: string | null; timeLimitSecs: number; moveCap: number; difficulty: number; level?: number }
 
 /** Is `fen` the spec's position, or (when allowed) one legal move on from its predecessor? */
 function startsAt(fen: string, spec: RoundSpec, anyOpening: boolean): boolean {
@@ -309,6 +309,7 @@ async function roundSpecs(
       // Hold the Draw is won by surviving a number of moves, not a clock.
       moveCap: kind === 'hold' ? surviveTarget(entry as HoldPoolEntry) : entry!.moveCap,
       difficulty: entry!.difficulty,
+      level: kind === 'convert' ? levelOf(entry as ConvertPoolEntry) : undefined,
     });
   }
   return specs;
@@ -336,7 +337,7 @@ async function verifyConvertIt(log: { rounds?: unknown }, ctx: VerifyContext): P
     const inTime = elapsed <= spec.timeLimitSecs * 1000;
 
     const converted = chess.isCheckmate() && chess.turn() !== player;
-    const score = converted && inTime ? computeConvertRoundScore('converted', elapsed, spec.timeLimitSecs) : 0;
+    const score = converted && inTime ? computeConvertRoundScore('converted', elapsed, spec.timeLimitSecs, spec.level) : 0;
     scores.push(score);
     if (score > 0) {
       for (let p = 1; p < round.moves.length; p += 2) {

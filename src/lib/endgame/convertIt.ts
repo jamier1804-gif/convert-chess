@@ -33,7 +33,15 @@
 // each candidate against a strong one, keep the ones it struggles with)
 // needs its own, separate pipeline stage — not built yet.
 
-export type ConvertType = 'rook-pawn-vs-rook' | 'up-pawn-rook-endgame' | 'up-exchange-pieces' | 'queen-vs-rook';
+export type ConvertType =
+  | 'rook-pawn-vs-rook' | 'up-pawn-rook-endgame' | 'up-exchange-pieces' | 'queen-vs-rook'
+  // Level positions from the rating test's banks (static/convert-it-levels.json,
+  // built by scripts/build-convert-it-levels.mjs) — the rungs below the
+  // mined archetypes, so a run can start at a beginner's level.
+  | 'queen-mate' | 'rook-mate' | 'ladder-mate'
+  | 'passed-pawn' | 'pawn-race' | 'opposition' | 'square'
+  | 'king-manoeuvre' | 'kp-win' | 'pawn-majority' | 'queen-vs-pawn'
+  | 'corresponding-squares';
 
 export interface ConvertConfig {
   type: ConvertType;
@@ -73,63 +81,19 @@ export const CONVERT_CONFIGS: Record<ConvertType, ConvertConfig> = {
   'up-pawn-rook-endgame': { type: 'up-pawn-rook-endgame', label: 'Up a Pawn (Rook Ending)' },
   'up-exchange-pieces': { type: 'up-exchange-pieces', label: 'Up the Exchange' },
   'queen-vs-rook': { type: 'queen-vs-rook', label: 'Queen vs Rook' },
+  'queen-mate': { type: 'queen-mate', label: 'Queen Mate' },
+  'rook-mate': { type: 'rook-mate', label: 'Rook Mate' },
+  'ladder-mate': { type: 'ladder-mate', label: 'Ladder Mate' },
+  'passed-pawn': { type: 'passed-pawn', label: 'Passed Pawn' },
+  'pawn-race': { type: 'pawn-race', label: 'Pawn Race' },
+  opposition: { type: 'opposition', label: 'Opposition' },
+  square: { type: 'square', label: 'Rule of the Square' },
+  'king-manoeuvre': { type: 'king-manoeuvre', label: 'King Manoeuvre' },
+  'kp-win': { type: 'kp-win', label: 'King & Pawn' },
+  'pawn-majority': { type: 'pawn-majority', label: 'Pawn Majority' },
+  'queen-vs-pawn': { type: 'queen-vs-pawn', label: 'Queen vs Pawn' },
+  'corresponding-squares': { type: 'corresponding-squares', label: 'Corresponding Squares' },
 };
-
-// One of each theme by default — a run should feel like a mixture of
-// distinct endgame types, not four (or five, since ROUNDS is 5) variations
-// on the same idea.
-export const CONVERT_TYPE_POOL: ConvertType[] = ['rook-pawn-vs-rook', 'up-pawn-rook-endgame', 'up-exchange-pieces', 'queen-vs-rook'];
-
-// Which archetypes belong to a coarse endgame category — used by the training
-// pack to run a category-locked Finish It. Only rook and queen have archetypes
-// here (three of four configs are rook endings, one is queen).
-export const CONVERT_TYPES_BY_CATEGORY: Partial<Record<'pawn' | 'rook' | 'minor' | 'queen' | 'other', ConvertType[]>> = {
-  rook: ['rook-pawn-vs-rook', 'up-pawn-rook-endgame', 'up-exchange-pieces'],
-  queen: ['queen-vs-rook'],
-};
-
-// Easiest → hardest, a judgment call (no measured-difficulty data backs
-// this — see the file-level comment on what would). Queen vs rook is
-// well-documented technique (drive to a corner, avoid the known
-// stalemate/wrong-distance traps) most players can learn quickly. Rook
-// endings are the foundation everyone half-knows. The exchange-with-
-// pieces ending is the longest grind with the most ways to drift.
-const CONVERT_DIFFICULTY_ORDER: ConvertType[] = ['queen-vs-rook', 'rook-pawn-vs-rook', 'up-pawn-rook-endgame', 'up-exchange-pieces'];
-
-// Picks `count` types (Fisher–Yates on a copy of the pool decides *which*
-// themes appear and randomizes that per run), then sorts by
-// CONVERT_DIFFICULTY_ORDER so the round order is a genuine, ascending
-// difficulty curve — matching the "escalating" run format shown in the
-// lobby (see skills.ts). count (5, see ROUNDS in +page.svelte) exceeds
-// the pool size (4), so this cycles through additional shuffled-then-
-// sorted passes — one archetype repeats each run (which one is
-// randomized), never back-to-back.
-export function pickRoundOrder(count: number, types: ConvertType[] = CONVERT_TYPE_POOL): ConvertType[] {
-  const pool = types.length ? [...new Set(types)] : (['rook-pawn-vs-rook'] as ConvertType[]);
-  const order: ConvertType[] = [];
-  while (order.length < count) {
-    // Retry the shuffle if this chunk's first element would land right
-    // next to the previous chunk's last element — sorting each chunk by
-    // a fixed difficulty order makes that boundary collision the ONLY
-    // place a "never back-to-back" guarantee can actually fail (within a
-    // chunk it's structurally impossible, since a chunk has no repeats).
-    // Bounded so a 1-type pool (nothing else to pick) can't infinite-loop.
-    let chunk: ConvertType[] = [];
-    for (let attempt = 0; attempt < 20; attempt++) {
-      const shuffled = [...pool];
-      for (let i = shuffled.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-      }
-      const candidate = shuffled.slice(0, count - order.length);
-      candidate.sort((a, b) => CONVERT_DIFFICULTY_ORDER.indexOf(a) - CONVERT_DIFFICULTY_ORDER.indexOf(b));
-      chunk = candidate;
-      if (order.length === 0 || candidate[0] !== order[order.length - 1]) break;
-    }
-    order.push(...chunk);
-  }
-  return order;
-}
 
 export interface ConvertPoolEntry {
   id: string;
@@ -154,6 +118,8 @@ export interface ConvertPoolEntry {
   difficulty: number;
   timeLimitSecs: number;
   moveCap: number;
+  /** Elo rung (1000-2000). Set on level positions; mined archetypes get theirs from POOL_TYPE_LEVEL. */
+  level?: number;
 }
 
 export interface GeneratedConvertPosition {
@@ -164,6 +130,8 @@ export interface GeneratedConvertPosition {
 
 export interface ValidatedConvertPosition extends GeneratedConvertPosition {
   id: string;
+  type: ConvertType;
+  level: number;
   startCp: number | null;
   timeLimitSecs: number;
   moveCap: number;
@@ -219,52 +187,80 @@ export function shouldPlayOpening(attackerCp: number | null, playerColor: 'white
   return attackerCp === null ? false : attackerCp >= STILL_WINNING_CP;
 }
 
-// Even the easiest accepted entry for an archetype still gets picked
-// sometimes — "occasional easy ones sprinkled in," not zero — just far
-// less often than a hard one. At difficulty 0 an entry's weight is this
-// fraction of a difficulty-1 entry's weight (≈1-in-7 as likely).
-const EASY_ENTRY_WEIGHT_FLOOR = 0.15;
+// Elo rungs a run moves between, like the rating test: convert a position
+// and the next one is a rung harder, miss one and it's a rung easier.
+export const CONVERT_LEVELS = [1000, 1200, 1400, 1600, 1800, 2000] as const;
+// No rating to go on (never took the test): start low-middle and let the
+// first rounds find the level.
+const DEFAULT_START_LEVEL = 1200;
 
-function pickWeightedByDifficulty(entries: ConvertPoolEntry[]): ConvertPoolEntry {
-  const weights = entries.map((e) => EASY_ENTRY_WEIGHT_FLOOR + e.difficulty * (1 - EASY_ENTRY_WEIGHT_FLOOR));
-  const total = weights.reduce((a, b) => a + b, 0);
-  let r = Math.random() * total;
-  for (let i = 0; i < entries.length; i++) {
-    r -= weights[i];
-    if (r <= 0) return entries[i];
-  }
-  return entries[entries.length - 1]; // floating-point rounding fallback
+// The mined archetypes predate levels. Placed where the same techniques sit
+// in the rating test's banks: Lucena at 1600, queen vs rook at 2000.
+const POOL_TYPE_LEVEL: Partial<Record<ConvertType, number>> = {
+  'rook-pawn-vs-rook': 1600,
+  'up-pawn-rook-endgame': 1800,
+  'up-exchange-pieces': 2000,
+  'queen-vs-rook': 2000,
+};
+
+export function levelOf(entry: Pick<ConvertPoolEntry, 'type' | 'level'>): number {
+  return entry.level ?? POOL_TYPE_LEVEL[entry.type] ?? 2000;
 }
 
-// Picks a pool entry matching `type`, weighted toward harder entries
-// rather than a flat uniform pick (see pickWeightedByDifficulty). Recent
-// ids may be excluded so consecutive runs rotate through the pool. If a
-// caller has already seen every eligible entry, the exclusion is relaxed
-// rather than making the mode unplayable. Returns null only if the pool has
-// no entries for that type at all.
-export function pickFromPool(
-  type: ConvertType,
+/** The rung a run starts on: the highest at or below the player's endgame Elo. */
+export function startLevel(elo: number | null): number {
+  if (elo === null || !Number.isFinite(elo)) return DEFAULT_START_LEVEL;
+  return [...CONVERT_LEVELS].reverse().find((l) => l <= elo) ?? CONVERT_LEVELS[0];
+}
+
+/** One rung up after a conversion, one down after a miss, within the ladder. */
+export function nextLevel(level: number, converted: boolean): number {
+  const i = CONVERT_LEVELS.indexOf(startLevel(level) as typeof CONVERT_LEVELS[number]);
+  const next = Math.min(CONVERT_LEVELS.length - 1, Math.max(0, i + (converted ? 1 : -1)));
+  return CONVERT_LEVELS[next];
+}
+
+// Picks a position at `level` (or the nearest level the pool has, the lower
+// one on a tie). Within it, prefers a type this run hasn't had yet and a
+// position not played recently, relaxing each preference rather than ever
+// coming back empty. Returns null only for an empty pool.
+export function pickForLevel(
+  level: number,
   pool: ConvertPoolEntry[],
   excludedIds: ReadonlySet<string> = new Set(),
+  avoidTypes: ReadonlySet<ConvertType> = new Set(),
+  random: () => number = Math.random,
 ): ValidatedConvertPosition | null {
-  const ofType = pool.filter((e) => e.type === type);
-  if (ofType.length === 0) return null;
-  // Below MIN_START_CP is a fair fight more than a conversion — skip those
-  // unless the archetype has nothing else left.
-  const comfortable = ofType.filter((e) => e.startCp === null || e.startCp >= MIN_START_CP);
-  const matches = comfortable.length ? comfortable : ofType;
-  const unseen = matches.filter((e) => !excludedIds.has(e.id));
-  const entry = pickWeightedByDifficulty(unseen.length ? unseen : matches);
+  if (pool.length === 0) return null;
+  const target = [...new Set(pool.map(levelOf))]
+    .sort((a, b) => Math.abs(a - level) - Math.abs(b - level) || a - b)[0];
+  let candidates = pool.filter((e) => levelOf(e) === target);
+  // Below MIN_START_CP is a fair fight more than a conversion.
+  const comfortable = candidates.filter((e) => e.startCp === null || e.startCp >= MIN_START_CP);
+  if (comfortable.length) candidates = comfortable;
+  const freshType = candidates.filter((e) => !avoidTypes.has(e.type));
+  if (freshType.length) candidates = freshType;
+  const unseen = candidates.filter((e) => !excludedIds.has(e.id));
+  if (unseen.length) candidates = unseen;
+  const entry = candidates[Math.floor(random() * candidates.length)];
   return {
-    id: entry.id, fen: entry.fen, playerColor: 'white', preFen: entry.preFen, startCp: entry.startCp,
-    timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,
+    id: entry.id, type: entry.type, level: target, fen: entry.fen, playerColor: 'white', preFen: entry.preFen,
+    startCp: entry.startCp, timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,
   };
 }
 
-// Timer only: 50 for converting, plus up to 100 for the time left. Same
-// 150-per-round ceiling as before, so the leaderboard cap still holds.
-export function computeConvertRoundScore(outcome: 'converted' | 'failed', elapsedMs: number, timeLimitSecs: number): number {
+// 50 for converting plus up to 100 for the time left, scaled by the
+// position's level (half at 1000, full at 2000) so converting easy mates
+// fast can't outscore converting hard endings. A 2000 round still tops out
+// at 150, so the leaderboard cap (3 rounds x 150) holds.
+export function computeConvertRoundScore(
+  outcome: 'converted' | 'failed',
+  elapsedMs: number,
+  timeLimitSecs: number,
+  level = 2000,
+): number {
   if (outcome !== 'converted') return 0;
   const timeBonus = Math.max(0, Math.round((1 - elapsedMs / (timeLimitSecs * 1000)) * 100));
-  return 50 + timeBonus;
+  const factor = Math.min(1, Math.max(0.5, level / 2000));
+  return Math.round((50 + timeBonus) * factor);
 }

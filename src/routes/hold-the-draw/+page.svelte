@@ -220,6 +220,9 @@
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
+    // This mode never plays a queued premove, so one made while the
+    // attacker thinks would just show a move that never happens.
+    engine.setPremoveEnabled(false);
   });
 
   onDestroy(() => {
@@ -371,6 +374,9 @@
         if (engine.applyMoveToGame(from, to, promotion)
             && positionKey(engine.getFen()) === positionKey(fen)) {
           engine.syncBoard([from as any, to as any]);
+          // syncBoard hands the player their moves straight back; keep
+          // them locked through the pause below, until the round is ready.
+          engine.lockBoard();
           playMoveSound(preFen, from, to, promotion);
           openingApplied = true;
           await new Promise((resolve) => setTimeout(resolve, 600));
@@ -529,7 +535,14 @@
   function onUserMove(orig: string, dest: string) {
     void chargeRunOnFirstMove();
     if (analysisMode) { onAnalysisMove(orig, dest); return; }
-    if (phase !== 'playing' || boardLocked || !roundReady) return;
+    if (phase !== 'playing' || boardLocked || !roundReady) {
+      // The board let a move through while the round wasn't taking one.
+      // Put the piece back rather than leave it looking played with no
+      // reply ever coming (the round froze until the clock ran out).
+      engine.syncBoard();
+      engine.lockBoard();
+      return;
+    }
 
     const fenBeforeMove = engine.getFen();
     let san = '';
