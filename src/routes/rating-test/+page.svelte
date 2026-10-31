@@ -242,7 +242,7 @@
           <button class="primary" on:click={() => location.reload()}>Try again</button>
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
-          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Your endgame Elo</span>
+          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? ratingLabel(rating) : 'Test complete'}</h1>
           <p>{summary.solved} of {summary.total} solved</p>
           {#if gaps.length}
