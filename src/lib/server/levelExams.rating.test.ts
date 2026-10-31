@@ -114,6 +114,22 @@ describe('adaptive rating test', () => {
     // A finished test can't be graded again.
     expect(await gradePosition(current, 0, { passed: true, reason: 'checkmate', userMoves: 1 })).toBeNull();
   });
+
+  it('finishes early, with a rating, once a beginner misses three in a row at the bottom', async () => {
+    const owner = { userId: null, guestHash: 'b'.repeat(64) };
+    const { exam } = await startRatingTest(owner, 1000);
+    let current = exam;
+    const miss = { passed: false, reason: 'move_cap', userMoves: 40 } as const;
+    for (let index = 0; !current.finished_at; index++) {
+      expect(index).toBeLessThan(RATING_TEST_SIZE);
+      current = (await gradePosition(current, index, miss))!;
+    }
+    const graded = current.positions.filter((_, i) => current.results[String(i)]);
+    expect(graded.length).toBeLessThan(RATING_TEST_SIZE);
+    expect(graded.slice(-3).every((p) => tierOfSkill(p.skillId) === 1000)).toBe(true);
+    expect(current.score).not.toBeNull();
+    expect(current.score!).toBeLessThan(1000);
+  });
 });
 
 describe('repeats across rating tests', () => {

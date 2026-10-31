@@ -152,10 +152,12 @@ async function takeTurn(
   const next = saved.positions.length > exam.positions.length
     ? (await examPositionViews(saved)).find((position) => position.index === saved.positions.length - 1) ?? null
     : null;
+  const score = scoreExam(results, sessionSize(saved));
   return json({
     turn,
     result,
-    score: scoreExam(results, sessionSize(saved)),
+    // A rating test can also finish early (see stopsEarly): finished is complete.
+    score: { ...score, complete: score.complete || !!saved.finished_at },
     skills: saved.finished_at ? skillBreakdown(saved.positions, results) : null,
     next,
     rating: saved.kind === 'rating' && saved.finished_at ? saved.score : null,

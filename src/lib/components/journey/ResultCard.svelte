@@ -24,6 +24,15 @@
   export let community: CommunityStats | null = null;
   /** A friend's rating from a challenge link, if this player came from one. */
   export let challenge: number | null = null;
+  /** The lesson this result recommends, and its skill's name. */
+  export let lessonHref: string | null = null;
+  export let lessonName: string | null = null;
+  // Below the first rung (basic mates): Convert It's easiest positions are the
+  // mates they just missed, and "better than 3% of players" helps nobody.
+  // Beginners finish lessons, so that's the next step.
+  $: beginner = rating !== null && rating < 1000 && !!lessonHref;
+  // "The Ladder Mate" reads as "the Ladder Mate" mid-sentence.
+  $: lessonTitle = lessonName?.replace(/^the\s+/i, '') ?? 'basic checkmates';
   $: duel = rating !== null && challenge ? challengeVerdict(rating, challenge) : null;
   $: versus = rating !== null && community ? versusAverage(rating, community) : null;
   $: beaten = rating !== null && community ? percentileBeaten(rating, community) : null;
@@ -80,6 +89,10 @@
     track('result_convert_it_clicked', { rating, guest });
   }
 
+  function lessonClick() {
+    track('result_lesson_clicked', { rating, guest });
+  }
+
   function onKeydown(event: KeyboardEvent) {
     if (event.key === 'Escape') dispatch('close');
   }
@@ -105,7 +118,9 @@
     </div>
   </div>
   <!-- One comparison, not two: a friend's score if they came from a challenge, otherwise the crowd. -->
-  {#if duel && challenge}
+  {#if beginner}
+    <p class="versus"><strong>Your starting point: the {lessonTitle}.</strong> Learn it in a few minutes, then come back and beat this score.</p>
+  {:else if duel && challenge}
     <p class="duel" class:won={duel.beaten}>
       {#if duel.beaten}<strong>You beat your friend’s {challenge}</strong> by {duel.diff}.
       {:else if duel.tied}<strong>Dead level with your friend’s {challenge}.</strong> Retest to break the tie.
@@ -138,7 +153,11 @@
     </details>
   {/if}
 
-  <a class="primary" href={rating !== null ? `/convert-it?elo=${rating}` : '/convert-it'} on:click={convertItClick}>Convert 3 won positions at your level&nbsp;→</a>
+  {#if beginner && lessonHref}
+    <a class="primary" href={lessonHref} on:click={lessonClick}>Learn the {lessonTitle}&nbsp;→</a>
+  {:else}
+    <a class="primary" href={rating !== null ? `/convert-it?elo=${rating}` : '/convert-it'} on:click={convertItClick}>Convert 3 won positions at your level&nbsp;→</a>
+  {/if}
   {#if guest}
     <button class="secondary" type="button" on:click={() => dispatch('saveclick')}>Create free account · save my Elo</button>
   {/if}

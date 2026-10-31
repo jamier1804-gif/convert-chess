@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
+import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, stopsEarly, testableTiers, tierOfSkill, RATING_MAX, TEST_PRIOR } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -182,5 +182,28 @@ describe('openingSlot', () => {
     expect(openingSlot(higher)).toBe(higher);
     const rook = { tier: 1000 as const, skillId: 'rook-mate', theme: 'rook-mate' as const };
     expect(openingSlot(rook, undefined, (theme) => theme !== 'ladder-mate')).toBe(rook);
+  });
+});
+
+describe('stopsEarly', () => {
+  const miss = (skillId: string) => ({ skillId, passed: false });
+  const hit = (skillId: string) => ({ skillId, passed: true });
+
+  it('ends the test after three misses in a row on the lowest tier', () => {
+    expect(stopsEarly([miss('queen-mate'), miss('rook-mate'), miss('ladder-mates')])).toBe(true);
+    // A miss higher up first, then three at the bottom: still a beginner.
+    expect(stopsEarly([miss('square'), miss('queen-mate'), miss('rook-mate'), miss('queen-mate')])).toBe(true);
+  });
+
+  it('keeps going after fewer than three, or once a bottom position is solved', () => {
+    expect(stopsEarly([miss('queen-mate'), miss('rook-mate')])).toBe(false);
+    expect(stopsEarly([miss('queen-mate'), miss('rook-mate'), hit('queen-mate')])).toBe(false);
+    // The 860 player from 31 Oct: two bottom misses, then a solve.
+    expect(stopsEarly([hit('queen-mate'), miss('lucena'), miss('kp-draws'), miss('square'), miss('queen-mate'), miss('rook-mate'), hit('queen-mate')])).toBe(false);
+  });
+
+  it('only counts misses on the lowest tier', () => {
+    expect(stopsEarly([miss('square'), miss('opposition'), miss('pawn-race')])).toBe(false);
+    expect(stopsEarly([miss('square'), miss('queen-mate'), miss('rook-mate')])).toBe(false);
   });
 });

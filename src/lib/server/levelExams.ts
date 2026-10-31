@@ -12,7 +12,7 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, openingSlot, rateTest, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, openingSlot, rateTest, stopsEarly, testableTiers, tierOfSkill, difficultyOf, RATING_TEST_SIZE, TEST_PRIOR, type PreviousAnswer, type TestSlot } from '$lib/journey/rating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
 // only ever changed here: the browser can't mark a position passed, it can
@@ -401,7 +401,11 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
   let appendedRow: PracticePositionRow | null = null;
   if (exam.kind === 'rating') {
     const owner = { userId: exam.user_id, guestHash: exam.guest_token_hash };
-    if (score.complete) {
+    const graded = exam.positions.flatMap((position, i) => {
+      const r = results[String(i)];
+      return r ? [{ skillId: position.skillId, passed: r.passed }] : [];
+    });
+    if (score.complete || stopsEarly(graded)) {
       update = { ...lines, results, score: ratingOf({ ...exam, results }), passed: null, perfect: null, finished_at: new Date().toISOString() };
     } else {
       // Every position graded so far: deal the next one, chosen from these results.

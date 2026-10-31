@@ -466,6 +466,8 @@
     guest={!$authLoading && !$currentUser}
     {community}
     {challenge}
+    lessonHref={resultSummary ? resultLessonHref : null}
+    lessonName={resultSummary?.recommendedSkill?.name ?? null}
   />
 {/if}
 

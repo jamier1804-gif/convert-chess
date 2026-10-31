@@ -199,6 +199,26 @@ export function tierOfSkill(skillId: string, levels: readonly Level[] = LEVELS):
   return levels.find((level) => level.skills.some((skill) => skill.id === skillId))?.id ?? null;
 }
 
+/**
+ * Misses in a row on the lowest tier that end a rating test early. Players
+ * who can't yet win the easiest positions (basic mates) lost every one they
+ * were dealt and quit around the fourth, or ground through all ten for a
+ * 600. Three misses already places them below the ladder, and what helps
+ * them next is a lesson, not more of the same.
+ */
+export const BEGINNER_STOP_MISSES = 3;
+
+/** True when the last BEGINNER_STOP_MISSES graded positions were all missed on the lowest tier. */
+export function stopsEarly(
+  graded: readonly { skillId: string; passed: boolean }[],
+  levels: readonly Level[] = LEVELS,
+): boolean {
+  const lowest = testableTiers(levels)[0]?.id;
+  const last = graded.slice(-BEGINNER_STOP_MISSES);
+  return lowest !== undefined && last.length === BEGINNER_STOP_MISSES
+    && last.every((item) => !item.passed && tierOfSkill(item.skillId, levels) === lowest);
+}
+
 /** Score a finished (or partial) rating test from its graded positions. */
 export function rateTest(
   graded: readonly { skillId: string; passed: boolean }[],
