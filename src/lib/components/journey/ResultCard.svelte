@@ -165,7 +165,7 @@
 
   <!-- The existing "learn next" line, right above the one button. -->
   {#if mainAction === 'convert-it'}
-    <a class="primary" href={convertItHref(rating)} on:click={convertItMainClick}>Ready for a challenge? Try Convert It&nbsp;→</a>
+    <a class="primary" href={convertItHref(rating)} on:click={convertItMainClick}>Ready for a challenge? Try Convert&nbsp;It&nbsp;→</a>
   {:else}
     {#if lessonHref}<p class="next-line">Learn next: <strong>{lessonTitle}</strong></p>{/if}
     {#if lessonHref}
