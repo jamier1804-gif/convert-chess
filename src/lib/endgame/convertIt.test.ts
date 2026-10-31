@@ -12,6 +12,8 @@ import {
   pickGentleFirstPosition,
   isGentleFirstRun,
   isFirstEverRun,
+  applyRunCounts,
+  completedRuns,
   nextRunLevel,
   startLevel,
   nextLevel,
@@ -322,5 +324,35 @@ describe('nextRunLevel (gentle first run)', () => {
     expect(isFirstEverRun(null)).toBe(true);
     expect(isFirstEverRun({ runsPlayed: 0 })).toBe(true);
     expect(isFirstEverRun({ runsPlayed: 1 })).toBe(false);
+  });
+});
+
+describe('gentle first run is used up only by a finished run', () => {
+  it('quitting after round 1 keeps it: runsPlayed counts, runsCompleted does not', () => {
+    const st = applyRunCounts({ runsPlayed: 0, runsCompleted: 0 }, true, false);
+    expect(st).toEqual({ runsPlayed: 1, runsCompleted: 0 });
+    expect(isFirstEverRun(st)).toBe(true);
+    expect(isGentleFirstRun(st, 1500)).toBe(true);
+  });
+
+  it('round checkpoints then the last round: counted once as played and once as completed', () => {
+    const st: { runsPlayed?: number; runsCompleted?: number } = {};
+    applyRunCounts(st, true, false); // round 1 checkpoint
+    applyRunCounts(st, false, false); // round 2 checkpoint
+    applyRunCounts(st, false, true); // round 3 finished
+    expect(st).toEqual({ runsPlayed: 1, runsCompleted: 1 });
+    expect(isFirstEverRun(st)).toBe(false);
+    expect(isGentleFirstRun(st, 1500)).toBe(false);
+  });
+
+  it('an abandoned run then a finished one: 2 played, 1 completed', () => {
+    const st = applyRunCounts(applyRunCounts({ runsPlayed: 0, runsCompleted: 0 }, true, false), true, true);
+    expect(st).toEqual({ runsPlayed: 2, runsCompleted: 1 });
+  });
+
+  it('older stats without runsCompleted keep counting their runs as completed', () => {
+    expect(completedRuns({ runsPlayed: 3 })).toBe(3);
+    expect(applyRunCounts({ runsPlayed: 3 }, true, false)).toEqual({ runsPlayed: 4, runsCompleted: 3 });
+    expect(completedRuns(null)).toBe(0);
   });
 });

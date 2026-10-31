@@ -42,6 +42,8 @@
     pickGentleFirstPosition,
     isGentleFirstRun,
     isFirstEverRun,
+    applyRunCounts,
+    type ConvertRunCounts,
     nextRunLevel,
     startLevel,
     computeConvertRoundScore,
@@ -341,7 +343,7 @@
 
   // Null when there's no saved stats or storage is unavailable (private
   // mode) — isGentleFirstRun treats that the same as "no completed runs".
-  function readConvertItStats(): { runsPlayed?: number; bestScore?: number } | null {
+  function readConvertItStats(): (ConvertRunCounts & { bestScore?: number }) | null {
     try {
       const raw = localStorage.getItem('convert-it-stats');
       return raw ? JSON.parse(raw) : null;
@@ -471,6 +473,7 @@
     recentPoolIds = loadRecentPoolIds();
     savedRoundCount = 0;
     runStatStarted = false;
+    runCompletedSaved = false;
     historyPointSaved = false;
     bestRunWasImproved = false;
     roundResults = [];
@@ -1177,18 +1180,21 @@
   // rounds on a later checkpoint or the normal end-of-run save.
   let savedRoundCount = 0;
   let runStatStarted = false;
+  let runCompletedSaved = false;
   let historyPointSaved = false;
   let bestRunWasImproved = false;
 
   function saveStat(final = false, celebrate = true) {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem('convert-it-stats');
-    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
+    const st = raw ? JSON.parse(raw) : { runsPlayed: 0, runsCompleted: 0, bestScore: 0, roundsPlayed: 0, convertedCount: 0, byType: {} };
     const newRounds = roundResults.slice(savedRoundCount);
-    if (newRounds.length && !runStatStarted) {
-      st.runsPlayed = (st.runsPlayed ?? 0) + 1;
-      runStatStarted = true;
-    }
+    const startsRun = newRounds.length > 0 && !runStatStarted;
+    // Only a run with every round finished uses up the gentle first run.
+    const completesRun = !runCompletedSaved && roundResults.length >= ROUNDS;
+    applyRunCounts(st, startsRun, completesRun);
+    runStatStarted ||= startsRun;
+    runCompletedSaved ||= completesRun;
     const isBest = totalScore > (st.bestScore ?? 0);
     bestRunWasImproved ||= isBest && totalScore > 0;
     isNewBest = bestRunWasImproved;

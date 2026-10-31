@@ -249,14 +249,40 @@ export function pickForLevel(
   };
 }
 
+/** The run counters kept in localStorage 'convert-it-stats'. */
+export interface ConvertRunCounts { runsPlayed?: number; runsCompleted?: number }
+
+/**
+ * Runs played to the end (all rounds finished) in this browser. runsPlayed
+ * ticks up after a run's first round, so a run quit early still counts there;
+ * runsCompleted only ticks once the last round is done. Stats saved before
+ * runsCompleted existed fall back to runsPlayed: those runs predate the gentle
+ * first run, so there's nothing to give back.
+ */
+export function completedRuns(stats: ConvertRunCounts | null): number {
+  return stats?.runsCompleted ?? stats?.runsPlayed ?? 0;
+}
+
+/**
+ * Update the counters on a save: `startsRun` the first time this run saves a
+ * round, `completesRun` once (when every round is finished). Pins
+ * runsCompleted first so older stats keep their fallback value.
+ */
+export function applyRunCounts<T extends ConvertRunCounts>(st: T, startsRun: boolean, completesRun: boolean): T {
+  st.runsCompleted = completedRuns(st);
+  if (startsRun) st.runsPlayed = (st.runsPlayed ?? 0) + 1;
+  if (completesRun) st.runsCompleted += 1;
+  return st;
+}
+
 /**
  * A new or struggling player: no completed Convert It run in this browser
- * yet (stats.runsPlayed falsy), no known Elo, or an Elo below the bottom
+ * yet (completedRuns is 0), no known Elo, or an Elo below the bottom
  * rung. Their first round should be the gentlest the ladder has, not
  * whatever the normal adaptive pick would deal.
  */
-export function isGentleFirstRun(stats: { runsPlayed?: number } | null, elo: number | null): boolean {
-  return !stats?.runsPlayed || elo === null || elo < CONVERT_LEVELS[0];
+export function isGentleFirstRun(stats: ConvertRunCounts | null, elo: number | null): boolean {
+  return completedRuns(stats) === 0 || elo === null || elo < CONVERT_LEVELS[0];
 }
 
 /**
@@ -271,9 +297,12 @@ export function nextRunLevel(level: number, converted: boolean, firstRun: boolea
   return firstRun ? CONVERT_LEVELS[0] : nextLevel(level, converted);
 }
 
-/** No completed Convert It run in this browser yet (unlike isGentleFirstRun, a missing Elo alone doesn't count). */
-export function isFirstEverRun(stats: { runsPlayed?: number } | null): boolean {
-  return !stats?.runsPlayed;
+/**
+ * No completed Convert It run in this browser yet (unlike isGentleFirstRun, a
+ * missing Elo alone doesn't count). Quitting part-way doesn't use it up.
+ */
+export function isFirstEverRun(stats: ConvertRunCounts | null): boolean {
+  return completedRuns(stats) === 0;
 }
 
 /**
