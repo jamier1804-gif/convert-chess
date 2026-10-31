@@ -117,7 +117,7 @@
       </span>
     {/if}
 
-    {#if signedOut && showGuestNudge}
+    {#if signedOut && showGuestNudge && !(firstRunPromptEvents && showFirstRunSave)}
       <div class="result-guest-nudge">
         <span>This browser keeps your local result.</span>
         <button type="button" on:click={() => showSignInModal()}>Sign up to sync it and join the leaderboard →</button>

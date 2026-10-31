@@ -1454,7 +1454,6 @@
       retryCount={slipRetryCount}
       firstRunStorageKey="cc-convert-it-first-run-save-v1"
       firstRunPromptEvents
-      showGuestNudge={false}
       backHref="/practice"
       backLabel="Back to training area"
       insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
