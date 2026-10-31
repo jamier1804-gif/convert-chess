@@ -20,7 +20,7 @@
   import { classifyEndgame, type EndgameCategory } from '$lib/endgame/categories';
   import { CONVERT_CONCEPT } from '$lib/endgame/concepts';
   import { gradeMoveQuality } from '$lib/endgame/convertGrading';
-  import { celebratePersonalBest, stopConfetti } from '$lib/confetti';
+  import { celebrateLessonComplete, celebratePersonalBest, stopConfetti } from '$lib/confetti';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
@@ -37,7 +37,10 @@
   import { latestEstimate } from '$lib/journey/estimateStore';
   import {
     CONVERT_CONFIGS,
+    CONVERT_LEVELS,
     pickForLevel,
+    pickGentleFirstPosition,
+    isGentleFirstRun,
     startLevel,
     nextLevel,
     computeConvertRoundScore,
@@ -64,6 +67,8 @@
   let runLevel = startLevel(null);
   let roundLevel = runLevel;
   let runTypes = new Set<ConvertType>();
+  // Set once per run at startRun(); only round 1 reads it (see startRound).
+  let firstRoundGentle = false;
   $: upcomingLevel = nextLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted');
   let recentPoolIds: string[] = [];
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
@@ -252,6 +257,32 @@
   // during normal defender replies, so the UI can say "Black moves first"
   // instead of "Stockfish is defending" (which would be a lie here).
   let awaitingOpeningMove = false;
+  // One hint per round: highlights the engine's best move's from/to
+  // squares, no written explanation. hintPending guards the brief window
+  // while an eval is in flight so a double-click can't ask twice.
+  let hintUsedThisRound = false;
+  let hintPending = false;
+
+  async function useHint() {
+    if (hintUsedThisRound || hintPending || phase !== 'playing' || boardLocked || !roundReady || !stockfish) return;
+    hintPending = true;
+    const fen = engine.getFen();
+    try {
+      let ev = evalCache.get(fen);
+      if (!ev) {
+        cancelPrefetch();
+        ev = await evalPosition(fen, stockfish, { movetimeMs: 400 });
+        if (engine.getFen() !== fen || phase !== 'playing') return;
+        evalCache.set(fen, ev);
+      }
+      if (!ev.uci) return;
+      hintUsedThisRound = true;
+      engine.drawArrow(ev.uci.slice(0, 2), ev.uci.slice(2, 4));
+      track('convert_it_hint_used', { round: roundIdx + 1 });
+    } finally {
+      hintPending = false;
+    }
+  }
 
   async function resetPanelScroll() {
     await tick();
@@ -305,11 +336,19 @@
     return formatEvalBarCp(cp);
   }
 
-  onMount(async () => {
+  // Null when there's no saved stats or storage is unavailable (private
+  // mode) — isGentleFirstRun treats that the same as "no completed runs".
+  function readConvertItStats(): { runsPlayed?: number; bestScore?: number } | null {
     try {
       const raw = localStorage.getItem('convert-it-stats');
-      if (raw) bestScore = JSON.parse(raw).bestScore ?? 0;
-    } catch { /* ignore */ }
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  onMount(async () => {
+    bestScore = readConvertItStats()?.bestScore ?? 0;
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
@@ -418,7 +457,12 @@
 
     roundIdx = 0;
     slipRetryCount = 0;
-    runLevel = startLevel(playerElo());
+    const elo = playerElo();
+    // A new or struggling player's first round is the gentlest the ladder
+    // has (lowest rung, most forgiving position), not the usual adaptive
+    // pick — see pickGentleFirstPosition in startRound.
+    firstRoundGentle = isGentleFirstRun(readConvertItStats(), elo);
+    runLevel = firstRoundGentle ? CONVERT_LEVELS[0] : startLevel(elo);
     runTypes = new Set();
     recentPoolIds = loadRecentPoolIds();
     savedRoundCount = 0;
@@ -445,8 +489,11 @@
 
     // Positions come from the static pools (see convertIt.ts) — already
     // verified offline, no live validation or reroll needed. pickForLevel
-    // only returns null for an empty pool.
-    const picked = pickForLevel(runLevel, pool, new Set(recentPoolIds), runTypes);
+    // only returns null for an empty pool. Round 1 of a gentle first run
+    // gets the single most forgiving position at the rung instead of the
+    // usual adaptive pick.
+    const picked = (roundIdx === 0 && firstRoundGentle && pickGentleFirstPosition(pool, runLevel))
+      || pickForLevel(runLevel, pool, new Set(recentPoolIds), runTypes);
     currentType = picked?.type ?? null;
     if (picked) {
       roundLevel = picked.level;
@@ -534,6 +581,8 @@
     roundHistory = [];
     roundHistoryFens = [engine.getFen()];
     evalCache = new Map();
+    hintUsedThisRound = false;
+    engine.clearShapes();
 
     awaitingOpeningMove = false;
     boardLocked = false;
@@ -814,6 +863,7 @@
       return;
     }
 
+    engine.clearShapes();
     const fenBeforeMove = engine.getFen();
     let san = '';
     let promotion: string | undefined;
@@ -1045,6 +1095,13 @@
     if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
+    // The per-round win moment: checkmark + "+1 converted" + streak (see
+    // the ci-reward block below). Confetti respects prefers-reduced-motion
+    // itself (canvas-confetti's disableForReducedMotion, see confetti.ts).
+    if (outcome === 'converted') {
+      celebrateLessonComplete();
+      track('reward_shown', { mode: 'convert-it', combo: feel.combo });
+    }
 
     phase = 'round-end';
     // Any failure gets a free analysis board (see enterAnalysisMode) —
@@ -1184,6 +1241,12 @@
     return 'Out of time';
   }
 
+  // Generic encouragement only, no reasoning — not "why" it slipped, timed
+  // out, or got mated.
+  function kindMissLine(o: RoundOutcome): string {
+    return o === 'blundered' ? 'So close! Have another go.' : 'Nearly! Try again.';
+  }
+
 
   // getSharedStockfish() is a page-lifetime singleton (see sharedStockfish.ts)
   // — its `ready` promise only ever resolves or rejects once, so calling it
@@ -1317,18 +1380,23 @@
             </div>
             {#if boardLocked}
               <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : 'Maia is defending…'}</div>
+            {:else if !hintUsedThisRound}
+              <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if roundOutcome === 'timeout'}
-            <p class="ci-slip">Still winning, just didn't finish in time.</p>
-          {:else if roundOutcome === 'mated'}
-            <p class="ci-slip">The defender turned it around. Step back through the game to find the moment.</p>
-          {:else if roundOutcome === 'blundered'}
-            <p class="ci-slip">You let the advantage go. See why here.</p>
+          {#if roundOutcome !== 'converted'}
+            <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
+          {/if}
+          {#if roundOutcome === 'converted' && !retrying}
+            <div class="ci-reward">
+              <span class="ci-reward-check" aria-hidden="true">✓</span>
+              <span>+1 converted</span>
+              {#if feel.combo >= 2}<span class="ci-reward-streak">{feel.combo} in a row</span>{/if}
+            </div>
           {/if}
           {#if analysisMode}
             <div class="ci-seq-controls">
@@ -1384,6 +1452,9 @@
       primaryLabel="Play again"
       primaryLoading={startingRun}
       retryCount={slipRetryCount}
+      firstRunStorageKey="cc-convert-it-first-run-save-v1"
+      firstRunPromptEvents
+      showGuestNudge={false}
       backHref="/practice"
       backLabel="Back to training area"
       insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
@@ -1470,11 +1541,22 @@
   .ci-clock-fill.ci-timer-warning { background: #f5c542; }
   .ci-clock-fill.ci-timer-critical { background: #ef4444; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
+  .ci-hint { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px 20px; border-radius: 10px; border: 1px solid #fb923c66; background: none; color: #fdba74; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+  .ci-hint:hover:not(:disabled) { background: #fb923c14; }
+  .ci-hint:disabled { opacity: 0.5; cursor: wait; }
 
   .ci-outcome { font-size: 1.4rem; font-weight: 900; text-align: center; }
   .ci-outcome.good { color: #44cc44; }
   .ci-outcome.bad { color: #ef4444; }
   .ci-slip { font-size: 0.8rem; color: #9a978f; text-align: center; margin: 6px 0 0; }
+
+  /* The per-round win moment: a static badge, popping in unless the player
+     asked for less motion. */
+  .ci-reward { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; color: #44cc44; font-weight: 800; font-size: 0.95rem; animation: ci-reward-pop .4s cubic-bezier(.34,1.56,.64,1); }
+  .ci-reward-check { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; border-radius: 50%; background: rgba(68,204,68,.16); }
+  .ci-reward-streak { padding: 3px 9px; border-radius: 999px; background: rgba(245,197,66,.12); color: #f5c542; font-size: 0.78rem; }
+  @keyframes ci-reward-pop { 0% { transform: scale(0.85); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .ci-reward { animation: none; } }
 
   .ci-seq-controls { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
   .ci-seq-nav { display: flex; align-items: center; gap: 10px; background: #161614; border: 1px solid #2a2a28; border-radius: 8px; padding: 8px 12px; }
