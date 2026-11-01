@@ -3,7 +3,7 @@ import type { RequestHandler } from './$types';
 import { reviewFor } from '$lib/server/reviewCache';
 import { getUserFromRequest } from '$lib/server/auth';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { examPositionViews, findExam, gradePosition, guestHash, lineOf, ownsExam, resultsArray, saveLine, sessionSize, withExamLock } from '$lib/server/levelExams';
+import { examPositionViews, findExam, gradePosition, guestHash, lineOf, ownsExam, resultsArray, saveLine, sessionPassMark, sessionSize, withExamLock } from '$lib/server/levelExams';
 import { checkLine } from '$lib/practice/line';
 import { lookupPracticeTablebase, prefetchPracticeTablebase } from '$lib/server/practiceTablebase';
 import { playTurn, TurnError, type TurnResult } from '$lib/practice/turn';
@@ -199,7 +199,7 @@ async function takeTurn(
   const next = saved.positions.length > exam.positions.length
     ? (await examPositionViews(saved)).find((position) => position.index === saved.positions.length - 1) ?? null
     : null;
-  const score = scoreExam(results, sessionSize(saved));
+  const score = scoreExam(results, sessionSize(saved), sessionPassMark(saved));
   return json({
     turn,
     result,
