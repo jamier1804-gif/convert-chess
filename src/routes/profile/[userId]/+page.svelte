@@ -74,7 +74,7 @@
             {#if profile.custom_avatar_url}
               <img src={profile.custom_avatar_url} alt="" class="avatar-photo" />
             {:else}
-              <span class="avatar-piece">{profile.avatar_piece || '♟'}</span>
+              <span class="avatar-piece">{profile.avatar_piece || '♟︎'}</span>
             {/if}
           </div>
           <div class="id-info">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beatPercent, countdownText, dailyNumber, dayKey, moveSquares, msUntilNextDay, shareText, streakFromDays } from './dailyEndgame';
+import { beatPercent, countdownText, dailyNumber, dayKey, moveSquares, msUntilNextDay, shareText, squaresOf, streakFromDays } from './dailyEndgame';
 
 describe('dailyNumber', () => {
   it('numbers the launch day #1 and counts up by UTC day', () => {
@@ -55,19 +55,27 @@ describe('streakFromDays', () => {
 describe('share text', () => {
   const url = 'convertchess.com/daily';
   it('shows a perfect conversion with green squares only', () => {
-    expect(moveSquares({ won: true, moves: 5, best: 5 })).toBe('🟩🟩🟩🟩🟩');
+    expect(moveSquares({ won: true, moves: 5, best: 5 })).toBe('■■■■■');
     expect(shareText({ number: 14, outcome: { won: true, moves: 5, best: 5 }, beat: 91, streak: 4, url })).toBe(
-      'ConvertChess Daily #14\nConverted in 5 moves: perfect\n🟩🟩🟩🟩🟩\nBeat 91% of players · 🔥 4-day streak\nconvertchess.com/daily',
+      'ConvertChess Daily #14\nConverted in 5 moves: perfect\n■■■■■\nBeat 91% of players · 4-day streak\nconvertchess.com/daily',
     );
   });
   it('marks extra moves yellow and names the best', () => {
-    expect(moveSquares({ won: true, moves: 7, best: 5 })).toBe('🟩🟩🟩🟩🟩🟨🟨');
+    expect(moveSquares({ won: true, moves: 7, best: 5 })).toBe('■■■■■□□');
     expect(shareText({ number: 3, outcome: { won: true, moves: 7, best: 5 }, beat: null, streak: 1, url })).toBe(
-      'ConvertChess Daily #3\nConverted in 7 moves (best: 5)\n🟩🟩🟩🟩🟩🟨🟨\nconvertchess.com/daily',
+      'ConvertChess Daily #3\nConverted in 7 moves (best: 5)\n■■■■■□□\nconvertchess.com/daily',
     );
+    expect(squaresOf({ won: true, moves: 7, best: 5 })).toEqual(['perfect', 'perfect', 'perfect', 'perfect', 'perfect', 'extra', 'extra']);
   });
   it('shows a loss without spoiling anything', () => {
     const text = shareText({ number: 9, outcome: { won: false, moves: 3, best: 6 }, beat: 12, streak: 0, url });
-    expect(text).toBe('ConvertChess Daily #9\nLet the win slip\n🟥🟥🟥\nBeat 12% of players\nconvertchess.com/daily');
+    expect(text).toBe('ConvertChess Daily #9\nLet the win slip\n×××\nBeat 12% of players\nconvertchess.com/daily');
+    expect(squaresOf({ won: false, moves: 3, best: 6 })).toEqual(['miss', 'miss', 'miss']);
+  });
+  it('contains no emoji at all', () => {
+    const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/u;
+    for (const outcome of [{ won: true, moves: 5, best: 5 }, { won: true, moves: 8, best: 5 }, { won: false, moves: 4, best: 5 }]) {
+      expect(shareText({ number: 5, outcome, beat: 50, streak: 7, url })).not.toMatch(emoji);
+    }
   });
 });

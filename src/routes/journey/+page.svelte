@@ -591,7 +591,7 @@
           {@const reviewDue = skill.status.state === 'needs_review'}
           {@const current = !mastered && skill.id === recommendedSkillId}
           <a class="lesson-card cc-rise" style={`--i: ${Math.min(chapterIndex, 4) + 3 + skillIndex}`} id={`skill-${skill.id}`} class:spotlight={skill.id === highlightSkillId} class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
-            <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}</span>
+            <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟︎</span>{/if}</span>
             <span class="lesson-info">
               <span class="lesson-title-row">
                 <strong>{skill.name}</strong>

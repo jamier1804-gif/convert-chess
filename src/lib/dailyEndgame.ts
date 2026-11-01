@@ -60,11 +60,27 @@ export function streakFromDays(playedDays: readonly string[], today: string): nu
   return streak;
 }
 
-/** One square per move: green up to perfect play, yellow for each extra move. A loss is a row of red. */
+/**
+ * One mark per move for the pasted text: a solid square up to perfect play,
+ * a hollow one for each extra move, a cross for each move of a loss. Plain
+ * typographic characters, not emoji: emoji draw as each phone's own default
+ * set (the neon version of this is the picture, see squaresOf).
+ */
 export function moveSquares(outcome: DailyOutcome): string {
-  if (!outcome.won) return '🟥'.repeat(Math.max(1, Math.min(outcome.moves, 9)));
-  const green = Math.min(outcome.moves, outcome.best);
-  return '🟩'.repeat(green) + '🟨'.repeat(Math.min(Math.max(0, outcome.moves - outcome.best), 9));
+  if (!outcome.won) return '×'.repeat(Math.max(1, Math.min(outcome.moves, 9)));
+  const solid = Math.min(outcome.moves, outcome.best);
+  return '■'.repeat(solid) + '□'.repeat(Math.min(Math.max(0, outcome.moves - outcome.best), 9));
+}
+
+export type SquareKind = 'perfect' | 'extra' | 'miss';
+
+/** The same squares as kinds, for the on-screen row and the share picture. */
+export function squaresOf(outcome: DailyOutcome): SquareKind[] {
+  if (!outcome.won) return Array<SquareKind>(Math.max(1, Math.min(outcome.moves, 9))).fill('miss');
+  return [
+    ...Array<SquareKind>(Math.min(outcome.moves, outcome.best)).fill('perfect'),
+    ...Array<SquareKind>(Math.min(Math.max(0, outcome.moves - outcome.best), 9)).fill('extra'),
+  ];
 }
 
 export interface DailyShare {
@@ -82,7 +98,7 @@ export function shareText({ number, outcome, beat, streak, url }: DailyShare): s
   else if (outcome.moves <= outcome.best) lines.push(`Converted in ${outcome.moves} moves: perfect`);
   else lines.push(`Converted in ${outcome.moves} moves (best: ${outcome.best})`);
   lines.push(moveSquares(outcome));
-  const extras = [beat !== null ? `Beat ${beat}% of players` : null, streak > 1 ? `🔥 ${streak}-day streak` : null].filter(Boolean);
+  const extras = [beat !== null ? `Beat ${beat}% of players` : null, streak > 1 ? `${streak}-day streak` : null].filter(Boolean);
   if (extras.length) lines.push(extras.join(' · '));
   lines.push(url);
   return lines.join('\n');

@@ -188,7 +188,7 @@
 
     {#if sentNotice}
       <div class="email-sent">
-        <div class="email-sent-icon">✉</div>
+        <div class="email-sent-icon">✉︎</div>
         <p>{sentNotice}</p>
         <button class="btn-ghost" onclick={() => { sentNotice = ''; switchMode('signin'); }}>
           Back to sign in

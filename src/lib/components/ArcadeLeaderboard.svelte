@@ -87,14 +87,14 @@
         {#if e.user_id === uid}
           <div class="lb-row me">
             <span class="lb-rank" style={MEDAL[e.rank] ? `color:${MEDAL[e.rank]}` : ''}>{e.rank}</span>
-            <span class="lb-av">{e.avatar_piece || '♟'}</span>
+            <span class="lb-av">{e.avatar_piece || '♟︎'}</span>
             <span class="lb-name">{e.username}</span>
             <span class="lb-score">{e.score}</span>
           </div>
         {:else}
           <a class="lb-row lb-link" href="/profile/{e.user_id}">
             <span class="lb-rank" style={MEDAL[e.rank] ? `color:${MEDAL[e.rank]}` : ''}>{e.rank}</span>
-            <span class="lb-av">{e.avatar_piece || '♟'}</span>
+            <span class="lb-av">{e.avatar_piece || '♟︎'}</span>
             <span class="lb-name">{e.username}</span>
             <span class="lb-score">{e.score}</span>
           </a>
@@ -106,7 +106,7 @@
       <div class="lb-you">
         <div class="lb-row me">
           <span class="lb-rank">{userRank}</span>
-          <span class="lb-av">{userEntry.avatar_piece || '♟'}</span>
+          <span class="lb-av">{userEntry.avatar_piece || '♟︎'}</span>
           <span class="lb-name">{userEntry.username} (you)</span>
           <span class="lb-score">{userEntry.score}</span>
         </div>

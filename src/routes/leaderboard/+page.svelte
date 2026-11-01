@@ -241,7 +241,7 @@
                 {#if isMe(entries[1].user_id) && $customAvatarUrl}
                   <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
                 {:else}
-                  <span class="pod-piece">{entries[1].avatar_piece || '♟'}</span>
+                  <span class="pod-piece">{entries[1].avatar_piece || '♟︎'}</span>
                 {/if}
               </div>
               <div class="pod-medal">
@@ -267,7 +267,7 @@
                 {#if isMe(entries[0].user_id) && $customAvatarUrl}
                   <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
                 {:else}
-                  <span class="pod-piece">{entries[0].avatar_piece || '♟'}</span>
+                  <span class="pod-piece">{entries[0].avatar_piece || '♟︎'}</span>
                 {/if}
               </div>
               <div class="pod-medal">
@@ -286,7 +286,7 @@
                 {#if isMe(entries[2].user_id) && $customAvatarUrl}
                   <img src={$customAvatarUrl} alt="" class="pod-avatar-img" />
                 {:else}
-                  <span class="pod-piece">{entries[2].avatar_piece || '♟'}</span>
+                  <span class="pod-piece">{entries[2].avatar_piece || '♟︎'}</span>
                 {/if}
               </div>
               <div class="pod-medal">
@@ -343,7 +343,7 @@
                       {#if me && $customAvatarUrl}
                         <img src={$customAvatarUrl} alt="" class="row-avatar-img" />
                       {:else}
-                        <span class="row-piece">{e.avatar_piece || '♟'}</span>
+                        <span class="row-piece">{e.avatar_piece || '♟︎'}</span>
                       {/if}
                     </div>
                     <span class="player-name" class:me-name={me}>{e.username}</span>

@@ -13,7 +13,8 @@
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
   import { celebrateLessonComplete } from '$lib/confetti';
-  import { countdownText } from '$lib/dailyEndgame';
+  import { countdownText, squaresOf } from '$lib/dailyEndgame';
+  import { dailyShareImage } from '$lib/dailyShareImage';
   import type { DailyResult } from '$lib/server/dailyEndgame';
 
   type Phase = 'loading' | 'ready' | 'starting' | 'playing' | 'done' | 'unavailable';
@@ -102,6 +103,13 @@
     countStep('daily_shared');
     track('daily_shared', { number });
     try {
+      // A phone shares the neon picture (and the plain text beside it); elsewhere, the text.
+      const blob = await dailyShareImage({ number, outcome: result.outcome, beat: result.beat, streak: result.streak });
+      const file = blob ? new File([blob], `convertchess-daily-${number}.png`, { type: 'image/png' }) : null;
+      if (file && typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], text: result.share });
+        return;
+      }
       if (typeof navigator.share === 'function') { await navigator.share({ text: result.share }); return; }
     } catch (cause) {
       if ((cause as { name?: string })?.name === 'AbortError') return;
@@ -115,12 +123,7 @@
     }
   }
 
-  // The squares under the result: green up to perfect play, yellow for each extra move.
-  $: squares = result
-    ? result.outcome.won
-      ? [...Array(Math.min(result.outcome.moves, result.outcome.best)).fill('perfect'), ...Array(Math.min(9, Math.max(0, result.outcome.moves - result.outcome.best))).fill('extra')]
-      : Array(Math.max(1, Math.min(9, result.outcome.moves))).fill('miss')
-    : [];
+  $: squares = result ? squaresOf(result.outcome) : [];
 
   onMount(() => {
     const tick = setInterval(() => (now = Date.now()), 30_000);

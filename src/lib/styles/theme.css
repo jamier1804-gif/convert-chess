@@ -1,5 +1,8 @@
 * { box-sizing: border-box; }
 
+/* Symbols stay as drawn by the site's font, not each phone's own colour emoji set. */
+html { font-variant-emoji: text; }
+
 body {
   margin: 0;
   max-width: 100%;

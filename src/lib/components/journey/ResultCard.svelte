@@ -64,7 +64,7 @@
   <button type="button" class="close" aria-label="Close" on:click={() => dispatch('close')}>×</button>
   <div class="result-hero">
     <span class="result-glow" aria-hidden="true"></span>
-    <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟</span>{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
+    <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟︎</span>{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
     <div class="rating-row">
       <h2 id="result-card-title" class="rating" aria-label={rating !== null ? `${ratingLabel(rating)} Elo` : 'Result'}>{shownRating ?? 'Result'}</h2>
       <span class="solved"><strong>{solved}</strong>/{total} solved</span>
