@@ -25,6 +25,7 @@ export const FUNNEL_STEPS = [
   'result_card_shared',
   'result_card_review_clicked',
   'result_card_lesson_clicked',
+  'result_courses_clicked',
   'result_card_closed',
   'result_card_retry_clicked',
   'result_card_abandoned',

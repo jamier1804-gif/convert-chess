@@ -11,7 +11,6 @@
   import { authedFetch } from '$lib/authedFetch';
   import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { unlockAudio } from '$lib/sound';
-  import { celebrateRatingComplete } from '$lib/confetti';
   import { popScore } from '$lib/juice';
   import { track } from '$lib/analytics';
   import { track as trackGa } from '$lib/analytics/gtag';
@@ -118,7 +117,7 @@
       : null;
     rating = combined?.rating ?? testRating;
     if (rating !== null) recordEstimate(rating);
-    celebrateRatingComplete();
+    // The result card celebrates when it opens.
     if (rating !== null) popScore(`${ratingLabel(rating)} Elo`, { big: true, color: '#f5c542', ttl: 1400 });
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
     countStep('rating_test_finished');

@@ -5,7 +5,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { currentUser, authLoading, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
@@ -49,6 +49,8 @@
   let pathView = false;
   let landed = false;
   let showAllMobileCourses = false;
+  /** The course the result card sent the player to, lit up for a moment. */
+  let highlightSkillId: string | null = null;
   // A friend's rating from a ?beat= link; kept in storage so it survives the test.
   let challenge: number | null = null;
 
@@ -280,10 +282,36 @@
     }
   }
 
-  function shareRatingResult() {
-    countStep('result_card_shared');
-    track('result_card_shared', { rating: resultRating });
+  /**
+   * "View recommended courses": no navigation, just close the card and bring
+   * the recommended course on this page into view, lit up, so they can see
+   * it in its place among the others before choosing.
+   */
+  async function showRecommendedCourse() {
+    finishResultCardPath();
+    countStep('result_courses_clicked');
+    const skillId = resultSummary?.recommendedSkill?.id ?? null;
+    const tier = resultSummary?.recommendedTier?.id ?? null;
+    showResultCard = false;
+    postCloseAwaitingEngagement = true;
+    removeResultParam();
+    showAllMobileCourses = true;
+    await tick();
+    const target = (skillId && document.getElementById(`skill-${skillId}`))
+      || (tier && document.getElementById(`chapter-${tier}`))
+      || document.getElementById('course-library');
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    highlightSkillId = skillId;
+    setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 2600);
   }
+
+  /** The card's save link: a free account keeps this result (guest tests are claimed on sign-up). */
+  function saveRatingResult() {
+    countStep('rating_test_save_clicked');
+    setAuthReturnPath('/');
+    showSignInModal('rating-save');
+  }
+
 
   function openResultReview(event: CustomEvent<{ index: number }>) {
     const index = event.detail.index;
@@ -445,15 +473,10 @@
     results={resultSummary.rows}
     error={resultError}
     on:close={closeResultCard}
-    on:share={shareRatingResult}
+    on:courses={showRecommendedCourse}
+    on:save={saveRatingResult}
     on:reviewclick={openResultReview}
     guest={!$authLoading && !$currentUser}
-    offerTrial={!!$currentUser && $tierState.loaded && !$isPremium}
-    {community}
-    {challenge}
-    lessonHref={resultSummary ? resultLessonHref : null}
-    lessonName={resultSummary?.recommendedSkill?.name ?? null}
-    mainAction={resultSummary?.recommendedAction ?? 'lesson'}
   />
 {/if}
 
@@ -521,7 +544,7 @@
           {@const mastered = isMastered(skill)}
           {@const reviewDue = skill.status.state === 'needs_review'}
           {@const current = !mastered && skill.id === recommendedSkillId}
-          <a class="lesson-card" class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
+          <a class="lesson-card" id={`skill-${skill.id}`} class:spotlight={skill.id === highlightSkillId} class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
             <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}</span>
             <span class="lesson-info">
               <span class="lesson-title-row">
@@ -594,4 +617,8 @@
   @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}.tier-block.mobile-collapsed{display:none}.mobile-course-toggle{display:block;width:100%;margin:4px 0 22px;padding:12px;border:1px solid #343730;border-radius:11px;background:#141512;color:#d9dcd4;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}}
   @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:24px 0 48px}.journey::before{top:-110px;height:400px}.hero{margin-bottom:22px}.hero.compact h1{font-size:2.15rem}.hero-kicker{font-size:.61rem}.hero-sub{font-size:.86rem;line-height:1.55}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px;border-radius:15px}.lesson-card:hover,.lesson-card:focus-visible{transform:translateY(-2px)}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @media(prefers-reduced-motion:reduce){.lesson-card,.mini-board,.smooth-track i,.hero-level-test::after{transition:none}.lesson-card:hover,.lesson-card:focus-visible,.lesson-card:hover .mini-board{transform:none}}
+  /* Arrived from the result card's "View recommended courses": light it up. */
+  .lesson-card.spotlight{border-color:#62db84;box-shadow:0 0 0 2px rgba(98,219,132,.55),0 0 46px rgba(98,219,132,.28);animation:spotlight 1.3s ease 2}
+  @keyframes spotlight{50%{box-shadow:0 0 0 4px rgba(98,219,132,.35),0 0 60px rgba(98,219,132,.4)}}
+  @media(prefers-reduced-motion:reduce){.lesson-card.spotlight{animation:none}}
 </style>
