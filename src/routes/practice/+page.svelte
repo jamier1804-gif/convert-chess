@@ -9,6 +9,11 @@
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { track } from '$lib/analytics';
   import { promptSignup } from '$lib/signupPrompt';
+  import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
+  import { authLoading, currentUser } from '$lib/stores/auth';
+  import { fetchServerJourney } from '$lib/journey/loader';
+  import { loadJourneyProfile } from '$lib/journey/profileStore';
+  import { estimateEndgameElo, estimateHistory, historyChange, type EndgameEstimate } from '$lib/journey/estimate';
   import '$lib/styles/theme.css';
 
   // The two best modes lead, as the wide top row.
@@ -22,10 +27,27 @@
   }
   let best: Record<string, string | null> = {};
   let ladders: Record<string, { cleared: LadderLevel[]; current: LadderLevel }> = {};
-  $: clearedTotal = Object.values(ladders).reduce((sum, ladder) => sum + ladder.cleared.length, 0);
-  $: levelsTotal = Object.keys(ladders).length * LADDER_LEVELS.length;
+  // The same Elo bar as the homepage, above the Elo test that measures it.
+  let estimate: EndgameEstimate | null = null;
+  let eloChange: number | null = null;
+  let eloReady = false;
+  const NO_TOTALS = { lessonsDone: 0, lessons: 0, mastered: 0, skills: 0, cleared: 0, chaptersWithContent: 0 };
+
+  async function loadElo() {
+    const [server, profile] = await Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser).catch(() => null)]);
+    const inputs = { evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile?.ratingValue ?? null };
+    estimate = estimateEndgameElo(inputs);
+    eloChange = historyChange(estimateHistory(inputs));
+    eloReady = true;
+  }
 
   onMount(() => {
+    let eloLoaded = false;
+    const stopAuth = authLoading.subscribe((loading) => {
+      if (loading || eloLoaded) return;
+      eloLoaded = true;
+      void loadElo();
+    });
     const refresh = () => {
       best = Object.fromEntries(GAMES.map((game) => [game.key, modeBest(game.key)]));
       const progress = readLadder();
@@ -47,7 +69,7 @@
       }
     } catch { /* storage unavailable */ }
     window.addEventListener('cc-progress-synced', refresh);
-    return () => window.removeEventListener('cc-progress-synced', refresh);
+    return () => { stopAuth(); window.removeEventListener('cc-progress-synced', refresh); };
   });
 </script>
 
@@ -62,10 +84,13 @@
   <header class="head cc-rise">
     <h1>Arcade</h1>
     <p>Every game has six levels, from 1000 to 2000+. Clear a level to unlock the next one.</p>
-    {#if levelsTotal}
-      <p class="climb"><strong>{clearedTotal} of {levelsTotal}</strong> levels cleared</p>
-    {/if}
+
   </header>
+
+  <div class="elo cc-rise" style="--i: 1">
+    <EndgameProgress compact {estimate} change={eloChange} totals={NO_TOTALS} ready={eloReady} />
+    <a class="elo-btn" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'arcade' })}>{estimate ? 'Retake the Endgame Elo test' : 'Take the Endgame Elo test'} →</a>
+  </div>
 
   <section aria-label="Arcade games">
     <div class="modes">
@@ -75,16 +100,6 @@
     </div>
   </section>
 
-  <!-- The Elo test lives here, as an Arcade challenge, rather than as the
-       front door: most visitors didn't finish it, and beginners found it a wall. -->
-  <a class="elo-test cc-rise" style="--i: 6" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'arcade' })}>
-    <span class="elo-icon" aria-hidden="true">⚡</span>
-    <span class="elo-copy">
-      <strong>Endgame Elo Test</strong>
-      <small>Ten quick rounds that adapt to you. Find your endgame Elo in about 3 minutes.</small>
-    </span>
-    <span class="elo-go">Take the test →</span>
-  </a>
 
 </main>
 <Footer />
@@ -95,17 +110,12 @@
   .head { max-width:850px;margin:0 auto;text-align:center; }
   h1 { margin:0;color:#f7f8f4;font-size:clamp(2.5rem,5vw,3.55rem);font-weight:950;letter-spacing:-.055em;line-height:1.03;text-shadow:0 1px 0 rgba(255,255,255,.06) }
   .head p { max-width:640px;margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55; }
-  .climb { display: inline-block; margin: 14px auto 0 !important; padding: 7px 13px; border: 1px solid rgba(98,219,132,.3); border-radius: 999px; background: rgba(98,219,132,.07); color: #b9e8c5 !important; font-size: .88rem !important; }
-  .climb strong { color: #fff; }
-  section { margin-top: 34px; }
-  .elo-test { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 18px 22px; border: 1px solid #2b2925; border-radius: 20px; background: radial-gradient(120% 120% at 0% 0%, rgba(98,219,132,.1), transparent 55%), linear-gradient(158deg, #1d1c19, #151310); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
-  .elo-test:hover { border-color: rgba(98,219,132,.5); transform: translateY(-2px); }
-  .elo-icon { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 12px; background: rgba(98,219,132,.12); font-size: 1.2rem; }
-  .elo-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
-  .elo-copy strong { color: #f5f3ee; font-size: 1.05rem; }
-  .elo-copy small { color: #aeaaa1; font-size: .86rem; line-height: 1.4; }
-  .elo-go { flex: none; padding: 9px 13px; border: 1px solid rgba(98,219,132,.35); border-radius: 9px; background: rgba(98,219,132,.09); color: #8ce8a5; font-size: .83rem; font-weight: 800; }
-  @media (max-width: 560px) { .elo-test { flex-wrap: wrap; gap: 12px; padding: 14px; border-radius: 14px; } .elo-go { width: 100%; text-align: center; } }
+  .elo { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 26px; }
+  .elo > :global(.progress) { width: 100%; margin-bottom: 8px; }
+  .elo-btn { position: relative; display: inline-flex; padding: 12px 20px; overflow: hidden; border-radius: 11px; background: linear-gradient(180deg, #72e293, #55c879); color: #07150a; font-size: .9rem; font-weight: 900; text-decoration: none; box-shadow: 0 3px 0 #28753c, 0 10px 28px rgba(68,204,68,.13); transition: background .15s, box-shadow .18s, transform .15s; }
+  .elo-btn:hover { background: linear-gradient(180deg, #83eba0, #60d183); box-shadow: 0 4px 0 #28753c, 0 14px 32px rgba(68,204,68,.2); transform: translateY(-1px); }
+  .elo-btn:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  section { margin-top: 30px; }
   /* Five modes: the two featured ones wide on top, then three across. */
   .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .modes > :global(*) { grid-column: span 2; }
