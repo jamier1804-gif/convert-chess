@@ -78,7 +78,7 @@
 </script>
 
 <div class="intro" style="--accent: {game.accent}">
-  <div class="intro-card">
+  <div class="intro-card cc-pop">
     <div class="intro-icon">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         {@html game.icon}

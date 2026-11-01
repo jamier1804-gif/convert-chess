@@ -140,7 +140,7 @@
     flex-shrink: 0;
     /* Pinned, not inherited: many pages wrap the nav in an Inter container,
        which changed the wordmark from page to page. This is the homepage's. */
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
 
   /* Same colour as the normal bar, so the nav looks identical on every page;

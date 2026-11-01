@@ -213,7 +213,7 @@
     />
   {:else}
     <main class="wrap">
-      <section class="card">
+      <section class="card cc-pop">
         {#if phase === 'loading'}
           <div class="loading-intro" role="status" aria-label="Preparing the Endgame Rating Test">
             <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>

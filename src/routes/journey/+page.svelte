@@ -503,7 +503,7 @@
 
 <main class="journey">
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
-  <header class="hero compact">
+  <header class="hero compact cc-rise">
     <h1>Stop throwing away won endgames.</h1>
     {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Learn the endgames you’re missing, then prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
   </header>
@@ -523,7 +523,7 @@
   {/if}
   <!-- Lessons are the front door; the Elo test lives in the Arcade. -->
   {#if upNext}
-    <div class="elo-test-action">
+    <div class="elo-test-action cc-rise" style="--i: 2">
       <a class="hero-level-test" href={upNext.href} on:click={() => track('home_start_clicked', { lesson: upNext?.title, guest: !$currentUser })}>{hasProgress ? `Continue: ${upNext.title}` : 'Start your first lesson free'} →</a>
     </div>
   {/if}
@@ -540,17 +540,17 @@
     {/if}
   </section>
 
-  {#each shownChapters as chapter (chapter.level.id)}
-    <div class="tier-block path" class:here={hasProgress && chapter.level.id === currentLevel} class:mobile-collapsed={!$currentUser && !showAllMobileCourses && chapter.level.id !== 1000} id={`chapter-${chapter.level.id}`}>
+  {#each shownChapters as chapter, chapterIndex (chapter.level.id)}
+    <div class="tier-block path cc-fade" style={`--i: ${Math.min(chapterIndex, 4) + 3}`} class:here={hasProgress && chapter.level.id === currentLevel} class:mobile-collapsed={!$currentUser && !showAllMobileCourses && chapter.level.id !== 1000} id={`chapter-${chapter.level.id}`}>
       <h2 class="tier-head"><span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span> <small>{chapter.level.name}</small>{#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">{belowLadder ? 'Start here' : 'Your level'}</em>{/if}</h2>
       <section class="lesson-grid" aria-label={`${chapter.level.name} lessons`}>
-        {#each chapter.skills as skill (skill.id)}
+        {#each chapter.skills as skill, skillIndex (skill.id)}
           {@const info = lessonInfo(skill)}
           {@const learned = examplesLearned(skill)}
           {@const mastered = isMastered(skill)}
           {@const reviewDue = skill.status.state === 'needs_review'}
           {@const current = !mastered && skill.id === recommendedSkillId}
-          <a class="lesson-card" id={`skill-${skill.id}`} class:spotlight={skill.id === highlightSkillId} class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
+          <a class="lesson-card cc-rise" style={`--i: ${Math.min(chapterIndex, 4) + 3 + skillIndex}`} id={`skill-${skill.id}`} class:spotlight={skill.id === highlightSkillId} class:mastered class:review-due={reviewDue} class:current href={lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href} on:click={(event) => activateSkill(event, skill)}>
             <span class="mini-board">{#if info}<MiniBoard fen={info.fen} orientation={info.orientation} size={176} />{:else}<span class="board-fallback">♟</span>{/if}</span>
             <span class="lesson-info">
               <span class="lesson-title-row">
@@ -589,7 +589,7 @@
   .hero-sub{max-width:680px;margin:12px 0 0;color:#aaa9a2;font-size:.94rem;line-height:1.6;text-wrap:balance}
   .journey{position:relative;isolation:isolate;width:min(1320px,calc(100% - 48px));margin:0 auto;padding:34px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .journey::before{content:'';position:absolute;z-index:-1;top:-150px;left:50%;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(68,204,68,.095),rgba(68,204,68,.025) 38%,transparent 70%);pointer-events:none}
-  .hero{max-width:880px;margin:0 auto 26px;text-align:center}.hero h1{margin:8px 0 0;color:#f7f8f4;font-size:clamp(2.35rem,4.5vw,3.45rem);font-weight:950;letter-spacing:-.055em;line-height:.98;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.08)}
+  .hero{max-width:880px;margin:0 auto 26px;text-align:center}.hero h1{margin:8px 0 0;color:#f7f8f4;background:linear-gradient(180deg,#ffffff 30%,#bdf0cb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:clamp(2.35rem,4.5vw,3.45rem);font-weight:950;letter-spacing:-.055em;line-height:1.02;padding-bottom:.04em;text-wrap:balance}
   .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2.35rem,4.5vw,3.45rem)}
   .hero-level-test{position:relative;display:inline-flex;margin-top:14px;padding:12px 20px;overflow:hidden;border-radius:11px;background:linear-gradient(180deg,#72e293,#55c879);color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c,0 10px 28px rgba(68,204,68,.13);transition:background .15s,box-shadow .18s,transform .15s}.hero-level-test::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .5s ease}.hero-level-test:hover{background:linear-gradient(180deg,#83eba0,#60d183);box-shadow:0 4px 0 #28753c,0 14px 32px rgba(68,204,68,.2);transform:translateY(-1px)}.hero-level-test:hover::after{transform:translateX(130%)}
   .elo-test-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}

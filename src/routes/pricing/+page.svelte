@@ -190,7 +190,7 @@
 <Navbar showStreakAndProfile={true} sticky />
 
 <div class="page">
-  <section class="hero">
+  <section class="hero cc-rise">
     <div class="hero-copy">
       {#if fromDiagnosis}
         <span class="kicker">{diagnosedSkill ? `Next up: ${diagnosedSkill}` : 'Keep fixing the gaps your test found'}</span>
@@ -233,7 +233,7 @@
     </aside>
   </section>
 
-  <section class="founder" aria-label="Who makes ConvertChess">
+  <section class="founder cc-rise" style="--i: 2" aria-label="Who makes ConvertChess">
     <p class="founder-quote">“I built ConvertChess because endgames were where my games went to die. I’d outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. So I made the thing I wanted: learn the technique, then win it against an opponent that fights back.”</p>
     <p class="founder-name">Jamie, founder · <a href="/about">Why I built it</a> · <a href="mailto:support@convertchess.com">support@convertchess.com</a></p>
   </section>
@@ -246,7 +246,7 @@
     </section>
   {/if}
 
-  <section class="perks" aria-label="What Premium unlocks">
+  <section class="perks cc-rise" style="--i: 3" aria-label="What Premium unlocks">
     {#each PERKS as perk}
       <div class="perk">
         <span class="perk-icon"><Icon name={perk.icon} size={22} /></span>
@@ -256,7 +256,7 @@
     {/each}
   </section>
 
-  <section class="compare" aria-labelledby="compare-title">
+  <section class="compare cc-rise" style="--i: 4" aria-labelledby="compare-title">
     <h3 id="compare-title">Free or Premium</h3>
     <div class="compare-grid">
       <span class="col-head"></span><span class="col-head">Free</span><span class="col-head prem">Premium</span>
@@ -268,7 +268,7 @@
     </div>
   </section>
 
-  <section class="faq" aria-labelledby="faq-title">
+  <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
       <div><strong>What do I get for free?</strong><p>A free preview of every course, {FREE_DAILY_PLAYS} plays a day of each Arcade game and Mastery Test, and a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>

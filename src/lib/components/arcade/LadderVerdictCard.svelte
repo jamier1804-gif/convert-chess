@@ -18,7 +18,7 @@
   });
 </script>
 
-<div class="verdict" class:cleared={verdict.cleared}>
+<div class="verdict" class:cleared={verdict.cleared} class:first={verdict.firstClear}>
   {#if verdict.cleared}
     <span class="eyebrow">Level {ladderLabel(verdict.level)}</span>
     <strong class="headline">{verdict.firstClear ? 'Cleared!' : 'Cleared again'}</strong>
@@ -43,4 +43,10 @@
   .cleared .eyebrow { color: #7fe39c; }
   .headline { color: #f5f3ee; font-size: 1.5rem; font-weight: 950; letter-spacing: -.02em; }
   p { margin: 0; color: #b7b2a9; font-size: .86rem; line-height: 1.45; }
+  /* A first clear lands with a glow and the headline popping in. */
+  .verdict.first { animation: cleared-glow 1.4s ease-out .25s backwards; }
+  .verdict.first .headline { animation: cleared-pop .5s cubic-bezier(.2, .9, .3, 1.3) .2s backwards; }
+  @keyframes cleared-glow { from { box-shadow: 0 0 0 0 rgba(98, 219, 132, .55); } to { box-shadow: 0 0 0 14px rgba(98, 219, 132, 0); } }
+  @keyframes cleared-pop { from { opacity: 0; transform: scale(.7); } }
+  @media (prefers-reduced-motion: reduce) { .verdict.first, .verdict.first .headline { animation: none; } }
 </style>

@@ -227,12 +227,12 @@
   <Navbar showStreakAndProfile={true} sticky={true} />
 
   <main class="content">
-    <header class="page-head">
+    <header class="page-head cc-rise">
       <h1>Your progress</h1>
     </header>
 
     <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
-    <div class="hero-grid">
+    <div class="hero-grid cc-rise" style="--i: 1">
       <div class="profile-column">
 
       <!-- Identity -->
@@ -451,7 +451,7 @@
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
     <!-- Only games actually played: the Arcade page is where you pick one. -->
     {#if playedCards.length}
-    <section class="game-stats">
+    <section class="game-stats cc-rise" style="--i: 2">
       <div class="gs-title-row">
         <div><h2 class="gs-title">Arcade bests</h2></div>
         <a href="/arcade">Play Arcade →</a>

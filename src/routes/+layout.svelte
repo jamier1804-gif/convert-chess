@@ -16,6 +16,14 @@
   import { track, identify, trackLanding } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { initGtag, trackPageView, track as trackGa } from '$lib/analytics/gtag';
+  // Inter, self-hosted (the CSP allows only our own fonts): every page asks
+  // for it, and without it each device fell back to its own system font.
+  import '@fontsource/inter/latin-400.css';
+  import '@fontsource/inter/latin-500.css';
+  import '@fontsource/inter/latin-600.css';
+  import '@fontsource/inter/latin-700.css';
+  import '@fontsource/inter/latin-800.css';
+  import '@fontsource/inter/latin-900.css';
   import '$lib/styles/theme.css';
 
   let { children } = $props();

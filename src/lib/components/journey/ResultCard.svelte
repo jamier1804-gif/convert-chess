@@ -5,6 +5,8 @@
   // page behind, or the Arcade. A guest also gets one quiet save link.
   // See $lib/journey/ratingResult.ts for the calculations.
   import { createEventDispatcher, onMount, tick } from 'svelte';
+  import { tweened } from 'svelte/motion';
+  import { cubicOut } from 'svelte/easing';
   import { lockBodyScroll } from '$lib/scrollLock';
   import { ratingLabel } from '$lib/journey/rating';
   import type { RatingTestRow } from '$lib/journey/ratingResult';
@@ -20,6 +22,9 @@
   export let guest = false;
 
   const dispatch = createEventDispatcher<{ close: void; courses: void; save: void; reviewclick: { index: number } }>();
+  // The Elo counts up as the card opens (straight to it with reduced motion).
+  const counted = tweened(0, { duration: 1100, easing: cubicOut });
+  $: shownRating = rating === null ? null : $counted >= rating ? ratingLabel(rating) : String(Math.round($counted));
   let sheet: HTMLDivElement;
   let returnFocus: HTMLElement | null = null;
 
@@ -45,6 +50,8 @@
     returnFocus = document.activeElement as HTMLElement | null;
     void tick().then(() => sheet?.focus({ preventScroll: true }));
     celebrateRatingComplete();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rating !== null) void counted.set(rating, reduce ? { duration: 0 } : { delay: 150 });
     const unlock = lockBodyScroll();
     return () => { unlock(); returnFocus?.focus({ preventScroll: true }); };
   });
@@ -59,7 +66,7 @@
     <span class="result-glow" aria-hidden="true"></span>
     <span class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">♟</span>{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your endgame Elo'}</span>
     <div class="rating-row">
-      <h2 id="result-card-title" class="rating">{rating !== null ? ratingLabel(rating) : 'Result'}</h2>
+      <h2 id="result-card-title" class="rating" aria-label={rating !== null ? `${ratingLabel(rating)} Elo` : 'Result'}>{shownRating ?? 'Result'}</h2>
       <span class="solved"><strong>{solved}</strong>/{total} solved</span>
     </div>
   </div>

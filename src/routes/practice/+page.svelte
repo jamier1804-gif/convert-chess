@@ -51,7 +51,7 @@
 <Navbar showStreakAndProfile={true} />
 
 <main class="practice">
-  <header class="head">
+  <header class="head cc-rise">
     <h1>Arcade</h1>
     <p>Every game has six levels, from 1000 to 2000+. Clear a level to unlock the next one.</p>
     {#if levelsTotal}
@@ -61,15 +61,15 @@
 
   <section aria-label="Arcade games">
     <div class="modes">
-      {#each availableGames as game (game.key)}
-        <GameCard {game} stat={best[game.key] ?? null} ladder={ladders[game.key] ?? null} />
+      {#each availableGames as game, i (game.key)}
+        <div class="card-in cc-rise" style={`--i: ${i + 1}`}><GameCard {game} stat={best[game.key] ?? null} ladder={ladders[game.key] ?? null} /></div>
       {/each}
     </div>
   </section>
 
   <!-- The Elo test lives here, as an Arcade challenge, rather than as the
        front door: most visitors didn't finish it, and beginners found it a wall. -->
-  <a class="elo-test" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'arcade' })}>
+  <a class="elo-test cc-rise" style="--i: 6" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'arcade' })}>
     <span class="elo-icon" aria-hidden="true">⚡</span>
     <span class="elo-copy">
       <strong>Endgame Elo Test</strong>
@@ -101,6 +101,9 @@
   /* Five modes: the two featured ones wide on top, then three across. */
   .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .modes > :global(*) { grid-column: span 2; }
+  /* The entrance-animation wrapper: the card still fills its grid cell. */
+  .card-in { display: flex; min-width: 0; }
+  .card-in > :global(*) { flex: 1; }
   .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)) { grid-column: span 3; }
   @media (max-width: 820px) {
     .practice { padding-top:24px; }

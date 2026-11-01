@@ -9,7 +9,7 @@
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
-<main class="about">
+<main class="about cc-rise">
   <h1>Stop throwing away won games.</h1>
   <p>Hi, I'm Jamie.</p>
   <p>I built ConvertChess because endgames were where my games went to die. I'd outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. Or worse.</p>
