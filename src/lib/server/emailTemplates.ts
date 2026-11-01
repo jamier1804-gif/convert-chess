@@ -12,6 +12,7 @@ import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
 import { nextStepForCategory } from '$lib/arcade/sobOnboarding';
 import { ratingLabel } from '$lib/journey/rating';
 import { startLevel } from '$lib/endgame/convertIt';
+import { CANCEL_REASONS } from '$lib/cancelReasons';
 
 export interface EmailContent {
   subject: string;
@@ -94,22 +95,54 @@ export function abandonedCheckoutEmail(input: { category: string | null }): Emai
   };
 }
 
+/** One-tap answer links for the cancellation email (see /api/feedback/cancel). */
+export function cancelReasonUrl(reason: string): string {
+  return `${SITE_URL}/api/feedback/cancel?r=${encodeURIComponent(reason)}`;
+}
+
 export function cancellationFeedbackEmail(input: { supportEmail: string }): EmailContent {
-  const feedbackMailto = `mailto:${input.supportEmail}?subject=Why%20I%20cancelled`;
+  const reasons = CANCEL_REASONS.map((reason) => ({ ...reason, url: cancelReasonUrl(reason.id) }));
+  const reasonLink = (reason: (typeof reasons)[number]) =>
+    `<tr><td style="padding-bottom:8px;"><a href="${reason.url}" style="display:block;padding:11px 14px;border:1px solid #34322c;border-radius:10px;background:#1b1a17;color:#e9e6df;font-size:0.92rem;font-weight:700;text-decoration:none;">${reason.label}</a></td></tr>`;
   return {
     subject: 'One question before you go',
-    text: `Your ConvertChess subscription is cancelled — you keep Premium until your current period ends.\n\nIf you have a minute, I'd genuinely like to know why you cancelled: reply to this email or write to ${input.supportEmail}. It goes straight to the person building this.`,
+    text: `Your ConvertChess subscription is cancelled. You keep Premium until your current period ends, and you won't be charged.\n\nWhy did you cancel? One tap is enough:\n${reasons.map((reason) => `- ${reason.label}: ${reason.url}`).join('\n')}\n\nAnything else, just reply. It goes straight to me (${input.supportEmail}).`,
     html: wrap(
       'One question before you go.',
       `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">One question before you go</td></tr>
-       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">
-         Your subscription is cancelled — you'll keep Premium until your current period ends, then drop back to Free.
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:18px;">
+         Your subscription is cancelled. You keep Premium until your current period ends, and you won't be charged.
        </td></tr>
-       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">
-         If you have a minute, I'd genuinely like to know why. Just reply to this email — it goes straight to the person building this, not a support queue.
-       </td></tr>
-       <tr><td>${button('Reply with feedback', feedbackMailto)}</td></tr>
-       <tr><td style="color:#77746d;font-size:0.78rem;padding-top:16px;">${input.supportEmail}</td></tr>`,
+       <tr><td style="color:#e9e6df;font-size:0.95rem;font-weight:700;padding-bottom:10px;">Why did you cancel? One tap is enough.</td></tr>
+       ${reasons.map(reasonLink).join('')}
+       <tr><td style="color:#77746d;font-size:0.85rem;line-height:1.5;padding-top:10px;">Anything else, just reply or write to ${input.supportEmail}. It goes straight to me, not a support queue.</td></tr>`,
+    ),
+  };
+}
+
+/** Sent the moment a free trial starts: what the week includes, and when it ends. */
+export function trialWelcomeEmail(input: { trialEndsAt: string | null }): EmailContent {
+  const ends = input.trialEndsAt
+    ? new Date(input.trialEndsAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
+    : null;
+  const lessonsUrl = `${SITE_URL}/?utm_source=email&utm_medium=email&utm_campaign=trial_welcome`;
+  const arcadeUrl = `${SITE_URL}/arcade?utm_source=email&utm_medium=email&utm_campaign=trial_welcome`;
+  const endLine = ends
+    ? `Your free week runs until ${ends}. We'll email you the day before, and you can cancel any time before then without paying.`
+    : `We'll email you the day before your free week ends, and you can cancel any time before then without paying.`;
+  return {
+    subject: 'Your Premium week has started',
+    text: `Your Premium week has started. Everything is unlocked.\n\nThree things worth doing this week:\n1. Finish one course: every lesson in it is open now. ${lessonsUrl}\n2. Pass its Mastery Test: unlimited attempts, so a miss is just practice.\n3. Climb the Arcade past level 1400: the higher levels are Premium. ${arcadeUrl}\n\n${endLine}`,
+    html: wrap(
+      'Everything is unlocked. Here is how to get the most from your week.',
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your Premium week has started</td></tr>
+       <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:16px;">Everything is unlocked. Three things worth doing this week:</td></tr>
+       <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:8px;"><strong>1. Finish one course.</strong> <span style="color:#aaa79f;">Every lesson in it is open now.</span></td></tr>
+       <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:8px;"><strong>2. Pass its Mastery Test.</strong> <span style="color:#aaa79f;">Attempts are unlimited, so a miss is just practice.</span></td></tr>
+       <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:20px;"><strong>3. Climb the Arcade past level 1400.</strong> <span style="color:#aaa79f;">The higher levels are Premium.</span></td></tr>
+       <tr><td style="padding-bottom:10px;">${button('Continue learning', lessonsUrl)}</td></tr>
+       <tr><td style="padding-bottom:18px;"><a href="${arcadeUrl}" style="color:#c8d8a0;font-size:0.9rem;font-weight:700;">Or play the Arcade →</a></td></tr>
+       <tr><td style="color:#77746d;font-size:0.82rem;line-height:1.5;">${endLine}</td></tr>`,
     ),
   };
 }

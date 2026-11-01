@@ -64,6 +64,13 @@ export const FUNNEL_STEPS = [
   'report_viewed',
   'report_premium_clicked',
   'report_signup_clicked',
+  // Why a subscriber cancelled (see $lib/cancelReasons.ts).
+  'cancel_survey_shown',
+  'cancel_reason_too_hard',
+  'cancel_reason_no_time',
+  'cancel_reason_price',
+  'cancel_reason_trying',
+  'cancel_reason_missing',
 ] as const;
 
 export type FunnelStep = (typeof FUNNEL_STEPS)[number];

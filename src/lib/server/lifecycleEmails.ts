@@ -23,6 +23,7 @@ import {
   trialEndingCancelledEmail,
   abandonedCheckoutEmail,
   cancellationFeedbackEmail,
+  trialWelcomeEmail,
   welcomeEmail,
   comeBackEmail,
   retestEmail,
@@ -228,6 +229,16 @@ export async function runAbandonedCheckoutScan(now: Date = new Date()): Promise<
     if (result.sent) sent++; else skipped++;
   }
   return { scanned, sent, skipped };
+}
+
+/** Called from the LS webhook when a free trial starts: what the week includes. */
+export async function sendTrialWelcome(userId: string, subscriptionId: string, trialEndsAt: string | null): Promise<void> {
+  const dedupeKey = `trial_welcome:${userId}:${subscriptionId}`;
+  const email = await userEmail(userId);
+  if (!email) return;
+  if (!await reserveSend({ userId, kind: 'trial_welcome', dedupeKey })) return;
+  const result = await sendEmail({ to: email, ...trialWelcomeEmail({ trialEndsAt }) });
+  await finishSend({ dedupeKey, sent: result.sent, resendId: result.id });
 }
 
 /** Called directly from the LS webhook on a real subscription_cancelled event. */

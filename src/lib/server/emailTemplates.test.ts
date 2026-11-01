@@ -52,3 +52,18 @@ describe('trialEndingCancelledEmail', () => {
     expect(email.html).toContain('Keep Premium');
   });
 });
+
+describe('cancellation reasons and trial welcome', () => {
+  it('offers every cancel reason as a one-tap link', async () => {
+    const { CANCEL_REASONS } = await import('$lib/cancelReasons');
+    const email = cancellationFeedbackEmail({ supportEmail: 'help@example.com' });
+    for (const reason of CANCEL_REASONS) expect(email.html).toContain(`/api/feedback/cancel?r=${reason.id}`);
+  });
+
+  it('tells a new trialist when the free week ends and that cancelling before then is free', async () => {
+    const { trialWelcomeEmail } = await import('./emailTemplates');
+    const email = trialWelcomeEmail({ trialEndsAt: '2026-11-08T14:15:00Z' });
+    expect(email.text).toContain('8 November');
+    expect(email.text).toContain('without paying');
+  });
+});

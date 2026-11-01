@@ -16,6 +16,7 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { verifyWebhookSignature } from '$lib/server/lemonsqueezy';
 import { mapStatus, tierFor } from '$lib/server/lemonsqueezyStatus';
 import { billingRowFromWebhook, isFirstPaidPayment, recordBillingEvent, revenueAnalyticsEvent } from '$lib/server/billing';
+import { sendCancellationFeedback, sendTrialWelcome } from '$lib/server/lifecycleEmails';
 import type { RequestHandler } from './$types';
 import { sanitizeAttribution } from '$lib/attribution';
 
@@ -163,6 +164,18 @@ export const POST: RequestHandler = async ({ request }) => {
   const firstPaid = billing === 'inserted' && billingRow?.kind === 'payment' ? await isFirstPaidPayment(billingRow) : false;
   const funnelEvent = revenueAnalyticsEvent(billingRow, billing, firstPaid);
   if (funnelEvent) await recordRevenueEvent(funnelEvent, customData);
+
+  // Lifecycle emails, once per newly recorded event (each send is also
+  // deduped by subscription). A failed email never fails the webhook.
+  if (billing === 'inserted' && billingRow) {
+    const subscriptionId = dataType === 'subscriptions' ? String(event?.data?.id ?? '') : String(attrs.subscription_id ?? '');
+    if (billingRow.kind === 'trial_started' && subscriptionId) {
+      await sendTrialWelcome(userId, subscriptionId, attrs.trial_ends_at ?? null).catch((cause) => console.error('[ls-webhook] trial welcome failed:', cause));
+    }
+    if (billingRow.kind === 'cancelled' && subscriptionId) {
+      await sendCancellationFeedback(userId, subscriptionId).catch((cause) => console.error('[ls-webhook] cancellation email failed:', cause));
+    }
+  }
 
   return json({ ok: true });
 };

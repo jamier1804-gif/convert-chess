@@ -12,10 +12,14 @@
   import { tierState, isPremium, isInTrial } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
   import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { CANCEL_REASONS, cancelReasonStep, type CancelReason } from '$lib/cancelReasons';
+  import { countStep } from '$lib/funnelCount';
 
   const displayedPrice = PRICE_DISPLAY[pricingVariant()];
 
   let portalLoading = false;
+  /** Before the billing portal (where cancelling happens): one optional question. */
+  let askingWhy = false;
   let portalError = '';
   let welcomeBanner = false;
 
@@ -36,6 +40,18 @@
     const ms = Date.parse(iso) - Date.now();
     if (Number.isNaN(ms) || ms <= 0) return 0;
     return Math.ceil(ms / 86_400_000);
+  }
+
+  function manage() {
+    // Already cancelled: the button is "Keep Premium", straight to billing.
+    if ($tierState.subscription_status === 'cancelled') { void openCustomerPortal(); return; }
+    askingWhy = true;
+    countStep('cancel_survey_shown');
+  }
+
+  function answer(reason: CancelReason) {
+    countStep(cancelReasonStep(reason));
+    void openCustomerPortal();
   }
 
   async function openCustomerPortal() {
@@ -86,10 +102,22 @@
           <span class="sub-strip-meta">Renews {fmtDate($tierState.subscription_renews_at)}</span>
         {/if}
       </div>
-      <button class="sub-strip-manage" disabled={portalLoading} on:click={openCustomerPortal}>
+      <button class="sub-strip-manage" disabled={portalLoading} on:click={manage}>
         {portalLoading ? 'Opening…' : $tierState.subscription_status === 'cancelled' ? 'Keep Premium' : 'Manage'}
       </button>
     </div>
+    {#if askingWhy}
+      <!-- Optional: one tap answers and carries on to billing; skipping is one tap too. -->
+      <div class="why">
+        <p class="why-q">Thinking of cancelling? What's the main reason?</p>
+        <div class="why-options">
+          {#each CANCEL_REASONS as reason (reason.id)}
+            <button type="button" disabled={portalLoading} on:click={() => answer(reason.id)}>{reason.label}</button>
+          {/each}
+        </div>
+        <button type="button" class="why-skip" disabled={portalLoading} on:click={openCustomerPortal}>{portalLoading ? 'Opening billing…' : 'Just managing billing →'}</button>
+      </div>
+    {/if}
     {#if portalError}<p class="sub-error">{portalError}</p>{/if}
   {:else}
     <!-- Free users see the full upgrade pitch — this is the conversion card. -->
@@ -191,6 +219,14 @@
   }
   .sub-strip-manage:hover { background: #1a201a; border-color: #3a4d20; }
   .sub-strip-manage:disabled { opacity: 0.6; cursor: wait; }
+
+  .why { margin-top: 10px; padding: 14px 16px; border: 1px solid #2a3d15; border-radius: 10px; background: #0f120e; }
+  .why-q { margin: 0 0 10px; color: #e9e6df; font-size: .9rem; font-weight: 700; }
+  .why-options { display: flex; flex-wrap: wrap; gap: 6px; }
+  .why-options button { padding: 8px 11px; border: 1px solid #34322c; border-radius: 8px; background: #1b1a17; color: #e9e6df; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
+  .why-options button:hover { border-color: #62db84; }
+  .why-skip { margin-top: 10px; padding: 0; border: 0; background: none; color: #9f9b93; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .why button:disabled { opacity: .6; cursor: wait; }
 
   .sub-error {
     background: #2a1818; border: 1px solid #5a3030;
