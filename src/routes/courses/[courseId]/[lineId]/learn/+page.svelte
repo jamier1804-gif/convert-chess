@@ -25,7 +25,7 @@
   import { nextPremiumGain, type NextGain } from '$lib/journey/ratingResult';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
-  import { markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
+  import { lessonLearned, markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
@@ -589,14 +589,14 @@
     return total ? { done, total } : { done: examplesDoneHere, total: line?.sequenceCount ?? 1 };
   })();
   $: skillLessonsDone = journeySkill
-    ? journeySkill.skill.lessons.filter((ref) => (phase === 'complete' && ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || !!readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt).length
+    ? journeySkill.skill.lessons.filter((ref) => (phase === 'complete' && ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || lessonLearned(ref.courseId, ref.lessonId)).length
     : 0;
   // A skill with lessons still to go leads on to the next one: the Mastery
   // Test covers the whole skill, so taking it after one lesson is a wall.
   $: nextSkillLessonHref = (() => {
     if (!journeySkill || phase !== 'complete') return null;
     const here = line?.sequenceId ?? lineId;
-    const next = journeySkill.skill.lessons.find((ref) => !(ref.courseId === courseId && ref.lessonId === here) && !readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt);
+    const next = journeySkill.skill.lessons.find((ref) => !(ref.courseId === courseId && ref.lessonId === here) && !lessonLearned(ref.courseId, ref.lessonId));
     return next ? `/courses/${next.courseId}/${next.lessonId}/learn` : null;
   })();
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
@@ -1217,8 +1217,8 @@
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(nextSkillLessonHref ?? journeyHref); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
                 <a class="btn btn-ghost" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
               {:else}
+                <!-- The Mastery Test unlocks once the skill's lessons are all done. -->
                 <a class="btn btn-primary" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: true })}>Next lesson →</a>
-                <a class="btn btn-ghost" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_early' })}>Test yourself now</a>
               {/if}
             </div>
           {:else if journeySkill}
@@ -1300,7 +1300,7 @@
               <span class="mode-icon"><Icon name="book" size={15} /></span><strong>Learn</strong><b class="mode-count">{courseExamples.done}/{courseExamples.total}</b>
             </div>
             <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
-              <span class="mode-icon"><Icon name="target" size={15} /></span><strong>Mastery Test</strong><b class="mode-count">{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b>
+              <span class="mode-icon"><Icon name="target" size={15} /></span><strong>Mastery Test</strong>{#if skillLessonsDone < journeySkill.skill.lessons.length}<b class="mode-count mode-locked">🔒 {journeySkill.skill.lessons.length - skillLessonsDone === 1 ? '1 lesson' : `${journeySkill.skill.lessons.length - skillLessonsDone} lessons`} away</b>{:else}<b class="mode-count">{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b>{/if}
             </a>
           </div>
         {/if}
@@ -1441,7 +1441,7 @@
   /* Learn / Mastery Test as one slim row of tabs, so the coaching text gets the panel. */
   .mode-stack{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .mode-card{display:flex;width:100%;min-width:0;height:40px;box-sizing:border-box;align-items:center;gap:7px;padding:0 10px;border:1px solid #34332f;border-radius:10px;background:#201f1b;color:#d7d4cd;font:inherit;font-size:.82rem;text-align:left;text-decoration:none;cursor:pointer}
-  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;flex:none;place-items:center;color:inherit}.mode-card strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:850}.mode-card .mode-count{margin-left:auto;color:#e5e3dd;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}.mode-card.active .mode-count{color:#fff}
+  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;flex:none;place-items:center;color:inherit}.mode-card strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:850}.mode-card .mode-count{margin-left:auto;color:#e5e3dd;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}.mode-card.active .mode-count{color:#fff}.mode-card .mode-locked{color:#8f938a;font-size:.8rem;font-weight:800}
   .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:40px;height:34px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #57534b;border-radius:9px;background:#24221e;color:#ece9e2;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#8a857b;background:#2d2b26;color:#fff}.utility-bar button:disabled{opacity:.45;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {

@@ -79,7 +79,18 @@ export function readLineProgress(courseId: string, lineId: string): LineProgress
   return readAll()[lineProgressKey(courseId, lineId)] ?? {};
 }
 
+// Lessons finished in this page visit, kept in memory only: a guest's
+// progress is never stored, but a lesson they've just finished still counts
+// towards opening its Mastery Test until they reload.
+const learnedThisVisit = new Set<string>();
+
+/** Whether a lesson is finished: stored progress, or finished this visit. */
+export function lessonLearned(courseId: string, lineId: string): boolean {
+  return learnedThisVisit.has(lineProgressKey(courseId, lineId)) || !!readLineProgress(courseId, lineId).learnCompletedAt;
+}
+
 export function markLearnComplete(courseId: string, lineId: string): void {
+  learnedThisVisit.add(lineProgressKey(courseId, lineId));
   const all = readAll();
   const key = lineProgressKey(courseId, lineId);
   if (all[key]?.learnCompletedAt) return; // already recorded — keep the original timestamp

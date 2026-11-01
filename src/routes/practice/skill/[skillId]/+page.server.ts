@@ -12,7 +12,7 @@ export const load: PageServerLoad = ({ params, setHeaders }) => {
     level: { id: found.level.id, label: found.level.label, name: found.level.name },
     lessons: found.skill.lessons.flatMap((ref) => {
       const lesson = findCatalogLesson(ref.courseId, ref.lessonId);
-      return lesson ? [{ title: lesson.lesson.title, href: `/courses/${ref.courseId}/${ref.lessonId}/learn` }] : [];
+      return lesson ? [{ courseId: ref.courseId, lessonId: ref.lessonId, title: lesson.lesson.title, href: `/courses/${ref.courseId}/${ref.lessonId}/learn` }] : [];
     }),
   };
 };

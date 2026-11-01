@@ -20,16 +20,17 @@
   import { countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
   import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
+  import { lessonLearned } from '$lib/courses/progress';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
     level: { id: number; label: string; name: string };
-    lessons: { title: string; href: string }[];
+    lessons: { courseId: string; lessonId: string; title: string; href: string }[];
   };
 
   // No intro card: the test is opened from the lesson's "Mastery Test" card,
   // so it deals positions straight away. 'failed' shows why it couldn't start.
-  type Phase = 'starting' | 'failed' | 'playing' | 'summary' | 'unavailable';
+  type Phase = 'starting' | 'locked' | 'failed' | 'playing' | 'summary' | 'unavailable';
   let phase: Phase = 'starting';
   let sessionId: string | null = null;
   let positions: SessionPosition[] = [];
@@ -67,13 +68,31 @@
   $: journeyHref = `/#chapter-${data.level.id}`;
   $: lessonHref = data.lessons[0]?.href ?? journeyHref;
 
+  // The test opens once the skill's lessons are learned: it covers all of
+  // them, and dealt after one lesson it was a wall players quit at.
+  let learned: boolean[] = [];
+  const readLearned = () => (learned = data.lessons.map((lesson) => lessonLearned(lesson.courseId, lesson.lessonId)));
+  $: lessonsLeft = learned.filter((done) => !done).length;
+  $: nextLessonHref = data.lessons.find((_, i) => !learned[i])?.href ?? lessonHref;
+
   // Wait for auth so a signed-in player's session is credited to them.
   let autoStarted = false;
-  onMount(() => authLoading.subscribe((loading) => {
-    if (loading || autoStarted || !data.skill.practisable) return;
-    autoStarted = true;
-    void start();
-  }));
+  onMount(() => {
+    // A signed-in player's progress from another device arrives after load.
+    const onSynced = () => { if (phase === 'locked' && !readLearned().includes(false)) { autoStarted = true; void start(); } };
+    window.addEventListener('cc-progress-synced', onSynced);
+    const unsubscribe = authLoading.subscribe((loading) => {
+      if (loading || autoStarted || !data.skill.practisable) return;
+      if (readLearned().includes(false)) {
+        phase = 'locked';
+        track('skill_practice_locked', { skill: data.skill.id, lessonsLeft });
+        return;
+      }
+      autoStarted = true;
+      void start();
+    });
+    return () => { unsubscribe(); window.removeEventListener('cc-progress-synced', onSynced); };
+  });
 
   async function show(next: Phase) {
     phase = next;
@@ -176,6 +195,16 @@
           <a class="primary link" href={journeyHref}>Back to the journey</a>
         {:else if phase === 'starting'}
           <p class="dealing" role="status">Dealing positions…</p>
+        {:else if phase === 'locked'}
+          <h1 bind:this={heading} tabindex="-1">{lessonsLeft === 1 ? '1 lesson' : `${lessonsLeft} lessons`} away</h1>
+          <p>This Mastery Test covers every lesson in {data.skill.name}. Finish {lessonsLeft === 1 ? 'the last one' : 'them'} first and it unlocks.</p>
+          <ul class="lessons lesson-steps">
+            {#each data.lessons as lesson, i}
+              <li class:done={learned[i]}>{#if learned[i]}<span>✓ {lesson.title}</span>{:else}<a href={lesson.href}>{lesson.title} →</a>{/if}</li>
+            {/each}
+          </ul>
+          <a class="primary link" href={nextLessonHref}>Start the next lesson →</a>
+          {#if !$currentUser}<p class="locked-note">Lessons you finish count while you're here. Sign in to keep them.</p>{/if}
         {:else if phase === 'failed'}
           <h1 bind:this={heading} tabindex="-1">Mastery Test: {data.skill.name}</h1>
           <p class="error" role="alert">{error}</p>
@@ -236,6 +265,9 @@
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .lessons { margin: 0; padding-left: 18px; }
   .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
+  .lesson-steps { display: grid; gap: 8px; padding: 0; list-style: none; }
+  .lesson-steps li.done { color: #8f938a; font-weight: 700; }
+  .locked-note { color: #8f938a; font-size: .85rem; }
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
   .sk-arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }
