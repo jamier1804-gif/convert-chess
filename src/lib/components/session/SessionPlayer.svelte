@@ -693,7 +693,7 @@
         <h2 class="mastery-name">{mastery.name}</h2>
         <div class="mastery-progress">
           <!-- A test is a short run of the set: the run leads, the whole set is the small print. -->
-          <span class="mastery-count">Position <strong>{Math.min(index + 1, positions.length)}</strong> of {positions.length}<span class="mastery-set"> · {mastery.done}/{mastery.total} mastered</span></span>
+          <span class="mastery-count">Position <strong>{Math.min(index + 1, positions.length)}</strong> of {positions.length}<span class="mastery-set">&nbsp;·&nbsp;{mastery.done}/{mastery.total} mastered</span></span>
           <ol class="mastery-bar" aria-hidden="true">
             {#each positions as _, i}<li class:done={results[i]?.passed} class:missed={results[i] && !results[i]?.passed} class:now={i === index && !results[i]}></li>{/each}
           </ol>
@@ -746,7 +746,7 @@
               {:else}
                 <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
               {/if}
-              <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No technique hint</span>
+              <span><Icon name="bulb" size={13} tone="inherit" glow={false} />No hints</span>
             </div>
           {/if}
         {:else}
@@ -810,7 +810,7 @@
         {:else if lastResult.reason === 'repetition'}
           <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
         {:else if lastResult.reason === 'resigned'}
-          <h1>Position given up</h1><p>It counts as a miss.</p>
+          <h1>Position given up</h1><p>{mastery ? 'No problem: it comes back in your next run.' : 'It counts as a miss.'}{review ? ' Watch how it’s finished below.' : ''}</p>
         {:else}
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
