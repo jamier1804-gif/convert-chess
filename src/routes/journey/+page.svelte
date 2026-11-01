@@ -505,7 +505,7 @@
   <header class="hero compact">
     <span class="hero-kicker"><span aria-hidden="true">♟</span> Endgame training that sticks</span>
     <h1>Stop throwing away won endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Take the free 3-minute test, learn the endgames you’re missing, and prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
+    {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Learn the endgames you’re missing, then prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
   </header>
 
   {#if tierUp}
@@ -516,10 +516,17 @@
     </div>
   {/if}
 
-  <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
-  <div class="elo-test-action">
-    <a class="hero-level-test" href="/rating-test">Take the Elo test →</a>
-  </div>
+  <!-- The Elo bar only once there's an Elo: for a new visitor it was an empty
+       "Not rated yet" box between the promise and the first lesson. -->
+  {#if estimate}
+    <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
+  {/if}
+  <!-- Lessons are the front door; the Elo test lives in the Arcade. -->
+  {#if upNext}
+    <div class="elo-test-action">
+      <a class="hero-level-test" href={upNext.href} on:click={() => track('home_start_clicked', { lesson: upNext?.title, guest: !$currentUser })}>{hasProgress ? `Continue: ${upNext.title}` : 'Start your first lesson free'} →</a>
+    </div>
+  {/if}
 
   <section class="catalog-intro" id="course-library" aria-labelledby="catalog-title">
     <div>

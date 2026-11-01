@@ -242,7 +242,7 @@
     <section class="proof" aria-label="How other players did">
       <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have taken the Endgame Rating Test</span></div>
       <div class="proof-stat"><strong>{data.community.average}</strong><span>average endgame Elo. Think you can beat it?</span></div>
-      {#if !hasPremium && !tierLoading}<a class="proof-link" href="/rating-test" onclick={() => track('pricing_proof_test_clicked', { authenticated: !!$currentUser })}>Take the free test →</a>{/if}
+
     </section>
   {/if}
 
@@ -309,8 +309,6 @@
   .proof-stat { display: flex; align-items: center; gap: 12px; }
   .proof-stat strong { color: #fff; font-size: 1.9rem; font-weight: 950; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .proof-stat span { max-width: 190px; color: #a9a8a1; font-size: .86rem; line-height: 1.35; }
-  .proof-link { color: #8ce88f; font-size: .9rem; font-weight: 800; text-decoration: none; }
-  .proof-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .trial h2 { margin: 0 0 22px; color: #f1f0ec; font-size: 1.1rem; font-weight: 850; }
   .steps { position: relative; display: grid; gap: 24px; margin: 0; padding: 0; list-style: none; }
   .steps::before { content: ''; position: absolute; top: 18px; bottom: 18px; left: 17px; width: 2px; background: linear-gradient(#2c4a30, #1e211c); }

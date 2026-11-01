@@ -38,7 +38,7 @@
 
   <p class="contact">Questions, feedback or an endgame that drove you mad? Email me at <a href="mailto:support@convertchess.com">support@convertchess.com</a>.</p>
   <div class="ctas">
-    <a class="cta" href="/rating-test">Find my endgame Elo →</a>
+    <a class="cta" href="/">Start your first lesson free →</a>
   </div>
 </main>
 <Footer />

@@ -18,14 +18,14 @@
     {
       n: '03',
       title: 'Find your endgame Elo',
-      body: 'Master every skill in a tier to clear it. The Endgame Rating Test mixes ten positions from every course and adapts to you, so you see your Elo and exactly which skills to work on.',
+      body: 'Master every skill in a tier to clear it. The Endgame Elo Test in the Arcade mixes ten quick rounds from every course and adapts to you, so you see your Elo and which skills to work on.',
       href: '/rating-test',
-      linkLabel: 'Take the rating test',
+      linkLabel: 'Take the Elo test',
     },
     {
       n: '04',
       title: 'Keep it sharp',
-      body: 'Five quick Arcade games test what you’ve learned in fresh positions, from Mate Rush to Hold the Draw.',
+      body: 'Five Arcade games, six levels each, test what you’ve learned in fresh positions, from Mate Rush to Hold the Draw.',
       href: '/arcade',
       linkLabel: 'Play the Arcade',
     },

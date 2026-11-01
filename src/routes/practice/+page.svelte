@@ -7,6 +7,7 @@
   import { modeBest } from '$lib/arcade/modeBest';
   import { LADDER_LEVELS, currentLevel, isCleared, isLadderMode, placementLevel, readLadder, type LadderLevel } from '$lib/arcade/ladder';
   import { latestEstimate } from '$lib/journey/estimateStore';
+  import { track } from '$lib/analytics';
   import '$lib/styles/theme.css';
 
   // The two best modes lead, as the wide top row.
@@ -67,6 +68,17 @@
     </div>
   </section>
 
+  <!-- The Elo test lives here, as an Arcade challenge, rather than as the
+       front door: most visitors didn't finish it, and beginners found it a wall. -->
+  <a class="elo-test" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'arcade' })}>
+    <span class="elo-icon" aria-hidden="true">⚡</span>
+    <span class="elo-copy">
+      <strong>Endgame Elo Test</strong>
+      <small>Ten quick rounds that adapt to you. Find your endgame Elo in about 3 minutes.</small>
+    </span>
+    <span class="elo-go">Take the test →</span>
+  </a>
+
 </main>
 <Footer />
 
@@ -80,6 +92,14 @@
   .climb { display: inline-block; margin: 14px auto 0 !important; padding: 7px 13px; border: 1px solid rgba(98,219,132,.3); border-radius: 999px; background: rgba(98,219,132,.07); color: #b9e8c5 !important; font-size: .88rem !important; }
   .climb strong { color: #fff; }
   section { margin-top: 34px; }
+  .elo-test { display: flex; align-items: center; gap: 16px; margin-top: 14px; padding: 18px 22px; border: 1px solid #2b2925; border-radius: 20px; background: radial-gradient(120% 120% at 0% 0%, rgba(98,219,132,.1), transparent 55%), linear-gradient(158deg, #1d1c19, #151310); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+  .elo-test:hover { border-color: rgba(98,219,132,.5); transform: translateY(-2px); }
+  .elo-icon { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 12px; background: rgba(98,219,132,.12); font-size: 1.2rem; }
+  .elo-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 3px; }
+  .elo-copy strong { color: #f5f3ee; font-size: 1.05rem; }
+  .elo-copy small { color: #aeaaa1; font-size: .86rem; line-height: 1.4; }
+  .elo-go { flex: none; padding: 9px 13px; border: 1px solid rgba(98,219,132,.35); border-radius: 9px; background: rgba(98,219,132,.09); color: #8ce8a5; font-size: .83rem; font-weight: 800; }
+  @media (max-width: 560px) { .elo-test { flex-wrap: wrap; gap: 12px; padding: 14px; border-radius: 14px; } .elo-go { width: 100%; text-align: center; } }
   /* Five modes: the two featured ones wide on top, then three across. */
   .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
   .modes > :global(*) { grid-column: span 2; }

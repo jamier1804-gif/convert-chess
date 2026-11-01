@@ -63,8 +63,8 @@
         <strong class="elo pending">Not rated yet</strong>
       {/if}
       {#if !ready || sourceLine}<span class="source">{ready ? sourceLine : ' '}</span>{/if}
-      <!-- No rating yet: the test is the main thing to do, from first paint. -->
-      <a class="test-link" class:primary={!estimate} class:nudge={daysSinceTest !== null && daysSinceTest >= 7} href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'progress', retake: !!estimate?.lastTestAt })}><Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate ? testLabel : 'Find my endgame Elo'} →</a>
+      <!-- A quiet link: lessons are the main thing to do; the test is optional. -->
+      <a class="test-link" class:nudge={daysSinceTest !== null && daysSinceTest >= 7} href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'progress', retake: !!estimate?.lastTestAt })}><Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate ? testLabel : 'Take the Elo test'} →</a>
     </div>
 
     <div class="ladder" aria-hidden={!estimate}>
@@ -125,8 +125,6 @@
   .segment.cleared i { background: #5ee36a; }
   .test-link { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; margin-top: 8px; padding: 7px 12px; border: 1px solid rgba(68, 204, 68, .45); border-radius: 999px; color: #8ce88f; font-size: .78rem; font-weight: 850; text-decoration: none; transition: border-color .15s, background .15s; }
   .test-link:hover { border-color: rgba(68, 204, 68, .8); background: rgba(68, 204, 68, .08); }
-  .test-link.primary { margin-top: 12px; padding: 12px 18px; border: 0; background: #44cc44; color: #07140a; font-size: .95rem; box-shadow: 0 4px 0 #2b7a45; }
-  .test-link.primary:hover { background: #56d67d; }
   .test-link.nudge { border-color: rgba(248, 184, 74, .55); color: #f8c86a; }
   .marker { position: absolute; top: -7px; width: 4px; height: 26px; margin-left: -2px; border-radius: 3px; background: #fff; box-shadow: 0 0 12px rgba(255, 255, 255, .7); transition: left .7s cubic-bezier(.2,.8,.2,1); }
   .marker span { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); padding: 2px 6px; border-radius: 6px; background: #fff; color: #0a0a0a; font-size: .62rem; font-weight: 900; white-space: nowrap; }
