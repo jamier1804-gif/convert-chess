@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { COURSE_RECOMMENDATION } from '$lib/skill/diagnostics';
   import { localYmd } from '$lib/journey/rewards';
   import { goto } from '$app/navigation';
   import Icon from '$lib/components/Icon.svelte';
@@ -159,7 +158,7 @@
   function reviewMessage(e: RunEntry): string {
     if (e.isSafe) return e.outcome === 'correct' ? 'Correctly called safe.' : 'This move was actually safe.';
     if (e.outcome === 'correct') return 'Correctly spotted as a blunder and played its refutation.';
-    if (e.outcome === 'refutation-missed') return 'You correctly spotted the blunder, but missed the move that punishes it. No points or streak were awarded.';
+    if (e.outcome === 'refutation-missed') return 'You correctly spotted the blunder, but missed the move that punishes it.';
     return PATTERN_MISSED_MESSAGE[e.patternTag] ?? 'You missed the tactic here.';
   }
 
@@ -516,13 +515,7 @@
     correctCount++;
     streak = award.nextStreak;
     longestCombo = Math.max(longestCombo, streak);
-    const mult = comboMultiplier(streak);
-    const scoreBefore = runScore;
     runScore += award.totalPoints;
-    popScore(`+${award.callPoints}`, { color: '#44cc44', big: mult >= 2 });
-    if (award.refutationBonus > 0) popScore(`+${award.refutationBonus} refutation!`, { big: true, color: '#f5c542' });
-    if (mult >= 2) popScore(`x${mult} streak`, { big: true, color: '#f5c542' });
-    if (!isOnboarding && bestRunScore > 0 && scoreBefore <= bestRunScore && runScore > bestRunScore) setTimeout(() => popScore('New best!', { big: true, color: '#f5c542', ttl: 1100 }), 380);
     awardRating(2);
     saveSobStat(true, drill.is_safe, drill.pattern_tag, streak, drill.endgame_category ?? undefined);
   }
@@ -826,14 +819,13 @@
   function reviewNext() { if (reviewIdx < runLog.length - 1) openReview(reviewIdx + 1); }
   function closeReview() { reviewing = false; }
 
-  // After a nailed refutation we roll straight into the next position to keep
-  // the momentum going (like a puzzle rush). Cancelled if the player clicks
-  // through manually or the run ends first.
+  // After a nailed refutation, allow one brief paint for the success state,
+  // then roll straight on. This is a visual handoff, not a reading pause.
   let autoAdvanceId: ReturnType<typeof setTimeout> | null = null;
   function clearAutoAdvance() { if (autoAdvanceId) { clearTimeout(autoAdvanceId); autoAdvanceId = null; } }
   function scheduleAutoAdvance() {
     clearAutoAdvance();
-    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 1100);
+    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 150);
   }
 
   function nextDrill() {
@@ -1047,8 +1039,6 @@
       rules={introRules}
       rulesTitle={isOnboarding ? 'Your check-up' : 'How to play'}
       freeRunsMode={isOnboarding ? null : 'safe-or-blunder'}
-      bestLabel={!isOnboarding && bestRunScore > 0 ? bestRunScore.toLocaleString() : null}
-      bestSubLabel="Best score"
       playLabel={isOnboarding ? 'Start check-up' : 'Start'}
       loading={startingRun}
       ladderMode={isOnboarding ? null : 'safe-or-blunder'}
@@ -1067,7 +1057,7 @@
         : `${correctCount} of ${runLog.length} solved`}
       subtitle={isOnboarding
         ? `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} fully solved`
-        : `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} solved · ${runScore} points`}
+        : `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} solved`}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
             ? ($isPremium ? `Start ${onboardingNextStep.title}` : 'Start my 7-day Premium trial')
@@ -1292,7 +1282,7 @@
                 {/if}
               </div>
               {#if timedOutQuestion}
-                <p class="result-explanation">You ran out of time before making a call. No score on this position—try the next one.</p>
+                <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
               {:else if autoFailedRefutation && drill.refutation_move_san}
                 <p class="result-refutation">The refutation was <strong>{drill.refutation_move_san}</strong></p>
               {:else if !drill.is_safe && drill.refutation_move_san}
@@ -1306,13 +1296,6 @@
                   <p class="result-pattern-header">{patternMessage}</p>
                 {:else}
                   <p class="result-pattern-header">The opponent can punish this move. Watch the refutation to see what changes.</p>
-                {/if}
-              {/if}
-              {#if !timedOutQuestion}
-                <!-- A miss points at the course that teaches this kind of endgame. -->
-                {@const lessonRec = COURSE_RECOMMENDATION[asEndgameCategory(drill.endgame_category) ?? classifyEndgame(drill.fen)]}
-                {#if lessonRec.courseId}
-                  <a class="result-learn" href={`/courses/${lessonRec.courseId}`} on:click={() => track('sob_miss_lesson_clicked', { course: lessonRec.courseId })}>Learn this: {lessonRec.title} →</a>
                 {/if}
               {/if}
             </div>
@@ -1861,8 +1844,6 @@
     margin: 0 0 4px;
   }
 
-  .result-learn { display: inline-block; margin-top: 8px; color: #8ce88f; font-size: .82rem; font-weight: 800; text-decoration: none; }
-  .result-learn:hover { text-decoration: underline; }
   .result-explanation {
     font-size: 0.78rem;
     color: #aaa;

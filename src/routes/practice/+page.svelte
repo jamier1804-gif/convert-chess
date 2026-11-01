@@ -95,7 +95,7 @@
   <section aria-label="Arcade games">
     <div class="modes">
       {#each availableGames as game, i (game.key)}
-        <div class="card-in cc-rise" style={`--i: ${i + 1}`}><GameCard {game} stat={best[game.key] ?? null} ladder={ladders[game.key] ?? null} /></div>
+        <div class="card-in cc-rise" style={`--i: ${i + 1}`}><GameCard {game} stat={game.key === 'countdown' ? best[game.key] ?? null : null} ladder={ladders[game.key] ?? null} /></div>
       {/each}
     </div>
   </section>

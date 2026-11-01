@@ -374,8 +374,15 @@
       scoreBounce = true;
       panelFlash = 'success';
       showScorePopup = true;
-      setTimeout(() => { isFlashing = null; scoreBounce = false; panelFlash = null; showScorePopup = false; }, 500);
-      setTimeout(() => loadNextPuzzle(), 500);
+      // Let the success state paint once, then keep the rush moving. A long
+      // post-solve pause burns clock without giving the player anything to do.
+      setTimeout(() => {
+        isFlashing = null;
+        scoreBounce = false;
+        panelFlash = null;
+        showScorePopup = false;
+        loadNextPuzzle();
+      }, 150);
     } else {
       engine.disableUserMoves();
       playOpponent();

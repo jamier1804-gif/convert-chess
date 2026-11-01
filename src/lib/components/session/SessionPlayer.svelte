@@ -20,7 +20,6 @@
   import type { PositionReview, ReviewPly } from '$lib/practice/review';
   import type { ExamPositionResult, ExamScore, SkillScore } from '$lib/exam';
   import { skillById } from '$lib/levels';
-  import { testableTiers } from '$lib/journey/rating';
   import type { SessionPosition } from './types';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -89,11 +88,11 @@
   // so you see it happen, like a puzzle (0.12s read as no move at all).
   const SETUP_PAUSE_MS = 700;
   /** Long enough to register right/wrong without turning each round into a decision screen. */
-  const RATING_ADVANCE_MS = 1200;
-  /** A miss names the move that was right: long enough to read it. */
-  const RATING_MISS_ADVANCE_MS = 2200;
+  const RATING_ADVANCE_MS = 650;
+  /** Keep misses just long enough to register without stalling the test. */
+  const RATING_MISS_ADVANCE_MS = 750;
   /** After the last position there's nothing left to read: go to the result. */
-  const RATING_FINISH_MS = 600;
+  const RATING_FINISH_MS = 300;
   /** The reply lands at least this long after your move, so it reads as a move, not a jump. */
   const REPLY_GAP_MS = 250;
   let boardEl: HTMLDivElement | null = null;
@@ -359,7 +358,7 @@
       // Like a puzzle: the opponent moves first, then it's your turn.
       statusText = 'Opponent to move…';
       showPosition(position.setup.fen);
-      await new Promise((resolve) => setTimeout(resolve, SETUP_PAUSE_MS));
+      await new Promise((resolve) => setTimeout(resolve, ratingTest ? 300 : SETUP_PAUSE_MS));
       if (positions[index] !== position || phase !== 'playing') return;
       const { uci } = position.setup;
       const before = engine.getFen();
@@ -378,7 +377,10 @@
     if (new Chess(resumed ?? position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
     const reply = await firstTurn.catch(() => undefined);
     // The server plays the opponent's first move: let the position be seen first.
-    if (opponentFirst && reply?.turn?.reply) await new Promise((resolve) => setTimeout(resolve, Math.max(0, SETUP_PAUSE_MS - (Date.now() - shownAt))));
+    if (opponentFirst && reply?.turn?.reply) {
+      const pause = ratingTest ? 300 : SETUP_PAUSE_MS;
+      await new Promise((resolve) => setTimeout(resolve, Math.max(0, pause - (Date.now() - shownAt))));
+    }
     busy = false;
     // null = cancelled on purpose (a newer request owns the outcome).
     if (reply === null) return;
@@ -618,16 +620,6 @@
     : `Keep the win and finish it within ${MOVE_CAP} moves. Solve it once and it’s mastered.`;
   $: sessionTotal = Math.max(total, positions.length);
   $: isLast = gradedSoFar >= sessionTotal || !!score?.complete;
-  // Rating tests: say which way the next position moved, so the adaptivity
-  // is visible. A miss at the bottom tier can't step down, which looked like
-  // "1000 Elo every round" with nothing adapting.
-  $: nextLevel = positions[index + 1] ? skillById(positions[index + 1].skillId)?.level ?? null : null;
-  $: autoNextText = isLast ? 'Calculating your result…'
-    : !nextLevel || !themeFound ? 'Next position…'
-      : nextLevel.id > themeFound.level.id ? `Next position: harder (${nextLevel.label} Elo)…`
-        : nextLevel.id < themeFound.level.id ? `Next position: easier (${nextLevel.label} Elo)…`
-          : !lastResult?.passed && nextLevel.id === testableTiers()[0]?.id ? 'Next position: already the easiest level…'
-            : 'Next position…';
 </script>
 
 <svelte:window on:keydown={onReviewKey} />
@@ -687,7 +679,7 @@
       {/if}
     </div>
     </div>
-    {#if phase === 'playing' && current && format !== 'judge'}
+    {#if phase === 'playing' && current && format !== 'judge' && !ratingTest}
       <!-- Phones: below the board, so the first thing under the goal is the
            position, not an invitation to quit. The panel's copy is hidden there. -->
       <button class="give-up give-up-below" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>
@@ -782,7 +774,7 @@
         </div>
       {/if}
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
-      {#if format !== 'judge'}<button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>{/if}
+      {#if format !== 'judge' && !ratingTest}<button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>{/if}
     {:else if phase === 'graded' && lastResult}
       <div class="message" class:failed={!lastResult.passed} class:soft={hideBlunderBadge} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
@@ -822,9 +814,7 @@
           <h1>{MOVE_CAP} moves without finishing</h1><p>{current?.goal === 'mate' ? 'Still winning, but the mate has to come inside the move limit.' : 'Still winning, but it has to be finished inside the move limit.'}</p>
         {/if}
       </div>
-      {#if ratingTest}
-        <p class="auto-next" aria-live="polite">{autoNextText}</p>
-      {:else if review}
+      {#if !ratingTest && review}
         <div class="review">
           <span class="review-title">Review the line</span>
           <ol class="move-list" aria-label="Moves">
@@ -901,7 +891,6 @@
   .eval-bar.placeholder{visibility:hidden}
   .review{display:flex;flex-direction:column;gap:10px}
   .review-title{color:#898d84;font-size:.66rem;font-weight:900;letter-spacing:.09em;text-transform:uppercase}
-  .auto-next{margin:auto 0;color:#aeb2aa;font-size:.85rem;font-weight:800;text-align:center}
   .review-controls{display:flex;flex-direction:column;gap:10px}
   /* The bottom button (Give up / Next position) sits at the panel's foot, so
      the move review loading in above it can't shift it under the cursor. */

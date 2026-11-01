@@ -82,13 +82,6 @@
         {backLabel}
       </a>
     {:else if showStreakAndProfile}
-      {#if inGame}
-        <!-- Runs hide the site links to keep focus; this is the way out. -->
-        <a href="/arcade" class="back-btn exit-btn" aria-label="Exit to the Arcade">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="14" height="14" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-          Exit
-        </a>
-      {/if}
       {#if !inGame}
         <a href="/" class="nav-link nav-section-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Courses</a>
         <a href="/arcade" class="nav-link nav-section-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
