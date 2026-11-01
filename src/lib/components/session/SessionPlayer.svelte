@@ -692,9 +692,10 @@
         <span class="mastery-eyebrow">Mastery Test</span>
         <h2 class="mastery-name">{mastery.name}</h2>
         <div class="mastery-progress">
-          <span class="mastery-count"><strong>{mastery.done}</strong> of {mastery.total} positions mastered</span>
+          <!-- A test is a short run of the set: the run leads, the whole set is the small print. -->
+          <span class="mastery-count">Position <strong>{Math.min(index + 1, positions.length)}</strong> of {positions.length}<span class="mastery-set"> · {mastery.done}/{mastery.total} mastered</span></span>
           <ol class="mastery-bar" aria-hidden="true">
-            {#each Array(mastery.total) as _, i}<li class:done={i < mastery.done}></li>{/each}
+            {#each positions as _, i}<li class:done={results[i]?.passed} class:missed={results[i] && !results[i]?.passed} class:now={i === index && !results[i]}></li>{/each}
           </ol>
         </div>
       </header>
@@ -926,6 +927,9 @@
   .mastery-bar{display:flex;gap:4px;margin:0;padding:0;list-style:none}
   .mastery-bar li{flex:1;height:7px;border-radius:7px;background:#2a2823}
   .mastery-bar li.done{background:#62db84;box-shadow:0 0 8px rgba(98,219,132,.35)}
+  .mastery-bar li.missed{background:#e5534b}
+  .mastery-bar li.now{background:#5a5f55}
+  .mastery-set{color:#7d8178;font-weight:650}
   .message .hold-line{margin:6px 0 0;color:#d1cdc5;font-size:1rem;font-weight:800}
   .message .hold-progress{margin:2px 0 0;color:#f4f2ed;font-size:2.25rem;font-weight:950;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
   .message .live-big{margin:14px 0 0;color:#f5f3ee;font-size:1.6rem;font-weight:950;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
