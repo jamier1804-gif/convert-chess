@@ -18,7 +18,7 @@
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme } from '$lib/stores/progress';
   import { track } from '$lib/analytics';
-  import { authLoading, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { authLoading, authModalRequested, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { fetchServerJourney } from '$lib/journey/loader';
@@ -599,6 +599,13 @@
     const next = journeySkill.skill.lessons.find((ref) => !(ref.courseId === courseId && ref.lessonId === here) && !lessonLearned(ref.courseId, ref.lessonId));
     return next ? `/courses/${next.courseId}/${next.lessonId}/learn` : null;
   })();
+  // A guest who closes the sign-up box on the finished-lesson screen has
+  // answered: the big button becomes the way on, not the same box again.
+  let saveBoxSeen = false;
+  let saveDeclined = false;
+  $: if (phase === 'complete' && $authModalRequested) saveBoxSeen = true;
+  $: if (saveBoxSeen && !$authModalRequested && !$currentUser) saveDeclined = true;
+  $: askToSave = !$authLoading && !$currentUser && !saveDeclined;
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
   $: journeyHref = journeySkill ? `/#chapter-${journeySkill.level.id}` : '/';
   $: masteryHref = journeySkill
@@ -1222,7 +1229,7 @@
           </div>
           {#if journeySkill && nextSkillLessonHref}
             <div class="lesson-footer-actions stacked">
-              {#if !$authLoading && !$currentUser}
+              {#if askToSave}
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(nextSkillLessonHref ?? journeyHref); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
                 <a class="btn btn-ghost" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
               {:else}
@@ -1231,12 +1238,12 @@
               {/if}
             </div>
           {:else if journeySkill}
-            <div class="lesson-footer-actions" class:stacked={!$authLoading && !$currentUser}>
-              {#if !$authLoading && !$currentUser}
+            <div class="lesson-footer-actions" class:stacked={askToSave}>
+              {#if askToSave}
                 <!-- A guest's first win: the moment to ask them to save (their
-                     rating test and lesson progress come with the account),
-                     including anyone who closed a sign-up box earlier. The
-                     second link is the way on for anyone who'd rather not. -->
+                     rating test and lesson progress come with the account).
+                     The second link is the way on for anyone who'd rather not;
+                     closing the box here drops the ask (see saveDeclined). -->
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(masteryHref); showSignInModal('lesson-save'); }}>Save &amp; start practice →</button>
                 <a class="btn btn-ghost" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_no_save' })}>Practise without saving</a>
               {:else}

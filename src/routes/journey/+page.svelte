@@ -21,7 +21,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { celebrateLessonComplete } from '$lib/confetti';
   import { isPathView } from '$lib/journey/pathView';
-  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { summarizeRatingTest, isFreeLessonRef } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -569,6 +569,8 @@
                 <strong>{skill.name}</strong>
                 <span class="badges">
                   {#if reviewDue}<em class="review-badge"><Icon name="book" size={12} />Review</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge"><Icon name="target" size={12} />Practice</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />{progressReady && !estimate ? 'Start here' : 'Up next'}</em>{/if}
+                  <!-- Said up front, so the offer after the free first example isn't a surprise. -->
+                  {#if !skill.lessons.some((lesson) => isFreeLessonRef(lesson.courseId, lesson.lessonId)) && $tierState.loaded && !hasPremium && !mastered}<em class="premium-badge" title="The first example is free">Premium</em>{/if}
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
@@ -622,7 +624,7 @@
   .mini-board{position:relative;z-index:1;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:10px;background:#0b0c0a;box-shadow:0 10px 26px rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.04);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:10px!important}.lesson-card:hover .mini-board{transform:scale(1.015);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.06)}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
   .lesson-info{display:flex;min-width:0;flex-direction:column;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
   .badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:850;white-space:nowrap}
-  .mastered-badge{background:#1f1f1d;color:#a9a69f}.review-badge,.practice-badge,.up-next{background:#132a19;color:#8ce88f;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
+  .mastered-badge{background:#1f1f1d;color:#a9a69f}.premium-badge{background:rgba(248,194,74,.08);color:#f8c24a;box-shadow:inset 0 0 0 1px rgba(248,194,74,.4)}.review-badge,.practice-badge,.up-next{background:#132a19;color:#8ce88f;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
   .hook{display:-webkit-box;margin-top:6px;overflow:hidden;color:#a1a1aa;font-size:.83rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}
   .track-label{display:flex;justify-content:space-between;gap:10px;margin-top:auto;margin-bottom:7px;color:#8f8c85;font-size:.74rem;font-weight:700}.track-label b{color:#e4e1da;font-weight:850}.smooth-track{position:relative;display:block;height:7px;overflow:hidden;border-radius:999px;background:#292b27;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;transition:width .65s cubic-bezier(.2,.8,.2,1)}
   .progress-fill{background:linear-gradient(90deg,#38b95e,#73e690);box-shadow:0 0 10px rgba(68,204,68,.45)}.progress-fill.complete{background:linear-gradient(90deg,#50d86a,#92f09f)}
