@@ -16,8 +16,13 @@ import { Chess } from 'chess.js';
 
 const OUT = resolve('src/lib/server/ratingPuzzles.json');
 const MATE_THEMES = new Set(['queen-mate', 'rook-mate', 'ladder-mate', 'bn-mate']);
-/** Learner moves to follow before giving up on a position. */
-const MAX_WALK = { mate: 60, other: 14 };
+/**
+ * Learner moves to follow before giving up on a position. The mate themes
+ * stay the theme all the way to mate; anything else drifts away from its
+ * technique within a few moves (a Lucena line ends with a pawn promoting),
+ * so its puzzle has to come early.
+ */
+const MAX_WALK = { mate: 60, other: 3 };
 /** An only move out of one or two legal moves is no puzzle. */
 const MIN_LEGAL = 3;
 
@@ -67,8 +72,15 @@ function play(fen, uci) {
   return { fen: game.fen(), game, move };
 }
 
-/** Taking a hanging rook or queen is an only move nobody has to find. */
-const takesPiece = (fen, uci) => ['r', 'q', 'b', 'n'].includes(play(fen, uci).move.captured);
+/**
+ * Answers that aren't the technique: taking a hanging piece is an only move
+ * nobody has to find, and once a pawn promotes the ending is a different one.
+ */
+const notTheTechnique = (fen, uci) => {
+  const { move } = play(fen, uci);
+  return !!move.promotion || ['r', 'q', 'b', 'n'].includes(move.captured);
+};
+const pieceCount = (fen) => fen.split(' ')[0].replace(/[^a-zA-Z]/g, '').length;
 
 /** The defender's (or, in a draw, the attacker's) most stubborn reply. */
 function opponentMove(lookup, goal) {
@@ -111,7 +123,7 @@ async function puzzleFor(row) {
       const mating = keeping.filter((m) => play(fen, m.uci).game.isCheckmate());
       if (mating.length === 1 && legal >= MIN_LEGAL) return { fen, setup, answers: [mating[0].uci], kind: 'mate-in-1', depth: seen };
       if (mating.length > 1) return null; // mate in one with several answers: past the point
-    } else if (keeping.length === 1 && legal >= MIN_LEGAL && !takesPiece(fen, keeping[0].uci)) {
+    } else if (keeping.length === 1 && legal >= MIN_LEGAL && !notTheTechnique(fen, keeping[0].uci) && pieceCount(fen) === pieceCount(row.fen)) {
       return { fen, setup, answers: [keeping[0].uci], kind: 'only-move', depth: seen };
     }
     // Carry on along best play: the fastest win, or any holding move.

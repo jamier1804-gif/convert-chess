@@ -459,7 +459,9 @@
       // Nothing to play: the arrowed move is the question.
       statusText = 'Your call.';
       const { uci } = current.candidate;
-      engine.setAutoArrows([{ orig: uci.slice(0, 2), dest: uci.slice(2, 4), brush: 'y' }]);
+      // Nothing moves in a judge round: syncBoard hands the pieces back after the setup move.
+      engine.lockBoard();
+      engine.setAutoArrows([{ orig: uci.slice(0, 2), dest: uci.slice(2, 4), brush: 'g' }]);
       return;
     }
     statusText = 'Your move.';
@@ -512,6 +514,8 @@
 
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'playing') return;
+    // A safe-or-blunder round is answered with the buttons, never on the board.
+    if (current?.format === 'judge') { engine.revertToCurrent(); engine.lockBoard(); return; }
     unlockAudio();
     engine.disableUserMoves();
     if (needsPromotion(orig, dest)) { engine.revertToCurrent(); pendingPromotion = { orig, dest }; return; }
