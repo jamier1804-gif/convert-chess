@@ -5,12 +5,26 @@
   // score pill, the CTA colour and the hover glow.
   import type { GameDef } from '$lib/data/skills';
   import { track } from '$lib/analytics';
+  import { LADDER_LEVELS, ladderLabel, requiresPremium, type LadderLevel } from '$lib/arcade/ladder';
+  import { isPremium } from '$lib/stores/tier';
+  import { showFeaturePaywall } from '$lib/stores/paywall';
 
   export let game: GameDef;
   /** Personal-best pill, e.g. "1005 pts" / "9 solved". null → "Not played". */
   export let stat: string | null = null;
+  /** Ladder progress: the levels cleared and the one to play next. */
+  export let ladder: { cleared: LadderLevel[]; current: LadderLevel } | null = null;
+  $: allCleared = !!ladder && ladder.cleared.length === LADDER_LEVELS.length;
+  // The free levels are all cleared: the card is the way to Premium.
+  $: locked = !!ladder && !allCleared && requiresPremium(ladder.current) && !$isPremium;
 
-  function onStart() {
+  function onStart(event: MouseEvent) {
+    if (locked) {
+      event.preventDefault();
+      track('ladder_premium_clicked', { mode: game.key, level: ladder?.current, from: 'arcade_card' });
+      showFeaturePaywall('arcade_ladder');
+      return;
+    }
     track('mode_card_clicked', {
       game_key: game.key,
       game_type: game.gameType,
@@ -47,10 +61,19 @@
   <h3 class="name">{game.name}</h3>
   <p class="desc">{game.description}</p>
 
-  <span class="format">{game.format}</span>
+  {#if ladder}
+    <span class="format ladder-line">
+      <span class="pips" aria-hidden="true">
+        {#each LADDER_LEVELS as level}<i class:done={ladder.cleared.includes(level)} class:next={!allCleared && level === ladder.current}></i>{/each}
+      </span>
+      {allCleared ? 'Every level cleared' : `${ladder.cleared.length} of ${LADDER_LEVELS.length} levels · ${ladderLabel(ladder.current)} next`}
+    </span>
+  {:else}
+    <span class="format">{game.format}</span>
+  {/if}
 
   <span class="play">
-    Play now
+    {locked && ladder ? `Unlock level ${ladderLabel(ladder.current)}` : ladder && !allCleared ? `Play level ${ladderLabel(ladder.current)}` : 'Play now'}
     <svg class="play-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
@@ -201,6 +224,12 @@
     letter-spacing: .04em;
     text-transform: uppercase;
   }
+
+  .ladder-line { align-items: center; gap: 8px; color: #b9b5ad; letter-spacing: .02em; }
+  .pips { display: inline-flex; gap: 3px; }
+  .pips i { width: 14px; height: 5px; border-radius: 3px; background: #34322c; }
+  .pips i.done { background: var(--accent-text); }
+  .pips i.next { background: transparent; box-shadow: inset 0 0 0 1px var(--accent-text); }
 
   .play {
     display: inline-flex;

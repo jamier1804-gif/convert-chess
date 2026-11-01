@@ -10,6 +10,21 @@ export const QUESTION_TIME = 20; // seconds to make the call (15 was too tight f
 // 1500 blunder + 800 safe, median ~1661). 1150 sits just under the floor so
 // the in-run ramp spans the full new range while excluding nothing meaningful.
 export const DIFFICULTY_FLOOR = 1150;
+
+/**
+ * Each Arcade ladder level's difficulty band: the pool (1150–2200) split
+ * into six roughly equal slices, easiest at 1000.
+ */
+const SOB_LEVEL_BANDS: Record<number, { min: number; max: number }> = {
+  1000: { min: DIFFICULTY_FLOOR, max: 1350 },
+  1200: { min: 1350, max: 1500 },
+  1400: { min: 1500, max: 1650 },
+  1600: { min: 1650, max: 1800 },
+  1800: { min: 1800, max: 1950 },
+  2000: { min: 1950, max: 10_000 },
+};
+
+export const sobLevelBand = (level: number) => SOB_LEVEL_BANDS[level] ?? SOB_LEVEL_BANDS[1000];
 // The call alone (safe or blunder) only proves you sensed something was
 // off, not that you saw why — so it's worth little. Actually punishing the
 // blunder is worth much more, scaled by the same streak multiplier as the

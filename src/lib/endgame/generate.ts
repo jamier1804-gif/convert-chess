@@ -98,6 +98,30 @@ export function buildRoundPlan(totalRounds: number): RoundPlanEntry[] {
   return [...undefendedPlan, ...defendedPlan];
 }
 
+// The Arcade ladder's Mate Rush levels (see $lib/arcade/ladder): which
+// mates each level deals, easiest first. A queen with a helper mates in a
+// few moves; the lone rook is the 1200 technique; a defending piece makes
+// it a real fight, and rook defenders (which can sacrifice for stalemate
+// or trade down) are the top.
+const undefended = (...types: EndgameType[]): RoundPlanEntry[] => types.map((type) => ({ type, defenderPiece: null }));
+const defended = (types: EndgameType[], pieces: DefenderPiece[]): RoundPlanEntry[] =>
+  types.flatMap((type) => pieces.map((defenderPiece) => ({ type, defenderPiece })));
+
+export const MATE_LEVEL_PLANS: Record<number, RoundPlanEntry[]> = {
+  1000: undefended('KQ', 'KRQ', 'K2R'),
+  1200: undefended('KQ', 'KR'),
+  1400: [...undefended('KR'), ...defended(['KRQ', 'K2R'], ['n', 'b'])],
+  1600: defended(['KQ', 'K2R', 'KRQ'], ['n', 'b']),
+  1800: [...defended(['KQ'], ['n', 'b']), ...defended(['K2R', 'KRQ'], ['n', 'b', 'r'])],
+  2000: [...defended(['KQ'], ['n', 'b']), ...defended(['K2R', 'KRQ'], ['r'])],
+};
+
+/** A ladder run's rounds at `level`: its mates, never the same one twice in a row. */
+export function buildLevelPlan(level: number, totalRounds: number): RoundPlanEntry[] {
+  const plan = MATE_LEVEL_PLANS[level] ?? MATE_LEVEL_PLANS[1000];
+  return noRepeatSequence(plan, totalRounds, (a, b) => a.type === b.type && a.defenderPiece === b.defenderPiece);
+}
+
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
 // Last-resort fallbacks if 200 random attempts all fail to produce a legal,

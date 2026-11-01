@@ -9,6 +9,8 @@
   import { authedFetch } from '$lib/authedFetch';
   import { getGuestRunsRemaining, guestDailyLimit } from '$lib/arcadeSession';
   import { FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
+  import LadderStrip from '$lib/components/arcade/LadderStrip.svelte';
+  import { CLEAR_RULES, ladderLabel, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
 
   export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
@@ -26,6 +28,9 @@
   /** Optional free allowance shown before starting an actual charged run.
       The free first-visit check-up deliberately passes null. */
   export let freeRunsMode: GameKey | null = null;
+  /** A ladder mode: shows its levels, and the goal at `ladderLevel`. Picking a level dispatches `level`. */
+  export let ladderMode: LadderMode | null = null;
+  export let ladderLevel: LadderLevel | null = null;
 
   let freeRunsRemaining: number | null = null;
   let freeRunsLimit = FREE_RUNS_PER_MODE_PER_DAY;
@@ -81,6 +86,13 @@
     </div>
     <h1 class="intro-name">{game.name}</h1>
     <p class="intro-obj">{game.objective}</p>
+
+    {#if ladderMode && ladderLevel}
+      <div class="intro-ladder">
+        <LadderStrip mode={ladderMode} selected={ladderLevel} inPlace on:pick={(event) => dispatch('level', event.detail)} />
+        <p class="intro-goal"><strong>Level {ladderLabel(ladderLevel)}:</strong> {CLEAR_RULES[ladderMode].goal.toLowerCase()} to clear it.</p>
+      </div>
+    {/if}
 
 
     {#if rules.length}
@@ -152,6 +164,9 @@
   .intro-icon svg { width: 38px; height: 38px; }
   .intro-name { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: -0.6px; margin: 0 0 6px; }
   .intro-obj { font-size: 0.98rem; color: #b4b4bd; margin: 0 0 22px; line-height: 1.5; max-width: 380px; }
+  .intro-ladder { display: flex; width: 100%; flex-direction: column; gap: 9px; margin: -8px 0 18px; }
+  .intro-goal { margin: 0; color: #b4b4bd; font-size: .86rem; line-height: 1.4; }
+  .intro-goal strong { color: #f1f0ec; }
 
 
   .intro-rules { width: 100%; text-align: left; margin-bottom: 20px; }

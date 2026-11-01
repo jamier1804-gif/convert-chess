@@ -173,6 +173,8 @@ export interface HoldPoolEntry {
   difficulty: number;
   timeLimitSecs: number;
   moveCap: number;
+  /** Ladder level, for positions from the rating test's banks (hold-the-draw-levels.json). */
+  level?: number;
 }
 
 export interface ValidatedHoldPosition {
@@ -217,7 +219,37 @@ export function pickFromPool(
   const matches = pool.filter((e) => e.archetype === type);
   if (matches.length === 0) return null;
   const unseen = matches.filter((e) => !excludedIds.has(e.id));
-  const entry = pickWeightedByDifficulty(unseen.length ? unseen : matches);
+  return validated(pickWeightedByDifficulty(unseen.length ? unseen : matches));
+}
+
+/** The original pool's easiest positions are the ladder's 1000 level (the banks have no draws that low). */
+export const LEVEL_1000_MAX_DIFFICULTY = 0.35;
+
+/**
+ * A position for one ladder level: level 1000 from the original pool's
+ * easiest entries, every other level from the level-tagged banks. Avoids
+ * `excludedIds` (recent runs, this run) and `avoidTypes` (archetypes
+ * already played this run) while it can.
+ */
+export function pickForLevel(
+  level: number,
+  pool: HoldPoolEntry[],
+  levels: HoldPoolEntry[],
+  excludedIds: ReadonlySet<string> = new Set(),
+  avoidTypes: ReadonlySet<HoldType> = new Set(),
+  random: () => number = Math.random,
+): ValidatedHoldPosition | null {
+  const atLevel = level <= 1000
+    ? pool.filter((e) => e.difficulty <= LEVEL_1000_MAX_DIFFICULTY)
+    : levels.filter((e) => e.level === level);
+  if (!atLevel.length) return null;
+  const fresh = atLevel.filter((e) => !excludedIds.has(e.id));
+  const varied = fresh.filter((e) => !avoidTypes.has(e.archetype));
+  const from = varied.length ? varied : fresh.length ? fresh : atLevel;
+  return validated(from[Math.floor(random() * from.length)]);
+}
+
+function validated(entry: HoldPoolEntry): ValidatedHoldPosition {
   return {
     id: entry.id,
     fen: entry.fen,

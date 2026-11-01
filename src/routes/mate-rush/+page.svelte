@@ -32,20 +32,26 @@
   import { weakestRunGroup } from '$lib/runInsight';
   import {
     ENDGAME_CONFIGS,
-    buildRoundPlan,
+    buildLevelPlan,
     generateEndgamePosition,
     computeRoundScore,
     type EndgameType,
     type DefenderPiece,
     type RoundOutcome,
   } from '$lib/endgame/generate';
+  import { goto } from '$app/navigation';
+  import { CLEAR_RULES, ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
 
   const mrGame = GAME_BY_KEY['mate-rush'];
 
-  const ROUNDS = 10;
+  // A run is played at one ladder level: mate every king to clear it.
+  const ROUNDS = CLEAR_RULES['mate-rush'].rounds;
+  let ladderLevel: LadderLevel = 1000;
+  let ladderVerdict: LadderVerdict | null = null;
   // Stockfish is only the fallback when the online tablebase is unavailable.
   // Keep its search short so that fallback still feels snappy in a speedrun.
   const BOT_MOVETIME_MS = 100;
@@ -123,6 +129,8 @@
   $: currentConfig = currentType ? ENDGAME_CONFIGS[currentType] : null;
 
   onMount(async () => {
+    // The intro shows the level this run will be played at.
+    void runLadderLevel('mate-rush', new URLSearchParams(location.search)).then((level) => { if (phase === 'lobby') ladderLevel = level; });
     try {
       const raw = localStorage.getItem('mate-rush-stats');
       if (raw) bestScore = JSON.parse(raw).bestScore ?? 0;
@@ -189,7 +197,9 @@
       startingRun = false;
     }
 
-    roundPlan = buildRoundPlan(ROUNDS);
+    ladderVerdict = null;
+    ladderLevel = await runLadderLevel('mate-rush', new URLSearchParams(location.search));
+    roundPlan = buildLevelPlan(ladderLevel, ROUNDS);
     roundIdx = 0;
     savedRoundCount = 0;
     runStatStarted = false;
@@ -532,8 +542,15 @@
     void startRound();
   }
 
+  /** Picked on the intro card: play that level instead. */
+  async function pickLevel(event: CustomEvent<LadderLevel>) {
+    ladderLevel = event.detail;
+    await goto(ladderHref('mate-rush', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
+  }
+
   function endRun() {
     finalizeRun();
+    ladderVerdict = recordLadderRun('mate-rush', ladderLevel, matedCount);
     track('activation_completed', { kind: 'arcade', mode: 'mate-rush', score: totalScore });
     phase = 'results';
   }
@@ -830,6 +847,9 @@
       playLabel={engineReady ? 'Start' : 'Loading…'}
       disabled={!engineReady}
       loading={startingRun}
+      ladderMode="mate-rush"
+      {ladderLevel}
+      on:level={pickLevel}
       on:start={startRun}
     >
       <a class="mate-course-link" href="/courses/basic-checkmates">Learn the mating techniques first →</a>
@@ -839,6 +859,7 @@
   {#if phase === 'results'}
     <GameResult
       game={mrGame}
+      ladder={ladderVerdict}
       title="{matedCount} of {ROUNDS} mated"
       subtitle="{totalScore} total points"
       newBest={isNewBest}
@@ -911,7 +932,7 @@
       <div class="panel-top">
         <span class="header-label">Mate Rush</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="mr-round-tag">Round {roundIdx + 1} / {ROUNDS}</span>
+          <span class="mr-round-tag">Round {roundIdx + 1} / {ROUNDS} · Level {ladderLabel(ladderLevel)}</span>
         {:else if phase === 'review' && reviewIdx !== null}
           <span class="mr-round-tag">Reviewing round {reviewIdx + 1}</span>
         {/if}

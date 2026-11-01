@@ -13,8 +13,12 @@
   import { track } from '$lib/analytics';
   import { FREE_RUNS_COPY } from '$lib/limits';
   import RunInsight from '$lib/components/RunInsight.svelte';
+  import LadderVerdictCard from '$lib/components/arcade/LadderVerdictCard.svelte';
+  import type { LadderVerdict } from '$lib/arcade/ladder';
 
   export let game: GameDef;
+  /** A ladder run's outcome: the level cleared, or how close it came. */
+  export let ladder: LadderVerdict | null = null;
   /** Headline outcome, e.g. "8 of 10 mated", "Game over", "Draw held". */
   export let title: string;
   /** One-line context under the headline. */
@@ -116,6 +120,8 @@
         {newBestLabel}
       </span>
     {/if}
+
+    {#if ladder}<LadderVerdictCard verdict={ladder} />{/if}
 
     {#if signedOut && showGuestNudge && !(firstRunPromptEvents && showFirstRunSave)}
       <div class="result-guest-nudge">

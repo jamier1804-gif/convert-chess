@@ -35,9 +35,7 @@
   import { isPremium } from '$lib/stores/tier';
   import {
     HOLD_CONFIGS,
-    pickRoundOrder,
-    pickFromPool,
-    runTypes,
+    pickForLevel,
     chooseDrawPreservingMove,
     positionKey,
     computeHoldRoundScore,
@@ -46,13 +44,19 @@
     type HoldPoolEntry,
     type HoldOutcome,
   } from '$lib/endgame/holdTheDraw';
+  import { goto } from '$app/navigation';
+  import { CLEAR_RULES, ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
 
   const htdGame = GAME_BY_KEY['hold-the-draw'];
 
-  const ROUNDS = 5;
+  // A run is played at one ladder level: hold all three to clear it.
+  const ROUNDS = CLEAR_RULES['hold-the-draw'].rounds;
+  let ladderLevel: LadderLevel = 1000;
+  let ladderVerdict: LadderVerdict | null = null;
   // The player (defender) is always White. A tablebase-exact eval below
   // zero for White means the defence has genuinely collapsed — the round
   // is over. For the (not-yet-shipped) >7-piece archetypes there's no
@@ -65,7 +69,8 @@
   // most rounds after one move, since 61 of 109 pool positions start with
   // 4 pieces — wrong-bishop and stalemate defences that need many moves.)
 
-  let roundOrder: HoldType[] = [];
+  /** Archetypes played this run, so a level's three rounds vary. */
+  let runArchetypes = new Set<HoldType>();
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
   let phase: Phase = 'lobby';
@@ -94,6 +99,8 @@
   let engineReady = false;
   let engineFailed = false;
   let pool: HoldPoolEntry[] = [];
+  /** Level-tagged positions for 1200 and up (hold-the-draw-levels.json). */
+  let levelPool: HoldPoolEntry[] = [];
   let poolReady = false;
   let poolFailed = false;
   $: readyToPlay = engineReady && poolReady;
@@ -209,11 +216,16 @@
     stockfish = shared.client;
     shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
 
-    fetch('/pools/hold-the-draw-pool.json')
+    const load = (url: string) => fetch(url)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch ${r.status}`))))
       .then((data: HoldPoolEntry[]) => {
         if (!Array.isArray(data) || !data.length) throw new Error('pool empty');
-        pool = data;
+        return data;
+      });
+    Promise.all([load('/pools/hold-the-draw-pool.json'), load('/pools/hold-the-draw-levels.json')])
+      .then(([original, levels]) => {
+        pool = original;
+        levelPool = levels;
         poolReady = true;
       })
       .catch(() => { poolFailed = true; });
@@ -283,8 +295,10 @@
     }
 
     roundIdx = 0;
+    ladderVerdict = null;
+    ladderLevel = await runLadderLevel('hold-the-draw', new URLSearchParams(location.search));
     recentPoolIds = loadRecentPoolIds();
-    roundOrder = pickRoundOrder(ROUNDS, runTypes(pool));
+    runArchetypes = new Set();
     savedRoundCount = 0;
     runStatStarted = false;
     historyPointSaved = false;
@@ -312,7 +326,7 @@
   function loadRecentPoolIds(): string[] {
     try {
       const saved = JSON.parse(localStorage.getItem(RECENT_POOL_KEY) || '[]');
-      const currentIds = new Set(pool.map((entry) => entry.id));
+      const currentIds = new Set([...pool, ...levelPool].map((entry) => entry.id));
       return Array.isArray(saved)
         ? saved.filter((id): id is string => typeof id === 'string' && currentIds.has(id)).slice(0, RECENT_POOL_LIMIT)
         : [];
@@ -327,14 +341,12 @@
   }
 
   async function startRound() {
-    currentType = roundOrder[roundIdx];
     const roundToken = ++roundSeq;
 
-    const excludedPoolIds = new Set(recentPoolIds);
-    const picked = !currentType
-      ? null
-      : pickFromPool(currentType, pool, excludedPoolIds) ?? pickFromPool(pool[0]?.archetype, pool, excludedPoolIds);
+    const picked = pickForLevel(ladderLevel, pool, levelPool, new Set(recentPoolIds), runArchetypes);
+    currentType = picked ? [...pool, ...levelPool].find((entry) => entry.id === picked.id)?.archetype ?? null : null;
     if (picked) rememberPoolPosition(picked.id);
+    if (currentType) runArchetypes = new Set([...runArchetypes, currentType]);
     const round: RoundSpec | null = picked && { ...picked, type: currentType };
     if (!round) return;
     const { fen, preFen, openingMove, savingMoves } = round;
@@ -751,8 +763,15 @@
     startRound();
   }
 
+  /** Picked on the intro card: play that level instead. */
+  async function pickLevel(event: CustomEvent<LadderLevel>) {
+    ladderLevel = event.detail;
+    await goto(ladderHref('hold-the-draw', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
+  }
+
   function endRun() {
     finalizeRun();
+    ladderVerdict = recordLadderRun('hold-the-draw', ladderLevel, heldCount);
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
     phase = 'results';
   }
@@ -844,6 +863,7 @@
   <meta property="og:description" content="Defend a tablebase-verified draw against Maia, a human-like chess AI, without cracking." />
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
   <link rel="preload" href="/pools/hold-the-draw-pool.json" as="fetch" type="application/json" crossorigin="anonymous" />
+  <link rel="preload" href="/pools/hold-the-draw-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
 <div class="page-container">
@@ -858,6 +878,9 @@
       disabled={!readyToPlay && !loadFailed}
       loading={startingRun}
       note={loadFailed ? 'Failed to load. Tap Retry to reload the page.' : null}
+      ladderMode="hold-the-draw"
+      {ladderLevel}
+      on:level={pickLevel}
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
@@ -893,7 +916,7 @@
       <div class="panel-top">
         <span class="header-label">Hold the Draw</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
+          <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS} · Level {ladderLabel(ladderLevel)}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
         {/if}
       </div>
 
@@ -970,6 +993,7 @@
   {#if phase === 'results'}
     <GameResult
       game={htdGame}
+      ladder={ladderVerdict}
       title="{heldCount} of {ROUNDS} held"
       subtitle="{totalScore} total points"
       newBest={isNewBest}

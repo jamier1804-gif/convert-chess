@@ -9,6 +9,9 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
+  import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import { sobLevelBand } from '$lib/arcade/sobScoring';
   import GameResult from '$lib/components/GameResult.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { supabase } from '$lib/supabase';
@@ -36,7 +39,6 @@
   import {
     SOB_RUN_POSITIONS,
     QUESTION_TIME,
-    DIFFICULTY_FLOOR,
     buildRefutationLine,
     comboMultiplier,
   } from '$lib/arcade/sobScoring';
@@ -172,6 +174,9 @@
   let started = false;
   let autoStartTried = false;
   let isOnboarding = false;
+  // A full run is played at one ladder level: positions from its difficulty band.
+  let ladderLevel: LadderLevel = 1000;
+  let ladderVerdict: LadderVerdict | null = null;
 
   let runScore = 0;
   let longestCombo = 0;
@@ -338,9 +343,11 @@
       return;
     }
 
+    ladderLevel = await runLadderLevel('safe-or-blunder', new URLSearchParams(location.search));
+    const band = sobLevelBand(ladderLevel);
     const [blunderCountRes, safeCountRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR),
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR),
+      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', band.min).lt('difficulty', band.max),
+      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', band.min).lt('difficulty', band.max),
     ]);
 
     const blunderTotal = blunderCountRes.count ?? 0;
@@ -357,8 +364,8 @@
     const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - safeCount));
 
     const [blunderRes, safeRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', false).gte('difficulty', DIFFICULTY_FLOOR).range(blunderOffset, blunderOffset + blunderCount - 1),
-      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', true).gte('difficulty', DIFFICULTY_FLOOR).range(safeOffset, safeOffset + safeCount - 1),
+      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', false).gte('difficulty', band.min).lt('difficulty', band.max).range(blunderOffset, blunderOffset + blunderCount - 1),
+      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', true).gte('difficulty', band.min).lt('difficulty', band.max).range(safeOffset, safeOffset + safeCount - 1),
     ]);
 
     if (blunderRes.error || safeRes.error) {
@@ -902,6 +909,7 @@
         try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
       }
       recordModeScore('safe-or-blunder', runScore);
+      ladderVerdict = totalCount >= SOB_RUN_POSITIONS ? recordLadderRun('safe-or-blunder', ladderLevel, correctCount) : null;
       if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
       void submitRunScore();
     } else {
@@ -941,6 +949,7 @@
     longestCombo = 0;
     correctCount = 0;
     totalCount = 0;
+    ladderVerdict = null;
     runLog = [];
     answerLog = [];
     runOver = false;
@@ -954,6 +963,13 @@
   async function begin() {
     started = await startRun();
     if (started && isOnboarding) countStep('checkup_started');
+  }
+
+  /** Picked on the intro card: play that level instead (drills are re-dealt for it). */
+  async function pickLevel(event: CustomEvent<LadderLevel>) {
+    ladderLevel = event.detail;
+    await goto(ladderHref('safe-or-blunder', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
+    prefetchedDrills = loadDrills();
   }
 
   async function startFullRun() {
@@ -1040,6 +1056,9 @@
       bestSubLabel="Best score"
       playLabel={isOnboarding ? 'Start check-up' : 'Start'}
       loading={startingRun}
+      ladderMode={isOnboarding ? null : 'safe-or-blunder'}
+      {ladderLevel}
+      on:level={pickLevel}
       on:start={begin}
     />
   {/if}
@@ -1047,6 +1066,7 @@
   {#if runOver && !reviewing}
     <GameResult
       game={sobGame}
+      ladder={isOnboarding ? null : ladderVerdict}
       title={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS ? 'Check-up complete' : 'Check-up paused')
         : 'Game over'}
@@ -1179,7 +1199,7 @@
       class:reviewing-phase={reviewing}
     >
       <div class="panel-top">
-        <span class="header-label">Safe or Blunder?</span>
+        <span class="header-label">Safe or Blunder?{#if !isOnboarding && started} · Level {ladderLabel(ladderLevel)}{/if}</span>
         {#if started && !runOver && !loading && !loadError}
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}

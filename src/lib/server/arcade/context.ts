@@ -8,6 +8,7 @@ import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import convertPool from '../../../../static/convert-it-pool.json';
 import convertLevels from '../../../../static/convert-it-levels.json';
 import holdPool from '../../../../static/pools/hold-the-draw-pool.json';
+import holdLevels from '../../../../static/pools/hold-the-draw-levels.json';
 import countdownPool from '../../../../static/endgame-rush-pool.json';
 import type { ConvertPoolEntry } from '$lib/endgame/convertIt';
 import type { HoldPoolEntry } from '$lib/endgame/holdTheDraw';
@@ -34,7 +35,7 @@ export function verifyContext(issuedAt: number): VerifyContext {
     tablebase: lichessTablebase,
     // The same two files the game loads: mined archetypes plus level positions.
     convertPool: [...convertPool, ...convertLevels] as ConvertPoolEntry[],
-    holdPool: holdPool as unknown as HoldPoolEntry[],
+    holdPool: [...holdPool, ...holdLevels] as unknown as HoldPoolEntry[],
     countdownPool: countdownPool as CountdownDrill[],
     sobDrills,
   };

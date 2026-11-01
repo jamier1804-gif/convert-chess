@@ -6,6 +6,8 @@
   import TimeTrial from '$lib/components/TimeTrial.svelte';
   import type { Drill } from '$lib/types';
   import { GAME_BY_KEY } from '$lib/data/skills';
+  import { rushRatingBand, type LadderLevel } from '$lib/arcade/ladder';
+  import { runLadderLevel } from '$lib/arcade/ladderAccess';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
@@ -16,8 +18,10 @@
   // scripts/generate-endgame-rush-pool.mjs — `npm run generate-endgame-rush-pool`).
   // Fetched at runtime so it never bloats the JS bundle.
   //
-  // ?time=<secs> sets the clock.
+  // ?time=<secs> sets the clock; ?level= the Arcade ladder level, whose
+  // band of puzzle ratings the run is dealt from.
   let drills: Drill[] = [];
+  let ladderLevel: LadderLevel = 1000;
   let ready = false;
   let failed = false;
 
@@ -25,11 +29,19 @@
 
   onMount(async () => {
     try {
-      const res = await fetch('/endgame-rush-pool.json');
+      const [res, level] = await Promise.all([
+        fetch('/endgame-rush-pool.json'),
+        runLadderLevel('countdown', new URLSearchParams(location.search)),
+      ]);
+      ladderLevel = level;
       if (res.ok) {
         const pool = await res.json();
         if (Array.isArray(pool) && pool.length > 0) {
-          drills = pool as Drill[];
+          const band = rushRatingBand(level);
+          // Each pool puzzle carries its Lichess rating.
+          const rated = pool as (Drill & { rating?: number })[];
+          const atLevel = rated.filter((drill) => (drill.rating ?? 0) >= band.min && (drill.rating ?? 0) < band.max);
+          drills = atLevel.length >= 40 ? atLevel : rated;
         }
       }
     } catch {
@@ -56,6 +68,7 @@
     <TimeTrial
       {drills}
       {initialTime}
+      {ladderLevel}
       game={GAME_BY_KEY['countdown']}
       courseId="mixed"
       levelId="mixed"

@@ -15,6 +15,7 @@
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
+  import { ladderHref, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
@@ -34,6 +35,9 @@
   // The arcade lobby + results use the unified GameIntro / GameResult screens,
   // which pull name/objective/icon from this registry entry.
   export let game: GameDef | null = null;
+  /** Endgame Puzzle Rush on the Arcade ladder: the level `drills` were dealt for. */
+  export let ladderLevel: LadderLevel | null = null;
+  let ladderVerdict: LadderVerdict | null = null;
   $: resolvedBackHref = backHref ?? '/practice';
 
   const engine = createTrainerEngine();
@@ -416,6 +420,7 @@
     if (currentDrill !== null) {
       drillHistory = [...drillHistory, { drill: currentDrill, solved: currentDrillSolved, wrongMoves: currentDrillWrongMoves, hints: currentDrillHints, hintDetails: currentDrillHintDetails, orientation: playerColor }];
     }
+    ladderVerdict = ladderLevel && courseId === 'mixed' ? recordLadderRun('countdown', ladderLevel, score) : null;
     phase = 'results';
     if (score > 0) submitScore(score);
   }
@@ -776,6 +781,9 @@
       bestSubLabel="Best score"
       playLabel="Start"
       loading={startingRun}
+      ladderMode={ladderLevel ? 'countdown' : null}
+      {ladderLevel}
+      on:level={(event) => location.assign(ladderHref('countdown', event.detail))}
       on:start={beginCountdown}
     />
   {/if}
@@ -784,6 +792,7 @@
     <GameResult
       {backLabel}
       {game}
+      ladder={ladderVerdict}
       title={getResultTitle()}
       subtitle="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved before the clock ran out"
       newBest={isNewBest && score > 0}

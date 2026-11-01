@@ -64,7 +64,8 @@
 
   function viewPremiumPlans() {
     track('paywall_upgrade_clicked', { endpoint: payload?.endpoint ?? null });
-    const href = payload?.endpoint === 'premium_lesson' ? '/pricing?from=lesson_preview' : '/pricing';
+    const href = payload?.endpoint === 'premium_lesson' ? '/pricing?from=lesson_preview'
+      : payload?.endpoint === 'arcade_ladder' ? '/pricing?from=arcade_ladder' : '/pricing';
     dismissPaywall();
     goto(href);
   }
@@ -95,6 +96,9 @@
           <span class="pw-eyebrow">Example complete</span>
           <h2 class="pw-title pw-lesson-title">Great work on your first example.</h2>
           <p class="pw-sub pw-lesson-sub">Keep going with every example in this lesson—and every endgame course up to 2000+ Elo.</p>
+        {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
+          <h2 class="pw-title">Levels 1600 to 2000+ are Premium.</h2>
+          <p class="pw-sub">You’ve climbed the free levels. Keep going up the ladder in every Arcade game.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>

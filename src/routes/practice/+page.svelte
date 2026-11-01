@@ -5,6 +5,8 @@
   import Footer from '$lib/components/Footer.svelte';
   import { GAMES } from '$lib/data/skills';
   import { modeBest } from '$lib/arcade/modeBest';
+  import { LADDER_LEVELS, currentLevel, isCleared, isLadderMode, placementLevel, readLadder, type LadderLevel } from '$lib/arcade/ladder';
+  import { latestEstimate } from '$lib/journey/estimateStore';
   import '$lib/styles/theme.css';
 
   // The two best modes lead, as the wide top row.
@@ -17,9 +19,23 @@
     return i === -1 ? FEATURED.length : i;
   }
   let best: Record<string, string | null> = {};
+  let ladders: Record<string, { cleared: LadderLevel[]; current: LadderLevel }> = {};
+  $: clearedTotal = Object.values(ladders).reduce((sum, ladder) => sum + ladder.cleared.length, 0);
+  $: levelsTotal = Object.keys(ladders).length * LADDER_LEVELS.length;
 
   onMount(() => {
-    const refresh = () => { best = Object.fromEntries(GAMES.map((game) => [game.key, modeBest(game.key)])); };
+    const refresh = () => {
+      best = Object.fromEntries(GAMES.map((game) => [game.key, modeBest(game.key)]));
+      const progress = readLadder();
+      const placement = placementLevel(latestEstimate());
+      ladders = Object.fromEntries(GAMES.filter((game) => isLadderMode(game.key)).map((game) => {
+        const mode = game.key as Parameters<typeof currentLevel>[1];
+        return [game.key, {
+          cleared: LADDER_LEVELS.filter((level) => isCleared(progress, mode, level)),
+          current: currentLevel(progress, mode, placement),
+        }];
+      }));
+    };
     refresh();
     window.addEventListener('cc-progress-synced', refresh);
     return () => window.removeEventListener('cc-progress-synced', refresh);
@@ -37,13 +53,16 @@
   <header class="head">
     <span class="eyebrow">Play · improve · repeat</span>
     <h1>Arcade</h1>
-    <p>Train one skill at a time, chase a personal best, and jump straight back in whenever you have a few minutes.</p>
+    <p>Every game has six levels, from 1000 to 2000+. Clear a level to unlock the next one.</p>
+    {#if levelsTotal}
+      <p class="climb"><strong>{clearedTotal} of {levelsTotal}</strong> levels cleared</p>
+    {/if}
   </header>
 
   <section aria-label="Arcade games">
     <div class="modes">
       {#each availableGames as game (game.key)}
-        <GameCard {game} stat={best[game.key] ?? null} />
+        <GameCard {game} stat={best[game.key] ?? null} ladder={ladders[game.key] ?? null} />
       {/each}
     </div>
   </section>
@@ -58,6 +77,8 @@
   .eyebrow{display:inline-flex;margin-bottom:8px;color:#7edc94;font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
   h1 { margin:0;color:#f7f8f4;font-size:clamp(2.5rem,5vw,3.55rem);font-weight:950;letter-spacing:-.055em;line-height:1.03;text-shadow:0 1px 0 rgba(255,255,255,.06) }
   .head p { max-width:640px;margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55; }
+  .climb { display: inline-block; margin: 14px auto 0 !important; padding: 7px 13px; border: 1px solid rgba(98,219,132,.3); border-radius: 999px; background: rgba(98,219,132,.07); color: #b9e8c5 !important; font-size: .88rem !important; }
+  .climb strong { color: #fff; }
   section { margin-top: 34px; }
   /* Five modes: the two featured ones wide on top, then three across. */
   .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }

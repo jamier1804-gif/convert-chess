@@ -34,7 +34,9 @@
   import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
-  import { latestEstimate } from '$lib/journey/estimateStore';
+  import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import { goto } from '$app/navigation';
   import {
     CONVERT_CONFIGS,
     CONVERT_LEVELS,
@@ -44,7 +46,6 @@
     isFirstEverRun,
     applyRunCounts,
     type ConvertRunCounts,
-    nextRunLevel,
     startLevel,
     computeConvertRoundScore,
     moveLostWinningAdvantage,
@@ -65,16 +66,17 @@
   // pickForLevel relaxes the exclusion.
   const RECENT_POOL_KEY = 'convert-it-recent-pool-v1';
   const RECENT_POOL_LIMIT = 40;
-  // Adaptive, like the rating test: a run starts at the player's level and
-  // each round moves a rung up after a conversion or down after a miss.
+  // A run is played at one ladder level (see $lib/arcade/ladder): convert
+  // all three to clear it and unlock the next.
   let runLevel = startLevel(null);
   let roundLevel = runLevel;
+  let ladderLevel: LadderLevel = 1000;
+  let ladderVerdict: LadderVerdict | null = null;
   let runTypes = new Set<ConvertType>();
   // Set once per run at startRun(); only round 1 reads it (see startRound).
   let firstRoundGentle = false;
-  // No completed run in this browser yet: the whole run stays on the bottom rung (see nextRunLevel).
+  // No completed run in this browser yet.
   let firstEverRun = false;
-  $: upcomingLevel = nextRunLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted', firstEverRun);
   let recentPoolIds: string[] = [];
   // Mate/tablebase sentinels (±100000-scale, see convertDefense.ts) share
   // the cp axis with real centipawns but aren't real material — dividing
@@ -436,13 +438,10 @@
     void startRun();
   }
 
-  // The rating test's result screen links here with ?elo=; otherwise the
-  // last estimate this browser saw (signed-in players only — guest progress
-  // isn't kept), and failing both, startLevel's default.
-  function playerElo(): number | null {
-    const fromLink = Number(new URLSearchParams(location.search).get('elo'));
-    if (Number.isFinite(fromLink) && fromLink >= 400 && fromLink <= 3000) return fromLink;
-    return latestEstimate();
+  /** Picked on the intro card: play that level instead. */
+  async function pickLevel(event: CustomEvent<LadderLevel>) {
+    ladderLevel = event.detail;
+    await goto(ladderHref('convert-it', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
   }
 
   async function startRun(): Promise<boolean> {
@@ -462,13 +461,13 @@
 
     roundIdx = 0;
     slipRetryCount = 0;
-    const elo = playerElo();
-    // A new or struggling player's first round is the gentlest the ladder
-    // has (lowest rung, most forgiving position), not the usual adaptive
-    // pick — see pickGentleFirstPosition in startRound.
-    firstRoundGentle = isGentleFirstRun(readConvertItStats(), elo);
+    ladderVerdict = null;
+    ladderLevel = await runLadderLevel('convert-it', new URLSearchParams(location.search));
+    // A new or struggling player's first round at the bottom level is its
+    // most forgiving position — see pickGentleFirstPosition in startRound.
+    firstRoundGentle = ladderLevel === CONVERT_LEVELS[0] && isGentleFirstRun(readConvertItStats(), null);
     firstEverRun = isFirstEverRun(readConvertItStats());
-    runLevel = firstRoundGentle ? CONVERT_LEVELS[0] : startLevel(elo);
+    runLevel = ladderLevel;
     runTypes = new Set();
     recentPoolIds = loadRecentPoolIds();
     savedRoundCount = 0;
@@ -1156,9 +1155,6 @@
 
   function nextRound() {
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
-    // The round's own result, not a practice retry's (those never reach
-    // roundResults), moves the next position a rung up or down.
-    runLevel = nextRunLevel(roundLevel, roundResults.at(-1)?.outcome === 'converted', firstEverRun);
     roundIdx += 1;
     phase = 'playing';
     startRound();
@@ -1166,6 +1162,8 @@
 
   function endRun() {
     finalizeRun();
+    // Practice retries never reach roundResults, so only first-try conversions count.
+    ladderVerdict = recordLadderRun('convert-it', ladderLevel, convertedCount);
     track('activation_completed', { kind: 'arcade', mode: 'convert-it', score: totalScore });
     phase = 'results';
   }
@@ -1300,6 +1298,9 @@
       disabled={!readyToPlay && !loadFailed}
       loading={startingRun}
       note={loadFailed ? 'Failed to load. Tap Retry to reload the page.' : null}
+      ladderMode="convert-it"
+      {ladderLevel}
+      on:level={pickLevel}
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
@@ -1336,7 +1337,7 @@
         <span class="header-label">Convert It</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-progress">
-            <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS} · {roundLevel} level</span>
+            <span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS} · Level {ladderLabel(ladderLevel)}</span>
             <span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>
           </span>
         {/if}
@@ -1449,7 +1450,7 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {roundIdx + 1 >= ROUNDS ? 'See results' : upcomingLevel > roundLevel ? `Next round: harder (${upcomingLevel}) →` : upcomingLevel < roundLevel ? `Next round: easier (${upcomingLevel}) →` : 'Next round →'}
+            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round →'}
           </button>
         {/if}
 
@@ -1460,6 +1461,7 @@
   {#if phase === 'results'}
     <GameResult
       game={ciGame}
+      ladder={ladderVerdict}
       title="{convertedCount} of {ROUNDS} converted"
       subtitle="{totalScore} total points"
       newBest={isNewBest}
