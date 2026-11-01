@@ -7,6 +7,7 @@
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { track } from '$lib/analytics';
+  import Icon from '$lib/components/Icon.svelte';
   import {
     LADDER_LEVELS, currentLevel, isCleared, isUnlocked, ladderHref, ladderLabel, placementLevel, readLadder, requiresPremium,
     type LadderLevel, type LadderMode, type LadderProgress,
@@ -58,7 +59,7 @@
         aria-label={`Level ${ladderLabel(level)}: ${cleared ? 'cleared' : !open ? 'locked' : premium ? 'Premium' : 'open'}`}
         aria-pressed={level === shown}
       >
-        <span class="mark" aria-hidden="true">{cleared ? '✓' : !open ? '🔒' : premium ? '★' : ''}</span>
+        <span class="mark" aria-hidden="true">{#if cleared}✓{:else if !open}<Icon name="lock" size={12} />{:else if premium}★{/if}</span>
         <span class="num">{ladderLabel(level)}</span>
       </button>
     </li>

@@ -21,6 +21,7 @@
   import { promptSignup } from '$lib/signupPrompt';
   import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
   import { lessonLearned } from '$lib/courses/progress';
+  import Icon from '$lib/components/Icon.svelte';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -200,7 +201,7 @@
           <p>This Mastery Test covers every lesson in {data.skill.name}. Finish {lessonsLeft === 1 ? 'the last one' : 'them'} first and it unlocks.</p>
           <ul class="lessons lesson-steps">
             {#each data.lessons as lesson, i}
-              <li class:done={learned[i]}>{#if learned[i]}<span>✓ {lesson.title}</span>{:else}<a href={lesson.href}>{lesson.title} →</a>{/if}</li>
+              <li class:done={learned[i]}>{#if learned[i]}<span><Icon name="check" size={14} /> {lesson.title}</span>{:else}<a href={lesson.href}>{lesson.title} →</a>{/if}</li>
             {/each}
           </ul>
           <a class="primary link" href={nextLessonHref}>Start the next lesson →</a>

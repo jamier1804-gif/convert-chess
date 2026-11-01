@@ -22,6 +22,7 @@
     play: '<path d="M8 5.5v13l10-6.5Z"/>',
     stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>',
     replay: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/>',
+    lock: '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/>',
   } as const;
   export type IconName = keyof typeof PATHS;
   const TONES = {
@@ -31,7 +32,7 @@
   type Tone = keyof typeof TONES;
   const DEFAULT_TONE: Partial<Record<IconName, Tone>> = {
     bolt: 'yellow', trophy: 'amber', flame: 'orange', badge: 'green',
-    book: 'cyan', target: 'pink', bulb: 'yellow', check: 'green',
+    book: 'cyan', target: 'pink', bulb: 'yellow', check: 'green', lock: 'amber',
   };
 </script>
 
