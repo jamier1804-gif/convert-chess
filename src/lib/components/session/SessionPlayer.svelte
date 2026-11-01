@@ -608,7 +608,7 @@
   $: ratingGoalText = format === 'puzzle'
     ? (current?.goal === 'mate' ? 'Checkmate in one' : current?.goal === 'draw' ? 'Find the only move that holds' : 'Find the only winning move')
     : format === 'judge' ? 'Safe or blunder?'
-    : format === 'convert' ? `Keep the win for ${countedMoves} moves`
+    : format === 'convert' ? 'Finish the win'
     : format === 'hold' ? `Hold the draw for ${countedMoves} moves`
     : goalText;
   $: missionCard = ratingTest || !!mastery;
@@ -787,7 +787,7 @@
       <div class="message" class:failed={!lastResult.passed} class:soft={hideBlunderBadge} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
         {#if lastResult.reason === 'judged' || lastResult.reason === 'misjudged'}
-          <h1>{#if lastResult.passed}{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {lastResult.safe ? 'it’s safe' : 'it’s a blunder'}{:else}Nice try — {lastResult.safe ? 'it was safe' : 'it was a blunder'}{/if}</h1>
+          <h1>{#if lastResult.passed}{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {lastResult.safe ? 'it’s safe' : 'it’s a blunder'}{:else}Not quite — {lastResult.safe ? 'it was safe' : 'it was a blunder'}{/if}</h1>
           <p><strong>{current?.candidate?.san}</strong> {lastResult.safe ? `keeps the ${stakes}.` : `throws away the ${stakes}.`}</p>
           {#if !lastResult.safe && !lastResult.passed && lastResult.alternatives?.length}<p>Kept it: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'found'}
@@ -795,7 +795,7 @@
           <p>{current?.goal === 'mate' ? 'Mate in one, found.' : `Every other move ${current?.goal === 'draw' ? 'loses' : 'lets the win slip'}.`}</p>
         {:else if lastResult.reason === 'missed'}
           <!-- Kind, like every rating-test miss, but a one-move round shows the move. -->
-          <h1>Nice try</h1>
+          <h1>Not quite</h1>
           <p>{current?.goal === 'mate' ? 'Mate in one was' : 'The only move was'} <strong>{lastResult.alternatives?.join(' or ')}</strong>.</p>
         {:else if lastResult.reason === 'kept'}
           <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'draw' ? 'held' : 'still winning'}</h1>
@@ -806,7 +806,7 @@
         {:else if ratingTest}
           <!-- Rating test misses stay generic: no chess reasoning, win-the-room
                neutrality, no matter the actual reason (stalemate, resigned, …). -->
-          <h1>Nice try</h1>
+          <h1>Not quite</h1>
           <p>On to the next one.</p>
         {:else if lastResult.reason === 'stalemate'}
           <h1>Stalemate</h1>
@@ -882,8 +882,8 @@
   .arena-header{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 18px;border-bottom:1px solid #2b2b27;background:#121310}
   .arena-header>div:first-child{display:flex;align-items:center;gap:12px}.test-name{color:#f1efe9;font-size:.82rem;font-weight:900}
   .header-progress{display:flex;min-width:420px;align-items:center;gap:14px}.header-progress>span{flex:none;min-width:15ch;text-align:right;font-variant-numeric:tabular-nums;color:#aaa79f;font-size:.69rem;font-weight:850;letter-spacing:.06em;text-transform:uppercase}.header-progress .pips{width:100%}
-  /* Missed positions read as neutral here, not alarm red: a kinder test. */
-  .header-progress .pips li.fail{background:#4a473f}
+  /* Missed positions are red, so the bar shows at a glance how the test went. */
+  .header-progress .pips li.fail{background:#c25454}
   .board-column{position:relative;display:flex;box-sizing:border-box;width:100%;height:var(--stage-size);min-width:0;align-items:center;justify-content:center;padding:30px 0 30px 60px;background:#161512}
   .rating-test .board-column{padding:30px;background:#11120f}
   .board-row{position:relative;width:100%;max-height:100%;aspect-ratio:1}
@@ -966,7 +966,7 @@
   .judge{padding:14px 10px;border:0;border-radius:12px;font:inherit;font-size:1.02rem;font-weight:950;cursor:pointer;transition:transform .1s,filter .15s}
   .judge.safe{background:#62db84;color:#07150a;box-shadow:0 4px 0 #2b7a45}
   .judge.blunder{background:#ef5f5f;color:#1c0505;box-shadow:0 4px 0 #8f2b2b}
-  .judge:hover{filter:brightness(1.07)}.judge:active{transform:translateY(2px)}.judge:disabled{opacity:.6;cursor:progress}
+  .judge:hover{filter:brightness(1.07)}.judge:active{transform:translateY(2px)}.judge:disabled{opacity:.6;cursor:default}
   .judge:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   .message h1{margin:0 0 9px;font-size:2rem;line-height:1.15;letter-spacing:-.02em}
   .message p{margin:6px 0;color:#b7b2a9;line-height:1.55}

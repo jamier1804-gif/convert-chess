@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js';
 import puzzles from './ratingPuzzles.json';
+import convertRounds from './ratingConvert.json';
 import type { PracticePositionRow } from './practicePositions';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import { clampElo, humanMoveProbabilities } from './maia';
@@ -9,10 +10,11 @@ import { outcomeForMoveMaker, outcomeRank } from '$lib/practice/tablebase';
 import type { TablebaseLookup } from '$lib/practice/turn';
 import type { RoundFormat } from '$lib/journey/rating';
 
-// The rating test's quick rounds (see RoundFormat). Puzzles come from
-// ratingPuzzles.json, built offline from the tablebase by
-// scripts/build-rating-puzzles.mjs; it holds the answers, so it stays on the
-// server. Safe-or-blunder moves are chosen when the round is dealt.
+// The rating test's quick rounds (see RoundFormat). Puzzles and convert
+// rounds come from ratingPuzzles.json and ratingConvert.json, built offline
+// from the tablebase and Maia by scripts/build-rating-rounds.ts; they hold
+// the answers, so they stay on the server. Safe-or-blunder moves are chosen
+// when the round is dealt.
 
 export interface RatingPuzzle {
   /** The learner to move. */
@@ -25,6 +27,7 @@ export interface RatingPuzzle {
 }
 
 const PUZZLES = puzzles as Record<string, RatingPuzzle>;
+const CONVERT = convertRounds as Record<string, { moves: number }>;
 
 export const puzzleFor = (positionId: string): RatingPuzzle | null => PUZZLES[positionId] ?? null;
 
@@ -34,8 +37,8 @@ export const goalOf = (row: PracticePositionRow): PracticeGoal =>
 /** Can this position be dealt as this kind of round? */
 export function supportsFormat(row: PracticePositionRow, format: RoundFormat): boolean {
   if (format === 'puzzle') return !!puzzleFor(row.id);
-  // A quick convert proves nothing in the mate themes: three safe moves never lose a queen's win.
-  if (format === 'convert') return row.expected_result === 'win' && goalOf(row) !== 'mate';
+  // Played to the finish, so only wins that best play finishes in a few moves.
+  if (format === 'convert') return row.id in CONVERT;
   if (format === 'hold') return row.expected_result === 'draw';
   return true;
 }
@@ -60,6 +63,9 @@ function opponentBest(lookup: TablebaseLookup): string | null {
   return ranked.filter((entry) => entry.rank === best)
     .sort((a, b) => Math.abs(b.move.dtz ?? 0) - Math.abs(a.move.dtz ?? 0))[0]?.move.uci ?? null;
 }
+
+/** How often a safe-or-blunder round asks about a blunder. */
+const BLUNDER_SHARE = 0.6;
 
 export interface JudgeRound {
   /** The learner to move. */
@@ -95,7 +101,8 @@ export async function judgeRound(row: PracticePositionRow, eloForMaia: number, r
   const safe: string[] = [];
   const blunders: string[] = [];
   for (const move of lookup.moves) (keepsGoal(fen, move.uci, move.category, goal) ? safe : blunders).push(move.uci);
-  const pool = (blunders.length && (!safe.length || random() < 0.5)) ? blunders : safe;
+  // Blunders are the more useful question, as in the Arcade's Safe or Blunder.
+  const pool = (blunders.length && (!safe.length || random() < BLUNDER_SHARE)) ? blunders : safe;
   if (!pool.length) throw new Error('judge_unavailable');
   const likeliest = human ? [...pool].sort((a, b) => (human.get(b) ?? 0) - (human.get(a) ?? 0))[0] : null;
   return { fen, setupUci, move: likeliest ?? pool[Math.floor(random() * pool.length)] };

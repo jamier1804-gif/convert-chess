@@ -8,13 +8,15 @@ vi.mock('./maia', () => ({ clampElo: (elo: number) => elo, humanMoveProbabilitie
 
 const { keepsGoal, puzzleFor, supportsFormat } = await import('./ratingRounds');
 const puzzles = (await import('./ratingPuzzles.json')).default as Record<string, { fen: string; answers: string[] }>;
+const convertRounds = (await import('./ratingConvert.json')).default as Record<string, { moves: number }>;
 
 const row = (overrides: Record<string, unknown>) => ({ id: 'none', fen: '8/8/8/8/8/8/8/K6k w - - 0 1', theme: 'lucena', level: 1600, side_to_play: 'white', expected_result: 'win', ...overrides }) as any;
 
 describe('which rounds a position can be', () => {
-  it('a quick convert needs a win that isn\'t a mate theme, a quick hold needs a draw', () => {
-    expect(supportsFormat(row({}), 'convert')).toBe(true);
-    expect(supportsFormat(row({ theme: 'rook-mate' }), 'convert')).toBe(false);
+  it('a convert round needs a short win from the built list, a quick hold needs a draw', () => {
+    const shortWin = Object.keys(convertRounds)[0];
+    expect(supportsFormat(row({ id: shortWin }), 'convert')).toBe(true);
+    expect(supportsFormat(row({ id: 'no-such-position' }), 'convert')).toBe(false);
     expect(supportsFormat(row({}), 'hold')).toBe(false);
     expect(supportsFormat(row({ theme: 'philidor', expected_result: 'draw' }), 'hold')).toBe(true);
   });

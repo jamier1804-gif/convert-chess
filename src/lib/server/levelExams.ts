@@ -395,7 +395,8 @@ async function views(picked: RoundEntry[], rows: Map<string, PracticePositionRow
     }
     return {
       ...base, fen: row.fen,
-      keepMoves: format === 'convert' || format === 'hold' ? QUICK_PLAY_MOVES : null,
+      // A convert round is played to the finish; a hold for a few moves.
+      keepMoves: format === 'hold' ? QUICK_PLAY_MOVES : null,
       setup: await verifiedSetupMove(row.fen, row.side_to_play, lookupPracticeTablebase),
     };
   }));

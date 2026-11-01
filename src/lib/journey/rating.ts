@@ -23,8 +23,8 @@ export const RATING_TEST_SIZE = 10;
  * Tests, and rating tests from before the mixed format). The rating test
  * mixes quicker rounds so the whole thing takes about three minutes:
  * `puzzle` finds the one move that keeps the result, `judge` calls an
- * arrowed move safe or a blunder, and `convert` / `hold` play just
- * QUICK_PLAY_MOVES moves against the computer.
+ * arrowed move safe or a blunder, `convert` plays a short win through to the
+ * finish, and `hold` defends a draw for QUICK_PLAY_MOVES moves.
  */
 export type RoundFormat = 'play' | 'puzzle' | 'judge' | 'convert' | 'hold';
 
@@ -33,8 +33,8 @@ export const RATING_ROUND_PLAN: readonly RoundFormat[] = [
   'puzzle', 'judge', 'convert', 'puzzle', 'judge', 'hold', 'puzzle', 'judge', 'convert', 'puzzle',
 ];
 
-/** Learner moves a quick convert or hold round lasts. */
-export const QUICK_PLAY_MOVES = 3;
+/** Learner moves a quick hold round lasts: enough to show the defence, not just a safe first move. */
+export const QUICK_PLAY_MOVES = 5;
 
 /**
  * How much a round counts towards the rating. A safe-or-blunder call is
