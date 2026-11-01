@@ -55,6 +55,19 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 export const MASTERY_RUN_SIZE = 5;
 
 /**
+ * Solved positions a Mastery Test run needs to pass: 4 of a run of 5. The
+ * level exams' EXAM_PASS_MARK (8) was applied to these runs too, so no run
+ * of 5 or fewer could ever pass, even 5/5. Passing a run is a milestone
+ * only: the skill is still mastered by perfecting its whole set.
+ */
+export const MASTERY_PASS_MARK = 4;
+
+/** The pass mark for a run of `runSize`: a short run (the set's last few) passes when all are solved. */
+export function masteryPassMark(runSize: number): number {
+  return Math.max(1, Math.min(MASTERY_PASS_MARK, runSize));
+}
+
+/**
  * The next test's ids: the first MASTERY_RUN_SIZE positions not yet solved
  * (passed) in `solvedIds`, in the set's own order, so a test starts where
  * the set does (the earlier lesson's positions) and a miss comes straight

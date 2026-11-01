@@ -26,7 +26,11 @@ export interface ExamScore {
   stillPassable: boolean;
 }
 
-export function scoreExam(results: readonly (ExamPositionResult | null | undefined)[], total = EXAM_SIZE): ExamScore {
+export function scoreExam(
+  results: readonly (ExamPositionResult | null | undefined)[],
+  total = EXAM_SIZE,
+  passMark = EXAM_PASS_MARK,
+): ExamScore {
   const graded = results.filter(Boolean).length;
   const score = results.filter((result) => result?.passed).length;
   const complete = graded >= total;
@@ -35,9 +39,9 @@ export function scoreExam(results: readonly (ExamPositionResult | null | undefin
     score,
     total,
     complete,
-    passed: complete && score >= EXAM_PASS_MARK,
+    passed: complete && score >= passMark,
     perfect: complete && score === total,
-    stillPassable: score + (total - graded) >= EXAM_PASS_MARK,
+    stillPassable: score + (total - graded) >= passMark,
   };
 }
 

@@ -19,7 +19,7 @@
   import type { ExamPositionResult } from '$lib/exam';
   import { countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
-  import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
+  import { MASTERY_RUN_SIZE, masteryPassMark } from '$lib/journey/masterySets';
   import { lessonLearned } from '$lib/courses/progress';
   import Icon from '$lib/components/Icon.svelte';
 
@@ -53,6 +53,10 @@
   const fromRatingResult = $page.url.searchParams.get('from') === 'rating_result';
 
   $: solved = results.filter((result) => result?.passed).length;
+  // This run against its pass mark (the server's rule too): a pass, or one short.
+  $: runPassMark = masteryPassMark(positions.length);
+  $: runPassed = solved >= runPassMark;
+  $: runNearly = !runPassed && solved === runPassMark - 1;
 
   // A skill with a fixed set (all of them now) deals its unperfected
   // positions one at a time: each solved one is perfected at once, a miss or
@@ -144,7 +148,7 @@
 
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
-    track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length, perfected, setSize });
+    track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length, passed: solved >= masteryPassMark(positions.length), perfected, setSize });
     promptSignup('mastery-save', 'mastery_finished', { delayMs: 1500 });
     if (fromRatingResult) countStepOnce('rating_result_mastery_completed');
     void show('summary');
@@ -218,6 +222,7 @@
         {:else if phase === 'summary'}
           {#if setSize}
             <h1 bind:this={heading} tabindex="-1">{Math.min(perfected, setSize)}/{setSize} perfected</h1>
+            {#if runPassed}<span class="run-chip pass">Passed · {solved}/{positions.length}</span>{:else if runNearly}<span class="run-chip nearly">Nearly there · {solved}/{positions.length}</span>{/if}
             <p>{perfected >= setSize ? `Every position perfected: ${data.skill.name} is mastered.` : 'Any you missed come back in your next run.'}</p>
             {#if perfected < setSize}
               <!-- Tests are short runs of the set (MASTERY_RUN_SIZE): the next one is the way on. -->
@@ -283,6 +288,9 @@
   }
   @media (prefers-reduced-motion: reduce) { .sk-squares { animation: none; } }
   .chips { display: flex; gap: 6px; }
+  .run-chip { align-self: flex-start; padding: 4px 11px; border-radius: 999px; font-size: .82rem; font-weight: 900; }
+  .run-chip.pass { background: #132a19; color: #7fdc84; }
+  .run-chip.nearly { background: #3a2a12; color: #ffc46b; }
   .chip-xp { padding: 4px 11px; border-radius: 999px; background: #62db84; color: #07150a; font-weight: 950; font-size: .82rem; }
   .chip-streak { padding: 4px 11px; border-radius: 999px; background: #3a2a12; color: #ffc46b; font-weight: 900; font-size: .82rem; }
   .primary, .secondary { box-sizing: border-box; width: 100%; border: 0; border-radius: 12px; padding: 14px 16px; font: inherit; font-weight: 900; cursor: pointer; text-align: center; }
