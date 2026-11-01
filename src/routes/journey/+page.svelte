@@ -6,6 +6,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import { currentUser, authLoading, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import { promptSignup } from '$lib/signupPrompt';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
@@ -302,6 +303,7 @@
       || document.getElementById('course-library');
     target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     highlightSkillId = skillId;
+    promptSignup('rating-save', 'rating_result', { delayMs: 2600 });
     setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 2600);
   }
 
@@ -437,6 +439,16 @@
     : Math.round(50 * (examplesLearned(skill).done / Math.max(1, examplesLearned(skill).total)) + 50 * (masteredPositions(skill) / toMaster(skill)));
   onMount(() => {
     readLocal();
+    // A guest coming back with progress only on this device: offer to keep it,
+    // once per visit (the first homepage view in this tab).
+    try {
+      if (!sessionStorage.getItem('cc_home_seen')) {
+        sessionStorage.setItem('cc_home_seen', '1');
+        // hasProgress settles after readLocal; never over a rating result card.
+        const fromTest = new URLSearchParams(location.search).has('result');
+        if (!fromTest) void tick().then(() => { if (hasProgress) promptSignup('welcome-back', 'return_visit', { delayMs: 4000 }); });
+      }
+    } catch { /* storage unavailable */ }
     pathView = isPathView(location.search);
     const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
     if (linked) {

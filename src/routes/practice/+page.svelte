@@ -8,6 +8,7 @@
   import { LADDER_LEVELS, currentLevel, isCleared, isLadderMode, placementLevel, readLadder, type LadderLevel } from '$lib/arcade/ladder';
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { track } from '$lib/analytics';
+  import { promptSignup } from '$lib/signupPrompt';
   import '$lib/styles/theme.css';
 
   // The two best modes lead, as the wide top row.
@@ -38,6 +39,13 @@
       }));
     };
     refresh();
+    // A guest back with Arcade levels cleared on this device only: offer to keep them, once per visit.
+    try {
+      if (!sessionStorage.getItem('cc_arcade_seen')) {
+        sessionStorage.setItem('cc_arcade_seen', '1');
+        if (Object.values(ladders).some((ladder) => ladder.cleared.length)) promptSignup('welcome-back', 'return_visit_arcade', { delayMs: 3000 });
+      }
+    } catch { /* storage unavailable */ }
     window.addEventListener('cc-progress-synced', refresh);
     return () => window.removeEventListener('cc-progress-synced', refresh);
   });

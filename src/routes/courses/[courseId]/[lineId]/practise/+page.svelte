@@ -13,6 +13,7 @@
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
+  import { promptSignup } from '$lib/signupPrompt';
   import '$lib/styles/board-theme.css';
 
   export let data: { courseId: string; lessonId: string; lessonName: string };
@@ -242,7 +243,10 @@
 
   function nextPosition(): void {
     index += 1;
-    if (index >= positions.length) phase = 'summary';
+    if (index >= positions.length) {
+      phase = 'summary';
+      promptSignup('mastery-save', 'practice_finished', { delayMs: 1500 });
+    }
     else void beginPosition();
   }
 

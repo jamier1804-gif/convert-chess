@@ -3,7 +3,8 @@
   // overlay that drops into any mode. Deliberately bare: the outcome, the
   // ladder level it cleared (or how close it came), one button on, and
   // the round-by-round detail folded away. Guests get one quiet save link.
-  import { createEventDispatcher } from 'svelte';
+  import { createEventDispatcher, onMount } from 'svelte';
+  import { promptSignup } from '$lib/signupPrompt';
   import type { GameDef } from '$lib/data/skills';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
@@ -35,6 +36,12 @@
   // Cleared: the button goes on up the ladder (or to Premium, past the free levels).
   $: next = ladder?.cleared ? ladder.next : null;
   $: nextLocked = !!next && requiresPremium(next) && !$isPremium;
+
+  // A cleared level is always worth saving; any other run asks when the pacing allows.
+  onMount(() => {
+    if (ladder?.cleared) promptSignup('level-cleared', 'level_cleared', { urgent: true, delayMs: 1600 });
+    else promptSignup('first-completed-run', 'arcade_run', { delayMs: 1600 });
+  });
 
   function unlock() {
     track('ladder_premium_clicked', { mode: game.key, level: next, from: 'result' });

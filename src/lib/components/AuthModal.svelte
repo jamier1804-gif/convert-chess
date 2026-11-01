@@ -51,6 +51,9 @@
     if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
     if ($authPromptReason === 'daily-streak') return 'Keep your daily streak';
     if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
+    if ($authPromptReason === 'level-cleared') return 'Level cleared. Save it';
+    if ($authPromptReason === 'mastery-save') return 'Save your mastery';
+    if ($authPromptReason === 'welcome-back') return 'Welcome back. Save your progress';
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
@@ -69,7 +72,17 @@
       return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium has a 7-day free trial (card needed, cancel any time).`;
     }
     if ($authPromptReason === 'lesson-save') {
-      return 'A free account keeps your lessons, your endgame Elo and your Mastery Test results on any device. No card required.';
+      // True, and the reason to act now: guests' lesson progress is not kept (see progressPersistence.ts).
+      return 'You’re not signed in, so this lesson isn’t saved when you leave. A free account keeps your lessons and Elo on any device. No card required.';
+    }
+    if ($authPromptReason === 'level-cleared') {
+      return 'A free account keeps every Arcade level you clear, plus your lessons and streak, on any device. No card required.';
+    }
+    if ($authPromptReason === 'mastery-save') {
+      return 'You’re not signed in, so this isn’t saved when you leave. A free account keeps what you’ve mastered and your Elo on any device. No card required.';
+    }
+    if ($authPromptReason === 'welcome-back') {
+      return 'Your progress is only on this device. A free account keeps it safe and lets you carry on anywhere. No card required.';
     }
     if ($authPromptReason === 'rating-save') {
       return 'A free account keeps your Elo on every device and unlocks one more Elo test so you can measure your improvement. No card required.';
@@ -96,7 +109,7 @@
     if (googleLoading) return 'Opening Google…';
     if ($authPromptReason === 'rating-save') return 'Save my Elo with Google';
     if ($authPromptReason === 'rating-retest') return 'Unlock my second test with Google';
-    if ($authPromptReason === 'lesson-save') return 'Save my progress with Google';
+    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'welcome-back') return 'Save my progress with Google';
     return 'Continue with Google';
   };
 
@@ -106,7 +119,7 @@
     if (mode === 'reset') return 'Email me a reset link';
     if ($authPromptReason === 'rating-save') return 'Create free account & save my Elo';
     if ($authPromptReason === 'rating-retest') return 'Create free account & unlock test';
-    if ($authPromptReason === 'lesson-save') return 'Create free account & save progress';
+    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'welcome-back') return 'Create free account & save progress';
     return 'Create account';
   };
 

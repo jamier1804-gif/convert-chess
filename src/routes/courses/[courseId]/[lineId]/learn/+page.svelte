@@ -40,6 +40,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
+  import { promptSignup } from '$lib/signupPrompt';
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
 
@@ -256,6 +257,8 @@
       phase = 'complete';
       void resetPanelScroll();
       celebrateLessonComplete();
+      // A guest has just learned something worth keeping: ask, once the confetti lands.
+      promptSignup('lesson-save', 'lesson_completed', { delayMs: 1800 });
       if (line) {
         // A multi-example level is only ever listed on the course page
         // under its first example's id (see customLevels.ts) — progress,

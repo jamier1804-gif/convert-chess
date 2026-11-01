@@ -18,6 +18,7 @@
   import { isPremium } from '$lib/stores/tier';
   import type { ExamPositionResult } from '$lib/exam';
   import { countStepOnce } from '$lib/funnelCount';
+  import { promptSignup } from '$lib/signupPrompt';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -123,6 +124,7 @@
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
     track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length, perfected, setSize });
+    promptSignup('mastery-save', 'mastery_finished', { delayMs: 1500 });
     if (fromRatingResult) countStepOnce('rating_result_mastery_completed');
     void show('summary');
     if (sessionId) void recordActivity({ kind: 'session', sessionId }).then((result) => { reward = result; });
