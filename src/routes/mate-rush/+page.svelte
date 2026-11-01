@@ -28,7 +28,6 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { weakestRunGroup } from '$lib/runInsight';
   import {
     ENDGAME_CONFIGS,
     buildLevelPlan,
@@ -97,12 +96,6 @@
   let bestScore = 0;
   let isNewBest = false;
   $: matedCount = roundResults.filter((r) => r.outcome === 'mated').length;
-  $: mateWeakSpot = weakestRunGroup(
-    roundResults,
-    (r) => r.defenderPiece ? 'defended' : r.type,
-    (r) => r.outcome === 'mated',
-    (key) => key === 'defended' ? 'Defended mates' : ENDGAME_CONFIGS[key as EndgameType].label,
-  );
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
@@ -138,7 +131,10 @@
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
-    shared.ready.then(() => { engineReady = true; }).catch(() => { /* stays disabled */ });
+    // Don't wait for the engine's ~40 MB download: every Mate Rush position is
+    // answered by the tablebase, and the engine's searches wait for it themselves.
+    engineReady = true;
+    shared.ready.catch(() => { /* the tablebase still answers */ });
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
@@ -871,22 +867,9 @@
       ladder={ladderVerdict}
       title="{matedCount} of {ROUNDS} mated"
       subtitle="{totalScore} total points"
-      newBest={isNewBest}
-      stats={[
-        { label: 'Score', value: String(totalScore), sub: 'total points' },
-        { label: 'Best combo', value: String(feel.longest), sub: 'in a row' },
-        { label: 'Best', value: String(bestScore), sub: 'personal best' },
-      ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
       backHref="/practice"
-      backLabel="Back to training area"
-      insightTitle={mateWeakSpot ? `${mateWeakSpot.label} — ${mateWeakSpot.correct}/${mateWeakSpot.total} completed` : `${matedCount}/${roundResults.length} positions converted to mate`}
-      insightBody={mateWeakSpot ? 'This was your lowest-converting mating pattern in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}
-      offerBody={mateWeakSpot ? `${mateWeakSpot.label} needs work. Premium unlocks the mating lessons and unlimited Mate Rush runs.` : 'Premium unlocks every mating lesson and unlimited Mate Rush runs.'}
-      insightCategory={mateWeakSpot?.label ?? null}
-      insightAttempts={mateWeakSpot?.total ?? roundResults.length}
-      evidenceSufficient={!!mateWeakSpot}
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">

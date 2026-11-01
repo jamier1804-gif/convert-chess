@@ -88,7 +88,6 @@
 
   let personalBest: number | null = null;
   let isNewBest = false;
-  let showLeaderboard = false;
   let leaderboardKey = 0;
 
   // Drill review tracking
@@ -200,7 +199,6 @@
     recentResults = [];
     endedManually = false;
     isNewBest = false;
-    showLeaderboard = false;
     drillHistory = [];
     currentDrillWrongMoves = 0;
     currentDrillSolved = false;
@@ -543,18 +541,8 @@
     }
   }
 
-  function getResultTitle(): string {
-    if (endedManually) return 'Session Ended';
-    if (score >= 15) return 'Unstoppable!';
-    if (score >= 10) return 'Beast Mode!';
-    if (score >= 7) return 'Solid Run!';
-    if (score >= 5) return 'Getting There!';
-    if (score >= 3) return 'Keep Pushing!';
-    return "Time's Up!";
-  }
 
   $: accuracy = totalAttempts > 0 ? Math.round((correctMoves / totalAttempts) * 100) : 0;
-  $: avgTime = score > 0 ? (totalSolveTime / score).toFixed(1) : '—';
   $: timerColor = timeLeft <= 20 ? '#ef4444' : timeLeft <= 40 ? '#f97316' : '#44cc44';
   $: timerPct = (timeLeft / selectedTime) * 100;
   $: timerCritical = timeLeft <= 15;
@@ -766,42 +754,23 @@
 
   {#if phase === 'results' && game}
     <GameResult
-      {backLabel}
       {game}
       ladder={ladderVerdict}
-      title={getResultTitle()}
+      title="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved"
       subtitle="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved before the clock ran out"
-      newBest={isNewBest && score > 0}
-      stats={[
-        { label: 'Score', value: String(score), sub: 'puzzles solved' },
-        { label: 'Accuracy', value: `${accuracy}%`, sub: `${correctMoves}/${totalAttempts} moves` },
-        { label: 'Best score', value: String(personalBest ?? score), sub: 'personal best' },
-        { label: 'Avg time', value: score > 0 ? `${avgTime}s` : '—', sub: 'per puzzle' },
-      ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
       backHref={resolvedBackHref}
-      insightTitle={`${accuracy}% move accuracy`}
-      insightBody="Your first-try accuracy across this timed run."
-      offerBody="Premium unlocks every related lesson and unlimited timed practice."
-      insightAttempts={totalAttempts}
       on:primary={beginCountdown}
     >
       <svelte:fragment slot="extra">
-        {#if showLeaderboard && courseId === 'mixed'}
+        {#if courseId === 'mixed'}
           <ArcadeLeaderboard mode="countdown" accent={game.accent} reloadKey={leaderboardKey} />
         {/if}
       </svelte:fragment>
       <svelte:fragment slot="actions">
-        {#if courseId === 'mixed'}
-          <button class="result-secondary" on:click={() => (showLeaderboard = !showLeaderboard)}>
-            {showLeaderboard ? 'Hide leaderboard' : 'View leaderboard'}
-          </button>
-        {/if}
         {#if drillHistory.length > 0}
-          <button class="result-secondary" on:click={enterReview}>
-            Review drills ({drillHistory.length})
-          </button>
+          <button class="result-secondary" on:click={enterReview}>Review the puzzles</button>
         {/if}
       </svelte:fragment>
     </GameResult>

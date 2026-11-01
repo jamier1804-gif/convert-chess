@@ -10,10 +10,24 @@ import { createStockfishClient, type StockfishClient } from './stockfishClient';
 let client: StockfishClient | null = null;
 let readyPromise: Promise<void> | null = null;
 
+/**
+ * The shared engine. Its searches wait for it to finish loading, so a page
+ * can start straight away and only a search waits: the engine's network
+ * file is ~40 MB, and the endgame modes mostly ask the tablebase instead
+ * (any position of 7 pieces or fewer), so most rounds never wait at all.
+ */
 export function getSharedStockfish(): { client: StockfishClient; ready: Promise<void> } {
   if (!client) {
-    client = createStockfishClient();
-    readyPromise = client.init();
+    const engine = createStockfishClient();
+    const ready = engine.init();
+    readyPromise = ready;
+    client = {
+      init: () => ready,
+      getBestMove: async (fen, opts) => { await ready; return engine.getBestMove(fen, opts); },
+      analyze: async (fen, opts) => { await ready; return engine.analyze(fen, opts); },
+      stop: () => engine.stop(),
+      destroy: () => engine.destroy(),
+    };
   }
   return { client, ready: readyPromise! };
 }

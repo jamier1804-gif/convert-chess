@@ -1065,45 +1065,21 @@
       ladder={isOnboarding ? null : ladderVerdict}
       title={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS ? 'Check-up complete' : 'Check-up paused')
-        : 'Game over'}
+        : `${correctCount} of ${runLog.length} solved`}
       subtitle={isOnboarding
         ? `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} fully solved`
         : `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} solved · ${runScore} points`}
-      newBest={!isOnboarding && isNewBest}
-      stats={isOnboarding
-        ? [
-            { label: 'Calls right', value: `${runSummary.callsRight}/${runLog.length}`, sub: 'correct verdicts' },
-            { label: 'Fully solved', value: `${correctCount}/${runLog.length}`, sub: 'includes refutations' },
-            { label: 'Call accuracy', value: `${runSummary.callAccuracy}%`, sub: 'safe or blunder' },
-          ]
-        : [
-            { label: 'Score', value: runScore.toLocaleString(), sub: 'this run' },
-            { label: 'Best', value: bestRunScore.toLocaleString(), sub: 'personal best' },
-            { label: 'Best streak', value: String(longestCombo), sub: 'in a row' },
-            { label: 'Call accuracy', value: `${runSummary.callAccuracy}%`, sub: 'correct verdicts' },
-            { label: 'Fully solved', value: `${correctCount}/${runLog.length}`, sub: 'with refutations' },
-          ]}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
             ? ($isPremium ? `Start ${onboardingNextStep.title}` : 'Start my 7-day Premium trial')
             : 'Retry the check-up')
         : 'Play again'}
       primaryLoading={startingRun}
-      showGuestNudge={!(isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS)}
       backHref="/practice"
-      backLabel="Back to training area"
-      insightTitle={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} — ${weakSpot.correct}/${weakSpot.total} calls right` : `${runSummary.callsRight}/${runLog.length} calls right`}
-      insightBody={weakSpot ? 'This was your lowest-accuracy endgame category in this run.' : 'Complete more positions in the same category to identify a reliable weak spot.'}
-      offerBody={weakSpot ? `${CATEGORY_LABEL[weakSpot.category]} are costing you points. Premium unlocks the lessons and unlimited practice to fix it.` : 'Premium unlocks every lesson and unlimited Safe or Blunder runs.'}
-      insightCategory={weakSpot?.category ?? null}
-      insightAttempts={weakSpot?.total ?? runLog.length}
-      evidenceSufficient={!!weakSpot}
       on:primary={handleResultPrimary}
     >
       <svelte:fragment slot="actions">
-        {#if !isOnboarding}
-          <a class="result-secondary" href="/leaderboard?mode=safe-or-blunder">View leaderboard</a>
-        {:else if totalCount >= SOB_ONBOARDING_POSITIONS}
+        {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           {#if !$currentUser}
             <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Save my results for free</button>
             <button type="button" class="guest-link" disabled={startingRun} on:click={continueFreeFromCheckup}>Keep playing as a guest</button>
@@ -1114,7 +1090,7 @@
           {/if}
         {/if}
       </svelte:fragment>
-      <svelte:fragment slot="extra">
+      <svelte:fragment slot="note">
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           <div class="platform-reveal">
             {#if weakSpot}

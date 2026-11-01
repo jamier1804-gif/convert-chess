@@ -30,7 +30,6 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
-  import { weakestRunGroup } from '$lib/runInsight';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
@@ -149,12 +148,6 @@
   let bestScore = 0;
   let isNewBest = false;
   $: convertedCount = roundResults.filter((r) => r.outcome === 'converted').length;
-  $: convertWeakSpot = weakestRunGroup(
-    roundResults,
-    (r) => r.type,
-    (r) => r.outcome === 'converted',
-    (key) => CONVERT_CONFIGS[key as ConvertType].label,
-  );
   let sessionToken: string | null = null;
   let startingRun = false; // true while the quota check on startRun() is in flight
   let reloadKey = 0;
@@ -358,7 +351,10 @@
 
     const shared = getSharedStockfish();
     stockfish = shared.client;
-    shared.ready.then(() => { engineReady = true; }).catch(() => { engineFailed = true; });
+    // Don't wait for the engine's ~40 MB download: its searches wait for it
+    // themselves, and most rounds are answered by the tablebase instead.
+    engineReady = true;
+    shared.ready.catch(() => { engineFailed = true; });
 
     const loadPool = (url: string) => fetch(url)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`pool fetch ${r.status}`)))) as Promise<ConvertPoolEntry[]>;
@@ -1454,27 +1450,9 @@
       ladder={ladderVerdict}
       title="{convertedCount} of {ROUNDS} converted"
       subtitle="{totalScore} total points"
-      newBest={isNewBest}
-      stats={[
-        { label: 'Score', value: String(totalScore), sub: 'total points' },
-        { label: 'Best combo', value: String(feel.longest), sub: 'in a row' },
-        { label: 'Best', value: String(bestScore), sub: 'personal best' },
-        { label: 'Converted', value: `${convertedCount}/${ROUNDS}`, sub: 'rounds' },
-        { label: 'Rounds', value: String(roundResults.length), sub: 'played' },
-      ]}
       primaryLabel="Play again"
       primaryLoading={startingRun}
-      retryCount={slipRetryCount}
-      firstRunStorageKey="cc-convert-it-first-run-save-v1"
-      firstRunPromptEvents
       backHref="/practice"
-      backLabel="Back to training area"
-      insightTitle={convertWeakSpot ? `${convertWeakSpot.label} — ${convertWeakSpot.correct}/${convertWeakSpot.total} wins converted` : `${convertedCount}/${roundResults.length} winning positions converted`}
-      insightBody={convertWeakSpot ? 'This was your lowest-converting position type in this run.' : 'Complete more comparable positions to identify a reliable weak spot.'}
-      offerBody={convertWeakSpot ? `Converting ${convertWeakSpot.label.toLowerCase()} is a weak spot. Premium has lessons and unlimited practice for this.` : 'Premium unlocks every conversion lesson and unlimited Convert It runs.'}
-      insightCategory={convertWeakSpot?.label ?? null}
-      insightAttempts={convertWeakSpot?.total ?? roundResults.length}
-      evidenceSufficient={!!convertWeakSpot}
       on:primary={startRun}
     >
       <svelte:fragment slot="extra">
