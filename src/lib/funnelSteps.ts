@@ -66,6 +66,7 @@ export const FUNNEL_STEPS = [
   'report_signup_clicked',
   // Why a subscriber cancelled (see $lib/cancelReasons.ts).
   'cancel_survey_shown',
+  'cancel_survey_kept',
   'cancel_reason_too_hard',
   'cancel_reason_no_time',
   'cancel_reason_price',

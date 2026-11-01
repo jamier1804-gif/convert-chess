@@ -19,6 +19,7 @@
   import type { ExamPositionResult } from '$lib/exam';
   import { countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
+  import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -187,7 +188,11 @@
         {:else if phase === 'summary'}
           {#if setSize}
             <h1 bind:this={heading} tabindex="-1">{Math.min(perfected, setSize)}/{setSize} perfected</h1>
-            <p>{perfected >= setSize ? `Every position perfected: ${data.skill.name} is mastered.` : 'Any you missed stay on your list. Come back to perfect the rest.'}</p>
+            <p>{perfected >= setSize ? `Every position perfected: ${data.skill.name} is mastered.` : 'Any you missed come back in your next run.'}</p>
+            {#if perfected < setSize}
+              <!-- Tests are short runs of the set (MASTERY_RUN_SIZE): the next one is the way on. -->
+              <button class="primary" type="button" on:click={start}>Next {Math.min(MASTERY_RUN_SIZE, setSize - perfected)} positions →</button>
+            {/if}
           {:else}
             <h1 bind:this={heading} tabindex="-1">{solved}/{positions.length} solved</h1>
           {/if}
@@ -205,7 +210,9 @@
           {/if}
           <!-- One concrete next skill. The Elo change above is observed from
                this test; we do not present the model's next increment as a promise. -->
-          {#if next && (next.free || $isPremium)}
+          {#if setSize && perfected < setSize}
+            <!-- The next run comes first; another skill can wait. -->
+          {:else if next && (next.free || $isPremium)}
             <a class="primary link" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next lesson: {next.name}&nbsp;→</a>
           {:else if next}
             <a class="primary link" href={`/pricing?from=mastery_next_gap&skill=${encodeURIComponent(next.name)}`} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: true })}>Train my next weak spot: {next.name}&nbsp;→</a>

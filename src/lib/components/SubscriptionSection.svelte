@@ -20,6 +20,8 @@
   let portalLoading = false;
   /** Before the billing portal (where cancelling happens): one optional question. */
   let askingWhy = false;
+  /** A trialist's answer that a cancel wouldn't help yet: shown a reassurance before billing. */
+  let reassuring: CancelReason | null = null;
   let portalError = '';
   let welcomeBanner = false;
 
@@ -49,9 +51,24 @@
     countStep('cancel_survey_shown');
   }
 
+  // In the free week, cancelling early buys nothing: the trial runs to its end
+  // either way and we email the day before. For these answers, say so first.
+  const TRIAL_REASSURANCE: Partial<Record<CancelReason, string>> = {
+    trying: 'No need to cancel yet. Keep trying it',
+    no_time: 'No need to cancel now. Come back when you have time',
+    too_hard: 'Most players find the first Mastery Test the hardest part. Try the next lesson in the course first',
+  };
+
   function answer(reason: CancelReason) {
     countStep(cancelReasonStep(reason));
+    if ($isInTrial && TRIAL_REASSURANCE[reason]) { reassuring = reason; return; }
     void openCustomerPortal();
+  }
+
+  function keepTrial() {
+    countStep('cancel_survey_kept');
+    askingWhy = false;
+    reassuring = null;
   }
 
   async function openCustomerPortal() {
@@ -80,7 +97,7 @@
          they're premium, no point in selling them on it. -->
     {#if welcomeBanner}
       <div class="sub-welcome">
-        <strong>Welcome to Premium!</strong> Your trial is active — cancel anytime in the next 7 days for no charge.
+        <strong>Welcome to Premium!</strong> Everything is unlocked.{#if $tierState.trial_ends_at} Your free week runs to {fmtDate($tierState.trial_ends_at)}, and we'll email you the day before it ends.{/if}
       </div>
     {/if}
     <div class="sub-strip">
@@ -109,6 +126,13 @@
     {#if askingWhy}
       <!-- Optional: one tap answers and carries on to billing; skipping is one tap too. -->
       <div class="why">
+        {#if reassuring}
+          <p class="why-q">{TRIAL_REASSURANCE[reassuring]}: you won't be charged until {fmtDate($tierState.trial_ends_at)}, and we'll email you the day before.</p>
+          <div class="why-options">
+            <button type="button" class="why-keep" on:click={keepTrial}>Keep my free week</button>
+          </div>
+          <button type="button" class="why-skip" disabled={portalLoading} on:click={openCustomerPortal}>{portalLoading ? 'Opening billing…' : 'Cancel anyway →'}</button>
+        {:else}
         <p class="why-q">Thinking of cancelling? What's the main reason?</p>
         <div class="why-options">
           {#each CANCEL_REASONS as reason (reason.id)}
@@ -116,6 +140,7 @@
           {/each}
         </div>
         <button type="button" class="why-skip" disabled={portalLoading} on:click={openCustomerPortal}>{portalLoading ? 'Opening billing…' : 'Just managing billing →'}</button>
+        {/if}
       </div>
     {/if}
     {#if portalError}<p class="sub-error">{portalError}</p>{/if}
@@ -226,6 +251,7 @@
   .why-options button { padding: 8px 11px; border: 1px solid #34322c; border-radius: 8px; background: #1b1a17; color: #e9e6df; font: inherit; font-size: .82rem; font-weight: 650; cursor: pointer; }
   .why-options button:hover { border-color: #62db84; }
   .why-skip { margin-top: 10px; padding: 0; border: 0; background: none; color: #9f9b93; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .why-options .why-keep { border-color: #62db84; background: #62db84; color: #07150a; font-weight: 900; }
   .why button:disabled { opacity: .6; cursor: wait; }
 
   .sub-error {

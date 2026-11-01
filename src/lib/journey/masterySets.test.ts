@@ -1,22 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { nextMasteryRun, perfectedCount } from './masterySets';
+import { MASTERY_RUN_SIZE, nextMasteryRun, perfectedCount } from './masterySets';
 
 const set = Array.from({ length: 30 }, (_, i) => `p-${i}`);
 
 describe('nextMasteryRun', () => {
-  it('deals every position not perfected yet, so misses stay on the list', () => {
+  it('deals a short run of the positions not perfected yet, in the set order, so a miss comes back next', () => {
     const solved = set.slice(0, 12);
-    expect(nextMasteryRun(set, solved).sort()).toEqual(set.slice(12).sort());
+    expect(nextMasteryRun(set, solved)).toEqual(set.slice(12, 12 + MASTERY_RUN_SIZE));
+    expect(nextMasteryRun(set, ['p-0', 'p-2'])).toEqual(['p-1', 'p-3', 'p-4', 'p-5', 'p-6']);
   });
 
-  it('deals in a random order', () => {
-    let s = 7;
-    const random = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-    expect(nextMasteryRun(set, [], random)).not.toEqual(nextMasteryRun(set, [], random));
+  it('deals what is left when fewer than a run remain', () => {
+    expect(nextMasteryRun(set, set.slice(0, 28))).toEqual(['p-28', 'p-29']);
   });
 
-  it('reviews the whole set once everything is perfected', () => {
-    expect(nextMasteryRun(set, set).sort()).toEqual([...set].sort());
+  it('reviews a random run of the set once everything is perfected', () => {
+    const run = nextMasteryRun(set, set);
+    expect(run).toHaveLength(MASTERY_RUN_SIZE);
+    expect(run.every((id) => set.includes(id))).toBe(true);
   });
 });
 

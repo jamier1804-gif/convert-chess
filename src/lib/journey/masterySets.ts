@@ -1,9 +1,9 @@
 // Skills whose Mastery Test is a fixed, user-supplied set of positions
 // (practice_positions rows seeded by scripts/drills/seed-mastery-positions.mjs).
-// For these skills a test deals the positions the player hasn't solved yet,
-// one at a time in random order: each one solved counts as perfected at once,
-// a miss (or leaving) keeps it on the list, and the skill is mastered once the
-// whole set is perfected.
+// For these skills a test is a short run (MASTERY_RUN_SIZE) of the positions
+// the player hasn't solved yet, in set order: each one solved counts as
+// perfected at once, a miss (or leaving) keeps it on the list, and the skill
+// is mastered once the whole set is perfected.
 
 const ids = (prefix: string, count: number): readonly string[] =>
   Array.from({ length: count }, (_, i) => `mastery-${prefix}-${String(i + 1).padStart(2, '0')}`);
@@ -47,13 +47,23 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 }
 
 /**
- * The next test's ids, in random order: every position not yet solved
- * (passed) in `solvedIds`; once all are, the whole set again as a review.
+ * Positions in one Mastery Test. A whole set at once (30 for most skills)
+ * was a wall: a trial user lost 25 of the Opposition set in a row, mostly on
+ * positions from a lesson they hadn't reached, and cancelled. Five is a test
+ * you can finish, and the set's progress carries on to the next one.
+ */
+export const MASTERY_RUN_SIZE = 5;
+
+/**
+ * The next test's ids: the first MASTERY_RUN_SIZE positions not yet solved
+ * (passed) in `solvedIds`, in the set's own order, so a test starts where
+ * the set does (the earlier lesson's positions) and a miss comes straight
+ * back. Once every position is solved, a random run of the set as review.
  */
 export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>, random: () => number = Math.random): string[] {
   const solved = new Set(solvedIds);
   const remaining = set.filter((id) => !solved.has(id));
-  return shuffled(remaining.length ? remaining : set, random);
+  return (remaining.length ? remaining : shuffled(set, random)).slice(0, MASTERY_RUN_SIZE);
 }
 
 /** How many of the set's positions are solved (passed) in `solvedIds`. */

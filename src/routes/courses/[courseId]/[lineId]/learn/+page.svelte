@@ -591,6 +591,14 @@
   $: skillLessonsDone = journeySkill
     ? journeySkill.skill.lessons.filter((ref) => (phase === 'complete' && ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || !!readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt).length
     : 0;
+  // A skill with lessons still to go leads on to the next one: the Mastery
+  // Test covers the whole skill, so taking it after one lesson is a wall.
+  $: nextSkillLessonHref = (() => {
+    if (!journeySkill || phase !== 'complete') return null;
+    const here = line?.sequenceId ?? lineId;
+    const next = journeySkill.skill.lessons.find((ref) => !(ref.courseId === courseId && ref.lessonId === here) && !readLineProgress(ref.courseId, ref.lessonId).learnCompletedAt);
+    return next ? `/courses/${next.courseId}/${next.lessonId}/learn` : null;
+  })();
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
   $: journeyHref = journeySkill ? `/#chapter-${journeySkill.level.id}` : '/';
   $: masteryHref = journeySkill
@@ -1199,11 +1207,21 @@
           <div class="coach-row" role="status">
             <div class="bubble bubble-complete">
               <div class="bubble-text">
-                <p><strong>Boom! You’ve got the technique down. Ready to prove it against Maia?</strong></p>
+                <p><strong>{nextSkillLessonHref ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.' : 'Boom! You’ve got the technique down. Ready to prove it against Maia?'}</strong></p>
               </div>
             </div>
           </div>
-          {#if journeySkill}
+          {#if journeySkill && nextSkillLessonHref}
+            <div class="lesson-footer-actions stacked">
+              {#if !$authLoading && !$currentUser}
+                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(nextSkillLessonHref ?? journeyHref); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
+                <a class="btn btn-ghost" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
+              {:else}
+                <a class="btn btn-primary" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: true })}>Next lesson →</a>
+                <a class="btn btn-ghost" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_early' })}>Test yourself now</a>
+              {/if}
+            </div>
+          {:else if journeySkill}
             <div class="lesson-footer-actions" class:stacked={!$authLoading && !$currentUser}>
               {#if !$authLoading && !$currentUser}
                 <!-- A guest's first win: the moment to ask them to save (their
