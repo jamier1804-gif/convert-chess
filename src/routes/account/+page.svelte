@@ -79,7 +79,6 @@
     {#if $currentUser}
       <header class="page-head">
         <h1>Account</h1>
-        <p class="page-sub">Sign-in details, subscription, and account actions. Nothing here is shown to other players.</p>
       </header>
 
       <!-- Subscription block — compact strip for premium, upgrade pitch
@@ -153,7 +152,6 @@
     font-size: 1.8rem; font-weight: 900; color: #fff;
     margin: 0 0 6px; letter-spacing: -0.5px;
   }
-  .page-sub { color: #666; font-size: 0.92rem; margin: 0; line-height: 1.5; }
 
   .card {
     background: #0d0d0c;

@@ -10,7 +10,7 @@
   import { showFeaturePaywall } from '$lib/stores/paywall';
 
   export let game: GameDef;
-  /** Personal-best pill, e.g. "1005 pts" / "9 solved". null → "Not played". */
+  /** Personal-best pill, e.g. "1005 pts" / "9 solved". null (not played yet) → none. */
   export let stat: string | null = null;
   /** Ladder progress: the levels cleared and the one to play next. */
   export let ladder: { cleared: LadderLevel[]; current: LadderLevel } | null = null;
@@ -51,11 +51,7 @@
         {@html game.icon}
       </svg>
     </div>
-    {#if stat}
-      <span class="stat">{stat}</span>
-    {:else}
-      <span class="stat stat-empty">Not played</span>
-    {/if}
+    {#if stat}<span class="stat">{stat}</span>{/if}
   </div>
 
   <h3 class="name">{game.name}</h3>
@@ -192,12 +188,6 @@
     color: color-mix(in srgb, var(--accent) 62%, #fff);
     background: color-mix(in srgb, var(--accent) 15%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  }
-  .stat-empty {
-    color: #8f8c85;
-    background: rgba(255, 255, 255, 0.03);
-    border-color: #35322d;
-    font-weight: 700;
   }
 
   .name {

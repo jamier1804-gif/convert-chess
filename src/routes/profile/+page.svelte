@@ -228,9 +228,7 @@
 
   <main class="content">
     <header class="page-head">
-      <span>Player dashboard</span>
       <h1>Your progress</h1>
-      <p>Your rating, training rhythm and personal bests—all in one place.</p>
     </header>
 
     <!-- ── HERO ─────────────────────────────────────────────────────────────── -->
@@ -358,7 +356,7 @@
 
         <details class="preferences">
           <summary>
-            <span><strong>Profile & appearance</strong><small>Leaderboard privacy, pieces and board theme</small></span>
+            <span><strong>Profile & appearance</strong><small>Privacy, pieces and board</small></span>
             <span class="summary-arrow" aria-hidden="true">⌄</span>
           </summary>
           <div class="preferences-body">
@@ -455,7 +453,7 @@
     {#if playedCards.length}
     <section class="game-stats">
       <div class="gs-title-row">
-        <div><h2 class="gs-title">Arcade bests</h2><p class="gs-intro">Personal records and recent form.</p></div>
+        <div><h2 class="gs-title">Arcade bests</h2></div>
         <a href="/arcade">Play Arcade →</a>
       </div>
       <div class="gs-grid">
@@ -576,7 +574,7 @@
     gap: 20px;
   }
   .content::before{content:'';position:absolute;z-index:-1;top:-180px;left:50%;width:min(980px,100vw);height:560px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(68,204,68,.07),rgba(68,204,68,.018) 42%,transparent 70%);pointer-events:none}
-  .page-head{margin:0 0 4px}.page-head>span{display:block;margin-bottom:7px;color:#78dc90;font-size:.67rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}.page-head h1{margin:0;color:#f7f8f4;font-size:clamp(2rem,4vw,2.8rem);font-weight:950;letter-spacing:-.05em;line-height:1}.page-head p{margin:9px 0 0;color:#92958e;font-size:.9rem}
+  .page-head{margin:0 0 4px}.page-head h1{margin:0;color:#f7f8f4;font-size:clamp(2rem,4vw,2.8rem);font-weight:950;letter-spacing:-.05em;line-height:1}
 
   /* ── CARDS ───────────────────────────────────────────────────────────────── */
   .card {
@@ -819,7 +817,6 @@
   .gs-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}.gs-title-row>a{flex:none;color:#7edc94;font-size:.75rem;font-weight:850;text-decoration:none}.gs-title-row>a:hover{color:#a0edb2}
   .gs-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin:0; letter-spacing: -0.3px; }
 
-  .gs-intro { margin:4px 0 0; color: #7f827b; font-size: 0.76rem; }
   .gs-grid { display: grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 10px; }
   .gs-card {
     display: flex; flex-direction: column; gap: 14px;
@@ -928,7 +925,7 @@
   }
   @media (max-width: 640px) {
     .content { padding: 24px 16px 60px; }
-    .page-head h1{font-size:2rem}.page-head p{font-size:.82rem}
+    .page-head h1{font-size:2rem}
     .card { padding: 20px; }
     .streak-big { font-size: 2.4rem; letter-spacing: -1px; }
     .id-name { font-size: 1.4rem; }

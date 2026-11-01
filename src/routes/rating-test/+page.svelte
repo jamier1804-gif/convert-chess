@@ -225,17 +225,9 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
           <h1 bind:this={heading} tabindex="-1">Free 3-minute endgame check</h1>
-          <p class="intro-copy">All levels welcome. {RATING_TEST_SIZE} quick rounds: puzzles, safe-or-blunder calls and short play-outs. No sign-up needed — then we’ll recommend lessons built for your level.</p>
+          <p class="intro-copy">{RATING_TEST_SIZE} quick rounds that adapt to you: puzzles, safe-or-blunder calls and short play-outs. No sign-up.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
-          <!-- Below the button, not blocking it: the adaptive-test detail and
-               pills are useful context, not the thing a beginner needs to
-               see before they can start. -->
-          <div class="test-facts" aria-label="Test details">
-            <span><Icon name="target" size={17} /><strong>{RATING_TEST_SIZE} quick rounds</strong></span>
-            <span><Icon name="bolt" size={17} /><strong>About 3 minutes</strong></span>
-            <span><Icon name="badge" size={17} /><strong>Adaptive difficulty</strong></span>
-          </div>
         {:else if phase === 'unavailable'}
           <h1 bind:this={heading} tabindex="-1">The test stopped working</h1>
           <p>We couldn’t reach the server. Your answers so far are saved; try again in a minute and you’ll pick up where you left off.</p>
@@ -289,9 +281,6 @@
   .page { min-height: 100vh; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
   .wrap { display: grid; place-items: start center; padding: 52px 16px 72px; }
   .intro-copy { color:#b7b2a9; font-size:.96rem; line-height:1.6; }
-  .test-facts { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:4px 0; }
-  .test-facts span { display:flex; min-width:0; flex-direction:column; align-items:center; gap:7px; padding:13px 8px; border:1px solid #302f29; border-radius:11px; background:#1b1a16; color:#d8d5ce; text-align:center; }
-  .test-facts strong { font-size:.76rem; line-height:1.25; }
   .card { display: flex; flex-direction: column; gap: 14px; width: min(100%, 600px); padding: 30px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; box-shadow:0 18px 50px rgba(0,0,0,.28); }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   h1 { margin: 0; font-size: clamp(1.6rem, 4.6vw, 2.1rem); letter-spacing: -.02em; line-height: 1.12; outline: none; }
@@ -331,6 +320,6 @@
   .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
   .save-note { text-align: center; }
   .challenge-kicker { margin-bottom: -4px; color: #918d85; font-size: .82rem; text-align: center; }
-  @media (max-width: 560px) { .wrap { padding:24px 14px 48px; }.card { padding:22px 18px; }.test-facts { grid-template-columns:1fr; }.test-facts span { flex-direction:row; justify-content:center; padding:10px; } }
+  @media (max-width: 560px) { .wrap { padding:24px 14px 48px; }.card { padding:22px 18px; }}
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
 </style>

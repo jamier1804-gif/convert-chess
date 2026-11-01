@@ -391,7 +391,8 @@
     if (skill.status.state === 'needs_review') return 'Review now →';
     const mastered = isMastered(skill);
     if (mastered) return 'Practise again →';
-    if (skill.status.state === 'not_started' && masteredPositions(skill) === 0) return 'Start course →';
+    // Not started: the card is the link, so it says nothing.
+    if (skill.status.state === 'not_started' && masteredPositions(skill) === 0) return '';
     return 'Continue →';
   }
 
@@ -503,7 +504,6 @@
 <main class="journey">
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact">
-    <span class="hero-kicker"><span aria-hidden="true">♟</span> Endgame training that sticks</span>
     <h1>Stop throwing away won endgames.</h1>
     {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Learn the endgames you’re missing, then prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
   </header>
@@ -562,7 +562,7 @@
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
               <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery <b>{masteredPositions(skill)}/{toMaster(skill)}</b></span></span>
               <span class="smooth-track" role="img" aria-label={`Examples ${learned.done} of ${learned.total}; Mastery Test ${masteredPositions(skill)} of ${toMaster(skill)}`}><i class:complete={mastered} class="progress-fill" style:width={`${courseWidth(skill)}%`}></i></span>
-              <span class="card-action">{actionFor(skill)}</span>
+              {#if actionFor(skill)}<span class="card-action">{actionFor(skill)}</span>{/if}
             </span>
           </a>
         {/each}
@@ -591,7 +591,6 @@
   .journey::before{content:'';position:absolute;z-index:-1;top:-150px;left:50%;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(68,204,68,.095),rgba(68,204,68,.025) 38%,transparent 70%);pointer-events:none}
   .hero{max-width:880px;margin:0 auto 26px;text-align:center}.hero h1{margin:8px 0 0;color:#f7f8f4;font-size:clamp(2.35rem,4.5vw,3.45rem);font-weight:950;letter-spacing:-.055em;line-height:.98;text-wrap:balance;text-shadow:0 1px 0 rgba(255,255,255,.08)}
   .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2.35rem,4.5vw,3.45rem)}
-  .hero-kicker{display:inline-flex;align-items:center;gap:7px;color:#79dc91;font-size:.7rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}.hero-kicker span{font-size:.86rem;filter:drop-shadow(0 0 8px rgba(98,219,132,.55))}
   .hero-level-test{position:relative;display:inline-flex;margin-top:14px;padding:12px 20px;overflow:hidden;border-radius:11px;background:linear-gradient(180deg,#72e293,#55c879);color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c,0 10px 28px rgba(68,204,68,.13);transition:background .15s,box-shadow .18s,transform .15s}.hero-level-test::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .5s ease}.hero-level-test:hover{background:linear-gradient(180deg,#83eba0,#60d183);box-shadow:0 4px 0 #28753c,0 14px 32px rgba(68,204,68,.2);transform:translateY(-1px)}.hero-level-test:hover::after{transform:translateX(130%)}
   .elo-test-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}
   .catalog-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 14px;scroll-margin-top:82px}.catalog-intro h2{margin:0 0 3px;color:#f7f8f4;font-size:1.45rem;letter-spacing:-.035em;line-height:1.1}
@@ -619,7 +618,7 @@
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:767px){.lesson-grid{grid-template-columns:1fr}}
   @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}.tier-block.mobile-collapsed{display:none}.mobile-course-toggle{display:block;width:100%;margin:4px 0 22px;padding:12px;border:1px solid #343730;border-radius:11px;background:#141512;color:#d9dcd4;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}}
-  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:24px 0 48px}.journey::before{top:-110px;height:400px}.hero{margin-bottom:22px}.hero.compact h1{font-size:2.15rem}.hero-kicker{font-size:.61rem}.hero-sub{font-size:.86rem;line-height:1.55}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px;border-radius:15px}.lesson-card:hover,.lesson-card:focus-visible{transform:translateY(-2px)}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:24px 0 48px}.journey::before{top:-110px;height:400px}.hero{margin-bottom:22px}.hero.compact h1{font-size:2.15rem}.hero-sub{font-size:.86rem;line-height:1.55}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px;border-radius:15px}.lesson-card:hover,.lesson-card:focus-visible{transform:translateY(-2px)}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @media(prefers-reduced-motion:reduce){.lesson-card,.mini-board,.smooth-track i,.hero-level-test::after{transition:none}.lesson-card:hover,.lesson-card:focus-visible,.lesson-card:hover .mini-board{transform:none}}
   /* Arrived from the result card's "View recommended courses": light it up. */
   .lesson-card.spotlight{border-color:#62db84;box-shadow:0 0 0 2px rgba(98,219,132,.55),0 0 46px rgba(98,219,132,.28);animation:spotlight 1.3s ease 2}

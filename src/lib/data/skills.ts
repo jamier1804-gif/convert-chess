@@ -101,7 +101,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.crimson,
     icon: ICONS.crown,
     description:
-      'Mate a perfectly-defending king, from queen mates up to a king with a defender.',
+      'Checkmate the king before the clock runs out.',
     available: true,
     // Each generated mating position records whether the player converted it,
     // bucketed by its queen/rook material for the profile diagnosis.
@@ -123,7 +123,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.green,
     icon: ICONS.clock,
     description:
-      'Pawn, rook and minor-piece endings against the clock. Beat your count.',
+      'Solve endgame puzzles against the clock.',
     available: true,
     // Rated Lichess-pool puzzles, graded on first-try accuracy. Client-graded
     // (move puzzles can't be re-graded server-side), but content is verified
@@ -146,7 +146,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.orange,
     icon: ICONS.trophy,
     description:
-      "You're winning. Now convert it against Maia, a human-like AI that fights back.",
+      "You're winning. Now win it.",
     available: true,
     producesReliableEvidence: false, // speed/cleanliness scoring against a generated position, not diagnostic
     gameType: 'competitive',
@@ -166,7 +166,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.amber,
     icon: ICONS.warning,
     description:
-      'Call an endgame move safe or blunder — then prove it by playing the refutation.',
+      'Is the move safe or a blunder? Then punish it.',
     available: true,
     producesReliableEvidence: true,
     gameType: 'training',
@@ -186,7 +186,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.blue,
     icon: ICONS.shield,
     description:
-      "The position looks grim; the tablebase says draw. Hold it against Maia, a human-like AI.",
+      "It looks lost, but it's a draw. Hold it.",
     available: true,
     producesReliableEvidence: false, // defensive-accuracy scoring, not yet a calibrated diagnostic
     gameType: 'competitive',

@@ -120,7 +120,6 @@
   <main class="shell">
     <section class="card">
       {#if step === 'rating'}
-        <span class="eyebrow">Welcome to ConvertChess</span>
         <h1 bind:this={heading} tabindex="-1">Learn the endgames that matter at your level.</h1>
         <p class="lead">Roughly how strong are you? We’ll suggest where to start. You can go anywhere later.</p>
 
@@ -188,7 +187,6 @@
         </div>
         <button type="button" class="text-btn" on:click={() => go('rating')}>Back</button>
       {:else if step === 'choose'}
-        <span class="eyebrow">Choose your level</span>
         <h1 bind:this={heading} tabindex="-1">Where do you want to start?</h1>
         <p class="lead">Every chapter is open. You can switch any time from the journey.</p>
         <div class="levels">
@@ -202,7 +200,6 @@
         </div>
         <p class="note">Level 2000+ is being written. {LEVEL_DISCLAIMER}</p>
       {:else if step === 'account'}
-        <span class="eyebrow">Almost there</span>
         <h1 bind:this={heading} tabindex="-1">Save your journey to an account.</h1>
         <p class="lead">Keep your progress on every device. Free, no card required.</p>
         <button class="google" disabled={authBusy} on:click={google}>Continue with Google</button>

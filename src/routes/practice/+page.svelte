@@ -52,7 +52,6 @@
 
 <main class="practice">
   <header class="head">
-    <span class="eyebrow">Play · improve · repeat</span>
     <h1>Arcade</h1>
     <p>Every game has six levels, from 1000 to 2000+. Clear a level to unlock the next one.</p>
     {#if levelsTotal}
@@ -86,7 +85,6 @@
   .practice { position:relative;isolation:isolate;max-width: 1080px; margin: 0 auto; padding: 42px 24px 72px; font-family: 'Inter', sans-serif; color: #eeeae3; }
   .practice::before{content:'';position:absolute;z-index:-1;top:-130px;left:50%;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(77,227,255,.055),rgba(98,219,132,.035) 35%,transparent 70%);pointer-events:none}
   .head { max-width:850px;margin:0 auto;text-align:center; }
-  .eyebrow{display:inline-flex;margin-bottom:8px;color:#7edc94;font-size:.68rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase}
   h1 { margin:0;color:#f7f8f4;font-size:clamp(2.5rem,5vw,3.55rem);font-weight:950;letter-spacing:-.055em;line-height:1.03;text-shadow:0 1px 0 rgba(255,255,255,.06) }
   .head p { max-width:640px;margin:12px auto 0;color:#a1a1aa;font-size:1.06rem;line-height:1.55; }
   .climb { display: inline-block; margin: 14px auto 0 !important; padding: 7px 13px; border: 1px solid rgba(98,219,132,.3); border-radius: 999px; background: rgba(98,219,132,.07); color: #b9e8c5 !important; font-size: .88rem !important; }

@@ -95,7 +95,7 @@
       gain: g.gain,
       why: record
         ? `Your rating test: ${record.solved} of ${record.attempted} solved`
-        : practise.has(g.skillId) ? 'Slipping since you mastered it' : 'Next at your level',
+        : practise.has(g.skillId) ? 'Slipping since you mastered it' : '',
       href: practise.has(g.skillId) ? `/practice/skill/${g.skillId}` : lessonOf(g.skillId),
     };
   });
@@ -119,7 +119,7 @@
       {/if}
     </div>
     <a class="test" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'profile', retake: !!estimate?.lastTestAt })}>
-      <Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate?.lastTestAt ? 'Retake the rating test' : 'Take the rating test'}
+      <Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate?.lastTestAt ? 'Retake the test' : 'Take the test'}
     </a>
   </div>
 
@@ -141,7 +141,7 @@
       <ul class="steps">
         {#each steps as step, i (step.skillId)}
           <li class:top={i === 0}><a href={step.href}>
-            <span class="step-copy"><span class="name">{step.name}</span><small>{step.why}</small></span>
+            <span class="step-copy"><span class="name">{step.name}</span>{#if step.why}<small>{step.why}</small>{/if}</span>
             <span class="boost"><b>≈ +{step.gain}</b><small>Elo if mastered</small></span>
           </a></li>
         {/each}
