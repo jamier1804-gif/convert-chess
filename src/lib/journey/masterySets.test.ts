@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MASTERY_RUN_SIZE, nextMasteryRun, perfectedCount } from './masterySets';
+import { MASTERY_PASS_MARK, MASTERY_RUN_SIZE, masteryPassMark, nextMasteryRun, perfectedCount } from './masterySets';
 
 const set = Array.from({ length: 30 }, (_, i) => `p-${i}`);
 
@@ -24,5 +24,25 @@ describe('nextMasteryRun', () => {
 describe('perfectedCount', () => {
   it('counts only solved positions from the set', () => {
     expect(perfectedCount(set, ['p-1', 'p-2', 'elsewhere'])).toBe(2);
+  });
+});
+
+describe('masteryPassMark', () => {
+  it('passes a full run at MASTERY_PASS_MARK, which a run can actually reach', () => {
+    expect(MASTERY_PASS_MARK).toBe(4);
+    expect(masteryPassMark(MASTERY_RUN_SIZE)).toBe(MASTERY_PASS_MARK);
+    expect(MASTERY_PASS_MARK).toBeLessThanOrEqual(MASTERY_RUN_SIZE);
+  });
+
+  it('asks a short run (the set\'s last few) to be solved in full', () => {
+    expect(masteryPassMark(1)).toBe(1);
+    expect(masteryPassMark(2)).toBe(2);
+    expect(masteryPassMark(3)).toBe(3);
+    expect(masteryPassMark(4)).toBe(4);
+  });
+
+  it('never asks for more than MASTERY_PASS_MARK or less than one', () => {
+    expect(masteryPassMark(30)).toBe(MASTERY_PASS_MARK);
+    expect(masteryPassMark(0)).toBe(1);
   });
 });

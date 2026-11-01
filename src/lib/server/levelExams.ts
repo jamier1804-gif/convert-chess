@@ -3,7 +3,8 @@ import type { Cookies } from '@sveltejs/kit';
 import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
-import { LEVELS, skillById, type LevelId } from '$lib/levels';
+import { EXAM_PASS_MARK, LEVELS, skillById, type LevelId } from '$lib/levels';
+import { masteryPassMark } from '$lib/journey/masterySets';
 import { NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
 import type { PracticeThemeId } from '$lib/practice/themes';
@@ -437,6 +438,10 @@ export function resultsArray(exam: ExamRow): (ExamPositionResult | null)[] {
 /** Positions a session has when complete: rating tests grow to RATING_TEST_SIZE. */
 export const sessionSize = (exam: Pick<ExamRow, 'kind' | 'positions'>) => exam.kind === 'rating' ? RATING_TEST_SIZE : exam.positions.length;
 
+/** Positions needed to pass: a Mastery Test run has its own (smaller) mark. */
+export const sessionPassMark = (exam: Pick<ExamRow, 'kind' | 'positions'>) =>
+  exam.kind === 'skill' ? masteryPassMark(sessionSize(exam)) : EXAM_PASS_MARK;
+
 /** The moves the server has accepted so far in one position. */
 export const lineOf = (exam: Pick<ExamRow, 'lines'>, index: number): string[] => exam.lines?.[String(index)] ?? [];
 
@@ -496,7 +501,7 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
   if (exam.finished_at || exam.results[String(index)]) return null;
   const results = { ...exam.results, [String(index)]: result };
   const lines = line ? { lines: { ...exam.lines, [String(index)]: line } } : {};
-  const score = scoreExam(exam.positions.map((_, i) => results[String(i)] ?? null), sessionSize(exam));
+  const score = scoreExam(exam.positions.map((_, i) => results[String(i)] ?? null), sessionSize(exam), sessionPassMark(exam));
   let update: Record<string, unknown>;
   let appendedRow: PracticePositionRow | null = null;
   if (exam.kind === 'rating') {

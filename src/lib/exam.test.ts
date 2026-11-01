@@ -7,6 +7,7 @@ import {
   skillBreakdown,
   type ExamPositionResult,
 } from './exam';
+import { masteryPassMark } from './journey/masterySets';
 
 const pass: ExamPositionResult = { passed: true, reason: 'promoted', userMoves: 9 };
 const fail: ExamPositionResult = { passed: false, reason: 'result_changed', userMoves: 3, played: 'Rb5', alternatives: ['Rb1'] };
@@ -93,5 +94,26 @@ describe('pickExamPositions', () => {
 describe('levelForRating', () => {
   it('maps a rating to the rung at or below it', () => {
     expect([null, 650, 1000, 1399, 1500, 1999, 3250].map(levelForRating)).toEqual([null, 1000, 1000, 1200, 1400, 1800, 2000]);
+  });
+});
+
+describe('scoreExam with a Mastery Test run\'s pass mark', () => {
+  const run = (passes: number, fails: number, pending = 0) => scoreExam(results(passes, fails, pending), passes + fails + pending, masteryPassMark(passes + fails + pending));
+
+  it('passes a run of 5 at 4 or 5 solved (the exam mark of 8 failed even 5/5)', () => {
+    expect(scoreExam(results(5, 0), 5)).toMatchObject({ complete: true, passed: false });
+    expect(run(5, 0)).toMatchObject({ complete: true, passed: true, perfect: true });
+    expect(run(4, 1)).toMatchObject({ complete: true, passed: true, perfect: false });
+    expect(run(3, 2)).toMatchObject({ complete: true, passed: false });
+  });
+
+  it('passes a short final run only when every position is solved', () => {
+    expect(run(2, 0)).toMatchObject({ passed: true });
+    expect(run(1, 1)).toMatchObject({ passed: false });
+  });
+
+  it('is not passed until complete, and knows when a pass is still possible', () => {
+    expect(run(4, 0, 1)).toMatchObject({ complete: false, passed: false, stillPassable: true });
+    expect(run(2, 2, 1).stillPassable).toBe(false);
   });
 });
