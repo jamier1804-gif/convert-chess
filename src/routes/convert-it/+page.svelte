@@ -327,13 +327,6 @@
     return formatEvalBarCp(cp);
   }
 
-  function formatStartedEval(cp: number, mateInN: number | null): string {
-    if (mateInN !== null) {
-      return mateInN > 0 ? `Mate in ${mateInN}` : `Getting mated in ${Math.abs(mateInN)}`;
-    }
-    if (Math.abs(cp) >= SENTINEL_CP_FLOOR) return cp > 0 ? 'Winning' : 'Losing';
-    return formatEvalBarCp(cp);
-  }
 
   // Null when there's no saved stats or storage is unavailable (private
   // mode) — isGentleFirstRun treats that the same as "no completed runs".
@@ -1239,19 +1232,18 @@
     } catch { /* leaderboard submission should never break the game */ }
   }
 
-  // Kind, neutral wording with no chess reasoning (not "why" it slipped or
-  // timed out). The round-end heading already carries the encouragement.
+  // Plain wording: what happened, nothing more.
   function outcomeLabel(o: RoundOutcome): string {
-    if (o === 'converted') return 'Converted!';
-    if (o === 'blundered') return 'So close. Have another go.';
+    if (o === 'converted') return 'Converted';
+    if (o === 'blundered') return 'Win lost';
     if (o === 'mated') return 'Checkmated';
-    return 'Time’s up. Nice effort.';
+    return 'Time’s up';
   }
 
   // Shorter labels for the results table rows.
   function outcomeShort(o: RoundOutcome): string {
     if (o === 'converted') return 'Converted';
-    if (o === 'blundered') return 'So close';
+    if (o === 'blundered') return 'Win lost';
     if (o === 'mated') return 'Checkmated';
     return 'Time’s up';
   }
@@ -1350,30 +1342,6 @@
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
-        {#if roundReady && phase === 'round-end'}
-          <div class="ci-tag-row">
-            <div class="ci-type-tag" title={roundStartCp !== null ? "Your starting advantage, in pawns, by the engine's count" : currentConfig?.label ?? ''}>
-              {#if roundStartCp !== null}
-                {#if phase === 'round-end' && analysisMode}
-                  <!-- The live eval bar next to the board tracks whatever
-                       position you've navigated/played to in the analysis
-                       sandbox — a different number from this one on
-                       purpose. Unlabeled, "+4.4" here and "+2.5" on the bar
-                       reads as a bug (an inconsistent eval) rather than
-                       what it is: the round's starting advantage vs the
-                       current line's eval. -->
-                  Started at {formatStartedEval(roundStartCp * povSign, roundStartMateInN === null ? null : roundStartMateInN * povSign)}
-                {:else if Math.abs(roundStartCp) >= SENTINEL_CP_FLOOR}
-                  {roundStartCp * povSign > 0 ? 'Forced mate on the board' : 'Getting mated'}
-                {:else}
-                  Advantage {formatEvalBarCp(roundStartCp * povSign)}
-                {/if}
-              {:else}
-                {currentConfig?.label ?? "You're winning"}
-              {/if}
-            </div>
-          </div>
-        {/if}
 
         {#if phase === 'playing'}
           <div class="ci-clock-hero">
@@ -1419,7 +1387,6 @@
                 </span>
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
-              <p class="ci-analysis-hint">Move either side to test another line.</p>
             </div>
           {/if}
           {#if retrying}
@@ -1427,8 +1394,6 @@
           {:else if !retrying}
             {#if roundOutcome === 'converted'}
               <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
-            {:else}
-              <p class="ci-round-note">Points come from converted rounds. You’ll get the next one.</p>
             {/if}
           {/if}
           {#if roundOutcome === 'blundered' && slipFen && timeRemainingSecs > 0}
@@ -1511,8 +1476,6 @@
   @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
 
-  .ci-tag-row { display: flex; align-items: center; justify-content: space-between; gap: 10px;padding:10px 11px;border:1px solid #39352f;border-radius:10px;background:rgba(10,10,9,.2); }
-  .ci-type-tag { display: inline-block; padding: 4px 10px; border-radius: 20px; background: rgba(251,146,60,0.12); border: 1px solid rgba(251,146,60,0.3); color: #fb923c; font-size: 0.75rem; font-weight: 800; width: fit-content; font-variant-numeric: tabular-nums; }
 
   /* The clock is the thing that actually ends the round unexpectedly, and
      it used to be a small "33s" tucked next to the move counter — easy to
@@ -1550,7 +1513,6 @@
   .ci-seq-btn:disabled { opacity: 0.3; cursor: default; }
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
-  .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
 
   .ci-round-note { text-align: center; font-size: 0.8rem; color: #9a978f; margin: 8px 0 0; }
   .ci-secondary { margin-top: 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid #fb923c66; background: none; color: #fdba74; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
@@ -1626,14 +1588,12 @@
       overflow-y: hidden;
     }
     .round-end-panel .panel-top { display: none; }
-    .round-end-panel .ci-type-tag { padding: 2px 7px; font-size: 0.66rem; }
     .round-end-panel .ci-outcome { font-size: 1.08rem; line-height: 1.1; }
     .round-end-panel .ci-slip { font-size: 0.72rem; line-height: 1.25; margin: 1px 0; }
     .round-end-panel .ci-seq-controls { gap: 3px; margin-top: 1px; }
     .round-end-panel .ci-seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .round-end-panel .ci-seq-btn { width: 25px; height: 25px; }
     .round-end-panel .ci-seq-label { min-width: 0; flex: 1; font-size: 0.72rem; }
-    .round-end-panel .ci-analysis-hint { display: none; }
     .round-end-panel .ci-round-score { font-size: 1.3rem; line-height: 1; margin-top: 1px; }
     .round-end-panel .ci-spacer { display: none; }
     .round-end-panel .ci-primary { padding: 8px 12px; font-size: 0.82rem; }
@@ -1667,13 +1627,12 @@
       grid-template-rows: auto auto;
       border-radius: 0 0 12px 12px;
     }
+    /* One fixed panel height while playing and at the round's end: the panel sits
+       above the board, so a height change moved the board. Longer content scrolls. */
     .arena-panel,
     .arena-panel.round-end-panel {
       width: 100%;
-      height: auto;
-      max-height: none;
-      min-height: 0;
-      overflow: visible;
+      height: clamp(200px, 30svh, 250px); max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none;
     }
     .arena-board-container {
       width: 100%;

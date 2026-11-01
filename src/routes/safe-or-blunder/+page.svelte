@@ -625,9 +625,8 @@
     // No usable line → treat the correct call as complete and score it.
     if (!refutationLine.length) { scoreSolve(); phase = 'result'; isSuccess = true; logRun('correct'); return; }
 
-    const refutingSide = blunderSide === 'white' ? 'black' : 'white';
-    currentOrientation = refutingSide;
-    engine.setOrientation(refutingSide);
+    // The board keeps the drill's orientation: flipping it 180° to play the
+    // refutation was disorienting, worst of all on a phone.
     engine.setAutoArrowsAndSquares([], []);
     engine.enableUserMoves();
     phase = 'refutation';
@@ -2015,16 +2014,21 @@
       overflow-y: auto;
     }
     .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    /* One fixed panel height in every phase (question, refutation, result,
+       review): the panel sits above the board, so a height change between
+       phases moved the board up and down. Longer content scrolls inside. */
     .arena-panel,
     .arena-panel.question-phase,
     .arena-panel.refutation-phase,
     .arena-panel.result-phase,
     .arena-panel.reviewing-phase {
       width: 100%;
-      height: auto;
+      height: clamp(210px, 30svh, 250px);
       max-height: none;
       min-height: 0;
-      overflow: visible;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      overflow-anchor: none;
     }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; }
     .board-wrapper { padding: 6px; }

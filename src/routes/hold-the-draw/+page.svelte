@@ -843,9 +843,9 @@
   }
 
   function outcomeLabel(o: HoldOutcome): string {
-    if (o === 'held') return 'Held the draw!';
-    if (o === 'cracked') return 'Draw slipped';
-    return 'Held to the move cap';
+    if (o === 'held') return 'Held';
+    if (o === 'cracked') return 'Draw lost';
+    return 'Held';
   }
 
   function retryLoad() { location.reload(); }
@@ -962,7 +962,6 @@
                 </span>
                 <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
               </div>
-              <p class="ci-analysis-hint">Bad moves show Stockfish's top move with a green arrow. Move either side to test another line.</p>
             </div>
           {/if}
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
@@ -1052,7 +1051,6 @@
   .ci-seq-btn:disabled { opacity: 0.3; cursor: default; }
   .ci-seq-label { font-size: 0.8rem; color: #888; min-width: 160px; text-align: center; white-space: nowrap; }
   .ci-seq-label strong { color: #ddd; }
-  .ci-analysis-hint { font-size: 0.76rem; color: #7a776f; text-align: center; margin: 0; }
 
   .ci-round-score { text-align: center; font-size: 2rem; font-weight: 900; color: #60a5fa; margin-top: 8px; }
   .ci-round-score span { font-size: 0.9rem; color: #9a978f; }
@@ -1123,7 +1121,6 @@
     .round-end-panel .ci-seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .round-end-panel .ci-seq-btn { width: 25px; height: 25px; }
     .round-end-panel .ci-seq-label { min-width: 0; flex: 1; font-size: 0.72rem; }
-    .round-end-panel .ci-analysis-hint { display: none; }
     .round-end-panel .ci-round-score { font-size: 1.3rem; line-height: 1; margin-top: 1px; }
     .round-end-panel .ci-spacer { display: none; }
     .round-end-panel .ci-primary { padding: 8px 12px; font-size: 0.82rem; }
@@ -1147,8 +1144,10 @@
       overflow-y: auto;
     }
     .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    /* One fixed panel height while playing and at the round's end: the panel sits
+       above the board, so a height change moved the board. Longer content scrolls. */
     .arena-panel,
-    .arena-panel.round-end-panel { width: 100%; height: auto; max-height: none; min-height: 0; overflow: visible; }
+    .arena-panel.round-end-panel { width: 100%; height: clamp(200px, 30svh, 250px); max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; }
     .arena-panel:not(.round-end-panel) .ci-clock-hero { flex: none; gap: 5px; padding: 3px 0; }
     .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 20px; height: 20px; }

@@ -826,8 +826,8 @@
 
   function outcomeLabel(o: RoundOutcome): string {
     if (o === 'mated') return 'Checkmate!';
-    if (o === 'capped') return 'Too slow';
-    if (o === 'drawn') return 'Blundered — no mate left';
+    if (o === 'capped') return 'Out of time';
+    if (o === 'drawn') return 'No mate left';
     return 'Stalemate';
   }
 
@@ -960,15 +960,7 @@
         <div class="mr-outcome" class:good={roundOutcome === 'mated'} class:bad={roundOutcome !== 'mated'}>
           {outcomeLabel(roundOutcome!)}
         </div>
-        <div class="mr-reveal-detail">
-          <div class="mr-rd-row"><span>Type</span><strong>{currentConfig.label}</strong></div>
-          {#if currentDefenderPiece}
-            <div class="mr-rd-row"><span>Defender</span><strong>{DEFENDER_PIECE_LABEL[currentDefenderPiece]}</strong></div>
-          {/if}
-          <div class="mr-rd-row"><span>Time</span><strong>{(elapsedMs / 1000).toFixed(1)}s</strong></div>
-          <div class="mr-rd-row"><span>Moves</span><strong>{moveCount}</strong></div>
-        </div>
-        <div class="mr-round-score">+{lastRoundScore} <span>pts</span></div>
+        {#if roundOutcome === 'mated'}<div class="mr-round-score">+{lastRoundScore} <span>pts</span></div>{/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={nextRound}>
           {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
@@ -996,7 +988,6 @@
           </span>
           <button class="mr-seq-btn" on:click={() => loadAnalysisPosition(analysisIndex + 1)} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
         </div>
-        <p class="mr-analysis-hint">Move either side to test another line.</p>
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={closeReview}>Back to results</button>
       {/if}
@@ -1099,7 +1090,6 @@
     font-size: 0.85rem; color: #9a978f; border-bottom: 1px solid #1c1b18;
   }
   .mr-rd-row:last-child { border-bottom: none; }
-  .mr-rd-row strong { color: #e8e6df; font-weight: 800; }
   .mr-round-score {
     text-align: center; font-size: 2rem; font-weight: 900; color: #fb7185;
     text-shadow: 0 0 18px rgba(251, 113, 133, 0.35);
@@ -1224,7 +1214,6 @@
       padding: 4px 8px;
     }
     .round-end-panel .mr-rd-row { padding: 2px 0; border: none; font-size: 0.72rem; gap: 5px; }
-    .round-end-panel .mr-rd-row strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .round-end-panel .mr-round-score { font-size: 1.3rem; line-height: 1; }
     .round-end-panel .mr-spacer { display: none; }
     .round-end-panel .mr-primary { padding: 8px 12px; font-size: 0.82rem; }
@@ -1252,8 +1241,10 @@
       overflow-y: auto;
     }
     .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
+    /* One fixed panel height while playing and at the round's end: the panel sits
+       above the board, so a height change moved the board. Longer content scrolls. */
     .arena-panel,
-    .arena-panel.round-end-panel { width: 100%; height: auto; max-height: none; min-height: 0; overflow: visible; }
+    .arena-panel.round-end-panel { width: 100%; height: clamp(200px, 30svh, 250px); max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; }
     .arena-panel:not(.round-end-panel) .mr-clock { flex: none; margin: 2px 0; gap: 4px; padding: 4px 0; }
     .arena-panel:not(.round-end-panel) .mr-timer { margin: 0; font-size: 2.55rem; }
