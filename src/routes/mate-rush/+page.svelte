@@ -22,7 +22,6 @@
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
-  import RunHud from '$lib/components/RunHud.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -33,6 +32,7 @@
   import {
     ENDGAME_CONFIGS,
     buildLevelPlan,
+    roundTimeLimitSecs,
     generateEndgamePosition,
     computeRoundScore,
     type EndgameType,
@@ -157,6 +157,9 @@
     // Don't destroy the shared worker — it's reused by other routes and
     // stays warm across navigation.
   });
+
+  $: roundLimitMs = currentType ? roundTimeLimitSecs(currentType, currentDefenderPiece) * 1000 : Infinity;
+  $: remainingSecs = Math.max(0, (roundLimitMs - elapsedMs) / 1000);
 
   function clearLiveTimer() {
     if (liveTimer) clearInterval(liveTimer);
@@ -291,7 +294,7 @@
     // A moment to read the position before the clock moves.
     roundStartMs = Date.now() + READ_GRACE_MS;
     elapsedMs = 0;
-    liveTimer = setInterval(() => { elapsedMs = Math.max(0, Date.now() - roundStartMs); }, 100);
+    liveTimer = setInterval(tickClock, 100);
   }
 
   function sanFor(fen: string, from: string, to: string): string {
@@ -344,7 +347,13 @@
   function resumeClockAfterBotThink() {
     roundStartMs += Date.now() - botThinkStartMs;
     elapsedMs = Math.max(0, Date.now() - roundStartMs);
-    liveTimer = setInterval(() => { elapsedMs = Math.max(0, Date.now() - roundStartMs); }, 100);
+    liveTimer = setInterval(tickClock, 100);
+  }
+
+  /** The round's clock counts down: out of time is a lost round. */
+  function tickClock() {
+    elapsedMs = Math.max(0, Date.now() - roundStartMs);
+    if (phase === 'playing' && !boardLocked && elapsedMs >= roundLimitMs) finishRound('capped');
   }
 
   // Tablebase categories are always from the side-to-move's point of view.
@@ -830,7 +839,7 @@
 
 <svelte:head>
   <title>Mate Rush — ConvertChess</title>
-  <meta name="description" content="Force mate against a random defending king before the clock runs out. Ten rounds, one shot each." />
+  <meta name="description" content="Force mate against a defending king before the clock runs out. Five rounds a level, one shot each." />
   <meta property="og:title" content="Mate Rush — ConvertChess" />
   <meta property="og:description" content="Force mate against a random defending king before the clock runs out." />
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
@@ -930,22 +939,19 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">Mate Rush</span>
+        <!-- Just where you are: the level, and the round. -->
+        <span class="header-label">{phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Mate Rush'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="mr-round-tag">Round {roundIdx + 1} / {ROUNDS} · Level {ladderLabel(ladderLevel)}</span>
+          <span class="mr-round-tag">Round {roundIdx + 1} of {ROUNDS}</span>
         {:else if phase === 'review' && reviewIdx !== null}
           <span class="mr-round-tag">Reviewing round {reviewIdx + 1}</span>
         {/if}
       </div>
 
-      {#if phase === 'playing' || phase === 'round-end'}
-        <div class="mr-run-card"><RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={mrGame.accent} /></div>
-      {/if}
-
       {#if phase === 'lobby'}
         <p class="mr-intro">
-          Checkmate the king as fast as you can. Ten rounds; from round 6 it
-          has a piece to defend with.
+          Checkmate the king before the clock runs out. Five rounds; higher
+          levels give it a piece to defend with.
         </p>
         {#if !(autoStartTried && !startingRun)}
           <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
@@ -960,15 +966,9 @@
         {#if !engineReady}<p class="engine-note" role="status">Usually takes 3–5 seconds the first time.</p>{/if}
 
       {:else if phase === 'playing' && currentConfig}
-        <div class="mr-meta">
-          <span class="mr-chip">{currentConfig.label}</span>
-          {#if currentDefenderPiece}
-            <span class="mr-chip mr-chip-defender">+ defending {DEFENDER_PIECE_LABEL[currentDefenderPiece]}</span>
-          {/if}
-        </div>
+        <p class="mr-goal">Mate the king{currentDefenderPiece ? ` (it has a ${DEFENDER_PIECE_LABEL[currentDefenderPiece]})` : ''}</p>
         <div class="mr-clock">
-          <div class="mr-timer">{(elapsedMs / 1000).toFixed(1)}s</div>
-          <div class="mr-moves">Move {moveCount} / {currentConfig.moveCap}</div>
+          <div class="mr-timer" class:low={remainingSecs <= 10}>{remainingSecs.toFixed(1)}s</div>
           <!-- Always rendered so the clock doesn't shift each bot move. -->
           <div class="mr-thinking" class:hidden={!boardLocked}>{awaitingOpeningMove ? 'Opponent moves first…' : 'Opponent thinking…'}</div>
         </div>
@@ -1281,4 +1281,6 @@
     .page-container { min-height: calc(100dvh - 48px); }
   }
   .engine-note { margin: 8px 0 0; color: #8f8b84; font-size: .8rem; text-align: center; }
+  .mr-goal { margin: 4px 0 0; color: #d8d5ce; font-size: 1.05rem; font-weight: 800; }
+  .mr-timer.low { color: #ef4444; }
 </style>

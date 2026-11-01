@@ -15,7 +15,7 @@
   import { popScore } from '$lib/juice';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
-  import { ladderHref, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
+  import { CLEAR_RULES, ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import type { GameDef } from '$lib/data/skills';
   import type { Drill } from '$lib/types';
@@ -706,42 +706,18 @@
           ← Back to Results
         </button>
       {:else}
-        <div class="panel-top"><span class="header-label">{game?.name ?? 'Countdown'}</span></div>
-        <!-- Timer — the heartbeat of the mode, given panel prominence -->
+        <!-- Just where you are: the level, the clock, and how many are solved. -->
+        <div class="panel-top"><span class="header-label">{ladderLevel ? `Level ${ladderLabel(ladderLevel)}` : game?.name ?? 'Countdown'}</span></div>
         <div class="time-block" class:critical={timerCritical} class:urgent={timerUrgent}>
-          <div class="time-label">TIME LEFT</div>
           <div class="time-val" style="color: {timerColor};">{timeLeft}<span class="time-unit">s</span></div>
           {#if showPenaltyPopup}
             <div class="penalty-popup">−3s {penaltySource === 'hint' ? '(hint)' : ''}</div>
           {/if}
         </div>
-        <div class="timer-bar-wrap" class:bar-critical={timerCritical}>
-          <div class="timer-bar" style="width: {timerPct}%; background: {timerColor};"></div>
+        <div class="stat-block" class:bounce={scoreBounce}>
+          <div class="stat-value green">{score}{#if ladderLevel}<span class="solved-goal"> of {CLEAR_RULES.countdown.need}</span>{/if}</div>
+          <div class="stat-label">solved</div>
         </div>
-
-        <div class="hud-grid">
-          <div class="stat-block" class:bounce={scoreBounce}>
-            <div class="stat-label">SOLVED</div>
-            <div class="stat-value green">{score}</div>
-          </div>
-          <div class="stat-block">
-            <div class="stat-label">STREAK</div>
-            <div class="stat-value">{currentStreak}{#if currentStreak >= 3}<svg class="icon-flame" width="18" height="18" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C8 4.5 11 6 9.5 9.5C8.8 11.3 7 12 6.2 10.5C5.4 9 6.5 7 4.5 5.5C4.5 8 3 9.5 3 11C3 13.2 5.3 14.5 8 14.5C10.7 14.5 13 13 13 11C13 7.5 9 5.5 8 1.5Z" fill="#f97316"/></svg>{/if}</div>
-          </div>
-        </div>
-
-        <div class="stat-block">
-          <div class="stat-label">BEST</div>
-          <div class="stat-value pb-val">{personalBest ?? '—'}</div>
-        </div>
-
-        {#if recentResults.some(r => r === 'correct')}
-          <div class="recent-results">
-            {#each recentResults.filter(r => r === 'correct') as _result, i}
-              <div class="result-dot dot-correct" class:dot-latest={i === recentResults.filter(r => r === 'correct').length - 1}></div>
-            {/each}
-          </div>
-        {/if}
 
         <div class="panel-action-row" style="margin-top: auto;">
           {#if hasWrongedCurrentPuzzle}
@@ -911,13 +887,11 @@
     position: relative;
     transition: border-color 0.2s, background 0.2s;
   }
-  .time-label { font-size: 0.65rem; font-weight: 800; color: #9ca3af; letter-spacing: 1.5px; margin-bottom: 6px; }
   .time-val { font-size:4.4rem;font-weight:950;line-height:.9;letter-spacing:-.06em;font-variant-numeric:tabular-nums;transition:color .2s; }
   .time-unit { font-size: 1.1rem; font-weight: 800; margin-left: 2px; opacity: 0.7; }
   .time-block.urgent .time-val { animation: pulse 0.8s infinite ease-in-out; }
   .time-block.critical { border-color: rgba(239, 68, 68, 0.5); background: rgba(239, 68, 68, 0.06); }
 
-  .hud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .stat-block {
     background:rgba(8,10,8,.22);
@@ -947,7 +921,6 @@
     gap: 5px;
   }
 
-  .pb-val { color: #44cc44; }
 
   /* ── Board area ──────────────────────────────────────────────────── */
   @keyframes pulse {
@@ -977,28 +950,13 @@
   }
 
   /* Timer bar */
-  .timer-bar-wrap {
-    width: 100%;
-    height: 10px;
-    background: #2a2928;
-    border-radius: 5px;
-    overflow: hidden;
-  }
 
-  .timer-bar-wrap.bar-critical .timer-bar {
-    animation: barPulse 0.8s ease-in-out infinite;
-  }
 
   @keyframes barPulse {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0.6; }
   }
 
-  .timer-bar {
-    height: 100%;
-    border-radius: 5px;
-    transition: width 1s linear, background 0.5s;
-  }
 
   /* Board — fills the 85vh container like Safe or Blunder */
   .board-square {
@@ -1058,12 +1016,6 @@
     50%       { transform: scale(1.2); opacity: 0.4; }
   }
 
-  .recent-results {
-    display: flex;
-    gap: 5px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
 
   .hint-btn {
     background: rgba(249, 115, 22, 0.14);
@@ -1113,22 +1065,8 @@
     100% { opacity: 0; transform: translateX(-50%) translateY(-50px) scale(1); }
   }
 
-  .result-dot {
-    width: 22px;
-    height: 8px;
-    border-radius: 4px;
-    transition: all 0.2s;
-    flex-shrink: 0;
-  }
 
-  .dot-correct {
-    background: #44cc44;
-    box-shadow: 0 0 8px rgba(68, 204, 68, 0.7);
-  }
 
-  .dot-latest {
-    animation: dotPop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.4);
-  }
 
   @keyframes dotPop {
     0%   { transform: scale(0.4); opacity: 0.4; }
@@ -1171,12 +1109,6 @@
 
 
   /* Neon SVG icons */
-  .icon-flame {
-    display: inline-block;
-    vertical-align: middle;
-    margin-left: 2px;
-    filter: drop-shadow(0 0 5px #f97316);
-  }
 
   .icon-hint {
     display: inline-block;
@@ -1427,14 +1359,10 @@
     }
     .arena-panel:not(.review-panel) { padding: 9px 10px; gap: 6px; }
     .arena-panel:not(.review-panel) .time-block { padding: 8px 12px; }
-    .arena-panel:not(.review-panel) .time-label { margin-bottom: 3px; }
     .arena-panel:not(.review-panel) .time-val { font-size: 2.25rem; }
-    .arena-panel:not(.review-panel) .timer-bar-wrap { height: 6px; }
-    .arena-panel:not(.review-panel) .hud-grid { gap: 6px; }
     .arena-panel:not(.review-panel) .stat-block { padding: 7px 10px; }
     .arena-panel:not(.review-panel) .stat-value { font-size: 1.2rem; }
     .arena-panel:not(.review-panel) .stat-label { font-size: 0.56rem; margin-bottom: 2px; }
-    .arena-panel:not(.review-panel) .recent-results { display: none; }
     .arena-panel:not(.review-panel) .panel-action-row { gap: 5px; }
     .arena-panel:not(.review-panel) .hint-btn-panel,
     .arena-panel:not(.review-panel) .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
@@ -1494,10 +1422,10 @@
     .arena-panel:not(.review-panel) .time-block { padding: 7px 10px; }
     .arena-panel:not(.review-panel) .time-val { font-size: 2.35rem; }
     .arena-panel:not(.review-panel) .stat-block { padding: 6px 8px; }
-    .arena-panel:not(.review-panel) .recent-results { display: none; }
   }
 
   @media (max-width: 640px) {
     .countdown-container { min-height: calc(100dvh - 56px); }
   }
+  .solved-goal { color: #77736c; font-size: .55em; font-weight: 800; }
 </style>

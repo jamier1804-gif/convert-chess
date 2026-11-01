@@ -62,11 +62,12 @@
   <p class="desc">{game.description}</p>
 
   {#if ladder}
-    <span class="format ladder-line">
-      <span class="pips" aria-hidden="true">
-        {#each LADDER_LEVELS as level}<i class:done={ladder.cleared.includes(level)} class:next={!allCleared && level === ladder.current}></i>{/each}
-      </span>
-      {allCleared ? 'Every level cleared' : `${ladder.cleared.length} of ${LADDER_LEVELS.length} levels · ${ladderLabel(ladder.current)} next`}
+    <!-- The six levels written out: ticked when cleared, outlined where you are, dashed for Premium. -->
+    <span class="format levels" aria-label={allCleared ? 'Every level cleared' : `Level ${ladderLabel(ladder.current)} is next; ${ladder.cleared.length} of ${LADDER_LEVELS.length} cleared`}>
+      {#each LADDER_LEVELS as level}
+        {@const done = ladder.cleared.includes(level)}
+        <i class:done class:here={!allCleared && level === ladder.current} class:locked={!done && requiresPremium(level) && !$isPremium}>{done ? '✓ ' : ''}{ladderLabel(level)}</i>
+      {/each}
     </span>
   {:else}
     <span class="format">{game.format}</span>
@@ -225,11 +226,11 @@
     text-transform: uppercase;
   }
 
-  .ladder-line { align-items: center; gap: 8px; color: #b9b5ad; letter-spacing: .02em; }
-  .pips { display: inline-flex; gap: 3px; }
-  .pips i { width: 14px; height: 5px; border-radius: 3px; background: #34322c; }
-  .pips i.done { background: var(--accent-text); }
-  .pips i.next { background: transparent; box-shadow: inset 0 0 0 1px var(--accent-text); }
+  .levels { display: flex; flex-wrap: wrap; gap: 3px; text-transform: none; letter-spacing: 0; }
+  .levels i { padding: 3px 5px; border: 1px solid #34322c; border-radius: 6px; color: #77736c; font-style: normal; font-size: .68rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .levels i.done { border-color: color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
+  .levels i.here { border-color: var(--accent-text); color: #f5f3ee; }
+  .levels i.locked { border-style: dashed; opacity: .5; }
 
   .play {
     display: inline-flex;

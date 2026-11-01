@@ -23,7 +23,6 @@
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import { feelAfterRound, freshFeel, playFeel, type FeelState } from '$lib/arcadeFeel';
-  import RunHud from '$lib/components/RunHud.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
@@ -914,9 +913,10 @@
 
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
-        <span class="header-label">Hold the Draw</span>
+        <!-- Just where you are: the level, and the round. -->
+        <span class="header-label">{phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} / {ROUNDS} · Level {ladderLabel(ladderLevel)}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
+          <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
         {/if}
       </div>
 
@@ -930,13 +930,6 @@
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
-        <div class="ci-run-card"><RunHud score={totalScore} combo={feel.combo} {bestAtStart} accent={htdGame.accent} /></div>
-        {#if roundReady}
-          <div class="ci-tag-row">
-            <span class="ci-move-count">Survived {moveCount} / {currentMoveCap}</span>
-          </div>
-        {/if}
-
         {#if phase === 'playing'}
           <div class="ci-clock-hero">
             <svg class="ci-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -944,9 +937,6 @@
             </svg>
             <div class="ci-clock-time">{movesToGo}</div>
             <div class="ci-clock-label">{movesToGo === 1 ? 'move' : 'moves'} to survive</div>
-            <div class="ci-clock-track">
-              <div class="ci-clock-fill" style="width: {survivedPct}%"></div>
-            </div>
             {#if boardLocked}
               <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Maia is pressing…'}</div>
             {/if}
@@ -1060,15 +1050,10 @@
   @media (prefers-reduced-motion: reduce) { .board-loading-dot { animation: none; } }
   .ci-intro { font-size: 0.88rem; color: #b4b4bd; line-height: 1.5; }
 
-  .ci-run-card{padding:2px 13px 10px;border:1px solid #343941;border-radius:11px;background:rgba(8,10,13,.25)}
-  .ci-tag-row { display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border:1px solid #343941;border-radius:10px;background:rgba(8,10,13,.2); }
-  .ci-move-count { font-size: 0.8rem; color: #9a978f; }
 
   .ci-clock-hero { flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0; }
   .ci-clock-icon { width:36px;height:36px;color:#53677f;filter:drop-shadow(0 0 14px rgba(96,165,250,.16)); }
   .ci-clock-time { font-size:5.4rem;font-weight:950;color:#f0f3f7;font-variant-numeric:tabular-nums;line-height:.9;letter-spacing:-.06em; }
-  .ci-clock-track { width: 78%; height: 8px; border-radius: 999px; background: #1e1e1c; overflow: hidden; flex-shrink: 0; }
-  .ci-clock-fill { height: 100%; width: 100%; border-radius: 999px; background: #60a5fa; transition: width 0.2s linear, background 0.2s; }
   .ci-clock-label { margin-top: -8px; color: #9a978f; font-size: 0.9rem; font-weight: 700; }
   .ci-thinking { font-size: 0.85rem; color: #888; font-style: italic; }
 
@@ -1144,14 +1129,12 @@
     .arena-panel:not(.round-end-panel) .ci-clock-hero { gap: 8px; }
     .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 32px; height: 32px; }
     .arena-panel:not(.round-end-panel) .ci-clock-time { font-size: 3.2rem; }
-    .arena-panel:not(.round-end-panel) .ci-clock-track { height: 6px; }
     .arena-panel.round-end-panel {
       padding: 9px 12px;
       gap: 5px;
       overflow-y: hidden;
     }
     .round-end-panel .panel-top { display: none; }
-    .round-end-panel .ci-move-count { font-size: 0.68rem; }
     .round-end-panel .ci-outcome { font-size: 1.08rem; line-height: 1.1; }
     .round-end-panel .ci-slip { font-size: 0.72rem; line-height: 1.25; margin: 1px 0; }
     .round-end-panel .ci-seq-controls { gap: 3px; margin-top: 1px; }
@@ -1189,7 +1172,6 @@
     .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 20px; height: 20px; }
     .arena-panel:not(.round-end-panel) .ci-clock-time { font-size: 2.8rem; }
     .arena-panel:not(.round-end-panel) .ci-clock-label { margin-top: -2px; font-size: .72rem; }
-    .arena-panel:not(.round-end-panel) .ci-clock-track { width: 100%; height: 5px; }
   }
 
   @media (max-width: 640px) {

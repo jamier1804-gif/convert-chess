@@ -306,6 +306,15 @@ export function generateEndgamePosition(
   return { fen: FALLBACK_FENS[type], playerColor: 'white' };
 }
 
+/**
+ * Seconds a round's clock counts down from: three times par, and half a
+ * minute more when the king has a piece to defend with. Run out and the
+ * round is lost.
+ */
+export function roundTimeLimitSecs(type: EndgameType, defenderPiece: DefenderPiece | null): number {
+  return ENDGAME_CONFIGS[type].parTimeSecs * 3 + (defenderPiece ? 30 : 0);
+}
+
 export function computeRoundScore(
   config: EndgameConfig,
   outcome: RoundOutcome,

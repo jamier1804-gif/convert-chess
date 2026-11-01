@@ -482,7 +482,6 @@
 
 {#if resultReviewIndex !== null && resultExamId}
   <div class="correction-overlay">
-    <button type="button" class="correction-back" on:click={closeResultReview}>← Back to all results</button>
     <SessionPlayer
       sessionId={resultExamId}
       bind:positions={resultReviewPositions}
@@ -580,8 +579,6 @@
 <style>
   :global(body){background:#090a08}
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .correction-back{display:block;margin:0 auto 14px;padding:9px 13px;border:1px solid #343630;border-radius:10px;background:#171814;color:#c7c9c2;font:inherit;font-size:.8rem;font-weight:800;cursor:pointer}
-  .correction-back:hover{border-color:#55594f;color:#fff}
   .hero-sub{max-width:680px;margin:12px 0 0;color:#aaa9a2;font-size:.94rem;line-height:1.6;text-wrap:balance}
   .journey{position:relative;isolation:isolate;width:min(1320px,calc(100% - 48px));margin:0 auto;padding:34px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .journey::before{content:'';position:absolute;z-index:-1;top:-150px;left:50%;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(68,204,68,.095),rgba(68,204,68,.025) 38%,transparent 70%);pointer-events:none}

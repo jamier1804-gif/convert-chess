@@ -28,7 +28,6 @@
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { celebratePersonalBest } from '$lib/confetti';
-  import { bestLine } from '$lib/arcadeFeel';
   import { checkRankUpAndNotify } from '$lib/utils/rankUp';
   import { popScore } from '$lib/juice';
   import '$lib/styles/theme.css';
@@ -99,7 +98,6 @@
   let streak = 0;
   let correctCount = 0;
   let totalCount = 0;
-  $: solveRate = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
 
   // Per-run log → end-of-run review screen.
   type RunOutcome = SobOutcome;
@@ -203,8 +201,6 @@
 
   // Combo multiplier grows every 3 correct in a row (x1 → x5).
   $: comboMult = comboMultiplier(streak);
-  // bestRunScore only changes when a run ends, so it is steady to chase mid-run.
-  $: chase = bestLine(runScore, bestRunScore);
 
   // A moment to read the position before the clock moves.
   const READ_GRACE_MS = 1000;
@@ -1199,28 +1195,14 @@
       class:reviewing-phase={reviewing}
     >
       <div class="panel-top">
-        <span class="header-label">Safe or Blunder?{#if !isOnboarding && started} · Level {ladderLabel(ladderLevel)}{/if}</span>
+        <!-- Just where you are: the level, and the position. -->
+        <span class="header-label">{!isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
+        {#if started && !runOver && !reviewing}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
         {#if started && !runOver && !loading && !loadError}
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
       </div>
 
-      {#if !reviewing}
-      <div class="run-hud">
-        <div class="hud-cell">
-          <span class="hud-val hud-score">{runScore}</span>
-          <span class="hud-lbl">{isOnboarding ? 'score' : chase.text}</span>
-        </div>
-        <div class="hud-cell">
-          <span class="hud-val">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)}/{isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>
-          <span class="hud-lbl">position</span>
-        </div>
-        <div class="hud-cell">
-          <span class="hud-val hud-combo" class:on={comboMult > 1}>{streak}{#if comboMult > 1}<span class="hud-combo-mult"> ×{comboMult}</span>{/if}</span>
-          <span class="hud-lbl">streak</span>
-        </div>
-      </div>
-      {/if}
 
       {#if runOver && reviewing}
         {@const e = runLog[reviewIdx]}
@@ -1389,14 +1371,6 @@
           </button>
         {/if}
 
-        <!-- Stats footer -->
-        <div class="stats-footer">
-          <span class="stats-score">Fully solved: {correctCount}/{totalCount}</span>
-          {#if totalCount > 0}
-            <span class="stats-pct">({solveRate}%) · {runSummary.callsRight} calls right</span>
-          {/if}
-          <span class="stats-progress">Best {bestRunScore}</span>
-        </div>
       {/if}
     </div>
   </div>
@@ -1412,6 +1386,7 @@
   /* Center the arena in the space left below the top navbar. */
   .arena-grid { margin: auto; }
 
+  .position-count { margin-left: auto; margin-right: 10px; color: #9a968e; font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   .header-label {
     font-size: 0.68rem;
     font-weight: 800;
@@ -1444,9 +1419,7 @@
   .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
   /* Score, position and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
-  .question-phase .run-hud { order: 1; }
   .question-phase .question-section { order: 2; }
-  .question-phase .stats-footer { order: 3; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
   .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
@@ -1944,23 +1917,8 @@
   }
 
 
-  /* ── Stats footer ───────────────────────────────────────────────── */
   .hud-best { margin-top: 6px; color: #a9a49b; font-size: .76rem; font-weight: 650; text-align: center; }
   .hud-best.tied, .hud-best.beaten { color: #f5c542; font-weight: 850; }
-  .stats-footer {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
-    color: #444;
-    padding-top: 12px;
-    border-top: 1px solid #1e1e1e;
-  }
-
-  .stats-score { color: #555; font-weight: 600; }
-  .stats-pct { color: #444; }
-  .stats-progress { margin-left: auto; color: #3a3a3a; }
 
   /* ── Responsive: stack panel above board ─────────────────────── */
   @media (max-width: 900px) {
@@ -2020,12 +1978,9 @@
     .question-phase .answer-buttons { gap: 6px; margin-top: 0; }
     .question-phase .btn-safe,
     .question-phase .btn-blunder { padding: 9px 12px; font-size: 0.86rem; }
-    .question-phase .run-hud,
-    .refutation-phase .run-hud { padding: 2px 0; gap: 5px; }
-    .question-phase .hud-val,
-    .refutation-phase .hud-val { font-size: 1.12rem; }
-    .question-phase .stats-footer,
-    .refutation-phase .stats-footer { display: none; }
+    
+    
+    
     .refutation-phase .refutation-section { flex: 0; gap: 5px; }
     .refutation-phase .refutation-correct-badge { padding: 4px 8px; font-size: 0.7rem; }
     .refutation-phase .refutation-heading { font-size: 1.05rem; }
@@ -2038,9 +1993,6 @@
     }
     .result-phase > .panel-top,
     .reviewing-phase > .panel-top,
-    .result-phase .stats-footer { display: none; }
-    .result-phase .run-hud { padding: 2px 0; gap: 5px; }
-    .result-phase .hud-val { font-size: 1.12rem; }
     .result-phase .result-card { padding: 6px 9px; gap: 3px; }
     .result-phase .result-title { font-size: 0.82rem; }
     .result-phase .result-refutation { font-size: 0.72rem; }
