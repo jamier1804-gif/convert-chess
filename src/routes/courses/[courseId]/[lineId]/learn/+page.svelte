@@ -22,7 +22,7 @@
   import { isPremium } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { fetchServerJourney } from '$lib/journey/loader';
-  import { nextPremiumGain, type NextGain } from '$lib/journey/ratingResult';
+  import { isFreeLessonRef, nextPremiumGain, type NextGain } from '$lib/journey/ratingResult';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { lessonLearned, markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
@@ -36,7 +36,7 @@
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
   import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { recordActivity } from '$lib/journey/activity';
-  import { skillForLesson } from '$lib/levels';
+  import { LEVELS, skillForLesson } from '$lib/levels';
   import Icon from '$lib/components/Icon.svelte';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -901,13 +901,22 @@
   // when it's a Premium lesson (loaded once, when the lesson completes).
   let premiumNext: NextGain | null = null;
   let premiumNextLoaded = false;
+  // The Elo gain needs a rating test's misses; most players now start with
+  // lessons and have none, so without one it's the next Premium skill on the
+  // journey (no gain shown). Either way every finished lesson shows the offer.
+  function nextPremiumSkill(): NextGain | null {
+    const skills = LEVELS.flatMap((level) => level.skills);
+    const from = journeySkill ? skills.findIndex((skill) => skill.id === journeySkill?.skill.id) : -1;
+    const next = skills.slice(from + 1).find((skill) => skill.lessons[0] && !isFreeLessonRef(skill.lessons[0].courseId, skill.lessons[0].lessonId));
+    const lesson = next?.lessons[0];
+    return next && lesson ? { skillId: next.id, name: next.name, gain: 0, free: false, href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn` } : null;
+  }
   $: if (phase === 'complete' && !premiumNextLoaded && !$authLoading && !$isPremium) {
     premiumNextLoaded = true;
     void Promise.all([fetchServerJourney(), loadJourneyProfile(!!$currentUser).catch(() => null)]).then(([server, profile]) => {
-      if (server.partial) return;
-      const found = nextPremiumGain({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile?.ratingValue ?? null }, journeySkill ? [journeySkill.skill.id] : []);
-      premiumNext = found && !found.free ? found : null;
-    }).catch(() => {});
+      const found = server.partial ? null : nextPremiumGain({ evidence: server.evidence, exams: server.exams, tests: server.tests, ratingValue: profile?.ratingValue ?? null }, journeySkill ? [journeySkill.skill.id] : []);
+      premiumNext = found && !found.free ? found : nextPremiumSkill();
+    }).catch(() => { premiumNext = nextPremiumSkill(); });
   }
   $: completionCopy = line ? copyOverrides.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
   $: coachText = activeCoachText && step
@@ -1207,7 +1216,7 @@
           <div class="coach-row" role="status">
             <div class="bubble bubble-complete">
               <div class="bubble-text">
-                <p><strong>{nextSkillLessonHref ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.' : 'Boom! You’ve got the technique down. Ready to prove it against Maia?'}</strong></p>
+                <p><strong>{nextSkillLessonHref ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.' : 'Boom! You’ve got the technique down. Ready to prove it against Maia, our human-like AI?'}</strong></p>
               </div>
             </div>
           </div>
@@ -1238,7 +1247,7 @@
           {#if premiumNext}
             <a class="premium-next" href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => { countStep('lesson_end_premium_clicked'); track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain }); }}>
               <span class="premium-next-label">Next for you</span>
-              <span class="premium-next-row"><strong>{premiumNext.name}</strong><span class="premium-next-gain">▲ +{premiumNext.gain}</span></span>
+              <span class="premium-next-row"><strong>{premiumNext.name}</strong>{#if premiumNext.gain > 0}<span class="premium-next-gain">▲ +{premiumNext.gain}</span>{:else}<span class="premium-next-tag">Premium</span>{/if}</span>
               <span class="premium-next-cta">Unlock it · 7 days free →</span>
             </a>
           {/if}
@@ -1794,5 +1803,6 @@
   .premium-next-label { color: #f5c451; font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
   .premium-next-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.05rem; }
   .premium-next-gain { color: #62db84; font-weight: 900; white-space: nowrap; }
+  .premium-next-tag { padding: 2px 8px; border: 1px solid rgba(248,194,74,.45); border-radius: 999px; color: #f8c24a; font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
   .premium-next-cta { color: #62db84; font-weight: 850; }
 </style>
