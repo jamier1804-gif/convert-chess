@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import GameCard from '$lib/components/GameCard.svelte';
+  import DailyCard from '$lib/components/DailyCard.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import { GAMES } from '$lib/data/skills';
   import { modeBest } from '$lib/arcade/modeBest';
@@ -86,6 +87,8 @@
     <p>Every game has six levels, from 1000 to 2000+. Clear a level to unlock the next one.</p>
 
   </header>
+
+  <div class="cc-rise" style="--i: 1"><DailyCard from="arcade" /></div>
 
   <div class="elo cc-rise" style="--i: 1">
     <EndgameProgress compact {estimate} change={eloChange} totals={NO_TOTALS} ready={eloReady} />

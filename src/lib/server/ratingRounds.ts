@@ -31,6 +31,10 @@ const CONVERT = convertRounds as Record<string, { moves: number }>;
 
 export const puzzleFor = (positionId: string): RatingPuzzle | null => PUZZLES[positionId] ?? null;
 
+/** The convert rounds' positions with the learner moves best play needs to finish each (the Daily Endgame deals from these). */
+export const convertPositions = (): { id: string; moves: number }[] =>
+  Object.entries(CONVERT).map(([id, entry]) => ({ id, moves: entry.moves }));
+
 export const goalOf = (row: PracticePositionRow): PracticeGoal =>
   isPracticeThemeId(row.theme) ? goalFor(row.theme, row.expected_result) : row.expected_result;
 

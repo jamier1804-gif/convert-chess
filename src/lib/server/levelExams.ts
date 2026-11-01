@@ -47,7 +47,9 @@ export interface ExamOwner { userId: string | null; guestHash: string | null }
  */
 // `workout` is retired (the daily workout was removed); kept so past
 // sessions still load and count.
-export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating' | 'correction';
+// `daily` is the Daily Endgame (see $lib/dailyEndgame.ts): one position a day,
+// graded like any other but kept out of mastery and the Elo estimate.
+export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating' | 'correction' | 'daily';
 
 export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
 
@@ -440,7 +442,7 @@ export const sessionSize = (exam: Pick<ExamRow, 'kind' | 'positions'>) => exam.k
 
 /** Positions needed to pass: a Mastery Test run has its own (smaller) mark. */
 export const sessionPassMark = (exam: Pick<ExamRow, 'kind' | 'positions'>) =>
-  exam.kind === 'skill' ? masteryPassMark(sessionSize(exam)) : EXAM_PASS_MARK;
+  exam.kind === 'skill' ? masteryPassMark(sessionSize(exam)) : exam.kind === 'daily' ? 1 : EXAM_PASS_MARK;
 
 /** The moves the server has accepted so far in one position. */
 export const lineOf = (exam: Pick<ExamRow, 'lines'>, index: number): string[] => exam.lines?.[String(index)] ?? [];
@@ -638,7 +640,7 @@ export function ratingTests(rows: Pick<ExamRow, 'kind' | 'score' | 'finished_at'
 }
 
 export function examEvidence(rows: Pick<ExamRow, 'kind' | 'positions' | 'results' | 'started_at' | 'finished_at'>[]): SkillEvidence[] {
-  return rows.flatMap((row) => row.kind === 'correction' ? [] : row.positions.flatMap((position, index) => {
+  return rows.flatMap((row) => row.kind === 'correction' || row.kind === 'daily' ? [] : row.positions.flatMap((position, index) => {
     const graded = row.results[String(index)];
     return graded ? [{
       skillId: position.skillId,

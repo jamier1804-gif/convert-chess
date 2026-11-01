@@ -24,6 +24,7 @@
   import { summarizeRatingTest, isFreeLessonRef } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
+  import DailyCard from '$lib/components/DailyCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import type { SkillEvidence } from '$lib/journey/mastery';
@@ -553,6 +554,7 @@
     <div class="elo-test-action cc-rise" style="--i: 2">
       <a class="hero-level-test" href={upNext.href} on:click={() => track('home_start_clicked', { lesson: upNext?.title, guest: !$currentUser })}>Continue: {upNext.title} →</a>
     </div>
+    <div class="cc-rise" style="--i: 3; max-width: 520px; margin: 0 auto"><DailyCard from="home" compact /></div>
   {:else if progressReady && !hasProgress}
     <div class="level-pick cc-rise" style="--i: 2" role="group" aria-labelledby="level-pick-title">
       <p id="level-pick-title">What’s your rating? Start at your level.</p>
