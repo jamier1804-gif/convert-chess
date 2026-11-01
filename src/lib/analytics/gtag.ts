@@ -12,11 +12,60 @@ declare global {
 
 let gtagLoaded = false;
 
-/** Returns true if the user has opted out of analytics via GPC or DNT. */
+const OPT_OUT_KEY = 'cc_ads_optout';
+
+/** The visitor chose "Do not sell or share my info" (see /privacy#your-choices). */
+export function adsOptedOut(): boolean {
+  if (!browser) return false;
+  try { return localStorage.getItem(OPT_OUT_KEY) === '1'; } catch { return false; }
+}
+
+/** Returns true if the user has opted out of analytics via GPC, DNT or the site's own opt-out. */
 function isOptedOut(): boolean {
   if (!browser) return true;
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  return nav.globalPrivacyControl === true || nav.doNotTrack === '1';
+  return nav.globalPrivacyControl === true || nav.doNotTrack === '1' || adsOptedOut();
+}
+
+/**
+ * Where measurement stays cookieless whatever happens: the UK, the EEA and
+ * Switzerland, which need consent first (and there's no banner, see below).
+ * Google picks the most specific default for the visitor's region.
+ */
+const CONSENT_REQUIRED_REGIONS = [
+  'GB', 'IE', 'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IT', 'LV', 'LT',
+  'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'CH',
+];
+
+const DENIED = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' } as const;
+
+/** Remove Google's cookies from this browser (an opt-out, or the old banner's leftovers). */
+function clearGoogleCookies(): void {
+  try {
+    for (const raw of document.cookie.split(';')) {
+      const name = raw.split('=')[0].trim();
+      if (!/^(_ga|_ga_.*|_gid|_gat.*|_gac_.*|_gcl_.*)$/.test(name)) continue;
+      const host = location.hostname.replace(/^www\./, '');
+      for (const domain of ['', location.hostname, `.${host}`]) {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
+      }
+    }
+  } catch {
+    /* optional browser storage */
+  }
+}
+
+/** Record (or undo) "Do not sell or share my info": Google is told at once and its cookies go. */
+export function setAdsOptOut(optOut: boolean): void {
+  if (!browser) return;
+  try {
+    if (optOut) localStorage.setItem(OPT_OUT_KEY, '1');
+    else localStorage.removeItem(OPT_OUT_KEY);
+  } catch { /* storage unavailable: nothing to remember it in */ }
+  if (optOut) {
+    window.gtag?.('consent', 'update', DENIED);
+    clearGoogleCookies();
+  }
 }
 
 /** Load gtag.js once, before any gtag calls. Pass the CSP nonce if available. */
@@ -42,32 +91,21 @@ export function initGtag(nonce?: string): void {
     window.dataLayer?.push(arguments);
   };
 
-  // Cookieless only: the consent banner was removed (31 Oct 2026) because on
-  // phones it covered the board for every ad visitor. Google's tags run in
-  // consent mode with everything denied, so they set no cookies or device
-  // identifiers and only send cookieless pings; nothing ever grants it.
-  window.gtag('consent', 'default', {
-    analytics_storage: 'denied',
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-  });
-  window.gtag('js', new Date());
-
-  // Visitors who accepted the old banner have Google cookies left over: clear them.
-  try {
-    localStorage.removeItem('cc_analytics_consent');
-    for (const raw of document.cookie.split(';')) {
-      const name = raw.split('=')[0].trim();
-      if (!/^(_ga|_ga_.*|_gid|_gat.*|_gac_.*|_gcl_.*)$/.test(name)) continue;
-      const host = location.hostname.replace(/^www\./, '');
-      for (const domain of ['', location.hostname, `.${host}`]) {
-        document.cookie = `${name}=; Max-Age=0; path=/${domain ? `; domain=${domain}` : ''}`;
-      }
-    }
-  } catch {
-    /* optional browser storage */
+  // No consent banner (removed 31 Oct 2026: on phones it covered the board
+  // for every ad visitor). In the UK, EEA and Switzerland Google's tags stay
+  // cookieless, everything denied. Elsewhere (the US, Canada, Australia, New
+  // Zealand) they may set measurement cookies so Google Ads can see which
+  // clicks led to trials; ads are never personalised, and anyone can opt out
+  // (GPC, Do Not Track, or the footer's "Do not sell or share my info").
+  if (isOptedOut()) {
+    window.gtag('consent', 'default', DENIED);
+    clearGoogleCookies();
+  } else {
+    window.gtag('consent', 'default', { ...DENIED, region: CONSENT_REQUIRED_REGIONS });
+    window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'denied' });
   }
+  window.gtag('js', new Date());
+  try { localStorage.removeItem('cc_analytics_consent'); } catch { /* optional browser storage */ }
 
   // Load the gtag script
   const script = document.createElement('script');

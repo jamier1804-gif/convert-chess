@@ -16,6 +16,7 @@
       <a href="/privacy">Privacy Policy</a>
       <a href="/terms">Terms of Service</a>
       <a href="/support">Support</a>
+      <a href="/privacy#your-choices">Do not sell or share my info</a>
     </nav>
     <div class="footer-copy">© {year} ConvertChess. All rights reserved.</div>
   </div>

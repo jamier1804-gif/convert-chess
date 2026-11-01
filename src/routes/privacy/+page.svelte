@@ -3,10 +3,16 @@
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import { aggregateMetricsEnabled, setAggregateMetricsEnabled } from '$lib/analytics';
+  import { adsOptedOut, setAdsOptOut } from '$lib/analytics/gtag';
   import '$lib/styles/theme.css';
 
   let aggregateMetrics = $state(true);
-  onMount(() => { aggregateMetrics = aggregateMetricsEnabled(); });
+  let adsOptOut = $state(false);
+  onMount(() => { aggregateMetrics = aggregateMetricsEnabled(); adsOptOut = adsOptedOut(); });
+  function changeAdsOptOut(optOut: boolean) {
+    setAdsOptOut(optOut);
+    adsOptOut = adsOptedOut();
+  }
   function changeAggregateMetrics(enabled: boolean) {
     setAggregateMetricsEnabled(enabled);
     aggregateMetrics = aggregateMetricsEnabled();
@@ -24,7 +30,7 @@
   <main class="content">
     <header class="page-head">
       <h1>Privacy Policy</h1>
-      <p class="page-sub">Last updated 31 October 2026</p>
+      <p class="page-sub">Last updated 1 November 2026</p>
     </header>
 
     <section class="card">
@@ -78,9 +84,11 @@
         These are needed to provide the features you request or remember your settings.
       </p>
       <p>
-        We load Google Analytics and Google Ads tags in a cookieless mode to measure how many visits lead to sign-ups and trials.
-        They set no cookies and store no identifiers on your device, and they are never used to personalise ads. We don’t send them anything
-        if your browser sends Global Privacy Control or “Do Not Track”.
+        We load Google Analytics and Google Ads tags to measure how many visits lead to sign-ups and trials.
+        In the UK, the EEA and Switzerland they run in a cookieless mode: they set no cookies and store no identifiers on your device.
+        Elsewhere (for example the US, Canada, Australia and New Zealand) they may set Google measurement cookies, so we can see which
+        of our ads led to a sign-up or trial. They are never used to personalise ads. We don’t send them anything if your browser sends
+        Global Privacy Control or “Do Not Track”, or if you opt out below.
       </p>
       <p>
         We retain anonymous daily totals for product actions, page paths and campaign labels. These counters do not use cookies,
@@ -92,13 +100,19 @@
           Turn {aggregateMetrics ? 'off' : 'on'}
         </button>
       </div>
+      <div class="metric-choice" id="your-choices">
+        <p><strong>Do not sell or share my info:</strong> {adsOptOut ? 'Opted out' : 'Not opted out'}. Opting out stops Google measurement on this browser and removes its cookies.</p>
+        <button type="button" onclick={() => changeAdsOptOut(!adsOptOut)}>
+          {adsOptOut ? 'Undo opt-out' : 'Opt out'}
+        </button>
+      </div>
     </section>
 
     <section class=”card”>
       <h2>Who we share it with</h2>
       <ul>
         <li><strong>Supabase</strong> — database, authentication, file storage and account data.</li>
-        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and cookieless Google Analytics and Google Ads measurement of visits, sign-ups and trials.</li>
+        <li><strong>Google</strong> — authentication, only if you choose “Continue with Google”; and Google Analytics and Google Ads measurement of visits, sign-ups and trials (cookieless in the UK, EEA and Switzerland).</li>
         <li><strong>Render and Cloudflare</strong> — application hosting, delivery, security and network logs.</li>
         <li><strong>Lemon Squeezy</strong> — billing and subscription management (merchant of record for Premium payments).</li>
         <li><strong>Resend</strong> — administrative and account emails.</li>
