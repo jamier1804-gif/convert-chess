@@ -11,7 +11,7 @@
   import { track } from '$lib/analytics';
   import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
-  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
   import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
@@ -43,9 +43,12 @@
   // in that window, which flashed the trial CTA at Premium members.
   let tierLoading = $derived(!!$currentUser && !$tierState.loaded);
 
-  // Yearly is the only plan on sale; `variant` stays in the events and the
-  // ?checkout= resume param so existing analytics keep their shape.
-  async function startTrial(variant: 'yearly' = 'yearly', resumed = false) {
+  // Monthly or yearly, paid from day one with a money-back guarantee (no card
+  // trial since 2026-11-02). The funnel step keeps its old name,
+  // trial_cta_clicked, so the counts stay comparable over time.
+  type Plan = 'monthly' | 'yearly';
+  let plan = $state<Plan>('yearly');
+  async function startCheckout(variant: Plan = plan, resumed = false) {
     errorMessage = '';
     if (!resumed) countStep('trial_cta_clicked');
     track(resumed ? 'checkout_resumed_after_auth' : 'trial_cta_clicked', {
@@ -106,7 +109,7 @@
       }
       countStep('checkout_created');
       track('checkout_created', { variant, price_variant: priceVariant });
-      const price = variant === 'yearly' ? 29 : 29; // Same price both ways for now
+      const price = PRICE_DISPLAY[priceVariant][variant].value;
       trackGa('begin_checkout', {
         currency: 'GBP',
         value: price,
@@ -125,10 +128,10 @@
   $effect(() => {
     const pending = page.url.searchParams.get('checkout');
     const user = $currentUser;
-    // An old ?checkout=monthly link resumes as yearly: monthly isn't sold.
     if (!user || hasPremium || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
     resumeStarted = true;
-    void startTrial('yearly', true);
+    plan = pending;
+    void startCheckout(pending, true);
   });
 
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
@@ -140,18 +143,6 @@
     { icon: 'trophy', title: 'Unlimited Arcade', text: 'Every game, no daily cap.' },
     { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
   ]);
-  const perMonth = `£${(Number(price.yearly.amount.replace(/[^0-9.]/g, '')) / 12).toFixed(2)}`;
-
-  // The trial timeline's real dates. Filled in the browser so they're the
-  // visitor's own dates (the server's could be a day off). The reminder is
-  // real: lifecycleEmails.ts emails about a day before the trial ends.
-  let reminderDate = $state('Day 6');
-  let endDate = $state('Day 7');
-  onMount(() => {
-    const day = (offset: number) => new Date(Date.now() + offset * 86_400_000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
-    reminderDate = day(6);
-    endDate = day(7);
-  });
 
   // Just signed up (?from=signup): the free-plan link carries on to where
   // they were going.
@@ -182,7 +173,7 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content="Learn practical chess endgames, and prove them against Maia, a human-like chess AI that fights back. 7 days free." />
+  <meta name="description" content={`Learn practical chess endgames, and prove them against Maia, a human-like chess AI that fights back. From ${price.monthly.amount} a month.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
   <meta property="og:description" content="Learn the endgames that decide games, and prove them against Maia, a human-like chess AI that fights back." />
 </svelte:head>
@@ -202,8 +193,18 @@
       <h1>Stop throwing away <span class="accent">won endgames.</span></h1>
       <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working.</p>
 
-      <p class="price-line"><strong>7 days free</strong>, then {price.yearly.amount}/year <span>(about {perMonth} a month)</span></p>
-      <p class="card-note">No payment today. Card required to start the trial; cancel before it ends to avoid a charge.</p>
+      <div class="plans" role="radiogroup" aria-label="Billing">
+        <button type="button" class="plan" class:chosen={plan === 'yearly'} role="radio" aria-checked={plan === 'yearly'} onclick={() => (plan = 'yearly')}>
+          <span class="plan-name">Yearly <em>{price.yearly.saving}</em></span>
+          <strong>{price.yearly.amount}<small>/year</small></strong>
+          <span class="plan-note">{price.yearly.effective}</span>
+        </button>
+        <button type="button" class="plan" class:chosen={plan === 'monthly'} role="radio" aria-checked={plan === 'monthly'} onclick={() => (plan = 'monthly')}>
+          <span class="plan-name">Monthly</span>
+          <strong>{price.monthly.amount}<small>/month</small></strong>
+          <span class="plan-note">Cancel any time</span>
+        </button>
+      </div>
 
       {#if tierLoading}
         <!-- Tier not resolved yet: say nothing rather than guess wrong. -->
@@ -212,7 +213,8 @@
         <a class="cta" href="/account">Manage your plan</a>
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
-        <button class="cta" disabled={loading} onclick={() => startTrial()}>{loading ? 'Starting…' : 'Start my free week'}</button>
+        <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : `Go Premium · ${plan === 'yearly' ? `${price.yearly.amount} a year` : `${price.monthly.amount} a month`}`}</button>
+        <p class="card-note">{GUARANTEE_DAYS}-day money-back guarantee. Cancel any time.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
@@ -223,12 +225,12 @@
       {/if}
     </div>
 
-    <aside class="trial" aria-label="How the free trial works">
-      <h2>How your free week works</h2>
+    <aside class="trial" aria-label="How Premium works">
+      <h2>No risk</h2>
       <ol class="steps">
         <li><span class="step-dot"><Icon name="bolt" size={16} /></span><div><strong>Today</strong><small>Everything unlocks straight away</small></div></li>
-        <li><span class="step-dot"><Icon name="book" size={16} /></span><div><strong>{reminderDate}</strong><small>We email you a reminder</small></div></li>
-        <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>{endDate}</strong><small>Your yearly plan starts, unless you cancel</small></div></li>
+        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>First {GUARANTEE_DAYS} days</strong><small>Not for you? Email us for a full refund, no questions asked</small></div></li>
+        <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>Any time</strong><small>Cancel in two clicks from your account</small></div></li>
       </ol>
     </aside>
   </section>
@@ -272,7 +274,8 @@
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
       <div><strong>What do I get for free?</strong><p>A free preview of every course, {FREE_DAILY_PLAYS} plays a day of each Arcade game and Mastery Test, and a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
-      <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel during the free week and you pay nothing; after that, Premium lasts until the end of the year you’ve paid for.</p></div>
+      <div><strong>How do I cancel?</strong><p>From Account settings, any time. Premium lasts until the end of the month or year you’ve paid for.</p></div>
+      <div><strong>What if it’s not for me?</strong><p>Email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of subscribing and we’ll refund you in full.</p></div>
     </div>
   </section>
   <Footer flush />
@@ -288,10 +291,17 @@
   .hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 950; line-height: 1.04; letter-spacing: -.035em; }
   .hero h1 .accent { color: #62db84; text-shadow: 0 0 28px rgba(98, 219, 132, .35); }
   .lead { max-width: 520px; margin: 18px 0 0; color: #a9a8a1; font-size: 1.08rem; line-height: 1.6; }
-  .price-line { margin: 26px 0 16px; color: #d9d8d2; font-size: 1.1rem; }
-  .price-line strong { color: #8ce88f; font-weight: 900; }
-  .price-line span { color: #8a8a83; }
-  .card-note { margin: -8px 0 16px; color: #8a8a83; font-size: .86rem; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
+  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #2a2c27; border-radius: 14px; background: #10110e; color: #d9d8d2; font: inherit; text-align: left; cursor: pointer; transition: border-color 120ms, background 120ms; }
+  .plan:hover { border-color: #3d5a3d; }
+  .plan.chosen { border-color: #62db84; background: rgba(98, 219, 132, .07); box-shadow: inset 0 0 0 1px #62db84; }
+  .plan-name { display: flex; align-items: center; gap: 8px; color: #a9a8a1; font-size: .82rem; font-weight: 800; }
+  .plan-name em { padding: 2px 7px; border-radius: 999px; background: #62db84; color: #07140a; font-size: .66rem; font-style: normal; font-weight: 900; }
+  .plan strong { color: #fff; font-size: 1.6rem; font-weight: 950; letter-spacing: -.02em; }
+  .plan strong small { margin-left: 2px; color: #8a8a83; font-size: .85rem; font-weight: 700; }
+  .plan-note { color: #8a8a83; font-size: .76rem; line-height: 1.35; }
+  .card-note { max-width: 440px; margin: 10px 0 0; color: #8a8a83; font-size: .86rem; text-align: center; }
+  .faq-grid a { color: #8ce88f; }
   .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
   .cta:hover:not(:disabled) { background: #5ad95a; transform: translateY(-1px); }
   .cta:disabled { opacity: .7; cursor: wait; }
@@ -342,7 +352,7 @@
     .hero { grid-template-columns: 1fr; gap: 40px; }
     .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .perk:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .cta, .free-alt, .error { max-width: none; }
+    .cta, .free-alt, .error, .plans, .card-note { max-width: none; }
   }
   @media (max-width: 560px) {
     .page { padding: 28px 16px 60px; }

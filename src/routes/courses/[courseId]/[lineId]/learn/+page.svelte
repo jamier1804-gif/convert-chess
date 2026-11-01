@@ -29,7 +29,7 @@
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
-  import { PRICE_DISPLAY, pricingVariant } from '$lib/experiments/pricing';
+  import { GUARANTEE_DAYS, priceFrom, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
@@ -1043,9 +1043,9 @@
             <ul>{#each data.guide.keyIdeas as idea}<li>{idea}</li>{/each}</ul>
           </div>
         {/if}
-        <p>This interactive lesson and its practice are included with Premium. Premium is {PRICE_DISPLAY[pricingVariant()].yearly.amount}/year, with a 7-day free trial. Card required.</p>
-        <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Start my 7-day free trial →</a>
-        <p class="trial-disclosure">No payment today. Cancel anytime before the trial ends.</p>
+        <p>This interactive lesson and its practice are included with Premium: {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.</p>
+        <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Go Premium →</a>
+        <p class="trial-disclosure">Cancel any time.</p>
         <a class="empty-secondary" href="/" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
       </div>
     </div>
@@ -1255,7 +1255,7 @@
             <a class="premium-next" href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => { countStep('lesson_end_premium_clicked'); track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain }); }}>
               <span class="premium-next-label">Next for you</span>
               <span class="premium-next-row"><strong>{premiumNext.name}</strong>{#if premiumNext.gain > 0}<span class="premium-next-gain">▲ +{premiumNext.gain}</span>{:else}<span class="premium-next-tag">Premium</span>{/if}</span>
-              <span class="premium-next-cta">Unlock it · 7 days free →</span>
+              <span class="premium-next-cta">Unlock it · {priceFrom(pricingVariant())} →</span>
             </a>
           {/if}
         {:else if phase === 'stage-break'}

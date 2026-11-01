@@ -23,7 +23,7 @@
     <span class="eyebrow">Level {ladderLabel(verdict.level)}</span>
     <strong class="headline">{verdict.firstClear ? 'Cleared!' : 'Cleared again'}</strong>
     {#if verdict.next && nextLocked}
-      <p>Levels {ladderLabel(verdict.next)} to 2000+ are Premium. Keep climbing with 7 days free.</p>
+      <p>Levels {ladderLabel(verdict.next)} to 2000+ are Premium. Keep climbing with Premium.</p>
     {:else if verdict.next}
       <p>Level {ladderLabel(verdict.next)} is open.</p>
     {:else}

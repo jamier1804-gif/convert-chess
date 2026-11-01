@@ -94,7 +94,7 @@
         {/if}
         <!-- Let visitors see the offer before asking them to create an account. -->
         {#if $currentUser === null && !onPricing}
-          <a href="/pricing" class="nav-cta">Try 7 days free</a>
+          <a href="/pricing" class="nav-cta">Go Premium</a>
         {/if}
       {/if}
     {:else if centerBrand}

@@ -537,7 +537,7 @@
       <div class="empty">
         <h1>Unlock this lesson</h1>
         <p>This practice belongs to a Premium lesson. Premium includes every lesson and its practice.</p>
-        <a class="empty-cta" href="/pricing">Start 7-day free trial →</a>
+        <a class="empty-cta" href="/pricing">Go Premium →</a>
       </div>
     </div>
   {:else if phase === 'guard-failed'}

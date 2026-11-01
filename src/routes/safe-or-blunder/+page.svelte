@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { priceFrom, pricingVariant } from '$lib/experiments/pricing';
   import { localYmd } from '$lib/journey/rewards';
   import { goto } from '$app/navigation';
   import Icon from '$lib/components/Icon.svelte';
@@ -1060,7 +1061,7 @@
         : `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} solved`}
       primaryLabel={isOnboarding
         ? (totalCount >= SOB_ONBOARDING_POSITIONS
-            ? ($isPremium ? `Start ${onboardingNextStep.title}` : 'Start my 7-day Premium trial')
+            ? ($isPremium ? `Start ${onboardingNextStep.title}` : 'Go Premium')
             : 'Retry the check-up')
         : 'Play again'}
       primaryLoading={startingRun}
@@ -1089,7 +1090,7 @@
             {/if}
             {#if !$isPremium}
               <p><strong class="offer-title">Train the endgames that are costing you games.</strong> Premium unlocks every lesson and unlimited practice.</p>
-              <span class="premium-tag">Premium · 7 days free</span>
+              <span class="premium-tag">Premium · {priceFrom(pricingVariant())}</span>
               <a class="free-lesson" href={onboardingNextStep.href}>Or start with a free lesson: {onboardingNextStep.title} →</a>
             {/if}
           </div>

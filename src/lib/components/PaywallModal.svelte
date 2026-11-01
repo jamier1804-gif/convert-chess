@@ -1,13 +1,13 @@
 <script lang="ts">
   // Renders when the global paywall store has a payload (i.e. an endpoint
   // returned 429 quota_exceeded). Copy and CTA depend on whether the user
-  // is on Free (offer trial) or already Premium (soft-cap hit — rare).
+  // is on Free (offer Premium) or already Premium (soft-cap hit — rare).
 
   import { paywall, dismissPaywall } from '$lib/stores/paywall';
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
+  import { GUARANTEE_DAYS, pricingVariant, priceSummary } from '$lib/experiments/pricing';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
   import Icon from '$lib/components/Icon.svelte';
 
@@ -90,7 +90,7 @@
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">You've used today's {payload.limit} free {practiceMode} runs.</h2>
-          <p class="pw-description">Start your free trial to keep playing now. Premium includes unlimited runs in every Arcade game.</p>
+          <p class="pw-description">Go Premium to keep playing now: unlimited runs in every Arcade game.</p>
         {:else if featureLocked && payload.endpoint === 'premium_lesson'}
           <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
           <span class="pw-eyebrow">Example complete</span>
@@ -113,15 +113,15 @@
         {/if}
 
         <div class="pw-cta-block" class:pw-lesson-offer={payload.endpoint === 'premium_lesson' && featureLocked}>
-          <h3 class="pw-cta-title">{payload.endpoint === 'premium_lesson' && featureLocked ? 'Your 7-day trial includes' : 'Try Premium free for 7 days'}</h3>
+          <h3 class="pw-cta-title">Premium includes</h3>
           <ul class="pw-features">
             {#each PREMIUM_BENEFITS as benefit, index}
               <li class:pw-feature-primary={index === 0}>{benefit}</li>
             {/each}
           </ul>
-          <button class="pw-cta" onclick={viewPremiumPlans}>{payload.endpoint === 'premium_lesson' && featureLocked ? 'Continue →' : 'Start my 7-day free trial →'}</button>
-          <p class="pw-fineprint">{displayedPrice} after your trial.</p>
-          <p class="pw-disclosure">No payment today. Card required; cancel before the trial ends to avoid a charge.</p>
+          <button class="pw-cta" onclick={viewPremiumPlans}>{payload.endpoint === 'premium_lesson' && featureLocked ? 'Continue →' : 'See Premium plans →'}</button>
+          <p class="pw-fineprint">{displayedPrice}.</p>
+          <p class="pw-disclosure">{GUARANTEE_DAYS}-day money-back guarantee. Cancel any time.</p>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}

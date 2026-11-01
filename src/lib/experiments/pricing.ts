@@ -1,43 +1,45 @@
 // Pricing display plus the legacy deterministic A/B harness. Both buckets
-// intentionally carry today's live base price, so the storefront stays
-// aligned with Lemon Squeezy even if an old experiment flag is still set.
+// intentionally carry today's live prices, so the storefront stays aligned
+// with Lemon Squeezy even if an old experiment flag is still set.
 //
-// Yearly is the only plan on sale (since 2026-10-27). The monthly variant
-// stays active in Lemon Squeezy for an existing subscriber, so the webhook
-// still recognises it, but nothing offers or sells it any more.
-//
-// To run a future pricing test:
-//   1. Create matching yearly variants at the new price in the
-//      Lemon Squeezy dashboard.
-//   2. Set LEMONSQUEEZY_YEARLY_VARIANT_ID_HIGH in
-//      Render to those variant IDs (see routes/api/checkout/create).
-//   3. Update PRICE_DISPLAY.high below to the prices actually configured on
-//      those variants — this is copy only, not what gets charged, so a
-//      mismatch here is a real trust problem, not just a typo.
-//   4. Set PUBLIC_PRICING_EXPERIMENT_ENABLED=1.
-// Until step 4, resolveVariantId's fallback (see $lib/server/pricingVariant)
-// means checkout would work fine even if someone set 1-3 early — but
-// bucketing stays 'control' for everyone, so nothing changes for real
-// visitors until it's deliberately turned on.
+// Since 2026-11-02: monthly (£4.99) and yearly (£39), paid from day one with
+// no card trial (both trials before then were cancelled on day one) and a
+// GUARANTEE_DAYS money-back guarantee instead. The amounts here are copy
+// only, not what gets charged: they must match the Lemon Squeezy variants
+// in LEMONSQUEEZY_MONTHLY_VARIANT_ID / LEMONSQUEEZY_YEARLY_VARIANT_ID.
 
 export type PricingVariant = 'control' | 'high';
 
+export interface PlanPrice { amount: string; value: number }
+
 export const PRICE_DISPLAY: Record<PricingVariant, {
-  yearly: { amount: string; effective: string };
+  monthly: PlanPrice;
+  yearly: PlanPrice & { effective: string; saving: string };
 }> = {
   control: {
-    yearly: { amount: '£29', effective: 'About £2.42/month, billed annually' },
+    monthly: { amount: '£4.99', value: 4.99 },
+    yearly: { amount: '£39', value: 39, effective: 'About £3.25 a month, billed yearly', saving: 'Save 35%' },
   },
-  // Kept aligned with the base price so a stale experiment flag can never
-  // display or charge a different amount. Use a fresh bucket name and
-  // matching Lemon Squeezy variants for the next pricing experiment.
+  // Kept aligned with the base prices so a stale experiment flag can never
+  // display a different amount. Use a fresh bucket name for the next test.
   high: {
-    yearly: { amount: '£29', effective: 'About £2.42/month, billed annually' },
+    monthly: { amount: '£4.99', value: 4.99 },
+    yearly: { amount: '£39', value: 39, effective: 'About £3.25 a month, billed yearly', saving: 'Save 35%' },
   },
 };
 
+/** Days in which a new subscriber can ask for a full refund. */
+export const GUARANTEE_DAYS = 14;
+
+/** "£4.99 a month or £39 a year". */
 export function priceSummary(variant: PricingVariant): string {
-  return `${PRICE_DISPLAY[variant].yearly.amount}/year`;
+  const price = PRICE_DISPLAY[variant];
+  return `${price.monthly.amount} a month or ${price.yearly.amount} a year`;
+}
+
+/** The short price for buttons and tags: "from £4.99 a month". */
+export function priceFrom(variant: PricingVariant): string {
+  return `from ${PRICE_DISPLAY[variant].monthly.amount} a month`;
 }
 
 function hashToUnit(input: string): number {

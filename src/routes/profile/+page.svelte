@@ -18,7 +18,7 @@
   import { get } from 'svelte/store';
   import '$lib/styles/theme.css';
 
-  // trial_start only for a trial Lemon Squeezy actually confirmed. The URL
+  // purchase / trial_start only for what Lemon Squeezy actually confirmed. The URL
   // alone proves nothing: ?welcome=premium is just where a finished checkout
   // returns to, and loading it any other way (history, autocomplete, an
   // abandoned checkout) used to fire the conversion. The proof is the
@@ -40,8 +40,13 @@
       const res = await authedFetch('/api/analytics/conversions').catch(() => null);
       if (!res?.ok) continue;
       const { events } = (await res.json()) as { events: GA4BillingConversion[] };
-      if (!events.some((event) => event.name === 'start_trial')) continue;
-      trackGa('trial_start', { currency: 'GBP', value: 29 });
+      // A trial (subscriptions before 2026-11-02) or, since then, a first payment.
+      const purchase = events.find((event) => event.name === 'purchase');
+      if (purchase?.name === 'purchase') {
+        trackGa('purchase', { transaction_id: purchase.transaction_id, value: purchase.value, currency: purchase.currency });
+      } else if (events.some((event) => event.name === 'start_trial')) {
+        trackGa('trial_start', { currency: 'GBP', value: 29 });
+      } else continue;
       try { localStorage.setItem(userKey, '1'); } catch { /* optional */ }
       return;
     }

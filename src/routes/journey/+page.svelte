@@ -476,7 +476,7 @@
   });
 </script>
 
-<svelte:head><title>Stop Throwing Away Won Endgames — ConvertChess</title><meta name="description" content="Find your endgame Elo for free, then learn the techniques costing you games. Premium is £29/year after a 7-day free trial." /></svelte:head>
+<svelte:head><title>Stop Throwing Away Won Endgames — ConvertChess</title><meta name="description" content="Find your endgame Elo for free, then learn the techniques costing you games. Premium is from £4.99 a month." /></svelte:head>
 
 {#if showResultCard && resultSummary}
   <ResultCard

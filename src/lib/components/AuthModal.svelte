@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { GUARANTEE_DAYS, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { onMount } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
   import { signInWithGoogle, signUpWithPassword, signInWithPassword, sendPasswordReset, continueAsGuest, authPromptReason } from '$lib/stores/auth';
@@ -56,7 +57,7 @@
     if ($authPromptReason === 'welcome-back') return 'Welcome back. Save your progress';
     if ($authPromptReason === 'first-completed-run') return 'Save your progress';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
-    if ($authPromptReason === 'premium-trial') return 'Create an account to start your trial';
+    if ($authPromptReason === 'premium-trial') return 'Create an account to go Premium';
     return 'Save your progress';
   };
 
@@ -69,7 +70,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium has a 7-day free trial (card needed, cancel any time).`;
+      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium is ${priceSummary(pricingVariant())}, with a ${GUARANTEE_DAYS}-day money-back guarantee.`;
     }
     if ($authPromptReason === 'lesson-save') {
       // True, and the reason to act now: guests' lesson progress is not kept (see progressPersistence.ts).
@@ -100,7 +101,7 @@
       return 'Create a free account to keep this run and continue on any device. No card required.';
     }
     if ($authPromptReason === 'premium-trial') {
-      return 'Choose Google or email, then we’ll return you here and continue securely to checkout. You won’t be charged until day 8.';
+      return 'Choose Google or email, then we’ll return you here and continue securely to checkout.';
     }
     return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
   };

@@ -246,7 +246,7 @@
             <a class="primary link" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next lesson: {next.name}&nbsp;→</a>
           {:else if next}
             <a class="primary link" href={`/pricing?from=mastery_next_gap&skill=${encodeURIComponent(next.name)}`} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: true })}>Train my next weak spot: {next.name}&nbsp;→</a>
-            <p class="note">Unlock every gap from your test · 7 days free</p>
+            <p class="note">Unlock every gap from your test with Premium</p>
           {:else}
             <a class="primary link" href={journeyHref}>Continue journey</a>
           {/if}

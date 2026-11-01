@@ -11,7 +11,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { tierState, isPremium, isInTrial } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
-  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { GUARANTEE_DAYS, priceSummary, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { CANCEL_REASONS, cancelReasonStep, type CancelReason } from '$lib/cancelReasons';
   import { countStep } from '$lib/funnelCount';
 
@@ -97,7 +97,7 @@
          they're premium, no point in selling them on it. -->
     {#if welcomeBanner}
       <div class="sub-welcome">
-        <strong>Welcome to Premium!</strong> Everything is unlocked.{#if $tierState.trial_ends_at} Your free week runs to {fmtDate($tierState.trial_ends_at)}, and we'll email you the day before it ends.{/if}
+        <strong>Welcome to Premium!</strong> Everything is unlocked.{#if $isInTrial && $tierState.trial_ends_at} Your free week runs to {fmtDate($tierState.trial_ends_at)}, and we'll email you the day before it ends.{/if}
       </div>
     {/if}
     <div class="sub-strip">
@@ -156,7 +156,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every lesson and unlimited practice runs. Try Premium free for 7 days.
+        Unlock every lesson and unlimited practice runs: {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →
