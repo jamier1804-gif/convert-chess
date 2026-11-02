@@ -1360,7 +1360,7 @@
   .locked-wrap { margin-top: clamp(16px, 3vh, 36px); }
   .loading-text { color: #9a978f; }
   .trial-disclosure { color: #77736c !important; font-size: .76rem; }
-  .empty-secondary { display: block; margin-top: 12px; color: #aaa69e; font-size: .85rem; }
+  .empty-secondary { display: block; margin-top: 4px; padding: 12px 8px; min-height: 20px; color: #aaa69e; font-size: .9rem; }
   .empty h2 { font-size: 1.6rem; font-weight: 900; color: #f2f0ec; margin: 0 0 10px; }
   .empty p { color: #9a978f; margin: 0 0 20px; }
   .empty-cta { display: inline-block; background: #43c76a; color: #06140a; font-weight: 800; text-decoration: none; padding: 11px 20px; border-radius: 12px; }
