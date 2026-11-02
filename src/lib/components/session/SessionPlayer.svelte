@@ -519,7 +519,7 @@
   }
 
   async function onUserMove(orig: string, dest: string) {
-    if (phase !== 'playing') { engine.revertToCurrent(); return; }
+    if (phase !== 'playing') { engine.holdMove(orig, dest); return; }
     // A safe-or-blunder round is answered with the buttons, never on the board.
     if (current?.format === 'judge') { engine.revertToCurrent(); engine.lockBoard(); return; }
     unlockAudio();
@@ -592,7 +592,6 @@
   onMount(() => {
     if (boardEl) {
       engine.mount(boardEl, (orig, dest) => void onUserMove(orig, dest));
-      engine.setPremoveEnabled(false);
     }
     mounted = true;
     if (reviewIndex !== null) void beginCompletedReview();

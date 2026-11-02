@@ -345,9 +345,9 @@
     // move. Keep that explanation on screen, but do not turn it into a
     // modal acknowledgement: the learner can immediately play the move
     // the example is designed to demonstrate.
-    // A move dragged while a reply is still animating isn't part of the lesson.
-    // Snap the piece back, or the board keeps it and stops accepting moves.
-    if (phase !== 'prompt' && phase !== 'better' && phase !== 'wrong') { engine.revertToCurrent(); return; }
+    // A move dragged while a reply is still animating: queue it as a premove
+    // (played once the prompt is back) rather than leave the board out of step.
+    if (phase !== 'prompt' && phase !== 'better' && phase !== 'wrong') { engine.holdMove(orig, dest); return; }
     betterMoveText = null;
     trainingModeChosen = true;
     // Claim the input synchronously. Without this, another drag/click can be
@@ -692,7 +692,6 @@
     if (isInitial) {
       await tick();
       if (boardEl) engine.mount(boardEl, (o, d) => void onUserMove(o, d));
-      engine.setPremoveEnabled(false);
     }
     engine.loadFen(line.startFen);
     engine.setOrientation((line?.sideToMove ?? 'white'));

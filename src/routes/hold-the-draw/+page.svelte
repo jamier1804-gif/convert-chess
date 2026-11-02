@@ -230,9 +230,6 @@
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
-    // This mode never plays a queued premove, so one made while the
-    // attacker thinks would just show a move that never happens.
-    engine.setPremoveEnabled(false);
   });
 
   onDestroy(() => {
@@ -551,6 +548,8 @@
       // The board let a move through while the round wasn't taking one.
       // Put the piece back rather than leave it looking played with no
       // reply ever coming (the round froze until the clock ran out).
+      // Mid-round (the reply is still coming) keep it queued as a premove.
+      if (phase === 'playing') { engine.holdMove(orig, dest); engine.lockBoard(); return; }
       engine.syncBoard();
       engine.lockBoard();
       return;

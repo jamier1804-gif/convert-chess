@@ -303,7 +303,11 @@
   function onUserMove(orig: string, dest: string) {
     void chargeRunOnFirstMove();
     if (phase === 'review') { onAnalysisMove(orig, dest); return; }
-    if (phase !== 'playing' || boardLocked || !currentConfig) return;
+    if (phase !== 'playing' || boardLocked || !currentConfig) {
+      // Mid-round, keep a move made during the bot's reply as a premove.
+      if (phase === 'playing') engine.holdMove(orig, dest); else engine.revertToCurrent();
+      return;
+    }
 
     const fenBefore = engine.getFen();
     const san = sanFor(fenBefore, orig, dest);

@@ -38,6 +38,10 @@ export function createTrainerEngine() {
   // single-color game, for post-round position exploration.
   let analysisMode = false;
   let premoveEnabled = true;
+  // The page's move handler, kept so a queued premove can be played through
+  // the same path as a live move once the board takes moves again.
+  let userMoveHandler: ((orig: string, dest: string) => void) | undefined;
+  let queuedMoveTimer: ReturnType<typeof setTimeout> | null = null;
 
   const brushMap: Record<string, string> = {
     g: 'green',
@@ -111,6 +115,7 @@ export function createTrainerEngine() {
     onSelect?: (square: string) => void,
   ) {
     unbindBoundsRefresh?.();
+    userMoveHandler = onUserMove;
     cg = Chessground(el, {
       fen: boardFen(),
       orientation: userColor,
@@ -202,6 +207,9 @@ export function createTrainerEngine() {
   function destroy() {
     unbindBoundsRefresh?.();
     unbindBoundsRefresh = null;
+    if (queuedMoveTimer) clearTimeout(queuedMoveTimer);
+    queuedMoveTimer = null;
+    userMoveHandler = undefined;
     cg = null;
     mounted = false;
   }
@@ -210,6 +218,8 @@ export function createTrainerEngine() {
   game.load(fen);
   positionLoaded = true;
   shownLastMove = undefined;
+  // A premove belongs to the position it was made in, never the next one.
+  cg?.cancelPremove();
   if (cg) cg.set({ lastMove: [] });
   // Don't call syncBoard here - caller is responsible
 }
@@ -245,10 +255,8 @@ export function createTrainerEngine() {
     analysisMode = enabled;
   }
 
-  // Some training flows deliberately animate a fixed reply before accepting
-  // the next move. They must not collect a premove during that animation: the
-  // queued board gesture is not part of the underlying chess.js position and
-  // can otherwise be silently discarded when the reply syncs the board.
+  // Premoves are on by default: one made during a reply is held and played
+  // once the board takes moves again (see scheduleQueuedMove).
   function setPremoveEnabled(enabled: boolean) {
     premoveEnabled = enabled;
     if (!enabled) cg?.cancelPremove();
@@ -343,6 +351,9 @@ export function createTrainerEngine() {
         if (cg && !cg.state.draggable.current) cg.redrawAll();
       }, 260);
     }
+    // Setting the FEN wipes the queued premove's piece off its target square.
+    showQueuedMove();
+    if (game.turn() === userColor[0]) scheduleQueuedMove();
   }
 
   function setTurn(color: 'white' | 'black') {
@@ -359,6 +370,7 @@ export function createTrainerEngine() {
         showDests: true
       }
     });
+    scheduleQueuedMove();
   }
 
   function disableUserMoves() {
@@ -389,6 +401,56 @@ export function createTrainerEngine() {
   // position) and after a stale/illegal premove is discovered.
   function cancelPremove() {
     cg?.cancelPremove();
+  }
+
+  // Show a queued premove's piece on its target square, chess.com-style.
+  function showQueuedMove() {
+    const current = cg?.state.premovable.current;
+    if (!cg || !current) return;
+    const piece = cg.state.pieces.get(current[0]);
+    // The reply may have captured the queued piece; never slide the opponent's.
+    if (piece?.color === userColor) cg.setPieces(new Map([[current[0], undefined], [current[1], piece]]));
+  }
+
+  // A move the page couldn't take yet (its reply was still playing, though
+  // the board already let a drag through). Put the board back to the real
+  // position and keep the move queued as a premove instead of dropping it.
+  function holdMove(orig: string, dest: string) {
+    if (!cg) return;
+    // The drag already flipped the board's turn to the opponent; put it back
+    // too, or every later drag is taken as a premove and nothing plays.
+    cg.set({
+      fen: boardFen(),
+      turnColor: game.turn() === 'w' ? 'white' : 'black',
+      selected: undefined,
+      lastMove: shownLastMove,
+    });
+    if (!premoveEnabled || orig === dest) return;
+    cg.state.premovable.current = [orig as Key, dest as Key];
+    showQueuedMove();
+    cg.state.dom.redraw();
+  }
+
+  // Play the queued premove once the board is open for the player's move.
+  // Deferred so the page finishes switching to its "your move" state first.
+  // A move the page still can't take comes back through holdMove, which
+  // doesn't reschedule, so this never spins.
+  function scheduleQueuedMove() {
+    if (queuedMoveTimer || !cg?.state.premovable.current) return;
+    queuedMoveTimer = setTimeout(() => {
+      queuedMoveTimer = null;
+      const queued = getQueuedPremove();
+      if (!cg || !queued || !userMoveHandler) return;
+      if (!analysisMode && game.turn() !== userColor[0]) return;
+      const dests = cg.state.movable.dests;
+      if (!dests || dests.size === 0) return; // not taking moves yet: keep it queued
+      cg.cancelPremove();
+      if (!dests.get(queued.orig as Key)?.includes(queued.dest as Key)) {
+        syncBoard();
+        return;
+      }
+      userMoveHandler(queued.orig, queued.dest);
+    }, 0);
   }
 
   function clearShapes() {
@@ -569,6 +631,7 @@ export function createTrainerEngine() {
     lockBoard,
     getQueuedPremove,
     cancelPremove,
+    holdMove,
     clearShapes,
     drawArrow,
     circleSquare,

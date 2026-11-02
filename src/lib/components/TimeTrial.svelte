@@ -302,7 +302,7 @@
 
   function onUserMove(orig: string, dest: string) {
     void chargeRunOnFirstMove();
-    if (phase !== 'playing' || !currentDrill) return;
+    if (phase !== 'playing' || !currentDrill) { engine.revertToCurrent(); return; }
 
     const step = currentDrill.steps[drillMoveIndex];
     if (!step) return;

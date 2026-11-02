@@ -365,9 +365,6 @@
 
     await tick();
     if (boardEl) engine.mount(boardEl, (orig, dest) => onUserMove(orig, dest));
-    // This mode never plays a queued premove, so one made while the
-    // defender thinks would just show a move that never happens.
-    engine.setPremoveEnabled(false);
   });
 
   onDestroy(() => {
@@ -859,6 +856,8 @@
       // Put the piece back: left as it was, the board showed the move as
       // played, flipped to the defender's turn, and the round sat frozen
       // with no reply coming until the clock ran out.
+      // Mid-round (the reply is still coming) keep it queued as a premove.
+      if (phase === 'playing') { engine.holdMove(orig, dest); engine.lockBoard(); return; }
       engine.syncBoard();
       engine.lockBoard();
       return;

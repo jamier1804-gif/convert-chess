@@ -183,7 +183,6 @@
     await tick();
     if (boardEl && !engine.isMounted()) {
       engine.mount(boardEl, (o, d) => void onUserMove(o, d));
-      engine.setPremoveEnabled(false);
     }
     if (current.kind === 'safe-or-blunder') {
       showCall(current);
@@ -291,7 +290,7 @@
   }
 
   async function onUserMove(orig: string, dest: string) {
-    if (!acceptsMoves()) { engine.revertToCurrent(); return; }
+    if (!acceptsMoves()) { engine.holdMove(orig, dest); return; }
     unlockAudio();
     engine.disableUserMoves();
     if (needsPromotion(orig, dest)) {
@@ -493,7 +492,6 @@
     // Show the first position behind the intro so the board never jumps.
     if (boardEl) {
       engine.mount(boardEl, (o, d) => void onUserMove(o, d));
-      engine.setPremoveEnabled(false);
       setOrientation(startOrientation(challenge.items[0]));
       showPosition(challenge.items[0].fen);
       engine.disableUserMoves();

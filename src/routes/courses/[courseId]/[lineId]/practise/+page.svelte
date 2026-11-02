@@ -156,7 +156,7 @@
   }
 
   async function onUserMove(orig: string, dest: string): Promise<void> {
-    if (phase !== 'playing') { engine.revertToCurrent(); return; }
+    if (phase !== 'playing') { engine.holdMove(orig, dest); return; }
     unlockAudio();
     engine.disableUserMoves();
     if (needsPromotion(orig, dest)) {
@@ -260,7 +260,6 @@
   onMount(() => {
     if (!boardEl) return;
     engine.mount(boardEl, (orig, dest) => void onUserMove(orig, dest));
-    engine.setPremoveEnabled(false);
   });
   onDestroy(() => engine.destroy());
 
