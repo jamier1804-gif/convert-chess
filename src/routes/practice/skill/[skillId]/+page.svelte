@@ -20,7 +20,8 @@
   import { countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
   import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
-  import { lessonLearned } from '$lib/courses/progress';
+  import { lessonLearned, markLearnComplete } from '$lib/courses/progress';
+  import { learnedLessonFromUrl, withoutLearnedParam } from '$lib/courses/learnedReturn';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -75,12 +76,33 @@
   $: lessonsLeft = learned.filter((done) => !done).length;
   $: nextLessonHref = data.lessons.find((_, i) => !learned[i])?.href ?? lessonHref;
 
+  // A lesson just finished as a guest (see learnedReturn.ts: Google's OAuth
+  // reload drops the guest's in-memory progress) is carried back here as a
+  // `learned` query param. Record it only once sign-in is confirmed — a
+  // guest must not get it for free, since that's also the learn-first gate.
+  // Waits for the user rather than for authLoading: a slow session check
+  // can clear authLoading as signed-out first and sign in a moment later.
+  let consumedLearnedParam = false;
+  function consumeLearnedParam(signedIn: boolean) {
+    if (consumedLearnedParam || !signedIn) return;
+    consumedLearnedParam = true;
+    const url = new URL(window.location.href);
+    const match = learnedLessonFromUrl(url, data.lessons);
+    if (!url.searchParams.has('learned')) return;
+    if (match) markLearnComplete(match.courseId, match.lessonId);
+    history.replaceState(history.state, '', withoutLearnedParam(url));
+    // Already showing the lock (the session arrived late): open the test now.
+    if (match && phase === 'locked' && !autoStarted && data.skill.practisable && !readLearned().includes(false)) { autoStarted = true; void start(); }
+  }
+
   // Wait for auth so a signed-in player's session is credited to them.
   let autoStarted = false;
   onMount(() => {
     // A signed-in player's progress from another device arrives after load.
     const onSynced = () => { if (phase === 'locked' && !readLearned().includes(false)) { autoStarted = true; void start(); } };
     window.addEventListener('cc-progress-synced', onSynced);
+    // Subscribed first: currentUser is set before authLoading clears.
+    const unsubscribeUser = currentUser.subscribe((user) => consumeLearnedParam(!!user));
     const unsubscribe = authLoading.subscribe((loading) => {
       if (loading || autoStarted || !data.skill.practisable) return;
       if (readLearned().includes(false)) {
@@ -91,7 +113,7 @@
       autoStarted = true;
       void start();
     });
-    return () => { unsubscribe(); window.removeEventListener('cc-progress-synced', onSynced); };
+    return () => { unsubscribeUser(); unsubscribe(); window.removeEventListener('cc-progress-synced', onSynced); };
   });
 
   async function show(next: Phase) {

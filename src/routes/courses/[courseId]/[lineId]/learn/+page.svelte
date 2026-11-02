@@ -26,6 +26,7 @@
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { lessonLearned, markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
+  import { learnedLessonFromUrl, withLearnedLesson, withoutLearnedParam } from '$lib/courses/learnedReturn';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
@@ -622,6 +623,21 @@
     ? `/practice/skill/${journeySkill.skill.id}${resultExamId ? '?from=rating_result' : ''}`
     : journeyHref;
   $: showTrackCrumb = data.trackTitle.trim().toLowerCase() !== data.course.title.trim().toLowerCase();
+
+  // Returning from Google OAuth after "Save & start the next lesson →" (see
+  // learnedReturn.ts: the reload drops a guest's in-memory progress) carries
+  // the just-finished lesson here as a `learned` query param. Record it only
+  // once sign-in is confirmed (guests keep the lock: no stored progress).
+  let consumedLearnedParam = false;
+  function consumeLearnedParam(signedIn: boolean) {
+    if (consumedLearnedParam || !signedIn) return;
+    consumedLearnedParam = true;
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has('learned')) return;
+    const match = learnedLessonFromUrl(url, journeySkill?.skill.lessons ?? []);
+    if (match) markLearnComplete(match.courseId, match.lessonId);
+    history.replaceState(history.state, '', withoutLearnedParam(url));
+  }
   async function loadCopyOverrides() {
     try {
       const res = await authedFetch(`/api/course-copy-overrides?courseId=${encodeURIComponent(courseId)}&lineId=${encodeURIComponent($page.params.lineId as string)}${resultExamId ? `&result=${encodeURIComponent(resultExamId)}` : ''}`);
@@ -881,6 +897,12 @@
   });
 
   onDestroy(() => engine.destroy());
+
+  onMount(() => {
+    // Waits for the user, not authLoading: a slow session check can report
+    // signed-out first and sign in a moment later.
+    return currentUser.subscribe((user) => consumeLearnedParam(!!user));
+  });
 
   onMount(() => {
     const update = () => requestAnimationFrame(updateCoachScrollState);
@@ -1239,7 +1261,7 @@
           {#if journeySkill && nextSkillLessonHref}
             <div class="lesson-footer-actions stacked">
               {#if askToSave}
-                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(nextSkillLessonHref ?? journeyHref); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
+                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(withLearnedLesson(nextSkillLessonHref ?? journeyHref, courseId, line?.sequenceId ?? lineId)); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
                 <a class="btn btn-ghost" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
               {:else}
                 <!-- The Mastery Test unlocks once the skill's lessons are all done. -->
@@ -1253,7 +1275,7 @@
                      rating test and lesson progress come with the account).
                      The second link is the way on for anyone who'd rather not;
                      closing the box here drops the ask (see saveDeclined). -->
-                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(masteryHref); showSignInModal('lesson-save'); }}>Save &amp; start practice →</button>
+                <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(withLearnedLesson(masteryHref, courseId, line?.sequenceId ?? lineId)); showSignInModal('lesson-save'); }}>Save &amp; start practice →</button>
                 <a class="btn btn-ghost" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_no_save' })}>Practise without saving</a>
               {:else}
                 <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Start practice mode →</a>
