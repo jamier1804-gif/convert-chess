@@ -84,11 +84,9 @@
 <main class="practice">
   <header class="head cc-rise">
     <h1>Arcade</h1>
-    <p>Every game has six levels, from 1000 to 2000+. Clear a level to unlock the next one.</p>
+    <p>Fast endgame games, Elo levels, and a fresh position every day.</p>
 
   </header>
-
-  <div class="cc-rise" style="--i: 1"><DailyCard from="arcade" /></div>
 
   <div class="elo cc-rise" style="--i: 1">
     <EndgameProgress compact {estimate} change={eloChange} totals={NO_TOTALS} ready={eloReady} />
@@ -97,8 +95,9 @@
 
   <section aria-label="Arcade games">
     <div class="modes">
+      <div class="card-in cc-rise" style="--i: 1"><DailyCard /></div>
       {#each availableGames as game, i (game.key)}
-        <div class="card-in cc-rise" style={`--i: ${i + 1}`}><GameCard {game} stat={game.key === 'countdown' ? best[game.key] ?? null : null} ladder={ladders[game.key] ?? null} /></div>
+        <div class="card-in cc-rise" style={`--i: ${i + 2}`}><GameCard {game} stat={game.key === 'countdown' ? best[game.key] ?? null : null} ladder={ladders[game.key] ?? null} /></div>
       {/each}
     </div>
   </section>
@@ -119,18 +118,14 @@
   .elo-btn:hover { background: linear-gradient(180deg, #83eba0, #60d183); box-shadow: 0 4px 0 #28753c, 0 14px 32px rgba(68,204,68,.2); transform: translateY(-1px); }
   .elo-btn:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   section { margin-top: 30px; }
-  /* Five modes: the two featured ones wide on top, then three across. */
-  .modes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
-  .modes > :global(*) { grid-column: span 2; }
+  /* Six equal modes: Daily belongs to the Arcade instead of reading as a promo. */
+  .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   /* The entrance-animation wrapper: the card still fills its grid cell. */
   .card-in { display: flex; min-width: 0; }
   .card-in > :global(*) { flex: 1; }
-  .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)) { grid-column: span 3; }
   @media (max-width: 820px) {
     .practice { padding-top:24px; }
     .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .modes > :global(*), .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)) { grid-column: span 1; }
-    .modes > :global(:nth-child(5)) { grid-column: 1 / -1; }
   }
   @media (max-width: 560px) {
     .practice { padding:16px 14px 48px; }
@@ -138,6 +133,5 @@
     .head p { font-size:.94rem; }
     section { margin-top:26px; }
     .modes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .modes > :global(*), .modes > :global(:nth-child(1)), .modes > :global(:nth-child(2)), .modes > :global(:nth-child(5)) { grid-column: auto; }
   }
 </style>

@@ -826,8 +826,12 @@
   function clearAutoAdvance() { if (autoAdvanceId) { clearTimeout(autoAdvanceId); autoAdvanceId = null; } }
   function scheduleAutoAdvance() {
     clearAutoAdvance();
-    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 150);
+    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 450);
   }
+
+  // Every result gets the same quick handoff. Detailed replay stays in the
+  // completed-run review instead of interrupting the arcade rhythm.
+  $: if (phase === 'result' && !runOver && !reviewing && !autoAdvanceId) scheduleAutoAdvance();
 
   function nextDrill() {
     clearAutoAdvance();

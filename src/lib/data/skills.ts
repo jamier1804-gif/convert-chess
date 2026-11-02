@@ -13,6 +13,7 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 export type GameKey =
+  | 'daily'
   | 'safe-or-blunder'
   | 'countdown'
   | 'mate-rush'
@@ -78,6 +79,24 @@ const ACCENT = {
   orange: '#fb923c',
   rose: '#f472b6',
 } as const;
+
+/** Daily sits beside the repeatable modes in Arcade, but is intentionally not
+ * part of GAMES: it has one shared position per day rather than an Elo ladder. */
+export const DAILY_GAME: GameDef = {
+  key: 'daily',
+  name: 'Daily Endgame',
+  route: '/daily',
+  objective: "Find the win in today's position.",
+  format: '1 position · 1 attempt',
+  rules: ['One new winning position every day.', 'You get one attempt.', 'Finish it against Maia without letting the win slip.'],
+  accent: ACCENT.purple,
+  icon: ICONS.star,
+  description: "Find the win in today's position.",
+  available: true,
+  producesReliableEvidence: false,
+  gameType: 'competitive',
+  statKey: null,
+};
 
 // Ordered by difficulty / prerequisite, not arbitrarily — the homepage grid
 // renders in this order, so it reads as a progression:
@@ -196,5 +215,5 @@ export const GAMES: GameDef[] = [
 
 // ── Lookups ──────────────────────────────────────────────────────────────
 export const GAME_BY_KEY: Record<GameKey, GameDef> = Object.fromEntries(
-  GAMES.map((g) => [g.key, g]),
+  [DAILY_GAME, ...GAMES].map((g) => [g.key, g]),
 ) as Record<GameKey, GameDef>;

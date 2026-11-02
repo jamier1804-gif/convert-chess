@@ -24,11 +24,10 @@
   import { summarizeRatingTest, isFreeLessonRef } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
-  import DailyCard from '$lib/components/DailyCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import type { SkillEvidence } from '$lib/journey/mastery';
-  import { LEVEL_DISCLAIMER, LEVELS, skillById, type LevelId } from '$lib/levels';
+  import { LEVEL_DISCLAIMER, skillById, type LevelId } from '$lib/levels';
   import type { ExamPositionResult } from '$lib/exam';
   import type { LessonInfo } from './+page.server';
   import type { CommunityStats } from '$lib/journey/community';
@@ -50,7 +49,9 @@
   let loadedFor: string | null | undefined = undefined;
   let pathView = false;
   let landed = false;
-  let showAllMobileCourses = false;
+  let mobileOpenTier: number | null = null;
+  let mobileTierInitialized = false;
+  let mobileCourseChoice: JourneySkill | null = null;
   /** The course the result card sent the player to, lit up for a moment. */
   let highlightSkillId: string | null = null;
   // A friend's rating from a ?beat= link; kept in storage so it survives the test.
@@ -80,6 +81,7 @@
     { id: 1800, label: '1800 Elo' },
     { id: 2000, label: '2000+ Elo' },
   ];
+  const TIER_ACCENTS = ['#62db84', '#62b9ff', '#a98cff', '#f0b95a', '#f0786f', '#e05ca9'];
 
   const HOOKS: Record<string, string> = {
     'queen-mate': 'Box in the king with your queen, bring up your king, and avoid stalemate.',
@@ -151,24 +153,14 @@
   $: shownChapters = TIERS.map((tier) => journey.chapters.find((chapter) => chapter.level.id === tier.id)).filter(
     (chapter): chapter is JourneyChapter => !!chapter && chapter.hasContent,
   );
+  $: if (!mobileTierInitialized && shownChapters.length) {
+    mobileOpenTier = currentLevel;
+    mobileTierInitialized = true;
+  }
   $: recommendedSkillId = resultSummary?.recommendedSkill?.id ?? ('skillId' in journey.next ? journey.next.skillId : null);
   // Returning players get a "pick up where you left off" strip instead of the full pitch.
   $: hasProgress = completed.size > 0 || evidence.length > 0 || exams.size > 0 || !!resumeHref;
 
-  // A new visitor picks a rating band and starts at that level's first
-  // lesson (its first example is free), instead of everyone starting on the
-  // queen mate. Chessbook saw onboarding convert 2-3x better once it
-  // branched by level.
-  const LEVEL_STARTS = ([
-    { label: 'New, or under 1000', level: 1000 },
-    { label: '1000–1400', level: 1200 },
-    { label: '1400–1800', level: 1400 },
-    { label: '1800+', level: 1600 },
-  ] as const).flatMap((band) => {
-    const skill = LEVELS.find((level) => level.id === band.level)?.skills[0];
-    const lesson = skill?.lessons[0];
-    return skill && lesson ? [{ ...band, course: skill.name, href: `/courses/${lesson.courseId}/${lesson.lessonId}/learn` }] : [];
-  });
   $: totals = journeyTotals(journey);
   $: community = data.community ?? null;
   // Library totals: every Learn example counts as one lesson, and every
@@ -312,7 +304,7 @@
     showResultCard = false;
     postCloseAwaitingEngagement = true;
     removeResultParam();
-    showAllMobileCourses = true;
+    if (tier) mobileOpenTier = tier;
     await tick();
     const target = (skillId && document.getElementById(`skill-${skillId}`))
       || (tier && document.getElementById(`chapter-${tier}`))
@@ -424,8 +416,29 @@
 
   function activateSkill(event: MouseEvent, skill: JourneySkill) {
     track('journey_skill_opened', { skill: skill.id, level: skill.levelId, state: skill.status.state });
+    if (typeof window !== 'undefined' && window.matchMedia('(max-width: 640px)').matches) {
+      event.preventDefault();
+      mobileCourseChoice = skill;
+      return;
+    }
     if (!isProGate(skill)) return;
     event.preventDefault();
+    showFeaturePaywall('premium_lesson');
+  }
+
+  function toggleMobileTier(levelId: number) {
+    if (typeof window === 'undefined' || !window.matchMedia('(max-width: 640px)').matches) return;
+    mobileOpenTier = mobileOpenTier === levelId ? null : levelId;
+  }
+
+  function learnHref(skill: JourneySkill) {
+    return lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href;
+  }
+
+  function openLearn(event: MouseEvent, skill: JourneySkill) {
+    if (!isProGate(skill)) return;
+    event.preventDefault();
+    mobileCourseChoice = null;
     showFeaturePaywall('premium_lesson');
   }
 
@@ -544,30 +557,13 @@
     </div>
   {/if}
 
-  <!-- The Elo bar only once there's an Elo: for a new visitor it was an empty
-       "Not rated yet" box between the promise and the first lesson. -->
-  {#if estimate}
-    <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
-  {/if}
+  <EndgameProgress compact {estimate} change={estimateChange} {totals} {upNext} ready={progressReady} clearedTiers={journey.chapters.filter((c) => c.cleared).map((c) => c.level.id)} />
   <!-- Lessons are the front door; the Elo test lives in the Arcade. -->
   {#if upNext && hasProgress}
     <div class="elo-test-action cc-rise" style="--i: 2">
       <a class="hero-level-test" href={upNext.href} on:click={() => track('home_start_clicked', { lesson: upNext?.title, guest: !$currentUser })}>Continue: {upNext.title} →</a>
     </div>
-    <div class="cc-rise" style="--i: 3; max-width: 520px; margin: 0 auto"><DailyCard from="home" compact /></div>
-  {:else if progressReady && !hasProgress}
-    <div class="level-pick cc-rise" style="--i: 2" role="group" aria-labelledby="level-pick-title">
-      <p id="level-pick-title">What’s your rating? Start at your level.</p>
-      <div class="level-options">
-        {#each LEVEL_STARTS as start}
-          <a class="level-option" href={start.href} on:click={() => track('home_level_picked', { level: start.level, lesson: start.course, guest: !$currentUser })}>
-            <strong>{start.label}</strong><span>{start.course} →</span>
-          </a>
-        {/each}
-      </div>
-    </div>
   {/if}
-
   <section class="catalog-intro" id="course-library" aria-labelledby="catalog-title">
     <div>
       <h2 id="catalog-title">Courses</h2>
@@ -581,9 +577,14 @@
   </section>
 
   {#each shownChapters as chapter, chapterIndex (chapter.level.id)}
-    <div class="tier-block path cc-fade" style={`--i: ${Math.min(chapterIndex, 4) + 3}`} class:here={hasProgress && chapter.level.id === currentLevel} class:mobile-collapsed={!$currentUser && !showAllMobileCourses && chapter.level.id !== 1000} id={`chapter-${chapter.level.id}`}>
-      <h2 class="tier-head"><span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span> <small>{chapter.level.name}</small>{#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">{belowLadder ? 'Start here' : 'Your level'}</em>{/if}</h2>
-      <section class="lesson-grid" aria-label={`${chapter.level.name} lessons`}>
+    <div class="tier-block path cc-fade" style={`--i: ${Math.min(chapterIndex, 4) + 3}; --tier-accent: ${TIER_ACCENTS[chapterIndex % TIER_ACCENTS.length]}`} class:here={hasProgress && chapter.level.id === currentLevel} id={`chapter-${chapter.level.id}`}>
+      <button class="tier-head tier-toggle" type="button" aria-expanded={mobileOpenTier === chapter.level.id} on:click={() => toggleMobileTier(chapter.level.id)}>
+        <span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span>
+        <small>{chapter.level.name}</small>
+        {#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">{belowLadder ? 'Start here' : 'Your level'}</em>{/if}
+        <i class:open={mobileOpenTier === chapter.level.id} aria-hidden="true">⌄</i>
+      </button>
+      <section class="lesson-grid" class:mobile-tier-closed={mobileOpenTier !== chapter.level.id} aria-label={`${chapter.level.name} lessons`}>
         {#each chapter.skills as skill, skillIndex (skill.id)}
           {@const info = lessonInfo(skill)}
           {@const learned = examplesLearned(skill)}
@@ -614,35 +615,45 @@
     {#if !pathView}<section class="coming-soon"><span>♔</span><h2>This tier is being built.</h2><p>Every position is checked before it joins the journey.</p></section>{/if}
   {/each}
 
-  {#if !$currentUser && shownChapters.length > 1}
-    <button class="mobile-course-toggle" type="button" on:click={() => { showAllMobileCourses = !showAllMobileCourses; }}>
-      {showAllMobileCourses ? 'Show fewer courses' : 'View all courses'}
-    </button>
-  {/if}
-
   {#if serverLoaded && serverPartial}<p class="warn" role="status">Some live progress could not load. Refresh to try again.</p>{/if}
   <p class="disclaimer">{LEVEL_DISCLAIMER}</p>
 </main>
+{#if mobileCourseChoice}
+  <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
+  <div class="course-choice-scrim" on:click={() => { mobileCourseChoice = null; }}></div>
+  <div class="course-choice" role="dialog" aria-modal="true" aria-labelledby="course-choice-title">
+    <button class="course-choice-close" type="button" aria-label="Close" on:click={() => { mobileCourseChoice = null; }}>×</button>
+    <p class="course-choice-kicker">Choose your mode</p>
+    <h2 id="course-choice-title">{mobileCourseChoice.name}</h2>
+    <a class="course-choice-action learn" href={learnHref(mobileCourseChoice)} on:click={(event) => openLearn(event, mobileCourseChoice!)}>
+      <span><strong>Learn</strong><small>Work through guided examples</small></span><b>→</b>
+    </a>
+    {#if mobileCourseChoice.status.measurable}
+      <a class="course-choice-action mastery" href={`/practice/skill/${mobileCourseChoice.id}`}>
+        <span><strong>Mastery Test</strong><small>Prove it in fresh positions</small></span><b>→</b>
+      </a>
+    {/if}
+  </div>
+{/if}
 <Footer maxWidth={1320} />
 
 <style>
-  :global(body){background:#090a08}
+  :global(body){background-color:#090a08}
   .correction-overlay{position:fixed;inset:0;z-index:650;box-sizing:border-box;overflow:auto;padding:18px;background:#090a08;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .hero-sub{max-width:680px;margin:12px 0 0;color:#aaa9a2;font-size:.94rem;line-height:1.6;text-wrap:balance}
   .journey{position:relative;isolation:isolate;width:min(1320px,calc(100% - 48px));margin:0 auto;padding:34px 0 80px;color:#eeeae3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   .journey::before{content:'';position:absolute;z-index:-1;top:-150px;left:50%;width:min(900px,100vw);height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(68,204,68,.095),rgba(68,204,68,.025) 38%,transparent 70%);pointer-events:none}
-  .hero{max-width:880px;margin:0 auto 26px;text-align:center}.hero h1{margin:8px 0 0;color:#f7f8f4;background:linear-gradient(180deg,#ffffff 30%,#bdf0cb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:clamp(2.35rem,4.5vw,3.45rem);font-weight:950;letter-spacing:-.055em;line-height:1.02;padding-bottom:.04em;text-wrap:balance}
+  .hero{max-width:880px;margin:0 auto 26px;text-align:center}.hero h1{margin:8px 0 0;color:#f7f8f4;background:linear-gradient(180deg,#ffffff 30%,#bdf0cb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:clamp(2.35rem,4.5vw,3.45rem);font-weight:950;letter-spacing:-.055em;line-height:1.02;padding-bottom:.18em;margin-bottom:-.14em;text-wrap:balance}
   .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2.35rem,4.5vw,3.45rem)}
   .hero-level-test{position:relative;display:inline-flex;margin-top:14px;padding:12px 20px;overflow:hidden;border-radius:11px;background:linear-gradient(180deg,#72e293,#55c879);color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c,0 10px 28px rgba(68,204,68,.13);transition:background .15s,box-shadow .18s,transform .15s}.hero-level-test::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .5s ease}.hero-level-test:hover{background:linear-gradient(180deg,#83eba0,#60d183);box-shadow:0 4px 0 #28753c,0 14px 32px rgba(68,204,68,.2);transform:translateY(-1px)}.hero-level-test:hover::after{transform:translateX(130%)}
-  .level-pick{margin:-6px auto 30px;max-width:760px;text-align:center}.level-pick p{margin:0 0 12px;color:#e8e7e2;font-size:.95rem;font-weight:850}.level-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.level-option{display:grid;gap:4px;padding:14px 12px;border-radius:13px;background:linear-gradient(180deg,#1b2a1d,#142016);box-shadow:inset 0 0 0 1px rgba(98,219,132,.35),0 3px 0 #0d3a1c;color:#fff;text-decoration:none;transition:transform .15s,box-shadow .15s}.level-option:hover,.level-option:focus-visible{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #62db84,0 5px 0 #0d3a1c,0 10px 24px rgba(68,204,68,.15)}.level-option strong{font-size:.98rem;font-weight:900}.level-option span{color:#8ce88f;font-size:.76rem;font-weight:750}
   .elo-test-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}
   .catalog-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 14px;scroll-margin-top:82px}.catalog-intro h2{margin:0 0 3px;color:#f7f8f4;font-size:1.45rem;letter-spacing:-.035em;line-height:1.1}
   .catalog-progress{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.catalog-progress>span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #30322d;border-radius:9px;background:#141512;color:#b2b5ad;font-size:.72rem;font-weight:750;white-space:nowrap}.catalog-progress strong{color:#f1f3ed;font-size:.78rem;font-variant-numeric:tabular-nums}
-  .mobile-course-toggle{display:none}
-  .tier-block.path{position:relative;margin:0 0 38px;padding-top:20px;border-top:1px solid #22241f;scroll-margin-top:76px}
-  .tier-block.path::before{content:'';position:absolute;top:-1px;left:0;width:82px;height:2px;border-radius:999px;background:linear-gradient(90deg,#44cc44,rgba(68,204,68,0))}
-  .tier-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 14px;color:#fff;font-size:1.15rem;font-weight:900}
-  .tier-head span,.here-pill{white-space:nowrap}.tier-head small{color:#858980;font-size:.8rem;font-weight:700}
+  .tier-block.path{position:relative;margin:0 0 46px;padding-top:18px;border-top:3px solid var(--tier-accent);scroll-margin-top:76px}
+  .tier-block.path::before{content:'';position:absolute;top:-3px;right:0;left:0;height:3px;background:var(--tier-accent);box-shadow:0 0 18px color-mix(in srgb,var(--tier-accent) 35%,transparent)}
+  .tier-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:0 0 18px;color:#fff;font-size:1.55rem;font-weight:950;letter-spacing:-.025em}
+  .tier-toggle{width:100%;padding:0;border:0;background:transparent;text-align:left;font-family:inherit;cursor:default}.tier-toggle>i{display:none;margin-left:auto;color:var(--tier-accent);font-style:normal;font-size:1.35rem;transition:transform .16s ease}.tier-toggle>i.open{transform:rotate(180deg)}
+  .tier-head span,.here-pill{white-space:nowrap}.tier-head>span{color:var(--tier-accent)}.tier-head small{color:#a7aaa2;font-size:.92rem;font-weight:750;letter-spacing:0}
   .here-pill{padding:4px 10px;border-radius:999px;background:#44cc44;color:#0a1f0a;font-size:.68rem;font-style:normal;font-weight:900}
   .tier-block.here .tier-head span{color:#6de579}
   .lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -660,8 +671,15 @@
   .card-action{margin-top:10px;color:#d4d4d8;font-size:.8rem;font-weight:750;transition:color .15s}.lesson-card:hover .card-action{color:#fff}
   .coming-soon{display:flex;flex-direction:column;align-items:center;padding:60px 20px;border:1px dashed #363830;border-radius:18px;text-align:center}.coming-soon span{font-size:3rem;color:#777}.coming-soon h2{margin:10px 0 5px}.coming-soon p{margin:0;color:#858980}.warn,.disclaimer{margin:30px auto 0;color:#74776f;font-size:.7rem;text-align:center}.warn{color:#d5b550}.disclaimer{max-width:70ch}
   @media(max-width:767px){.lesson-grid{grid-template-columns:1fr}}
-  @media(max-width:640px){.tier-block.path{scroll-margin-top:64px}.tier-block.mobile-collapsed{display:none}.mobile-course-toggle{display:block;width:100%;margin:4px 0 22px;padding:12px;border:1px solid #343730;border-radius:11px;background:#141512;color:#d9dcd4;font:inherit;font-size:.82rem;font-weight:850;cursor:pointer}}
-  @media(max-width:560px){.level-options{grid-template-columns:1fr 1fr;gap:8px}.level-option{padding:12px 10px}.journey{width:min(100% - 32px,1320px);padding:24px 0 48px}.journey::before{top:-110px;height:400px}.hero{margin-bottom:22px}.hero.compact h1{font-size:2.15rem}.hero-sub{font-size:.86rem;line-height:1.55}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px;border-radius:15px}.lesson-card:hover,.lesson-card:focus-visible{transform:translateY(-2px)}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
+  .course-choice-scrim,.course-choice{display:none}
+  @media(max-width:640px){
+    .tier-block.path{margin-bottom:10px;padding-top:0;border:1px solid color-mix(in srgb,var(--tier-accent) 28%,#252721);border-radius:15px;background:color-mix(in srgb,var(--tier-accent) 5%,#11120f);scroll-margin-top:64px;overflow:hidden}.tier-block.path::before{display:none}
+    .tier-head{min-height:64px;margin:0;padding:12px 14px;cursor:pointer}.tier-head>span{color:var(--tier-accent)}.tier-head>i{display:block}.tier-head small{flex-basis:100%;margin-top:-7px}.lesson-grid{padding:0 10px 10px}.lesson-grid.mobile-tier-closed{display:none}
+    .course-choice-scrim{display:block;position:fixed;inset:0;z-index:710;background:rgba(0,0,0,.68);backdrop-filter:blur(3px)}
+    .course-choice{display:block;position:fixed;z-index:711;right:10px;bottom:10px;left:10px;padding:20px;border:1px solid #383b33;border-radius:22px;background:#171814;color:#f5f3ee;box-shadow:0 24px 70px rgba(0,0,0,.62);animation:choice-up .18s ease-out}
+    .course-choice-kicker{margin:0 34px 5px 0;color:#62db84;font-size:.68rem;font-weight:950;letter-spacing:.11em;text-transform:uppercase}.course-choice h2{margin:0 34px 17px 0;font-size:1.3rem;letter-spacing:-.025em}.course-choice-close{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:#24261f;color:#a7aaa1;font:inherit;font-size:1.3rem}.course-choice-action{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:10px;padding:14px 15px;border-radius:14px;color:#0c160e;text-decoration:none;box-shadow:0 3px 0 #27673c}.course-choice-action.learn{background:#62db84}.course-choice-action.mastery{border:1px solid #45483f;background:#252720;color:#f2f0ea;box-shadow:0 3px 0 #0d0e0c}.course-choice-action span{display:grid;gap:3px}.course-choice-action strong{font-size:.94rem}.course-choice-action small{font-size:.72rem;font-weight:700;opacity:.7}.course-choice-action>b{font-size:1.15rem}@keyframes choice-up{from{opacity:0;transform:translateY(12px)}}
+  }
+  @media(max-width:560px){.journey{width:min(100% - 32px,1320px);padding:24px 0 48px}.journey::before{top:-110px;height:400px}.hero{margin-bottom:22px}.hero.compact h1{font-size:2.15rem}.hero-sub{font-size:.86rem;line-height:1.55}.hero-level-test{margin-top:12px;padding:11px 18px;font-size:.86rem}.elo-test-action{flex-direction:column;margin:-7px 0 25px}.elo-test-action .hero-level-test{margin-top:0}.catalog-intro{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:14px}.catalog-intro h2{font-size:1.2rem}.catalog-progress{justify-content:flex-start}.catalog-progress>span{padding:7px 9px;font-size:.66rem}.lesson-grid{gap:14px}.lesson-card{grid-template-columns:112px minmax(0,1fr);gap:12px;min-height:152px;padding:12px;border-radius:15px}.lesson-card:hover,.lesson-card:focus-visible{transform:translateY(-2px)}.mini-board{width:112px;height:112px}.mini-board :global(.mini-board){width:112px!important;height:112px!important}.lesson-title-row>strong{font-size:1rem}.hook{font-size:.74rem;-webkit-line-clamp:3;line-clamp:3}.badges em{padding:3px 6px;font-size:.6rem}.badges em :global(svg){display:none}.card-action{margin-top:8px;font-size:.74rem}}
   @media(prefers-reduced-motion:reduce){.lesson-card,.mini-board,.smooth-track i,.hero-level-test::after{transition:none}.lesson-card:hover,.lesson-card:focus-visible,.lesson-card:hover .mini-board{transform:none}}
   /* Arrived from the result card's "View recommended courses": light it up. */
   .lesson-card.spotlight{border-color:#62db84;box-shadow:0 0 0 2px rgba(98,219,132,.55),0 0 46px rgba(98,219,132,.28);animation:spotlight 1.3s ease 2}

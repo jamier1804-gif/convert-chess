@@ -45,7 +45,7 @@ vi.mock('./levelExams', () => ({
   lineOf: (exam: any, index: number) => exam.lines?.[String(index)] ?? [],
 }));
 
-const { clearDailyCaches, dailyPick, dailyState, startDailyExam } = await import('./dailyEndgame');
+const { clearDailyCaches, dailyPick, dailyState, dailyStreakStats, startDailyExam } = await import('./dailyEndgame');
 const { dailyNumber, dayKey } = await import('$lib/dailyEndgame');
 const convert = (await import('./ratingConvert.json')).default as Record<string, { moves: number }>;
 
@@ -141,6 +141,25 @@ describe('the page state', () => {
     const g = await startDailyExam(guest('g1'), today);
     finish(g, true, 5);
     expect((await dailyState(guest('g1'), today)).result?.streak).toBeNull();
+  });
+});
+
+describe('profile Daily streak stats', () => {
+  it('counts only finished Daily attempts and reports current, best and recent days', async () => {
+    const ymd = (offset: number) => new Date(Date.parse(`${today}T12:00:00Z`) - offset * 86_400_000).toISOString().slice(0, 10);
+    for (const offset of [6, 5, 4, 0]) {
+      const exam = await startDailyExam(player('u1'), ymd(offset));
+      finish(exam, true, 5, `${ymd(offset)}T12:00:00Z`);
+    }
+    // A started-but-unfinished Daily must not light the calendar or extend a streak.
+    await startDailyExam(player('u1'), ymd(2));
+
+    expect(await dailyStreakStats('u1', today)).toEqual({
+      current: 1,
+      longest: 3,
+      activeToday: true,
+      recentDays: [ymd(0), ymd(4), ymd(5), ymd(6)],
+    });
   });
 });
 

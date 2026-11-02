@@ -47,6 +47,10 @@
    * before the move would be a hint; 'never' when the page already says.
    */
   export let themeMode: 'always' | 'after' | 'never' = 'never';
+  /** The one-position Daily gets its own challenge card instead of the generic
+   *  internal goal label ("Win"). The number is display-only; grading stays
+   *  exactly the same as every other server session. */
+  export let dailyChallenge: { number: number } | null = null;
   /** Completed-session analysis: open this exact graded round instead of playing. */
   export let reviewIndex: number | null = null;
   /**
@@ -613,7 +617,7 @@
     : format === 'convert' ? 'Finish the win'
     : format === 'hold' ? `Hold the draw for ${countedMoves} moves`
     : goalText;
-  $: missionCard = ratingTest || !!mastery;
+  $: missionCard = ratingTest || !!mastery || !!dailyChallenge;
   $: masteryBrief = !current ? ''
     : current.goal === 'mate' ? `Deliver checkmate within ${MOVE_CAP} moves. Solve it once and it’s mastered.`
     : current.goal === 'draw' ? `Hold the draw for ${DRAW_HOLD_MOVES} moves. Solve it once and it’s mastered.`
@@ -624,7 +628,7 @@
 
 <svelte:window on:keydown={onReviewKey} />
 
-<div class="arena" class:rating-test={ratingTest}>
+<div class="arena" class:rating-test={ratingTest} class:daily-challenge={!!dailyChallenge}>
   {#if ratingTest}
     <header class="arena-header">
       <div>
@@ -699,6 +703,10 @@
           </ol>
         </div>
       </header>
+    {:else if dailyChallenge}<header class="daily-head">
+      <span><span class="daily-mark" aria-hidden="true">♟︎</span> Daily Endgame #{dailyChallenge.number}</span>
+      <small>One attempt</small>
+    </header>
     {:else if !ratingTest}<div class="head">
       <!-- While a position is being played the Elo sits big under the goal;
            in the review there's no room there, so it moves up here. -->
@@ -728,11 +736,13 @@
           <div class="mission-heading">
             <span class="mission-icon" aria-hidden="true"><Icon name="target" size={22} tone="inherit" /></span>
             <span class="mission-title">
-              <small>{ratingTest ? 'Your mission' : 'Your goal'}</small>
-              <h1>{ratingGoalText}</h1>
+              <small>{ratingTest ? 'Your mission' : dailyChallenge ? 'Today’s challenge' : 'Your goal'}</small>
+              <h1>{dailyChallenge ? 'Convert the win' : ratingGoalText}</h1>
             </span>
           </div>
-          {#if !ratingTest}<p class="prompt-copy">{masteryBrief}</p>{/if}
+          {#if dailyChallenge}
+            <p class="prompt-copy daily-brief">You have a winning position. Finish the job against Maia without letting the advantage slip.</p>
+          {:else if !ratingTest}<p class="prompt-copy">{masteryBrief}</p>{/if}
           {#if format === 'judge' && current.candidate}
             <p class="judge-copy">Does <strong>{current.candidate.san}</strong> keep the {stakes}, or throw it away?</p>
             <div class="judge-buttons">
@@ -740,8 +750,12 @@
               <button type="button" class="judge blunder" on:click={() => answer('blunder')} disabled={busy}>Blunder</button>
             </div>
           {:else}
-            <div class="mission-meta" aria-label="Test conditions">
-              {#if format === 'puzzle'}
+            <div class="mission-meta" aria-label={dailyChallenge ? 'Daily challenge conditions' : 'Test conditions'}>
+              {#if dailyChallenge}
+                <span><Icon name="target" size={13} tone="inherit" glow={false} />You play {sideToPlay}</span>
+                <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
+                <span><Icon name="flame" size={13} tone="inherit" glow={false} />Fewer moves is better</span>
+              {:else if format === 'puzzle'}
                 <span><Icon name="target" size={13} tone="inherit" glow={false} />One move</span>
               {:else}
                 <span><Icon name="bolt" size={13} tone="inherit" glow={false} />Maia defends</span>
@@ -912,6 +926,17 @@
   .review-nav button:disabled{opacity:.4;cursor:default}
   .review-nav button:focus-visible{outline:2px solid #f5f3ee;outline-offset:2px}
   .panel{display:flex;box-sizing:border-box;height:var(--stage-size);min-width:0;flex-direction:column;gap:14px;padding:20px;overflow-y:auto;background:#181714}
+  .daily-challenge .panel{padding:24px;background:linear-gradient(155deg,#1b1c17,#151613 72%);border-left:1px solid #292d27}
+  .daily-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #2c2f29;color:#e9e7df}
+  .daily-head>span{display:flex;align-items:center;gap:9px;font-size:.78rem;font-weight:900}.daily-head small{color:#8e9288;font-size:.63rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+  .daily-mark{display:grid;width:29px;height:29px;place-items:center;border:1px solid rgba(98,219,132,.28);border-radius:9px;background:rgba(98,219,132,.08);color:#76df91;font-family:'Segoe UI Symbol','DejaVu Sans',serif;font-size:1rem}
+  .daily-challenge .message{position:relative;min-height:252px;padding:25px;overflow:hidden;border-color:#363a32;border-radius:17px;background:#20211c;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+  .daily-challenge .message::before{content:'';position:absolute;top:0;left:25px;width:70px;height:3px;border-radius:0 0 999px 999px;background:#62db84}
+  .daily-challenge .mission-icon{width:50px;height:50px;border-color:rgba(98,219,132,.3);background:#172c1c;color:#83e49b}
+  .daily-challenge .mission-title small{color:#78dc91}.daily-challenge .mission-title h1{font-size:2.15rem!important}
+  .daily-challenge .daily-brief{max-width:34ch;margin-top:22px!important;color:#bdc0b7!important;font-size:.93rem;line-height:1.6!important}
+  .daily-challenge .mission-meta{margin-top:20px}.daily-challenge .mission-meta span{border-radius:10px;background:#171813}
+  .daily-challenge .give-up{margin-top:auto}
   .rating-test .panel{padding:24px;background:radial-gradient(110% 70% at 12% 0%,rgba(98,219,132,.075),transparent 52%),linear-gradient(155deg,#191a16,#151613 68%);border-left:1px solid #292d27}
   .rating-test .panel>.primary{margin-top:0}
   .panel-elo{display:flex;align-items:baseline;gap:9px;padding:11px 14px;border:1px solid rgba(68,204,68,.24);border-radius:11px;background:rgba(68,204,68,.06);font-variant-numeric:tabular-nums}.panel-elo span{color:#76d77e;font-size:.66rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.panel-elo strong{color:#fff;font-size:1.35rem;font-weight:950;letter-spacing:-.03em}.panel-elo b{font-size:.78rem}.panel-elo b.up{color:#7fdc84}.panel-elo b.down{color:#ff8a8a}
@@ -1021,6 +1046,8 @@
     .board-column{order:2;width:100%;height:auto;aspect-ratio:1;padding:12px;box-sizing:border-box;flex-direction:column}
     .board-row{width:100%}
     .panel{order:1;height:var(--mobile-panel-height);min-height:0;max-height:none;padding:12px 16px;overflow:hidden}
+    .daily-challenge{--mobile-panel-height:clamp(220px,31svh,270px)}
+    .daily-challenge .panel{padding:14px 16px}.daily-challenge .daily-head{padding-bottom:9px}.daily-challenge .message{min-height:0;padding:17px 18px}.daily-challenge .message::before{left:18px}.daily-challenge .mission-icon{width:38px;height:38px}.daily-challenge .mission-title h1{font-size:1.55rem!important}.daily-challenge .daily-brief{margin-top:11px!important;font-size:.8rem;line-height:1.45!important}.daily-challenge .mission-meta{margin-top:10px}.daily-challenge .mission-meta span{padding:4px 7px;font-size:.61rem}
     /* One fixed panel height while playing and reviewing, so the board below
        never moves. The message is the only part that flexes (and scrolls if
        a long explanation doesn't fit); the bottom button (Give up / Next
@@ -1056,6 +1083,7 @@
     /* Compact enough that an in-play panel fits its reserved slot, so the
        whole board stays on screen below it. */
     .panel{padding:10px 12px;gap:10px;background:#0a0a09}
+    .daily-challenge .panel{padding:10px 12px;background:#10110e}.daily-challenge .daily-head{padding-bottom:7px}.daily-challenge .daily-head>span{font-size:.7rem}.daily-challenge .daily-mark{width:25px;height:25px}.daily-challenge .message{padding:14px}.daily-challenge .message::before{left:14px;width:48px;height:2px}.daily-challenge .daily-brief{margin-top:8px!important}.daily-challenge .mission-meta span:last-child{display:none}
     .rating-test .panel{padding:10px 12px;background:#10110e}.rating-test .board-column{padding:8px}.rating-test .message{min-height:0;padding:13px 14px}.rating-test .message::before{left:14px;width:48px}.rating-test .message::after,.test-note{display:none}.mission-heading{gap:10px}.mission-icon{width:34px;height:34px;border-radius:10px}.mission-title{gap:1px}.mission-title small{font-size:.56rem}.mission-title h1{font-size:1.38rem!important;line-height:1.15!important}.prompt-copy{margin:8px 0 0!important;font-size:.76rem}.mission-meta{gap:5px;margin-top:8px}.mission-meta span{padding:4px 7px;font-size:.61rem}.judge-copy{margin-top:6px!important;font-size:.8rem}.judge-buttons{margin-top:8px;gap:8px}.judge{padding:9px 8px;font-size:.92rem}
     .message{padding:12px 14px}
     .message h1{margin:0 0 4px;font-size:1.5rem;line-height:1.2}

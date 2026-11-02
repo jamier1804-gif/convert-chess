@@ -94,8 +94,10 @@
   // far more honest than printing the raw number.
   const SENTINEL_CP_FLOOR = 2000;
 
-  type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
+  type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
+  const ROUND_ADVANCE_MS = 450;
+  let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
 
 
   // Everything a round needs.
@@ -192,6 +194,7 @@
   interface HistoryMove { san: string; uci: string; }
   let roundHistory: HistoryMove[] = [];
   let roundHistoryFens: string[] = [];
+  let reviewRounds: { history: HistoryMove[]; fens: string[]; playerColor: 'white' | 'black'; outcome: RoundOutcome }[] = [];
   // Free-form post-round analysis: both sides are draggable (see
   // engine.setAnalysisMode), the eval bar tracks whatever position is
   // currently loaded (not a fixed per-move value), and playing a move
@@ -369,6 +372,7 @@
 
   onDestroy(() => {
     clearLiveTimer();
+    clearRoundAdvance();
     stopConfetti();
     if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun(false);
     engine.destroy();
@@ -464,6 +468,7 @@
     historyPointSaved = false;
     bestRunWasImproved = false;
     roundResults = [];
+    reviewRounds = [];
     roundLogs = [];
     totalScore = 0;
     feel = freshFeel();
@@ -1046,8 +1051,8 @@
       isSuccess = outcome === 'converted';
       isFailed = outcome !== 'converted';
       phase = 'round-end';
-      if (outcome === 'converted') engine.lockBoard();
-      else enterAnalysisMode();
+      engine.lockBoard();
+      scheduleNextRound();
       return;
     }
 
@@ -1061,6 +1066,12 @@
       : engine.isStalemate() || engine.isDraw() ? 0
       : null;
     roundResults = [...roundResults, { type: currentType, outcome, score }];
+    reviewRounds = [...reviewRounds, {
+      history: roundHistory.map((move) => ({ ...move })),
+      fens: [...roundHistoryFens],
+      playerColor: roundPlayerColor,
+      outcome,
+    }];
     roundLogs = [...roundLogs, {
       fen: roundHistoryFens[0],
       moves: roundHistory.map((m) => m.uci),
@@ -1100,15 +1111,18 @@
     }
 
     phase = 'round-end';
-    // Any failure gets a free analysis board (see enterAnalysisMode) —
-    // timeouts included, since "still winning, just ran out of
-    // time/moves" is exactly the kind of thing worth looking at too, not
-    // just outright blunders/mates.
-    if (outcome === 'converted') {
-      engine.lockBoard();
-    } else {
-      enterAnalysisMode();
-    }
+    engine.lockBoard();
+    scheduleNextRound();
+  }
+
+  function clearRoundAdvance() {
+    if (roundAdvanceTimer) clearTimeout(roundAdvanceTimer);
+    roundAdvanceTimer = undefined;
+  }
+
+  function scheduleNextRound() {
+    clearRoundAdvance();
+    roundAdvanceTimer = setTimeout(nextRound, ROUND_ADVANCE_MS);
   }
 
   function retryFromSlip() {
@@ -1142,6 +1156,7 @@
   }
 
   function nextRound() {
+    clearRoundAdvance();
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
@@ -1153,6 +1168,24 @@
     // Practice retries never reach roundResults, so only first-try conversions count.
     ladderVerdict = recordLadderRun('convert-it', ladderLevel, convertedCount);
     track('activation_completed', { kind: 'arcade', mode: 'convert-it', score: totalScore });
+    phase = 'results';
+  }
+
+  function openRoundReview(index: number) {
+    const saved = reviewRounds[index];
+    if (!saved) return;
+    clearRoundAdvance();
+    roundHistory = saved.history.map((move) => ({ ...move }));
+    roundHistoryFens = [...saved.fens];
+    roundPlayerColor = saved.playerColor;
+    roundOutcome = saved.outcome;
+    roundEndCp = null;
+    phase = 'review';
+    enterAnalysisMode();
+  }
+
+  function closeRoundReview() {
+    exitAnalysisMode();
     phase = 'results';
   }
 
@@ -1296,7 +1329,7 @@
   <div class="arena-grid">
     <div class="arena-board-container">
       <div class="ci-board-row">
-        {#if phase === 'round-end' && analysisMode}
+        {#if phase === 'review' && analysisMode}
           <div class="ci-eval-bar-wrap">
             <div class="ci-eval-bar-track">
               <div class="ci-eval-bar-mid"></div>
@@ -1322,7 +1355,7 @@
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
         <!-- Just where you are: the level, and the round. -->
-        <span class="header-label">{phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Convert It'}</span>
+        <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Convert It'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-progress">
             <span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span>
@@ -1405,6 +1438,17 @@
           </button>
         {/if}
 
+      {:else if phase === 'review'}
+        <div class="ci-outcome">Review the position</div>
+        <div class="ci-seq-controls">
+          <div class="ci-seq-nav">
+            <button class="ci-seq-btn" on:click={analysisStepBackward} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>
+            <span class="ci-seq-label">{analysisIndex === 0 ? 'Starting position' : `Move ${analysisIndex}/${analysisSans.length}: ${analysisSans[analysisIndex - 1]}`}</span>
+            <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
+          </div>
+        </div>
+        <div class="ci-spacer"></div>
+        <button class="ci-primary" on:click={closeRoundReview}>Back to results</button>
       {/if}
     </div>
   </div>
@@ -1423,14 +1467,14 @@
       <svelte:fragment slot="extra">
         <div class="ci-result-table">
           {#each roundResults as r, i}
-            <div class="ci-result-row">
+            <button type="button" class="ci-result-row" on:click={() => openRoundReview(i)} aria-label={`Review round ${i + 1}`}>
               <span class="ci-rr-idx">{i + 1}</span>
               <span class="ci-rr-type">{r.type ? CONVERT_CONFIGS[r.type].label : '—'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome === 'converted'} class:bad={r.outcome !== 'converted'}>
                 {outcomeShort(r.outcome)}
               </span>
               <span class="ci-rr-score">+{r.score}</span>
-            </div>
+            </button>
           {/each}
         </div>
         <ArcadeLeaderboard mode="convert-it" accent={ciGame.accent} {reloadKey} />
@@ -1523,7 +1567,7 @@
 
   .ci-primary { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #fb923c; color: #1a0f00; font-weight: 800; font-size: 0.95rem; }
   .ci-result-table { display: flex; flex-direction: column; gap: 6px; }
-  .ci-result-row { display: grid; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #17160f; font-size: 0.8rem; }
+  .ci-result-row { display: grid; width:100%; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border:0; border-radius: 8px; background: #17160f; color:inherit; font:inherit; font-size: 0.8rem; text-align:left; cursor:pointer; }
   .ci-rr-idx { color: #666; }
   .ci-rr-type { color: #e8e6df; font-weight: 700; }
   .ci-rr-outcome.good { color: #44cc44; }

@@ -70,8 +70,10 @@
   /** Archetypes played this run, so a level's three rounds vary. */
   let runArchetypes = new Set<HoldType>();
 
-  type Phase = 'lobby' | 'playing' | 'round-end' | 'results';
+  type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
+  const ROUND_ADVANCE_MS = 450;
+  let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
 
   // Everything a round needs.
   interface RoundSpec {
@@ -144,6 +146,7 @@
   interface HistoryMove { san: string; uci: string; }
   let roundHistory: HistoryMove[] = [];
   let roundHistoryFens: string[] = [];
+  let reviewRounds: { history: HistoryMove[]; fens: string[]; outcome: HoldOutcome }[] = [];
   // ── analysis sandbox (ported from Convert It — engine-agnostic) ────────
   let analysisMode = false;
   let analysisFens: string[] = [];
@@ -233,6 +236,7 @@
   });
 
   onDestroy(() => {
+    clearRoundAdvance();
     if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
@@ -299,6 +303,7 @@
     historyPointSaved = false;
     bestRunWasImproved = false;
     roundResults = [];
+    reviewRounds = [];
     roundLogs = [];
     totalScore = 0;
     feel = freshFeel();
@@ -714,6 +719,11 @@
     roundOutcome = outcome;
     lastRoundScore = score;
     roundResults = [...roundResults, { type: currentType, outcome, score }];
+    reviewRounds = [...reviewRounds, {
+      history: roundHistory.map((move) => ({ ...move })),
+      fens: [...roundHistoryFens],
+      outcome,
+    }];
     roundLogs = [...roundLogs, {
       fen: roundHistoryFens[0],
       moves: roundHistory.map((m) => m.uci),
@@ -744,14 +754,22 @@
     }
 
     phase = 'round-end';
-    if (held) {
-      engine.lockBoard();
-    } else {
-      enterAnalysisMode();
-    }
+    engine.lockBoard();
+    scheduleNextRound();
+  }
+
+  function clearRoundAdvance() {
+    if (roundAdvanceTimer) clearTimeout(roundAdvanceTimer);
+    roundAdvanceTimer = undefined;
+  }
+
+  function scheduleNextRound() {
+    clearRoundAdvance();
+    roundAdvanceTimer = setTimeout(nextRound, ROUND_ADVANCE_MS);
   }
 
   function nextRound() {
+    clearRoundAdvance();
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
@@ -768,6 +786,22 @@
     finalizeRun();
     ladderVerdict = recordLadderRun('hold-the-draw', ladderLevel, heldCount);
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
+    phase = 'results';
+  }
+
+  function openRoundReview(index: number) {
+    const saved = reviewRounds[index];
+    if (!saved) return;
+    clearRoundAdvance();
+    roundHistory = saved.history.map((move) => ({ ...move }));
+    roundHistoryFens = [...saved.fens];
+    roundOutcome = saved.outcome;
+    phase = 'review';
+    enterAnalysisMode();
+  }
+
+  function closeRoundReview() {
+    exitAnalysisMode();
     phase = 'results';
   }
   function finalizeRun() { saveStat(true); if (totalScore > 0) submitScore(); }
@@ -884,7 +918,7 @@
   <div class="arena-grid">
     <div class="arena-board-container">
       <div class="ci-board-row">
-        {#if phase === 'round-end' && analysisMode}
+        {#if phase === 'review' && analysisMode}
           <div class="ci-eval-bar-wrap">
             <div class="ci-eval-bar-track">
               <div class="ci-eval-bar-mid"></div>
@@ -910,7 +944,7 @@
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
       <div class="panel-top">
         <!-- Just where you are: the level, and the round. -->
-        <span class="header-label">{phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
+        <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
         {/if}
@@ -971,6 +1005,17 @@
           </button>
         {/if}
 
+      {:else if phase === 'review'}
+        <div class="ci-outcome">Review the position</div>
+        <div class="ci-seq-controls">
+          <div class="ci-seq-nav">
+            <button class="ci-seq-btn" on:click={analysisStepBackward} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>
+            <span class="ci-seq-label">{analysisIndex === 0 ? 'Starting position' : `Move ${analysisIndex}/${analysisSans.length}: ${analysisSans[analysisIndex - 1]}`}</span>
+            <button class="ci-seq-btn" on:click={analysisStepForward} disabled={analysisIndex >= analysisFens.length - 1} aria-label="Next move">›</button>
+          </div>
+        </div>
+        <div class="ci-spacer"></div>
+        <button class="ci-primary" on:click={closeRoundReview}>Back to results</button>
       {/if}
     </div>
   </div>
@@ -989,14 +1034,14 @@
       <svelte:fragment slot="extra">
         <div class="ci-result-table">
           {#each roundResults as r, i}
-            <div class="ci-result-row">
+            <button type="button" class="ci-result-row" on:click={() => openRoundReview(i)} aria-label={`Review round ${i + 1}`}>
               <span class="ci-rr-idx">{i + 1}</span>
               <span class="ci-rr-type">{r.type ? HOLD_CONFIGS[r.type].label : '—'}</span>
               <span class="ci-rr-outcome" class:good={r.outcome !== 'cracked'} class:bad={r.outcome === 'cracked'}>
                 {outcomeLabel(r.outcome)}
               </span>
               <span class="ci-rr-score">+{r.score}</span>
-            </div>
+            </button>
           {/each}
         </div>
         <ArcadeLeaderboard mode="hold-the-draw" accent={htdGame.accent} {reloadKey} />
@@ -1058,7 +1103,7 @@
 
   .ci-primary { padding: 12px 16px; border-radius: 10px; border: none; cursor: pointer; background: #60a5fa; color: #04122b; font-weight: 800; font-size: 0.95rem; }
   .ci-result-table { display: flex; flex-direction: column; gap: 6px; }
-  .ci-result-row { display: grid; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: #17160f; font-size: 0.8rem; }
+  .ci-result-row { display: grid; width:100%; grid-template-columns: 20px 1fr auto auto; gap: 8px; align-items: center; padding: 6px 8px; border:0; border-radius: 8px; background: #17160f; color:inherit; font:inherit; font-size: 0.8rem; text-align:left; cursor:pointer; }
   .ci-rr-idx { color: #666; }
   .ci-rr-type { color: #e8e6df; font-weight: 700; }
   .ci-rr-outcome.good { color: #44cc44; }

@@ -3,7 +3,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { LEVELS } from '$lib/levels';
 import {
-  beatPercent, dailyNumber, msUntilNextDay, shareText, streakFromDays, type DailyOutcome,
+  beatPercent, dailyNumber, longestStreakFromDays, msUntilNextDay, shareText, streakFromDays, type DailyOutcome,
 } from '$lib/dailyEndgame';
 import type { SessionPosition } from '$lib/components/session/types';
 import { examPositionViews, lineOf, type ExamOwner, type ExamRow } from './levelExams';
@@ -126,6 +126,26 @@ async function playedDays(userId: string): Promise<string[]> {
     .not('finished_at', 'is', null).gte('started_at', since).limit(500);
   if (result.error) throw new Error(result.error.message);
   return (result.data ?? []).map((row) => (row.started_at as string).slice(0, 10));
+}
+
+export interface DailyStreakStats {
+  current: number;
+  longest: number;
+  activeToday: boolean;
+  recentDays: string[];
+}
+
+/** Profile streak: only completed Daily Endgames count. */
+export async function dailyStreakStats(userId: string, today: string): Promise<DailyStreakStats> {
+  const days = await playedDays(userId);
+  const unique = [...new Set(days)];
+  const recentFloor = new Date(Date.parse(today) - 13 * DAY_MS).toISOString().slice(0, 10);
+  return {
+    current: streakFromDays(unique, today),
+    longest: longestStreakFromDays(unique),
+    activeToday: unique.includes(today),
+    recentDays: unique.filter((day) => day >= recentFloor && day <= today).sort().reverse(),
+  };
 }
 
 export interface DailyResult {

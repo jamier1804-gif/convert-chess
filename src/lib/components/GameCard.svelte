@@ -12,8 +12,13 @@
   export let game: GameDef;
   /** Personal-best pill, e.g. "1005 pts" / "9 solved". null (not played yet) → none. */
   export let stat: string | null = null;
+  /** Render the stat as a streak with our own vector flame, never a platform emoji. */
+  export let statFlame = false;
   /** Ladder progress: the levels cleared and the one to play next. */
   export let ladder: { cleared: LadderLevel[]; current: LadderLevel } | null = null;
+  /** Optional wording for modes with a fixed cadence, such as the Daily. */
+  export let playLabel: string | null = null;
+  export let showFormat = true;
   $: allCleared = !!ladder && ladder.cleared.length === LADDER_LEVELS.length;
   // The free levels are all cleared: the card is the way to Premium.
   $: locked = !!ladder && !allCleared && requiresPremium(ladder.current) && !$isPremium;
@@ -23,6 +28,10 @@
       event.preventDefault();
       track('ladder_premium_clicked', { mode: game.key, level: ladder?.current, from: 'arcade_card' });
       showFeaturePaywall('arcade_ladder');
+      return;
+    }
+    if (game.key === 'daily') {
+      track('daily_card_clicked', { from: 'arcade' });
       return;
     }
     track('mode_card_clicked', {
@@ -51,13 +60,22 @@
         {@html game.icon}
       </svg>
     </div>
-    {#if stat}<span class="stat">{stat}</span>{/if}
+    {#if stat}
+      <span class="stat" aria-label={statFlame ? `${stat} day Daily Endgame streak` : stat}>
+        {#if statFlame}
+          <svg class="stat-flame" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.1.2-2.2.6-3.3.7.3 1.2.9 1.9 1.8z" fill="currentColor" />
+          </svg>
+        {/if}
+        {stat}
+      </span>
+    {/if}
   </div>
 
   <h3 class="name">{game.name}</h3>
   <p class="desc">{game.description}</p>
 
-  {#if ladder}
+  {#if showFormat && ladder}
     <!-- The six levels written out: ticked when cleared, outlined where you are, dashed for Premium. -->
     <span class="format levels" aria-label={allCleared ? 'Every level cleared' : `Level ${ladderLabel(ladder.current)} is next; ${ladder.cleared.length} of ${LADDER_LEVELS.length} cleared`}>
       {#each LADDER_LEVELS as level}
@@ -65,12 +83,12 @@
         <i class:done class:here={!allCleared && level === ladder.current} class:locked={!done && requiresPremium(level) && !$isPremium}>{done ? '✓ ' : ''}{ladderLabel(level)}</i>
       {/each}
     </span>
-  {:else}
+  {:else if showFormat}
     <span class="format">{game.format}</span>
   {/if}
 
   <span class="play">
-    {locked && ladder ? `Unlock level ${ladderLabel(ladder.current)}` : ladder && !allCleared ? `Play level ${ladderLabel(ladder.current)}` : 'Play now'}
+    {playLabel ?? (locked && ladder ? `Unlock level ${ladderLabel(ladder.current)}` : ladder && !allCleared ? `Play level ${ladderLabel(ladder.current)}` : 'Play now')}
     <svg class="play-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>
@@ -177,6 +195,9 @@
   .icon-wrap svg { width: 26px; height: 26px; }
 
   .stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
     flex-shrink: 0;
     font-size: 0.66rem;
     font-weight: 800;
@@ -189,6 +210,7 @@
     background: color-mix(in srgb, var(--accent) 15%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   }
+  .stat-flame { width: 13px; height: 13px; flex: none; color: #ff8800; }
 
   .name {
     margin: 0 0 8px;

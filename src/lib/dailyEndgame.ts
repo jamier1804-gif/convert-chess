@@ -60,6 +60,21 @@ export function streakFromDays(playedDays: readonly string[], today: string): nu
   return streak;
 }
 
+/** Longest run in a set of UTC day keys, regardless of whether it is current. */
+export function longestStreakFromDays(playedDays: readonly string[]): number {
+  const days = [...new Set(playedDays)].sort();
+  let longest = 0;
+  let run = 0;
+  let previous = Number.NaN;
+  for (const day of days) {
+    const timestamp = Date.parse(day);
+    run = timestamp - previous === DAY_MS ? run + 1 : 1;
+    longest = Math.max(longest, run);
+    previous = timestamp;
+  }
+  return longest;
+}
+
 /**
  * One mark per move for the pasted text: a solid square up to perfect play,
  * a hollow one for each extra move, a cross for each move of a loss. Plain

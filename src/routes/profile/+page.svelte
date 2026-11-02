@@ -1,8 +1,6 @@
 <script lang="ts">
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
-  import { loadStats, type ActivityResult } from '$lib/journey/activity';
-  import { localYmd } from '$lib/journey/rewards';
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
@@ -10,7 +8,8 @@
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { onMount } from 'svelte';
   import { GAMES } from '$lib/data/skills';
-  import { readGameStats, type StatTile } from '$lib/skill/gameStats';
+  import { currentLevel, isCleared, isLadderMode, ladderHref, ladderLabel, LADDER_LEVELS, placementLevel, readLadder, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
+  import { latestEstimate } from '$lib/journey/estimateStore';
   import { validateProfileName } from '$lib/profile/namePolicy';
   import { track as trackGa, getConsent } from '$lib/analytics/gtag';
   import { authedFetch } from '$lib/authedFetch';
@@ -57,37 +56,35 @@
   onMount(() => {
     if ($page.url.searchParams.get('welcome') === 'premium') void reportVerifiedTrial();
 
-    const unsub = currentUser.subscribe(() => {
-      gameCards = buildGameCards(); // refresh arcade stats from localStorage
-    });
-    return unsub;
+    const unsub = currentUser.subscribe(() => { gameCards = buildGameCards(); });
+    const refreshArcade = () => { gameCards = buildGameCards(); };
+    window.addEventListener('cc-progress-synced', refreshArcade);
+    return () => { unsub(); window.removeEventListener('cc-progress-synced', refreshArcade); };
   });
 
-  // ── PER-GAME ARCADE STATS ─────────────────────────────────────────────────
-  // One uniform stat card per minigame, built from each game's localStorage
-  // blob. Order follows the taxonomy; empty games show a "not played yet" state.
+  // ── PER-GAME ARCADE LEVELS ────────────────────────────────────────────────
+  // Arcade progression is level-based now; legacy score records no longer
+  // drive the profile overview.
   interface GameStatCard {
     key: string; name: string; route: string; accent: string; icon: string;
-    played: boolean; tiles: StatTile[];
+    current: LadderLevel; cleared: number;
   }
 
-  // The preview card shows only the basic tiles; the full trend graph +
-  // breakdowns live on the per-mode detail page (/profile/stats/[game]),
-  // both fed by the shared readGameStats() reader.
   function buildGameCards(): GameStatCard[] {
-    return GAMES.map((g) => {
-      const d = readGameStats(g.key);
-      return { key: g.key, name: g.name, route: g.route, accent: g.accent, icon: g.icon, played: d.played, tiles: d.tiles };
+    const progress = readLadder();
+    const placement = placementLevel(latestEstimate());
+    return GAMES.filter((game) => isLadderMode(game.key)).map((g) => {
+      const mode = g.key as LadderMode;
+      const current = currentLevel(progress, mode, placement);
+      const cleared = LADDER_LEVELS.filter((level) => isCleared(progress, mode, level)).length;
+      return { key: g.key, name: g.name, route: ladderHref(mode, current), accent: g.accent, icon: g.icon, current, cleared };
     });
   }
 
   // Empty on SSR/first render (avoids hydration mismatch); filled on mount.
-  let gameCards: GameStatCard[] = GAMES.map((g) => ({
-    key: g.key, name: g.name, route: g.route, accent: g.accent, icon: g.icon, played: false, tiles: [],
+  let gameCards: GameStatCard[] = GAMES.filter((game) => isLadderMode(game.key)).map((g) => ({
+    key: g.key, name: g.name, route: g.route, accent: g.accent, icon: g.icon, current: 1000, cleared: 0,
   }));
-
-
-  $: playedCards = gameCards.filter((g) => g.played);
 
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
@@ -201,30 +198,34 @@
     showPiecePicker = false;
   }
 
-  // ── TRAINING STREAK ───────────────────────────────────────────────────────
-  // Days with real training (lessons, drills, exams, workouts, verified
-  // mode runs), recorded on the server. Logging in alone doesn't count.
+  // ── DAILY ENDGAME STREAK ──────────────────────────────────────────────────
+  // Only finished Daily Endgames count. Other lessons and Arcade runs do not.
   const DAY_NAMES = ['Su','Mo','Tu','We','Th','Fr','Sa'];
-  let training: Omit<ActivityResult, 'awarded'> | null = null;
+  interface DailyStreakStats { current: number; longest: number; activeToday: boolean; recentDays: string[] }
+  let training: DailyStreakStats | null = null;
   let trainingFor: string | null | undefined = undefined;
+  async function loadDailyStreak(): Promise<DailyStreakStats | null> {
+    const response = await authedFetch('/api/daily/stats', { cache: 'no-store' }).catch(() => null);
+    return response?.ok ? response.json() : null;
+  }
   $: if (!$authLoading && trainingFor !== ($currentUser?.id ?? null)) {
     trainingFor = $currentUser?.id ?? null;
     training = null;
-    if ($currentUser) void loadStats().then((stats) => { training = stats; });
+    if ($currentUser) void loadDailyStreak().then((stats) => { training = stats; });
   }
   $: last7 = (() => {
     const days = new Set(training?.recentDays ?? []);
     return Array.from({ length: 7 }, (_, i) => {
       const d = new Date();
-      d.setDate(d.getDate() - (6 - i));
-      return { label: DAY_NAMES[d.getDay()], active: days.has(localYmd(d)) };
+      d.setUTCDate(d.getUTCDate() - (6 - i));
+      return { label: DAY_NAMES[d.getUTCDay()], active: days.has(d.toISOString().slice(0, 10)) };
     });
   })();
 </script>
 
 <svelte:head>
   <title>Your Progress — ConvertChess</title>
-  <meta name="description" content="Manage your ConvertChess profile, training streak, privacy and appearance preferences." />
+  <meta name="description" content="Manage your ConvertChess profile, Daily Endgame streak, privacy and appearance preferences." />
 </svelte:head>
 
 <div class="page">
@@ -339,13 +340,13 @@
           </svg>
           <span class="streak-big">{training?.current ?? 0}</span>
           <div class="streak-text">
-            <span class="streak-label">TRAINING STREAK</span>
+            <span class="streak-label">DAILY ENDGAME STREAK</span>
             <span class="streak-sub">
-              {#if !$currentUser}Sign in to keep a training streak
+              {#if !$currentUser}Sign in to keep your Daily streak
               {:else if !training}&nbsp;
-              {:else if training.activeToday}Trained today · best {training.longest} days
-              {:else if training.current > 0}Train today to keep it going · best {training.longest} days
-              {:else}Finish a lesson or an Arcade run to start one{/if}
+              {:else if training.activeToday}Daily complete · best {training.longest} days
+              {:else if training.current > 0}Play today to keep it going · best {training.longest} days
+              {:else}Complete today’s Daily Endgame to start one{/if}
             </span>
           </div>
         </div>
@@ -454,43 +455,35 @@
       </div>
 
     <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
-    <!-- Only games actually played: the Arcade page is where you pick one. -->
-    {#if playedCards.length}
     <section class="game-stats cc-rise" style="--i: 2">
       <div class="gs-title-row">
-        <div><h2 class="gs-title">Arcade bests</h2></div>
+        <div><h2 class="gs-title">Arcade levels</h2></div>
         <a href="/arcade">Play Arcade →</a>
       </div>
       <div class="gs-grid">
-        {#each playedCards as g (g.key)}
-          <a class="gs-card" href={g.played ? `/profile/stats/${g.key}` : g.route} style="--accent: {g.accent}">
+        {#each gameCards as g (g.key)}
+          <a class="gs-card" href={g.route} style="--accent: {g.accent}">
             <div class="gs-head">
               <div class="gs-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html g.icon}</svg>
               </div>
               <span class="gs-name">{g.name}</span>
-              {#if g.played}<span class="gs-play">View details →</span>{/if}
+              <span class="gs-play">Play →</span>
             </div>
-            {#if g.played}
-              <div class="gs-tiles">
-                {#each g.tiles as t}
-                  <div class="gs-tile">
-                    <span class="gs-val">{t.value}</span>
-                    <span class="gs-label">{t.label}</span>
-                  </div>
-                {/each}
+            <div class="gs-tiles">
+              <div class="gs-tile">
+                <span class="gs-val">{ladderLabel(g.current)}</span>
+                <span class="gs-label">Current level</span>
               </div>
-            {:else}
-              <div class="gs-empty">
-                <span class="gs-empty-text">Not played yet</span>
-                <span class="gs-empty-cta">Play now →</span>
+              <div class="gs-tile">
+                <span class="gs-val">{g.cleared}/{LADDER_LEVELS.length}</span>
+                <span class="gs-label">Levels cleared</span>
               </div>
-            {/if}
+            </div>
           </a>
         {/each}
       </div>
     </section>
-    {/if}
       </div>
 
       <div class="profile-column">
@@ -562,7 +555,7 @@
 
   .page {
     min-height: 100vh;
-    background: #090a08;
+    background: transparent;
     font-family: 'Inter', sans-serif;
     color: #fff;
   }
@@ -845,7 +838,7 @@
   }
   .gs-icon svg { width: 19px; height: 19px; }
   .gs-name { font-size: .9rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
-  .gs-play { margin-left: auto; font-size: 0; font-weight: 850; color: var(--accent); opacity: 0.95; white-space: nowrap; }.gs-play::after{content:'→';font-size:.9rem}
+  .gs-play { margin-left:auto;color:var(--accent);font-size:.68rem;font-weight:850;opacity:.95;white-space:nowrap; }
 
   .gs-tiles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
   .gs-tile {
@@ -856,16 +849,6 @@
   }
   .gs-val { overflow:hidden;font-size:1.05rem;font-weight:900;color:var(--accent);line-height:1;text-overflow:ellipsis;white-space:nowrap }
   .gs-label { overflow:hidden;font-size:.56rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase;color:#81837e;text-overflow:ellipsis;white-space:nowrap }
-  .gs-empty {
-    flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 8px;
-  }
-  .gs-empty-text { font-size: 0.85rem; color: #8a8a8a; font-weight: 600; }
-  .gs-empty-cta {
-    font-size: 0.74rem; font-weight: 800; color: var(--accent);
-    padding: 6px 12px; border-radius: 8px;
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
-  }
 
   /* ── SETTINGS ───────────────────────────────────────────────────────────── */
   .settings-row {

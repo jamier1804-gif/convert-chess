@@ -1111,7 +1111,6 @@
         bind:this={panelEl}
       >
         <div class="lesson-head">
-          <strong class="lesson-name">{#if journeySkill && journeySkill.skill.name !== data.lesson.title}<small class="lesson-course">{journeySkill.skill.name}</small>{/if}{data.lesson.title}</strong>
           {#if resumedAt > 1 && line?.sequenceIndex === resumedAt && (phase === 'prompt' || phase === 'auto')}<button type="button" class="start-over" on:click={startOver}>Start over</button>{/if}
         </div>
 
@@ -1405,8 +1404,6 @@
      shift: body has overflow-x: hidden (see app.html), which crops that
      overflow on the right rather than preventing it, so the whole board
      reads as shifted left on longer-named levels. */
-  .lesson-course { display:block;margin-bottom:2px;color:#8f8b84;font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase; }
-  .lesson-name { color:#f4f2ed;font-size:1.08rem;font-weight:900;line-height:1.3;min-width:0;overflow-wrap:anywhere; }
   .start-over { margin-left: 6px; padding: 2px 4px; border: 0; background: none; color: #8f8b84; font: inherit; font-size: .72rem; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .example-nav{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center;gap:7px;position:relative;z-index:6}.example-nav>button,.example-trigger{height:36px;border:1px solid #45423b;border-radius:9px;background:#24221e;color:#ece9e2;font:inherit;font-weight:800;cursor:pointer}.example-nav>button{display:grid;place-items:center;padding:0;font-size:1.3rem}.example-nav button:hover:not(:disabled){border-color:#6a665d;background:#2d2b26}.example-nav button:disabled{opacity:.4;cursor:default}.example-picker{position:relative;min-width:0}.example-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:0 10px;font-size:.78rem;text-align:left}.example-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.example-chevron{flex:none;color:#aaa7a0;font-size:1rem}.example-menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;width:100%;max-height:min(360px,calc(100vh - 170px));padding:5px;overflow-y:auto;overscroll-behavior:contain;border:1px solid #4b4841;border-radius:11px;background:#1b1d23;box-shadow:0 16px 38px rgba(0,0,0,.55)}.example-option{display:flex!important;width:100%;height:auto!important;min-height:34px;align-items:center;justify-content:space-between;gap:10px;padding:7px 9px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#d7d8dc!important;font:inherit!important;font-size:.76rem!important;font-weight:750!important;line-height:1.25;text-align:left;cursor:pointer}.example-option:hover,.example-option.current{background:#282c34!important;color:#fff!important}.example-option.completed{color:#e9ece8!important}.example-tick{flex:none;color:#62db84;font-size:.9rem;font-weight:950}
@@ -1499,7 +1496,6 @@
       min-height: 28px; flex-shrink: 0; justify-content: flex-end;
       padding-left: 82px;
     }
-    .arena-panel-active .lesson-name { display: none; }
     .arena-panel-active > .bubble,
     .arena-panel-active .coach-bubble-wrap {
       flex: 1 1 auto; min-height: 0; overflow-y: auto;
@@ -1575,7 +1571,6 @@
       justify-content: flex-end;
       flex-shrink: 0;
     }
-    .arena-panel .lesson-name { display: none; }
     .arena-panel-active > .bubble,
     .arena-panel-active .coach-bubble-wrap {
       flex: 1 1 auto; min-height: 0; margin: 0;
@@ -1677,7 +1672,6 @@
       padding-left: 0;
       justify-content: space-between;
     }
-    .arena-panel-active .lesson-name { display: block; }
     .arena-panel-active .coach-row {
       flex: 1 1 auto;
       min-height: 0;
@@ -1746,7 +1740,6 @@
     .arena-panel-active .coach-bubble-wrap .bubble { scrollbar-width: none; }
     .arena-panel-active .coach-bubble-wrap .bubble::-webkit-scrollbar { display: none; }
     .arena-panel .lesson-head { justify-content: space-between; }
-    .arena-panel .lesson-name { display: block; }
     .bubble,
     .bubble.bubble-review {
       border-color: #34322e;
@@ -1794,7 +1787,6 @@
   @media (max-width: 640px) {
     /* The nav already shows the lesson name; keep just "Example 3 of 9". */
     .arena-panel .lesson-head { min-height: 0; }
-    .arena-panel .lesson-name { display: none; }
     .arena-panel .lesson-head:not(:has(.start-over)) { display: none; }
   }
   @media (max-width: 640px) {

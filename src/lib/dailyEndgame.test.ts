@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { beatPercent, countdownText, dailyNumber, dayKey, moveSquares, msUntilNextDay, shareText, squaresOf, streakFromDays } from './dailyEndgame';
+import { beatPercent, countdownText, dailyNumber, dayKey, longestStreakFromDays, moveSquares, msUntilNextDay, shareText, squaresOf, streakFromDays } from './dailyEndgame';
 
 describe('dailyNumber', () => {
   it('numbers the launch day #1 and counts up by UTC day', () => {
@@ -49,6 +49,16 @@ describe('streakFromDays', () => {
     expect(streakFromDays(['2026-11-04', '2026-11-02'], '2026-11-04')).toBe(1);
     expect(streakFromDays(['2026-11-02'], '2026-11-04')).toBe(0);
     expect(streakFromDays([], '2026-11-04')).toBe(0);
+  });
+});
+
+describe('longestStreakFromDays', () => {
+  it('finds the longest completed Daily run and ignores duplicate days', () => {
+    expect(longestStreakFromDays(['2026-11-02', '2026-11-03', '2026-11-03', '2026-11-06', '2026-11-07', '2026-11-08'])).toBe(3);
+  });
+
+  it('returns zero with no completed Dailies', () => {
+    expect(longestStreakFromDays([])).toBe(0);
   });
 });
 

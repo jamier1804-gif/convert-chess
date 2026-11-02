@@ -154,6 +154,7 @@
       title={`Daily Endgame #${number}`}
       showScore={false}
       themeMode="after"
+      dailyChallenge={{ number }}
       on:done={onDone}
       on:unavailable={() => (phase = 'unavailable')}
     />

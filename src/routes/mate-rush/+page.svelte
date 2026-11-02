@@ -58,6 +58,8 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
+  const ROUND_ADVANCE_MS = 450;
+  let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
 
   interface RoundResult {
     type: EndgameType;
@@ -142,6 +144,7 @@
 
   onDestroy(() => {
     clearInterval(liveTimer);
+    clearRoundAdvance();
     // Leaving mid-run (nav away, browser back, tab close) shouldn't lose
     // whatever rounds were already completed — bank them now. Guarded so a
     // run that already finished normally (phase is 'results') never
@@ -538,9 +541,21 @@
     if (score > 0) popScore(`+${score}`, { color: mrGame.accent, big: score >= 90 });
 
     phase = 'round-end';
+    scheduleNextRound();
+  }
+
+  function clearRoundAdvance() {
+    if (roundAdvanceTimer) clearTimeout(roundAdvanceTimer);
+    roundAdvanceTimer = undefined;
+  }
+
+  function scheduleNextRound() {
+    clearRoundAdvance();
+    roundAdvanceTimer = setTimeout(nextRound, ROUND_ADVANCE_MS);
   }
 
   function nextRound() {
+    clearRoundAdvance();
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';

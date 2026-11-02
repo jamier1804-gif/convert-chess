@@ -21,7 +21,6 @@
   import { promptSignup } from '$lib/signupPrompt';
   import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
   import { lessonLearned } from '$lib/courses/progress';
-  import Icon from '$lib/components/Icon.svelte';
 
   export let data: {
     skill: { id: string; name: string; practisable: boolean };
@@ -197,15 +196,11 @@
         {:else if phase === 'starting'}
           <p class="dealing" role="status">Dealing positions…</p>
         {:else if phase === 'locked'}
-          <h1 bind:this={heading} tabindex="-1">{lessonsLeft === 1 ? '1 lesson' : `${lessonsLeft} lessons`} away</h1>
-          <p>This Mastery Test covers every lesson in {data.skill.name}. Finish {lessonsLeft === 1 ? 'the last one' : 'them'} first and it unlocks.</p>
-          <ul class="lessons lesson-steps">
-            {#each data.lessons as lesson, i}
-              <li class:done={learned[i]}>{#if learned[i]}<span><Icon name="check" size={14} /> {lesson.title}</span>{:else}<a href={lesson.href}>{lesson.title} →</a>{/if}</li>
-            {/each}
-          </ul>
-          <a class="primary link" href={nextLessonHref}>Start the next lesson →</a>
-          {#if !$currentUser}<p class="locked-note">Lessons you finish count while you're here. Sign in to keep them.</p>{/if}
+          <span class="lock-label">Mastery Test locked</span>
+          <h1 bind:this={heading} tabindex="-1">Learn it first</h1>
+          <p>Finish {lessonsLeft} {lessonsLeft === 1 ? 'lesson' : 'lessons'} to unlock the test.</p>
+          <div class="unlock-progress" aria-label={`${data.lessons.length - lessonsLeft} of ${data.lessons.length} lessons complete`}><i style:width={`${((data.lessons.length - lessonsLeft) / data.lessons.length) * 100}%`}></i></div>
+          <a class="primary link" href={nextLessonHref}>Continue: {data.lessons.find((_, i) => !learned[i])?.title ?? data.skill.name} →</a>
         {:else if phase === 'failed'}
           <h1 bind:this={heading} tabindex="-1">Mastery Test: {data.skill.name}</h1>
           <p class="error" role="alert">{error}</p>
@@ -258,7 +253,7 @@
 </div>
 
 <style>
-  .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-anchor: none; background: #0b0b09; color: #eeeae3; font-family: Inter, sans-serif; }
+  .page { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow-anchor: none; background: transparent; color: #eeeae3; font-family: Inter, sans-serif; }
   .wrap { display: grid; place-items: start center; padding: 28px 16px 60px; }
   .card { display: flex; flex-direction: column; gap: 12px; width: min(100%, 520px); padding: 26px; border: 1px solid #2c2a25; border-radius: 20px; background: #151410; box-sizing: border-box; }
   .eyebrow { color: #62db84; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
@@ -266,9 +261,7 @@
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .lessons { margin: 0; padding-left: 18px; }
   .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
-  .lesson-steps { display: grid; gap: 8px; padding: 0; list-style: none; }
-  .lesson-steps li.done { color: #8f938a; font-weight: 700; }
-  .locked-note { color: #8f938a; font-size: .85rem; }
+  .lock-label{align-self:flex-start;margin-top:-2px;padding:4px 8px;border-radius:999px;background:#26231c;color:#f2c14e;font-size:.65rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase}.unlock-progress{height:8px;margin:2px 0 4px;overflow:hidden;border-radius:999px;background:#292b27}.unlock-progress i{display:block;height:100%;border-radius:inherit;background:#62db84}
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
   .sk-arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }
