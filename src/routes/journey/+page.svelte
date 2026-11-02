@@ -28,6 +28,7 @@
   import type { SessionPosition } from '$lib/components/session/types';
   import type { SkillEvidence } from '$lib/journey/mastery';
   import { LEVEL_DISCLAIMER, skillById, type LevelId } from '$lib/levels';
+  import { FREE_LESSON_CTA_EVENT, FREE_LESSON_CTA_HREF, FREE_LESSON_CTA_LABEL, showFreeLessonCta } from '$lib/home/freeLessonCta';
   import type { ExamPositionResult } from '$lib/exam';
   import type { LessonInfo } from './+page.server';
   import type { CommunityStats } from '$lib/journey/community';
@@ -542,6 +543,9 @@
   <header class="hero compact cc-rise">
     <h1>Stop throwing away won endgames.</h1>
     {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Learn the endgames you’re missing, then prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
+    {#if showFreeLessonCta({ signedIn: !!$currentUser, hasContinue: !!(upNext && hasProgress) })}
+      <a class="hero-level-test hero-free-lesson" href={FREE_LESSON_CTA_HREF} on:click={() => track(FREE_LESSON_CTA_EVENT)}>{FREE_LESSON_CTA_LABEL}</a>
+    {/if}
   </header>
 
   {#if tierUp}
@@ -640,6 +644,7 @@
   .hero{max-width:880px;margin:0 auto 26px;text-align:center}.hero h1{margin:8px 0 0;color:#f7f8f4;background:linear-gradient(180deg,#ffffff 30%,#bdf0cb);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:clamp(2.35rem,4.5vw,3.45rem);font-weight:950;letter-spacing:-.055em;line-height:1.02;padding-bottom:.18em;margin-bottom:-.14em;text-wrap:balance}
   .hero.compact{display:flex;flex-direction:column;align-items:center;margin-bottom:26px}.hero.compact h1{font-size:clamp(2.35rem,4.5vw,3.45rem)}
   .hero-level-test{position:relative;display:inline-flex;margin-top:14px;padding:12px 20px;overflow:hidden;border-radius:11px;background:linear-gradient(180deg,#72e293,#55c879);color:#07150a;font-size:.9rem;font-weight:900;text-decoration:none;box-shadow:0 3px 0 #28753c,0 10px 28px rgba(68,204,68,.13);transition:background .15s,box-shadow .18s,transform .15s}.hero-level-test::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .5s ease}.hero-level-test:hover{background:linear-gradient(180deg,#83eba0,#60d183);box-shadow:0 4px 0 #28753c,0 14px 32px rgba(68,204,68,.2);transform:translateY(-1px)}.hero-level-test:hover::after{transform:translateX(130%)}
+  .hero-free-lesson{display:none;margin-top:12px}
   .elo-test-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:-8px 0 28px}.elo-test-action .hero-level-test{margin-top:0}
   .catalog-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 14px;scroll-margin-top:82px}.catalog-intro h2{margin:0 0 3px;color:#f7f8f4;font-size:1.45rem;letter-spacing:-.035em;line-height:1.1}
   .catalog-progress{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}.catalog-progress>span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #30322d;border-radius:9px;background:#141512;color:#b2b5ad;font-size:.72rem;font-weight:750;white-space:nowrap}.catalog-progress strong{color:#f1f3ed;font-size:.78rem;font-variant-numeric:tabular-nums}
@@ -667,6 +672,7 @@
   @media(max-width:767px){.lesson-grid{grid-template-columns:1fr}}
   .course-choice-scrim,.course-choice{display:none}
   @media(max-width:640px){
+    .hero-free-lesson{display:inline-flex}
     .tier-block.path{margin-bottom:10px;padding-top:0;border:1px solid color-mix(in srgb,var(--tier-accent) 28%,#252721);border-radius:15px;background:color-mix(in srgb,var(--tier-accent) 5%,#11120f);scroll-margin-top:64px;overflow:hidden}.tier-block.path::before{display:none}
     .tier-head{min-height:64px;margin:0;padding:12px 14px;}.tier-head>span{color:var(--tier-accent)}.tier-head small{flex-basis:100%;margin-top:-7px}.lesson-grid{padding:0 10px 10px}
     .course-choice-scrim{display:block;position:fixed;inset:0;z-index:710;background:rgba(0,0,0,.68);backdrop-filter:blur(3px)}
