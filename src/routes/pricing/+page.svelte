@@ -3,6 +3,7 @@
   import { page } from '$app/state';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
+  import { shouldResumeCheckout } from '$lib/checkoutResume';
   import { authedFetch } from '$lib/authedFetch';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -128,10 +129,24 @@
   $effect(() => {
     const pending = page.url.searchParams.get('checkout');
     const user = $currentUser;
-    if (!user || hasPremium || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
+    if (!user || resumeStarted) return;
+    // Wait for the tier store to load for THIS user before deciding —
+    // $currentUser can resolve before loadUserTier(uid) does, and acting on
+    // stale (guest or previous-account) tier data sent already-Premium
+    // members into a checkout the server correctly 409s.
+    const decision = shouldResumeCheckout({ pending, userId: user.id, tier: $tierState });
+    if (decision === 'wait') return;
     resumeStarted = true;
-    plan = pending;
-    void startCheckout(pending, true);
+    if (decision === 'skip') {
+      if (pending === 'monthly' || pending === 'yearly') {
+        const params = new URLSearchParams(page.url.searchParams);
+        params.delete('checkout');
+        void goto(`/pricing${params.size ? `?${params.toString()}` : ''}`, { replaceState: true, noScroll: true, keepFocus: true });
+      }
+      return;
+    }
+    plan = decision;
+    void startCheckout(decision, true);
   });
 
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
