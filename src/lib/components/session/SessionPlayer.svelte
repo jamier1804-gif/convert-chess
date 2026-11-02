@@ -549,6 +549,8 @@
     moves = played;
     statusText = 'Checking your move…';
     const movedAt = Date.now();
+    // Don't wait on the network for the cue; a failed reply swaps it to red below.
+    showMoveEffect(dest, true);
     const reply = await requestTurn({ index, moves: played });
     // null = this request was cancelled on purpose (e.g. Give up pressed while
     // the reply was pending); the newer request handles the outcome. Treating
@@ -562,7 +564,7 @@
       engine.enableUserMoves();
       return;
     }
-    showMoveEffect(dest, reply?.turn?.status !== 'fail');
+    if (reply?.turn?.status === 'fail') showMoveEffect(dest, false);
     await handle(reply, movedAt);
   }
 
