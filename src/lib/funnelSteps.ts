@@ -44,6 +44,7 @@ export const FUNNEL_STEPS = [
   'homepage_scan_clicked',
   'nav_signin_clicked',
   'auth_modal_shown',
+  'auth_modal_dismissed',
   'auth_google_clicked',
   'auth_email_submitted',
   'auth_completed',

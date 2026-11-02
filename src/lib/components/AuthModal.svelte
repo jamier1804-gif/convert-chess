@@ -2,6 +2,7 @@
   import { GUARANTEE_DAYS, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { onMount } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
+  import { noteSignupPromptDismissed } from '$lib/signupPrompt';
   import { signInWithGoogle, signUpWithPassword, signInWithPassword, sendPasswordReset, continueAsGuest, authPromptReason } from '$lib/stores/auth';
   import { FREE_RUNS_COPY } from '$lib/limits';
   import { countStep } from '$lib/funnelCount';
@@ -169,6 +170,15 @@
     if (error) { emailError = error; recordAuthError('email', 'signin_failed'); }
   }
 
+  // Closing without signing up: count it, and remember it for this visit so
+  // the automatic prompts stop (see signupPrompt.ts).
+  function dismiss() {
+    countStep('auth_modal_dismissed');
+    track('auth_modal_dismissed', { reason: $authPromptReason, mode });
+    noteSignupPromptDismissed();
+    continueAsGuest();
+  }
+
   onMount(() => {
     countStep('auth_modal_shown');
     track('auth_modal_shown', { reason: $authPromptReason });
@@ -178,7 +188,7 @@
 
 <div class="backdrop" role="dialog" aria-modal="true" aria-label="Sign in">
   <div class="modal">
-    <button class="modal-close" aria-label="Close" onclick={continueAsGuest}>×</button>
+    <button class="modal-close" aria-label="Close" onclick={dismiss}>×</button>
     <div class="modal-logo">
       <span class="logo-cg">Convert</span><span class="logo-cw">Chess</span>
     </div>
@@ -252,7 +262,7 @@
         </p>
       </form>
 
-      <button class="btn-skip" onclick={continueAsGuest}>
+      <button class="btn-skip" onclick={dismiss}>
         {skipLabel()}
       </button>
       <p class="legal-note">

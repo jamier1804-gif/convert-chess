@@ -203,7 +203,7 @@
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" type="button" on:click={share}>{copied ? 'Copied. Paste it anywhere' : 'Share my result'}</button>
           {#if !$currentUser}
-            <button class="secondary" type="button" on:click={() => promptSignup('daily-streak', 'daily_save', { urgent: true })}>Make a free account to keep your streak</button>
+            <button class="secondary" type="button" on:click={() => promptSignup('daily-streak', 'daily_save', { manual: true })}>Make a free account to keep your streak</button>
           {/if}
           <a class="secondary link" href="/arcade">Play the Arcade while you wait</a>
           <p class="note">{remaining > 0 ? `New endgame in ${countdownText(remaining)}` : 'A new endgame is ready'}</p>

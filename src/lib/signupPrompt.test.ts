@@ -13,6 +13,10 @@ describe('sign-up prompt pacing', () => {
     expect(mayPrompt(last + 1000, last, 1, true)).toBe(true);
   });
 
+  it('stops for the rest of the visit once the visitor has closed one', () => {
+    expect(mayPrompt(9_999_999, 1, 1, true, true)).toBe(false);
+  });
+
   it('stops after a few asks in one visit, even for a big moment', () => {
     expect(mayPrompt(9_999_999, 1, PROMPTS_PER_VISIT, true)).toBe(false);
   });
