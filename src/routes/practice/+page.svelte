@@ -97,7 +97,7 @@
     <div class="modes">
       <div class="card-in cc-rise" style="--i: 1"><DailyCard /></div>
       {#each availableGames as game, i (game.key)}
-        <div class="card-in cc-rise" style={`--i: ${i + 2}`}><GameCard {game} stat={game.key === 'countdown' ? best[game.key] ?? null : null} ladder={ladders[game.key] ?? null} /></div>
+        <div class="card-in cc-rise" class:last-on-mobile={game.key === 'mate-rush'} style={`--i: ${i + 2}`}><GameCard {game} stat={game.key === 'countdown' ? best[game.key] ?? null : null} ladder={ladders[game.key] ?? null} /></div>
       {/each}
     </div>
   </section>
@@ -133,5 +133,7 @@
     .head p { font-size:.94rem; }
     section { margin-top:26px; }
     .modes { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    /* Single column: Mate Rush sits at the bottom of the list. */
+    .last-on-mobile { order: 1; }
   }
 </style>

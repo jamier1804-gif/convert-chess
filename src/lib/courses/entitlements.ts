@@ -1,9 +1,15 @@
 // Which lessons a free account can open in full. Every lesson can be sampled:
-// one-example lessons are completely free, while longer lessons expose their
+// one-example lessons (and Rule of the Square) are completely free, while longer lessons expose their
 // first example through the preview endpoint before asking for Premium.
 
 import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
+
+/**
+ * Longer lessons opened in full for free, so a free player finishes one pawn
+ * lesson before the paywall instead of only sampling its first example.
+ */
+const FULL_FREE_LESSONS: ReadonlySet<string> = new Set(['pawn-endgame-fundamentals:rule-of-the-square-box']);
 
 const lessonKey = (courseId: string, lineId: string) => `${courseId}:${lineId}`;
 
@@ -29,7 +35,7 @@ function journeyLessonsByTier(tracks: TracksFile): TierLesson[][] {
     return tier.skills.flatMap((skill) => skill.lessons).flatMap(({ courseId, lessonId }) => {
       const key = lessonKey(courseId, lessonId);
       const lesson = lessons.get(key);
-      if (!lesson || lesson.examples !== 1 || seen.has(key)) return [];
+      if (!lesson || (lesson.examples !== 1 && !FULL_FREE_LESSONS.has(key)) || seen.has(key)) return [];
       seen.add(key);
       return [{ courseId, lineId: lessonId, title: lesson.title }];
     });

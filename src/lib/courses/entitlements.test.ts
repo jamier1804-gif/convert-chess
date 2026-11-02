@@ -8,15 +8,16 @@ const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8')) as
 describe('lesson entitlements', () => {
   const free = freeLessonKeys(tracks);
 
-  it('makes every one-example lesson free in full and longer lessons previews', () => {
+  it('makes every one-example lesson (plus Rule of the Square) free in full and other longer lessons previews', () => {
+    const fullFree = (courseId: string, id: string, examples: number) => examples === 1 || (courseId === 'pawn-endgame-fundamentals' && id === 'rule-of-the-square-box');
     const published = tracks.tracks.flatMap((track) =>
       track.courses.filter((course) => course.available).flatMap((course) =>
         (course.levels ?? []).map((lesson) => ({ courseId: course.id, lesson })),
       ),
     );
-    expect(free.size).toBe(published.filter(({ lesson }) => lesson.examples === 1).length);
+    expect(free.size).toBe(published.filter(({ courseId, lesson }) => fullFree(courseId, lesson.id, lesson.examples)).length);
     for (const { courseId, lesson } of published) {
-      expect(isFreeLesson(free, courseId, lesson.id), `${courseId}:${lesson.id}`).toBe(lesson.examples === 1);
+      expect(isFreeLesson(free, courseId, lesson.id), `${courseId}:${lesson.id}`).toBe(fullFree(courseId, lesson.id, lesson.examples));
     }
   });
 
@@ -30,7 +31,7 @@ describe('lesson entitlements', () => {
 
   it('lists the free lessons left after the ones already finished', () => {
     const all = freeLessonsInOrder(tracks);
-    expect(all).toHaveLength(4);
+    expect(all).toHaveLength(5);
     const [first, second, third] = all;
     const left = remainingFreeLessons(
       tracks,
