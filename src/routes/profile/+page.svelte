@@ -488,7 +488,7 @@
 
       <div class="profile-column">
       <!-- ── ENDGAME ELO ─────────────────────────────────────────────────── -->
-      <EloProgressSection />
+      <div class="elo-wrap"><EloProgressSection /></div>
       </div>
     </div>
 
@@ -910,6 +910,10 @@
   }
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; width:min(100%,820px); }
+    /* Stacked: flatten the columns so the Elo graph can sit before Arcade levels. */
+    .profile-column { display: contents; }
+    .hero-grid .elo-wrap { order: 1; min-width: 0; }
+    .hero-grid .game-stats { order: 2; }
   }
   @media (max-width: 640px) {
     .content { padding: 24px 16px 60px; }

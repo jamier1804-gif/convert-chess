@@ -21,7 +21,7 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { celebrateLessonComplete } from '$lib/confetti';
   import { isPathView } from '$lib/journey/pathView';
-  import { summarizeRatingTest, isFreeLessonRef } from '$lib/journey/ratingResult';
+  import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -426,11 +426,6 @@
     showFeaturePaywall('premium_lesson');
   }
 
-  function toggleMobileTier(levelId: number) {
-    if (typeof window === 'undefined' || !window.matchMedia('(max-width: 640px)').matches) return;
-    mobileOpenTier = mobileOpenTier === levelId ? null : levelId;
-  }
-
   function learnHref(skill: JourneySkill) {
     return lessonsComplete(skill) ? skill.lessons[0]?.href ?? skill.href : skill.href;
   }
@@ -578,13 +573,12 @@
 
   {#each shownChapters as chapter, chapterIndex (chapter.level.id)}
     <div class="tier-block path cc-fade" style={`--i: ${Math.min(chapterIndex, 4) + 3}; --tier-accent: ${TIER_ACCENTS[chapterIndex % TIER_ACCENTS.length]}`} class:here={hasProgress && chapter.level.id === currentLevel} id={`chapter-${chapter.level.id}`}>
-      <button class="tier-head tier-toggle" type="button" aria-expanded={mobileOpenTier === chapter.level.id} on:click={() => toggleMobileTier(chapter.level.id)}>
+      <div class="tier-head tier-toggle">
         <span>{TIERS.find((tier) => tier.id === chapter.level.id)?.label}</span>
         <small>{chapter.level.name}</small>
         {#if hasProgress && chapter.level.id === currentLevel}<em class="here-pill">{belowLadder ? 'Start here' : 'Your level'}</em>{/if}
-        <i class:open={mobileOpenTier === chapter.level.id} aria-hidden="true">⌄</i>
-      </button>
-      <section class="lesson-grid" class:mobile-tier-closed={mobileOpenTier !== chapter.level.id} aria-label={`${chapter.level.name} lessons`}>
+      </div>
+      <section class="lesson-grid" aria-label={`${chapter.level.name} lessons`}>
         {#each chapter.skills as skill, skillIndex (skill.id)}
           {@const info = lessonInfo(skill)}
           {@const learned = examplesLearned(skill)}
@@ -599,7 +593,7 @@
                 <span class="badges">
                   {#if reviewDue}<em class="review-badge"><Icon name="book" size={12} />Review</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge"><Icon name="target" size={12} />Practice</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />{progressReady && !estimate ? 'Start here' : 'Up next'}</em>{/if}
                   <!-- Said up front, so the offer after the free first example isn't a surprise. -->
-                  {#if !skill.lessons.some((lesson) => isFreeLessonRef(lesson.courseId, lesson.lessonId)) && $tierState.loaded && !hasPremium && !mastered}<em class="premium-badge" title="The first example is free">Premium</em>{/if}
+                  
                 </span>
               </span>
               <span class="hook">{HOOKS[skill.id] ?? chapter.level.tagline}</span>
@@ -652,7 +646,7 @@
   .tier-block.path{position:relative;margin:0 0 46px;padding-top:18px;border-top:3px solid var(--tier-accent);scroll-margin-top:76px}
   .tier-block.path::before{content:'';position:absolute;top:-3px;right:0;left:0;height:3px;background:var(--tier-accent);box-shadow:0 0 18px color-mix(in srgb,var(--tier-accent) 35%,transparent)}
   .tier-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 12px;margin:0 0 18px;color:#fff;font-size:1.55rem;font-weight:950;letter-spacing:-.025em}
-  .tier-toggle{width:100%;padding:0;border:0;background:transparent;text-align:left;font-family:inherit;cursor:default}.tier-toggle>i{display:none;margin-left:auto;color:var(--tier-accent);font-style:normal;font-size:1.35rem;transition:transform .16s ease}.tier-toggle>i.open{transform:rotate(180deg)}
+  .tier-toggle{width:100%;padding:0;border:0;background:transparent;text-align:left;font-family:inherit;cursor:default}
   .tier-head span,.here-pill{white-space:nowrap}.tier-head>span{color:var(--tier-accent)}.tier-head small{color:#a7aaa2;font-size:.92rem;font-weight:750;letter-spacing:0}
   .here-pill{padding:4px 10px;border-radius:999px;background:#44cc44;color:#0a1f0a;font-size:.68rem;font-style:normal;font-weight:900}
   .tier-block.here .tier-head span{color:#6de579}
@@ -664,7 +658,7 @@
   .mini-board{position:relative;z-index:1;display:block;width:176px;height:176px;flex:none;overflow:hidden;border-radius:10px;background:#0b0c0a;box-shadow:0 10px 26px rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.04);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}.mini-board :global(.mini-board){width:176px!important;height:176px!important;border-radius:10px!important}.lesson-card:hover .mini-board{transform:scale(1.015);box-shadow:0 14px 30px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.06)}.board-fallback{display:grid;width:100%;height:100%;place-items:center;color:#777;font-size:2rem}
   .lesson-info{display:flex;min-width:0;flex-direction:column;padding:2px 0}.lesson-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.lesson-title-row>strong{color:#fff;font-size:1.2rem;line-height:1.22;letter-spacing:-.01em}
   .badges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.badges em{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:999px;font-size:.66rem;font-style:normal;font-weight:850;white-space:nowrap}
-  .mastered-badge{background:#1f1f1d;color:#a9a69f}.premium-badge{background:rgba(248,194,74,.08);color:#f8c24a;box-shadow:inset 0 0 0 1px rgba(248,194,74,.4)}.review-badge,.practice-badge,.up-next{background:#132a19;color:#8ce88f;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
+  .mastered-badge{background:#1f1f1d;color:#a9a69f}.review-badge,.practice-badge,.up-next{background:#132a19;color:#8ce88f;box-shadow:inset 0 0 0 1px rgba(68,204,68,.35)}
   .hook{display:-webkit-box;margin-top:6px;overflow:hidden;color:#a1a1aa;font-size:.83rem;line-height:1.45;line-clamp:4;-webkit-box-orient:vertical;-webkit-line-clamp:4}
   .track-label{display:flex;justify-content:space-between;gap:10px;margin-top:auto;margin-bottom:7px;color:#8f8c85;font-size:.74rem;font-weight:700}.track-label b{color:#e4e1da;font-weight:850}.smooth-track{position:relative;display:block;height:7px;overflow:hidden;border-radius:999px;background:#292b27;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}.smooth-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;transition:width .65s cubic-bezier(.2,.8,.2,1)}
   .progress-fill{background:linear-gradient(90deg,#38b95e,#73e690);box-shadow:0 0 10px rgba(68,204,68,.45)}.progress-fill.complete{background:linear-gradient(90deg,#50d86a,#92f09f)}
@@ -674,7 +668,7 @@
   .course-choice-scrim,.course-choice{display:none}
   @media(max-width:640px){
     .tier-block.path{margin-bottom:10px;padding-top:0;border:1px solid color-mix(in srgb,var(--tier-accent) 28%,#252721);border-radius:15px;background:color-mix(in srgb,var(--tier-accent) 5%,#11120f);scroll-margin-top:64px;overflow:hidden}.tier-block.path::before{display:none}
-    .tier-head{min-height:64px;margin:0;padding:12px 14px;cursor:pointer}.tier-head>span{color:var(--tier-accent)}.tier-head>i{display:block}.tier-head small{flex-basis:100%;margin-top:-7px}.lesson-grid{padding:0 10px 10px}.lesson-grid.mobile-tier-closed{display:none}
+    .tier-head{min-height:64px;margin:0;padding:12px 14px;}.tier-head>span{color:var(--tier-accent)}.tier-head small{flex-basis:100%;margin-top:-7px}.lesson-grid{padding:0 10px 10px}
     .course-choice-scrim{display:block;position:fixed;inset:0;z-index:710;background:rgba(0,0,0,.68);backdrop-filter:blur(3px)}
     .course-choice{display:block;position:fixed;z-index:711;right:10px;bottom:10px;left:10px;padding:20px;border:1px solid #383b33;border-radius:22px;background:#171814;color:#f5f3ee;box-shadow:0 24px 70px rgba(0,0,0,.62);animation:choice-up .18s ease-out}
     .course-choice-kicker{margin:0 34px 5px 0;color:#62db84;font-size:.68rem;font-weight:950;letter-spacing:.11em;text-transform:uppercase}.course-choice h2{margin:0 34px 17px 0;font-size:1.3rem;letter-spacing:-.025em}.course-choice-close{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border:0;border-radius:10px;background:#24261f;color:#a7aaa1;font:inherit;font-size:1.3rem}.course-choice-action{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:10px;padding:14px 15px;border-radius:14px;color:#0c160e;text-decoration:none;box-shadow:0 3px 0 #27673c}.course-choice-action.learn{background:#62db84}.course-choice-action.mastery{border:1px solid #45483f;background:#252720;color:#f2f0ea;box-shadow:0 3px 0 #0d0e0c}.course-choice-action span{display:grid;gap:3px}.course-choice-action strong{font-size:.94rem}.course-choice-action small{font-size:.72rem;font-weight:700;opacity:.7}.course-choice-action>b{font-size:1.15rem}@keyframes choice-up{from{opacity:0;transform:translateY(12px)}}
