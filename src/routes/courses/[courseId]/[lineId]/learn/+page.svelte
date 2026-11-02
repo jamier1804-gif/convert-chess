@@ -94,6 +94,9 @@
     lines: Record<string, LineCopyOverride>;
   }
 
+  // A lesson that's free in full, for visitors who aren't buying yet.
+  const FREE_STARTER = { course: 'pawn-endgame-fundamentals', line: 'rule-of-the-square-box' };
+
   type Phase = 'loading' | 'not-found' | 'premium-locked' | 'under-review' | 'guard-failed' | 'prompt' | 'auto' | 'alternative' | 'wrong' | 'promotion' | 'refuted' | 'better' | 'stage-break' | 'example-complete' | 'preview-end' | 'complete';
 
   // T003b step 5: validatePosition() is the runtime guard — it works from
@@ -1052,7 +1055,8 @@
         <p>This interactive lesson and its practice are included with Premium: {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Go Premium →</a>
         <p class="trial-disclosure">Cancel any time.</p>
-        <a class="empty-secondary" href="/" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
+        <a class="empty-secondary" href={lineId === FREE_STARTER.line && courseId === FREE_STARTER.course ? '/' : `/courses/${FREE_STARTER.course}/${FREE_STARTER.line}/learn`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
+        <a class="empty-secondary" href="/arcade" on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId, to: 'arcade' })}>Or play the Arcade</a>
       </div>
     </div>
   {:else if phase === 'under-review'}

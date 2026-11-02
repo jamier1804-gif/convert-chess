@@ -80,6 +80,18 @@
     dismissPaywall();
     goto('/arcade');
   }
+
+  // The lesson list is the homepage; free lessons are marked there.
+  function exploreFreeLessons() {
+    track('paywall_free_alternative_clicked', { endpoint: payload?.endpoint ?? null, to: 'lessons' });
+    dismissPaywall();
+    goto('/');
+  }
+
+  function playArcadeInstead() {
+    track('paywall_free_alternative_clicked', { endpoint: payload?.endpoint ?? null, to: 'arcade' });
+    exploreFreeModes();
+  }
 </script>
 
 {#if payload}
@@ -119,7 +131,7 @@
               <li class:pw-feature-primary={index === 0}>{benefit}</li>
             {/each}
           </ul>
-          <button class="pw-cta" onclick={viewPremiumPlans}>{payload.endpoint === 'premium_lesson' && featureLocked ? 'Continue →' : 'See Premium plans →'}</button>
+          <button class="pw-cta" onclick={viewPremiumPlans}>See Premium plans →</button>
           <p class="pw-fineprint">{displayedPrice}.</p>
           <p class="pw-disclosure">{GUARANTEE_DAYS}-day money-back guarantee. Cancel any time.</p>
         </div>
@@ -131,7 +143,11 @@
             Your {practiceMode} runs reset at midnight UTC{resetRemaining ? ` (in approximately ${resetRemaining})` : ''}.
           </p>
         {:else}
-          <button class="pw-secondary" onclick={closePaywall}>Maybe later</button>
+          <p class="pw-alt-title">Or keep going for free</p>
+          <div class="pw-alt">
+            <button class="pw-secondary" onclick={exploreFreeLessons}>More free lessons</button>
+            <button class="pw-secondary" onclick={playArcadeInstead}>Play the Arcade</button>
+          </div>
         {/if}
       {:else}
         <h2 class="pw-title">You've hit {periodLabel(payload.limit_kind)} limit for {endpointLabel(payload.endpoint)}.</h2>
@@ -259,6 +275,9 @@
     margin-top: 6px;
   }
   .pw-secondary:hover { background: #1a1a18; color: #c8c8c0; }
+  .pw-alt-title { margin: 14px 0 0; color: #77776f; font-size: 0.78rem; text-align: center; }
+  .pw-alt { display: flex; gap: 8px; }
+  .pw-alt .pw-secondary { flex: 1; width: auto; }
   .pw-reset {
     margin: 12px 0 0; color: #77776f; font-size: 0.78rem; line-height: 1.4; text-align: center;
   }
