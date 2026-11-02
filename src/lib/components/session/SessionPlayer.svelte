@@ -519,7 +519,7 @@
   }
 
   async function onUserMove(orig: string, dest: string) {
-    if (phase !== 'playing') return;
+    if (phase !== 'playing') { engine.revertToCurrent(); return; }
     // A safe-or-blunder round is answered with the buttons, never on the board.
     if (current?.format === 'judge') { engine.revertToCurrent(); engine.lockBoard(); return; }
     unlockAudio();

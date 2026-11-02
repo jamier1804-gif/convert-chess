@@ -291,7 +291,7 @@
   }
 
   async function onUserMove(orig: string, dest: string) {
-    if (!acceptsMoves()) return;
+    if (!acceptsMoves()) { engine.revertToCurrent(); return; }
     unlockAudio();
     engine.disableUserMoves();
     if (needsPromotion(orig, dest)) {

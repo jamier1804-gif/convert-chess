@@ -345,7 +345,9 @@
     // move. Keep that explanation on screen, but do not turn it into a
     // modal acknowledgement: the learner can immediately play the move
     // the example is designed to demonstrate.
-    if (phase !== 'prompt' && phase !== 'better' && phase !== 'wrong') return;
+    // A move dragged while a reply is still animating isn't part of the lesson.
+    // Snap the piece back, or the board keeps it and stops accepting moves.
+    if (phase !== 'prompt' && phase !== 'better' && phase !== 'wrong') { engine.revertToCurrent(); return; }
     betterMoveText = null;
     trainingModeChosen = true;
     // Claim the input synchronously. Without this, another drag/click can be
@@ -356,7 +358,12 @@
     engine.cancelPremove();
     unlockAudio();
     const step = currentStep();
-    if (!step || step.mover !== (line?.sideToMove ?? 'white')) return;
+    if (!step || step.mover !== (line?.sideToMove ?? 'white')) {
+      engine.revertToCurrent();
+      engine.enableUserMoves();
+      phase = 'prompt';
+      return;
+    }
     if (isPromotionMove(step, orig, dest)) {
       engine.revertToCurrent();
       pendingPromotion = { orig, dest };

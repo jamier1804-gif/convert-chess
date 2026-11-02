@@ -156,7 +156,7 @@
   }
 
   async function onUserMove(orig: string, dest: string): Promise<void> {
-    if (phase !== 'playing') return;
+    if (phase !== 'playing') { engine.revertToCurrent(); return; }
     unlockAudio();
     engine.disableUserMoves();
     if (needsPromotion(orig, dest)) {
