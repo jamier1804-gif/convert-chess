@@ -174,7 +174,10 @@
     backdrop-filter: blur(16px) saturate(120%);
     -webkit-backdrop-filter: blur(16px) saturate(120%);
     z-index: 9999;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; justify-content: center;
+    /* A tall modal on a short phone scrolls instead of clipping its top
+       and bottom; the auto margin keeps a short one centred. */
+    overflow-y: auto; overscroll-behavior: contain;
     padding: 20px;
     animation: pw-fade 0.18s ease-out;
   }
@@ -184,6 +187,7 @@
   }
   .pw-modal {
     position: relative;
+    margin: auto;
     background: #141412;
     border: 1px solid #2a2a26;
     border-radius: 16px;
