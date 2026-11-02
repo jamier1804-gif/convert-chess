@@ -1368,7 +1368,10 @@
   }
   .arena-board-container {
     position: relative; background: #161512; width: min(85vh, calc(100vw - 440px)); height: min(85vh, calc(100vw - 440px));
-    display: flex; align-items: center; justify-content: center; padding: 30px 24px;
+    /* Equal inset keeps the playable board square. With 30px vertically but
+       24px horizontally, the 1:1 child hit its max-height first and stretched
+       12px wider than tall on desktop. */
+    display: flex; align-items: center; justify-content: center; padding: 24px;
   }
   .board-square { position: relative; aspect-ratio: 1/1; width: 100%; max-height: 100%; }
   .promotion-menu {
