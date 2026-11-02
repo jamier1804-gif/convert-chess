@@ -13,7 +13,7 @@
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
   import { celebrateLessonComplete } from '$lib/confetti';
-  import { countdownText, squaresOf } from '$lib/dailyEndgame';
+  import { countdownText } from '$lib/dailyEndgame';
   import { dailyShareImage } from '$lib/dailyShareImage';
   import type { DailyResult } from '$lib/server/dailyEndgame';
 
@@ -123,8 +123,6 @@
     }
   }
 
-  $: squares = result ? squaresOf(result.outcome) : [];
-
   onMount(() => {
     const tick = setInterval(() => (now = Date.now()), 30_000);
     const stop = authLoading.subscribe((loading) => {
@@ -179,23 +177,26 @@
             {#if !hasWon()}The win slipped away{:else if result.outcome.moves <= result.outcome.best}Perfect conversion{:else}Converted in {result.outcome.moves} moves{/if}
           </h1>
           {#if hasWon()}
-            <p>{result.outcome.moves <= result.outcome.best ? `${result.outcome.moves} moves is the fastest way to win it.` : `The fastest win takes ${result.outcome.best} moves.`}</p>
+            <p>{result.outcome.moves <= result.outcome.best ? 'You found the fastest possible win. Nobody can do better than this.' : `You won, but a faster win existed. Fewer moves scores higher.`}</p>
           {:else}
-            <p>It happens to everyone. A new endgame arrives in {countdownText(remaining)}.</p>
+            <p>You had a winning position and didn’t convert it. A new endgame arrives in {countdownText(remaining)}.</p>
           {/if}
 
-          <div class="squares" role="img" aria-label={`${result.outcome.moves} moves`}>
-            {#each squares as square}<i class={square}></i>{/each}
+          <div class="breakdown">
+            <div class="stat"><strong>{result.outcome.moves}</strong><span>{result.outcome.moves === 1 ? 'move' : 'moves'} you used</span></div>
+            {#if hasWon()}
+              <div class="stat"><strong>{result.outcome.best}</strong><span>fastest possible</span></div>
+            {/if}
           </div>
 
           <div class="stats">
             {#if result.beat !== null}
-              <div class="stat"><strong>{result.beat}%</strong><span>of players beaten</span></div>
+              <div class="stat"><strong>{result.beat}%</strong><span>of today’s players you did better than</span></div>
             {:else}
-              <div class="stat"><strong>{result.players}</strong><span>{result.players === 1 ? 'player so far' : 'players so far'}</span></div>
+              <div class="stat"><strong>{result.players}</strong><span>{result.players === 1 ? 'player has played today. Rankings appear once more join' : 'players today. Rankings appear once more join'}</span></div>
             {/if}
             {#if result.streak !== null}
-              <div class="stat"><strong><Icon name="flame" size={18} /> {result.streak}</strong><span>{result.streak === 1 ? 'day streak' : 'day streak'}</span></div>
+              <div class="stat"><strong><Icon name="flame" size={18} /> {result.streak}</strong><span>{result.streak === 1 ? 'day in a row. Play tomorrow to keep it' : 'days in a row. Play tomorrow to keep it'}</span></div>
             {/if}
           </div>
 
@@ -229,15 +230,8 @@
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
 
-  .squares { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0; }
-  .squares i { width: 30px; height: 30px; border-radius: 7px; animation: pop .35s ease both; }
-  .squares i:nth-child(2) { animation-delay: .05s; } .squares i:nth-child(3) { animation-delay: .1s; } .squares i:nth-child(4) { animation-delay: .15s; }
-  .squares i:nth-child(5) { animation-delay: .2s; } .squares i:nth-child(6) { animation-delay: .25s; } .squares i:nth-child(n+7) { animation-delay: .3s; }
-  .squares .perfect { background: #62db84; box-shadow: 0 0 14px rgba(98, 219, 132, .35); }
-  .squares .extra { background: #f8c24a; box-shadow: 0 0 14px rgba(248, 194, 74, .3); }
-  .squares .miss { background: #ff4d5e; box-shadow: 0 0 14px rgba(255, 77, 94, .3); }
-  @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
+  .breakdown { display: flex; gap: 12px; }
   .stats { display: flex; justify-content: center; gap: 12px; }
   .stat { display: grid; flex: 1; gap: 2px; padding: 12px; border: 1px solid #2c2a25; border-radius: 14px; background: #10100d; text-align: center; }
   .stat strong { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #fff; font-size: 1.7rem; font-weight: 950; font-variant-numeric: tabular-nums; }
@@ -260,5 +254,5 @@
     .dl-panel { order: 1; height: clamp(200px, 30svh, 250px); }
     .dl-board { order: 2; height: auto; aspect-ratio: 1; padding: 12px; }
   }
-  @media (prefers-reduced-motion: reduce) { .dl-squares, .card, .squares i { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .dl-squares, .card { animation: none; } }
 </style>

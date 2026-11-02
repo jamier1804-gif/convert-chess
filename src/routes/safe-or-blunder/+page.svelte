@@ -401,6 +401,7 @@
     blunderSide = chess.turn() === 'w' ? 'white' : 'black';
     currentOrientation = blunderSide;
 
+    engine.setAnalysisMode(false);
     engine.setOrientation(blunderSide);
     engine.loadFen(d.fen);
     engine.setAutoArrowsAndSquares(
@@ -622,6 +623,9 @@
     // The board keeps the drill's orientation: flipping it 180° to play the
     // refutation was disorienting, worst of all on a phone.
     engine.setAutoArrowsAndSquares([], []);
+    // The player moves for the side that did NOT blunder, which isn't the
+    // board's orientation colour, so let either side's dests through.
+    engine.setAnalysisMode(true);
     engine.enableUserMoves();
     phase = 'refutation';
   }
@@ -646,6 +650,7 @@
       moveEffect = { dest, type: 'error', id: Date.now() };
       setTimeout(() => { moveEffect = null; }, 600);
       popScore('✗ Wrong', { color: '#ef4444' });
+      engine.setAnalysisMode(false);
       engine.lockBoard();
       engine.setAutoArrowsAndSquares(
         [{ orig: expected.uci.slice(0, 2), dest: expected.uci.slice(2, 4), brush: 'r' }],
@@ -684,8 +689,7 @@
       logRun('correct');
       phase = 'result';
       isSuccess = true;
-      // Nailed the whole line — roll into the next position automatically.
-      scheduleAutoAdvance();
+      engine.setAnalysisMode(false);
     } else {
       engine.enableUserMoves();
     }
@@ -831,7 +835,6 @@
 
   // Every result gets the same quick handoff. Detailed replay stays in the
   // completed-run review instead of interrupting the arcade rhythm.
-  $: if (phase === 'result' && !runOver && !reviewing && !autoAdvanceId) scheduleAutoAdvance();
 
   function nextDrill() {
     clearAutoAdvance();
