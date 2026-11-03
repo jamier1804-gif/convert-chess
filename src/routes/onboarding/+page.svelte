@@ -120,8 +120,8 @@
   <main class="shell">
     <section class="card">
       {#if step === 'rating'}
-        <h1 bind:this={heading} tabindex="-1">Learn the endgames that matter at your level.</h1>
-        <p class="lead">Roughly how strong are you? We’ll suggest where to start. You can go anywhere later.</p>
+        <h1 bind:this={heading} tabindex="-1">Let’s see where your endgames are at.</h1>
+        <p class="lead">Roughly how strong are you? We’ll skip the stuff you already know. You can go anywhere later.</p>
 
         <fieldset>
           <legend>Where’s your rating from?</legend>
@@ -200,8 +200,8 @@
         </div>
         <p class="note">Level 2000+ is being written. {LEVEL_DISCLAIMER}</p>
       {:else if step === 'account'}
-        <h1 bind:this={heading} tabindex="-1">Save your journey to an account.</h1>
-        <p class="lead">Keep your progress on every device. Free, no card required.</p>
+        <h1 bind:this={heading} tabindex="-1">Save your progress. Don’t let this W vanish.</h1>
+        <p class="lead">Keep it on every device. Free, no card required.</p>
         <button class="google" disabled={authBusy} on:click={google}>Continue with Google</button>
         <div class="divider"><span>or</span></div>
         <button class="email-signup" disabled={authBusy} on:click={emailSignUp}>Sign up with email</button>

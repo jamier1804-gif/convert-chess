@@ -18,7 +18,8 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { pieceSet, boardTheme, playerRating, addRatingGain } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, playerRating, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { judgeMissLine, rightLine } from '$lib/voice';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { CATEGORY_LABEL, classifyEndgame, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
@@ -1267,7 +1268,7 @@
             <div class="result-card correct">
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
-                Correct!
+                {rightLine($coachTone, currentIndex)}
               </div>
               {#if !drill.is_safe && drill.refutation_move_san}
                 <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
@@ -1283,10 +1284,8 @@
                   Time's up!
                 {:else if autoFailedRefutation}
                   Refutation missed
-                {:else if drill.is_safe}
-                  This move is safe!
                 {:else}
-                  It's a blunder!
+                  {judgeMissLine($coachTone, drill.is_safe)}
                 {/if}
               </div>
               {#if timedOutQuestion}

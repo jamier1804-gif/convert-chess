@@ -24,7 +24,6 @@
   import { summarizeRatingTest } from '$lib/journey/ratingResult';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
-  import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import type { SkillEvidence } from '$lib/journey/mastery';
   import { LEVEL_DISCLAIMER, skillById, type LevelId } from '$lib/levels';
@@ -67,10 +66,6 @@
   let resultCardShownAt = 0;
   let resultCardExitTracked = false;
   let postCloseAwaitingEngagement = false;
-  let resultError = '';
-  let resultReviewIndex: number | null = null;
-  let resultReviewPositions: SessionPosition[] = [];
-  let resultReviewResults: (ExamPositionResult | null)[] = [];
 
   // One tab per tier with lessons, including Expert Technique (2000+), so
   // lesson pages' /#chapter-2000 links land on it.
@@ -251,7 +246,6 @@
     const body = await response.json() as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
     if (!body.finished) return; // an unfinished or unknown session: nothing to show
     resultExam = { positions: body.positions, results: body.results, rating: body.rating };
-    resultError = '';
     showResultCard = true;
   }
 
@@ -322,31 +316,6 @@
     setAuthReturnPath('/');
     showSignInModal('rating-save');
   }
-
-
-  function openResultReview(event: CustomEvent<{ index: number }>) {
-    const index = event.detail.index;
-    if (!resultExamId || !resultExam?.positions[index] || !resultExam.results[index]) return;
-    finishResultCardPath();
-    countStep('result_card_review_clicked');
-    track('result_card_review_clicked', { index, passed: resultExam.results[index]?.passed ?? null });
-    resultError = '';
-    resultReviewPositions = resultExam.positions;
-    resultReviewResults = resultExam.results;
-    resultReviewIndex = index;
-    showResultCard = false;
-  }
-
-  function closeResultReview() {
-    resultReviewIndex = null;
-    showResultCard = true;
-  }
-
-  function resultReviewUnavailable() {
-    resultError = 'That round’s analysis could not load. Please try again.';
-    closeResultReview();
-  }
-
   function trackPostCloseEngagement(event: MouseEvent) {
     if (!postCloseAwaitingEngagement) return;
     const target = event.target as Element | null;
@@ -501,37 +470,23 @@
   });
 </script>
 
-<svelte:head><title>Stop Throwing Away Won Endgames — ConvertChess</title><meta name="description" content="Find your endgame Elo for free, then learn the techniques costing you games. Premium is from £4.99 a month." /></svelte:head>
+<svelte:head>
+  <title>ConvertChess — Endgames for People Who Hate Endgames</title>
+  <meta name="description" content="The endgame trainer for people who hate studying endgames. Real technique, explained like your group chat, then tested against Maia, a human-like AI that never resigns. Start free." />
+  <meta property="og:title" content="ConvertChess — Endgames for People Who Hate Endgames" />
+  <meta property="og:description" content="Endgames are the vegetables of chess. We made them actually fun. Learn real technique, then beat Maia, a human-like AI that never resigns." />
+</svelte:head>
 
 {#if showResultCard && resultSummary}
   <ResultCard
     rating={resultRating}
     solved={resultSummary.solved}
     total={resultSummary.total}
-    results={resultSummary.rows}
-    error={resultError}
     on:close={closeResultCard}
     on:courses={showRecommendedCourse}
     on:save={saveRatingResult}
-    on:reviewclick={openResultReview}
     guest={!$authLoading && !$currentUser}
   />
-{/if}
-
-{#if resultReviewIndex !== null && resultExamId}
-  <div class="correction-overlay">
-    <SessionPlayer
-      sessionId={resultExamId}
-      bind:positions={resultReviewPositions}
-      bind:results={resultReviewResults}
-      total={resultReviewPositions.length}
-      title={`Round ${resultReviewIndex + 1} analysis`}
-      reviewIndex={resultReviewIndex}
-      hideBlunderBadge
-      on:reviewclose={closeResultReview}
-      on:unavailable={resultReviewUnavailable}
-    />
-  </div>
 {/if}
 
 
@@ -541,8 +496,8 @@
 <main class="journey">
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact cc-rise">
-    <h1>Stop throwing away won endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">For every player, from first checkmates to 2000+. Learn the endgames you’re missing, then prove them against Maia, a human-like AI that fights back. The first example of every lesson is free.</p>{/if}
+    <h1>The endgame trainer for people who hate studying endgames.</h1>
+    {#if !$currentUser}<p class="hero-sub">Endgames are the vegetables of chess. We made them actually fun. Real technique, explained like your group chat, then you prove it against Maia, a human-like AI that never resigns. First checkmates to 2000+, and the first example of every lesson is free.</p>{/if}
     {#if showFreeLessonCta({ signedIn: !!$currentUser, hasContinue: !!(upNext && hasProgress) })}
       <a class="hero-level-test hero-free-lesson" href={FREE_LESSON_CTA_HREF} on:click={() => track(FREE_LESSON_CTA_EVENT)}>{FREE_LESSON_CTA_LABEL}</a>
     {/if}

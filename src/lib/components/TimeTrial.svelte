@@ -633,7 +633,6 @@
       bind:this={panelEl}
       class="arena-panel"
       class:review-panel={phase === 'review'}
-      class:hint-visible={phase === 'playing' && hasWrongedCurrentPuzzle}
     >
       {#if phase === 'review'}
         {@const record = drillHistory[reviewDrillIndex]}
@@ -715,11 +714,16 @@
         </div>
 
         <div class="panel-action-row" style="margin-top: auto;">
-          {#if hasWrongedCurrentPuzzle}
-            <button class="hint-btn hint-btn-panel" on:click={showHint} title="Show which piece to move (costs −3s)">
-              <svg class="icon-hint" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5.5" r="3.5" stroke="#f97316" stroke-width="1.5"/><path d="M5.5 10.5H8.5M6 12H8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/></svg> Hint <span class="hint-cost">−3s</span>
-            </button>
-          {/if}
+          <button
+            class="hint-btn hint-btn-panel"
+            class:hint-unavailable={!hasWrongedCurrentPuzzle}
+            on:click={showHint}
+            title="Show which piece to move (costs −3s)"
+            aria-hidden={!hasWrongedCurrentPuzzle}
+            tabindex={hasWrongedCurrentPuzzle ? 0 : -1}
+          >
+            <svg class="icon-hint" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="5.5" r="3.5" stroke="#f97316" stroke-width="1.5"/><path d="M5.5 10.5H8.5M6 12H8" stroke="#f97316" stroke-width="1.5" stroke-linecap="round"/></svg> Hint <span class="hint-cost">−3s</span>
+          </button>
           <button class="give-up-btn" on:click={() => endGame(true)}>
             End Early
           </button>
@@ -1057,6 +1061,11 @@
     font-size: 0.9rem;
   }
 
+  .hint-btn-panel.hint-unavailable {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
   .panel-action-row {
     display: flex;
     flex-direction: column;
@@ -1342,12 +1351,6 @@
     .arena-panel:not(.review-panel) .panel-action-row { gap: 5px; }
     .arena-panel:not(.review-panel) .hint-btn-panel,
     .arena-panel:not(.review-panel) .give-up-btn { padding: 8px 10px; font-size: 0.78rem; }
-    .arena-panel.hint-visible .panel-action-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-    .arena-panel.hint-visible .hint-btn-panel,
-    .arena-panel.hint-visible .give-up-btn { grid-column: 1 / -1; }
     .arena-panel.review-panel {
       padding: 8px 10px;
       gap: 5px;

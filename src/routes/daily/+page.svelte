@@ -174,12 +174,12 @@
         {:else if phase === 'done' && result}
           <span class="eyebrow">Daily Endgame #{number}</span>
           <h1 bind:this={heading} tabindex="-1">
-            {#if !hasWon()}The win slipped away{:else if result.outcome.moves <= result.outcome.best}Perfect conversion{:else}Converted in {result.outcome.moves} moves{/if}
+            {#if !hasWon()}The king had plot armor{:else if result.outcome.moves <= result.outcome.best}Perfect conversion{:else}Converted in {result.outcome.moves} moves{/if}
           </h1>
           {#if hasWon()}
-            <p>{result.outcome.moves <= result.outcome.best ? 'You found the fastest possible win. Nobody can do better than this.' : `You won, but a faster win existed. Fewer moves scores higher.`}</p>
+            <p>{result.outcome.moves <= result.outcome.best ? 'Zero notes. You found the fastest possible win, and nobody can do better than this.' : `Scenic route, still counts. A faster win existed, and fewer moves scores higher.`}</p>
           {:else}
-            <p>You had a winning position and didn’t convert it. A new endgame arrives in {countdownText(remaining)}.</p>
+            <p>You had a winning position, but the king found an escape hatch. A new endgame arrives in {countdownText(remaining)}.</p>
           {/if}
 
           <div class="breakdown">

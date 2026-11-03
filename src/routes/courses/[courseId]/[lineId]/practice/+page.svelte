@@ -46,7 +46,8 @@
   import type { ChallengeItem, LessonChallenge, PlayItem, SafeOrBlunderItem } from '$lib/challenges/types';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
-  import { pieceSet, boardTheme } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
+  import { rightLine, wrongLine } from '$lib/voice';
   import { track } from '$lib/analytics';
   import { Chess } from 'chess.js';
   import '$lib/chessground.base.css';
@@ -635,10 +636,10 @@
           <div class="bubble" class:bubble-wrong={itemPhase === 'wrong'} class:bubble-complete={itemPhase === 'correct'}>
             <div class="bubble-text">
               {#if itemPhase === 'correct'}
-                <strong>Correct!</strong>
+                <strong>{rightLine($coachTone, index)}</strong>
                 {#each coachParagraphs(item.explanation) as paragraph}<p>{paragraph}</p>{/each}
               {:else if itemPhase === 'wrong'}
-                <strong>Not quite.</strong>
+                <strong>{wrongLine($coachTone, index)}</strong>
                 {#each coachParagraphs(feedbackText) as paragraph}<p>{paragraph}</p>{/each}
                 {#if feedbackDetail}<p class="detail">{feedbackDetail}</p>{/if}
               {:else if itemPhase === 'offline'}

@@ -11,7 +11,8 @@
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { softDefenceUcis } from '$lib/endgame/softDefence';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { maiaLine, maiaThinking } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { countStepOnce } from '$lib/funnelCount';
@@ -1387,7 +1388,7 @@
               </div>
             </div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : 'Maia is defending…'}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking($coachTone, 'defending')}</div>
             {:else if !hintUsedThisRound}
               <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
             {/if}
@@ -1396,7 +1397,9 @@
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
+          {#if maiaLine($coachTone, roundOutcome!, roundResults.length)}
+            <p class="ci-slip">{maiaLine($coachTone, roundOutcome!, roundResults.length)}</p>
+          {:else if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
             <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
           {/if}
           {#if roundOutcome === 'converted' && !retrying}

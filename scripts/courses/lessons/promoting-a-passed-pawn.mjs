@@ -35,11 +35,16 @@ export const promotingPassedPawnScenes = [
       1: paragraphs('This position is from Kupreichik against Smyslov, USSR Championship 1976. You are White.', 'You have a passed e-pawn, and the obvious move is to push it.', 'Test that idea first.', 'Play e5.'),
       3: paragraphs('Black’s king stepped to f5 and attacks your pawn.', 'Your king cannot come to e4 to defend it, because e4 is next to Black’s king.', 'Bring the king closer anyway and see what happens.', 'Play Ke3.'),
     },
+    funnyCoachText: {
+      1: paragraphs('This is Kupreichik–Smyslov, USSR Championship 1976. You’re White, with a passed e-pawn: no Black pawn can block or capture it.', 'The obvious move is to push. So naturally, we’re testing whether that obvious move is actually good.', 'Spoiler: the pawn is about to get humbled.', 'Play e5.'),
+      3: paragraphs('Black’s king went to f5 and attacks your pawn. Your king cannot defend it from e4, because that square is next to Black’s king.', 'The pawn push let Black’s king get there first. Now watch the disaster unfold.', 'Play Ke3.'),
+    },
     visuals: {
       1: { arrows: [{ from: 'e4', to: 'e5', color: 'green' }], note: 'Green is the push we are testing.' },
       3: { arrows: [{ from: 'f5', to: 'e5', color: 'red' }], squares: [{ square: 'e4', color: 'yellow' }], note: 'Red shows Black’s king attacking the pawn. Yellow is e4, where your king is not allowed to go.' },
     },
     completionText: paragraphs('The pawn falls, and the win is gone.', 'Pushing let Black’s king attack the pawn before your king could support it.'),
+    funnyCompletionText: paragraphs('The pawn falls and the win rage-quits. 💀', 'Pushing let Black’s king attack before your king could support the pawn. King first, pawn push second.'),
   },
   {
     id: 'promoting-passed-pawn-2',

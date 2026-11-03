@@ -59,6 +59,7 @@ export function buildSequenceLine(spec) {
       ...(mover === learnerSide ? {
         acceptedMoves: spec.acceptedMoves?.[ply] ?? [uci],
         coachText: spec.coachText[ply],
+        ...(spec.funnyCoachText?.[ply] ? { funnyCoachText: spec.funnyCoachText[ply] } : {}),
         // A prompt that asks for the move instead of naming it.
         ...(spec.coachPrompt?.[ply] ? { coachPrompt: spec.coachPrompt[ply] } : {}),
         ...(spec.hints?.[ply] ? { hints: spec.hints[ply] } : {}),
@@ -88,6 +89,7 @@ export function buildSequenceLine(spec) {
     mainLine,
     planCheckpoints: [],
     completionText: spec.completionText,
+    ...(spec.funnyCompletionText ? { funnyCompletionText: spec.funnyCompletionText } : {}),
     sequenceId: spec.sequenceId,
     sequenceIndex: spec.sequenceIndex,
     sequenceCount: spec.sequenceCount,

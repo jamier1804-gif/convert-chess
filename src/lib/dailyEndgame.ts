@@ -106,12 +106,19 @@ export interface DailyShare {
   url: string;
 }
 
+/** The one-line joke on a result, the same on the page, the picture and the pasted text. */
+export function dailyVerdict(outcome: DailyOutcome): string {
+  if (!outcome.won) return 'The king had plot armor';
+  return outcome.moves <= outcome.best ? 'Zero notes' : 'Scenic route, still counts';
+}
+
 /** The text a player pastes: no position, no moves, so it spoils nothing. */
 export function shareText({ number, outcome, beat, streak, url }: DailyShare): string {
   const lines = [`ConvertChess Daily #${number}`];
-  if (!outcome.won) lines.push('Let the win slip');
-  else if (outcome.moves <= outcome.best) lines.push(`Converted in ${outcome.moves} moves: perfect`);
-  else lines.push(`Converted in ${outcome.moves} moves (best: ${outcome.best})`);
+  const verdict = dailyVerdict(outcome);
+  if (!outcome.won) lines.push(`${verdict}: the win slipped`);
+  else if (outcome.moves <= outcome.best) lines.push(`Converted in ${outcome.moves} moves: perfect. ${verdict}.`);
+  else lines.push(`Converted in ${outcome.moves} moves (best: ${outcome.best}). ${verdict}.`);
   lines.push(moveSquares(outcome));
   const extras = [beat !== null ? `Beat ${beat}% of players` : null, streak > 1 ? `${streak}-day streak` : null].filter(Boolean);
   if (extras.length) lines.push(extras.join(' · '));

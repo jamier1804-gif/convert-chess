@@ -12,7 +12,8 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { popScore } from '$lib/juice';
   import { authedFetch } from '$lib/authedFetch';
-  import { pieceSet, boardTheme } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
+  import { wrongLine } from '$lib/voice';
   import { AbortedError, fetchWithReconnect } from '$lib/practice/retry';
   import { DRAW_HOLD_MOVES, MOVE_CAP } from '$lib/practice/finish';
   import type { TurnResult } from '$lib/practice/turn';
@@ -802,8 +803,8 @@
           <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'mate' ? 'checkmate' : 'the only move'}</h1>
           <p>{current?.goal === 'mate' ? 'Mate in one, found.' : `Every other move ${current?.goal === 'draw' ? 'loses' : 'lets the win slip'}.`}</p>
         {:else if lastResult.reason === 'missed'}
-          <!-- Kind, like every rating-test miss, but a one-move round shows the move. -->
-          <h1>Not quite</h1>
+          <!-- Keep the move-specific explanation below the tone-aware headline. -->
+          <h1>{wrongLine($coachTone, index).replace(/\.$/, '')}</h1>
           <p>{current?.goal === 'mate' ? 'Mate in one was' : 'The only move was'} <strong>{lastResult.alternatives?.join(' or ')}</strong>.</p>
         {:else if lastResult.reason === 'kept'}
           <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'draw' ? 'held' : 'still winning'}</h1>

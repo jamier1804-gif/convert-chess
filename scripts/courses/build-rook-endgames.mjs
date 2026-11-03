@@ -6,10 +6,11 @@ import { rookPassiveDefenceScenes } from './lessons/rook-passive-defence.mjs';
 import { rookLucenaScenes } from './lessons/rook-lucena.mjs';
 import { rookPhilidorScenes } from './lessons/rook-philidor.mjs';
 import { rookSeventhRankScenes } from './lessons/rook-seventh-rank.mjs';
+import { applyFunnyRookCopy } from './lessons/funny-coaching-rook-endgames.mjs';
 
 // One row per lesson.
 const rows = [rookPassiveDefenceScenes, rookLucenaScenes, rookPhilidorScenes, rookSeventhRankScenes];
-const scenes = rows.flat();
+const scenes = applyFunnyRookCopy(rows.flat());
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));
 saveTbCache();

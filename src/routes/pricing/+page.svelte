@@ -173,9 +173,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content={`Learn practical chess endgames, and prove them against Maia, a human-like chess AI that fights back. From ${price.monthly.amount} a month.`} />
+  <meta name="description" content={`The endgame trainer for people who hate studying endgames. Real technique, then prove it against Maia, a human-like chess AI that never resigns. From ${price.monthly.amount} a month.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Learn the endgames that decide games, and prove them against Maia, a human-like chess AI that fights back." />
+  <meta property="og:description" content="Endgames you’ll actually want to study. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} sticky />
@@ -190,8 +190,8 @@
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Stop throwing away <span class="accent">won endgames.</span></h1>
-      <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working.</p>
+      <h1>Endgames you’ll actually <span class="accent">want to study.</span></h1>
+      <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working. Fun enough to finish, serious enough to stop throwing away won games.</p>
 
       <div class="plans" role="radiogroup" aria-label="Billing">
         <button type="button" class="plan" class:chosen={plan === 'yearly'} role="radio" aria-checked={plan === 'yearly'} onclick={() => (plan = 'yearly')}>
@@ -236,7 +236,7 @@
   </section>
 
   <section class="founder cc-rise" style="--i: 2" aria-label="Who makes ConvertChess">
-    <p class="founder-quote">“I built ConvertChess because endgames were where my games went to die. I’d outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. So I made the thing I wanted: learn the technique, then win it against an opponent that fights back.”</p>
+    <p class="founder-quote">“I built ConvertChess because endgames were where my games went to die. I’d outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. So I made the thing I wanted: learn the technique, then win it against an opponent that never resigns.”</p>
     <p class="founder-name">Jamie, founder · <a href="/about">Why I built it</a> · <a href="mailto:support@convertchess.com">support@convertchess.com</a></p>
   </section>
 

@@ -11,7 +11,8 @@
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { maiaLine, maiaThinking } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { countStepOnce } from '$lib/funnelCount';
@@ -967,13 +968,16 @@
             <div class="ci-clock-time">{movesToGo}</div>
             <div class="ci-clock-label">{movesToGo === 1 ? 'move' : 'moves'} to survive</div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : 'Maia is pressing…'}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : maiaThinking($coachTone, 'pressing')}</div>
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
+          {#if maiaLine($coachTone, roundOutcome!, roundResults.length)}
+            <p class="ci-slip">{maiaLine($coachTone, roundOutcome!, roundResults.length)}</p>
+          {/if}
           {#if roundOutcome === 'cracked'}
             <p class="ci-slip">
               {#if crackMoveSan}<strong>{crackMoveSan}</strong> let the win in.{/if}

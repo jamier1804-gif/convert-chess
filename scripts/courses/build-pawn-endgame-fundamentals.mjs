@@ -12,6 +12,7 @@ import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes, verifySceneTails, requireExpectedResults, UNSETTLED_SCENES } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
 import { creatingPassedPawnScenes } from './lessons/creating-a-passed-pawn.mjs';
+import { applyFunnyPawnEndgameCopy } from './lessons/funny-coaching-pawn-endgame.mjs';
 import { promotingPassedPawnScenes } from './lessons/promoting-a-passed-pawn.mjs';
 import { pawnRaceScenes } from './lessons/pawn-race.mjs';
 
@@ -213,7 +214,12 @@ const distantOppositionExamples = [
       1: paragraphs("Distant opposition is when the kings face each other with either three or five squares between them.", "If it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.", "But here it is our move, and we have five options.", "Let’s try Kd2.", "Play Kd2."),
       3: paragraphs("Black takes the opposition, which means we are going to lose.", "Whichever way we go, Black will go the other way and roll out the red carpet for the pawn.", "Let’s try to avoid reaching this position.", "Play Ke2."),
     },
+    funnyCoachText: {
+      1: paragraphs("Distant opposition means the kings face each other with three or five squares between them. The side to move matters: if Black had to move, we could answer either way and keep the opposition.", "But it’s our move, and we have five options. This is a test of what goes wrong, so try Kd2.", "Play Kd2."),
+      3: paragraphs("Black takes the opposition, which means our position is losing.", "Whichever way we move, Black goes the other way and escorts the pawn forward.", "Black’s king has your route on Find My Friends. Let’s rewind and avoid this.", "Play Ke2."),
+    },
     completionText: paragraphs("Let’s try a different move this time."),
+    funnyCompletionText: paragraphs("Black took the opposition and the position is losing.", "The king had your route on Find My Friends. Let’s rewind and try another move. 💀"),
     sequenceId: 'distant-opposition-1',
     sequenceIndex: 1,
     sequenceCount: 9,
@@ -235,7 +241,11 @@ const distantOppositionExamples = [
     coachText: {
       1: paragraphs("Let’s see what happens if we try Ke2.", "Play Ke2."),
     },
+    funnyCoachText: {
+      1: paragraphs("Let’s try Ke2 and see why the kings are playing 4D chess.", "Black takes the distant opposition, so we cannot force the draw from here. One king move, and the whole plan gets ratioed. 💀", "Play Ke2."),
+    },
     completionText: paragraphs("Whoops.", "We were trying to avoid Black taking the opposition.", "That won’t work.", "Let’s try another move."),
+    funnyCompletionText: paragraphs("Welp, Black took the opposition and our plan got cooked. 💀", "Let’s rewind and try a different king move."),
     sequenceId: 'distant-opposition-1',
     sequenceIndex: 2,
     sequenceCount: 9,
@@ -258,7 +268,12 @@ const distantOppositionExamples = [
       1: paragraphs("Let’s try Kf1.", "If Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.", "Play Kf1."),
       3: paragraphs("Unfortunately, Black has a better move: the king goes to d4.", "If we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.", "If we go to e2 instead, the same problem appears.", "Play Ke2."),
     },
+    funnyCoachText: {
+      1: paragraphs("Try Kf1. If Black steps forward, we can move our king up the file and take the opposition. That would be a rare W.", "Play Kf1."),
+      3: paragraphs("Black finds Kd4, and suddenly the pawn has an escort service.", "Kf2 lets the black king reach d3; Ke2 runs into the same problem. Either way, Black clears a path for the pawn and we cannot hold the draw.", "The king has a whole getaway plan. 💀", "Play Ke2."),
+    },
     completionText: paragraphs("Once again, Black has the opposition...", "Two more tries left."),
+    funnyCompletionText: paragraphs("Black found the better move and kept the opposition. Our king cannot stop the pawn now.", "Two more tries left. The king is still allowed a redemption arc. 💀"),
     sequenceId: 'distant-opposition-1',
     sequenceIndex: 3,
     sequenceCount: 9,
@@ -402,7 +417,7 @@ const distantOppositionExamples = [
   },
 ];
 
-const specs = [
+const specs = applyFunnyPawnEndgameCopy([
   {
     id: 'rule-of-the-square-box',
     name: 'Rule of the Square',
@@ -421,7 +436,13 @@ const specs = [
       3: 'The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7.',
       5: 'The box is now only two squares wide. Black’s king is still outside it, so the pawn promotes safely. Play h8=Q.',
     },
+    funnyCoachText: {
+      1: 'The rule of the square saves you from calculating the whole race: picture the box from the pawn to promotion. If Black’s king can step inside, it catches the pawn. Black’s king is outside, so run. He’s giving NPC chase energy. 💀\n\nPlay h6.',
+      3: 'The pawn advances, so its square shrinks. Black’s king is closer, but still outside: it cannot catch you.\n\nThe king is sprinting and still losing. Embarrassing.\n\nPlay h7.',
+      5: 'The box is now only two squares wide. Black’s king is still outside, so promote safely.\n\nHe missed the bus, the train and the entire pawn. It’s wraps.\n\nPlay h8=Q.',
+    },
     completionText: 'Outside the square means the king cannot catch the pawn. Rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.',
+    funnyCompletionText: 'Outside the square means the king cannot catch the pawn. Rebuild the box after every push: it shrinks as the pawn advances. Black’s king missed the whole race. It’s wraps. 💀',
     variants: [
       ['7k/8/8/P7/8/8/8/7K w - - 0 1', 'mirror-files'],
       ['1k6/8/8/7P/8/8/8/K7 w - - 0 1', 'nudge-bk-1,0'],
@@ -448,7 +469,15 @@ const specs = [
       7: 'The pawn is one move from promotion and the king remains outside the final box. Play g7.',
       9: 'The two-square first move kept the pawn ahead for the entire race. Finish the lesson by promoting. Play g8=Q.',
     },
+    funnyCoachText: {
+      1: 'This pawn has not moved yet, so g4 gets a two-square dash. That saves a whole move: g3 only draws here, but g4 wins. The pawn got a head start and is speedrunning. Play g4.',
+      3: 'That double step bought a tempo, and Black’s king is still outside the square. Keep the escape route open. The king is chasing like it has one bar of Wi-Fi. Play g5.',
+      5: 'Push again and the square shrinks. Black’s king is still too far away to catch the pawn. The pursuit is giving “missed the bus.” Play g6.',
+      7: 'One more push and the pawn promotes. Black’s king is still outside the final square; the chase is officially in shambles. Play g7.',
+      9: 'The opening double step kept the pawn ahead for the whole race. Cash in the tempo and promote to a queen. The pawn’s speedrun ends with a promotion screen. Play g8=Q.',
+    },
     completionText: 'When a pawn is still on its starting square, remember its two-square first move. Count that as one move when you build the square—the pawn may be one tempo faster than it looks.',
+    funnyCompletionText: 'A pawn on its starting square can move two squares on move one. Count that as one move when building the square: it may be a full tempo faster than it looks. This pawn got a head start and never looked back. 💀',
     variants: [
       ['1K6/8/8/8/1k6/8/7P/8 w - - 0 1', 'shift-files-+1'],
       ['7K/8/8/8/7k/8/1P6/8 w - - 0 1', 'mirror-files'],
@@ -477,7 +506,16 @@ const specs = [
       9: 'Push with check and force Black back in front of the pawn. Play f7+.',
       11: 'White cannot make progress without giving Black a move. This final king step produces stalemate and confirms the draw. Play Kf6.',
     },
+    funnyCoachText: {
+      1: 'White has to move first, so Black can answer the king’s approach and take the opposition. That means Black controls who has to give way. Start by stepping closer.\n\nBlack is about to copy your king like it’s a tutorial. 💀\n\nPlay Kg5.',
+      3: 'Advance the pawn, but the kings are still facing off. Black keeps the opposition, so the pawn push does not win.\n\nThe king duel is going nowhere.\n\nPlay f5.',
+      5: 'Keep pushing. Black’s king stays on the key file and keeps the opposition.\n\nThe pawn is trying its best; Black’s king is not impressed.\n\nPlay f6.',
+      7: 'Bring your king forward to support the pawn. Black still has the opposition and can hold the draw.\n\nBlack’s king has been reading the defensive manual.\n\nPlay Kg6.',
+      9: 'Push with check to force Black’s king back in front of the pawn.\n\nOne square forward, one king shoved back. Finally, some movement.\n\nPlay f7+.',
+      11: 'White cannot make progress without giving Black a move. This last king step leaves Black with no legal moves and no check: stalemate, so it’s a draw.\n\nWe did all that walking to end in a timeout. 💀\n\nPlay Kf6.',
+    },
     completionText: 'Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.',
+    funnyCompletionText: 'It’s a draw. White moved first, so Black kept the opposition. The finish is stalemate: Black is not in check but has no legal moves.\n\nAll that king-walking just to get timed out. 💀',
     variants: [],
   },
   {
@@ -503,6 +541,12 @@ const specs = [
       6: paragraphs('The check has driven Black’s king back to e7.', 'Now we can roll out the red carpet for the pawn.', 'Kg7 guards f6, f7 and f8, all three squares the pawn needs to promote.', 'Play Kg7.'),
     },
     completionText: paragraphs('Well done! Our pawn can easily promote.', 'With White to move, Black could hold the draw. With Black to move, Black had to give way, our king reached the sixth rank in front of the pawn, and the pawn walked through.', 'Now you know how crucial the opposition is in endgames.'),
+    funnyCoachText: {
+      2: paragraphs('Same kings, same pawn, but Black has to move first this time. That tiny turn-order switch changes the result: Black must give up the opposition, so we can win.', 'Black goes to e7, so our king heads the other way to g6. Opposition is basically king chess chicken, and Black blinked first. 💀', 'Play Kg6.'),
+      4: paragraphs('Black takes the opposition on e6, but our king already reached the sixth rank in front of the pawn. So f5 comes with check and keeps the win.', 'The pawn has entered its “main character” era. Play f5+.'),
+      6: paragraphs('The check sends Black’s king back to e7. Kg7 protects f6, f7, and f8: every square the pawn needs to promote.', 'Our king has finally clocked in. Play Kg7.'),
+    },
+    funnyCompletionText: paragraphs('The move order flipped the result. With White to move, Black could hold the draw; with Black to move, Black had to give way. Our king reached the sixth rank in front of the pawn, and the pawn promoted.', 'Remember: in king and pawn endings, whose turn it is can decide the whole plot. 💀'),
     sequenceId: 'opposition-white-to-move',
     sequenceIndex: 2,
     sequenceCount: 2,
@@ -513,7 +557,7 @@ const specs = [
   ...creatingPassedPawnScenes.map((scene) => ({ ...scene, gate: true })),
   ...promotingPassedPawnScenes.map((scene) => ({ ...scene, gate: true })),
   ...pawnRaceScenes.map((scene) => ({ ...scene, gate: true })),
-];
+]);
 
 function buildLine(spec) {
   const legality = validateGeneratedPosition(spec.startFen);
@@ -538,6 +582,7 @@ function buildLine(spec) {
       ...(mover === learnerSide ? {
         acceptedMoves: spec.acceptedMoves?.[ply] ?? [uci],
         coachText: spec.coachText[ply],
+        ...(spec.funnyCoachText?.[ply] ? { funnyCoachText: spec.funnyCoachText[ply] } : {}),
         ...(spec.refutations?.[ply] ? { refutations: spec.refutations[ply] } : {}),
         ...(spec.betterMoves?.[ply] ? { betterMoves: spec.betterMoves[ply] } : {}),
       } : {}),
@@ -559,6 +604,7 @@ function buildLine(spec) {
     mainLine,
     planCheckpoints: [],
     ...(spec.completionText ? { completionText: spec.completionText } : {}),
+    ...(spec.funnyCompletionText ? { funnyCompletionText: spec.funnyCompletionText } : {}),
     ...(spec.sequenceId ? {
       sequenceId: spec.sequenceId,
       sequenceIndex: spec.sequenceIndex,

@@ -102,11 +102,11 @@
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">You've used today's {payload.limit} free {practiceMode} runs.</h2>
-          <p class="pw-description">Go Premium to keep playing now: unlimited runs in every Arcade game.</p>
+          <p class="pw-description">Maia needs a water break. Come back tomorrow, or go Premium for unlimited Arcade runs.</p>
         {:else if featureLocked && payload.endpoint === 'premium_lesson'}
           <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
           <span class="pw-eyebrow">Example complete</span>
-          <h2 class="pw-title pw-lesson-title">Great work on your first example.</h2>
+          <h2 class="pw-title pw-lesson-title">First example down. The endgame vegetables weren’t that bad.</h2>
           <p class="pw-sub pw-lesson-sub">Keep going with every example in this lesson—and every endgame course up to 2000+ Elo.</p>
         {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
           <h2 class="pw-title">Levels 1600 to 2000+ are Premium.</h2>

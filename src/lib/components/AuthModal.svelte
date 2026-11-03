@@ -51,12 +51,12 @@
     if ($authPromptReason === 'training-continue') return 'Save your results';
     if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
     if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
-    if ($authPromptReason === 'daily-streak') return 'Keep your daily streak';
-    if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
-    if ($authPromptReason === 'level-cleared') return 'Level cleared. Save it';
+    if ($authPromptReason === 'daily-streak') return 'That streak is cooking. Save it.';
+    if ($authPromptReason === 'lesson-save') return 'Lowkey cooked that. Save your progress';
+    if ($authPromptReason === 'level-cleared') return 'Level cleared. Lock in the W.';
     if ($authPromptReason === 'mastery-save') return 'Save your mastery';
     if ($authPromptReason === 'welcome-back') return 'Welcome back. Save your progress';
-    if ($authPromptReason === 'first-completed-run') return 'Save your progress';
+    if ($authPromptReason === 'first-completed-run') return 'First run down. Save that W.';
     if ($authPromptReason === 'guest-limit') return 'Create a free account to keep playing';
     if ($authPromptReason === 'premium-trial') return 'Create an account to go Premium';
     return 'Save your progress';

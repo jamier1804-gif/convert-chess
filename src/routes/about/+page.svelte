@@ -4,23 +4,25 @@
 </script>
 
 <svelte:head>
-  <title>About ConvertChess — Chess Endgame Training</title>
-  <meta name="description" content="ConvertChess teaches practical chess endgames move by move, then makes you prove the technique against Maia, a human-like chess AI that fights back." />
+  <title>About ConvertChess — Endgames for People Who Hate Endgames</title>
+  <meta name="description" content="ConvertChess is the endgame trainer for people who hate studying endgames: real technique, explained with jokes, then proven against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
 <main class="about cc-rise">
-  <h1>Stop throwing away won games.</h1>
+  <h1>Endgames, for people who hate studying endgames.</h1>
   <p>Hi, I'm Jamie.</p>
   <p>I built ConvertChess because endgames were where my games went to die. I'd outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. Or worse.</p>
   <p>The usual advice is to watch videos or read an endgame book. I tried. I'd nod along to the Lucena position, feel like I understood it, and then a week later have no idea what to do with it on the board.</p>
-  <p>Watching someone else play an endgame isn't the same as playing it yourself. So I made the thing I wanted: you learn a technique move by move, then you have to actually win it against an opponent that fights back like a real player.</p>
+  <p>Endgames are the vegetables of chess. Everyone knows they should study them. Nobody actually wants to.</p>
+  <p>So I made the thing I wanted. You learn a technique move by move, with commentary that's actually fun to read. Then you have to win it yourself against an opponent that fights back like a real player.</p>
+  <p>The jokes are there so it sticks. The chess underneath is the real thing. If you'd rather have it straight, switch Lesson coaching to Classic on your profile.</p>
   <p class="signoff">— Jamie</p>
 
   <h2>How it works</h2>
   <ol>
-    <li><strong>Learn the technique.</strong> Short, move-by-move lessons, from basic checkmates to 2000+ rook endings.</li>
-    <li><strong>Prove it.</strong> Mastery Tests on fresh positions, against Maia, a human-like AI that fights back.</li>
+    <li><strong>Learn the technique.</strong> Short, move-by-move lessons that don't read like a textbook, from basic checkmates to 2000+ rook endings.</li>
+    <li><strong>Prove it.</strong> Mastery Tests on fresh positions, against Maia, a human-like AI that never resigns.</li>
     <li><strong>Keep it sharp.</strong> Arcade games and the Endgame Elo Test show where you stand.</li>
   </ol>
 

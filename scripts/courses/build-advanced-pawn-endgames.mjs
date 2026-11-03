@@ -23,9 +23,10 @@ import { rookPawnDrawScenes } from './lessons/rook-pawn-draws.mjs';
 import { correspondingSquaresScenes } from './lessons/corresponding-squares.mjs';
 import { retiScenes } from './lessons/reti-manoeuvre.mjs';
 import { kingOnSixthRankScenes } from './lessons/king-on-sixth-rank.mjs';
+import { applyFunnyAdvancedPawnCopy } from './lessons/funny-coaching-advanced-pawn-endgames.mjs';
 
 const rows = [pawnEndgameDrawsScenes, outflankingScenes, triangulationScenes, kingOnSixthRankScenes, correspondingSquaresScenes, shoulderingScenes, connectedPassedPawnScenes, outsidePassedPawnScenes, rookPawnDrawScenes, retiScenes];
-const scenes = rows.flat();
+const scenes = applyFunnyAdvancedPawnCopy(rows.flat());
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 const pairs = scenes.map((spec, index) => ({ spec, line: lines[index] }));
 await verifyScenes(pairs.filter(({ spec }) => !spec.skipGate));

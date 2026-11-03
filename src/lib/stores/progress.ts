@@ -8,6 +8,11 @@ export type BoardTheme = 'green' | 'brown' | 'blue' | 'pink';
 // Brown for new players; anyone who already has a theme stored keeps it.
 export const boardTheme = writable<BoardTheme>('brown');
 
+export type CoachTone = 'classic' | 'funny';
+// Keep the current funny coaching as the default; learners can switch back
+// to the original copy from Profile & appearance at any time.
+export const coachTone = writable<CoachTone>('funny');
+
 export const boardSize = writable<number>(560);
 
 export const userName = writable<string>('Chess Player');
@@ -31,6 +36,10 @@ export const memberSince = writable<string | null>(null);
 
 // 2. Browser Logic (Load/Save)
 if (browser) {
+  const storedCoachTone = localStorage.getItem('coachTone');
+  if (storedCoachTone === 'classic' || storedCoachTone === 'funny') coachTone.set(storedCoachTone);
+  coachTone.subscribe((value) => localStorage.setItem('coachTone', value));
+
   // --- PLAYER RATING ---
   const storedRatingStr = localStorage.getItem('playerRating');
   if (storedRatingStr) {

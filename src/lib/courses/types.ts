@@ -84,6 +84,10 @@ export interface Line {
   // lessons use the standard completion message, but concept introductions
   // can use this to name and explain the position the learner just reached.
   completionText?: string;
+  /** Original neutral copy, selected when the learner chooses Classic. */
+  classicCompletionText?: string;
+  /** Humorous alternate completion copy, selected when the learner chooses Funny. */
+  funnyCompletionText?: string;
   // Why this line needs a different response than every other line in the
   // course — filled in by the line-planning stage, shown in the review
   // report for a human to sanity-check before generation.
@@ -143,6 +147,10 @@ export interface MainLineStep {
   fenBefore: string;
   fenAfter: string;
   coachText?: string;
+  /** Original neutral coaching copy, selected when the learner chooses Classic. */
+  classicCoachText?: string;
+  /** Humorous alternate coaching copy, selected when the learner chooses Funny. */
+  funnyCoachText?: string;
   // Optional plain-language action shown after the explanation. When absent,
   // coachText retains the legacy closing "Play <SAN>." instruction.
   coachPrompt?: string;

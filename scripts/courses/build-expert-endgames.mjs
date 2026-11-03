@@ -5,6 +5,7 @@ import { quitTablebase, saveTbCache, setTablebaseBackend } from './lib/tablebase
 import { bnMateScenes } from './lessons/bn-mate.mjs';
 import { vancuraScenes } from './lessons/vancura.mjs';
 import { qvrScenes } from './lessons/qvr.mjs';
+import { applyFunnyExpertCopy } from './lessons/funny-coaching-expert-endgames.mjs';
 
 // Every position here has at most five pieces, so the local Syzygy tables
 // answer the gate (no network, no rate limit).
@@ -12,7 +13,7 @@ setTablebaseBackend('local');
 
 // The 2000+ tier's lessons. One row per lesson.
 const rows = [bnMateScenes, vancuraScenes, qvrScenes];
-const scenes = rows.flat();
+const scenes = applyFunnyExpertCopy(rows.flat());
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));
 saveTbCache();

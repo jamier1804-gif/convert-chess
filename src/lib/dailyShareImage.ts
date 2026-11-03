@@ -3,7 +3,7 @@
 // emoji, which draw as each phone's own default set, so the colourful version
 // is an image (and the pasted text stays plain, see shareText).
 
-import { squaresOf, type DailyOutcome, type SquareKind } from '$lib/dailyEndgame';
+import { dailyVerdict, squaresOf, type DailyOutcome, type SquareKind } from '$lib/dailyEndgame';
 
 const SIZE = 1080;
 const COLORS: Record<SquareKind, string> = { perfect: '#62db84', extra: '#f8c24a', miss: '#ff4d5e' };
@@ -59,8 +59,8 @@ export async function dailyShareImage({ number, outcome, beat, streak }: ShareIm
     ctx.fillText(`Daily Endgame #${number}`, SIZE - 72, 118);
 
     // The result.
-    const headline = !outcome.won ? 'The win slipped away' : outcome.moves <= outcome.best ? 'Perfect conversion' : `Converted in ${outcome.moves} moves`;
-    const sub = !outcome.won ? 'One attempt. No second chances.' : outcome.moves <= outcome.best ? `${outcome.moves} moves is the fastest win` : `The fastest win takes ${outcome.best} moves`;
+    const headline = !outcome.won ? dailyVerdict(outcome) : outcome.moves <= outcome.best ? 'Perfect conversion' : `Converted in ${outcome.moves} moves`;
+    const sub = !outcome.won ? 'One attempt. The king found the final loophole.' : outcome.moves <= outcome.best ? `${dailyVerdict(outcome)}. ${outcome.moves} moves is the fastest win` : `Scenic route. The fastest win takes ${outcome.best}`;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#ffffff';
     ctx.font = `900 84px ${FONT}`;

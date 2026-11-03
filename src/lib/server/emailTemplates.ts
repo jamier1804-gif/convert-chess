@@ -185,7 +185,7 @@ function welcomeFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent 
   const secondary = lessonUrl && !isBeginner(test) ? { label: 'Or play Convert It at your level →', url: convertUrl } : null;
   return {
     subject: `Your endgame Elo: ${rating}`,
-    text: `Thanks for signing up to ConvertChess.
+    text: `Welcome to ConvertChess, the endgame trainer for people who hate studying endgames.
 
 ${intro}
 
@@ -214,7 +214,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const allowance = `Your free account includes the first example of every lesson and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
-    text: `Thanks for signing up to ConvertChess.
+    text: `Welcome to ConvertChess, the endgame trainer for people who hate studying endgames.
 
 ${intro}
 
@@ -225,7 +225,7 @@ ${allowance}
 You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       intro,
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Thanks for signing up</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Welcome. Endgames, minus the boring bit.</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${intro}</td></tr>
        <tr><td style="padding-bottom:20px;">${button(`Start ${lesson.title}`, lessonUrl)}</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.9rem;line-height:1.6;padding-bottom:16px;">${allowance}</td></tr>
@@ -270,9 +270,9 @@ export function comeBackEmail(input: { category: EndgameCategory | null; unsubsc
   const lesson = nextStepForCategory(input.category ?? 'pawn');
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const playUrl = `${SITE_URL}/safe-or-blunder`;
-  const body = `Endgames are won with technique you've practised, not just seen once. Five minutes today is enough: try the free ${lesson.title} lesson, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
+  const body = `We know, endgames are the vegetables of chess. But they're won with technique you've practised, not just seen once, and five minutes today is enough: try the free ${lesson.title} lesson, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
   return {
-    subject: 'Five minutes of endgame practice?',
+    subject: 'Your endgames called. They miss you.',
     text: `${body}
 
 Start the lesson: ${lessonUrl}
@@ -281,7 +281,7 @@ Play Safe or Blunder: ${playUrl}
 You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       'Five minutes today is enough.',
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Five minutes of endgame practice?</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your endgames called. They miss you.</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
        <tr><td style="padding-bottom:12px;">${button(`Start ${lesson.title}`, lessonUrl)}</td></tr>
        <tr><td style="padding-bottom:16px;"><a href="${playUrl}" style="color:#c8d8a0;font-size:0.9rem;">Or play Safe or Blunder →</a></td></tr>
@@ -295,7 +295,7 @@ export function retestEmail(input: { rating: number | null; unsubscribeUrl: stri
   const last = input.rating !== null ? `Last week your endgame Elo came out at about ${input.rating}.` : 'It has been a week since your endgame rating test.';
   const body = `${last} Take the test again and see whether your practice has moved it. Ten positions, about five to ten minutes, and your rating averages your recent tests, so one off day won't sink it.`;
   return {
-    subject: 'Has your endgame Elo moved?',
+    subject: 'Your endgame Elo wants a rematch.',
     text: `${body}
 
 Retest now: ${retestUrl}
@@ -303,7 +303,7 @@ Retest now: ${retestUrl}
 You're getting this because you created a ConvertChess account and took a rating test. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       'Ten positions, five to ten minutes.',
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Has your endgame Elo moved?</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your endgame Elo wants a rematch.</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
        <tr><td style="padding-bottom:20px;">${button('Retest now', retestUrl)}</td></tr>
        ${unsubscribeFooter(input.unsubscribeUrl)}`,

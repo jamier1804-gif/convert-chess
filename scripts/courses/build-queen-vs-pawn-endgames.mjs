@@ -5,10 +5,11 @@ import { saveTbCache } from './lib/tablebase.mjs';
 import { queenPawnScenes } from './lessons/queen-pawn.mjs';
 import { queenRookPawnScenes } from './lessons/queen-rook-pawn.mjs';
 import { queenBishopPawnScenes } from './lessons/queen-bishop-pawn.mjs';
+import { applyFunnyQueenPawnCopy } from './lessons/funny-coaching-queen-pawn.mjs';
 
 // One row per lesson.
 const rows = [queenPawnScenes, queenRookPawnScenes, queenBishopPawnScenes];
-const scenes = rows.flat();
+const scenes = applyFunnyQueenPawnCopy(rows.flat());
 const lines = scenes.map((scene) => buildSequenceLine(scene));
 await verifyScenes(scenes.map((spec, index) => ({ spec, line: lines[index] })).filter(({ spec }) => !spec.skipGate));
 saveTbCache();

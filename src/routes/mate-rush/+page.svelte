@@ -8,7 +8,8 @@
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { Chess } from 'chess.js';
-  import { boardTheme, pieceSet } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, coachTone } from '$lib/stores/progress';
+  import { mateRushLine } from '$lib/voice';
   import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
@@ -979,6 +980,7 @@
         <div class="mr-outcome" class:good={roundOutcome === 'mated'} class:bad={roundOutcome !== 'mated'}>
           {outcomeLabel(roundOutcome!)}
         </div>
+        {#if mateRushLine($coachTone, roundOutcome!, roundIdx)}<p class="mr-quip">{mateRushLine($coachTone, roundOutcome!, roundIdx)}</p>{/if}
         {#if roundOutcome === 'mated'}<div class="mr-round-score">+{lastRoundScore} <span>pts</span></div>{/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={nextRound}>
@@ -1100,6 +1102,7 @@
   }
   .mr-outcome.good { color: #6fce4f; }
   .mr-outcome.bad { color: #d84c4c; }
+  .mr-quip { margin: 6px 0 0; color: #c8c6bf; font-size: 0.82rem; line-height: 1.4; text-align: center; }
   .mr-reveal-detail {
     display: flex; flex-direction: column; gap: 2px;
     background: #100f0d; border: 1px solid #26241f; border-radius: 10px; padding: 6px 12px;

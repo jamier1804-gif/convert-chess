@@ -16,7 +16,8 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
-  import { pieceSet, boardTheme } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
+  import { retryLine, wrongLine } from '$lib/voice';
   import { track } from '$lib/analytics';
   import { authLoading, authModalRequested, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
@@ -933,7 +934,9 @@
   // visible arguments restores proper reactivity.
   $: step = line?.mainLine[stepIndex] ?? null;
   $: activeStepOverride = line && step ? copyOverrides.lines[line.id]?.steps[String(step.ply)] : undefined;
-  $: activeCoachText = activeStepOverride?.coachText ?? step?.coachText ?? '';
+  $: activeCoachText = ($coachTone === 'classic'
+    ? activeStepOverride?.coachText ?? step?.classicCoachText ?? step?.coachText
+    : step?.funnyCoachText ?? activeStepOverride?.coachText ?? step?.coachText) ?? '';
   $: activeCoachPrompt = activeStepOverride?.coachPrompt ?? step?.coachPrompt ?? '';
   // Free players and guests finishing a lesson: their next biggest Elo gain,
   // when it's a Premium lesson (loaded once, when the lesson completes).
@@ -956,7 +959,12 @@
       premiumNext = found && !found.free ? found : nextPremiumSkill();
     }).catch(() => { premiumNext = nextPremiumSkill(); });
   }
-  $: completionCopy = line ? copyOverrides.lines[line.id]?.completionText ?? line.completionText ?? '' : '';
+  $: completionCopy = line
+    ? ($coachTone === 'classic'
+      ? copyOverrides.lines[line.id]?.completionText ?? line.classicCompletionText ?? line.completionText
+      : line.funnyCompletionText ?? copyOverrides.lines[line.id]?.completionText ?? line.completionText) ?? ''
+    : '';
+  $: basicMateCompletion = courseId === 'basic-checkmates' && ['queen-shrink-the-box', 'rook-build-the-barrier', 'two-rook-ladder', 'queen-rook-ladder'].includes(line?.id ?? '');
   $: coachText = activeCoachText && step
       ? displayCoachText(activeCoachText, step.moveSan, {
         isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === (line?.sideToMove ?? 'white')),
@@ -986,7 +994,9 @@
   $: reviewedStepOverride = line && reviewedPromptStep
     ? copyOverrides.lines[line.id]?.steps[String(reviewedPromptStep.ply)]
     : undefined;
-  $: reviewedCoachTextRaw = reviewedStepOverride?.coachText ?? reviewedPromptStep?.coachText ?? '';
+  $: reviewedCoachTextRaw = ($coachTone === 'classic'
+    ? reviewedStepOverride?.coachText ?? reviewedPromptStep?.classicCoachText ?? reviewedPromptStep?.coachText
+    : reviewedPromptStep?.funnyCoachText ?? reviewedStepOverride?.coachText ?? reviewedPromptStep?.coachText) ?? '';
   $: reviewedCoachPrompt = reviewedStepOverride?.coachPrompt ?? reviewedPromptStep?.coachPrompt ?? '';
   $: reviewedCoachText = reviewedCoachTextRaw && reviewedPromptStep
     ? displayCoachText(reviewedCoachTextRaw, reviewedPromptStep.moveSan, {
@@ -1254,7 +1264,13 @@
           <div class="coach-row" role="status">
             <div class="bubble bubble-complete">
               <div class="bubble-text">
-                <p><strong>{nextSkillLessonHref ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.' : 'Boom! You’ve got the technique down. Ready to prove it against Maia, our human-like AI?'}</strong></p>
+                <p><strong>{$coachTone === 'funny' && basicMateCompletion
+                  ? (nextSkillLessonHref
+                    ? 'BOOM! You just put a king in timeout. One more lesson and this checkmate skill is yours. 💀👑'
+                    : 'BOOM! You’ve learned to put a king in timeout. Now prove it against Maia—or get humbled by a bunch of code. 🤖🔥')
+                  : (nextSkillLessonHref
+                    ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.'
+                    : 'Boom! You’ve got the technique down. Ready to prove it against Maia, our human-like AI?')}</strong></p>
               </div>
             </div>
           </div>
@@ -1312,9 +1328,9 @@
                 <div class="bubble-text">
                   {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
                   {#if phase === 'wrong'}
-                    <p><strong>{wrongSan ? `${wrongSan} isn’t the move here.` : 'Not quite.'}</strong></p>
+                    <p><strong>{wrongLine($coachTone, stepIndex + wrongAttempts, wrongSan)}</strong></p>
                     {#each coachSplit.body as paragraph}<p>{paragraph}</p>{/each}
-                    <p class="coach-immediate"><strong>{wrongAttempts >= 2 && step ? `Play ${step.moveSan}.` : 'Reread the idea above and try again.'}</strong></p>
+                    <p class="coach-immediate"><strong>{wrongAttempts >= 2 && step ? `Play ${step.moveSan}.` : retryLine($coachTone)}</strong></p>
                   {:else if phase === 'refuted' && refutedText}
                     {#each coachParagraphs(refutedText) as paragraph}<p>{paragraph}</p>{/each}
                   {:else if phase === 'better' && betterMoveText}
