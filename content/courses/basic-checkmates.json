@@ -9,7 +9,7 @@
       "name": "Queen and Rook — The Fast Ladder",
       "techniqueSummary": "Use the queen and rook as a protected ladder to drive the king straight to the edge.",
       "completionText": "Checkmate.\n\nThe queen and rook leapfrogged across the board until Black’s king ran out of squares, exits and excuses. It’s wraps. ☠️",
-      "funnyCompletionText": "Checkmate.\n\nThe queen and rook took turns moving one file closer, always protecting each other, until the king hit the edge. The queen and rook kept passing him back and forth until he ran out of board.",
+      "funnyCompletionText": "Checkmate.\n\nThe queen and rook took turns moving one file closer, always protecting each other, until the king hit the edge. Queen and rook passing the king between them until he’s out of board. Massive W.",
       "classicCompletionText": "Checkmate.\n\nThe queen and rook took turns moving one file closer, always protecting each other, until the king hit the edge.",
       "distinctnessNote": "The fastest Mate Rush material set: queen-and-rook coordination without giving either piece away.",
       "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
@@ -75,7 +75,7 @@
           "fenBefore": "8/8/8/3k4/8/8/5R2/Q6K w - - 2 2",
           "fenAfter": "8/8/8/3k4/8/8/5R2/4Q2K b - - 3 2",
           "coachText": "Black’s king stepped back. Put your queen on the e-file to build the next wall and protect the rook.\n\nShe’s doing two jobs while bro is doing cardio. 💀\n\nPlay Qe1.",
-          "funnyCoachText": "Black’s king stepped to d5.\n\nPut your queen on the e-file, next to the rook’s wall: it shuts the king out of the e-file and protects the rook. The queen guards the rook and walls off the e-file, so the king backs off again.\n\nPlay Qe1.",
+          "funnyCoachText": "Black’s king stepped to d5.\n\nPut your queen on the e-file, next to the rook’s wall: it shuts the king out of the e-file and protects the rook. The king has to back off again.\n\nPlay Qe1.",
           "classicCoachText": "Black’s king stepped to d5.\n\nPut your queen on the e-file, next to the rook’s wall: it shuts the king out of the e-file and protects the rook.\n\nPlay Qe1.",
           "acceptedMoves": [
             "a1e1",
@@ -188,7 +188,7 @@
           "fenBefore": "8/8/8/8/8/1k6/3R4/4Q2K w - - 6 4",
           "fenAfter": "8/8/8/8/8/1k6/3R4/2Q4K b - - 7 4",
           "coachText": "Move the queen to the c-file, protecting your rook on d2. Only the a- and b-files remain.\n\nTwo files of living space. Be so for real. 💀\n\nPlay Qc1.",
-          "funnyCoachText": "Black’s king went to b3.\n\nThe queen moves in to the c-file and protects the rook on d2.\n\nOnly the a- and b-files are left. Only two files left. He’s running out of map 😭\n\nPlay Qc1.",
+          "funnyCoachText": "Black’s king went to b3.\n\nThe queen moves in to the c-file and protects the rook on d2.\n\nOnly the a- and b-files are left. Two files left. Bro is running out of map 😭\n\nPlay Qc1.",
           "classicCoachText": "Black’s king went to b3.\n\nThe queen moves in to the c-file and protects the rook on d2.\n\nOnly the a- and b-files are left.\n\nPlay Qc1.",
           "acceptedMoves": [
             "e1c1",
@@ -242,7 +242,7 @@
           "fenBefore": "8/8/8/8/1k6/8/3R4/2Q4K w - - 8 5",
           "fenAfter": "8/8/8/8/1k6/8/1R6/2Q4K b - - 9 5",
           "coachText": "Check from b2 while the queen protects your rook. This pushes Black’s king onto the a-file.\n\nThe end of the road, and bro forgot to pack.\n\nPlay Rb2+.",
-          "funnyCoachText": "Black’s king stepped to b4.\n\nCheck from b2: the queen protects the rook, and the king is pushed onto the a-file. The king gets shoved onto the a-file, the very last file.\n\nPlay Rb2+.",
+          "funnyCoachText": "Black’s king stepped to b4.\n\nCheck from b2: the queen protects the rook, and the king is pushed onto the a-file. Edge of the board incoming. Lock in.\n\nPlay Rb2+.",
           "classicCoachText": "Black’s king stepped to b4.\n\nCheck from b2: the queen protects the rook, and the king is pushed onto the a-file.\n\nPlay Rb2+.",
           "acceptedMoves": [
             "d2b2",
@@ -295,7 +295,7 @@
           "fenBefore": "8/8/8/8/8/k7/1R6/2Q4K w - - 10 6",
           "fenAfter": "8/8/8/8/8/k7/1R6/Q6K b - - 11 6",
           "coachText": "The king is on the edge. Mate with your queen on a1 while the rook covers the b-file.\n\nZero legal exits. It’s wraps. ☠️\n\nPlay Qa1#.",
-          "funnyCoachText": "The king is on the edge.\n\nThe queen mates from a1, with the rook covering the b-file. The king got laddered onto the edge and the queen finishes it from a1.\n\nPlay Qa1#.",
+          "funnyCoachText": "The king is on the edge.\n\nThe queen mates from a1, with the rook covering the b-file. Bro got laddered off the map. Absolute cinema.\n\nPlay Qa1#.",
           "classicCoachText": "The king is on the edge.\n\nThe queen mates from a1, with the rook covering the b-file.\n\nPlay Qa1#.",
           "acceptedMoves": [
             "c1a1",
@@ -366,7 +366,7 @@
           "fenBefore": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
           "fenAfter": "8/8/8/4k3/R7/8/1R6/7K b - - 1 1",
           "coachText": "Two rooks can checkmate on their own. One rook builds a wall; the other climbs past it, one rank at a time. Start on the fourth rank.\n\nThe king is already on the NPC spectator team.\n\nPlay Ra4.",
-          "funnyCoachText": "Two rooks can mate the king on their own, like climbing a ladder.\n\nOne rook holds a wall while the other steps past it to build the next one.\n\nStart with a wall on the fourth rank: the king is kept above it. Two rooks, no king needed. The fourth rank is already gone.\n\nPlay Ra4.",
+          "funnyCoachText": "Two rooks can mate the king on their own, like climbing a ladder.\n\nOne rook holds a wall while the other steps past it to build the next one.\n\nStart with a wall on the fourth rank: the king is kept above it. Two rooks, zero king needed. Built different.\n\nPlay Ra4.",
           "classicCoachText": "Two rooks can mate the king on their own, like climbing a ladder.\n\nOne rook holds a wall while the other steps past it to build the next one.\n\nStart with a wall on the fourth rank: the king is kept above it.\n\nPlay Ra4.",
           "acceptedMoves": [
             "a1a4",
@@ -469,7 +469,7 @@
           "fenBefore": "8/8/4k3/1R6/R7/8/8/7K w - - 4 3",
           "fenAfter": "8/8/R3k3/1R6/8/8/8/7K b - - 5 3",
           "coachText": "The king moved again, so the first rook climbs past its partner to the sixth rank with check.\n\nThe rooks take turns; Black takes Ls.\n\nPlay Ra6+.",
-          "funnyCoachText": "Black’s king moved to e6.\n\nNow the first rook climbs past the second, to the sixth rank, with check. One rook climbs past the other. Ladder time.\n\nPlay Ra6+.",
+          "funnyCoachText": "Black’s king moved to e6.\n\nNow the first rook climbs past the second, to the sixth rank, with check. Rook climbs past rook. Ladder time.\n\nPlay Ra6+.",
           "classicCoachText": "Black’s king moved to e6.\n\nNow the first rook climbs past the second, to the sixth rank, with check.\n\nPlay Ra6+.",
           "acceptedMoves": [
             "a4a6",
@@ -521,7 +521,7 @@
           "fenBefore": "8/3k4/R7/1R6/8/8/8/7K w - - 6 4",
           "fenAfter": "8/1R1k4/R7/8/8/8/8/7K b - - 7 4",
           "coachText": "Keep climbing: put a rook on the seventh rank with check. Only the back rank is left.\n\nBlack’s king is NOT beating the “nowhere to go” allegations.\n\nPlay Rb7+.",
-          "funnyCoachText": "Black’s king went to d7, toward your rooks.\n\nClimb again, to the seventh rank, with check: only the back rank is left. He walks toward the rooks. Bold, but it doesn’t help.\n\nPlay Rb7+.",
+          "funnyCoachText": "Black’s king went to d7, toward your rooks.\n\nClimb again, to the seventh rank, with check: only the back rank is left. Walking toward the rooks. Bold.\n\nPlay Rb7+.",
           "classicCoachText": "Black’s king went to d7, toward your rooks.\n\nClimb again, to the seventh rank, with check: only the back rank is left.\n\nPlay Rb7+.",
           "acceptedMoves": [
             "b5b7",
@@ -573,7 +573,7 @@
           "fenBefore": "2k5/1R6/R7/8/8/8/8/7K w - - 8 5",
           "fenAfter": "2k5/RR6/8/8/8/8/8/7K b - - 9 5",
           "coachText": "Black’s king attacks your rook on b7. Don’t leave it hanging: move the other rook beside it so they protect each other.\n\nNo rook left behind. 💀\n\nPlay Raa7.",
-          "funnyCoachText": "Black’s king went to c8 and attacks your rook on b7.\n\nBring the other rook beside it on the seventh rank, so each protects the other. He attacks the rook on b7. Nahhh, they protect each other.\n\nPlay Raa7.",
+          "funnyCoachText": "Black’s king went to c8 and attacks your rook on b7.\n\nBring the other rook beside it on the seventh rank, so each protects the other. He thought he could attack the rook. Nahhh, they protect each other.\n\nPlay Raa7.",
           "classicCoachText": "Black’s king went to c8 and attacks your rook on b7.\n\nBring the other rook beside it on the seventh rank, so each protects the other.\n\nPlay Raa7.",
           "acceptedMoves": [
             "a6a7",
@@ -625,7 +625,7 @@
           "fenBefore": "3k4/RR6/8/8/8/8/8/7K w - - 10 6",
           "fenAfter": "R2k4/1R6/8/8/8/8/8/7K b - - 11 6",
           "coachText": "The king stepped away, and the back rank is open. Move the rear rook there for mate while its partner covers the seventh rank.\n\nTop rung reached. Black’s king: deleted. ☠️\n\nPlay Ra8#.",
-          "funnyCoachText": "Black’s king stepped away to d8.\n\nNow the rear rook climbs to the back rank for mate, with its partner covering the seventh rank. The rear rook climbs to the back rank, and the king runs out of ladder.\n\nPlay Ra8#.",
+          "funnyCoachText": "Black’s king stepped away to d8.\n\nNow the rear rook climbs to the back rank for mate, with its partner covering the seventh rank. Bro ran out of ladder. Absolute cinema.\n\nPlay Ra8#.",
           "classicCoachText": "Black’s king stepped away to d8.\n\nNow the rear rook climbs to the back rank for mate, with its partner covering the seventh rank.\n\nPlay Ra8#.",
           "acceptedMoves": [
             "a7a8",
@@ -1097,7 +1097,7 @@
       "name": "Rook Mate — Build the Box",
       "techniqueSummary": "Hold the rook wall, walk your king forward, and squeeze the box one rank at a time toward the board edge.",
       "completionText": "Checkmate.\n\nYou built the wall, walked your king in, and got the mate. Black’s king has officially lost his freedom privileges. 💀",
-      "funnyCompletionText": "Checkmate.\n\nHold the wall, bring your king, squeeze one rank at a time, and use a waiting move when the king needs to be pushed into the corner. Wall, king, squeeze, waiting move. Four steps, and he never got out.",
+      "funnyCompletionText": "Checkmate.\n\nHold the wall, bring your king, squeeze one rank at a time, and use a waiting move when the king needs to be pushed into the corner. Chat, that’s the whole method. Unc is boxed.",
       "classicCompletionText": "Checkmate.\n\nHold the wall, bring your king, squeeze one rank at a time, and use a waiting move when the king needs to be pushed into the corner.",
       "distinctnessNote": "A full rook-mate box conversion: preserve the barrier with sideways waits, approach with the king, tighten the wall on the sixth and seventh ranks, take opposition, and mate on the back rank.",
       "startFen": "8/8/3k4/5R2/4K3/8/8/8 w - - 0 1",
@@ -1112,7 +1112,7 @@
           "fenBefore": "8/8/3k4/5R2/4K3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/4R3/4K3/8/8/8 b - - 1 1",
           "coachText": "First, use your rook to build a wall on the fifth rank. The king can’t cross it, so his board just got a lot smaller.\n\nSlide sideways to keep the barrier closed. DIY skills: optional. Eviction: inevitable. 💀\n\nPlay Re5.",
-          "funnyCoachText": "Start with the rook wall.\n\nMoving sideways keeps the fifth-rank barrier intact and leaves the defender boxed above it. The rook wall is up. Black’s king is NOT crossing the fifth rank.\n\nPlay Re5.",
+          "funnyCoachText": "Start with the rook wall.\n\nMoving sideways keeps the fifth-rank barrier intact and leaves the defender boxed above it. The rook wall is up. Bro is NOT crossing that.\n\nPlay Re5.",
           "classicCoachText": "Start with the rook wall.\n\nMoving sideways keeps the fifth-rank barrier intact and leaves the defender boxed above it.\n\nPlay Re5.",
           "acceptedMoves": [
             "f5e5",
@@ -1151,7 +1151,7 @@
           "fenBefore": "8/8/2k5/4R3/4K3/8/8/8 w - - 2 2",
           "fenAfter": "8/8/2k5/3R4/4K3/8/8/8 b - - 3 2",
           "coachText": "Slide the rook sideways again without opening the wall. This is a waiting move: Black has to move, and his king gets pushed closer to the edge.\n\nBro is running out of map.\n\nPlay Rd5.",
-          "funnyCoachText": "Make another sideways rook move without releasing the wall.\n\nThis waiting move sends the king further toward the edge. A rook move that changes nothing, and the king still backs away toward the edge.\n\nPlay Rd5.",
+          "funnyCoachText": "Make another sideways rook move without releasing the wall.\n\nThis waiting move sends the king further toward the edge. A waiting move that does the pushing for you. Let him cook.\n\nPlay Rd5.",
           "classicCoachText": "Make another sideways rook move without releasing the wall.\n\nThis waiting move sends the king further toward the edge.\n\nPlay Rd5.",
           "acceptedMoves": [
             "e5d5",
@@ -1186,7 +1186,7 @@
           "fenBefore": "8/8/1k6/3R4/4K3/8/8/8 w - - 4 3",
           "fenAfter": "8/8/1k6/3R4/3K4/8/8/8 b - - 5 3",
           "coachText": "The rook holds the box, but it can’t safely push the king by itself. Bring your king closer to support it.\n\nTime for the king to clock in. 💀\n\nPlay Kd4.",
-          "funnyCoachText": "The rook is holding the box, so bring your king closer.\n\nYour king must do the pushing before the wall can advance safely. The rook holds the wall, so unc clocks in.\n\nPlay Kd4.",
+          "funnyCoachText": "The rook is holding the box, so bring your king closer.\n\nYour king must do the pushing before the wall can advance safely. Unc is clocking in.\n\nPlay Kd4.",
           "classicCoachText": "The rook is holding the box, so bring your king closer.\n\nYour king must do the pushing before the wall can advance safely.\n\nPlay Kd4.",
           "acceptedMoves": [
             "e4d4",
@@ -1225,7 +1225,7 @@
           "fenBefore": "8/8/2k5/3R4/3K4/8/8/8 w - - 6 4",
           "fenAfter": "8/8/2k5/3R4/2K5/8/8/8 b - - 7 4",
           "coachText": "Keep walking towards the boxed king. Your rook still blocks the fifth rank, so Black can’t escape back towards the centre.\n\nYes, it’s a slow king walk. No, Black is not enjoying it.\n\nPlay Kc4.",
-          "funnyCoachText": "Keep walking toward the boxed king.\n\nThe rook still stops it crossing the fifth rank. Your king walks up while the rook holds the fifth rank.\n\nPlay Kc4.",
+          "funnyCoachText": "Keep walking toward the boxed king.\n\nThe rook still stops it crossing the fifth rank. Keep walking, the wall holds.\n\nPlay Kc4.",
           "classicCoachText": "Keep walking toward the boxed king.\n\nThe rook still stops it crossing the fifth rank.\n\nPlay Kc4.",
           "acceptedMoves": [
             "d4c4",
@@ -1256,7 +1256,7 @@
           "fenBefore": "8/2k5/8/3R4/2K5/8/8/8 w - - 8 5",
           "fenAfter": "8/2k5/8/2KR4/8/8/8/8 b - - 9 5",
           "coachText": "Take the opposition: put your king in front of Black’s and control the forward squares.\n\nNow Black has to give ground first. Bro just got stared out of his own neighbourhood.\n\nPlay Kc5.",
-          "funnyCoachText": "Step into the opposition.\n\nYour king now takes away the forward squares and makes the defender give ground. Opposition. His king has to step back 😭\n\nPlay Kc5.",
+          "funnyCoachText": "Step into the opposition.\n\nYour king now takes away the forward squares and makes the defender give ground. The defender has to step back now 😭\n\nPlay Kc5.",
           "classicCoachText": "Step into the opposition.\n\nYour king now takes away the forward squares and makes the defender give ground.\n\nPlay Kc5.",
           "acceptedMoves": [
             "c4c5",
@@ -1295,7 +1295,7 @@
           "fenBefore": "8/1k6/8/2KR4/8/8/8/8 w - - 10 6",
           "fenAfter": "8/1k6/3R4/2K5/8/8/8/8 b - - 11 6",
           "coachText": "Raise the rook wall to the sixth rank. That shrinks the box and leaves Black’s king only two ranks to work with.\n\nTwo ranks. In THIS economy? 💀\n\nPlay Rd6.",
-          "funnyCoachText": "Tighten the box by raising the rook wall to the sixth rank.\n\nThe defender is now confined to the last two ranks. The wall moves up to the sixth. Two ranks left.\n\nPlay Rd6.",
+          "funnyCoachText": "Tighten the box by raising the rook wall to the sixth rank.\n\nThe defender is now confined to the last two ranks. Wall moves up a rank. Two ranks left.\n\nPlay Rd6.",
           "classicCoachText": "Tighten the box by raising the rook wall to the sixth rank.\n\nThe defender is now confined to the last two ranks.\n\nPlay Rd6.",
           "acceptedMoves": [
             "d5d6",
@@ -1332,7 +1332,7 @@
           "fenBefore": "8/2k5/3R4/2K5/8/8/8/8 w - - 12 7",
           "fenAfter": "8/2k5/3R4/3K4/8/8/8/8 b - - 13 7",
           "coachText": "Follow the retreating king, and keep your king close enough to protect the rook.\n\nOne piece does the eviction; the other makes sure nobody steals the moving van.\n\nPlay Kd5.",
-          "funnyCoachText": "Follow the retreating king.\n\nKeep your king close, so the rook can advance again without being chased away. Stay close: the rook needs its bodyguard.\n\nPlay Kd5.",
+          "funnyCoachText": "Follow the retreating king.\n\nKeep your king close, so the rook can advance again without being chased away. Stay close, the rook needs its bodyguard.\n\nPlay Kd5.",
           "classicCoachText": "Follow the retreating king.\n\nKeep your king close, so the rook can advance again without being chased away.\n\nPlay Kd5.",
           "acceptedMoves": [
             "c5d5",
@@ -1366,7 +1366,7 @@
           "fenBefore": "1k6/8/3R4/3K4/8/8/8/8 w - - 14 8",
           "fenAfter": "1k6/3R4/8/3K4/8/8/8/8 b - - 15 8",
           "coachText": "Raise the wall to the seventh rank. Now only the back rank is left inside Black’s box.\n\nThe eviction notice has been served. 💀\n\nPlay Rd7.",
-          "funnyCoachText": "Raise the wall to the seventh rank.\n\nOnly the back rank remains inside the box. Only the back rank is left. Blud is cooked.\n\nPlay Rd7.",
+          "funnyCoachText": "Raise the wall to the seventh rank.\n\nOnly the back rank remains inside the box. Back rank only. He’s cooked.\n\nPlay Rd7.",
           "classicCoachText": "Raise the wall to the seventh rank.\n\nOnly the back rank remains inside the box.\n\nPlay Rd7.",
           "acceptedMoves": [
             "d6d7",
@@ -1403,7 +1403,7 @@
           "fenBefore": "2k5/3R4/8/3K4/8/8/8/8 w - - 16 9",
           "fenAfter": "2k5/3R4/2K5/8/8/8/8/8 b - - 17 9",
           "coachText": "Bring your king up behind the rook wall. Together, king and rook stop Black sneaking back towards the centre.\n\nNo refunds. No re-entry.\n\nPlay Kc6.",
-          "funnyCoachText": "Bring your king up behind the rook wall.\n\nTogether they stop the defender returning toward the centre. Your king walks up behind the wall, and the centre is closed off.\n\nPlay Kc6.",
+          "funnyCoachText": "Bring your king up behind the rook wall.\n\nTogether they stop the defender returning toward the centre. King and rook working together. Peak teamwork.\n\nPlay Kc6.",
           "classicCoachText": "Bring your king up behind the rook wall.\n\nTogether they stop the defender returning toward the centre.\n\nPlay Kc6.",
           "acceptedMoves": [
             "d5c6",
@@ -1433,7 +1433,7 @@
           "fenBefore": "1k6/3R4/2K5/8/8/8/8/8 w - - 18 10",
           "fenAfter": "1k6/2R5/2K5/8/8/8/8/8 b - - 19 10",
           "coachText": "Slide the rook along the seventh rank, keeping the wall closed and steering the king towards the corner.\n\nBlack’s king is NOT beating the trapped allegations.\n\nPlay Rc7.",
-          "funnyCoachText": "Slide the rook sideways along the seventh rank.\n\nThe wall stays closed while the king is driven into the corner. Slide along the seventh. The wall stays shut.\n\nPlay Rc7.",
+          "funnyCoachText": "Slide the rook sideways along the seventh rank.\n\nThe wall stays closed while the king is driven into the corner. Slide, don’t lose the wall.\n\nPlay Rc7.",
           "classicCoachText": "Slide the rook sideways along the seventh rank.\n\nThe wall stays closed while the king is driven into the corner.\n\nPlay Rc7.",
           "acceptedMoves": [
             "d7c7",
@@ -1472,7 +1472,7 @@
           "fenBefore": "k7/2R5/2K5/8/8/8/8/8 w - - 20 11",
           "fenAfter": "k7/2R5/1K6/8/8/8/8/8 b - - 21 11",
           "coachText": "Take the opposition beside the corner. Your king controls a7, b7 and c7, so Black has almost no squares left.\n\nBro has less space than a middle seat on a budget flight. 💀\n\nPlay Kb6.",
-          "funnyCoachText": "Take the opposition beside the corner.\n\nYour king controls a7, b7 and c7, so the defender has almost no room. Bro’s squeezed next to the corner with two squares to his name.\n\nPlay Kb6.",
+          "funnyCoachText": "Take the opposition beside the corner.\n\nYour king controls a7, b7 and c7, so the defender has almost no room. Corner, zero aura.\n\nPlay Kb6.",
           "classicCoachText": "Take the opposition beside the corner.\n\nYour king controls a7, b7 and c7, so the defender has almost no room.\n\nPlay Kb6.",
           "acceptedMoves": [
             "c6b6",
@@ -1505,7 +1505,7 @@
           "fenBefore": "1k6/2R5/1K6/8/8/8/8/8 w - - 22 12",
           "fenAfter": "1k6/8/1KR5/8/8/8/8/8 b - - 23 12",
           "coachText": "Your king guards the exits. Move the rook back for a waiting move: Black must step into the corner.\n\nBro walked himself into it.\n\nPlay Rc6.",
-          "funnyCoachText": "Your king now guards the seventh-rank exits, so drop the rook back for a waiting move.\n\nThe defender is forced into the corner. A waiting move, and he has to walk into the corner himself.\n\nPlay Rc6.",
+          "funnyCoachText": "Your king now guards the seventh-rank exits, so drop the rook back for a waiting move.\n\nThe defender is forced into the corner. The classic waiting move. Bro has to walk into it.\n\nPlay Rc6.",
           "classicCoachText": "Your king now guards the seventh-rank exits, so drop the rook back for a waiting move.\n\nThe defender is forced into the corner.\n\nPlay Rc6.",
           "acceptedMoves": [
             "c7c6",
@@ -1540,7 +1540,7 @@
           "fenBefore": "k7/8/1KR5/8/8/8/8/8 w - - 24 13",
           "fenAfter": "k1R5/8/1K6/8/8/8/8/8 b - - 25 13",
           "coachText": "Your king covers the escape squares. Put the rook on the back rank to deliver checkmate.\n\nNo exits. No appeal. It’s wraps. ☠️\n\nPlay Rc8#.",
-          "funnyCoachText": "Your king covers the escape squares.\n\nPut the rook on the back rank to close the last side of the box with checkmate. Box closed. The rook just shuts the last side.\n\nPlay Rc8#.",
+          "funnyCoachText": "Your king covers the escape squares.\n\nPut the rook on the back rank to close the last side of the box with checkmate. Box closed. Checkmate. It’s giving rook endgame final boss.\n\nPlay Rc8#.",
           "classicCoachText": "Your king covers the escape squares.\n\nPut the rook on the back rank to close the last side of the box with checkmate.\n\nPlay Rc8#.",
           "acceptedMoves": [
             "c6c8",
