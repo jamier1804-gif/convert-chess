@@ -306,7 +306,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game. You pushed too hard and lost the rook. Bro thought he cooked. Generational L."
+      "funnyCompletionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game. Bro thought he cooked. Generational L."
     },
     {
       "id": "rook-passive-4",
@@ -3195,7 +3195,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena. That check looked tuff and helped Black instead. Bro thought he cooked."
+      "funnyCompletionText": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena. That check looked tuff. Bro thought he cooked."
     },
     {
       "id": "rook-philidor-2",
@@ -3754,7 +3754,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive. Staying on the third rank after the pawn moved was way too passive. Generational L."
+      "funnyCompletionText": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive. Generational L."
     },
     {
       "id": "rook-philidor-4",
@@ -4134,7 +4134,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank. The king wandered off the seventh rank and the rook escaped with check. Bro had ONE job: stay put."
+      "funnyCompletionText": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank. Bro had ONE job: stay put."
     },
     {
       "id": "rook-seventh-3",
@@ -4229,7 +4229,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it. Skewered. King moves, rook falls. Leave the pawn alone, it’s bait."
+      "funnyCompletionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it. Skewered. Leave the pawn alone, it’s bait."
     },
     {
       "id": "rook-seventh-4",
@@ -4500,7 +4500,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file. Fork from the king. Chat, are we seeing this?\n\nPlay Ra1."
+          "funnyCoachText": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file. Double duty from the king. Chat, are we seeing this?\n\nPlay Ra1."
         },
         {
           "ply": 4,
@@ -4519,7 +4519,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6. The rook waited on the one square where it could get hit. Skill issue."
+      "funnyCompletionText": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6. Skill issue."
     },
     {
       "id": "rook-seventh-7",

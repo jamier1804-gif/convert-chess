@@ -360,7 +360,7 @@
       "1": "Same position.\n\nAnother idea: bring the king toward the centre with Kf5.\n\nTest it. The centre is calling. What could go wrong?\n\nPlay Kf5.",
       "3": "White pushed to c7. Race your pawn. Lock in, it’s a straight race now.\n\nPlay h2."
     },
-    "completion": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check. Bro parked on the c8–f5 diagonal like it was a free parking spot 💀"
+    "completion": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check. Bro parked there like it was a free parking spot 💀"
   },
   "pawn-race-3": {
     "steps": {

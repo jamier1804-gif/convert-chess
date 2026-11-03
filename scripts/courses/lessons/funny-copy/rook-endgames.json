@@ -18,7 +18,7 @@
       "3": "Check again, from the a-file. Another check, feeling confident.\n\nPlay Ra7+.",
       "5": "Now push the pawn. Push time, surely this is fine 💀\n\nPlay b7."
     },
-    "completion": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game. You pushed too hard and lost the rook. Bro thought he cooked. Generational L."
+    "completion": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game. Bro thought he cooked. Generational L."
   },
   "rook-passive-4": {
     "steps": {
@@ -155,7 +155,7 @@
       "5": "Black checked, and your king is being driven away from the pawn. Your king is getting pushed away. Chat, this isn’t looking good.\n\nPlay Kg2.",
       "7": "Black’s king is now in front of the pawn, heading for a Lucena position. Bro is heading for a Lucena. It’s actually over.\n\nPlay Kg3."
     },
-    "completion": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena. That check looked tuff and helped Black instead. Bro thought he cooked."
+    "completion": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena. That check looked tuff. Bro thought he cooked."
   },
   "rook-philidor-2": {
     "steps": {
@@ -180,7 +180,7 @@
       "11": "Black’s rook checks and covers the queening square. The rook covers the queening square. Chat, we’re cooked.\n\nPlay Ke4.",
       "13": "Give up the rook to stop the pawn. Rook gone, game gone.\n\nPlay Rxe2."
     },
-    "completion": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive. Staying on the third rank after the pawn moved was way too passive. Generational L."
+    "completion": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive. Generational L."
   },
   "rook-philidor-4": {
     "steps": {
@@ -204,14 +204,14 @@
     "steps": {
       "1": "A new position: Black’s rook is now behind the pawn, on a1, and you are Black.\n\nFrom a1 it attacks the pawn and watches a8, so White’s rook cannot simply move away.\n\nYour rook must never leave the a-file.\n\nYour king looks close enough to win the pawn.\n\nTest it. Your king wants the pawn. Bro is about to crash out 💀\n\nPlay Kf6."
     },
-    "completion": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank. The king wandered off the seventh rank and the rook escaped with check. Bro had ONE job: stay put."
+    "completion": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank. Bro had ONE job: stay put."
   },
   "rook-seventh-3": {
     "steps": {
       "1": "Same position.\n\nThis time, stay on the seventh rank but bring the king closer.\n\nTest it. Stay on the seventh but get closer. Sounds smart...\n\nPlay Kf7.",
       "3": "White’s rook went to h8, and the pawn threatens to queen.\n\nChecks will not save you either: White’s king just walks over to your rook.\n\nTake the pawn. Take the pawn. What could go wrong?\n\nPlay Rxa7."
     },
-    "completion": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it. Skewered. King moves, rook falls. Leave the pawn alone, it’s bait."
+    "completion": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it. Skewered. Leave the pawn alone, it’s bait."
   },
   "rook-seventh-4": {
     "steps": {
@@ -231,9 +231,9 @@
   "rook-seventh-6": {
     "steps": {
       "1": "A new position: White has a second pawn, on g6, and this is still a draw.\n\nLeave your king on g7: it cannot take on g6, because White’s rook would leave with check.\n\nSo you wait with the rook.\n\nTest bringing it up to a5, with check. Rook up to a5 with check. Feels active, but let’s see 💀\n\nPlay Ra5+.",
-      "3": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file. Fork from the king. Chat, are we seeing this?\n\nPlay Ra1."
+      "3": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file. Double duty from the king. Chat, are we seeing this?\n\nPlay Ra1."
     },
-    "completion": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6. The rook waited on the one square where it could get hit. Skill issue."
+    "completion": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6. Skill issue."
   },
   "rook-seventh-7": {
     "steps": {
