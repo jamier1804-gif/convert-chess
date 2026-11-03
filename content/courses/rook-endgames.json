@@ -39,7 +39,7 @@
               }
             ]
           },
-          "funnyCoachText": "Welcome to Rook Endgames: Passive Rook Defence.\n\nNormally a defending rook should be active, checking the enemy king.\n\nIn passive defence your rook stays on the back rank instead, because if it left, you would be mated.\n\nThat sounds bad, but sometimes it is good enough, and the pawn’s file decides when.\n\nYou are Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nPlay Ka8.\n\nThe pawn wants a promotion. Your rook has denied the request."
+          "funnyCoachText": "Welcome to Rook Endgames: Passive Rook Defence.\n\nNormally a defending rook should be active, checking the enemy king. Here you’re doing the opposite: your rook stays home on the back rank, because if it left, you’d just get mated.\n\nThat sounds bad, but sometimes it’s good enough, and the pawn’s file decides when.\n\nYou’re Black, against a rook pawn, and White just pushed it with check.\n\nGo into the corner.\n\nthe corner was always going to be home. might as well lock in.\n\nPlay Ka8."
         },
         {
           "ply": 2,
@@ -84,7 +84,7 @@
             ],
             "note": "Yellow shows your king’s only squares, both covered."
           },
-          "funnyCoachText": "White’s king came up to a6, and your king has no moves left.\n\nUse that: offer your rook with check.\n\nIf White takes it, you have no legal move and are not in check: stalemate.\n\nPlay Rg6+.\n\nBlack’s passer is trying to escape and your rook is the border agent."
+          "funnyCoachText": "White’s king walked up to a6 and your king has zero moves left.\n\nSo offer the rook with check. If White takes it, you have no legal move and you’re not in check: stalemate.\n\nwhite: i won so hard it counted as a draw.\n\nPlay Rg6+."
         },
         {
           "ply": 4,
@@ -102,7 +102,7 @@
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Stalemate: a draw.\n\nWith a rook pawn, the corner takes away the attacker’s space, and White has no useful way forward.\n\nThe edge of the board did the defending.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+      "funnyCompletionText": "Stalemate: a draw.\n\nWith a rook pawn, the corner takes away the attacker’s space, and White has no useful way forward.\n\nThe edge of the board did the defending.\n\nturns out the worst square on the board is also the safest one."
     },
     {
       "id": "rook-passive-2",
@@ -143,7 +143,7 @@
             ],
             "note": "Yellow is b6, the square the pawn left empty."
           },
-          "funnyCoachText": "A new position: now it is a knight pawn, on the b-file.\n\nPassive defence is still good enough here.\n\nWhite just pushed the pawn to b7, which looks dangerous.\n\nBut it left b6 empty, so the sixth rank is open.\n\nCheck along it, and White’s king is cut off from the pawn.\n\nPlay Rg6+.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+          "funnyCoachText": "A new position: now it’s a knight pawn, on the b-file.\n\nPassive defence is still good enough here. White just pushed the pawn to b7, which looks scary.\n\nBut it left b6 empty, so the sixth rank is wide open.\n\nCheck along it, and White’s king gets cut off from the pawn.\n\nthe pawn made it one square from home and the sixth rank just repo’d it.\n\nPlay Rg6+."
         },
         {
           "ply": 2,
@@ -161,7 +161,7 @@
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw.\n\nYour rook can stay on the sixth rank, or go behind the king and keep checking from there.\n\nAgainst a knight pawn, White should take the draw instead of pushing too hard.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+      "funnyCompletionText": "A draw.\n\nYour rook can stay on the sixth rank, or swing behind the king and keep checking from there.\n\nAgainst a knight pawn, White should just take the draw instead of pushing too hard.\n\nno shame in it. the b-pawn already tried its best."
     },
     {
       "id": "rook-passive-3",
@@ -206,7 +206,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same knight pawn, but now you are White, trying to win.\n\nTry improving with rook checks before pushing.\n\nPlay Rb7+.\n\nThe king can chase the pawn; the rook has the actual paperwork."
+          "funnyCoachText": "Same knight pawn, but now you’re White, trying to actually win this one.\n\nTry improving your position with rook checks before you push the pawn.\n\nchecks first. very sensible. the problem comes later.\n\nPlay Rb7+."
         },
         {
           "ply": 2,
@@ -241,7 +241,7 @@
               }
             ]
           },
-          "funnyCoachText": "Check again, from the a-file.\n\nPlay Ra7+.\n\nYour rook is on customer support: answering every pawn emergency. 💀"
+          "funnyCoachText": "Check again, from the a-file.\n\nPlay Ra7+."
         },
         {
           "ply": 4,
@@ -287,7 +287,7 @@
             "a7f7": "Rf7 is a good move: it keeps the draw.\n\nThis example tests b7, so play that and see what goes wrong. Play b7.",
             "a7h7": "Rh7 is a good move: it keeps the draw.\n\nThis example tests b7, so play that and see what goes wrong. Play b7."
           },
-          "funnyCoachText": "Now push the pawn.\n\nPlay b7.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+          "funnyCoachText": "Now push the pawn.\n\njust push it, how bad can it be.\n\nPlay b7."
         },
         {
           "ply": 6,
@@ -306,7 +306,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game.\n\nNo panic-pushing. The rook has this under control. Mostly."
+      "funnyCompletionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king just walks in and takes your rook on a7.\n\nPushing too hard for the win lost the whole game.\n\nthat’s the sound of a winning position filing for bankruptcy."
     },
     {
       "id": "rook-passive-4",
@@ -347,7 +347,7 @@
               }
             ]
           },
-          "funnyCoachText": "A new position: now it is a bishop pawn, on the c-file.\n\nThat makes a big difference.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there is now an extra file on the outside, the a-file, for your rook to check from.\n\nWith Black’s king on b8, start with a check.\n\nIf your rook goes straight to the a-file, Black’s rook comes to the sixth rank, and your pawn cannot move without exposing your king.\n\nPlay Rb7+.\n\nBlack’s passer is trying to escape and your rook is the border agent."
+          "funnyCoachText": "A new position: now it’s a bishop pawn, on the c-file. That makes a big difference.\n\nYour pawn on c6 shields your king from checks along the sixth rank.\n\nAnd there’s now an extra file on the outside, the a-file, for your rook to check from.\n\nWith Black’s king on b8, start with a check. If your rook goes straight to the a-file instead, Black’s rook comes to the sixth rank, and your pawn can’t move without exposing your king.\n\none extra file doesn’t sound like much, but it’s the whole lesson.\n\nPlay Rb7+."
         },
         {
           "ply": 2,
@@ -382,7 +382,7 @@
               }
             ]
           },
-          "funnyCoachText": "Swing to the outside file.\n\nPlay Ra7+.\n\nKeep the rook active; a rook parked in the corner is basically decorative."
+          "funnyCoachText": "Swing to the outside file.\n\nPlay Ra7+."
         },
         {
           "ply": 4,
@@ -417,7 +417,7 @@
               }
             ]
           },
-          "funnyCoachText": "Push with check, so Black has no time for counterplay.\n\nPlay c7+.\n\nThe king can chase the pawn; the rook has the actual paperwork."
+          "funnyCoachText": "Push with check, so Black has no time for counterplay.\n\ncheck first, ask questions never.\n\nPlay c7+."
         },
         {
           "ply": 6,
@@ -453,7 +453,7 @@
             ],
             "note": "Red shows the rook you are going to win."
           },
-          "funnyCoachText": "Black’s king had to go to c8.\n\nCheck from the back rank: the king must leave it, and Black’s rook on g8 is left alone.\n\nPlay Ra8+.\n\nYour rook is on customer support: answering every pawn emergency. 💀"
+          "funnyCoachText": "Black’s king had to go to c8.\n\nCheck from the back rank: the king has to leave it, and Black’s rook on g8 is suddenly all alone.\n\nPlay Ra8+."
         },
         {
           "ply": 8,
@@ -488,7 +488,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king left the back rank, and its rook has no defender.\n\nPlay Rxg8.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+          "funnyCoachText": "Black’s king left the back rank, and its rook has no defender left.\n\nPlay Rxg8."
         }
       ],
       "planCheckpoints": [],
@@ -498,7 +498,7 @@
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win the rook.\n\nWith a c-pawn, the spare file on the outside gave your rook room for checks and mate threats, and the waiting rook could not handle them.\n\nThe same goes for centre pawns, so there the defender must get active much earlier.\n\nThe pawn wants a promotion. Your rook has denied the request."
+      "funnyCompletionText": "You win the rook.\n\nWith a c-pawn, the spare file on the outside gave your rook room for checks and mate threats, and the waiting rook just couldn’t handle it.\n\nThe same goes for centre pawns, so there the defender has to get active much earlier.\n\npassive defence has a shelf life, and the c-pawn just expired it."
     },
     {
       "id": "rook-passive-5",
@@ -538,7 +538,7 @@
               }
             ]
           },
-          "funnyCoachText": "A new position: the same bishop pawn, with Black’s king on c8 and your rook on f7.\n\nThe move order depends on where Black’s king stands.\n\nHere no check is needed: go straight to the outside file.\n\nPlay Ra7.\n\nNo panic-pushing. The rook has this under control. Mostly."
+          "funnyCoachText": "A new position: same bishop pawn, with Black’s king on c8 and your rook on f7.\n\nThe move order depends on where Black’s king is standing.\n\nHere no check is needed: just go straight to the outside file.\n\nmove order matters, this isn’t a button-mashing game.\n\nPlay Ra7."
         },
         {
           "ply": 2,
@@ -573,7 +573,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went back to b8.\n\nPush with check.\n\nPlay c7+.\n\nThe pawn wants a promotion. Your rook has denied the request."
+          "funnyCoachText": "Black’s king went back to b8.\n\nPush with check.\n\nPlay c7+."
         },
         {
           "ply": 4,
@@ -609,7 +609,7 @@
             ],
             "note": "Red shows the rook you are going to win."
           },
-          "funnyCoachText": "Check from the back rank.\n\nPlay Ra8+.\n\nBlack’s passer is trying to escape and your rook is the border agent."
+          "funnyCoachText": "Check from the back rank.\n\nPlay Ra8+."
         },
         {
           "ply": 6,
@@ -644,7 +644,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook has no defender.\n\nPlay Rxg8.\n\nKeep the rook active; a rook parked in the corner is basically decorative."
+          "funnyCoachText": "Black’s rook has no defender.\n\nPlay Rxg8."
         }
       ],
       "planCheckpoints": [],
@@ -654,7 +654,7 @@
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win the rook.\n\nDifferent start, same pattern: the extra outside file decides.\n\nAgainst a bishop pawn, passive defence fails.\n\nThe pawn wants a promotion. Your rook has denied the request."
+      "funnyCompletionText": "You win the rook.\n\nDifferent start, same pattern: the extra outside file decides.\n\nAgainst a bishop pawn, passive defence just fails.\n\ndifferent start, same ending: black’s rook guarded g8 all game and got taken there anyway."
     },
     {
       "id": "rook-passive-6",
@@ -696,7 +696,7 @@
               }
             ]
           },
-          "funnyCoachText": "A new position: you have a second b-pawn, and this should win.\n\nThe plan is to force a rook trade, so that one pawn is left to queen.\n\nFirst bring the spare pawn up.\n\nPlay b4.\n\nYour rook is on customer support: answering every pawn emergency. 💀"
+          "funnyCoachText": "A new position: you’ve got a second b-pawn, and this should just win.\n\nThe plan is to force a rook trade, so one pawn is left to queen on its own.\n\nFirst bring the spare pawn up.\n\ntwo pawns, one job: at least one of you is queening today.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -736,7 +736,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook just waits on the back rank.\n\nKeep coming.\n\nPlay b5.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+          "funnyCoachText": "Black’s rook just waits on the back rank.\n\nKeep coming.\n\nPlay b5."
         },
         {
           "ply": 4,
@@ -778,7 +778,7 @@
             "h7h5": "Rh5 is a good move: it keeps the win.\n\nThis example tests b7, so play that and see what goes wrong. Play b7.",
             "h7h6": "Rh6 is a good move: it keeps the win.\n\nThis example tests b7, so play that and see what goes wrong. Play b7."
           },
-          "funnyCoachText": "Test pushing the front pawn now.\n\nPlay b7.\n\nNo panic-pushing. The rook has this under control. Mostly."
+          "funnyCoachText": "Test pushing the front pawn now.\n\none more push. what could go wrong.\n\nPlay b7."
         },
         {
           "ply": 6,
@@ -809,7 +809,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checked along the sixth rank. Block with your other pawn.\n\nPlay b6.\n\nThe pawn wants a promotion. Your rook has denied the request."
+          "funnyCoachText": "Black checked along the sixth rank. Block it with your other pawn.\n\nturns out two pawns can also turn into one problem.\n\nPlay b6."
         },
         {
           "ply": 8,
@@ -840,7 +840,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black gave up the rook. Take it.\n\nPlay Kxb6.\n\nBlack’s passer is trying to escape and your rook is the border agent."
+          "funnyCoachText": "Black gave up the rook. Take it.\n\ntwo pawns up. stalemate. ½–½, generational fumble.\n\nPlay Kxb6."
         }
       ],
       "planCheckpoints": [],
@@ -851,7 +851,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Stalemate: a draw.\n\nThe extra pawn should have won.\n\nPushing too early gave Black the sixth-rank check and a stalemate trick.\n\nMake the defending rook leave the back rank only when you are ready.\n\nThe king can chase the pawn; the rook has the actual paperwork."
+      "funnyCompletionText": "Stalemate: a draw.\n\nThe extra pawn should have won this outright.\n\nPushing too early gave Black the sixth-rank check and a stalemate trick.\n\nMake the defending rook leave the back rank only when you’re actually ready.\n\nstop donating half-points."
     },
     {
       "id": "rook-passive-7",
@@ -892,7 +892,7 @@
               }
             ]
           },
-          "funnyCoachText": "A new position: your spare pawn is already on b5, and Black’s rook went to f8.\n\nFrom the sixth rank, your rook keeps Black’s rook stuck on the back rank.\n\nWith the second pawn this close, the front pawn can go.\n\nPlay b7.\n\nKeep the rook active; a rook parked in the corner is basically decorative."
+          "funnyCoachText": "A new position: your spare pawn is already on b5, and Black’s rook went to f8.\n\nFrom the sixth rank, your rook keeps Black’s rook stuck on the back rank.\n\nWith the second pawn this close, the front pawn can finally go.\n\nthe backup pawn showed up early for once.\n\nPlay b7."
         },
         {
           "ply": 2,
@@ -926,7 +926,7 @@
               }
             ]
           },
-          "funnyCoachText": "Bring your rook round to the c-file.\n\nFrom c6 it heads for c8, to force the rook trade.\n\nPlay Rc6.\n\nThe king can chase the pawn; the rook has the actual paperwork."
+          "funnyCoachText": "Bring your rook round to the c-file.\n\nFrom c6 it’s heading for c8, to force the rook trade.\n\nPlay Rc6."
         },
         {
           "ply": 4,
@@ -967,7 +967,7 @@
               }
             ]
           },
-          "funnyCoachText": "Offer the trade with check.\n\nPlay Rc8+.\n\nYour rook is on customer support: answering every pawn emergency. 💀"
+          "funnyCoachText": "Offer the trade with check.\n\nPlay Rc8+."
         },
         {
           "ply": 6,
@@ -1000,7 +1000,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black took.\n\nTake back with check: whatever you promote to, Black’s king takes it.\n\nPlay bxc8=R+.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+          "funnyCoachText": "Black took.\n\nTake back with check: whatever you promote to, Black’s king is just going to take it anyway.\n\npromoting to a rook you already know is doomed next move: pure chess.\n\nPlay bxc8=R+."
         },
         {
           "ply": 8,
@@ -1039,7 +1039,7 @@
             ],
             "note": "Blue is the queening square your king covers."
           },
-          "funnyCoachText": "The rooks are gone, and your b5 pawn is still here: no stalemate.\n\nGuard b8.\n\nPlay Ka7.\n\nNo panic-pushing. The rook has this under control. Mostly."
+          "funnyCoachText": "The rooks are gone, and your b5 pawn is still here: no stalemate this time.\n\nGuard b8.\n\nPlay Ka7."
         },
         {
           "ply": 10,
@@ -1070,7 +1070,7 @@
               }
             ]
           },
-          "funnyCoachText": "Push with check.\n\nPlay b6+.\n\nThe pawn wants a promotion. Your rook has denied the request."
+          "funnyCoachText": "Push with check.\n\nPlay b6+."
         },
         {
           "ply": 12,
@@ -1101,7 +1101,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king stepped to c6, attacking your pawn.\n\nStay beside it.\n\nPlay Ka6.\n\nBlack’s passer is trying to escape and your rook is the border agent."
+          "funnyCoachText": "Black’s king stepped to c6, attacking your pawn.\n\nStay right beside it.\n\nPlay Ka6."
         },
         {
           "ply": 14,
@@ -1135,7 +1135,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king stepped back.\n\nPush: your king on a6 protects b7.\n\nPlay b7.\n\nKeep the rook active; a rook parked in the corner is basically decorative."
+          "funnyCoachText": "Black’s king stepped back.\n\nPush: your king on a6 has b7 covered.\n\nPlay b7."
         },
         {
           "ply": 16,
@@ -1172,7 +1172,7 @@
             ],
             "note": "Blue is the queening square your king covers."
           },
-          "funnyCoachText": "Black’s king attacks the pawn.\n\nFrom a7 your king protects it and guards b8.\n\nPlay Ka7.\n\nThe king can chase the pawn; the rook has the actual paperwork."
+          "funnyCoachText": "Black’s king attacks the pawn again.\n\nFrom a7 your king protects it and guards b8 at the same time.\n\nPlay Ka7."
         },
         {
           "ply": 18,
@@ -1207,7 +1207,7 @@
               }
             ]
           },
-          "funnyCoachText": "Nothing can stop it.\n\nPromote.\n\nPlay b8=Q.\n\nYour rook is on customer support: answering every pawn emergency. 💀"
+          "funnyCoachText": "Nothing can stop it now.\n\nPromote.\n\nthirty moves of babysitting for one shiny new queen.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1218,7 +1218,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win.\n\nOne pawn paid for the rook trade, and the other queened.\n\nIn short: waiting on the back rank holds against rook and knight pawns, but against bishop and centre pawns you must activate the rook much sooner.\n\nOne file at a time. The rook is taking the scenic route with a purpose."
+      "funnyCompletionText": "You win.\n\nOne pawn paid for the rook trade, and the other queened.\n\nIn short: waiting on the back rank holds against rook and knight pawns, but against bishop and centre pawns you have to activate the rook much sooner.\n\nan extra pawn, a rook trade and about twenty king moves. rook endgames are a lifestyle."
     },
     {
       "id": "rook-lucena-1",
@@ -1264,7 +1264,7 @@
             ],
             "note": "Yellow is c8, where your king wants to step out."
           },
-          "funnyCoachText": "Welcome to Lucena: Building the Bridge, the most important winning rook ending.\n\nYou have a rook and a pawn against a rook, and your pawn is on the seventh rank with your king in front of it.\n\nAs long as it is not a rook pawn, this wins by force, if you know the technique.\n\nThe problem is your own king, which blocks the pawn.\n\nIf it steps aside, Black’s rook checks it from the side.\n\nSo first, drive Black’s king further away with a check.\n\nPlay Rd1+.\n\nKeep the bridge between the rook and the king. Structural integrity matters."
+          "funnyCoachText": "Welcome to Lucena: Building the Bridge, the most important winning rook ending.\n\nYou have a rook and a pawn against a rook, and your pawn is on the seventh rank with your king in front of it.\n\nAs long as it is not a rook pawn, this wins by force, if you know the technique.\n\nThe problem is your own king, which blocks the pawn.\n\nIf it steps aside, Black’s rook checks it from the side.\n\nSo first, drive Black’s king further away with a check.\n\nrook and pawn against rook, pawn on the seventh. this is the one ending you’re not allowed to forget.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -1303,7 +1303,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went the wrong way, toward the queenside.\n\nNow your king can simply step out to c8, where it still guards the queening square.\n\nBlack’s king is too far away to help, and the rook alone cannot stop the pawn.\n\nPlay Kc8.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Black’s king went the wrong way, toward the queenside.\n\nNow your king can simply step out to c8, where it still guards the queening square.\n\nBlack’s king is too far away to help, and the rook alone cannot stop the pawn.\n\nblack’s king went the wrong way. respect, honestly.\n\nPlay Kc8."
         },
         {
           "ply": 4,
@@ -1343,7 +1343,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook attacks the pawn, but it is too late.\n\nYour king on c8 protects b8.\n\nPlay b8=Q.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "Black’s rook attacks the pawn, but it is too late.\n\nYour king on c8 protects b8.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -1353,7 +1353,7 @@
       "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win.\n\nIf Black’s king runs to the wrong side, your king just steps out and the pawn queens.\n\nSo Black’s serious defence is to keep the king close, on the e-file.\n\nThat rook move is load-bearing. Please do not remove it."
+      "funnyCompletionText": "You win.\n\nIf Black’s king runs to the wrong side, your king just steps out and the pawn queens.\n\nSo Black’s serious defence is to keep the king close, on the e-file.\n\nif every rook ending went like this nobody would complain about rook endings."
     },
     {
       "id": "rook-lucena-2",
@@ -1392,7 +1392,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same position.\n\nCheck the king away again.\n\nPlay Rd1+.\n\nThe pawn is waiting for its bridge permit. Keep the plan moving."
+          "funnyCoachText": "Same position.\n\nCheck the king away again.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -1432,7 +1432,7 @@
               }
             ]
           },
-          "funnyCoachText": "This time Black keeps the king close, on e7: the serious defence.\n\nYour king still blocks the pawn.\n\nTest the natural idea: just walk the king out.\n\nPlay Kc7.\n\nThe rook has become a one-piece civil engineering department."
+          "funnyCoachText": "This time Black keeps the king close, on e7: the serious defence.\n\nYour king still blocks the pawn.\n\nTest the natural idea: just walk the king out.\n\nok but what if i just walk out.\n\nPlay Kc7."
         },
         {
           "ply": 4,
@@ -1463,7 +1463,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook checks from the side, exactly as feared.\n\nYour king has nowhere to hide.\n\nPlay Kb6.\n\nKeep the bridge between the rook and the king. Structural integrity matters."
+          "funnyCoachText": "Black’s rook checks from the side, exactly as feared.\n\nYour king has nowhere to hide.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -1496,7 +1496,7 @@
               }
             ]
           },
-          "funnyCoachText": "Another check, down the b-file this time.\n\nThere is still nowhere to hide.\n\nPlay Kc6.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Another check, down the b-file this time.\n\nThere is still nowhere to hide.\n\nthe rook can follow you forever. it has nothing else going on.\n\nPlay Kc6."
         },
         {
           "ply": 8,
@@ -1528,7 +1528,7 @@
               }
             ]
           },
-          "funnyCoachText": "And another.\n\nYour king keeps zigzagging, and the rook can follow it forever.\n\nTry running up the board.\n\nPlay Kd5.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "And another.\n\nYour king keeps zigzagging, and the rook can follow it forever.\n\nTry running up the board.\n\nforty moves of this and the eval hasn’t moved.\n\nPlay Kd5."
         },
         {
           "ply": 10,
@@ -1567,7 +1567,7 @@
             ],
             "note": "Red is b8, which Black’s rook now covers."
           },
-          "funnyCoachText": "Black stopped checking and put the rook on b2.\n\nFrom there it attacks your pawn and covers b8, the queening square.\n\nGo back and defend the pawn.\n\nPlay Kc6.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Black stopped checking and put the rook on b2.\n\nFrom there it attacks your pawn and covers b8, the queening square.\n\nGo back and defend the pawn.\n\nPlay Kc6."
         },
         {
           "ply": 12,
@@ -1585,7 +1585,7 @@
       "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "No progress: the checks just start again.\n\nYou still have the win, but the checks have not been dealt with.\n\nIf you land in this in a game, go back to b8 and start over the right way.\n\nYour king needs a shield.\n\nThe king is crossing; the rook is doing traffic control."
+      "funnyCompletionText": "No progress: the checks just start again.\n\nYou still have the win, but the checks have not been dealt with.\n\nIf you land in this in a game, go back to b8 and start over the right way.\n\nYour king needs a shield.\n\nwinning position, zero progress. welcome to rook endgames."
     },
     {
       "id": "rook-lucena-3",
@@ -1624,7 +1624,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same position.\n\nCut Black’s king off first.\n\nPlay Rd1+.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Same position.\n\nCut Black’s king off first.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -1671,7 +1671,7 @@
             ],
             "note": "Yellow is b4, where the bridge will go."
           },
-          "funnyCoachText": "Black’s king stays close, on e7.\n\nBefore your king walks out, play a quiet move that seems odd at first: put your rook on the fourth rank.\n\nSoon it will become a shield against the side checks.\n\nThis is called building a bridge.\n\nPlay Rd4.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+          "funnyCoachText": "Black’s king stays close, on e7.\n\nBefore your king walks out, play a quiet move that seems odd at first: put your rook on the fourth rank.\n\nSoon it will become a shield against the side checks.\n\nThis is called building a bridge.\n\nwhy do i need a civil engineering degree to win this.\n\nPlay Rd4."
         },
         {
           "ply": 4,
@@ -1711,7 +1711,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook went to the far end of the first rank, to check from a distance.\n\nNow walk your king out.\n\nPlay Kc7.\n\nThe pawn is waiting for its bridge permit. Keep the plan moving."
+          "funnyCoachText": "Black’s rook went to the far end of the first rank, to check from a distance.\n\nNow walk your king out.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -1742,7 +1742,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black starts checking.\n\nWalk down the board, toward your rook.\n\nPlay Kb6.\n\nThe rook has become a one-piece civil engineering department."
+          "funnyCoachText": "Black starts checking.\n\nWalk down the board, toward your rook.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -1775,7 +1775,7 @@
               }
             ]
           },
-          "funnyCoachText": "Another check.\n\nKeep heading for the rook.\n\nPlay Kc6.\n\nKeep the bridge between the rook and the king. Structural integrity matters."
+          "funnyCoachText": "Another check.\n\nKeep heading for the rook.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -1807,7 +1807,7 @@
               }
             ]
           },
-          "funnyCoachText": "Another check.\n\nOne more step brings your king just above your rook’s rank.\n\nPlay Kb5.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Another check.\n\nOne more step brings your king just above your rook’s rank.\n\nPlay Kb5."
         },
         {
           "ply": 12,
@@ -1839,7 +1839,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checks again on the b-file.\n\nNow the rook does its job: put it in the way of the check.\n\nThis is the bridge: your rook is a shield, and your king is safe behind it.\n\nPlay Rb4.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "Black checks again on the b-file.\n\nNow the rook does its job: put it in the way of the check.\n\nThis is the bridge: your rook is a shield, and your king is safe behind it.\n\nbro actually has to build a bridge.\n\nPlay Rb4."
         },
         {
           "ply": 14,
@@ -1869,7 +1869,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black traded rooks.\n\nTake back: Black’s king is too far away to catch the pawn.\n\nPlay Kxb4.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Black traded rooks.\n\nTake back: Black’s king is too far away to catch the pawn.\n\nPlay Kxb4."
         },
         {
           "ply": 16,
@@ -1900,7 +1900,7 @@
               }
             ]
           },
-          "funnyCoachText": "Promote, with check.\n\nPlay b8=Q+.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+          "funnyCoachText": "Promote, with check.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -1910,7 +1910,7 @@
       "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win.\n\nRook to the fourth rank, then the king walk, then the rook blocks the final check.\n\nIf Black trades, the pawn queens; if not, the checks are over.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+      "funnyCompletionText": "You win.\n\nRook to the fourth rank, then the king walk, then the rook blocks the final check.\n\nIf Black trades, the pawn queens; if not, the checks are over.\n\nrook to the fourth, walk, block. that’s the whole bridge. no planning permission required."
     },
     {
       "id": "rook-lucena-4",
@@ -1949,7 +1949,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -1989,7 +1989,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black kept the king close, on e7.\n\nRook to the fourth rank, ready to become a bridge.\n\nPlay Rd4.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "Black kept the king close, on e7.\n\nRook to the fourth rank, ready to become a bridge.\n\nPlay Rd4."
         },
         {
           "ply": 4,
@@ -2029,7 +2029,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook went to the far end of the first rank.\n\nNow walk the king out.\n\nPlay Kc7.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Black’s rook went to the far end of the first rank.\n\nNow walk the king out.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -2060,7 +2060,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checks from the c-file.\n\nHead toward your rook.\n\nPlay Kb6.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+          "funnyCoachText": "Black checks from the c-file.\n\nHead toward your rook.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -2093,7 +2093,7 @@
               }
             ]
           },
-          "funnyCoachText": "Another check, from the b-file.\n\nKeep coming.\n\nPlay Kc6.\n\nThe pawn is waiting for its bridge permit. Keep the plan moving."
+          "funnyCoachText": "Another check, from the b-file.\n\nKeep coming.\n\nPlay Kc6."
         },
         {
           "ply": 10,
@@ -2141,7 +2141,7 @@
             ],
             "note": "Yellow is b5, where the bridge will go."
           },
-          "funnyCoachText": "Black stopped checking and put the rook behind your pawn.\n\nBuild the bridge one rank higher instead.\n\nYour rook is heading for b5, between Black’s rook and your pawn.\n\nPlay Rd5.\n\nThe rook has become a one-piece civil engineering department."
+          "funnyCoachText": "Black stopped checking and put the rook behind your pawn.\n\nBuild the bridge one rank higher instead.\n\nYour rook is heading for b5, between Black’s rook and your pawn.\n\nblack stopped checking, so the bridge moves upstairs.\n\nPlay Rd5."
         },
         {
           "ply": 12,
@@ -2173,7 +2173,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checks on the c-file.\n\nPut your rook in the way.\n\nPlay Rc5.\n\nKeep the bridge between the rook and the king. Structural integrity matters."
+          "funnyCoachText": "Black checks on the c-file.\n\nPut your rook in the way.\n\nPlay Rc5."
         },
         {
           "ply": 14,
@@ -2213,7 +2213,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook went back behind the pawn.\n\nNow cut it off: on b5 your rook stands between Black’s rook and your pawn.\n\nPlay Rb5.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Black’s rook went back behind the pawn.\n\nNow cut it off: on b5 your rook stands between Black’s rook and your pawn.\n\nPlay Rb5."
         },
         {
           "ply": 16,
@@ -2245,7 +2245,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checks on the c-file again.\n\nStep to b6: your rook on b5 shields you from the b-file.\n\nIf Black trades rooks, your king takes back and the pawn queens.\n\nPlay Kb6.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "Black checks on the c-file again.\n\nStep to b6: your rook on b5 shields you from the b-file.\n\nIf Black trades rooks, your king takes back and the pawn queens.\n\ngo on, trade. see what happens.\n\nPlay Kb6."
         },
         {
           "ply": 18,
@@ -2289,7 +2289,7 @@
               }
             ]
           },
-          "funnyCoachText": "Your rook and king block the b-file, so nothing stops the pawn.\n\nPlay b8=Q.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Your rook and king block the b-file, so nothing stops the pawn.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2299,7 +2299,7 @@
       "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win.\n\nWhen Black stops checking, the same shield works one rank higher.\n\nThe rook cuts Black’s rook off from the pawn, and whether the rooks come off or not, the pawn promotes.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+      "funnyCompletionText": "You win.\n\nWhen Black stops checking, the same shield works one rank higher.\n\nThe rook cuts Black’s rook off from the pawn, and whether the rooks come off or not, the pawn promotes.\n\nsame bridge, one floor higher."
     },
     {
       "id": "rook-lucena-5",
@@ -2349,7 +2349,7 @@
             "d4g4": "Rg4 is a good move: it keeps the win.\n\nThis example tests Rd5, so play that and see what goes wrong. Play Rd5.",
             "d4h4": "Rh4 is a good move: it keeps the win.\n\nThis example tests Rd5, so play that and see what goes wrong. Play Rd5."
           },
-          "funnyCoachText": "A new position from the same line: your king is on c6, and Black’s king came up to e6 instead of waiting.\n\nThis is a clever defensive try.\n\nIt looks like the moment to build the fifth-rank bridge.\n\nTest it.\n\nPlay Rd5.\n\nThe rook has become a one-piece civil engineering department."
+          "funnyCoachText": "A new position from the same line: your king is on c6, and Black’s king came up to e6 instead of waiting.\n\nThis is a clever defensive try.\n\nIt looks like the moment to build the fifth-rank bridge.\n\nTest it.\n\nit looks like the moment. it is not the moment.\n\nPlay Rd5."
         },
         {
           "ply": 2,
@@ -2368,7 +2368,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw: Black’s rook took your pawn.\n\nIf your king takes back on b7, Black’s king takes your rook on d5.\n\nYour king could not guard the pawn and the rook at once: it was overworked.\n\nThe rook has become a one-piece civil engineering department."
+      "funnyCompletionText": "A draw: Black’s rook took your pawn.\n\nIf your king takes back on b7, Black’s king takes your rook on d5.\n\nYour king could not guard the pawn and the rook at once: it was overworked.\n\none king trying to guard two things at once. relatable. still a draw."
     },
     {
       "id": "rook-lucena-6",
@@ -2415,7 +2415,7 @@
               "reply": "b1b7"
             }
           },
-          "funnyCoachText": "Same position.\n\nCheck the king away first.\n\nThen Black’s king can no longer reach your rook when it goes up to the fifth rank.\n\nPlay Rd6+.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+          "funnyCoachText": "Same position.\n\nCheck the king away first.\n\nThen Black’s king can no longer reach your rook when it goes up to the fifth rank.\n\ncheck first, build later. order of operations.\n\nPlay Rd6+."
         },
         {
           "ply": 2,
@@ -2459,7 +2459,7 @@
             ],
             "note": "Yellow is b5, where the bridge will go."
           },
-          "funnyCoachText": "Black’s king stepped back to e7, too far from d5.\n\nNow the bridge on the fifth rank is safe.\n\nPlay Rd5.\n\nThe pawn is waiting for its bridge permit. Keep the plan moving."
+          "funnyCoachText": "Black’s king stepped back to e7, too far from d5.\n\nNow the bridge on the fifth rank is safe.\n\nPlay Rd5."
         },
         {
           "ply": 4,
@@ -2501,7 +2501,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook is behind your pawn on the b-file.\n\nPut your rook between it and the pawn.\n\nPlay Rb5.\n\nThe rook has become a one-piece civil engineering department."
+          "funnyCoachText": "Black’s rook is behind your pawn on the b-file.\n\nPut your rook between it and the pawn.\n\nPlay Rb5."
         },
         {
           "ply": 6,
@@ -2533,7 +2533,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checks on the c-file.\n\nStep to b6: your rook on b5 shields you from the b-file.\n\nPlay Kb6.\n\nKeep the bridge between the rook and the king. Structural integrity matters."
+          "funnyCoachText": "Black checks on the c-file.\n\nStep to b6: your rook on b5 shields you from the b-file.\n\nPlay Kb6."
         },
         {
           "ply": 8,
@@ -2580,7 +2580,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook has nothing left to check with.\n\nPromote.\n\nPlay b8=Q.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Black’s rook has nothing left to check with.\n\nPromote.\n\nblack’s rook has officially run out of checks.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2591,7 +2591,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win.\n\nDrive the king back with a check before you bridge on the fifth rank.\n\nWhen the defending king comes close, chase it away before you put your rook where it can be taken.\n\nThat rook move is load-bearing. Please do not remove it."
+      "funnyCompletionText": "You win.\n\nDrive the king back with a check before you bridge on the fifth rank.\n\nWhen the defending king comes close, chase it away before you put your rook where it can be taken.\n\nchase the king off before you leave your rook somewhere it can get eaten."
     },
     {
       "id": "rook-lucena-7",
@@ -2630,7 +2630,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -2677,7 +2677,7 @@
             ],
             "note": "Red is e6, where Black’s king can attack the rook."
           },
-          "funnyCoachText": "Black’s king stays close, on e7.\n\nThe bridge normally starts on the fourth rank.\n\nTest skipping that and going straight to the fifth rank.\n\nPlay Rd5.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Black’s king stays close, on e7.\n\nThe bridge normally starts on the fourth rank.\n\nTest skipping that and going straight to the fifth rank.\n\nwhat if we skip a step. surely fine.\n\nPlay Rd5."
         },
         {
           "ply": 4,
@@ -2716,7 +2716,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king attacked your rook at once.\n\nTest ignoring it and walking your king out.\n\nPlay Kc7.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+          "funnyCoachText": "Black’s king attacked your rook at once.\n\nTest ignoring it and walking your king out.\n\nPlay Kc7."
         },
         {
           "ply": 6,
@@ -2746,7 +2746,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black took your rook, but nothing can stop the pawn now.\n\nPromote.\n\nPlay b8=Q.\n\nThe pawn is waiting for its bridge permit. Keep the plan moving."
+          "funnyCoachText": "Black took your rook, but nothing can stop the pawn now.\n\nPromote.\n\nPlay b8=Q."
         }
       ],
       "planCheckpoints": [],
@@ -2756,7 +2756,7 @@
       "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You are still winning, but only with a queen against a rook.\n\nQueen against rook is a win, but a long and tricky one.\n\nThe bridge on the fourth rank wins simply and by force, so prefer it.\n\nThat rook move is load-bearing. Please do not remove it."
+      "funnyCompletionText": "You are still winning, but only with a queen against a rook.\n\nQueen against rook is a win, but a long and tricky one.\n\nThe bridge on the fourth rank wins simply and by force, so prefer it.\n\nqueen against rook. still winning. you’ve just signed up for a lot more homework."
     },
     {
       "id": "rook-lucena-8",
@@ -2795,7 +2795,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+.\n\nKeep the bridge between the rook and the king. Structural integrity matters."
+          "funnyCoachText": "Same position.\n\nStart with the check that drives Black’s king away from the pawn.\n\nPlay Rd1+."
         },
         {
           "ply": 2,
@@ -2835,7 +2835,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to e6, heading for your pawn rather than waiting.\n\nBuild the bridge in the same way.\n\nPlay Rd4.\n\nBlack’s king is outside the bridge, looking deeply inconvenienced."
+          "funnyCoachText": "Black’s king went to e6, heading for your pawn rather than waiting.\n\nBuild the bridge in the same way.\n\nPlay Rd4."
         },
         {
           "ply": 4,
@@ -2885,7 +2885,7 @@
             ],
             "note": "Blue shows squares your rook keeps Black’s king off."
           },
-          "funnyCoachText": "Black’s king attacks your rook.\n\nMove it one file over: on the c-file it still keeps Black’s king away from your pawn.\n\nPlay Rc4.\n\nThe king is crossing; the rook is doing traffic control."
+          "funnyCoachText": "Black’s king attacks your rook.\n\nMove it one file over: on the c-file it still keeps Black’s king away from your pawn.\n\nblack’s king attacks the rook, the rook slides one file over. nobody is having fun.\n\nPlay Rc4."
         },
         {
           "ply": 6,
@@ -2924,7 +2924,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king attacks the rook again.\n\nDrop back down the file: the wall stays up.\n\nPlay Rc1.\n\nThat rook move is load-bearing. Please do not remove it."
+          "funnyCoachText": "Black’s king attacks the rook again.\n\nDrop back down the file: the wall stays up.\n\nPlay Rc1."
         },
         {
           "ply": 8,
@@ -2971,7 +2971,7 @@
             ],
             "note": "Blue is c7, which Black’s king cannot reach."
           },
-          "funnyCoachText": "Black’s king came to d6, but it cannot cross the c-file.\n\nThat leaves c7 and c8 free for your king.\n\nStep out of the pawn’s way.\n\nPlay Kc8.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+          "funnyCoachText": "Black’s king came to d6, but it cannot cross the c-file.\n\nThat leaves c7 and c8 free for your king.\n\nStep out of the pawn’s way.\n\nthe c-file is a wall now. black’s king just has to look at it.\n\nPlay Kc8."
         },
         {
           "ply": 10,
@@ -3012,7 +3012,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook attacks the pawn, but your king guards the queening square.\n\nPromote, with check.\n\nPlay b8=Q+.\n\nThe pawn is waiting for its bridge permit. Keep the plan moving."
+          "funnyCoachText": "Black’s rook attacks the pawn, but your king guards the queening square.\n\nPromote, with check.\n\nPlay b8=Q+."
         }
       ],
       "planCheckpoints": [],
@@ -3022,7 +3022,7 @@
       "sequenceCount": 8,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win.\n\nWhere the rook builds the bridge can change; what it does stays the same.\n\nOnce you reach the Lucena the win is certain, which is why the defender must keep you out of it.\n\nThe next lesson shows how: the Philidor defence.\n\nTime to build the bridge. This rook-endgame has a construction budget of exactly one rook. 💀"
+      "funnyCompletionText": "You win.\n\nWhere the rook builds the bridge can change; what it does stays the same.\n\nOnce you reach the Lucena the win is certain, which is why the defender must keep you out of it.\n\nThe next lesson shows how: the Philidor defence.\n\nblack can make the bridge move. black can’t make it go away."
     },
     {
       "id": "rook-philidor-1",
@@ -3072,7 +3072,7 @@
             "h8h6": "Rh6 is a good move: it keeps the draw.\n\nThis example tests Rd8+, so play that and see what goes wrong. Play Rd8+.",
             "h8h7": "Rh7 is a good move: it keeps the draw.\n\nThis example tests Rd8+, so play that and see what goes wrong. Play Rd8+."
           },
-          "funnyCoachText": "Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.\n\nThis time you are the defender: White is a pawn down and trying to draw.\n\nBlack’s king and pawn have not reached your third rank yet, and your king stands on the queening square.\n\nPhilidor is a defensive technique designed to stop Black reaching Lucena.\n\nFirst, test the natural active move.\n\nPlay Rd8+.\n\nThe rook is guarding the rank like it pays rent there."
+          "funnyCoachText": "Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.\n\nThis time you are the defender: White is a pawn down and trying to draw.\n\nBlack’s king and pawn have not reached your third rank yet, and your king stands on the queening square.\n\nPhilidor is a defensive technique designed to stop Black reaching Lucena.\n\nFirst, test the natural active move.\n\nit’s a check. checks are good. right?\n\nPlay Rd8+."
         },
         {
           "ply": 2,
@@ -3109,7 +3109,7 @@
             ],
             "note": "Red is a1, where Black’s rook comes to offer the trade."
           },
-          "funnyCoachText": "Black’s king stepped forward to e3, in front of its pawn.\n\nNow Black threatens to bring its rook to a1 and force a rook trade, and that pawn ending wins for Black.\n\nStep your king aside.\n\nPlay Kf1.\n\nThe king wants in; the rook says “ticket number, please.”"
+          "funnyCoachText": "Black’s king stepped forward to e3, in front of its pawn.\n\nNow Black threatens to bring its rook to a1 and force a rook trade, and that pawn ending wins for Black.\n\nStep your king aside.\n\nPlay Kf1."
         },
         {
           "ply": 4,
@@ -3139,7 +3139,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black checked, and your king is being driven away from the pawn.\n\nPlay Kg2.\n\nCheck from the side and make the king walk back. No free progress today."
+          "funnyCoachText": "Black checked, and your king is being driven away from the pawn.\n\nyour king, politely escorted off the premises.\n\nPlay Kg2."
         },
         {
           "ply": 6,
@@ -3176,7 +3176,7 @@
             ],
             "note": "Red is the queening square."
           },
-          "funnyCoachText": "Black’s king is now in front of the pawn, heading for a Lucena position.\n\nPlay Kg3.\n\nThe pawn can advance, but the rook has a reply ready. Customer support remains open."
+          "funnyCoachText": "Black’s king is now in front of the pawn, heading for a Lucena position.\n\nblack is building a lucena on your board and you’re helping.\n\nPlay Kg3."
         },
         {
           "ply": 8,
@@ -3195,7 +3195,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena.\n\nThe king wants in; the rook says “ticket number, please.”"
+      "funnyCompletionText": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena.\n\nthe check looked active. it was a free ride for black’s king. stop donating half-points."
     },
     {
       "id": "rook-philidor-2",
@@ -3252,7 +3252,7 @@
               "reply": "d4e3"
             }
           },
-          "funnyCoachText": "Same position.\n\nThe clean solution is to cut Black’s king off on your third rank.\n\nWith your rook on the third rank, Black’s king cannot cross it, so it can never get in front of its pawn.\n\nPlay Rh3.\n\nKeep the checking distance; do not let the king cancel the subscription."
+          "funnyCoachText": "Same position.\n\nThe clean solution is to cut Black’s king off on your third rank.\n\nWith your rook on the third rank, Black’s king cannot cross it, so it can never get in front of its pawn.\n\nthird rank. stay there. that’s the whole defence for now.\n\nPlay Rh3."
         },
         {
           "ply": 2,
@@ -3289,7 +3289,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black shuffles its rook.\n\nJust slide along the third rank: the exact file does not matter, the rank does.\n\nPlay Rg3.\n\nStay on the third rank and keep the promotion dreams on hold."
+          "funnyCoachText": "Black shuffles its rook.\n\nJust slide along the third rank: the exact file does not matter, the rank does.\n\nthe file doesn’t matter, the rank does. laziest correct defence in chess.\n\nPlay Rg3."
         },
         {
           "ply": 4,
@@ -3327,7 +3327,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black shuffles again.\n\nStay on the third rank.\n\nPlay Rh3.\n\nThe rook is guarding the rank like it pays rent there."
+          "funnyCoachText": "Black shuffles again.\n\nStay on the third rank.\n\nPlay Rh3."
         },
         {
           "ply": 6,
@@ -3361,7 +3361,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black finally pushed the pawn onto your third rank: this is the trigger to switch plans.\n\nStaying on the third rank now loses, because Black’s king can come to d3 with mating and promotion threats.\n\nBut with the pawn in front of it, Black’s king has no shelter from checks from behind.\n\nGo to the far end of the board.\n\nPlay Rh8.\n\nThe king wants in; the rook says “ticket number, please.”"
+          "funnyCoachText": "Black finally pushed the pawn onto your third rank: this is the trigger to switch plans.\n\nStaying on the third rank now loses, because Black’s king can come to d3 with mating and promotion threats.\n\nBut with the pawn in front of it, Black’s king has no shelter from checks from behind.\n\nGo to the far end of the board.\n\none pawn push and the entire plan flips. no pressure.\n\nPlay Rh8."
         },
         {
           "ply": 8,
@@ -3391,7 +3391,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to d3, threatening mate on your back rank.\n\nCheck it from behind. This is the only drawing move.\n\nPlay Rd8+.\n\nCheck from the side and make the king walk back. No free progress today."
+          "funnyCoachText": "Black’s king went to d3, threatening mate on your back rank.\n\nCheck it from behind. This is the only drawing move.\n\nPlay Rd8+."
         },
         {
           "ply": 10,
@@ -3430,7 +3430,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king stepped up to e4.\n\nKeep checking from behind: there is nowhere for it to hide.\n\nPlay Re8+.\n\nThe pawn can advance, but the rook has a reply ready. Customer support remains open."
+          "funnyCoachText": "Black’s king stepped up to e4.\n\nKeep checking from behind: there is nowhere for it to hide.\n\nPlay Re8+."
         },
         {
           "ply": 12,
@@ -3461,7 +3461,7 @@
               }
             ]
           },
-          "funnyCoachText": "Keep checking.\n\nIf Black’s king walks far enough away, you can attack the pawn instead.\n\nPlay Rf8+.\n\nThird-rank defense: the rook has put up a very long “do not enter” sign. 💀"
+          "funnyCoachText": "Keep checking.\n\nIf Black’s king walks far enough away, you can attack the pawn instead.\n\nblack’s king goes for a walk and your rook just follows it around.\n\nPlay Rf8+."
         },
         {
           "ply": 14,
@@ -3500,7 +3500,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black cannot escape the checks.\n\nPlay Re8+.\n\nKeep the checking distance; do not let the king cancel the subscription."
+          "funnyCoachText": "Black cannot escape the checks.\n\nPlay Re8+."
         }
       ],
       "planCheckpoints": [],
@@ -3511,7 +3511,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw: Black cannot escape the checks.\n\nCut off first, check from behind later.\n\nHold the third rank against the king; once the pawn steps onto it, swing the rook away and check from behind.\n\nKeep the checking distance; do not let the king cancel the subscription."
+      "funnyCompletionText": "A draw: Black cannot escape the checks.\n\nCut off first, check from behind later.\n\nHold the third rank against the king; once the pawn steps onto it, swing the rook away and check from behind.\n\n40 moves of this just to get half a point. welcome to rook endgames."
     },
     {
       "id": "rook-philidor-3",
@@ -3555,7 +3555,7 @@
             "h3h7": "Rh7 is a good move: it keeps the draw.\n\nThis example tests Rg3, so play that and see what goes wrong. Play Rg3.",
             "h3h8": "Rh8 is a good move: it keeps the draw.\n\nThis example tests Rg3, so play that and see what goes wrong. Play Rg3."
           },
-          "funnyCoachText": "Black has just pushed its pawn onto your third rank.\n\nTest staying on the third rank anyway.\n\nPlay Rg3.\n\nThe pawn can advance, but the rook has a reply ready. Customer support remains open."
+          "funnyCoachText": "Black has just pushed its pawn onto your third rank.\n\nTest staying on the third rank anyway.\n\nwhat if the rook just stays home. surely nothing happens.\n\nPlay Rg3."
         },
         {
           "ply": 2,
@@ -3585,7 +3585,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king came to d3, and now Black threatens to check on your back rank.\n\nPlay Kf1.\n\nThird-rank defense: the rook has put up a very long “do not enter” sign. 💀"
+          "funnyCoachText": "Black’s king came to d3, and now Black threatens to check on your back rank.\n\nPlay Kf1."
         },
         {
           "ply": 4,
@@ -3615,7 +3615,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook checks on the back rank.\n\nStep out toward the kingside.\n\nPlay Kg2.\n\nKeep the checking distance; do not let the king cancel the subscription."
+          "funnyCoachText": "Black’s rook checks on the back rank.\n\nStep out toward the kingside.\n\nPlay Kg2."
         },
         {
           "ply": 6,
@@ -3645,7 +3645,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king is supporting the pawn.\n\nPlay Kf3.\n\nStay on the third rank and keep the promotion dreams on hold."
+          "funnyCoachText": "Black’s king is supporting the pawn.\n\nPlay Kf3."
         },
         {
           "ply": 8,
@@ -3675,7 +3675,7 @@
               }
             ]
           },
-          "funnyCoachText": "The pawn is one step from queening.\n\nPlay Rg2.\n\nThe rook is guarding the rank like it pays rent there."
+          "funnyCoachText": "The pawn is one step from queening.\n\nPlay Rg2."
         },
         {
           "ply": 10,
@@ -3705,7 +3705,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s rook checks and covers the queening square.\n\nPlay Ke4.\n\nThe king wants in; the rook says “ticket number, please.”"
+          "funnyCoachText": "Black’s rook checks and covers the queening square.\n\nPlay Ke4."
         },
         {
           "ply": 12,
@@ -3735,7 +3735,7 @@
               }
             ]
           },
-          "funnyCoachText": "Give up the rook to stop the pawn.\n\nPlay Rxe2.\n\nCheck from the side and make the king walk back. No free progress today."
+          "funnyCoachText": "Give up the rook to stop the pawn.\n\ngiving up the whole rook for one pawn. the full price of being passive.\n\nPlay Rxe2."
         },
         {
           "ply": 14,
@@ -3754,7 +3754,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive.\n\nKeep the checking distance; do not let the king cancel the subscription."
+      "funnyCompletionText": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive.\n\nrook against bare king. that third-rank wall had an expiry date."
     },
     {
       "id": "rook-philidor-4",
@@ -3794,7 +3794,7 @@
               "reply": "d4d3"
             }
           },
-          "funnyCoachText": "Same position: the pawn has just reached your third rank.\n\nSwitch plans now: go to the far end and get ready to check from behind.\n\nPlay Rh8.\n\nThe king wants in; the rook says “ticket number, please.”"
+          "funnyCoachText": "Same position: the pawn has just reached your third rank.\n\nSwitch plans now: go to the far end and get ready to check from behind.\n\nthe pawn touched your third rank. that’s the signal. leave.\n\nPlay Rh8."
         },
         {
           "ply": 2,
@@ -3824,7 +3824,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to d3.\n\nCheck it from behind. This is the only drawing move.\n\nPlay Rd8+.\n\nCheck from the side and make the king walk back. No free progress today."
+          "funnyCoachText": "Black’s king went to d3.\n\nCheck it from behind. This is the only drawing move.\n\nPlay Rd8+."
         },
         {
           "ply": 4,
@@ -3863,7 +3863,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king stepped up to e4.\n\nKeep checking from behind.\n\nPlay Re8+.\n\nThe pawn can advance, but the rook has a reply ready. Customer support remains open."
+          "funnyCoachText": "Black’s king stepped up to e4.\n\nKeep checking from behind.\n\nPlay Re8+."
         },
         {
           "ply": 6,
@@ -3893,7 +3893,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king tries the other side.\n\nCheck again, from f8.\n\nPlay Rf8+.\n\nThird-rank defense: the rook has put up a very long “do not enter” sign. 💀"
+          "funnyCoachText": "Black’s king tries the other side.\n\nCheck again, from f8.\n\nPlay Rf8+."
         },
         {
           "ply": 8,
@@ -3932,7 +3932,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black cannot escape the checks.\n\nPlay Re8+.\n\nKeep the checking distance; do not let the king cancel the subscription."
+          "funnyCoachText": "Black cannot escape the checks.\n\nPlay Re8+."
         }
       ],
       "planCheckpoints": [],
@@ -3942,7 +3942,7 @@
       "sequenceCount": 4,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw.\n\nWith the extra pawn you aim for the Lucena; without it, the Philidor stops you getting there.\n\nThe rook is guarding the rank like it pays rent there."
+      "funnyCompletionText": "A draw.\n\nWith the extra pawn you aim for the Lucena; without it, the Philidor stops you getting there.\n\nwith the extra pawn you build a bridge. without it you build a wall. chess is just construction now."
     },
     {
       "id": "rook-seventh-1",
@@ -3982,7 +3982,7 @@
               }
             ]
           },
-          "funnyCoachText": "Welcome to Rook in Front of the Pawn.\n\nIn rook endings, the best place for your rook is usually behind a passed pawn.\n\nSometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.\n\nYour rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.\n\nMove your rook away with check, clearing a8.\n\nPlay Rf8+.\n\nCut the king off, then let the rook bother the pawns. Team roles are clear."
+          "funnyCoachText": "Welcome to Rook in Front of the Pawn.\n\nIn rook endings, the best place for your rook is usually behind a passed pawn.\n\nSometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.\n\nYour rook is badly placed in front of the pawn, but Black’s is worse still, beside the pawn instead of behind it.\n\nMove your rook away with check, clearing a8.\n\nthe rook was only in the way. now it’s in the way with check.\n\nPlay Rf8+."
         },
         {
           "ply": 2,
@@ -4012,7 +4012,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black took your rook, but a8 is free.\n\nPromote, with check.\n\nPlay a8=Q+.\n\nThe king is boxed out while the rook raids the pantry."
+          "funnyCoachText": "Black took your rook, but a8 is free.\n\nPromote, with check.\n\nabout to unlock queen privileges.\n\nPlay a8=Q+."
         },
         {
           "ply": 4,
@@ -4059,7 +4059,7 @@
               }
             ]
           },
-          "funnyCoachText": "Now pick up the rook on b7.\n\nPlay Qxb7+.\n\nThe rook has entered the seventh rank and immediately started collecting rent."
+          "funnyCoachText": "Now pick up the rook on b7.\n\nPlay Qxb7+."
         }
       ],
       "planCheckpoints": [],
@@ -4069,7 +4069,7 @@
       "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win: a queen against a bare king.\n\nThe key idea of this lesson: the rook in front of the pawn moves away with check, and the queening square is suddenly free.\n\nKeep the rook active; passive rook behavior is not allowed in this lesson."
+      "funnyCompletionText": "You win: a queen against a bare king.\n\nThe key idea of this lesson: the rook in front of the pawn moves away with check, and the queening square is suddenly free.\n\none rook move and black’s whole defence just evaporates."
     },
     {
       "id": "rook-seventh-2",
@@ -4115,7 +4115,7 @@
             "a1a6": "Ra6 is a good move: it keeps the draw.\n\nThis example tests Kf6, so play that and see what goes wrong. Play Kf6.",
             "g7h7": "Kh7 is a good move: it keeps the draw.\n\nThis example tests Kf6, so play that and see what goes wrong. Play Kf6."
           },
-          "funnyCoachText": "A new position: Black’s rook is now behind the pawn, on a1, and you are Black.\n\nFrom a1 it attacks the pawn and watches a8, so White’s rook cannot simply move away.\n\nYour rook must never leave the a-file.\n\nYour king looks close enough to win the pawn.\n\nTest it.\n\nPlay Kf6.\n\nThat pawn thought it was safe. The rook has reviewed the paperwork."
+          "funnyCoachText": "A new position: Black’s rook is now behind the pawn, on a1, and you are Black.\n\nFrom a1 it attacks the pawn and watches a8, so White’s rook cannot simply move away.\n\nYour rook must never leave the a-file.\n\nYour king looks close enough to win the pawn.\n\nTest it.\n\nthe pawn looks free. it is never free.\n\nPlay Kf6."
         },
         {
           "ply": 2,
@@ -4134,7 +4134,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank.\n\nThat pawn thought it was safe. The rook has reviewed the paperwork."
+      "funnyCompletionText": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank.\n\nleft the seventh rank for one move. that was the game."
     },
     {
       "id": "rook-seventh-3",
@@ -4173,7 +4173,7 @@
             "a1a6": "Ra6 is a good move: it keeps the draw.\n\nThis example tests Kf7, so play that and see what goes wrong. Play Kf7.",
             "g7h7": "Kh7 is a good move: it keeps the draw.\n\nThis example tests Kf7, so play that and see what goes wrong. Play Kf7."
           },
-          "funnyCoachText": "Same position.\n\nThis time, stay on the seventh rank but bring the king closer.\n\nTest it.\n\nPlay Kf7.\n\nKeep the rook active; passive rook behavior is not allowed in this lesson."
+          "funnyCoachText": "Same position.\n\nThis time, stay on the seventh rank but bring the king closer.\n\nTest it.\n\nstaying on the seventh. very responsible. still wrong.\n\nPlay Kf7."
         },
         {
           "ply": 2,
@@ -4210,7 +4210,7 @@
             ],
             "note": "Red is h7, where White’s rook checks next."
           },
-          "funnyCoachText": "White’s rook went to h8, and the pawn threatens to queen.\n\nChecks will not save you either: White’s king just walks over to your rook.\n\nTake the pawn.\n\nPlay Rxa7.\n\nA rook on the seventh is a menace with a key to every pawn’s apartment. 💀"
+          "funnyCoachText": "White’s rook went to h8, and the pawn threatens to queen.\n\nChecks will not save you either: White’s king just walks over to your rook.\n\nTake the pawn.\n\ntaking the pawn feels like winning. it is not winning.\n\nPlay Rxa7."
         },
         {
           "ply": 4,
@@ -4229,7 +4229,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it.\n\nThe king is boxed out while the rook raids the pantry."
+      "funnyCompletionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it.\n\nskewered. there’s a reason the lesson says leave the pawn alone."
     },
     {
       "id": "rook-seventh-4",
@@ -4265,7 +4265,7 @@
               }
             ]
           },
-          "funnyCoachText": "Same position.\n\nThe right defence is to wait.\n\nKeep the rook behind the pawn and walk the king between g7 and h7, two squares where it is never in danger.\n\nPlay Kh7.\n\nThe king is boxed out while the rook raids the pantry."
+          "funnyCoachText": "Same position.\n\nThe right defence is to wait.\n\nKeep the rook behind the pawn and walk the king between g7 and h7, two squares where it is never in danger.\n\nthe correct defence is literally doing nothing. g7, h7, g7, h7.\n\nPlay Kh7."
         },
         {
           "ply": 2,
@@ -4301,7 +4301,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king is coming, but there is nothing to fear.\n\nShuffle back.\n\nPlay Kg7.\n\nThe rook has entered the seventh rank and immediately started collecting rent."
+          "funnyCoachText": "White’s king is coming, but there is nothing to fear.\n\nShuffle back.\n\nPlay Kg7."
         },
         {
           "ply": 4,
@@ -4337,7 +4337,7 @@
               }
             ]
           },
-          "funnyCoachText": "Keep shuffling; there is no need to check or go anywhere.\n\nPlay Kh7.\n\nKeep the rook active; passive rook behavior is not allowed in this lesson."
+          "funnyCoachText": "Keep shuffling; there is no need to check or go anywhere.\n\nwhite’s king can walk wherever it likes. it changes nothing.\n\nPlay Kh7."
         }
       ],
       "planCheckpoints": [],
@@ -4347,7 +4347,7 @@
       "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A safe draw.\n\nMove the king between g7 and h7, or the rook up and down the a-file, and White gets nowhere.\n\nA rook on the seventh is a menace with a key to every pawn’s apartment. 💀"
+      "funnyCompletionText": "A safe draw.\n\nMove the king between g7 and h7, or the rook up and down the a-file, and White gets nowhere.\n\nthe most relaxing draw in chess. just don’t get creative."
     },
     {
       "id": "rook-seventh-5",
@@ -4385,7 +4385,7 @@
             ],
             "note": "Red is b8, where White’s rook wants to go."
           },
-          "funnyCoachText": "A new position: White’s king came up to b6 and now defends the pawn.\n\nNow there is a real threat: with the pawn defended, White’s rook can go to b8 and the pawn promotes.\n\nCheck the king away.\n\nPlay Rb1+.\n\nOne rank from the back, maximum emotional damage."
+          "funnyCoachText": "A new position: White’s king came up to b6 and now defends the pawn.\n\nNow there is a real threat: with the pawn defended, White’s rook can go to b8 and the pawn promotes.\n\nCheck the king away.\n\ncheck the king away. do not overthink it.\n\nPlay Rb1+."
         },
         {
           "ply": 2,
@@ -4416,7 +4416,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king stepped back to c5, away from the pawn.\n\nReturn behind it.\n\nPlay Ra1.\n\nCut the king off, then let the rook bother the pawns. Team roles are clear."
+          "funnyCoachText": "White’s king stepped back to c5, away from the pawn.\n\nReturn behind it.\n\nPlay Ra1."
         }
       ],
       "planCheckpoints": [],
@@ -4426,7 +4426,7 @@
       "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw.\n\nIt does not matter where White’s king is: when it reaches b6 or b7, check it away and return behind the pawn.\n\nA rook on the seventh is a menace with a key to every pawn’s apartment. 💀"
+      "funnyCompletionText": "A draw.\n\nIt does not matter where White’s king is: when it reaches b6 or b7, check it away and return behind the pawn.\n\nwhite’s king comes up, gets checked, leaves. repeat until someone offers a draw."
     },
     {
       "id": "rook-seventh-6",
@@ -4470,7 +4470,7 @@
             "a1a6": "Ra6 is a good move: it keeps the draw.\n\nThis example tests Ra5+, so play that and see what goes wrong. Play Ra5+.",
             "a1c1": "Rc1+ is a good move: it keeps the draw.\n\nThis example tests Ra5+, so play that and see what goes wrong. Play Ra5+."
           },
-          "funnyCoachText": "A new position: White has a second pawn, on g6, and this is still a draw.\n\nLeave your king on g7: it cannot take on g6, because White’s rook would leave with check.\n\nSo you wait with the rook.\n\nTest bringing it up to a5, with check.\n\nPlay Ra5+.\n\nA rook on the seventh is a menace with a key to every pawn’s apartment. 💀"
+          "funnyCoachText": "A new position: White has a second pawn, on g6, and this is still a draw.\n\nLeave your king on g7: it cannot take on g6, because White’s rook would leave with check.\n\nSo you wait with the rook.\n\nTest bringing it up to a5, with check.\n\nactive rook, terrible square.\n\nPlay Ra5+."
         },
         {
           "ply": 2,
@@ -4500,7 +4500,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file.\n\nPlay Ra1.\n\nThat pawn thought it was safe. The rook has reviewed the paperwork."
+          "funnyCoachText": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file.\n\ndefends the pawn and hits your rook in one move. efficient. for white.\n\nPlay Ra1."
         },
         {
           "ply": 4,
@@ -4519,7 +4519,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6.\n\nThe rook has entered the seventh rank and immediately started collecting rent."
+      "funnyCompletionText": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6.\n\none square too far up the a-file. that’s all it took."
     },
     {
       "id": "rook-seventh-7",
@@ -4559,7 +4559,7 @@
               "reply": "c5b6"
             }
           },
-          "funnyCoachText": "Same position.\n\nWait on a safe square of the a-file.\n\nPlay Ra2.\n\nThe rook has entered the seventh rank and immediately started collecting rent."
+          "funnyCoachText": "Same position.\n\nWait on a safe square of the a-file.\n\na2 instead of a5. three squares that decide the whole game.\n\nPlay Ra2."
         },
         {
           "ply": 2,
@@ -4589,7 +4589,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king came to b6.\n\nCheck it away.\n\nPlay Rb2+.\n\nKeep the rook active; passive rook behavior is not allowed in this lesson."
+          "funnyCoachText": "White’s king came to b6.\n\nCheck it away.\n\nPlay Rb2+."
         },
         {
           "ply": 4,
@@ -4620,7 +4620,7 @@
               }
             ]
           },
-          "funnyCoachText": "Back behind the pawn.\n\nPlay Ra2.\n\nA rook on the seventh is a menace with a key to every pawn’s apartment. 💀"
+          "funnyCoachText": "Back behind the pawn.\n\nPlay Ra2."
         }
       ],
       "planCheckpoints": [],
@@ -4631,7 +4631,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw.\n\nEven two extra pawns do not win while your king keeps its safe square and your rook waits behind the pawn.\n\nThat pawn thought it was safe. The rook has reviewed the paperwork."
+      "funnyCompletionText": "A draw.\n\nEven two extra pawns do not win while your king keeps its safe square and your rook waits behind the pawn.\n\ntwo pawns down and still a draw. the rook behind the pawn is doing heroic amounts of nothing."
     },
     {
       "id": "rook-seventh-8",
@@ -4662,7 +4662,7 @@
               }
             ]
           },
-          "funnyCoachText": "A new position: the extra pawn is on h6, and your king is on h7.\n\nWithout g7, the h7 square is enough.\n\nDo not take on h6, because White’s rook would leave with check.\n\nWhite’s king just came to b6, so check it.\n\nPlay Rb2+.\n\nCut the king off, then let the rook bother the pawns. Team roles are clear."
+          "funnyCoachText": "A new position: the extra pawn is on h6, and your king is on h7.\n\nWithout g7, the h7 square is enough.\n\nDo not take on h6, because White’s rook would leave with check.\n\nWhite’s king just came to b6, so check it.\n\nh7 is enough. g7 was a luxury.\n\nPlay Rb2+."
         },
         {
           "ply": 2,
@@ -4693,7 +4693,7 @@
               }
             ]
           },
-          "funnyCoachText": "Back behind the pawn.\n\nPlay Ra2.\n\nThe king is boxed out while the rook raids the pantry."
+          "funnyCoachText": "Back behind the pawn.\n\nPlay Ra2."
         }
       ],
       "planCheckpoints": [],
@@ -4703,7 +4703,7 @@
       "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw.\n\nIf White ever lets the a-pawn go, take it: your king already blocks the other pawn.\n\nThat pawn thought it was safe. The rook has reviewed the paperwork."
+      "funnyCompletionText": "A draw.\n\nIf White ever lets the a-pawn go, take it: your king already blocks the other pawn.\n\ntwo pawns up and still a draw. white is going to need a minute."
     },
     {
       "id": "rook-seventh-9",
@@ -4743,7 +4743,7 @@
               }
             ]
           },
-          "funnyCoachText": "A new position: you are White, and your extra pawn is on f2.\n\nAn f-pawn is far enough from g7 and h7 to break Black’s defence.\n\nBlack’s rook is tied to the a-file, so push the pawn.\n\nPlay f4.\n\nThat pawn thought it was safe. The rook has reviewed the paperwork."
+          "funnyCoachText": "A new position: you are White, and your extra pawn is on f2.\n\nAn f-pawn is far enough from g7 and h7 to break Black’s defence.\n\nBlack’s rook is tied to the a-file, so push the pawn.\n\nfinally, a pawn black can’t just ignore.\n\nPlay f4."
         },
         {
           "ply": 2,
@@ -4781,7 +4781,7 @@
               }
             ]
           },
-          "funnyCoachText": "Keep pushing.\n\nPlay f5.\n\nOne rank from the back, maximum emotional damage."
+          "funnyCoachText": "Keep pushing.\n\nPlay f5."
         },
         {
           "ply": 4,
@@ -4819,7 +4819,7 @@
               }
             ]
           },
-          "funnyCoachText": "Push again, with check.\n\nPlay f6+.\n\nCut the king off, then let the rook bother the pawns. Team roles are clear."
+          "funnyCoachText": "Push again, with check.\n\nevery square for black’s king is bad now. pick your poison.\n\nPlay f6+."
         },
         {
           "ply": 6,
@@ -4864,7 +4864,7 @@
             ],
             "note": "Red is h7, where your rook will check."
           },
-          "funnyCoachText": "Black’s king had no good square.\n\nOn the sixth rank, your rook would leave with check; on h7, your pawn would run to f7.\n\nBlack chose f7, so threaten to queen.\n\nPlay Rh8.\n\nThe king is boxed out while the rook raids the pantry."
+          "funnyCoachText": "Black’s king had no good square.\n\nOn the sixth rank, your rook would leave with check; on h7, your pawn would run to f7.\n\nBlack chose f7, so threaten to queen.\n\nPlay Rh8."
         },
         {
           "ply": 8,
@@ -4894,7 +4894,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black had to take the pawn.\n\nSkewer the king and the rook.\n\nPlay Rh7+.\n\nThe rook has entered the seventh rank and immediately started collecting rent."
+          "funnyCoachText": "Black had to take the pawn.\n\nSkewer the king and the rook.\n\nskewer. the rook was never coming home.\n\nPlay Rh7+."
         }
       ],
       "planCheckpoints": [],
@@ -4904,7 +4904,7 @@
       "sequenceCount": 9,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You win the rook.\n\nWith a g- or h-pawn, Black could wait forever; the f-pawn pushed the king off its safe squares.\n\nWhen one of these winning set-ups is available, push the pawn right up to the seventh.\n\nA rook on the seventh is a menace with a key to every pawn’s apartment. 💀"
+      "funnyCompletionText": "You win the rook.\n\nWith a g- or h-pawn, Black could wait forever; the f-pawn pushed the king off its safe squares.\n\nWhen one of these winning set-ups is available, push the pawn right up to the seventh.\n\ng- or h-pawn: draw. f-pawn: skewer. pawns are not created equal."
     }
   ]
 }

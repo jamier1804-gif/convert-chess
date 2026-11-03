@@ -1,4 +1,5 @@
 import { writeCourseJson } from './output.mjs';
+import { applyFunnyCopy } from './lib/funnyCopy.mjs';
 import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes } from './lib/verifyLesson.mjs';
 import { quitTablebase, saveTbCache, setTablebaseBackend } from './lib/tablebase.mjs';
@@ -28,5 +29,6 @@ const course = {
   lines,
 };
 
+applyFunnyCopy('expert-endgames', course);
 writeCourseJson('content/courses/expert-endgames.json', course);
 process.stdout.write(`wrote ${lines.length} Expert Endgames scenes (${course.learnLineIds.length} course rows)\n`);

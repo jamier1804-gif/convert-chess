@@ -1,4 +1,5 @@
 import { writeCourseJson } from './output.mjs';
+import { applyFunnyCopy } from './lib/funnyCopy.mjs';
 import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
@@ -24,5 +25,6 @@ const course = {
   lines,
 };
 
+applyFunnyCopy('rook-endgames', course);
 writeCourseJson('content/courses/rook-endgames.json', course);
 process.stdout.write(`wrote ${lines.length} Rook Endgames scenes (${course.learnLineIds.length} course rows)\n`);
