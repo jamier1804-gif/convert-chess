@@ -2,8 +2,8 @@
   "rule-of-the-square-box": {
     "steps": {
       "1": "Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Black’s king is so far outside this box it might as well be in a different lesson.\n\nPlay h6.",
-      "3": "The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Lil bro is trying, but trying doesn’t get you inside the box.\n\nPlay h7.",
-      "5": "The box is now only two squares wide. Black’s king is still outside it, so the pawn promotes safely. The box did the maths so you didn’t have to. Massive W.\n\nPlay h8=Q."
+      "3": "The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Black’s king is trying, but trying doesn’t get you inside the box.\n\nPlay h7.",
+      "5": "The box is now only two squares wide. Black’s king is still outside it, so the pawn promotes safely. The box is two squares wide and Black’s king is still outside it.\n\nPlay h8=Q."
     },
     "completion": "Outside the square means the king cannot catch the pawn. Rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it. No calculating, no crash out, just geometry."
   },
@@ -11,9 +11,9 @@
     "steps": {
       "1": "A pawn that has not moved can advance two squares on its first move. Factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins. A pawn gets ONE double step in its whole life, so make it count.\n\nPlay g4.",
       "3": "The opening double step gained a full tempo. Black’s king is still outside the box, so keep running. That free tempo is now living in Black’s head rent free.\n\nPlay g5.",
-      "5": "Each push shrinks the box again. Black keeps chasing, but it still cannot enter in time. Bro is chasing a pawn he mathematically cannot catch.\n\nPlay g6.",
+      "5": "Each push shrinks the box again. Black keeps chasing, but it still cannot enter in time. Blud is chasing a pawn he mathematically cannot catch.\n\nPlay g6.",
       "7": "The pawn is one move from promotion and the king remains outside the final box. One push away from the main character arc.\n\nPlay g7.",
-      "9": "The two-square first move kept the pawn ahead for the entire race. Finish the lesson by promoting. Unc g-pawn really used his one double step and cooked.\n\nPlay g8=Q."
+      "9": "The two-square first move kept the pawn ahead for the entire race. Finish the lesson by promoting. The g-pawn used its one double step and cooked.\n\nPlay g8=Q."
     },
     "completion": "When a pawn is still on its starting square, remember its two-square first move. Count that as one move when you build the square—the pawn may be one tempo faster than it looks. Forget the double step and your count is one tempo off. Skill issue, but a fixable one."
   },
@@ -30,8 +30,8 @@
   },
   "opposition-black-to-move": {
     "steps": {
-      "2": "Same kings, same pawn, but this time Black has to move first.\n\nBlack is forced to step out of the opposition, and that one detail lets us win instead of draw.\n\nThe key: wherever Black’s king goes, ours goes the other way. Black went to e7, so we go to g6. Black had to give way first, and now bro is watching your king walk straight past 😭\n\nPlay Kg6.",
-      "4": "Black’s king takes the opposition on e6, but it is too late: our king is already on the sixth rank, in front of the pawn, so the pawn can advance with check. He got the opposition back, just one move too late. Bro is NOT him today.\n\nPlay f5+.",
+      "2": "Same kings, same pawn, but this time Black has to move first.\n\nBlack is forced to step out of the opposition, and that one detail lets us win instead of draw.\n\nThe key: wherever Black’s king goes, ours goes the other way. Black went to e7, so we go to g6. Black had to give way first, and now he’s watching your king walk straight past 😭\n\nPlay Kg6.",
+      "4": "Black’s king takes the opposition on e6, but it is too late: our king is already on the sixth rank, in front of the pawn, so the pawn can advance with check. He got the opposition back, just one move too late. Blud is NOT him today.\n\nPlay f5+.",
       "6": "The check has driven Black’s king back to e7.\n\nNow we can roll out the red carpet for the pawn.\n\nKg7 guards f6, f7 and f8, all three squares the pawn needs to promote. Red carpet rolled out, the pawn is basically walking to its own coronation.\n\nPlay Kg7."
     },
     "completion": "Well done! Our pawn can easily promote.\n\nWith White to move, Black could hold the draw. With Black to move, Black had to give way, our king reached the sixth rank in front of the pawn, and the pawn walked through.\n\nNow you know how crucial the opposition is in endgames. Same kings, same pawn, and whose turn it was flipped a draw into a win. Chat, the turn order IS the game."
@@ -39,99 +39,99 @@
   "distant-opposition-1": {
     "steps": {
       "1": "Distant opposition is when the kings face each other with either three or five squares between them.\n\nIf it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it is our move, and we have five options.\n\nLet’s try Kd2. Five options and it’s our move. Chat, this is where it gets scary.\n\nPlay Kd2.",
-      "3": "Black takes the opposition, which means we are going to lose.\n\nWhichever way we go, Black will go the other way and roll out the red carpet for the pawn.\n\nLet’s try to avoid reaching this position. Bro took the opposition and now we’re cooked.\n\nPlay Ke2."
+      "3": "Black takes the opposition, which means we are going to lose.\n\nWhichever way we go, Black will go the other way and roll out the red carpet for the pawn.\n\nLet’s try to avoid reaching this position. His king mirrors ours and takes the opposition. Now we’re cooked.\n\nPlay Ke2."
     },
-    "completion": "Let’s try a different move this time. Strike one. Lock in."
+    "completion": "Let’s try a different move this time. Strike one. Four options left to try."
   },
   "distant-opposition-2": {
     "steps": {
       "1": "Let’s see what happens if we try Ke2. Straight up the middle. Surely 💀\n\nPlay Ke2."
     },
-    "completion": "Whoops.\n\nWe were trying to avoid Black taking the opposition.\n\nThat won’t work.\n\nLet’s try another move. Bro walked right into it. Next."
+    "completion": "Whoops.\n\nWe were trying to avoid Black taking the opposition.\n\nThat won’t work.\n\nLet’s try another move. We walked straight into the exact position we were trying to avoid. Next."
   },
   "distant-opposition-3": {
     "steps": {
-      "1": "Let’s try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us. Big brain trap attempt incoming.\n\nPlay Kf1.",
+      "1": "Let’s try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us. We’re setting a trap. Let’s see if he steps in it.\n\nPlay Kf1.",
       "3": "Unfortunately, Black has a better move: the king goes to d4.\n\nIf we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.\n\nIf we go to e2 instead, the same problem appears. Bro saw the trap and simply did not step in it.\n\nPlay Ke2."
     },
-    "completion": "Once again, Black has the opposition...\n\nTwo more tries left. Skill issue on our side, not his."
+    "completion": "Once again, Black has the opposition...\n\nTwo more tries left. Black has the opposition again. Skill issue on our side, not his."
   },
   "distant-opposition-4": {
     "steps": {
-      "1": "Let’s try Kf2 this time. Copium levels rising.\n\nPlay Kf2.",
-      "3": "This is diagonal opposition.\n\nSo again, we are in trouble. Facing off diagonally still counts. Unlucky.\n\nPlay Ke2."
+      "1": "Let’s try Kf2 this time. Try f2. Copium levels rising.\n\nPlay Kf2.",
+      "3": "This is diagonal opposition.\n\nSo again, we are in trouble. Kings facing off diagonally still counts as opposition. Unlucky.\n\nPlay Ke2."
     },
-    "completion": "Back here again...\n\nLet’s try the last option. One option left. It’s giving last chance."
+    "completion": "Back here again...\n\nLet’s try the last option. Back here again. One option left, and it’s giving last chance."
   },
   "distant-opposition-5": {
     "steps": {
       "1": "Kd1 finally shows why distant opposition is crucial.\n\nThe kings face each other with three squares between them, and just as with direct opposition, wherever Black’s king goes, we can meet it. The weird-looking move is the one that works. Peak endgame behaviour.\n\nPlay Kd1.",
-      "3": "Now we can move up one square and take the opposition. Mirror his king and the opposition is ours.\n\nPlay Kd2.",
+      "3": "Now we can move up one square and take the opposition. Mirror his king, and the opposition is ours.\n\nPlay Kd2.",
       "5": "Notice that we are in exactly the same position as in the previous four attempts, but this time it is Black’s turn to move, and that detail turns the loss into a draw.\n\nNow, wherever Black’s king goes, we can just meet it. Same position, different turn, and suddenly we’re so back.\n\nPlay Ke2."
     },
     "completion": "Well done!\n\nNow you know the importance of distant opposition.\n\nLet’s look at another example. Four losing tries, one draw. Distant opposition is NOT optional."
   },
   "distant-opposition-6": {
     "steps": {
-      "1": "In this position, Black’s king is looking to snack on our pawn.\n\nThere’s not much we can do about that, as our king is too far away.\n\nBut let’s try to get the distant opposition again. Lil bro on f4 is about to get eaten and there’s nothing we can do about it.\n\nPlay Kd1.",
-      "3": "Black goes for our pawn.\n\nTake the opposition. RIP f-pawn.\n\nPlay Ke2.",
-      "5": "We can keep the opposition. Bro is chasing, we’re mirroring. Standing on business.\n\nPlay Kf2.",
+      "1": "In this position, Black’s king is looking to snack on our pawn.\n\nThere’s not much we can do about that, as our king is too far away.\n\nBut let’s try to get the distant opposition again. Lil bro on f4 is about to get eaten, and there’s nothing we can do about it.\n\nPlay Kd1.",
+      "3": "Black goes for our pawn.\n\nTake the opposition. RIP f-pawn. At least we get the opposition.\n\nPlay Ke2.",
+      "5": "We can keep the opposition. He moves, we mirror. Our king isn’t letting him past.\n\nPlay Kf2.",
       "7": "Like before, we have the opposition, and it is Black’s turn.\n\nUsually that would be good, but unfortunately Black’s pawn is on the 6th rank instead of the 5th, which means Black can play a waiting move with it and hand the opposition back to us. That pawn has one spare move up its sleeve, and it’s about to hand us the move we don’t want 😭\n\nPlay Ke2."
     },
-    "completion": "Once again, we reach this position, and we do not want it to be our move. Bro had a spare pawn move and used it. Generational L."
+    "completion": "Once again, we reach this position, and we do not want it to be our move. He had a spare pawn move and used it to hand us the turn. Generational L."
   },
   "distant-opposition-7": {
     "steps": {
       "1": "Let’s roll back a few moves.\n\nBlack is about to capture our pawn.\n\nThis time, let’s try pushing the pawn.\n\nBlack has two ways of capturing it: with the king or with the pawn. If the pawn’s getting eaten anyway, at least make him pick how.\n\nPlay f5.",
-      "3": "Black took with the pawn, so now let’s take the opposition. Bro took with the pawn. Massive W for us.\n\nPlay Ke2.",
-      "5": "Great: Black’s king moved to the side, so let’s match it. He went sideways, we copy. Easy.\n\nPlay Kf2."
+      "3": "Black took with the pawn, so now let’s take the opposition. Bro took with the pawn, and now his pawn has no spare moves left.\n\nPlay Ke2.",
+      "5": "Great: Black’s king moved to the side, so let’s match it. He went sideways, so we copy. No spare pawn move to save him.\n\nPlay Kf2."
     },
     "completion": "This worked out for us only because Black chose …exf5.\n\nWe have the opposition, and Black’s pawn is on the 5th rank, so Black has no waiting move and the game is a draw.\n\nBut Black did not have to take with the pawn.\n\nLet’s see what happens if Black takes with the king instead. We only got the draw because Black chose wrong. Copium, not a plan."
   },
   "distant-opposition-8": {
     "steps": {
-      "1": "Let’s play f5, just like last time. Same move, let’s see if bro is smarter this time.\n\nPlay f5.",
-      "3": "This time Black captured with the king, so let’s try to meet it. Bro took with the king. He’s built different.\n\nPlay Ke1.",
-      "5": "We can take the opposition with Ke2, but notice that Black again has the cheeky waiting move, as the pawn is on the 6th rank... And there’s the cheeky pawn move again. Bro is NOT beating the allegations 💀\n\nPlay Ke2."
+      "1": "Let’s play f5, just like last time. Same move as last time. Let’s see if Black is smarter this time.\n\nPlay f5.",
+      "3": "This time Black captured with the king, so let’s try to meet it. He took with the king this time. Different choice, and the pawn on e6 keeps its spare move.\n\nPlay Ke1.",
+      "5": "We can take the opposition with Ke2, but notice that Black again has the cheeky waiting move, as the pawn is on the 6th rank... And there’s the cheeky pawn move again. Black is NOT beating the allegations 💀\n\nPlay Ke2."
     },
-    "completion": "And we end up in the same position, where we do not want the move...\n\nLet’s go back. Same position, same problem."
+    "completion": "And we end up in the same position, where we do not want the move...\n\nLet’s go back. Same position, same problem: our move, and nowhere good to go."
   },
   "distant-opposition-9": {
     "steps": {
-      "1": "Our king is too far away to keep the pawn, so accept that it will be lost.\n\nLose it in a way that helps us.\n\nBlack’s pawn on the 6th rank gives Black a waiting move, so push the pawn to force a capture. The pawn’s a goner either way, so give it up in a way that cooks his spare move.\n\nPlay f5.",
-      "3": "Now Black’s pawn is on the 5th rank, which is good.\n\nLet’s take the distant opposition by playing Kd1. No more spare pawn move for bro.\n\nPlay Kd1.",
+      "1": "Our king is too far away to keep the pawn, so accept that it will be lost.\n\nLose it in a way that helps us.\n\nBlack’s pawn on the 6th rank gives Black a waiting move, so push the pawn to force a capture. The pawn is a goner either way, so lose it in a way that kills his spare move.\n\nPlay f5.",
+      "3": "Now Black’s pawn is on the 5th rank, which is good.\n\nLet’s take the distant opposition by playing Kd1. His pawn is on the 5th now. No more spare pawn move for blud.\n\nPlay Kd1.",
       "5": "Now all we do is follow Black’s king and keep the distant opposition. Just copy him like it’s a dance tutorial.\n\nPlay Ke1.",
-      "7": "Take the opposition. Lock in, one more mirror.\n\nPlay Ke2.",
-      "9": "And you can see that very familiar position coming up again... Chat, are we seeing this?\n\nPlay Kf2."
+      "7": "Take the opposition. One more mirror and he’s out of ideas.\n\nPlay Ke2.",
+      "9": "And you can see that very familiar position coming up again... Chat, are we seeing this? The same position, but his move.\n\nPlay Kf2."
     },
-    "completion": "Great!\n\nWe have reached that very familiar position.\n\nNotice that this time it is Black to move, and Black has no pawn move to get out of it.\n\nSo move order is very important in these positions. Same position as before, except bro is out of waiting moves. We’re so back."
+    "completion": "Great!\n\nWe have reached that very familiar position.\n\nNotice that this time it is Black to move, and Black has no pawn move to get out of it.\n\nSo move order is very important in these positions. Same position as before, except he’s out of waiting moves. We’re so back."
   },
   "pawn-breakthroughs": {
     "steps": {
       "1": "A passed pawn can be worth more than the pawns you give up to create it.\n\nBlack’s b-pawn is stopping both of your pawns.\n\nYou do not have to save both.\n\nOffer the a-pawn as bait. If Black takes it, the b-pawn leaves the b-file. Lil a-pawn is about to take one for the team.\n\nPlay a6.",
-      "3": "Black’s b-pawn took the bait, so it has left the b-file.\n\nYour b-pawn is now passed. No black pawn can stop it.\n\nThe black king is too far away to catch it. Bro took the bait and now nobody can stop the b-pawn. We’re so back.\n\nPlay b6."
+      "3": "Black’s b-pawn took the bait, so it has left the b-file.\n\nYour b-pawn is now passed. No black pawn can stop it.\n\nThe black king is too far away to catch it. Black’s b-pawn took the bait and left the b-file. Nobody can stop your b-pawn now.\n\nPlay b6."
     },
-    "completion": "That’s the breakthrough.\n\nYou gave up the a-pawn to pull the blocker away.\n\nSacrifice one pawn to deflect the pawn that stops another. One pawn sacrificed, one queen incoming. Massive W."
+    "completion": "That’s the breakthrough.\n\nYou gave up the a-pawn to pull the blocker away.\n\nSacrifice one pawn to deflect the pawn that stops another. One pawn thrown away, and the pawn that was blocking two is out of the picture."
   },
   "pawn-breakthroughs-2": {
     "steps": {
       "1": "Three pawns against three, and nothing seems to move.\n\nThe middle pawn is the key. From b6 it attacks both a7 and c7 at once.\n\nBlack cannot defend both, so the chain has to break. Everything looks locked until the middle pawn starts crashing out.\n\nPlay b6.",
-      "3": "Black took on b6 with the c-pawn, so the c-pawn has left c7.\n\nNow the a-pawn is the bait.\n\nIf Black takes it with the b-pawn, the b-file opens for your c-pawn. Second sacrifice incoming. Let him cook.\n\nPlay a6.",
-      "5": "Both of Black’s blockers have been pulled away.\n\nYour c-pawn is now passed and has a clear road to promotion.\n\nYou gave up two pawns to create one passer. No black king in sight either. Absolute cinema.\n\nPlay c6."
+      "3": "Black took on b6 with the c-pawn, so the c-pawn has left c7.\n\nNow the a-pawn is the bait.\n\nIf Black takes it with the b-pawn, the b-file opens for your c-pawn. Second sacrifice. The a-pawn goes to drag the b-pawn away. Let him cook.\n\nPlay a6.",
+      "5": "Both of Black’s blockers have been pulled away.\n\nYour c-pawn is now passed and has a clear road to promotion.\n\nYou gave up two pawns to create one passer. Two blockers pulled away, and no black king in sight. Absolute cinema.\n\nPlay c6."
     },
-    "completion": "Two pawns were sacrificed so one could run.\n\nThe middle pawn forces Black to capture.\n\nThe outside pawn on the other side then pulls away the last blocker.\n\nIf Black takes on b6 with the a-pawn instead, the sides swap and the c-pawn still breaks through. Three against three and you still found a way through. Built different."
+    "completion": "Two pawns were sacrificed so one could run.\n\nThe middle pawn forces Black to capture.\n\nThe outside pawn on the other side then pulls away the last blocker.\n\nIf Black takes on b6 with the a-pawn instead, the sides swap and the c-pawn still breaks through. Three against three, two pawns given away, and the third one walks through."
   },
   "pawn-breakthroughs-3": {
     "steps": {
       "1": "White is threatening the classic g6 breakthrough.\n\nYou could wait for the sacrifice, but it is better to change the structure first.\n\nMoving your g-pawn to g6 removes White’s clean wedge. Defending means stopping the cook before it starts.\n\nPlay g6.",
-      "3": "White has taken on g6, so now you recapture.\n\nAfter the h-pawn recaptures, White no longer has the two-pawn wedge. Wedge deleted.\n\nPlay hxg6."
+      "3": "White has taken on g6, so now you recapture.\n\nAfter the h-pawn recaptures, White no longer has the two-pawn wedge. You take back, and White’s two-pawn wedge is gone.\n\nPlay hxg6."
     },
-    "completion": "The breakthrough has been stopped.\n\nWhite still has pawns, but it has no forcing wedge.\n\nWhen you defend, ask two questions: can I break through, and can my opponent? White’s breakthrough just got cancelled. Lowkey the best defence is not letting him start."
+    "completion": "The breakthrough has been stopped.\n\nWhite still has pawns, but it has no forcing wedge.\n\nWhen you defend, ask two questions: can I break through, and can my opponent? White’s breakthrough got cancelled before it started. Lowkey the best defence."
   },
   "pawn-breakthroughs-4": {
     "steps": {
       "1": "This does not look like the textbook pattern, but Black can still win.\n\nThe idea is to create threats on neighbouring files faster than White can defend them.\n\nPlay f4 first. It gives White two ways to capture, and both create a problem.\n\nIf the g-pawn takes on f4, the h-pawn can break through.\n\nIf the e-pawn takes, ...h4 lets the g- and e-pawns create another passer. No textbook shape here, just pure chaos with a plan.\n\nPlay f4.",
-      "3": "White’s king has come forward into the centre.\n\nBlack does not rush one pawn.\n\nThe h-pawn opens a second lever while White’s king is busy. Second lever. Bro can’t be in two places at once.\n\nPlay h4.",
+      "3": "White’s king has come forward into the centre.\n\nBlack does not rush one pawn.\n\nThe h-pawn opens a second lever while White’s king is busy. Second lever on the h-file. White’s king can’t be in two places at once.\n\nPlay h4.",
       "5": "White’s king has taken on e4.\n\nNow the f-pawn becomes the sacrifice. The f-pawn is next to take one for the team.\n\nPlay f3.",
       "7": "The g-pawn has been dragged onto f3.\n\nNow the h-pawn has a clear path. h-pawn, it’s your time to be the main character.\n\nPlay h3."
     },
@@ -140,22 +140,22 @@
   "pawn-breakthroughs-5": {
     "steps": {
       "1": "Black’s king looks active enough to hold everything.\n\nCapablanca wins by creating passed-pawn threats on both wings.\n\nStart on the queenside. b4 forces Black to decide what happens to the a- and c-pawns.\n\nIf Black captures with the c-pawn instead, White can take on d4 and use the kingside break. Unc Capablanca is about to cook on both wings.\n\nPlay b4.",
-      "3": "Black’s a-pawn has left the a-file.\n\nUse the space it gave you. Free space, use it.\n\nPlay a5.",
-      "5": "Black’s king is now busy on the queenside.\n\nThat is your cue to switch wings. Bro got dragged to the queenside, so the kingside is open for business.\n\nPlay g5.",
-      "7": "Keep opening files. Lock in and keep the files opening.\n\nPlay fxg5.",
-      "9": "One more capture creates the kingside passer. Kingside passer loading.\n\nPlay hxg5.",
-      "11": "Black now has a passer too.\n\nDo not panic.\n\nBring your king close enough to contain it. Bro got a passer of his own. Stay calm, it’s not over.\n\nPlay Kd3.",
-      "13": "Now force the final kingside exchange. Final exchange incoming.\n\nPlay g6.",
+      "3": "Black’s a-pawn has left the a-file.\n\nUse the space it gave you. Black’s a-pawn left the a-file. The space is yours.\n\nPlay a5.",
+      "5": "Black’s king is now busy on the queenside.\n\nThat is your cue to switch wings. Black’s king got dragged to the queenside, so the kingside is open for business.\n\nPlay g5.",
+      "7": "Keep opening files. Keep opening files while the king is busy.\n\nPlay fxg5.",
+      "9": "One more capture creates the kingside passer. One more capture and the kingside passer is born.\n\nPlay hxg5.",
+      "11": "Black now has a passer too.\n\nDo not panic.\n\nBring your king close enough to contain it. Black got a passer of his own. Stay calm, your king is close.\n\nPlay Kd3.",
+      "13": "Now force the final kingside exchange. One more exchange and the second passer is ready.\n\nPlay g6.",
       "15": "Black has taken on g6, so recapture.\n\nBlack cannot stop both sides.\n\nThe queenside break pulled the king one way. The kingside break created a second passer on the other side. One king, two fires. It’s actually over for Black.\n\nPlay fxg6."
     },
-    "completion": "Sometimes the breakthrough is not one combination.\n\nIt is making the king choose which fire to put out. Capablanca just made the king pick a fire, and both were on. Peak endgame."
+    "completion": "Sometimes the breakthrough is not one combination.\n\nIt is making the king choose which fire to put out. Capablanca made the king pick a fire, and both were already burning."
   },
   "pawn-breakthroughs-6": {
     "steps": {
-      "1": "This position has several pawn breaks, but only one sequence wins.\n\nDo not stop calculating when the first pawn is sacrificed.\n\ng4 forces Black’s f-pawn to capture, pulling it away from f5. Several breaks, one correct order. Lock in.\n\nPlay g4.",
-      "3": "The f-pawn has left f5.\n\nNow create a passer candidate before Black reorganizes. Keep cooking, don’t get comfortable.\n\nPlay f5.",
+      "1": "This position has several pawn breaks, but only one sequence wins.\n\nDo not stop calculating when the first pawn is sacrificed.\n\ng4 forces Black’s f-pawn to capture, pulling it away from f5. Several breaks, one correct order. g4 drags the f-pawn off f5.\n\nPlay g4.",
+      "3": "The f-pawn has left f5.\n\nNow create a passer candidate before Black reorganizes. The f-pawn is gone from f5. Keep cooking before Black regroups.\n\nPlay f5.",
       "5": "Black took your c5-pawn with check.\n\nRecapture with the b-pawn, which keeps your queenside connected. Bro took with check, rude. Recapture anyway.\n\nPlay bxc5.",
-      "7": "Black has a dangerous passer on g3.\n\nBring your king toward it without losing your own breakthrough. That g3 passer is lowkey terrifying.\n\nPlay Ke3.",
+      "7": "Black has a dangerous passer on g3.\n\nBring your king toward it without losing your own breakthrough. That g3 passer is lowkey terrifying, so your king heads over.\n\nPlay Ke3.",
       "9": "Now comes the hardest decision in the position.\n\nPushing the d-pawn straight away is too soon.\n\nIf you push it first, Black blocks with ...d5, and the race no longer works.\n\nc6 is a delayed breakthrough. Make the c-pawn threat first, then the d-pawn runs. The d-pawn push is RIGHT there and it’s a trap. Be patient.\n\nPlay c6.",
       "11": "Now use the f-pawn with tempo.\n\nThe push gives check to Black’s king on e7. Check with a pawn. Disrespectful, and very good.\n\nPlay f6+.",
       "13": "Black’s king was dragged to f6.\n\nThe d-pawn was waiting behind the tactic.\n\nNow it runs to promotion. The d-pawn was waiting this whole time like a final boss.\n\nPlay d6."
@@ -164,36 +164,36 @@
   },
   "pawn-breakthroughs-7": {
     "steps": {
-      "1": "Black has just played ...g5, expecting to fix your kingside.\n\nThere is one breakthrough that turns the position around.\n\nOffer the g-pawn. Whichever black pawn captures, you gain either a passed pawn or a route for your king. Bro thought ...g5 locked everything. Bro thought wrong.\n\nPlay g4.",
-      "3": "Do not recapture yet.\n\nCreate the passer first. Don’t grab the pawn back yet. Passer first.\n\nPlay h5.",
+      "1": "Black has just played ...g5, expecting to fix your kingside.\n\nThere is one breakthrough that turns the position around.\n\nOffer the g-pawn. Whichever black pawn captures, you gain either a passed pawn or a route for your king. Black thought ...g5 locked everything. It didn’t.\n\nPlay g4.",
+      "3": "Do not recapture yet.\n\nCreate the passer first. Don’t grab the pawn back yet. Make the passer first.\n\nPlay h5.",
       "5": "Black’s king must come toward the h-pawn.\n\nThat gives your king a route into the kingside. His king has to babysit your h-pawn, so yours goes sightseeing.\n\nPlay Kf2.",
       "7": "Bring your king around to attack the pawns from behind. Taking the long way round, on purpose.\n\nPlay Kg3.",
-      "9": "The sacrificed pawn has done its job.\n\nYour king now takes the pawn that captured it, and the kingside is open. Revenge for the sacrificed pawn. Tuff.\n\nPlay Kxg4.",
+      "9": "The sacrificed pawn has done its job.\n\nYour king now takes the pawn that captured it, and the kingside is open. Your king eats the pawn that ate yours. Revenge.\n\nPlay Kxg4.",
       "11": "Keep walking toward the black pawns. Keep walking, the snacks are this way.\n\nPlay Kf5.",
-      "13": "Take the pawn on f6 and the kingside is cleared. Kingside cleared. Unc is eating well.\n\nPlay Kxf6.",
+      "13": "Take the pawn on f6 and the kingside is cleared. f6 falls and the kingside is empty. Unc is eating well.\n\nPlay Kxf6.",
       "15": "Now the e-pawn is the decisive passer.\n\nRace it up the board. The e-pawn is the main character now.\n\nPlay e5.",
       "17": "Keep running, the e-pawn is on its training arc.\n\nPlay e6.",
       "19": "Your pawn does not have to queen first.\n\nIt just has to queen with check. Lock in, the check is what matters.\n\nPlay e7.",
-      "21": "Black promoted first, but e8=Q+ is check.\n\nBlack gets no free move with the new queen. BRO WHAT 😭 He queened first and you still win the race.\n\nPlay e8=Q+."
+      "21": "Black promoted first, but e8=Q+ is check.\n\nBlack gets no free move with the new queen. Bro queened first and you still win the race, because yours comes with check 😭\n\nPlay e8=Q+."
     },
     "completion": "Black promoted first and still lost the race.\n\nA breakthrough can be correct even when the opponent queens first.\n\nCalculate checks, not just promotion order. Black queened first and still lost. Chat, are we seeing this?"
   },
   "pawn-breakthroughs-8": {
     "steps": {
       "1": "Black is to move, and Black wins.\n\nThere is no textbook wedge, and no clue which wing matters.\n\n...c4! looks like giving a pawn away.\n\nIt forces White’s b-pawn to leave b3, which changes the whole queenside. Giving a pawn away on move one. Absolute cinema if it works, and it does.\n\nPlay c4.",
-      "3": "The b-pawn has been pulled away.\n\nUse the a-pawn now. Next pawn steps up.\n\nPlay a4.",
-      "5": "Push the a-pawn one more step. Keep pushing, the a-pawn is cooking.\n\nPlay a3.",
-      "7": "White took on a3 with the b-pawn.\n\nWhat did that capture leave behind?\n\nThe b4-pawn can recapture on a3 and become the runner. Bro left the door wide open.\n\nPlay bxa3.",
+      "3": "The b-pawn has been pulled away.\n\nUse the a-pawn now. White’s b-pawn got pulled away. The a-pawn steps up.\n\nPlay a4.",
+      "5": "Push the a-pawn one more step. The a-pawn goes one more step and dares White to take.\n\nPlay a3.",
+      "7": "White took on a3 with the b-pawn.\n\nWhat did that capture leave behind?\n\nThe b4-pawn can recapture on a3 and become the runner. White took with the b-pawn and left the door wide open.\n\nPlay bxa3.",
       "9": "Now the a-pawn is the runner.\n\nDo not get distracted by White’s c-pawn. Ignore the c-pawn’s drama. Your pawn is the main character.\n\nPlay a2.",
-      "11": "The pawn has reached the last rank. Queen acquired.\n\nPlay a1=Q.",
+      "11": "The pawn has reached the last rank. Queen acquired, one move before White’s.\n\nPlay a1=Q.",
       "13": "Both sides have promoted.\n\nThe breakthrough only works if your new queen arrives with tempo. Your queen gets the first check, and that tempo decides it.\n\nPlay Qf1+."
     },
     "completion": "That is a real breakthrough calculation.\n\n...c4! deflected White’s structure, created an outside passer, won the promotion race by a tempo, and gave Black the first check.\n\nFind the pawn you want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away. That’s a full breakthrough calculation. No textbook, no hints, just cooking."
   },
   "creating-passed-pawn-1": {
     "steps": {
-      "1": "Two pawns against one on the same side of the board is a pawn majority.\n\nA majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.\n\nTest the natural idea first: bring the g-pawn forward. What could go wrong 💀\n\nPlay g3.",
-      "3": "Black answered by pushing to g4.\n\nThat one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.\n\nTest whether the h-pawn can break through anyway. One lil pawn is holding two of yours hostage. Ain’t no way.\n\nPlay h3."
+      "1": "Two pawns against one on the same side of the board is a pawn majority.\n\nA majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.\n\nTest the natural idea first: bring the g-pawn forward. Bring the g-pawn up. What could go wrong 💀\n\nPlay g3.",
+      "3": "Black answered by pushing to g4.\n\nThat one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.\n\nTest whether the h-pawn can break through anyway. One pawn on g4 is holding both of yours hostage.\n\nPlay h3."
     },
     "completion": "The majority is frozen, and Black’s pawn has broken through instead.\n\ng3 already gave away the win: Black’s reply blocked g3 and attacked h3 at the same time.\n\nA majority only works if you keep the flexibility to create a lever later. Two pawns got mogged by one. Massive skill issue, lesson learned."
   },
@@ -206,10 +206,10 @@
   },
   "creating-passed-pawn-3": {
     "steps": {
-      "1": "You have seen why both pushes fail.\n\nThe answer is h3. It guards g4, so Black can no longer freeze your pawns there, and Black’s pawn on g5 cannot capture it. The quiet little move that fixes everything. Peak.\n\nPlay h3.",
+      "1": "You have seen why both pushes fail.\n\nThe answer is h3. It guards g4, so Black can no longer freeze your pawns there, and Black’s pawn on g5 cannot capture it. One quiet pawn step, and g4 is off limits for Black.\n\nPlay h3.",
       "3": "Now g3 is safe.\n\nIn the first test, g3 let Black push to g4. Now your h3-pawn would simply capture that pawn.\n\nBring the g-pawn up so it can support the next push. Same push as before, but now it actually has backup.\n\nPlay g3.",
-      "5": "Everything is prepared.\n\nPush the h-pawn to make contact. If Black captures on h4, your g-pawn is ready to recapture. Lock in, this is the moment.\n\nPlay h4.",
-      "7": "Black took on h4.\n\nIn the second test, your g-pawn was too far back. This time it is waiting on g3.\n\nRecapture, and your pawn on h4 is passed. Chat, we have a passed pawn. We’re so back.\n\nPlay gxh4."
+      "5": "Everything is prepared.\n\nPush the h-pawn to make contact. If Black captures on h4, your g-pawn is ready to recapture. Contact. If he takes, the g-pawn is right there to take back.\n\nPlay h4.",
+      "7": "Black took on h4.\n\nIn the second test, your g-pawn was too far back. This time it is waiting on g3.\n\nRecapture, and your pawn on h4 is passed. Chat, we have a passed pawn.\n\nPlay gxh4."
     },
     "completion": "Passed pawn created.\n\nh3 stopped the freeze, g3 brought the support close, and h4 forced the exchange your g-pawn was ready for.\n\nPrepare the capture before you create the contact. The h-pawn did the prep work and now it’s the main character."
   },
@@ -218,109 +218,109 @@
       "1": "One thing changed: Black’s pawn is on g6 instead of g5.\n\nWith the pawn on g5, h4 failed at once. From g6, Black’s pawn guards h5, not h4, so the push is safe. Same move that crashed out last time, totally fine now.\n\nPlay h4.",
       "3": "Black’s pawn cannot reach h4, so there is time to bring the g-pawn up beside it. No rush, the g-pawn can stroll over.\n\nPlay g4.",
       "5": "Both pawns are in place.\n\nNow make contact: if Black captures on h5, your g4-pawn recaptures. Contact time. Backup is already in place.\n\nPlay h5.",
-      "7": "Black took on h5.\n\nRecapture with the g-pawn, and you have a passed pawn. Passed pawn acquired. Tuff.\n\nPlay gxh5."
+      "7": "Black took on h5.\n\nRecapture with the g-pawn, and you have a passed pawn. The g-pawn takes back on h5 and becomes the passer. Your h-pawn took one for the team.\n\nPlay gxh5."
     },
     "completion": "Same idea, different move order.\n\nWith Black’s pawn on g5, h4 was too early. On g6, h4 is safe, because Black’s pawn cannot capture it.\n\nDo not memorise the pawn move. Check which captures are possible. The move that was a blunder one square ago is now correct. Chess is so unserious 😭"
   },
   "creating-passed-pawn-5": {
     "steps": {
-      "1": "A new position with the same structure, on the other side of the board.\n\nBlack’s pawn on b5 could push to b4 and freeze your pawns.\n\nSo first move the a-pawn one square: from a3 it guards b4. New side of the board, same trick.\n\nPlay a3.",
-      "3": "Your a-pawn now guards b4.\n\nBring the b-pawn up so it can support the next push. The support pawn is pulling up.\n\nPlay b3.",
-      "5": "Both pawns are ready.\n\nMake contact: if Black captures on a4, your b3-pawn recaptures. Contact, with backup ready.\n\nPlay a4.",
-      "7": "Black took on a4.\n\nRecapture with the b-pawn, and your a-pawn is passed. Another passed pawn, no cap.\n\nPlay bxa4."
+      "1": "A new position with the same structure, on the other side of the board.\n\nBlack’s pawn on b5 could push to b4 and freeze your pawns.\n\nSo first move the a-pawn one square: from a3 it guards b4. Other side of the board, same trick: a3 guards b4 first.\n\nPlay a3.",
+      "3": "Your a-pawn now guards b4.\n\nBring the b-pawn up so it can support the next push. The support pawn pulls up behind.\n\nPlay b3.",
+      "5": "Both pawns are ready.\n\nMake contact: if Black captures on a4, your b3-pawn recaptures. Contact, and b3 is ready if he takes.\n\nPlay a4.",
+      "7": "Black took on a4.\n\nRecapture with the b-pawn, and your a-pawn is passed. Another passed pawn, no cap. Black’s b-pawn traded itself away.\n\nPlay bxa4."
     },
-    "completion": "Same structure, different files.\n\nPrepare the outside pawn, bring the support pawn close, make contact, then recapture. Same recipe, different files. Built different."
+    "completion": "Same structure, different files.\n\nPrepare the outside pawn, bring the support pawn close, make contact, then recapture. Same recipe on the queenside. Black’s pawn never got to freeze anything."
   },
   "creating-passed-pawn-6": {
     "steps": {
       "1": "Now a practical ending. Black has an active king and a queenside pawn.\n\nPushing g4 first would let Black answer g5 and freeze both of your pawns.\n\nSo start with the h-pawn: from h4 it controls g5. Black’s king is way too active here, so we play smart, not fast.\n\nPlay h4.",
       "3": "Your h4-pawn controls g5, so Black can no longer freeze your pawns.\n\nNow the g-pawn can join it safely. Freeze cancelled. The g-pawn can walk up for FREE.\n\nPlay g4.",
-      "5": "Black’s king is coming for your pawns, so make contact before it arrives. Bro is on his way, so lock in.\n\nPlay h5.",
+      "5": "Black’s king is coming for your pawns, so make contact before it arrives. His king is on its way, so make contact before he gets there.\n\nPlay h5.",
       "7": "Black took on h5.\n\nThis is the only move that holds: recapture, and your h-pawn is passed. Only move. No pressure 😭\n\nPlay gxh5.",
       "9": "Black’s king has to chase your passed h-pawn.\n\nUse that time to go after Black’s queenside pawn. Your h-pawn is the distraction and your king does the side quest.\n\nPlay Kb4.",
-      "11": "Black’s king is busy on the h-file, so take the b-pawn. Free b-pawn while bro is busy babysitting the h-file.\n\nPlay Kxb5."
+      "11": "Black’s king is busy on the h-file, so take the b-pawn. Free b-pawn while blud is busy on the h-file.\n\nPlay Kxb5."
     },
-    "completion": "Draw.\n\nYour passed h-pawn kept Black’s king busy, which let your king take the b-pawn.\n\nHad you pushed g4 first, Black’s reply would have frozen both pawns and won.\n\nBefore you create pawn contact, make sure the recapture you want is prepared. Down to bare kings and still a draw. We take those."
+    "completion": "Draw.\n\nYour passed h-pawn kept Black’s king busy, which let your king take the b-pawn.\n\nHad you pushed g4 first, Black’s reply would have frozen both pawns and won.\n\nBefore you create pawn contact, make sure the recapture you want is prepared. Down to bare kings, still a draw. Black’s active king got nothing for its trouble."
   },
   "creating-passed-pawn-7": {
     "steps": {
       "1": "A real game: Spielmann against Rubinstein, St Petersburg 1909. You are Black.\n\nPushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.\n\nRubinstein brought his king up first: on e5 it guards f6 and f5. Unc Rubinstein knew the king goes first.\n\nPlay Ke5.",
-      "3": "White’s king came to g6, but your king guards f6.\n\nNow the g-pawn can advance. Spielmann resigned after this move. Spielmann saw this and simply logged off.\n\nPlay g4."
+      "3": "White’s king came to g6, but your king guards f6.\n\nNow the g-pawn can advance. Spielmann resigned after this move. Spielmann resigned after this move and simply logged off.\n\nPlay g4."
     },
-    "completion": "Rubinstein won the game.\n\nThe natural push would have left both pawns undefended. He supported them with his king first, and only then pushed.\n\nPawns need their king’s support before they move. The pawns waited for their king like they had manners. Absolute cinema."
+    "completion": "Rubinstein won the game.\n\nThe natural push would have left both pawns undefended. He supported them with his king first, and only then pushed.\n\nPawns need their king’s support before they move. The pawns waited for their king like they had manners."
   },
   "creating-passed-pawn-8": {
     "steps": {
       "1": "You are White. Pushing g5 lets Black take on g5, and the win is gone.\n\nKramnik played h5. It fixes Black’s pawn on h6, where his king can win it. One pawn push and Black’s h-pawn is frozen for the rest of its life.\n\nPlay h5.",
       "3": "Topalov resigned here. The rest shows why.\n\nBlack’s h6-pawn cannot move, so your king simply walks over to it. Topalov saw it coming and left the chat.\n\nPlay Kf6.",
-      "5": "Keep Black’s king pushed into the corner. Bro is getting cornered with nowhere useful to go.\n\nPlay Kf7.",
-      "7": "Your king is one step from the h6-pawn. That h-pawn is cooked and it knows it.\n\nPlay Kg6.",
+      "5": "Keep Black’s king pushed into the corner. Black’s king gets shoved into the corner while his pawn sits frozen.\n\nPlay Kf7.",
+      "7": "Your king is one step from the h6-pawn. One step from h6. That pawn is cooked, and it knows it.\n\nPlay Kg6.",
       "9": "Take the pawn. Your g-pawn is now passed, with your king beside it. Snack secured.\n\nPlay Kxh6."
     },
-    "completion": "A passed pawn without a single exchange.\n\nh5 fixed Black’s only pawn, and the king removed it.\n\nSometimes the right push is the one that stops the enemy pawn from ever moving. No trades needed. Kramnik just froze the pawn and ate it. Tuff."
+    "completion": "A passed pawn without a single exchange.\n\nh5 fixed Black’s only pawn, and the king removed it.\n\nSometimes the right push is the one that stops the enemy pawn from ever moving. No trades needed. Kramnik froze the pawn and then ate it."
   },
   "creating-passed-pawn-9": {
     "steps": {
       "1": "You are White, with two kingside pawns against one and a queenside pawn to protect.\n\nPushing g5 now lets Black take on g5 and hold.\n\nKramnik first played b4, fixing Black’s b-pawn so it can never run. Fix the queenside first, then cook on the kingside.\n\nPlay b4.",
-      "3": "Bring your king closer to the kingside pawns. Unc is clocking in.\n\nPlay Kg3.",
-      "5": "Black’s king is heading for your queenside pawn, away from the kingside.\n\nNow make contact on the kingside. Black’s king went on a side quest to the queenside. Make contact now.\n\nPlay g5.",
-      "7": "Black did not take on g5.\n\nTake on h6, and your h-pawns are passed, with Black’s king far away. Passed h-pawns and Black’s king is nowhere near them. Massive W.\n\nPlay gxh6."
+      "3": "Bring your king closer to the kingside pawns. With the queenside fixed, unc heads for the kingside.\n\nPlay Kg3.",
+      "5": "Black’s king is heading for your queenside pawn, away from the kingside.\n\nNow make contact on the kingside. Black’s king went on a side quest to the queenside, so make contact now.\n\nPlay g5.",
+      "7": "Black did not take on g5.\n\nTake on h6, and your h-pawns are passed, with Black’s king far away. Passed h-pawns, and Black’s king is nowhere near them.\n\nPlay gxh6."
     },
     "completion": "Kramnik won the game.\n\nHe did not rush the kingside push. He fixed the queenside pawn, brought the king, and only then made contact.\n\nPrepare first, then create the passer. Patience first, passed pawn second. Kramnik stayed locked in the whole time."
   },
   "promoting-passed-pawn-1": {
     "steps": {
       "1": "This position is from Kupreichik against Smyslov, USSR Championship 1976. You are White.\n\nYou have a passed e-pawn, and the obvious move is to push it.\n\nTest that idea first. Push the pawn, what could go wrong 💀\n\nPlay e5.",
-      "3": "Black’s king stepped to f5 and attacks your pawn.\n\nYour king cannot come to e4 to defend it, because e4 is next to Black’s king.\n\nBring the king closer anyway and see what happens. Your king is on the way, but bro’s king is already there.\n\nPlay Ke3."
+      "3": "Black’s king stepped to f5 and attacks your pawn.\n\nYour king cannot come to e4 to defend it, because e4 is next to Black’s king.\n\nBring the king closer anyway and see what happens. Your king is on the way, but Black’s king is already there.\n\nPlay Ke3."
     },
-    "completion": "The pawn falls, and the win is gone.\n\nPushing let Black’s king attack the pawn before your king could support it. Pawn gone, win gone. The pawn ran ahead without its king. Generational L."
+    "completion": "The pawn falls, and the win is gone.\n\nPushing let Black’s king attack the pawn before your king could support it. Pawn gone, win gone. Generational L."
   },
   "promoting-passed-pawn-2": {
     "steps": {
       "1": "Same position.\n\nBefore pushing, bring the king to e3. From there it can reach d4 and protect the pawn on e5.\n\nThis is the only move that wins. Unc clocks in first. The pawn can wait.\n\nPlay Ke3.",
-      "3": "Black’s king went to g4.\n\nNow the push works: if Black’s king comes to f5, your king can defend the pawn from d4. NOW we push, with backup ready.\n\nPlay e5.",
+      "3": "Black’s king went to g4.\n\nNow the push works: if Black’s king comes to f5, your king can defend the pawn from d4. NOW we push, with d4 ready for the king.\n\nPlay e5.",
       "5": "Black’s king attacks the pawn, just as before.\n\nThis time your king defends it from d4. Again, this is the only winning move. Same attack as last time, but this time the pawn has a bodyguard.\n\nPlay Kd4.",
       "7": "Smyslov resigned after e5. From here on, this is how the win goes.\n\nBlack’s king blocks e6. Only Ke4 keeps the win: your king stands opposite Black’s and stops it coming closer. Smyslov left the chat. We still have to finish the job.\n\nPlay Ke4.",
       "9": "Black’s king stepped back, so walk around to f5, beside the pawn. Taking the scenic route. On purpose.\n\nPlay Kf5.",
       "11": "Your king on f5 guards e6, so the pawn can advance. Pawn steps up with the king right beside it.\n\nPlay e6.",
       "13": "Keep the king beside the pawn. Stick together, this is a team project.\n\nPlay Kf6.",
       "15": "Black’s king blocks e7 and e8, so the e-pawn cannot promote by itself.\n\nIt still has a job: it keeps Black’s king busy. Go and take Black’s h-pawn. The e-pawn can’t queen, but it’s doing a great job as a distraction.\n\nPlay Kg5.",
-      "17": "Take the h-pawn. Black’s king will take your e-pawn, but your g-pawn is now passed. Free pawn. Let him cook.\n\nPlay Kxh4.",
-      "19": "Black took the e-pawn. Now the g-pawn advances, with your king beside it. New main character just dropped.\n\nPlay g4.",
+      "17": "Take the h-pawn. Black’s king will take your e-pawn, but your g-pawn is now passed. The h-pawn falls, and your g-pawn is suddenly passed.\n\nPlay Kxh4.",
+      "19": "Black took the e-pawn. Now the g-pawn advances, with your king beside it. A new passed pawn just dropped, and the king walks with it.\n\nPlay g4.",
       "21": "King first: keep it ahead of the pawn. Unc leads, the pawn follows.\n\nPlay Kh5.",
       "23": "Black’s king blocks the pawn’s path from g7.\n\nBring your king up beside the pawn. Lock in, this is the bit people mess up.\n\nPlay Kg5.",
-      "25": "Your king takes the square in front of the pawn’s path. Taking the square bro wanted. Rent free.\n\nPlay Kf6.",
-      "27": "Now push, with check. Check from a lil pawn.\n\nPlay g5+.",
-      "29": "Keep Black’s king out of the way. Bro is running out of room.\n\nPlay Kf7.",
-      "31": "Black’s king is in the corner.\n\nStep in front of your pawn, onto the sixth rank: from there the ending wins. Sixth rank, king in front. It’s actually over.\n\nPlay Kg6.",
-      "33": "Black’s king faces yours.\n\nStep aside to h6, keeping your king ahead of the pawn. Sidestep, stay in front. Main character energy.\n\nPlay Kh6.",
+      "25": "Your king takes the square in front of the pawn’s path. Your king takes the square Black’s king wanted. Rent free.\n\nPlay Kf6.",
+      "27": "Now push, with check. Check from a lil pawn, and his king is shoved toward the corner.\n\nPlay g5+.",
+      "29": "Keep Black’s king out of the way. Black’s king is running out of room in the corner.\n\nPlay Kf7.",
+      "31": "Black’s king is in the corner.\n\nStep in front of your pawn, onto the sixth rank: from there the ending wins. Sixth rank, king in front. From here it’s a known win.\n\nPlay Kg6.",
+      "33": "Black’s king faces yours.\n\nStep aside to h6, keeping your king ahead of the pawn. Sidestep to h6 and stay in front of the pawn.\n\nPlay Kh6.",
       "35": "The king is in front, so the pawn advances with check. Pushing with check again. Zero aura for the defender.\n\nPlay g6+.",
-      "37": "Your king guards g8, the promotion square. Promotion square covered. Bro is NOT stopping this.\n\nPlay Kh7.",
-      "39": "Your king on h7 guards g8.\n\nPush. Push. Nothing can stop it now.\n\nPlay g7.",
-      "41": "The pawn promotes. Absolute cinema.\n\nPlay g8=Q+."
+      "37": "Your king guards g8, the promotion square. Your king covers g8. Black is NOT stopping this.\n\nPlay Kh7.",
+      "39": "Your king on h7 guards g8.\n\nPush. Nothing can stop the pawn now. g8 is yours.\n\nPlay g7.",
+      "41": "The pawn promotes. Queen with check. That was a long walk.\n\nPlay g8=Q+."
     },
     "completion": "White wins.\n\nThe e-pawn only advanced with the king’s support. When Black’s king blocked it, it still kept Black busy while your king won the h-pawn and the g-pawn queened.\n\nBefore you push, make sure your king can protect the pawn’s next square. That was a long walk, but every pawn push waited for the king. That’s the whole lesson."
   },
   "promoting-passed-pawn-3": {
     "steps": {
       "1": "One thing changed: Black’s king is on d4, on the other side of your pawn.\n\nPushing e5 still fails: Black answers h3, swaps off your g-pawn, then takes e5.\n\nBring the king to f4 first. It protects e5 and watches Black’s h-pawn. Different setup, same rule: the king goes first.\n\nPlay Kf4.",
-      "3": "Your king protects e5, so the push is safe now. Backup in place, push away.\n\nPlay e5.",
-      "5": "Black’s king attacks your pawn, but your king protects it.\n\nBring the king up beside the pawn again. Bro attacks, your king defends. Nice try.\n\nPlay Kf5.",
+      "3": "Your king protects e5, so the push is safe now. Your king protects e5, so the push is safe now.\n\nPlay e5.",
+      "5": "Black’s king attacks your pawn, but your king protects it.\n\nBring the king up beside the pawn again. His king attacks the pawn, and yours defends it. Nice try.\n\nPlay Kf5.",
       "7": "Your king on f5 guards e6. Your pawn is on its training arc.\n\nPlay e6.",
-      "9": "Black’s king cannot reach the pawn’s path in time. Bro is one step too slow. Skill issue.\n\nPlay e7.",
-      "11": "The pawn promotes. Queen acquired. Massive W.\n\nPlay e8=Q+."
+      "9": "Black’s king cannot reach the pawn’s path in time. Black’s king is one step too slow to get in front.\n\nPlay e7.",
+      "11": "The pawn promotes. Queen with check, and the king was beside it the whole way.\n\nPlay e8=Q+."
     },
-    "completion": "The pawn promoted, with the king beside it at every step.\n\nHere the danger was Black’s h-pawn, not Black’s king, but the rule is the same: improve the king, then push. Different threat, same recipe. Standing on business."
+    "completion": "The pawn promoted, with the king beside it at every step.\n\nHere the danger was Black’s h-pawn, not Black’s king, but the rule is the same: improve the king, then push. Different threat, same recipe: improve the king, then push."
   },
   "promoting-passed-pawn-4": {
     "steps": {
-      "1": "A real game: Fischer against Bisguier, US Championship 1958. You are White.\n\nPushing b6 lets Black’s king come in front of the pawn, and it is only a draw.\n\nFischer brought his king forward first. Ka5 is the only winning move. Fischer is not rushing. Bro is locked in.\n\nPlay Ka5.",
-      "3": "Keep the king ahead of the pawn. Pushing would still only draw. Still no pawn push. Patience.\n\nPlay Ka6.",
+      "1": "A real game: Fischer against Bisguier, US Championship 1958. You are White.\n\nPushing b6 lets Black’s king come in front of the pawn, and it is only a draw.\n\nFischer brought his king forward first. Ka5 is the only winning move. Fischer is not rushing. The king goes first.\n\nPlay Ka5.",
+      "3": "Keep the king ahead of the pawn. Pushing would still only draw. Still no pawn push. The king keeps walking.\n\nPlay Ka6.",
       "5": "Your king keeps taking squares in front of the pawn. The king is doing all the work and the pawn is just vibing.\n\nPlay Kb6.",
       "7": "One more step, and your king will guard b8, the promotion square. One more step and the promotion square is ours.\n\nPlay Ka7.",
       "9": "Bisguier resigned here. Your king guards b8, so the pawn can now run. Bisguier resigned here, and honestly, fair.\n\nPlay b6+.",
-      "11": "Keep pushing with check. Bro is getting checked all the way home.\n\nPlay b7+.",
-      "13": "Your king guards b8, so the pawn promotes safely. Queen, finally. Peak.\n\nPlay b8=Q+."
+      "11": "Keep pushing with check. Check, and Black’s king keeps getting shoved away from b8.\n\nPlay b7+.",
+      "13": "Your king guards b8, so the pawn promotes safely. Queen, finally. The pawn moved three times all game.\n\nPlay b8=Q+."
     },
     "completion": "Fischer’s king walked four times before the pawn moved once.\n\nThe pawn only ran when the king guarded its promotion square. Four king moves before the pawn moved once. Fischer was standing on business."
   },
@@ -329,66 +329,66 @@
       "1": "You are White. Pushing e6 now only draws.\n\nSmyslov played Kd5, bringing his king up to guard e6 first. The pawn wants to run. Unc says not yet.\n\nPlay Kd5.",
       "3": "Ivkov resigned here. The rest shows the plan.\n\nYour king on d5 guards e6, so the pawn can advance. Ivkov resigned. Smyslov didn’t even need to finish it.\n\nPlay e6.",
       "5": "Bring the king up beside the pawn again. Stay beside the pawn like a bodyguard.\n\nPlay Kd6.",
-      "7": "Your king on d6 guards e7. Pawn steps up, king covers.\n\nPlay e7.",
+      "7": "Your king on d6 guards e7. The pawn steps up, and your king covers it.\n\nPlay e7.",
       "9": "Your king guards e8, the promotion square. Promotion square covered and the pawn protected. No notes.\n\nPlay Kd7.",
-      "11": "The pawn promotes. Queen. Massive W.\n\nPlay e8=Q."
+      "11": "The pawn promotes. Queen. The king walked it all the way there.\n\nPlay e8=Q."
     },
-    "completion": "Smyslov won the game.\n\nAt every step the king guarded the pawn’s next square before the pawn moved. The king guarded every square before the pawn stepped on it. Easy when you know."
+    "completion": "Smyslov won the game.\n\nAt every step the king guarded the pawn’s next square before the pawn moved. The king guarded every square before the pawn stepped on it."
   },
   "promoting-passed-pawn-6": {
     "steps": {
       "1": "You are Black. Pushing g5 only draws.\n\nRubinstein played Kg3, taking his king ahead of the pawn. Rubinstein sends the king first, pawn behind.\n\nPlay Kg3.",
-      "3": "Burn resigned here. The rest shows why.\n\nYour king is in front, so the pawn can follow it. Burn resigned. Rubinstein had this calculated.\n\nPlay g5.",
-      "5": "Keep pushing while your king covers the pawn’s path. Pawn follows like a lil sidekick.\n\nPlay g4.",
-      "7": "Your king takes h2, guarding g1, the promotion square. Promotion square locked down.\n\nPlay Kh2.",
+      "3": "Burn resigned here. The rest shows why.\n\nYour king is in front, so the pawn can follow it. Burn resigned here. The king is in front, so the pawn just follows.\n\nPlay g5.",
+      "5": "Keep pushing while your king covers the pawn’s path. The pawn follows like a lil sidekick.\n\nPlay g4.",
+      "7": "Your king takes h2, guarding g1, the promotion square. Your king takes h2 and locks down g1.\n\nPlay Kh2.",
       "9": "The pawn advances with check. Check from a pawn. Disrespectful.\n\nPlay g3+.",
-      "11": "Push again: your king guards g1. One step from queening. Lock in.\n\nPlay g2.",
-      "13": "The pawn promotes with check. Promotes with check. Absolute cinema.\n\nPlay g1=Q+."
+      "11": "Push again: your king guards g1. One step from queening, and g1 is already covered.\n\nPlay g2.",
+      "13": "The pawn promotes with check. Queen with check. White’s king is right next to it and can’t take, because yours guards g1.\n\nPlay g1=Q+."
     },
-    "completion": "Rubinstein won the game.\n\nHis king went first and guarded the promotion square, and the pawn followed.\n\nWhen the defending king can stop the pawn, the king leads and the pawn follows. The king led and the pawn followed. Bro was standing on business the whole game."
+    "completion": "Rubinstein won the game.\n\nHis king went first and guarded the promotion square, and the pawn followed.\n\nWhen the defending king can stop the pawn, the king leads and the pawn follows. The king led and the pawn followed. Rubinstein was standing on business the whole game."
   },
   "pawn-race-1": {
     "steps": {
-      "1": "This position is from Navara against Carlsen, Shamkir 2019. You are Black.\n\nBoth pawns need two pushes to promote, so it looks equal.\n\nA natural idea is to bring your king back to stop White’s pawn. Test it. Surely nothing goes wrong 💀\n\nPlay Kf7.",
+      "1": "This position is from Navara against Carlsen, Shamkir 2019. You are Black.\n\nBoth pawns need two pushes to promote, so it looks equal.\n\nA natural idea is to bring your king back to stop White’s pawn. Test it. Bring the king back. Surely nothing goes wrong 💀\n\nPlay Kf7.",
       "3": "White pushed to c7, and your king is too late to stop it.\n\nNow you have to race too. Your king took the scenic route, so now it’s a race whether you like it or not.\n\nPlay h2.",
       "5": "White promoted first. Your queen arrives one move later. One tempo late, and the win is gone.\n\nPlay h1=Q+."
     },
-    "completion": "It is only a draw.\n\nThe king move cost a tempo, so White queened first and your queen arrived too late to win. One king move, one tempo, half a point gone. Generational L."
+    "completion": "It is only a draw.\n\nThe king move cost a tempo, so White queened first and your queen arrived too late to win. One king move, one tempo, half a point gone."
   },
   "pawn-race-2": {
     "steps": {
       "1": "Same position.\n\nAnother idea: bring the king toward the centre with Kf5.\n\nTest it. The centre is calling. What could go wrong?\n\nPlay Kf5.",
-      "3": "White pushed to c7. Race your pawn. Lock in, it’s a straight race now.\n\nPlay h2."
+      "3": "White pushed to c7. Race your pawn. White’s pawn is on c7, so it’s a straight race now.\n\nPlay h2."
     },
-    "completion": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check. Bro parked on the c8–f5 diagonal like it was a free parking spot 💀"
+    "completion": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check. White queens with check, and your pawn never gets its turn 😭"
   },
   "pawn-race-3": {
     "steps": {
       "1": "Count the whole race, not just the pushes.\n\nIf you push now, your pawn queens on h1 one move before White’s pawn reaches c8.\n\nAnd h1=Q gives check, because White’s king on d5 stands on the long diagonal.\n\nThis is the only winning move. Only one move wins, so lock in and count the check too.\n\nPlay h2.",
-      "3": "White pushed to c7.\n\nPromote with check: White must move the king instead of promoting. Bro has to deal with the check instead of promoting. Tempo stolen for FREE.\n\nPlay h1=Q+.",
+      "3": "White pushed to c7.\n\nPromote with check: White must move the king instead of promoting. White has to deal with the check instead of promoting. Tempo stolen for FREE.\n\nPlay h1=Q+.",
       "5": "White’s king had to move.\n\nNow put your queen on the eighth rank, where it controls c8. c8 is officially under new management.\n\nPlay Qh8."
     },
-    "completion": "Carlsen played h2 and won the game.\n\nBoth pawns needed two pushes, but your queen arrived with check, which gave you the extra tempo to stop White’s pawn.\n\nBefore you race, ask: who queens first, and does that promotion give check? Carlsen counted the checks, not just the pushes. Absolute cinema."
+    "completion": "Carlsen played h2 and won the game.\n\nBoth pawns needed two pushes, but your queen arrived with check, which gave you the extra tempo to stop White’s pawn.\n\nBefore you race, ask: who queens first, and does that promotion give check? Same number of pushes, but your queen came with check. Carlsen counted that too."
   },
   "pawn-race-4": {
     "steps": {
       "1": "One thing changed: White’s king is on d6 instead of d5.\n\nThe pawns are exactly the same distance from promotion.\n\nPush and see what changes. Same race, king one square different. Chat, watch closely.\n\nPlay h2.",
-      "3": "Your queen still arrives first. First to queen, but no check means zero aura.\n\nPlay h1=Q."
+      "3": "Your queen still arrives first. First to queen, but no check, and that’s zero aura.\n\nPlay h1=Q."
     },
     "completion": "A draw.\n\nWith the king on d6, your promotion was not check, so White queened straight after you.\n\nSame pushes, one square different, different result. The promotion move itself decides the race. One square and the whole race changed. Chess is so unserious 😭"
   },
   "pawn-race-5": {
     "steps": {
       "1": "Same position, but now White is to move. You are White.\n\nYour pawn needs two pushes, and so does Black’s, but you move first. Moving first feels like a massive W. Spoiler: it’s not that simple.\n\nPlay c7.",
-      "3": "Your queen arrives first. First to the party, at least.\n\nPlay c8=Q."
+      "3": "Your queen arrives first. First to the party. Now see who gets the first check.\n\nPlay c8=Q."
     },
-    "completion": "A draw.\n\nYou queened first, but Black’s queen then arrives with check, so neither side gains the decisive tempo. You queened first and still couldn’t win. Ain’t no way."
+    "completion": "A draw.\n\nYou queened first, but Black’s queen then arrives with check, so neither side gains the decisive tempo. You queened first, and Black’s queen answered with check. Neither side wins anything."
   },
   "pawn-race-6": {
     "steps": {
       "1": "A real game: Karpov against Kasparov, World Championship 1987. You are White.\n\nBlack’s a-pawn queens in one move, and your b-pawn needs two.\n\nBut Black’s promotion will not be check, so you get time to queen as well.\n\nEvery other move loses. No pressure, it’s only a World Championship 😭\n\nPlay b7.",
       "3": "Black queened first, but it was not check.\n\nPromote now. Unc Karpov said not today.\n\nPlay b8=Q."
     },
-    "completion": "Karpov played b7, and the game was drawn.\n\nBlack queened first, but its promotion was not check, so White’s queen arrived in time.\n\nQueening first is not enough: the promotion also has to gain a tempo. Black queened first and still didn’t get the W. Bro thought he cooked."
+    "completion": "Karpov played b7, and the game was drawn.\n\nBlack queened first, but its promotion was not check, so White’s queen arrived in time.\n\nQueening first is not enough: the promotion also has to gain a tempo. Black queened first and still didn’t get the W. No check, no tempo."
   }
 }

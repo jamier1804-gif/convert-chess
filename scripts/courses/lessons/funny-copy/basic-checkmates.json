@@ -2,22 +2,22 @@
   "queen-rook-ladder": {
     "steps": {
       "1": "Welcome to Basic Checkmating Techniques.\n\nWith a queen and a rook, you can mate the king without any help from your own king.\n\nThe two pieces take turns building walls, each one protecting the other’s next step.\n\nMove the rook to f2: it opens the queen’s diagonal with check and builds a wall on the f-file. No king needed. The heavy pieces are handling this one themselves.\n\nPlay Rf2+.",
-      "3": "Black’s king stepped to d5.\n\nPut your queen on the e-file, next to the rook’s wall: it shuts the king out of the e-file and protects the rook. The king has to back off again.\n\nPlay Qe1.",
+      "3": "Black’s king stepped to d5.\n\nPut your queen on the e-file, next to the rook’s wall: it shuts the king out of the e-file and protects the rook. The queen guards the rook and walls off the e-file, so the king backs off again.\n\nPlay Qe1.",
       "5": "Black’s king had to step back again, to c4.\n\nNow the rook jumps to the d-file, one file closer, and the queen protects it. Teamwork. The rook steps up and the queen has its back.\n\nPlay Rd2.",
-      "7": "Black’s king went to b3.\n\nThe queen moves in to the c-file and protects the rook on d2.\n\nOnly the a- and b-files are left. Two files left. Bro is running out of map 😭\n\nPlay Qc1.",
-      "9": "Black’s king stepped to b4.\n\nCheck from b2: the queen protects the rook, and the king is pushed onto the a-file. Edge of the board incoming. Lock in.\n\nPlay Rb2+.",
-      "11": "The king is on the edge.\n\nThe queen mates from a1, with the rook covering the b-file. Bro got laddered off the map. Absolute cinema.\n\nPlay Qa1#."
+      "7": "Black’s king went to b3.\n\nThe queen moves in to the c-file and protects the rook on d2.\n\nOnly the a- and b-files are left. Only two files left. He’s running out of map 😭\n\nPlay Qc1.",
+      "9": "Black’s king stepped to b4.\n\nCheck from b2: the queen protects the rook, and the king is pushed onto the a-file. The king gets shoved onto the a-file, the very last file.\n\nPlay Rb2+.",
+      "11": "The king is on the edge.\n\nThe queen mates from a1, with the rook covering the b-file. The king got laddered onto the edge and the queen finishes it from a1.\n\nPlay Qa1#."
     },
-    "completion": "Checkmate.\n\nThe queen and rook took turns moving one file closer, always protecting each other, until the king hit the edge. Queen and rook passing the king between them until he’s out of board. Massive W."
+    "completion": "Checkmate.\n\nThe queen and rook took turns moving one file closer, always protecting each other, until the king hit the edge. The queen and rook kept passing him back and forth until he ran out of board."
   },
   "two-rook-ladder": {
     "steps": {
-      "1": "Two rooks can mate the king on their own, like climbing a ladder.\n\nOne rook holds a wall while the other steps past it to build the next one.\n\nStart with a wall on the fourth rank: the king is kept above it. Two rooks, zero king needed. Built different.\n\nPlay Ra4.",
+      "1": "Two rooks can mate the king on their own, like climbing a ladder.\n\nOne rook holds a wall while the other steps past it to build the next one.\n\nStart with a wall on the fourth rank: the king is kept above it. Two rooks, no king needed. The fourth rank is already gone.\n\nPlay Ra4.",
       "3": "Black’s king stepped to f6, away from your rooks.\n\nStep the other rook up to the fifth rank: the king loses another strip of the board. Another strip of the board gone.\n\nPlay Rb5.",
-      "5": "Black’s king moved to e6.\n\nNow the first rook climbs past the second, to the sixth rank, with check. Rook climbs past rook. Ladder time.\n\nPlay Ra6+.",
-      "7": "Black’s king went to d7, toward your rooks.\n\nClimb again, to the seventh rank, with check: only the back rank is left. Walking toward the rooks. Bold.\n\nPlay Rb7+.",
-      "9": "Black’s king went to c8 and attacks your rook on b7.\n\nBring the other rook beside it on the seventh rank, so each protects the other. He thought he could attack the rook. Nahhh, they protect each other.\n\nPlay Raa7.",
-      "11": "Black’s king stepped away to d8.\n\nNow the rear rook climbs to the back rank for mate, with its partner covering the seventh rank. Bro ran out of ladder. Absolute cinema.\n\nPlay Ra8#."
+      "5": "Black’s king moved to e6.\n\nNow the first rook climbs past the second, to the sixth rank, with check. One rook climbs past the other. Ladder time.\n\nPlay Ra6+.",
+      "7": "Black’s king went to d7, toward your rooks.\n\nClimb again, to the seventh rank, with check: only the back rank is left. He walks toward the rooks. Bold, but it doesn’t help.\n\nPlay Rb7+.",
+      "9": "Black’s king went to c8 and attacks your rook on b7.\n\nBring the other rook beside it on the seventh rank, so each protects the other. He attacks the rook on b7. Nahhh, they protect each other.\n\nPlay Raa7.",
+      "11": "Black’s king stepped away to d8.\n\nNow the rear rook climbs to the back rank for mate, with its partner covering the seventh rank. The rear rook climbs to the back rank, and the king runs out of ladder.\n\nPlay Ra8#."
     },
     "completion": "Checkmate.\n\nThe rooks took turns stepping past each other, one rank at a time, until the king ran out of board.\n\nIf the king attacks a rook, protect it, or move it far away along its rank, before you carry on. The rooks leapfrogged him off the board. Lil bro ran out of ranks 💀"
   },
@@ -37,20 +37,20 @@
   },
   "rook-build-the-barrier": {
     "steps": {
-      "1": "Start with the rook wall.\n\nMoving sideways keeps the fifth-rank barrier intact and leaves the defender boxed above it. The rook wall is up. Bro is NOT crossing that.\n\nPlay Re5.",
-      "3": "Make another sideways rook move without releasing the wall.\n\nThis waiting move sends the king further toward the edge. A waiting move that does the pushing for you. Let him cook.\n\nPlay Rd5.",
-      "5": "The rook is holding the box, so bring your king closer.\n\nYour king must do the pushing before the wall can advance safely. Unc is clocking in.\n\nPlay Kd4.",
-      "7": "Keep walking toward the boxed king.\n\nThe rook still stops it crossing the fifth rank. Keep walking, the wall holds.\n\nPlay Kc4.",
-      "9": "Step into the opposition.\n\nYour king now takes away the forward squares and makes the defender give ground. The defender has to step back now 😭\n\nPlay Kc5.",
-      "11": "Tighten the box by raising the rook wall to the sixth rank.\n\nThe defender is now confined to the last two ranks. Wall moves up a rank. Two ranks left.\n\nPlay Rd6.",
-      "13": "Follow the retreating king.\n\nKeep your king close, so the rook can advance again without being chased away. Stay close, the rook needs its bodyguard.\n\nPlay Kd5.",
-      "15": "Raise the wall to the seventh rank.\n\nOnly the back rank remains inside the box. Back rank only. He’s cooked.\n\nPlay Rd7.",
-      "17": "Bring your king up behind the rook wall.\n\nTogether they stop the defender returning toward the centre. King and rook working together. Peak teamwork.\n\nPlay Kc6.",
-      "19": "Slide the rook sideways along the seventh rank.\n\nThe wall stays closed while the king is driven into the corner. Slide, don’t lose the wall.\n\nPlay Rc7.",
-      "21": "Take the opposition beside the corner.\n\nYour king controls a7, b7 and c7, so the defender has almost no room. Corner, zero aura.\n\nPlay Kb6.",
-      "23": "Your king now guards the seventh-rank exits, so drop the rook back for a waiting move.\n\nThe defender is forced into the corner. The classic waiting move. Bro has to walk into it.\n\nPlay Rc6.",
-      "25": "Your king covers the escape squares.\n\nPut the rook on the back rank to close the last side of the box with checkmate. Box closed. Checkmate. It’s giving rook endgame final boss.\n\nPlay Rc8#."
+      "1": "Start with the rook wall.\n\nMoving sideways keeps the fifth-rank barrier intact and leaves the defender boxed above it. The rook wall is up. Black’s king is NOT crossing the fifth rank.\n\nPlay Re5.",
+      "3": "Make another sideways rook move without releasing the wall.\n\nThis waiting move sends the king further toward the edge. A rook move that changes nothing, and the king still backs away toward the edge.\n\nPlay Rd5.",
+      "5": "The rook is holding the box, so bring your king closer.\n\nYour king must do the pushing before the wall can advance safely. The rook holds the wall, so unc clocks in.\n\nPlay Kd4.",
+      "7": "Keep walking toward the boxed king.\n\nThe rook still stops it crossing the fifth rank. Your king walks up while the rook holds the fifth rank.\n\nPlay Kc4.",
+      "9": "Step into the opposition.\n\nYour king now takes away the forward squares and makes the defender give ground. Opposition. His king has to step back 😭\n\nPlay Kc5.",
+      "11": "Tighten the box by raising the rook wall to the sixth rank.\n\nThe defender is now confined to the last two ranks. The wall moves up to the sixth. Two ranks left.\n\nPlay Rd6.",
+      "13": "Follow the retreating king.\n\nKeep your king close, so the rook can advance again without being chased away. Stay close: the rook needs its bodyguard.\n\nPlay Kd5.",
+      "15": "Raise the wall to the seventh rank.\n\nOnly the back rank remains inside the box. Only the back rank is left. Blud is cooked.\n\nPlay Rd7.",
+      "17": "Bring your king up behind the rook wall.\n\nTogether they stop the defender returning toward the centre. Your king walks up behind the wall, and the centre is closed off.\n\nPlay Kc6.",
+      "19": "Slide the rook sideways along the seventh rank.\n\nThe wall stays closed while the king is driven into the corner. Slide along the seventh. The wall stays shut.\n\nPlay Rc7.",
+      "21": "Take the opposition beside the corner.\n\nYour king controls a7, b7 and c7, so the defender has almost no room. Bro’s squeezed next to the corner with two squares to his name.\n\nPlay Kb6.",
+      "23": "Your king now guards the seventh-rank exits, so drop the rook back for a waiting move.\n\nThe defender is forced into the corner. A waiting move, and he has to walk into the corner himself.\n\nPlay Rc6.",
+      "25": "Your king covers the escape squares.\n\nPut the rook on the back rank to close the last side of the box with checkmate. Box closed. The rook just shuts the last side.\n\nPlay Rc8#."
     },
-    "completion": "Checkmate.\n\nHold the wall, bring your king, squeeze one rank at a time, and use a waiting move when the king needs to be pushed into the corner. Chat, that’s the whole method. Unc is boxed."
+    "completion": "Checkmate.\n\nHold the wall, bring your king, squeeze one rank at a time, and use a waiting move when the king needs to be pushed into the corner. Wall, king, squeeze, waiting move. Four steps, and he never got out."
   }
 }
