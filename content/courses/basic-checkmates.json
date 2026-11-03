@@ -2,7 +2,7 @@
   "id": "basic-checkmates",
   "trackId": "checkmates",
   "title": "Basic Checkmating Techniques",
-  "description": "Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.",
+  "description": "The full mating methods: build and shrink the box, bring your king, dodge stalemate, finish on the edge. Being a whole queen up with no mate is not the vibe.",
   "lines": [
     {
       "id": "queen-rook-ladder",

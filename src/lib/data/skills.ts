@@ -91,7 +91,7 @@ export const DAILY_GAME: GameDef = {
   rules: ['One new winning position every day.', 'You get one attempt.', 'Finish it against Maia without letting the win slip.'],
   accent: ACCENT.purple,
   icon: ICONS.star,
-  description: "Find the win in today's position.",
+  description: "One endgame a day. One shot. Don't fumble it.",
   available: true,
   producesReliableEvidence: false,
   gameType: 'competitive',
@@ -120,7 +120,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.crimson,
     icon: ICONS.crown,
     description:
-      'Checkmate the king before the clock runs out.',
+      'Evict the king before the clock runs out.',
     available: true,
     // Each generated mating position records whether the player converted it,
     // bucketed by its queen/rook material for the profile diagnosis.
@@ -142,7 +142,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.green,
     icon: ICONS.clock,
     description:
-      'Solve endgame puzzles against the clock.',
+      'Speedrun endgame puzzles. The clock is not your friend.',
     available: true,
     // Rated Lichess-pool puzzles, graded on first-try accuracy. Client-graded
     // (move puzzles can't be re-graded server-side), but content is verified
@@ -165,7 +165,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.orange,
     icon: ICONS.trophy,
     description:
-      "You're winning. Now win it.",
+      "You're winning. Now actually win it. No throwing.",
     available: true,
     producesReliableEvidence: false, // speed/cleanliness scoring against a generated position, not diagnostic
     gameType: 'competitive',
@@ -185,7 +185,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.amber,
     icon: ICONS.warning,
     description:
-      'Is the move safe or a blunder? Then punish it.',
+      'Safe or blunder? Call it, then cook them for it.',
     available: true,
     producesReliableEvidence: true,
     gameType: 'training',
@@ -205,7 +205,7 @@ export const GAMES: GameDef[] = [
     accent: ACCENT.blue,
     icon: ICONS.shield,
     description:
-      "It looks lost, but it's a draw. Hold it.",
+      "Looks lost, but it's a draw. Survive the cooking.",
     available: true,
     producesReliableEvidence: false, // defensive-accuracy scoring, not yet a calibrated diagnostic
     gameType: 'competitive',

@@ -18,7 +18,7 @@ const course = {
   id: 'queen-vs-pawn-endgames',
   trackId: 'piece-and-pawn-endgames',
   title: 'Queen Against Pawns',
-  description: 'Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.',
+  description: 'Stop an advanced pawn with your queen and spot the rook-pawn and bishop-pawn exceptions. Up a queen and still drawing is crazy work.',
   learnLineIds: rows.map((row) => row[0].id),
   lines,
 };

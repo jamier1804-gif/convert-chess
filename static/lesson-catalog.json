@@ -8,7 +8,7 @@
         {
           "id": "pawn-endgame-fundamentals",
           "title": "Pawn Endgame Fundamentals",
-          "description": "The core rules for judging pawn races, winning with the king, and promoting a passed pawn.",
+          "description": "Judge pawn races, win with your king, and promote a passed pawn. This decides more of your games than your opening prep ever will.",
           "available": true,
           "startFen": "k7/8/8/7P/8/8/8/K7 w - - 0 1",
           "lineIds": [
@@ -82,7 +82,7 @@
         {
           "id": "advanced-pawn-endgames",
           "title": "Advanced Pawn Endgames",
-          "description": "The drawing resources, tempo manoeuvres, breakthroughs, and unusual king routes that decide harder pawn endings.",
+          "description": "The drawing tricks, tempo moves, breakthroughs and weird king routes that decide harder pawn endings. This is where pawn endgames stop being easy and start being evil.",
           "available": true,
           "startFen": "8/8/8/8/4k3/4p3/4K3/8 w - - 0 1",
           "lineIds": [
@@ -181,7 +181,7 @@
         {
           "id": "queen-vs-pawn-endgames",
           "title": "Queen Against Pawns",
-          "description": "Stop an advanced pawn with the queen and recognise the dangerous rook-pawn and bishop-pawn exceptions.",
+          "description": "Stop an advanced pawn with your queen and spot the rook-pawn and bishop-pawn exceptions. Up a queen and still drawing is crazy work.",
           "available": true,
           "startFen": "Q7/8/8/6K1/8/2k5/3p4/8 w - - 0 1",
           "lineIds": [
@@ -216,7 +216,7 @@
         {
           "id": "rook-endgames",
           "title": "Rook Endgames",
-          "description": "The essential winning and drawing setups for rook-and-pawn endings.",
+          "description": "The essential winning and drawing setups for rook-and-pawn endings. “All rook endings are drawn” is cope until you know these.",
           "available": true,
           "startFen": "1k4r1/P7/1K5R/8/8/8/8/8 b - - 0 1",
           "lineIds": [
@@ -266,7 +266,7 @@
         {
           "id": "basic-checkmates",
           "title": "Basic Checkmating Techniques",
-          "description": "Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.",
+          "description": "The full mating methods: build and shrink the box, bring your king, dodge stalemate, finish on the edge. Being a whole queen up with no mate is not the vibe.",
           "available": true,
           "startFen": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
           "lineIds": [
@@ -316,7 +316,7 @@
         {
           "id": "expert-endgames",
           "title": "Expert Endgames",
-          "description": "The demanding techniques of the 2000+ tier: the bishop and knight mate, rook-endgame defence, and queen against rook.",
+          "description": "The 2000+ techniques: the bishop and knight mate, rook-endgame defence, and queen against rook. Final boss territory.",
           "available": true,
           "startFen": "7k/8/5KB1/6N1/8/8/8/8 w - - 0 1",
           "lineIds": [

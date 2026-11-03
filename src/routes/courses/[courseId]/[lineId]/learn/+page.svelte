@@ -1244,9 +1244,6 @@
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}
-              {#if atCheckpoint}
-                <p class="part-note">Good place for a break. Your place is saved, so you can pick up at part {partIndex + 1} any time.</p>
-              {/if}
             </div>
           </div>
           <div class="lesson-footer-actions" class:stacked={atCheckpoint}>
@@ -1461,7 +1458,7 @@
   .coach-row{display:block;min-width:0}
   .bubble { display:flex;gap:14px;padding:14px 15px;border:1px solid #34322e;border-radius:13px;background:#1b1a18;color:#eeeae3;transition:background .2s,border-color .2s; }
   .bubble.bubble-wrong { background:#241718;border-color:#5c292c; }
-  .bubble.bubble-complete { background:#172119;border-color:#2f5938; }
+  .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }
   .arena-panel:not(.arena-panel-active) .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }
   .bubble-complete .bubble-text > p { margin-top: 8px; }
   .bubble.bubble-stage-break,.bubble.bubble-better { background:#172119;border-color:#2f5938; }
@@ -1488,7 +1485,6 @@
   .lesson-footer-actions { display: flex; gap: 8px; }
   .lesson-footer-actions .btn { flex: 1; }
   .lesson-footer-actions.stacked { flex-direction: column; align-items: stretch; }
-  .part-note { color: #a8c9a9 !important; font-size: .9rem !important; }
   .preview-note { margin: 0; color: #d1cdc5; font-size: .86rem; font-weight: 700; text-align: center; }
   .preview-back { align-self: center; padding: 4px; color: #8f8b84; font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -1642,7 +1638,7 @@
     }
     .coach-scroll-cue { border-radius: 0 0 11px 11px; }
     .bubble.bubble-wrong { background: #241718; border-color: #5c292c; }
-    .bubble.bubble-complete,
+    .bubble.bubble-complete { background: #1b1a18; border-color: #34322e; }
     .bubble.bubble-stage-break,
     .bubble.bubble-better { background: #172119; border-color: #2f5938; }
     .arena-panel:not(.arena-panel-active) .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }
@@ -1797,7 +1793,7 @@
       background: #1b1a18;
     }
     .bubble.bubble-wrong { border-color: #5c292c; background: #241718; }
-    .bubble.bubble-complete,
+    .bubble.bubble-complete { border-color: #34322e; background: #1b1a18; }
     .bubble.bubble-stage-break,
     .bubble.bubble-better { border-color: #2f5938; background: #172119; }
     .arena-panel:not(.arena-panel-active) .bubble.bubble-complete { background:#1b1a18;border-color:#34322e; }

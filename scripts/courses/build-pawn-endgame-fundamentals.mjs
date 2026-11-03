@@ -630,7 +630,7 @@ const course = {
   id: 'pawn-endgame-fundamentals',
   trackId: 'pawn-endgame-fundamentals',
   title: 'Pawn Endgame Fundamentals',
-  description: 'The core rules for judging pawn races, winning with the king, and promoting a passed pawn.',
+  description: 'Judge pawn races, win with your king, and promote a passed pawn. This decides more of your games than your opening prep ever will.',
   learnLineIds: learnLineSpecs.map((spec) => spec.id),
   lines: specs.map((spec) => (spec.gate ? buildSequenceLine(spec) : buildLine(spec))),
 };

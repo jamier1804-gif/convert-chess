@@ -621,12 +621,13 @@
     // No usable line → treat the correct call as complete and score it.
     if (!refutationLine.length) { scoreSolve(); phase = 'result'; isSuccess = true; logRun('correct'); return; }
 
-    // The board keeps the drill's orientation: flipping it 180° to play the
-    // refutation was disorienting, worst of all on a phone.
+    // The player now moves for the side that did NOT blunder, so turn the
+    // board to that side. The next drill turns it back (see showDrill).
     engine.setAutoArrowsAndSquares([], []);
-    // The player moves for the side that did NOT blunder, which isn't the
-    // board's orientation colour, so let either side's dests through.
     engine.setAnalysisMode(true);
+    const refuter = blunderSide === 'white' ? 'black' : 'white';
+    currentOrientation = refuter;
+    engine.setOrientation(refuter);
     engine.enableUserMoves();
     phase = 'refutation';
   }

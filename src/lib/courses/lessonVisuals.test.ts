@@ -317,7 +317,7 @@ describe('lessonVisuals', () => {
     expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([{ square: 'c8', brush: 'y', fill: true }]);
   });
 
-  it('falls back to the empty squares the coaching text names, never the arrow target', () => {
+  it('does not light squares just because the coaching text names them', () => {
     const guarded = line({
       id: 'guards',
       startFen: '8/8/8/4PK2/8/8/8/1k6 w - - 0 1',
@@ -328,7 +328,6 @@ describe('lessonVisuals', () => {
         coachText: 'Your king on f5 guards e6 and e7, so the pawn can advance. Play e6.',
       }],
     });
-    // f5 has a piece and e6 is the arrow's target; e7 is the explained square.
-    expect(lessonVisuals('rook-endgames', guarded, 0, 0)?.squares).toEqual([{ square: 'e7', brush: 'b', fill: true }]);
+    expect(lessonVisuals('rook-endgames', guarded, 0, 0)?.squares).toEqual([]);
   });
 });

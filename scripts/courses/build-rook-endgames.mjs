@@ -19,7 +19,7 @@ const course = {
   id: 'rook-endgames',
   trackId: 'piece-and-pawn-endgames',
   title: 'Rook Endgames',
-  description: 'The essential winning and drawing setups for rook-and-pawn endings.',
+  description: 'The essential winning and drawing setups for rook-and-pawn endings. “All rook endings are drawn” is cope until you know these.',
   learnLineIds: rows.map((row) => row[0].id),
   lines,
 };

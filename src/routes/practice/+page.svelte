@@ -84,7 +84,7 @@
 <main class="practice">
   <header class="head cc-rise">
     <h1>Arcade</h1>
-    <p>Fast endgame games, Elo levels, and a fresh position every day.</p>
+    <p>Endgame practice for people with no attention span. Quick games, Elo levels, and a fresh position every day.</p>
 
   </header>
 

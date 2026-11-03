@@ -329,7 +329,7 @@ async function main() {
     id: 'basic-checkmates',
     trackId: 'checkmates',
     title: 'Basic Checkmating Techniques',
-    description: 'Learn the full mating methods: build and shrink the box, activate your king, avoid stalemate, and finish on the edge.',
+    description: 'The full mating methods: build and shrink the box, bring your king, dodge stalemate, finish on the edge. Being a whole queen up with no mate is not the vibe.',
     lines: shipped.map((report) => report.line),
   });
   writeCourseJson('content/courses/basic-checkmates.json', course);

@@ -23,7 +23,7 @@ const course = {
   id: 'expert-endgames',
   trackId: 'expert-endgames',
   title: 'Expert Endgames',
-  description: 'The demanding techniques of the 2000+ tier: the bishop and knight mate, rook-endgame defence, and queen against rook.',
+  description: 'The 2000+ techniques: the bishop and knight mate, rook-endgame defence, and queen against rook. Final boss territory.',
   learnLineIds: rows.map((row) => row[0].id),
   lines,
 };

@@ -418,28 +418,11 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, _
   const dest = step.moveUci.slice(2, 4);
   const hasMoveArrow = teaching.arrows.some((arrow) => arrow.orig === orig && arrow.dest === dest);
   const arrows = hasMoveArrow ? teaching.arrows : [...teaching.arrows, { orig, dest, brush: 'g' as const }];
-  return {
-    ...teaching,
-    arrows,
-    squares: teaching.squares.length ? teaching.squares : namedSquares(step, arrows),
-  };
-}
-
-// Fallback for every example of every lesson: when nothing else is drawn,
-// highlight the empty squares the coaching text talks about ("your king
-// guards e6", "Black's king blocks e7 and e8"). Never an arrow's target,
-// and at most three, so the words always explain it. Squares the text names
-// only to say where a piece stands ("your king on f5") are skipped: this
-// fallback can't tell a location from a concept, so a piece's square is only
-// lit by a teaching zone or an authored highlight.
-const MAX_NAMED_SQUARES = 3;
-function namedSquares(step: MainLineStep, arrows: Arrow[]): Square[] {
-  const occupied = new Set(piecesFromFen(step.fenBefore).map((piece) => piece.square));
-  const targets = new Set(arrows.map((arrow) => arrow.dest));
-  return Array.from(new Set(squaresIn(explanationText(step))))
-    .filter((sq) => !occupied.has(sq) && !targets.has(sq))
-    .slice(0, MAX_NAMED_SQUARES)
-    .map((sq) => ({ square: sq, brush: 'b' as const, fill: true }));
+  // No fallback from squares the text happens to name: it lit squares that
+  // were only mentioned in passing ("Kf2 lets the king reach d3"), which
+  // showed nothing and cluttered the board. Only teaching zones and authored
+  // highlights are drawn.
+  return { ...teaching, arrows };
 }
 
 /**
