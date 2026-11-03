@@ -1,209 +1,209 @@
 {
   "bn-mate-1": {
     "steps": {
-      "1": "Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.\n\nThese examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check the king there.\n\nTry the apparent finishing move and see the danger.\n\ntaking away the last square. what could go wrong.\n\nPlay Bf7."
+      "1": "Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.\n\nThese examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check the king there.\n\nTry the apparent finishing move and see the danger. Looks like the finishing move. It’s a trap 💀\n\nPlay Bf7."
     },
-    "completion": "Stalemate: a draw.\n\nBlack’s king has no legal move, but it is not in check.\n\nIn the wrong corner your bishop cannot deliver the final check.\n\nThe rule is simple: match the corner to the bishop. With this light-squared bishop, aim for a8 or h1.\n\ntwo pieces up and it’s stalemate. my bishop was literally just here for vibes. stop donating half-points."
+    "completion": "Stalemate: a draw.\n\nBlack’s king has no legal move, but it is not in check.\n\nIn the wrong corner your bishop cannot deliver the final check.\n\nThe rule is simple: match the corner to the bishop. With this light-squared bishop, aim for a8 or h1. Wrong corner, zero aura. Don’t crash out like this."
   },
   "bn-mate-2": {
     "steps": {
-      "1": "Learn the finish before the long drive. Black’s king is beside a8, a light corner your bishop controls.\n\nThe final pattern has four jobs: your king seals the nearby squares, your knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate.\n\nStart by bringing your king close enough to build that net.\n\nlearning the finish before the drive. reading the last page first, but it’s allowed.\n\nPlay Kc6.",
-      "3": "Black’s king went to a7, and it attacks your bishop on a6.\n\nDo not rush checks. First make the net safe: from c5 the knight protects the bishop on a6.\n\ndon’t rush the checks. they’ll still be there.\n\nPlay Nc5.",
-      "5": "Black’s king is back in the corner.\n\nNow the king does the heavy work. Kb6 controls a7 and b7, leaving Black only b8.\n\nPlay Kb6.",
-      "7": "Black’s king went to b8.\n\nThis is the fixed finish: the knight gives the penultimate check and covers b8, forcing the king into a8.\n\nPlay Nd7+.",
-      "9": "Now the bishop gives mate in its own-coloured corner.\n\nThe pieces divide the escape squares: king controls a7 and b7, knight controls b8, bishop checks a8.\n\nking, knight, bishop. everyone did exactly one job.\n\nPlay Bb7#."
+      "1": "Learn the finish before the long drive. Black’s king is beside a8, a light corner your bishop controls.\n\nThe final pattern has four jobs: your king seals the nearby squares, your knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate.\n\nStart by bringing your king close enough to build that net. King first. Build the cage.\n\nPlay Kc6.",
+      "3": "Black’s king went to a7, and it attacks your bishop on a6.\n\nDo not rush checks. First make the net safe: from c5 the knight protects the bishop on a6. Don’t rush checks. Protect the bishop first.\n\nPlay Nc5.",
+      "5": "Black’s king is back in the corner.\n\nNow the king does the heavy work. Kb6 controls a7 and b7, leaving Black only b8. Unc does the heavy lifting. Only b8 left.\n\nPlay Kb6.",
+      "7": "Black’s king went to b8.\n\nThis is the fixed finish: the knight gives the penultimate check and covers b8, forcing the king into a8. Second-to-last check. He has to go to a8.\n\nPlay Nd7+.",
+      "9": "Now the bishop gives mate in its own-coloured corner.\n\nThe pieces divide the escape squares: king controls a7 and b7, knight controls b8, bishop checks a8. Mate in the right corner. Absolute cinema.\n\nPlay Bb7#."
     },
-    "completion": "Checkmate in the right corner.\n\nMemorise the order, not just the moves: king builds the cage, knight gives the penultimate check, bishop gives mate.\n\nEvery longer line is only a way to reach this pattern.\n\ncage, check, mate. in that order, every time."
+    "completion": "Checkmate in the right corner.\n\nMemorise the order, not just the moves: king builds the cage, knight gives the penultimate check, bishop gives mate.\n\nEvery longer line is only a way to reach this pattern. Learn the order and you’re locked in."
   },
   "bn-mate-3": {
     "steps": {
-      "1": "Now the main technique: the W manoeuvre. Black has chosen h8, the wrong corner, so you must drive it along the back rank toward a8.\n\nUse one repeatable rhythm: knight takes the next escape square, king follows to hold the ground, bishop closes the diagonal behind them.\n\nThe knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so Black cannot retreat.\n\nblack picked the wrong corner. now you have to walk him across the whole back rank.\n\nPlay Nf7+.",
-      "3": "Before the next knight step, close the old corner with the bishop. It is heading for h7, where it will control g8.\n\nBf5 is the safe route: Bh7 immediately would hang the bishop to the king.\n\nPlay Bf5.",
-      "5": "Now close the gate behind Black.\n\nBh7 controls g8; your king controls e7 and g7; the knight controls h8. Black is forced toward the correct corner.\n\nthe gate closes behind him. black’s king is going on a trip.\n\nPlay Bh7.",
-      "7": "Second W checkpoint: move the knight from f7 to e5.\n\nFrom e5 it controls d7, preventing the king from escaping off the back rank.\n\nPlay Ne5.",
-      "9": "Now follow the knight with your king—the second part of the rhythm.\n\nKe6 controls d7 and e7, preserving the wall the knight created.\n\nPlay Ke6.",
-      "11": "Third W checkpoint: Nd7.\n\nIt removes b6 and b8, so the king cannot double back toward the wrong corner or escape into the centre.\n\nPlay Nd7.",
-      "13": "The knight has moved the wall; now the bishop must close the light-square exits behind it.\n\nBd3 covers b5 and a6, light squares the king would use to escape.\n\nknight, king, bishop, repeat. this is the part nobody films.\n\nPlay Bd3.",
-      "15": "Black’s king went to c6 and attacks your knight, but your king protects it.\n\nFrom c4 the bishop takes both b5 and d5.\n\nNow Black’s king cannot slip out into the centre.\n\nPlay Bc4.",
-      "17": "Black’s king stepped back to c7.\n\nFrom b5 the bishop takes c6, and the king’s squares keep shrinking.\n\nPlay Bb5.",
-      "19": "The cage is moving left. Begin the next bend of the W with Nc5.\n\nThe target is a4, where the knight will control b6 and stop a central escape.\n\nPlay Nc5.",
-      "21": "Na4 completes this part of the W. The pieces now make one connected fence:\n\nknight controls b6, bishop controls c6, and king controls d6 and d7. Black is confined near a8.\n\nblack’s king doesn’t know it yet, but that’s the cage.\n\nPlay Na4.",
-      "23": "Black’s king went to d8.\n\nBring your king to d6, right in front of it.\n\nPlay Kd6.",
-      "25": "The king is nearly in the mating zone. Re-route the knight through c5 to e6 for the final steering check.\n\nPlay Nc5.",
-      "27": "Ne6+ is not a random check: it removes d8 and c7 while the bishop removes e8. The only move is toward a8.\n\nPlay Ne6+.",
-      "29": "Ba6+ closes the final diagonal, covering b7 and c8. Black must go to b8.\n\nThat reaches the exact finishing position from Example 1.\n\nPlay Ba6+."
+      "1": "Now the main technique: the W manoeuvre. Black has chosen h8, the wrong corner, so you must drive it along the back rank toward a8.\n\nUse one repeatable rhythm: knight takes the next escape square, king follows to hold the ground, bishop closes the diagonal behind them.\n\nThe knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so Black cannot retreat. First W checkpoint. Knight check.\n\nPlay Nf7+.",
+      "3": "Before the next knight step, close the old corner with the bishop. It is heading for h7, where it will control g8.\n\nBf5 is the safe route: Bh7 immediately would hang the bishop to the king. Bh7 right away hangs the bishop. Go via f5.\n\nPlay Bf5.",
+      "5": "Now close the gate behind Black.\n\nBh7 controls g8; your king controls e7 and g7; the knight controls h8. Black is forced toward the correct corner. Close the gate. He’s being herded.\n\nPlay Bh7.",
+      "7": "Second W checkpoint: move the knight from f7 to e5.\n\nFrom e5 it controls d7, preventing the king from escaping off the back rank. Second checkpoint.\n\nPlay Ne5.",
+      "9": "Now follow the knight with your king—the second part of the rhythm.\n\nKe6 controls d7 and e7, preserving the wall the knight created. King follows the knight.\n\nPlay Ke6.",
+      "11": "Third W checkpoint: Nd7.\n\nIt removes b6 and b8, so the king cannot double back toward the wrong corner or escape into the centre. Third checkpoint. No doubling back.\n\nPlay Nd7.",
+      "13": "The knight has moved the wall; now the bishop must close the light-square exits behind it.\n\nBd3 covers b5 and a6, light squares the king would use to escape. Bishop closes the light-square exits.\n\nPlay Bd3.",
+      "15": "Black’s king went to c6 and attacks your knight, but your king protects it.\n\nFrom c4 the bishop takes both b5 and d5.\n\nNow Black’s king cannot slip out into the centre. He’s attacking the knight, but unc protects it.\n\nPlay Bc4.",
+      "17": "Black’s king stepped back to c7.\n\nFrom b5 the bishop takes c6, and the king’s squares keep shrinking. Squares keep shrinking.\n\nPlay Bb5.",
+      "19": "The cage is moving left. Begin the next bend of the W with Nc5.\n\nThe target is a4, where the knight will control b6 and stop a central escape. Next bend of the W.\n\nPlay Nc5.",
+      "21": "Na4 completes this part of the W. The pieces now make one connected fence: knight controls b6, bishop controls c6, and king controls d6 and d7. Black is confined near a8. Bro is fenced in.\n\nPlay Na4.",
+      "23": "Black’s king went to d8.\n\nBring your king to d6, right in front of it. King right in front of him.\n\nPlay Kd6.",
+      "25": "The king is nearly in the mating zone. Re-route the knight through c5 to e6 for the final steering check. Re-route the knight.\n\nPlay Nc5.",
+      "27": "Ne6+ is not a random check: it removes d8 and c7 while the bishop removes e8. The only move is toward a8. This check has a purpose. Only one way to go.\n\nPlay Ne6+.",
+      "29": "Ba6+ closes the final diagonal, covering b7 and c8. Black must go to b8.\n\nThat reaches the exact finishing position from Example 1. Back to the finishing position. Let him cook.\n\nPlay Ba6+."
     },
-    "completion": "Black’s king has been driven from h8 all the way to b8.\n\nThis is the finishing position from Example 1.\n\nThe W is a moving fence: knight leads, king follows, bishop closes the gap. Do not chase with checks; only check when it tightens the fence.\n\nh8 to b8 on foot. and that was only the drive."
+    "completion": "Black’s king has been driven from h8 all the way to b8.\n\nThis is the finishing position from Example 1.\n\nThe W is a moving fence: knight leads, king follows, bishop closes the gap. Do not chase with checks; only check when it tightens the fence. Bro got herded across the whole board. Built different."
   },
   "bn-mate-4": {
     "steps": {
-      "1": "Back to the moment Black’s king reached c6 in the drive.\n\nA check looks tempting: it forces the king to move.\n\nTest it and see where the king goes.\n\na check forces the king to move. that’s exactly the problem.\n\nPlay Be4+."
+      "1": "Back to the moment Black’s king reached c6 in the drive.\n\nA check looks tempting: it forces the king to move.\n\nTest it and see where the king goes. A check looks tempting. Let’s see 💀\n\nPlay Be4+."
     },
-    "completion": "Black’s king escaped to b5, out of your net.\n\nIt is still a win, but you have to build the net again from scratch, and the mate is now about twice as far away.\n\nDo not check for the sake of it: take squares away instead.\n\nstill winning. just twice as far from mate. that check cost you nothing except your evening."
+    "completion": "Black’s king escaped to b5, out of your net.\n\nIt is still a win, but you have to build the net again from scratch, and the mate is now about twice as far away.\n\nDo not check for the sake of it: take squares away instead. Bro escaped. Don’t check just because you can."
   },
   "bn-mate-5": {
     "steps": {
-      "1": "A real game: Ivanchuk against Morozevich, Reggio Emilia 2011. You are White.\n\nYour bishop is on dark squares this time, so the right corners are a1 and h8.\n\nBlack’s king is already on the first rank. First bring your king over.\n\ndark bishop this time. different corner, same suffering.\n\nPlay Kd5.",
-      "3": "Keep walking towards Black’s king.\n\nPlay Ke4.",
-      "5": "From f3 your king takes e2, f2 and g2, so Black’s king stays on the first rank.\n\nPlay Kf3.",
-      "7": "Black’s king went to g1.\n\nThe bishop goes to f4, where it covers h2.\n\nPlay Bf4.",
-      "9": "Black’s king hid in h1, a light corner: the wrong one for your bishop.\n\nBring the knight over, heading for f2.\n\nblack’s king hides in h1, the wrong corner for your bishop. very rude.\n\nPlay Nd3.",
-      "11": "From f2 the knight covers h1, so the king cannot go back into that corner.\n\nPlay Nf2.",
-      "13": "Black’s king went to f1.\n\nFrom h2 the bishop takes g1, so the king has to walk towards the queenside.\n\nPlay Bh2.",
-      "15": "Black’s king went to e1.\n\nThe knight goes to e4, where it guards d2.\n\nPlay Ne4.",
-      "17": "Black’s king came back to f1.\n\nCheck from d2: the knight also covers b1 and b3, and the king has to go back to e1.\n\ncheck, follow, repeat. this is where you put a podcast on.\n\nPlay Nd2+.",
-      "19": "Follow with your king: on e3 it takes e2 and f2.\n\nPlay Ke3.",
-      "21": "Black’s king went to d1.\n\nKeep your king opposite it: on d3 it takes c2, d2 and e2.\n\nPlay Kd3.",
-      "23": "Black’s king went back to e1.\n\nCheck with the bishop from g3, pushing the king towards d1.\n\nPlay Bg3+.",
-      "25": "Now the knight heads for b2, where it will cover d1.\n\nFrom c4 it already takes d2 and b2 away.\n\nPlay Nc4.",
-      "27": "Black’s king went to c1.\n\nA quiet bishop move: from h4 it still covers e1.\n\nPlay Bh4.",
-      "29": "Black’s king came back to d1.\n\nCheck from b2: the knight covers d1, and the bishop covers e1, so the king goes to c1.\n\nPlay Nb2+.",
-      "31": "Follow with your king: on c3 it takes c2 and d2, and protects your knight.\n\nPlay Kc3.",
-      "33": "Black’s king went to b1.\n\nKeep your king opposite it.\n\nPlay Kb3.",
-      "35": "Black’s king went back to c1.\n\nCheck with the bishop from g5, along the diagonal to c1.\n\nPlay Bg5+.",
-      "37": "Black’s king went to b1.\n\nThe knight moves to c4, where it still covers b2.\n\nPlay Nc4.",
-      "39": "Black’s king is in the a1 corner, the right one for a dark-squared bishop.\n\nMake a waiting move: from h6 the bishop still covers c1.\n\na waiting move. bishop and knight is mostly waiting.\n\nPlay Bh6.",
-      "41": "Black’s king had to come out to b1.\n\nCheck from a3: the knight covers b1 and sends the king back to a1.\n\nPlay Na3+.",
-      "43": "Mate on the long diagonal: your king covers a2 and b2, and the knight covers b1.\n\ntwenty-two moves of shuffling and the mate takes one.\n\nPlay Bg7#."
+      "1": "A real game: Ivanchuk against Morozevich, Reggio Emilia 2011. You are White.\n\nYour bishop is on dark squares this time, so the right corners are a1 and h8.\n\nBlack’s king is already on the first rank. First bring your king over. Dark bishop, so mate goes in a1 or h8. King over first.\n\nPlay Kd5.",
+      "3": "Keep walking towards Black’s king. Keep walking.\n\nPlay Ke4.",
+      "5": "From f3 your king takes e2, f2 and g2, so Black’s king stays on the first rank. He’s stuck on the first rank.\n\nPlay Kf3.",
+      "7": "Black’s king went to g1.\n\nThe bishop goes to f4, where it covers h2. Bishop covers h2.\n\nPlay Bf4.",
+      "9": "Black’s king hid in h1, a light corner: the wrong one for your bishop.\n\nBring the knight over, heading for f2. He’s hiding in the wrong corner. Bring the knight.\n\nPlay Nd3.",
+      "11": "From f2 the knight covers h1, so the king cannot go back into that corner. h1 is closed.\n\nPlay Nf2.",
+      "13": "Black’s king went to f1.\n\nFrom h2 the bishop takes g1, so the king has to walk towards the queenside. He has to walk to the queenside.\n\nPlay Bh2.",
+      "15": "Black’s king went to e1.\n\nThe knight goes to e4, where it guards d2. Knight guards d2.\n\nPlay Ne4.",
+      "17": "Black’s king came back to f1.\n\nCheck from d2: the knight also covers b1 and b3, and the king has to go back to e1. Check. Back to e1 he goes.\n\nPlay Nd2+.",
+      "19": "Follow with your king: on e3 it takes e2 and f2. King follows.\n\nPlay Ke3.",
+      "21": "Black’s king went to d1.\n\nKeep your king opposite it: on d3 it takes c2, d2 and e2. Stay opposite.\n\nPlay Kd3.",
+      "23": "Black’s king went back to e1.\n\nCheck with the bishop from g3, pushing the king towards d1. Bishop check, push him on.\n\nPlay Bg3+.",
+      "25": "Now the knight heads for b2, where it will cover d1.\n\nFrom c4 it already takes d2 and b2 away. Knight heading for b2.\n\nPlay Nc4.",
+      "27": "Black’s king went to c1.\n\nA quiet bishop move: from h4 it still covers e1. Quiet move. Still covers e1.\n\nPlay Bh4.",
+      "29": "Black’s king came back to d1.\n\nCheck from b2: the knight covers d1, and the bishop covers e1, so the king goes to c1. Knight check. On to c1.\n\nPlay Nb2+.",
+      "31": "Follow with your king: on c3 it takes c2 and d2, and protects your knight. King follows and protects the knight.\n\nPlay Kc3.",
+      "33": "Black’s king went to b1.\n\nKeep your king opposite it. Stay opposite.\n\nPlay Kb3.",
+      "35": "Black’s king went back to c1.\n\nCheck with the bishop from g5, along the diagonal to c1. Bishop check.\n\nPlay Bg5+.",
+      "37": "Black’s king went to b1.\n\nThe knight moves to c4, where it still covers b2. Knight still covers b2.\n\nPlay Nc4.",
+      "39": "Black’s king is in the a1 corner, the right one for a dark-squared bishop.\n\nMake a waiting move: from h6 the bishop still covers c1. Right corner. Waiting move.\n\nPlay Bh6.",
+      "41": "Black’s king had to come out to b1.\n\nCheck from a3: the knight covers b1 and sends the king back to a1. Knight check. Back to a1.\n\nPlay Na3+.",
+      "43": "Mate on the long diagonal: your king covers a2 and b2, and the knight covers b1. Mate. Ivanchuk was in his peak era 😭\n\nPlay Bg7#."
     },
-    "completion": "Checkmate, exactly as Ivanchuk played it.\n\nA different bishop and a different corner, but the same method: take squares in turn, walk the king to the bishop’s corner, and finish with a knight check and a bishop mate.\n\nsame method, different corner. the bishop decides where it ends."
+    "completion": "Checkmate, exactly as Ivanchuk played it.\n\nA different bishop and a different corner, but the same method: take squares in turn, walk the king to the bishop’s corner, and finish with a knight check and a bishop mate. Ivanchuk was in his peak era 😭"
   },
   "bn-mate-6": {
     "steps": {
-      "1": "A real game: Firouzja against Duda, Sinquefield Cup 2025. You are White.\n\nYour bishop is on light squares, so the king has to go to a8 or h1. Here h1 is closer.\n\nStart by bringing the knight to e2, where it covers c1 and c3.\n\nlight bishop, so a8 or h1. h1 is closer. lazy and correct.\n\nPlay Ne2.",
-      "3": "Black’s king went to d2.\n\nYour king goes to e4, ready to follow it towards h1.\n\nPlay Ke4.",
-      "5": "Black’s king went to e1.\n\nOn e3 your king takes d2 and f2.\n\nPlay Ke3.",
-      "7": "Black’s king went to f1.\n\nMove the knight away from e2, and your bishop on d3 gives check.\n\nPlay Nf4+.",
-      "9": "Black’s king went back to e1.\n\nFrom c2 the bishop takes d1, so the king cannot run to the queenside.\n\nPlay Bc2.",
-      "11": "Black’s king went to f1.\n\nA waiting move: from b3 the bishop still covers d1.\n\nPlay Bb3.",
-      "13": "Black’s king came back to e1.\n\nCheck from g2: the king has to go to f1.\n\nPlay Ng2+.",
-      "15": "Follow with your king: on f3 it takes e2 and f2, and protects the knight.\n\nPlay Kf3.",
-      "17": "Black’s king went to g1.\n\nFirouzja played the next move, and Black resigned.\n\nOn g3 your king takes f2 and h2.\n\nblack resigned here. fair enough, honestly.\n\nPlay Kg3.",
-      "19": "The game ended here, but now finish it the fastest way.\n\nBlack’s king went to f1. From d1 the bishop takes e2.\n\nthe game is over but you still have to finish it. chess homework.\n\nPlay Bd1.",
-      "21": "Black’s king went to g1.\n\nFrom e2 the bishop takes f1, so the king can only go to h1.\n\nPlay Be2.",
-      "23": "Black’s king is in the right corner.\n\nThe knight heads for h3, where it will check.\n\nPlay Nf4.",
-      "25": "Black’s king had to come out to g1.\n\nCheck from h3: the bishop covers f1, so the king goes back to h1.\n\nPlay Nh3+.",
-      "27": "Mate on the long diagonal: your king covers g2 and h2, and the knight covers g1.\n\nPlay Bf3#."
+      "1": "A real game: Firouzja against Duda, Sinquefield Cup 2025. You are White.\n\nYour bishop is on light squares, so the king has to go to a8 or h1. Here h1 is closer.\n\nStart by bringing the knight to e2, where it covers c1 and c3. Light bishop, so h1 or a8. h1 is closer.\n\nPlay Ne2.",
+      "3": "Black’s king went to d2.\n\nYour king goes to e4, ready to follow it towards h1. King ready to follow.\n\nPlay Ke4.",
+      "5": "Black’s king went to e1.\n\nOn e3 your king takes d2 and f2. Take d2 and f2.\n\nPlay Ke3.",
+      "7": "Black’s king went to f1.\n\nMove the knight away from e2, and your bishop on d3 gives check. Discovered check from the bishop. Tuff.\n\nPlay Nf4+.",
+      "9": "Black’s king went back to e1.\n\nFrom c2 the bishop takes d1, so the king cannot run to the queenside. No running to the queenside.\n\nPlay Bc2.",
+      "11": "Black’s king went to f1.\n\nA waiting move: from b3 the bishop still covers d1. Waiting move.\n\nPlay Bb3.",
+      "13": "Black’s king came back to e1.\n\nCheck from g2: the king has to go to f1. Knight check.\n\nPlay Ng2+.",
+      "15": "Follow with your king: on f3 it takes e2 and f2, and protects the knight. King follows and protects the knight.\n\nPlay Kf3.",
+      "17": "Black’s king went to g1.\n\nFirouzja played the next move, and Black resigned.\n\nOn g3 your king takes f2 and h2. Black resigned here. Firouzja had him cooked.\n\nPlay Kg3.",
+      "19": "The game ended here, but now finish it the fastest way.\n\nBlack’s king went to f1. From d1 the bishop takes e2. Finish it the fastest way.\n\nPlay Bd1.",
+      "21": "Black’s king went to g1.\n\nFrom e2 the bishop takes f1, so the king can only go to h1. Only h1 left.\n\nPlay Be2.",
+      "23": "Black’s king is in the right corner.\n\nThe knight heads for h3, where it will check. Right corner. Knight to h3.\n\nPlay Nf4.",
+      "25": "Black’s king had to come out to g1.\n\nCheck from h3: the bishop covers f1, so the king goes back to h1. Knight check.\n\nPlay Nh3+.",
+      "27": "Mate on the long diagonal: your king covers g2 and h2, and the knight covers g1. Mate. Chat, are we seeing this?\n\nPlay Bf3#."
     },
-    "completion": "Checkmate in the light corner.\n\nFirouzja’s method was the one you learned: wall the king in, walk it to the bishop’s corner, then knight check and bishop mate.\n\nWith a bishop and a knight, always ask first: which corner does my bishop control?\n\nwall, walk, check, mate. the ending everyone forgets, done without forgetting it."
+    "completion": "Checkmate in the light corner.\n\nFirouzja’s method was the one you learned: wall the king in, walk it to the bishop’s corner, then knight check and bishop mate.\n\nWith a bishop and a knight, always ask first: which corner does my bishop control? Firouzja did it in 2025. Massive W."
   },
   "vancura-1": {
     "steps": {
-      "1": "Welcome to the Vancura and Short-Side Defence. Vancura applies when a rook pawn is on the sixth rank, its rook is trapped in front, and your king is near the far corner.\n\nUse this loop: attack the pawn sideways; when the king approaches, check it laterally; when the king retreats, attack the pawn again.\n\nRf6 attacks a6, chaining White’s rook to a8. Your king stays safely on g7, outside the checking lane.\n\nattacking the pawn from the side. the side. trust the process.\n\nPlay Rf6.",
-      "3": "White’s king approached and now protects a6, so White’s rook is nearly free to move.\n\nThat is your signal to check laterally. Rf5+ drives the king away before it can find shelter. It is the only drawing move.\n\nthe only drawing move. no pressure.\n\nPlay Rf5+.",
-      "5": "The king advanced again, so repeat the loop: another side check before it reaches a7.\n\nPlay Rf6+.",
-      "7": "White’s king reached b7, one move from freeing its rook. Change ranks and check before it can settle.\n\ncheck, check, check. the rook’s whole personality is checks now.\n\nPlay Rf7+.",
-      "9": "The king returned to the sixth rank. Check again; your rook also returns to attacking a6.\n\nPlay Rf6+.",
-      "11": "White’s king has left the pawn to escape the checks. With no immediate threat, keep your king beside the corner and wait.\n\nPlay Kh7.",
-      "13": "White’s king is attacking your rook. Slide along the sixth rank, preserving the sideways attack on a6.\n\nPlay Rb6.",
-      "15": "The pawn reached a7, so the position changes. Side attack first; behind the pawn now.\n\nRa6 freezes White’s rook on a8 because moving it would lose the pawn.\n\npawn on a7, rook goes behind it. the rules change halfway through, obviously.\n\nPlay Ra6.",
-      "17": "White’s king is coming for your rook. Retreat down the a-file, staying behind the pawn and outside the king’s reach.\n\nPlay Ra1."
+      "1": "Welcome to the Vancura and Short-Side Defence. Vancura applies when a rook pawn is on the sixth rank, its rook is trapped in front, and your king is near the far corner.\n\nUse this loop: attack the pawn sideways; when the king approaches, check it laterally; when the king retreats, attack the pawn again.\n\nRf6 attacks a6, chaining White’s rook to a8. Your king stays safely on g7, outside the checking lane. Attack from the side. White’s rook is now stuck babysitting.\n\nPlay Rf6.",
+      "3": "White’s king approached and now protects a6, so White’s rook is nearly free to move.\n\nThat is your signal to check laterally. Rf5+ drives the king away before it can find shelter. It is the only drawing move. Only drawing move. Check from the side before he finds shelter.\n\nPlay Rf5+.",
+      "5": "The king advanced again, so repeat the loop: another side check before it reaches a7. Same loop. Check again.\n\nPlay Rf6+.",
+      "7": "White’s king reached b7, one move from freeing its rook. Change ranks and check before it can settle. He’s one move from freeing the rook. Switch ranks and check. Lock in.\n\nPlay Rf7+.",
+      "9": "The king returned to the sixth rank. Check again; your rook also returns to attacking a6. Check, and you’re hitting a6 again.\n\nPlay Rf6+.",
+      "11": "White’s king has left the pawn to escape the checks. With no immediate threat, keep your king beside the corner and wait. He gave up on the pawn. Just wait.\n\nPlay Kh7.",
+      "13": "White’s king is attacking your rook. Slide along the sixth rank, preserving the sideways attack on a6. He attacks your rook. Slide along the sixth.\n\nPlay Rb6.",
+      "15": "The pawn reached a7, so the position changes. Side attack first; behind the pawn now.\n\nRa6 freezes White’s rook on a8 because moving it would lose the pawn. Pawn on a7: now get behind it.\n\nPlay Ra6.",
+      "17": "White’s king is coming for your rook. Retreat down the a-file, staying behind the pawn and outside the king’s reach. Retreat down the a-file, out of his reach.\n\nPlay Ra1."
     },
-    "completion": "Drawn. Remember the decision tree:\n\nPawn on a6: attack from the side. King approaches: check laterally. King attacks your rook: slide along the sixth. Pawn reaches a7: get behind it.\n\nKeep your king on g7 or h7 throughout.\n\nsideways, check, slide, get behind. memorise it once, draw forever."
+    "completion": "Drawn. Remember the decision tree. Pawn on a6: attack from the side. King approaches: check laterally. King attacks your rook: slide along the sixth. Pawn reaches a7: get behind it.\n\nKeep your king on g7 or h7 throughout. Follow that and White is NOT winning this. Standing on business."
   },
   "vancura-2": {
     "steps": {
-      "1": "Same position.\n\nMost rook endings follow one rule: put your rook behind the passed pawn.\n\nTest that rule here, so you see why the Vancura is needed.\n\nrook behind the passed pawn. the one rule everybody knows. watch it fail.\n\nPlay Ra1.",
-      "3": "White’s king walks up to its pawn.\n\nYour rook can only check it from behind now.\n\nPlay Rb1+.",
-      "5": "The king simply stepped onto the a-file.\n\nCheck again.\n\nPlay Ra1+.",
-      "7": "The king keeps coming, one step closer to a7 each time.\n\nthe king gets closer and your checks get worse.\n\nPlay Rb1+."
+      "1": "Same position.\n\nMost rook endings follow one rule: put your rook behind the passed pawn.\n\nTest that rule here, so you see why the Vancura is needed. Rook behind the passed pawn. The famous rule. Let’s test it 💀\n\nPlay Ra1.",
+      "3": "White’s king walks up to its pawn.\n\nYour rook can only check it from behind now. You can only check from behind now.\n\nPlay Rb1+.",
+      "5": "The king simply stepped onto the a-file.\n\nCheck again. He just stepped onto the a-file.\n\nPlay Ra1+.",
+      "7": "The king keeps coming, one step closer to a7 each time. One step closer each time. It’s giving L.\n\nPlay Rb1+."
     },
-    "completion": "White’s king has hidden on a7, in front of its own pawn, where checks from behind cannot reach it.\n\nNext White’s rook gets out of the way, and the pawn marches on: White wins.\n\nAgainst a rook’s pawn, your rook goes beside the pawn, not behind it.\n\nfollowed the textbook rule. lost anyway. stop donating half-points."
+    "completion": "White’s king has hidden on a7, in front of its own pawn, where checks from behind cannot reach it.\n\nNext White’s rook gets out of the way, and the pawn marches on: White wins.\n\nAgainst a rook’s pawn, your rook goes beside the pawn, not behind it. Bro got humbled by his own textbook."
   },
   "vancura-3": {
     "steps": {
-      "1": "This is the Vancura transition: once the pawn reaches a7, stop attacking sideways and put the rook behind it.\n\nWhite’s rook is stuck on a8; if it moves, your rook takes the pawn.\n\nYour king must remain on g7 or h7. From there it guards the h-file entry squares and stops White’s rook escaping with tempo.\n\nyour king stays on g7 or h7. one job, two squares.\n\nPlay Kh7.",
-      "3": "White’s king reached b7 to guard the pawn and free its rook.\n\nCheck from behind before the king settles. This is the only drawing move.\n\nthe only drawing move, again. this ending loves saying that.\n\nPlay Rb1+.",
-      "5": "The check drove the king off the b-file. Return behind the pawn immediately.\n\nback behind the pawn. home sweet home.\n\nPlay Ra1."
+      "1": "This is the Vancura transition: once the pawn reaches a7, stop attacking sideways and put the rook behind it.\n\nWhite’s rook is stuck on a8; if it moves, your rook takes the pawn.\n\nYour king must remain on g7 or h7. From there it guards the h-file entry squares and stops White’s rook escaping with tempo. King stays on g7 or h7. Don’t wander.\n\nPlay Kh7.",
+      "3": "White’s king reached b7 to guard the pawn and free its rook.\n\nCheck from behind before the king settles. This is the only drawing move. Only drawing move. Check before he settles.\n\nPlay Rb1+.",
+      "5": "The check drove the king off the b-file. Return behind the pawn immediately. Back behind the pawn.\n\nPlay Ra1."
     },
-    "completion": "A draw.\n\nThe new loop is: king approaches b7, check from behind; king leaves, return behind a7.\n\nYour king never leaves g7 and h7 because it must guard against the rook skewer.\n\ncheck, go back, check, go back. 40 moves of this just to get half a point."
+    "completion": "A draw.\n\nThe new loop is: king approaches b7, check from behind; king leaves, return behind a7.\n\nYour king never leaves g7 and h7 because it must guard against the rook skewer. Easy loop. King stays home."
   },
   "vancura-4": {
     "steps": {
-      "1": "Same position.\n\nTest the natural move: bring your king towards the centre.\n\nking to the centre. very natural. very wrong.\n\nPlay Kf7.",
-      "3": "White’s rook left a8, because your king no longer guards h8.\n\nThe pawn is about to queen, so you have to take it.\n\nyou have to take the pawn. it’s still bad.\n\nPlay Rxa7.",
-      "5": "White’s rook checks along the seventh rank, and your rook on a7 is behind your king.\n\nPlay Ke6."
+      "1": "Same position.\n\nTest the natural move: bring your king towards the centre. Natural centralising move. Watch.\n\nPlay Kf7.",
+      "3": "White’s rook left a8, because your king no longer guards h8.\n\nThe pawn is about to queen, so you have to take it. The pawn is about to queen. You have to take it.\n\nPlay Rxa7.",
+      "5": "White’s rook checks along the seventh rank, and your rook on a7 is behind your king. Skewer. It’s actually over 💀\n\nPlay Ke6."
     },
-    "completion": "White wins your rook: that was a skewer.\n\nOn f7 your king left h8 and h7 to White’s rook.\n\nWith the pawn on the seventh rank, keep your king on g7 or h7.\n\nyou’re telling me walking ONE square loses?? g7 to f7, and the skewer was waiting."
+    "completion": "White wins your rook: that was a skewer.\n\nOn f7 your king left h8 and h7 to White’s rook.\n\nWith the pawn on the seventh rank, keep your king on g7 or h7. Skewered. Generational L."
   },
   "vancura-5": {
     "steps": {
-      "1": "This is not Vancura: the pawn is an f-pawn, not a rook pawn. Use the general short-side defence instead.\n\nThe pawn divides the board. Here g- and h-files are the short side; a- through e-files are the long side.\n\nPut the king on the short side and leave the long side for your rook. The rook needs distance for lateral checks—ideally three files from the pawn.\n\nf-pawn, not a rook pawn. different ending, different rules. sorry.\n\nPlay Kg7.",
-      "3": "White’s rook checks. Stay on the short side and remain close to f8, the promotion square.\n\nPlay Kg8.",
-      "5": "White’s king reached f6. Now use the long side you kept clear.\n\nRc6+ checks from three files away. If the king chases your rook, it must abandon the pawn.\n\nchecking from three files away. distance is a defence.\n\nPlay Rc6+.",
-      "7": "The king stepped toward your rook, but that leaves the pawn behind. Keep checking from the long side.\n\nPlay Rc5+.",
-      "9": "The checks forced White’s king away from the pawn. That is the whole purpose of checking distance.\n\nNow the pawn is unprotected.\n\nthe king chased your rook and forgot about the pawn. classic.\n\nPlay Rxf5."
+      "1": "This is not Vancura: the pawn is an f-pawn, not a rook pawn. Use the general short-side defence instead.\n\nThe pawn divides the board. Here g- and h-files are the short side; a- through e-files are the long side.\n\nPut the king on the short side and leave the long side for your rook. The rook needs distance for lateral checks—ideally three files from the pawn. King to the short side, rook gets the long side. Lock in.\n\nPlay Kg7.",
+      "3": "White’s rook checks. Stay on the short side and remain close to f8, the promotion square. Stay near f8.\n\nPlay Kg8.",
+      "5": "White’s king reached f6. Now use the long side you kept clear.\n\nRc6+ checks from three files away. If the king chases your rook, it must abandon the pawn. Check from distance. Chase the rook and you drop the pawn.\n\nPlay Rc6+.",
+      "7": "The king stepped toward your rook, but that leaves the pawn behind. Keep checking from the long side. He stepped away from the pawn. Keep checking.\n\nPlay Rc5+.",
+      "9": "The checks forced White’s king away from the pawn. That is the whole purpose of checking distance.\n\nNow the pawn is unprotected. Free pawn. Bro got baited.\n\nPlay Rxf5."
     },
-    "completion": "A draw: the pawn is gone.\n\nKing short, rook long, check from a distance. If the attacking king chases the rook, take the abandoned pawn.\n\nking short, rook long. it fits on a post-it."
+    "completion": "A draw: the pawn is gone.\n\nKing short, rook long, check from a distance. If the attacking king chases the rook, take the abandoned pawn. He chased the rook and lost the pawn. Bro got baited."
   },
   "vancura-6": {
     "steps": {
-      "1": "Same position.\n\nTest the common mistake: putting the king on the long side, where your rook needs checking space.\n\nking to the long side. it’s called the common mistake for a reason.\n\nPlay Ke8.",
-      "3": "White’s king came to f6, next to its pawn.\n\nAttack the pawn.\n\nPlay Rc5.",
-      "5": "White’s rook checks, and your king is pushed further from the pawn.\n\nPlay Kd7.",
-      "7": "White’s king has reached g6, guarding the pawn.\n\nYour king occupied the long side, so the rook never had enough lateral checking distance.\n\nTry checking from behind instead.\n\nno checking room, because your own king is standing in it.\n\nPlay Rc1.",
-      "9": "The pawn has advanced to f6.\n\nCheck.\n\nPlay Rg1+."
+      "1": "Same position.\n\nTest the common mistake: putting the king on the long side, where your rook needs checking space. King to the long side. The classic mistake. Test it.\n\nPlay Ke8.",
+      "3": "White’s king came to f6, next to its pawn.\n\nAttack the pawn. Attack the pawn.\n\nPlay Rc5.",
+      "5": "White’s rook checks, and your king is pushed further from the pawn. Pushed further away. Uh oh.\n\nPlay Kd7.",
+      "7": "White’s king has reached g6, guarding the pawn.\n\nYour king occupied the long side, so the rook never had enough lateral checking distance.\n\nTry checking from behind instead. No room for side checks. Try from behind.\n\nPlay Rc1.",
+      "9": "The pawn has advanced to f6.\n\nCheck. Check... but he has shelter.\n\nPlay Rg1+."
     },
-    "completion": "White’s king shelters on f7, next to its pawn, and the checks have run out.\n\nYour king stood on the long side, exactly where your rook needed room.\n\nWhite wins.\n\nAgainst a pawn in the middle of the board, your king goes to the short side.\n\nyour king parked in your rook’s space, and white’s king got a roof on f7."
+    "completion": "White’s king shelters on f7, next to its pawn, and the checks have run out.\n\nYour king stood on the long side, exactly where your rook needed room.\n\nWhite wins.\n\nAgainst a pawn in the middle of the board, your king goes to the short side. Bro blocked his own rook 💀"
   },
   "vancura-7": {
     "steps": {
-      "1": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nCheck the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.\n\nAttack the pawn from the side, as Gracs did.\n\nreal game, and the position ticks every box on the checklist.\n\nPlay Rf6.",
-      "3": "White’s king came to e5 to attack your rook.\n\nFollow the checklist: slide along the sixth rank, away from the king, while preserving the sideways attack on a6.\n\nslide along the sixth, away from the king. textbook.\n\nPlay Rb6."
+      "1": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nCheck the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.\n\nAttack the pawn from the side, as Gracs did. Rook pawn on a6, rook in front, king safe. Vancura time.\n\nPlay Rf6.",
+      "3": "White’s king came to e5 to attack your rook.\n\nFollow the checklist: slide along the sixth rank, away from the king, while preserving the sideways attack on a6. Slide along the sixth, keep hitting a6.\n\nPlay Rb6."
     },
-    "completion": "The game was drawn here.\n\nThe position matched the checklist, so the defence was findable: side attack, safe king, lateral checking distance.\n\nboth players had already gone wrong once. then gracs found the defence. very human."
+    "completion": "The game was drawn here.\n\nThe position matched the checklist, so the defence was findable: side attack, safe king, lateral checking distance. Plot armour activated."
   },
   "qvr-1": {
     "steps": {
-      "1": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nBlack’s king and rook protect each other, so your job is to split them up.\n\nThe tool for that is the Philidor position: Black’s king on b8, its rook right in front on b7, your king on c6 and your queen on a5.\n\nFirst you have to get there.\n\nBlack’s rook has wandered off to b3, so start by pushing the king back towards the corner with a check.\n\na win that even strong players fail to find. no pressure.\n\nPlay Qe5+.",
-      "3": "Black’s king went to a7.\n\nCheck again from c5, so it stays in the corner.\n\nPlay Qc5+.",
-      "5": "Black’s king went back to b8.\n\nNow bring your king to its Philidor square, c6.\n\nFrom there it guards b7 and c7, right in front of Black’s king.\n\nPlay Kc6.",
-      "7": "Black’s rook came home to b7, to shield its king.\n\nPut your queen on a5, the last Philidor square.\n\nThat is the Philidor position, and it is Black’s move.\n\nWhatever Black plays now, the king and rook come apart.\n\nblack to move, and every legal move makes it worse.\n\nPlay Qa5.",
-      "9": "Black chose the toughest defence: the rook ran as far from your king as it could.\n\nNow the rook is no longer next to its king.\n\nCheck the king from new angles until one check also attacks the rook.\n\nPlay Qe5+.",
-      "11": "Black’s king went to a7.\n\nCheck from d4.\n\nPlay Qd4+.",
-      "13": "Black’s king went back to a8.\n\nCheck along the back rank.\n\nPlay Qh8+.",
-      "15": "Black’s king went to a7.\n\nCheck from h7: the queen also attacks the rook on b1, along the diagonal.\n\nBlack has to answer the check, so the rook cannot get away.\n\na check that also hits the rook. the rook doesn’t get a say.\n\nPlay Qh7+.",
-      "17": "Black’s king moved, and the rook is yours.\n\nPlay Qxb1."
+      "1": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nBlack’s king and rook protect each other, so your job is to split them up.\n\nThe tool for that is the Philidor position: Black’s king on b8, its rook right in front on b7, your king on c6 and your queen on a5.\n\nFirst you have to get there.\n\nBlack’s rook has wandered off to b3, so start by pushing the king back towards the corner with a check. His rook went wandering. Check and push the king back.\n\nPlay Qe5+.",
+      "3": "Black’s king went to a7.\n\nCheck again from c5, so it stays in the corner. Keep him in the corner.\n\nPlay Qc5+.",
+      "5": "Black’s king went back to b8.\n\nNow bring your king to its Philidor square, c6.\n\nFrom there it guards b7 and c7, right in front of Black’s king. King to c6, the Philidor square.\n\nPlay Kc6.",
+      "7": "Black’s rook came home to b7, to shield its king.\n\nPut your queen on a5, the last Philidor square.\n\nThat is the Philidor position, and it is Black’s move.\n\nWhatever Black plays now, the king and rook come apart. Philidor position, Black to move. Whatever he does, his king and rook get split up.\n\nPlay Qa5.",
+      "9": "Black chose the toughest defence: the rook ran as far from your king as it could.\n\nNow the rook is no longer next to its king.\n\nCheck the king from new angles until one check also attacks the rook. The rook ran as far away as it could. Start checking.\n\nPlay Qe5+.",
+      "11": "Black’s king went to a7.\n\nCheck from d4. Check from d4.\n\nPlay Qd4+.",
+      "13": "Black’s king went back to a8.\n\nCheck along the back rank. Back rank check.\n\nPlay Qh8+.",
+      "15": "Black’s king went to a7.\n\nCheck from h7: the queen also attacks the rook on b1, along the diagonal.\n\nBlack has to answer the check, so the rook cannot get away. Check and attack the rook at once. Bro is cooked.\n\nPlay Qh7+.",
+      "17": "Black’s king moved, and the rook is yours. Free rook. Massive W.\n\nPlay Qxb1."
     },
-    "completion": "You won the rook.\n\nReach the Philidor position with Black to move, and the rook has to leave its king.\n\nThen check from new angles until one check also attacks the rook.\n\nNext: what if you reach the Philidor position and it is your move?\n\nsplit them up, then check until one check is a fork. sounds easy. it is not."
+    "completion": "You won the rook.\n\nReach the Philidor position with Black to move, and the rook has to leave its king.\n\nThen check from new angles until one check also attacks the rook.\n\nNext: what if you reach the Philidor position and it is your move? The rook got fanum taxed 💀"
   },
   "qvr-2": {
     "steps": {
-      "1": "This is the same Philidor position, but now it is your move. The clean technique is to lose one tempo safely, without breaking the box or lining your king and queen up for a rook check.\n\nUse a queen triangle: three queen moves that force the king out and back while your queen returns to a5. The pieces finish on the same squares, but Black will be the side to move.\n\nBegin the triangle with a check.\n\nsame position, wrong person to move. annoying.\n\nPlay Qe5+.",
-      "3": "The first check forced the king from b8 to a8.\n\nNow switch diagonals with Qa1+. This forces the king back to b8 while the rook stays beside it.\n\nPlay Qa1+.",
-      "5": "The king returned to b8. Complete the triangle by returning the queen to a5.\n\nCompare the board with the start: every piece is on the same square, but now it is Black’s turn. That single tempo is the whole purpose of the triangle.\n\nevery piece on the same square. only the turn changed. that’s the whole trick.\n\nPlay Qa5."
+      "1": "This is the same Philidor position, but now it is your move. The clean technique is to lose one tempo safely, without breaking the box or lining your king and queen up for a rook check.\n\nUse a queen triangle: three queen moves that force the king out and back while your queen returns to a5. The pieces finish on the same squares, but Black will be the side to move.\n\nBegin the triangle with a check. Your move, but you want it to be his. Triangle time.\n\nPlay Qe5+.",
+      "3": "The first check forced the king from b8 to a8.\n\nNow switch diagonals with Qa1+. This forces the king back to b8 while the rook stays beside it. Switch diagonals. King goes back to b8.\n\nPlay Qa1+.",
+      "5": "The king returned to b8. Complete the triangle by returning the queen to a5.\n\nCompare the board with the start: every piece is on the same square, but now it is Black’s turn. That single tempo is the whole purpose of the triangle. Same position, but it’s his move now. Lowkey genius.\n\nPlay Qa5."
     },
-    "completion": "The triangle worked: Black had to move the rook away from its king.\n\nRemember why—not because Qe5+, Qa1+, and Qa5 are magic squares, but because the checks return to the same setup after spending one tempo.\n\nNow repeat the entire method on the other side of the board.\n\nthree queen moves just to pass the turn. chess is the art of wasting time correctly."
+    "completion": "The triangle worked: Black had to move the rook away from its king.\n\nRemember why—not because Qe5+, Qa1+, and Qa5 are magic squares, but because the checks return to the same setup after spending one tempo.\n\nNow repeat the entire method on the other side of the board. Same squares, different turn. Lowkey genius."
   },
   "qvr-3": {
     "steps": {
-      "1": "Now transfer the method to the other side of the board. The target is mirrored: your king on f6 boxes in the king, and the rook on g7 is sheltering beside it.\n\nIt is your move, so use the same three-move triangle to return the queen to h5 with Black to move.\n\nStart by forcing the king into the corner.\n\nthe same thing, mirrored. your brain will still refuse.\n\nPlay Qd5+.",
-      "3": "The king is on h8. Use the second leg of the triangle, checking from h1 to force it back.\n\nPlay Qh1+.",
-      "5": "Return to h5. The original position is restored, but now Black must move—the triangle has spent exactly one tempo.\n\nPlay Qh5.",
-      "7": "The rook had to abandon its king and ran to g1. Stop thinking about the Philidor setup now; the new goal is a checking double attack.\n\nthe rook has left the building.\n\nPlay Qd5+.",
-      "9": "Each check changes the queen’s angle while the king has no time to help its rook. From e4, drive the king back to g8.\n\nPlay Qe4+.",
-      "11": "Check across the eighth rank. This places the queen ready to drop to a7, where it will attack g1.\n\nPlay Qa8+.",
-      "13": "This is the finish to look for: Qa7+ checks the king and attacks the rook on g1 along the diagonal.\n\nBecause Black must answer the check, the rook cannot escape.\n\ncheck plus an attack on the rook. this is the moment.\n\nPlay Qa7+.",
-      "15": "The king moved. Complete the double attack by taking the rook.\n\nPlay Qxg1."
+      "1": "Now transfer the method to the other side of the board. The target is mirrored: your king on f6 boxes in the king, and the rook on g7 is sheltering beside it.\n\nIt is your move, so use the same three-move triangle to return the queen to h5 with Black to move.\n\nStart by forcing the king into the corner. Same idea, mirrored on the kingside.\n\nPlay Qd5+.",
+      "3": "The king is on h8. Use the second leg of the triangle, checking from h1 to force it back. Second leg of the triangle.\n\nPlay Qh1+.",
+      "5": "Return to h5. The original position is restored, but now Black must move—the triangle has spent exactly one tempo. Back on h5. His move now.\n\nPlay Qh5.",
+      "7": "The rook had to abandon its king and ran to g1. Stop thinking about the Philidor setup now; the new goal is a checking double attack. Rook ran away. Now hunt for a double attack.\n\nPlay Qd5+.",
+      "9": "Each check changes the queen’s angle while the king has no time to help its rook. From e4, drive the king back to g8. Change the angle.\n\nPlay Qe4+.",
+      "11": "Check across the eighth rank. This places the queen ready to drop to a7, where it will attack g1. Back rank check. Setting it up.\n\nPlay Qa8+.",
+      "13": "This is the finish to look for: Qa7+ checks the king and attacks the rook on g1 along the diagonal.\n\nBecause Black must answer the check, the rook cannot escape. Check and attack the rook. It’s actually over.\n\nPlay Qa7+.",
+      "15": "The king moved. Complete the double attack by taking the rook. Free rook. We’re so back.\n\nPlay Qxg1."
     },
-    "completion": "You won the rook again.\n\nThe repeatable method is: reach the Philidor setup, use a queen triangle only when you need to lose a tempo, then check from changing angles until a check also attacks the rook.\n\ntwo sides of the board, one method. now you just have to remember it at move 90."
+    "completion": "You won the rook again.\n\nThe repeatable method is: reach the Philidor setup, use a queen triangle only when you need to lose a tempo, then check from changing angles until a check also attacks the rook. Same plan every time. Lock in and it works."
   },
   "qvr-4": {
     "steps": {
-      "1": "A real game: Svidler against Howell, Amsterdam 2010. You are White.\n\nThis is not yet the Philidor position, so do not hunt for the triangle. First improve the king: it must get close enough to box in Black’s king while the queen controls the other escape squares.\n\nBlack’s rook has just checked you. Step toward the target setup.\n\nPlay Ke7.",
-      "3": "The rook returned beside its king on g6. Check from d4 to push the king toward the edge while keeping the queen central.\n\nPlay Qd4+.",
-      "5": "The king reached g8. Qe5 is a quiet restricting move: it covers g7 and helps build the box instead of giving a pointless check.\n\na quiet move in an ending made of checks. bold.\n\nPlay Qe5.",
-      "7": "The rook fled to g1. Check from d5 to keep the king confined while you improve the setup.\n\nPlay Qd5+.",
-      "9": "Check from d3, keeping control without lining the queen up behind your king for a rook check.\n\nPlay Qd3+.",
-      "11": "Now bring the king to f6. The king is essential: from f6 it seals the escape squares that the queen cannot cover alone.\n\nPlay Kf6.",
-      "13": "Black’s rook came back to g7, next to its king.\n\nNow use the triangle from the last example: three queen moves to reach the Philidor position with Black to move.\n\nPlay Qd5+.",
-      "15": "Black’s king went to h7.\n\nCheck along the h-file.\n\nPlay Qh1+.",
-      "17": "Black’s king went back to g8.\n\nNow Qh5: the Philidor position, with Black to move.\n\nblack to move. black does not want to move.\n\nPlay Qh5.",
-      "19": "Zugzwang did its job: the rook left its king and went to a7.\n\nCheck from d5. Howell resigned after this move; play on to see why.\n\nhowell resigned here. the rest is just proof.\n\nPlay Qd5+.",
-      "21": "Black’s king went to h8.\n\nCheck along the h-file again.\n\nPlay Qh1+.",
-      "23": "Black’s king went back to g8.\n\nCheck from g1, on the same diagonal as the rook on a7.\n\nPlay Qg1+.",
-      "25": "Black’s king went to h8.\n\nNothing guards the rook on a7. Take it.\n\nPlay Qxa7."
+      "1": "A real game: Svidler against Howell, Amsterdam 2010. You are White.\n\nThis is not yet the Philidor position, so do not hunt for the triangle. First improve the king: it must get close enough to box in Black’s king while the queen controls the other escape squares.\n\nBlack’s rook has just checked you. Step toward the target setup. He checked you. Step towards the target setup.\n\nPlay Ke7.",
+      "3": "The rook returned beside its king on g6. Check from d4 to push the king toward the edge while keeping the queen central. Push him to the edge.\n\nPlay Qd4+.",
+      "5": "The king reached g8. Qe5 is a quiet restricting move: it covers g7 and helps build the box instead of giving a pointless check. Quiet move, not a pointless check. Svidler is locked in.\n\nPlay Qe5.",
+      "7": "The rook fled to g1. Check from d5 to keep the king confined while you improve the setup. Keep him boxed.\n\nPlay Qd5+.",
+      "9": "Check from d3, keeping control without lining the queen up behind your king for a rook check. Check without lining up for a rook check.\n\nPlay Qd3+.",
+      "11": "Now bring the king to f6. The king is essential: from f6 it seals the escape squares that the queen cannot cover alone. Unc is essential here. f6.\n\nPlay Kf6.",
+      "13": "Black’s rook came back to g7, next to its king.\n\nNow use the triangle from the last example: three queen moves to reach the Philidor position with Black to move. Rook came back. Triangle time.\n\nPlay Qd5+.",
+      "15": "Black’s king went to h7.\n\nCheck along the h-file. Check on the h-file.\n\nPlay Qh1+.",
+      "17": "Black’s king went back to g8.\n\nNow Qh5: the Philidor position, with Black to move. Philidor position, Black to move.\n\nPlay Qh5.",
+      "19": "Zugzwang did its job: the rook left its king and went to a7.\n\nCheck from d5. Howell resigned after this move; play on to see why. Rook had to leave. Howell resigned here.\n\nPlay Qd5+.",
+      "21": "Black’s king went to h8.\n\nCheck along the h-file again. Keep checking.\n\nPlay Qh1+.",
+      "23": "Black’s king went back to g8.\n\nCheck from g1, on the same diagonal as the rook on a7. Same diagonal as the rook.\n\nPlay Qg1+.",
+      "25": "Black’s king went to h8.\n\nNothing guards the rook on a7. Take it. Free rook. Absolute cinema.\n\nPlay Qxa7."
     },
-    "completion": "You won the rook.\n\nHowell resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.\n\nSvidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.\n\ngrandmaster technique turns out to be the same three queen moves you just learned."
+    "completion": "You won the rook.\n\nHowell resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.\n\nSvidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check. Svidler did it by the textbook. Peak technique."
   }
 }
