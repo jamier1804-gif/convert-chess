@@ -10,6 +10,7 @@
 // a result.
 
 import { writeCourseJson } from './output.mjs';
+import { applyFunnyCopy } from './lib/funnyCopy.mjs';
 import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes, verifySceneTails, requireExpectedResults } from './lib/verifyLesson.mjs';
 import { saveTbCache } from './lib/tablebase.mjs';
@@ -44,5 +45,6 @@ const course = {
   lines,
 };
 
+applyFunnyCopy('advanced-pawn-endgames', course);
 writeCourseJson('content/courses/advanced-pawn-endgames.json', course);
 process.stdout.write(`wrote ${lines.length} Advanced Pawn Endgames scenes (${course.learnLineIds.length} course rows)\n`);

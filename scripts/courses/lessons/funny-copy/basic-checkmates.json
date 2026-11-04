@@ -1,0 +1,56 @@
+{
+  "queen-rook-ladder": {
+    "steps": {
+      "1": "Your king can literally stay in bed for this one. Queen and rook are handling the entire checkmate themselves.\n\nThe plan is to keep boxing Black's king in, one file at a time. Your pieces take turns building walls while protecting each other.\n\nStart with Rf2+. It opens up your queen's diagonal AND gives check along the f-file.\n\nPlay Rf2+.",
+      "3": "Black's king ran to d5. Unfortunately for bro, we're about to make his living space even smaller.\n\nQe1 shuts down the e-file and protects our rook at the same time.\n\nQueen's doing two jobs while our king collects unemployment benefits.\n\nPlay Qe1.",
+      "5": "Black retreated to c4.\n\nNow slide your rook to d2. Your queen protects it, and we've just taken away another entire file.\n\nWe're not even chasing bro anymore. We're just deleting parts of the map.\n\nPlay Rd2.",
+      "7": "Black's king went to b3.\n\nQc1 puts your queen on the c-file and keeps the rook on d2 protected.\n\nThat leaves Black stuck on the a- and b-files.\n\nBro's entire kingdom is now a hallway.\n\nPlay Qc1.",
+      "9": "Black went to b4. Yeah, there's not much left to work with here.\n\nRb2+ gives check, with our queen protecting the rook. Black gets pushed all the way onto the a-file.\n\nThis king has been getting evicted from every file on the board 😭\n\nPlay Rb2+.",
+      "11": "And that's wraps.\n\nQa1#. The queen delivers checkmate while the rook covers the b-file.\n\nBro has officially run out of map.\n\nPlay Qa1#."
+    },
+    "completion": "Checkmate. Clean work.\n\nThe queen and rook took turns cutting off files while protecting each other until Black's king had nowhere left to run.\n\nAnd our king contributed absolutely nothing.\n\nGenerational delegation skills."
+  },
+  "two-rook-ladder": {
+    "steps": {
+      "1": "Two rooks can checkmate a king without any help. Apparently teamwork is OP.\n\nThe idea is simple: one rook blocks off a rank while the other moves past it to build the next wall. Just keep climbing the ladder until Black runs out of board.\n\nStart with Ra4 to trap the king above the fourth rank.\n\nPlay Ra4.",
+      "3": "Black ran to f6, thinking distance was gonna save him.\n\nCute.\n\nRb5 brings our second rook up to the fifth rank and takes away another chunk of the board.\n\nNotice how we're not actually chasing the king? We're just making everywhere else illegal.\n\nPlay Rb5.",
+      "5": "Black moves to e6.\n\nNow Ra6+ brings our first rook past the second, giving check and pushing the king even further back.\n\nOne rook builds a wall, the other leapfrogs it.\n\nBro's getting speedrun to the edge of the board.\n\nPlay Ra6+.",
+      "7": "Black's king moved to d7, towards our rooks.\n\nBold strategy from someone with absolutely zero winning chances.\n\nRb7+ pushes up to the seventh rank, leaving Black trapped on the back rank.\n\nBro has one row left. ONE.\n\nPlay Rb7+.",
+      "9": "Okay, slight problem.\n\nBlack's king moved to c8 and is now attacking our rook on b7.\n\nWe are NOT donating a rook for content 💀\n\nPlay Raa7 to bring the other rook alongside it. Now they protect each other and Black can't just take one.\n\nPlay Raa7.",
+      "11": "Black retreats to d8.\n\nRa8#. Our rear rook delivers checkmate while the other covers the seventh rank.\n\nTwo rooks. One ladder. Zero survivors.\n\nPlay Ra8#."
+    },
+    "completion": "GG. Ladder mate completed.\n\nThe rooks took turns moving past each other, cutting off ranks until Black's king had nowhere left to go.\n\nJust remember, if the enemy king starts attacking one of your rooks, protect it or move it safely away before continuing.\n\nWe are building a ladder, not running a charity for free rooks."
+  },
+  "queen-shrink-the-box": {
+    "steps": {
+      "1": "Alright, first we need to put Black's king in a box.\n\nMove your queen a knight's move away from him. Her diagonals and files will start cutting off his escape routes.\n\nWe're basically putting bro in a Minecraft world border and slowly shrinking it.\n\nPlay Qe4.",
+      "3": "Black moved, so we're copying his homework.\n\nKeep your queen a knight's move away and follow him with Qd5. The box gets smaller, and he still can't touch your queen.\n\nBro's getting chased by a queen that's not even chasing him 😭\n\nPlay Qd5.",
+      "5": "Qd7 leaves Black with just two squares to shuffle between.\n\nNow here's the important part: DO NOT TOUCH YOUR QUEEN AGAIN.\n\nI'm so serious. One more squeeze and you might stalemate him.\n\nWe've done all this work. We're NOT throwing the win for content 💀\n\nPlay Qd7.",
+      "7": "Alright, queen's finished her shift. Black is trapped, and there's nothing else she needs to do right now.\n\nUnfortunately, our king has been on holiday this entire game.\n\nTime to get bro out of bed. Start walking him over with Ka2.\n\nPlay Ka2.",
+      "9": "Yep. Still walking.\n\nKeep the queen exactly where she is. Black can only move between a8 and b8, so he's not going anywhere.\n\nMeanwhile, our king has apparently decided to commute to work on foot.\n\nPlay Ka3.",
+      "11": "Ka4. Another square closer.\n\nThe queen's been holding Black hostage this whole time while our king takes the scenic route across the board.\n\nGenuinely incredible work ethic from this guy.\n\nPlay Ka4.",
+      "13": "Keep moving. Ka5 gets our king closer while the queen keeps Black trapped.\n\nAnd no, we don't need to start randomly checking him.\n\nBro has TWO legal squares. He's not exactly escaping to another country 😭\n\nPlay Ka5.",
+      "15": "FINALLY. OUR KING HAS ARRIVED.\n\nKb6 puts him in position to protect b7, which is exactly where our queen needs to go for checkmate.\n\nAfter travelling across half the board, unc is finally contributing to society.\n\nPlay Kb6.",
+      "17": "Qb7#.\n\nOur king protects the queen, every escape square is covered, and Black has officially run out of options.\n\nBro spent the entire game trapped in a two-square apartment just to get jumped by the whole family 💀\n\nPlay Qb7#."
+    },
+    "completion": "GG. That's queen checkmate.\n\nThe strategy is simple: trap their king with your queen, shrink the box until they have barely any space left, then STOP moving the queen before you accidentally stalemate.\n\nBring your king over to protect the mating square and finish the job.\n\nQueen did 99% of the work. King showed up for the group project presentation and took half the credit."
+  },
+  "rook-build-the-barrier": {
+    "steps": {
+      "1": "Alright, we're doing queen mate again, except our rook is slightly less talented and needs supervision.\n\nSlide it to e5. The fifth rank stays blocked, so Black's king can't cross back down.\n\nWe've officially put bro in a restricted area.\n\nPlay Re5.",
+      "3": "Now you might wanna push the rook forward and make the box smaller.\n\nYeah, don't. Not yet.\n\nJust slide to d5 and keep the wall intact. This is a waiting move, so Black has to make the next move.\n\nSometimes the best strategy is literally making it someone else's problem.\n\nPlay Rd5.",
+      "5": "Our rook's doing a decent job holding Black back, but it can't do everything alone.\n\nWe need our king to get involved before we can safely push the wall forward.\n\nKd4 brings him closer.\n\nUnc's been spectating the entire game. Time to actually contribute.\n\nPlay Kd4.",
+      "7": "Keep bringing our king closer with Kc4.\n\nThe rook's still blocking the fifth rank, so Black can't sneak past while we move up.\n\nWe're basically approaching bro very slowly and making it his problem.\n\nPlay Kc4.",
+      "9": "Okay, now we're getting somewhere.\n\nKc5 takes the opposition. Our king controls the squares Black wants to use, forcing him to back off.\n\nTwo kings staring each other down until one has to leave.\n\nActual playground behaviour.\n\nPlay Kc5.",
+      "11": "NOW we can move the rook forward.\n\nRd6 shifts the wall to the sixth rank, trapping Black on the last two ranks.\n\nBro just lost half his remaining map privileges.\n\nPlay Rd6.",
+      "13": "Black retreated, so we're following him with Kd5.\n\nKeep our king close enough to support the rook when we push the wall again.\n\nThe rook's doing crowd control while our king follows behind like security.\n\nPlay Kd5.",
+      "15": "Rd7. Another rank gone.\n\nBlack's now trapped on the back rank, and there's literally an entire rook preventing him from coming back down.\n\nWe're not even playing chess anymore. We're slowly uninstalling his available squares.\n\nPlay Rd7.",
+      "17": "Bring our king up to c6.\n\nThe rook's holding the seventh rank, and our king helps stop Black from sneaking back towards the centre.\n\nBro's trying to find an exit and we've got two employees stationed at every door.\n\nPlay Kc6.",
+      "19": "Slide the rook sideways to c7, keeping the wall intact.\n\nThis forces Black further towards the corner without giving him a chance to escape.\n\nAt this point we're just rearranging the furniture in bro's prison cell.\n\nPlay Rc7.",
+      "21": "Kb6 takes the opposition near the corner.\n\nOur king now controls a7, b7 and c7, taking away the squares Black would love to escape through.\n\nImagine being a literal king and getting told where you're allowed to stand.\n\nNegative aura.\n\nPlay Kb6.",
+      "23": "Now here's the funny part.\n\nOur king's covering the important escape squares, so we actually move the rook BACK to c6.\n\nWhy? It's a waiting move. Black has to move, and the only way left is into the corner.\n\nWe just gave bro the illusion of free will 💀\n\nPlay Rc6.",
+      "25": "And that's checkmate.\n\nRc8#. The rook closes off the back rank while our king covers the remaining escape squares.\n\nAfter all that shuffling, Black's king has officially been cornered.\n\nBro got chased across the entire board by a castle and an unemployed pensioner.\n\nPlay Rc8#."
+    },
+    "completion": "GG. Rook checkmate secured.\n\nThe rook builds a wall, your king comes over to help, and together they keep shrinking the box until Black has nowhere left to go.\n\nThe trick is knowing when to push the rook forward and when to make a waiting move so Black has to give ground.\n\nAnd remember, don't let their king eat your rook. We did not spend 40 moves on this endgame just to donate the only piece that can deliver mate.\n\nUnc and his emotional support castle actually cooked. 💀"
+  }
+}

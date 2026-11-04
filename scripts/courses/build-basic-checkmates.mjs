@@ -9,6 +9,7 @@
 import { Chess } from 'chess.js';
 import { setTablebaseBackend, tablebase, quitTablebase, saveTbCache } from './lib/tablebase.mjs';
 import { buildCourseJson, writeCourseJson, writeCourseReviewReport } from './output.mjs';
+import { applyFunnyCopy } from './lib/funnyCopy.mjs';
 
 setTablebaseBackend('local');
 
@@ -332,6 +333,7 @@ async function main() {
     description: 'The full mating methods: build and shrink the box, bring your king, dodge stalemate, finish on the edge. Being a whole queen up with no mate is not the vibe.',
     lines: shipped.map((report) => report.line),
   });
+  applyFunnyCopy('basic-checkmates', course);
   writeCourseJson('content/courses/basic-checkmates.json', course);
   writeCourseReviewReport('scripts/courses/reports/basic-checkmates-review.md', {
     title: 'Basic Checkmating Techniques',

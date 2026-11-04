@@ -516,9 +516,9 @@
       "planCheckpoints": [],
       "completionText": "Well done! Our pawn can easily promote.\n\nWith White to move, Black could hold the draw. With Black to move, Black had to give way, our king reached the sixth rank in front of the pawn, and the pawn walked through.\n\nNow you know how crucial the opposition is in endgames.",
       "funnyCoachText": {
-        "2": "Same kings. Same pawn. Literally the same position.\n\nBut this time BLACK has to move first.\n\nAnd somehow that changes the entire ending from a draw to a win.\n\nBlack stepped to e7, so we head the opposite way with Kg6.\n\nBro blinked first in the world's most expensive staring contest.\n\nPlay Kg6.",
-        "4": "Black takes the opposition on e6.\n\nExcept there's a slight problem for him.\n\nOUR KING IS ALREADY ON THE SIXTH RANK.\n\nWe've made it in front of the pawn, so now f5+ comes with check and keeps our winning position.\n\nBro won the staring contest AFTER we'd already walked past him.\n\nBit late for that, mate.\n\nPlay f5+.",
-        "6": "Black got sent back to e7 by that check.\n\nNow play Kg7.\n\nOur king protects f6, f7 AND f8. Every square the pawn needs on its journey to promotion.\n\nWe're basically rolling out a red carpet for this little guy.\n\nVIP access straight to the eighth rank.\n\nPlay Kg7."
+        "2": "Same kings, same pawn, but Black has to move first this time. That tiny turn-order switch changes the result: Black must give up the opposition, so we can win.\n\nBlack goes to e7, so our king heads the other way to g6. Opposition is basically king chess chicken, and Black blinked first. 💀\n\nPlay Kg6.",
+        "4": "Black takes the opposition on e6, but our king already reached the sixth rank in front of the pawn. So f5 comes with check and keeps the win.\n\nThe pawn has entered its ‘main character’ era. Play f5+.",
+        "6": "The check sends Black’s king back to e7. Kg7 protects f6, f7, and f8: every square the pawn needs to promote.\n\nOur king has finally clocked in. Play Kg7."
       },
       "funnyCompletionText": "GG. Our pawn has a clear path to promotion.\n\nRemember the previous example where we did all that walking just to stalemate?\n\nSame position, but Black moved first this time. He had to give way, our king reached the sixth rank, and suddenly we're winning.\n\nThat's opposition.\n\nSometimes the difference between winning and drawing is literally whose turn it is.\n\nChess is such an unserious game.\n\n---\n\n# Distant Opposition",
       "sequenceId": "opposition-white-to-move",
@@ -5755,7 +5755,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "OH NAH. WE'RE COOKED. 💀💀\n\nWhite promotes on c8 WITH CHECK!\n\nWhy? Because our king on f5 is sitting directly on the new queen's diagonal.\n\nWe have to answer the check instead of promoting our own pawn.\n\nBro literally walked INTO the queen's line of fire. 😭\n\n**Lesson: don't just count who promotes first. Check whether that promotion comes with CHECK!**"
+      "funnyCompletionText": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check. Bro parked there like it was a free parking spot 💀"
     },
     {
       "id": "pawn-race-3",

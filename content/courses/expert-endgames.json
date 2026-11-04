@@ -68,7 +68,7 @@
             "f6e6": "Ke6 is a good move: it keeps the win.\n\nThis example tests Bf7, so play that and see what goes wrong. Play Bf7.",
             "f6e7": "Ke7 is a good move: it keeps the win.\n\nThis example tests Bf7, so play that and see what goes wrong. Play Bf7."
           },
-          "funnyCoachText": "Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.\n\nThese examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check the king there.\n\nTry the apparent finishing move and see the danger.\n\nPlay Bf7.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.\n\nThese examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check the king there.\n\nTry the apparent finishing move and see the danger. Looks like the finishing move. It’s a trap 💀\n\nPlay Bf7."
         }
       ],
       "planCheckpoints": [],
@@ -79,7 +79,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, but it is not in check.\n\nIn the wrong corner your bishop cannot deliver the final check.\n\nThe rule is simple: match the corner to the bishop. With this light-squared bishop, aim for a8 or h1.\n\nThis is a coordinated escort, not a random-check spam session."
+      "funnyCompletionText": "Stalemate: a draw.\n\nBlack’s king has no legal move, but it is not in check.\n\nIn the wrong corner your bishop cannot deliver the final check.\n\nThe rule is simple: match the corner to the bishop. With this light-squared bishop, aim for a8 or h1. Wrong corner, zero aura. Don’t crash out like this."
     },
     {
       "id": "bn-mate-2",
@@ -135,7 +135,7 @@
             ],
             "note": "Yellow is a8, the light corner where the mate will happen."
           },
-          "funnyCoachText": "Learn the finish before the long drive. Black’s king is beside a8, a light corner your bishop controls.\n\nThe final pattern has four jobs: your king seals the nearby squares, your knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate.\n\nStart by bringing your king close enough to build that net.\n\nPlay Kc6.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Learn the finish before the long drive. Black’s king is beside a8, a light corner your bishop controls.\n\nThe final pattern has four jobs: your king seals the nearby squares, your knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate.\n\nStart by bringing your king close enough to build that net. King first. Build the cage.\n\nPlay Kc6."
         },
         {
           "ply": 2,
@@ -181,7 +181,7 @@
             ],
             "note": "Blue is your bishop, which the knight will protect from c5."
           },
-          "funnyCoachText": "Black’s king went to a7, and it attacks your bishop on a6.\n\nDo not rush checks. First make the net safe: from c5 the knight protects the bishop on a6.\n\nPlay Nc5.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "Black’s king went to a7, and it attacks your bishop on a6.\n\nDo not rush checks. First make the net safe: from c5 the knight protects the bishop on a6. Don’t rush checks. Protect the bishop first.\n\nPlay Nc5."
         },
         {
           "ply": 4,
@@ -241,7 +241,7 @@
             ],
             "note": "Blue shows the squares your king takes away."
           },
-          "funnyCoachText": "Black’s king is back in the corner.\n\nNow the king does the heavy work. Kb6 controls a7 and b7, leaving Black only b8.\n\nPlay Kb6.\n\nThe king’s corner reservation is being moved to the correct colour."
+          "funnyCoachText": "Black’s king is back in the corner.\n\nNow the king does the heavy work. Kb6 controls a7 and b7, leaving Black only b8. Unc does the heavy lifting. Only b8 left.\n\nPlay Kb6."
         },
         {
           "ply": 6,
@@ -292,7 +292,7 @@
             ],
             "note": "Blue is b8, which the knight covers from d7."
           },
-          "funnyCoachText": "Black’s king went to b8.\n\nThis is the fixed finish: the knight gives the penultimate check and covers b8, forcing the king into a8.\n\nPlay Nd7+.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Black’s king went to b8.\n\nThis is the fixed finish: the knight gives the penultimate check and covers b8, forcing the king into a8. Second-to-last check. He has to go to a8.\n\nPlay Nd7+."
         },
         {
           "ply": 8,
@@ -342,7 +342,7 @@
             ],
             "note": "Red is Black’s king. Blue is b8, still covered by your knight."
           },
-          "funnyCoachText": "Now the bishop gives mate in its own-coloured corner.\n\nThe pieces divide the escape squares: king controls a7 and b7, knight controls b8, bishop checks a8.\n\nPlay Bb7#.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Now the bishop gives mate in its own-coloured corner.\n\nThe pieces divide the escape squares: king controls a7 and b7, knight controls b8, bishop checks a8. Mate in the right corner. Absolute cinema.\n\nPlay Bb7#."
         }
       ],
       "planCheckpoints": [],
@@ -352,7 +352,7 @@
       "sequenceCount": 6,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Checkmate in the right corner.\n\nMemorise the order, not just the moves: king builds the cage, knight gives the penultimate check, bishop gives mate.\n\nEvery longer line is only a way to reach this pattern.\n\nNo random checks; we are removing squares like they cost rent."
+      "funnyCompletionText": "Checkmate in the right corner.\n\nMemorise the order, not just the moves: king builds the cage, knight gives the penultimate check, bishop gives mate.\n\nEvery longer line is only a way to reach this pattern. Learn the order and you’re locked in."
     },
     {
       "id": "bn-mate-3",
@@ -406,7 +406,7 @@
             ],
             "note": "Blue is h8, which the knight guards from f7."
           },
-          "funnyCoachText": "Now the main technique: the W manoeuvre. Black has chosen h8, the wrong corner, so you must drive it along the back rank toward a8.\n\nUse one repeatable rhythm: knight takes the next escape square, king follows to hold the ground, bishop closes the diagonal behind them.\n\nThe knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so Black cannot retreat.\n\nPlay Nf7+.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Now the main technique: the W manoeuvre. Black has chosen h8, the wrong corner, so you must drive it along the back rank toward a8.\n\nUse one repeatable rhythm: knight takes the next escape square, king follows to hold the ground, bishop closes the diagonal behind them.\n\nThe knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so Black cannot retreat. First W checkpoint. Knight check.\n\nPlay Nf7+."
         },
         {
           "ply": 2,
@@ -458,7 +458,7 @@
             ],
             "note": "Yellow is h7, where the bishop is heading."
           },
-          "funnyCoachText": "Before the next knight step, close the old corner with the bishop. It is heading for h7, where it will control g8.\n\nBf5 is the safe route: Bh7 immediately would hang the bishop to the king.\n\nPlay Bf5.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Before the next knight step, close the old corner with the bishop. It is heading for h7, where it will control g8.\n\nBf5 is the safe route: Bh7 immediately would hang the bishop to the king. Bh7 right away hangs the bishop. Go via f5.\n\nPlay Bf5."
         },
         {
           "ply": 4,
@@ -517,7 +517,7 @@
             ],
             "note": "Blue is g8, which the bishop takes. Yellow is e8, the king’s only square."
           },
-          "funnyCoachText": "Now close the gate behind Black.\n\nBh7 controls g8; your king controls e7 and g7; the knight controls h8. Black is forced toward the correct corner.\n\nPlay Bh7.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Now close the gate behind Black.\n\nBh7 controls g8; your king controls e7 and g7; the knight controls h8. Black is forced toward the correct corner. Close the gate. He’s being herded.\n\nPlay Bh7."
         },
         {
           "ply": 6,
@@ -568,7 +568,7 @@
             ],
             "note": "Blue is d7, which the knight guards from e5."
           },
-          "funnyCoachText": "Second W checkpoint: move the knight from f7 to e5.\n\nFrom e5 it controls d7, preventing the king from escaping off the back rank.\n\nPlay Ne5.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Second W checkpoint: move the knight from f7 to e5.\n\nFrom e5 it controls d7, preventing the king from escaping off the back rank. Second checkpoint.\n\nPlay Ne5."
         },
         {
           "ply": 8,
@@ -628,7 +628,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Now follow the knight with your king—the second part of the rhythm.\n\nKe6 controls d7 and e7, preserving the wall the knight created.\n\nPlay Ke6.\n\nWrong corner, bro. The bishop cannot spawn there. 💀"
+          "funnyCoachText": "Now follow the knight with your king—the second part of the rhythm.\n\nKe6 controls d7 and e7, preserving the wall the knight created. King follows the knight.\n\nPlay Ke6."
         },
         {
           "ply": 10,
@@ -687,7 +687,7 @@
             ],
             "note": "Blue shows the squares the knight takes from d7."
           },
-          "funnyCoachText": "Third W checkpoint: Nd7.\n\nIt removes b6 and b8, so the king cannot double back toward the wrong corner or escape into the centre.\n\nPlay Nd7.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Third W checkpoint: Nd7.\n\nIt removes b6 and b8, so the king cannot double back toward the wrong corner or escape into the centre. Third checkpoint. No doubling back.\n\nPlay Nd7."
         },
         {
           "ply": 12,
@@ -745,7 +745,7 @@
             ],
             "note": "Blue shows light escape squares the bishop will cover."
           },
-          "funnyCoachText": "The knight has moved the wall; now the bishop must close the light-square exits behind it.\n\nBd3 covers b5 and a6, light squares the king would use to escape.\n\nPlay Bd3.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "The knight has moved the wall; now the bishop must close the light-square exits behind it.\n\nBd3 covers b5 and a6, light squares the king would use to escape. Bishop closes the light-square exits.\n\nPlay Bd3."
         },
         {
           "ply": 14,
@@ -800,7 +800,7 @@
             ],
             "note": "Blue shows the two squares the bishop takes from c4."
           },
-          "funnyCoachText": "Black’s king went to c6 and attacks your knight, but your king protects it.\n\nFrom c4 the bishop takes both b5 and d5.\n\nNow Black’s king cannot slip out into the centre.\n\nPlay Bc4.\n\nThe king’s corner reservation is being moved to the correct colour."
+          "funnyCoachText": "Black’s king went to c6 and attacks your knight, but your king protects it.\n\nFrom c4 the bishop takes both b5 and d5.\n\nNow Black’s king cannot slip out into the centre. He’s attacking the knight, but unc protects it.\n\nPlay Bc4."
         },
         {
           "ply": 16,
@@ -849,7 +849,7 @@
             ],
             "note": "Blue is c6, which the bishop takes from b5."
           },
-          "funnyCoachText": "Black’s king stepped back to c7.\n\nFrom b5 the bishop takes c6, and the king’s squares keep shrinking.\n\nPlay Bb5.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Black’s king stepped back to c7.\n\nFrom b5 the bishop takes c6, and the king’s squares keep shrinking. Squares keep shrinking.\n\nPlay Bb5."
         },
         {
           "ply": 18,
@@ -904,7 +904,7 @@
             ],
             "note": "Yellow is a4, where the knight is heading."
           },
-          "funnyCoachText": "The cage is moving left. Begin the next bend of the W with Nc5.\n\nThe target is a4, where the knight will control b6 and stop a central escape.\n\nPlay Nc5.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "The cage is moving left. Begin the next bend of the W with Nc5.\n\nThe target is a4, where the knight will control b6 and stop a central escape. Next bend of the W.\n\nPlay Nc5."
         },
         {
           "ply": 20,
@@ -959,7 +959,7 @@
             ],
             "note": "Blue shows b6 (knight) and c6 (bishop), closed to the king."
           },
-          "funnyCoachText": "Na4 completes this part of the W. The pieces now make one connected fence:\n\nknight controls b6, bishop controls c6, and king controls d6 and d7. Black is confined near a8.\n\nPlay Na4.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Na4 completes this part of the W. The pieces now make one connected fence: knight controls b6, bishop controls c6, and king controls d6 and d7. Black is confined near a8. Bro is fenced in.\n\nPlay Na4."
         },
         {
           "ply": 22,
@@ -1005,7 +1005,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to d8.\n\nBring your king to d6, right in front of it.\n\nPlay Kd6.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Black’s king went to d8.\n\nBring your king to d6, right in front of it. King right in front of him.\n\nPlay Kd6."
         },
         {
           "ply": 24,
@@ -1059,7 +1059,7 @@
             ],
             "note": "Yellow is e6, where the knight will check from."
           },
-          "funnyCoachText": "The king is nearly in the mating zone. Re-route the knight through c5 to e6 for the final steering check.\n\nPlay Nc5.\n\nWrong corner, bro. The bishop cannot spawn there. 💀"
+          "funnyCoachText": "The king is nearly in the mating zone. Re-route the knight through c5 to e6 for the final steering check. Re-route the knight.\n\nPlay Nc5."
         },
         {
           "ply": 26,
@@ -1114,7 +1114,7 @@
             ],
             "note": "Yellow is c8, the king’s only square."
           },
-          "funnyCoachText": "Ne6+ is not a random check: it removes d8 and c7 while the bishop removes e8. The only move is toward a8.\n\nPlay Ne6+.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Ne6+ is not a random check: it removes d8 and c7 while the bishop removes e8. The only move is toward a8. This check has a purpose. Only one way to go.\n\nPlay Ne6+."
         },
         {
           "ply": 28,
@@ -1175,7 +1175,7 @@
             ],
             "note": "Yellow is b8, the king’s only square. Red is the corner where it will be mated."
           },
-          "funnyCoachText": "Ba6+ closes the final diagonal, covering b7 and c8. Black must go to b8.\n\nThat reaches the exact finishing position from Example 1.\n\nPlay Ba6+.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "Ba6+ closes the final diagonal, covering b7 and c8. Black must go to b8.\n\nThat reaches the exact finishing position from Example 1. Back to the finishing position. Let him cook.\n\nPlay Ba6+."
         },
         {
           "ply": 30,
@@ -1193,7 +1193,7 @@
       "sequenceCount": 6,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Black’s king has been driven from h8 all the way to b8.\n\nThis is the finishing position from Example 1.\n\nThe W is a moving fence: knight leads, king follows, bishop closes the gap. Do not chase with checks; only check when it tightens the fence.\n\nThis is a coordinated escort, not a random-check spam session."
+      "funnyCompletionText": "Black’s king has been driven from h8 all the way to b8.\n\nThis is the finishing position from Example 1.\n\nThe W is a moving fence: knight leads, king follows, bishop closes the gap. Do not chase with checks; only check when it tightens the fence. Bro got herded across the whole board. Built different."
     },
     {
       "id": "bn-mate-4",
@@ -1245,7 +1245,7 @@
             ],
             "note": "Yellow is b5, the square the bishop stops covering."
           },
-          "funnyCoachText": "Back to the moment Black’s king reached c6 in the drive.\n\nA check looks tempting: it forces the king to move.\n\nTest it and see where the king goes.\n\nPlay Be4+.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Back to the moment Black’s king reached c6 in the drive.\n\nA check looks tempting: it forces the king to move.\n\nTest it and see where the king goes. A check looks tempting. Let’s see 💀\n\nPlay Be4+."
         },
         {
           "ply": 2,
@@ -1263,7 +1263,7 @@
       "sequenceCount": 6,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Black’s king escaped to b5, out of your net.\n\nIt is still a win, but you have to build the net again from scratch, and the mate is now about twice as far away.\n\nDo not check for the sake of it: take squares away instead.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+      "funnyCompletionText": "Black’s king escaped to b5, out of your net.\n\nIt is still a win, but you have to build the net again from scratch, and the mate is now about twice as far away.\n\nDo not check for the sake of it: take squares away instead. Bro escaped. Don’t check just because you can."
     },
     {
       "id": "bn-mate-5",

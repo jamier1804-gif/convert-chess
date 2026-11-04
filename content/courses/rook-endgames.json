@@ -306,7 +306,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "WE LOST.\n\nNot drew.\n\nLOST. 😭\n\nBlack checks along the sixth rank, forcing our king away from a6.\n\nThen Black's king captures our rook on a7.\n\nWe started with a position that could safely be drawn, decided to push for more, and somehow ended up losing the entire rook.\n\nThe lesson is not that attacking is bad.\n\nIt's that you need to know whether pushing the pawn actually improves your position.\n\nWhite tried to squeeze a win out of a drawn ending and accidentally donated five points of material.\n\nA very expensive display of confidence."
+      "funnyCompletionText": "You lose.\n\nThe check on the sixth rank drives your king off a6, and then Black’s king takes your rook on a7.\n\nPushing too hard for the win lost the game. Bro thought he cooked. Generational L."
     },
     {
       "id": "rook-passive-4",
@@ -3195,7 +3195,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "WE'RE COOKED. 💀\n\nBlack wins because our early rook check didn't actually stop the king.\n\nInstead, it helped Black advance and get in front of the pawn.\n\nThe lesson?\n\n**Don't just spam rook checks because they look active.**\n\nWe need to CUT OFF the enemy king before it gets into position.\n\nOur rook wasn't defending. Bro was just making noise. 😭"
+      "funnyCompletionText": "Black wins.\n\nThat check looked active but cut nothing off: it drove Black’s king just where it wanted to be.\n\nDo not let the attacker reach Lucena. That check looked tuff. Bro thought he cooked."
     },
     {
       "id": "rook-philidor-2",
@@ -3754,7 +3754,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "WE HAVE OFFICIALLY THROWN THE DRAW. 💀💀\n\nBlack wins with a rook against our bare king.\n\nWhy?\n\nBecause we stayed on the third rank AFTER Black's pawn had already reached it.\n\nThat let Black's king break through, support the pawn and overwhelm our defence.\n\n**The lesson: the third-rank wall is NOT permanent.**\n\nOnce the pawn reaches your third rank, it's time to switch to checks from behind.\n\nBro built a wall, refused to leave, and watched the entire building collapse. 😭"
+      "funnyCompletionText": "Black wins: a rook against a bare king.\n\nOnce the pawn reached your third rank, staying there was too passive. Generational L."
     },
     {
       "id": "rook-philidor-4",
@@ -4134,7 +4134,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "WE LOST.\n\nONE MOVE. 😭\n\nBy playing Kf6, we left the seventh rank.\n\nThat gave White's rook the chance to move away with check.\n\nAnd once our king had to answer the check, White promoted on a8.\n\nThe mistake was trying to win the pawn instead of maintaining the blockade.\n\nOur rook was doing its job perfectly. We just needed our king to stay on the seventh rank so White couldn't escape with a forcing check.\n\nBut no.\n\nWe got greedy, went pawn hunting, and somehow allowed the exact promotion we were defending against.\n\nThe king really saw a pawn and forgot the entire assignment."
+      "funnyCompletionText": "You lose.\n\nYour king left the seventh rank, so White’s rook moved away with check, and the pawn queens next move.\n\nThe rook can only leave a8 with check, so your king must stay on the seventh rank. Bro had ONE job: stay put."
     },
     {
       "id": "rook-seventh-3",
@@ -4229,7 +4229,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "WE LOST AGAIN.\n\nWhite plays Rh7+, checking our king.\n\nAnd when the king moves, White captures our rook on a7.\n\nThat's a **skewer**.\n\nOur king and rook ended up lined up so White could attack the king first and collect the rook afterwards.\n\nWe successfully stopped the pawn from promoting.\n\nUnfortunately, we also donated an entire rook.\n\nThe lesson is to leave the pawn alone.\n\nDon't try to capture it just because it's sitting there looking available.\n\nWe've now tried two different ways to win the pawn and managed to lose both times.\n\nMaybe the correct defensive strategy involves NOT touching it.\n\nRevolutionary idea."
+      "funnyCompletionText": "You lose.\n\nThe check on h7 is a skewer: your king moves, and White takes your rook on a7.\n\nLeave the pawn alone; your king should not go after it. Skewered. Leave the pawn alone, it’s bait."
     },
     {
       "id": "rook-seventh-4",
@@ -4500,7 +4500,7 @@
               }
             ]
           },
-          "funnyCoachText": "White's king has moved to b6.\n\nAnd now there's a problem.\n\nFrom b6, White's king protects the passed pawn AND attacks our rook on a5.\n\nTwo threats, one move.\n\nWe'd like to check from the b-file, but we don't have time anymore because our rook is under attack.\n\nSo we're forced back to a1.\n\nAnd White has gained exactly the position we were trying to prevent.\n\nPlay Ra1."
+          "funnyCoachText": "White’s king defends the pawn and attacks your rook at the same time.\n\nYou have no time to check from the b-file. Double duty from the king. Chat, are we seeing this?\n\nPlay Ra1."
         },
         {
           "ply": 4,
@@ -4519,7 +4519,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "WE THREW THE DRAW.\n\nWhite's rook is now free to move, and the pawn can promote.\n\nThe mistake was Ra5+.\n\nThe rook was safe while waiting on the a-file, but a5 gave White's king the chance to approach b6 and attack it.\n\nWe created a threat against ourselves by putting our rook on the wrong square.\n\nExcellent work.\n\nThe rule here is simple: **wait on the a-file, but avoid a5 when White's king can attack your rook from b6.**\n\nA rook can be on the correct file and STILL be on the wrong square.\n\nChess really won't let us have anything easy."
+      "funnyCompletionText": "You lose.\n\nWhite’s rook is free, and the pawn queens.\n\nWait on the a-file, but never on a5, where the king can attack your rook from b6. Skill issue."
     },
     {
       "id": "rook-seventh-7",

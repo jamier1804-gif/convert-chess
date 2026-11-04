@@ -7,6 +7,7 @@
 
 import { Chess } from 'chess.js';
 import { writeCourseJson } from './output.mjs';
+import { applyFunnyCopy } from './lib/funnyCopy.mjs';
 import { validateGeneratedPosition } from './lib/positionLegality.mjs';
 import { buildSequenceLine } from './lib/buildSequenceLine.mjs';
 import { verifyScenes, verifySceneTails, requireExpectedResults, UNSETTLED_SCENES } from './lib/verifyLesson.mjs';
@@ -648,5 +649,6 @@ requireExpectedResults(skipGatePairs, { unsettled: UNSETTLED_SCENES });
 await verifySceneTails(skipGatePairs);
 saveTbCache();
 
+applyFunnyCopy('pawn-endgame-fundamentals', course);
 writeCourseJson('content/courses/pawn-endgame-fundamentals.json', course);
 process.stdout.write(`wrote ${course.lines.length} Pawn Endgame Fundamentals lines (${course.learnLineIds.length} course rows)\n`);
