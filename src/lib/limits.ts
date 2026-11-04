@@ -1,6 +1,6 @@
 /**
  * The free tier is two rules:
- *   1. The first example of every lesson is free; one-example lessons are
+ *   1. The first two examples of every lesson are free; shorter lessons are
  *      free in full (see entitlements.ts).
  *   2. FREE_DAILY_PLAYS a day of each Arcade game and Mastery Tests. The
  *      longer Endgame Rating Test has its own limit: one a day.

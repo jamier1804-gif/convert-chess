@@ -16,8 +16,8 @@ export const LESSON_COUNTS = {
   premium: [...ALL_LESSON_KEYS].filter((key) => !FREE_LESSON_KEYS.has(key)).length,
 } as const;
 
-/** "31 lessons: every first example free" */
-export const LESSON_COUNT_LINE = `${LESSON_COUNTS.total} lessons: every first example free`;
+/** "31 lessons: every first two examples free" */
+export const LESSON_COUNT_LINE = `${LESSON_COUNTS.total} lessons: every first two examples free`;
 
 /**
  * Every example across the library, which is how the course pages and the

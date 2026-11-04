@@ -96,7 +96,7 @@
           <p class="section-kicker">Course syllabus</p>
           <h2 id="syllabus-title">Learn the technique step by step</h2>
         </div>
-        <span>{data.lessons.length} {data.lessons.length === 1 ? 'lesson' : 'lessons'} · first example free</span>
+        <span>{data.lessons.length} {data.lessons.length === 1 ? 'lesson' : 'lessons'} · first two examples free</span>
       </div>
 
       <div class="lines-list">

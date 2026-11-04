@@ -57,15 +57,15 @@ export async function protectedLessonCourse(courseId: string, lessonId: string):
 }
 
 /**
- * The free preview of a Premium lesson: only its first example, for lessons
- * with more than one (a one-example lesson has nothing left to sell after
- * it). Null when there's no preview. The rest never leaves the server.
+ * The free preview contains the first two examples of a longer lesson.
+ * The remaining examples stay on the server.
  */
 export async function previewLessonCourse(courseId: string, lessonId: string): Promise<{ course: Course; totalExamples: number } | null> {
   const full = await protectedLessonCourse(courseId, lessonId);
-  if (!full || full.lines.length < 2) return null;
+  if (!full || full.lines.length <= 2) return null;
   const first = full.lines.find((line) => line.id === lessonId) ?? full.lines[0];
-  return { course: { ...full, lines: [first] }, totalExamples: full.lines.length };
+  const examples = [first, ...full.lines.filter((line) => line !== first)].slice(0, 2);
+  return { course: { ...full, lines: examples }, totalExamples: full.lines.length };
 }
 
 /** How many examples a lesson has (1 for a single-position lesson, 0 if unknown). */

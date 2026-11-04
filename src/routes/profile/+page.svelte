@@ -394,11 +394,11 @@
             <div class="settings-label">Lesson coaching</div>
             <div class="piece-toggle coach-tone-toggle" role="group" aria-label="Lesson coaching style">
               <button type="button" class="piece-btn" class:active={$coachTone === 'classic'} aria-pressed={$coachTone === 'classic'} on:click={() => coachTone.set('classic')}>
-                <svg class="tone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 3.5a3.2 3.2 0 0 0-3 4.8 3.4 3.4 0 0 0-.1 6.1 3.1 3.1 0 0 0 3.2 4.9c.8 1.1 2 1.7 3.4 1.7v-5.1c-1.7 0-2.5-1.5-1.7-2.7-1.1-1.1-.7-3 .7-3.5-1.2-1.4-.7-3.5.9-4.1A3.2 3.2 0 0 0 9.4 3.5Z"/><path d="M14.6 3.5a3.2 3.2 0 0 1 3 4.8 3.4 3.4 0 0 1 .1 6.1 3.1 3.1 0 0 1-3.2 4.9c-.8 1.1-2 1.7-3.4 1.7v-5.1c1.7 0 2.5-1.5 1.7-2.7 1.1-1.1.7-3-.7-3.5 1.2-1.4.7-3.5-.9-4.1a3.2 3.2 0 0 1 3.4-2.1Z"/><path d="M8.8 8.4c.8.1 1.4.6 1.7 1.3m-2 3.2c.8-.1 1.4-.5 1.8-1.1m4.9-3.4c-.8.1-1.4.6-1.7 1.3m2 3.2c-.8-.1-1.4-.5-1.8-1.1"/></svg>
+                <span class="tone-icon" aria-hidden="true">🧠</span>
                 <span>Classic</span>
               </button>
               <button type="button" class="piece-btn" class:active={$coachTone === 'funny'} aria-pressed={$coachTone === 'funny'} on:click={() => coachTone.set('funny')}>
-                <svg class="tone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-4.5 0-7.5 3.4-7.5 8v4.2c0 1.2.7 2.1 1.8 2.5l1.3 2.2h8.8l1.3-2.2c1.1-.4 1.8-1.3 1.8-2.5v-4.2c0-4.6-3-8-7.5-8Z"/><path d="m8.2 9 2.4 1.5-2.9 1.2m8.1-2.7-2.4 1.5 2.9 1.2M9 16h6m-3-1v2"/></svg>
+                <span class="tone-icon" aria-hidden="true">💀</span>
                 <span>Funny</span>
               </button>
             </div>
@@ -427,7 +427,7 @@
 
           <div class="settings-row">
             <div class="settings-label">Board Theme</div>
-            <div class="piece-toggle">
+            <div class="piece-toggle board-theme-toggle">
               <button
                 class="piece-btn"
                 class:active={$boardTheme === 'green'}
@@ -811,7 +811,7 @@
   .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
   .preferences summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;cursor:pointer;list-style:none}.preferences summary::-webkit-details-marker{display:none}.preferences summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.preferences summary strong{color:#dedfd9;font-size:.82rem}.preferences summary small{color:#777a73;font-size:.7rem}.summary-arrow{color:#787b74;font-size:1rem;font-weight:900;transition:transform .18s}.preferences[open] .summary-arrow{transform:rotate(180deg)}.preferences summary:hover{background:rgba(255,255,255,.02)}.preferences summary:focus-visible{outline:2px solid #f5f3ee;outline-offset:-2px}
   .preferences-body{padding:0 14px 14px;border-top:1px solid #242620}
-  .tone-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tone-icon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:21px;line-height:1}
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding:14px 0; margin-bottom:14px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
@@ -884,6 +884,7 @@
     gap: 7px;
     flex-wrap: wrap;
   }
+  .board-theme-toggle { flex-direction: column; align-items: flex-start; }
   .piece-btn {
     display: flex;
     align-items: center;

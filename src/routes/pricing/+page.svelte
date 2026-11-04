@@ -155,7 +155,7 @@
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
-    { feature: 'Lessons', free: 'A free preview of every course', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
+    { feature: 'Lessons', free: 'First two examples of every lesson', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
     { feature: 'Rating tests', free: `Your first free, then ${FREE_RATING_TESTS_PER_DAY} a day with a free account`, premium: 'Unlimited' },
     { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
   ]);
@@ -190,8 +190,8 @@
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Endgames you’ll actually <span class="accent">want to study.</span></h1>
-      <p class="lead">Every lesson, unlimited tests, and an endgame Elo that shows it’s working. Fun enough to finish, serious enough to stop throwing away won games.</p>
+      <h1>Stop donating draws. <span class="accent">Start collecting wins. 💀</span></h1>
+      <p class="lead">Short, funny lessons, mastery tests and Arcade challenges. Learn the endgame, then prove you can play it.</p>
 
       <div class="plans" role="radiogroup" aria-label="Billing">
         <button type="button" class="plan" class:chosen={plan === 'yearly'} role="radio" aria-checked={plan === 'yearly'} onclick={() => (plan = 'yearly')}>

@@ -528,7 +528,7 @@
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact cc-rise">
     <h1>The endgame trainer for people who hate studying endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">Endgames are the vegetables of chess. We made them actually fun. Real technique, explained like your group chat, then you prove it against Maia, a human-like AI that never resigns. First checkmates to 2000+, and the first example of every lesson is free.</p>{/if}
+    {#if !$currentUser}<p class="hero-sub">Endgames are the vegetables of chess. We made them actually fun. Real technique, explained like your group chat, then you prove it against Maia, a human-like AI that never resigns. First checkmates to 2000+, and the first two examples of every lesson are free.</p>{:else}<p class="hero-sub">Learn endgames. Cook in the Arcade. Stop donating draws. 💀</p>{/if}
     {#if showFreeLessonCta({ signedIn: !!$currentUser, hasContinue: !!(upNext && hasProgress) })}
       <a class="hero-level-test hero-free-lesson" href={FREE_LESSON_CTA_HREF} on:click={() => track(FREE_LESSON_CTA_EVENT)}>{FREE_LESSON_CTA_LABEL}</a>
     {/if}

@@ -215,7 +215,6 @@
       const step = currentStep();
       if (!step || step.mover === (line?.sideToMove ?? 'white')) break;
       phase = 'auto';
-      await delay(250);
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
       if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
       if (!guardOrFail(engine.getFen())) return;
@@ -251,7 +250,7 @@
       // don't mark a lesson finished that they've only sampled.
       if (previewTotal) {
         phase = 'preview-end';
-        if (line?.sequenceId) markExamplesDone(courseId, line.sequenceId, 1);
+        if (line?.sequenceId) markExamplesDone(courseId, line.sequenceId, line.sequenceIndex ?? 2);
         countStep('lesson_preview_completed');
         track('lesson_preview_completed', { courseId, lineId: line?.sequenceId ?? lineId, total: previewTotal });
         void resetPanelScroll();
@@ -407,13 +406,11 @@
       showMoveEffect(dest, false);
       if (verdict.reply) {
         // Show the punishment, not just the claim that one exists.
-        await delay(700);
         const reply = verdict.reply;
         const fenBeforeReply = engine.getFen();
         engine.applyMoveToGame(reply.slice(0, 2), reply.slice(2, 4), reply[4]);
         engine.syncBoard([reply.slice(0, 2) as any, reply.slice(2, 4) as any]);
         playMoveSound(fenBeforeReply, reply.slice(0, 2), reply.slice(2, 4), reply[4]);
-        await delay(400);
       }
       playSound('fail');
       refutedText = verdict.text;
@@ -445,7 +442,6 @@
         playMoveSound(engine.getFen(), orig, dest, promotion);
         showMoveEffect(dest, true, true);
         void resetPanelScroll();
-        await delay(1600);
         if (currentStep() === step) {
           correctAlternativeSan = null;
           phase = 'prompt';
@@ -598,9 +594,6 @@
     }
     return total ? { done, total } : { done: examplesDoneHere, total: line?.sequenceCount ?? 1 };
   })();
-  $: skillLessonsDone = journeySkill
-    ? journeySkill.skill.lessons.filter((ref) => (phase === 'complete' && ref.courseId === courseId && ref.lessonId === (line?.sequenceId ?? lineId)) || lessonLearned(ref.courseId, ref.lessonId)).length
-    : 0;
   // A skill with lessons still to go leads on to the next one: the Mastery
   // Test covers the whole skill, so taking it after one lesson is a wall.
   $: nextSkillLessonHref = (() => {
@@ -807,7 +800,7 @@
       const target = sequenceExamples.find((candidate) => candidate.sequenceIndex === item.example);
       if (target) {
         await openExample(item.example);
-      } else if (previewTotal && item.example > 1 && examplesDoneHere >= 1) {
+      } else if (previewTotal && item.example > 2 && examplesDoneHere >= 2) {
         // The paywall's copy congratulates finishing example 1, so it must
         // not fire from jumping ahead in the picker before that's true.
         showFeaturePaywall('premium_lesson');
@@ -1221,14 +1214,14 @@
         {:else if phase === 'preview-end'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              <strong>Example 1 of {previewTotal} complete</strong>
+              <strong>Example {line?.sequenceIndex ?? 2} of {previewTotal} complete</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p>{paragraph}</p>
               {/each}
             </div>
           </div>
           <div class="lesson-footer-actions stacked">
-            <p class="preview-note">That was the free preview. {previewTotal - 1} more examples finish this technique.</p>
+            <p class="preview-note">That was the free preview. {previewTotal - 2} more {previewTotal - 2 === 1 ? 'example finishes' : 'examples finish'} this technique.</p>
             <button class="btn btn-primary" type="button" on:click={openLessonTrialOffer}>Continue →</button>
             <a class="preview-back" href={journeyHref}>Back to free lessons</a>
           </div>
@@ -1275,7 +1268,6 @@
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(withLearnedLesson(nextSkillLessonHref ?? journeyHref, courseId, line?.sequenceId ?? lineId)); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
                 <a class="btn btn-ghost" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
               {:else}
-                <!-- The Mastery Test unlocks once the skill's lessons are all done. -->
                 <a class="btn btn-primary" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: true })}>Next lesson →</a>
               {/if}
             </div>
@@ -1358,7 +1350,7 @@
               <span class="mode-icon"><Icon name="book" size={15} /></span><strong>Learn</strong><b class="mode-count">{courseExamples.done}/{courseExamples.total}</b>
             </div>
             <a class="mode-card" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>
-              <span class="mode-icon"><Icon name="target" size={15} /></span><strong>Mastery Test</strong>{#if skillLessonsDone < journeySkill.skill.lessons.length}<b class="mode-count mode-locked" title="Finish this skill's lessons to unlock it"><Icon name="lock" size={13} /> {journeySkill.skill.lessons.length - skillLessonsDone} left</b>{:else}<b class="mode-count">{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b>{/if}
+              <span class="mode-icon"><Icon name="target" size={15} /></span><strong>Mastery Test</strong><b class="mode-count">{Math.min(skillMasteryTotal, skillMasterySolved)}/{skillMasteryTotal}</b>
             </a>
           </div>
         {/if}
@@ -1499,7 +1491,7 @@
   /* Learn / Mastery Test as one slim row of tabs, so the coaching text gets the panel. */
   .mode-stack{display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .mode-card{display:flex;width:100%;min-width:0;height:40px;box-sizing:border-box;align-items:center;gap:7px;padding:0 10px;border:1px solid #34332f;border-radius:10px;background:#201f1b;color:#d7d4cd;font:inherit;font-size:.82rem;text-align:left;text-decoration:none;cursor:pointer}
-  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;flex:none;place-items:center;color:inherit}.mode-card strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:850}.mode-card .mode-count{margin-left:auto;color:#e5e3dd;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}.mode-card.active .mode-count{color:#fff}.mode-card .mode-locked{display:inline-flex;align-items:center;gap:5px;color:#8f938a;font-size:.8rem;font-weight:800}
+  .mode-card.active{border-color:#44cc44;background:#163a1c;color:#fff;cursor:default}.mode-card:not(.active):hover{border-color:#5ee36a;background:#243023}.mode-icon{display:grid;flex:none;place-items:center;color:inherit}.mode-card strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:850}.mode-card .mode-count{margin-left:auto;color:#e5e3dd;font-weight:950;font-variant-numeric:tabular-nums;white-space:nowrap}.mode-card.active .mode-count{color:#fff}
   .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:40px;height:34px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #57534b;border-radius:9px;background:#24221e;color:#ece9e2;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#8a857b;background:#2d2b26;color:#fff}.utility-bar button:disabled{opacity:.45;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {

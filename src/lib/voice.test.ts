@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { judgeMissLine, maiaLine, maiaThinking, mateRushLine, retryLine, rightLine, wrongLine } from './voice';
+import { dailyReaction, judgeReaction, maiaLine, maiaThinking, mateRushLine, puzzleRushReaction, reactionSeed, retryLine, rightLine, wrongLine } from './voice';
 
 describe('voice', () => {
   it('keeps the plain wording on Classic', () => {
@@ -33,15 +33,42 @@ describe('maia', () => {
 });
 
 describe('arcade lines', () => {
-  it('keeps Safe or Blunder headlines plain on Classic', () => {
-    expect(judgeMissLine('classic', true)).toBe('This move is safe!');
-    expect(judgeMissLine('classic', false)).toBe("It's a blunder!");
-    expect(judgeMissLine('funny', true)).toContain('safe');
-    expect(judgeMissLine('funny', false)).toContain('blunder');
+  it('selects all 50 prewritten reactions from the matching answer and verdict', () => {
+    expect(judgeReaction('classic', false, false, 0)).toBeNull();
+    expect(judgeReaction('funny', false, false, 0)?.lead).toContain('THOUGHT THAT WAS SAFE');
+    expect(judgeReaction('funny', true, false, 0)?.lead).toContain('CALLED THAT A BLUNDER');
+    expect(judgeReaction('funny', true, true, 0)?.lead).toContain('MOVE IS SAFE');
+    expect(judgeReaction('funny', false, true, 0)?.lead).toContain('BLUNDER SPOTTED');
+    for (const safe of [true, false]) for (const correct of [true, false]) {
+      const lines = Array.from({ length: 50 }, (_, i) => judgeReaction('funny', safe, correct, i));
+      expect(new Set(lines.map((line) => line?.lead)).size).toBe(50);
+      expect(lines.every((line) => !!line?.detail)).toBe(true);
+    }
+  });
+
+  it('shows Daily quips only in Funny and varies by day', () => {
+    expect(dailyReaction('classic', 'missed', 0)).toBeNull();
+    expect(dailyReaction('funny', 'missed', 0)).not.toBe(dailyReaction('funny', 'missed', 1));
   });
 
   it('only adds a Mate Rush line in the funny voice', () => {
     expect(mateRushLine('classic', 'mated', 0)).toBeNull();
     expect(mateRushLine('funny', 'stalemate', 1)).toBeTruthy();
+  });
+});
+
+ describe('Puzzle Rush reactions', () => {
+  it('uses the actual run outcome and keeps Classic plain', () => {
+    expect(puzzleRushReaction('classic', true, 10, 0)).toBeNull();
+    expect(puzzleRushReaction('funny', true, 10, 0)).toContain('Level cleared');
+    expect(puzzleRushReaction('funny', false, 3, 0)).toContain('puzzles down');
+    expect(puzzleRushReaction('funny', false, 0, 0)).toContain('survived');
+  });
+
+  it('uses stable seeds and varies reactions across positions', () => {
+    expect(reactionSeed('position-1')).toBe(reactionSeed('position-1'));
+    const lines = new Set(Array.from({ length: 30 }, (_, i) =>
+      puzzleRushReaction('funny', false, 3, reactionSeed(`position-${i}`))));
+    expect(lines.size).toBeGreaterThan(1);
   });
 });

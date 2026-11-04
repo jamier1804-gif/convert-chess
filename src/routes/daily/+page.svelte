@@ -15,6 +15,8 @@
   import { celebrateLessonComplete } from '$lib/confetti';
   import { countdownText } from '$lib/dailyEndgame';
   import { dailyShareImage } from '$lib/dailyShareImage';
+  import { coachTone } from '$lib/stores/progress';
+  import { dailyReaction } from '$lib/voice';
   import type { DailyResult } from '$lib/server/dailyEndgame';
 
   type Phase = 'loading' | 'ready' | 'starting' | 'playing' | 'done' | 'unavailable';
@@ -174,12 +176,15 @@
         {:else if phase === 'done' && result}
           <span class="eyebrow">Daily Endgame #{number}</span>
           <h1 bind:this={heading} tabindex="-1">
-            {#if !hasWon()}The king had plot armor{:else if result.outcome.moves <= result.outcome.best}Perfect conversion{:else}Converted in {result.outcome.moves} moves{/if}
+            {#if !hasWon()}The win slipped away{:else if result.outcome.moves <= result.outcome.best}Perfect conversion{:else}Converted in {result.outcome.moves} moves{/if}
           </h1>
           {#if hasWon()}
-            <p>{result.outcome.moves <= result.outcome.best ? 'Zero notes. You found the fastest possible win, and nobody can do better than this.' : `Scenic route, still counts. A faster win existed, and fewer moves scores higher.`}</p>
+            <p>{result.outcome.moves <= result.outcome.best ? 'You found the fastest possible win.' : 'You won. A faster win existed, and fewer moves scores higher.'}</p>
           {:else}
-            <p>You had a winning position, but the king found an escape hatch. A new endgame arrives in {countdownText(remaining)}.</p>
+            <p>You had a winning position, but it slipped away. A new endgame arrives in {countdownText(remaining)}.</p>
+          {/if}
+          {#if dailyReaction($coachTone, hasWon() ? (result.outcome.moves <= result.outcome.best ? 'perfect' : 'converted') : 'missed', number)}
+            <p>{dailyReaction($coachTone, hasWon() ? (result.outcome.moves <= result.outcome.best ? 'perfect' : 'converted') : 'missed', number)}</p>
           {/if}
 
           <div class="breakdown">

@@ -1,6 +1,6 @@
 // Which lessons a free account can open in full. Every lesson can be sampled:
-// one-example lessons (and Rule of the Square) are completely free, while longer lessons expose their
-// first example through the preview endpoint before asking for Premium.
+// lessons with up to two examples (and Rule of the Square) are completely free; longer lessons expose their
+// first two examples through the preview endpoint before asking for Premium.
 
 import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
@@ -35,7 +35,7 @@ function journeyLessonsByTier(tracks: TracksFile): TierLesson[][] {
     return tier.skills.flatMap((skill) => skill.lessons).flatMap(({ courseId, lessonId }) => {
       const key = lessonKey(courseId, lessonId);
       const lesson = lessons.get(key);
-      if (!lesson || (lesson.examples !== 1 && !FULL_FREE_LESSONS.has(key)) || seen.has(key)) return [];
+      if (!lesson || (lesson.examples > 2 && !FULL_FREE_LESSONS.has(key)) || seen.has(key)) return [];
       seen.add(key);
       return [{ courseId, lineId: lessonId, title: lesson.title }];
     });

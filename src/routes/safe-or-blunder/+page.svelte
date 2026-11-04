@@ -19,7 +19,7 @@
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { pieceSet, boardTheme, playerRating, addRatingGain, coachTone } from '$lib/stores/progress';
-  import { judgeMissLine, rightLine } from '$lib/voice';
+  import { judgeReaction } from '$lib/voice';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { CATEGORY_LABEL, classifyEndgame, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
@@ -301,6 +301,8 @@
   }
 
   $: drill = drills[currentIndex] ?? null;
+  // Stable for the current drill, but different positions can use all 20 lines.
+  $: quipSeed = drill ? Array.from(String(drill.id)).reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 0) : 0;
 
   async function loadDrills() {
     loading = true;
@@ -676,7 +678,7 @@
     engine.disableUserMoves();
     while (refIdx < refutationLine.length && !refutationLine[refIdx].isUser) {
       const opp = refutationLine[refIdx];
-      await new Promise<void>((r) => setTimeout(r, 450));
+
       const fenBefore = engine.getFen();
       engine.playStep({ move: opp.san, uci: opp.uci });
       playMoveSound(fenBefore, opp.uci.slice(0, 2), opp.uci.slice(2, 4), opp.uci[4]);
@@ -832,7 +834,7 @@
   function clearAutoAdvance() { if (autoAdvanceId) { clearTimeout(autoAdvanceId); autoAdvanceId = null; } }
   function scheduleAutoAdvance() {
     clearAutoAdvance();
-    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 450);
+    autoAdvanceId = setTimeout(() => { autoAdvanceId = null; nextDrill(); }, 0);
   }
 
   // Every result gets the same quick handoff. Detailed replay stays in the
@@ -1255,7 +1257,7 @@
           <div class="refutation-section">
             <div class="refutation-correct-badge">
               <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="16" height="16"><polyline points="20 6 9 17 4 12"/></svg>
-              Correct — it's a blunder!
+              Correct!
             </div>
             <p class="refutation-heading">Play the refutation</p>
             {#if refUserTotal > 1}
@@ -1269,12 +1271,16 @@
             <div class="result-card correct">
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
-                {rightLine($coachTone, currentIndex)}
+                <span class="sr-only">Correct. </span>
+                {#if judgeReaction($coachTone, drill.is_safe, true, quipSeed)}
+                  <span>{judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.lead}</span>
+                {:else}Correct!{/if}
               </div>
+              {#if judgeReaction($coachTone, drill.is_safe, true, quipSeed)}
+                <p class="result-explanation">{judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.detail}</p>
+              {/if}
               {#if !drill.is_safe && drill.refutation_move_san}
                 <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
-              {:else if drill.is_safe}
-                <p class="result-refutation">Correct — this move is safe.</p>
               {/if}
             </div>
           {:else}
@@ -1286,17 +1292,19 @@
                 {:else if autoFailedRefutation}
                   Refutation missed
                 {:else}
-                  {judgeMissLine($coachTone, drill.is_safe)}
+                  <span class="sr-only">Incorrect. </span>
+                  {judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead ?? 'Not quite.'}
                 {/if}
               </div>
+              {#if !timedOutQuestion && !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
+                <p class="result-explanation">{judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.detail}</p>
+              {/if}
               {#if timedOutQuestion}
                 <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
               {:else if autoFailedRefutation && drill.refutation_move_san}
                 <p class="result-refutation">The refutation was <strong>{drill.refutation_move_san}</strong></p>
               {:else if !drill.is_safe && drill.refutation_move_san}
                 <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
-              {:else if drill.is_safe}
-                <p class="result-explanation">This move is safe: the opponent has no immediate tactical punishment for it.</p>
               {/if}
               {#if !drill.is_safe && !timedOutQuestion}
                 {@const patternMessage = PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? ''}
@@ -1810,6 +1818,7 @@
   }
 
   /* ── Result phase ───────────────────────────────────────────────── */
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .result-card {
     padding: 16px;
     border-radius: 10px;
@@ -1836,6 +1845,8 @@
     font-weight: 700;
   }
 
+  .result-title svg { flex: none; }
+
   .result-card.correct .result-title { color: #44cc44; }
   .result-card.wrong .result-title   { color: #ef4444; }
 
@@ -1856,7 +1867,7 @@
     font-size: 0.78rem;
     color: #aaa;
     margin: 0;
-    font-style: italic;
+    font-style: normal;
   }
 
   .btn-next {

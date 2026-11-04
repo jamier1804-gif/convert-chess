@@ -20,7 +20,7 @@
   import { countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
   import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
-  import { lessonLearned, markLearnComplete } from '$lib/courses/progress';
+  import { markLearnComplete } from '$lib/courses/progress';
   import { learnedLessonFromUrl, withoutLearnedParam } from '$lib/courses/learnedReturn';
 
   export let data: {
@@ -31,7 +31,7 @@
 
   // No intro card: the test is opened from the lesson's "Mastery Test" card,
   // so it deals positions straight away. 'failed' shows why it couldn't start.
-  type Phase = 'starting' | 'locked' | 'failed' | 'playing' | 'summary' | 'unavailable';
+  type Phase = 'starting' | 'failed' | 'playing' | 'summary' | 'unavailable';
   let phase: Phase = 'starting';
   let sessionId: string | null = null;
   let positions: SessionPosition[] = [];
@@ -69,19 +69,7 @@
   $: journeyHref = `/#chapter-${data.level.id}`;
   $: lessonHref = data.lessons[0]?.href ?? journeyHref;
 
-  // The test opens once the skill's lessons are learned: it covers all of
-  // them, and dealt after one lesson it was a wall players quit at.
-  let learned: boolean[] = [];
-  const readLearned = () => (learned = data.lessons.map((lesson) => lessonLearned(lesson.courseId, lesson.lessonId)));
-  $: lessonsLeft = learned.filter((done) => !done).length;
-  $: nextLessonHref = data.lessons.find((_, i) => !learned[i])?.href ?? lessonHref;
-
-  // A lesson just finished as a guest (see learnedReturn.ts: Google's OAuth
-  // reload drops the guest's in-memory progress) is carried back here as a
-  // `learned` query param. Record it only once sign-in is confirmed — a
-  // guest must not get it for free, since that's also the learn-first gate.
-  // Waits for the user rather than for authLoading: a slow session check
-  // can clear authLoading as signed-out first and sign in a moment later.
+  // Preserve lesson progress carried through sign-in before starting practice.
   let consumedLearnedParam = false;
   function consumeLearnedParam(signedIn: boolean) {
     if (consumedLearnedParam || !signedIn) return;
@@ -91,29 +79,19 @@
     if (!url.searchParams.has('learned')) return;
     if (match) markLearnComplete(match.courseId, match.lessonId);
     history.replaceState(history.state, '', withoutLearnedParam(url));
-    // Already showing the lock (the session arrived late): open the test now.
-    if (match && phase === 'locked' && !autoStarted && data.skill.practisable && !readLearned().includes(false)) { autoStarted = true; void start(); }
   }
 
   // Wait for auth so a signed-in player's session is credited to them.
   let autoStarted = false;
   onMount(() => {
-    // A signed-in player's progress from another device arrives after load.
-    const onSynced = () => { if (phase === 'locked' && !readLearned().includes(false)) { autoStarted = true; void start(); } };
-    window.addEventListener('cc-progress-synced', onSynced);
     // Subscribed first: currentUser is set before authLoading clears.
     const unsubscribeUser = currentUser.subscribe((user) => consumeLearnedParam(!!user));
     const unsubscribe = authLoading.subscribe((loading) => {
       if (loading || autoStarted || !data.skill.practisable) return;
-      if (readLearned().includes(false)) {
-        phase = 'locked';
-        track('skill_practice_locked', { skill: data.skill.id, lessonsLeft });
-        return;
-      }
       autoStarted = true;
       void start();
     });
-    return () => { unsubscribeUser(); unsubscribe(); window.removeEventListener('cc-progress-synced', onSynced); };
+    return () => { unsubscribeUser(); unsubscribe(); };
   });
 
   async function show(next: Phase) {
@@ -217,12 +195,6 @@
           <a class="primary link" href={journeyHref}>Back to the journey</a>
         {:else if phase === 'starting'}
           <p class="dealing" role="status">Dealing positions…</p>
-        {:else if phase === 'locked'}
-          <span class="lock-label">Mastery Test locked</span>
-          <h1 bind:this={heading} tabindex="-1">Learn it first</h1>
-          <p>Finish {lessonsLeft} {lessonsLeft === 1 ? 'lesson' : 'lessons'} to unlock the test.</p>
-          <div class="unlock-progress" aria-label={`${data.lessons.length - lessonsLeft} of ${data.lessons.length} lessons complete`}><i style:width={`${((data.lessons.length - lessonsLeft) / data.lessons.length) * 100}%`}></i></div>
-          <a class="primary link" href={nextLessonHref}>Continue: {data.lessons.find((_, i) => !learned[i])?.title ?? data.skill.name} →</a>
         {:else if phase === 'failed'}
           <h1 bind:this={heading} tabindex="-1">Mastery Test: {data.skill.name}</h1>
           <p class="error" role="alert">{error}</p>
@@ -283,7 +255,6 @@
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
   .lessons { margin: 0; padding-left: 18px; }
   .lessons a { color: #62db84; font-weight: 800; text-decoration: none; }
-  .lock-label{align-self:flex-start;margin-top:-2px;padding:4px 8px;border-radius:999px;background:#26231c;color:#f2c14e;font-size:.65rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase}.unlock-progress{height:8px;margin:2px 0 4px;overflow:hidden;border-radius:999px;background:#292b27}.unlock-progress i{display:block;height:100%;border-radius:inherit;background:#62db84}
   .error { color: #f98b8b; }
   .dealing { color: #a8a49c; font-weight: 800; text-align: center; }
   .sk-arena { --stage-size: min(85vh, calc(100vw - 472px)); display: grid; grid-template-columns: var(--stage-size) 440px; width: calc(var(--stage-size) + 440px); margin: 20px auto 0; overflow: hidden; border-radius: 4px; background: #262421; }

@@ -12,7 +12,7 @@
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
-  import { maiaLine, maiaThinking } from '$lib/voice';
+  import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { countStepOnce } from '$lib/funnelCount';
@@ -73,7 +73,7 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
-  const ROUND_ADVANCE_MS = 450;
+  const ROUND_ADVANCE_MS = 0;
   let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
 
   // Everything a round needs.
@@ -389,7 +389,7 @@
           engine.lockBoard();
           playMoveSound(preFen, from, to, promotion);
           openingApplied = true;
-          await new Promise((resolve) => setTimeout(resolve, 600));
+
         }
       } catch {
         /* fall through to the verified root below */
@@ -975,8 +975,8 @@
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if maiaLine($coachTone, roundOutcome!, roundResults.length)}
-            <p class="ci-slip">{maiaLine($coachTone, roundOutcome!, roundResults.length)}</p>
+          {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
+            <p class="ci-slip">{maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}</p>
           {/if}
           {#if roundOutcome === 'cracked'}
             <p class="ci-slip">

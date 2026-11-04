@@ -4,13 +4,13 @@ import { lessonExampleCount, previewLessonCourse, protectedLessonCourse } from '
 // The free preview of a Premium lesson must send only its first example:
 // the rest of the lesson is what Premium sells.
 describe('Premium lesson preview', () => {
-  it('sends only the first example of a multi-example lesson', async () => {
+  it('sends only the first two examples of a longer lesson', async () => {
     const full = await protectedLessonCourse('pawn-endgame-fundamentals', 'pawn-race-1');
     const preview = await previewLessonCourse('pawn-endgame-fundamentals', 'pawn-race-1');
-    expect(full!.lines.length).toBeGreaterThan(1);
+    expect(full!.lines.length).toBeGreaterThan(2);
     expect(preview!.totalExamples).toBe(full!.lines.length);
-    expect(preview!.course.lines).toHaveLength(1);
-    expect(preview!.course.lines[0].id).toBe('pawn-race-1');
+    expect(preview!.course.lines).toHaveLength(2);
+    expect(preview!.course.lines.map((line) => line.id)).toEqual(full!.lines.slice(0, 2).map((line) => line.id));
   });
 
   it('offers no preview of a one-example lesson (nothing left to sell)', async () => {

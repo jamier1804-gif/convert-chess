@@ -14,6 +14,8 @@
   import { authedFetch } from '$lib/authedFetch';
   import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
   import { wrongLine } from '$lib/voice';
+  import masteryReactions from '$lib/data/masteryReactions.json';
+  import { currentUser } from '$lib/stores/auth';
   import { AbortedError, fetchWithReconnect } from '$lib/practice/retry';
   import { DRAW_HOLD_MOVES, MOVE_CAP } from '$lib/practice/finish';
   import type { TurnResult } from '$lib/practice/turn';
@@ -91,15 +93,15 @@
   /** How long the board shows the position before the opponent's opening move. */
   // How long the starting position shows before the opponent's first move,
   // so you see it happen, like a puzzle (0.12s read as no move at all).
-  const SETUP_PAUSE_MS = 700;
+  const SETUP_PAUSE_MS = 0;
   /** Long enough to register right/wrong without turning each round into a decision screen. */
-  const RATING_ADVANCE_MS = 650;
+  const RATING_ADVANCE_MS = 0;
   /** Keep misses just long enough to register without stalling the test. */
-  const RATING_MISS_ADVANCE_MS = 750;
+  const RATING_MISS_ADVANCE_MS = 0;
   /** After the last position there's nothing left to read: go to the result. */
-  const RATING_FINISH_MS = 300;
+  const RATING_FINISH_MS = 0;
   /** The reply lands at least this long after your move, so it reads as a move, not a jump. */
-  const REPLY_GAP_MS = 250;
+  const REPLY_GAP_MS = 0;
   let boardEl: HTMLDivElement | null = null;
   let phase: Phase = 'playing';
   let index = Math.max(0, results.findIndex((result) => !result));
@@ -108,6 +110,23 @@
   let statusText = 'Your move.';
   const ROUTINE_STATUS = new Set(['Your move.', 'Your call.', 'Getting the position ready…', 'Checking your move…', 'Checking your call…', 'Opponent to move…', 'Opponent is thinking…']);
   let lastResult: ExamPositionResult | null = null;
+  let masteryReaction: string | null = null;
+  const reactionFallback = { win: 0, miss: 0, drawHeld: 0, drawLost: 0, moveCorrect: 0, moveIncorrect: 0 };
+
+  // Cycle once per graded position, independently for each account and outcome.
+  // Local storage also lets guests keep their place across visits on this device.
+  function nextMasteryReaction(kind: keyof typeof reactionFallback): string {
+    const pool = masteryReactions[kind];
+    const key = `cc-mastery-reaction:${$currentUser?.id ?? 'guest'}:${kind}`;
+    let count = reactionFallback[kind];
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved !== null && /^\d+$/.test(saved)) count = Number(saved);
+      localStorage.setItem(key, String((count + 1) % pool.length));
+    } catch { /* Storage can be unavailable; use the in-memory cycle. */ }
+    reactionFallback[kind] = (count + 1) % pool.length;
+    return pool[count % pool.length];
+  }
   let score: ExamScore | null = null;
   let skills: SkillScore[] | null = null;
   let rating: number | null = null;
@@ -363,7 +382,7 @@
       // Like a puzzle: the opponent moves first, then it's your turn.
       statusText = 'Opponent to move…';
       showPosition(position.setup.fen);
-      await new Promise((resolve) => setTimeout(resolve, ratingTest ? 300 : SETUP_PAUSE_MS));
+      await new Promise((resolve) => setTimeout(resolve, SETUP_PAUSE_MS));
       if (positions[index] !== position || phase !== 'playing') return;
       const { uci } = position.setup;
       const before = engine.getFen();
@@ -383,7 +402,7 @@
     const reply = await firstTurn.catch(() => undefined);
     // The server plays the opponent's first move: let the position be seen first.
     if (opponentFirst && reply?.turn?.reply) {
-      const pause = ratingTest ? 300 : SETUP_PAUSE_MS;
+      const pause = SETUP_PAUSE_MS;
       await new Promise((resolve) => setTimeout(resolve, Math.max(0, pause - (Date.now() - shownAt))));
     }
     busy = false;
@@ -438,6 +457,22 @@
       results[index] = reply.result;
       results = results;
       lastResult = reply.result;
+      masteryReaction = null;
+      if (mastery && $coachTone === 'funny') {
+        const reason = reply.result.reason;
+        if (reason === 'found' || reason === 'missed') {
+          masteryReaction = nextMasteryReaction(reason === 'found' ? 'moveCorrect' : 'moveIncorrect');
+        } else if (current?.goal === 'draw' && reason !== 'judged' && reason !== 'misjudged') {
+          if (reply.result.passed) masteryReaction = nextMasteryReaction('drawHeld');
+          else if (reason === 'result_changed') masteryReaction = nextMasteryReaction('drawLost');
+        } else if (current?.goal !== 'draw') {
+          if (reply.result.passed && !['judged', 'kept'].includes(reason)) {
+            masteryReaction = nextMasteryReaction('win');
+          } else if (!reply.result.passed && ['result_changed', 'stalemate'].includes(reason)) {
+            masteryReaction = nextMasteryReaction('miss');
+          }
+        }
+      }
       score = reply.score;
       skills = reply.skills;
       rating = reply.rating ?? null;
@@ -503,7 +538,7 @@
   async function showReply(uci: string, movedAt?: number) {
     // A beat so the reply reads as a move, not a jump. The server's round
     // trip already counts towards it, so a quick reply isn't held back twice.
-    const wait = movedAt === undefined ? 120 : REPLY_GAP_MS - (Date.now() - movedAt);
+    const wait = movedAt === undefined ? 0 : REPLY_GAP_MS - (Date.now() - movedAt);
     if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     const before = engine.getFen();
     const [from, to, promotion] = [uci.slice(0, 2), uci.slice(2, 4), uci[4]];
@@ -800,17 +835,17 @@
           <p><strong>{current?.candidate?.san}</strong> {lastResult.safe ? `keeps the ${stakes}.` : `throws away the ${stakes}.`}</p>
           {#if !lastResult.safe && !lastResult.passed && lastResult.alternatives?.length}<p>Kept it: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'found'}
-          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'mate' ? 'checkmate' : 'the only move'}</h1>
+          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{masteryReaction ?? `Correct — ${current?.goal === 'mate' ? 'checkmate' : 'the only move'}`}</h1>
           <p>{current?.goal === 'mate' ? 'Mate in one, found.' : `Every other move ${current?.goal === 'draw' ? 'loses' : 'lets the win slip'}.`}</p>
         {:else if lastResult.reason === 'missed'}
           <!-- Keep the move-specific explanation below the tone-aware headline. -->
-          <h1>{wrongLine($coachTone, index).replace(/\.$/, '')}</h1>
+          <h1>{masteryReaction ?? wrongLine($coachTone, index).replace(/\.$/, '')}</h1>
           <p>{current?.goal === 'mate' ? 'Mate in one was' : 'The only move was'} <strong>{lastResult.alternatives?.join(' or ')}</strong>.</p>
         {:else if lastResult.reason === 'kept'}
-          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {current?.goal === 'draw' ? 'held' : 'still winning'}</h1>
+          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{masteryReaction ?? `Correct — ${current?.goal === 'draw' ? 'held' : 'still winning'}`}</h1>
           <p>You kept the {stakes} for {lastResult.userMoves} moves.</p>
         {:else if lastResult.passed}
-          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted'}</h1>
+          <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}{masteryReaction ?? (ratingTest ? `Correct — ${current?.goal === 'draw' ? 'held' : current?.goal === 'mate' ? 'checkmate' : 'converted'}` : current?.goal === 'draw' ? 'Held' : current?.goal === 'mate' ? 'Checkmate' : 'Converted')}</h1>
           <p>{current?.goal === 'mate' ? `You mated in ${lastResult.userMoves} moves.` : PASS_TEXT[lastResult.reason] ?? 'Done.'}</p>
         {:else if ratingTest}
           <!-- Rating test misses stay generic: no chess reasoning, win-the-room
@@ -818,11 +853,12 @@
           <h1>Not quite</h1>
           <p>On to the next one.</p>
         {:else if lastResult.reason === 'stalemate'}
-          <h1>Stalemate</h1>
+          <h1>{masteryReaction ?? 'Stalemate'}</h1>
           <p><strong>{lastResult.played}</strong> leaves their king out of check but with no legal move, so it’s a draw.</p>
           {#if lastResult.alternatives?.length}<p>Kept the win: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
         {:else if lastResult.reason === 'result_changed'}
-          <h1>{current?.goal === 'draw' ? 'That loses' : 'That throws away the win'}</h1>
+          <h1>{masteryReaction ?? (current?.goal === 'draw' ? 'That loses' : 'That throws away the win')}</h1>
+          {#if masteryReaction}<p>{current?.goal === 'draw' ? 'That move loses the draw.' : 'That move lets the win slip.'}</p>{/if}
         {:else if lastResult.reason === 'repetition'}
           <h1>Draw by repetition</h1><p>The same position came up three times, which is a draw. Make progress instead of repeating.</p>
         {:else if lastResult.reason === 'resigned'}

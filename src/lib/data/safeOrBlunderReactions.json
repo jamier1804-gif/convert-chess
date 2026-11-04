@@ -1,0 +1,810 @@
+{
+  "wrongSafe": [
+    {
+      "lead": "YOU THOUGHT THAT WAS SAFE? 😭",
+      "detail": "Bro, we need to have a serious conversation about your danger detection."
+    },
+    {
+      "lead": "Bro saw a massive red flag and called it a green light. 💀",
+      "detail": "That's not chess analysis, that's blind optimism."
+    },
+    {
+      "lead": "SAFE???",
+      "detail": "Your internal Stockfish is apparently running on a microwave."
+    },
+    {
+      "lead": "You looked at that move and said \"seems fine.\"",
+      "detail": "Famous last words before an absolute disaster."
+    },
+    {
+      "lead": "The blunder detector is currently offline. 🔴",
+      "detail": "Please try turning your chess brain off and on again."
+    },
+    {
+      "lead": "Bro gave that move a five-star safety rating.",
+      "detail": "The entire inspection department needs replacing."
+    },
+    {
+      "lead": "That was a blunder wearing a fake moustache. 💀",
+      "detail": "And you welcomed it into the building."
+    },
+    {
+      "lead": "You saw the danger and said \"not my problem.\"",
+      "detail": "Unfortunately, identifying the danger was literally your only job."
+    },
+    {
+      "lead": "Your threat detection is running on airplane mode. ✈️",
+      "detail": "The warning signals never even stood a chance."
+    },
+    {
+      "lead": "Bro would see a burning building and say \"looks cosy.\" 🔥",
+      "detail": "That safety assessment was genuinely inspirational."
+    },
+    {
+      "lead": "The move was guilty, and you were the jury.",
+      "detail": "Somehow it got acquitted."
+    },
+    {
+      "lead": "SAFE? WITH YOUR WHOLE CHEST? 😭",
+      "detail": "The confidence-to-accuracy ratio is absolutely criminal."
+    },
+    {
+      "lead": "The red flags were waving.",
+      "detail": "You thought they were celebrating your arrival."
+    },
+    {
+      "lead": "Your chess instincts just failed the CAPTCHA. 💀",
+      "detail": "Apparently identifying danger is not a human strength today."
+    },
+    {
+      "lead": "Bro just approved a blunder for public release.",
+      "detail": "Quality assurance has officially left the chat."
+    },
+    {
+      "lead": "That safety assessment was sponsored by pure vibes.",
+      "detail": "Unfortunately, vibes don't count as calculation."
+    },
+    {
+      "lead": "You trusted that move like it had five-star reviews.",
+      "detail": "The reviews were written by the blunder itself."
+    },
+    {
+      "lead": "The alarm was going off. 🚨",
+      "detail": "You pressed the button labelled \"everything is fine.\""
+    },
+    {
+      "lead": "Bro saw a warning sign and used it as decoration.",
+      "detail": "An interesting approach to risk management."
+    },
+    {
+      "lead": "That move needed a background check.",
+      "detail": "You gave it VIP access instead."
+    },
+    {
+      "lead": "Your danger radar is pointing at the ceiling. 📡",
+      "detail": "It's technically operating, just not helping anyone."
+    },
+    {
+      "lead": "You gave that blunder the all-clear.",
+      "detail": "The chess authorities have been notified."
+    },
+    {
+      "lead": "That wasn't a safety check.",
+      "detail": "That was a trust exercise, and you trusted the wrong move."
+    },
+    {
+      "lead": "Bro opened the emergency exit and invited the blunder inside. 💀",
+      "detail": "Security is not your calling."
+    },
+    {
+      "lead": "Your confidence arrived ten minutes before your calculation.",
+      "detail": "Unfortunately, the calculation never showed up."
+    },
+    {
+      "lead": "The move said \"trust me.\"",
+      "detail": "You said \"say less\" and immediately got scammed."
+    },
+    {
+      "lead": "Bro's safety inspection lasted approximately 0.2 seconds.",
+      "detail": "The paperwork was clearly forged."
+    },
+    {
+      "lead": "You saw a blunder and gave it employee of the month. 😭",
+      "detail": "HR is investigating."
+    },
+    {
+      "lead": "Your chess brain really said \"probably fine.\"",
+      "detail": "That's a dangerous phrase in this establishment."
+    },
+    {
+      "lead": "The warning label was right there.",
+      "detail": "You clicked \"accept all\" without reading anything."
+    },
+    {
+      "lead": "Bro just certified chaos as safe for public use.",
+      "detail": "We're revoking your inspection licence."
+    },
+    {
+      "lead": "That blunder passed your security checkpoint. 💀",
+      "detail": "Apparently the password was just \"please.\""
+    },
+    {
+      "lead": "The danger was not hiding very convincingly.",
+      "detail": "Your investigation, however, was extremely committed to missing it."
+    },
+    {
+      "lead": "You looked at a disaster and saw potential.",
+      "detail": "Very motivational, absolutely terrible judgment."
+    },
+    {
+      "lead": "Bro trusted the move more than his own survival instincts.",
+      "detail": "That's a bold relationship choice."
+    },
+    {
+      "lead": "Your chess radar just detected absolutely nothing.",
+      "detail": "Impressive, considering there was something to detect."
+    },
+    {
+      "lead": "That move was a walking red flag. 🚩",
+      "detail": "You asked whether it wanted a seat."
+    },
+    {
+      "lead": "You selected SAFE like you were certain.",
+      "detail": "The blunder appreciates your unwavering support."
+    },
+    {
+      "lead": "Bro just signed off on a tactical catastrophe.",
+      "detail": "The audit is going to be devastating."
+    },
+    {
+      "lead": "Your analysis was giving \"it'll probably work out.\"",
+      "detail": "The position respectfully disagrees."
+    },
+    {
+      "lead": "That move should've been rejected at reception.",
+      "detail": "You personally escorted it upstairs."
+    },
+    {
+      "lead": "The blunder was practically introducing itself.",
+      "detail": "Somehow you still thought it was an innocent bystander."
+    },
+    {
+      "lead": "Bro would approve a roller coaster held together by tape. 😭",
+      "detail": "Safety standards have officially collapsed."
+    },
+    {
+      "lead": "Your threat awareness has entered spectator mode.",
+      "detail": "Unfortunately, this was a participation exercise."
+    },
+    {
+      "lead": "You gave the move the benefit of the doubt.",
+      "detail": "It was not entitled to that benefit."
+    },
+    {
+      "lead": "Bro said \"safe\" and immediately became part of the problem. 💀",
+      "detail": "The chessboard has requested new management."
+    },
+    {
+      "lead": "That was not a green light.",
+      "detail": "That was a red light with suspiciously good marketing."
+    },
+    {
+      "lead": "The blunder successfully passed your vibe check.",
+      "detail": "Congratulations on the world's least reliable security system."
+    },
+    {
+      "lead": "You investigated the move and found no issues.",
+      "detail": "Investigators are now investigating the investigator."
+    },
+    {
+      "lead": "BRO. THAT WAS A BLUNDER. 😭",
+      "detail": "We asked for a safety assessment, not a leap of faith."
+    }
+  ],
+  "wrongBlunder": [
+    {
+      "lead": "YOU CALLED THAT A BLUNDER? 😭",
+      "detail": "Bro, you're seeing danger where there isn't any."
+    },
+    {
+      "lead": "False alarm. 🚨",
+      "detail": "Your chess radar is detecting ghosts again."
+    },
+    {
+      "lead": "Bro saw a perfectly acceptable move and called the police.",
+      "detail": "The move would like to press charges."
+    },
+    {
+      "lead": "That move was innocent. 💀",
+      "detail": "You convicted it without even looking at the evidence."
+    },
+    {
+      "lead": "BLUNDER???",
+      "detail": "Your suspicion levels are officially higher than your calculation levels."
+    },
+    {
+      "lead": "Bro's danger detector has become a smoke alarm near a toaster.",
+      "detail": "Everything is an emergency."
+    },
+    {
+      "lead": "That move passed the safety check.",
+      "detail": "You still demanded to speak to the manager."
+    },
+    {
+      "lead": "You just rejected a move that wasn't a blunder. 😭",
+      "detail": "That's some extremely aggressive quality control."
+    },
+    {
+      "lead": "Bro saw a normal chess move and activated the emergency protocols.",
+      "detail": "Please remain calm."
+    },
+    {
+      "lead": "The move did nothing to deserve this accusation.",
+      "detail": "Its legal team will be contacting you."
+    },
+    {
+      "lead": "You're treating every move like it's secretly plotting against you. 💀",
+      "detail": "Sometimes a move is just fine."
+    },
+    {
+      "lead": "Your threat radar is a little TOO enthusiastic.",
+      "detail": "It just detected a problem that doesn't exist."
+    },
+    {
+      "lead": "Bro called a safe move suspicious.",
+      "detail": "The chessboard has reported you for excessive paranoia."
+    },
+    {
+      "lead": "Not a blunder, detective. 🕵️",
+      "detail": "You can put the magnifying glass down now."
+    },
+    {
+      "lead": "You said \"BLUNDER\" with such confidence.",
+      "detail": "Unfortunately, confidence is not evidence."
+    },
+    {
+      "lead": "Bro ordered a full evacuation over nothing.",
+      "detail": "The position would like everyone to return to work."
+    },
+    {
+      "lead": "That move was completely undeserving of the roast you gave it.",
+      "detail": "Apologise to the move immediately."
+    },
+    {
+      "lead": "Your chess instincts are currently wearing a tinfoil hat.",
+      "detail": "Not everything is a conspiracy."
+    },
+    {
+      "lead": "You saw a harmless move and immediately panicked. 😭",
+      "detail": "The emergency services are getting tired of your calls."
+    },
+    {
+      "lead": "Bro rejected the move at the door.",
+      "detail": "Turns out it was actually on the guest list."
+    },
+    {
+      "lead": "The move was minding its own business.",
+      "detail": "You accused it of tactical crimes without probable cause."
+    },
+    {
+      "lead": "You just gave a safe move a one-star review. ⭐",
+      "detail": "The review has been removed for inaccurate information."
+    },
+    {
+      "lead": "Bro's threat detector has no chill.",
+      "detail": "It just flagged an innocent move as a national emergency."
+    },
+    {
+      "lead": "This is not a blunder investigation anymore.",
+      "detail": "This is a witch hunt."
+    },
+    {
+      "lead": "That move passed inspection. ✅",
+      "detail": "Your inspection of the inspection did not."
+    },
+    {
+      "lead": "Bro sees blunders everywhere.",
+      "detail": "At this point, even the empty squares are under investigation."
+    },
+    {
+      "lead": "You called danger where there was none.",
+      "detail": "The imaginary threat appreciates the attention."
+    },
+    {
+      "lead": "Your chess anxiety just invented an entire problem. 💀",
+      "detail": "Creative thinking, wrong category."
+    },
+    {
+      "lead": "That move was safe, not suspicious.",
+      "detail": "You've confused caution with accusing everybody."
+    },
+    {
+      "lead": "Bro activated the fire alarm because someone made toast.",
+      "detail": "Please recalibrate the danger sensor."
+    },
+    {
+      "lead": "The move wasn't a blunder.",
+      "detail": "You just really wanted it to be one."
+    },
+    {
+      "lead": "You rejected a safe move like it had a criminal record.",
+      "detail": "The background check came back clean."
+    },
+    {
+      "lead": "Bro saw the word \"chess\" and assumed the worst. 😭",
+      "detail": "Not every move is a disaster."
+    },
+    {
+      "lead": "The move is requesting a formal apology.",
+      "detail": "Its reputation has suffered tremendously."
+    },
+    {
+      "lead": "You just performed a tactical investigation on an imaginary crime.",
+      "detail": "The detective work was passionate, at least."
+    },
+    {
+      "lead": "That was a false positive. 🚨",
+      "detail": "Your blunder detector is going off every time the wind blows."
+    },
+    {
+      "lead": "Bro declared an emergency before checking if one existed.",
+      "detail": "Very efficient panic management."
+    },
+    {
+      "lead": "You saw a safe move and started writing its obituary.",
+      "detail": "It is very much still alive."
+    },
+    {
+      "lead": "That move didn't deserve the allegations. 💀",
+      "detail": "The chess court has dismissed your case."
+    },
+    {
+      "lead": "Your suspicion is operating at 200%.",
+      "detail": "Your evidence is operating at approximately zero."
+    },
+    {
+      "lead": "Bro was ready to cancel that move.",
+      "detail": "Unfortunately, the allegations were completely unfounded."
+    },
+    {
+      "lead": "You yelled \"BLUNDER\" at a move just trying to do its job.",
+      "detail": "Workplace harassment, honestly."
+    },
+    {
+      "lead": "The position is fine. You're the one panicking. 😭",
+      "detail": "Maybe lower the threat sensitivity a little."
+    },
+    {
+      "lead": "Your blunder radar just identified a completely normal object as a missile.",
+      "detail": "Please update the software."
+    },
+    {
+      "lead": "Bro's chess instincts have trust issues.",
+      "detail": "The move was safe, and you still assumed betrayal."
+    },
+    {
+      "lead": "That move had an alibi.",
+      "detail": "You ignored it and went straight for the guilty verdict."
+    },
+    {
+      "lead": "The blunder accusation has been overturned on appeal. ⚖️",
+      "detail": "The move walks free."
+    },
+    {
+      "lead": "You investigated a safe move like it owed you money.",
+      "detail": "Even the engine thinks you're being dramatic."
+    },
+    {
+      "lead": "Bro called a false alarm and doubled down.",
+      "detail": "The imaginary danger has now been safely contained."
+    },
+    {
+      "lead": "THAT WAS SAFE. 😭",
+      "detail": "You've become so afraid of blunders that you're inventing your own."
+    }
+  ],
+  "correctSafe": [
+    {
+      "lead": "CORRECT. THAT MOVE IS SAFE. ✅",
+      "detail": "Bro finally understands that not everything is a tactical emergency."
+    },
+    {
+      "lead": "W CALL. 🟢",
+      "detail": "You saw a reasonable move and didn't invent a disaster."
+    },
+    {
+      "lead": "Bro passed the vibe check AND the safety check.",
+      "detail": "That move wasn't a blunder, and you knew it."
+    },
+    {
+      "lead": "SAFE AND SOUND. 🔥",
+      "detail": "Your danger detector actually knows when to stay quiet."
+    },
+    {
+      "lead": "You gave that move the green light.",
+      "detail": "And for once, the traffic controller knows what he's doing."
+    },
+    {
+      "lead": "Bro didn't panic.",
+      "detail": "A safe move appeared, and you correctly let it through security."
+    },
+    {
+      "lead": "CORRECT, DETECTIVE. 🕵️",
+      "detail": "No blunder here. You can close the investigation."
+    },
+    {
+      "lead": "That move passed your inspection.",
+      "detail": "The chess safety department is genuinely proud."
+    },
+    {
+      "lead": "Bro saw a safe move and trusted it.",
+      "detail": "Character development is happening in real time."
+    },
+    {
+      "lead": "GREEN LIGHT. 🟢",
+      "detail": "Your internal chess engine has successfully distinguished danger from absolutely unnecessary panic."
+    },
+    {
+      "lead": "You didn't fall for the false alarm.",
+      "detail": "Not every move needs to be reported to the chess police."
+    },
+    {
+      "lead": "SAFE WAS THE RIGHT ANSWER.",
+      "detail": "Your instincts deserve a tiny round of applause."
+    },
+    {
+      "lead": "Bro's judgment is looking clean.",
+      "detail": "You recognised that the move wasn't a blunder."
+    },
+    {
+      "lead": "No imaginary disasters today. 😭",
+      "detail": "You assessed the move without inventing an entire crime scene."
+    },
+    {
+      "lead": "That was a fair assessment.",
+      "detail": "The move has officially passed its background check."
+    },
+    {
+      "lead": "You trusted the right move.",
+      "detail": "The chessboard has renewed your security clearance."
+    },
+    {
+      "lead": "CORRECT. NO BLUNDER DETECTED.",
+      "detail": "Your threat radar is finally calibrated properly."
+    },
+    {
+      "lead": "Bro saw a normal move and stayed calm.",
+      "detail": "That's surprisingly rare around here."
+    },
+    {
+      "lead": "The move was innocent.",
+      "detail": "And you didn't falsely accuse it of tactical crimes."
+    },
+    {
+      "lead": "CLEAN SAFETY CHECK. ✅",
+      "detail": "No unnecessary drama, just the correct classification."
+    },
+    {
+      "lead": "Bro actually knows when NOT to panic.",
+      "detail": "That's an underrated chess skill."
+    },
+    {
+      "lead": "You gave the move a passing grade.",
+      "detail": "The inspection committee agrees with your decision."
+    },
+    {
+      "lead": "SAFE. YOU GOT IT. 🔥",
+      "detail": "Your chess instincts are earning their salary today."
+    },
+    {
+      "lead": "That move didn't deserve the blunder label.",
+      "detail": "And you correctly kept the allegations off its record."
+    },
+    {
+      "lead": "Bro resisted the urge to see ghosts. 💀",
+      "detail": "The move was safe, just like you said."
+    },
+    {
+      "lead": "Your safety radar is working beautifully.",
+      "detail": "It knows the difference between a warning and background noise."
+    },
+    {
+      "lead": "Correctly approved.",
+      "detail": "The move may proceed without an unnecessary emergency meeting."
+    },
+    {
+      "lead": "YOU SAID SAFE, AND YOU WERE RIGHT.",
+      "detail": "Somebody give this chess inspector a clipboard."
+    },
+    {
+      "lead": "Bro gave the position a sensible assessment.",
+      "detail": "No made-up threats, no unnecessary sirens."
+    },
+    {
+      "lead": "Safe move spotted. 🎯",
+      "detail": "You didn't let overthinking steal the point."
+    },
+    {
+      "lead": "That move got the all-clear.",
+      "detail": "The chess authorities have confirmed your judgment."
+    },
+    {
+      "lead": "Your instincts didn't overreact.",
+      "detail": "A rare moment of peace in the blunder detection industry."
+    },
+    {
+      "lead": "Bro knows the difference between safe and suspicious.",
+      "detail": "Security training has clearly paid off."
+    },
+    {
+      "lead": "Correct answer, zero false alarms.",
+      "detail": "The imaginary emergency services thank you."
+    },
+    {
+      "lead": "That was a sensible green light.",
+      "detail": "You didn't confuse caution with paranoia."
+    },
+    {
+      "lead": "The move passed inspection. ✅",
+      "detail": "Your quality-control department is finally operational."
+    },
+    {
+      "lead": "Bro recognised a safe move immediately.",
+      "detail": "The threat detector didn't start screaming for no reason."
+    },
+    {
+      "lead": "SAFE WAS THE CALL.",
+      "detail": "And you made it without turning the position into a crime documentary."
+    },
+    {
+      "lead": "Your chess judgment is looking sharp.",
+      "detail": "You know when a move doesn't deserve the blunder treatment."
+    },
+    {
+      "lead": "Bro kept his cool. 🧊",
+      "detail": "No panic button required for this one."
+    },
+    {
+      "lead": "A clean bill of health for that move.",
+      "detail": "Your assessment was right on target."
+    },
+    {
+      "lead": "You didn't accuse an innocent move.",
+      "detail": "The chess court appreciates your restraint."
+    },
+    {
+      "lead": "CORRECT CLASSIFICATION.",
+      "detail": "That move isn't a blunder, and you've earned the point."
+    },
+    {
+      "lead": "Bro saw the green flag. 🟢",
+      "detail": "For once, we're not turning everything into a disaster."
+    },
+    {
+      "lead": "Your danger detector knows when to relax.",
+      "detail": "The safety inspection has been completed successfully."
+    },
+    {
+      "lead": "That was the right call.",
+      "detail": "You trusted the move without accidentally giving it a false criminal record."
+    },
+    {
+      "lead": "SAFE. VERIFIED. APPROVED. ✅",
+      "detail": "The chessboard has accepted your assessment."
+    },
+    {
+      "lead": "Bro wasn't fooled by imaginary danger.",
+      "detail": "Sometimes the correct answer really is that the move is fine."
+    },
+    {
+      "lead": "You read that one correctly.",
+      "detail": "No blunder, no false accusation, just a well-earned point."
+    },
+    {
+      "lead": "BIG W. YOU CALLED IT SAFE. 🏆",
+      "detail": "And the move passed the test exactly as you predicted."
+    }
+  ],
+  "correctBlunder": [
+    {
+      "lead": "BLUNDER SPOTTED. 💀",
+      "detail": "Bro's danger radar is operating at grandmaster security levels."
+    },
+    {
+      "lead": "CORRECT. THAT MOVE IS COOKED. 🔥",
+      "detail": "You saw the blunder and immediately rejected the application."
+    },
+    {
+      "lead": "Bro smelled danger from three postcodes away.",
+      "detail": "The blunder never stood a chance."
+    },
+    {
+      "lead": "RED FLAG DETECTED. 🚩",
+      "detail": "Your chess instincts just saved the inspection department."
+    },
+    {
+      "lead": "YOU CAUGHT IT. 😭",
+      "detail": "That move tried to sneak past, but your blunder detector said absolutely not."
+    },
+    {
+      "lead": "W SPOT. 🎯",
+      "detail": "You correctly identified the move that needed investigating."
+    },
+    {
+      "lead": "Bro saw the warning signs.",
+      "detail": "That blunder wasn't getting through your security checkpoint."
+    },
+    {
+      "lead": "CORRECT. BLUNDER CONFIRMED.",
+      "detail": "The chess police have approved your report."
+    },
+    {
+      "lead": "Your tactical suspicion was justified.",
+      "detail": "This time the danger was very real."
+    },
+    {
+      "lead": "Bro's internal Stockfish just woke up. 🧠",
+      "detail": "And it immediately started rejecting bad decisions."
+    },
+    {
+      "lead": "YOU SAID BLUNDER, AND YOU WERE RIGHT.",
+      "detail": "The confidence finally came with evidence."
+    },
+    {
+      "lead": "That move failed your inspection.",
+      "detail": "Excellent work from the chess quality-control department."
+    },
+    {
+      "lead": "Bro identified the problem before it became your problem.",
+      "detail": "Elite danger awareness."
+    },
+    {
+      "lead": "BLUNDER DETECTOR: ONLINE. 🚨",
+      "detail": "You caught the suspicious move red-handed."
+    },
+    {
+      "lead": "You didn't fall for it.",
+      "detail": "That move looked for someone to trust it, and you refused."
+    },
+    {
+      "lead": "CORRECT CALL. 💀",
+      "detail": "The move has officially been convicted of being a blunder."
+    },
+    {
+      "lead": "Bro was not buying what that move was selling.",
+      "detail": "The scam detection is immaculate."
+    },
+    {
+      "lead": "You saw the danger.",
+      "detail": "The chessboard's security team is finally earning its wages."
+    },
+    {
+      "lead": "THAT'S A BLUNDER. WELL SPOTTED.",
+      "detail": "Somebody has clearly been paying attention."
+    },
+    {
+      "lead": "Bro rejected that move immediately.",
+      "detail": "The inspection report simply reads: \"Absolutely not.\""
+    },
+    {
+      "lead": "Your warning system did its job. 🔴",
+      "detail": "No free passes for terrible moves today."
+    },
+    {
+      "lead": "You caught the blunder in 4K. 📸",
+      "detail": "There's no arguing with the evidence now."
+    },
+    {
+      "lead": "Bro saw something suspicious and investigated.",
+      "detail": "The detective work actually paid off."
+    },
+    {
+      "lead": "CORRECT. DENIED ENTRY.",
+      "detail": "That blunder is not getting past your chess security."
+    },
+    {
+      "lead": "You recognised the danger before giving it a green light.",
+      "detail": "That's exactly the skill we're testing."
+    },
+    {
+      "lead": "Bro's blunder radar just locked onto the target. 🎯",
+      "detail": "Perfect identification."
+    },
+    {
+      "lead": "That move got exposed.",
+      "detail": "And you were the one who called it out."
+    },
+    {
+      "lead": "GOOD CATCH. 🔥",
+      "detail": "Your instincts successfully separated a blunder from a safe move."
+    },
+    {
+      "lead": "Bro didn't trust the suspicious move.",
+      "detail": "And the position proved him right."
+    },
+    {
+      "lead": "The blunder tried to look respectable.",
+      "detail": "You saw straight through the disguise."
+    },
+    {
+      "lead": "CORRECT. RED LIGHT. 🚦",
+      "detail": "That move is not receiving planning permission."
+    },
+    {
+      "lead": "Your chess instincts are officially employed.",
+      "detail": "The blunder detection department has hired you permanently."
+    },
+    {
+      "lead": "Bro identified the bad decision.",
+      "detail": "The chessboard has been spared a false safety certificate."
+    },
+    {
+      "lead": "THAT WAS THE TRAP. 💀",
+      "detail": "You recognised the blunder instead of blindly trusting it."
+    },
+    {
+      "lead": "Blunder confirmed, judgment approved.",
+      "detail": "The tactical inspection has been completed successfully."
+    },
+    {
+      "lead": "Bro saw the warning label before clicking accept.",
+      "detail": "That's rare discipline around here."
+    },
+    {
+      "lead": "You called out the blunder.",
+      "detail": "And the move has absolutely no defence against the allegations."
+    },
+    {
+      "lead": "CORRECT ANSWER. BIG BRAIN MOMENT. 🧠",
+      "detail": "Your chess radar actually detected the problem."
+    },
+    {
+      "lead": "Bro knew that move was suspicious.",
+      "detail": "The safety inspector has officially become the blunder hunter."
+    },
+    {
+      "lead": "You passed the danger test.",
+      "detail": "That bad move wasn't fooling you today."
+    },
+    {
+      "lead": "BLUNDER EXPOSED. 🚨",
+      "detail": "Your internal alarm system deserves a promotion."
+    },
+    {
+      "lead": "Bro really said \"not on my watch.\"",
+      "detail": "The suspicious move has been escorted off the premises."
+    },
+    {
+      "lead": "You identified the blunder correctly.",
+      "detail": "The chess gods have acknowledged your tactical awareness."
+    },
+    {
+      "lead": "RED FLAG? RECOGNISED. ✅",
+      "detail": "Your threat detection system is working exactly as intended."
+    },
+    {
+      "lead": "Bro saw the problem coming.",
+      "detail": "The blunder didn't even get to finish its sales pitch."
+    },
+    {
+      "lead": "That was a sharp call.",
+      "detail": "You knew the move deserved the blunder label."
+    },
+    {
+      "lead": "CORRECT. THAT MOVE FAILED THE VIBE CHECK. 💀",
+      "detail": "And more importantly, the actual chess check."
+    },
+    {
+      "lead": "Bro just caught a tactical crime in progress.",
+      "detail": "The chess court is grateful for your testimony."
+    },
+    {
+      "lead": "Your blunder detector passed with flying colours.",
+      "detail": "The move tried its luck and got instantly rejected."
+    },
+    {
+      "lead": "ABSOLUTE W. BLUNDER IDENTIFIED. 🏆",
+      "detail": "Bro saw the danger, made the call, and got the point."
+    }
+  ]
+}

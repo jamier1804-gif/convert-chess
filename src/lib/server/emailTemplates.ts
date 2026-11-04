@@ -211,7 +211,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const intro = weak
     ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free first example of ${lesson.title}. It takes about five minutes.`
     : `A good first step is the free first example of ${lesson.title}. It takes about five minutes.`;
-  const allowance = `Your free account includes the first example of every lesson and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
+  const allowance = `Your free account includes the first two examples of every lesson and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
     text: `Welcome to ConvertChess, the endgame trainer for people who hate studying endgames.

@@ -82,6 +82,9 @@
       <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
     </a>
   {/if}
+  {#if status.measurable && !masteryNext}
+    <a class="mastery-link" href={`/practice/skill/${skill.id}`}>Take Mastery Test →</a>
+  {/if}
 </div>
 
 <style>
@@ -107,7 +110,8 @@
   .pro { display:inline-flex; align-items:center; gap:3px; padding:3px 7px; border:1px solid #6b5518; border-radius:999px; color:#f0c95a; font-size:.62rem; letter-spacing:.05em; text-transform:uppercase; }
   .pro svg { width:11px; height:11px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
   .arrow { flex:none; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
-  .primary:focus-visible,.close:focus-visible { outline:2px solid #f5f3ee; outline-offset:3px; }
+  .mastery-link { display:block; margin-top:12px; color:#62db84; font-size:.83rem; font-weight:800; text-align:center; text-decoration:none; }
+  .mastery-link:focus-visible,.primary:focus-visible,.close:focus-visible { outline:2px solid #f5f3ee; outline-offset:3px; }
   @keyframes appear { from { opacity:0; transform:translateY(4px) scale(.98); } }
   @media(max-width:520px){.popover{padding:14px}h2{font-size:1.04rem;margin-bottom:12px}}
   @media(prefers-reduced-motion:reduce){.popover{animation:none}}

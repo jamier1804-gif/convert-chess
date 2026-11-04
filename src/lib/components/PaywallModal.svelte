@@ -101,16 +101,16 @@
 
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
-          <h2 class="pw-title">You've used today's {payload.limit} free {practiceMode} runs.</h2>
-          <p class="pw-description">Maia needs a water break. Come back tomorrow, or go Premium for unlimited Arcade runs.</p>
+          <h2 class="pw-title">You’ve used today’s {payload.limit} free {practiceMode} runs. The chess grind needs a timeout. 💀</h2>
+          <p class="pw-description">Your runs reset at midnight UTC. Play another free mode now, or go Premium for unlimited Arcade runs.</p>
         {:else if featureLocked && payload.endpoint === 'premium_lesson'}
           <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
           <span class="pw-eyebrow">Example complete</span>
-          <h2 class="pw-title pw-lesson-title">First example down. The endgame vegetables weren’t that bad.</h2>
-          <p class="pw-sub pw-lesson-sub">Keep going with every example in this lesson—and every endgame course up to 2000+ Elo.</p>
+          <h2 class="pw-title pw-lesson-title">Two examples down. Your endgame arc has begun. 🧠</h2>
+          <p class="pw-sub pw-lesson-sub">Keep learning with the rest of this lesson and every course on ConvertChess.</p>
         {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
-          <h2 class="pw-title">Levels 1600 to 2000+ are Premium.</h2>
-          <p class="pw-sub">You’ve climbed the free levels. Keep going up the ladder in every Arcade game.</p>
+          <h2 class="pw-title">The free levels have been handled. Bigger challenges await. 🔥</h2>
+          <p class="pw-sub">Levels 1600 to 2000+ are included with Premium.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>

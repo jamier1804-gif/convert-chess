@@ -9,7 +9,7 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { Chess } from 'chess.js';
   import { boardTheme, pieceSet, coachTone } from '$lib/stores/progress';
-  import { mateRushLine } from '$lib/voice';
+  import { mateRushLine, reactionSeed } from '$lib/voice';
   import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
@@ -59,7 +59,7 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
-  const ROUND_ADVANCE_MS = 450;
+  const ROUND_ADVANCE_MS = 0;
   let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
 
   interface RoundResult {
@@ -266,7 +266,7 @@
       }
 
       if (openingUci) {
-        await new Promise((resolve) => setTimeout(resolve, 240));
+
         if (roundSeq !== roundToken || phase !== 'playing') return;
         const from = openingUci.slice(0, 2);
         const to = openingUci.slice(2, 4);
@@ -275,7 +275,7 @@
           engine.syncBoard([from as any, to as any]);
           playMoveSound(preFen, from, to, promotion);
           openingApplied = true;
-          await new Promise((resolve) => setTimeout(resolve, 420));
+
         }
       }
     } catch { /* fall through to the generated player-to-move position */ }
@@ -980,7 +980,7 @@
         <div class="mr-outcome" class:good={roundOutcome === 'mated'} class:bad={roundOutcome !== 'mated'}>
           {outcomeLabel(roundOutcome!)}
         </div>
-        {#if mateRushLine($coachTone, roundOutcome!, roundIdx)}<p class="mr-quip">{mateRushLine($coachTone, roundOutcome!, roundIdx)}</p>{/if}
+        {#if mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))}<p class="mr-quip">{mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))}</p>{/if}
         {#if roundOutcome === 'mated'}<div class="mr-round-score">+{lastRoundScore} <span>pts</span></div>{/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={nextRound}>

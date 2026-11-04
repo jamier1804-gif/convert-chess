@@ -7,6 +7,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import EloHistoryChart from './EloHistoryChart.svelte';
   import { currentUser, authLoading } from '$lib/stores/auth';
+  import { coachTone } from '$lib/stores/progress';
   import { readCompletedLessonKeys, readResumeHref } from '$lib/courses/progress';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
@@ -130,7 +131,7 @@
     <p class="legend"><span class="key-line" aria-hidden="true"></span>Your estimate, by day{#if history.some((p) => p.tested)} <span class="key-dot" aria-hidden="true"></span>Rating test{/if}</p>
   {:else}
     <div class="empty">
-      <p>{history.length ? `Your history starts here (${history.length} day${history.length === 1 ? '' : 's'} so far). Play on a few more days and your Elo line fills in.` : 'Take the rating test or pass a Mastery Test, and your Elo history starts here.'}</p>
+      <p>{history.length ? `Your history starts here (${history.length} day${history.length === 1 ? '' : 's'} so far). Play on a few more days and your Elo line fills in.` : 'Take the rating test or pass a Mastery Test, and your Elo history starts here.'}{#if $coachTone === 'funny' && !history.length}<br /><span class="empty-quip">Nothing here yet. Your endgame adventures will be recorded here. 💀</span>{/if}</p>
     </div>
   {/if}
 
@@ -168,6 +169,7 @@
   .key-dot { width: 9px; height: 9px; border: 2px solid #44cc44; border-radius: 50%; background: #fff; box-sizing: border-box; margin-left: 6px; }
   .empty { display: grid; place-items: center; min-height: 120px; padding: 16px; border: 1px dashed #2a2927; border-radius: 12px; text-align: center; }
   .empty p { margin: 0; max-width: 46ch; color: #9a978f; font-size: .88rem; line-height: 1.5; }
+  .empty-quip { display:inline-block; margin-top:8px; color:#b4b1a9; }
   .insights { margin-top:20px;padding-top:18px;border-top:1px solid #1e1e1c; }
   h3 { margin:0;color:#dcd9d1;font-size:.86rem;font-weight:900; }
   .name { color: #eeeae3; font-size: .92rem; font-weight: 800; }

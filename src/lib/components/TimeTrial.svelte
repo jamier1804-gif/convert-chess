@@ -4,7 +4,8 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { pieceSet, boardTheme, addRatingGain } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { puzzleRushReaction, reactionSeed } from '$lib/voice';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { recordModeScore } from '$lib/skill/history';
@@ -297,7 +298,7 @@
       } else {
         engine.syncBoard();
       }
-    }, 220);
+    }, 0);
   }
 
   function onUserMove(orig: string, dest: string) {
@@ -382,7 +383,7 @@
         panelFlash = null;
         showScorePopup = false;
         loadNextPuzzle();
-      }, 150);
+      }, 0);
     } else {
       engine.disableUserMoves();
       playOpponent();
@@ -768,12 +769,17 @@
       {game}
       ladder={ladderVerdict}
       title="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved"
-      subtitle="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved before the clock ran out"
+      subtitle="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved{endedManually ? '' : ' before the clock ran out'}"
       primaryLabel="Play again"
       primaryLoading={startingRun}
       backHref={resolvedBackHref}
       on:primary={beginCountdown}
     >
+      <svelte:fragment slot="note">
+        {#if puzzleRushReaction($coachTone, !!ladderVerdict?.cleared, score, reactionSeed(solvedIds.join(',') || currentDrill?.id || score))}
+          <p class="rush-reaction">{puzzleRushReaction($coachTone, !!ladderVerdict?.cleared, score, reactionSeed(solvedIds.join(',') || currentDrill?.id || score))}</p>
+        {/if}
+      </svelte:fragment>
       <svelte:fragment slot="extra">
         {#if courseId === 'mixed'}
           <ArcadeLeaderboard mode="countdown" accent={game.accent} reloadKey={leaderboardKey} />
@@ -790,6 +796,7 @@
 </div>
 
 <style>
+  .rush-reaction { color: #c7c4ba; line-height: 1.45; margin: 0; font-size: .9rem; }
   .countdown-container {
     min-height: calc(100vh - 58px);
     min-height: calc(100dvh - 58px);
