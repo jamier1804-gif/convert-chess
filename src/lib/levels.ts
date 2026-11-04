@@ -28,6 +28,8 @@ export interface LevelSkill {
   lessons: LessonRef[];
   /** Exam positions for this skill come from this practice theme. */
   examTheme?: PracticeThemeId;
+  /** Generic rating-test pools cannot yet distinguish this split skill. */
+  excludeFromRatingTest?: boolean;
 }
 
 export interface Level {
@@ -105,31 +107,29 @@ export const LEVELS: readonly Level[] = [
         lessons: [
           lesson('advanced-pawn-endgames', 'pawn-draws-1'),
           lesson('advanced-pawn-endgames', 'rook-pawn-draws-1'),
-          lesson('advanced-pawn-endgames', 'king-sixth-1'),
         ],
         examTheme: 'kp-draw',
       },
+      { id: 'sixth-rank', name: 'The Sixth-Rank Rule', glyph: 'K', lessons: [lesson('advanced-pawn-endgames', 'king-sixth-1')], examTheme: 'kp-draw', excludeFromRatingTest: true },
       {
         id: 'king-manoeuvres',
-        name: 'King Manoeuvres', glyph: 'K',
+        name: 'Outflanking the King', glyph: 'K',
         lessons: [
           lesson('advanced-pawn-endgames', 'outflank-round-1'),
-          lesson('advanced-pawn-endgames', 'shoulder-check-1'),
-          lesson('advanced-pawn-endgames', 'triangulation-tempo-1'),
         ],
         examTheme: 'king-manoeuvre',
       },
+      { id: 'shouldering-triangulation', name: 'Shouldering and Triangulation', glyph: 'K', lessons: [lesson('advanced-pawn-endgames', 'shoulder-check-1'), lesson('advanced-pawn-endgames', 'triangulation-tempo-1')], examTheme: 'king-manoeuvre', excludeFromRatingTest: true },
       {
         id: 'pawn-play',
-        name: 'Pawn Majorities', glyph: 'P',
+        name: 'Pawn Breakthroughs', glyph: 'P',
         lessons: [
           lesson('pawn-endgame-fundamentals', 'pawn-breakthroughs'),
-          lesson('advanced-pawn-endgames', 'connected-pawns-1'),
-          lesson('advanced-pawn-endgames', 'outside-passer-1'),
-          lesson('advanced-pawn-endgames', 'reti-1'),
         ],
         examTheme: 'pawn-majority',
       },
+      { id: 'connected-passers', name: 'Connected Passed Pawns', glyph: 'P', lessons: [lesson('advanced-pawn-endgames', 'connected-pawns-1')], examTheme: 'pawn-majority', excludeFromRatingTest: true },
+      { id: 'outside-passers-reti', name: 'Outside Passed Pawns and Réti', glyph: 'P', lessons: [lesson('advanced-pawn-endgames', 'outside-passer-1'), lesson('advanced-pawn-endgames', 'reti-1')], examTheme: 'pawn-majority', excludeFromRatingTest: true },
       { id: 'queen-vs-pawn', name: 'Queen vs. Pawn', glyph: 'Q', lessons: [lesson('queen-vs-pawn-endgames', 'queen-pawn-1')], examTheme: 'queen-vs-pawn' },
     ],
   },

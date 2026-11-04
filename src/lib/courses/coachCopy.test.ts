@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { coachPages, coachParagraphs, displayCoachText, splitPlayLine } from './coachCopy';
 
 describe('coachParagraphs', () => {
+  it('removes authored emphasis markers from lesson text', () => {
+    expect(coachParagraphs('The **Philidor position** is *important*.')).toEqual([
+      'The Philidor position is important.',
+    ]);
+    expect(displayCoachText('It is **Black’s turn**. Play Qa5.', 'Qa5'))
+      .toBe('It is Black’s turn.\n\nPlay Qa5.');
+  });
   it('preserves blank-line-separated author paragraphs as distinct blocks', () => {
     expect(coachParagraphs('First paragraph.\n\nSecond paragraph.\n\n\nThird paragraph.')).toEqual([
       'First paragraph.',

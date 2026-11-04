@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   import { page } from '$app/stores';
   import { browser } from '$app/environment';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -75,7 +76,7 @@
       <!-- Header -->
       <div class="head">
         <div class="head-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html game.icon}</svg>
+          <ArcadeIcon game={game.key} />
         </div>
         <div class="head-text">
           <h1 class="head-name">{game.name}</h1>
@@ -167,7 +168,7 @@
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
   }
-  .head-icon svg { width: 30px; height: 30px; }
+  .head-icon :global(svg) { width: 30px; height: 30px; }
   .head-text { flex: 1; min-width: 0; }
   .head-name { font-size: 1.7rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; margin: 0; }
   .head-obj { font-size: 0.9rem; color: #9a9a9a; margin: 2px 0 0; }

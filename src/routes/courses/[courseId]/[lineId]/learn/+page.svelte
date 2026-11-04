@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { MASTERY_SETS } from '$lib/journey/masterySets';
+  import { MASTERY_SETS, masteryEvidenceMatches } from '$lib/journey/masterySets';
   // Learn mode: walk the verified main line step by step. The defender's
   // replies (mainLine steps where mover === 'black') play automatically;
   // the player supplies every White (attacking) move. A wrong move gets a
@@ -215,12 +215,11 @@
       const step = currentStep();
       if (!step || step.mover === (line?.sideToMove ?? 'white')) break;
       phase = 'auto';
-      await delay(500);
+      await delay(250);
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
       if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
       if (!guardOrFail(engine.getFen())) return;
       playSound(result.capture ? 'capture' : 'move');
-      await delay(350);
       stepIndex++;
       reviewIndex = stepIndex;
     }
@@ -543,9 +542,8 @@
     const response = await fetch('/api/journey/progress', { cache: 'no-store' }).catch(() => null);
     if (!response?.ok) return;
     const body = await response.json() as { evidence?: { skillId: string; positionId: string; passed: boolean }[] };
-    const set = MASTERY_SETS[skillId];
     skillMasterySolved = new Set((body.evidence ?? [])
-      .filter((item) => item.skillId === skillId && item.passed && (!set || set.includes(item.positionId)))
+      .filter((item) => masteryEvidenceMatches(skillId, item) && item.passed)
       .map((item) => item.positionId)).size;
   }
 

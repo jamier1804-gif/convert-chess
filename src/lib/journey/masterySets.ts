@@ -20,9 +20,16 @@ export const MASTERY_SETS: Readonly<Record<string, readonly string[]>> = {
   'queen-mate': ids('queen-mate', 8),
   'rook-mate': ids('rook-mate', 8),
   'ladder-mates': ids('ladder-mates', 8),
-  'kp-draws': ids('kp-draws', 30),
-  'king-manoeuvres': ids('king-manoeuvres', 30),
-  'pawn-play': ids('pawn-play', 30),
+  'kp-draws': numbered('kp-draws', Array.from({ length: 17 }, (_, i) => i + 1)),
+  'sixth-rank': numbered('kp-draws', Array.from({ length: 13 }, (_, i) => i + 18)),
+  'king-manoeuvres': numbered('king-manoeuvres', [...Array.from({ length: 10 }, (_, i) => i + 1), ...Array.from({ length: 10 }, (_, i) => i + 21)]),
+  'shouldering-triangulation': [
+    ...numbered('king-manoeuvres', Array.from({ length: 10 }, (_, i) => i + 11)),
+    ...ids('triangulation', 4),
+  ],
+  'pawn-play': numbered('pawn-play', Array.from({ length: 7 }, (_, i) => i + 1)),
+  'connected-passers': numbered('pawn-play', Array.from({ length: 8 }, (_, i) => i + 8)),
+  'outside-passers-reti': numbered('pawn-play', Array.from({ length: 15 }, (_, i) => i + 16)),
   'queen-vs-pawn': ids('queen-vs-pawn', 30),
   'corresponding-squares': ids('corresponding-squares', 30),
   'queen-vs-pawn-draws': numbered('queen-vs-pawn-draws', [1, 2, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]),
@@ -36,6 +43,16 @@ export const MASTERY_SETS: Readonly<Record<string, readonly string[]>> = {
     ...numbered('vancura-s', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15]),
   ],
 };
+
+/** Credit older attempts to the split course containing the solved position. */
+export function masteryEvidenceMatches(skillId: string, item: { skillId: string; positionId: string }): boolean {
+  const set = MASTERY_SETS[skillId];
+  const legacy: Record<string, string> = {
+    'sixth-rank': 'kp-draws', 'shouldering-triangulation': 'king-manoeuvres',
+    'connected-passers': 'pawn-play', 'outside-passers-reti': 'pawn-play',
+  };
+  return (item.skillId === skillId || item.skillId === legacy[skillId]) && (!set || set.includes(item.positionId));
+}
 
 function shuffled<T>(values: readonly T[], random: () => number): T[] {
   const out = [...values];

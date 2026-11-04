@@ -1,7 +1,23 @@
 * { box-sizing: border-box; }
 
-/* Symbols stay as drawn by the site's font, not each phone's own colour emoji set. */
-html { font-variant-emoji: text; }
+/* Keep emoji consistent across devices, including where a page explicitly
+   selects Inter. The range leaves ordinary text and interface symbols alone. */
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource/noto-color-emoji/files/noto-color-emoji-emoji-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2620, U+2708, U+1F000-1FAFF;
+}
+
+@font-face {
+  font-family: 'Cartoon Emoji';
+  src: url('@fontsource/noto-color-emoji/files/noto-color-emoji-emoji-400-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
 
 body {
   margin: 0;

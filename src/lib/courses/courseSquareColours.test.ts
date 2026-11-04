@@ -130,7 +130,7 @@ describe('course square-colour claims', () => {
       for (const line of course.lines) {
         for (const { path, text } of stringsIn(line)) {
           for (const sentence of text.split(/[.!?\n]+/)) {
-            if (/\b(?:wrong|never|cannot)\b/i.test(sentence)) continue;
+            if (/\b(?:wrong|never|cannot|can['’]t)\b/i.test(sentence)) continue;
             const claims = [
               ...sentence.matchAll(/\b(light|dark)-squared bishop\b/gi),
               ...sentence.matchAll(/\bbishop (?:moves|is) on (light|dark) squares\b/gi),

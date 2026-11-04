@@ -1,4 +1,6 @@
 <script lang="ts">
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
+  import Icon from '$lib/components/Icon.svelte';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -7,7 +9,7 @@
   import { memberSince, pieceSet, boardTheme, coachTone, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { onMount } from 'svelte';
-  import { GAMES } from '$lib/data/skills';
+  import { GAMES, type GameKey } from '$lib/data/skills';
   import { currentLevel, isCleared, isLadderMode, ladderHref, ladderLabel, LADDER_LEVELS, placementLevel, readLadder, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { validateProfileName } from '$lib/profile/namePolicy';
@@ -66,7 +68,7 @@
   // Arcade progression is level-based now; legacy score records no longer
   // drive the profile overview.
   interface GameStatCard {
-    key: string; name: string; route: string; accent: string; icon: string;
+    key: GameKey; name: string; route: string; accent: string; icon: string;
     current: LadderLevel; cleared: number;
   }
 
@@ -335,9 +337,7 @@
         </div>
 
         <div class="id-streak">
-          <svg viewBox="0 0 24 24" fill="none" class="fire-svg">
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.1.2-2.2.6-3.3.7.3 1.2.9 1.9 1.8z" fill="#FF8800" stroke="#FF8800"/>
-          </svg>
+          <Icon name="flame" size={24} />
           <span class="streak-big">{training?.current ?? 0}</span>
           <div class="streak-text">
             <span class="streak-label">DAILY ENDGAME STREAK</span>
@@ -478,7 +478,7 @@
           <a class="gs-card" href={g.route} style="--accent: {g.accent}">
             <div class="gs-head">
               <div class="gs-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html g.icon}</svg>
+                <ArcadeIcon game={g.key} />
               </div>
               <span class="gs-name">{g.name}</span>
               <span class="gs-play">Play →</span>
@@ -850,7 +850,7 @@
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   }
-  .gs-icon svg { width: 19px; height: 19px; }
+  .gs-icon :global(svg) { width: 19px; height: 19px; }
   .gs-name { font-size: .9rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
   .gs-play { margin-left:auto;color:var(--accent);font-size:.68rem;font-weight:850;opacity:.95;white-space:nowrap; }
 

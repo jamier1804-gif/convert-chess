@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   import { onMount } from 'svelte';
   import { get } from 'svelte/store';
   import { page } from '$app/stores';
@@ -179,7 +180,7 @@
             style="--m-accent: {m.accent}"
             on:click={() => selectMode(m.key)}
           >
-            <svg class="mode-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{@html m.icon}</svg>
+            <span class="mode-icon"><ArcadeIcon game={m.key} /></span>
             <span class="mode-label">{m.name}</span>
             {#if !m.live}<span class="mode-soon">Soon</span>{/if}
           </button>
@@ -195,7 +196,7 @@
       {#if !current.live}
         <div class="state-wrap">
           <div class="soon-badge" style="color: {current.accent}; border-color: color-mix(in srgb, {current.accent} 40%, transparent); background: color-mix(in srgb, {current.accent} 8%, transparent);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="34" height="34" stroke-linecap="round" stroke-linejoin="round">{@html current.icon}</svg>
+            <span class="mode-illustration"><ArcadeIcon game={current.key} /></span>
           </div>
           <div class="empty-title">{current.name} leaderboard is coming soon</div>
           <div class="empty-sub">Scores for this mode aren't tracked yet — it'll light up here once it's wired.</div>
@@ -224,7 +225,7 @@
       {:else if entries.length === 0}
         <div class="state-wrap">
           <div class="soon-badge" style="color: {current.accent}; border-color: color-mix(in srgb, {current.accent} 40%, transparent); background: color-mix(in srgb, {current.accent} 8%, transparent);">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="34" height="34" stroke-linecap="round" stroke-linejoin="round">{@html current.icon}</svg>
+            <span class="mode-illustration"><ArcadeIcon game={current.key} /></span>
           </div>
           <div class="empty-title">No scores yet</div>
           <div class="empty-sub">Be the first — play {current.name} to claim the top spot.</div>
@@ -439,7 +440,9 @@
   .mode-btn.active { border-color: var(--m-accent); color: var(--m-accent); background: color-mix(in srgb, var(--m-accent) 8%, transparent); }
   .mode-btn.soon { opacity: 0.55; }
   .mode-btn.soon.active { opacity: 1; }
-  .mode-icon { width: 17px; height: 17px; flex-shrink: 0; }
+  .mode-icon { width: 22px; height: 22px; flex-shrink: 0; }
+  .mode-icon :global(svg), .mode-illustration :global(svg) { display: block; width: 100%; height: 100%; }
+  .mode-illustration { display: inline-block; width: 40px; height: 40px; }
   .mode-label { line-height: 1; }
   .mode-soon { font-size: 0.56rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #6a6a6a; border: 1px solid #2a2a28; border-radius: 5px; padding: 1px 5px; }
 

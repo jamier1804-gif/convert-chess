@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   // Reusable end-of-run screen — the bookend to <GameIntro>, a full-page
   // overlay that drops into any mode. Deliberately bare: the outcome, the
   // ladder level it cleared (or how close it came), one button on, and
@@ -57,9 +58,7 @@
 <div class="result" style="--accent: {game.accent}">
   <div class="result-card cc-pop">
     <div class="result-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        {@html game.icon}
-      </svg>
+      <ArcadeIcon game={game.key} />
     </div>
 
     <h1 class="result-title">{title}</h1>
@@ -115,7 +114,7 @@
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   }
-  .result-icon svg { width: 34px; height: 34px; }
+  .result-icon :global(svg) { width: 34px; height: 34px; }
 
   .result-title { font-size: 1.8rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; margin: 0 0 6px; }
   .result-sub { font-size: 0.95rem; color: #b4b4bd; margin: 0 0 4px; line-height: 1.5; max-width: 380px; }
@@ -166,7 +165,7 @@
     .result { padding: 12px; }
     .result-card { padding: 18px 16px 14px; border-radius: 18px; }
     .result-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
-    .result-icon svg { width: 24px; height: 24px; }
+    .result-icon :global(svg) { width: 24px; height: 24px; }
     .result-title { font-size: 1.4rem; margin-bottom: 4px; }
     .result-sub { font-size: 0.86rem; line-height: 1.42; }
     .result-extra { margin-top: 12px; }

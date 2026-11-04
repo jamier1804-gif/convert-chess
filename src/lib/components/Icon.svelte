@@ -34,6 +34,12 @@
     bolt: 'yellow', trophy: 'amber', flame: 'orange', badge: 'green',
     book: 'cyan', target: 'pink', bulb: 'yellow', check: 'green', lock: 'amber',
   };
+  // Illustrative icons use the same locally hosted cartoon emoji as the copy.
+  // Navigation and status controls retain their crisp, familiar line icons.
+  const CARTOON: Partial<Record<IconName, string>> = {
+    bolt: '⚡', trophy: '🏆', flame: '🔥', badge: '🏅', book: '📖',
+    target: '🎯', bulb: '💡', lock: '🔒',
+  };
 </script>
 
 <script lang="ts">
@@ -49,6 +55,9 @@
   $: color = resolved === 'inherit' ? null : TONES[resolved];
 </script>
 
+{#if CARTOON[name]}
+  <span class="cartoon" style:font-size="{size}px" role={label ? 'img' : undefined} aria-label={label ?? undefined} aria-hidden={label ? undefined : 'true'}>{CARTOON[name]}</span>
+{:else}
 <svg
   class="icon"
   class:glow
@@ -65,8 +74,10 @@
   aria-label={label ?? undefined}
   aria-hidden={label ? undefined : 'true'}
 >{@html PATHS[name]}</svg>
+{/if}
 
 <style>
   .icon { display: inline-block; flex: none; vertical-align: -0.15em; }
   .glow { filter: drop-shadow(0 0 2px currentColor) drop-shadow(0 0 6px color-mix(in srgb, currentColor 55%, transparent)); }
+  .cartoon { display: inline-block; flex: none; width: 1em; height: 1em; line-height: 1; font-family: 'Cartoon Emoji', sans-serif; font-weight: 400; vertical-align: -0.15em; }
 </style>

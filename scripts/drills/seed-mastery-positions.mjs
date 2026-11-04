@@ -114,7 +114,18 @@ const labelled = JSON.parse(readFileSync('scripts/drills/mastery-positions.json'
   expected_result: row.expected_result,
 }));
 
-const rows = [...lucena, ...philidor, ...square, ...labelled].map((row) => {
+// Verified by verify-triangulation-mastery.py; keep the move lines in the
+// source file as evidence for the idea each position teaches.
+const triangulation = JSON.parse(readFileSync('scripts/drills/triangulation-mastery.json', 'utf8')).map((row) => ({
+  id: row.id,
+  lesson_slug: 'triangulation-tempo-1',
+  fen: row.fen,
+  theme: 'king-manoeuvre',
+  side_to_play: 'white',
+  expected_result: 'win',
+}));
+
+const rows = [...lucena, ...philidor, ...square, ...labelled, ...triangulation].map((row) => {
   new Chess(row.fen); // throws on an illegal position
   return { ...row, side_to_move: stm(row.fen), level: 1600, approved: false };
 });

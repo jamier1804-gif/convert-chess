@@ -1,0 +1,1431 @@
+# Pawn Endgame Fundamentals — Polished Funny Coaching
+
+Second-pass humour edit. Lesson IDs, moves, lesson sequence, and teaching points have been kept aligned with the supplied classic explanations.
+
+## Rule of the Square — example 1 of 2
+
+Lesson ID: `rule-of-the-square-box`
+
+### Move h6 (ply 1)
+
+Welcome to pawn endgames, where a tiny pawn can outrun a whole king. The rule of the square is your cheat code: imagine a box from your pawn to its promotion square. If Black's king can't step into it, the chase is already over. He's outside. Send it with h6.
+
+**Play h6.**
+
+### Move h7 (ply 3)
+
+Black's king has moved closer, but look at the square again: h7 shrinks it, and the king is STILL outside. Distance isn't a feeling, bro. You either reach the box or you don't.
+
+**Play h7.**
+
+### Move h8=Q (ply 5)
+
+h8=Q. That's a queen. Black's king has been running after a pawn this whole time and has now arrived at a completely different problem. The box was only two squares wide; it never got inside.
+
+**Play h8=Q.**
+
+### Completion
+
+That's the rule of the square: king outside the box = pawn gets away. Rebuild it after every push because the box shrinks as the pawn advances. Black's king completed an entire cardio session for absolutely nothing.
+
+## Rule of the Square — example 2 of 2
+
+Lesson ID: `rule-of-the-square-double-step`
+
+### Move g4 (ply 1)
+
+This pawn hasn't moved yet, so it has a secret speed boost: two squares on its first move. g3 only draws, but g4 wins because it skips a whole turn of travelling. This little guy just found the sprint button.
+
+**Play g4.**
+
+### Move g5 (ply 3)
+
+The two-square start saved us a full tempo. Keep the sprint going with g5. Black's king can run all it wants; if it can't enter the pawn's square, this isn't a race. It's a live demonstration of being too late.
+
+**Play g5.**
+
+### Move g6 (ply 5)
+
+Push g6. Shrink the square, check where Black's king is, carry on. That's the whole technique. No need to calculate a ten-move chase like you're doing unpaid engine work.
+
+**Play g6.**
+
+### Move g7 (ply 7)
+
+g7. One step from queening, and Black still can't get inside the square. Do not get distracted. Your pawn is at the finish line and the king is still looking for the venue.
+
+**Play g7.**
+
+### Move g8=Q (ply 9)
+
+g8=Q. That's a promotion. The two-square start was the entire difference between drawing and winning, and our pawn has just received the most aggressive career upgrade in history.
+
+**Play g8=Q.**
+
+### Completion
+
+When a pawn is still on its starting square, its first two-square move counts as ONE turn, not two. That changes the rule-of-the-square calculation. The pawn got a head start and turned it into a whole queen. Proper speedrun.
+
+## Opposition — example 1 of 2
+
+Lesson ID: `opposition-white-to-move`
+
+### Move Kg5 (ply 1)
+
+Same kings, same pawn, and somehow it's worse because WE have to move first. Try Kg5. Black can answer our king's move and take the opposition — basically forcing us to be the one who gets out of the way. Fantastic start.
+
+**Play Kg5.**
+
+### Move f5 (ply 3)
+
+Push f5. The pawn is making progress, but the kings are still playing the world's most passive-aggressive staring contest. Black holds the opposition, so we're not actually breaking through yet.
+
+**Play f5.**
+
+### Move f6 (ply 5)
+
+f6. Our pawn is getting dangerously close to promotion, which would be exciting if Black's king wasn't still planted in front of it. Bro has become a literal roadblock.
+
+**Play f6.**
+
+### Move Kg6 (ply 7)
+
+Kg6 brings our king up to help. Black keeps meeting it with the opposition, though, so there's still no winning way through. We're close enough to argue with the defender and somehow no closer to winning.
+
+**Play Kg6.**
+
+### Move f7+ (ply 9)
+
+f7+ finally makes Black's king step back in front of the pawn. We've gained a square and delivered check, but don't confuse making noise with winning. The defence is still holding.
+
+**Play f7+.**
+
+### Move Kf6 (ply 11)
+
+Try Kf6. And... stalemate. Black isn't in check and has no legal moves, so it's a draw. We travelled all this way just to accidentally give bro a day off. Incredible.
+
+**Play Kf6.**
+
+### Completion
+
+It's a draw — and the final position is stalemate, not checkmate. Black kept the opposition because we had to move first. We pushed a pawn almost all the way, marched the king up, then gave Black zero legal moves. All that effort to donate half a point.
+
+## Opposition — example 2 of 2
+
+Lesson ID: `opposition-black-to-move`
+
+### Move Kg6 (ply 2)
+
+Literally the same kings and pawn, but now Black moves first. Suddenly we're the ones with the advantage. Black has to surrender the opposition; after ...Ke7, take the other route with Kg6. He blinked in the king staring contest.
+
+**Play Kg6.**
+
+### Move f5+ (ply 4)
+
+Black has the opposition on e6 now, but too late. Our king is already on the sixth rank in front of the pawn. Push f5+ and make Black respond to the check. The staring contest is over; the pawn has entered the chat.
+
+**Play f5+.**
+
+### Move Kg7 (ply 6)
+
+The check sent Black back to e7. Kg7 covers f6, f7 and f8, the entire route our pawn needs. Basically, our king has rolled out a red carpet and hired himself as security.
+
+**Play Kg7.**
+
+### Completion
+
+Swap whose turn it is, and the same pawn ending goes from draw to win. Black had to give up the opposition, our king reached the sixth rank ahead of the pawn, and the promotion route opened. Chess really will ruin or save your whole game over one move of timing.
+
+## Distant Opposition — example 1 of 9
+
+Lesson ID: `distant-opposition-1`
+
+### Move Kd2 (ply 1)
+
+Distant opposition is the long-distance version of the king staring contest: three or five squares separate the kings. If Black had to move, we could mirror its route and hold the draw. Unfortunately it's our turn. Five choices; let's start with Kd2. How bad can it be?
+
+**Play Kd2.**
+
+### Move Ke2 (ply 3)
+
+Yeah, terrible things happened. Black took the opposition. Wherever we step, their king goes the other way and opens a route for the pawn. Try Ke2 to see it. Bro is somehow predicting our moves before we make them.
+
+**Play Ke2.**
+
+### Completion
+
+That route loses: Black gets the opposition and escorts the pawn through. Rewind. We have five king moves available and apparently this was the cursed one.
+
+## Distant Opposition — example 2 of 9
+
+Lesson ID: `distant-opposition-2`
+
+### Move Ke2 (ply 1)
+
+New plan: Ke2. We're testing whether stepping forward fixes the turn-order problem. It doesn't — Black gets the distant opposition. Turns out confidently walking into a losing square is still losing.
+
+**Play Ke2.**
+
+### Completion
+
+Nope. Black got the opposition again. I admire the optimism, but we have successfully found another way to lose. Back to the drawing board.
+
+## Distant Opposition — example 3 of 9
+
+Lesson ID: `distant-opposition-3`
+
+### Move Kf1 (ply 1)
+
+Try Kf1. If Black comes straight forward, we can meet it up the file and take the opposition. For approximately one second, this looks like we've discovered genius-level defence.
+
+**Play Kf1.**
+
+### Move Ke2 (ply 3)
+
+Black refuses to cooperate and plays ...Kd4 instead. Kf2 allows ...Kd3; Ke2 doesn't help either. Either way, Black's king creates a route for the pawn. Bro did not follow our script. Extremely inconsiderate.
+
+**Play Ke2.**
+
+### Completion
+
+Black found the better route, kept the opposition, and now the pawn gets through. Only two candidates left. Our king's redemption arc is getting dangerously short.
+
+## Distant Opposition — example 4 of 9
+
+Lesson ID: `distant-opposition-4`
+
+### Move Kf2 (ply 1)
+
+Fourth attempt: Kf2. We're rotating through king moves like someone's trying every password on an account. Maybe this is the one. Maybe we're about to get locked out.
+
+**Play Kf2.**
+
+### Move Ke2 (ply 3)
+
+Now it's diagonal opposition: the kings aren't on the same file, but Black still controls the important approach. Ke2 doesn't rescue us. New angle, same disaster.
+
+**Play Ke2.**
+
+### Completion
+
+Diagonal opposition, same losing result. We've now tested four moves and Black has politely dismantled every single one. The last option has a LOT of pressure on it.
+
+## Distant Opposition — example 5 of 9
+
+Lesson ID: `distant-opposition-5`
+
+### Move Kd1 (ply 1)
+
+Kd1. FINALLY. The kings face each other with three squares between them, and this time we can answer Black's next step and keep the draw. Five attempts to learn that the best move was to stand farther away. Chess is a deeply unserious game.
+
+**Play Kd1.**
+
+### Move Kd2 (ply 3)
+
+Now move up to d2 and take the opposition directly. The long-distance staring contest has become an in-person confrontation. Black still has to deal with us.
+
+**Play Kd2.**
+
+### Move Ke2 (ply 5)
+
+Ke2 brings us to the same position as those four losing attempts. Plot twist: now BLACK has to move. That's the entire difference. Wherever the king goes, we can meet it and hold the draw.
+
+**Play Ke2.**
+
+### Completion
+
+Draw saved. Same board arrangement, different player to move, completely different outcome. Distant opposition isn't about looking intimidating; it's about making the other king do the awkward moving first.
+
+## Distant Opposition — example 6 of 9
+
+Lesson ID: `distant-opposition-6`
+
+### Move Kd1 (ply 1)
+
+Black's king is eyeing our pawn like it's the last chip in the bag, and ours is too far away to protect it. Let's still aim for distant opposition with Kd1. We might lose the pawn, but maybe we can save the ending.
+
+**Play Kd1.**
+
+### Move Ke2 (ply 3)
+
+Black heads for the pawn. Ke2 takes the opposition, putting our king where it can challenge the advance. No, we cannot magically teleport to save the pawn. We're working with what we've got.
+
+**Play Ke2.**
+
+### Move Kf2 (ply 5)
+
+Kf2 keeps the opposition. We're copying Black's king for a reason: the point is to make it choose a direction first so ours can block the pawn. This is one of the few times being a copycat is actually theory.
+
+**Play Kf2.**
+
+### Move Ke2 (ply 7)
+
+Ke2 gives us the opposition again, with Black to move. Usually that's fantastic. Unfortunately, Black's pawn is on the sixth rank and still has a waiting move. Bro has a spare turn stored in his inventory.
+
+**Play Ke2.**
+
+### Completion
+
+And that's the catch. Black's pawn is on the sixth rank, so it can spend a move and hand the opposition back to us. Our king played the staring contest perfectly and lost to a pawn doing absolutely one step of admin.
+
+## Distant Opposition — example 7 of 9
+
+Lesson ID: `distant-opposition-7`
+
+### Move f5 (ply 1)
+
+Rewind. Black's about to take our pawn, so this time offer f5 first. Black can capture with its king or pawn. Those look like tiny differences, but in this ending the capture choice decides whether we can defend. Let's bait a response.
+
+**Play f5.**
+
+### Move Ke2 (ply 3)
+
+Black took with the pawn, leaving it on f5. Excellent. Ke2 takes the opposition, and because that pawn can't make the same waiting move from the fifth rank, our defensive plan has a chance.
+
+**Play Ke2.**
+
+### Move Kf2 (ply 5)
+
+Black shifts its king sideways; Kf2 mirrors it and keeps the opposition. Don't overcomplicate it. This time copying the other king's homework is literally the defence.
+
+**Play Kf2.**
+
+### Completion
+
+That line draws because Black chose ...exf5. Its pawn landed on the fifth rank, giving up the crucial waiting move. But Black could have captured with the king instead. Naturally, the universe has included a second exam question.
+
+## Distant Opposition — example 8 of 9
+
+Lesson ID: `distant-opposition-8`
+
+### Move f5 (ply 1)
+
+Same f5 push, different capture. This time Black takes with the king, leaving its other pawn on the sixth rank. Let's find out why this one innocent-looking choice is about to be a problem.
+
+**Play f5.**
+
+### Move Ke1 (ply 3)
+
+Black captured with the king, leaving that annoying sixth-rank pawn untouched. Ke1 tries to line up distant opposition anyway. We're still defending, but the spare pawn move is lurking like a plot twist nobody asked for.
+
+**Play Ke1.**
+
+### Move Ke2 (ply 5)
+
+Ke2 takes the opposition... and Black still has that sixth-rank pawn waiting move. We won the staring contest only for a pawn to walk in and change whose turn it is. Actual third-party interference.
+
+**Play Ke2.**
+
+### Completion
+
+The king capture leaves Black with a pawn on the sixth rank, and that spare pawn move gives the opposition back. Same losing position, different route. We need a better way to arrange the pawns.
+
+## Distant Opposition — example 9 of 9
+
+Lesson ID: `distant-opposition-9`
+
+### Move f5 (ply 1)
+
+Our pawn is going down anyway, so let's at least make its final act useful. Push f5 and force Black to capture. The goal is to get Black's pawn onto the fifth rank, where it won't have a waiting move left. Tactical sacrifice, not random charity.
+
+**Play f5.**
+
+### Move Kd1 (ply 3)
+
+Beautiful. Black's pawn is now on the fifth rank. Kd1 grabs distant opposition, and the pawn can't bail its king out with a spare move. We've finally found the loophole.
+
+**Play Kd1.**
+
+### Move Ke1 (ply 5)
+
+Black changes squares; answer with Ke1 and preserve the distant opposition. We've finally got the timing right. Please don't improvise now just because things are going well.
+
+**Play Ke1.**
+
+### Move Ke2 (ply 7)
+
+Ke2 takes direct opposition and puts the burden back on Black. It must move its king, because the pawn no longer has a spare waiting move. That's the entire trick: make the other side blink first.
+
+**Play Ke2.**
+
+### Move Kf2 (ply 9)
+
+Kf2 keeps the pattern going. Recognise this position? It's the one that kept ruining our day. Except now it's Black to move, with no pawn move to mess up the timing. That's the plot twist we paid for.
+
+**Play Kf2.**
+
+### Completion
+
+We saved the draw by sacrificing the pawn in exactly the right way. Black's pawn ended up on the fifth rank, we kept distant opposition, and Black had no waiting move. This entire lesson was basically about who gets stuck holding the turn. Chess is so unserious.
+
+## Pawn Breakthroughs — example 1 of 8
+
+Lesson ID: `pawn-breakthroughs`
+
+### Move a6 (ply 1)
+
+One black b-pawn is somehow blocking BOTH of ours. A6 is bait: if it captures, it has to leave the b-file and our b-pawn can run. We're not saving everybody. One pawn is taking the L so the other can become a queen.
+
+**Play a6.**
+
+### Move b6 (ply 3)
+
+Black took the bait and left the b-file. Push b6: it's now a passed pawn, and Black's king is too far away to catch it. The blocker walked off its shift and the other pawn immediately escaped.
+
+**Play b6.**
+
+### Completion
+
+That's a pawn breakthrough. Give up the a-pawn to lure the blocker away, then send the b-pawn running. Sometimes losing material isn't a blunder; it's a very carefully organised distraction.
+
+## Pawn Breakthroughs — example 2 of 8
+
+Lesson ID: `pawn-breakthroughs-2`
+
+### Move b6 (ply 1)
+
+Three pawns each, everybody blocking everybody. Time to cause problems. b6 attacks both a7 and c7, so Black can't keep the chain intact. One little pawn has just started beef with two neighbours at once.
+
+**Play b6.**
+
+### Move a6 (ply 3)
+
+Black's c-pawn took on b6, abandoning the c-file. Now throw in a6. If the b-pawn captures, our c-pawn gets the open road. This is less a normal pawn ending and more an extremely organised prison break.
+
+**Play a6.**
+
+### Move c6 (ply 5)
+
+Both blockers fell for it. c6 is now a passed pawn with a road to promotion. We donated two pawns to make one pawn absolutely unstoppable. Economically questionable. Tactically beautiful.
+
+**Play c6.**
+
+### Completion
+
+The middle pawn forced the first capture, then the outside pawn dragged away the last blocker. That freed our passer. If Black takes the first pawn from the other side, the idea works with the sides reversed. Two sacrifices, one very successful escape plan.
+
+## Pawn Breakthroughs — example 3 of 8
+
+Lesson ID: `pawn-breakthroughs-3`
+
+### Move g6 (ply 1)
+
+White wants the classic g6 pawn breakthrough. We can either watch it happen or do literally anything to stop it. Choose the second option: ...g6 changes the structure before White can wedge through. Not today, mate.
+
+**Play g6.**
+
+### Move hxg6 (ply 3)
+
+White took on g6, so recapture with ...hxg6. That's their two-pawn wedge gone. They were planning a whole breakthrough and we deleted the opening move.
+
+**Play hxg6.**
+
+### Completion
+
+We stopped the breakthrough by changing the pawn structure first. When you look at a pawn formation, don't just ask how YOU can break through. Check whether your opponent is about to pull the exact same nonsense on you.
+
+## Pawn Breakthroughs — example 4 of 8
+
+Lesson ID: `pawn-breakthroughs-4`
+
+### Move f4 (ply 1)
+
+This position looks nothing like the usual breakthrough puzzle, but Black still has the sauce. Start with ...f4. If White takes with the g-pawn, our h-pawn can escape; if the e-pawn takes, ...h4 creates a different path. Two responses, both inconvenient. Pick your poison.
+
+**Play f4.**
+
+### Move h4 (ply 3)
+
+White's king has wandered into the centre. Fine. ...h4 starts another pawn threat while that king is occupied. Don't obsess over one side of the position when you can make the defender deal with two disasters.
+
+**Play h4.**
+
+### Move f3 (ply 5)
+
+White grabbed e4. Great, now the f-pawn gets to be the decoy. ...f3 tempts the g-pawn away, which is exactly what our h-pawn needs. Not every pawn is destined for promotion. Some are destined for a very dramatic sacrifice.
+
+**Play f3.**
+
+### Move h3 (ply 7)
+
+White's g-pawn has been dragged to f3. And there it is: ...h3. The h-pawn can finally break through. Shout-out to the f-pawn for taking one for the team and then immediately disappearing.
+
+**Play h3.**
+
+### Completion
+
+The win wasn't a magic pawn pattern. ...f4 offered two awkward captures, ...h4 opened another lever, and ...f3 dragged the last blocker away so the h-pawn could break through. We basically kept changing the problem until White ran out of answers.
+
+## Pawn Breakthroughs — example 5 of 8
+
+Lesson ID: `pawn-breakthroughs-5`
+
+### Move b4 (ply 1)
+
+This is Capablanca, so naturally the solution is to make one king suffer on TWO sides of the board. Start b4 on the queenside, forcing Black to decide what happens to the a- and c-pawns. If ...cxb4, White can capture on d4 and use the kingside break. Bro cannot defend two countries at once.
+
+**Play b4.**
+
+### Move a5 (ply 3)
+
+Black's a-pawn has moved off the a-file. a5 takes the space it left behind and keeps the queenside threat alive. We want Black's king thinking about this wing — a little too much, ideally.
+
+**Play a5.**
+
+### Move g5 (ply 5)
+
+Black's king is busy dealing with the queenside. That's our cue to switch to g5. Imagine spending ages defending your front door and realising someone just entered through the kitchen.
+
+**Play g5.**
+
+### Move fxg5 (ply 7)
+
+fxg5. Keep prying open the kingside while Black's king is busy elsewhere. No, we don't need to preserve a pretty pawn structure. We're trying to make a passer, not take a family photo.
+
+**Play fxg5.**
+
+### Move hxg5 (ply 9)
+
+hxg5 makes the kingside passed pawn. The second threat is officially online. Black's king has received two urgent notifications from opposite ends of the board.
+
+**Play hxg5.**
+
+### Move Kd3 (ply 11)
+
+Black has produced a passed pawn of its own. Annoying, but not a reason to panic. Kd3 puts our king close enough to handle it without dropping the plan on the kingside. Even Capablanca had to tidy up a mess occasionally.
+
+**Play Kd3.**
+
+### Move g6 (ply 13)
+
+Push g6 to force the last kingside exchange. We've pulled the king towards one wing and now we're creating the pawn race on the other. Terrible day to be the defender.
+
+**Play g6.**
+
+### Move fxg6 (ply 15)
+
+Black captured on g6, so take back with fxg6. Now we've made another passer, and Black can't stop both sides. It's like trying to answer two fire alarms while you're still putting your shoes on.
+
+**Play fxg6.**
+
+### Completion
+
+Capablanca didn't win by finding one flashy pawn push. He made the black king choose between two wings, then built a passed pawn where the king wasn't. Sometimes the winning tactic is simply having more problems than your opponent can physically attend to.
+
+## Pawn Breakthroughs — example 6 of 8
+
+Lesson ID: `pawn-breakthroughs-6`
+
+### Move g4 (ply 1)
+
+Several pawn breaks look tempting, but only one sequence actually wins. Start g4 to force Black's f-pawn to capture and leave f5. Don't panic when our pawn disappears; that's literally the point. We're setting the trap, not tallying the casualties yet.
+
+**Play g4.**
+
+### Move f5 (ply 3)
+
+The black f-pawn has been dragged away from f5. Take the opportunity with f5 before Black can reorganise. We're not sacrificing a pawn just to stand there admiring the empty square.
+
+**Play f5.**
+
+### Move bxc5 (ply 5)
+
+Black took our c5-pawn WITH CHECK. Not ideal. Recapture bxc5 to keep the queenside connected, then get back to the bigger plan. You cannot ignore a check because you're busy having a breakthrough arc.
+
+**Play bxc5.**
+
+### Move Ke3 (ply 7)
+
+Black has a dangerous pawn on g3 now. Ke3 brings our king towards it without abandoning the breakthrough. One king, two disasters, and not nearly enough paid leave.
+
+**Play Ke3.**
+
+### Move c6 (ply 9)
+
+Here's where you absolutely cannot freestyle. d6 immediately lets Black block with ...d5. Play c6 FIRST, creating the threat that makes the later d-pawn run possible. This plan has an order of operations for a reason.
+
+**Play c6.**
+
+### Move f6+ (ply 11)
+
+f6+ gives check to the black king on e7, dragging it away to f6 and buying our d-pawn the tempo it needs. The f-pawn's final contribution is basically 'hey, look over here'. Extremely effective.
+
+**Play f6+.**
+
+### Move d6 (ply 13)
+
+Now d6 works. The c-pawn created the threat, f6+ lured Black's king to f6, and our d-pawn finally gets to run. It took an entire side plot to make this one push possible.
+
+**Play d6.**
+
+### Completion
+
+The win needed more than one sacrifice: g4 shifted the blocker, c6 prepared the break, and f6+ distracted the king at the crucial moment. Don't stop calculating when a pawn gets taken. That's usually when the interesting part starts.
+
+## Pawn Breakthroughs — example 7 of 8
+
+Lesson ID: `pawn-breakthroughs-7`
+
+### Move g4 (ply 1)
+
+Black played ...g5 to lock down our kingside. Very confident for someone about to be offered g4. Whichever black pawn captures it, we either get a passed pawn or a route for our king. The 'safe' pawn structure is about to get a lot less safe.
+
+**Play g4.**
+
+### Move h5 (ply 3)
+
+Don't take back yet. h5 creates the passed pawn first. The pawn is a distraction, a threat, and a very inconvenient problem for Black's king all at once. Let it do its thing.
+
+**Play h5.**
+
+### Move Kf2 (ply 5)
+
+Black's king has to deal with the h-pawn. Perfect. Kf2 sends our king into the kingside while the defender is distracted. This is the oldest 'look over there' trick in the book, except it actually wins chess games.
+
+**Play Kf2.**
+
+### Move Kg3 (ply 7)
+
+Keep coming round with Kg3. We're approaching Black's pawns from behind, not smashing our forehead into the front of the blockade. Even kings are allowed to use the side entrance.
+
+**Play Kg3.**
+
+### Move Kxg4 (ply 9)
+
+Kxg4 takes the pawn that swallowed our sacrifice. The g-pawn died so the king could get in. Moment of silence. Okay, now keep moving.
+
+**Play Kxg4.**
+
+### Move Kf5 (ply 11)
+
+Kf5. Keep hunting the remaining pawns. At this point our king has gone from being locked out to walking around Black's kingside like it owns the place.
+
+**Play Kf5.**
+
+### Move Kxf6 (ply 13)
+
+Kxf6 clears the f6-pawn. The kingside blockers are gone and our e-pawn finally has a clean route to make its move. The king just personally handled the security detail.
+
+**Play Kxf6.**
+
+### Move e5 (ply 15)
+
+e5. The pawn that's been quietly waiting through all this chaos is now the decisive passer. The main character has arrived six episodes into the series.
+
+**Play e5.**
+
+### Move e6 (ply 17)
+
+e6. The pawn's passed, the route is open, and there is no reason to start being creative now. Sometimes the correct tactic is simply continuing to do the obvious thing.
+
+**Play e6.**
+
+### Move e7 (ply 19)
+
+e7, one step away. Here's the catch: we don't need to promote before Black. We need to promote WITH check. The punctuation on the final move matters more than the race leaderboard.
+
+**Play e7.**
+
+### Move e8=Q+ (ply 21)
+
+Black got a queen first. Congratulations to Black on winning the wrong competition. e8=Q+ checks immediately, so their brand-new queen doesn't get a free move. That's the tempo that makes our breakthrough work.
+
+**Play e8=Q+.**
+
+### Completion
+
+Black promoted first, but our pawn promoted with CHECK and stole the tempo back. That's why the original g-pawn sacrifice worked. Don't stop counting at 'who gets a queen first' — check whether that queen gives check before declaring the race over.
+
+## Pawn Breakthroughs — example 8 of 8
+
+Lesson ID: `pawn-breakthroughs-8`
+
+### Move c4 (ply 1)
+
+You're Black, and ...c4 looks suspiciously like donating a pawn. Good. It forces White's b-pawn away from b3 and changes the queenside structure. The sacrifice is bait with an extremely specific business plan.
+
+**Play c4.**
+
+### Move a4 (ply 3)
+
+White's b-pawn left b3, so use the opening with ...a4. We're creating an outside passer while White is still processing why the first pawn was free.
+
+**Play a4.**
+
+### Move a3 (ply 5)
+
+...a3. Keep the outside passer moving. White is trying to repair the blockade, and we're not giving it a free turn to arrange the furniture.
+
+**Play a3.**
+
+### Move bxa3 (ply 7)
+
+White captured on a3 with the b-pawn. Now ...bxa3 sends OUR b4-pawn onto a3 as the new runner. The original pawn stepped aside so its colleague could steal the whole race.
+
+**Play bxa3.**
+
+### Move a2 (ply 9)
+
+...a2. One square from promotion. Ignore White's c-pawn for the moment; starting a separate argument right now would be spectacularly unhelpful.
+
+**Play a2.**
+
+### Move a1=Q (ply 11)
+
+...a1=Q. Our pawn has successfully completed the world's most aggressive career promotion. But White gets a queen too, so don't close the laptop yet. The first check is the whole point.
+
+**Play a1=Q.**
+
+### Move Qf1+ (ply 13)
+
+Both sides have queens now. ...Qf1+ is the entire reason the breakthrough works: our new queen gets the first check, forcing White to answer instead of doing whatever it wants. We didn't just win a race; we won a tempo.
+
+**Play Qf1+.**
+
+### Completion
+
+...c4 dragged the blocker away, the outside passer got through, and the new queen arrived with check. When hunting a breakthrough, ask which pawn needs freeing, what's blocking it, and whether the resulting promotion comes with tempo. The sacrifice was not random generosity. It was a setup.
+
+## Creating a Passed Pawn — example 1 of 9
+
+Lesson ID: `creating-passed-pawn-1`
+
+### Move g3 (ply 1)
+
+We've got two pawns against one. Sounds free, right? It isn't. A single black pawn can freeze both of ours if we push in the wrong order. Try g3 and watch one pawn somehow win an argument against two.
+
+**Play g3.**
+
+### Move h3 (ply 3)
+
+Black answered ...g4, blocking our g-pawn AND attacking h3. Try h3 anyway and watch why the majority gets stuck. One black pawn is somehow performing two full-time jobs.
+
+**Play h3.**
+
+### Completion
+
+That didn't work. g3 let ...g4 freeze our majority and Black's pawn broke through instead. Having more pawns is not a personality trait that wins endgames. You need to preserve a way to force an exchange later.
+
+## Creating a Passed Pawn — example 2 of 9
+
+Lesson ID: `creating-passed-pawn-2`
+
+### Move h4 (ply 1)
+
+What if we just play h4 immediately and challenge Black's pawn? Try it. The problem is our g-pawn hasn't moved up to support the capture yet. We're starting the fight before our teammate has even loaded into the game.
+
+**Play h4.**
+
+### Move g3 (ply 3)
+
+Black captured on h4, and our g-pawn is still stuck back on g2. It can't recapture there. Try g3 now and see how Black freezes everything. The help arrived just in time to watch the disaster.
+
+**Play g3.**
+
+### Completion
+
+We tried both obvious orders and both flopped. g3 allows ...g4 to freeze the majority; h4 lets Black capture before our g-pawn can recapture. The solution isn't to push harder. It's to make sure the pawns can actually help each other first.
+
+## Creating a Passed Pawn — example 3 of 9
+
+Lesson ID: `creating-passed-pawn-3`
+
+### Move h3 (ply 1)
+
+After all that chaos, the winning first move is h3. Not exactly cinematic. But it covers g4, so Black can't freeze us there, and the g5-pawn can't capture h3. We solved the problem by doing something sensible. Disgusting.
+
+**Play h3.**
+
+### Move g3 (ply 3)
+
+Now g3 works. If Black tries ...g4, our h3-pawn can just take it. Bring up the g-pawn so it'll be close enough to support the next push. Imagine that: arriving with backup instead of just vibes.
+
+**Play g3.**
+
+### Move h4 (ply 5)
+
+Now h4 is a real threat. If Black captures, our g-pawn on g3 can immediately recapture and become passed. Same move that failed before, except this time we showed up with an actual plan.
+
+**Play h4.**
+
+### Move gxh4 (ply 7)
+
+Black took on h4. Fine, gxh4. Our pawn lands on h4 as a passer because the opposing blocker is gone. The support pawn has officially carried the entire group project.
+
+**Play gxh4.**
+
+### Completion
+
+Passed pawn unlocked. h3 stopped Black's freezing move, g3 brought backup, and h4 forced an exchange we could actually answer. The lesson is preparation before contact. Yes, even the pawns have to coordinate.
+
+## Creating a Passed Pawn — example 4 of 9
+
+Lesson ID: `creating-passed-pawn-4`
+
+### Move h4 (ply 1)
+
+Tiny change, massive difference: Black's pawn is on g6 instead of g5. From g6 it attacks h5, not h4, so h4 is safe immediately. This is why memorising pawn pushes without checking the squares is asking to get humbled.
+
+**Play h4.**
+
+### Move g4 (ply 3)
+
+Now g4 brings our second pawn alongside the first. Because Black's pawn on g6 can't capture h4, we actually have time for this. For once, nobody has to sacrifice themselves to get the group project moving.
+
+**Play g4.**
+
+### Move h5 (ply 5)
+
+Both pawns are ready. h5 starts the exchange, and if Black captures, the g4-pawn can recapture. We're finally approaching this like a coordinated team instead of two strangers at a bus stop.
+
+**Play h5.**
+
+### Move gxh5 (ply 7)
+
+Black captured on h5. gxh5 gives us the passed pawn. The entire operation worked because the support pawn was in the right square when it mattered.
+
+**Play gxh5.**
+
+### Completion
+
+One square changed the entire move order. With Black's pawn on g6, h4 is safe immediately; with it on g5, h4 could be captured. Don't memorise the moves like a TikTok dance. Look at what each pawn attacks.
+
+## Creating a Passed Pawn — example 5 of 9
+
+Lesson ID: `creating-passed-pawn-5`
+
+### Move a3 (ply 1)
+
+New board, same problem on the other wing. Black's pawn on b5 wants to push ...b4 and freeze our majority. a3 prevents that because it controls b4. We're putting a tiny no-parking sign on Black's favourite square.
+
+**Play a3.**
+
+### Move b3 (ply 3)
+
+With ...b4 stopped, bring the b-pawn up to b3. We're not charging at Black's pawn yet; we're making sure that when the a-pawn makes contact, somebody can actually take back.
+
+**Play b3.**
+
+### Move a4 (ply 5)
+
+a4 is the moment we make contact. If Black captures, bxa4 is ready. The trick isn't having more pawns. It's having your pawns in squares where they can back each other up.
+
+**Play a4.**
+
+### Move bxa4 (ply 7)
+
+Black took on a4. bxa4 recaptures and leaves us with a passed a-pawn. That's what a prepared majority looks like when it finally gets to do its job.
+
+**Play bxa4.**
+
+### Completion
+
+Different files, same technique: stop the freeze, move up the supporting pawn, force contact, then recapture to make a passer. We needed four sensible moves, not one heroic pawn throwing itself into traffic.
+
+## Creating a Passed Pawn — example 6 of 9
+
+Lesson ID: `creating-passed-pawn-6`
+
+### Move h4 (ply 1)
+
+Black's king is active and the queenside pawn is a problem, so we need to be careful. g4 right away lets ...g5 freeze both our pawns. Start h4, controlling g5 before Black can park a pawn there. We're securing the door before the intruder arrives.
+
+**Play h4.**
+
+### Move g4 (ply 3)
+
+Now g4 is safe: our h4-pawn controls the freezing square g5. The pawn duo can finally move without Black shutting the entire operation down.
+
+**Play g4.**
+
+### Move h5 (ply 5)
+
+Black's king is on its way over, so now we need to move. h5 forces contact while our g-pawn is ready to recapture. The window's open; don't stand there staring through it.
+
+**Play h5.**
+
+### Move gxh5 (ply 7)
+
+Black captured on h5. gxh5 is the only move that holds the ending; it creates a passed h-pawn. Missing this recapture would be an incredibly expensive moment of absent-mindedness.
+
+**Play gxh5.**
+
+### Move Kb4 (ply 9)
+
+Black's king has to chase the h-pawn, which leaves the queenside less protected. Kb4 sends our king after Black's pawn on b5. We're making their king choose which side gets supervision.
+
+**Play Kb4.**
+
+### Move Kxb5 (ply 11)
+
+Black's king went chasing after our h-pawn, leaving the b-pawn unguarded. Kxb5 picks it off. Turns out one king can't babysit two sides of the board at once.
+
+**Play Kxb5.**
+
+### Completion
+
+Draw secured. The passed h-pawn distracted Black's king long enough for ours to take the queenside pawn. Starting with g4 would have allowed ...g5 and lost. The winning lesson in a drawn game? Don't let the majority get frozen before you can use it.
+
+## Creating a Passed Pawn — example 7 of 9
+
+Lesson ID: `creating-passed-pawn-7`
+
+### Move Ke5 (ply 1)
+
+Real game: Spielmann versus Rubinstein, 1909. You're Black. ...f5 looks natural, but then White's king reaches g6 and attacks both pawns. Rubinstein played ...Ke5 first, guarding f6 and f5. Apparently the pawns requested adult supervision, and for once that request was reasonable.
+
+**Play Ke5.**
+
+### Move g4 (ply 3)
+
+White's king got to g6, but our king guards f6, so ...g4 is safe. Spielmann actually resigned here. Bro looked at two pawns with proper king support and decided he had seen enough.
+
+**Play g4.**
+
+### Completion
+
+Rubinstein won by supporting his pawns before moving them. Had he pushed immediately, White's king could have targeted both. The king wasn't an accessory here; it was the only reason the pawn plan worked.
+
+## Creating a Passed Pawn — example 8 of 9
+
+Lesson ID: `creating-passed-pawn-8`
+
+### Move h5 (ply 1)
+
+You're White, and this is Kramnik versus Topalov. g5 looks active but lets Black capture and hold. Kramnik played h5 instead, freezing Black's h6-pawn so our king can collect it later. We're not racing that pawn. We're putting it on permanent hold.
+
+**Play h5.**
+
+### Move Kf6 (ply 3)
+
+Topalov resigned here, but let's finish the demonstration. Kf6 brings our king toward that frozen h6-pawn. It cannot move, so it's effectively waiting to get picked up like a parcel.
+
+**Play Kf6.**
+
+### Move Kf7 (ply 5)
+
+Kf7 keeps Black's king trapped near the corner while we head for the h6-pawn. This is not a tactical explosion. We're just slowly walking over to collect a pawn that can't move.
+
+**Play Kf7.**
+
+### Move Kg6 (ply 7)
+
+Kg6. One square from h6 now. Black's pawn has been sitting there frozen while our king approaches at approximately pedestrian speed. There is literally nothing it can do about it.
+
+**Play Kg6.**
+
+### Move Kxh6 (ply 9)
+
+Kxh6. Take the stranded pawn, and our g-pawn is now passed with our king alongside it. A passed pawn created without trading a single pawn. That's some annoyingly clean technique.
+
+**Play Kxh6.**
+
+### Completion
+
+Kramnik fixed Black's h-pawn with h5 and then simply walked over to capture it. No fancy exchange, just a pawn that couldn't move and a king that could. Sometimes the best pawn push is the one that stops your opponent pushing at all.
+
+## Creating a Passed Pawn — example 9 of 9
+
+Lesson ID: `creating-passed-pawn-9`
+
+### Move b4 (ply 1)
+
+You're White. We'd love to rush g5, but Black could capture and hold. Kramnik started with b4 instead, fixing Black's queenside pawn so it couldn't run. First deal with the problem on the other side of the board. Chess loves giving you admin work before the fun part.
+
+**Play b4.**
+
+### Move Kg3 (ply 3)
+
+Kg3 moves our king toward the kingside. b4 fixed the queenside problem, but we haven't won anything yet. Setting up the distraction was step one; now we actually have to show up where the pawn break will happen.
+
+**Play Kg3.**
+
+### Move g5 (ply 5)
+
+Black's king is heading toward our queenside pawn. Great; that's exactly when to play g5 on the kingside. Bro committed to one side of the map and we opened the other.
+
+**Play g5.**
+
+### Move gxh6 (ply 7)
+
+Black declined to capture on g5, so gxh6 creates our passed h-pawns while its king is too far away. First we trapped the queenside pawn, then we switched sides. This is what the long setup was buying us.
+
+**Play gxh6.**
+
+### Completion
+
+Kramnik won by fixing the queenside first, improving the king, and only then breaking through on the kingside. The passed pawns appeared because Black's king couldn't deal with both wings. Sometimes patience is the most disrespectful move on the board.
+
+## Promoting a Passed Pawn — example 1 of 6
+
+Lesson ID: `promoting-passed-pawn-1`
+
+### Move e5 (ply 1)
+
+Real game: Kupreichik versus Smyslov, 1976. You're White with a passed e-pawn. Obviously you want to push it. Let's try e5 and see why 'pawn goes forward' is not a complete endgame strategy.
+
+**Play e5.**
+
+### Move Ke3 (ply 3)
+
+Black's king went to f5 and is threatening e5. We'd like to defend from e4, but our king can't stand next to theirs. Try Ke3 and see the problem: our pawn left before its security detail was even in the building.
+
+**Play Ke3.**
+
+### Completion
+
+The e-pawn gets captured and the win is gone. We pushed before our king could defend the next square. Great ambition, terrible logistics. A passed pawn is only dangerous if it survives long enough to promote.
+
+## Promoting a Passed Pawn — example 2 of 6
+
+Lesson ID: `promoting-passed-pawn-2`
+
+### Move Ke3 (ply 1)
+
+Same position, but this time we're not sending the e-pawn off alone. Ke3 first lets our king reach d4 to defend e5. It's the only move that keeps the win. Turns out the pawn was not asking for much — just basic protection.
+
+**Play Ke3.**
+
+### Move e5 (ply 3)
+
+Black went to g4. NOW e5 works, because if their king comes to f5, ours can defend the pawn from d4. Exact same push as before, except this time we haven't abandoned the pawn to its fate.
+
+**Play e5.**
+
+### Move Kd4 (ply 5)
+
+Black's king comes after e5, and this time Kd4 is ready to defend it. Last lesson this was the exact moment things fell apart. Character development: our king has finally read the job description.
+
+**Play Kd4.**
+
+### Move Ke4 (ply 7)
+
+Smyslov resigned after e5 in the real game, but let's play the winning method out. Black is blocking e6, so Ke4 takes the opposition and keeps their king from approaching. Yes, the staring contest is mandatory. It is also the only winning move.
+
+**Play Ke4.**
+
+### Move Kf5 (ply 9)
+
+Black stepped back. Kf5 brings our king around beside the pawn. We're not trying to shove past the defender; we're making the king give us a better route.
+
+**Play Kf5.**
+
+### Move e6 (ply 11)
+
+Our king guards e6 from f5. So NOW we get to push. The pawn isn't winning because it moves fast; it's winning because the king has made the next square safe.
+
+**Play e6.**
+
+### Move Kf6 (ply 13)
+
+Kf6. Stay near the pawn and keep the escort moving. It's not glamorous, but having your king one useful square ahead beats losing an entire passed pawn for free.
+
+**Play Kf6.**
+
+### Move Kg5 (ply 15)
+
+Black's king is blocking e7 and e8, so barging forward doesn't work. Leave the e-pawn tying it down and play Kg5 toward the h-pawn. We are switching plans, not losing the plot.
+
+**Play Kg5.**
+
+### Move Kxh4 (ply 17)
+
+Kxh4 wins the h-pawn. Black will take our e-pawn, but that frees our g-pawn to become passed. We started with one promotion plan and have now traded it in for a completely different one. Endgame plot twist.
+
+**Play Kxh4.**
+
+### Move g4 (ply 19)
+
+Black took the e-pawn. We knew that was coming. g4 starts the new passer's journey with our king ready to help. The pawn has inherited the entire responsibility of winning the game.
+
+**Play g4.**
+
+### Move Kh5 (ply 21)
+
+Kh5 first. Keep our king in front of the g-pawn so Black can't just stand in its path. Think of it as clearing the road before sending the little guy into traffic.
+
+**Play Kh5.**
+
+### Move Kg5 (ply 23)
+
+Black's king is on g7, blocking the way forward. Kg5 brings ours closer. We're not winning by teleporting through an enemy king; we have to make it step aside.
+
+**Play Kg5.**
+
+### Move Kf6 (ply 25)
+
+Kf6 gets our king in front of the g-pawn again. That's the position we want: king claiming the key squares, pawn ready to use them. No unsupervised promotions today.
+
+**Play Kf6.**
+
+### Move g5+ (ply 27)
+
+g5+ pushes with check. Black has to deal with the check instead of reorganising its blockade. A pawn push that improves the position AND steals a tempo? Finally, some efficiency.
+
+**Play g5+.**
+
+### Move Kf7 (ply 29)
+
+Kf7 keeps Black's king away from the pawn's route. This is the part of the ending where standing on the right square matters far more than doing something flashy.
+
+**Play Kf7.**
+
+### Move Kg6 (ply 31)
+
+Kg6 puts our king on the sixth rank ahead of the pawn, with Black's king cornered. This is what all those tiny king moves were for. The pawn is finally getting a proper runway.
+
+**Play Kg6.**
+
+### Move Kh6 (ply 33)
+
+Kh6. Black faces our king, so we step sideways and keep our position in front of the pawn. Sometimes the best route to promotion involves walking in a direction that looks completely unrelated. Chess GPS is weird like that.
+
+**Play Kh6.**
+
+### Move g6+ (ply 35)
+
+g6+ pushes the pawn with check while our king leads. The defender keeps getting instructions instead of turns to organise a blockade.
+
+**Play g6+.**
+
+### Move Kh7 (ply 37)
+
+Kh7 guards g8, the promotion square. We've spent this whole lesson arranging a king-and-pawn escort. At last, the destination is actually protected.
+
+**Play Kh7.**
+
+### Move g7 (ply 39)
+
+g7. One square away, with our king protecting g8. There is no need to invent a brilliant sacrifice now. Just finish the job.
+
+**Play g7.**
+
+### Move g8=Q+ (ply 41)
+
+g8=Q+. A queen at last. We started with an e-pawn, let it tie down Black's king, grabbed the h-pawn, and then walked our g-pawn all the way home. That was not a line. That was a whole television series.
+
+**Play g8=Q+.**
+
+### Completion
+
+White wins, but not by simply shoving the original e-pawn. Our king protected it until Black's king was tied down, then won the h-pawn and escorted the g-pawn to promotion. The lesson underneath all that drama: make sure your king can protect the next square before you push.
+
+## Promoting a Passed Pawn — example 3 of 6
+
+Lesson ID: `promoting-passed-pawn-3`
+
+### Move Kf4 (ply 1)
+
+Black's king is on the other side of our e-pawn now, but don't rush e5. ...h3 would let Black swap off our g-pawn and then take e5. Kf4 first protects e5 and keeps an eye on that annoying h-pawn. Two problems, one sensible king move.
+
+**Play Kf4.**
+
+### Move e5 (ply 3)
+
+Now e5 is safe because our king protects it. This is how you make a pawn push without giving your opponent a free meal.
+
+**Play e5.**
+
+### Move Kf5 (ply 5)
+
+Kf5 stays beside e5 and keeps it defended against Black's king. The pawn's allowed to have big dreams. It is NOT allowed to have zero adult supervision.
+
+**Play Kf5.**
+
+### Move e6 (ply 7)
+
+e6. Our king on f5 guards the square, so this push is secure. The important bit isn't how fast the pawn runs; it's that the defender can't just take it.
+
+**Play e6.**
+
+### Move e7 (ply 9)
+
+e7. Black can't reach the pawn's route in time, so there's no need for tricks. We did the hard part by bringing the king. Now the pawn gets to take the victory lap.
+
+**Play e7.**
+
+### Move e8=Q+ (ply 11)
+
+e8=Q+. Promotion with check. Black spent the whole ending trying to create counterplay with the h-pawn, and our e-pawn simply showed up with a queen. Awkward.
+
+**Play e8=Q+.**
+
+### Completion
+
+Pawn promoted, king right there supporting it. Black's h-pawn was the main danger in this version, not just the enemy king. Same lesson: get your king onto the useful squares before sending the passer away.
+
+## Promoting a Passed Pawn — example 4 of 6
+
+Lesson ID: `promoting-passed-pawn-4`
+
+### Move Ka5 (ply 1)
+
+Fischer versus Bisguier, 1958. You're White with a b-pawn that looks ready to sprint. Not so fast: b6 allows Black's king in front and only draws. Fischer played Ka5, the only winning move. Imagine having a pawn one push from glory and being told to walk your king four more times.
+
+**Play Ka5.**
+
+### Move Ka6 (ply 3)
+
+Ka6. Keep the king ahead of the pawn. Pushing b6 still only draws. I know, I know, the pawn is right there. It can survive another minute without becoming a queen.
+
+**Play Ka6.**
+
+### Move Kb6 (ply 5)
+
+Kb6. Keep taking squares in front of the pawn. I know watching a king walk isn't exactly highlight-reel content, but pushing b6 too soon would let Black draw. Patience is the whole move.
+
+**Play Kb6.**
+
+### Move Ka7 (ply 7)
+
+Ka7, and now our king guards b8. After four separate king moves, we've finally secured the promotion square. The pawn has been waiting politely this entire time. Very professional of it.
+
+**Play Ka7.**
+
+### Move b6+ (ply 9)
+
+Bisguier resigned here. b6+ is finally allowed because our king covers b8. After all that walking, the pawn is being given permission to do its actual job.
+
+**Play b6+.**
+
+### Move b7+ (ply 11)
+
+b7+. Keep the checks coming. Black can't calmly stand in front of the pawn anymore; our king has already made that route miserable.
+
+**Play b7+.**
+
+### Move b8=Q+ (ply 13)
+
+b8=Q+. Queen acquired. Fischer made the king travel four squares before the pawn was trusted to move. The patience-to-promotion conversion rate was ridiculous.
+
+**Play b8=Q+.**
+
+### Completion
+
+Fischer walked his king FOUR times before moving the b-pawn once. That put the king on a7, guarding b8, so the pawn could finally promote. If the defending king can still park in front of your passer, pushing it faster isn't a plan. It's a donation.
+
+## Promoting a Passed Pawn — example 5 of 6
+
+Lesson ID: `promoting-passed-pawn-5`
+
+### Move Kd5 (ply 1)
+
+Smyslov's up next. You're White, and e6 looks like the obvious push... which only draws. Kd5 first puts our king where it can support e6. The pawn is eager; we're being the responsible adult for once.
+
+**Play Kd5.**
+
+### Move e6 (ply 3)
+
+Ivkov resigned here in the real game, but we'll see it through. e6 is safe now because our king on d5 protects it. This is the same pawn move that was bad one turn ago. Context matters, apparently.
+
+**Play e6.**
+
+### Move Kd6 (ply 5)
+
+Kd6 stays with the pawn and protects the next stage of its route. White's winning plan is basically: king clears a square, pawn moves into it, repeat. Simple, but you would be amazed how quickly people get bored and blunder it.
+
+**Play Kd6.**
+
+### Move e7 (ply 7)
+
+e7. Our king on d6 guards it, so Black can't just swipe the pawn. We're one move from promoting. Please don't develop a sudden urge to get creative.
+
+**Play e7.**
+
+### Move Kd7 (ply 9)
+
+Kd7 protects e8. We're literally one square away from turning this pawn into a queen, and the king is still doing the security checks. Respect the process.
+
+**Play Kd7.**
+
+### Move e8=Q (ply 11)
+
+e8=Q. Promotion. No fireworks required; just perfect coordination between king and pawn, which is somehow rarer than it should be.
+
+**Play e8=Q.**
+
+### Completion
+
+Smyslov won by escorting the pawn one step at a time. King secures the next square, pawn advances, repeat. It's not flashy, but it's a whole lot nicer than pushing too early and watching your win evaporate.
+
+## Promoting a Passed Pawn — example 6 of 6
+
+Lesson ID: `promoting-passed-pawn-6`
+
+### Move Kg3 (ply 1)
+
+You're Black in a Rubinstein game. ...g5 right away only draws, so we're doing something more patient: ...Kg3, king in front of pawn. The pawn can wait. Its supervisor has to open the route first.
+
+**Play Kg3.**
+
+### Move g5 (ply 3)
+
+Burn resigned after this in the real game. ...g5 works because our king is already ahead, making room for the pawn to follow. Imagine resigning because the other king stood in the correct spot. Fair enough.
+
+**Play g5.**
+
+### Move g4 (ply 5)
+
+...g4. Keep advancing behind our king. No rush, no solo mission. The pawn's getting there because White can't safely block it, not because we've mashed the forward key harder.
+
+**Play g4.**
+
+### Move Kh2 (ply 7)
+
+...Kh2 moves our king onto h2, where it guards g1, the promotion square. We are now physically reserving the queen spawn location.
+
+**Play Kh2.**
+
+### Move g3+ (ply 9)
+
+...g3+ keeps advancing with check. Black's pawn is getting closer, and White doesn't even get a quiet moment to set up a blockade.
+
+**Play g3+.**
+
+### Move g2 (ply 11)
+
+...g2. Our king already guards g1, so the promotion square is reserved. One more push and this pawn stops being a pawn. HR has approved the promotion.
+
+**Play g2.**
+
+### Move g1=Q+ (ply 13)
+
+...g1=Q+. The pawn finally upgrades, with check. King went first, pawn followed, and White never got the chance to blockade it properly.
+
+**Play g1=Q+.**
+
+### Completion
+
+Rubinstein won because the king led the way and secured g1 before the pawn arrived. If the enemy king can stand in front of your passer, pushing harder isn't the solution. Bring your own king first, then let the pawn clock in.
+
+## Pawn Race — example 1 of 6
+
+Lesson ID: `pawn-race-1`
+
+### Move Kf7 (ply 1)
+
+Navara versus Carlsen, 2019. You're Black. Both pawns are two pushes from queening, so the race looks equal. What if we bring the king back to help with Kf7 instead? Let's test it. Surely spending a whole turn walking won't matter in a pawn race. Surely.
+
+**Play Kf7.**
+
+### Move h2 (ply 3)
+
+White played c7 and our king is too late. We have to race now: ...h2. We're a tempo behind because we decided to go for a casual king stroll in the middle of a sprint.
+
+**Play h2.**
+
+### Move h1=Q+ (ply 5)
+
+White has already promoted. ...h1=Q+ finally gets us a queen too, but the extra queen doesn't undo the lost tempo. We took a leisurely king walk in a sprint and now we're settling for a draw.
+
+**Play h1=Q+.**
+
+### Completion
+
+Draw. Kf7 burned the tempo Black needed, so White promoted first and the resulting queen ending wasn't winning. In a pawn race, spending a move on your king is like stopping mid-sprint to check your notifications.
+
+## Pawn Race — example 2 of 6
+
+Lesson ID: `pawn-race-2`
+
+### Move Kf5 (ply 1)
+
+What if we move our king towards the centre instead? Try Kf5. It looks active, which is adorable considering the pawns are racing to promotion and the move count is about to become everyone's problem.
+
+**Play Kf5.**
+
+### Move h2 (ply 3)
+
+White played c7. Push ...h2 and get ready to promote... except White's new queen arrives on c8 WITH CHECK. Our king on f5 is sitting right on that diagonal. We made ourselves the target of our own promotion race.
+
+**Play h2.**
+
+### Completion
+
+White wins because c8=Q+ forces us to answer the check instead of promoting. The king's square matters as much as the pawn's distance. We accidentally lined ourselves up for the queen's grand entrance. Brilliantly awful.
+
+## Pawn Race — example 3 of 6
+
+Lesson ID: `pawn-race-3`
+
+### Move h2 (ply 1)
+
+Let's count properly this time. We both need two pushes, but we move first. ...h2 means we promote a turn ahead, AND h1=Q will check White's king on d5 along the long diagonal. That's the only winning move. This isn't just a race; it's a race with a tactical jump scare.
+
+**Play h2.**
+
+### Move h1=Q+ (ply 3)
+
+White went c7. Now ...h1=Q+ forces their king to move instead of allowing c8=Q. The '+' is doing more work than most pieces do in an entire endgame.
+
+**Play h1=Q+.**
+
+### Move Qh8 (ply 5)
+
+White had to answer the promotion check. ...Qh8 now controls c8, so White's pawn cannot queen. That's the actual payoff: we didn't just get there first; we used the check to lock the other pawn out of the promotion screen.
+
+**Play Qh8.**
+
+### Completion
+
+Carlsen played ...h2 and won. Both pawns needed two pushes, but Black's promotion came with check, buying the tempo to stop White's pawn. Always ask two questions: who promotes first, and does the new queen give check? Ignoring the second one is how you lose to punctuation.
+
+## Pawn Race — example 4 of 6
+
+Lesson ID: `pawn-race-4`
+
+### Move h2 (ply 1)
+
+Same pawn race, but White's king has moved from d5 to d6. That's ONE square. Play ...h2 and watch why this changes the entire result. The chessboard is about to be extremely petty about geometry.
+
+**Play h2.**
+
+### Move h1=Q (ply 3)
+
+...h1=Q. Same first promotion as before, except there's no check this time. White gets a move immediately — which, unfortunately for us, is exactly enough time to promote too. One missing '+' changed everything.
+
+**Play h1=Q.**
+
+### Completion
+
+Draw. With the king on d6, our promotion didn't check, so White queened right after us. Same pawns, same number of pushes, completely different result. One king square just nerfed our entire plan.
+
+## Pawn Race — example 5 of 6
+
+Lesson ID: `pawn-race-5`
+
+### Move c7 (ply 1)
+
+Now you're White. Both pawns need two pushes, but we get the first move. c7 looks promising until you remember that the OTHER new queen might arrive with check. Let's play it out before celebrating.
+
+**Play c7.**
+
+### Move c8=Q (ply 3)
+
+c8=Q. We promote first, but Black can promote with check immediately afterwards. The universe has refused to give us a free winning tempo.
+
+**Play c8=Q.**
+
+### Completion
+
+It's a draw. White queened first, then Black's queen arrived with check, so neither side got the decisive initiative. A pawn race is not a competition for the earliest queen-shaped object. Count checks too.
+
+## Pawn Race — example 6 of 6
+
+Lesson ID: `pawn-race-6`
+
+### Move b7 (ply 1)
+
+Karpov versus Kasparov, World Championship 1987. You're White. Black's a-pawn is one step from queening; our b-pawn needs two. Sounds doomed, except Black's promotion won't check. b7 is the only move that saves us. Imagine being one move behind and still having the better timing.
+
+**Play b7.**
+
+### Move b8=Q (ply 3)
+
+Black promoted first, but it wasn't check, so b8=Q is still available. The pawn race looked doomed until you realised Black's brand-new queen didn't actually make a threat that had to be answered immediately.
+
+**Play b8=Q.**
+
+### Completion
+
+Karpov played b7 and held the draw. Black promoted first, but without check White could queen too. Remember that in pawn races, getting a queen first isn't the flex you think it is unless it actually wins you a tempo.

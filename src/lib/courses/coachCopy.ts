@@ -4,9 +4,15 @@ interface CoachCopyOptions {
   includeMovePrompt?: boolean;
 }
 
+// Authored copy can contain Markdown emphasis, but the coach displays plain
+// text. Remove its delimiters while keeping the words and paragraph breaks.
+function plainCoachText(text: string): string {
+  return text.replace(/\\\*/g, '*').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/(^|\s)\*([^*\n]+)\*(?=\s|[.,!?;:]|$)/g, '$1$2');
+}
+
 /** Turn blank-line-separated author copy into real display paragraphs. */
 export function coachParagraphs(text: string | null | undefined): string[] {
-  return (text ?? '')
+  return plainCoachText(text ?? '')
     .split(/\n\s*\n+/)
     .map((paragraph) => paragraph.trim())
     .filter(Boolean);
@@ -52,7 +58,7 @@ export function displayCoachText(
   moveSan: string,
   options: CoachCopyOptions = {},
 ): string {
-  const body = text
+  const body = plainCoachText(text)
     .trim()
     .replace(/\s*Play\s+[^.]+\.\s*$/i, '')
     .trim();

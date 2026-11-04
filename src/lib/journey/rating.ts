@@ -177,10 +177,10 @@ function tierPool(
   levels: readonly Level[],
   available: (theme: PracticeThemeId) => boolean,
 ): { tiers: Level[]; dealable: (skill: Level['skills'][number]) => boolean } {
-  const usable = (skill: Level['skills'][number]) => !!skill.examTheme && available(skill.examTheme);
+  const usable = (skill: Level['skills'][number]) => !skill.excludeFromRatingTest && !!skill.examTheme && available(skill.examTheme);
   const stocked = testableTiers(levels).filter((level) => level.skills.some(usable));
   const tiers = stocked.length ? stocked : testableTiers(levels);
-  const dealable = stocked.length ? usable : (skill: Level['skills'][number]) => !!skill.examTheme;
+  const dealable = stocked.length ? usable : (skill: Level['skills'][number]) => !skill.excludeFromRatingTest && !!skill.examTheme;
   return { tiers, dealable };
 }
 

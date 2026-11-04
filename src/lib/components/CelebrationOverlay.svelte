@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from '$lib/components/Icon.svelte';
   import { onDestroy } from 'svelte';
   import { celebrationQueue, dismissCelebration, type CelebrationEvent } from '$lib/utils/xpSync';
   import { triggerWinConfetti } from '$lib/confetti';
@@ -41,12 +42,7 @@
         {#each Array(8) as _, i}<span class="cel-ray" style="--i:{i}"></span>{/each}
       </div>
       <div class="cel-icon cel-icon-trophy">
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#1a1407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 9H4.5a2.5 2.5 0 010-5H6"/><path d="M18 9h1.5a2.5 2.5 0 000-5H18"/>
-          <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-          <path d="M18 2H6v7a6 6 0 0012 0V2z"/>
-        </svg>
+        <Icon name="trophy" size={34} />
       </div>
       <div class="cel-kicker">Objective Complete!</div>
       <div class="cel-title">{current.name}</div>

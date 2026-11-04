@@ -241,7 +241,7 @@ async function dealRound(
   const wanted = RATING_ROUND_PLAN[round] ?? 'puzzle';
   const uses = (id: string) => usedSkills.filter((used) => used === id).length;
   const others = (LEVELS.find((level) => level.id === slot.tier)?.skills ?? [])
-    .filter((skill) => skill.id !== slot.skillId && skill.examTheme && available(skill.examTheme))
+    .filter((skill) => skill.id !== slot.skillId && !skill.excludeFromRatingTest && skill.examTheme && available(skill.examTheme))
     .sort((a, b) => uses(a.id) - uses(b.id) || Math.random() - 0.5)
     .map((skill) => ({ skillId: skill.id, theme: skill.examTheme! }));
   const tries: [{ skillId: string; theme: PracticeThemeId }, RoundFormat][] = [

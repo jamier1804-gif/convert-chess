@@ -1,7 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import { MASTERY_PASS_MARK, MASTERY_RUN_SIZE, masteryPassMark, nextMasteryRun, perfectedCount } from './masterySets';
+import { MASTERY_PASS_MARK, MASTERY_RUN_SIZE, MASTERY_SETS, masteryEvidenceMatches, masteryPassMark, nextMasteryRun, perfectedCount } from './masterySets';
 
 const set = Array.from({ length: 30 }, (_, i) => `p-${i}`);
+
+describe('split mastery sets', () => {
+  it.each([
+    ['kp-draws', 'sixth-rank'],
+    ['king-manoeuvres', 'shouldering-triangulation'],
+    ['pawn-play', 'connected-passers', 'outside-passers-reti'],
+  ])('partitions the original positions without duplicates', (...skills) => {
+    const positions = skills.flatMap((id) => MASTERY_SETS[id]).filter((id) => !id.startsWith('mastery-triangulation-'));
+    expect(positions).toHaveLength(30);
+    expect(new Set(positions).size).toBe(30);
+  });
+
+  it('credits a legacy solve only to the course containing that position', () => {
+    const old = { skillId: 'pawn-play', positionId: 'mastery-pawn-play-08' };
+    expect(masteryEvidenceMatches('connected-passers', old)).toBe(true);
+    expect(masteryEvidenceMatches('pawn-play', old)).toBe(false);
+    expect(masteryEvidenceMatches('outside-passers-reti', old)).toBe(false);
+    expect(masteryEvidenceMatches('connected-passers', { ...old, skillId: 'connected-passers' })).toBe(true);
+  });
+});
 
 describe('nextMasteryRun', () => {
   it('deals a short run of the positions not perfected yet, in the set order, so a miss comes back next', () => {

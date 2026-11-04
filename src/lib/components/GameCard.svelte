@@ -8,6 +8,8 @@
   import { LADDER_LEVELS, ladderLabel, requiresPremium, type LadderLevel } from '$lib/arcade/ladder';
   import { isPremium } from '$lib/stores/tier';
   import { showFeaturePaywall } from '$lib/stores/paywall';
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
+  import Icon from '$lib/components/Icon.svelte';
 
   export let game: GameDef;
   /** Personal-best pill, e.g. "1005 pts" / "9 solved". null (not played yet) → none. */
@@ -56,16 +58,12 @@
   </svg>
   <div class="card-top">
     <div class="icon-wrap">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        {@html game.icon}
-      </svg>
+      <ArcadeIcon game={game.key} />
     </div>
     {#if stat}
       <span class="stat" aria-label={statFlame ? `${stat} day Daily Endgame streak` : stat}>
         {#if statFlame}
-          <svg class="stat-flame" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.1.2-2.2.6-3.3.7.3 1.2.9 1.9 1.8z" fill="currentColor" />
-          </svg>
+          <Icon name="flame" size={13} />
         {/if}
         {stat}
       </span>
@@ -192,7 +190,7 @@
     background: color-mix(in srgb, var(--accent) 22%, transparent);
     transform: rotate(-4deg);
   }
-  .icon-wrap svg { width: 26px; height: 26px; }
+  .icon-wrap :global(svg) { width: 43px; height: 43px; }
 
   .stat {
     display: inline-flex;
@@ -210,7 +208,6 @@
     background: color-mix(in srgb, var(--accent) 15%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
   }
-  .stat-flame { width: 13px; height: 13px; flex: none; color: #ff8800; }
 
   .name {
     margin: 0 0 8px;
@@ -295,7 +292,7 @@
     .card-pattern { opacity: .2; }
     .card-top { display: contents; }
     .icon-wrap { grid-area: icon; align-self: start; width: 44px; height: 44px; border-radius: 12px; }
-    .icon-wrap svg { width: 22px; height: 22px; }
+    .icon-wrap :global(svg) { width: 38px; height: 38px; }
     .stat { grid-area: stat; padding: 3px 8px; font-size: 0.6rem; }
     .name { grid-area: name; margin: 0; font-size: 1rem; }
     .desc { grid-area: desc; font-size: 0.82rem; line-height: 1.4; }

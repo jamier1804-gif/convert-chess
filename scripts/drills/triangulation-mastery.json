@@ -1,0 +1,46 @@
+[
+  {
+    "id": "mastery-triangulation-01",
+    "fen": "8/5k2/8/4P3/4P3/5K2/8/8 w - - 0 1",
+    "triangle": [
+      "f3g4",
+      "f7e7",
+      "g4g3",
+      "e7f7",
+      "g3f3"
+    ]
+  },
+  {
+    "id": "mastery-triangulation-02",
+    "fen": "8/2k5/8/3P4/3P4/2K5/8/8 w - - 0 1",
+    "triangle": [
+      "c3b4",
+      "c7d7",
+      "b4b3",
+      "d7c7",
+      "b3c3"
+    ]
+  },
+  {
+    "id": "mastery-triangulation-03",
+    "fen": "8/8/6p1/8/5P2/4k1K1/6P1/8 w - - 0 1",
+    "triangle": [
+      "g3g4",
+      "e3d4",
+      "g4h3",
+      "d4e3",
+      "h3g3"
+    ]
+  },
+  {
+    "id": "mastery-triangulation-04",
+    "fen": "8/8/1p6/8/2P5/1K1k4/1P6/8 w - - 0 1",
+    "triangle": [
+      "b3b4",
+      "d3e4",
+      "b4a3",
+      "e4d3",
+      "a3b3"
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   // Reusable start screen shown before a mode begins: icon, name, objective,
   // how-to-play rules and the player's personal best. Dispatches `start` when
   // the play button is pressed. Rendered as a full-page overlay so it drops
@@ -12,7 +13,7 @@
   import LadderStrip from '$lib/components/arcade/LadderStrip.svelte';
   import { CLEAR_RULES, ladderLabel, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
 
-  export let game: Pick<GameDef, 'name' | 'accent' | 'icon' | 'objective'>;
+  export let game: Pick<GameDef, 'key' | 'name' | 'accent' | 'icon' | 'objective'>;
   export let rules: string[] = [];
   export let rulesTitle = 'How to play';
   export let bestLabel: string | null = null;
@@ -80,9 +81,7 @@
 <div class="intro" style="--accent: {game.accent}">
   <div class="intro-card cc-pop">
     <div class="intro-icon">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        {@html game.icon}
-      </svg>
+      <ArcadeIcon game={game.key} />
     </div>
     <h1 class="intro-name">{game.name}</h1>
     <p class="intro-obj">{game.objective}</p>
@@ -161,7 +160,7 @@
     background: color-mix(in srgb, var(--accent) 16%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
   }
-  .intro-icon svg { width: 38px; height: 38px; }
+  .intro-icon :global(svg) { width: 38px; height: 38px; }
   .intro-name { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: -0.6px; margin: 0 0 6px; }
   .intro-obj { font-size: 0.98rem; color: #b4b4bd; margin: 0 0 22px; line-height: 1.5; max-width: 380px; }
   .intro-ladder { display: flex; width: 100%; flex-direction: column; gap: 9px; margin: -8px 0 18px; }
@@ -222,7 +221,7 @@
     .intro { padding: 12px; }
     .intro-card { max-height: calc(100dvh - 24px); padding: 18px 16px 14px; border-radius: 18px; }
     .intro-icon { width: 44px; height: 44px; border-radius: 12px; margin-bottom: 8px; }
-    .intro-icon svg { width: 24px; height: 24px; }
+    .intro-icon :global(svg) { width: 24px; height: 24px; }
     .intro-name { font-size: 1.4rem; margin-bottom: 4px; }
     .intro-obj { font-size: 0.86rem; line-height: 1.42; margin-bottom: 12px; }
     .intro-rules { margin-bottom: 12px; }

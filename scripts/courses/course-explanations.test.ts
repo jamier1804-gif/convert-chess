@@ -98,6 +98,7 @@ describe('course explanation facts', () => {
     // These rewritten courses intentionally open on the position and concept
     // instead of using a generic "Welcome to..." sentence.
     const exempt = new Set([
+      'basic-checkmates',
       'opposition-key-squares',
       'square-of-the-pawn',
       'triangulation',

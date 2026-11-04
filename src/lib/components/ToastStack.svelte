@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icon from '$lib/components/Icon.svelte';
   import { toastQueue, dismissToast } from '$lib/stores/toast';
 
   const VISIBLE_MS = 3800;
@@ -29,14 +30,9 @@
     >
       <div class="toast-badge toast-badge-{t.kind}">
         {#if t.kind === 'streak'}
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#1a0f00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2c1 3-2 4-2 7a3 3 0 0 0 6 0c1.5 1.5 2 3.5 2 5a6 6 0 1 1-12 0c0-4 2-6 3-8 1 1 1.5 2 1.5 3.5C11 8 11 4 12 2z"/>
-          </svg>
+          <Icon name="flame" size={18} />
         {:else}
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#04220f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 17 9 11 13 15 21 6"/>
-            <polyline points="14 6 21 6 21 13"/>
-          </svg>
+          <span class="rank-emoji" aria-hidden="true">📈</span>
         {/if}
       </div>
       <span class="toast-text">{t.text}</span>
@@ -69,6 +65,7 @@
     animation: toast-in 0.32s cubic-bezier(0.18, 1.25, 0.4, 1);
     max-width: min(320px, calc(100vw - 32px));
   }
+  .rank-emoji { font: 18px/1 'Cartoon Emoji', sans-serif; }
   .toast-text { font-size: 0.86rem; font-weight: 650; color: #fff; line-height: 1.3; }
   .toast:focus-visible { outline: 2px solid #44cc44; outline-offset: 2px; }
 

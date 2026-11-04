@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   import { page } from '$app/stores';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
@@ -92,7 +93,7 @@
             <div class="gs-card" style="--accent: {g.accent}">
               <div class="gs-head">
                 <div class="gs-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{@html g.icon}</svg>
+                  <ArcadeIcon game={g.key} />
                 </div>
                 <span class="gs-name">{g.name}</span>
               </div>
@@ -162,7 +163,7 @@
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
   }
-  .gs-icon svg { width: 22px; height: 22px; }
+  .gs-icon :global(svg) { width: 22px; height: 22px; }
   .gs-name { font-size: 1rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
   .gs-tiles { display: flex; gap: 10px; flex-wrap: wrap; }
   .gs-tile {
