@@ -19,7 +19,8 @@
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, playVerdictSound, unlockAudio } from '$lib/sound';
+  import { celebrateCombo } from '$lib/arcadeFeel';
   import { pieceSet, boardTheme, playerRating, addRatingGain, coachTone } from '$lib/stores/progress';
   import { judgeReaction } from '$lib/voice';
   import { recordSkillAttempt } from '$lib/skill/record';
@@ -62,7 +63,6 @@
     orderCheckupDrills,
     selectOnboardingDrills,
     shouldFinishSobRun,
-    shouldShowSobCheckup,
   } from '$lib/arcade/sobOnboarding';
 
   interface SobRow {
@@ -530,6 +530,7 @@
     const award = sobOutcomeReward('correct', streak, timeLeft, drill.difficulty, !drill.is_safe);
     correctCount++;
     streak = award.nextStreak;
+    celebrateCombo(streak, $coachTone === 'funny');
     longestCombo = Math.max(longestCombo, streak);
     runScore += award.totalPoints;
     awardRating(2);
@@ -568,6 +569,7 @@
     const timedOut = guessedSafe === null;
     timedOutQuestion = timedOut;
     const correct = !timedOut && guessedSafe === drill.is_safe;
+    playVerdictSound(correct);
 
     // Authoritative skill evidence (real answers only, not timeouts).
     if (!timedOut) {
@@ -593,7 +595,6 @@
         phase = 'result';
         isSuccess = true;
         unlockAudio();
-        playSound('success');
         logRun('correct');
       }
     } else {
@@ -605,7 +606,6 @@
       phase = 'result';
       isFailed = true;
       unlockAudio();
-      playSound('fail');
       logRun(timedOut ? 'timeout' : 'wrong');
 
       if (!drill.is_safe) {
@@ -991,7 +991,7 @@
   // training emails. Sits beside the Premium offer rather than being replaced by it.
   function saveResultsFromCheckup() {
     countStep('save_free_clicked');
-    track('authentication_prompted', { trigger: 'onboarding_platform_reveal', mode: 'safe-or-blunder' });
+    track('authentication_prompted', { trigger: isOnboarding ? 'onboarding_platform_reveal' : 'result_save', mode: 'safe-or-blunder' });
     showSignInModal('training-continue');
   }
 
@@ -1026,7 +1026,6 @@
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
-    try { isOnboarding = shouldShowSobCheckup(localStorage.getItem(SOB_ONBOARDING_STORAGE_KEY)); } catch { isOnboarding = true; }
     track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
     // No intro card: start straight away (the ad lands here, and most visitors
     // left from the old intro). Runs only count once the first call is made.
@@ -1087,14 +1086,19 @@
             : 'Retry the check-up')
         : 'Play again'}
       primaryLoading={startingRun}
+      detailLabel="See my results"
+      detailAsButton={true}
+      showSaveLink={false}
       backHref="/practice"
       on:primary={handleResultPrimary}
     >
       <svelte:fragment slot="actions">
+        {#if !$currentUser && !isOnboarding}
+          <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Create a free account to save progress</button>
+        {/if}
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           {#if !$currentUser}
-            <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Save my results for free</button>
-            <button type="button" class="guest-link" disabled={startingRun} on:click={continueFreeFromCheckup}>Keep playing as a guest</button>
+            <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Create a free account to save progress</button>
           {:else}
             <button type="button" class="result-secondary" disabled={startingRun} on:click={continueFreeFromCheckup}>
               {$isPremium ? 'Play the full challenge' : 'Continue with the free plan'}
@@ -1229,7 +1233,7 @@
       {:else if loading}
         <div class="panel-loading">
           <div class="loading-spinner"></div>
-          <span>Loading positions…</span>
+          <span>{$coachTone === 'funny' ? 'Preparing your next chess incident…' : 'Loading positions…'}</span>
         </div>
       {:else if loadError}
         <div class="panel-error">
@@ -1405,11 +1409,6 @@
     font-size: 0.8rem; font-weight: 700; text-decoration: none;
   }
   .free-lesson:hover { text-decoration: underline; text-underline-offset: 2px; }
-  .guest-link {
-    padding: 6px; border: none; background: none; cursor: pointer;
-    color: #8a8a83; font: inherit; font-size: 0.82rem; font-weight: 600;
-  }
-  .guest-link:hover { color: #c8c6be; text-decoration: underline; text-underline-offset: 2px; }
   .premium-tag {
     display: inline-block; padding: 2px 6px; border-radius: 5px; vertical-align: 1px;
     color: #f5c542; background: rgba(245, 197, 66, 0.12);

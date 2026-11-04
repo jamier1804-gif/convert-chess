@@ -64,7 +64,7 @@
       {/if}
       {#if !ready || sourceLine}<span class="source">{ready ? sourceLine : ' '}</span>{/if}
       <!-- A quiet link: lessons are the main thing to do; the test is optional. -->
-      <a class="test-link" class:nudge={daysSinceTest !== null && daysSinceTest >= 7} href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'progress', retake: !!estimate?.lastTestAt })}><Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate ? testLabel : 'Take the Elo test'} →</a>
+      <a class="test-link" class:nudge={daysSinceTest !== null && daysSinceTest >= 7} href="/rating-test" data-sveltekit-preload-code="eager" on:click={() => track('rating_test_cta_clicked', { from: 'progress', retake: !!estimate?.lastTestAt })}><Icon name="bolt" size={14} tone="inherit" glow={false} />{estimate ? testLabel : 'Take the Elo test'} →</a>
     </div>
 
     <div class="ladder" aria-hidden={!estimate}>

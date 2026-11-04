@@ -4,7 +4,8 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { pieceSet, boardTheme, addRatingGain } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { celebrateCombo } from '$lib/arcadeFeel';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { recordModeScore } from '$lib/skill/history';
@@ -339,11 +340,12 @@
 
     currentStreak++;
     if (currentStreak > bestStreak) bestStreak = currentStreak;
+    if (currentStreak % 3 !== 0) celebrateCombo(currentStreak, $coachTone === 'funny');
 
     // Streak milestone bonus: every 3 consecutive correct moves → +3s
     if (currentStreak > 0 && currentStreak % 3 === 0) {
       timeLeft = Math.min(timeLeft + 3, selectedTime);
-      popScore('+3s', { big: true, color: '#44cc44' });
+      popScore($coachTone === 'funny' && currentStreak >= 3 ? `${currentStreak} in a row! +3s` : '+3s', { big: true, color: '#44cc44' });
     }
 
     drillMoveIndex++;

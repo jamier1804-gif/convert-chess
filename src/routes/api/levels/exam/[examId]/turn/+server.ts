@@ -57,6 +57,27 @@ export const POST: RequestHandler = async ({ request, params, cookies, getClient
   // Server-Timing lets us see in the browser how long a turn really took
   // on the server (vs. network or the page).
   const started = performance.now();
+  if (request.headers.get('accept')?.includes('application/x-ndjson')) {
+    const encoder = new TextEncoder();
+    const stream = new ReadableStream({
+      start(controller) {
+        let closed = false;
+        const send = (value: unknown) => {
+          if (closed) return;
+          try { controller.enqueue(encoder.encode(`${JSON.stringify(value)}\n`)); } catch { closed = true; }
+        };
+        void withExamLock(params.examId, () => takeTurn(body, index, moves as string[], params.examId, request, cookies,
+          (correct) => send({ type: 'verdict', correct })))
+          .then(async (response) => {
+            const payload = await response.json();
+            send({ type: 'result', status: response.status, payload });
+          })
+          .catch(() => send({ type: 'result', status: 503, payload: { error: 'exam_unavailable' } }))
+          .finally(() => { if (!closed) { try { controller.close(); } catch { /* client disconnected */ } } });
+      },
+    });
+    return new Response(stream, { headers: { 'content-type': 'application/x-ndjson', 'cache-control': 'no-store, no-transform', 'x-accel-buffering': 'no' } });
+  }
   const response = await withExamLock(params.examId, () => takeTurn(body, index, moves as string[], params.examId, request, cookies));
   const duration = Math.round(performance.now() - started);
   response.headers.set('Server-Timing', `turn;dur=${duration}`);
@@ -73,6 +94,7 @@ async function takeTurn(
   examId: string,
   request: Request,
   cookies: Parameters<RequestHandler>[0]['cookies'],
+  onVerdict?: (correct: boolean) => void,
 ): Promise<Response> {
   let exam;
   try {
@@ -133,6 +155,7 @@ async function takeTurn(
       return json({ error: 'invalid_moves' }, { status: 400 });
     }
     const answers = puzzleFor(view.id)?.answers ?? [];
+    onVerdict?.(answers.includes(moves[0]));
     turn = answers.includes(moves[0])
       ? { status: 'pass', reason: 'found', userMoves: 1, reply: null }
       : { status: 'fail', reason: 'missed', userMoves: 1, played: san(moves[0]), alternatives: answers.map(san) };
@@ -154,6 +177,7 @@ async function takeTurn(
         lookaheadMaxPieces: 5,
         humanProbabilities: async (fen) => humanMoveProbabilities(fen, await maiaElo(kind, slot.skillId, owner)),
         keepMoves: view.keepMoves ?? undefined,
+        onVerdict,
       });
     } catch (cause) {
       if (cause instanceof TurnError && cause.code === 'invalid_moves') return json({ error: 'invalid_moves' }, { status: 400 });

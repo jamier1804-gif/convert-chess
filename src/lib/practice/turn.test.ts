@@ -54,6 +54,20 @@ describe('playTurn — win theme', () => {
     expect(prefetch).toHaveBeenCalledWith(after(LUCENA, 'f2f4', 'a2a1'));
   });
 
+  it('reports the checked move before waiting for the opponent lookup', async () => {
+    const table = lucenaTable();
+    const order: string[] = [];
+    const lookup = async (fen: string) => {
+      if (tablebaseKey(fen) !== tablebaseKey(LUCENA)) order.push('opponent');
+      return table(fen);
+    };
+    await playTurn({ position: lucena, moves: ['f2f4'], lookup, onVerdict: (correct) => order.push(correct ? 'green' : 'red') });
+    expect(order).toEqual(['green', 'opponent']);
+    const onVerdict = vi.fn();
+    await playTurn({ position: lucena, moves: ['f2f1'], lookup: lucenaTable(), onVerdict });
+    expect(onVerdict).toHaveBeenCalledExactlyOnceWith(false);
+  });
+
   it('with Maia, a human reply within the stubborn band', async () => {
     // Longest resistance 25: Ra8 (19) keeps over three quarters of it, Ke7 (10) doesn't.
     const humanProbabilities = vi.fn(async () => new Map([['a2a8', 0.6], ['a2a1', 0.1], ['d7e7', 0.3]]));

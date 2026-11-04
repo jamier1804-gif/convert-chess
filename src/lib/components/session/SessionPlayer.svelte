@@ -7,10 +7,12 @@
   import { Chess } from 'chess.js';
   import Board from '$lib/components/Board.svelte';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
+  import SlowWait from '$lib/components/SlowWait.svelte';
+  import { celebrateCombo } from '$lib/arcadeFeel';
   import Icon from '$lib/components/Icon.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { validatePosition } from '$lib/trainer/validatePosition';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { popScore } from '$lib/juice';
   import { authedFetch } from '$lib/authedFetch';
   import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
@@ -96,9 +98,9 @@
   // so you see it happen, like a puzzle (0.12s read as no move at all).
   const SETUP_PAUSE_MS = 220;
   /** Long enough to register right/wrong without turning each round into a decision screen. */
-  const RATING_ADVANCE_MS = 450;
+  const RATING_ADVANCE_MS = 200;
   /** Keep misses just long enough to register without stalling the test. */
-  const RATING_MISS_ADVANCE_MS = 500;
+  const RATING_MISS_ADVANCE_MS = 250;
   /** After the last position there's nothing left to read: go to the result. */
   const RATING_FINISH_MS = 0;
   /** The reply lands at least this long after your move, so it reads as a move, not a jump. */
@@ -141,8 +143,9 @@
   // move gets feedback, not only the one that ends the position (which
   // used to leave multi-move draw holds reading as silent until the end).
   let moveEffect: { dest: string; correct: boolean; id: number } | null = null;
+  let moveEffectId = 0;
   function showMoveEffect(dest: string, correct: boolean) {
-    const id = Date.now();
+    const id = ++moveEffectId;
     moveEffect = { dest, correct, id };
     setTimeout(() => { if (moveEffect?.id === id) moveEffect = null; }, 500);
   }
@@ -322,18 +325,40 @@
   }
 
   /** Never guesses: waits and retries while the tablebase or server is unreachable. */
-  async function requestTurn(body: Record<string, unknown>): Promise<any | null> {
+  async function requestTurn(body: Record<string, unknown>, onVerdict?: (correct: boolean) => void): Promise<any | null> {
     turnAbort?.abort();
     const controller = new AbortController();
     turnAbort = controller;
     try {
       const response = await fetchWithReconnect(
-        () => authedFetch(`/api/levels/exam/${sessionId}/turn`, {
+        async () => {
+          const response = await authedFetch(`/api/levels/exam/${sessionId}/turn`, {
           method: 'POST',
-          headers: { 'content-type': 'application/json' },
+          headers: { 'content-type': 'application/json', ...(onVerdict ? { accept: 'application/x-ndjson' } : {}) },
           body: JSON.stringify(body),
           signal: controller.signal,
-        }),
+          });
+          if (!onVerdict || !response.ok || !response.headers.get('content-type')?.includes('application/x-ndjson') || !response.body) return response;
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let pending = '';
+          let result: { status: number; payload: unknown } | null = null;
+          for (;;) {
+            const { value, done } = await reader.read();
+            pending += decoder.decode(value, { stream: !done });
+            const lines = pending.split('\n');
+            pending = lines.pop() ?? '';
+            for (const line of lines) {
+              if (!line) continue;
+              const event = JSON.parse(line);
+              if (event.type === 'verdict' && !controller.signal.aborted) onVerdict(event.correct);
+              if (event.type === 'result') result = event;
+            }
+            if (done) break;
+          }
+          if (!result) throw new Error('Incomplete turn response');
+          return new Response(JSON.stringify(result.payload), { status: result.status, headers: { 'content-type': 'application/json' } });
+        },
         {
           signal: controller.signal,
           onRetry: (attempt) => { reconnecting = true; reconnectAttempt = attempt; },
@@ -383,6 +408,7 @@
       // Like a puzzle: the opponent moves first, then it's your turn.
       statusText = 'Opponent to move…';
       showPosition(position.setup.fen);
+      engine.disableUserMoves();
       await new Promise((resolve) => setTimeout(resolve, SETUP_PAUSE_MS));
       if (positions[index] !== position || phase !== 'playing') return;
       const { uci } = position.setup;
@@ -397,6 +423,9 @@
     } else {
       showPosition(position.fen);
     }
+    // syncBoard sets destinations from the FEN. Keep the board locked until
+    // the server's opening turn (and any opponent move) has actually arrived.
+    engine.disableUserMoves();
     const shownAt = Date.now();
     const opponentFirst = !resumed && new Chess(position.fen).turn() !== position.sideToPlay[0];
     if (new Chess(resumed ?? position.fen).turn() !== position.sideToPlay[0]) statusText = 'Opponent is thinking…';
@@ -406,10 +435,10 @@
       const pause = SETUP_PAUSE_MS;
       await new Promise((resolve) => setTimeout(resolve, Math.max(0, pause - (Date.now() - shownAt))));
     }
-    busy = false;
     // null = cancelled on purpose (a newer request owns the outcome).
     if (reply === null) return;
     if (positions[index] !== position || phase !== 'playing') return;
+    busy = false;
     await handle(reply ?? null);
   }
 
@@ -453,10 +482,20 @@
     }
     const turn = reply.turn as TurnResult;
     userMoves = turn.userMoves;
-    if (turn.status !== 'ready' && turn.reply) await showReply(turn.reply.uci, movedAt);
+    if (turn.status !== 'ready' && turn.reply && !(await showReply(turn.reply.uci, movedAt))) {
+      // The server already saved its reply. Restore its authoritative line
+      // instead of enabling the board while it is still the opponent's turn.
+      await reload();
+      return;
+    }
     if (reply.result) {
       results[index] = reply.result;
       results = results;
+      if (reply.result.passed) {
+        let streak = 0;
+        for (let i = index; i >= 0 && results[i]?.passed; i--) streak++;
+        celebrateCombo(streak, $coachTone === 'funny');
+      }
       lastResult = reply.result;
       masteryReaction = null;
       if (mastery && $coachTone === 'funny') {
@@ -479,7 +518,8 @@
       rating = reply.rating ?? null;
       if (reply.next) { positions = [...positions, reply.next]; results = [...results, null]; }
       phase = 'graded';
-      playSound(reply.result.passed ? 'success' : 'fail');
+      if (ratingTest && reply.result.passed) playVerdictSound(true);
+      else playSound(reply.result.passed ? 'success' : 'fail');
       if (reply.result.passed) {
         popScore(format === 'judge' ? 'Correct!' : current?.goal === 'mate' ? 'Checkmate!' : current?.goal === 'draw' && format !== 'puzzle' ? 'Held!' : 'Solved!', {
           big: true,
@@ -492,7 +532,7 @@
         ratingAdvanceTimer = setTimeout(() => {
           ratingAdvanceTimer = null;
           if (phase === 'graded') nextPosition();
-        }, reply.score?.complete ? RATING_FINISH_MS : reply.result.passed ? RATING_ADVANCE_MS : RATING_MISS_ADVANCE_MS);
+        }, reply.score?.complete || format === 'judge' ? RATING_FINISH_MS : reply.result.passed ? RATING_ADVANCE_MS : RATING_MISS_ADVANCE_MS);
       } else {
         void loadReview(index, moves);
       }
@@ -536,18 +576,19 @@
     await handle(reply);
   }
 
-  async function showReply(uci: string, movedAt?: number) {
+  async function showReply(uci: string, movedAt?: number): Promise<boolean> {
     // A beat so the reply reads as a move, not a jump. The server's round
     // trip already counts towards it, so a quick reply isn't held back twice.
     const wait = movedAt === undefined ? 0 : REPLY_GAP_MS - (Date.now() - movedAt);
     if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
     const before = engine.getFen();
     const [from, to, promotion] = [uci.slice(0, 2), uci.slice(2, 4), uci[4]];
-    if (!engine.applyMoveToGame(from, to, promotion)) return;
-    if (!validatePosition(engine.getFen()).valid) { dispatch('unavailable'); return; }
+    if (!engine.applyMoveToGame(from, to, promotion)) return false;
+    if (!validatePosition(engine.getFen()).valid) { dispatch('unavailable'); return true; }
     moves = [...moves, uci];
     engine.syncBoard([from as any, to as any]);
     playMoveSound(before, from, to, promotion);
+    return true;
   }
 
   function needsPromotion(orig: string, dest: string) {
@@ -557,6 +598,7 @@
 
   async function onUserMove(orig: string, dest: string) {
     if (phase !== 'playing') { engine.holdMove(orig, dest); return; }
+    if (busy) { engine.revertToCurrent(); engine.disableUserMoves(); return; }
     // A safe-or-blunder round is answered with the buttons, never on the board.
     if (current?.format === 'judge') { engine.revertToCurrent(); engine.lockBoard(); return; }
     unlockAudio();
@@ -586,7 +628,12 @@
     moves = played;
     statusText = 'Checking your move…';
     const movedAt = Date.now();
-    const reply = await requestTurn({ index, moves: played });
+    let verdictShown = false;
+    const reply = await requestTurn({ index, moves: played }, (correct) => {
+      if (verdictShown || positions[index] !== position || phase !== 'playing') return;
+      verdictShown = true;
+      showMoveEffect(dest, correct);
+    });
     // null = this request was cancelled on purpose (e.g. Give up pressed while
     // the reply was pending); the newer request handles the outcome. Treating
     // it as an error showed "The test stopped working".
@@ -601,7 +648,7 @@
     }
     // Only show a verdict once the server has checked the move. An optimistic
     // green cue incorrectly celebrated losing moves on slow connections.
-    if (reply?.turn && !reply.error) showMoveEffect(dest, reply.turn.status !== 'fail');
+    if (!verdictShown && reply?.turn && !reply.error) showMoveEffect(dest, reply.turn.status !== 'fail');
     await handle(reply, movedAt);
   }
 
@@ -818,6 +865,8 @@
           <p class="reconnecting" role="status">Reconnecting… (attempt {reconnectAttempt})</p>
         {:else if !ROUTINE_STATUS.has(statusText)}
           <p aria-live="polite">{statusText}</p>
+        {:else if ['Getting the position ready…', 'Checking your move…', 'Checking your call…', 'Opponent to move…', 'Opponent is thinking…'].includes(statusText)}
+          <SlowWait funny={$coachTone === 'funny'} thinking={statusText === 'Opponent is thinking…'} />
         {/if}
       </div>
       {#if ratingTest}
@@ -828,7 +877,7 @@
       {/if}
       <!-- A quiet link, not a button: quitting shouldn't be the loudest thing on screen. -->
       {#if format !== 'judge' && !ratingTest}<button class="give-up" on:click={giveUp} disabled={resigning}>{resigning ? 'Giving up…' : 'Give up this position'}</button>{/if}
-    {:else if phase === 'graded' && lastResult}
+    {:else if phase === 'graded' && lastResult && !ratingTest}
       <div class="message" class:failed={!lastResult.passed} class:soft={hideBlunderBadge} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
         {#if lastResult.reason === 'judged' || lastResult.reason === 'misjudged'}

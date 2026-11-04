@@ -1372,7 +1372,7 @@
           out. The number by the board is your advantage in pawns.
         </p>
         {#if !loadFailed && !(autoStartTried && !startingRun)}
-          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>{$coachTone === 'funny' ? 'Preparing your winning position… no pressure.' : 'Setting up the board…'}</p>
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}

@@ -957,7 +957,7 @@
           levels give it a piece to defend with.
         </p>
         {#if !(autoStartTried && !startingRun)}
-          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>{$coachTone === 'funny' ? 'The king is checking his escape routes…' : 'Setting up the board…'}</p>
         {/if}
         {#if bestScore > 0}
           <div class="mr-best-row">Best run <strong>{bestScore}</strong></div>

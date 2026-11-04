@@ -957,7 +957,7 @@
           It looks lost, but it's a draw. Hold it against Maia, a human-like AI.
         </p>
         {#if !loadFailed && !(autoStartTried && !startingRun)}
-          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>{$coachTone === 'funny' ? 'Finding a half-point to protect…' : 'Setting up the board…'}</p>
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}

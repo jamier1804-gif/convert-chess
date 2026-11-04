@@ -44,6 +44,8 @@ export interface TurnInput {
   humanProbabilities?: (fen: string) => Promise<ReadonlyMap<string, number> | null>;
   /** A quick round: passes once the learner has kept the result for this many moves. */
   keepMoves?: number;
+  /** Report the learner's checked move before choosing the computer reply. */
+  onVerdict?: (correct: boolean) => void;
 }
 
 export interface ComputerReply { uci: string; san: string; givesCheck: boolean }
@@ -232,6 +234,7 @@ export async function playTurn(input: TurnInput): Promise<TurnResult> {
       facts: boardFacts(game, attacker),
       keepMoves: input.keepMoves,
     });
+    input.onVerdict?.(verdict.status !== 'fail');
     if (verdict.status === 'fail') {
       return {
         status: 'fail',

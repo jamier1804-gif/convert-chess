@@ -14,7 +14,6 @@ const SOUNDS = {
   move: '/sounds/move.wav',
   capture: '/sounds/capture.wav',
   success: '/sounds/move.wav',
-  fail: '/sounds/error.wav',
 };
 
 let ctx: AudioContext | null = null;
@@ -112,9 +111,39 @@ async function startSound(type: keyof typeof SOUNDS): Promise<void> {
   }
 }
 
-export const playSound = (type: keyof typeof SOUNDS): void => {
-  void startSound(type);
+export const playSound = (type: keyof typeof SOUNDS | 'fail'): void => {
+  if (type === 'fail') playVerdictSound(false);
+  else void startSound(type);
 };
+
+/** Short, distinct verdict tones for Safe or Blunder's answer buttons. */
+export function playVerdictSound(correct: boolean): void {
+  void startVerdictSound(correct);
+}
+
+async function startVerdictSound(correct: boolean): Promise<void> {
+  const context = getContext();
+  if (!context || context.state === 'closed') return;
+  if (context.state !== 'running') await context.resume().catch(() => {});
+  if (context.state !== 'running') return;
+  try {
+    const now = context.currentTime;
+    const notes = correct ? [660, 880] : [440, 330];
+    notes.forEach((frequency, i) => {
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      const start = now + i * 0.09;
+      oscillator.type = 'sine';
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.16, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
+      oscillator.connect(gain).connect(context.destination);
+      oscillator.start(start);
+      oscillator.stop(start + 0.17);
+    });
+  } catch { /* Sound must never interrupt play. */ }
+}
 
 /** Work out whether a legal chess move is a capture before the live game mutates. */
 export function soundForMove(

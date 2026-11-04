@@ -4,6 +4,8 @@
 // feelAfterRound() when a round ends; <RunHud> shows the result.
 
 import { popScore } from '$lib/juice';
+import { get } from 'svelte/store';
+import { coachTone } from '$lib/stores/progress';
 
 const GOLD = '#f5c542';
 
@@ -12,6 +14,16 @@ const MILESTONES = [3, 5, 7, 10];
 
 export function isComboMilestone(combo: number): boolean {
   return MILESTONES.includes(combo) || (combo > 10 && combo % 5 === 0);
+}
+
+export function comboMessage(combo: number, funny: boolean): string {
+  if (!funny || combo < 5) return `${combo} in a row!`;
+  if (combo < 10) return `${combo} in a row. Bro is cooking!`;
+  return `${combo} in a row. The endgame is scared!`;
+}
+
+export function celebrateCombo(combo: number, funny: boolean): void {
+  if (isComboMilestone(combo)) popScore(comboMessage(combo, funny), { big: true, color: GOLD, ttl: 1100 });
 }
 
 export interface BestLine {
@@ -49,7 +61,7 @@ export function feelAfterRound(
 ): { state: FeelState; pops: FeelPop[] } {
   const combo = round.won ? state.combo + 1 : 0;
   const pops: FeelPop[] = [];
-  if (round.won && isComboMilestone(combo)) pops.push({ text: `${combo} in a row!`, big: true, color: GOLD });
+  if (round.won && isComboMilestone(combo)) pops.push({ text: comboMessage(combo, get(coachTone) === 'funny'), big: true, color: GOLD });
   let beatAnnounced = state.beatAnnounced;
   if (!beatAnnounced && round.bestAtStart > 0 && round.score > round.bestAtStart) {
     beatAnnounced = true;

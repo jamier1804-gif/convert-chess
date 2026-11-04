@@ -13,6 +13,8 @@
   import { track } from '$lib/analytics';
   import LadderVerdictCard from '$lib/components/arcade/LadderVerdictCard.svelte';
   import { ladderHref, ladderLabel, requiresPremium, type LadderVerdict } from '$lib/arcade/ladder';
+  import { coachTone } from '$lib/stores/progress';
+  import EmojiText from '$lib/components/EmojiText.svelte';
 
   export let game: GameDef;
   /** A ladder run's outcome: the level cleared, or how close it came. */
@@ -28,9 +30,17 @@
   export let primaryLoading = false;
   /** Summary for the folded-away round-by-round detail (the `extra` and `after` slots). */
   export let detailLabel = 'Round by round';
+  export let detailAsButton = false;
+  export let showSaveLink = true;
   export let backHref = '/practice';
   export let backLabel = 'Back to Arcade';
   const dispatch = createEventDispatcher();
+  let reactionIndex = 0;
+  $: reactions = ladder?.cleared
+    ? ['Bro came prepared. 🔥', 'That level just got cooked. 🔥', 'Endgame understood the assignment. ✅']
+    : ladder && ladder.correct === 0
+      ? ['Warm-up complete. Run it back. 💀', 'The comeback starts here. 🎯', 'Next run is personal. 💀']
+      : ['Nice work. The next run is waiting. 🔥', 'The endgame has been warned. 👀', 'Bro is getting there. 🎯'];
   // Anyone not signed in. Not $isGuest: that only means they once closed a
   // sign-in box, so most visitors (who never opened one) were never asked.
   $: signedOut = !$authLoading && $currentUser === null;
@@ -40,6 +50,7 @@
 
   // A cleared level is always worth saving; any other run asks when the pacing allows.
   onMount(() => {
+    reactionIndex = Math.floor(Math.random() * 3);
     if (ladder?.cleared) promptSignup('level-cleared', 'level_cleared', { urgent: true, delayMs: 1600 });
     else promptSignup('first-completed-run', 'arcade_run', { delayMs: 1600 });
   });
@@ -63,6 +74,7 @@
 
     <h1 class="result-title" class:visually-hidden={!!ladder && !ladder.cleared}>{title}</h1>
     {#if ladder}<LadderVerdictCard verdict={ladder} />{:else if subtitle}<p class="result-sub">{subtitle}</p>{/if}
+    {#if $coachTone === 'funny'}<p class="result-reaction"><EmojiText text={reactions[reactionIndex]} /></p>{/if}
     <!-- A mode's one thing worth saying up front (e.g. the check-up's offer); the rest folds away below. -->
     {#if $$slots.note}<div class="result-note"><slot name="note" /></div>{/if}
 
@@ -79,12 +91,12 @@
       {#if $$slots.actions}<slot name="actions" />{/if}
       <a class="result-back" href={backHref}>{backLabel}</a>
     </div>
-    {#if signedOut}<button type="button" class="result-save" on:click={save}>Save your progress with a free account</button>{/if}
+    {#if signedOut && showSaveLink}<button type="button" class="result-save" on:click={save}>Save your progress with a free account</button>{/if}
 
     {#if $$slots.leaderboard}<div class="result-leaderboard"><slot name="leaderboard" /></div>{/if}
 
     {#if $$slots.extra || $$slots.after}
-      <details class="result-detail">
+      <details class="result-detail" class:as-button={detailAsButton}>
         <summary>{detailLabel}</summary>
         {#if $$slots.extra}<div class="result-extra"><slot name="extra" /></div>{/if}
         {#if $$slots.after}<div class="result-after"><slot name="after" /></div>{/if}
@@ -122,6 +134,7 @@
 
   .result-title { font-size: 1.8rem; font-weight: 900; color: #fff; letter-spacing: -0.5px; margin: 0 0 6px; }
   .result-sub { font-size: 0.95rem; color: #b4b4bd; margin: 0 0 4px; line-height: 1.5; max-width: 380px; }
+  .result-reaction { margin: 12px 0 0; color: #e1ddd5; font-size: .9rem; font-weight: 700; line-height: 1.4; }
 
   /* Same pill convention as the homepage mode cards. */
 
@@ -134,6 +147,10 @@
   .result-detail { width: 100%; margin-top: 16px; border-top: 1px solid #2a2823; padding-top: 12px; text-align: left; }
   .result-detail summary { color: #9f9b93; font-size: .85rem; font-weight: 800; text-align: center; cursor: pointer; }
   .result-detail summary:hover { color: #d1cdc5; }
+  .result-detail.as-button { margin-top: 10px; border: 0; padding: 0; }
+  .result-detail.as-button summary { display: block; box-sizing: border-box; width: 100%; min-height: 44px; padding: 11px 15px; border: 1px solid #34312b; border-radius: 13px; background: #232019; color: #d9d6cf; font-size: .9rem; line-height: 20px; }
+  .result-detail.as-button summary::-webkit-details-marker { display: none; }
+  .result-detail.as-button summary:hover { background: #2b2822; color: #fff; }
 
   .result-actions { width: 100%; margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
   .result-primary {
