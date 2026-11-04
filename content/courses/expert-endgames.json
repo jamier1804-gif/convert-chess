@@ -1320,7 +1320,7 @@
             ],
             "note": "Yellow is a1, a dark corner your bishop controls."
           },
-          "funnyCoachText": "A real game: Ivanchuk against Morozevich, Reggio Emilia 2011. You are White.\n\nYour bishop is on dark squares this time, so the right corners are a1 and h8.\n\nBlack’s king is already on the first rank. First bring your king over.\n\nPlay Kd5.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "Alright, time for a REAL game.\n\nIvanchuk against Morozevich, Reggio Emilia 2011.\n\nWe're playing as Ivanchuk with White.\n\nAnd yes, we're about to watch a grandmaster execute bishop and knight mate.\n\nThis time our bishop is DARK-SQUARED, so the correct mating corners are a1 and h8.\n\nBlack's king is already on the first rank.\n\nWe just need to push him towards the right corner.\n\nStart with Kd5, bringing our king closer.\n\nThe royal escort service is now accepting passengers.\n\nPlay Kd5."
         },
         {
           "ply": 2,
@@ -1367,7 +1367,7 @@
               }
             ]
           },
-          "funnyCoachText": "Keep walking towards Black’s king.\n\nPlay Ke4.\n\nThe king’s corner reservation is being moved to the correct colour."
+          "funnyCoachText": "Keep approaching with Ke4.\n\nWe're not rushing checks.\n\nWe're not throwing our knight at random squares and hoping something works.\n\nWe're getting our king close enough to start taking away Black's escape routes.\n\nTurns out even grandmasters have to spend half this ending walking their king around.\n\nNobody gets to skip the boring part.\n\nPlay Ke4."
         },
         {
           "ply": 4,
@@ -1433,7 +1433,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "From f3 your king takes e2, f2 and g2, so Black’s king stays on the first rank.\n\nPlay Kf3.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Now Kf3.\n\nOur king controls e2, f2 and g2.\n\nThat means Black's king can't simply escape into the second rank.\n\nWe're keeping him trapped along the first rank, where we can eventually force him towards a1.\n\nBlack is basically being escorted through a corridor with all the side doors locked.\n\nPlay Kf3."
         },
         {
           "ply": 6,
@@ -1489,7 +1489,7 @@
             ],
             "note": "Blue is h2, which the bishop covers from f4."
           },
-          "funnyCoachText": "Black’s king went to g1.\n\nThe bishop goes to f4, where it covers h2.\n\nPlay Bf4.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Black's king went to g1.\n\nNow play Bf4.\n\nOur bishop controls h2, taking away another escape square.\n\nNotice how we're using each piece to close a different route?\n\nThe king controls the nearby squares.\n\nThe bishop closes the diagonals.\n\nAnd the knight is about to start causing problems.\n\nBlack has one king against three pieces that have apparently formed an extremely organised committee.\n\nPlay Bf4."
         },
         {
           "ply": 8,
@@ -1543,7 +1543,7 @@
             ],
             "note": "Yellow is f2, where the knight is heading."
           },
-          "funnyCoachText": "Black’s king hid in h1, a light corner: the wrong one for your bishop.\n\nBring the knight over, heading for f2.\n\nPlay Nd3.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Black hid in h1.\n\nWrong corner, mate.\n\nOur dark-squared bishop can't deliver the final check on h1.\n\nSo we need to force Black along the first rank towards a1.\n\nPlay Nd3.\n\nWe're bringing the knight towards f2, where it can help cut off the corner.\n\nThe knight is about to begin its extremely complicated eviction route.\n\nPlay Nd3."
         },
         {
           "ply": 10,
@@ -1601,7 +1601,7 @@
             ],
             "note": "Blue is h1, which the knight covers from f2."
           },
-          "funnyCoachText": "From f2 the knight covers h1, so the king cannot go back into that corner.\n\nPlay Nf2.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Now Nf2.\n\nThis covers h1, stopping Black from returning to that corner.\n\nWe've officially blocked his favourite hiding spot.\n\nThe king has to start moving towards the queenside instead.\n\nBlack's trying to stay on the light corner.\n\nWe're basically saying, \"Sorry, your reservation is for a1.\"\n\nPlay Nf2."
         },
         {
           "ply": 12,
@@ -1656,7 +1656,7 @@
             ],
             "note": "Blue is g1, which the bishop takes from h2."
           },
-          "funnyCoachText": "Black’s king went to f1.\n\nFrom h2 the bishop takes g1, so the king has to walk towards the queenside.\n\nPlay Bh2.\n\nWrong corner, bro. The bishop cannot spawn there. 💀"
+          "funnyCoachText": "Black stepped to f1.\n\nNow play Bh2.\n\nThe bishop controls g1, preventing Black from retreating along that route.\n\nWe're slowly forcing him LEFT.\n\nThe entire technique is about removing the squares behind Black so he can't simply turn around.\n\nIt's a very elaborate way of saying \"keep walking.\"\n\nPlay Bh2."
         },
         {
           "ply": 14,
@@ -1707,7 +1707,7 @@
             ],
             "note": "Blue is d2, which the knight guards from e4."
           },
-          "funnyCoachText": "Black’s king went to e1.\n\nThe knight goes to e4, where it guards d2.\n\nPlay Ne4.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Black's king moved to e1.\n\nNow bring our knight to e4.\n\nFrom e4, it controls d2, stopping Black from escaping into the centre.\n\nThis is exactly what we learned from the W manoeuvre.\n\nThe knight closes a square, and the rest of our pieces maintain the wall.\n\nWe're not chasing Black.\n\nWe're editing his list of available moves.\n\nPlay Ne4."
         },
         {
           "ply": 16,
@@ -1761,7 +1761,7 @@
             ],
             "note": "Yellow is e1, the king’s only square."
           },
-          "funnyCoachText": "Black’s king came back to f1.\n\nCheck from d2: the knight also covers b1 and b3, and the king has to go back to e1.\n\nPlay Nd2+.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "Black came back to f1.\n\nNow Nd2+.\n\nOur knight gives check and controls b1 and b3.\n\nBlack has to return to e1.\n\nThat check actually helps us because it restricts Black's movement instead of letting him escape.\n\nSee? THIS is what a useful check looks like.\n\nNot that Be4+ disaster from Example 4.\n\nWe're still recovering emotionally from that one.\n\nPlay Nd2+."
         },
         {
           "ply": 18,
@@ -1807,7 +1807,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Follow with your king: on e3 it takes e2 and f2.\n\nPlay Ke3.\n\nThe king’s corner reservation is being moved to the correct colour."
+          "funnyCoachText": "Now follow with our king.\n\nKe3.\n\nFrom here, our king controls e2 and f2.\n\nBlack is still stuck on the first rank.\n\nWe're maintaining the cage while gradually pushing it towards the queenside.\n\nThis is the part of the ending where patience matters.\n\nOne wrong move and the king could escape.\n\nOne correct move and he's got even fewer options than before.\n\nPlay Ke3."
         },
         {
           "ply": 20,
@@ -1861,7 +1861,7 @@
             ],
             "note": "Blue shows squares your king takes."
           },
-          "funnyCoachText": "Black’s king went to d1.\n\nKeep your king opposite it: on d3 it takes c2, d2 and e2.\n\nPlay Kd3.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Black's king reached d1.\n\nSo we follow with Kd3.\n\nOur king controls c2, d2 and e2.\n\nWe're keeping Black confined to the first rank and preventing him from running back into the centre.\n\nIt's actually quite impressive how much control one king can have over another.\n\nBlack's king is essentially being shadowed by an extremely intimidating neighbour.\n\nPlay Kd3."
         },
         {
           "ply": 22,
@@ -1912,7 +1912,7 @@
             ],
             "note": "Yellow is d1, where the king has to go."
           },
-          "funnyCoachText": "Black’s king went back to e1.\n\nCheck with the bishop from g3, pushing the king towards d1.\n\nPlay Bg3+.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Black stepped back to e1.\n\nNow check with Bg3+.\n\nOur bishop attacks along the diagonal, pushing Black towards d1.\n\nWe're gradually forcing him closer to the a1 corner.\n\nThe light-squared corner at h1 is now a distant memory.\n\nBlack's king is being relocated whether he likes it or not.\n\nPlay Bg3+."
         },
         {
           "ply": 24,
@@ -1963,7 +1963,7 @@
             ],
             "note": "Yellow is b2, where the knight is heading."
           },
-          "funnyCoachText": "Now the knight heads for b2, where it will cover d1.\n\nFrom c4 it already takes d2 and b2 away.\n\nPlay Nc4.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Now the knight heads towards b2.\n\nPlay Nc4.\n\nFrom c4, our knight controls d2 and b2.\n\nAnd on b2, it will also be able to control d1.\n\nWe're building another wall around the increasingly uncomfortable king.\n\nThe knight has basically become a mobile roadblock.\n\nExtremely annoying. Extremely effective.\n\nPlay Nc4."
         },
         {
           "ply": 26,
@@ -2020,7 +2020,7 @@
             ],
             "note": "Blue is e1, still covered by the bishop."
           },
-          "funnyCoachText": "Black’s king went to c1.\n\nA quiet bishop move: from h4 it still covers e1.\n\nPlay Bh4.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Black's king went to c1.\n\nNow play Bh4.\n\nThis is a quiet move, but it still controls e1 along the diagonal.\n\nWe're keeping Black from reversing direction.\n\nNo dramatic check needed.\n\nJust one bishop calmly standing on the correct square and making the position worse for Black.\n\nProfessional behaviour.\n\nPlay Bh4."
         },
         {
           "ply": 28,
@@ -2078,7 +2078,7 @@
             ],
             "note": "Blue shows d1 (knight) and e1 (bishop)."
           },
-          "funnyCoachText": "Black’s king came back to d1.\n\nCheck from b2: the knight covers d1, and the bishop covers e1, so the king goes to c1.\n\nPlay Nb2+.\n\nWrong corner, bro. The bishop cannot spawn there. 💀"
+          "funnyCoachText": "Black returned to d1.\n\nNow Nb2+.\n\nOur knight controls d1, while the bishop controls e1.\n\nThat forces Black's king towards c1.\n\nWe're almost at the a-file now.\n\nThe king has been travelling across the first rank for what feels like an entire geological era.\n\nAnd we're STILL not letting him leave.\n\nPlay Nb2+."
         },
         {
           "ply": 30,
@@ -2122,7 +2122,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Follow with your king: on c3 it takes c2 and d2, and protects your knight.\n\nPlay Kc3.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Follow with our king.\n\nKc3.\n\nFrom here, we control c2 and d2 while protecting the knight.\n\nThat's important.\n\nWe're keeping the mating net intact without leaving any of our pieces hanging.\n\nOur knight is doing tactical gymnastics, the bishop is guarding the diagonals, and our king is holding the whole operation together.\n\nPlay Kc3."
         },
         {
           "ply": 32,
@@ -2174,7 +2174,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Black’s king went to b1.\n\nKeep your king opposite it.\n\nPlay Kb3.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "Black's king went to b1.\n\nSo we bring our king to b3.\n\nWe're keeping the two kings opposite each other and controlling the squares Black would need to escape.\n\nThe target corner is a1.\n\nWe're getting very close.\n\nBlack has spent this entire ending trying to find one legal route into the centre.\n\nAnd Ivanchuk has spent this entire ending saying absolutely not.\n\nPlay Kb3."
         },
         {
           "ply": 34,
@@ -2223,7 +2223,7 @@
             ],
             "note": "Yellow is b1, the king’s only square."
           },
-          "funnyCoachText": "Black’s king went back to c1.\n\nCheck with the bishop from g5, along the diagonal to c1.\n\nPlay Bg5+.\n\nThe king’s corner reservation is being moved to the correct colour."
+          "funnyCoachText": "Black stepped back to c1.\n\nNow Bg5+.\n\nOur bishop checks along the long diagonal towards c1.\n\nThis helps keep Black confined to the left side of the board.\n\nWe're close enough to a1 that every remaining move needs to preserve the cage.\n\nNo unnecessary heroics.\n\nWe've come too far to let him escape now.\n\nPlay Bg5+."
         },
         {
           "ply": 36,
@@ -2273,7 +2273,7 @@
             ],
             "note": "Blue is b2, which the knight still covers."
           },
-          "funnyCoachText": "Black’s king went to b1.\n\nThe knight moves to c4, where it still covers b2.\n\nPlay Nc4.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Black moved to b1.\n\nNow bring the knight back to c4.\n\nFrom c4, it controls b2, keeping that escape square unavailable.\n\nWe're arranging the final net rather than rushing into checkmate.\n\nBlack's king is running out of space.\n\nAnd honestly, after this much manoeuvring, so am I.\n\nPlay Nc4."
         },
         {
           "ply": 38,
@@ -2333,7 +2333,7 @@
             ],
             "note": "Blue is c1, still covered. Red is the mating corner."
           },
-          "funnyCoachText": "Black’s king is in the a1 corner, the right one for a dark-squared bishop.\n\nMake a waiting move: from h6 the bishop still covers c1.\n\nPlay Bh6.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Black has finally reached a1.\n\nTHE CORRECT CORNER.\n\nOur dark-squared bishop can actually deliver checkmate here.\n\nNow play Bh6.\n\nIt's a waiting move, but the bishop still controls c1 along the diagonal.\n\nWe're maintaining the net and letting Black's king make the move we need.\n\nAfter all that work, we're not accidentally stalemating him at the finish line.\n\nAbsolutely not.\n\nPlay Bh6."
         },
         {
           "ply": 40,
@@ -2387,7 +2387,7 @@
             ],
             "note": "Blue is b1, which the knight covers from a3."
           },
-          "funnyCoachText": "Black’s king had to come out to b1.\n\nCheck from a3: the knight covers b1 and sends the king back to a1.\n\nPlay Na3+.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Black had to come out to b1.\n\nNow Na3+.\n\nOur knight covers b1, forcing the king back to a1.\n\nAnd that's exactly where we want him.\n\nThe knight has done its final job.\n\nThe king is trapped.\n\nAnd the bishop is ready.\n\nPlay Na3+."
         },
         {
           "ply": 42,
@@ -2436,7 +2436,7 @@
             ],
             "note": "Red is Black’s king. Blue is b1, still covered by the knight."
           },
-          "funnyCoachText": "Mate on the long diagonal: your king covers a2 and b2, and the knight covers b1.\n\nPlay Bg7#.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "AND THERE IT IS.\n\nBg7#.\n\nCHECKMATE.\n\nOur bishop attacks the king on a1 along the long diagonal.\n\nOur king controls a2 and b2.\n\nOur knight covers b1.\n\nAbsolutely nowhere to go.\n\nIvanchuk has successfully executed one of the most difficult basic checkmates in chess.\n\nAnd Morozevich has spent the entire ending being escorted towards a corner he desperately didn't want to visit.\n\nPlay Bg7#."
         }
       ],
       "planCheckpoints": [],
@@ -2447,7 +2447,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Checkmate, exactly as Ivanchuk played it.\n\nA different bishop and a different corner, but the same method: take squares in turn, walk the king to the bishop’s corner, and finish with a knight check and a bishop mate.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+      "funnyCompletionText": "CHECKMATE.\n\nExactly as Ivanchuk played it.\n\nA dark-squared bishop, a dark-squared corner, and a long sequence of perfectly coordinated moves.\n\nThe method is the same as before.\n\nKeep Black's king trapped along the edge.\n\nUse the knight to cut off escape squares.\n\nFollow with your king.\n\nUse the bishop to close the diagonal gaps.\n\nAnd once the king reaches the correct corner, deliver the familiar knight-check-then-bishop-mate pattern.\n\nThe bishop's colour changed.\n\nThe target corner changed.\n\nBut the underlying technique didn't.\n\nThis is why grandmasters study endgames.\n\nNot because they're expecting to get bishop and knight mate every Tuesday.\n\nBut because when the position appears, you REALLY don't want to spend fifty moves improvising while your opponent watches you struggle.\n\nIvanchuk knew the assignment.\n\nAnd submitted it with checkmate."
     },
     {
       "id": "bn-mate-6",
@@ -2512,7 +2512,7 @@
             ],
             "note": "Blue is c1, which the knight covers. Yellow is h1, the light corner where the mate will happen."
           },
-          "funnyCoachText": "A real game: Firouzja against Duda, Sinquefield Cup 2025. You are White.\n\nYour bishop is on light squares, so the king has to go to a8 or h1. Here h1 is closer.\n\nStart by bringing the knight to e2, where it covers c1 and c3.\n\nPlay Ne2.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Final example, and another real game.\n\nFirouzja against Duda, Sinquefield Cup 2025.\n\nWe're playing as Firouzja with White.\n\nThis time our bishop controls LIGHT squares, so the correct corners are a8 and h1.\n\nAnd h1 is much closer to Black's king.\n\nSo that's where we're sending him.\n\nStart with Ne2.\n\nOur knight controls c1 and c3, closing off escape routes on the queenside.\n\nWe're beginning the same coordinated king-driving technique.\n\nDifferent grandmasters, same extremely unfortunate experience for the defender.\n\nPlay Ne2."
         },
         {
           "ply": 2,
@@ -2550,7 +2550,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to d2.\n\nYour king goes to e4, ready to follow it towards h1.\n\nPlay Ke4.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "Black's king moved to d2.\n\nNow bring ours to e4.\n\nWe're approaching the enemy king while preparing to force him towards the h-file.\n\nRemember the key principle.\n\nThe king does the heavy lifting.\n\nThe bishop and knight close the exits.\n\nWe're not trying to checkmate Black instantly.\n\nWe're building a position where he eventually has no choice.\n\nPlay Ke4."
         },
         {
           "ply": 4,
@@ -2606,7 +2606,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Black’s king went to e1.\n\nOn e3 your king takes d2 and f2.\n\nPlay Ke3.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Black's king went to e1.\n\nNow Ke3.\n\nOur king controls d2 and f2.\n\nThat prevents Black from escaping into the second rank.\n\nWe're keeping the enemy king confined while steering him towards h1.\n\nThe available space is getting smaller.\n\nBlack's travel options are being cancelled one square at a time.\n\nPlay Ke3."
         },
         {
           "ply": 6,
@@ -2660,7 +2660,7 @@
             ],
             "note": "Red is the bishop’s check, opened by the knight move."
           },
-          "funnyCoachText": "Black’s king went to f1.\n\nMove the knight away from e2, and your bishop on d3 gives check.\n\nPlay Nf4+.\n\nWrong corner, bro. The bishop cannot spawn there. 💀"
+          "funnyCoachText": "Black stepped to f1.\n\nNow Nf4+.\n\nHere's the clever part.\n\nOur knight moves away from e2, opening the diagonal of our bishop on d3.\n\nSo the bishop delivers check.\n\nA discovered check, because apparently one piece checking the king wasn't dramatic enough.\n\nThe knight relocates, the bishop attacks, and Black has to respond.\n\nActual teamwork.\n\nPlay Nf4+."
         },
         {
           "ply": 8,
@@ -2715,7 +2715,7 @@
             ],
             "note": "Blue is d1, which the bishop takes from c2."
           },
-          "funnyCoachText": "Black’s king went back to e1.\n\nFrom c2 the bishop takes d1, so the king cannot run to the queenside.\n\nPlay Bc2.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Black's king returned to e1.\n\nNow Bc2.\n\nFrom c2, our bishop controls d1, preventing Black from escaping towards the queenside.\n\nWe want him to continue towards the h-file.\n\nSo we're closing the route behind him.\n\nThis is how you force a king to move in a specific direction without simply checking it every turn.\n\nWe're basically rerouting Black's entire journey.\n\nPlay Bc2."
         },
         {
           "ply": 10,
@@ -2772,7 +2772,7 @@
             ],
             "note": "Blue is d1, still covered by the bishop."
           },
-          "funnyCoachText": "Black’s king went to f1.\n\nA waiting move: from b3 the bishop still covers d1.\n\nPlay Bb3.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "Black went back to f1.\n\nNow play Bb3.\n\nThis is a waiting move, but the bishop still controls d1.\n\nWe're keeping the queenside exit shut while Black has to move again.\n\nSometimes the strongest move is one that doesn't look like it's doing anything.\n\nExcept quietly removing every useful option from your opponent's position.\n\nVery passive-aggressive.\n\nPlay Bb3."
         },
         {
           "ply": 12,
@@ -2828,7 +2828,7 @@
             ],
             "note": "Yellow is f1, the king’s only square."
           },
-          "funnyCoachText": "Black’s king came back to e1.\n\nCheck from g2: the king has to go to f1.\n\nPlay Ng2+.\n\nThe king’s corner reservation is being moved to the correct colour."
+          "funnyCoachText": "Black returned to e1.\n\nNow Ng2+.\n\nOur knight gives check, forcing Black back towards f1.\n\nWe're using the check to maintain the direction of the king chase.\n\nThe enemy king is moving exactly where our pieces want him.\n\nWhich is generally a terrible sign for the enemy king.\n\nPlay Ng2+."
         },
         {
           "ply": 14,
@@ -2872,7 +2872,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Follow with your king: on f3 it takes e2 and f2, and protects the knight.\n\nPlay Kf3.\n\nThe king has officially lost corner privileges."
+          "funnyCoachText": "Now follow with our king.\n\nKf3.\n\nFrom here, we control e2 and f2 while protecting our knight.\n\nWe're tightening the net around Black's king.\n\nThe knight is forcing the route.\n\nThe bishop is sealing the exits.\n\nAnd our king is moving up to take away the remaining squares.\n\nThis is an incredibly complicated way to make one king walk down a corridor.\n\nBut it works.\n\nPlay Kf3."
         },
         {
           "ply": 16,
@@ -2926,7 +2926,7 @@
             ],
             "note": "Blue shows the squares your king takes."
           },
-          "funnyCoachText": "Black’s king went to g1.\n\nFirouzja played the next move, and Black resigned.\n\nOn g3 your king takes f2 and h2.\n\nPlay Kg3.\n\nNo random checks; we are removing squares like they cost rent."
+          "funnyCoachText": "Black's king went to g1.\n\nNow play Kg3.\n\nOur king controls f2 and h2, keeping Black trapped near the edge.\n\nAnd here's an important detail.\n\n**This was the move Firouzja played in the real game, and Duda resigned.**\n\nHe knew the mating net was winning.\n\nSo everything after this point is a training continuation showing how to finish the position, NOT moves that were played in the actual game.\n\nThe grandmaster saw the ending.\n\nWe're going to prove we can execute it.\n\nPlay Kg3."
         },
         {
           "ply": 18,
@@ -2977,7 +2977,7 @@
             ],
             "note": "Blue is e2, which the bishop takes from d1."
           },
-          "funnyCoachText": "The game ended here, but now finish it the fastest way.\n\nBlack’s king went to f1. From d1 the bishop takes e2.\n\nPlay Bd1.\n\nThis is a coordinated escort, not a random-check spam session."
+          "funnyCoachText": "The real game has ended.\n\nBut let's finish the position using the training line.\n\nBlack's king moved to f1.\n\nNow play Bd1.\n\nOur bishop controls e2, keeping the king from escaping through that square.\n\nWe're continuing to build the mating net instead of rushing checks.\n\nBlack has very little room left.\n\nPlay Bd1."
         },
         {
           "ply": 20,
@@ -3026,7 +3026,7 @@
             ],
             "note": "Blue is f1, which the bishop takes from e2."
           },
-          "funnyCoachText": "Black’s king went to g1.\n\nFrom e2 the bishop takes f1, so the king can only go to h1.\n\nPlay Be2.\n\nOne square less. Black’s king is getting the world’s slowest eviction notice."
+          "funnyCoachText": "Black returned to g1.\n\nNow play Be2.\n\nOur bishop controls f1, leaving Black with only h1.\n\nTHERE IT IS.\n\nThe correct light-squared corner.\n\nWe're almost finished.\n\nThe king has reached the exact destination we've been planning since the beginning.\n\nAnd now the knight gets to prepare the final attack.\n\nPlay Be2."
         },
         {
           "ply": 22,
@@ -3078,7 +3078,7 @@
             ],
             "note": "Yellow is h3, where the knight will check from."
           },
-          "funnyCoachText": "Black’s king is in the right corner.\n\nThe knight heads for h3, where it will check.\n\nPlay Nf4.\n\nWrong corner, bro. The bishop cannot spawn there. 💀"
+          "funnyCoachText": "Black's king is in h1.\n\nPerfect.\n\nWe now need to bring our knight to h3 for the final forcing check.\n\nStart with Nf4.\n\nThe knight is repositioning while our king and bishop keep the escape squares covered.\n\nDon't get impatient now.\n\nWe've already done the difficult part.\n\nThe finish is being assembled.\n\nPlay Nf4."
         },
         {
           "ply": 24,
@@ -3133,7 +3133,7 @@
             ],
             "note": "Blue is f1, still covered by the bishop."
           },
-          "funnyCoachText": "Black’s king had to come out to g1.\n\nCheck from h3: the bishop covers f1, so the king goes back to h1.\n\nPlay Nh3+.\n\nKnight handles the plugs, bishop handles the walls. Facilities team is locked in."
+          "funnyCoachText": "Black had to step out to g1.\n\nNow Nh3+.\n\nOur knight gives check, and the bishop controls f1.\n\nThat forces Black's king back into h1.\n\nThe knight has successfully delivered the penultimate check.\n\nOur king controls the nearby escape squares.\n\nAnd the bishop is ready to finish the game.\n\nThis is the exact mating pattern we learned at the beginning.\n\nPlay Nh3+."
         },
         {
           "ply": 26,
@@ -3182,7 +3182,7 @@
             ],
             "note": "Red is Black’s king. Blue is g1, covered by the knight."
           },
-          "funnyCoachText": "Mate on the long diagonal: your king covers g2 and h2, and the knight covers g1.\n\nPlay Bf3#.\n\nThe W manoeuvre is basically a moving fence with excellent choreography."
+          "funnyCoachText": "And there it is.\n\nBf3#.\n\nCHECKMATE.\n\nOur bishop attacks the king on h1 along the long diagonal.\n\nOur king controls g2 and h2.\n\nOur knight controls g1.\n\nEvery escape square is covered.\n\nThe bishop and knight mate is complete.\n\nWe've successfully turned three awkwardly coordinated pieces into an actual checkmating machine.\n\nPlay Bf3#."
         }
       ],
       "planCheckpoints": [],
@@ -3193,7 +3193,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Checkmate in the light corner.\n\nFirouzja’s method was the one you learned: wall the king in, walk it to the bishop’s corner, then knight check and bishop mate.\n\nWith a bishop and a knight, always ask first: which corner does my bishop control?\n\nThe king has officially lost corner privileges."
+      "funnyCompletionText": "GG. Checkmate in the correct light-squared corner.\n\nRemember, Duda resigned after Firouzja played Kg3 in the real game.\n\nThe remaining moves were a training continuation demonstrating the finish.\n\nAnd the technique was exactly what we've been practising.\n\nFirst, identify the correct corner based on your bishop's colour.\n\nThen use your king, bishop and knight to drive the enemy king towards it.\n\nKeep the pieces protected, close the escape squares, and save your checks for the moments when they actually tighten the net.\n\nFinally, the knight delivers the penultimate check and the bishop finishes with mate.\n\nAnd that's Bishop and Knight Mate.\n\nWe started by stalemating a king because we trapped him in the wrong corner.\n\nThen we learned the correct mating pattern.\n\nThen we spent an entire lesson pushing a king across the board with a knight that moves in a ridiculous W shape.\n\nAnd finally we watched two grandmasters demonstrate why this technique is worth memorising.\n\nThree pieces.\n\nOne enemy king.\n\nApproximately seventeen different ways to accidentally waste your own time.\n\nBut once you know the pattern, the position is completely winning.\n\nGG. Bishop and knight mate mastered. 💀"
     },
     {
       "id": "vancura-1",
@@ -3242,7 +3242,7 @@
               "reply": "b4b5"
             }
           },
-          "funnyCoachText": "Welcome to the Vancura and Short-Side Defence. Vancura applies when a rook pawn is on the sixth rank, its rook is trapped in front, and your king is near the far corner.\n\nUse this loop: attack the pawn sideways; when the king approaches, check it laterally; when the king retreats, attack the pawn again.\n\nRf6 attacks a6, chaining White’s rook to a8. Your king stays safely on g7, outside the checking lane.\n\nPlay Rf6.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+          "funnyCoachText": "Welcome to the Vancura Defence, where we're about to defend a rook endgame by repeatedly annoying the enemy king from six squares away.\n\nHere's the setup.\n\nWhite has an a-pawn on the sixth rank, with his rook trapped in front of it on a8.\n\nOur king is safely over on g7.\n\nAnd we've got a rook that can attack the pawn from the SIDE.\n\nPlay Rf6.\n\nNow our rook attacks a6 along the sixth rank.\n\nWhite's rook can't just leave a8, because then we'd take the pawn.\n\nWe've basically trapped his rook in front of his own pawn while ours sits across the board causing problems.\n\nExtremely irritating. Extremely effective.\n\nPlay Rf6."
         },
         {
           "ply": 2,
@@ -3279,7 +3279,7 @@
             ],
             "note": "Red is the pawn, now guarded by White’s king."
           },
-          "funnyCoachText": "White’s king approached and now protects a6, so White’s rook is nearly free to move.\n\nThat is your signal to check laterally. Rf5+ drives the king away before it can find shelter. It is the only drawing move.\n\nPlay Rf5+.\n\nThe king is not allowed to wander off; it has one very important job."
+          "funnyCoachText": "White's king is approaching.\n\nAnd now it's close enough to protect the pawn on a6.\n\nThat's dangerous, because once the king defends the pawn, White's rook might finally be free to move.\n\nWe can't allow that.\n\nSo switch from attacking the pawn to attacking the KING.\n\nRf5+.\n\nThis lateral check drives White's king away before it can find shelter.\n\nAnd this is the **only drawing move**.\n\nOne wrong rook move and the whole defensive setup could collapse.\n\nWe're literally defending an entire endgame by telling a king to back off.\n\nPlay Rf5+."
         },
         {
           "ply": 4,
@@ -3309,7 +3309,7 @@
               }
             ]
           },
-          "funnyCoachText": "The king advanced again, so repeat the loop: another side check before it reaches a7.\n\nPlay Rf6+.\n\nThe rook pawn is one step from promotion and acting like it owns the place. 💀"
+          "funnyCoachText": "White's king advanced again.\n\nBro did not take the hint.\n\nSo we're checking him again.\n\nRf6+.\n\nWe need to stop White's king from reaching a7, where it could help free the rook and support promotion.\n\nThe idea is simple: every time White approaches, we make him deal with another check.\n\nOur rook has become the world's most persistent security guard.\n\nPlay Rf6+."
         },
         {
           "ply": 6,
@@ -3339,7 +3339,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king reached b7, one move from freeing its rook. Change ranks and check before it can settle.\n\nPlay Rf7+.\n\nThat check says “back up” with professional formatting."
+          "funnyCoachText": "White's king reached b7.\n\nOkay, now he's getting REALLY close.\n\nOne more useful king move could let his rook escape from a8.\n\nSo we change ranks and check again.\n\nRf7+.\n\nWe're not just giving checks because checks are fun.\n\nWe're preventing White's king from settling into the squares it needs.\n\nEvery time he thinks he's arrived, we're sending him another eviction notice.\n\nPlay Rf7+."
         },
         {
           "ply": 8,
@@ -3376,7 +3376,7 @@
             ],
             "note": "Red is the pawn, attacked again."
           },
-          "funnyCoachText": "The king returned to the sixth rank. Check again; your rook also returns to attacking a6.\n\nPlay Rf6+.\n\nThe rook slides away while keeping the pawn under surveillance."
+          "funnyCoachText": "White's king retreated to the sixth rank.\n\nPerfect.\n\nNow play Rf6+.\n\nWe check the king AND return to attacking the pawn on a6.\n\nThat's the beautiful part of this technique.\n\nThe same rook keeps switching between harassing the king and threatening the pawn.\n\nWhite's king comes forward? Check.\n\nWhite's king goes back? Pawn under attack again.\n\nWe're running the world's most irritating two-step routine.\n\nPlay Rf6+."
         },
         {
           "ply": 10,
@@ -3417,7 +3417,7 @@
             ],
             "note": "Blue is the corner your king stays next to."
           },
-          "funnyCoachText": "White’s king has left the pawn to escape the checks. With no immediate threat, keep your king beside the corner and wait.\n\nPlay Kh7.\n\nSideways pressure: the rook is doing crowd control from a safe distance."
+          "funnyCoachText": "White's king has finally stepped away from the pawn to escape the checks.\n\nLovely.\n\nNo immediate threat, so we don't need to do anything dramatic.\n\nJust move our king to h7.\n\nRemember, we want our king safely on g7 or h7.\n\nIts job is NOT to charge towards the centre and become a hero.\n\nIts job is to stay out of trouble while our rook does the actual defending.\n\nSome kings are warriors.\n\nThis one has an extremely comfortable remote-working arrangement.\n\nPlay Kh7."
         },
         {
           "ply": 12,
@@ -3457,7 +3457,7 @@
             ],
             "note": "Red is the pawn, still attacked."
           },
-          "funnyCoachText": "White’s king is attacking your rook. Slide along the sixth rank, preserving the sideways attack on a6.\n\nPlay Rb6.\n\nBehind the pawn now. The old plan has left the chat."
+          "funnyCoachText": "White's king is now attacking our rook.\n\nOkay, we do have to respond to that.\n\nBut we don't want to abandon the sixth rank and release the pawn.\n\nSo slide sideways to b6.\n\nOur rook is still attacking a6.\n\nWe've escaped the king's threat without giving up the entire point of our position.\n\nWhite's king is chasing our rook around the board, and we're simply changing desks while keeping the same assignment.\n\nPlay Rb6."
         },
         {
           "ply": 14,
@@ -3495,7 +3495,7 @@
             ],
             "note": "Red is the pawn, now watched from behind."
           },
-          "funnyCoachText": "The pawn reached a7, so the position changes. Side attack first; behind the pawn now.\n\nRa6 freezes White’s rook on a8 because moving it would lose the pawn.\n\nPlay Ra6.\n\nShort side for the king, long side for the rook. Everyone has assigned seating."
+          "funnyCoachText": "White finally pushed the pawn to a7.\n\nNow the position has changed.\n\nThe pawn isn't on a6 anymore, so the sixth-rank side attack is no longer the right plan.\n\nTime to switch strategies.\n\nPlay Ra6.\n\nOur rook is now BEHIND the pawn on a7.\n\nWhite's rook is still stuck on a8, because moving it would allow us to capture the pawn.\n\nWe've gone from attacking sideways to controlling the pawn from behind.\n\nSame rook. Different job description.\n\nPlay Ra6."
         },
         {
           "ply": 16,
@@ -3537,7 +3537,7 @@
             ],
             "note": "Yellow is b5, where White’s king wanted to attack your rook."
           },
-          "funnyCoachText": "White’s king is coming for your rook. Retreat down the a-file, staying behind the pawn and outside the king’s reach.\n\nPlay Ra1.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+          "funnyCoachText": "White's king is coming after our rook again.\n\nVery determined individual.\n\nBut we don't need to fight him.\n\nJust retreat down the a-file with Ra1.\n\nWe're still behind the pawn, and now our rook is safely outside the king's reach.\n\nWhite's pawn is on a7, one square from promotion, yet his rook is still blocking the way.\n\nAnd our rook is watching the whole situation from the other end of the file.\n\nBro has a pawn one square from becoming a queen and STILL can't get it out of the parking space.\n\nPlay Ra1."
         }
       ],
       "planCheckpoints": [],
@@ -3547,7 +3547,7 @@
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "Drawn. Remember the decision tree:\n\nPawn on a6: attack from the side. King approaches: check laterally. King attacks your rook: slide along the sixth. Pawn reaches a7: get behind it.\n\nKeep your king on g7 or h7 throughout.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+      "funnyCompletionText": "DRAW SECURED.\n\nThat's the Vancura Defence.\n\nAnd the important thing is remembering the sequence of ideas.\n\nWhen the rook pawn is on a6, attack it from the side.\n\nWhen White's king approaches, check laterally.\n\nWhen the king attacks your rook, slide along the sixth rank while maintaining pressure on the pawn.\n\nAnd when the pawn reaches a7, get your rook BEHIND it.\n\nThroughout the entire process, keep your king safely on g7 or h7.\n\nWe're not trying to capture the pawn immediately.\n\nWe're trying to make it impossible for White to free his rook and promote.\n\nIt's an absurdly effective defence.\n\nOne rook runs the entire operation.\n\nThe king sits near the corner.\n\nAnd White spends the whole game trying to make one pawn move.\n\nActual psychological warfare. 💀"
     },
     {
       "id": "vancura-2",
@@ -3589,7 +3589,7 @@
             "f1f6": "Rf6 is a good move: it keeps the draw.\n\nThis example tests Ra1, so play that and see what goes wrong. Play Ra1.",
             "f1f4": "Rf4+ is a good move: it keeps the draw.\n\nThis example tests Ra1, so play that and see what goes wrong. Play Ra1."
           },
-          "funnyCoachText": "Same position.\n\nMost rook endings follow one rule: put your rook behind the passed pawn.\n\nTest that rule here, so you see why the Vancura is needed.\n\nPlay Ra1.\n\nThat check says “back up” with professional formatting."
+          "funnyCoachText": "Alright, let's test something.\n\nWe just learned that the Vancura Defence attacks the rook pawn from the SIDE.\n\nBut almost every rook-endgame lesson tells us to put our rook BEHIND a passed pawn.\n\nSo why not follow that rule here?\n\nPlay Ra1.\n\nWe're putting our rook behind White's a-pawn immediately.\n\nSeems sensible.\n\nSeems textbook.\n\nSeems like something that absolutely cannot go wrong.\n\nPlay Ra1."
         },
         {
           "ply": 2,
@@ -3619,7 +3619,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king walks up to its pawn.\n\nYour rook can only check it from behind now.\n\nPlay Rb1+.\n\nThe rook slides away while keeping the pawn under surveillance."
+          "funnyCoachText": "White's king is approaching his pawn.\n\nAnd now we're stuck checking from behind.\n\nPlay Rb1+.\n\nWe can force the king to move for now.\n\nBut unlike the proper Vancura setup, we aren't attacking the pawn sideways and switching to useful lateral checks.\n\nOur options are already much more limited.\n\nWe've basically reduced our entire defence to one rook shouting \"CHECK\" from the bottom of the board.\n\nPlay Rb1+."
         },
         {
           "ply": 4,
@@ -3649,7 +3649,7 @@
               }
             ]
           },
-          "funnyCoachText": "The king simply stepped onto the a-file.\n\nCheck again.\n\nPlay Ra1+.\n\nSideways pressure: the rook is doing crowd control from a safe distance."
+          "funnyCoachText": "White's king stepped onto the a-file.\n\nOkay.\n\nCheck again with Ra1+.\n\nWe're still trying to stop him from reaching the pawn.\n\nBut notice the problem.\n\nWhite's king keeps getting closer.\n\nAnd every check from behind gives him another chance to improve his position.\n\nThis is beginning to feel less like a defence and more like we're personally escorting him towards victory.\n\nPlay Ra1+."
         },
         {
           "ply": 6,
@@ -3686,7 +3686,7 @@
             ],
             "note": "Red is a7, where White’s king will hide."
           },
-          "funnyCoachText": "The king keeps coming, one step closer to a7 each time.\n\nPlay Rb1+.\n\nBehind the pawn now. The old plan has left the chat."
+          "funnyCoachText": "White's king keeps advancing.\n\nSo we try Rb1+ again.\n\nAnother check.\n\nAnother king move.\n\nAnother square closer to a7.\n\nWe're running out of useful ways to interfere.\n\nAnd White is about to find a square where our checks simply don't matter.\n\nThis is what happens when you follow a general rule without checking whether the position needs an exception.\n\nPlay Rb1+."
         },
         {
           "ply": 8,
@@ -3705,7 +3705,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "White’s king has hidden on a7, in front of its own pawn, where checks from behind cannot reach it.\n\nNext White’s rook gets out of the way, and the pawn marches on: White wins.\n\nAgainst a rook’s pawn, your rook goes beside the pawn, not behind it.\n\nThe rook slides away while keeping the pawn under surveillance."
+      "funnyCompletionText": "WE LOSE.\n\nWhite's king reaches a7, directly in front of its own pawn.\n\nAnd from there, our checks from behind can't reach him.\n\nNow White's rook can move away from a8, and the pawn is free to promote.\n\nThat's why the Vancura setup is special.\n\n**Against a rook pawn on the sixth rank with the attacking rook trapped in front, your defending rook needs to attack from the SIDE first.**\n\nGoing behind the pawn too early gives White's king a safe route forward.\n\nWe followed the usual rook-endgame rule.\n\nUnfortunately, this was the one position where the usual rule needed an exception.\n\nWe brought the correct strategy to the wrong situation.\n\nAnd White has very politely punished us for it."
     },
     {
       "id": "vancura-3",
@@ -3756,7 +3756,7 @@
               "reply": "a8h8"
             }
           },
-          "funnyCoachText": "This is the Vancura transition: once the pawn reaches a7, stop attacking sideways and put the rook behind it.\n\nWhite’s rook is stuck on a8; if it moves, your rook takes the pawn.\n\nYour king must remain on g7 or h7. From there it guards the h-file entry squares and stops White’s rook escaping with tempo.\n\nPlay Kh7.\n\nBehind the pawn now. The old plan has left the chat."
+          "funnyCoachText": "Now we're studying what happens AFTER White's pawn reaches a7.\n\nOur rook has already moved behind the pawn.\n\nWhite's rook is still trapped on a8, because leaving would allow us to capture a7.\n\nBut there's another important detail.\n\nOur king needs to stay on g7 or h7.\n\nWhy?\n\nBecause those squares help prevent White's rook from escaping with a useful skewer.\n\nSo play Kh7.\n\nWe're staying close to the corner and maintaining the defensive setup.\n\nOur king's entire job is to NOT wander off.\n\nFinally, a chess role I can relate to.\n\nPlay Kh7."
         },
         {
           "ply": 2,
@@ -3786,7 +3786,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king reached b7 to guard the pawn and free its rook.\n\nCheck from behind before the king settles. This is the only drawing move.\n\nPlay Rb1+.\n\nShort side for the king, long side for the rook. Everyone has assigned seating."
+          "funnyCoachText": "White's king reached b7.\n\nAnd that's a serious threat.\n\nThe king is now defending the pawn, which could free White's rook to move.\n\nWe need to respond immediately.\n\nPlay Rb1+.\n\nCheck from behind.\n\nThis is the **only drawing move**.\n\nThe check forces White's king away before he can fully coordinate with the pawn and rook.\n\nWe're basically denying his king access to the one square where everything starts working.\n\nPlay Rb1+."
         },
         {
           "ply": 4,
@@ -3824,7 +3824,7 @@
             ],
             "note": "Red is the pawn your rook watches from behind."
           },
-          "funnyCoachText": "The check drove the king off the b-file. Return behind the pawn immediately.\n\nPlay Ra1.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+          "funnyCoachText": "White's king moved away from the b-file.\n\nPerfect.\n\nNow return to a1, directly behind the pawn.\n\nWe're back in the drawing setup.\n\nWhite can try bringing his king towards b7 again.\n\nAnd we can check him away again.\n\nThis is becoming a deeply annoying loop for the attacking side.\n\nHe brings the king forward.\n\nWe send him back.\n\nHe brings the king forward.\n\nWe send him back.\n\nSomebody is definitely rage-quitting this endgame in a casual game.\n\nPlay Ra1."
         }
       ],
       "planCheckpoints": [],
@@ -3834,7 +3834,7 @@
       "sequenceCount": 7,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw.\n\nThe new loop is: king approaches b7, check from behind; king leaves, return behind a7.\n\nYour king never leaves g7 and h7 because it must guard against the rook skewer.\n\nThe rook slides away while keeping the pawn under surveillance."
+      "funnyCompletionText": "DRAW.\n\nOnce White's pawn reaches a7, the Vancura defence switches to a new routine.\n\nKeep the rook behind the pawn.\n\nWhen White's king reaches b7, check from behind.\n\nWhen the king leaves, return behind the pawn.\n\nAnd most importantly, keep your own king on g7 or h7 so White can't exploit the h-file with a skewer.\n\nThat's the whole system.\n\nWhite has an advanced pawn, an active king, and a rook.\n\nYet he's stuck trying the same approach over and over.\n\nThe attacking side is doing all the running.\n\nWe're just operating a revolving door."
     },
     {
       "id": "vancura-4",
@@ -3878,7 +3878,7 @@
             "a1a2": "Ra2 is a good move: it keeps the draw.\n\nThis example tests Kf7, so play that and see what goes wrong. Play Kf7.",
             "a1c1": "Rc1+ is a good move: it keeps the draw.\n\nThis example tests Kf7, so play that and see what goes wrong. Play Kf7."
           },
-          "funnyCoachText": "Same position.\n\nTest the natural move: bring your king towards the centre.\n\nPlay Kf7.\n\nThe king is not allowed to wander off; it has one very important job."
+          "funnyCoachText": "Same position.\n\nWe've been told to keep our king on g7 or h7.\n\nBut surely moving it towards the centre is more active?\n\nLet's try Kf7.\n\nOur king is closer to the action.\n\nWe might be able to help defend the pawn directly.\n\nSounds reasonable.\n\nExcept we've just abandoned the squares that were keeping White's rook under control.\n\nAnd White has immediately noticed.\n\nPlay Kf7."
         },
         {
           "ply": 2,
@@ -3908,7 +3908,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s rook left a8, because your king no longer guards h8.\n\nThe pawn is about to queen, so you have to take it.\n\nPlay Rxa7.\n\nThe rook pawn is one step from promotion and acting like it owns the place. 💀"
+          "funnyCoachText": "White's rook has escaped from a8.\n\nBecause our king left g7, it no longer controls the crucial h8 square.\n\nNow White can create a tactical problem along the seventh rank.\n\nMeanwhile, his pawn is about to promote.\n\nSo we've got to take it.\n\nPlay Rxa7.\n\nWe've captured the dangerous pawn.\n\nSurely that's a good thing.\n\nSurely we're not about to learn why White wanted us to do exactly that.\n\nPlay Rxa7."
         },
         {
           "ply": 4,
@@ -3945,7 +3945,7 @@
             ],
             "note": "Red is your rook, about to be taken."
           },
-          "funnyCoachText": "White’s rook checks along the seventh rank, and your rook on a7 is behind your king.\n\nPlay Ke6.\n\nThat check says “back up” with professional formatting."
+          "funnyCoachText": "And there's the check along the seventh rank.\n\nOur king is in front of our rook on a7.\n\nOh, that's bad.\n\nMove the king to e6.\n\nBut the rook on a7 is now exposed behind it.\n\nWe've walked straight into a skewer.\n\nThe pawn was the bait, and our entire rook was the prize.\n\nPlay Ke6."
         },
         {
           "ply": 6,
@@ -3964,7 +3964,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "White wins your rook: that was a skewer.\n\nOn f7 your king left h8 and h7 to White’s rook.\n\nWith the pawn on the seventh rank, keep your king on g7 or h7.\n\nShort side for the king, long side for the rook. Everyone has assigned seating."
+      "funnyCompletionText": "WE LOSE THE ROOK.\n\nWhite checked our king along the seventh rank, and when the king moved, White captured our rook on a7.\n\nA classic skewer.\n\nThe mistake was Kf7 at the beginning.\n\nOur king abandoned the defensive squares on g7 and h7, allowing White's rook to escape with a dangerous threat.\n\nThat's why the king's placement is non-negotiable.\n\nWhen the rook pawn is on the seventh rank, **keep your king on g7 or h7** in this setup.\n\nWe moved one square to become more active and accidentally turned the entire position into a free rook giveaway.\n\nThe king really said \"I want to help\" and made everything approximately one hundred times worse."
     },
     {
       "id": "vancura-5",
@@ -4017,7 +4017,7 @@
               "reply": "e6f6"
             }
           },
-          "funnyCoachText": "This is not Vancura: the pawn is an f-pawn, not a rook pawn. Use the general short-side defence instead.\n\nThe pawn divides the board. Here g- and h-files are the short side; a- through e-files are the long side.\n\nPut the king on the short side and leave the long side for your rook. The rook needs distance for lateral checks—ideally three files from the pawn.\n\nPlay Kg7.\n\nThe rook slides away while keeping the pawn under surveillance."
+          "funnyCoachText": "Alright, new situation.\n\nAnd this time it's NOT the Vancura Defence.\n\nWhite has an f-pawn, not a rook pawn.\n\nSo we're using the more general **short-side defence**.\n\nHere's the important idea.\n\nThe pawn divides the board into two sides.\n\nWith an f-pawn, the g- and h-files are the SHORT side.\n\nThe a- through e-files are the LONG side.\n\nWe want our KING on the short side and our ROOK on the long side.\n\nWhy?\n\nBecause the rook needs distance to check the enemy king from the side.\n\nIdeally, it should have at least three files between itself and the pawn.\n\nStart with Kg7.\n\nWe're leaving all that space on the left available for our rook.\n\nThink of it as assigned seating.\n\nKing gets the small table.\n\nRook gets the entire rest of the restaurant.\n\nPlay Kg7."
         },
         {
           "ply": 2,
@@ -4050,7 +4050,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s rook checks. Stay on the short side and remain close to f8, the promotion square.\n\nPlay Kg8.\n\nSideways pressure: the rook is doing crowd control from a safe distance."
+          "funnyCoachText": "White's rook gives check.\n\nFine.\n\nStay on the short side with Kg8.\n\nOur king is still close to f8, the pawn's promotion square, so White can't simply push through.\n\nAnd our rook still has room to operate from the long side.\n\nThis is why we don't panic and run towards the centre.\n\nWe're deliberately keeping the two pieces on opposite sides of the pawn.\n\nPlay Kg8."
         },
         {
           "ply": 4,
@@ -4091,7 +4091,7 @@
             ],
             "note": "The rook checks from the long side, three files from the pawn."
           },
-          "funnyCoachText": "White’s king reached f6. Now use the long side you kept clear.\n\nRc6+ checks from three files away. If the king chases your rook, it must abandon the pawn.\n\nPlay Rc6+.\n\nBehind the pawn now. The old plan has left the chat."
+          "funnyCoachText": "White's king reached f6, right beside his pawn.\n\nNow comes the reason we kept the long side clear.\n\nRc6+.\n\nOur rook checks from THREE files away.\n\nThat's enough lateral distance to keep checking without letting White's king easily chase the rook and stay close to the pawn.\n\nIf he comes after the rook, he has to leave the pawn behind.\n\nWe're basically offering White's king an impossible choice.\n\nProtect the pawn or chase the rook.\n\nCan't do both, mate.\n\nPlay Rc6+."
         },
         {
           "ply": 6,
@@ -4130,7 +4130,7 @@
               }
             ]
           },
-          "funnyCoachText": "The king stepped toward your rook, but that leaves the pawn behind. Keep checking from the long side.\n\nPlay Rc5+.\n\nShort side for the king, long side for the rook. Everyone has assigned seating."
+          "funnyCoachText": "White's king moved towards our rook.\n\nExcellent.\n\nThat means he's moving AWAY from his pawn.\n\nSo keep checking from the long side.\n\nRc5+.\n\nWe're not trying to scare the king for no reason.\n\nWe're trying to pull him far enough away that the pawn loses its protection.\n\nThis is a deliberately annoying long-distance operation.\n\nPlay Rc5+."
         },
         {
           "ply": 8,
@@ -4166,7 +4166,7 @@
               }
             ]
           },
-          "funnyCoachText": "The checks forced White’s king away from the pawn. That is the whole purpose of checking distance.\n\nNow the pawn is unprotected.\n\nPlay Rxf5.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+          "funnyCoachText": "And there it is.\n\nThe checks have dragged White's king away from the pawn.\n\nNow f5 is undefended.\n\nTake it with Rxf5.\n\nThe pawn is gone.\n\nAll that work White put into advancing it has ended with our rook calmly collecting it.\n\nWe've successfully defended by being the most irritating possible distance away.\n\nPlay Rxf5."
         }
       ],
       "planCheckpoints": [],
@@ -4177,7 +4177,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "A draw: the pawn is gone.\n\nKing short, rook long, check from a distance. If the attacking king chases the rook, take the abandoned pawn.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+      "funnyCompletionText": "DRAW.\n\nWhite's pawn is gone, so there's no promotion threat left.\n\nAnd the whole defence worked because we arranged our pieces properly.\n\nKing on the short side.\n\nRook on the long side.\n\nCheck from a distance.\n\nIf the attacking king chases the rook, it leaves the pawn behind.\n\nThen take the pawn.\n\nThis is one of those endgames where the placement of the defending king matters more than how active it looks.\n\nOur king stayed on the small side of the board.\n\nOur rook got enough space to cause problems.\n\nAnd White's king spent the entire example chasing a rook instead of protecting its own pawn.\n\nVery unfortunate multitasking failure."
     },
     {
       "id": "vancura-6",
@@ -4223,7 +4223,7 @@
             "f8g8": "Kg8 is a good move: it keeps the draw.\n\nThis example tests Ke8, so play that and see what goes wrong. Play Ke8.",
             "f8g7": "Kg7 is a good move: it keeps the draw.\n\nThis example tests Ke8, so play that and see what goes wrong. Play Ke8."
           },
-          "funnyCoachText": "Same position.\n\nTest the common mistake: putting the king on the long side, where your rook needs checking space.\n\nPlay Ke8.\n\nShort side for the king, long side for the rook. Everyone has assigned seating."
+          "funnyCoachText": "Same position.\n\nBut now we're testing the common mistake.\n\nInstead of putting our king on the short side, let's move it to the LONG side with Ke8.\n\nLooks natural enough.\n\nOur king is centralising and staying near the action.\n\nBut we've just occupied the part of the board where our rook needs checking distance.\n\nWe are basically making the rook's job impossible before it's even started.\n\nOutstanding management.\n\nPlay Ke8."
         },
         {
           "ply": 2,
@@ -4260,7 +4260,7 @@
             ],
             "note": "Red is the pawn."
           },
-          "funnyCoachText": "White’s king came to f6, next to its pawn.\n\nAttack the pawn.\n\nPlay Rc5.\n\nKing stays near the corner; rook keeps the long-distance Wi-Fi."
+          "funnyCoachText": "White's king moved to f6, right beside the pawn.\n\nWe need to do something.\n\nSo attack the pawn with Rc5.\n\nNormally, we'd like to use checks from the long side to pull White's king away.\n\nBut our king's position is already causing problems.\n\nWe haven't left enough useful space for our rook to operate.\n\nWe're trying to defend with two pieces that are actively getting in each other's way.\n\nPlay Rc5."
         },
         {
           "ply": 4,
@@ -4290,7 +4290,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s rook checks, and your king is pushed further from the pawn.\n\nPlay Kd7.\n\nThe king is not allowed to wander off; it has one very important job."
+          "funnyCoachText": "White's rook gives check.\n\nAnd now our king has to move further away from the pawn.\n\nKd7.\n\nThis is getting awkward.\n\nWe wanted our king close enough to control the promotion square.\n\nInstead, we're being pushed around on the long side while White's king improves.\n\nWhite's pieces have all the initiative.\n\nWe're just responding to emergencies.\n\nPlay Kd7."
         },
         {
           "ply": 6,
@@ -4320,7 +4320,7 @@
               }
             ]
           },
-          "funnyCoachText": "White’s king has reached g6, guarding the pawn.\n\nYour king occupied the long side, so the rook never had enough lateral checking distance.\n\nTry checking from behind instead.\n\nPlay Rc1.\n\nThe rook pawn is one step from promotion and acting like it owns the place. 💀"
+          "funnyCoachText": "White's king reached g6 and is protecting the pawn.\n\nAnd here's the big problem.\n\nBecause our king went to the long side, our rook never got the lateral checking distance it needed.\n\nSo now we're trying checks from BEHIND instead.\n\nPlay Rc1.\n\nThis is basically the emergency backup plan after our original defensive setup has completely fallen apart.\n\nWe're trying to recreate the pressure we should've had from the side.\n\nBut White's king is already too well placed.\n\nPlay Rc1."
         },
         {
           "ply": 8,
@@ -4350,7 +4350,7 @@
               }
             ]
           },
-          "funnyCoachText": "The pawn has advanced to f6.\n\nCheck.\n\nPlay Rg1+.\n\nThat check says “back up” with professional formatting."
+          "funnyCoachText": "White pushed the pawn to f6.\n\nAnd we check with Rg1+.\n\nMaybe we can keep harassing the king.\n\nMaybe we can force it away.\n\nMaybe the endgame will spontaneously decide to be kind to us.\n\nUnfortunately, White has somewhere safe to hide.\n\nAnd once he gets there, we're out of checks.\n\nPlay Rg1+."
         },
         {
           "ply": 10,
@@ -4369,7 +4369,7 @@
       "sceneRole": "experiment",
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "White’s king shelters on f7, next to its pawn, and the checks have run out.\n\nYour king stood on the long side, exactly where your rook needed room.\n\nWhite wins.\n\nAgainst a pawn in the middle of the board, your king goes to the short side.\n\nThat check says “back up” with professional formatting."
+      "funnyCompletionText": "WHITE WINS.\n\nHis king shelters on f7, right beside the pawn, and our checks are finished.\n\nWe can't stop promotion.\n\nAnd the mistake happened right at the beginning.\n\n**Ke8 put our king on the LONG side.**\n\nThat's where our rook needed room to deliver lateral checks.\n\nSo instead of keeping the king on the short side and the rook far away, we let White's king approach safely.\n\nCompare this with Example 5.\n\nThere, the rook had enough distance to check White's king away from the pawn.\n\nHere, we lost that distance and never recovered.\n\nWe didn't lose because of some complicated tactical combination.\n\nWe lost because our pieces were standing on the wrong sides of a pawn.\n\nChess has somehow turned seating arrangements into a winning strategy."
     },
     {
       "id": "vancura-7",
@@ -4412,7 +4412,7 @@
             ],
             "note": "Red is the pawn your rook attacks from the side. Blue is your king’s post."
           },
-          "funnyCoachText": "A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.\n\nCheck the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.\n\nAttack the pawn from the side, as Gracs did.\n\nPlay Rf6.\n\nThe rook pawn is one step from promotion and acting like it owns the place. 💀"
+          "funnyCoachText": "Final example, and this one's from a real game.\n\nPortisch against Gracs, Hungarian Championship 1955.\n\nWe're playing as Gracs with Black.\n\nLet's check the position.\n\nWhite has an a-pawn on the sixth rank.\n\nHis rook is trapped in front of it on a8.\n\nOur king is safely on g7.\n\nOh, we know this one.\n\nTHIS IS THE VANCURA SETUP.\n\nAnd Gracs recognised it too.\n\nPlay Rf6, attacking the pawn from the side.\n\nWhite's rook is stuck protecting the pawn's promotion route, and our rook is perfectly placed to keep the position under control.\n\nWe've officially reached the point where recognising the pattern is half the battle.\n\nPlay Rf6."
         },
         {
           "ply": 2,
@@ -4452,7 +4452,7 @@
             ],
             "note": "Red is the pawn, still attacked."
           },
-          "funnyCoachText": "White’s king came to e5 to attack your rook.\n\nFollow the checklist: slide along the sixth rank, away from the king, while preserving the sideways attack on a6.\n\nPlay Rb6.\n\nThat check says “back up” with professional formatting."
+          "funnyCoachText": "White's king moved to e5, attacking our rook.\n\nOkay, checklist time.\n\nWhen the attacking king threatens the rook, what do we do?\n\nWe slide along the sixth rank while maintaining the sideways attack on a6.\n\nSo play Rb6.\n\nOur rook is safe, the pawn is still under attack, and White hasn't made any progress.\n\nGracs didn't need a brilliant tactical combination.\n\nHe just understood the position.\n\nPlay Rb6."
         }
       ],
       "planCheckpoints": [],
@@ -4463,7 +4463,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "The game was drawn here.\n\nThe position matched the checklist, so the defence was findable: side attack, safe king, lateral checking distance.\n\nSideways pressure: the rook is doing crowd control from a safe distance."
+      "funnyCompletionText": "DRAW.\n\nAnd this is where the actual game ended.\n\nPortisch and Gracs agreed to the draw because Black had established the correct Vancura Defence.\n\nThe conditions were all there.\n\nRook pawn on a6.\n\nAttacking rook trapped in front on a8.\n\nDefending king safely on g7.\n\nDefending rook attacking sideways with enough room to check the approaching king.\n\nOnce you recognise that structure, the moves become much easier to find.\n\nThat's the real value of learning theoretical endgames.\n\nYou're not memorising random rook movements.\n\nYou're learning to look at a position and realise:\n\n\"Oh. I've seen this exact nonsense before.\"\n\nAnd suddenly a difficult rook ending becomes a manageable defensive routine.\n\nGG. Half point secured. 💀"
     },
     {
       "id": "qvr-1",
@@ -4528,7 +4528,7 @@
             ],
             "note": "Yellow are the Philidor squares for your king and queen."
           },
-          "funnyCoachText": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nBlack’s king and rook protect each other, so your job is to split them up.\n\nThe tool for that is the Philidor position: Black’s king on b8, its rook right in front on b7, your king on c6 and your queen on a5.\n\nFirst you have to get there.\n\nBlack’s rook has wandered off to b3, so start by pushing the king back towards the corner with a check.\n\nPlay Qe5+.\n\nThe queen is checking from new angles like it found the camera controls."
+          "funnyCoachText": "Welcome to Queen against Rook.\n\nWe've got a queen. Black has a rook.\n\nThat's a nine-point piece against a five-point piece. Surely we just win?\n\nUnfortunately, Black's king and rook are protecting each other like two friends who refuse to be separated at a party.\n\nAnd even strong players struggle to convert this ending.\n\nOur goal is to reach the **Philidor position**: Black's king on b8, his rook directly in front on b7, our king on c6 and our queen on a5.\n\nWith Black to move, that setup forces his king and rook to separate.\n\nBut first, we have to get there.\n\nBlack's rook has wandered to b3, so start with Qe5+, pushing the king towards the corner.\n\nWe're not hunting the rook yet. We're arranging a very unpleasant seating plan.\n\nPlay Qe5+."
         },
         {
           "ply": 2,
@@ -4581,7 +4581,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to a7.\n\nCheck again from c5, so it stays in the corner.\n\nPlay Qc5+.\n\nKing boxed in, rook isolated. The friendship group chat is in shambles."
+          "funnyCoachText": "Black's king went to a7.\n\nGood. We're pushing him towards the edge.\n\nNow check again with Qc5+.\n\nWe want him confined near the corner, where our king and queen can gradually restrict his escape squares.\n\nThe rook is still on the board, but we're working on breaking up its little friendship with the king.\n\nThink of this as separating two people who keep covering for each other's terrible decisions.\n\nPlay Qc5+."
         },
         {
           "ply": 4,
@@ -4644,7 +4644,7 @@
             ],
             "note": "Blue are the squares your king guards from c6."
           },
-          "funnyCoachText": "Black’s king went back to b8.\n\nNow bring your king to its Philidor square, c6.\n\nFrom there it guards b7 and c7, right in front of Black’s king.\n\nPlay Kc6.\n\nThe king and rook are codependent. We are trying to separate them. 💀"
+          "funnyCoachText": "Black's king returned to b8.\n\nPerfect.\n\nNow bring our king to c6.\n\nThis is the king's square in the Philidor setup.\n\nFrom c6, it controls b7 and c7, right in front of Black's king.\n\nAnd that's important because our queen can't do this job alone.\n\nWe're creating a cage where Black's rook has fewer and fewer useful places to hide.\n\nOur king has finally arrived to contribute something other than moral support.\n\nPlay Kc6."
         },
         {
           "ply": 6,
@@ -4699,7 +4699,7 @@
             ],
             "note": "Red are Black’s king and rook, about to be split."
           },
-          "funnyCoachText": "Black’s rook came home to b7, to shield its king.\n\nPut your queen on a5, the last Philidor square.\n\nThat is the Philidor position, and it is Black’s move.\n\nWhatever Black plays now, the king and rook come apart.\n\nPlay Qa5.\n\nSame squares, different turn. The triangle just stole a tempo in broad daylight."
+          "funnyCoachText": "Black's rook came back to b7, shielding its king.\n\nAnd now comes the important move.\n\nQa5.\n\nLOOK AT THE POSITION.\n\nBlack's king is on b8.\n\nHis rook is on b7.\n\nOur king is on c6.\n\nOur queen is on a5.\n\nThat's the Philidor position.\n\nAnd crucially, **it's BLACK'S TURN**.\n\nWhatever he does, the king and rook can no longer maintain their comfortable arrangement.\n\nWe've basically organised a group photo where one of the participants is legally required to leave.\n\nPlay Qa5."
         },
         {
           "ply": 8,
@@ -4753,7 +4753,7 @@
             ],
             "note": "Red is the rook, away from its king."
           },
-          "funnyCoachText": "Black chose the toughest defence: the rook ran as far from your king as it could.\n\nNow the rook is no longer next to its king.\n\nCheck the king from new angles until one check also attacks the rook.\n\nPlay Qe5+.\n\nOne check attacks the king; the other problem is the rook. Double booking."
+          "funnyCoachText": "Black chose the toughest defence.\n\nHis rook ran as far away from our king as possible.\n\nFair enough.\n\nBut now the rook isn't next to its king anymore.\n\nThat means we can switch to the next phase: use checks from different angles until one of them also attacks the rook.\n\nStart with Qe5+.\n\nWe're not giving checks randomly.\n\nWe're trying to turn a check on the king into a double attack.\n\nBlack's rook has left its security escort.\n\nThis is going to become a problem.\n\nPlay Qe5+."
         },
         {
           "ply": 10,
@@ -4805,7 +4805,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to a7.\n\nCheck from d4.\n\nPlay Qd4+.\n\nBlack’s rook has wandered off; this is a terrible time to lose your chaperone."
+          "funnyCoachText": "Black's king went to a7.\n\nCheck again with Qd4+.\n\nEach check forces Black's king to respond while we reposition our queen.\n\nThe rook is too far away to receive help, and Black doesn't get a free move to reorganise.\n\nWe're basically making his king answer emergency phone calls while quietly tracking down the rook.\n\nVery stressful working environment.\n\nPlay Qd4+."
         },
         {
           "ply": 12,
@@ -4858,7 +4858,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went back to a8.\n\nCheck along the back rank.\n\nPlay Qh8+.\n\nThe rook has to leave its king, and the queen is waiting with a very specific receipt."
+          "funnyCoachText": "Black's king retreated to a8.\n\nNow check along the back rank with Qh8+.\n\nOur queen keeps changing the direction of the attack.\n\nThis is what makes the technique powerful.\n\nWe aren't just repeating the same check.\n\nWe're looking for the angle that catches Black's king and rook in one move.\n\nThe queen has apparently discovered panoramic camera mode.\n\nPlay Qh8+."
         },
         {
           "ply": 14,
@@ -4911,7 +4911,7 @@
             ],
             "note": "Qh7+ checks the king and attacks the rook: one move, two threats."
           },
-          "funnyCoachText": "Black’s king went to a7.\n\nCheck from h7: the queen also attacks the rook on b1, along the diagonal.\n\nBlack has to answer the check, so the rook cannot get away.\n\nPlay Qh7+.\n\nThe Philidor setup is online. Black’s rook is about to disconnect."
+          "funnyCoachText": "Black's king stepped to a7.\n\nAND NOW WE HAVE IT.\n\nQh7+.\n\nThis checks Black's king AND attacks his rook on b1 along the diagonal.\n\nThat's a **checking double attack**.\n\nBlack must answer the check.\n\nWhich means he doesn't have time to move the rook out of danger.\n\nThe rook has just received a notification that its king is in check and it is also about to be captured.\n\nNeither department is accepting appeals.\n\nPlay Qh7+."
         },
         {
           "ply": 16,
@@ -4957,7 +4957,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king moved, and the rook is yours.\n\nPlay Qxb1.\n\nThe queen is checking from new angles like it found the camera controls."
+          "funnyCoachText": "Black's king moved out of check.\n\nAnd there's the rook.\n\nQxb1.\n\nThank you very much.\n\nWe've successfully separated the king and rook, checked from several angles, and finally captured the defender.\n\nA nine-point piece has now defeated a five-point piece.\n\nOnly took an entire tactical investigation to make it happen.\n\nPlay Qxb1."
         }
       ],
       "planCheckpoints": [],
@@ -4967,7 +4967,7 @@
       "sequenceCount": 4,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You won the rook.\n\nReach the Philidor position with Black to move, and the rook has to leave its king.\n\nThen check from new angles until one check also attacks the rook.\n\nNext: what if you reach the Philidor position and it is your move?\n\nThe queen is checking from new angles like it found the camera controls."
+      "funnyCompletionText": "GG. We won the rook.\n\nThe main technique is to reach the Philidor position **with Black to move**.\n\nThat forces Black's rook away from its king.\n\nOnce the rook is isolated, we use checks from changing angles until one of them attacks both the king and rook.\n\nThen Black has to answer the check, and we collect the rook.\n\nSimple in theory.\n\nIn practice, we're coordinating exact piece squares, managing whose turn it is, and searching for a tactical double attack.\n\nAll because one rook decided to have a very clingy relationship with its king.\n\nNext problem: what happens if we reach the Philidor position, but it's OUR turn?\n\nBecause apparently the board being correct isn't enough.\n\nThe timing has to be correct too."
     },
     {
       "id": "qvr-2",
@@ -5026,7 +5026,7 @@
               "reply": "b7c7"
             }
           },
-          "funnyCoachText": "This is the same Philidor position, but now it is your move. The clean technique is to lose one tempo safely, without breaking the box or lining your king and queen up for a rook check.\n\nUse a queen triangle: three queen moves that force the king out and back while your queen returns to a5. The pieces finish on the same squares, but Black will be the side to move.\n\nBegin the triangle with a check.\n\nPlay Qe5+.\n\nSame squares, different turn. The triangle just stole a tempo in broad daylight."
+          "funnyCoachText": "Same Philidor position.\n\nBlack's king on b8.\n\nRook on b7.\n\nOur king on c6.\n\nQueen on a5.\n\nEverything looks perfect.\n\nExcept one tiny issue.\n\n**It's OUR TURN.**\n\nIf we make the wrong move, we can disrupt the cage or allow an unpleasant rook check.\n\nWe need to give Black the move without changing the final arrangement.\n\nAnd that's where the **queen triangle** comes in.\n\nThree queen moves that bring us back to the same position, but with Black to move.\n\nStart with Qe5+.\n\nWe're about to perform a tactical three-point turn.\n\nPlay Qe5+."
         },
         {
           "ply": 2,
@@ -5076,7 +5076,7 @@
               }
             ]
           },
-          "funnyCoachText": "The first check forced the king from b8 to a8.\n\nNow switch diagonals with Qa1+. This forces the king back to b8 while the rook stays beside it.\n\nPlay Qa1+.\n\nOne check attacks the king; the other problem is the rook. Double booking."
+          "funnyCoachText": "Black's king was forced from b8 to a8.\n\nNow play Qa1+.\n\nWe're checking along a different diagonal, forcing the king back towards b8 while the rook stays beside it.\n\nThis is the second leg of the triangle.\n\nNotice what we're NOT doing.\n\nWe're not trying to win the rook immediately.\n\nWe're manipulating the move order so Black has to break his own defensive setup.\n\nThis is chess's most elaborate way of saying, \"No, YOU go first.\"\n\nPlay Qa1+."
         },
         {
           "ply": 4,
@@ -5129,7 +5129,7 @@
             ],
             "note": "Red is the rook, which now has to move."
           },
-          "funnyCoachText": "The king returned to b8. Complete the triangle by returning the queen to a5.\n\nCompare the board with the start: every piece is on the same square, but now it is Black’s turn. That single tempo is the whole purpose of the triangle.\n\nPlay Qa5.\n\nBlack’s rook has wandered off; this is a terrible time to lose your chaperone."
+          "funnyCoachText": "Black's king returned to b8.\n\nNow complete the triangle with Qa5.\n\nLook at the board.\n\nSame king squares.\n\nSame rook square.\n\nSame queen square.\n\nThe position is EXACTLY the same as when we started.\n\nExcept now it's BLACK'S TURN.\n\nWe have successfully spent one tempo without destroying the position.\n\nBro's entire defence depended on whose turn it was, and we just changed that using geometry.\n\nPlay Qa5."
         },
         {
           "ply": 6,
@@ -5147,7 +5147,7 @@
       "sequenceCount": 4,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "The triangle worked: Black had to move the rook away from its king.\n\nRemember why—not because Qe5+, Qa1+, and Qa5 are magic squares, but because the checks return to the same setup after spending one tempo.\n\nNow repeat the entire method on the other side of the board.\n\nKing boxed in, rook isolated. The friendship group chat is in shambles."
+      "funnyCompletionText": "GG. The queen triangle worked.\n\nBlack is now forced to move the rook away from the king.\n\nAnd once those two pieces separate, we can use the checking double-attack technique from Example 1.\n\nThe important thing isn't memorising Qe5+, Qa1+ and Qa5 as magical moves.\n\nIt's understanding their purpose.\n\nWe made three queen moves that returned us to the same arrangement while changing whose turn it was.\n\nThat's a **triangulation**.\n\nAnd this is why queen against rook can be so difficult.\n\nSometimes you don't need to improve your position.\n\nYou need to keep the position EXACTLY the same while making the opponent move.\n\nImagine having a queen and winning because you successfully wasted a turn.\n\nChess is genuinely built different. 💀"
     },
     {
       "id": "qvr-3",
@@ -5200,7 +5200,7 @@
             ],
             "note": "Red is Black’s king, in check from d5."
           },
-          "funnyCoachText": "Now transfer the method to the other side of the board. The target is mirrored: your king on f6 boxes in the king, and the rook on g7 is sheltering beside it.\n\nIt is your move, so use the same three-move triangle to return the queen to h5 with Black to move.\n\nStart by forcing the king into the corner.\n\nPlay Qd5+.\n\nThe rook has to leave its king, and the queen is waiting with a very specific receipt."
+          "funnyCoachText": "Alright, now we're switching to the other side of the board.\n\nSame technique. Mirrored position.\n\nOur king is on f6, controlling the important escape squares.\n\nBlack's rook is on g7, sheltering beside its king.\n\nAnd it's our turn.\n\nWhich means it's time for another queen triangle.\n\nOur target is to return the queen to h5, with Black forced to move.\n\nStart with Qd5+.\n\nWe check Black's king towards the corner.\n\nThe pieces may be on different squares, but the problem is exactly the same.\n\nBlack's king and rook are still refusing to separate.\n\nTime to make the group chat uncomfortable again.\n\nPlay Qd5+."
         },
         {
           "ply": 2,
@@ -5250,7 +5250,7 @@
               }
             ]
           },
-          "funnyCoachText": "The king is on h8. Use the second leg of the triangle, checking from h1 to force it back.\n\nPlay Qh1+.\n\nThe Philidor setup is online. Black’s rook is about to disconnect."
+          "funnyCoachText": "Black's king went to h8.\n\nNow Qh1+.\n\nSecond leg of the triangle.\n\nWe're checking along the h-file to force the king back.\n\nWe don't want to lose control of the position.\n\nWe just want to return to the same setup with the move order reversed.\n\nIt's such a strange technique.\n\nWe're technically moving our queen all over the place to accomplish absolutely nothing on the board.\n\nExcept that \"nothing\" is exactly what wins.\n\nPlay Qh1+."
         },
         {
           "ply": 4,
@@ -5303,7 +5303,7 @@
             ],
             "note": "Red is the rook, which now has to move."
           },
-          "funnyCoachText": "Return to h5. The original position is restored, but now Black must move—the triangle has spent exactly one tempo.\n\nPlay Qh5.\n\nThe queen is checking from new angles like it found the camera controls."
+          "funnyCoachText": "Black's king returned to g8.\n\nNow Qh5.\n\nThe triangle is complete.\n\nSame position as before.\n\nBut this time Black has to move.\n\nAnd because his king can't safely escape the cage, the rook has to abandon its protective square.\n\nWe've successfully forced the separation again.\n\nThe queen has performed a three-move dance, and Black's defensive partnership has been legally dissolved.\n\nPlay Qh5."
         },
         {
           "ply": 6,
@@ -5357,7 +5357,7 @@
             ],
             "note": "Red is the rook, far from its king."
           },
-          "funnyCoachText": "The rook had to abandon its king and ran to g1. Stop thinking about the Philidor setup now; the new goal is a checking double attack.\n\nPlay Qd5+.\n\nKing boxed in, rook isolated. The friendship group chat is in shambles."
+          "funnyCoachText": "Black's rook ran all the way to g1.\n\nOkay, the first part of our plan is complete.\n\nThe rook has left its king.\n\nNow STOP thinking about the Philidor setup.\n\nWe don't need another triangle.\n\nWe need to win the rook.\n\nStart checking with Qd5+.\n\nWe're looking for a check that also attacks g1.\n\nThe target has changed.\n\nAnd our queen is now hunting.\n\nPlay Qd5+."
         },
         {
           "ply": 8,
@@ -5409,7 +5409,7 @@
               }
             ]
           },
-          "funnyCoachText": "Each check changes the queen’s angle while the king has no time to help its rook. From e4, drive the king back to g8.\n\nPlay Qe4+.\n\nThe king and rook are codependent. We are trying to separate them. 💀"
+          "funnyCoachText": "Black's king responded.\n\nNow check with Qe4+.\n\nWe're changing the angle again, forcing the king towards g8.\n\nNotice the pattern.\n\nEvery time we check, Black has to respond.\n\nThat means the rook on g1 doesn't get a chance to relocate.\n\nWe're essentially keeping the king busy while looking for a clear line to the rook.\n\nThe rook is down there hoping nobody notices it.\n\nUnfortunately, our queen has excellent eyesight.\n\nPlay Qe4+."
         },
         {
           "ply": 10,
@@ -5462,7 +5462,7 @@
               }
             ]
           },
-          "funnyCoachText": "Check across the eighth rank. This places the queen ready to drop to a7, where it will attack g1.\n\nPlay Qa8+.\n\nSame squares, different turn. The triangle just stole a tempo in broad daylight."
+          "funnyCoachText": "Now check across the eighth rank with Qa8+.\n\nThis positions our queen to move to a7 next.\n\nAnd from a7, the queen will attack the rook on g1 along the diagonal.\n\nWe're constructing a double attack.\n\nOne more useful angle and Black's rook is finished.\n\nThis is less of a chase and more of a carefully arranged ambush.\n\nPlay Qa8+."
         },
         {
           "ply": 12,
@@ -5515,7 +5515,7 @@
             ],
             "note": "Red is the fork: check, and the rook is attacked."
           },
-          "funnyCoachText": "This is the finish to look for: Qa7+ checks the king and attacks the rook on g1 along the diagonal.\n\nBecause Black must answer the check, the rook cannot escape.\n\nPlay Qa7+.\n\nOne check attacks the king; the other problem is the rook. Double booking."
+          "funnyCoachText": "AND THERE IT IS.\n\nQa7+.\n\nWe're checking Black's king AND attacking the rook on g1.\n\nThe queen's diagonal from a7 reaches all the way to g1.\n\nBlack has to respond to the check.\n\nSo the rook can't escape.\n\nIt's the same tactical finish as Example 1, just on the other side of the board.\n\nBro moved his rook six files away from the king and still got caught.\n\nThere's apparently no privacy in this endgame.\n\nPlay Qa7+."
         },
         {
           "ply": 14,
@@ -5561,7 +5561,7 @@
               }
             ]
           },
-          "funnyCoachText": "The king moved. Complete the double attack by taking the rook.\n\nPlay Qxg1.\n\nBlack’s rook has wandered off; this is a terrible time to lose your chaperone."
+          "funnyCoachText": "Black's king moved.\n\nSo take the rook.\n\nQxg1.\n\nDone.\n\nAnother queen-versus-rook ending converted.\n\nWe used the triangle to force Black's rook away, then switched to checking attacks until the rook was trapped by a double attack.\n\nPlay Qxg1."
         }
       ],
       "planCheckpoints": [],
@@ -5572,7 +5572,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You won the rook again.\n\nThe repeatable method is: reach the Philidor setup, use a queen triangle only when you need to lose a tempo, then check from changing angles until a check also attacks the rook.\n\nSame squares, different turn. The triangle just stole a tempo in broad daylight."
+      "funnyCompletionText": "GG. We won the rook again.\n\nAnd this example proves that the method isn't tied to one specific corner.\n\nThe board can be mirrored.\n\nThe important squares can change.\n\nBut the same sequence works.\n\nFirst, reach the Philidor setup.\n\nIf it's your turn, use a queen triangle to give Black the move.\n\nOnce Black's rook leaves its king, use forcing checks to create a double attack.\n\nThen capture the rook.\n\nThe queen triangle isn't some mysterious endgame spell.\n\nIt's a way to fix the move order.\n\nAnd once the rook is separated from its king, the queen's checks become a tactical weapon.\n\nWe're basically solving a nine-point-versus-five-point material advantage through geometry, time manipulation and targeted harassment.\n\nPerfectly normal chess lesson."
     },
     {
       "id": "qvr-4",
@@ -5607,7 +5607,7 @@
               }
             ]
           },
-          "funnyCoachText": "A real game: Svidler against Howell, Amsterdam 2010. You are White.\n\nThis is not yet the Philidor position, so do not hunt for the triangle. First improve the king: it must get close enough to box in Black’s king while the queen controls the other escape squares.\n\nBlack’s rook has just checked you. Step toward the target setup.\n\nPlay Ke7.\n\nKing boxed in, rook isolated. The friendship group chat is in shambles."
+          "funnyCoachText": "Final example.\n\nAnd this one's from a REAL grandmaster game: Svidler against Howell, Amsterdam 2010.\n\nWe're playing as Svidler with White.\n\nBut we're not in the Philidor position yet.\n\nSo don't immediately start looking for a queen triangle.\n\nFirst, we need to bring our king closer and build the cage.\n\nBlack's rook has just checked us.\n\nPlay Ke7, stepping towards the position we want.\n\nThe queen is powerful, but without the king helping control escape squares, Black's rook can keep being extremely annoying.\n\nOur king needs to clock in.\n\nPlay Ke7."
         },
         {
           "ply": 2,
@@ -5658,7 +5658,7 @@
               }
             ]
           },
-          "funnyCoachText": "The rook returned beside its king on g6. Check from d4 to push the king toward the edge while keeping the queen central.\n\nPlay Qd4+.\n\nThe king and rook are codependent. We are trying to separate them. 💀"
+          "funnyCoachText": "Black's rook returned to g6, beside its king.\n\nThese two are still attached at the hip.\n\nStart with Qd4+.\n\nWe're pushing Black's king towards the edge while keeping our queen central.\n\nEvery move is about reducing the king's options.\n\nWe're not trying to steal the rook immediately.\n\nWe're trying to arrange a position where the rook has nowhere useful left to hide.\n\nPlay Qd4+."
         },
         {
           "ply": 4,
@@ -5715,7 +5715,7 @@
             ],
             "note": "Blue is g7, which the queen covers from e5."
           },
-          "funnyCoachText": "The king reached g8. Qe5 is a quiet restricting move: it covers g7 and helps build the box instead of giving a pointless check.\n\nPlay Qe5.\n\nSame squares, different turn. The triangle just stole a tempo in broad daylight."
+          "funnyCoachText": "Black's king reached g8.\n\nNow play Qe5.\n\nNotice there's no check.\n\nAnd that's fine.\n\nThe queen controls g7 and helps tighten the box around Black's king.\n\nWe're restricting the position rather than giving an unnecessary check.\n\nSometimes the strongest queen move is just standing somewhere that makes Black's next move significantly worse.\n\nNo dramatic sound effects required.\n\nPlay Qe5."
         },
         {
           "ply": 6,
@@ -5768,7 +5768,7 @@
               }
             ]
           },
-          "funnyCoachText": "The rook fled to g1. Check from d5 to keep the king confined while you improve the setup.\n\nPlay Qd5+.\n\nOne check attacks the king; the other problem is the rook. Double booking."
+          "funnyCoachText": "Black's rook fled to g1.\n\nOkay, interesting.\n\nThe rook has left its king again.\n\nSo check with Qd5+.\n\nWe're keeping Black's king confined while improving our position.\n\nThe rook is on the other side of the board, and we're gradually arranging our pieces to exploit that distance.\n\nBlack's king has lost its personal bodyguard.\n\nThings are about to become uncomfortable.\n\nPlay Qd5+."
         },
         {
           "ply": 8,
@@ -5822,7 +5822,7 @@
               }
             ]
           },
-          "funnyCoachText": "Check from d3, keeping control without lining the queen up behind your king for a rook check.\n\nPlay Qd3+.\n\nBlack’s rook has wandered off; this is a terrible time to lose your chaperone."
+          "funnyCoachText": "Now check with Qd3+.\n\nWe're controlling Black's king without lining our queen up behind our own king where a rook check could become dangerous.\n\nThat detail matters.\n\nA queen is powerful, but it's not immune to being attacked through forcing moves.\n\nWe're keeping the pressure while avoiding an unnecessary tactical accident.\n\nSvidler is basically conducting a very careful queen-versus-rook operation.\n\nNo reckless hero moves.\n\nJust precise positioning.\n\nPlay Qd3+."
         },
         {
           "ply": 10,
@@ -5875,7 +5875,7 @@
               }
             ]
           },
-          "funnyCoachText": "Now bring the king to f6. The king is essential: from f6 it seals the escape squares that the queen cannot cover alone.\n\nPlay Kf6.\n\nThe rook has to leave its king, and the queen is waiting with a very specific receipt."
+          "funnyCoachText": "Now bring our king to f6.\n\nTHIS is the crucial supporting square.\n\nFrom f6, our king controls the escape squares that our queen can't cover by herself.\n\nThe cage is getting tighter.\n\nAnd we're approaching the familiar Philidor setup on the kingside.\n\nOur queen has done the harassment.\n\nNow the king is arriving to make sure Black has nowhere to go.\n\nPlay Kf6."
         },
         {
           "ply": 12,
@@ -5932,7 +5932,7 @@
             ],
             "note": "Yellow is h5, where the triangle ends."
           },
-          "funnyCoachText": "Black’s rook came back to g7, next to its king.\n\nNow use the triangle from the last example: three queen moves to reach the Philidor position with Black to move.\n\nPlay Qd5+.\n\nThe Philidor setup is online. Black’s rook is about to disconnect."
+          "funnyCoachText": "Black's rook returned to g7, beside its king.\n\nOf course it did.\n\nThese two are genuinely incapable of spending five seconds apart.\n\nBut now we're ready.\n\nUse the queen triangle.\n\nStart with Qd5+.\n\nWe're going to force the king out and back, then return the queen to the correct square with Black to move.\n\nWe've already practised this exact manoeuvre.\n\nTime for the practical exam.\n\nPlay Qd5+."
         },
         {
           "ply": 14,
@@ -5981,7 +5981,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to h7.\n\nCheck along the h-file.\n\nPlay Qh1+.\n\nThe queen is checking from new angles like it found the camera controls."
+          "funnyCoachText": "Black's king stepped to h7.\n\nNow Qh1+.\n\nWe're checking along the h-file, controlling the king's movement and continuing the triangle.\n\nBlack can't simply ignore the check.\n\nHe has to follow the route we're creating.\n\nAt this point the queen is basically directing traffic while the rook nervously waits to see whose turn it will be.\n\nPlay Qh1+."
         },
         {
           "ply": 16,
@@ -6034,7 +6034,7 @@
             ],
             "note": "Red is the rook, which now has to move."
           },
-          "funnyCoachText": "Black’s king went back to g8.\n\nNow Qh5: the Philidor position, with Black to move.\n\nPlay Qh5.\n\nKing boxed in, rook isolated. The friendship group chat is in shambles."
+          "funnyCoachText": "Black's king returned to g8.\n\nNow Qh5.\n\nAnd we've reached the Philidor position.\n\nOur king is on f6.\n\nOur queen is on h5.\n\nBlack's king is on g8.\n\nHis rook is on g7.\n\nAnd Black has to move.\n\nThe trap is ready.\n\nWe've successfully arranged every important piece on the correct square and handed Black the worst possible turn.\n\nPlay Qh5."
         },
         {
           "ply": 18,
@@ -6085,7 +6085,7 @@
             ],
             "note": "Red is the rook, far from its king."
           },
-          "funnyCoachText": "Zugzwang did its job: the rook left its king and went to a7.\n\nCheck from d5. Howell resigned after this move; play on to see why.\n\nPlay Qd5+.\n\nThe king and rook are codependent. We are trying to separate them. 💀"
+          "funnyCoachText": "Black's rook had to leave its king and went to a7.\n\nZUGZWANG DID ITS JOB.\n\nNow play Qd5+.\n\nWe're checking Black's king and preparing to win the rook with a double attack.\n\nAnd here's the important historical detail:\n\n**Howell resigned after Svidler played Qd5+.**\n\nThe real game ended here.\n\nHe could already see that his rook was going to be lost.\n\nBut we're going to continue the position as a training exercise to see exactly why.\n\nPlay Qd5+."
         },
         {
           "ply": 20,
@@ -6138,7 +6138,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to h8.\n\nCheck along the h-file again.\n\nPlay Qh1+.\n\nSame squares, different turn. The triangle just stole a tempo in broad daylight."
+          "funnyCoachText": "**Training continuation — the actual game has already ended.**\n\nBlack's king went to h8.\n\nNow Qh1+.\n\nWe're checking along the h-file again.\n\nThe rook is stranded on a7, and our queen is arranging the final double attack.\n\nThis isn't about creating a new Philidor position.\n\nWe've already accomplished that.\n\nNow we're collecting the material.\n\nPlay Qh1+."
         },
         {
           "ply": 22,
@@ -6192,7 +6192,7 @@
             ],
             "note": "Red is the rook, on the queen’s diagonal from g1."
           },
-          "funnyCoachText": "Black’s king went back to g8.\n\nCheck from g1, on the same diagonal as the rook on a7.\n\nPlay Qg1+.\n\nOne check attacks the king; the other problem is the rook. Double booking."
+          "funnyCoachText": "Black's king returned to g8.\n\nNow Qg1+.\n\nAnd here's the nasty tactical detail.\n\nFrom g1, our queen attacks the king AND lines up with Black's rook on a7 along the diagonal.\n\nBlack has to respond to the check.\n\nSo the rook has no chance to escape.\n\nThe queen has successfully booked two targets for the same appointment.\n\nOne of them is the king.\n\nThe other one is about to leave the board.\n\nPlay Qg1+."
         },
         {
           "ply": 24,
@@ -6241,7 +6241,7 @@
               }
             ]
           },
-          "funnyCoachText": "Black’s king went to h8.\n\nNothing guards the rook on a7. Take it.\n\nPlay Qxa7.\n\nBlack’s rook has wandered off; this is a terrible time to lose your chaperone."
+          "funnyCoachText": "Black's king went to h8.\n\nAnd now the rook on a7 is undefended.\n\nQxa7.\n\nThank you.\n\nThat's exactly why Howell resigned.\n\nSvidler's queen could force the king to respond to checks while simultaneously attacking the isolated rook.\n\nThe rook had nowhere safe to go.\n\nThe game was over before the training continuation even started.\n\nPlay Qxa7."
         }
       ],
       "planCheckpoints": [],
@@ -6252,7 +6252,7 @@
       "practiceEligible": true,
       "variants": [],
       "verified": "tablebase",
-      "funnyCompletionText": "You won the rook.\n\nHowell resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.\n\nSvidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.\n\nBlack’s rook has wandered off; this is a terrible time to lose your chaperone."
+      "funnyCompletionText": "GG. We won the rook.\n\nBut remember the real-game distinction.\n\nSvidler played Qd5+, and Howell resigned.\n\nThe following checking sequence and capture were a training continuation, demonstrating the tactical reason for resignation.\n\nAnd Svidler used the exact method we've learned.\n\nFirst, improve the king and restrict the enemy king.\n\nThen reach the Philidor position.\n\nUse the queen triangle if you need to change whose turn it is.\n\nForce Black's rook away from its king.\n\nFinally, check from different angles until one move attacks both the king and rook.\n\nThe beauty is that this isn't just random queen harassment.\n\nEvery check serves a purpose.\n\nEvery king move tightens the cage.\n\nAnd the triangle manipulates the move order to force the defender into a losing position.\n\nWe've spent four examples learning how to separate two chess pieces that refuse to stop protecting each other.\n\nAnd the winning method is essentially:\n\n\"Sorry, the king needs to come with me.\"\n\n\"Wait, where's the rook going?\"\n\n\"Too late. Qxa7.\"\n\nGG. Queen against Rook mastered. 💀"
     }
   ]
 }
