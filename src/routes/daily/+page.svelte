@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { onMount, tick } from 'svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -184,7 +185,7 @@
             <p>You had a winning position, but it slipped away. A new endgame arrives in {countdownText(remaining)}.</p>
           {/if}
           {#if dailyReaction($coachTone, hasWon() ? (result.outcome.moves <= result.outcome.best ? 'perfect' : 'converted') : 'missed', number)}
-            <p>{dailyReaction($coachTone, hasWon() ? (result.outcome.moves <= result.outcome.best ? 'perfect' : 'converted') : 'missed', number)}</p>
+            <p><EmojiText text={dailyReaction($coachTone, hasWon() ? (result.outcome.moves <= result.outcome.best ? 'perfect' : 'converted') : 'missed', number)} /></p>
           {/if}
 
           <div class="breakdown">
@@ -197,8 +198,6 @@
           <div class="stats">
             {#if result.beat !== null}
               <div class="stat"><strong>{result.beat}%</strong><span>of today’s players you did better than</span></div>
-            {:else}
-              <div class="stat"><strong>{result.players}</strong><span>{result.players === 1 ? 'player has played today. Rankings appear once more join' : 'players today. Rankings appear once more join'}</span></div>
             {/if}
             {#if result.streak !== null}
               <div class="stat"><strong><Icon name="flame" size={18} /> {result.streak}</strong><span>{result.streak === 1 ? 'day in a row. Play tomorrow to keep it' : 'days in a row. Play tomorrow to keep it'}</span></div>

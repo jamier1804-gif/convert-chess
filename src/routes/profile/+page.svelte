@@ -394,11 +394,11 @@
             <div class="settings-label">Lesson coaching</div>
             <div class="piece-toggle coach-tone-toggle" role="group" aria-label="Lesson coaching style">
               <button type="button" class="piece-btn" class:active={$coachTone === 'classic'} aria-pressed={$coachTone === 'classic'} on:click={() => coachTone.set('classic')}>
-                <span class="tone-icon" aria-hidden="true">🧠</span>
+                <img class="tone-icon" src="/emoji/1f9e0.png" alt="" />
                 <span>Classic</span>
               </button>
               <button type="button" class="piece-btn" class:active={$coachTone === 'funny'} aria-pressed={$coachTone === 'funny'} on:click={() => coachTone.set('funny')}>
-                <span class="tone-icon" aria-hidden="true">💀</span>
+                <img class="tone-icon" src="/emoji/1f480.png" alt="" />
                 <span>Funny</span>
               </button>
             </div>
@@ -811,7 +811,7 @@
   .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
   .preferences summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;cursor:pointer;list-style:none}.preferences summary::-webkit-details-marker{display:none}.preferences summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.preferences summary strong{color:#dedfd9;font-size:.82rem}.preferences summary small{color:#777a73;font-size:.7rem}.summary-arrow{color:#787b74;font-size:1rem;font-weight:900;transition:transform .18s}.preferences[open] .summary-arrow{transform:rotate(180deg)}.preferences summary:hover{background:rgba(255,255,255,.02)}.preferences summary:focus-visible{outline:2px solid #f5f3ee;outline-offset:-2px}
   .preferences-body{padding:0 14px 14px;border-top:1px solid #242620}
-  .tone-icon{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:21px;line-height:1}
+  .tone-icon{width:21px;height:21px;object-fit:contain;flex:none}
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding:14px 0; margin-bottom:14px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }

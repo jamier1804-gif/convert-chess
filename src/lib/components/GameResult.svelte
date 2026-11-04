@@ -56,12 +56,12 @@
 </script>
 
 <div class="result" style="--accent: {game.accent}">
-  <div class="result-card cc-pop">
+  <div class="result-card">
     <div class="result-icon">
       <ArcadeIcon game={game.key} />
     </div>
 
-    <h1 class="result-title">{title}</h1>
+    <h1 class="result-title" class:visually-hidden={!!ladder && !ladder.cleared}>{title}</h1>
     {#if ladder}<LadderVerdictCard verdict={ladder} />{:else if subtitle}<p class="result-sub">{subtitle}</p>{/if}
     <!-- A mode's one thing worth saying up front (e.g. the check-up's offer); the rest folds away below. -->
     {#if $$slots.note}<div class="result-note"><slot name="note" /></div>{/if}
@@ -81,6 +81,8 @@
     </div>
     {#if signedOut}<button type="button" class="result-save" on:click={save}>Save your progress with a free account</button>{/if}
 
+    {#if $$slots.leaderboard}<div class="result-leaderboard"><slot name="leaderboard" /></div>{/if}
+
     {#if $$slots.extra || $$slots.after}
       <details class="result-detail">
         <summary>{detailLabel}</summary>
@@ -92,6 +94,8 @@
 </div>
 
 <style>
+  .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  .result-leaderboard { width:100%; margin-top:18px; text-align:left; }
   .result {
     position: fixed; inset: 0; z-index: 500;
     display: flex; align-items: center; justify-content: center;

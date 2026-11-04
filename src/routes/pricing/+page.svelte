@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
@@ -190,7 +191,7 @@
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Stop donating draws. <span class="accent">Start collecting wins. 💀</span></h1>
+      <h1>Stop donating draws. <span class="accent">Start collecting wins. <EmojiText text="💀" /></span></h1>
       <p class="lead">Short, funny lessons, mastery tests and Arcade challenges. Learn the endgame, then prove you can play it.</p>
 
       <div class="plans" role="radiogroup" aria-label="Billing">

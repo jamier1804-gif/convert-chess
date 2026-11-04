@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { onMount, tick } from 'svelte';
   import { afterNavigate } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
@@ -81,55 +82,55 @@
   const TIER_ACCENTS = ['#62db84', '#62b9ff', '#a98cff', '#f0b95a', '#f0786f', '#e05ca9'];
 
   const HOOKS: Record<string, string> = {
-    "queen-mate": "Learn how to checkmate a lone king with a queen and king by restricting its movement and avoiding stalemate.",
-    "rook-mate": "Master the technique of checkmating with a rook and king by cutting off escape squares and coordinating your pieces.",
-    "ladder-mates": "Learn how to use two major pieces together to restrict the enemy king and deliver checkmate along the edge of the board.",
-    "square": "Understand how to determine whether a king can catch a passed pawn using the rule of the square.",
-    "opposition": "Learn how to use opposition and precise king positioning to gain space and make progress in pawn endgames.",
-    "passed-pawns": "Discover how to create, advance and support passed pawns, including when to use your king to assist promotion.",
-    "pawn-race": "Learn to calculate pawn races accurately by counting tempi, comparing promotion times and recognising forcing checks.",
-    "sixth-rank": "Learn when an advanced king wins and where exceptions lead to a draw.",
-    "shouldering-triangulation": "Block the enemy king and use triangulation to gain a tempo.",
-    "connected-passers": "Coordinate connected passed pawns and discover their tactical resources.",
-    "outside-passers-reti": "Use outside passed pawns and double threats to stretch the defender.",
-    "kp-draws": "Explore essential defensive techniques for securing draws in king and pawn endgames, even when material is unequal.",
-    "king-manoeuvres": "Use opposition and outflanking to get past the defending king.",
-    "pawn-play": "Use pawn sacrifices to break through and create a passed pawn.",
-    "queen-vs-pawn": "Learn how to stop advanced pawns from promoting using queen checks, pins, blockades and coordinated king support.",
-    "lucena": "Master the Lucena position and learn how to build a bridge with your rook to shield your king and promote your pawn.",
-    "philidor": "Learn the Philidor defensive technique, using third-rank control and timely rook checks to secure a draw.",
-    "rook-activity": "Understand how rook placement and activity influence endgames, including passive defence and supporting passed pawns.",
-    "corresponding-squares": "Learn how corresponding squares and mutual zugzwang determine king movements and influence the outcome of pawn endgames.",
-    "queen-vs-pawn-draws": "Explore the defensive resources of advanced rook and bishop pawns, including stalemate and underpromotion tactics.",
-    "bn-mate": "Learn how to coordinate your king, bishop and knight to drive the enemy king into the correct corner and deliver checkmate.",
-    "vancura": "Master the Vancura defence and short-side defensive principles to hold difficult rook and pawn endgames.",
-    "queen-vs-rook": "Learn how to coordinate your queen and king, use the Philidor position and triangulation, and win the defending rook.",
+    "queen-mate": "Mate with queen and king without stalemate.",
+    "rook-mate": "Box in the king and mate with rook and king.",
+    "ladder-mates": "Use two heavy pieces to sweep the king to the edge.",
+    "square": "See whether the king can catch a passed pawn.",
+    "opposition": "Use opposition to gain ground with your king.",
+    "passed-pawns": "Create and support a pawn on its way to promotion.",
+    "pawn-race": "Count the tempi and win the race to promote.",
+    "sixth-rank": "Know when a king on the sixth rank wins.",
+    "shouldering-triangulation": "Block the king and lose a tempo with triangulation.",
+    "connected-passers": "Coordinate two connected passed pawns.",
+    "outside-passers-reti": "Stretch the king with an outside passer and Réti’s idea.",
+    "kp-draws": "Find the defensive resources to hold a draw.",
+    "king-manoeuvres": "Outflank the king and invade.",
+    "pawn-play": "Sacrifice a pawn to break through.",
+    "queen-vs-pawn": "Stop advanced pawns with your queen and king.",
+    "lucena": "Build a rook bridge and promote your pawn.",
+    "philidor": "Hold a rook ending with third-rank defence.",
+    "rook-activity": "Place your rook actively to attack or defend.",
+    "corresponding-squares": "Match king squares and force zugzwang.",
+    "queen-vs-pawn-draws": "Find rook- and bishop-pawn stalemate defences.",
+    "bn-mate": "Drive the king to the right corner and mate.",
+    "vancura": "Defend rook endings from the side.",
+    "queen-vs-rook": "Use the Philidor setup to win the rook.",
   };
 
   const FUNNY_HOOKS: Record<string, string> = {
-    "queen-mate": "Trap the king, shrink his personal space, and DON'T stalemate him. We're here for checkmate, not charity. 💀",
-    "rook-mate": "Cut off the king, bring yours closer, and hit him with the waiting move. Bro's running out of real estate.",
-    "ladder-mates": "Two heavy pieces take turns sweeping the board. It's basically an escalator to checkmate, and the king can't get off.",
-    "square": "Can your king catch that runaway pawn? Draw an imaginary square and find out. No need to sprint on vibes.",
-    "opposition": "Two kings having the world's most awkward staring contest. Make the other guy move first and steal his squares.",
-    "passed-pawns": "Create a pawn with no enemy pawns in its way, then escort it to glory. Main-character energy, actual king support.",
-    "pawn-race": "Count the moves, check the promotion squares, and watch for sneaky checks. One miscount and your queen gets ratioed.",
-    "sixth-rank": "Get your king to the sixth rank, but watch out for the corner.",
-    "shouldering-triangulation": "Block the shortcut and make the other king move first.",
-    "connected-passers": "Two passed pawns stick together while the king panics.",
-    "outside-passers-reti": "Make the king cover two threats at once. He only gets one move.",
-    "kp-draws": "Down a pawn? Find the one king square that ruins their entire winning plan. Half-point robbery in broad daylight.",
-    "king-manoeuvres": "Find a way around the king and invade his position.",
-    "pawn-play": "Break through pawn traffic, even if somebody has to be sacrificed.",
-    "queen-vs-pawn": "One tiny pawn is about to become a QUEEN. Check it, pin it, block it, and summon your king before disaster strikes. 😭",
-    "lucena": "Your pawn's ready to promote, but the rook won't stop checking. Build a bridge. Yes, we're doing chess construction.",
-    "philidor": "Hold the third rank, wait for the pawn to advance, then check from behind. The ultimate half-point heist.",
-    "rook-activity": "Active rooks win games. Passive rooks sometimes save them. Learn when to attack, defend or absolutely NOT move.",
-    "corresponding-squares": "Two kings, matching squares, and a horrible case of zugzwang. Make them move first. Their pawn pays the price.",
-    "queen-vs-pawn-draws": "Corner stalemates, knight underpromotions, and one pawn somehow terrorising an entire queen. Absolutely cursed.",
-    "bn-mate": "Herd the king into the right corner while your knight does a W-shaped dance. Final boss of basic checkmates. 💀",
-    "vancura": "Attack sideways, check from miles away, and park your king on the short side. Maximum annoyance, minimum panic.",
-    "queen-vs-rook": "Trap the king, triangulate with your queen, and split the rook from its bestie. Divorce proceedings have begun.",
+    "queen-mate": "Box in the king. No stalemates, please. 💀",
+    "rook-mate": "Cut off the king. His real estate is shrinking.",
+    "ladder-mates": "Two rooks, one king, zero personal space.",
+    "square": "Can your king catch the pawn? Draw the square.",
+    "opposition": "Win the king’s staring contest. Make him move first.",
+    "passed-pawns": "Give your passed pawn a royal escort. 👑",
+    "pawn-race": "Count the moves. First queen wins bragging rights.",
+    "sixth-rank": "Sixth rank secured. Watch out for the corner. 💀",
+    "shouldering-triangulation": "Body-block the king, then triangle to steal a tempo.",
+    "connected-passers": "Two passed pawns. One very stressed king.",
+    "outside-passers-reti": "Send a pawn wide and give the king two problems. 😭",
+    "kp-draws": "Down a pawn? Steal the half-point anyway.",
+    "king-manoeuvres": "Go around the king. The side entrance is open.",
+    "pawn-play": "Sacrifice a pawn and break through the traffic.",
+    "queen-vs-pawn": "Stop one tiny pawn from becoming a queen. 😭",
+    "lucena": "Build a bridge. Your pawn has places to be.",
+    "philidor": "Hold the third rank, then check from behind.",
+    "rook-activity": "Active rook or passive defence? Choose wisely.",
+    "corresponding-squares": "Match the squares. Make the other king move first.",
+    "queen-vs-pawn-draws": "One pawn, one queen, and some cursed stalemates.",
+    "bn-mate": "Herd the king to the right corner. Final boss. 💀",
+    "vancura": "Defend from the side. Maximum rook annoyance.",
+    "queen-vs-rook": "Triangle, split the rook from its king, collect. 💀",
   };
 
   // Multi-example lessons part-way through: `${courseId}.${lineId}` → examples done.
@@ -462,7 +463,26 @@
   const courseWidth = (skill: JourneySkill) => isMastered(skill)
     ? 100
     : Math.round(50 * (examplesLearned(skill).done / Math.max(1, examplesLearned(skill).total)) + 50 * (masteredPositions(skill) / toMaster(skill)));
+  const HOME_SUBHEADINGS = [
+    'Learn endgames. Cook in the Arcade. Stop donating draws. 💀',
+    'Learn the endgame. Keep the win. No more charity. 😭',
+    'Short lessons. Big brain. Fewer accidental draws. 🧠',
+    'Practise endgames. Make your pawns main characters. 👑',
+    'Learn the technique. Give your opponents problems. 💀',
+    'Less endgame panic. More points on the board. 🔥',
+  ];
+  let homeSubheading = '';
   onMount(() => {
+    try {
+      let index = Number(sessionStorage.getItem('cc-home-subheading'));
+      if (sessionStorage.getItem('cc-home-subheading') === null || !Number.isInteger(index) || index < 0 || index >= HOME_SUBHEADINGS.length) {
+        const previous = Number(localStorage.getItem('cc-home-subheading-last') ?? '-1');
+        index = (Number.isInteger(previous) && previous >= 0 ? previous + 1 : 0) % HOME_SUBHEADINGS.length;
+        sessionStorage.setItem('cc-home-subheading', String(index));
+        localStorage.setItem('cc-home-subheading-last', String(index));
+      }
+      homeSubheading = HOME_SUBHEADINGS[index];
+    } catch { homeSubheading = HOME_SUBHEADINGS[0]; }
     readLocal();
     // A guest coming back with progress only on this device: offer to keep it,
     // once per visit (the first homepage view in this tab).
@@ -528,7 +548,7 @@
   <!-- Keep the promise compact so the actual courses are visible immediately. -->
   <header class="hero compact cc-rise">
     <h1>The endgame trainer for people who hate studying endgames.</h1>
-    {#if !$currentUser}<p class="hero-sub">Endgames are the vegetables of chess. We made them actually fun. Real technique, explained like your group chat, then you prove it against Maia, a human-like AI that never resigns. First checkmates to 2000+, and the first two examples of every lesson are free.</p>{:else}<p class="hero-sub">Learn endgames. Cook in the Arcade. Stop donating draws. 💀</p>{/if}
+    {#if homeSubheading}<p class="hero-sub"><EmojiText text={homeSubheading} /></p>{/if}
     {#if showFreeLessonCta({ signedIn: !!$currentUser, hasContinue: !!(upNext && hasProgress) })}
       <a class="hero-level-test hero-free-lesson" href={FREE_LESSON_CTA_HREF} on:click={() => track(FREE_LESSON_CTA_EVENT)}>{FREE_LESSON_CTA_LABEL}</a>
     {/if}
@@ -586,7 +606,7 @@
                   
                 </span>
               </span>
-              <span class="hook">{($coachTone === 'funny' ? FUNNY_HOOKS[skill.id] : HOOKS[skill.id]) ?? chapter.level.tagline}</span>
+              <span class="hook"><EmojiText text={($coachTone === 'funny' ? FUNNY_HOOKS[skill.id] : HOOKS[skill.id]) ?? chapter.level.tagline} /></span>
               <span class="track-label"><span>Examples <b>{learned.done}/{learned.total}</b></span><span>Mastery <b>{masteredPositions(skill)}/{toMaster(skill)}</b></span></span>
               <span class="smooth-track" role="img" aria-label={`Examples ${learned.done} of ${learned.total}; Mastery Test ${masteredPositions(skill)} of ${toMaster(skill)}`}><i class:complete={mastered} class="progress-fill" style:width={`${courseWidth(skill)}%`}></i></span>
               {#if actionFor(skill)}<span class="card-action">{actionFor(skill)}</span>{/if}

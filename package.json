@@ -53,6 +53,7 @@
 		"canvas-confetti": "^1.9.4",
 		"chess.js": "^1.4.0",
 		"chessground": "^9.2.1",
+		"emoji-regex": "^11.0.0",
 		"onnxruntime-node": "1.22.0",
 		"stockfish": "^16.0.0"
 	}

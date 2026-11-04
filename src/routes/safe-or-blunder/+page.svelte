@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { priceFrom, pricingVariant } from '$lib/experiments/pricing';
   import { localYmd } from '$lib/journey/rewards';
   import { goto } from '$app/navigation';
@@ -8,6 +9,7 @@
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
   import Board from '$lib/components/Board.svelte';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
   import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
@@ -344,28 +346,37 @@
 
     ladderLevel = await runLadderLevel('safe-or-blunder', new URLSearchParams(location.search));
     const band = sobLevelBand(ladderLevel);
-    const [blunderCountRes, safeCountRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', false).gte('difficulty', band.min).lt('difficulty', band.max),
-      supabase.from('safe_or_blunder_drills').select('*', { count: 'exact', head: true }).eq('is_safe', true).gte('difficulty', band.min).lt('difficulty', band.max),
-    ]);
-
-    const blunderTotal = blunderCountRes.count ?? 0;
-    const safeTotal = safeCountRes.count ?? 0;
-
-    // A stable 50/50 split is meta-gameable (players learn to expect it).
-    // Randomize the mix per run within a band that still keeps blunders —
-    // the harder, more valuable half — in the majority.
-    const blunderShare = 0.5 + Math.random() * 0.25; // 50%–75% blunders
+    // Fetch rows and exact counts together. A saved count lets later visits
+    // choose a random offset without a separate count-only network round trip.
+    const countKey = `cc-sob-counts:${band.min}:${band.max}`;
+    let cached: { blunder: number; safe: number } | null = null;
+    try {
+      const value = JSON.parse(localStorage.getItem(countKey) ?? 'null');
+      if (Number.isSafeInteger(value?.blunder) && value.blunder >= 0 &&
+          Number.isSafeInteger(value?.safe) && value.safe >= 0) cached = value;
+    } catch { /* Storage is optional. */ }
+    const blunderShare = 0.5 + Math.random() * 0.25;
     const blunderCount = Math.round(POOL_SIZE * blunderShare);
     const safeCount = POOL_SIZE - blunderCount;
-
-    const blunderOffset = Math.floor(Math.random() * Math.max(1, blunderTotal - blunderCount));
-    const safeOffset = Math.floor(Math.random() * Math.max(1, safeTotal - safeCount));
-
-    const [blunderRes, safeRes] = await Promise.all([
-      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', false).gte('difficulty', band.min).lt('difficulty', band.max).range(blunderOffset, blunderOffset + blunderCount - 1),
-      supabase.from('safe_or_blunder_drills').select(fields).eq('is_safe', true).gte('difficulty', band.min).lt('difficulty', band.max).range(safeOffset, safeOffset + safeCount - 1),
+    const offset = (total: number | undefined, count: number) =>
+      total ? Math.floor(Math.random() * Math.max(1, total - count + 1)) : 0;
+    const getRows = (isSafe: boolean, start: number, count: number) =>
+      supabase.from('safe_or_blunder_drills').select(fields, { count: 'exact' })
+        .eq('is_safe', isSafe).gte('difficulty', band.min).lt('difficulty', band.max)
+        .order('id', { ascending: true }).range(start, start + count - 1);
+    const [firstBlunder, firstSafe] = await Promise.all([
+      getRows(false, offset(cached?.blunder, blunderCount), blunderCount),
+      getRows(true, offset(cached?.safe, safeCount), safeCount),
     ]);
+    // If the catalogue has shrunk since our cached count, retry the affected
+    // side from the beginning rather than start with an empty pool.
+    const [blunderRes, safeRes] = await Promise.all([
+      !firstBlunder.error && firstBlunder.count && !firstBlunder.data?.length ? getRows(false, 0, blunderCount) : Promise.resolve(firstBlunder),
+      !firstSafe.error && firstSafe.count && !firstSafe.data?.length ? getRows(true, 0, safeCount) : Promise.resolve(firstSafe),
+    ]);
+    if (!blunderRes.error && !safeRes.error && blunderRes.count !== null && safeRes.count !== null) {
+      try { localStorage.setItem(countKey, JSON.stringify({ blunder: blunderRes.count, safe: safeRes.count })); } catch { /* Storage is optional. */ }
+    }
 
     if (blunderRes.error || safeRes.error) {
       loadError = 'Failed to load drills.';
@@ -678,7 +689,7 @@
     engine.disableUserMoves();
     while (refIdx < refutationLine.length && !refutationLine[refIdx].isUser) {
       const opp = refutationLine[refIdx];
-
+      await new Promise<void>((r) => setTimeout(r, 220));
       const fenBefore = engine.getFen();
       engine.playStep({ move: opp.san, uci: opp.uci });
       playMoveSound(fenBefore, opp.uci.slice(0, 2), opp.uci.slice(2, 4), opp.uci[4]);
@@ -1150,13 +1161,9 @@
           <Board bind:el={boardEl} success={isSuccess} failed={isFailed} />
 
           {#if moveEffect}
-            {@const file = moveEffect.dest.charCodeAt(0) - 97}
-            {@const rank = 8 - parseInt(moveEffect.dest[1])}
-            {@const x = currentOrientation === 'white' ? file : 7 - file}
-            {@const y = currentOrientation === 'white' ? rank : 7 - rank}
-            <div class="effect-container" style="left: {x * 12.5}%; top: {y * 12.5}%;">
-              <div class="ring-pulse {moveEffect.type}"></div>
-            </div>
+            {#key moveEffect.id}
+              <MoveEffect dest={moveEffect.dest} correct={moveEffect.type === 'success'} orientation={currentOrientation} />
+            {/key}
           {/if}
         </div>
       </div>
@@ -1272,47 +1279,23 @@
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
                 <span class="sr-only">Correct. </span>
-                {#if judgeReaction($coachTone, drill.is_safe, true, quipSeed)}
-                  <span>{judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.lead}</span>
-                {:else}Correct!{/if}
+                <span><EmojiText text={judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.lead ?? 'Correct!'} /></span>
               </div>
               {#if judgeReaction($coachTone, drill.is_safe, true, quipSeed)}
-                <p class="result-explanation">{judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.detail}</p>
-              {/if}
-              {#if !drill.is_safe && drill.refutation_move_san}
-                <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
+                <p class="result-explanation"><EmojiText text={judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.detail} /></p>
               {/if}
             </div>
           {:else}
             <div class="result-card wrong">
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                {#if timedOutQuestion}
-                  Time's up!
-                {:else if autoFailedRefutation}
-                  Refutation missed
-                {:else}
-                  <span class="sr-only">Incorrect. </span>
-                  {judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead ?? 'Not quite.'}
-                {/if}
+                <span class="sr-only">Incorrect. </span>
+                <span>{timedOutQuestion ? "Time's up!" : !drill.is_safe ? (PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? (autoFailedRefutation ? 'Refutation missed' : 'You missed the threat.')) : 'Not quite.'}</span>
               </div>
-              {#if !timedOutQuestion && !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
-                <p class="result-explanation">{judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.detail}</p>
-              {/if}
               {#if timedOutQuestion}
                 <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
-              {:else if autoFailedRefutation && drill.refutation_move_san}
-                <p class="result-refutation">The refutation was <strong>{drill.refutation_move_san}</strong></p>
-              {:else if !drill.is_safe && drill.refutation_move_san}
-                <p class="result-refutation">The refutation is <strong>{drill.refutation_move_san}</strong></p>
-              {/if}
-              {#if !drill.is_safe && !timedOutQuestion}
-                {@const patternMessage = PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? ''}
-                {#if patternMessage}
-                  <p class="result-pattern-header">{patternMessage}</p>
-                {:else}
-                  <p class="result-pattern-header">The opponent can punish this move. Watch the refutation to see what changes.</p>
-                {/if}
+              {:else if !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
+                <p class="result-explanation"><EmojiText text={`${judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead ?? ''} ${judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.detail ?? ''}`} /></p>
               {/if}
             </div>
           {/if}
@@ -1572,30 +1555,6 @@
     position: relative;
   }
 
-  /* Move effect rings */
-  .effect-container {
-    position: absolute;
-    width: 12.5%;
-    height: 12.5%;
-    pointer-events: none;
-    z-index: 10;
-  }
-
-  .ring-pulse {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    animation: ring-out 0.55s ease-out forwards;
-  }
-
-  .ring-pulse.success { border: 3px solid #44cc44; }
-  .ring-pulse.error   { border: 3px solid #ef4444; }
-
-  @keyframes ring-out {
-    0%   { transform: scale(0.4); opacity: 1; }
-    100% { transform: scale(1.4); opacity: 0; }
-  }
-
   /* ── Sequence navigation ────────────────────────────────────────── */
   .seq-controls {
     display: flex;
@@ -1847,25 +1806,11 @@
 
   .result-title svg { flex: none; }
 
-  .result-card.correct .result-title { color: #44cc44; }
-  .result-card.wrong .result-title   { color: #ef4444; }
-
-  .result-refutation {
-    font-size: 0.82rem;
-    color: #ccc;
-    margin: 0;
-  }
-
-  .result-pattern-header {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: #ddd;
-    margin: 0 0 4px;
-  }
+  .result-card .result-title { color: #fff; }
 
   .result-explanation {
     font-size: 0.78rem;
-    color: #aaa;
+    color: #fff;
     margin: 0;
     font-style: normal;
   }
@@ -1970,9 +1915,7 @@
     .reviewing-phase > .panel-top,
     .result-phase .result-card { padding: 6px 9px; gap: 3px; }
     .result-phase .result-title { font-size: 0.82rem; }
-    .result-phase .result-refutation { font-size: 0.72rem; }
-    .result-phase .result-pattern-header { font-size: 0.72rem; margin: 0; }
-    .result-phase .result-explanation { display: none; }
+    .result-phase .result-explanation { font-size: 0.74rem; }
     .result-phase .seq-controls { gap: 3px; }
     .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .result-phase .seq-btn { width: 25px; height: 25px; }

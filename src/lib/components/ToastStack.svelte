@@ -1,5 +1,6 @@
 <script lang="ts">
   import Icon from '$lib/components/Icon.svelte';
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { toastQueue, dismissToast } from '$lib/stores/toast';
 
   const VISIBLE_MS = 3800;
@@ -32,10 +33,10 @@
         {#if t.kind === 'streak'}
           <Icon name="flame" size={18} />
         {:else}
-          <span class="rank-emoji" aria-hidden="true">📈</span>
+          <span class="rank-emoji" aria-hidden="true"><EmojiText text="📈" /></span>
         {/if}
       </div>
-      <span class="toast-text">{t.text}</span>
+      <span class="toast-text"><EmojiText text={t.text} /></span>
     </div>
   {/each}
 </div>

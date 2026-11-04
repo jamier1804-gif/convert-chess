@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { localYmd } from '$lib/journey/rewards';
   import type { PoolRoundLog, PoolRunLog } from '$lib/arcade/runLog';
   import { onMount, onDestroy, tick } from 'svelte';
@@ -554,7 +555,7 @@
             engine.lockBoard();
             playMoveSound(preFen, from, to, promotion);
             openingApplied = true;
-
+            await new Promise((resolve) => setTimeout(resolve, 220));
           }
         }
       } catch { /* fall through to the direct-load fallback below */ }
@@ -1398,7 +1399,7 @@
             {outcomeLabel(roundOutcome!)}
           </div>
           {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
-            <p class="ci-slip">{maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}</p>
+            <p class="ci-slip"><EmojiText text={maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
           {:else if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
             <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
           {/if}

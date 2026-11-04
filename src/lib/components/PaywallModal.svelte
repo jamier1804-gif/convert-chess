@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   // Renders when the global paywall store has a payload (i.e. an endpoint
   // returned 429 quota_exceeded). Copy and CTA depend on whether the user
   // is on Free (offer Premium) or already Premium (soft-cap hit — rare).
@@ -101,15 +102,15 @@
 
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
-          <h2 class="pw-title">You’ve used today’s {payload.limit} free {practiceMode} runs. The chess grind needs a timeout. 💀</h2>
+          <h2 class="pw-title">You’ve used today’s {payload.limit} free {practiceMode} runs. The chess grind needs a timeout. <EmojiText text="💀" /></h2>
           <p class="pw-description">Your runs reset at midnight UTC. Play another free mode now, or go Premium for unlimited Arcade runs.</p>
         {:else if featureLocked && payload.endpoint === 'premium_lesson'}
           <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
           <span class="pw-eyebrow">Example complete</span>
-          <h2 class="pw-title pw-lesson-title">Two examples down. Your endgame arc has begun. 🧠</h2>
+          <h2 class="pw-title pw-lesson-title">Two examples down. Your endgame arc has begun. <EmojiText text="🧠" /></h2>
           <p class="pw-sub pw-lesson-sub">Keep learning with the rest of this lesson and every course on ConvertChess.</p>
         {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
-          <h2 class="pw-title">The free levels have been handled. Bigger challenges await. 🔥</h2>
+          <h2 class="pw-title">The free levels have been handled. Bigger challenges await. <EmojiText text="🔥" /></h2>
           <p class="pw-sub">Levels 1600 to 2000+ are included with Premium.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>

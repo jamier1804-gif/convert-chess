@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { localYmd } from '$lib/journey/rewards';
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
@@ -266,7 +267,7 @@
       }
 
       if (openingUci) {
-
+        await new Promise((resolve) => setTimeout(resolve, 220));
         if (roundSeq !== roundToken || phase !== 'playing') return;
         const from = openingUci.slice(0, 2);
         const to = openingUci.slice(2, 4);
@@ -275,7 +276,6 @@
           engine.syncBoard([from as any, to as any]);
           playMoveSound(preFen, from, to, promotion);
           openingApplied = true;
-
         }
       }
     } catch { /* fall through to the generated player-to-move position */ }
@@ -980,7 +980,7 @@
         <div class="mr-outcome" class:good={roundOutcome === 'mated'} class:bad={roundOutcome !== 'mated'}>
           {outcomeLabel(roundOutcome!)}
         </div>
-        {#if mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))}<p class="mr-quip">{mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))}</p>{/if}
+        {#if mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))}<p class="mr-quip"><EmojiText text={mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))} /></p>{/if}
         {#if roundOutcome === 'mated'}<div class="mr-round-score">+{lastRoundScore} <span>pts</span></div>{/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={nextRound}>

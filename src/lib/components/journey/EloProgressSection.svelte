@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   // The profile's endgame Elo section: the estimate and how it moved, its
   // history as a chart and one focused set of recommended next steps.
   // Everything is built from
@@ -131,7 +132,7 @@
     <p class="legend"><span class="key-line" aria-hidden="true"></span>Your estimate, by day{#if history.some((p) => p.tested)} <span class="key-dot" aria-hidden="true"></span>Rating test{/if}</p>
   {:else}
     <div class="empty">
-      <p>{history.length ? `Your history starts here (${history.length} day${history.length === 1 ? '' : 's'} so far). Play on a few more days and your Elo line fills in.` : 'Take the rating test or pass a Mastery Test, and your Elo history starts here.'}{#if $coachTone === 'funny' && !history.length}<br /><span class="empty-quip">Nothing here yet. Your endgame adventures will be recorded here. 💀</span>{/if}</p>
+      <p>{history.length ? `Your history starts here (${history.length} day${history.length === 1 ? '' : 's'} so far). Play on a few more days and your Elo line fills in.` : 'Take the rating test or pass a Mastery Test, and your Elo history starts here.'}{#if $coachTone === 'funny' && !history.length}<br /><span class="empty-quip">Nothing here yet. Your endgame adventures will be recorded here. <EmojiText text="💀" /></span>{/if}</p>
     </div>
   {/if}
 

@@ -4,8 +4,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playSound, unlockAudio } from '$lib/sound';
-  import { pieceSet, boardTheme, addRatingGain, coachTone } from '$lib/stores/progress';
-  import { puzzleRushReaction, reactionSeed } from '$lib/voice';
+  import { pieceSet, boardTheme, addRatingGain } from '$lib/stores/progress';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { recordSkillAttempt } from '$lib/skill/record';
   import { recordModeScore } from '$lib/skill/history';
@@ -25,6 +24,7 @@
   import { puzzleSolverSide } from '$lib/arcade/puzzleSide';
   import { track } from '$lib/analytics';
   import Board from '$lib/components/Board.svelte';
+  import MoveEffect from '$lib/components/MoveEffect.svelte';
 
   export let drills: Drill[];
   export let courseId: string;
@@ -81,7 +81,7 @@
   let showScorePopup = false;
 
   let playerColor: 'white' | 'black' = 'white';
-  let moveEffect: { dest: string; orientation: 'white' | 'black'; id: number } | null = null;
+  let moveEffect: { dest: string; orientation: 'white' | 'black'; correct: boolean; id: number } | null = null;
   let hasWrongedCurrentPuzzle = false;
   let hintSquare: string | null = null;
   let showPenaltyPopup = false;
@@ -298,7 +298,7 @@
       } else {
         engine.syncBoard();
       }
-    }, 0);
+    }, 220);
   }
 
   function onUserMove(orig: string, dest: string) {
@@ -312,6 +312,9 @@
     const { ok, capture } = engine.tryUserMove(orig, dest, step);
 
     if (!ok) {
+      const effectId = Date.now();
+      moveEffect = { dest, orientation: playerColor, correct: false, id: effectId };
+      setTimeout(() => { if (moveEffect?.id === effectId) moveEffect = null; }, 600);
       playSound('fail');
       timeLeft = Math.max(0, timeLeft - PENALTY);
       currentStreak = 0;
@@ -330,8 +333,9 @@
     correctMoves++;
     playSound(capture ? 'capture' : 'move');
 
-    moveEffect = { dest, orientation: playerColor, id: Date.now() };
-    setTimeout(() => { moveEffect = null; }, 600);
+    const effectId = Date.now();
+    moveEffect = { dest, orientation: playerColor, correct: true, id: effectId };
+    setTimeout(() => { if (moveEffect?.id === effectId) moveEffect = null; }, 600);
 
     currentStreak++;
     if (currentStreak > bestStreak) bestStreak = currentStreak;
@@ -383,7 +387,7 @@
         panelFlash = null;
         showScorePopup = false;
         loadNextPuzzle();
-      }, 0);
+      }, 150);
     } else {
       engine.disableUserMoves();
       playOpponent();
@@ -603,13 +607,9 @@
           <Board bind:el={boardEl} />
 
           {#if moveEffect}
-            {@const file = moveEffect.dest.charCodeAt(0) - 97}
-            {@const rank = 8 - parseInt(moveEffect.dest[1])}
-            {@const x = moveEffect.orientation === 'white' ? file : 7 - file}
-            {@const y = moveEffect.orientation === 'white' ? rank : 7 - rank}
-            <div class="effect-container" style="left: {x * 12.5}%; top: {y * 12.5}%;">
-              <div class="ring-pulse success"></div>
-            </div>
+            {#key moveEffect.id}
+              <MoveEffect dest={moveEffect.dest} correct={moveEffect.correct} orientation={moveEffect.orientation} />
+            {/key}
           {/if}
 
           {#if hintSquare}
@@ -775,12 +775,7 @@
       backHref={resolvedBackHref}
       on:primary={beginCountdown}
     >
-      <svelte:fragment slot="note">
-        {#if puzzleRushReaction($coachTone, !!ladderVerdict?.cleared, score, reactionSeed(solvedIds.join(',') || currentDrill?.id || score))}
-          <p class="rush-reaction">{puzzleRushReaction($coachTone, !!ladderVerdict?.cleared, score, reactionSeed(solvedIds.join(',') || currentDrill?.id || score))}</p>
-        {/if}
-      </svelte:fragment>
-      <svelte:fragment slot="extra">
+      <svelte:fragment slot="leaderboard">
         {#if courseId === 'mixed'}
           <ArcadeLeaderboard mode="countdown" accent={game.accent} reloadKey={leaderboardKey} />
         {/if}
@@ -796,7 +791,6 @@
 </div>
 
 <style>
-  .rush-reaction { color: #c7c4ba; line-height: 1.45; margin: 0; font-size: .9rem; }
   .countdown-container {
     min-height: calc(100vh - 58px);
     min-height: calc(100dvh - 58px);
@@ -990,7 +984,6 @@
     animation: ringExpand 0.5s ease-out forwards;
   }
 
-  .ring-pulse.success { border: 4px solid #44cc44; }
   .ring-pulse.hint    { border: 4px solid #f97316; animation: ringPulseHint 1.5s ease-in-out infinite; }
 
   @keyframes ringExpand {

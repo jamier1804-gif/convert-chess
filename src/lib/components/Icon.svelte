@@ -43,6 +43,7 @@
 </script>
 
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   export let name: IconName;
   export let size = 16;
   /** Neon colour; defaults to the icon's own, 'inherit' uses currentColor. */
@@ -56,7 +57,7 @@
 </script>
 
 {#if CARTOON[name]}
-  <span class="cartoon" style:font-size="{size}px" role={label ? 'img' : undefined} aria-label={label ?? undefined} aria-hidden={label ? undefined : 'true'}>{CARTOON[name]}</span>
+  <span class="cartoon" style:font-size="{size}px" role={label ? 'img' : undefined} aria-label={label ?? undefined} aria-hidden={label ? undefined : 'true'}><EmojiText text={CARTOON[name]} /></span>
 {:else}
 <svg
   class="icon"

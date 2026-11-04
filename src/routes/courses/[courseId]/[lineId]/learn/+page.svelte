@@ -1,4 +1,5 @@
 <script lang="ts">
+  import EmojiText from '$lib/components/EmojiText.svelte';
   import { MASTERY_SETS, masteryEvidenceMatches } from '$lib/journey/masterySets';
   // Learn mode: walk the verified main line step by step. The defender's
   // replies (mainLine steps where mover === 'black') play automatically;
@@ -215,6 +216,7 @@
       const step = currentStep();
       if (!step || step.mover === (line?.sideToMove ?? 'white')) break;
       phase = 'auto';
+      await delay(220);
       const result = engine.playStep({ move: step.moveSan, uci: step.moveUci });
       if (!result.ok) { console.error('[learn] failed to apply defender move', step); break; }
       if (!guardOrFail(engine.getFen())) return;
@@ -406,6 +408,7 @@
       showMoveEffect(dest, false);
       if (verdict.reply) {
         // Show the punishment, not just the claim that one exists.
+        await delay(350);
         const reply = verdict.reply;
         const fenBeforeReply = engine.getFen();
         engine.applyMoveToGame(reply.slice(0, 2), reply.slice(2, 4), reply[4]);
@@ -442,6 +445,7 @@
         playMoveSound(engine.getFen(), orig, dest, promotion);
         showMoveEffect(dest, true, true);
         void resetPanelScroll();
+        await delay(700);
         if (currentStep() === step) {
           correctAlternativeSan = null;
           phase = 'prompt';
@@ -1204,7 +1208,7 @@
               <div class="bubble-text">
                 {#if reviewedCoachText}
                   {#each coachParagraphs(reviewedCoachText) as paragraph}
-                    <p>{paragraph}</p>
+                    <p><EmojiText text={paragraph} /></p>
                   {/each}
                 {/if}
                 {#if reviewedCoachPrompt}<p class="coach-prompt"><strong>{reviewedCoachPrompt}</strong></p>{/if}
@@ -1216,7 +1220,7 @@
             <div class="bubble-text">
               <strong>Example {line?.sequenceIndex ?? 2} of {previewTotal} complete</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
-                <p>{paragraph}</p>
+                <p><EmojiText text={paragraph} /></p>
               {/each}
             </div>
           </div>
@@ -1233,7 +1237,7 @@
               {/if}
               <strong>Example {line?.sequenceIndex} of {line?.sequenceCount} complete</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
-                <p>{paragraph}</p>
+                <p><EmojiText text={paragraph} /></p>
               {/each}
             </div>
           </div>
@@ -1252,13 +1256,13 @@
           <div class="coach-row" role="status">
             <div class="bubble bubble-complete">
               <div class="bubble-text">
-                <p><strong>{$coachTone === 'funny' && basicMateCompletion
+                <p><strong><EmojiText text={$coachTone === 'funny' && basicMateCompletion
                   ? (nextSkillLessonHref
                     ? 'BOOM! You just put a king in timeout. One more lesson and this checkmate skill is yours. 💀👑'
                     : 'BOOM! You’ve learned to put a king in timeout. Now prove it against Maia—or get humbled by a bunch of code. 🤖🔥')
                   : (nextSkillLessonHref
                     ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.'
-                    : 'Boom! You’ve got the technique down. Ready to prove it against Maia, our human-like AI?')}</strong></p>
+                    : 'Boom! You’ve got the technique down. Ready to prove it against Maia, our human-like AI?')} /></strong></p>
               </div>
             </div>
           </div>
@@ -1315,19 +1319,19 @@
                 <div class="bubble-text">
                   {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
                   {#if phase === 'wrong'}
-                    <p><strong>{wrongLine($coachTone, stepIndex + wrongAttempts, wrongSan)}</strong></p>
-                    {#each coachSplit.body as paragraph}<p>{paragraph}</p>{/each}
+                    <p><strong><EmojiText text={wrongLine($coachTone, stepIndex + wrongAttempts, wrongSan)} /></strong></p>
+                    {#each coachSplit.body as paragraph}<p><EmojiText text={paragraph} /></p>{/each}
                     <p class="coach-immediate"><strong>{wrongAttempts >= 2 && step ? `Play ${step.moveSan}.` : retryLine($coachTone)}</strong></p>
                   {:else if phase === 'refuted' && refutedText}
-                    {#each coachParagraphs(refutedText) as paragraph}<p>{paragraph}</p>{/each}
+                    {#each coachParagraphs(refutedText) as paragraph}<p><EmojiText text={paragraph} /></p>{/each}
                   {:else if phase === 'better' && betterMoveText}
-                    {#each coachParagraphs(betterMoveText) as paragraph}<p>{paragraph}</p>{/each}
+                    {#each coachParagraphs(betterMoveText) as paragraph}<p><EmojiText text={paragraph} /></p>{/each}
                   {:else if phase === 'alternative'}
                     <p><strong>{correctAlternativeSan}</strong> works too. This lesson follows <strong>{step?.moveSan}</strong> to demonstrate its plan.</p>
                   {:else if phase === 'auto'}
                     <p>Watch how the defender replies.</p>
                   {:else if coachText}
-                    {#each coachSplit.body as paragraph}<p>{paragraph}</p>{/each}
+                    {#each coachSplit.body as paragraph}<p><EmojiText text={paragraph} /></p>{/each}
                     {#if activeCoachPrompt}<p class="coach-prompt"><strong>{activeCoachPrompt}</strong></p>{/if}
                   {/if}
                   {#if playerTurn}<p class="coach-immediate"><strong>{coachSplit.play ?? `Play ${step?.moveSan}.`}</strong></p>{/if}
