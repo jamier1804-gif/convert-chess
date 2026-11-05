@@ -563,6 +563,11 @@
     showFeaturePaywall('premium_lesson');
   }
 
+  // Count each rendered offer without introducing a visitor identifier.
+  function trackOfferShown(_node: HTMLElement, event: string) {
+    track(event);
+  }
+
   // Where this lesson sits in the Endgame Journey, for the completion screen.
   $: journeySkill = skillForLesson(courseId, line?.sequenceId ?? lineId);
   // Positions to solve for mastery: a fixed set's size, else the rule's 3.
@@ -1224,9 +1229,9 @@
               {/each}
             </div>
           </div>
-          <div class="lesson-footer-actions stacked">
-            <p class="preview-note">That was the free preview. {previewTotal - 2} more {previewTotal - 2 === 1 ? 'example finishes' : 'examples finish'} this technique.</p>
-            <button class="btn btn-primary" type="button" on:click={openLessonTrialOffer}>Continue →</button>
+          <div class="lesson-footer-actions stacked" use:trackOfferShown={'lesson_preview_offer_shown'}>
+            <p class="preview-note">Free preview complete. Unlock {previewTotal - 2} more {previewTotal - 2 === 1 ? 'example' : 'examples'} to finish learning this technique with Premium.</p>
+            <button class="btn btn-primary" type="button" on:click={openLessonTrialOffer}>See Premium options →</button>
             <a class="preview-back" href={journeyHref}>Back to free lessons</a>
           </div>
         {:else if phase === 'example-complete'}
@@ -1266,6 +1271,14 @@
               </div>
             </div>
           </div>
+          {#if premiumNext}
+            <a class="premium-next" use:trackOfferShown={'lesson_end_premium_offer_shown'} href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => { countStep('lesson_end_premium_clicked'); track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain }); }}>
+              <span class="premium-next-label">Keep learning with Premium</span>
+              <span class="premium-next-row"><strong>{premiumNext.name}</strong>{#if premiumNext.gain > 0}<span class="premium-next-gain">▲ +{premiumNext.gain}</span>{:else}<span class="premium-next-tag">Premium</span>{/if}</span>
+              <span class="premium-next-description">Unlock this lesson and the full Premium library.</span>
+              <span class="premium-next-cta">See Premium options · {priceFrom(pricingVariant())} →</span>
+            </a>
+          {/if}
           {#if journeySkill && nextSkillLessonHref}
             <div class="lesson-footer-actions stacked">
               {#if askToSave}
@@ -1288,13 +1301,6 @@
                 <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Start practice mode →</a>
               {/if}
             </div>
-          {/if}
-          {#if premiumNext}
-            <a class="premium-next" href={`/pricing?from=lesson_end&skill=${encodeURIComponent(premiumNext.name)}`} on:click={() => { countStep('lesson_end_premium_clicked'); track('lesson_end_premium_gaps_clicked', { courseId, skill: premiumNext?.skillId, gain: premiumNext?.gain }); }}>
-              <span class="premium-next-label">Next for you</span>
-              <span class="premium-next-row"><strong>{premiumNext.name}</strong>{#if premiumNext.gain > 0}<span class="premium-next-gain">▲ +{premiumNext.gain}</span>{:else}<span class="premium-next-tag">Premium</span>{/if}</span>
-              <span class="premium-next-cta">Unlock it · {priceFrom(pricingVariant())} →</span>
-            </a>
           {/if}
         {:else if phase === 'stage-break'}
           <div class="bubble bubble-stage-break">
@@ -1844,5 +1850,6 @@
   .premium-next-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 1.05rem; }
   .premium-next-gain { color: #62db84; font-weight: 900; white-space: nowrap; }
   .premium-next-tag { padding: 2px 8px; border: 1px solid rgba(248,194,74,.45); border-radius: 999px; color: #f8c24a; font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .premium-next-description { color: #d1cdc5; font-size: .85rem; line-height: 1.4; }
   .premium-next-cta { color: #62db84; font-weight: 850; }
 </style>
