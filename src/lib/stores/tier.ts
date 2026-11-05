@@ -13,6 +13,7 @@ export type { Tier };
 
 export interface TierState {
   loaded:                  boolean;
+  userId:                  string | null;  // who `loaded` describes — lets callers tell "loaded for ME" from "loaded for the previous user/guest" apart. See $lib/checkoutResume.ts.
   tier:                    Tier;
   trial_ends_at:           string | null;
   subscription_renews_at:  string | null;
@@ -22,6 +23,7 @@ export interface TierState {
 
 const initial: TierState = {
   loaded: false,
+  userId: null,
   tier: 'free',
   trial_ends_at: null,
   subscription_renews_at: null,
@@ -81,7 +83,7 @@ export const isInTrial = derived(tierState, ($s): boolean => {
 
 export async function loadUserTier(userId: string | null): Promise<void> {
   if (!userId) {
-    tierState.set({ ...initial, loaded: true });
+    tierState.set({ ...initial, loaded: true, userId: null });
     return;
   }
   const { data } = await supabase
@@ -91,6 +93,7 @@ export async function loadUserTier(userId: string | null): Promise<void> {
     .maybeSingle<Pick<TierState, 'tier' | 'trial_ends_at' | 'subscription_renews_at' | 'subscription_status' | 'subscription_ends_at'>>();
   tierState.set({
     loaded: true,
+    userId,
     tier:                   data?.tier ?? 'free',
     trial_ends_at:          data?.trial_ends_at ?? null,
     subscription_renews_at: data?.subscription_renews_at ?? null,
@@ -100,5 +103,5 @@ export async function loadUserTier(userId: string | null): Promise<void> {
 }
 
 export function clearUserTier(): void {
-  tierState.set({ ...initial, loaded: true });
+  tierState.set({ ...initial, loaded: true, userId: null });
 }
