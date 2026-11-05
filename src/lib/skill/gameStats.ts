@@ -80,7 +80,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 const CATEGORY_ORDER = ['pawn', 'rook', 'minor', 'queen', 'other'];
 
 export function readGameStats(gameKey: string): GameStatDetail {
-  const history = readModeHistory(gameKey);
+  const history = readModeHistory(gameKey === 'safe-or-blunder' ? 'safe-or-blunder-five' : gameKey);
   // Every live arcade mode plots a score trend.
   const metric: 'accuracy' | 'score' = 'score';
   const base: GameStatDetail = { played: false, metric, tiles: [], extraTiles: [], breakdowns: [], history };
@@ -101,7 +101,7 @@ export function readGameStats(gameKey: string): GameStatDetail {
       ...base, played: true, metric: 'score',
       tiles: [
         // A best is only set by a full run, not the check-up.
-        { label: 'Best run', value: num('sob-best-run') > 0 ? String(num('sob-best-run')) : '—' },
+        { label: 'Best run', value: num('sob-best-run-five') > 0 ? String(num('sob-best-run-five')) : '—' },
         { label: 'Solve rate', value: pct(s.totalCorrect, s.totalPlayed) },
         { label: 'Best streak', value: String(s.bestStreak ?? 0) },
       ],

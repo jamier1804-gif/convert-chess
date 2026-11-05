@@ -1,15 +1,20 @@
 // Which lessons a free account can open in full. Every lesson can be sampled:
-// lessons with up to two examples (and Rule of the Square) are completely free; longer lessons expose their
+// lessons with up to two examples and selected full lessons are completely free; longer lessons expose their
 // first two examples through the preview endpoint before asking for Premium.
 
 import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
 
 /**
- * Longer lessons opened in full for free, so a free player finishes one pawn
- * lesson before the paywall instead of only sampling its first example.
+ * Selected lessons available in full to everyone, including visitors from ads.
  */
-const FULL_FREE_LESSONS: ReadonlySet<string> = new Set(['pawn-endgame-fundamentals:rule-of-the-square-box']);
+const FULL_FREE_LESSONS: ReadonlySet<string> = new Set([
+  'pawn-endgame-fundamentals:rule-of-the-square-box',
+  'pawn-endgame-fundamentals:opposition-white-to-move',
+  'pawn-endgame-fundamentals:promoting-passed-pawn-1',
+  'pawn-endgame-fundamentals:pawn-race-1',
+  'rook-endgames:rook-lucena-1',
+]);
 
 const lessonKey = (courseId: string, lineId: string) => `${courseId}:${lineId}`;
 

@@ -4,15 +4,14 @@ import { continueAsGuest, showSignInModal } from '$lib/stores/auth';
 import { track } from '$lib/analytics';
 import { countStep } from '$lib/funnelCount';
 import type { GameKey } from '$lib/data/skills';
-import { FREE_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
+import { freeArcadeDailyLimit } from '$lib/limits';
 
 // Guests get the same daily allowance as a free account (3 runs/mode/day),
 // tracked client-side per mode since there's no user_id to key a server
 // counter on. UTC day so it lines up with the server-side quota's reset.
 /** Daily guest allowance for a mode. */
 export function guestDailyLimit(mode: GameKey): number {
-  void mode;
-  return FREE_RUNS_PER_MODE_PER_DAY;
+  return freeArcadeDailyLimit(mode);
 }
 const guestRunsInMemory = new Map<string, { day: string; count: number }>();
 // Guest runs granted with chargeOnPlay that haven't been played yet.

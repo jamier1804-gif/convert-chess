@@ -52,6 +52,11 @@ describe('resolveLevel', () => {
 });
 
 describe('recordLadderRun', () => {
+  it('clears Safe or Blunder with four correct out of five', () => {
+    expect(CLEAR_RULES['safe-or-blunder']).toMatchObject({ rounds: 5, need: 4 });
+    expect(recordLadderRun('safe-or-blunder', 1000, 3, {}).cleared).toBe(false);
+    expect(recordLadderRun('safe-or-blunder', 1000, 4, {}).cleared).toBe(true);
+  });
   it('clears a level when the run meets its rule, once', () => {
     const verdict = recordLadderRun('convert-it', 1200, 3, {});
     expect(verdict).toMatchObject({ cleared: true, firstClear: true, next: 1400 });

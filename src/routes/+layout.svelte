@@ -14,6 +14,7 @@
   import { loadUserTier, clearUserTier } from '$lib/stores/tier';
   import { syncXpAndCelebrate } from '$lib/utils/xpSync';
   import { track, identify, trackLanding } from '$lib/analytics';
+  import { sobFunnelStep } from '$lib/sobFunnel';
   import { countStep } from '$lib/funnelCount';
   import { initGtag, trackPageView, track as trackGa } from '$lib/analytics/gtag';
   // Inter, self-hosted (the CSP allows only our own fonts): every page asks
@@ -78,6 +79,7 @@
             track('sign_up', {
               method: u.app_metadata?.provider === 'google' ? 'google' : 'email',
             });
+            sobFunnelStep('signup');
             try { localStorage.setItem(storagKey, '1'); } catch { /* optional */ }
           }
         }

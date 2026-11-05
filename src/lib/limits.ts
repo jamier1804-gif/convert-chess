@@ -10,6 +10,12 @@ export const FREE_DAILY_PLAYS = 3;
 
 /** Free and guest runs per Arcade game per day. */
 export const FREE_RUNS_PER_MODE_PER_DAY = FREE_DAILY_PLAYS;
+export const FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY = 5;
+
+/** Free arcade allowance; each mode has its own UTC-day counter. */
+export function freeArcadeDailyLimit(mode: string): number {
+  return mode === 'safe-or-blunder' ? FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY : FREE_RUNS_PER_MODE_PER_DAY;
+}
 
 /** Free and guest Endgame Rating Tests per day (UTC). */
 export const FREE_RATING_TESTS_PER_DAY = 1;
@@ -26,4 +32,4 @@ export const SKILL_SESSION_SIZE = 3;
 export const PREMIUM_RUNS_PER_MODE_PER_DAY = 9_999;
 
 /** The free tier's daily rule, in words. */
-export const FREE_RUNS_COPY = `${FREE_DAILY_PLAYS} free plays a day of every Arcade game and Mastery Test, plus one rating test a day`;
+export const FREE_RUNS_COPY = `${FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY} Safe or Blunder runs a day, ${FREE_DAILY_PLAYS} daily plays in each other Arcade game and Mastery Test, plus one rating test a day`;

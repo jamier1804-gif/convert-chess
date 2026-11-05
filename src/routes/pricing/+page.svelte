@@ -10,6 +10,7 @@
   import Icon, { type IconName } from '$lib/components/Icon.svelte';
   import { onMount } from 'svelte';
   import { track } from '$lib/analytics';
+  import { sobFunnelStep } from '$lib/sobFunnel';
   import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
   import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
@@ -44,14 +45,13 @@
   // in that window, which flashed the trial CTA at Premium members.
   let tierLoading = $derived(!!$currentUser && !$tierState.loaded);
 
-  // Monthly or yearly, paid from day one with a money-back guarantee (no card
-  // trial since 2026-11-02). The funnel step keeps its old name,
-  // trial_cta_clicked, so the counts stay comparable over time.
+  // Both plans use their configured Lemon Squeezy trial. Keep the funnel
+  // event name stable so the counts stay comparable over time.
   type Plan = 'monthly' | 'yearly';
   let plan = $state<Plan>('yearly');
   async function startCheckout(variant: Plan = plan, resumed = false) {
     errorMessage = '';
-    if (!resumed) countStep('trial_cta_clicked');
+    if (!resumed) { countStep('trial_cta_clicked'); sobFunnelStep('trial_clicked'); }
     track(resumed ? 'checkout_resumed_after_auth' : 'trial_cta_clicked', {
       variant,
       authenticated: !!$currentUser,
@@ -109,6 +109,7 @@
         return;
       }
       countStep('checkout_created');
+      sobFunnelStep('checkout_created');
       track('checkout_created', { variant, price_variant: priceVariant });
       const price = PRICE_DISPLAY[priceVariant][variant].value;
       trackGa('begin_checkout', {
@@ -156,12 +157,13 @@
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
-    { feature: 'Lessons', free: 'First two examples of every lesson', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
+    { feature: 'Lessons', free: 'First two examples of every lesson, plus selected full lessons', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
     { feature: 'Rating tests', free: `Your first free, then ${FREE_RATING_TESTS_PER_DAY} a day with a free account`, premium: 'Unlimited' },
-    { feature: 'Mastery Tests and Arcade games', free: `${FREE_DAILY_PLAYS} plays a day of each`, premium: 'Unlimited' },
+    { feature: 'Mastery Tests and Arcade games', free: `5 Safe or Blunder runs; ${FREE_DAILY_PLAYS} daily plays in each other mode`, premium: 'Unlimited' },
   ]);
 
   onMount(() => {
+    sobFunnelStep('pricing');
     countStep('pricing_viewed');
     track('pricing_viewed', {
       default_billing: 'yearly',
@@ -214,8 +216,8 @@
         <a class="cta" href="/account">Manage your plan</a>
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
-        <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : `Go Premium · ${plan === 'yearly' ? `${price.yearly.amount} a year` : `${price.monthly.amount} a month`}`}</button>
-        <p class="card-note">{GUARANTEE_DAYS}-day money-back guarantee. Cancel any time.</p>
+        <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : 'Try 7 days free →'}</button>
+        <p class="card-note">Card required. After 7 days, {plan === 'yearly' ? `${price.yearly.amount} per year` : `${price.monthly.amount} per month`}, charged automatically unless you cancel. Cancel any time. {GUARANTEE_DAYS}-day money-back guarantee.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
@@ -226,12 +228,12 @@
       {/if}
     </div>
 
-    <aside class="trial" aria-label="How Premium works">
-      <h2>No risk</h2>
+    <aside class="trial" aria-label="How the free trial works">
+      <h2>Your first 7 days are free</h2>
       <ol class="steps">
-        <li><span class="step-dot"><Icon name="bolt" size={16} /></span><div><strong>Today</strong><small>Everything unlocks straight away</small></div></li>
-        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>First {GUARANTEE_DAYS} days</strong><small>Not for you? Email us for a full refund, no questions asked</small></div></li>
-        <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>Any time</strong><small>Cancel in two clicks from your account</small></div></li>
+        <li><span class="step-dot"><Icon name="bolt" size={16} /></span><div><strong>Today</strong><small>Enter your card and unlock Premium free for 7 days.</small></div></li>
+        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>After 7 days</strong><small>{plan === 'yearly' ? `${price.yearly.amount} per year` : `${price.monthly.amount} per month`}, charged automatically unless you cancel.</small></div></li>
+        <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>Any time</strong><small>Cancel from your account. No charge if you cancel before the trial ends.</small></div></li>
       </ol>
     </aside>
   </section>
@@ -274,8 +276,8 @@
   <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>A free preview of every course, {FREE_DAILY_PLAYS} plays a day of each Arcade game and Mastery Test, and a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
-      <div><strong>How do I cancel?</strong><p>From Account settings, any time. Premium lasts until the end of the month or year you’ve paid for.</p></div>
+      <div><strong>What do I get for free?</strong><p>Selected full lessons and a preview of every lesson, 5 Safe or Blunder runs and {FREE_DAILY_PLAYS} plays in each other Arcade game and Mastery Test per day, and a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
+      <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
       <div><strong>What if it’s not for me?</strong><p>Email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of subscribing and we’ll refund you in full.</p></div>
     </div>
   </section>

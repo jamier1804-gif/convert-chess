@@ -5,7 +5,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { createArcadeSession, VALID_ARCADE_MODES } from '$lib/server/arcadeToken';
 import { requireUser } from '$lib/server/auth';
-import { enforceQuota, getEffectiveTier, LIMITS, periodKeyFor, periodResetAt } from '$lib/server/quotas';
+import { arcadeRunLimit, enforceQuota, getEffectiveTier, periodKeyFor, periodResetAt } from '$lib/server/quotas';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -19,7 +19,7 @@ export const GET: RequestHandler = async ({ request, url }) => {
     return json({ error: 'Invalid mode' }, { status: 400 });
   }
   const tier = await getEffectiveTier(user.id);
-  const cfg = LIMITS[tier].arcade_run;
+  const cfg = arcadeRunLimit(tier, mode);
   if (!cfg || cfg.kind === 'unlimited') {
     return json({ tier, limit: null, used: 0, remaining: null }, { headers: { 'Cache-Control': 'no-store' } });
   }

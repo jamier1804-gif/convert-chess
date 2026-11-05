@@ -39,8 +39,8 @@ describe('guest arcade allowance', () => {
     for (let i = 0; i < 5; i++) {
       expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(true);
     }
-    // Every mode gets three played runs; repeat marks within a run count once.
-    for (let i = 0; i < 3; i++) {
+    // Safe or Blunder gets five played runs; repeat marks within a run count once.
+    for (let i = 0; i < 5; i++) {
       expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(true);
       await markArcadeRunPlayed('safe-or-blunder');
       await markArcadeRunPlayed('safe-or-blunder');
@@ -48,8 +48,8 @@ describe('guest arcade allowance', () => {
     expect((await requestArcadeRun('safe-or-blunder', {}, { chargeOnPlay: true })).allowed).toBe(false);
   });
 
-  it('uses the same three-game guest allowance in every mode', async () => {
-    expect(guestDailyLimit('safe-or-blunder')).toBe(3);
+  it('gives Safe or Blunder five runs and other games three', async () => {
+    expect(guestDailyLimit('safe-or-blunder')).toBe(5);
     expect(guestDailyLimit('convert-it')).toBe(3);
   });
 

@@ -132,15 +132,15 @@
               <li class:pw-feature-primary={index === 0}>{benefit}</li>
             {/each}
           </ul>
-          <button class="pw-cta" onclick={viewPremiumPlans}>See Premium plans →</button>
-          <p class="pw-fineprint">{displayedPrice}.</p>
-          <p class="pw-disclosure">{GUARANTEE_DAYS}-day money-back guarantee. Cancel any time.</p>
+          <button class="pw-cta" onclick={viewPremiumPlans}>Try 7 days free →</button>
+          <p class="pw-fineprint">Then {displayedPrice}, depending on your plan.</p>
+          <p class="pw-disclosure">Card required. Charges start after 7 days unless cancelled. {GUARANTEE_DAYS}-day money-back guarantee.</p>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}
           <button class="pw-secondary" onclick={exploreFreeModes}>Try another free mode →</button>
           <p class="pw-reset">
-            You can still try other Arcade games for free — each has its own {payload.limit} runs per day.
+            You can still try other Arcade games for free — each has its own daily allowance.
             Your {practiceMode} runs reset at midnight UTC{resetRemaining ? ` (in approximately ${resetRemaining})` : ''}.
           </p>
         {:else}

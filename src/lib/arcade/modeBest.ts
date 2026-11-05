@@ -32,7 +32,7 @@ export function modeBest(gameKey: string): string | null {
         }
       }
     } else if (gameKey === 'safe-or-blunder') {
-      n = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0;
+      n = parseInt(localStorage.getItem('sob-best-run-five') ?? '') || 0;
       // Only full runs set a best; someone who has only done the check-up
       // has still played, so show their solve rate instead of nothing.
       const s = readJson('sob-stats');

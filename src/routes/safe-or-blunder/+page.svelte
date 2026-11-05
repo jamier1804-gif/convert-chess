@@ -26,8 +26,11 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { CATEGORY_LABEL, classifyEndgame, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
-  import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
+  import { getGuestRunsRemaining, markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
+  import { FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY } from '$lib/limits';
+  import { authedFetch } from '$lib/authedFetch';
   import { track } from '$lib/analytics';
+  import { sobFunnelStep } from '$lib/sobFunnel';
   import { countStep, countStepOnce } from '$lib/funnelCount';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
@@ -175,6 +178,26 @@
   let started = false;
   let autoStartTried = false;
   let isOnboarding = false;
+  let freeRunsRemaining: number | null = null;
+  let allowanceRequest = 0;
+  let allowanceCharged = false;
+
+  async function refreshFreeRuns() {
+    const request = ++allowanceRequest;
+    try {
+      const { data } = await supabase.auth.getSession();
+      if (request !== allowanceRequest) return;
+      if (!data.session?.access_token) {
+        freeRunsRemaining = getGuestRunsRemaining('safe-or-blunder');
+        return;
+      }
+      const response = await authedFetch('/api/arcade/session?mode=safe-or-blunder', { cache: 'no-store' });
+      if (!response.ok) return;
+      const allowance = await response.json();
+      if (request !== allowanceRequest) return;
+      freeRunsRemaining = allowance.tier === 'free' && typeof allowance.remaining === 'number' ? allowance.remaining : null;
+    } catch { /* Keep play available when the allowance display cannot load. */ }
+  }
   // A full run is played at one ladder level: positions from its difficulty band.
   let ladderLevel: LadderLevel = 1000;
   let ladderVerdict: LadderVerdict | null = null;
@@ -556,6 +579,11 @@
         return;
       }
       if (activation.token) sobSessionToken = activation.token;
+      sobFunnelStep('first_answer');
+      if (!allowanceCharged) {
+        allowanceCharged = true;
+        void refreshFreeRuns();
+      }
     }
     answerPending = false;
     totalCount++;
@@ -895,7 +923,7 @@
           sessionToken: sobSessionToken,
           // The player's own date, so a finished run counts towards their training streak.
           localDate: localYmd(),
-          log: { answers: answerLog },
+          log: { answers: answerLog, format: 'five' },
         }),
       });
       void checkRankUpAndNotify('safe-or-blunder');
@@ -906,6 +934,7 @@
     stopTimer();
     clearAutoAdvance();
     runOver = true;
+    if (totalCount >= (isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)) sobFunnelStep('completed');
     const completedOnboarding = isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS;
     if (completedOnboarding) {
       try { localStorage.setItem(SOB_ONBOARDING_STORAGE_KEY, '1'); } catch { /* storage unavailable */ }
@@ -916,9 +945,9 @@
       isNewBest = runScore > prevBest && runScore > 0;
       if (runScore > bestRunScore) {
         bestRunScore = runScore;
-        try { localStorage.setItem('sob-best-run', String(runScore)); } catch { /* quota */ }
+        try { localStorage.setItem('sob-best-run-five', String(runScore)); } catch { /* quota */ }
       }
-      recordModeScore('safe-or-blunder', runScore);
+      recordModeScore('safe-or-blunder-five', runScore);
       ladderVerdict = totalCount >= SOB_RUN_POSITIONS ? recordLadderRun('safe-or-blunder', ladderLevel, correctCount) : null;
       if (prevBest > 0 && runScore > prevBest) celebratePersonalBest();
       void submitRunScore();
@@ -959,6 +988,7 @@
     longestCombo = 0;
     correctCount = 0;
     totalCount = 0;
+    allowanceCharged = false;
     ladderVerdict = null;
     runLog = [];
     answerLog = [];
@@ -1025,7 +1055,8 @@
   onMount(async () => {
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
-    try { bestRunScore = parseInt(localStorage.getItem('sob-best-run') ?? '') || 0; } catch { /* ignore */ }
+    void refreshFreeRuns();
+    try { bestRunScore = parseInt(localStorage.getItem('sob-best-run-five') ?? '') || 0; } catch { /* ignore */ }
     track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
     // No intro card: start straight away (the ad lands here, and most visitors
     // left from the old intro). Runs only count once the first call is made.
@@ -1080,21 +1111,13 @@
       subtitle={isOnboarding
         ? `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} fully solved`
         : `${runSummary.callsRight}/${runLog.length} calls right · ${correctCount} solved`}
-      primaryLabel={isOnboarding
-        ? (totalCount >= SOB_ONBOARDING_POSITIONS
-            ? ($isPremium ? `Start ${onboardingNextStep.title}` : 'Go Premium')
-            : 'Retry the check-up')
-        : 'Play again'}
-      primaryLoading={startingRun}
       detailLabel="See my results"
       detailAsButton={true}
-      showSaveLink={false}
-      backHref="/practice"
-      on:primary={handleResultPrimary}
+      showSaveLink={!isOnboarding}
     >
       <svelte:fragment slot="actions">
-        {#if !$currentUser && !isOnboarding}
-          <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Create a free account to save progress</button>
+        {#if !isOnboarding}
+          <button type="button" class="result-secondary" disabled={startingRun} on:click={startRun}>{startingRun ? 'Starting…' : 'Play again'}</button>
         {/if}
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           {#if !$currentUser}
@@ -1190,6 +1213,9 @@
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
       </div>
+      {#if started && !runOver && !reviewing && freeRunsRemaining !== null}
+        <p class="free-runs" role="status">{freeRunsRemaining} of {FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY} free runs left today · resets midnight UTC</p>
+      {/if}
 
 
       {#if runOver && reviewing}
@@ -1247,6 +1273,7 @@
             <div class="timer-bar"><div class="timer-fill" class:low={timeLeft <= 5} style="width: {(timeLeft / questionTime) * 100}%"></div></div>
             <p class="question-side">{blunderSide === 'white' ? 'White' : 'Black'} plays <strong>{drill.proposed_move_san}</strong></p>
             <p class="question-heading">Is this move safe?</p>
+            {#if totalCount === 0}<p class="question-side">Follow the arrow, then decide before time runs out.</p>{/if}
             <div class="answer-buttons">
               <button class="btn-safe" on:click={() => onAnswer(true)}>
                 <span class="btn-icon">
@@ -1299,7 +1326,7 @@
               {#if timedOutQuestion}
                 <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
               {:else if !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
-                <p class="result-explanation"><EmojiText text={`${judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead ?? ''} ${judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.detail ?? ''}`} /></p>
+                <p class="result-explanation"><EmojiText text={judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead} /></p>
               {/if}
             </div>
           {/if}
@@ -1380,7 +1407,9 @@
   .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
   /* Score, position and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
+  .question-phase .free-runs { order: 1; }
   .question-phase .question-section { order: 2; }
+  .free-runs { margin: 0; color: #bcb9b1; font-size: .78rem; line-height: 1.3; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
   .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
@@ -1799,7 +1828,8 @@
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 0.95rem;
+    font-size: 1.2rem;
+    line-height: 1.3;
     font-weight: 700;
   }
 
@@ -1808,7 +1838,8 @@
   .result-card .result-title { color: #fff; }
 
   .result-explanation {
-    font-size: 0.78rem;
+    font-size: 1rem;
+    line-height: 1.5;
     color: #fff;
     margin: 0;
     font-style: normal;
@@ -1913,8 +1944,8 @@
     .result-phase > .panel-top,
     .reviewing-phase > .panel-top,
     .result-phase .result-card { padding: 6px 9px; gap: 3px; }
-    .result-phase .result-title { font-size: 0.82rem; }
-    .result-phase .result-explanation { font-size: 0.74rem; }
+    .result-phase .result-title { font-size: 1rem; }
+    .result-phase .result-explanation { font-size: 0.9rem; line-height: 1.4; }
     .result-phase .seq-controls { gap: 3px; }
     .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .result-phase .seq-btn { width: 25px; height: 25px; }

@@ -33,7 +33,7 @@ export const CLEAR_RULES: Record<LadderMode, ClearRule> = {
   'mate-rush': { rounds: 5, need: 5, goal: 'Mate all 5 kings' },
   countdown: { rounds: 10, need: 10, goal: 'Solve 10 puzzles before the clock runs out' },
   'convert-it': { rounds: 3, need: 3, goal: 'Convert all 3 positions' },
-  'safe-or-blunder': { rounds: 10, need: 8, goal: 'Get 8 of 10 fully right' },
+  'safe-or-blunder': { rounds: 5, need: 4, goal: 'Get 4 of 5 fully right' },
   'hold-the-draw': { rounds: 3, need: 3, goal: 'Hold all 3 draws' },
 };
 

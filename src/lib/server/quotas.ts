@@ -12,7 +12,7 @@ import { createClient } from '@supabase/supabase-js';
 import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { resolveTier, type ProfileTierRow, type Tier } from '$lib/tierLogic';
-import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY } from '$lib/limits';
+import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_PER_MODE_PER_DAY, PREMIUM_RUNS_PER_MODE_PER_DAY, freeArcadeDailyLimit } from '$lib/limits';
 
 const supabase = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: { autoRefreshToken: false, persistSession: false },
@@ -79,6 +79,12 @@ export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
     level_exam: { kind: 'unlimited', limit: 0 },
   },
 };
+
+export function arcadeRunLimit(tier: Tier, mode: string): QuotaLimit {
+  return tier === 'free'
+    ? { kind: 'daily', limit: freeArcadeDailyLimit(mode) }
+    : LIMITS.premium.arcade_run!;
+}
 
 // ── Period key generators ────────────────────────────────────────────────
 
@@ -170,7 +176,7 @@ export async function enforceQuota(args: EnforceArgs): Promise<QuotaCheckResult>
   // and the 429 payload carries the composite (e.g. `arcade_run:mate-rush`).
   const counterKey = (args.subKey ? `${endpoint}:${args.subKey}` : endpoint) as Endpoint;
   const tier = args.forceTier ?? await getEffectiveTier(userId);
-  const cfg = LIMITS[tier][endpoint];
+  const cfg = endpoint === 'arcade_run' && args.subKey ? arcadeRunLimit(tier, args.subKey) : LIMITS[tier][endpoint];
 
   // Endpoint isn't gated for this tier — allow freely (no counter touch).
   if (!cfg) {

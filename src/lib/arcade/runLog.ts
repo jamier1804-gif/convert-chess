@@ -40,6 +40,7 @@ export interface SobAnswerLog {
 
 export interface SobRunLog {
   answers: SobAnswerLog[];
+  format?: 'five';
 }
 
 export interface CountdownRunLog {

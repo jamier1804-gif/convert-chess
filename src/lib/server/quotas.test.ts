@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { dayKey, weekKey, monthKey, periodKeyFor, periodResetAt, freeDailyLimitPayload, LIMITS } from './quotas';
+import { arcadeRunLimit, dayKey, weekKey, monthKey, periodKeyFor, periodResetAt, freeDailyLimitPayload, LIMITS } from './quotas';
 
 // quotas.ts creates its Supabase client inline at module scope, so
 // enforceQuota() itself isn't practically unit-testable without mocking the
@@ -58,8 +58,11 @@ describe('LIMITS (tier configuration)', () => {
   // A silent change here directly changes what real users are allowed to
   // do each day — worth asserting the current policy explicitly so any
   // edit shows up as an intentional test change, not a surprise in prod.
-  it('free tier gets 3 arcade runs per mode per day', () => {
+  it('free tier gets five Safe or Blunder runs and three in other modes', () => {
     expect(LIMITS.free.arcade_run).toEqual({ kind: 'daily', limit: 3 });
+    expect(arcadeRunLimit('free', 'safe-or-blunder')).toEqual({ kind: 'daily', limit: 5 });
+    expect(arcadeRunLimit('free', 'mate-rush')).toEqual({ kind: 'daily', limit: 3 });
+    expect(arcadeRunLimit('premium', 'safe-or-blunder').limit).toBeGreaterThan(1000);
   });
 
   it('premium is configured as a daily limit, not unlimited — the 9999 cap is an abuse circuit-breaker, not a real restriction', () => {

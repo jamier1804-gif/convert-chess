@@ -181,7 +181,7 @@ describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
   it('all solved with a fitting free lesson they did not solve: that free-in-full lesson', () => {
     const summary = pick(['queen-mate', 'rook-mate'], [pass, pass], 1100);
     expect(summary.recommendedAction).toBe('lesson');
-    expect(summary.recommendedSkill?.id).toBe('queen-vs-pawn');
+    expect(summary.recommendedSkill?.id).toBe('lucena');
     const lesson = summary.recommendedSkill!.lessons.find((l) => summary.recommendedHref === `/courses/${l.courseId}/${l.lessonId}/learn`);
     expect(lesson).toBeTruthy();
     expect(isFreeLessonRef(lesson!.courseId, lesson!.lessonId)).toBe(true);
@@ -207,7 +207,7 @@ describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
   });
 
   it('all solved without a rating: anchors on the hardest solved tier', () => {
-    expect(pick(['queen-mate'], [pass], null).recommendedSkill?.id).toBe('queen-vs-pawn');
+    expect(pick(['queen-mate'], [pass], null).recommendedSkill?.id).toBe('lucena');
     const next = pick(['lucena'], [pass], null);
     expect(next.recommendedAction).toBe('lesson');
     const lesson = next.recommendedSkill!.lessons.find((l) => next.recommendedHref === `/courses/${l.courseId}/${l.lessonId}/learn`);
@@ -261,14 +261,12 @@ describe('premiumGapNames', () => {
   const ev = (skillId: string, positionId: string, passed: boolean, source = 'rating', at = '2026-10-24T10:00:00Z') => ({ skillId, positionId, passed, at, source });
 
   it('lists missed rating-test techniques whose lesson is Premium, most-missed first', () => {
-    // The one-example ladder lesson is fully free; the longer lessons have
-    // free previews but require Premium to finish.
+    // Ladder mates and Pawn Races are fully free; Philidor is a preview.
     const names = premiumGapNames([
       ev('ladder-mates', 'a', false), ev('ladder-mates', 'b', false),
       ev('pawn-race', 'c', false), ev('queen-mate', 'd', false), ev('philidor', 'e', false),
     ]);
-    // One miss each, so the harder tier (Philidor) comes first.
-    expect(names).toEqual(['The Philidor Defence', 'Pawn Races']);
+    expect(names).toEqual(['The Philidor Defence']);
   });
 
   it('ignores practice results, solved positions and positions solved later', () => {

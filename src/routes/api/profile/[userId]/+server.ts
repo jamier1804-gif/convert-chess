@@ -46,10 +46,14 @@ export const GET: RequestHandler = async ({ params }) => {
 
   const bestByMode: Record<string, { score: number; accuracy: number | null; best_combo: number | null }> = {};
   for (const row of scores ?? []) {
-    if (!VALID_ARCADE_MODES.has(row.mode)) continue;
-    const existing = bestByMode[row.mode];
+    // Five-position runs have their own comparable scoreboard; keep the
+    // historical ten-position scores in storage without mixing them in.
+    if (row.mode === 'safe-or-blunder') continue;
+    const mode = row.mode === 'safe-or-blunder-five' ? 'safe-or-blunder' : row.mode;
+    if (!VALID_ARCADE_MODES.has(mode)) continue;
+    const existing = bestByMode[mode];
     if (!existing || row.score > existing.score) {
-      bestByMode[row.mode] = { score: row.score, accuracy: row.accuracy, best_combo: row.best_combo };
+      bestByMode[mode] = { score: row.score, accuracy: row.accuracy, best_combo: row.best_combo };
     }
   }
 

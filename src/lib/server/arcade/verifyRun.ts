@@ -420,9 +420,10 @@ async function verifyHoldTheDraw(log: { rounds?: unknown }, ctx: VerifyContext):
 
 // ── Safe or Blunder ───────────────────────────────────────────────────
 
-async function verifySafeOrBlunder(log: { answers?: unknown }, ctx: VerifyContext): Promise<VerifyResult> {
+async function verifySafeOrBlunder(log: { answers?: unknown; format?: unknown }, ctx: VerifyContext): Promise<VerifyResult> {
   const answers = log.answers;
-  if (!Array.isArray(answers) || answers.length === 0 || answers.length > Math.min(MAX_SOB_ANSWERS, SOB_RUN_POSITIONS)) reject('bad answer list');
+  const maxAnswers = log.format === 'five' ? SOB_RUN_POSITIONS : 10;
+  if (!Array.isArray(answers) || answers.length === 0 || answers.length > Math.min(MAX_SOB_ANSWERS, maxAnswers)) reject('bad answer list');
   const list = answers as { drillId: unknown; call: unknown; timeLeft: unknown; refutation: unknown }[];
 
   const ids = list.map((a) => a?.drillId);

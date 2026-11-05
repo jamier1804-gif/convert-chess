@@ -4,7 +4,7 @@
 
 import { Chess } from 'chess.js';
 
-export const SOB_RUN_POSITIONS = 10;
+export const SOB_RUN_POSITIONS = 5;
 export const QUESTION_TIME = 20; // seconds to make the call (15 was too tight for an endgame)
 // Pool was regenerated at 1200–2200 (scripts/generate_safe_or_blunder.py,
 // 1500 blunder + 800 safe, median ~1661). 1150 sits just under the floor so

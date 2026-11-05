@@ -3,6 +3,7 @@
   import { page } from '$app/stores';
   import { isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
+  import { isPremium, tierState } from '$lib/stores/tier';
   import { countStep } from '$lib/funnelCount';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
@@ -31,6 +32,7 @@
   $: onPractice = isPracticePath($page.url.pathname);
   $: onLeaderboard = isLeaderboardPath($page.url.pathname);
   $: onPricing = $page.url.pathname === '/pricing';
+  $: showTrial = $currentUser === null || (!!$currentUser && $tierState.loaded && !$isPremium);
   // The full row of site links is on screen (no tab bar to carry them).
   $: linksInHeader = showStreakAndProfile && !inGame && !backHref && !centerBrand && !tabBarShown;
 
@@ -93,8 +95,8 @@
           <button type="button" class="nav-link nav-button nav-account-link" class:mobile-hide={!onPricing} on:click={signIn}>Sign in</button>
         {/if}
         <!-- Let visitors see the offer before asking them to create an account. -->
-        {#if $currentUser === null && !onPricing}
-          <a href="/pricing" class="nav-cta">Go Premium</a>
+        {#if showTrial && !onPricing}
+          <a href="/pricing" class="nav-cta">Try 7 days free</a>
         {/if}
       {/if}
     {:else if centerBrand}
@@ -112,6 +114,7 @@
       </svg>
     </a>
     <span class="compact-title">{mobileTitle}</span>
+    {#if showTrial && !onPricing && !inGame}<a href="/pricing" class="nav-cta">Try 7 days free</a>{/if}
     <button class="profile-btn compact-profile-btn" on:click={() => goto('/profile')} aria-label="Open profile">
       <svg viewBox="0 0 24 24" fill="none" stroke="#bbb" stroke-width="2">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>

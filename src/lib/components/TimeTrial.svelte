@@ -772,10 +772,6 @@
       ladder={ladderVerdict}
       title="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved"
       subtitle="{score} {score === 1 ? 'puzzle' : 'puzzles'} solved{endedManually ? '' : ' before the clock ran out'}"
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
-      backHref={resolvedBackHref}
-      on:primary={beginCountdown}
     >
       <svelte:fragment slot="leaderboard">
         {#if courseId === 'mixed'}

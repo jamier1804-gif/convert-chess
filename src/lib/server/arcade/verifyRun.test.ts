@@ -221,7 +221,7 @@ describe('verifyRun: safe-or-blunder', () => {
     expect(await run([a, a])).toMatchObject({ ok: false, reason: 'drill answered twice' });
     const many = Array.from({ length: SOB_RUN_POSITIONS + 1 }, (_, i) => ({ drillId: i + 1, call: null, timeLeft: 0, refutation: [] }));
     const rows: SobDrillRow[] = many.map((m) => ({ ...safe, id: m.drillId }));
-    expect(await verifyRun('safe-or-blunder', { answers: many }, ctx({ sobDrills: async () => rows }))).toMatchObject({ ok: false, reason: 'bad answer list' });
+    expect(await verifyRun('safe-or-blunder', { answers: many, format: 'five' }, ctx({ sobDrills: async () => rows }))).toMatchObject({ ok: false, reason: 'bad answer list' });
   });
 });
 

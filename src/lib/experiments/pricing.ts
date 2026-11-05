@@ -2,9 +2,8 @@
 // intentionally carry today's live prices, so the storefront stays aligned
 // with Lemon Squeezy even if an old experiment flag is still set.
 //
-// Since 2026-11-02: monthly (£4.99) and yearly (£39), paid from day one with
-// no card trial (both trials before then were cancelled on day one) and a
-// GUARANTEE_DAYS money-back guarantee instead. The amounts here are copy
+// Monthly (£4.99) and yearly (£39). Trial availability is configured on the
+// Lemon Squeezy variants; the amounts here are copy
 // only, not what gets charged: they must match the Lemon Squeezy variants
 // in LEMONSQUEEZY_MONTHLY_VARIANT_ID / LEMONSQUEEZY_YEARLY_VARIANT_ID.
 

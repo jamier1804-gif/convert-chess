@@ -42,7 +42,7 @@ vi.mock('$lib/server/auth', () => ({
 }));
 
 vi.mock('$lib/server/arcadeToken', () => ({
-  VALID_ARCADE_MODES: new Set(['mate-rush']),
+  VALID_ARCADE_MODES: new Set(['mate-rush', 'safe-or-blunder']),
   MODE_MAX_SCORE: { 'mate-rush': 1000 },
   parseAndVerify: state.parseAndVerify,
   redeemArcadeToken: state.redeemArcadeToken,
@@ -71,6 +71,12 @@ beforeEach(() => {
 });
 
 describe('POST /api/arcade/score', () => {
+  it('keeps five-position and legacy Safe or Blunder scores separate', async () => {
+    await POST({ request: request({ mode: 'safe-or-blunder', sessionToken: 't', log: { format: 'five', answers: [] } }) } as never);
+    expect(state.insert).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'safe-or-blunder-five' }));
+    await POST({ request: request({ mode: 'safe-or-blunder', sessionToken: 't', log: { answers: [] } }) } as never);
+    expect(state.insert).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'safe-or-blunder' }));
+  });
   it('rejects unauthenticated requests before touching the database', async () => {
     state.user = null;
     await expect(POST({ request: request({ mode: 'mate-rush', sessionToken: 't', log: {} }) } as never)).rejects.toMatchObject({ status: 401 });

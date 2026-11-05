@@ -1462,10 +1462,6 @@
       ladder={ladderVerdict}
       title="{convertedCount} of {ROUNDS} converted"
       subtitle="{totalScore} total points"
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
-      backHref="/practice"
-      on:primary={startRun}
     >
       <svelte:fragment slot="extra">
         <div class="ci-result-table">

@@ -36,7 +36,7 @@ export const GET: RequestHandler = async ({ url }) => {
   let query = supabase
     .from('arcade_scores')
     .select('user_id, username, avatar_piece, score, accuracy, best_combo, created_at')
-    .eq('mode', mode)
+    .eq('mode', mode === 'safe-or-blunder' ? 'safe-or-blunder-five' : mode)
     .order('score', { ascending: false })
     .limit(2000);
 

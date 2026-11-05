@@ -887,10 +887,6 @@
       ladder={ladderVerdict}
       title="{matedCount} of {ROUNDS} mated"
       subtitle="{totalScore} total points"
-      primaryLabel="Play again"
-      primaryLoading={startingRun}
-      backHref="/practice"
-      on:primary={startRun}
     >
       <svelte:fragment slot="extra">
         <p class="mr-review-tip">Scoring: 100 points for mate, minus 2 per second past par time and 4 per extra move. A checkmate always scores at least 1 point; no mate scores 0. Tap a round to replay it with engine analysis.</p>

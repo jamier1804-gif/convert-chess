@@ -64,7 +64,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
   const { error } = await supabase.from('arcade_scores').insert({
     user_id: user.id,
-    mode,
+    mode: mode === 'safe-or-blunder' && log?.format === 'five' ? 'safe-or-blunder-five' : mode,
     username: safePublicProfileName(profile.username),
     avatar_piece: profile.avatar_piece ?? '♟',
     score,

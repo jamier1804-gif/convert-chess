@@ -4,18 +4,21 @@
   import GameCard from '$lib/components/GameCard.svelte';
   import DailyCard from '$lib/components/DailyCard.svelte';
   import Footer from '$lib/components/Footer.svelte';
-  import { GAMES } from '$lib/data/skills';
+  import { DAILY_GAME, GAMES } from '$lib/data/skills';
   import { modeBest } from '$lib/arcade/modeBest';
   import { LADDER_LEVELS, currentLevel, isCleared, isLadderMode, placementLevel, readLadder, type LadderLevel } from '$lib/arcade/ladder';
   import { latestEstimate } from '$lib/journey/estimateStore';
   import { track } from '$lib/analytics';
-  import { promptSignup } from '$lib/signupPrompt';
   import EndgameProgress from '$lib/components/journey/EndgameProgress.svelte';
   import { authLoading, currentUser } from '$lib/stores/auth';
   import { fetchServerJourney } from '$lib/journey/loader';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { estimateEndgameElo, estimateHistory, historyChange, type EndgameEstimate } from '$lib/journey/estimate';
   import '$lib/styles/theme.css';
+
+  // Render the same Arcade underneath a result without triggering its
+  // analytics, prompts or background data requests a second time.
+  export let backdrop = false;
 
   // The two best modes lead, as the wide top row.
   const FEATURED = ['safe-or-blunder', 'convert-it'];
@@ -43,6 +46,7 @@
   }
 
   onMount(() => {
+    if (backdrop) return;
     let eloLoaded = false;
     const stopAuth = authLoading.subscribe((loading) => {
       if (loading || eloLoaded) return;
@@ -62,21 +66,16 @@
       }));
     };
     refresh();
-    // A guest back with Arcade levels cleared on this device only: offer to keep them, once per visit.
-    try {
-      if (!sessionStorage.getItem('cc_arcade_seen')) {
-        sessionStorage.setItem('cc_arcade_seen', '1');
-        if (Object.values(ladders).some((ladder) => ladder.cleared.length)) promptSignup('welcome-back', 'return_visit_arcade', { delayMs: 3000 });
-      }
-    } catch { /* storage unavailable */ }
     window.addEventListener('cc-progress-synced', refresh);
     return () => { stopAuth(); window.removeEventListener('cc-progress-synced', refresh); };
   });
 </script>
 
 <svelte:head>
-  <title>Arcade — ConvertChess</title>
-  <meta name="description" content="Play endless chess endgame drills, timed rushes, conversion challenges and defensive games." />
+  {#if !backdrop}
+    <title>Arcade — ConvertChess</title>
+    <meta name="description" content="Play endless chess endgame drills, timed rushes, conversion challenges and defensive games." />
+  {/if}
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} />
@@ -95,7 +94,7 @@
 
   <section aria-label="Arcade games">
     <div class="modes">
-      <div class="card-in cc-rise" style="--i: 1"><DailyCard /></div>
+      <div class="card-in cc-rise" style="--i: 1">{#if backdrop}<GameCard game={DAILY_GAME} />{:else}<DailyCard />{/if}</div>
       {#each availableGames as game, i (game.key)}
         <div class="card-in cc-rise" class:last-on-mobile={game.key === 'mate-rush'} style={`--i: ${i + 2}`}><GameCard {game} stat={game.key === 'countdown' ? best[game.key] ?? null : null} ladder={ladders[game.key] ?? null} /></div>
       {/each}

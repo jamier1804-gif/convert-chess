@@ -21,7 +21,7 @@ const STAT_KEYS = [
 // Endgame Rush bests are stored under `countdown-best-mixed--<time>`.
 const COUNTDOWN_PREFIX = 'countdown-best-';
 // Other single-number bests, synced in the same max-wins map.
-const BEST_KEYS = ['sob-best-run'];
+const BEST_KEYS = ['sob-best-run', 'sob-best-run-five'];
 const isBestKey = (k: string) => k.startsWith(COUNTDOWN_PREFIX) || BEST_KEYS.includes(k);
 
 // Per-mode trend history (src/lib/skill/history.ts) — kept as one JSON object

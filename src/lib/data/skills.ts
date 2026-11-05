@@ -176,11 +176,11 @@ export const GAMES: GameDef[] = [
     name: 'Safe or Blunder?',
     route: '/safe-or-blunder',
     objective: 'Spot the blunders before they cost you.',
-    format: '10 positions · 6 levels',
+    format: '5 positions · 6 levels',
     rules: [
       'Is the highlighted move Safe or a Blunder?',
       'Spot a blunder, then play the punishing move for most of the points.',
-      'Get 8 of 10 fully right to clear the level and unlock the next.',
+      'Get 4 of 5 fully right to clear the level and unlock the next.',
     ],
     accent: ACCENT.amber,
     icon: ICONS.warning,

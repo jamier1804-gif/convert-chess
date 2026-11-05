@@ -4,17 +4,16 @@
   // overlay that drops into any mode. Deliberately bare: the outcome, the
   // ladder level it cleared (or how close it came), one button on, and
   // the round-by-round detail folded away. Guests get one quiet save link.
-  import { createEventDispatcher, onMount } from 'svelte';
-  import { promptSignup } from '$lib/signupPrompt';
+  import { onMount } from 'svelte';
   import type { GameDef } from '$lib/data/skills';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
-  import { isPremium } from '$lib/stores/tier';
-  import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
+  import { sobFunnelStep } from '$lib/sobFunnel';
   import LadderVerdictCard from '$lib/components/arcade/LadderVerdictCard.svelte';
-  import { ladderHref, ladderLabel, requiresPremium, type LadderVerdict } from '$lib/arcade/ladder';
+  import type { LadderVerdict } from '$lib/arcade/ladder';
   import { coachTone } from '$lib/stores/progress';
   import EmojiText from '$lib/components/EmojiText.svelte';
+  import Arcade from '../../routes/practice/+page.svelte';
 
   export let game: GameDef;
   /** A ladder run's outcome: the level cleared, or how close it came. */
@@ -23,18 +22,10 @@
   export let title: string;
   /** One-line context under the headline (runs off the ladder only). */
   export let subtitle: string | null = null;
-  export let primaryLabel = 'Play again';
-  /** Set true while the parent's primary handler is awaiting something (the
-      quota/session check on replay) — shows a spinner instead of leaving the
-      button looking frozen/unresponsive for the ~1-2s round trip. */
-  export let primaryLoading = false;
   /** Summary for the folded-away round-by-round detail (the `extra` and `after` slots). */
   export let detailLabel = 'Round by round';
   export let detailAsButton = false;
   export let showSaveLink = true;
-  export let backHref = '/practice';
-  export let backLabel = 'Back to Arcade';
-  const dispatch = createEventDispatcher();
   let reactionIndex = 0;
   $: reactions = ladder?.cleared
     ? ['Bro came prepared. 🔥', 'That level just got cooked. 🔥', 'Endgame understood the assignment. ✅']
@@ -44,29 +35,22 @@
   // Anyone not signed in. Not $isGuest: that only means they once closed a
   // sign-in box, so most visitors (who never opened one) were never asked.
   $: signedOut = !$authLoading && $currentUser === null;
-  // Cleared: the button goes on up the ladder (or to Premium, past the free levels).
-  $: next = ladder?.cleared ? ladder.next : null;
-  $: nextLocked = !!next && requiresPremium(next) && !$isPremium;
-
-  // A cleared level is always worth saving; any other run asks when the pacing allows.
   onMount(() => {
     reactionIndex = Math.floor(Math.random() * 3);
-    if (ladder?.cleared) promptSignup('level-cleared', 'level_cleared', { urgent: true, delayMs: 1600 });
-    else promptSignup('first-completed-run', 'arcade_run', { delayMs: 1600 });
   });
-
-  function unlock() {
-    track('ladder_premium_clicked', { mode: game.key, level: next, from: 'result' });
-    showFeaturePaywall('arcade_ladder');
-  }
 
   function save() {
     track('save_progress_offer_clicked', { source: 'result_link', mode: game.key });
-    showSignInModal('first-completed-run');
+    if (game.key === 'safe-or-blunder') sobFunnelStep('save_clicked');
+    showSignInModal(ladder?.cleared ? 'level-cleared' : 'first-completed-run');
   }
 </script>
 
 <div class="result" style="--accent: {game.accent}">
+  <div class="arcade-backdrop" aria-hidden="true" inert>
+    <Arcade backdrop />
+  </div>
+  <div class="result-shade" aria-hidden="true"></div>
   <div class="result-card">
     <div class="result-icon">
       <ArcadeIcon game={game.key} />
@@ -79,19 +63,11 @@
     {#if $$slots.note}<div class="result-note"><slot name="note" /></div>{/if}
 
     <div class="result-actions">
-      {#if next && nextLocked}
-        <button class="result-primary" on:click={unlock}>Unlock level {ladderLabel(next)} →</button>
-      {:else if next}
-        <a class="result-primary" href={ladderHref(ladder!.mode, next)} data-sveltekit-reload>Play level {ladderLabel(next)} →</a>
-      {:else}
-        <button class="result-primary" disabled={primaryLoading} on:click={() => dispatch('primary')}>
-          {primaryLoading ? 'Starting…' : `${ladder && !ladder.cleared ? 'Try again' : primaryLabel} →`}
-        </button>
-      {/if}
+      <a class="result-primary" href="/">View courses →</a>
+      <a class="result-back" href="/arcade">View Arcade</a>
       {#if $$slots.actions}<slot name="actions" />{/if}
-      <a class="result-back" href={backHref}>{backLabel}</a>
+      {#if signedOut && showSaveLink}<button type="button" class="result-back result-save" on:click={save}>Create a free account to save progress</button>{/if}
     </div>
-    {#if signedOut && showSaveLink}<button type="button" class="result-save" on:click={save}>Save your progress with a free account</button>{/if}
 
     {#if $$slots.leaderboard}<div class="result-leaderboard"><slot name="leaderboard" /></div>{/if}
 
@@ -112,10 +88,13 @@
     position: fixed; inset: 0; z-index: 500;
     display: flex; align-items: center; justify-content: center;
     padding: 24px; overflow-y: auto;
-    background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--accent) 12%, #0a0a09), #0a0a09 60%);
+    background: #0a0a09;
     font-family: 'Inter', sans-serif;
   }
+  .arcade-backdrop { position: fixed; inset: 0; overflow: hidden; background: #0a0a09; pointer-events: none; }
+  .result-shade { position: fixed; inset: 0; background: rgba(5, 7, 5, .68); pointer-events: none; }
   .result-card {
+    position: relative;
     width: 100%; max-width: 460px; margin: auto;
     display: flex; flex-direction: column; align-items: center; text-align: center;
     background: linear-gradient(145deg, #17160f, #121110);
@@ -142,7 +121,7 @@
 
   .result-extra { width: 100%; margin-top: 12px; }
   .result-note { width: 100%; margin-top: 14px; }
-  .result-save { margin-top: 12px; padding: 6px 10px; border: 0; background: transparent; color: #9f9b93; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .result-save { font: inherit; font-size: .9rem; font-weight: 800; cursor: pointer; }
   .result-save:hover { color: #d1cdc5; }
   .result-detail { width: 100%; margin-top: 16px; border-top: 1px solid #2a2823; padding-top: 12px; text-align: left; }
   .result-detail summary { color: #9f9b93; font-size: .85rem; font-weight: 800; text-align: center; cursor: pointer; }

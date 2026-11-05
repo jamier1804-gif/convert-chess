@@ -35,14 +35,16 @@ describe('maia', () => {
 describe('arcade lines', () => {
   it('selects all 50 prewritten reactions from the matching answer and verdict', () => {
     expect(judgeReaction('classic', false, false, 0)).toBeNull();
-    expect(judgeReaction('funny', false, false, 0)?.lead).toContain('THOUGHT THAT WAS SAFE');
-    expect(judgeReaction('funny', true, false, 0)?.lead).toContain('CALLED THAT A BLUNDER');
+    expect(judgeReaction('funny', false, false, 0)?.lead).toContain('confidently incorrect');
+    expect(judgeReaction('funny', true, false, 0)?.lead).toContain('scared of absolutely nothing');
     expect(judgeReaction('funny', true, true, 0)?.lead).toContain('MOVE IS SAFE');
     expect(judgeReaction('funny', false, true, 0)?.lead).toContain('BLUNDER SPOTTED');
     for (const safe of [true, false]) for (const correct of [true, false]) {
-      const lines = Array.from({ length: 50 }, (_, i) => judgeReaction('funny', safe, correct, i));
-      expect(new Set(lines.map((line) => line?.lead)).size).toBe(50);
-      expect(lines.every((line) => !!line?.detail)).toBe(true);
+      const count = correct ? 50 : 100;
+      const lines = Array.from({ length: count }, (_, i) => judgeReaction('funny', safe, correct, i));
+      expect(new Set(lines.map((line) => line?.lead)).size).toBe(count);
+      expect(lines.every((line) => !!line?.lead && (!correct || !!line.detail))).toBe(true);
+      expect(lines.every((line) => !/ratioed/i.test(line?.lead ?? ''))).toBe(true);
     }
   });
 
