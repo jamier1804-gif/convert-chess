@@ -26,8 +26,7 @@
   import { recordSkillAttempt } from '$lib/skill/record';
   import { CATEGORY_LABEL, classifyEndgame, asEndgameCategory, type EndgameCategory } from '$lib/endgame/categories';
   import { recordModeScore } from '$lib/skill/history';
-  import { getGuestRunsRemaining, markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
-  import { FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY } from '$lib/limits';
+  import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
   import { authedFetch } from '$lib/authedFetch';
   import { track } from '$lib/analytics';
   import { sobFunnelStep } from '$lib/sobFunnel';
@@ -42,6 +41,7 @@
   import '$lib/chessground.cburnett.css';
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
+  import '$lib/styles/arcade-stage.css';
   import {
     SOB_RUN_POSITIONS,
     QUESTION_TIME,
@@ -121,6 +121,7 @@
   // Weak spots diagnose verdict judgment, not the separate ability to
   // execute a refutation. A right blunder call must count as a right call.
   $: runSummary = sobRunSummary(runLog.map((entry) => entry.outcome));
+  $: firstUnsolved = runLog.findIndex((entry) => entry.outcome !== 'correct');
   $: weakSpot = checkupWeakSpot(
     runLog.map((entry) => ({ category: entryCategory(entry), correct: correctSobCall(entry.outcome) })),
   );
@@ -178,26 +179,6 @@
   let started = false;
   let autoStartTried = false;
   let isOnboarding = false;
-  let freeRunsRemaining: number | null = null;
-  let allowanceRequest = 0;
-  let allowanceCharged = false;
-
-  async function refreshFreeRuns() {
-    const request = ++allowanceRequest;
-    try {
-      const { data } = await supabase.auth.getSession();
-      if (request !== allowanceRequest) return;
-      if (!data.session?.access_token) {
-        freeRunsRemaining = getGuestRunsRemaining('safe-or-blunder');
-        return;
-      }
-      const response = await authedFetch('/api/arcade/session?mode=safe-or-blunder', { cache: 'no-store' });
-      if (!response.ok) return;
-      const allowance = await response.json();
-      if (request !== allowanceRequest) return;
-      freeRunsRemaining = allowance.tier === 'free' && typeof allowance.remaining === 'number' ? allowance.remaining : null;
-    } catch { /* Keep play available when the allowance display cannot load. */ }
-  }
   // A full run is played at one ladder level: positions from its difficulty band.
   let ladderLevel: LadderLevel = 1000;
   let ladderVerdict: LadderVerdict | null = null;
@@ -580,10 +561,6 @@
       }
       if (activation.token) sobSessionToken = activation.token;
       sobFunnelStep('first_answer');
-      if (!allowanceCharged) {
-        allowanceCharged = true;
-        void refreshFreeRuns();
-      }
     }
     answerPending = false;
     totalCount++;
@@ -988,7 +965,6 @@
     longestCombo = 0;
     correctCount = 0;
     totalCount = 0;
-    allowanceCharged = false;
     ladderVerdict = null;
     runLog = [];
     answerLog = [];
@@ -1055,7 +1031,6 @@
   onMount(async () => {
     window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
     engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
-    void refreshFreeRuns();
     try { bestRunScore = parseInt(localStorage.getItem('sob-best-run-five') ?? '') || 0; } catch { /* ignore */ }
     track('mode_intro_viewed', { mode: 'safe-or-blunder', onboarding: isOnboarding });
     // No intro card: start straight away (the ad lands here, and most visitors
@@ -1085,13 +1060,12 @@
   <meta property="og:description" content="Real endgame positions, one candidate move on the board. Call it safe or a blunder." />
 </svelte:head>
 
-<div class="page-container">
+<div class="page-container arcade-stage mode-safe">
   {#if !started && autoStartTried && !startingRun}
     <GameIntro
       game={introGame}
       rules={introRules}
       rulesTitle={isOnboarding ? 'Your check-up' : 'How to play'}
-      freeRunsMode={isOnboarding ? null : 'safe-or-blunder'}
       playLabel={isOnboarding ? 'Start check-up' : 'Start'}
       loading={startingRun}
       ladderMode={isOnboarding ? null : 'safe-or-blunder'}
@@ -1115,10 +1089,22 @@
       detailAsButton={true}
       showSaveLink={!isOnboarding}
     >
+      <svelte:fragment slot="primary">
+        {#if !isOnboarding && runLog.length}
+          {#if firstUnsolved >= 0}
+            <button class="sob-primary" type="button" on:click={() => { track('sob_review_first_missed_clicked'); openReview(firstUnsolved); }}>Review a missed position →</button>
+          {:else}
+            <button class="sob-primary" type="button" disabled={startingRun} on:click={startRun}>{startingRun ? 'Starting…' : 'Play again →'}</button>
+          {/if}
+        {:else}
+          <a class="sob-primary" href="/">View courses →</a>
+        {/if}
+      </svelte:fragment>
       <svelte:fragment slot="actions">
-        {#if !isOnboarding}
+        {#if !isOnboarding && firstUnsolved >= 0}
           <button type="button" class="result-secondary" disabled={startingRun} on:click={startRun}>{startingRun ? 'Starting…' : 'Play again'}</button>
         {/if}
+        {#if !isOnboarding && runLog.length}<a class="result-secondary" href="/">View courses</a>{/if}
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           {#if !$currentUser}
             <button type="button" class="result-secondary" on:click={saveResultsFromCheckup}>Create a free account to save progress</button>
@@ -1130,6 +1116,9 @@
         {/if}
       </svelte:fragment>
       <svelte:fragment slot="note">
+        {#if !isOnboarding && runLog.length}
+          <div class="run-insight"><strong>{runSummary.callsRight} of {runSummary.total} calls right</strong><span>{runSummary.solved} fully solved{runSummary.callsRight > runSummary.solved ? ' · finish the refutation to solve a blunder' : ''}</span></div>
+        {/if}
         {#if isOnboarding && totalCount >= SOB_ONBOARDING_POSITIONS}
           <div class="platform-reveal">
             {#if weakSpot}
@@ -1213,9 +1202,6 @@
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
       </div>
-      {#if started && !runOver && !reviewing && freeRunsRemaining !== null}
-        <p class="free-runs" role="status">{freeRunsRemaining} of {FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY} free runs left today · resets midnight UTC</p>
-      {/if}
 
 
       {#if runOver && reviewing}
@@ -1271,6 +1257,8 @@
         {#if phase === 'question'}
           <div class="question-section">
             <div class="timer-bar"><div class="timer-fill" class:low={timeLeft <= 5} style="width: {(timeLeft / questionTime) * 100}%"></div></div>
+            <div class="question-content">
+            <span class="question-eyebrow">MAKE YOUR CALL</span>
             <p class="question-side">{blunderSide === 'white' ? 'White' : 'Black'} plays <strong>{drill.proposed_move_san}</strong></p>
             <p class="question-heading">Is this move safe?</p>
             {#if totalCount === 0}<p class="question-side">Follow the arrow, then decide before time runs out.</p>{/if}
@@ -1287,6 +1275,7 @@
                 </span>
                 Blunder
               </button>
+            </div>
             </div>
           </div>
 
@@ -1307,6 +1296,7 @@
         {:else if phase === 'result'}
           {#if wasCorrect && !autoFailedRefutation}
             <div class="result-card correct">
+              <span class="result-eyebrow">POSITION RESULT</span>
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
                 <span class="sr-only">Correct. </span>
@@ -1318,6 +1308,7 @@
             </div>
           {:else}
             <div class="result-card wrong">
+              <span class="result-eyebrow">POSITION RESULT</span>
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 <span class="sr-only">Incorrect. </span>
@@ -1374,6 +1365,12 @@
   /* Center the arena in the space left below the top navbar. */
   .arena-grid { margin: auto; }
 
+  .sob-primary { display: block; box-sizing: border-box; width: 100%; min-height: 48px; padding: 13px 15px; border: 0; border-radius: 13px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; }
+  .sob-primary:disabled { opacity: .6; cursor: wait; }
+  .run-insight { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #111; text-align: left; }
+  .run-insight strong { color: #f1f0ec; font-size: .9rem; }
+  .run-insight span { color: #b7b2a9; font-size: .8rem; line-height: 1.4; }
+
   .position-count { margin-left: auto; margin-right: 10px; color: #9a968e; font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums; }
   .header-label {
     font-size: 0.68rem;
@@ -1407,9 +1404,7 @@
   .hud-lbl { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #666; }
   /* Score, position and streak sit above the question and its buttons. */
   .question-phase .panel-top { order: 0; }
-  .question-phase .free-runs { order: 1; }
   .question-phase .question-section { order: 2; }
-  .free-runs { margin: 0; color: #bcb9b1; font-size: .78rem; line-height: 1.3; }
 
   /* ── Decision timer bar ───────────────────────────────────────── */
   .timer-bar { height: 5px; background: #1c1c1a; border-radius: 4px; overflow: hidden; margin-bottom: 14px; }
@@ -1694,19 +1689,23 @@
   .question-section {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
     flex: 1;
   }
 
+  .question-content { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 10px; }
+  .question-eyebrow, .result-eyebrow { color: #8e978b; font-size: .66rem; font-weight: 900; letter-spacing: .12em; }
+
   .question-side {
-    font-size: 0.8rem;
-    color: #666;
+    font-size: 0.95rem;
+    color: #b7b2a9;
     margin: 0;
   }
 
   .question-heading {
-    font-size: 1.3rem;
-    font-weight: 800;
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    line-height: 1.12;
+    font-weight: 900;
     color: #fff;
     margin: 0;
     letter-spacing: -0.5px;
@@ -1714,22 +1713,25 @@
 
   .answer-buttons {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 14px;
   }
 
   .btn-safe,
   .btn-blunder {
     display: flex;
     align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-height: 54px;
     gap: 10px;
     padding: 14px 18px;
     border-radius: 10px;
     font-size: 1rem;
     font-weight: 800;
     cursor: pointer;
-    border: 2px solid transparent;
+    border: 1px solid transparent;
     transition: all 0.15s;
     text-align: left;
   }
@@ -1807,28 +1809,20 @@
   /* ── Result phase ───────────────────────────────────────────────── */
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   .result-card {
-    padding: 16px;
-    border-radius: 10px;
+    padding: 20px;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-  }
-
-  .result-card.correct {
-    background: rgba(68, 204, 68, 0.06);
-    border: 1px solid rgba(68, 204, 68, 0.2);
-  }
-
-  .result-card.wrong {
-    background: rgba(239, 68, 68, 0.06);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: #111;
+    border: 1px solid #292c27;
   }
 
   .result-title {
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     line-height: 1.3;
     font-weight: 700;
   }
@@ -1838,7 +1832,7 @@
   .result-card .result-title { color: #fff; }
 
   .result-explanation {
-    font-size: 1rem;
+    font-size: .95rem;
     line-height: 1.5;
     color: #fff;
     margin: 0;
@@ -1922,12 +1916,14 @@
     .refutation-phase .panel-top { padding-bottom: 5px; }
     /* The panel sits above the board here: push the question to the panel's
        bottom so the Safe/Blunder buttons land right on top of the board. */
-    .question-phase .question-section { flex: 0; gap: 5px; margin-top: auto; }
+    .question-phase .question-section { flex: 1; gap: 5px; margin-top: auto; }
+    .question-phase .question-content { gap: 5px; justify-content: center; }
+    .question-phase .question-eyebrow { font-size: .6rem; }
     .question-phase .timer-bar { margin-bottom: 4px; }
-    .question-phase .question-heading { font-size: 1.05rem; }
-    .question-phase .answer-buttons { gap: 6px; margin-top: 0; }
+    .question-phase .question-heading { font-size: 1.25rem; }
+    .question-phase .answer-buttons { flex-direction: row; gap: 8px; margin-top: 4px; }
     .question-phase .btn-safe,
-    .question-phase .btn-blunder { padding: 9px 12px; font-size: 0.86rem; }
+    .question-phase .btn-blunder { flex: 1; justify-content: center; min-height: 44px; padding: 9px 12px; font-size: 0.86rem; }
     
     
     
@@ -1943,9 +1939,9 @@
     }
     .result-phase > .panel-top,
     .reviewing-phase > .panel-top,
-    .result-phase .result-card { padding: 6px 9px; gap: 3px; }
-    .result-phase .result-title { font-size: 1rem; }
-    .result-phase .result-explanation { font-size: 0.9rem; line-height: 1.4; }
+    .result-phase .result-card { padding: 10px 12px; gap: 5px; }
+    .result-phase .result-title { font-size: 1.05rem; }
+    .result-phase .result-explanation { font-size: 0.85rem; line-height: 1.4; }
     .result-phase .seq-controls { gap: 3px; }
     .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .result-phase .seq-btn { width: 25px; height: 25px; }
@@ -1987,9 +1983,7 @@
       overflow-y: auto;
     }
     .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
-    /* One fixed panel height in every phase (question, refutation, result,
-       review): the panel sits above the board, so a height change between
-       phases moved the board up and down. Longer content scrolls inside. */
+    /* Keep the board steady during play; the result can grow for longer copy. */
     .arena-panel,
     .arena-panel.question-phase,
     .arena-panel.refutation-phase,
@@ -2002,6 +1996,12 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       overflow-anchor: none;
+    }
+    .arena-panel.result-phase,
+    .arena-panel.reviewing-phase {
+      height: auto;
+      min-height: clamp(210px, 30svh, 250px);
+      overflow-y: visible;
     }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; }
     .board-wrapper { padding: 6px; }

@@ -1,0 +1,57 @@
+/* Shared game-stage surfaces. Mode colours are accents, not full-panel tints. */
+.arcade-stage { --stage-accent: #62db84; --stage-accent-ink: #07150a; }
+.arcade-stage.mode-mate { --stage-accent: #fb7185; --stage-accent-ink: #1d080e; }
+.arcade-stage.mode-convert { --stage-accent: #fb923c; --stage-accent-ink: #1a0f00; }
+.arcade-stage.mode-hold { --stage-accent: #60a5fa; --stage-accent-ink: #04122b; }
+
+.arcade-stage.arcade-stage .arena-grid,
+.arcade-stage.arcade-stage .playing-layout {
+  border: 1px solid #292c27;
+  border-radius: 18px;
+  background: #11110f;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .32);
+}
+.arcade-stage.arcade-stage .arena-panel {
+  background: #171815;
+  border-color: #292c27;
+  box-shadow: none;
+}
+.arcade-stage.arcade-stage .arena-panel::before {
+  height: 2px;
+  background: linear-gradient(90deg, var(--stage-accent), transparent 85%);
+}
+.arcade-stage.arcade-stage .panel-top {
+  gap: 10px;
+  border-color: #2a2d28;
+}
+.arcade-stage.arcade-stage .header-label {
+  color: var(--stage-accent);
+  font-size: .7rem;
+  font-weight: 900;
+  letter-spacing: .08em;
+}
+.arcade-stage.arcade-stage :is(.btn-next, .mr-primary, .ci-primary) {
+  min-height: 44px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--stage-accent);
+  color: var(--stage-accent-ink);
+  font-family: inherit;
+  font-weight: 900;
+  box-shadow: none;
+}
+.arcade-stage.arcade-stage :is(.btn-play-through, .ci-secondary, .seq-nav, .ci-seq-nav, .mr-seq-nav) {
+  border-radius: 10px;
+}
+.arcade-stage.arcade-stage :is(button, a):focus-visible {
+  outline: 2px solid #f5f3ee;
+  outline-offset: 2px;
+}
+.arcade-stage.arcade-stage :is(.mr-quip, .ci-slip, .result-explanation) {
+  color: #c8c6bf;
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .arcade-stage.arcade-stage .arena-grid,
+  .arcade-stage.arcade-stage .playing-layout { border-radius: 0 0 14px 14px; }
+}

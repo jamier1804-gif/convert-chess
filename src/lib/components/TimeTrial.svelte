@@ -1,4 +1,5 @@
 <script lang="ts">
+  import '$lib/styles/arcade-stage.css';
   import { localYmd } from '$lib/journey/rewards';
   import type { CountdownRunLog } from '$lib/arcade/runLog';
   import { onMount, onDestroy, tick } from 'svelte';
@@ -588,7 +589,7 @@
   });
 </script>
 
-<div class="countdown-container">
+<div class="countdown-container arcade-stage mode-countdown">
 
   <div class="playing-layout" class:hidden={phase !== 'playing' && phase !== 'review'} class:panel-success={panelFlash === 'success'} class:panel-error={panelFlash === 'error'}>
 

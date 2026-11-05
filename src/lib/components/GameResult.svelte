@@ -63,7 +63,7 @@
     {#if $$slots.note}<div class="result-note"><slot name="note" /></div>{/if}
 
     <div class="result-actions">
-      <a class="result-primary" href="/">View courses →</a>
+      <slot name="primary"><a class="result-primary" href="/">View courses →</a></slot>
       <a class="result-back" href="/arcade">View Arcade</a>
       {#if $$slots.actions}<slot name="actions" />{/if}
       {#if signedOut && showSaveLink}<button type="button" class="result-back result-save" on:click={save}>Create a free account to save progress</button>{/if}

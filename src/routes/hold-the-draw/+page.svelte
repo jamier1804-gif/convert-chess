@@ -50,6 +50,7 @@
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
+  import '$lib/styles/arcade-stage.css';
 
   const htdGame = GAME_BY_KEY['hold-the-draw'];
 
@@ -896,7 +897,7 @@
   <link rel="preload" href="/pools/hold-the-draw-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
-<div class="page-container">
+<div class="page-container arcade-stage mode-hold">
   {#if phase === 'lobby' && (loadFailed || (autoStartTried && !startingRun))}
     <GameIntro
       game={htdGame}
@@ -942,7 +943,7 @@
       </div>
     </div>
 
-    <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
+    <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'} class:review-panel={phase === 'review'}>
       <div class="panel-top">
         <!-- Just where you are: the level, and the round. -->
         <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
@@ -1189,10 +1190,16 @@
       overflow-y: auto;
     }
     .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
-    /* One fixed panel height while playing and at the round's end: the panel sits
-       above the board, so a height change moved the board. Longer content scrolls. */
+    /* Keep the board steady during play and let result and review content grow. */
     .arena-panel,
     .arena-panel.round-end-panel { width: 100%; height: clamp(200px, 30svh, 250px); max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
+    /* Keep round controls visible when feedback wraps on narrow screens. */
+    .arena-panel.round-end-panel,
+    .arena-panel.review-panel {
+      height: auto;
+      min-height: clamp(200px, 30svh, 250px);
+      overflow-y: visible;
+    }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; }
     .arena-panel:not(.round-end-panel) .ci-clock-hero { flex: none; gap: 5px; padding: 3px 0; }
     .arena-panel:not(.round-end-panel) .ci-clock-icon { width: 20px; height: 20px; }

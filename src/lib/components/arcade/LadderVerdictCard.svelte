@@ -37,8 +37,8 @@
 </div>
 
 <style>
-  .verdict { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #34322c; border-radius: 14px; background: #1a1916; text-align: center; }
-  .verdict.cleared { border-color: rgba(98, 219, 132, .5); background: linear-gradient(160deg, rgba(98, 219, 132, .14), rgba(98, 219, 132, .04)); }
+  .verdict { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 1px solid #34322c; border-radius: 14px; background: #111; text-align: center; }
+  .verdict.cleared { border-color: #34322c; background: #111; }
   .eyebrow { color: #9a968e; font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
   .cleared .eyebrow { color: #7fe39c; }
   .headline { color: #f5f3ee; font-size: 1.5rem; font-weight: 950; letter-spacing: -.02em; }

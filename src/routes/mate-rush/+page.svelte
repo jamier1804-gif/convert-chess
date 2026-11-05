@@ -46,6 +46,7 @@
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
+  import '$lib/styles/arcade-stage.css';
 
   const mrGame = GAME_BY_KEY['mate-rush'];
 
@@ -861,7 +862,7 @@
   <link rel="preload" href="/engines/stockfish-nnue-16-single.wasm" as="fetch" type="application/wasm" crossorigin="anonymous" />
 </svelte:head>
 
-<div class="page-container">
+<div class="page-container arcade-stage mode-mate">
   {#if phase === 'lobby' && autoStartTried && !startingRun}
     <GameIntro
       game={mrGame}
@@ -936,7 +937,7 @@
       </div>
     </div>
 
-    <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'}>
+    <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'} class:review-panel={phase === 'review'}>
       <div class="panel-top">
         <!-- Just where you are: the level, and the round. -->
         <span class="header-label">{phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Mate Rush'}</span>
@@ -1259,10 +1260,16 @@
       overflow-y: auto;
     }
     .arena-grid { width: min(100%, 480px); max-width: 480px; grid-template-rows: auto auto; border-radius: 0 0 12px 12px; }
-    /* One fixed panel height while playing and at the round's end: the panel sits
-       above the board, so a height change moved the board. Longer content scrolls. */
+    /* Keep the board steady during play and let result and review content grow. */
     .arena-panel,
     .arena-panel.round-end-panel { width: 100%; height: clamp(200px, 30svh, 250px); max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
+    /* Keep round controls visible when feedback wraps on narrow screens. */
+    .arena-panel.round-end-panel,
+    .arena-panel.review-panel {
+      height: auto;
+      min-height: clamp(200px, 30svh, 250px);
+      overflow-y: visible;
+    }
     .arena-board-container { width: 100%; height: auto; aspect-ratio: 1; padding: 6px; }
     .arena-panel:not(.round-end-panel) .mr-clock { flex: none; margin: 2px 0; gap: 4px; padding: 4px 0; }
     .arena-panel:not(.round-end-panel) .mr-timer { margin: 0; font-size: 2.55rem; }
