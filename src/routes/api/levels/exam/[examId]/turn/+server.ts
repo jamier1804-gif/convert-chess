@@ -241,11 +241,7 @@ async function takeTurn(
  * estimate the test is meant to replace; every other session plays like the
  * player.
  */
-/** The Daily Endgame's Maia is the same for everyone, so results can be compared. */
-const DAILY_MAIA_ELO = 1400;
-
 async function maiaElo(kind: string, skillId: string, owner: { userId: string | null; guestHash: string | null }): Promise<number> {
-  if (kind === 'daily') return clampElo(DAILY_MAIA_ELO);
   const tier = kind === 'rating' ? tierOfSkill(skillId) : null;
   return tier ? clampElo(difficultyOf(tier)) : playerMaiaElo(owner);
 }

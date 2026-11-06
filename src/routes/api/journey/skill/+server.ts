@@ -3,7 +3,8 @@ import type { RequestHandler } from './$types';
 import { getUserFromRequest } from '$lib/server/auth';
 import { freeDailyLimitPayload, getEffectiveTier } from '$lib/server/quotas';
 import { checkRateLimit } from '$lib/server/rateLimit';
-import { guestHash, sessionsStartedToday, skillEvidenceFor, startSession } from '$lib/server/levelExams';
+import { guestHash, sessionsStartedTodayExcept, skillEvidenceFor, startSession } from '$lib/server/levelExams';
+import { isFreeSkill } from '$lib/courses/entitlements';
 import { MASTERY_SETS, nextMasteryRun, perfectedCount } from '$lib/journey/masterySets';
 import { NotEnoughPositionsError } from '$lib/exam';
 import { skillById } from '$lib/levels';
@@ -22,11 +23,13 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
   const owner = { userId: user?.id ?? null, guestHash: user ? null : guestHash(cookies, true) };
   try {
     // Tier and today's count in parallel; the count is ignored for Premium.
+    // A free course's Mastery Test is free in full: no daily limit, and its
+    // sessions don't use up the allowance for Premium courses' tests.
     const [tier, count] = await Promise.all([
       user ? getEffectiveTier(user.id) : Promise.resolve('free' as const),
-      sessionsStartedToday(owner, 'skill'),
+      sessionsStartedTodayExcept(owner, 'skill', isFreeSkill),
     ]);
-    const premium = tier === 'premium';
+    const premium = tier === 'premium' || isFreeSkill(found.skill.id);
     const used = premium ? 0 : count;
     if (!premium && used >= FREE_SKILL_SESSIONS_PER_DAY) {
       return json(freeDailyLimitPayload('mastery_test', used, FREE_SKILL_SESSIONS_PER_DAY), { status: 429 });

@@ -1,8 +1,292 @@
 <script lang="ts">
-  import JourneyCatalog from './journey/+page.svelte';
-  import type { HomePageData } from './+page.server';
+  import { onMount } from 'svelte';
+  import '$lib/styles/theme.css';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import Footer from '$lib/components/Footer.svelte';
+  import MiniBoard from '$lib/components/MiniBoard.svelte';
+  import EmojiText from '$lib/components/EmojiText.svelte';
+  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { isPremium } from '$lib/stores/tier';
+  import { track } from '$lib/analytics';
+  import { masteryEvidenceMatches } from '$lib/journey/masterySets';
+  import { readLineProgress, readExamplesInProgress, readResumeHref } from '$lib/courses/progress';
+  import type { HomeCourse, HomePageData } from './+page.server';
 
   export let data: HomePageData;
+
+  // Per course: examples learned and lessons finished (from local progress).
+  let stats: Record<string, { learned: number; learnedLessons: number }> = {};
+  // Mastery Test positions passed per course, from the server's graded results.
+  let masteredBy: Record<string, number> = {};
+  let resumeHref: string | null = null;
+  let loadedFor: string | null | undefined = undefined;
+  type Progress = 'all' | 'progress' | 'new' | 'practice';
+  type Access = 'all' | 'free' | 'premium';
+  let progressFilter: Progress = 'all';
+  let accessFilter: Access = 'all';
+  // Chapters (Elo levels) to show; empty means all of them.
+  let levelFilter: number[] = [];
+  let menuOpen = false;
+  let menuEl: HTMLElement;
+  const PROGRESS_OPTIONS: { id: Progress; label: string }[] = [
+    { id: 'all', label: 'All courses' },
+    { id: 'progress', label: 'In progress' },
+    { id: 'new', label: 'Not started' },
+    { id: 'practice', label: 'Ready to practise' },
+  ];
+  const ACCESS_OPTIONS: { id: Access; label: string }[] = [
+    { id: 'all', label: 'Free and Premium' },
+    { id: 'free', label: 'Free' },
+    { id: 'premium', label: 'Premium' },
+  ];
+  $: activeFilters = (progressFilter !== 'all' ? 1 : 0) + (accessFilter !== 'all' ? 1 : 0) + (levelFilter.length ? 1 : 0);
+  // Emoji below must exist in $lib/data/emojiAssets.json, so they render as
+  // our hosted cartoon art and never as the device's default set.
+  // One colour per Elo chapter, taken from the site's neon palette.
+  const LEVEL_COLOUR: Record<number, string> = { 1000: '#5ee36a', 1200: '#5ee36a', 1400: '#4de3ff', 1600: '#f8c24a', 1800: '#ff8a3d', 2000: '#ff4fa3' };
+
+  function refreshProgress() {
+    const partial = readExamplesInProgress();
+    const next: typeof stats = {};
+    for (const level of data.levels) {
+      for (const c of level.courses) {
+        let learned = 0, learnedLessons = 0;
+        for (const l of c.lessons) {
+          const p = readLineProgress(l.courseId, l.lessonId);
+          if (p.learnCompletedAt) { learned += l.examples; learnedLessons++; }
+          else learned += Math.min(l.examples, partial[`${l.courseId}.${l.lessonId}`] ?? 0);
+        }
+        next[c.id] = { learned, learnedLessons };
+      }
+    }
+    stats = next;
+    resumeHref = readResumeHref();
+    void loadMastery();
+  }
+
+  async function loadMastery() {
+    const res = await fetch('/api/journey/progress', { cache: 'no-store' }).catch(() => null);
+    if (!res?.ok) return;
+    const body = (await res.json()) as { evidence?: { skillId: string; positionId: string; passed: boolean }[] };
+    const next: Record<string, number> = {};
+    for (const level of data.levels) {
+      for (const c of level.courses) {
+        next[c.id] = new Set((body.evidence ?? [])
+          .filter((item) => item.passed && masteryEvidenceMatches(c.id, item))
+          .map((item) => item.positionId)).size;
+      }
+    }
+    masteredBy = next;
+  }
+
+  // Progress is unreadable until Auth confirms a user, so read it then, and
+  // again whenever a server sync brings in progress from another device.
+  $: if (!$authLoading && loadedFor !== ($currentUser?.id ?? null)) {
+    loadedFor = $currentUser?.id ?? null;
+    refreshProgress();
+  }
+
+  onMount(() => {
+    track('journey_viewed', {});
+    window.addEventListener('cc-progress-synced', refreshProgress);
+    return () => window.removeEventListener('cc-progress-synced', refreshProgress);
+  });
+
+  /** The status sticker in a card's corner, if it has one. */
+  function badge(c: HomeCourse, s: typeof stats, m: typeof masteredBy): { emoji?: string; label: string; tone: string; lock?: boolean } | null {
+    const x = st(c, s, m);
+    if (x.learnedLessons >= c.lessons.length) {
+      return x.mastered >= c.masteryTotal ? { emoji: '🏅', label: 'Mastered', tone: 'gold' } : { emoji: '✅', label: 'Learned', tone: 'green' };
+    }
+    return c.free ? { label: 'Free', tone: 'green', lock: false } : { label: 'Premium', tone: 'grey', lock: true };
+  }
+
+  const total = (c: HomeCourse) => c.lessons.reduce((n, l) => n + l.examples, 0);
+  /** Everything a learner can complete in a course: examples to learn plus Mastery Test positions. */
+  const steps = (c: HomeCourse) => total(c) + c.masteryTotal || 1;
+  const st = (c: HomeCourse, s: typeof stats, m: typeof masteredBy) => ({
+    ...(s[c.id] ?? { learned: 0, learnedLessons: 0 }),
+    mastered: Math.min(c.masteryTotal, m[c.id] ?? 0),
+  });
+
+  function visible(c: HomeCourse, f: Progress, a: Access, s: typeof stats, m: typeof masteredBy): boolean {
+    if (a === 'free' && !c.free) return false;
+    if (a === 'premium' && c.free) return false;
+    const x = st(c, s, m);
+    if (f === 'progress') return x.learned > 0 && x.learnedLessons < c.lessons.length;
+    if (f === 'new') return x.learned === 0;
+    if (f === 'practice') return x.learnedLessons > 0 && x.mastered < c.masteryTotal;
+    return true;
+  }
+
+  $: levels = data.levels
+    .filter((lv) => !levelFilter.length || levelFilter.includes(lv.id))
+    .map((lv) => ({ ...lv, courses: lv.courses.filter((c) => visible(c, progressFilter, accessFilter, stats, masteredBy)) }))
+    .filter((lv) => lv.courses.length);
+  $: all = data.levels.flatMap((lv) => lv.courses);
+  $: totalLearned = all.reduce((n, c) => n + st(c, stats, masteredBy).learned, 0);
+  $: totalExamples = all.reduce((n, c) => n + total(c), 0);
+  $: totalMastered = all.reduce((n, c) => n + st(c, stats, masteredBy).mastered, 0);
+  $: totalMasteryPositions = all.reduce((n, c) => n + c.masteryTotal, 0);
+
+  /** First sentence only, so a card never ends mid-thought. */
+  function blurb(text: string): string {
+    const m = text.match(/^.+?[.!?](?=\s|$)/);
+    return m ? m[0] : text;
+  }
+
+  /** Straight into the course: the first lesson not yet learned. */
+  function courseHref(c: HomeCourse, s: typeof stats): string {
+    void s; // re-evaluate once progress has loaded
+    const next = c.lessons.find((l) => !readLineProgress(l.courseId, l.lessonId).learnCompletedAt) ?? c.lessons[0];
+    return `/courses/${next.courseId}/${next.lessonId}/learn`;
+  }
 </script>
 
-<JourneyCatalog {data} />
+<svelte:window
+  on:click={(e) => { if (menuOpen && menuEl && !menuEl.contains(e.target as Node)) menuOpen = false; }}
+  on:keydown={(e) => { if (e.key === 'Escape') menuOpen = false; }}
+/>
+
+<svelte:head>
+  <title>Chess Endgame Courses | ConvertChess</title>
+  <meta name="description" content="Interactive chess endgame courses. Learn each technique, practise it against a human-like opponent, and master it until you can convert." />
+</svelte:head>
+
+<Navbar showStreakAndProfile={true} />
+
+<main class="home">
+  <header class="hero">
+    <h1>Chess Endgame Courses</h1>
+    <p>Learn the endgames that win games. Then practise each one until it's automatic.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="filter" bind:this={menuEl}>
+      <button type="button" class="filter-btn" class:on={activeFilters > 0} aria-haspopup="true" aria-expanded={menuOpen} on:click={() => (menuOpen = !menuOpen)}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+        Filters{#if activeFilters > 0}<b class="count">{activeFilters}</b>{/if}
+      </button>
+      {#if menuOpen}
+        <div class="menu" role="group" aria-label="Filter courses">
+          <h4>Progress</h4>
+          {#each PROGRESS_OPTIONS as o}
+            <label class="opt"><input type="radio" name="progress" value={o.id} bind:group={progressFilter} /><span>{o.label}</span></label>
+          {/each}
+          <h4>Elo</h4>
+          {#each data.levels as lv (lv.id)}
+            <label class="opt"><input type="checkbox" value={lv.id} bind:group={levelFilter} /><span>{lv.label} Elo</span></label>
+          {/each}
+          <h4>Access</h4>
+          {#each ACCESS_OPTIONS as o}
+            <label class="opt"><input type="radio" name="access" value={o.id} bind:group={accessFilter} /><span>{o.label}</span></label>
+          {/each}
+          {#if activeFilters > 0}<button type="button" class="reset" on:click={() => { progressFilter = 'all'; accessFilter = 'all'; levelFilter = []; }}>Clear filters</button>{/if}
+        </div>
+      {/if}
+    </div>
+    <div class="pills">
+      <a class="total" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}>Not sure where to start? Find your level →</a>
+      <span class="total"><EmojiText text="📖" /> {totalLearned}/{totalExamples} lessons learned</span>
+      <span class="total"><EmojiText text="🎯" /> {totalMastered}/{totalMasteryPositions} mastered</span>
+    </div>
+  </div>
+  {#if resumeHref}<a class="continue" href={resumeHref} data-sveltekit-reload>Continue learning →</a>{/if}
+
+  {#each levels as lv (lv.id)}
+    <section class="level" id={`chapter-${lv.id}`}>
+      <h2 class="level-head" style={`--level: ${LEVEL_COLOUR[lv.id] ?? '#5ee36a'}`}><span>{lv.label} Elo</span> {lv.name}</h2>
+      <div class="grid">
+        {#each lv.courses as c (c.id)}
+          {@const x = st(c, stats, masteredBy)}
+          {@const b = badge(c, stats, masteredBy)}
+          <a class="card" href={courseHref(c, stats)} data-sveltekit-reload>
+            <div class="board"><MiniBoard fen={c.startFen} size={164} /></div>
+            <div class="info">
+              <div class="title-row">
+                <h3>{c.title}</h3>
+                {#if b}<span class={`sticker ${b.tone}`}>{#if b.lock}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>{:else if b.emoji}<EmojiText text={b.emoji} />{/if} {b.label}</span>{/if}
+              </div>
+              <p>{blurb(c.description)}</p>
+              <div class="foot">
+              <div class="meta">
+                <span>{total(c)} {total(c) === 1 ? 'position' : 'positions'}</span>
+                <span>{x.learned}/{total(c)} lessons learned{' · '}{x.mastered}/{c.masteryTotal} mastered</span>
+              </div>
+              <div class="bar" aria-hidden="true">
+                <i class="prac" style={`left:0;width:${(x.mastered / steps(c)) * 100}%`}></i>
+                <i class="learn" style={`left:${(x.mastered / steps(c)) * 100}%;width:${(x.learned / steps(c)) * 100}%`}></i>
+              </div>
+              <span class="cta">
+                {#if x.learnedLessons >= c.lessons.length && c.lessons.length > 0}{x.mastered < c.masteryTotal ? "Learned. Now practise it →" : 'Mastered →'}
+                {:else if x.learned > 0}Continue →
+                {:else if !c.free && !$isPremium}Preview the first lesson →
+                {:else}Start course →{/if}
+              </span>
+              </div>
+            </div>
+          </a>
+        {/each}
+      </div>
+    </section>
+  {:else}
+    <p class="empty">No courses match.</p>
+  {/each}
+
+  <Footer />
+</main>
+
+<style>
+  .home { max-width: 1240px; margin: 0 auto; padding: 28px 28px 72px; font-family: 'Inter', sans-serif; min-height: 100vh; }
+  .hero { text-align: center; margin: 8px 0 28px; }
+  h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: 0 0 10px; color: #fff; }
+  .hero p { margin: 0; color: #8d8a83; font-size: 1.08rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 26px; }
+  .filter { position: relative; }
+  .filter-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; color: #e7e4dd; font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; }
+  .filter-btn:hover, .filter-btn.on { border-color: #44cc44; }
+  .count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #44cc44; color: #07130a; font-size: 0.75rem; }
+  .menu { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: 240px; padding: 14px 16px 16px; border-radius: 14px; border: 1px solid #2e2e2b; background: #161615; box-shadow: 0 14px 40px rgba(0, 0, 0, .55); }
+  .menu h4 { margin: 12px 0 6px; font-size: 0.78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #77736c; }
+  .menu h4:first-child { margin-top: 0; }
+  .opt { display: flex; align-items: center; gap: 10px; padding: 6px 0; color: #d7d4cd; font-size: 0.92rem; cursor: pointer; }
+  .menu { max-height: min(80vh, 560px); overflow-y: auto; }
+  .opt input { accent-color: #44cc44; width: 16px; height: 16px; margin: 0; }
+  .reset { margin-top: 12px; padding: 0; border: 0; background: none; color: #7ee29a; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .total { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px; text-decoration: none; border-radius: 14px; background: #121211; border: 1px solid #272725; color: #e7e4dd; font-size: 0.92rem; font-weight: 600; }
+  .continue { display: inline-flex; align-items: center; height: 44px; margin: -10px 0 22px; padding: 0 18px; border-radius: 14px; background: #44cc44; color: #07130a; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
+  .foot { margin-top: auto; }
+  a.total:hover { border-color: #3a3a37; background: #181817; }
+  .sticker.grey { color: #9a968e; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { display: flex; gap: 16px; padding: 12px; border-radius: 20px; border: 1px solid #2e2e2b; background: linear-gradient(180deg, #1c1c1a, #161615); color: inherit; text-decoration: none; transition: border-color .18s, transform .18s, box-shadow .18s; }
+  .card:hover { border-color: #3b8f45; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+  .board { flex: none; width: 164px; height: 164px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+  .info { display: flex; flex-direction: column; min-width: 0; flex: 1; padding: 4px 4px 2px 0; }
+  .level { margin-bottom: 34px; }
+  .level-head { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1.05rem; font-weight: 700; color: #a9a59d; }
+  .level-head span { color: var(--level); font-weight: 800; letter-spacing: .02em; }
+  h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+  .info p { margin: 0; color: #a9a59d; font-size: 0.88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .meta { display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; color: #6c6962; font-size: 0.8rem; }
+  .bar .learn { background: #2f9e4f; }
+  .bar .prac { background: #8ff0a8; }
+  .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .sticker { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
+  .sticker svg { flex: none; }
+  .sticker.green { color: #7ee29a; }
+  .sticker.gold { color: #f8c24a; }
+  .sticker.orange { color: #ff9d5c; }
+  .bar { position: relative; height: 8px; border-radius: 4px; background: #2b2b28; margin: 6px 0 8px; overflow: hidden; }
+  .bar i { position: absolute; top: 0; height: 100%; }
+  .cta { display: block; margin-top: 6px; color: #e7e4dd; font-size: 0.88rem; font-weight: 700; }
+  .card:hover .cta { color: #7ee29a; }
+  .empty { grid-column: 1 / -1; text-align: center; color: #77736c; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) {
+    .card { flex-direction: column; }
+    .board { align-self: center; }
+    .pills { margin-left: 0; }
+  }
+</style>

@@ -10,6 +10,7 @@
 
   interface PublicCourseLesson extends CourseLevelListing {
     isFree: boolean;
+    hasPractice: boolean;
   }
 
   export let data: {
@@ -21,6 +22,7 @@
   };
 
   let completedLessonIds = new Set<string>();
+  let practisedLessonIds = new Set<string>();
 
   onMount(() => {
     completedLessonIds = new Set(
@@ -28,7 +30,16 @@
         .filter((lesson) => readLineProgress(data.course.id, lesson.id).learnCompletedAt)
         .map((lesson) => lesson.id),
     );
+    practisedLessonIds = new Set(
+      data.lessons
+        .filter((lesson) => lesson.hasPractice && readLineProgress(data.course.id, lesson.id).challengeCompletedAt)
+        .map((lesson) => lesson.id),
+    );
   });
+
+  $: practiceTotal = data.lessons.filter((l) => l.hasPractice).length;
+  $: nextLesson = data.lessons.find((l) => !completedLessonIds.has(l.id)) ?? data.lessons[0];
+  $: nextPractice = data.lessons.find((l) => l.hasPractice && completedLessonIds.has(l.id) && !practisedLessonIds.has(l.id));
 
   $: canonicalUrl = `${SITE_URL}/courses/${encodeURIComponent(data.course.id)}`;
   $: structuredData = JSON.stringify({
@@ -90,6 +101,19 @@
   </header>
 
   {#if data.course.available}
+    <section class="modes" aria-label="Your progress in this course">
+      <a class="mode learn" href={`/courses/${data.course.id}/${nextLesson.id}/learn`} data-sveltekit-reload>
+        <strong>Learn</strong>
+        <span>discover the technique</span>
+        <b>{completedLessonIds.size}/{data.lessons.length}<small>learned</small></b>
+      </a>
+      <a class="mode practice" class:idle={!nextPractice} href={nextPractice ? `/courses/${data.course.id}/${nextPractice.id}/practice` : '#syllabus-title'}>
+        <strong>Practice</strong>
+        <span>{nextPractice ? 'fight back against the engine' : 'learn a lesson to unlock'}</span>
+        <b>{practisedLessonIds.size}/{practiceTotal}<small>perfected</small></b>
+      </a>
+    </section>
+
     <section class="syllabus" aria-labelledby="syllabus-title">
       <div class="section-head">
         <div>
@@ -113,17 +137,15 @@
             </div>
             <span class="line-arrow" aria-hidden="true">›</span>
           </a>
+          {#if lesson.hasPractice}
+            <a class="practice-link" class:done={practisedLessonIds.has(lesson.id)} href={`/courses/${data.course.id}/${lesson.id}/practice`}>
+              {practisedLessonIds.has(lesson.id) ? 'Practised ✓' : 'Practice'}
+            </a>
+          {/if}
         {/each}
       </div>
     </section>
 
-    <aside class="practice-callout">
-      <div>
-        <h2>Keep it sharp in the Arcade</h2>
-        <p>Play quick endgame games against Maia, a human-like chess AI, to test calculation, conversion and defence in fresh positions.</p>
-      </div>
-      <a href="/arcade">Play the Arcade →</a>
-    </aside>
   {:else}
     <section class="planned-syllabus" aria-labelledby="planned-syllabus-title">
       <span class="planned-badge">Coming soon</span>
@@ -165,10 +187,17 @@
   .line-info p { margin: 6px 0 0; color: #aeaba2; font-size: 0.92rem; line-height: 1.55; }
   .completion-tick { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: #06140a; background: #43c76a; font-size: 0.78rem; font-weight: 1000; }
   .line-arrow { color: #6f6c66; font-size: 1.8rem; }
-  .practice-callout { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 34px; padding: 24px; border: 1px solid #263824; border-radius: 16px; background: #11170d; }
-  .practice-callout h2 { margin: 0 0 7px; color: #e7e4dd; font-size: 1.1rem; }
-  .practice-callout p { max-width: 58ch; margin: 0; color: #99958d; font-size: 0.88rem; line-height: 1.55; }
-  .practice-callout a { flex-shrink: 0; color: #62db84; font-weight: 800; text-decoration: none; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 30px; }
+  .mode { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 16px 18px; border-radius: 14px; text-decoration: none; border: 1px solid #263824; background: #11170d; color: #e7e4dd; }
+  .mode.learn { background: #163a22; border-color: #2f8f4e; }
+  .mode.idle { opacity: 0.6; }
+  .mode strong { font-size: 1.1rem; }
+  .mode span { grid-column: 1; color: #99958d; font-size: 0.8rem; }
+  .mode b { grid-column: 2; grid-row: 1 / 3; text-align: right; font-size: 1.5rem; color: #7ee29a; }
+  .mode small { display: block; font-size: 0.7rem; font-weight: 500; color: #99958d; }
+  .practice-link { display: inline-block; margin: 6px 0 0 8px; padding: 5px 12px; border-radius: 999px; border: 1px solid #2f8f4e; color: #62db84; font-size: 0.8rem; font-weight: 700; text-decoration: none; }
+  .practice-link.done { background: #163a22; }
+  @media (max-width: 560px) { .modes { grid-template-columns: 1fr; } }
   .planned-syllabus { max-width: 720px; padding: 24px; border-radius: 16px; border: 1px solid #2b2925; background: linear-gradient(158deg, #1d1c19, #151310); }
   .planned-badge { display: inline-flex; margin-bottom: 14px; padding: 6px 11px; border-radius: 999px; background: #17351f; color: #72e294; font-size: 0.75rem; font-weight: 800; }
   .planned-syllabus h2 { margin: 0 0 16px; color: #f2f0ec; font-size: 1.15rem; }
@@ -181,6 +210,5 @@
     .line-row { gap: 12px; padding: 14px; }
     .line-board { display: none; }
     .lesson-number { width: 25px; height: 25px; }
-    .practice-callout { align-items: flex-start; flex-direction: column; }
-  }
+    }
 </style>

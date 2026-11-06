@@ -5,14 +5,7 @@
 
 <!-- Decorative illustrations: the adjacent card title supplies the name. -->
 <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  {#if game === 'daily'}
-    <rect x="8" y="13" width="39" height="41" rx="7" fill="#EDE5FF" stroke="#7461AF" stroke-width="2" />
-    <path d="M8 23h39v-3a7 7 0 0 0-7-7H15a7 7 0 0 0-7 7z" fill="#A78BFA" />
-    <path d="M18 9v9M37 9v9" stroke="#6C559D" stroke-width="3" stroke-linecap="round" />
-    <path d="m27 27 2.5 5 5.5.8-4 3.9 1 5.5-5-2.6-5 2.6 1-5.5-4-3.9 5.5-.8z" fill="#A78BFA" />
-    <circle cx="46" cy="46" r="12" fill="#F7F2E6" stroke="#665880" stroke-width="2" />
-    <circle cx="46" cy="42" r="3" fill="#BCA7F3" /><path d="M42 50c0-2 1-4 4-4s4 2 4 4z" fill="#BCA7F3" />
-  {:else if game === 'safe-or-blunder'}
+  {#if game === 'safe-or-blunder'}
     <path d="M12 48h40M32 12v36M17 18h30M17 18l-8 17h16zm30 0-8 17h16z" stroke="#D19A2E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
     <path d="M9 35h16c-1 5-4 7-8 7s-7-2-8-7ZM39 35h16c-1 5-4 7-8 7s-7-2-8-7Z" fill="#F9C452" stroke="#AE7822" stroke-width="2" />
     <circle cx="32" cy="12" r="6" fill="#FFF0C4" stroke="#C99435" stroke-width="2" />

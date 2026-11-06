@@ -79,7 +79,7 @@
 
   function exploreFreeModes() {
     dismissPaywall();
-    goto('/arcade');
+    goto('/');
   }
 
   // The lesson list is the homepage; free lessons are marked there.

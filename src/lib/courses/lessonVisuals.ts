@@ -422,7 +422,16 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, _
   // were only mentioned in passing ("Kf2 lets the king reach d3"), which
   // showed nothing and cluttered the board. Only teaching zones and authored
   // highlights are drawn.
-  return { ...teaching, arrows };
+  return { ...teaching, arrows, squares: highlightsSquares(courseId, line) ? teaching.squares : [] };
+}
+
+/**
+ * Highlighted squares are kept for the Rule of the Square, where the shaded
+ * box is the lesson. Other lessons used them loosely, so they are off; their
+ * arrows still show.
+ */
+function highlightsSquares(courseId: string, line: Line): boolean {
+  return courseId === 'pawn-endgame-fundamentals' && (line.sequenceId ?? line.id).startsWith('rule-of-the-square');
 }
 
 /**

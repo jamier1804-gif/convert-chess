@@ -12,6 +12,7 @@ const LEGACY_GUEST_PROGRESS_KEYS = [
   'cc-journey-focus',
   'cc-endgame-estimate-history',
   'cc-tier-celebrated',
+  'cc-course-games',
 ];
 
 export function progressPersistenceEnabled(): boolean {

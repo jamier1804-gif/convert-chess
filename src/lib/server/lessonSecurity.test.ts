@@ -88,7 +88,7 @@ describe('protected lesson payload boundaries', () => {
   });
 
   it('returns only the requested lesson rather than its whole paid course', async () => {
-    const requested = 'distant-opposition-1';
+    const requested = 'pawn-breakthroughs';
     const course = await protectedLessonCourse('pawn-endgame-fundamentals', requested);
 
     expect(course).not.toBeNull();

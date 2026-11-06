@@ -13,6 +13,12 @@
   import GameIntro from '$lib/components/GameIntro.svelte';
   import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
+  import { skillById } from '$lib/levels';
+  import { isFreeSkill } from '$lib/courses/entitlements';
+  import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
+  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { sobLevelBand } from '$lib/arcade/sobScoring';
   import GameResult from '$lib/components/GameResult.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
@@ -83,6 +89,18 @@
   }
 
   let drills: SobRow[] = [];
+  // A course run (?course=<skill id>) plays only that course's drills
+  // (static/pools/course-sob-pool.json) and stays out of the leaderboard and ladder.
+  let courseRunId: string | null = null;
+  // A course run plays the course's whole set: every drill not yet solved. A
+  // missed drill is queued again at the end, so it comes round until solved.
+  // Each solve is saved as it happens.
+  let courseTotal = 0;
+  let courseSolvedIds = new Set<string>();
+  let courseBack = '/';
+  let courseComplete = false;
+  $: courseSolvedCount = courseSolvedIds.size;
+  $: courseRunName = courseRunId ? skillById(courseRunId)?.skill.name ?? null : null;
   let currentIndex = 0;
   let loading = true;
   let loadError = '';
@@ -137,6 +155,25 @@
     attraction: 'Attraction', sacrifice: 'Sacrifice', intermezzo: 'In-between move',
     overloading: 'Overloading', removeTheDefender: 'Remove the defender',
     defensiveMove: 'Defensive move', quietMove: 'Quiet move',
+    // Course drills are tagged with their course theme.
+    'queen-mate': 'Queen mate',
+    'rook-mate': 'Rook mate',
+    'square': 'Rule of the square',
+    'opposition': 'Opposition',
+    'passed-pawn': 'Passed pawn',
+    'pawn-race': 'Pawn race',
+    'kp-draw': 'King and pawn',
+    'king-manoeuvre': 'King manoeuvre',
+    'pawn-majority': 'Pawn majority',
+    'queen-vs-pawn': 'Queen vs pawn',
+    'lucena': 'Lucena',
+    'philidor': 'Philidor',
+    'corresponding-squares': 'Corresponding squares',
+    'queen-vs-pawn-draw': 'Queen vs pawn',
+    'bn-mate': 'Bishop and knight mate',
+    'queen-vs-rook': 'Queen vs rook',
+    'vancura': 'Vančura',
+    'ladder-mate': 'Ladder mate',
   };
   const patternLabel = (tag: string, isSafe: boolean) =>
     isSafe ? 'Safe move' : (PATTERN_LABEL[tag] ?? 'Tactic');
@@ -162,6 +199,25 @@
     removeTheDefender: 'You missed removing the defender.',
     defensiveMove: 'There was a defensive resource.',
     quietMove: 'You missed a quiet move.',
+    // Course drills: the call was about the result, not a tactic.
+    'queen-mate': 'That move threw the result away.',
+    'rook-mate': 'That move threw the result away.',
+    'square': 'That move threw the result away.',
+    'opposition': 'That move threw the result away.',
+    'passed-pawn': 'That move threw the result away.',
+    'pawn-race': 'That move threw the result away.',
+    'kp-draw': 'That move threw the result away.',
+    'king-manoeuvre': 'That move threw the result away.',
+    'pawn-majority': 'That move threw the result away.',
+    'queen-vs-pawn': 'That move threw the result away.',
+    'lucena': 'That move threw the result away.',
+    'philidor': 'That move threw the result away.',
+    'corresponding-squares': 'That move threw the result away.',
+    'queen-vs-pawn-draw': 'That move threw the result away.',
+    'bn-mate': 'That move threw the result away.',
+    'queen-vs-rook': 'That move threw the result away.',
+    'vancura': 'That move threw the result away.',
+    'ladder-mate': 'That move threw the result away.',
   };
   function reviewMessage(e: RunEntry): string {
     if (e.isSafe) return e.outcome === 'correct' ? 'Correctly called safe.' : 'This move was actually safe.';
@@ -348,6 +404,29 @@
       return;
     }
 
+    const wantedCourse = courseFromSearch(new URLSearchParams(location.search));
+    const theme = courseTheme(wantedCourse);
+    courseRunId = null;
+    if (theme) {
+      const all = await fetch('/pools/course-sob-pool.json')
+        .then((r) => (r.ok ? r.json() : null)).catch(() => null) as (SobRow & { theme: string })[] | null;
+      const scoped = (all ?? []).filter((row) => row.theme === theme);
+      if (scoped.length >= MIN_COURSE_POSITIONS) {
+        courseRunId = wantedCourse;
+        const already = courseGameSolvedIds('safe-or-blunder', wantedCourse!);
+        courseSolvedIds = new Set(scoped.filter((row) => already.has(String(row.id))).map((row) => String(row.id)));
+        courseTotal = scoped.length;
+        courseBack = courseBackHref(new URLSearchParams(location.search));
+        courseComplete = false;
+        drills = unsolvedQueue(scoped, courseSolvedIds);
+        currentIndex = 0;
+        loading = false;
+        if (!drills.length) { courseComplete = true; return; }
+        showDrill(0);
+        return;
+      }
+    }
+
     ladderLevel = await runLadderLevel('safe-or-blunder', new URLSearchParams(location.search));
     const band = sobLevelBand(ladderLevel);
     // Fetch rows and exact counts together. A saved count lets later visits
@@ -531,6 +610,11 @@
   // Call accuracy is recorded separately and never awards score by itself.
   function scoreSolve() {
     if (!drill) return;
+    // A fully solved drill on a course run counts towards the course's tile.
+    if (courseRunId) {
+      recordCourseGameSolve('safe-or-blunder', courseRunId, drill.id);
+      courseSolvedIds = new Set([...courseSolvedIds, String(drill.id)]);
+    }
     const award = sobOutcomeReward('correct', streak, timeLeft, drill.difficulty, !drill.is_safe);
     correctCount++;
     streak = award.nextStreak;
@@ -717,6 +801,8 @@
 
   function logRun(outcome: RunOutcome) {
     if (!drill) return;
+    // A missed drill goes back to the end of the course's queue.
+    if (courseRunId && outcome !== 'correct') drills = [...drills, drill];
     runLog = [...runLog, {
       san: drill.proposed_move_san,
       isSafe: drill.is_safe,
@@ -858,6 +944,12 @@
 
   function nextDrill() {
     clearAutoAdvance();
+    if (courseRunId) {
+      if (currentIndex + 1 >= drills.length) { finishCourseSet(); return; }
+      currentIndex++;
+      showDrill(currentIndex);
+      return;
+    }
     if (shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount })) { endRun(); return; }
     if (currentIndex + 1 >= drills.length) {
       loadDrills();
@@ -882,7 +974,8 @@
     const access = await requestArcadeRun(
       'safe-or-blunder',
       { onboarding: isOnboarding },
-      { free: isOnboarding, chargeOnPlay: true },
+      // A free course's drills have no daily limit (the course is free in full).
+      { free: isOnboarding || (!!courseRunId && isFreeSkill(courseRunId)), chargeOnPlay: true },
     );
     sobSessionToken = access.token;
     return !access.allowed;
@@ -907,6 +1000,14 @@
     } catch { /* leaderboard submission must never break the game */ }
   }
 
+  /** Every drill of the course is solved. */
+  function finishCourseSet() {
+    stopTimer();
+    clearAutoAdvance();
+    track('course_game_completed', { mode: 'safe-or-blunder', skill: courseRunId, total: courseTotal });
+    courseComplete = true;
+  }
+
   function endRun() {
     stopTimer();
     clearAutoAdvance();
@@ -917,7 +1018,7 @@
       try { localStorage.setItem(SOB_ONBOARDING_STORAGE_KEY, '1'); } catch { /* storage unavailable */ }
       countStep('checkup_completed');
     }
-    if (!isOnboarding) {
+    if (!isOnboarding && !courseRunId) {
       const prevBest = bestRunScore;
       isNewBest = runScore > prevBest && runScore > 0;
       if (runScore > bestRunScore) {
@@ -955,6 +1056,8 @@
     startingRun = true;
     const drillsReady = prefetchedDrills ?? loadDrills();
     prefetchedDrills = null;
+    // A course run's drills say whether it is a free course, so wait for them first.
+    if (courseFromSearch(new URLSearchParams(location.search))) await drillsReady;
     const [blocked] = await Promise.all([fetchLeaderboardSession(), drillsReady]);
     startingRun = false;
     if (blocked) return false;
@@ -1075,7 +1178,9 @@
     />
   {/if}
 
-  {#if runOver && !reviewing}
+  {#if courseComplete}
+    <CourseGameComplete game="Safe or Blunder" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#5ee36a" />
+  {:else if runOver && !reviewing}
     <GameResult
       game={sobGame}
       ladder={isOnboarding ? null : ladderVerdict}
@@ -1196,9 +1301,9 @@
     >
       <div class="panel-top">
         <!-- Just where you are: the level, and the position. -->
-        <span class="header-label">{!isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
-        {#if started && !runOver && !reviewing}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
-        {#if started && !runOver && !loading && !loadError}
+        <span class="header-label">{courseRunName && started ? courseRunName : !isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
+        {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{:else if started && !runOver && !reviewing}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
+        {#if started && !runOver && !loading && !loadError && !courseRunId}
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
       </div>
@@ -1345,7 +1450,7 @@
             </div>
           {/if}
           <button class="btn-next" on:click={nextDrill}>
-            {shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
+            {courseRunId ? (currentIndex + 1 >= drills.length ? 'Finish' : 'Next position') : shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         {/if}
@@ -2011,4 +2116,6 @@
   @media (max-width: 640px) {
     .page-container { min-height: calc(100dvh - 48px); }
   }
+  .course-exit { margin-left: 10px; color: #8f8b84; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .course-exit:hover { color: #fff; }
 </style>

@@ -4,10 +4,12 @@
 // (content/practice/exam-*.json), which are already tablebase-verified
 // wins graded by Elo level — the same bank the adaptive rating test uses.
 //
-// Only White-to-move wins: Convert It plays the player as White, and its
-// grading counts a round as converted at checkmate, so drawn targets don't
-// fit. Bishop-and-knight mate is left out: at 30+ moves it doesn't fit a
-// timed round.
+// Only wins where the learner is to move: Convert It plays the player as
+// White, and its grading counts a round as converted at checkmate, so drawn
+// targets don't fit. A win for Black to move is the same position with the
+// colours swapped (board turned upside down), so those are included
+// flipped: it roughly doubles what each course has. Bishop-and-knight mate
+// is left out: at 30+ moves it doesn't fit a timed round.
 //
 // Usage: node scripts/build-convert-it-levels.mjs
 
@@ -36,6 +38,15 @@ const THEMES = {
   'queen-vs-rook': { type: 'queen-vs-rook', secs: 170 },
 };
 
+/** The same position with the colours swapped: Black's win becomes White's. */
+function flipColours(fen) {
+  const [board, turn] = fen.split(' ');
+  const flipped = board.split('/').reverse()
+    .map((rank) => [...rank].map((c) => (c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase())).join(''))
+    .join('/');
+  return `${flipped} ${turn === 'w' ? 'b' : 'w'} - - 0 1`;
+}
+
 const out = [];
 const skipped = {};
 for (const level of LEVELS) {
@@ -44,24 +55,28 @@ for (const level of LEVELS) {
     const theme = THEMES[p.theme];
     const why = !theme ? `theme ${p.theme}`
       : p.expectedResult !== 'win' ? 'not a win'
-      : p.sideToPlay !== 'white' || p.sideToMove !== 'white' ? 'not white to move'
+      : p.sideToPlay !== p.sideToMove ? 'learner not to move'
       : null;
     if (why) { skipped[why] = (skipped[why] ?? 0) + 1; continue; }
+    const flipped = p.sideToPlay === 'black';
+    const fen = flipped ? flipColours(p.fen) : p.fen;
     let chess;
-    try { chess = new Chess(p.fen); } catch { skipped['illegal fen'] = (skipped['illegal fen'] ?? 0) + 1; continue; }
+    try { chess = new Chess(fen); } catch { skipped['illegal fen'] = (skipped['illegal fen'] ?? 0) + 1; continue; }
     if (chess.isGameOver()) { skipped['already over'] = (skipped['already over'] ?? 0) + 1; continue; }
     out.push({
-      id: `lvl-${p.id}`,
+      id: flipped ? `lvl-${p.id}-f` : `lvl-${p.id}`,
       type: theme.type,
+      // The exact course theme (several themes share a type): course runs match on this.
+      theme: p.theme,
       level,
-      fen: p.fen,
+      fen,
       preFen: null,
       // Same tablebase sentinel evalPosition reports for a White-to-move win.
       startCp: 100000 - (p.dtz ?? 0) * 10,
       difficulty: 0.5,
       timeLimitSecs: theme.secs,
       moveCap: 60,
-      source: `exam-${level}:${p.theme}`,
+      source: `exam-${level}:${p.theme}${flipped ? ':flipped' : ''}`,
     });
   }
 }

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { LEADERBOARD_ENABLED } from '$lib/features';
   import { GUARANTEE_DAYS, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { onMount } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
@@ -104,7 +105,9 @@
     if ($authPromptReason === 'premium-trial') {
       return 'Choose Google or email, then we’ll return you here and continue securely to checkout.';
     }
-    return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
+    return LEADERBOARD_ENABLED
+      ? 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.'
+      : 'Sync your training across devices and keep your history.';
   };
 
   const googleLabel = () => {
@@ -267,7 +270,7 @@
       </button>
       <p class="legal-note">
         By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the
-        <a href="/privacy">Privacy Policy</a>. Leaderboard sharing is private by default.
+        <a href="/privacy">Privacy Policy</a>.{#if LEADERBOARD_ENABLED} Leaderboard sharing is private by default.{/if}
         We'll send a welcome email, one practice reminder and, after a rating test, a reminder to retest; unsubscribe anytime.
       </p>
     {/if}

@@ -5,6 +5,15 @@ import { mergeProgress, mergeModeHistory, mergeCourseResume, mergeEvidence, merg
 // device that already has local progress, it must UNION local with the server
 // blob (never lose progress from either side).
 describe('mergeProgress — cross-device union', () => {
+  it('unions the course games each device has solved, per game and course', () => {
+    const laptop = { courseGames: { 'convert-it:opposition': ['lvl-a', 'lvl-b'], 'hold-the-draw:square': ['h-1'] } };
+    const phone = { courseGames: { 'convert-it:opposition': ['lvl-b', 'lvl-c'], 'safe-or-blunder:opposition': ['9000001'] } };
+    const m = mergeProgress(laptop, phone);
+    expect([...m.courseGames['convert-it:opposition']].sort()).toEqual(['lvl-a', 'lvl-b', 'lvl-c']);
+    expect(m.courseGames['hold-the-draw:square']).toEqual(['h-1']);
+    expect(m.courseGames['safe-or-blunder:opposition']).toEqual(['9000001']);
+  });
+
   it('unions login-date lists (no loss, no dupes)', () => {
     const local = { loginDates: ['2026-06-01', '2026-06-02'] };
     const server = { loginDates: ['2026-06-02', '2026-06-03'] };

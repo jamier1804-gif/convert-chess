@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/stores';
   import { authModalRequested } from '$lib/stores/auth';
-  import { isJourneyPath, isLeaderboardPath, isPracticePath, isProfilePath, showsTabBar } from '$lib/navSections';
+  import { isJourneyPath, isLeaderboardPath, isProfilePath, showsTabBar } from '$lib/navSections';
 
   $: path = $page.url.pathname;
   $: visible = showsTabBar(path);
@@ -11,7 +11,6 @@
   $: if (!$authModalRequested) hidden = false;
   $: tabs = [
     { href: '/', label: 'Courses', active: isJourneyPath(path), icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
-    { href: '/arcade', label: 'Arcade', active: isPracticePath(path), icon: '<polygon points="13 2 3 14 11 14 9 22 21 10 13 10 13 2"/>' },
     { href: '/profile', label: 'Profile', active: isProfilePath(path), icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
   ];
 
@@ -46,7 +45,7 @@
   @media (max-width: 640px) {
     .spacer { display: block; height: calc(64px + env(safe-area-inset-bottom)); }
     .tabbar {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(3, 1fr);
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: repeat(2, 1fr);
       padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); border-top: 1px solid #24221e;
       background: rgba(18, 17, 14, .96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       transition: transform .2s ease;

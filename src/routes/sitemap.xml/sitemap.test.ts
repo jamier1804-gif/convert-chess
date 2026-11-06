@@ -15,8 +15,8 @@ describe('sitemap', () => {
     expect(new Set(courseUrls).size).toBe(6);
     expect(xml).toContain('/courses/rook-endgames/rook-lucena-1/learn');
     expect(xml).not.toContain('/api/');
-    // Lesson drill pages stay out of the index; the Arcade hub itself is listed.
-    expect(xml).toContain('<loc>https://convertchess.com/arcade</loc>');
+    // Lesson drill pages stay out of the index, and so does the retired Arcade hub.
+    expect(xml).not.toContain('<loc>https://convertchess.com/arcade</loc>');
     expect(xml).not.toContain('<loc>https://convertchess.com/practice</loc>');
     expect(xml).not.toMatch(/\/courses\/[^<]+\/practice<\/loc>/);
   });

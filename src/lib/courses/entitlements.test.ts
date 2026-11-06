@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { freeLessonKeys, freeLessonsInOrder, isFreeLesson, remainingFreeLessons } from './entitlements';
+import { LEVELS } from '../levels';
+import { freeLessonKeys, freeLessonsInOrder, isFreeLesson, isFreeSkill, remainingFreeLessons } from './entitlements';
 import type { TracksFile } from './types';
 
 const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8')) as TracksFile;
@@ -8,30 +9,29 @@ const tracks = JSON.parse(readFileSync('static/lesson-catalog.json', 'utf8')) as
 describe('lesson entitlements', () => {
   const free = freeLessonKeys(tracks);
 
-  it('makes short lessons and selected full lessons free and leaves other longer lessons as previews', () => {
-    const fullFree = (courseId: string, id: string, examples: number) => examples <= 2 || (courseId === 'pawn-endgame-fundamentals' && ['rule-of-the-square-box', 'promoting-passed-pawn-1', 'pawn-race-1'].includes(id)) || (courseId === 'rook-endgames' && id === 'rook-lucena-1');
-    const published = tracks.tracks.flatMap((track) =>
-      track.courses.filter((course) => course.available).flatMap((course) =>
-        (course.levels ?? []).map((lesson) => ({ courseId: course.id, lesson })),
-      ),
-    );
-    expect(free.size).toBe(published.filter(({ courseId, lesson }) => fullFree(courseId, lesson.id, lesson.examples)).length);
-    for (const { courseId, lesson } of published) {
-      expect(isFreeLesson(free, courseId, lesson.id), `${courseId}:${lesson.id}`).toBe(fullFree(courseId, lesson.id, lesson.examples));
+  it('makes a course free in full or Premium in full, never half and half', () => {
+    for (const level of LEVELS) {
+      for (const skill of level.skills) {
+        const flags = skill.lessons.map((ref) => isFreeLesson(free, ref.courseId, ref.lessonId));
+        expect(new Set(flags).size, skill.id).toBe(1);
+        expect(flags[0], skill.id).toBe(isFreeSkill(skill.id));
+      }
     }
   });
 
-  it('opens the complete advertised Lucena and Opposition lessons', () => {
+  it('opens every lesson of the free courses, including the longer ones', () => {
     expect(isFreeLesson(free, 'rook-endgames', 'rook-lucena-1')).toBe(true);
     expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'opposition-white-to-move')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'distant-opposition-1')).toBe(false);
-    expect(isFreeLesson(free, 'rook-endgames', 'rook-philidor-1')).toBe(false);
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'distant-opposition-1')).toBe(true);
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'promoting-passed-pawn-1')).toBe(true);
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'creating-passed-pawn-1')).toBe(true);
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'pawn-race-1')).toBe(true);
   });
 
-  it('opens complete beginner lessons on promotion and pawn races', () => {
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'promoting-passed-pawn-1')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'pawn-race-1')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'creating-passed-pawn-1')).toBe(false);
+  it('keeps every other course behind Premium', () => {
+    expect(isFreeLesson(free, 'rook-endgames', 'rook-philidor-1')).toBe(false);
+    expect(isFreeLesson(free, 'advanced-pawn-endgames', 'king-sixth-1')).toBe(false);
+    expect(isFreeLesson(free, 'expert-endgames', 'qvr-1')).toBe(false);
   });
 
   it('keeps the four single-example checkmate lessons fully free', () => {

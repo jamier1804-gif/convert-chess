@@ -1,10 +1,11 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/stores';
-  import { isJourneyPath, isLeaderboardPath, isPracticePath, showsTabBar } from '$lib/navSections';
+  import { isJourneyPath, isLeaderboardPath, showsTabBar } from '$lib/navSections';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { isPremium, tierState } from '$lib/stores/tier';
   import { countStep } from '$lib/funnelCount';
+  import { LEADERBOARD_ENABLED } from '$lib/features';
 
   // backHref: show a back/nav link on the right (or left when centerBrand)
   export let backHref: string | null = null;
@@ -29,7 +30,6 @@
   $: tabBarShown = showsTabBar($page.url.pathname);
   $: showCompactMobile = !!(mobileTitle && mobileBackHref);
   $: onJourney = isJourneyPath($page.url.pathname);
-  $: onPractice = isPracticePath($page.url.pathname);
   $: onLeaderboard = isLeaderboardPath($page.url.pathname);
   $: onPricing = $page.url.pathname === '/pricing';
   $: showTrial = $currentUser === null || (!!$currentUser && $tierState.loaded && !$isPremium);
@@ -85,14 +85,24 @@
       </a>
     {:else if showStreakAndProfile}
       {#if !inGame}
-        <a href="/" class="nav-link nav-section-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined}>Courses</a>
-        <a href="/arcade" class="nav-link nav-section-link" class:active={onPractice} aria-current={onPractice ? 'page' : undefined}>Arcade</a>
+        <a href="/" class="nav-icon nav-section-link" class:active={onJourney} aria-current={onJourney ? 'page' : undefined} title="Courses" aria-label="Courses">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5V20"/></svg>
+        </a>
+        {#if LEADERBOARD_ENABLED}
+          <a href="/leaderboard" class="nav-icon nav-section-link" class:active={onLeaderboard} aria-current={onLeaderboard ? 'page' : undefined} title="Leaderboard" aria-label="Leaderboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 13v4M8.5 20h7M10 17h4l.5 3h-5l.5-3Z"/></svg>
+          </a>
+        {/if}
         {#if $currentUser}
-          <a href="/profile" class="nav-link nav-account-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined}>Profile</a>
+          <a href="/profile" class="nav-icon nav-account-link" class:active={$page.url.pathname.startsWith('/profile')} aria-current={$page.url.pathname.startsWith('/profile') ? 'page' : undefined} title="Profile" aria-label="Profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </a>
         {:else if $currentUser === null}
           <!-- $currentUser is undefined (not null) until auth resolves: a
                signed-in Premium visitor must not flash "Sign in" first. -->
-          <button type="button" class="nav-link nav-button nav-account-link" class:mobile-hide={!onPricing} on:click={signIn}>Sign in</button>
+          <button type="button" class="nav-icon nav-account-link" class:mobile-hide={!onPricing} on:click={signIn} title="Sign in" aria-label="Sign in">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
         {/if}
         <!-- Let visitors see the offer before asking them to create an account. -->
         {#if showTrial && !onPricing}
@@ -131,8 +141,8 @@
     width: 100%;
     padding: 0 32px;
     height: 58px;
-    background: #161512;
-    border-bottom: 1px solid #2a2a2a;
+    /* No bar of its own: the nav sits on the page background. */
+    background: transparent;
     flex-shrink: 0;
     /* Pinned, not inherited: many pages wrap the nav in an Inter container,
        which changed the wordmark from page to page. This is the homepage's. */
@@ -145,6 +155,10 @@
     position: sticky;
     top: 0;
     z-index: 10;
+    /* Transparent at rest, but content must not show through while scrolling. */
+    background: rgba(10, 10, 9, .82);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
   }
 
   .nav-left,
@@ -207,20 +221,12 @@
   }
   .back-btn:hover { color: #fff; border-color: #444; background: #222; }
 
-  /* Text nav links (Arcade / Learn) */
-  .nav-link {
-    position: relative;
-    color: #aaa;
-    font-size: 0.9rem;
-    font-weight: 700;
-    text-decoration: none;
-    padding: 6px 4px;
-    transition: color 0.2s;
-  }
-  .nav-link:hover { color: #fff; }
-  .nav-button { border: 0; background: transparent; font-family: inherit; cursor: pointer; }
-  .nav-link.active { color: #f2f0ec; }
-  .nav-link.active::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: -3px; height: 2px; border-radius: 999px; background: #44cc44; box-shadow: 0 0 8px rgba(68, 204, 68, .7); }
+  /* Icon links (Courses / Arcade / Leaderboard / Profile) */
+  .nav-icon { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #a9a59d; cursor: pointer; text-decoration: none; transition: color .15s, background .15s; }
+  .nav-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .nav-icon:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+  .nav-icon.active { color: #7ee29a; background: rgba(68, 204, 68, .12); }
+  .nav-icon:focus-visible { outline: 2px solid #44cc44; outline-offset: 2px; }
   .nav-cta { display:inline-flex;align-items:center;justify-content:center;padding:8px 13px;border:0;border-radius:9px;background:#62db84;color:#07150a;font-family:inherit;font-size:.78rem;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #28753c;cursor:pointer;transition:background .15s,transform .15s; }
   .nav-cta:hover { background:#79e497;transform:translateY(-1px); }
   /* Profile button */
@@ -270,10 +276,10 @@
     .brand-text { font-size: 1.3rem; }
     .logo-frame { width: 32px; height: 32px; }
     .profile-btn { width: 38px; height: 38px; }
-    .nav-right { gap: 8px; }
+    .nav-right { gap: 4px; }
     .brand-link { gap: 8px; }
     .navbar.navbar-has-compact { display: none; }
-    .navbar-tabbar .nav-link { display: none; }
+    .navbar-tabbar .nav-icon { display: none; }
     .navbar-compact-mobile { display: flex; }
     /* The bottom tab bar owns section navigation on phones. Keep this row to
        the brand and one account/conversion action. */
@@ -281,7 +287,7 @@
     .navbar-links .mobile-hide { display: none; }
     .navbar-links .nav-left { flex-shrink: 1; }
     .navbar-links .nav-right { flex: 0 0 auto; overflow: visible; margin-left: 8px; }
-    .navbar-links .nav-account-link { flex-shrink: 0; font-size: .82rem; padding: 8px 6px; }
+    .navbar-links .nav-account-link { flex-shrink: 0; }
     .navbar-links .nav-cta { flex-shrink:0;padding:7px 10px;font-size:.72rem; }
   }
   @media (max-width: 400px) {

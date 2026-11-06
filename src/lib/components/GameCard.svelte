@@ -32,10 +32,6 @@
       showFeaturePaywall('arcade_ladder');
       return;
     }
-    if (game.key === 'daily') {
-      track('daily_card_clicked', { from: 'arcade' });
-      return;
-    }
     track('mode_card_clicked', {
       game_key: game.key,
       game_type: game.gameType,

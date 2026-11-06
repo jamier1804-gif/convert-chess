@@ -65,11 +65,6 @@ export const FUNNEL_STEPS = [
   'report_viewed',
   'report_premium_clicked',
   'report_signup_clicked',
-  // The Daily Endgame (see $lib/dailyEndgame.ts).
-  'daily_viewed',
-  'daily_started',
-  'daily_finished',
-  'daily_shared',
   // Why a subscriber cancelled (see $lib/cancelReasons.ts).
   'cancel_survey_shown',
   'cancel_survey_kept',

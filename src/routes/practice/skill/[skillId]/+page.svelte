@@ -21,6 +21,7 @@
   import { promptSignup } from '$lib/signupPrompt';
   import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
   import { markLearnComplete } from '$lib/courses/progress';
+  import { celebrateLessonComplete } from '$lib/confetti';
   import { learnedLessonFromUrl, withoutLearnedParam } from '$lib/courses/learnedReturn';
 
   export let data: {
@@ -60,6 +61,11 @@
   let perfected = 0;
   let setSize = 0;
   let reviewing = false; // every position already perfected: the run is a review
+  // This run perfected the last position of the set: the course is complete.
+  // (A replay of an already-mastered set is a review, not a finish.)
+  $: justMastered = phase === 'summary' && setSize > 0 && !reviewing && perfected >= setSize;
+  let celebrated = false;
+  $: if (justMastered && !celebrated) { celebrated = true; celebrateLessonComplete(); }
   $: counter = setSize ? `${Math.min(perfected, setSize)}/${setSize} perfected` : null;
 
   function onGraded(event: CustomEvent<{ index: number; result: ExamPositionResult }>) {
@@ -205,7 +211,11 @@
           <p>We couldn’t reach the server. Nothing was lost; try again in a minute.</p>
           <a class="primary link" href={journeyHref}>Back to the journey</a>
         {:else if phase === 'summary'}
-          {#if setSize}
+          {#if justMastered}
+            <span class="eyebrow">Course complete</span>
+            <h1 bind:this={heading} tabindex="-1">Congratulations, {data.skill.name} is mastered!</h1>
+            <p>You perfected all {setSize} positions. That's the technique learned and proven, not just seen once.</p>
+          {:else if setSize}
             <h1 bind:this={heading} tabindex="-1">{Math.min(perfected, setSize)}/{setSize} perfected</h1>
             <p>{perfected >= setSize ? `Every position perfected: ${data.skill.name} is mastered.` : 'Any you missed come back in your next run.'}</p>
             {#if perfected < setSize}
@@ -229,7 +239,10 @@
           {/if}
           <!-- One concrete next skill. The Elo change above is observed from
                this test; we do not present the model's next increment as a promise. -->
-          {#if setSize && perfected < setSize}
+          {#if justMastered}
+            <!-- The way on once a course is mastered: another lesson. -->
+            <a class="primary link" href={next && (next.free || $isPremium) ? next.href : '/'} on:click={() => track('course_complete_next_clicked', { skill: data.skill.id, next: next?.skillId ?? null })}>{next && (next.free || $isPremium) ? `Learn another lesson: ${next.name}` : 'Learn another lesson'} →</a>
+          {:else if setSize && perfected < setSize}
             <!-- The next run comes first; another skill can wait. -->
           {:else if next && (next.free || $isPremium)}
             <a class="primary link" href={next.href} on:click={() => track('next_gain_clicked', { skill: next?.skillId, gain: next?.gain, premium: false })}>Next lesson: {next.name}&nbsp;→</a>

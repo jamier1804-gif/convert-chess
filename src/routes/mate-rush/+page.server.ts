@@ -1,5 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 
+// Mate Rush is retired from the Arcade.
 export const load = () => {
-  throw redirect(308, '/arcade');
+  throw redirect(307, '/');
 };

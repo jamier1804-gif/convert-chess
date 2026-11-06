@@ -1,6 +1,5 @@
 <script lang="ts">
-  import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
-  import Icon from '$lib/components/Icon.svelte';
+  import { LEADERBOARD_ENABLED } from '$lib/features';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
@@ -9,9 +8,6 @@
   import { memberSince, pieceSet, boardTheme, coachTone, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { onMount } from 'svelte';
-  import { GAMES, type GameKey } from '$lib/data/skills';
-  import { currentLevel, isCleared, isLadderMode, ladderHref, ladderLabel, LADDER_LEVELS, placementLevel, readLadder, type LadderLevel, type LadderMode } from '$lib/arcade/ladder';
-  import { latestEstimate } from '$lib/journey/estimateStore';
   import { validateProfileName } from '$lib/profile/namePolicy';
   import { track as trackGa, getConsent } from '$lib/analytics/gtag';
   import { authedFetch } from '$lib/authedFetch';
@@ -57,36 +53,7 @@
 
   onMount(() => {
     if ($page.url.searchParams.get('welcome') === 'premium') void reportVerifiedTrial();
-
-    const unsub = currentUser.subscribe(() => { gameCards = buildGameCards(); });
-    const refreshArcade = () => { gameCards = buildGameCards(); };
-    window.addEventListener('cc-progress-synced', refreshArcade);
-    return () => { unsub(); window.removeEventListener('cc-progress-synced', refreshArcade); };
   });
-
-  // ── PER-GAME ARCADE LEVELS ────────────────────────────────────────────────
-  // Arcade progression is level-based now; legacy score records no longer
-  // drive the profile overview.
-  interface GameStatCard {
-    key: GameKey; name: string; route: string; accent: string; icon: string;
-    current: LadderLevel; cleared: number;
-  }
-
-  function buildGameCards(): GameStatCard[] {
-    const progress = readLadder();
-    const placement = placementLevel(latestEstimate());
-    return GAMES.filter((game) => isLadderMode(game.key)).map((g) => {
-      const mode = g.key as LadderMode;
-      const current = currentLevel(progress, mode, placement);
-      const cleared = LADDER_LEVELS.filter((level) => isCleared(progress, mode, level)).length;
-      return { key: g.key, name: g.name, route: ladderHref(mode, current), accent: g.accent, icon: g.icon, current, cleared };
-    });
-  }
-
-  // Empty on SSR/first render (avoids hydration mismatch); filled on mount.
-  let gameCards: GameStatCard[] = GAMES.filter((game) => isLadderMode(game.key)).map((g) => ({
-    key: g.key, name: g.name, route: g.route, accent: g.accent, icon: g.icon, current: 1000, cleared: 0,
-  }));
 
   // ── PROFILE EDIT STATE ────────────────────────────────────────────────────
   let editingName = false;
@@ -200,34 +167,11 @@
     showPiecePicker = false;
   }
 
-  // ── DAILY ENDGAME STREAK ──────────────────────────────────────────────────
-  // Only finished Daily Endgames count. Other lessons and Arcade runs do not.
-  const DAY_NAMES = ['Su','Mo','Tu','We','Th','Fr','Sa'];
-  interface DailyStreakStats { current: number; longest: number; activeToday: boolean; recentDays: string[] }
-  let training: DailyStreakStats | null = null;
-  let trainingFor: string | null | undefined = undefined;
-  async function loadDailyStreak(): Promise<DailyStreakStats | null> {
-    const response = await authedFetch('/api/daily/stats', { cache: 'no-store' }).catch(() => null);
-    return response?.ok ? response.json() : null;
-  }
-  $: if (!$authLoading && trainingFor !== ($currentUser?.id ?? null)) {
-    trainingFor = $currentUser?.id ?? null;
-    training = null;
-    if ($currentUser) void loadDailyStreak().then((stats) => { training = stats; });
-  }
-  $: last7 = (() => {
-    const days = new Set(training?.recentDays ?? []);
-    return Array.from({ length: 7 }, (_, i) => {
-      const d = new Date();
-      d.setUTCDate(d.getUTCDate() - (6 - i));
-      return { label: DAY_NAMES[d.getUTCDay()], active: days.has(d.toISOString().slice(0, 10)) };
-    });
-  })();
 </script>
 
 <svelte:head>
   <title>Your Progress — ConvertChess</title>
-  <meta name="description" content="Manage your ConvertChess profile, Daily Endgame streak, privacy and appearance preferences." />
+  <meta name="description" content="Manage your ConvertChess profile, privacy and appearance preferences." />
 </svelte:head>
 
 <div class="page">
@@ -336,37 +280,13 @@
           </div>
         </div>
 
-        <div class="id-streak">
-          <Icon name="flame" size={24} />
-          <span class="streak-big">{training?.current ?? 0}</span>
-          <div class="streak-text">
-            <span class="streak-label">DAILY ENDGAME STREAK</span>
-            <span class="streak-sub">
-              {#if !$currentUser}Sign in to keep your Daily streak
-              {:else if !training}&nbsp;
-              {:else if training.activeToday}Daily complete · best {training.longest} days
-              {:else if training.current > 0}Play today to keep it going · best {training.longest} days
-              {:else}Complete today’s Daily Endgame to start one{/if}
-            </span>
-          </div>
-        </div>
-
-        <div class="cal-row">
-          {#each last7 as day}
-            <div class="cal-col">
-              <div class="cal-dot" class:active={day.active}></div>
-              <span class="cal-label">{day.label}</span>
-            </div>
-          {/each}
-        </div>
-
         <details class="preferences">
           <summary>
             <span><strong>Profile & appearance</strong><small>Privacy, lesson style, pieces and board</small></span>
             <span class="summary-arrow" aria-hidden="true">⌄</span>
           </summary>
           <div class="preferences-body">
-          {#if $currentUser}
+          {#if LEADERBOARD_ENABLED && $currentUser}
             <div class="privacy-setting">
               <div>
                 <strong id="leaderboard-switch-label">Show me on leaderboards</strong>
@@ -467,36 +387,6 @@
         </details>
       </div>
 
-    <!-- ── GAME STATS ──────────────────────────────────────────────────────── -->
-    <section class="game-stats cc-rise" style="--i: 2">
-      <div class="gs-title-row">
-        <div><h2 class="gs-title">Arcade levels</h2></div>
-        <a href="/arcade">Play Arcade →</a>
-      </div>
-      <div class="gs-grid">
-        {#each gameCards as g (g.key)}
-          <a class="gs-card" href={g.route} style="--accent: {g.accent}">
-            <div class="gs-head">
-              <div class="gs-icon">
-                <ArcadeIcon game={g.key} />
-              </div>
-              <span class="gs-name">{g.name}</span>
-              <span class="gs-play">Play →</span>
-            </div>
-            <div class="gs-tiles">
-              <div class="gs-tile">
-                <span class="gs-val">{ladderLabel(g.current)}</span>
-                <span class="gs-label">Current level</span>
-              </div>
-              <div class="gs-tile">
-                <span class="gs-val">{g.cleared}/{LADDER_LEVELS.length}</span>
-                <span class="gs-label">Levels cleared</span>
-              </div>
-            </div>
-          </a>
-        {/each}
-      </div>
-    </section>
       </div>
 
       <div class="profile-column">
@@ -787,27 +677,6 @@
   .id-name-error { color: #ef8585; font-size: 0.72rem; font-weight: 700; }
   .id-since { font-size: 0.88rem; color: #85827a; margin: 0; }
 
-  .id-streak {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    background:linear-gradient(135deg,rgba(255,136,0,.1),rgba(255,136,0,.035));
-    border: 1px solid rgba(255,136,0,0.19);
-    border-radius: 14px;
-    padding: 12px 14px;
-  }
-  .fire-svg { width: 23px; height: 23px; flex-shrink: 0; animation: pulse 2s infinite ease-in-out; }
-  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.15);filter:brightness(1.3)} }
-  .streak-big { font-size: 2.35rem; font-weight: 900; color: #FF8800; line-height: 1; letter-spacing: -1px; text-shadow: 0 0 30px rgba(255,136,0,0.4); }
-  .streak-label { display: block; font-size: 0.68rem; font-weight: 800; letter-spacing: 2px; color: #FF8800; text-transform: uppercase; }
-  .streak-sub { display: block; font-size: 0.78rem; color: #85827a; margin-top: 2px; }
-
-  .cal-row { display: flex; gap: 7px;padding:0 3px; }
-  .cal-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-  .cal-dot { width: 24px; height: 24px; border-radius: 8px; background: #191a17; border: 1px solid #292a26; transition: all 0.2s; }
-  .cal-dot.active { background:linear-gradient(145deg,#ff9c2e,#ef7410); border-color:#ff9a2a; box-shadow: 0 0 14px rgba(255,136,0,0.28),inset 0 1px 0 rgba(255,255,255,.18); }
-  .cal-label { font-size: 0.62rem; color: #716e67; font-weight: 700; }
-
   .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
   .preferences summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;cursor:pointer;list-style:none}.preferences summary::-webkit-details-marker{display:none}.preferences summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.preferences summary strong{color:#dedfd9;font-size:.82rem}.preferences summary small{color:#777a73;font-size:.7rem}.summary-arrow{color:#787b74;font-size:1rem;font-weight:900;transition:transform .18s}.preferences[open] .summary-arrow{transform:rotate(180deg)}.preferences summary:hover{background:rgba(255,255,255,.02)}.preferences summary:focus-visible{outline:2px solid #f5f3ee;outline-offset:-2px}
   .preferences-body{padding:0 14px 14px;border-top:1px solid #242620}
@@ -824,45 +693,6 @@
   .appearance-inline { display: grid; grid-template-columns: .75fr 1.25fr; gap: 14px; }
   .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 8px; }
 
-  /* ── GAME STATS (one card per minigame) ───────────────────────────────────── */
-  .game-stats { margin:0;padding:2px 0; }
-  .gs-title-row{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:12px}.gs-title-row>a{flex:none;color:#7edc94;font-size:.75rem;font-weight:850;text-decoration:none}.gs-title-row>a:hover{color:#a0edb2}
-  .gs-title { font-size: 1.15rem; font-weight: 900; color: #fff; margin:0; letter-spacing: -0.3px; }
-
-  .gs-grid { display: grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 10px; }
-  .gs-card {
-    display: flex; flex-direction: column; gap: 14px;
-    min-height: 132px;
-    background: linear-gradient(145deg, #171613, #121110);
-    border: 1px solid color-mix(in srgb, var(--accent) 24%, #2a2926);
-    border-radius: 15px; padding: 14px; text-decoration: none;
-    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  }
-  .gs-card:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 65%, #3d3b37);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
-  }
-  .gs-head { display: flex; align-items: center; gap: 9px; }
-  .gs-icon {
-    flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
-  }
-  .gs-icon :global(svg) { width: 19px; height: 19px; }
-  .gs-name { font-size: .9rem; font-weight: 900; color: #fff; letter-spacing: -0.3px; }
-  .gs-play { margin-left:auto;color:var(--accent);font-size:.68rem;font-weight:850;opacity:.95;white-space:nowrap; }
-
-  .gs-tiles { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
-  .gs-tile {
-    flex: 1; display: flex; flex-direction: column; gap: 2px;
-    min-width:0;padding:8px 9px;border-radius:9px;
-    background: color-mix(in srgb, var(--accent) 6%, #0e0d0c);
-    border: 1px solid #211f1c;      /* neutral tile edge — icon + value carry colour */
-  }
-  .gs-val { overflow:hidden;font-size:1.05rem;font-weight:900;color:var(--accent);line-height:1;text-overflow:ellipsis;white-space:nowrap }
-  .gs-label { overflow:hidden;font-size:.56rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase;color:#81837e;text-overflow:ellipsis;white-space:nowrap }
 
   /* ── SETTINGS ───────────────────────────────────────────────────────────── */
   .settings-row {
@@ -925,21 +755,17 @@
   }
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; width:min(100%,820px); }
-    /* Stacked: flatten the columns so the Elo graph can sit before Arcade levels. */
     .profile-column { display: contents; }
     .hero-grid .elo-wrap { order: 1; min-width: 0; }
-    .hero-grid .game-stats { order: 2; }
   }
   @media (max-width: 640px) {
     .content { padding: 24px 16px 60px; }
     .page-head h1{font-size:2rem}
     .card { padding: 20px; }
-    .streak-big { font-size: 2.4rem; letter-spacing: -1px; }
     .id-name { font-size: 1.4rem; }
     .piece-toggle { flex-wrap: wrap; }
     .appearance-inline { grid-template-columns: 1fr; }
-    .gs-grid{grid-template-columns:1fr}.gs-card{min-height:112px}.gs-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
-  @media(prefers-reduced-motion:reduce){.fire-svg,.summary-arrow,.gs-card{animation:none;transition:none}.gs-card:hover{transform:none}}
+  @media(prefers-reduced-motion:reduce){.summary-arrow{animation:none;transition:none}}
 
 </style>

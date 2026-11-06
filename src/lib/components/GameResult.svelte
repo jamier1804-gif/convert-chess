@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { LEADERBOARD_ENABLED } from '$lib/features';
   import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   // Reusable end-of-run screen — the bookend to <GameIntro>, a full-page
   // overlay that drops into any mode. Deliberately bare: the outcome, the
@@ -13,7 +14,6 @@
   import type { LadderVerdict } from '$lib/arcade/ladder';
   import { coachTone } from '$lib/stores/progress';
   import EmojiText from '$lib/components/EmojiText.svelte';
-  import Arcade from '../../routes/practice/+page.svelte';
 
   export let game: GameDef;
   /** A ladder run's outcome: the level cleared, or how close it came. */
@@ -47,9 +47,7 @@
 </script>
 
 <div class="result" style="--accent: {game.accent}">
-  <div class="arcade-backdrop" aria-hidden="true" inert>
-    <Arcade backdrop />
-  </div>
+  <div class="arcade-backdrop" aria-hidden="true" inert></div>
   <div class="result-shade" aria-hidden="true"></div>
   <div class="result-card">
     <div class="result-icon">
@@ -64,12 +62,11 @@
 
     <div class="result-actions">
       <slot name="primary"><a class="result-primary" href="/">View courses →</a></slot>
-      <a class="result-back" href="/arcade">View Arcade</a>
       {#if $$slots.actions}<slot name="actions" />{/if}
       {#if signedOut && showSaveLink}<button type="button" class="result-back result-save" on:click={save}>Create a free account to save progress</button>{/if}
     </div>
 
-    {#if $$slots.leaderboard}<div class="result-leaderboard"><slot name="leaderboard" /></div>{/if}
+    {#if LEADERBOARD_ENABLED && $$slots.leaderboard}<div class="result-leaderboard"><slot name="leaderboard" /></div>{/if}
 
     {#if $$slots.extra || $$slots.after}
       <details class="result-detail" class:as-button={detailAsButton}>

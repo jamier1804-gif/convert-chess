@@ -99,6 +99,8 @@ for (const level of LEVELS) {
         id: `lvl-${p.id}`,
         level,
         archetype,
+        // The exact course theme (several themes share an archetype): course runs match on this.
+        theme: p.theme,
         fen,
         preFen,
         opening_move: openingMove,

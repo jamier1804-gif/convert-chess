@@ -1,0 +1,28 @@
+<script lang="ts">
+  // Shown when a player has solved every position of a course in a game.
+  // One clear next step: back to the course.
+  export let game = '';
+  export let course = '';
+  export let total = 0;
+  export let backHref = '/';
+  export let accent = '#5ee36a';
+</script>
+
+<div class="done" style={`--accent:${accent}`} role="status">
+  <div class="card">
+    <span class="mark" aria-hidden="true">✓&#xFE0E;</span>
+    <h1>{game} cleared</h1>
+    <p>You solved all {total} {total === 1 ? 'position' : 'positions'} in {course}.</p>
+    <a class="back" href={backHref} data-sveltekit-reload>Back to the course →</a>
+  </div>
+</div>
+
+<style>
+  .done { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(8, 8, 7, .86); backdrop-filter: blur(3px); font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  .card { width: min(100%, 420px); padding: 32px 28px 28px; border-radius: 22px; border: 1px solid #2e2e2b; background: #161615; text-align: center; box-shadow: 0 24px 80px rgba(0, 0, 0, .55); }
+  .mark { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); font-size: 1.9rem; font-weight: 900; }
+  h1 { margin: 0 0 10px; color: #fff; font-size: 1.6rem; font-weight: 850; letter-spacing: -.02em; }
+  p { margin: 0 0 24px; color: #a9a59d; font-size: 1rem; line-height: 1.5; }
+  .back { display: block; padding: 14px 16px; border-radius: 12px; background: #62db84; color: #07150a; font-weight: 900; text-decoration: none; box-shadow: 0 4px 0 #2b7a45; }
+  .back:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
+</style>
