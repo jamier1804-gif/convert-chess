@@ -10,7 +10,7 @@
   // Closing the sign-in sheet shouldn't leave the tab bar stuck away.
   $: if (!$authModalRequested) hidden = false;
   $: tabs = [
-    { href: '/', label: 'Courses', active: isJourneyPath(path), icon: '<path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
+    { href: '/', label: 'Courses', active: isJourneyPath(path), icon: '<path d="M12 6.5C10 5 7 4.5 3.5 5v13.5C7 18 10 18.5 12 20c2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"/><path d="M12 6.5V20"/>' },
     { href: '/profile', label: 'Profile', active: isProfilePath(path), icon: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
   ];
 
