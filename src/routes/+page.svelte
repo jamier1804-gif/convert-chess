@@ -319,8 +319,8 @@
     <!-- New players: the one thing to do first. -->
     <a class="start-card" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}>
       <span class="sc-icon"><EmojiText text="🎯" /></span>
-      <span class="sc-text"><strong>New here? Find your level</strong><small>A 3-minute test picks the right course for you.</small></span>
-      <span class="sc-go">Take the test →</span>
+      <span class="sc-text"><strong>Not sure where to start?</strong><small>A 3-minute test picks the right course for you.</small></span>
+      <span class="sc-go">Find your level →</span>
     </a>
   {:else}
     <div class="elo-bar">
@@ -453,13 +453,13 @@
   .cta { display: block; margin-top: 6px; color: #e7e4dd; font-size: 0.88rem; font-weight: 700; }
   .card:hover .cta { color: #7ee29a; }
   .empty { grid-column: 1 / -1; text-align: center; color: #77736c; }
-  .start-card { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; border: 1px solid #2f7a3b; background: linear-gradient(135deg, rgba(68, 204, 68, .16), rgba(68, 204, 68, .05)); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-  .start-card:hover { border-color: #44cc44; transform: translateY(-1px); }
-  .sc-icon { flex: none; font-size: 1.6rem; line-height: 1; }
-  .sc-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-  .sc-text strong { color: #fff; font-size: 1.02rem; font-weight: 800; }
-  .sc-text small { color: #b9d6bd; font-size: .86rem; line-height: 1.35; }
-  .sc-go { flex: none; padding: 10px 16px; border-radius: 12px; background: #44cc44; color: #07130a; font-size: .9rem; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 0 #2b8a2b; }
+  .start-card { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; color: inherit; text-decoration: none; transition: border-color .15s, background .15s; }
+  .start-card:hover { border-color: #3a3a37; background: #181817; }
+  .sc-icon { flex: none; font-size: 1.3rem; line-height: 1; }
+  .sc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+  .sc-text strong { color: #fff; font-size: .98rem; font-weight: 750; }
+  .sc-text small { color: #8d8a82; font-size: .82rem; line-height: 1.3; }
+  .sc-go { flex: none; color: #7ee29a; font-size: .9rem; font-weight: 750; white-space: nowrap; }
   .elo-bar { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; padding: 10px 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; }
   .eb-label { color: #a9a59d; font-size: .88rem; font-weight: 600; }
   .eb-elo { color: #7ee29a; font-size: 1.25rem; font-weight: 850; font-variant-numeric: tabular-nums; }
@@ -477,9 +477,11 @@
     .filter-btn { height: 40px; padding: 0 12px; }
     .btn-label, .long { display: none; }
     .total { height: 40px; padding: 0 12px; font-size: .85rem; }
-    .start-card { flex-wrap: wrap; gap: 10px; padding: 12px 14px; margin-bottom: 14px; }
-    .sc-text { flex: 1 1 calc(100% - 50px); }
-    .sc-go { flex: 1 1 100%; text-align: center; padding: 11px 14px; }
+    .start-card { padding: 10px 14px; margin-bottom: 12px; }
+    .sc-text small { display: none; }
+    .sc-text strong { font-size: .88rem; white-space: nowrap; }
+    .sc-go { font-size: .85rem; }
+    .start-card { gap: 10px; }
     .menu { width: min(260px, calc(100vw - 28px)); }
     .level { margin-bottom: 24px; }
     .level-head { gap: 8px; margin-bottom: 10px; font-size: .92rem; }
