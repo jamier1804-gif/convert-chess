@@ -165,7 +165,7 @@
     <div class="filter" bind:this={menuEl}>
       <button type="button" class="filter-btn" class:on={activeFilters > 0} aria-haspopup="true" aria-expanded={menuOpen} on:click={() => (menuOpen = !menuOpen)}>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
-        Filters{#if activeFilters > 0}<b class="count">{activeFilters}</b>{/if}
+        <span class="btn-label">Filters</span>{#if activeFilters > 0}<b class="count">{activeFilters}</b>{/if}
       </button>
       {#if menuOpen}
         <div class="menu" role="group" aria-label="Filter courses">
@@ -186,9 +186,9 @@
       {/if}
     </div>
     <div class="pills">
-      <a class="total" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}>Not sure where to start? Find your level →</a>
-      <span class="total"><EmojiText text="📖" /> {totalLearned}/{totalExamples} lessons learned</span>
-      <span class="total"><EmojiText text="🎯" /> {totalMastered}/{totalMasteryPositions} mastered</span>
+      <a class="total find-level" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}><span class="long">Not sure where to start?{' '}</span>Find your level →</a>
+      <span class="total"><EmojiText text="📖" /> {totalLearned}/{totalExamples}<span class="long">{' '}lessons learned</span></span>
+      <span class="total"><EmojiText text="🎯" /> {totalMastered}/{totalMasteryPositions}<span class="long">{' '}mastered</span></span>
     </div>
   </div>
   {#if resumeHref}<a class="continue" href={resumeHref} data-sveltekit-reload>Continue learning →</a>{/if}
@@ -283,10 +283,37 @@
   .cta { display: block; margin-top: 6px; color: #e7e4dd; font-size: 0.88rem; font-weight: 700; }
   .card:hover .cta { color: #7ee29a; }
   .empty { grid-column: 1 / -1; text-align: center; color: #77736c; }
+  .find-level { font-weight: 600; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-  @media (max-width: 520px) {
-    .card { flex-direction: column; }
-    .board { align-self: center; }
-    .pills { margin-left: 0; }
+  /* Phones, laid out like ChessReps': one compact row of controls, then horizontal
+     cards with the board on the left. */
+  @media (max-width: 640px) {
+    .home { padding: 8px 14px 56px; }
+    .hero { margin: 4px 0 18px; }
+    h1 { font-size: 1.95rem; margin-bottom: 8px; }
+    .hero p { font-size: .95rem; }
+    .toolbar { gap: 8px; margin-bottom: 20px; }
+    .pills { display: contents; }
+    .filter-btn { height: 40px; padding: 0 12px; }
+    .btn-label, .long { display: none; }
+    .total { height: 40px; padding: 0 12px; font-size: .85rem; }
+    .find-level { order: 5; flex: 1 1 100%; justify-content: center; height: 38px; color: #cfcbc2; font-size: .82rem; }
+    .menu { width: min(260px, calc(100vw - 28px)); }
+    .level { margin-bottom: 24px; }
+    .level-head { gap: 8px; margin-bottom: 10px; font-size: .92rem; }
+    .level-head span { white-space: nowrap; }
+    .grid { gap: 12px; }
+    .card { flex-direction: row; gap: 12px; padding: 10px; border-radius: 16px; }
+    .board, .board :global(.mini-board) { width: 112px !important; height: 112px !important; }
+    .board { border-radius: 10px; }
+    .info { padding: 0; }
+    .title-row { gap: 8px; }
+    h3 { margin-bottom: 4px; font-size: 1.02rem; }
+    .info p { font-size: .8rem; line-height: 1.4; }
+    .meta { flex-direction: column; align-items: flex-start; gap: 0; padding-top: 6px; font-size: .74rem; }
+    .meta span:first-child { display: none; }
+    .bar { height: 6px; margin: 5px 0 6px; }
+    .cta { margin-top: 0; font-size: .82rem; }
+    .sticker { margin-top: 1px; font-size: .72rem; }
   }
 </style>
