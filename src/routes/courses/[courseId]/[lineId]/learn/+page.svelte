@@ -2069,9 +2069,9 @@
       --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height))));
       padding: 0 0 var(--mobile-bottom-space);
     }
-    .phone-head { display: flex; align-items: center; gap: 12px; height: var(--pl-head); box-sizing: border-box; padding: 0 14px; max-width: 480px; margin: 0 auto; }
+    .phone-head { display: flex; align-items: center; gap: 12px; width: 100%; height: var(--pl-head); box-sizing: border-box; padding: 0 14px; max-width: 480px; margin: 0 auto; }
     .ph-back { display: grid; place-items: center; width: 28px; height: 28px; color: #f0ede6; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
-    .ph-bar { flex: 1; height: 12px; border-radius: 999px; background: #2a2a28; overflow: hidden; }
+    .ph-bar { flex: 1; min-width: 0; height: 12px; border-radius: 999px; background: #34332f; overflow: hidden; }
     .ph-bar i { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width .3s; }
     /* The title row: Learn, the course, and the example picker on the right. */
     .arena-panel-active .lesson-head { min-height: 0; padding: 0; }
