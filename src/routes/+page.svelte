@@ -1,11 +1,20 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
+  import { afterNavigate } from '$app/navigation';
   import '$lib/styles/theme.css';
   import Navbar from '$lib/components/Navbar.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import EmojiText from '$lib/components/EmojiText.svelte';
-  import { currentUser, authLoading } from '$lib/stores/auth';
+  import { currentUser, authLoading, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
+  import ResultCard from '$lib/components/journey/ResultCard.svelte';
+  import { authedFetch } from '$lib/authedFetch';
+  import { summarizeRatingTest } from '$lib/journey/ratingResult';
+  import { clearChallenge, parseBeat, readChallenge, storeChallenge } from '$lib/journey/challenge';
+  import { promptSignup } from '$lib/signupPrompt';
+  import { countStep } from '$lib/funnelCount';
+  import type { ExamPositionResult } from '$lib/exam';
+  import type { SessionPosition } from '$lib/components/session/types';
   import { isPremium } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
   import { masteryEvidenceMatches } from '$lib/journey/masterySets';
@@ -86,10 +95,134 @@
     refreshProgress();
   }
 
+  // ── Endgame Rating Test result ─────────────────────────────────────────────
+  // The rating test sends people here with ?result=<examId> when it finishes.
+  // The card shows over the courses, with one way on: the course it recommends,
+  // brought into view and lit up on the page behind.
+  let resultExamId: string | null = null;
+  let resultExam: { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; rating: number | null } | null = null;
+  let showResultCard = false;
+  let resultCardTracked = false;
+  let resultCardShownAt = 0;
+  let resultCardExitTracked = false;
+  let postCloseAwaitingEngagement = false;
+  let challenge: number | null = null; // a friend's rating from a ?beat= link
+  let highlightSkillId: string | null = null;
+
+  $: resultRating = resultExam?.rating ?? null;
+  $: resultSummary = resultExam
+    ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
+    : null;
+  $: if (showResultCard && resultSummary && !resultCardTracked) {
+    resultCardTracked = true;
+    resultCardShownAt = performance.now();
+    resultCardExitTracked = false;
+    if (challenge) clearChallenge(); // one challenge, one answer
+    track('result_card_shown', { challenge, rating: resultRating, tier: resultSummary.recommendedTier?.id ?? null, skill: resultSummary.recommendedSkill?.id ?? null });
+    countStep('result_card_shown');
+  }
+
+  async function loadResult(examId: string) {
+    resultExamId = examId;
+    resultCardTracked = false;
+    const response = await authedFetch(`/api/levels/exam/${examId}`, { cache: 'no-store' }).catch(() => null);
+    if (!response?.ok) return;
+    const body = (await response.json()) as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
+    if (!body.finished) return; // an unfinished or unknown session: nothing to show
+    resultExam = { positions: body.positions, results: body.results, rating: body.rating };
+    showResultCard = true;
+  }
+
+  function syncResultParam() {
+    const id = new URLSearchParams(location.search).get('result');
+    if (id && id !== resultExamId) void loadResult(id);
+  }
+
+  function removeResultParam() {
+    const url = new URL(location.href);
+    url.searchParams.delete('result');
+    history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }
+
+  function finishResultCardPath() {
+    if (resultCardExitTracked || !resultCardShownAt) return;
+    resultCardExitTracked = true;
+    const seconds = (performance.now() - resultCardShownAt) / 1000;
+    countStep(seconds < 3 ? 'result_card_dwell_lt3' : seconds < 10 ? 'result_card_dwell_3_10' : seconds < 30 ? 'result_card_dwell_10_30' : 'result_card_dwell_30_plus');
+  }
+
+  function abandonResultCard() {
+    if (!showResultCard || resultCardExitTracked) return;
+    finishResultCardPath();
+    countStep('result_card_abandoned');
+  }
+
+  function closeResultCard() {
+    finishResultCardPath();
+    track('result_card_closed', { rating: resultRating, tier: resultSummary?.recommendedTier?.id ?? null, skill: resultSummary?.recommendedSkill?.id ?? null });
+    countStep('result_card_closed');
+    showResultCard = false;
+    postCloseAwaitingEngagement = true;
+    removeResultParam();
+  }
+
+  /** "View recommended courses": close the card and bring that course into view, lit up. */
+  async function showRecommendedCourse() {
+    finishResultCardPath();
+    countStep('result_courses_clicked');
+    const skillId = resultSummary?.recommendedSkill?.id ?? null;
+    const tier = resultSummary?.recommendedTier?.id ?? null;
+    showResultCard = false;
+    postCloseAwaitingEngagement = true;
+    removeResultParam();
+    // Filters could be hiding it: show everything so it is there to find.
+    progressFilter = 'all'; accessFilter = 'all'; levelFilter = [];
+    await tick();
+    const target = (skillId && document.getElementById(`skill-${skillId}`)) || (tier && document.getElementById(`chapter-${tier}`));
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    highlightSkillId = skillId;
+    promptSignup('rating-save', 'rating_result', { delayMs: 2600 });
+    setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 2600);
+  }
+
+  /** A guest's save link: a free account keeps this result (guest tests are claimed on sign-up). */
+  function saveRatingResult() {
+    countStep('rating_test_save_clicked');
+    setAuthReturnPath('/');
+    showSignInModal('rating-save');
+  }
+
+  function trackPostCloseEngagement(event: MouseEvent) {
+    if (!postCloseAwaitingEngagement) return;
+    const target = event.target as Element | null;
+    if (!target?.closest('main a, main button')) return;
+    postCloseAwaitingEngagement = false;
+    countStep('result_card_post_close_engaged');
+  }
+
+  // Same route, so client-side arrivals from the rating test are picked up too.
+  afterNavigate(() => syncResultParam());
+
   onMount(() => {
     track('journey_viewed', {});
+    // A friend's rating from a ?beat= link, kept so it survives the test.
+    const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
+    if (linked) {
+      storeChallenge(linked);
+      track('challenge_landed', { beat: linked });
+    }
+    challenge = linked ?? readChallenge();
+    syncResultParam();
+    const pagehide = () => abandonResultCard();
+    const click = (event: MouseEvent) => trackPostCloseEngagement(event);
     window.addEventListener('cc-progress-synced', refreshProgress);
-    return () => window.removeEventListener('cc-progress-synced', refreshProgress);
+    window.addEventListener('pagehide', pagehide);
+    document.addEventListener('click', click, true);
+    return () => {
+      window.removeEventListener('cc-progress-synced', refreshProgress);
+      window.removeEventListener('pagehide', pagehide);
+      document.removeEventListener('click', click, true);
+    };
   });
 
   /** The status sticker in a card's corner, if it has one. */
@@ -153,6 +286,18 @@
   <meta name="description" content="Interactive chess endgame courses. Learn each technique, practise it against a human-like opponent, and master it until you can convert." />
 </svelte:head>
 
+{#if showResultCard && resultSummary}
+  <ResultCard
+    rating={resultRating}
+    solved={resultSummary.solved}
+    total={resultSummary.total}
+    on:close={closeResultCard}
+    on:courses={showRecommendedCourse}
+    on:save={saveRatingResult}
+    guest={!$authLoading && !$currentUser}
+  />
+{/if}
+
 <Navbar showStreakAndProfile={true} />
 
 <main class="home">
@@ -200,7 +345,7 @@
         {#each lv.courses as c (c.id)}
           {@const x = st(c, stats, masteredBy)}
           {@const b = badge(c, stats, masteredBy)}
-          <a class="card" href={courseHref(c, stats)} data-sveltekit-reload>
+          <a class="card" class:hl={highlightSkillId === c.id} id={`skill-${c.id}`} href={courseHref(c, stats)} data-sveltekit-reload>
             <div class="board"><MiniBoard fen={c.startFen} size={164} /></div>
             <div class="info">
               <div class="title-row">
@@ -261,6 +406,7 @@
   .sticker.grey { color: #9a968e; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .card { display: flex; gap: 16px; padding: 12px; border-radius: 20px; border: 1px solid #2e2e2b; background: linear-gradient(180deg, #1c1c1a, #161615); color: inherit; text-decoration: none; transition: border-color .18s, transform .18s, box-shadow .18s; }
+  .card.hl { border-color: #44cc44; box-shadow: 0 0 0 2px #44cc44, 0 0 30px rgba(68, 204, 68, .4); }
   .card:hover { border-color: #3b8f45; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
   .board { flex: none; width: 164px; height: 164px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
   .info { display: flex; flex-direction: column; min-width: 0; flex: 1; padding: 4px 4px 2px 0; }
