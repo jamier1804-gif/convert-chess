@@ -1,0 +1,48 @@
+/* Phones: every course mode (Convert It, Hold the Draw, Safe or Blunder,
+   Puzzles) lays out exactly like the lesson player: a slim top bar, a coach
+   panel, the board edge to edge at the same size, and a control row under it
+   (see CourseModeChrome.svelte). The numbers below are the lesson page's. */
+@media (max-width: 640px) {
+  div.page-container.course-chrome {
+    --pl-head: 40px;
+    --pl-ctrl: 54px;
+    --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+    --mobile-avail: calc(100vh - var(--pl-head) - var(--pl-ctrl) - 6px - var(--mobile-bottom-space));
+    --mobile-avail: calc(100svh - var(--pl-head) - var(--pl-ctrl) - 6px - var(--mobile-bottom-space));
+    --mobile-panel-height: clamp(150px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
+    --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height))));
+    padding: var(--pl-head) 0 0 !important;
+    align-items: stretch !important;
+    min-height: 100svh;
+  }
+  .page-container.course-chrome .arena-grid {
+    width: 100% !important; max-width: 480px !important; margin: 0 auto !important;
+    grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important;
+  }
+  .page-container.course-chrome .arena-panel {
+    order: 1; box-sizing: border-box; height: var(--mobile-panel-height) !important; min-height: var(--mobile-panel-height) !important; max-height: var(--mobile-panel-height) !important;
+    padding: 8px 12px !important; gap: 8px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .page-container.course-chrome .arena-panel::before { display: none !important; }
+  .page-container.course-chrome .arena-board-container {
+    order: 2; width: var(--mobile-arena-size) !important; max-width: 100%; height: var(--mobile-arena-size) !important; aspect-ratio: 1 / 1;
+    margin: 0 auto !important; padding: 0 !important; background: none !important; touch-action: none;
+  }
+  .page-container.course-chrome .board-wrapper { padding: 0 !important; }
+  .page-container.course-chrome .board-square { width: 100%; height: 100%; }
+  /* The panel is the lesson's coach box in size, so the extras go. */
+  .page-container.course-chrome .question-side { display: none; }
+  /* The next step is always in reach: a long result scrolls, its button stays. */
+  .page-container.course-chrome .arena-panel :is(.sob-primary, .ci-primary, .primary, .btn-next) { position: sticky; bottom: -8px; z-index: 2; box-shadow: 0 10px 0 #0a0a09, 0 -8px 12px #0a0a09; }
+  .page-container.course-chrome .arena-panel.result-phase .panel-top { display: none; }
+  /* Convert It: the clock and the hint share a row. */
+  .page-container.course-chrome.mode-convert .ci-clock-hero { flex: 0 0 auto !important; flex-direction: row !important; align-items: stretch !important; justify-content: space-between !important; gap: 10px !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring { flex: 1 1 auto; min-width: 0; }
+  .page-container.course-chrome.mode-convert .ci-clock-hero .ci-hint, .page-container.course-chrome.mode-convert .ci-clock-hero .ci-thinking { flex: 0 0 auto; align-self: stretch; }
+}
+/* Short phones (an SE, a small Android): same extra room for the words as the lesson. */
+@media (max-width: 640px) and (max-height: 720px) {
+  div.page-container.course-chrome { --mobile-panel-height: clamp(215px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px); }
+}

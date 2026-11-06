@@ -26,6 +26,7 @@
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
   import '$lib/styles/arcade-stage.css';
+  import '$lib/styles/course-chrome.css';
 
   interface Puzzle { id: string; theme: string; fen: string; answers: string[]; sans: string[]; result: 'win' | 'draw'; why: string }
 
@@ -175,7 +176,7 @@
         <h2 class="heading">No puzzles for this course yet.</h2>
         <a class="primary" href={courseBack} data-sveltekit-reload>Back to course</a>
       {:else if current}
-        <div class="question">
+        <div class="question" class:answered={phase === 'right' || phase === 'wrong'}>
           <p class="eyebrow">{toMove} to move</p>
           <h2 class="heading">Find the move that keeps the {current.result === 'win' ? 'win going' : 'draw'}.</h2>
           <p class="note">Your goal: {goal(current)}.</p>
@@ -204,6 +205,7 @@
   .position-count { margin-left: auto; color: #c9c6be; font-size: .85rem; font-weight: 800; }
   .course-exit { color: #8d8a82; font-size: .8rem; text-decoration: underline; }
   .question { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .question.answered { display: none; }
   .eyebrow { margin: 0; color: #8d8a82; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .heading { margin: 0; color: #fff; font-size: 1.35rem; font-weight: 850; line-height: 1.25; }
   .note { margin: 0; color: #a9a59d; font-size: .95rem; line-height: 1.5; }
@@ -237,16 +239,6 @@
      site navbar goes, a slim bar sits on top and the controls under the board. */
   @media (max-width: 640px) {
     .chrome-hide { display: none; }
-    .page-container.course-chrome {
-      --mobile-bottom-space: calc(54px + max(12px, env(safe-area-inset-bottom, 0px)));
-      --mobile-avail: calc(100vh - 44px - var(--mobile-bottom-space));
-      --mobile-avail: calc(100svh - 44px - var(--mobile-bottom-space));
-      --mobile-panel-height: clamp(230px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
-      --mobile-arena-size: min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height)));
-      padding-top: 44px;
-    }
-    .page-container.course-chrome .arena-grid { width: 100%; max-width: 480px; }
-    .page-container.course-chrome .arena-board-container { width: var(--mobile-arena-size); max-width: 100%; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; }
     .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
   }
 </style>

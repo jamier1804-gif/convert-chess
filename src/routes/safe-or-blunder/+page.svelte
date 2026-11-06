@@ -49,6 +49,7 @@
   import '$lib/chessground.custom.css';
   import '$lib/styles/board-theme.css';
   import '$lib/styles/arcade-stage.css';
+  import '$lib/styles/course-chrome.css';
   import {
     SOB_RUN_POSITIONS,
     QUESTION_TIME,
@@ -2127,16 +2128,6 @@
      site navbar goes, a slim bar sits on top and the controls under the board. */
   @media (max-width: 640px) {
     .chrome-hide { display: none; }
-    .page-container.course-chrome {
-      --mobile-bottom-space: calc(54px + max(12px, env(safe-area-inset-bottom, 0px)));
-      --mobile-avail: calc(100vh - 44px - var(--mobile-bottom-space));
-      --mobile-avail: calc(100svh - 44px - var(--mobile-bottom-space));
-      --mobile-panel-height: clamp(262px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
-      --mobile-arena-size: min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height)));
-      padding-top: 44px;
-    }
-    .page-container.course-chrome .arena-grid { width: 100%; max-width: 480px; }
-    .page-container.course-chrome .arena-board-container { width: var(--mobile-arena-size); max-width: 100%; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; }
     .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
   }
 </style>
