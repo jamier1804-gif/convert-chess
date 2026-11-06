@@ -1093,7 +1093,7 @@
   </div>
 
   {#if phase === 'results' && courseRunId}
-    <CourseGameComplete game="Hold the Draw" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#4de3ff" />
+    <CourseGameComplete game="Hold the Draw" verb="held" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#4de3ff" />
   {:else if phase === 'results'}
     <GameResult
       game={htdGame}

@@ -6,13 +6,15 @@
   export let total = 0;
   export let backHref = '/';
   export let accent = '#5ee36a';
+  /** What the player did to each position: solved, converted, held. */
+  export let verb = 'solved';
 </script>
 
 <div class="done" style={`--accent:${accent}`} role="status">
   <div class="card">
     <span class="mark" aria-hidden="true">✓&#xFE0E;</span>
     <h1>{game} cleared</h1>
-    <p>You solved all {total} {total === 1 ? 'position' : 'positions'} in {course}.</p>
+    <p>You {verb} all {total} {total === 1 ? 'position' : 'positions'} in {course}.</p>
     <a class="back" href={backHref} data-sveltekit-reload>Back to the course →</a>
   </div>
 </div>

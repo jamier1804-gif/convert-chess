@@ -7,6 +7,7 @@
   // gentle nudge and a retry. The move stays hidden until the learner asks
   // for a hint; instructional visuals are then revealed on demand.
   import { onMount, onDestroy, tick } from 'svelte';
+  import { get } from 'svelte/store';
   import { page } from '$app/stores';
   import { SITE_URL } from '$lib/siteUrl';
   import type { PublicLessonGuide } from '$lib/content/publicLessonGuides';
@@ -560,7 +561,8 @@
   // Draws a step's arrows and squares, honouring the player's arrow setting.
   function drawVisuals(visuals: ReturnType<typeof lessonVisuals>, index: number) {
     engine.setAutoArrowsAndSquares(
-      arrowsForMode(visuals?.arrows ?? [], line?.mainLine[index]?.moveUci, $arrowMode),
+      // get(), not $arrowMode: when the setting changes, the component's copy updates after the redraw.
+      arrowsForMode(visuals?.arrows ?? [], line?.mainLine[index]?.moveUci, get(arrowMode)),
       visuals?.squares ?? [],
     );
   }

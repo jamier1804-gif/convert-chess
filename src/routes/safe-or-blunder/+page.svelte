@@ -1302,7 +1302,7 @@
       <div class="panel-top">
         <!-- Just where you are: the level, and the position. -->
         <span class="header-label">{courseRunName && started ? courseRunName : !isOnboarding && started ? `Level ${ladderLabel(ladderLevel)}` : 'Safe or Blunder?'}</span>
-        {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{:else if started && !runOver && !reviewing}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
+        {#if courseRunId && started && !courseComplete}<span class="position-count">{courseSolvedCount} / {courseTotal} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{:else if started && !runOver && !reviewing && !courseRunId}<span class="position-count">{Math.min(totalCount + 1, isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS)} of {isOnboarding ? SOB_ONBOARDING_POSITIONS : SOB_RUN_POSITIONS}</span>{/if}
         {#if started && !runOver && !loading && !loadError && !courseRunId}
           <button class="btn-end-run" on:click={endRun}>End run</button>
         {/if}
