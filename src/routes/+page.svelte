@@ -211,7 +211,7 @@
               <div class="foot">
               <div class="meta">
                 <span>{total(c)} {total(c) === 1 ? 'position' : 'positions'}</span>
-                <span>{x.learned}/{total(c)} lessons learned{' · '}{x.mastered}/{c.masteryTotal} mastered</span>
+                <span><b class="n-learn">{x.learned}/{total(c)}</b> lessons learned{' · '}<b class="n-master">{x.mastered}/{c.masteryTotal}</b> mastered</span>
               </div>
               <div class="bar" aria-hidden="true">
                 <i class="prac" style={`left:0;width:${(x.mastered / steps(c)) * 100}%`}></i>
@@ -270,8 +270,11 @@
   h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
   .info p { margin: 0; color: #a9a59d; font-size: 0.88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; color: #6c6962; font-size: 0.8rem; }
-  .bar .learn { background: #2f9e4f; }
-  .bar .prac { background: #8ff0a8; }
+  /* Like ChessReps': the filled part is yellow (mastered) then green (learned). */
+  .bar .learn { background: #44cc44; }
+  .bar .prac { background: #f5c542; }
+  .n-learn { color: #6ee07a; font-weight: 700; }
+  .n-master { color: #f5c542; font-weight: 700; }
   .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .sticker { flex: none; display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; font-size: 0.82rem; font-weight: 800; white-space: nowrap; }
   .sticker svg { flex: none; }
