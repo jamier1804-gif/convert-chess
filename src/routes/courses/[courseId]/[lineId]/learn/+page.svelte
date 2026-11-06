@@ -194,9 +194,10 @@
     coachScrolledToEnd = coachBubbleEl.scrollTop + coachBubbleEl.clientHeight >= coachBubbleEl.scrollHeight - 2;
   }
 
-  // Phones: a step too long for the small coach box opens full screen, so it
-  // reads in one go instead of scrolling inside a few lines. The board drops
-  // below the fold while it's open; "Back to board" returns.
+  // Phones: a step too long for the small coach box grows to fill most of the
+  // screen, so it reads in one go instead of scrolling inside a few lines. The
+  // board shrinks to a small copy underneath while it's open; "Back to board"
+  // returns.
   let coachExpanded = false;
   function openCoach() {
     coachExpanded = true;
@@ -1154,7 +1155,7 @@
       </div>
     </div>
   {:else}
-    <div class="arena-grid">
+    <div class="arena-grid" class:coach-reading={coachExpanded}>
       <div class="arena-board-container">
         <div
           class="board-square"
@@ -1967,7 +1968,10 @@
   @media (max-width: 640px) {
     .arena-panel-active .coach-scroll-cue { display: none; }
     .coach-expand { display: inline-flex; align-items: center; position: absolute; right: 8px; bottom: 58px; z-index: 3; padding: 5px 12px; border: 1px solid #55524a; border-radius: 999px; background: #2b2a26; color: #f0ede6; font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
-    .arena-panel-active.coach-open { height: calc(100vh - 48px - 20px); height: calc(100svh - 48px - 20px); min-height: 0; max-height: none; }
+    /* The text box grows and the board shrinks to a small, still-visible copy
+       underneath (arrows included), so the position is never hidden. */
+    .arena-panel-active.coach-open { height: calc(100vh - 48px - 28px - var(--mobile-arena-size) * .45); height: calc(100svh - 48px - 28px - var(--mobile-arena-size) * .45); min-height: 0; max-height: none; }
+    .arena-grid.coach-reading .arena-board-container { transform: scale(.45); transform-origin: top center; margin-bottom: calc(var(--mobile-arena-size) * -.55); pointer-events: none; }
     .arena-panel-active.coach-open .coach-bubble-wrap .bubble { padding: 36px 18px 12px; }
     .arena-panel-active.coach-open .bubble-text p { font-size: 1rem; line-height: 1.5; }
     .arena-panel-active.coach-open .coach-expand { display: none; }
