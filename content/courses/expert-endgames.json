@@ -68,7 +68,7 @@
             "f6e6": "Ke6 is a good move: it keeps the win.\n\nThis example tests Bf7, so play that and see what goes wrong. Play Bf7.",
             "f6e7": "Ke7 is a good move: it keeps the win.\n\nThis example tests Bf7, so play that and see what goes wrong. Play Bf7."
           },
-          "funnyCoachText": "Welcome to Bishop and Knight Mate. There are three phases: box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. Use the bishop as a diagonal wall and the knight to plug its gaps; advance only while both pieces stay protected. Do not chase with random checks.\n\nThese examples start at the edge. Your bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check the king there.\n\nTry the apparent finishing move and see the danger. Looks like the finishing move. It’s a trap 💀\n\nPlay Bf7."
+          "funnyCoachText": "Welcome to Bishop and Knight Mate. Three phases: box the king onto an edge, drive it along the edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst centralise your king. The bishop is a diagonal wall and the knight plugs its gaps. No random checks.\n\nYour bishop moves on light squares, so a8 and h1 are the target corners.\n\nBlack is on h8, a dark square: the wrong corner. Your bishop can never check it there.\n\nBf7 looks like the finishing move. It’s a trap 💀\n\nPlay Bf7."
         }
       ],
       "planCheckpoints": [],
@@ -3242,7 +3242,7 @@
               "reply": "b4b5"
             }
           },
-          "funnyCoachText": "Welcome to the Vancura Defence, where we're about to defend a rook endgame by repeatedly annoying the enemy king from six squares away.\n\nHere's the setup.\n\nWhite has an a-pawn on the sixth rank, with his rook trapped in front of it on a8.\n\nOur king is safely over on g7.\n\nAnd we've got a rook that can attack the pawn from the SIDE.\n\nPlay Rf6.\n\nNow our rook attacks a6 along the sixth rank.\n\nWhite's rook can't just leave a8, because then we'd take the pawn.\n\nWe've basically trapped his rook in front of his own pawn while ours sits across the board causing problems.\n\nExtremely irritating. Extremely effective.\n\nPlay Rf6."
+          "funnyCoachText": "Welcome to the Vancura Defence: we defend a rook endgame by annoying the enemy king from six squares away.\n\nWhite has an a-pawn on the sixth rank, with his rook stuck in front of it on a8. Our king is safe on g7.\n\nOur rook attacks the pawn from the SIDE, so White's rook can't leave a8 or we take the pawn.\n\nPlay Rf6."
         },
         {
           "ply": 2,
@@ -3279,7 +3279,7 @@
             ],
             "note": "Red is the pawn, now guarded by White’s king."
           },
-          "funnyCoachText": "White's king is approaching.\n\nAnd now it's close enough to protect the pawn on a6.\n\nThat's dangerous, because once the king defends the pawn, White's rook might finally be free to move.\n\nWe can't allow that.\n\nSo switch from attacking the pawn to attacking the KING.\n\nRf5+.\n\nThis lateral check drives White's king away before it can find shelter.\n\nAnd this is the **only drawing move**.\n\nOne wrong rook move and the whole defensive setup could collapse.\n\nWe're literally defending an entire endgame by telling a king to back off.\n\nPlay Rf5+."
+          "funnyCoachText": "White's king is approaching, and now it's close enough to protect the pawn on a6. Once the king defends it, White's rook could finally move, and we can't allow that.\n\nSo switch from attacking the pawn to attacking the KING. The lateral check drives White's king away before it finds shelter, and it's the **only drawing move**.\n\nPlay Rf5+."
         },
         {
           "ply": 4,
@@ -3537,7 +3537,7 @@
             ],
             "note": "Yellow is b5, where White’s king wanted to attack your rook."
           },
-          "funnyCoachText": "White's king is coming after our rook again.\n\nVery determined individual.\n\nBut we don't need to fight him.\n\nJust retreat down the a-file with Ra1.\n\nWe're still behind the pawn, and now our rook is safely outside the king's reach.\n\nWhite's pawn is on a7, one square from promotion, yet his rook is still blocking the way.\n\nAnd our rook is watching the whole situation from the other end of the file.\n\nBro has a pawn one square from becoming a queen and STILL can't get it out of the parking space.\n\nPlay Ra1."
+          "funnyCoachText": "White's king is coming for our rook again, but we don't need to fight it. Just retreat down the a-file.\n\nWe're still behind the pawn, now safely outside the king's reach. White's pawn is on a7, one square from promotion, yet his rook still blocks the way.\n\nPlay Ra1."
         }
       ],
       "planCheckpoints": [],
@@ -3756,7 +3756,7 @@
               "reply": "a8h8"
             }
           },
-          "funnyCoachText": "Now we're studying what happens AFTER White's pawn reaches a7.\n\nOur rook has already moved behind the pawn.\n\nWhite's rook is still trapped on a8, because leaving would allow us to capture a7.\n\nBut there's another important detail.\n\nOur king needs to stay on g7 or h7.\n\nWhy?\n\nBecause those squares help prevent White's rook from escaping with a useful skewer.\n\nSo play Kh7.\n\nWe're staying close to the corner and maintaining the defensive setup.\n\nOur king's entire job is to NOT wander off.\n\nFinally, a chess role I can relate to.\n\nPlay Kh7."
+          "funnyCoachText": "Now we study what happens AFTER White's pawn reaches a7. Our rook is already behind the pawn, and White's rook is still trapped on a8: if it leaves, we capture a7.\n\nOne more detail: our king must stay on g7 or h7, because those squares stop White's rook escaping with a skewer.\n\nSo stay near the corner.\n\nPlay Kh7."
         },
         {
           "ply": 2,
@@ -4017,7 +4017,7 @@
               "reply": "e6f6"
             }
           },
-          "funnyCoachText": "Alright, new situation.\n\nAnd this time it's NOT the Vancura Defence.\n\nWhite has an f-pawn, not a rook pawn.\n\nSo we're using the more general **short-side defence**.\n\nHere's the important idea.\n\nThe pawn divides the board into two sides.\n\nWith an f-pawn, the g- and h-files are the SHORT side.\n\nThe a- through e-files are the LONG side.\n\nWe want our KING on the short side and our ROOK on the long side.\n\nWhy?\n\nBecause the rook needs distance to check the enemy king from the side.\n\nIdeally, it should have at least three files between itself and the pawn.\n\nStart with Kg7.\n\nWe're leaving all that space on the left available for our rook.\n\nThink of it as assigned seating.\n\nKing gets the small table.\n\nRook gets the entire rest of the restaurant.\n\nPlay Kg7."
+          "funnyCoachText": "New situation, and this one is NOT the Vancura Defence: White has an f-pawn, not a rook pawn. So we use the general **short-side defence**.\n\nThe pawn splits the board. With an f-pawn, the g- and h-files are the SHORT side and a through e the LONG side.\n\nKing on the short side, rook on the long side. The rook needs distance, ideally three files, to check from the side.\n\nPlay Kg7."
         },
         {
           "ply": 2,
@@ -4412,7 +4412,7 @@
             ],
             "note": "Red is the pawn your rook attacks from the side. Blue is your king’s post."
           },
-          "funnyCoachText": "Final example, and this one's from a real game.\n\nPortisch against Gracs, Hungarian Championship 1955.\n\nWe're playing as Gracs with Black.\n\nLet's check the position.\n\nWhite has an a-pawn on the sixth rank.\n\nHis rook is trapped in front of it on a8.\n\nOur king is safely on g7.\n\nOh, we know this one.\n\nTHIS IS THE VANCURA SETUP.\n\nAnd Gracs recognised it too.\n\nPlay Rf6, attacking the pawn from the side.\n\nWhite's rook is stuck protecting the pawn's promotion route, and our rook is perfectly placed to keep the position under control.\n\nWe've officially reached the point where recognising the pattern is half the battle.\n\nPlay Rf6."
+          "funnyCoachText": "Final example, from a real game: Portisch against Gracs, Hungarian Championship 1955. We're Gracs, with Black.\n\nWhite has an a-pawn on the sixth, his rook stuck in front of it on a8, and our king is on g7.\n\nThat's THE VANCURA SETUP, and Gracs recognised it. Our rook attacks the pawn from the side.\n\nPlay Rf6."
         },
         {
           "ply": 2,
@@ -4528,7 +4528,7 @@
             ],
             "note": "Yellow are the Philidor squares for your king and queen."
           },
-          "funnyCoachText": "Welcome to Queen against Rook.\n\nWe've got a queen. Black has a rook.\n\nThat's a nine-point piece against a five-point piece. Surely we just win?\n\nUnfortunately, Black's king and rook are protecting each other like two friends who refuse to be separated at a party.\n\nAnd even strong players struggle to convert this ending.\n\nOur goal is to reach the **Philidor position**: Black's king on b8, his rook directly in front on b7, our king on c6 and our queen on a5.\n\nWith Black to move, that setup forces his king and rook to separate.\n\nBut first, we have to get there.\n\nBlack's rook has wandered to b3, so start with Qe5+, pushing the king towards the corner.\n\nWe're not hunting the rook yet. We're arranging a very unpleasant seating plan.\n\nPlay Qe5+."
+          "funnyCoachText": "Welcome to Queen against Rook. A queen should beat a rook, but Black's king and rook protect each other, and even strong players struggle to convert this ending.\n\nOur goal is the **Philidor position**: Black's king on b8, rook on b7, our king on c6 and queen on a5. With Black to move, it forces the king and rook apart.\n\nFirst we have to get there. Black's rook has wandered to b3, so start by pushing the king towards the corner.\n\nPlay Qe5+."
         },
         {
           "ply": 2,
@@ -5026,7 +5026,7 @@
               "reply": "b7c7"
             }
           },
-          "funnyCoachText": "Same Philidor position.\n\nBlack's king on b8.\n\nRook on b7.\n\nOur king on c6.\n\nQueen on a5.\n\nEverything looks perfect.\n\nExcept one tiny issue.\n\n**It's OUR TURN.**\n\nIf we make the wrong move, we can disrupt the cage or allow an unpleasant rook check.\n\nWe need to give Black the move without changing the final arrangement.\n\nAnd that's where the **queen triangle** comes in.\n\nThree queen moves that bring us back to the same position, but with Black to move.\n\nStart with Qe5+.\n\nWe're about to perform a tactical three-point turn.\n\nPlay Qe5+."
+          "funnyCoachText": "Same Philidor position: Black's king on b8, rook on b7, our king on c6, queen on a5. Everything looks perfect, except it's OUR turn.\n\nA wrong move could disrupt the cage or allow an unpleasant rook check. We need to give Black the move without changing the final arrangement.\n\nThat's the **queen triangle**: three queen moves that bring us back to the same position with Black to move.\n\nPlay Qe5+."
         },
         {
           "ply": 2,
@@ -5200,7 +5200,7 @@
             ],
             "note": "Red is Black’s king, in check from d5."
           },
-          "funnyCoachText": "Alright, now we're switching to the other side of the board.\n\nSame technique. Mirrored position.\n\nOur king is on f6, controlling the important escape squares.\n\nBlack's rook is on g7, sheltering beside its king.\n\nAnd it's our turn.\n\nWhich means it's time for another queen triangle.\n\nOur target is to return the queen to h5, with Black forced to move.\n\nStart with Qd5+.\n\nWe check Black's king towards the corner.\n\nThe pieces may be on different squares, but the problem is exactly the same.\n\nBlack's king and rook are still refusing to separate.\n\nTime to make the group chat uncomfortable again.\n\nPlay Qd5+."
+          "funnyCoachText": "Now the other side of the board. Same technique, mirrored.\n\nOur king is on f6, Black's rook is on g7 beside its king, and it's our turn. Time for another queen triangle.\n\nThe target is the queen back on h5 with Black to move. First, check the king towards the corner.\n\nPlay Qd5+."
         },
         {
           "ply": 2,
@@ -5607,7 +5607,7 @@
               }
             ]
           },
-          "funnyCoachText": "Final example.\n\nAnd this one's from a REAL grandmaster game: Svidler against Howell, Amsterdam 2010.\n\nWe're playing as Svidler with White.\n\nBut we're not in the Philidor position yet.\n\nSo don't immediately start looking for a queen triangle.\n\nFirst, we need to bring our king closer and build the cage.\n\nBlack's rook has just checked us.\n\nPlay Ke7, stepping towards the position we want.\n\nThe queen is powerful, but without the king helping control escape squares, Black's rook can keep being extremely annoying.\n\nOur king needs to clock in.\n\nPlay Ke7."
+          "funnyCoachText": "Final example, from a REAL grandmaster game: Svidler against Howell, Amsterdam 2010. We're White.\n\nWe're not in the Philidor position yet, so don't start looking for a queen triangle. First bring the king closer and build the cage: without its help, Black's rook keeps checking.\n\nBlack's rook has just checked us, so step towards the position we want.\n\nPlay Ke7."
         },
         {
           "ply": 2,

@@ -336,7 +336,7 @@
             ],
             "note": "Yellow is d1, which Black’s king controls."
           },
-          "funnyCoachText": "Okay, same problem. Completely different headache.\n\nBlack's pawn is about to promote, but this time his king is on e2, controlling d1.\n\nSo we can't just park our queen in front of the pawn like last time.\n\nQa4? Doesn't work. Black just promotes.\n\nHere's the rule for this entire example: **before EVERY move, ask whether the pawn can queen next turn.**\n\nIf it can't, bring our king closer.\n\nIf it CAN, we need to force something: check the king, attack the pawn or pin it.\n\nRight now promotion is a threat, so we're starting with Qe4+.\n\nBro wants a queen? He's answering a check first.\n\nPlay Qe4+."
+          "funnyCoachText": "Same problem, different headache. Black's pawn is about to promote, and his king on e2 controls d1. So parking the queen in front of the pawn doesn't work: after Qa4, Black just promotes.\n\nThe rule for this example: **before EVERY move, ask whether the pawn can queen next turn.**\n\nIf it can't, bring the king closer. If it can, force something: check the king, attack the pawn or pin it.\n\nPromotion is a threat now, so start with a check.\n\nPlay Qe4+."
         },
         {
           "ply": 2,

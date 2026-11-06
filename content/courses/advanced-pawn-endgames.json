@@ -7754,7 +7754,7 @@
               "reply": "c5d5"
             }
           },
-          "funnyCoachText": "Alright, now we're learning how to CREATE the problem rather than waiting for Black to mess up.\n\nOur king starts on g6, Black's on c5, and it's our turn.\n\nThe important corresponding squares are **f6 and d5**.\n\nIf we step onto f6 too early, Black replies with ...Kd5.\n\nThen it's our turn again, and WE get stuck in zugzwang.\n\nNot ideal.\n\nSo don't rush to f6.\n\nPlay Kf7 instead, attacking Black's pawn on e6.\n\nNow Black has to defend it.\n\nWe're basically baiting his king into standing on the square we want.\n\nPlay Kf7."
+          "funnyCoachText": "Now we CREATE the problem instead of waiting for Black to mess up.\n\nOur king is on g6, Black's is on c5, and it's our turn. The key corresponding squares are **f6 and d5**: step onto f6 too early and Black answers ...Kd5, and WE are in zugzwang.\n\nSo don't rush. Kf7 attacks Black's pawn on e6, and his king has to defend it.\n\nPlay Kf7."
         },
         {
           "ply": 2,
@@ -9515,7 +9515,7 @@
               "reply": "e4f3"
             }
           },
-          "funnyCoachText": "Final example. And this one's from a real game: Rösch vs Mast, 1995.\n\nWe're White, defending.\n\nBlack's king wants to reach f3, then g2, and eventually capture our h-pawn.\n\nSo we need to stop his king invading.\n\nBut unlike the earlier examples, there isn't just one pair of corresponding squares.\n\nThere are several.\n\nThe main pattern is that our king often needs to stand two files to the right of Black's king, on the same rank.\n\nStart with Kf2.\n\nThis is the ONLY move that draws.\n\nOne wrong king square and Black gets the route he needs.\n\nNo pressure.\n\nPlay Kf2."
+          "funnyCoachText": "Final example, from a real game: Rösch vs Mast, 1995. We're White, defending.\n\nBlack's king wants f3, then g2, and our h-pawn. We have to stop the invasion, and unlike earlier examples there are several pairs of corresponding squares. The main pattern: our king stands two files to the right of Black's king, on the same rank.\n\nKf2 is the ONLY move that draws.\n\nPlay Kf2."
         },
         {
           "ply": 2,
@@ -11569,7 +11569,7 @@
             ],
             "note": "Blue is the pawn’s road. Black’s king cannot catch it."
           },
-          "funnyCoachText": "Welcome to connected passed pawns, where two little guys on neighbouring files can become an absolute nightmare for an entire king.\n\nHere's the funny part: they don't even have to protect each other directly.\n\nOur f4-pawn was protecting g5. But g5 was protecting f4 in a MUCH more threatening way.\n\nIf Black takes f4, our g-pawn just runs.\n\nAnd guess what Black did?\n\nHE TOOK F4.\n\nHis king is now behind our pawn and outside its square, so he's got absolutely no chance of catching it.\n\nPush g6.\n\nBro took one pawn and accidentally released the other one from prison. 💀\n\nPlay g6."
+          "funnyCoachText": "Welcome to connected passed pawns: two pawns on neighbouring files can overwhelm a whole king.\n\nThey don't even need to protect each other directly. Our f4-pawn protected g5, but g5 protected f4 in a MUCH more threatening way: if Black takes f4, our g-pawn just runs.\n\nAnd Black took f4. His king is now behind our pawn and outside its square, so he can't catch it.\n\nBro took one pawn and released the other from prison. 💀\n\nPlay g6."
         },
         {
           "ply": 2,
