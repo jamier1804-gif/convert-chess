@@ -2077,9 +2077,8 @@
     .arena-panel-active .lesson-head { min-height: 0; padding: 0; }
     .arena-panel-active .example-nav { display: flex; align-items: center; gap: 8px; min-height: 32px; flex-shrink: 0; }
     .arena-panel-active .example-nav > button { display: none; }
-    .arena-panel-active .example-picker { margin-left: auto; width: auto; }
-    .arena-panel-active .example-trigger { height: 30px; padding: 0 10px; font-size: .78rem; }
-    .arena-panel-active .example-trigger > span:first-child { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* No example dropdown on phones: the title row is just "Learn · course". */
+    .arena-panel-active .example-picker { display: none; }
     .phone-title { display: flex; align-items: center; gap: 8px; min-width: 0; color: #f0ede6; font-size: .95rem; }
     .arena-panel-active > .phone-title { min-height: 32px; flex-shrink: 0; }
     .phone-title strong { font-weight: 850; }
@@ -2094,9 +2093,9 @@
     .pc-btn { display: grid; place-items: center; min-width: 44px; height: 40px; padding: 0 10px; border: 1px solid #2f2e2a; border-radius: 12px; background: #1c1b18; color: #e9e6df; font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
     .pc-btn:disabled { opacity: .4; }
     .pc-btn.on { border-color: #44cc44; }
-    .pc-modes { position: relative; }
     .pc-scrim { position: fixed; inset: 0; z-index: 70; border: 0; background: transparent; }
-    .pc-menu { position: absolute; z-index: 71; right: 0; bottom: calc(100% + 10px); width: min(290px, calc(100vw - 20px)); padding: 6px; border: 1px solid #2f2e2a; border-radius: 16px; background: #181714; box-shadow: 0 16px 44px rgba(0, 0, 0, .6); }
+    /* Anchored to the whole control row (not the button), so it stays on screen. */
+    .pc-menu { position: absolute; z-index: 71; right: 10px; bottom: calc(100% + 8px); width: min(300px, calc(100% - 20px)); padding: 6px; border: 1px solid #2f2e2a; border-radius: 16px; background: #181714; box-shadow: 0 16px 44px rgba(0, 0, 0, .6); }
     .pc-row { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; min-height: 50px; box-sizing: border-box; padding: 6px 12px; border-radius: 12px; color: #e9e6df; text-decoration: none; }
     .pc-row strong { font-size: .95rem; font-weight: 800; }
     .pc-icon { display: grid; place-items: center; }
