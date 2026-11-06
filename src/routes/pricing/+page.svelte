@@ -158,7 +158,7 @@
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
     { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full, a two-example preview of the rest`, premium: `All ${COURSE_COUNTS.total} courses` },
-    { feature: 'Rating tests', free: `Your first free, then ${FREE_RATING_TESTS_PER_DAY} a day with a free account`, premium: 'Unlimited' },
+    { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day (the first needs no account)`, premium: 'Unlimited' },
     { feature: 'Games and Mastery Tests', free: 'Unlimited on the free courses; Premium on the rest', premium: 'Unlimited' },
   ]);
 

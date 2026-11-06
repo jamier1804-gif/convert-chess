@@ -68,7 +68,7 @@ export const LIMITS: Record<Tier, Partial<Record<Endpoint, QuotaLimit>>> = {
   free: {
     arcade_run: { kind: 'daily', limit: FREE_RUNS_PER_MODE_PER_DAY },
     practice_run: { kind: 'daily', limit: FREE_DAILY_PLAYS },
-    // One full adaptive test a day; retesting as often as you like is the
+    // A few full adaptive tests a day; retesting as often as you like is the
     // Premium benefit. The rating averages tests over 30 days, so daily tests
     // sharpen it rather than adding noise.
     level_exam: { kind: 'daily', limit: FREE_RATING_TESTS_PER_DAY },
