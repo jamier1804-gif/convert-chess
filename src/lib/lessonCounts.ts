@@ -4,6 +4,7 @@ import catalogJson from '../../static/lesson-catalog.json';
 import { freeLessonKeys } from '$lib/courses/entitlements';
 import type { TracksFile } from '$lib/courses/types';
 import { LEVELS } from '$lib/levels';
+import { isFreeSkill } from '$lib/courses/entitlements';
 
 /** `courseId:lessonId` for every one-example lesson, which is free in full. */
 export const FREE_LESSON_KEYS: ReadonlySet<string> = freeLessonKeys(catalogJson as TracksFile);
@@ -16,8 +17,15 @@ export const LESSON_COUNTS = {
   premium: [...ALL_LESSON_KEYS].filter((key) => !FREE_LESSON_KEYS.has(key)).length,
 } as const;
 
-/** "31 lessons: every first two examples free" */
-export const LESSON_COUNT_LINE = `${LESSON_COUNTS.total} lessons: every first two examples free`;
+/** Courses on the homepage (the 1000 chapter is hidden there), and how many are free in full. */
+const CATALOGUE_SKILLS = LEVELS.filter((level) => level.id !== 1000).flatMap((level) => level.skills);
+export const COURSE_COUNTS = {
+  total: CATALOGUE_SKILLS.length,
+  free: CATALOGUE_SKILLS.filter((skill) => isFreeSkill(skill.id)).length,
+} as const;
+
+/** "20 courses: 6 free in full, a two-example preview of the rest" */
+export const LESSON_COUNT_LINE = `${COURSE_COUNTS.total} courses: ${COURSE_COUNTS.free} free in full, a two-example preview of the rest`;
 
 /**
  * Every example across the library, which is how the course pages and the

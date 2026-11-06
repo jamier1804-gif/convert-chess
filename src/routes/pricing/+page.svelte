@@ -16,7 +16,7 @@
   import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_DAILY_PLAYS, FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
-  import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
+  import { LESSON_EXAMPLE_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
   import { ENTRY } from '$lib/entryUrl';
   import '$lib/styles/theme.css';
   import type { CommunityStats } from '$lib/journey/community';
@@ -139,10 +139,10 @@
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
   // looks the same on every device.
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
-    { icon: 'book', title: `All ${LESSON_EXAMPLE_TOTAL} lessons`, text: 'Basic mates to 2000+.' },
+    { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${LESSON_EXAMPLE_TOTAL} lessons, 1200 to 2000+.` },
     { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
     { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your Elo climb.' },
-    { icon: 'trophy', title: 'Unlimited Arcade', text: 'Every game, no daily cap.' },
+    { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every course.' },
     { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
   ]);
 
@@ -157,9 +157,9 @@
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
-    { feature: 'Lessons', free: 'First two examples of every lesson, plus selected full lessons', premium: `All ${LESSON_EXAMPLE_TOTAL} lessons` },
+    { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full, a two-example preview of the rest`, premium: `All ${COURSE_COUNTS.total} courses` },
     { feature: 'Rating tests', free: `Your first free, then ${FREE_RATING_TESTS_PER_DAY} a day with a free account`, premium: 'Unlimited' },
-    { feature: 'Mastery Tests and Arcade games', free: `5 Safe or Blunder runs; ${FREE_DAILY_PLAYS} daily plays in each other mode`, premium: 'Unlimited' },
+    { feature: 'Games and Mastery Tests', free: `Unlimited on the free courses; ${FREE_DAILY_PLAYS} plays a day on the rest (5 for Safe or Blunder)`, premium: 'Unlimited' },
   ]);
 
   onMount(() => {
@@ -194,7 +194,7 @@
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
       <h1>Stop donating draws. <span class="accent">Start collecting wins. <EmojiText text="💀" /></span></h1>
-      <p class="lead">Short, funny lessons, mastery tests and Arcade challenges. Learn the endgame, then prove you can play it.</p>
+      <p class="lead">Short lessons, then games to prove it: Convert It, Hold the Draw and Safe or Blunder on every course.</p>
 
       <div class="plans" role="radiogroup" aria-label="Billing">
         <button type="button" class="plan" class:chosen={plan === 'yearly'} role="radio" aria-checked={plan === 'yearly'} onclick={() => (plan = 'yearly')}>
@@ -276,7 +276,7 @@
   <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>Selected full lessons and a preview of every lesson, 5 Safe or Blunder runs and {FREE_DAILY_PLAYS} plays in each other Arcade game and Mastery Test per day, and a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
+      <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full, with unlimited games and Mastery Tests, and a preview of every other course (its first two examples, then {FREE_DAILY_PLAYS} plays a day of each game and Mastery Test, 5 for Safe or Blunder). Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
       <div><strong>What if it’s not for me?</strong><p>Email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of subscribing and we’ll refund you in full.</p></div>
     </div>
