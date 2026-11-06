@@ -34,6 +34,7 @@ const THEMES = {
   'queen-vs-pawn': { type: 'queen-vs-pawn', secs: 150 },
   'queen-vs-pawn-draw': { type: 'queen-vs-pawn', secs: 150 },
   lucena: { type: 'rook-pawn-vs-rook', secs: 150 },
+  'rook-activity': { type: 'rook-pawn-vs-rook', secs: 150 },
   'corresponding-squares': { type: 'corresponding-squares', secs: 170 },
   'queen-vs-rook': { type: 'queen-vs-rook', secs: 170 },
 };

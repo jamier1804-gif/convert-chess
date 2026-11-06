@@ -36,10 +36,10 @@ import {
   type Outcome,
 } from '../src/lib/practice/tablebase';
 
-type Theme = 'lucena' | 'philidor';
+type Theme = 'lucena' | 'philidor' | 'rook-activity';
 type Goal = 'win' | 'draw';
 
-const TABLEBASE_URL = 'https://tablebase.lichess.ovh/standard';
+const TABLEBASE_URL = process.env.TABLEBASE_URL ?? 'https://tablebase.lichess.ovh/standard';
 const CACHE_PATH = 'scripts/.practice-tbcache.json';
 const LEGACY_CACHE_PATH = 'scripts/.lucena-practice-tbcache.json';
 const JSON_PATH = 'content/practice/exam-1600.json';
@@ -56,19 +56,21 @@ const MIN_BAD_MOVES = 3;
 const WIN_PROGRESS_SLACK = 4;
 const COMPUTER_FIRST_SAMPLE = 4;
 const MAX_PROBES_PER_THEME = Number(process.env.EXAM_MAX_PROBES ?? 6000);
-const REQUEST_SPACING_MS = 150;
+const REQUEST_SPACING_MS = Number(process.env.EXAM_SPACING_MS ?? 150);
 const LEVEL = 1600;
 const FILES = 'abcdefgh';
 
 const THEMES: Record<Theme, { goal: Goal; lessonSlug: string }> = {
   lucena: { goal: 'win', lessonSlug: 'rook-lucena-1' },
   philidor: { goal: 'draw', lessonSlug: 'rook-philidor-1' },
+  // Rook Activity mixes both: a candidate carries its own goal and lesson.
+  'rook-activity': { goal: 'win', lessonSlug: 'rook-passive-1' },
 };
 
 interface TbMove { uci: string; category: string; dtz: number | null }
 interface TbResponse { category: string; dtz: number | null; moves: TbMove[] }
 interface Piece { square: Square; type: PieceSymbol; color: Color }
-interface Candidate { theme: Theme; fen: string; learner: Color }
+interface Candidate { theme: Theme; fen: string; learner: Color; goal?: Goal; lessonSlug?: string }
 interface Accepted {
   id: string;
   theme: Theme;
@@ -166,7 +168,7 @@ function fenFor(pieces: Piece[], turn: Color): string | null {
 }
 
 /** Every variant of a white-attacker setup: mirrored, colour-swapped, both turns. */
-function variants(theme: Theme, original: Piece[], learnerIsAttacker: boolean): Candidate[] {
+function variants(theme: Theme, original: Piece[], learnerIsAttacker: boolean, extra: Partial<Candidate> = {}): Candidate[] {
   const out: Candidate[] = [];
   for (const mirrored of [false, true]) {
     for (const swapped of [false, true]) {
@@ -179,7 +181,7 @@ function variants(theme: Theme, original: Piece[], learnerIsAttacker: boolean): 
       const learner = learnerIsAttacker ? attacker : other(attacker);
       for (const turn of [learner, other(learner)]) {
         const fen = fenFor(pieces, turn);
-        if (fen) out.push({ theme, fen, learner });
+        if (fen) out.push({ theme, fen, learner, ...extra });
       }
     }
   }
@@ -260,12 +262,83 @@ function philidorSetups(): Candidate[] {
   return out;
 }
 
+/**
+ * Rook Activity, passive defence: an a-, b- or c-pawn on the 5th to 7th rank,
+ * the defending king on the back rank beside it with its rook passive on the
+ * back rank too. The learner is either side: the attacker where the pawn's
+ * file wins, the defender where it holds. Tablebase decides which rows exist.
+ */
+function passiveSetups(): Candidate[] {
+  const out: Candidate[] = [];
+  for (let pawnFile = 0; pawnFile <= 2; pawnFile += 1) {
+    for (const pawnRank of [5, 6, 7]) {
+      for (let kingFile = Math.max(0, pawnFile - 1); kingFile <= pawnFile + 1; kingFile += 1) {
+        for (const kingRank of [pawnRank - 1, pawnRank, pawnRank + 1]) {
+          if (kingRank < 4 || kingRank > 8 || (kingFile === pawnFile && kingRank === pawnRank)) continue;
+          for (const defenderKingFile of [pawnFile, pawnFile + 1, pawnFile + 2]) {
+            for (let defenderRookFile = 0; defenderRookFile <= 7; defenderRookFile += 1) {
+              for (const attackerRook of [sq(7, 6), sq(7, 7), sq(6, 7), sq(5, 7), sq(4, 6), sq(7, 5), sq(3, 7), sq(5, 6)]) {
+                const pieces: Piece[] = [
+                  { square: sq(kingFile, kingRank), type: 'k', color: 'w' },
+                  { square: sq(pawnFile, pawnRank), type: 'p', color: 'w' },
+                  { square: attackerRook, type: 'r', color: 'w' },
+                  { square: sq(defenderKingFile, 8), type: 'k', color: 'b' },
+                  { square: sq(defenderRookFile, 8), type: 'r', color: 'b' },
+                ];
+                for (const learnerIsAttacker of [true, false]) {
+                  out.push(...variants('rook-activity', pieces, learnerIsAttacker, {
+                    goal: learnerIsAttacker ? 'win' : 'draw', lessonSlug: 'rook-passive-1',
+                  }));
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Rook Activity, rook in front of the pawn: an a- or b-pawn on the 7th with
+ * its own rook on the queening square, the defender's rook on the 7th or far
+ * behind, the defending king off to the kingside. Either side can be the
+ * learner; the tablebase keeps whichever side the position is decided for.
+ */
+function seventhSetups(): Candidate[] {
+  const out: Candidate[] = [];
+  for (let pawnFile = 0; pawnFile <= 1; pawnFile += 1) {
+    for (const attackerKing of [sq(7, 1), sq(6, 2), sq(6, 1), sq(5, 2), sq(7, 3), sq(1, 5), sq(2, 6), sq(2, 5), sq(3, 4)]) {
+      for (const defenderKing of [sq(5, 7), sq(6, 7), sq(7, 7), sq(5, 6), sq(6, 6), sq(7, 6), sq(4, 7), sq(5, 8), sq(6, 8)]) {
+        for (const defenderRook of [sq(0, 1), sq(1, 1), sq(0, 2), sq(2, 2), sq(1, 7), sq(2, 7), sq(3, 7), sq(0, 6), sq(4, 1), sq(7, 1), sq(3, 3)]) {
+          const pieces: Piece[] = [
+            { square: attackerKing, type: 'k', color: 'w' },
+            { square: sq(pawnFile, 7), type: 'p', color: 'w' },
+            { square: sq(pawnFile, 8), type: 'r', color: 'w' },
+            { square: defenderKing, type: 'k', color: 'b' },
+            { square: defenderRook, type: 'r', color: 'b' },
+          ];
+          for (const learnerIsAttacker of [true, false]) {
+            out.push(...variants('rook-activity', pieces, learnerIsAttacker, {
+              goal: learnerIsAttacker ? 'win' : 'draw', lessonSlug: 'rook-seventh-1',
+            }));
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
 // ── Acceptance ───────────────────────────────────────────────────────────
 
 const meets = (goal: Goal, outcome: Outcome | null) =>
   outcome !== null && (goal === 'win' ? outcome === 'win' : outcome === 'draw');
 const keeps = (goal: Goal, outcome: Outcome | null) =>
   outcome !== null && (goal === 'win' ? outcome === 'win' : outcome !== 'loss');
+
+const goalOf = (candidate: Candidate): Goal => candidate.goal ?? THEMES[candidate.theme].goal;
 
 function play(fen: string, uci: string): Chess | null {
   const game = new Chess(fen);
@@ -289,7 +362,7 @@ function lucenaShape(fen: string, keeping: TbMove[]): boolean {
 
 /** Learner to move: does this position need the technique? Returns the keep ratio. */
 async function techniqueNeeded(candidate: Candidate, fen: string): Promise<number | null> {
-  const { goal } = THEMES[candidate.theme];
+  const goal = goalOf(candidate);
   const game = new Chess(fen);
   if (game.turn() !== candidate.learner || game.isGameOver()) return null;
   const lookup = await tablebase(fen);
@@ -319,7 +392,7 @@ async function accept(candidate: Candidate): Promise<number | null> {
 
   // Computer moves first: its result must match the theme from its side, and
   // most of its best replies must hand the learner a real test.
-  const { goal } = THEMES[candidate.theme];
+  const goal = goalOf(candidate);
   const root = await tablebase(candidate.fen);
   if (!root || outcomeForMover(root.category) !== flipOutcome(goal)) return null;
   const best = root.moves
@@ -354,6 +427,7 @@ async function generate(theme: Theme, candidates: Candidate[]): Promise<Accepted
   const seen = new Set<string>();
   // Stable shuffle so files, colours and sides to move all appear early.
   const ordered = candidates
+    .filter((candidate) => !process.env.EXAM_GOAL || goalOf(candidate) === process.env.EXAM_GOAL)
     .filter((candidate) => {
       const key = tablebaseKey(candidate.fen);
       if (seen.has(key)) return false;
@@ -378,11 +452,11 @@ async function generate(theme: Theme, candidates: Candidate[]): Promise<Accepted
       id: positionId(theme, candidate.fen),
       theme,
       level: LEVEL,
-      lessonSlug: THEMES[theme].lessonSlug,
+      lessonSlug: candidate.lessonSlug ?? THEMES[theme].lessonSlug,
       fen: candidate.fen,
       sideToPlay: side(candidate.learner),
       sideToMove: side(game.turn()),
-      expectedResult: THEMES[theme].goal,
+      expectedResult: goalOf(candidate),
       keepRatio: Math.round(ratio * 100) / 100,
     });
     process.stdout.write(`  ${theme} ${out.length}/${TARGET}  keep ${Math.round(ratio * 100)}%  ${candidate.fen}\n`);
@@ -469,21 +543,31 @@ async function writeToSupabase(rows: Accepted[]): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  const lucena = await generate('lucena', lucenaSetups());
-  const philidor = await generate('philidor', philidorSetups());
-  const rows = [...lucena, ...philidor];
+  // EXAM_THEMES=rook-activity regenerates only those themes and keeps the
+  // other rows already in the JSON file as they are.
+  const only = process.env.EXAM_THEMES ? new Set(process.env.EXAM_THEMES.split(',')) : null;
+  const want = (theme: Theme) => !only || only.has(theme);
+  const kept: Accepted[] = only && existsSync(JSON_PATH)
+    ? (JSON.parse(readFileSync(JSON_PATH, 'utf8')) as Accepted[]).filter((row) => !only.has(row.theme))
+    : [];
+  const lucena = want('lucena') ? await generate('lucena', lucenaSetups()) : [];
+  const philidor = want('philidor') ? await generate('philidor', philidorSetups()) : [];
+  const activity = want('rook-activity') ? await generate('rook-activity', [...passiveSetups(), ...seventhSetups()]) : [];
+  const rows = [...kept, ...lucena, ...philidor, ...activity];
 
   mkdirSync(dirname(JSON_PATH), { recursive: true });
   writeFileSync(JSON_PATH, `${JSON.stringify(rows, null, 2)}\n`);
   writeFileSync(SQL_PATH, seedSql(rows));
   saveCache();
 
-  process.stdout.write(`\nlucena   ${lucena.length}  ${summarise(lucena)}\n`);
-  process.stdout.write(`philidor ${philidor.length}  ${summarise(philidor)}\n`);
-  process.stdout.write(`Wrote ${JSON_PATH} and ${SQL_PATH} (${probes} new tablebase probes).\n`);
+  for (const [name, list] of [['lucena', lucena], ['philidor', philidor], ['rook-activity', activity]] as const) {
+    if (list.length) process.stdout.write(`\n${name} ${list.length}  ${summarise(list)}`);
+  }
+  process.stdout.write(`\nWrote ${JSON_PATH} and ${SQL_PATH} (${probes} new tablebase probes).\n`);
 
   if (process.argv.includes('--write')) await writeToSupabase(rows);
-  if (lucena.length < TARGET || philidor.length < TARGET) process.exitCode = 1;
+  if ((want('lucena') && lucena.length < TARGET) || (want('philidor') && philidor.length < TARGET)
+    || (want('rook-activity') && activity.length < TARGET)) process.exitCode = 1;
 }
 
 void main();

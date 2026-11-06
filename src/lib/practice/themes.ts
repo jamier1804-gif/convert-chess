@@ -26,7 +26,7 @@ export type PracticeThemeId =
   | 'square' | 'opposition' | 'passed-pawn' | 'pawn-race'
   | 'kp-draw' | 'king-manoeuvre' | 'pawn-majority' | 'queen-vs-pawn'
   | 'corresponding-squares' | 'queen-vs-pawn-draw'
-  | 'lucena' | 'philidor'
+  | 'lucena' | 'philidor' | 'rook-activity'
   | 'bn-mate' | 'queen-vs-rook' | 'vancura';
 
 const MATE_BRIEF = 'Checkmate their king. Don’t stalemate it, and don’t leave a piece hanging.';
@@ -166,6 +166,15 @@ export const PRACTICE_THEMES: Record<PracticeThemeId, PracticeTheme> = {
     courseId: 'rook-endgames',
     lessonId: 'rook-philidor-1',
     brief: 'Hold the draw. Keep the defence together until the attack runs out.',
+  },
+  'rook-activity': {
+    id: 'rook-activity',
+    name: 'Rook activity',
+    goal: 'win',
+    level: 1600,
+    courseId: 'rook-endgames',
+    lessonId: 'rook-passive-1',
+    brief: 'Use your rook actively: win it if the pawn’s file allows, or hold the draw if it doesn’t.',
   },
   'bn-mate': {
     id: 'bn-mate',

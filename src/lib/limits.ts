@@ -2,9 +2,9 @@
  * The free tier is two rules:
  *   1. Free courses are free in full; every Premium lesson can be sampled
  *      through its first two examples (see entitlements.ts).
- *   2. FREE_DAILY_PLAYS a day of each course game (Convert It, Hold the Draw,
- *      Safe or Blunder) on Premium courses. A free course's games and Mastery
- *      Test have no daily limit; a Premium course's Mastery Test is Premium.
+ *   2. A free course's games (Convert It, Hold the Draw, Safe or Blunder) and
+ *      Mastery Test have no limit; everything on a Premium course, games and
+ *      Mastery Test, is Premium.
  *      The longer Endgame Rating Test has its own limit: one a day.
  * Daily counts reset at UTC midnight. Premium is unlimited.
  */
@@ -32,4 +32,4 @@ export const SKILL_SESSION_SIZE = 3;
 export const PREMIUM_RUNS_PER_MODE_PER_DAY = 9_999;
 
 /** The free tier's daily rule, in words. */
-export const FREE_RUNS_COPY = `unlimited games and Mastery Tests on the free courses (${FREE_DAILY_PLAYS} game plays a day on the rest), plus one rating test a day`;
+export const FREE_RUNS_COPY = `unlimited games and Mastery Tests on the free courses, plus one rating test a day`;

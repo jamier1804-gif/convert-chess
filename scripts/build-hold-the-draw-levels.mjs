@@ -32,6 +32,7 @@ const ARCHETYPE = {
   'queen-vs-pawn-draw': 'stalemate_resource',
   philidor: 'philidor_rook_defence',
   vancura: 'passive_vs_active_rook',
+  'rook-activity': 'passive_vs_active_rook',
 };
 const SURVIVE = 7; // MIN_SURVIVE_MOVES in holdTheDraw.ts
 

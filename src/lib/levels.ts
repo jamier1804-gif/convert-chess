@@ -146,6 +146,7 @@ export const LEVELS: readonly Level[] = [
         id: 'rook-activity',
         name: 'Rook Activity', glyph: 'R',
         lessons: [lesson('rook-endgames', 'rook-passive-1'), lesson('rook-endgames', 'rook-seventh-1')],
+        examTheme: 'rook-activity',
       },
     ],
   },

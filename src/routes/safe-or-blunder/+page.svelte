@@ -975,7 +975,7 @@
       'safe-or-blunder',
       { onboarding: isOnboarding },
       // A free course's drills have no daily limit (the course is free in full).
-      { free: isOnboarding || (!!courseRunId && isFreeSkill(courseRunId)), chargeOnPlay: true },
+      { free: isOnboarding || (!!courseRunId && isFreeSkill(courseRunId)), premiumOnly: !!courseRunId && !isFreeSkill(courseRunId), chargeOnPlay: true },
     );
     sobSessionToken = access.token;
     return !access.allowed;

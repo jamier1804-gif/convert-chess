@@ -112,6 +112,9 @@
         {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
           <h2 class="pw-title">The free levels have been handled. Bigger challenges await. <EmojiText text="🔥" /></h2>
           <p class="pw-sub">Levels 1600 to 2000+ are included with Premium.</p>
+        {:else if featureLocked && (payload.endpoint === 'premium_course' || payload.endpoint === 'mastery_test')}
+          <h2 class="pw-title">{payload.endpoint === 'mastery_test' ? 'This Mastery Test' : 'This course’s games'} {payload.endpoint === 'mastery_test' ? 'is' : 'are'} part of Premium. <EmojiText text="🔥" /></h2>
+          <p class="pw-sub">Premium unlocks every lesson, game and Mastery Test on this course. The free courses stay free.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>

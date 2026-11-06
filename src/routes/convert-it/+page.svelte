@@ -472,7 +472,7 @@
 
     startingRun = true;
     try {
-      const access = await requestArcadeRun('convert-it', {}, { chargeOnPlay: true, free: !!courseRun && isFreeSkill(courseRun) });
+      const access = await requestArcadeRun('convert-it', {}, { chargeOnPlay: true, free: !!courseRun && isFreeSkill(courseRun), premiumOnly: !!courseRun && !isFreeSkill(courseRun) });
       if (!access.allowed) return false;
       sessionToken = access.token;
       runCharged = false;
