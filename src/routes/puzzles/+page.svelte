@@ -1,7 +1,8 @@
 <script lang="ts">
-  // Course puzzles: find the move. One position at a time from a course's own
-  // pool (static/pools/course-puzzle-pool.json), every answer checked against
-  // the tablebase when the pool was built. Like the other course games it
+  // Course puzzles: find the best move, the opponent answers, find the next
+  // one, a few moves in all, like chess.com's. A course's own pool
+  // (static/pools/course-puzzle-pool.json), every move checked against the
+  // tablebase when the pool was built. Like the other course games it
   // plays the whole set: a miss goes to the back of the queue and each solve
   // is saved as it happens.
   import { onMount, onDestroy } from 'svelte';
@@ -28,7 +29,8 @@
   import '$lib/styles/arcade-stage.css';
   import '$lib/styles/course-chrome.css';
 
-  interface Puzzle { id: string; theme: string; fen: string; answers: string[]; sans: string[]; result: 'win' | 'draw'; why: string }
+  interface Step { answers: string[]; sans: string[]; reply: string | null; replySan: string | null; why: string }
+  interface Puzzle { id: string; theme: string; fen: string; result: 'win' | 'draw'; steps: Step[] }
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
@@ -40,7 +42,10 @@
   let queue: Puzzle[] = [];
   let current: Puzzle | null = null;
   let solvedIds = new Set<string>();
-  let phase: 'loading' | 'locked' | 'missing' | 'asking' | 'right' | 'wrong' | 'done' = 'loading';
+  let phase: 'loading' | 'locked' | 'missing' | 'asking' | 'replying' | 'right' | 'wrong' | 'done' = 'loading';
+  let game = new Chess();
+  let step = 0;
+  let replyTimer: ReturnType<typeof setTimeout> | undefined;
   let orientation: 'white' | 'black' = 'white';
   let isSuccess = false;
   let isFailed = false;
@@ -49,10 +54,11 @@
   $: solvedCount = solvedIds.size;
   $: toMove = current ? (current.fen.split(' ')[1] === 'w' ? 'White' : 'Black') : '';
 
-  const goal = (p: Puzzle) => (p.result === 'win' ? 'win' : 'hold the draw');
-
   function show(puzzle: Puzzle) {
+    clearTimeout(replyTimer);
     current = puzzle;
+    game = new Chess(puzzle.fen);
+    step = 0;
     isSuccess = false;
     isFailed = false;
     orientation = puzzle.fen.split(' ')[1] === 'w' ? 'white' : 'black';
@@ -72,18 +78,32 @@
   function onUserMove(orig: string, dest: string) {
     if (!current || phase !== 'asking') return;
     const puzzle = current;
-    const board = new Chess(puzzle.fen);
-    const piece = board.get(orig as never);
+    const now = puzzle.steps[step];
+    const piece = game.get(orig as never);
     const promotes = piece?.type === 'p' && (dest[1] === '8' || dest[1] === '1');
     const uci = `${orig}${dest}${promotes ? 'q' : ''}`;
-    const right = puzzle.answers.some((a) => a.slice(0, 4) === uci.slice(0, 4) && (a.length < 5 || a[4] === 'q'));
+    const right = now.answers.some((a) => a.slice(0, 4) === uci.slice(0, 4) && (a.length < 5 || a[4] === 'q'));
+    const before = game.fen();
     let played;
-    try { played = board.move({ from: orig, to: dest, promotion: promotes ? 'q' : undefined }); } catch { return; }
+    try { played = game.move({ from: orig, to: dest, promotion: promotes ? 'q' : undefined }); } catch { return; }
     engine.lockBoard();
     if (right) {
-      engine.loadFen(board.fen());
+      engine.loadFen(game.fen());
       engine.syncBoard([orig as never, dest as never]);
-      playMoveSound(puzzle.fen, orig, dest, promotes ? 'q' : undefined);
+      playMoveSound(before, orig, dest, promotes ? 'q' : undefined);
+      if (now.reply) {
+        phase = 'replying';
+        replyTimer = setTimeout(() => {
+          const answer = game.move({ from: now.reply!.slice(0, 2), to: now.reply!.slice(2, 4), promotion: now.reply![4] });
+          engine.loadFen(game.fen());
+          engine.syncBoard([answer.from as never, answer.to as never]);
+          playMoveSound(game.fen(), answer.from, answer.to);
+          step += 1;
+          phase = 'asking';
+          engine.enableUserMoves();
+        }, 650);
+        return;
+      }
       playSound('success');
       isSuccess = true;
       solvedIds = new Set([...solvedIds, puzzle.id]);
@@ -92,14 +112,15 @@
       phase = 'right';
     } else {
       // Put the position back and show the move that was needed.
-      engine.loadFen(puzzle.fen);
+      game.undo();
+      engine.loadFen(game.fen());
       engine.syncBoard();
-      const answer = puzzle.answers[0];
+      const answer = now.answers[0];
       engine.setAutoArrowsAndSquares([{ orig: answer.slice(0, 2), dest: answer.slice(2, 4), brush: 'g' }], []);
       playSound('fail');
       isFailed = true;
       queue = [...queue, puzzle];
-      track('course_puzzle', { course: courseId, id: puzzle.id, solved: false });
+      track('course_puzzle', { course: courseId, id: puzzle.id, solved: false, step });
       phase = 'wrong';
     }
   }
@@ -128,7 +149,7 @@
     next();
   });
 
-  onDestroy(() => engine.destroy());
+  onDestroy(() => { clearTimeout(replyTimer); engine.destroy(); });
 </script>
 
 <svelte:head>
@@ -177,15 +198,15 @@
         <a class="primary" href={courseBack} data-sveltekit-reload>Back to course</a>
       {:else if current}
         <div class="question" class:answered={phase === 'right' || phase === 'wrong'}>
-          <p class="eyebrow">{toMove} to move</p>
-          <h2 class="heading">Find the move that keeps the {current.result === 'win' ? 'win going' : 'draw'}.</h2>
-          <p class="note">Your goal: {goal(current)}.</p>
+          <p class="eyebrow">{toMove} to move · move {step + 1} of {current.steps.length}</p>
+          <h2 class="heading">Find the best move.</h2>
+          <p class="note">{current.result === 'win' ? 'You’re winning: keep it that way.' : 'You’re holding a draw: don’t let it slip.'}</p>
         </div>
         {#if phase === 'right'}
-          <div class="verdict good"><strong>That’s it.</strong><span>{current.why}</span></div>
+          <div class="verdict good"><strong>Puzzle solved.</strong><span>{current.steps.length === 1 ? 'You found the move.' : `You found all ${current.steps.length} moves.`}</span></div>
           <button class="primary" on:click={next}>{queue.length ? 'Next puzzle' : 'Finish'}</button>
         {:else if phase === 'wrong'}
-          <div class="verdict bad"><strong>Not that one.</strong><span>{current.why}</span></div>
+          <div class="verdict bad"><strong>Not that one.</strong><span>{current.steps[step].why}</span></div>
           <button class="primary" on:click={next}>Next puzzle</button>
         {/if}
       {/if}

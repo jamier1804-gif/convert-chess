@@ -80,14 +80,19 @@ describe('course-scoped arcade games', () => {
     expect(pickForCourse(entries, new Set(['a', 'b', 'c']))).not.toBeNull();
   });
 
-  it('every puzzle has a legal answer and a tablebase-checked reason', () => {
-    for (const entry of puzzlePool as { id: string; fen: string; answers: string[]; why: string }[]) {
-      const board = new Chess(entry.fen);
-      for (const uci of entry.answers) {
-        expect(() => new Chess(entry.fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }), entry.id).not.toThrow();
-      }
-      expect(board.isGameOver(), entry.id).toBe(false);
-      expect(entry.why.length, entry.id).toBeGreaterThan(10);
+  it('every puzzle line is playable and each step says why', () => {
+    for (const entry of puzzlePool as { id: string; fen: string; steps: { answers: string[]; reply: string | null; why: string }[] }[]) {
+      const game = new Chess(entry.fen);
+      entry.steps.forEach((step, i) => {
+        for (const uci of step.answers) {
+          expect(() => new Chess(game.fen()).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }), `${entry.id} step ${i}`).not.toThrow();
+        }
+        game.move({ from: step.answers[0].slice(0, 2), to: step.answers[0].slice(2, 4), promotion: step.answers[0][4] });
+        // Only the last step ends without an opponent reply.
+        expect(!!step.reply, `${entry.id} step ${i} reply`).toBe(i < entry.steps.length - 1);
+        if (step.reply) game.move({ from: step.reply.slice(0, 2), to: step.reply.slice(2, 4), promotion: step.reply[4] });
+        expect(step.why.length, entry.id).toBeGreaterThan(10);
+      });
     }
     expect(puzzleCount('opposition')).toBeGreaterThanOrEqual(MIN_COURSE_POSITIONS);
   });
