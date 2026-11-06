@@ -123,7 +123,7 @@
         return;
       }
       error = limitReached
-        ? `You’ve used today’s ${body.limit} free Mastery Tests. Premium practises without a daily limit; or come back tomorrow.`
+        ? `This course’s Mastery Test is part of Premium. The free courses’ Mastery Tests are open to everyone.`
         : 'Practice couldn’t start just now. Please try again in a minute.';
       void show('failed');
       return;
