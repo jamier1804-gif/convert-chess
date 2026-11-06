@@ -17,6 +17,7 @@
   import type { SessionPosition } from '$lib/components/session/types';
   import { isPremium } from '$lib/stores/tier';
   import { track } from '$lib/analytics';
+  import { latestEstimate, recordEstimate } from '$lib/journey/estimateStore';
   import { masteryEvidenceMatches } from '$lib/journey/masterySets';
   import { readLineProgress, readExamplesInProgress, readResumeHref } from '$lib/courses/progress';
   import type { HomeCourse, HomePageData } from './+page.server';
@@ -130,6 +131,7 @@
     const body = (await response.json()) as { positions: SessionPosition[]; results: (ExamPositionResult | null)[]; finished: boolean; rating: number | null };
     if (!body.finished) return; // an unfinished or unknown session: nothing to show
     resultExam = { positions: body.positions, results: body.results, rating: body.rating };
+    if (body.rating != null) recordEstimate(body.rating);
     showResultCard = true;
   }
 
@@ -203,8 +205,14 @@
   // Same route, so client-side arrivals from the rating test are picked up too.
   afterNavigate(() => syncResultParam());
 
+  // The player's latest endgame Elo, when this browser has one (signed-in players).
+  let elo: number | null = null;
+  const readElo = () => { elo = latestEstimate(); };
+
   onMount(() => {
     track('journey_viewed', {});
+    readElo();
+    window.addEventListener('cc-estimate-updated', readElo);
     // A friend's rating from a ?beat= link, kept so it survives the test.
     const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
     if (linked) {
@@ -219,6 +227,7 @@
     window.addEventListener('pagehide', pagehide);
     document.addEventListener('click', click, true);
     return () => {
+      window.removeEventListener('cc-estimate-updated', readElo);
       window.removeEventListener('cc-progress-synced', refreshProgress);
       window.removeEventListener('pagehide', pagehide);
       document.removeEventListener('click', click, true);
@@ -306,6 +315,20 @@
     <p>Learn the endgames that win games. Then practise each one until it's automatic.</p>
   </header>
 
+  {#if elo === null}
+    <!-- New players: the one thing to do first. -->
+    <a class="start-card" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}>
+      <span class="sc-icon"><EmojiText text="🎯" /></span>
+      <span class="sc-text"><strong>New here? Find your level</strong><small>A 3-minute test picks the right course for you.</small></span>
+      <span class="sc-go">Take the test →</span>
+    </a>
+  {:else}
+    <div class="elo-bar">
+      <span class="eb-label">Your endgame Elo</span><b class="eb-elo">{elo}</b>
+      <a class="eb-retake" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses_retake' })}>Retake test</a>
+    </div>
+  {/if}
+
   <div class="toolbar">
     <div class="filter" bind:this={menuEl}>
       <button type="button" class="filter-btn" class:on={activeFilters > 0} aria-haspopup="true" aria-expanded={menuOpen} on:click={() => (menuOpen = !menuOpen)}>
@@ -331,7 +354,6 @@
       {/if}
     </div>
     <div class="pills">
-      <a class="total find-level" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}><span class="long">Not sure where to start?{' '}</span>Find your level →</a>
       <span class="total"><EmojiText text="📖" /> {totalLearned}/{totalExamples}<span class="long">{' '}lessons learned</span></span>
       <span class="total"><EmojiText text="🎯" /> {totalMastered}/{totalMasteryPositions}<span class="long">{' '}mastered</span></span>
     </div>
@@ -402,7 +424,6 @@
   .total { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px; text-decoration: none; border-radius: 14px; background: #121211; border: 1px solid #272725; color: #e7e4dd; font-size: 0.92rem; font-weight: 600; }
   .continue { display: inline-flex; align-items: center; height: 44px; margin: -10px 0 22px; padding: 0 18px; border-radius: 14px; background: #44cc44; color: #07130a; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
   .foot { margin-top: auto; }
-  a.total:hover { border-color: #3a3a37; background: #181817; }
   .sticker.grey { color: #9a968e; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .card { display: flex; gap: 16px; padding: 12px; border-radius: 20px; border: 1px solid #2e2e2b; background: linear-gradient(180deg, #1c1c1a, #161615); color: inherit; text-decoration: none; transition: border-color .18s, transform .18s, box-shadow .18s; }
@@ -432,7 +453,17 @@
   .cta { display: block; margin-top: 6px; color: #e7e4dd; font-size: 0.88rem; font-weight: 700; }
   .card:hover .cta { color: #7ee29a; }
   .empty { grid-column: 1 / -1; text-align: center; color: #77736c; }
-  .find-level { font-weight: 600; }
+  .start-card { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding: 14px 16px; border-radius: 16px; border: 1px solid #2f7a3b; background: linear-gradient(135deg, rgba(68, 204, 68, .16), rgba(68, 204, 68, .05)); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+  .start-card:hover { border-color: #44cc44; transform: translateY(-1px); }
+  .sc-icon { flex: none; font-size: 1.6rem; line-height: 1; }
+  .sc-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .sc-text strong { color: #fff; font-size: 1.02rem; font-weight: 800; }
+  .sc-text small { color: #b9d6bd; font-size: .86rem; line-height: 1.35; }
+  .sc-go { flex: none; padding: 10px 16px; border-radius: 12px; background: #44cc44; color: #07130a; font-size: .9rem; font-weight: 800; white-space: nowrap; box-shadow: 0 3px 0 #2b8a2b; }
+  .elo-bar { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; padding: 10px 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; }
+  .eb-label { color: #a9a59d; font-size: .88rem; font-weight: 600; }
+  .eb-elo { color: #7ee29a; font-size: 1.25rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+  .eb-retake { margin-left: auto; color: #8d8a82; font-size: .82rem; font-weight: 600; text-decoration: underline; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   /* Phones, laid out like ChessReps': one compact row of controls, then horizontal
      cards with the board on the left. */
@@ -446,7 +477,9 @@
     .filter-btn { height: 40px; padding: 0 12px; }
     .btn-label, .long { display: none; }
     .total { height: 40px; padding: 0 12px; font-size: .85rem; }
-    .find-level { order: 5; flex: 1 1 100%; justify-content: center; height: 38px; color: #cfcbc2; font-size: .82rem; }
+    .start-card { flex-wrap: wrap; gap: 10px; padding: 12px 14px; margin-bottom: 14px; }
+    .sc-text { flex: 1 1 calc(100% - 50px); }
+    .sc-go { flex: 1 1 100%; text-align: center; padding: 11px 14px; }
     .menu { width: min(260px, calc(100vw - 28px)); }
     .level { margin-bottom: 24px; }
     .level-head { gap: 8px; margin-bottom: 10px; font-size: .92rem; }

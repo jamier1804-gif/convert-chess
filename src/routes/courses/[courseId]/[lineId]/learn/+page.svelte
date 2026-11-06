@@ -1977,7 +1977,7 @@
     .arena-panel-active { padding: 8px 10px; }
     /* A right gutter for the "scroll for more" arrow, so it never sits on a word. */
     .arena-panel-active .bubble { padding: 12px 26px 12px 14px; }
-    .arena-panel-active .bubble-text p { font-size: 0.9rem; line-height: 1.45; }
+    .arena-panel-active .bubble-text p { font-size: 0.96rem; line-height: 1.5; }
     .arena-panel-active .bubble-text p + p { margin-top: 8px; }
     /* The coach box fits the panel and scrolls inside it, with the move to
        play pinned at its bottom. Without this it grew past the panel and was
@@ -2143,5 +2143,11 @@
     .arena-panel-active.coach-open { height: calc(100vh - var(--pl-head) - var(--pl-ctrl) - var(--mobile-arena-size) * .45 - 14px); height: calc(100svh - var(--pl-head) - var(--pl-ctrl) - var(--mobile-arena-size) * .45 - 14px); }
     .phone-controls { transition: opacity .15s; }
     .arena-grid.coach-reading .phone-controls { opacity: .5; pointer-events: none; }
+  }
+  /* Short phones (an SE, a small Android): the words matter more than the title
+     row, so it goes, and the board gives the coach box a little more height. */
+  @media (max-width: 640px) and (max-height: 720px) {
+    .arena-panel-active > .phone-title, .arena-panel-active .example-nav, .arena-panel-active .lesson-head { display: none; }
+    .page { --mobile-panel-height: clamp(215px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px); }
   }
 </style>
