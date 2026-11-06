@@ -465,3 +465,17 @@ function teachingVisuals(courseId: string, line: Line, stepIndex: number): Lesso
   // noise and can imply a relationship that the lesson is not teaching.
   return null;
 }
+
+export type ArrowMode = 'all' | 'teaching' | 'off';
+
+/**
+ * The arrows to draw for the player's arrow setting: all of them, only the
+ * teaching ones (the green arrow that points at the move to play is left
+ * out), or none.
+ */
+export function arrowsForMode<T extends { orig: string; dest?: string }>(arrows: T[], moveUci: string | undefined, mode: ArrowMode): T[] {
+  if (mode === 'off') return [];
+  if (mode === 'all' || !moveUci) return arrows;
+  const [orig, dest] = [moveUci.slice(0, 2), moveUci.slice(2, 4)];
+  return arrows.filter((arrow) => !(arrow.orig === orig && arrow.dest === dest));
+}

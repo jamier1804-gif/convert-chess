@@ -17,7 +17,7 @@
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateLessonComplete } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
-  import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, coachTone, arrowMode } from '$lib/stores/progress';
   import { retryLine, wrongLine } from '$lib/voice';
   import { track } from '$lib/analytics';
   import { authLoading, authModalRequested, currentUser, setAuthReturnPath, showSignInModal } from '$lib/stores/auth';
@@ -30,7 +30,7 @@
   import { lessonLearned, markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { learnedLessonFromUrl, withLearnedLesson, withoutLearnedParam } from '$lib/courses/learnedReturn';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
-  import { lessonVisuals } from '$lib/courses/lessonVisuals';
+  import { arrowsForMode, lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
   import { GUARANTEE_DAYS, priceFrom, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
@@ -327,7 +327,7 @@
     // The coach text refers to these ("Gold shows the box…"), so they are
     // part of the lesson, not a hint.
     const visuals = line ? lessonVisuals(courseId, line, stepIndex, lineIndex) : null;
-    engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+    drawVisuals(visuals, stepIndex);
     engine.enableUserMoves();
     phase = 'prompt';
     void resetPanelScroll();
@@ -519,7 +519,7 @@
     const reviewedMove = bounded > 0 ? line.mainLine[bounded - 1].moveUci : null;
     const lineIndex = learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id));
     const reviewVisuals = lessonVisuals(courseId, line, bounded, lineIndex);
-    engine.setAutoArrowsAndSquares(reviewVisuals?.arrows ?? [], reviewVisuals?.squares ?? []);
+    drawVisuals(reviewVisuals, bounded);
     // syncBoard turns dragging back on whenever it's White's turn in
     // whatever FEN was just loaded — true for every reviewed slide, since
     // each one is a position where White is about to move. Reviewing a
@@ -533,7 +533,7 @@
       : undefined);
     if (bounded === stepIndex && phase === 'prompt') {
       const visuals = lessonVisuals(courseId, line, stepIndex, lineIndex);
-      engine.setAutoArrowsAndSquares(visuals?.arrows ?? [], visuals?.squares ?? []);
+      drawVisuals(visuals, stepIndex);
       engine.enableUserMoves();
     } else {
       engine.disableUserMoves();
@@ -556,6 +556,28 @@
       .find((index) => index > reviewIndex && index <= stepIndex);
     showReviewPosition(nextSlide ?? stepIndex);
   }
+
+  // Draws a step's arrows and squares, honouring the player's arrow setting.
+  function drawVisuals(visuals: ReturnType<typeof lessonVisuals>, index: number) {
+    engine.setAutoArrowsAndSquares(
+      arrowsForMode(visuals?.arrows ?? [], line?.mainLine[index]?.moveUci, $arrowMode),
+      visuals?.squares ?? [],
+    );
+  }
+
+  // Changing the setting redraws the current prompt straight away.
+  function redrawArrows() {
+    if (!line || phase !== 'prompt' || reviewIndex !== stepIndex) return;
+    const lineIndex = learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id));
+    drawVisuals(lessonVisuals(courseId, line, stepIndex, lineIndex), stepIndex);
+  }
+  onMount(() => {
+    let first = true;
+    return arrowMode.subscribe(() => {
+      if (first) { first = false; return; }
+      redrawArrows();
+    });
+  });
 
   function flipLessonBoard() {
     boardFlipped = !boardFlipped;

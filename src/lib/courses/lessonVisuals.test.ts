@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Chess } from 'chess.js';
-import { lessonVisuals } from './lessonVisuals';
+import { arrowsForMode, lessonVisuals } from './lessonVisuals';
 import type { Line } from './types';
 
 function line(overrides: Partial<Line> = {}): Line {
@@ -349,5 +349,18 @@ describe('lessonVisuals', () => {
       }],
     });
     expect(lessonVisuals('rook-endgames', guarded, 0, 0)?.squares).toEqual([]);
+  });
+});
+
+describe('arrowsForMode', () => {
+  const move = { orig: 'g5', dest: 'f6', brush: 'g' };
+  const teaching = { orig: 'a1', dest: 'a8', brush: 'b' };
+  it('shows everything, only the teaching arrows, or nothing', () => {
+    expect(arrowsForMode([move, teaching], 'g5f6', 'all')).toEqual([move, teaching]);
+    expect(arrowsForMode([move, teaching], 'g5f6', 'teaching')).toEqual([teaching]);
+    expect(arrowsForMode([move, teaching], 'g5f6', 'off')).toEqual([]);
+  });
+  it('leaves arrows alone when the move is unknown', () => {
+    expect(arrowsForMode([move, teaching], undefined, 'teaching')).toEqual([move, teaching]);
   });
 });

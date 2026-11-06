@@ -3,7 +3,7 @@
   // and coaching style are the site-wide settings (also in Profile); the
   // position tools act on the board as it is when the dialog opens.
   import { onMount, tick } from 'svelte';
-  import { pieceSet, boardTheme, coachTone, type BoardTheme } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, coachTone, arrowMode, type BoardTheme, type ArrowMode } from '$lib/stores/progress';
 
   export let open = false;
   /** FEN of the board when the dialog was opened. */
@@ -15,6 +15,12 @@
     { id: 'green', label: 'Green', light: '#eeeed2', dark: '#769656' },
     { id: 'blue', label: 'Blue', light: '#dee3e6', dark: '#8ca2ad' },
     { id: 'pink', label: 'Pink', light: '#fbd7e3', dark: '#d5689c' },
+  ];
+
+  const ARROWS: { id: ArrowMode; label: string; hint: string }[] = [
+    { id: 'all', label: 'All', hint: 'Shows the arrow for the move to play, and the teaching arrows.' },
+    { id: 'teaching', label: 'Teaching only', hint: 'Hides the arrow that points at the move, so you find it yourself.' },
+    { id: 'off', label: 'Off', hint: 'No arrows at all. You find the move yourself.' },
   ];
 
   let dialog: HTMLElement;
@@ -69,6 +75,13 @@
               </button>
             </div>
             <p class="hint">{$coachTone === 'funny' ? 'Jokes and attitude while it explains.' : 'The same lessons, in plain wording.'}</p>
+            <h4>Arrows</h4>
+            <div class="options three" role="group" aria-label="Board arrows">
+              {#each ARROWS as a (a.id)}
+                <button type="button" class:on={$arrowMode === a.id} aria-pressed={$arrowMode === a.id} on:click={() => arrowMode.set(a.id)}><span>{a.label}</span></button>
+              {/each}
+            </div>
+            <p class="hint">{ARROWS.find((a) => a.id === $arrowMode)?.hint}</p>
           </div>
         </section>
 
@@ -134,6 +147,8 @@
   h4:not(:first-child) { margin-top: 18px; }
   .options { display: grid; gap: 8px; }
   .options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .options.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .options.three button { min-height: 52px; }
   .options.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .options button, .tool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 76px; padding: 10px 6px; border: 2px solid #2a2a28; border-radius: 14px; background: #222220; color: #bdb9b0; font: inherit; font-size: .86rem; font-weight: 700; text-decoration: none; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
   .options button:hover:not(:disabled), .tool:hover { border-color: #4a4a46; color: #fff; }
