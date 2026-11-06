@@ -8,6 +8,7 @@
   import { Chess } from 'chess.js';
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
+  import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import Board from '$lib/components/Board.svelte';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -1163,7 +1164,7 @@
   <meta property="og:description" content="Real endgame positions, one candidate move on the board. Call it safe or a blunder." />
 </svelte:head>
 
-<div class="page-container arcade-stage mode-safe">
+<div class="page-container arcade-stage mode-safe" class:course-chrome={!!courseRunId}>
   {#if !started && autoStartTried && !startingRun}
     <GameIntro
       game={introGame}
@@ -1267,7 +1268,10 @@
     </GameResult>
   {/if}
 
-  <Navbar showStreakAndProfile={true} inGame={true} />
+  <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  {#if courseRunId}
+    <CourseModeChrome skillId={courseRunId} current="safe-or-blunder" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} on:flip={() => engine.flipBoard()} />
+  {/if}
   <div class="arena-grid">
     <!-- Board column -->
     <div class="arena-board-container">
@@ -2118,4 +2122,21 @@
   }
   .course-exit { margin-left: 10px; color: #8f8b84; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
   .course-exit:hover { color: #fff; }
+
+  /* Phones: course runs use the lesson player's frame (CourseModeChrome): the
+     site navbar goes, a slim bar sits on top and the controls under the board. */
+  @media (max-width: 640px) {
+    .chrome-hide { display: none; }
+    .page-container.course-chrome {
+      --mobile-bottom-space: calc(54px + max(12px, env(safe-area-inset-bottom, 0px)));
+      --mobile-avail: calc(100vh - 44px - var(--mobile-bottom-space));
+      --mobile-avail: calc(100svh - 44px - var(--mobile-bottom-space));
+      --mobile-panel-height: clamp(262px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
+      --mobile-arena-size: min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height)));
+      padding-top: 44px;
+    }
+    .page-container.course-chrome .arena-grid { width: 100%; max-width: 480px; }
+    .page-container.course-chrome .arena-board-container { width: var(--mobile-arena-size); max-width: 100%; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; }
+    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
+  }
 </style>

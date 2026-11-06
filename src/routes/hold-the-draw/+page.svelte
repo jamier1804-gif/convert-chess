@@ -29,6 +29,7 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
@@ -960,7 +961,7 @@
   <link rel="preload" href="/pools/hold-the-draw-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
-<div class="page-container arcade-stage mode-hold">
+<div class="page-container arcade-stage mode-hold" class:course-chrome={!!courseRunId}>
   {#if phase === 'lobby' && (loadFailed || (autoStartTried && !startingRun))}
     <GameIntro
       game={htdGame}
@@ -978,7 +979,10 @@
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
-  <Navbar showStreakAndProfile={true} inGame={true} />
+  <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  {#if courseRunId}
+    <CourseModeChrome skillId={courseRunId} current="hold-the-draw" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} on:flip={() => engine.flipBoard()} />
+  {/if}
 
   <div class="arena-grid">
     <div class="arena-board-container">
@@ -1282,4 +1286,21 @@
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
   .ci-exit { color: #8f8b84; font-size: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
   .ci-exit:hover { color: #fff; }
+
+  /* Phones: course runs use the lesson player's frame (CourseModeChrome): the
+     site navbar goes, a slim bar sits on top and the controls under the board. */
+  @media (max-width: 640px) {
+    .chrome-hide { display: none; }
+    .page-container.course-chrome {
+      --mobile-bottom-space: calc(54px + max(12px, env(safe-area-inset-bottom, 0px)));
+      --mobile-avail: calc(100vh - 44px - var(--mobile-bottom-space));
+      --mobile-avail: calc(100svh - 44px - var(--mobile-bottom-space));
+      --mobile-panel-height: clamp(230px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
+      --mobile-arena-size: min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height)));
+      padding-top: 44px;
+    }
+    .page-container.course-chrome .arena-grid { width: 100%; max-width: 480px; }
+    .page-container.course-chrome .arena-board-container { width: var(--mobile-arena-size); max-width: 100%; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; }
+    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
+  }
 </style>
