@@ -1393,7 +1393,14 @@
                 </div>
               </div>
               {#if coachHasOverflow && !coachScrolledToEnd}<div class="coach-scroll-cue" aria-hidden="true"><span>Scroll for more</span><span class="coach-scroll-arrow">↓</span></div>{/if}
-              {#if coachHasOverflow && !coachExpanded}<button type="button" class="coach-expand" on:click={openCoach}>Read all</button>{/if}
+              {#if journeySkill}
+                <!-- Phones hide the board controls mid-lesson; these three live in the card's corner. -->
+                <div class="coach-tools">
+                  <button type="button" class="coach-tool" on:click={flipLessonBoard} aria-label="Flip board" title="Flip board"><Icon name="flip" size={14} glow={false} tone="inherit" /></button>
+                  <button type="button" class="coach-tool" on:click={openSettings} aria-label="Settings" title="Settings"><Icon name="gear" size={14} glow={false} tone="inherit" /></button>
+                  {#if coachHasOverflow && !coachExpanded}<button type="button" class="coach-expand" on:click={openCoach}>Read all</button>{/if}
+                </div>
+              {/if}
               {#if coachExpanded}<button type="button" class="coach-close" on:click={closeCoach}>Back to board</button>{/if}
             </div>
           </div>
@@ -1963,18 +1970,24 @@
   .premium-next-tag { padding: 2px 8px; border: 1px solid rgba(248,194,74,.45); border-radius: 999px; color: #f8c24a; font-size: .72rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
   .premium-next-description { color: #d1cdc5; font-size: .85rem; line-height: 1.4; }
   .premium-next-cta { color: #62db84; font-weight: 850; }
-  /* Phones: "Read all" opens the coach box full screen (see openCoach). */
-  .coach-expand, .coach-close { display: none; }
+  /* Phones: flip, settings and "Read all" sit in the coach card's bottom corner
+     (the board controls are hidden on phones mid-lesson); "Read all" grows the
+     coach box (see openCoach). */
+  .coach-tools, .coach-close { display: none; }
   @media (max-width: 640px) {
     .arena-panel-active .coach-scroll-cue { display: none; }
-    .coach-expand { display: inline-flex; align-items: center; position: absolute; right: 8px; bottom: 58px; z-index: 3; padding: 5px 12px; border: 1px solid #55524a; border-radius: 999px; background: #2b2a26; color: #f0ede6; font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
+    .arena-panel-active .coach-tools { display: flex; align-items: center; gap: 6px; position: absolute; right: 8px; bottom: 7px; z-index: 3; }
+    .arena-panel-active:not(.coach-open) .coach-immediate { padding-right: 150px; }
+    .coach-tool, .coach-expand { display: inline-flex; align-items: center; justify-content: center; height: 28px; border: 1px solid #55524a; border-radius: 999px; background: #2b2a26; color: #f0ede6; font: inherit; font-size: .7rem; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .4); }
+    .coach-tool { width: 28px; padding: 0; }
+    .coach-expand { padding: 0 11px; }
     /* The text box grows and the board shrinks to a small, still-visible copy
        underneath (arrows included), so the position is never hidden. */
     .arena-panel-active.coach-open { height: calc(100vh - 48px - 28px - var(--mobile-arena-size) * .45); height: calc(100svh - 48px - 28px - var(--mobile-arena-size) * .45); min-height: 0; max-height: none; }
     .arena-grid.coach-reading .arena-board-container { transform: scale(.45); transform-origin: top center; margin-bottom: calc(var(--mobile-arena-size) * -.55); pointer-events: none; }
     .arena-panel-active.coach-open .coach-bubble-wrap .bubble { padding: 36px 18px 12px; }
     .arena-panel-active.coach-open .bubble-text p { font-size: 1rem; line-height: 1.5; }
-    .arena-panel-active.coach-open .coach-expand { display: none; }
+    .arena-panel-active.coach-open .coach-tools { display: none; }
     .arena-panel-active.coach-open .coach-close { display: inline-flex; align-items: center; position: absolute; top: 8px; right: 10px; z-index: 4; padding: 5px 12px; border: 1px solid #55524a; border-radius: 999px; background: #2b2a26; color: #f0ede6; font: inherit; font-size: .72rem; font-weight: 800; cursor: pointer; }
   }
   /* Short phones (iPhone SE and smaller): a little more text per screen. */
