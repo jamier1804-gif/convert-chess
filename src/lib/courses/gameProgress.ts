@@ -8,7 +8,7 @@
 
 import { progressPersistenceEnabled } from '$lib/progressPersistence';
 
-export type CourseGame = 'convert-it' | 'hold-the-draw' | 'safe-or-blunder';
+export type CourseGame = 'convert-it' | 'hold-the-draw' | 'safe-or-blunder' | 'puzzles';
 
 export const COURSE_GAMES_KEY = 'cc-course-games';
 

@@ -10,7 +10,7 @@ import { isPremium, tierState } from '$lib/stores/tier';
 import { showFeaturePaywall } from '$lib/stores/paywall';
 
 /** Whether the player has Premium, waiting a moment for the tier to load. */
-async function premiumNow(): Promise<boolean> {
+export async function premiumNow(): Promise<boolean> {
   for (let i = 0; i < 20 && !get(tierState).loaded; i++) await new Promise((r) => setTimeout(r, 200));
   return get(isPremium);
 }

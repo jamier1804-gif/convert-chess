@@ -1,6 +1,7 @@
 import convertLevels from '../../../static/convert-it-levels.json';
 import holdLevels from '../../../static/pools/hold-the-draw-levels.json';
 import sobPool from '../../../static/pools/course-sob-pool.json';
+import puzzlePool from '../../../static/pools/course-puzzle-pool.json';
 import { courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
 
 // Convert It positions per theme, from the same file the game plays.
@@ -19,6 +20,19 @@ for (const entry of holdLevels as { theme?: string }[]) {
 const sobByTheme = new Map<string, number>();
 for (const entry of sobPool as { theme?: string }[]) {
   if (entry.theme) sobByTheme.set(entry.theme, (sobByTheme.get(entry.theme) ?? 0) + 1);
+}
+
+// Puzzles per theme, likewise.
+const puzzlesByTheme = new Map<string, number>();
+for (const entry of puzzlePool as { theme?: string }[]) {
+  if (entry.theme) puzzlesByTheme.set(entry.theme, (puzzlesByTheme.get(entry.theme) ?? 0) + 1);
+}
+
+/** Puzzles a course has (0 when it has too few to offer a mode). */
+export function puzzleCount(skillId: string): number {
+  const theme = courseTheme(skillId);
+  const n = theme ? puzzlesByTheme.get(theme) ?? 0 : 0;
+  return n >= MIN_COURSE_POSITIONS ? n : 0;
 }
 
 /** Safe or Blunder drills a course has (0 when it has too few to offer a mode). */

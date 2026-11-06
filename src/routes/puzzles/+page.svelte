@@ -1,0 +1,231 @@
+<script lang="ts">
+  // Course puzzles: find the move. One position at a time from a course's own
+  // pool (static/pools/course-puzzle-pool.json), every answer checked against
+  // the tablebase when the pool was built. Like the other course games it
+  // plays the whole set: a miss goes to the back of the queue and each solve
+  // is saved as it happens.
+  import { onMount, onDestroy } from 'svelte';
+  import { Chess } from 'chess.js';
+  import { createTrainerEngine } from '$lib/trainer/engine';
+  import Navbar from '$lib/components/Navbar.svelte';
+  import Board from '$lib/components/Board.svelte';
+  import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
+  import { boardTheme, pieceSet } from '$lib/stores/progress';
+  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
+  import { skillById } from '$lib/levels';
+  import { isFreeSkill } from '$lib/courses/entitlements';
+  import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
+  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import { premiumNow } from '$lib/arcadeSession';
+  import { showFeaturePaywall } from '$lib/stores/paywall';
+  import { track } from '$lib/analytics';
+  import '$lib/chessground.base.css';
+  import '$lib/chessground.cburnett.css';
+  import '$lib/chessground.custom.css';
+  import '$lib/styles/board-theme.css';
+  import '$lib/styles/arcade-stage.css';
+
+  interface Puzzle { id: string; theme: string; fen: string; answers: string[]; sans: string[]; result: 'win' | 'draw'; why: string }
+
+  const engine = createTrainerEngine();
+  let boardEl: HTMLDivElement | null = null;
+
+  let courseId: string | null = null;
+  let courseName = '';
+  let courseBack = '/';
+  let all: Puzzle[] = [];
+  let queue: Puzzle[] = [];
+  let current: Puzzle | null = null;
+  let solvedIds = new Set<string>();
+  let phase: 'loading' | 'locked' | 'missing' | 'asking' | 'right' | 'wrong' | 'done' = 'loading';
+  let orientation: 'white' | 'black' = 'white';
+  let isSuccess = false;
+  let isFailed = false;
+
+  $: total = all.length;
+  $: solvedCount = solvedIds.size;
+  $: toMove = current ? (current.fen.split(' ')[1] === 'w' ? 'White' : 'Black') : '';
+
+  const goal = (p: Puzzle) => (p.result === 'win' ? 'win' : 'hold the draw');
+
+  function show(puzzle: Puzzle) {
+    current = puzzle;
+    isSuccess = false;
+    isFailed = false;
+    orientation = puzzle.fen.split(' ')[1] === 'w' ? 'white' : 'black';
+    engine.setOrientation(orientation);
+    engine.loadFen(puzzle.fen);
+    engine.setAutoArrowsAndSquares([], []);
+    engine.syncBoard();
+    engine.enableUserMoves();
+    phase = 'asking';
+  }
+
+  function next() {
+    if (!queue.length) { phase = 'done'; return; }
+    show(queue.shift()!);
+  }
+
+  function onUserMove(orig: string, dest: string) {
+    if (!current || phase !== 'asking') return;
+    const puzzle = current;
+    const board = new Chess(puzzle.fen);
+    const piece = board.get(orig as never);
+    const promotes = piece?.type === 'p' && (dest[1] === '8' || dest[1] === '1');
+    const uci = `${orig}${dest}${promotes ? 'q' : ''}`;
+    const right = puzzle.answers.some((a) => a.slice(0, 4) === uci.slice(0, 4) && (a.length < 5 || a[4] === 'q'));
+    let played;
+    try { played = board.move({ from: orig, to: dest, promotion: promotes ? 'q' : undefined }); } catch { return; }
+    engine.lockBoard();
+    if (right) {
+      engine.loadFen(board.fen());
+      engine.syncBoard([orig as never, dest as never]);
+      playMoveSound(puzzle.fen, orig, dest, promotes ? 'q' : undefined);
+      playSound('success');
+      isSuccess = true;
+      solvedIds = new Set([...solvedIds, puzzle.id]);
+      if (courseId) recordCourseGameSolve('puzzles', courseId, puzzle.id);
+      track('course_puzzle', { course: courseId, id: puzzle.id, solved: true });
+      phase = 'right';
+    } else {
+      // Put the position back and show the move that was needed.
+      engine.loadFen(puzzle.fen);
+      engine.syncBoard();
+      const answer = puzzle.answers[0];
+      engine.setAutoArrowsAndSquares([{ orig: answer.slice(0, 2), dest: answer.slice(2, 4), brush: 'g' }], []);
+      playSound('fail');
+      isFailed = true;
+      queue = [...queue, puzzle];
+      track('course_puzzle', { course: courseId, id: puzzle.id, solved: false });
+      phase = 'wrong';
+    }
+  }
+
+  onMount(async () => {
+    window.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
+    engine.mount(boardEl!, (orig, dest) => onUserMove(orig, dest));
+    const search = new URLSearchParams(location.search);
+    courseId = courseFromSearch(search);
+    courseBack = courseBackHref(search);
+    if (!courseId) { phase = 'missing'; return; }
+    courseName = skillById(courseId)?.skill.name ?? '';
+    if (!isFreeSkill(courseId) && !(await premiumNow())) {
+      showFeaturePaywall('premium_course');
+      phase = 'locked';
+      return;
+    }
+    try {
+      const pool = (await (await fetch('/pools/course-puzzle-pool.json')).json()) as Puzzle[];
+      const theme = courseTheme(courseId);
+      all = pool.filter((p) => p.theme === theme);
+    } catch { all = []; }
+    if (all.length < MIN_COURSE_POSITIONS) { phase = 'missing'; return; }
+    solvedIds = courseGameSolvedIds('puzzles', courseId);
+    queue = unsolvedQueue(all, solvedIds);
+    next();
+  });
+
+  onDestroy(() => engine.destroy());
+</script>
+
+<svelte:head>
+  <title>Puzzles — ConvertChess</title>
+  <meta name="robots" content="noindex" />
+</svelte:head>
+
+<div class="page-container arcade-stage mode-safe">
+  {#if phase === 'done'}
+    <CourseGameComplete game="Puzzles" course={courseName} {total} backHref={courseBack} verb="solved" />
+  {/if}
+
+  <Navbar showStreakAndProfile={true} inGame={true} />
+  <div class="arena-grid">
+    <div class="arena-board-container">
+      <div class="board-wrapper">
+        <div
+          class="board-square"
+          class:pieces-custom={$pieceSet === 'custom'}
+          class:board-brown={$boardTheme === 'brown'}
+          class:board-blue={$boardTheme === 'blue'}
+          class:board-pink={$boardTheme === 'pink'}
+        >
+          <Board bind:el={boardEl} success={isSuccess} failed={isFailed} />
+        </div>
+      </div>
+    </div>
+
+    <div class="arena-panel arcade-panel">
+      <div class="panel-top">
+        <span class="header-label">{courseName ? `${courseName} puzzles` : 'Puzzles'}</span>
+        {#if courseId && total}<span class="position-count">{solvedCount} / {total} solved</span><a class="course-exit" href={courseBack} data-sveltekit-reload>Back to course</a>{/if}
+      </div>
+
+      {#if phase === 'loading'}
+        <p class="note">Setting up the board…</p>
+      {:else if phase === 'locked'}
+        <h2 class="heading">Puzzles on this course are part of Premium.</h2>
+        <p class="note">The free courses’ puzzles are open to everyone.</p>
+        <a class="primary" href="/pricing">See Premium</a>
+      {:else if phase === 'missing'}
+        <h2 class="heading">No puzzles for this course yet.</h2>
+        <a class="primary" href={courseBack} data-sveltekit-reload>Back to course</a>
+      {:else if current}
+        <div class="question">
+          <p class="eyebrow">{toMove} to move</p>
+          <h2 class="heading">Find the move that keeps the {current.result === 'win' ? 'win going' : 'draw'}.</h2>
+          <p class="note">Your goal: {goal(current)}.</p>
+        </div>
+        {#if phase === 'right'}
+          <div class="verdict good"><strong>That’s it.</strong><span>{current.why}</span></div>
+          <button class="primary" on:click={next}>{queue.length ? 'Next puzzle' : 'Finish'}</button>
+        {:else if phase === 'wrong'}
+          <div class="verdict bad"><strong>Not that one.</strong><span>{current.why}</span></div>
+          <button class="primary" on:click={next}>Next puzzle</button>
+        {/if}
+      {/if}
+    </div>
+  </div>
+</div>
+
+<style>
+  .page-container { min-height: 100vh; background: #0a0a09; display: flex; flex-direction: column; }
+  .arena-grid { margin: auto; display: grid; grid-template-columns: auto 380px; border: 1px solid #263027; background: #181b18; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 0 1px rgba(255,255,255,.025); }
+  .arena-board-container { background: #161512; width: 85vh; height: 85vh; display: flex; flex-direction: column; }
+  .board-wrapper { flex: 1; padding: 20px 24px; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  .board-square { height: 100%; aspect-ratio: 1 / 1; position: relative; }
+  .arena-panel { position: relative; display: flex; flex-direction: column; padding: 20px; gap: 14px; overflow-y: auto; height: 85vh; border-left: 1px solid #293029; background: linear-gradient(180deg, #20231f, #191b18); }
+  .panel-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid #2a2d28; }
+  .header-label { color: var(--stage-accent); font-size: .7rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+  .position-count { margin-left: auto; color: #c9c6be; font-size: .85rem; font-weight: 800; }
+  .course-exit { color: #8d8a82; font-size: .8rem; text-decoration: underline; }
+  .question { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+  .eyebrow { margin: 0; color: #8d8a82; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .heading { margin: 0; color: #fff; font-size: 1.35rem; font-weight: 850; line-height: 1.25; }
+  .note { margin: 0; color: #a9a59d; font-size: .95rem; line-height: 1.5; }
+  .verdict { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 12px; font-size: .95rem; line-height: 1.45; color: #d8d5cd; }
+  .verdict strong { font-size: 1.05rem; }
+  .verdict.good { background: rgba(98,219,132,.1); border: 1px solid rgba(98,219,132,.35); }
+  .verdict.good strong { color: #62db84; }
+  .verdict.bad { background: rgba(248,113,113,.09); border: 1px solid rgba(248,113,113,.35); }
+  .verdict.bad strong { color: #f87171; }
+  .primary { display: block; box-sizing: border-box; width: 100%; min-height: 48px; padding: 13px 15px; border: 0; border-radius: 13px; background: #62db84; color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; margin-top: auto; }
+
+  @media (max-width: 900px) {
+    .page-container {
+      --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+      --mobile-arena-size: max(280px, min(100vw, 480px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 300px)));
+      --mobile-panel-height: max(266px, min(300px, calc(100svh - 58px - 12px - var(--mobile-bottom-space) - 26px - var(--mobile-arena-size))));
+      min-height: calc(100dvh - 58px);
+      align-items: flex-start;
+      padding: 12px 0 var(--mobile-bottom-space);
+    }
+    .arena-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; width: min(100%, var(--mobile-arena-size)); max-width: 480px; margin: 0 auto; }
+    .arena-board-container { width: 100%; height: auto; aspect-ratio: 1 / 1; order: 2; min-width: 0; touch-action: none; }
+    .board-wrapper { padding: 8px; }
+    .arena-panel { height: var(--mobile-panel-height); max-height: var(--mobile-panel-height); order: 1; padding: 10px 12px; gap: 8px; overscroll-behavior: contain; }
+    .heading { font-size: 1.1rem; }
+    .note, .verdict { font-size: .88rem; }
+    .primary { min-height: 44px; padding: 10px 14px; }
+  }
+</style>
