@@ -662,6 +662,24 @@
         }
       : { convert: 0, hold: 0, sob: 0 };
   })();
+  // Phones: while a lesson is being played, the slim header and control row
+  // replace the site navbar. Loading, locked and finished screens keep the navbar.
+  $: phoneLesson = !!journeySkill && !['loading', 'not-found', 'premium-locked', 'under-review', 'guard-failed', 'complete'].includes(phase);
+  // Phones: the mode list behind the control row's mode button (like ChessReps').
+  let modesOpen = false;
+  $: modeRows = (() => {
+    const id = journeySkill?.skill.id;
+    if (!id) return [];
+    const back = `&back=${encodeURIComponent($page.url.pathname)}`;
+    const rows: { key: string; label: string; value: string; unit: string; href: string | null; tone: string; icon: 'book' | 'target' | 'bolt' | 'bulb' | 'badge' }[] = [
+      { key: 'learn', label: 'Learn', value: `${courseExamples.done}/${courseExamples.total}`, unit: 'learned', href: null, tone: 'green', icon: 'book' },
+      { key: 'practice', label: 'Practice', value: `${Math.min(skillMasteryTotal, skillMasterySolved)}/${skillMasteryTotal}`, unit: 'mastered', href: masteryHref, tone: 'amber', icon: 'target' },
+    ];
+    if (data.convertItCount) rows.push({ key: 'convert-it', label: 'Convert It', value: `${Math.min(gameDone.convert, data.convertItCount)}/${data.convertItCount}`, unit: 'solved', href: `/convert-it?course=${encodeURIComponent(id)}${back}`, tone: 'orange', icon: 'bolt' });
+    if (data.safeOrBlunderCount) rows.push({ key: 'safe-or-blunder', label: 'Safe or Blunder', value: `${Math.min(gameDone.sob, data.safeOrBlunderCount)}/${data.safeOrBlunderCount}`, unit: 'solved', href: `/safe-or-blunder?course=${encodeURIComponent(id)}${back}`, tone: 'green', icon: 'bulb' });
+    if (data.holdTheDrawCount) rows.push({ key: 'hold-the-draw', label: 'Hold the Draw', value: `${Math.min(gameDone.hold, data.holdTheDrawCount)}/${data.holdTheDrawCount}`, unit: 'held', href: `/hold-the-draw?course=${encodeURIComponent(id)}${back}`, tone: 'cyan', icon: 'badge' });
+    return rows;
+  })();
   let settingsOpen = false;
   let settingsFen = '';
   function openSettings() {
@@ -1105,11 +1123,13 @@
 </svelte:head>
 
 <div class="page">
-  <Navbar
-    showStreakAndProfile={true}
-    mobileTitle={line?.name ?? data.lesson.title}
-    mobileBackHref={journeyHref}
-  />
+  <div class="site-nav" class:hide-on-phone={phoneLesson}>
+    <Navbar
+      showStreakAndProfile={true}
+      mobileTitle={line?.name ?? data.lesson.title}
+      mobileBackHref={journeyHref}
+    />
+  </div>
 
   {#if phase === 'loading'}
     <div class="wrap"><p class="loading-text">Loading the lesson…</p></div>
@@ -1155,6 +1175,13 @@
       </div>
     </div>
   {:else}
+    {#if phoneLesson}
+      <!-- Phones: a slim header, like ChessReps': back arrow and course progress. -->
+      <div class="phone-head">
+        <a class="ph-back" href={journeyHref} aria-label="Back to courses">←</a>
+        <div class="ph-bar" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax={courseExamples.total} aria-valuenow={courseExamples.done}><i style={`width:${courseExamples.total ? Math.min(100, (courseExamples.done / courseExamples.total) * 100) : 0}%`}></i></div>
+      </div>
+    {/if}
     <div class="arena-grid" class:coach-reading={coachExpanded}>
       <div class="arena-board-container">
         <div
@@ -1205,6 +1232,9 @@
           {#if resumedAt > 1 && line?.sequenceIndex === resumedAt && (phase === 'prompt' || phase === 'auto')}<button type="button" class="start-over" on:click={startOver}>Start over</button>{/if}
         </div>
 
+        {#if courseExampleItems.length <= 1 && journeySkill}
+          <div class="phone-title"><Icon name="book" size={16} /><strong>Learn</strong><span>{journeySkill.skill.name}</span></div>
+        {/if}
         {#if courseExampleItems.length > 1}
           <nav class="example-nav" aria-label="Lesson examples">
             <button
@@ -1214,6 +1244,7 @@
               disabled={!canChangeExample || selectedCourseExample <= 0}
               on:click={() => void openCourseExample(selectedCourseExample - 1)}
             >‹</button>
+            <span class="phone-title phone-title-inline"><Icon name="book" size={16} /><strong>Learn</strong><span>{journeySkill?.skill.name ?? ''}</span></span>
             <div class="example-picker" bind:this={examplePicker}>
               <button
                 class="example-trigger"
@@ -1394,10 +1425,8 @@
               </div>
               {#if coachHasOverflow && !coachScrolledToEnd}<div class="coach-scroll-cue" aria-hidden="true"><span>Scroll for more</span><span class="coach-scroll-arrow">↓</span></div>{/if}
               {#if journeySkill}
-                <!-- Phones hide the board controls mid-lesson; these three live in the card's corner. -->
+                <!-- Phones: "Read all" sits in the card's corner when the text overflows. -->
                 <div class="coach-tools">
-                  <button type="button" class="coach-tool" on:click={flipLessonBoard} aria-label="Flip board" title="Flip board"><Icon name="flip" size={14} glow={false} tone="inherit" /></button>
-                  <button type="button" class="coach-tool" on:click={openSettings} aria-label="Settings" title="Settings"><Icon name="gear" size={14} glow={false} tone="inherit" /></button>
                   {#if coachHasOverflow && !coachExpanded}<button type="button" class="coach-expand" on:click={openCoach}>Read all</button>{/if}
                 </div>
               {/if}
@@ -1462,6 +1491,35 @@
           </div>
         {/if}
       </div>
+      {#if phoneLesson}
+        <!-- Phones: the control row under the board, like ChessReps': settings, flip, modes, prev/next. -->
+        <div class="phone-controls">
+          <button type="button" class="pc-btn" on:click={openSettings} aria-label="Settings"><Icon name="gear" size={18} glow={false} tone="inherit" /></button>
+          <button type="button" class="pc-btn" on:click={flipLessonBoard} aria-label="Flip board"><Icon name="flip" size={17} glow={false} tone="inherit" /></button>
+          <span class="pc-spacer"></span>
+          <div class="pc-modes">
+            <button type="button" class="pc-btn" class:on={modesOpen} aria-haspopup="menu" aria-expanded={modesOpen} aria-label="Modes" on:click={() => (modesOpen = !modesOpen)}><Icon name="target" size={18} glow={false} tone="inherit" /></button>
+            {#if modesOpen}
+              <button type="button" class="pc-scrim" aria-label="Close modes" on:click={() => (modesOpen = false)}></button>
+              <div class="pc-menu" role="menu">
+                {#each modeRows as row (row.key)}
+                  {#if row.href}
+                    <a class={`pc-row tone-${row.tone}`} role="menuitem" href={row.href} on:click={() => track('lesson_mode_clicked', { courseId, lineId: line?.sequenceId ?? lineId, mode: row.key, from: 'phone_menu' })}>
+                      <span class="pc-icon"><Icon name={row.icon} size={20} /></span><strong>{row.label}</strong><span class="pc-val"><b>{row.value}</b><small>{row.unit}</small></span>
+                    </a>
+                  {:else}
+                    <div class={`pc-row pc-current tone-${row.tone}`} role="menuitem" aria-current="true">
+                      <span class="pc-icon"><Icon name={row.icon} size={20} /></span><strong>{row.label}</strong><span class="pc-val"><b>{row.value}</b><small>{row.unit}</small></span>
+                    </div>
+                  {/if}
+                {/each}
+              </div>
+            {/if}
+          </div>
+          <button type="button" class="pc-btn" on:click={reviewBackward} disabled={reviewIndex <= 0 || reviewLocked} aria-label="Previous move">‹</button>
+          <button type="button" class="pc-btn" on:click={reviewForward} disabled={reviewIndex >= stepIndex || reviewLocked} aria-label="Next move">›</button>
+        </div>
+      {/if}
     </div>
   {/if}
 </div>
@@ -1995,5 +2053,64 @@
     .arena-panel-active .bubble-text p { font-size: 0.86rem; line-height: 1.38; }
     .arena-panel-active .bubble-text p + p { margin-top: 5px; }
     .arena-panel-active .bubble { padding-top: 9px; padding-bottom: 9px; }
+  }
+  /* Phone layout, copied from ChessReps': slim header (back arrow + progress),
+     title row with the example picker, a compact coach box, an edge-to-edge
+     board, and a control row with a mode list. Desktop never sees these. */
+  .phone-head, .phone-title, .phone-controls { display: none; }
+  @media (max-width: 640px) {
+    .site-nav.hide-on-phone { display: none; }
+    .page {
+      --pl-head: 40px;
+      --pl-ctrl: 54px;
+      --mobile-avail: calc(100vh - var(--pl-head) - var(--pl-ctrl) - 6px - var(--mobile-bottom-space));
+      --mobile-avail: calc(100svh - var(--pl-head) - var(--pl-ctrl) - 6px - var(--mobile-bottom-space));
+      --mobile-panel-height: clamp(150px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
+      --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height))));
+      padding: 0 0 var(--mobile-bottom-space);
+    }
+    .phone-head { display: flex; align-items: center; gap: 12px; height: var(--pl-head); box-sizing: border-box; padding: 0 14px; max-width: 480px; margin: 0 auto; }
+    .ph-back { display: grid; place-items: center; width: 28px; height: 28px; color: #f0ede6; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+    .ph-bar { flex: 1; height: 12px; border-radius: 999px; background: #2a2a28; overflow: hidden; }
+    .ph-bar i { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width .3s; }
+    /* The title row: Learn, the course, and the example picker on the right. */
+    .arena-panel-active .lesson-head { min-height: 0; padding: 0; }
+    .arena-panel-active .example-nav { display: flex; align-items: center; gap: 8px; min-height: 32px; flex-shrink: 0; }
+    .arena-panel-active .example-nav > button { display: none; }
+    .arena-panel-active .example-picker { margin-left: auto; width: auto; }
+    .arena-panel-active .example-trigger { height: 30px; padding: 0 10px; font-size: .78rem; }
+    .arena-panel-active .example-trigger > span:first-child { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .phone-title { display: flex; align-items: center; gap: 8px; min-width: 0; color: #f0ede6; font-size: .95rem; }
+    .arena-panel-active > .phone-title { min-height: 32px; flex-shrink: 0; }
+    .phone-title strong { font-weight: 850; }
+    .phone-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a9a59d; font-weight: 600; }
+    .arena-panel-active .phone-title-inline { display: flex; }
+    /* Board edge to edge. */
+    .arena-board-container { padding: 0; }
+    .arena-grid { max-width: 480px; }
+    /* Controls under the board. */
+    .phone-controls { order: 3; display: flex; align-items: center; gap: 8px; height: var(--pl-ctrl); box-sizing: border-box; padding: 8px 10px; position: relative; }
+    .pc-spacer { flex: 1; }
+    .pc-btn { display: grid; place-items: center; min-width: 44px; height: 40px; padding: 0 10px; border: 1px solid #2f2e2a; border-radius: 12px; background: #1c1b18; color: #e9e6df; font: inherit; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+    .pc-btn:disabled { opacity: .4; }
+    .pc-btn.on { border-color: #44cc44; }
+    .pc-modes { position: relative; }
+    .pc-scrim { position: fixed; inset: 0; z-index: 70; border: 0; background: transparent; }
+    .pc-menu { position: absolute; z-index: 71; right: 0; bottom: calc(100% + 10px); width: min(290px, calc(100vw - 20px)); padding: 6px; border: 1px solid #2f2e2a; border-radius: 16px; background: #181714; box-shadow: 0 16px 44px rgba(0, 0, 0, .6); }
+    .pc-row { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 10px; min-height: 50px; box-sizing: border-box; padding: 6px 12px; border-radius: 12px; color: #e9e6df; text-decoration: none; }
+    .pc-row strong { font-size: .95rem; font-weight: 800; }
+    .pc-icon { display: grid; place-items: center; }
+    .pc-val { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+    .pc-val b { font-size: 1.05rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--t, #e9e6df); }
+    .pc-val small { font-size: .62rem; font-weight: 600; opacity: .7; }
+    .tone-green { --t: #5ee36a; } .tone-amber { --t: #f8c24a; } .tone-orange { --t: #ff8a3d; } .tone-cyan { --t: #4de3ff; }
+    .pc-current { background: linear-gradient(135deg, #2fb352, #1d8a3d); color: #fff; }
+    .pc-current .pc-val b { color: #fff; }
+    a.pc-row:active { background: #22211d; }
+    /* The coach card fills what's between the title row and the board. */
+    .arena-panel-active .coach-tools { right: 8px; bottom: 6px; }
+    .arena-panel-active.coach-open { height: calc(100vh - var(--pl-head) - var(--pl-ctrl) - var(--mobile-arena-size) * .45 - 14px); height: calc(100svh - var(--pl-head) - var(--pl-ctrl) - var(--mobile-arena-size) * .45 - 14px); }
+    .phone-controls { transition: opacity .15s; }
+    .arena-grid.coach-reading .phone-controls { opacity: .5; pointer-events: none; }
   }
 </style>
