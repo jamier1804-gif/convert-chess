@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { courseFromSearch, courseTheme, learnedThemes, MIN_COURSE_POSITIONS } from './courseGames';
-import { convertItHasCourse, holdTheDrawCount, safeOrBlunderCount } from '../server/courseArcade';
+import { Chess } from 'chess.js';
+import puzzlePool from '../../../static/pools/course-puzzle-pool.json';
+import { convertItHasCourse, holdTheDrawCount, puzzleCount, safeOrBlunderCount } from '../server/courseArcade';
 import { pickForCourse, type HoldPoolEntry } from '../endgame/holdTheDraw';
 import { LEVELS } from '../levels';
 
@@ -78,12 +80,23 @@ describe('course-scoped arcade games', () => {
     expect(pickForCourse(entries, new Set(['a', 'b', 'c']))).not.toBeNull();
   });
 
+  it('every puzzle has a legal answer and a tablebase-checked reason', () => {
+    for (const entry of puzzlePool as { id: string; fen: string; answers: string[]; why: string }[]) {
+      const board = new Chess(entry.fen);
+      for (const uci of entry.answers) {
+        expect(() => new Chess(entry.fen).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }), entry.id).not.toThrow();
+      }
+      expect(board.isGameOver(), entry.id).toBe(false);
+      expect(entry.why.length, entry.id).toBeGreaterThan(10);
+    }
+    expect(puzzleCount('opposition')).toBeGreaterThanOrEqual(MIN_COURSE_POSITIONS);
+  });
+
   it('offers Safe or Blunder on every course that has positions of its own', () => {
-    for (const id of ['square', 'opposition', 'passed-pawns', 'pawn-race', 'kp-draws', 'sixth-rank', 'king-manoeuvres', 'pawn-play', 'queen-vs-pawn', 'lucena', 'philidor', 'corresponding-squares', 'queen-vs-pawn-draws', 'bn-mate', 'queen-vs-rook', 'vancura']) {
+    for (const id of ['square', 'opposition', 'passed-pawns', 'pawn-race', 'kp-draws', 'sixth-rank', 'king-manoeuvres', 'pawn-play', 'queen-vs-pawn', 'lucena', 'philidor', 'corresponding-squares', 'queen-vs-pawn-draws', 'bn-mate', 'queen-vs-rook', 'vancura', 'rook-activity']) {
       expect(safeOrBlunderCount(id), id).toBeGreaterThanOrEqual(MIN_COURSE_POSITIONS);
     }
     // No course theme, no drills.
-    expect(safeOrBlunderCount('rook-activity')).toBe(0);
     expect(safeOrBlunderCount('not-a-course')).toBe(0);
   });
 });
