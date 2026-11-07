@@ -15,7 +15,7 @@
   import Board from '$lib/components/Board.svelte';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
   import { skillById } from '$lib/levels';
   import { isFreeSkill } from '$lib/courses/entitlements';
@@ -33,7 +33,7 @@
   import '$lib/styles/course-chrome.css';
 
   interface Step { answers: string[]; sans: string[]; reply: string | null; replySan: string | null; why: string }
-  interface Puzzle { id: string; theme: string; fen: string; result: 'win' | 'draw'; steps: Step[] }
+  interface Puzzle { id: string; theme: string; fen: string; result: 'win' | 'draw'; steps: Step[]; setup: { fen: string; uci: string } }
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;
@@ -57,20 +57,29 @@
   $: solvedCount = solvedIds.size;
   $: toMove = current ? (current.fen.split(' ')[1] === 'w' ? 'White' : 'Black') : '';
 
+  /** Start a puzzle: the opponent moves first, then it's the player's turn. */
   function show(puzzle: Puzzle) {
     clearTimeout(replyTimer);
     current = puzzle;
-    game = new Chess(puzzle.fen);
+    game = new Chess(puzzle.setup.fen);
     step = 0;
     isSuccess = false;
     isFailed = false;
     orientation = puzzle.fen.split(' ')[1] === 'w' ? 'white' : 'black';
     engine.setOrientation(orientation);
-    engine.loadFen(puzzle.fen);
+    engine.loadFen(puzzle.setup.fen);
     engine.setAutoArrowsAndSquares([], []);
     engine.syncBoard();
-    engine.enableUserMoves();
-    phase = 'asking';
+    engine.lockBoard();
+    phase = 'replying';
+    replyTimer = setTimeout(() => {
+      const move = game.move({ from: puzzle.setup.uci.slice(0, 2), to: puzzle.setup.uci.slice(2, 4), promotion: puzzle.setup.uci[4] });
+      engine.loadFen(game.fen());
+      engine.syncBoard([move.from as never, move.to as never]);
+      playMoveSound(puzzle.setup.fen, move.from, move.to);
+      phase = 'asking';
+      engine.enableUserMoves();
+    }, opponentThinkMs() + 150);
   }
 
   function next() {
@@ -107,7 +116,7 @@
         }, opponentThinkMs() - 150);
         return;
       }
-      playSound('success');
+      playVerdictSound(true);
       isSuccess = true;
       solvedIds = new Set([...solvedIds, puzzle.id]);
       if (courseId) recordCourseGameSolve('puzzles', courseId, puzzle.id);
@@ -120,7 +129,7 @@
       engine.syncBoard();
       const answer = now.answers[0];
       engine.setAutoArrowsAndSquares([{ orig: answer.slice(0, 2), dest: answer.slice(2, 4), brush: 'g' }], []);
-      playSound('fail');
+      playVerdictSound(false);
       isFailed = true;
       queue = [...queue, puzzle];
       track('course_puzzle', { course: courseId, id: puzzle.id, solved: false, step });

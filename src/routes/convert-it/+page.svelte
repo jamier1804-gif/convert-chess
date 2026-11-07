@@ -12,7 +12,7 @@
   import { chooseHumanMove, likeliestMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { softDefenceUcis } from '$lib/endgame/softDefence';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
@@ -972,7 +972,7 @@
     try {
       // evalPosition rather than getDefenderMove (the same search, renamed)
       // so the full result can be kept for the review badges.
-      const ev = await evalPosition(fenAtRequest, stockfish, { movetimeMs: 700 });
+      const ev = await evalPosition(fenAtRequest, stockfish, { movetimeMs: 300 });
       evalCache.set(fenAtRequest, ev);
       // The player's advantage, from their side of the board.
       const attackerCp = ev.whiteCp === null ? null : roundPlayerColor === 'white' ? ev.whiteCp : -ev.whiteCp;
@@ -1040,7 +1040,7 @@
       // human move.
       const likeliest = likeliestMove(await humanProbabilities);
       if (likeliest && likeliest !== result.uci) {
-        const lines = await stockfish.analyze(fenAtRequest, { movetimeMs: 200, multipv: 3 }).catch(() => []);
+        const lines = await stockfish.analyze(fenAtRequest, { movetimeMs: 150, multipv: 3 }).catch(() => []);
         options = humanEngineOptions(lines);
       }
     }
@@ -1113,7 +1113,7 @@
     if (retrying) {
       roundOutcome = outcome;
       lastRoundScore = 0;
-      playSound(outcome === 'converted' ? 'success' : 'fail');
+      playVerdictSound(outcome === 'converted');
       isSuccess = outcome === 'converted';
       isFailed = outcome !== 'converted';
       phase = 'round-end';
@@ -1164,7 +1164,7 @@
       });
     }
 
-    playSound(outcome === 'converted' ? 'success' : 'fail');
+    playVerdictSound(outcome === 'converted');
     if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
@@ -1433,7 +1433,7 @@
             class:board-blue={$boardTheme === 'blue'}
             class:board-pink={$boardTheme === 'pink'}
           >
-            <Board bind:el={boardEl} />
+            <Board bind:el={boardEl} success={phase === 'round-end' && roundOutcome === 'converted'} failed={phase === 'round-end' && !!roundOutcome && roundOutcome !== 'converted'} />
           </div>
         </div>
       </div>

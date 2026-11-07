@@ -81,8 +81,11 @@ describe('course-scoped arcade games', () => {
   });
 
   it('every puzzle line is playable and each step says why', () => {
-    for (const entry of puzzlePool as { id: string; fen: string; steps: { answers: string[]; reply: string | null; why: string }[] }[]) {
-      const game = new Chess(entry.fen);
+    for (const entry of puzzlePool as { id: string; fen: string; setup: { fen: string; uci: string }; steps: { answers: string[]; reply: string | null; why: string }[] }[]) {
+      // The opponent's move leads into the puzzle position.
+      const game = new Chess(entry.setup.fen);
+      game.move({ from: entry.setup.uci.slice(0, 2), to: entry.setup.uci.slice(2, 4), promotion: entry.setup.uci[4] });
+      expect(game.fen().split(' ').slice(0, 2).join(' '), entry.id).toBe(entry.fen.split(' ').slice(0, 2).join(' '));
       entry.steps.forEach((step, i) => {
         for (const uci of step.answers) {
           expect(() => new Chess(game.fen()).move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] }), `${entry.id} step ${i}`).not.toThrow();

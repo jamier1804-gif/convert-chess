@@ -38,7 +38,6 @@
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
   import { acceptedMoveSan, classifyLearnMove, isPromotionMove } from '$lib/courses/acceptedMoves';
-  import { lessonStageProgress, shouldPauseForStage } from '$lib/courses/lessonStages';
   import { recordActivity } from '$lib/journey/activity';
   import { LEVELS, skillForLesson } from '$lib/levels';
   import Icon from '$lib/components/Icon.svelte';
@@ -142,7 +141,6 @@
   $: showToneHint = !toneHintSeen && $coachTone === 'funny' && stepIndex === 0 && !!coachText;
   $: if (!toneHintSeen && stepIndex > 0) markToneHintSeen();
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
-  let lastStageBreakAt = 0;
   // Number of plies currently shown on the board. Normally this follows
   // stepIndex (the live lesson position); it can trail it while the learner
   // reviews moves they have already played.
@@ -318,19 +316,6 @@
         track('activation_completed', { kind: 'course', course_id: courseId, line_id: progressLineId });
         if (practiceHref) track('lesson_challenge_offered', { courseId, lineId: progressLineId });
       }
-      return;
-    }
-    if (shouldPauseForStage(userStepNumber, userSteps.length, lastStageBreakAt)) {
-      lastStageBreakAt = userStepNumber;
-      engine.disableUserMoves();
-      phase = 'stage-break';
-      void resetPanelScroll();
-      track('course_learn_stage_completed', {
-        courseId,
-        lineId,
-        completedMoves: userStepNumber,
-        totalMoves: userSteps.length,
-      });
       return;
     }
     wrongAttempts = 0;
@@ -608,11 +593,6 @@
       .map((item) => item.positionId)).size;
   }
 
-  async function continueStage() {
-    if (phase !== 'stage-break') return;
-    phase = 'auto';
-    await playAutoSteps();
-  }
 
   function openLessonTrialOffer() {
     countStep('lesson_preview_paywall_clicked');
@@ -642,7 +622,6 @@
   const PART_SIZE = 3;
   $: partCount = (line?.sequenceCount ?? 1) >= 5 ? Math.ceil((line?.sequenceCount ?? 1) / PART_SIZE) : 1;
   $: partIndex = Math.ceil((line?.sequenceIndex ?? 1) / PART_SIZE);
-  $: atCheckpoint = phase === 'example-complete' && partCount > 1 && (line?.sequenceIndex ?? 0) % PART_SIZE === 0;
   $: resumeNextHref = line?.sequenceId && line.sequenceIndex ? `/courses/${courseId}/${line.sequenceId}/learn?example=${line.sequenceIndex + 1}` : journeyHref;
 
   // This lesson's examples done so far.
@@ -810,7 +789,6 @@
     wrongAttempts = 0;
     correctAlternativeSan = null;
     betterMoveText = null;
-    lastStageBreakAt = 0;
 
     // Board only exists in the DOM once phase leaves 'loading' — flip
     // first, then tick, so boardEl is actually bound before we mount.
@@ -1092,7 +1070,6 @@
   // example, so resolve through sequenceId rather than line.id directly.
   $: currentLineIndex = line ? learnLines.findIndex((candidate) => candidate.id === (line!.sequenceId ?? line!.id)) : -1;
   $: courseLibraryHref = '/';
-  $: stageProgress = lessonStageProgress(userStepNumber, userSteps.length);
   $: isReviewing = reviewIndex !== stepIndex;
   $: reviewedPromptStep = line && isReviewing && line.mainLine[reviewIndex]?.mover === (line?.sideToMove ?? 'white')
     ? line.mainLine[reviewIndex]
@@ -1356,25 +1333,14 @@
         {:else if phase === 'example-complete'}
           <div class="bubble bubble-complete">
             <div class="bubble-text">
-              {#if atCheckpoint}
-                <span class="bubble-checkpoint">Part {partIndex} of {partCount} done</span>
-              {/if}
               <strong>Example {line?.sequenceIndex} of {line?.sequenceCount} complete</strong>
               {#each coachParagraphs(completionCopy) as paragraph}
                 <p><EmojiText text={paragraph} /></p>
               {/each}
             </div>
           </div>
-          <div class="lesson-footer-actions" class:stacked={atCheckpoint}>
-            <button class="btn btn-primary" on:click={continueSequence}>{atCheckpoint ? `Start part ${partIndex + 1} →` : 'Continue →'}</button>
-            {#if atCheckpoint}
-              {#if !$authLoading && !$currentUser}
-                <!-- A finished part is a win: the moment to offer saving it. -->
-                <button class="btn btn-ghost" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_part' }); setAuthReturnPath(resumeNextHref); showSignInModal('lesson-save'); }}>Save my progress, free</button>
-              {:else}
-                <a class="btn btn-ghost" href={journeyHref}>Take a break</a>
-              {/if}
-            {/if}
+          <div class="lesson-footer-actions">
+            <button class="btn btn-primary" on:click={continueSequence}>Continue →</button>
           </div>
         {:else if phase === 'complete'}
           <div class="coach-row" role="status">
@@ -1421,16 +1387,6 @@
               {/if}
             </div>
           {/if}
-        {:else if phase === 'stage-break'}
-          <div class="bubble bubble-stage-break">
-            <div class="bubble-text">
-              <span class="bubble-checkpoint">Stage {stageProgress.currentStage - 1} complete</span>
-              <p>You kept the result through {userStepNumber} moves. Take a breath, then continue from this exact position.</p>
-            </div>
-          </div>
-          <div class="lesson-footer-actions">
-            <button class="btn btn-primary" on:click={continueStage}>Continue to stage {stageProgress.currentStage} →</button>
-          </div>
         {:else}
           <div class="coach-row">
             <div class="coach-bubble-wrap" class:has-prompt={playerTurn}>
