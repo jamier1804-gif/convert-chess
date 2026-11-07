@@ -156,7 +156,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every lesson and unlimited practice runs: {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.
+        Unlock every course, game and Mastery Test: 7 days free, then {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

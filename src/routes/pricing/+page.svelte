@@ -47,7 +47,7 @@
 
   // Both plans use their configured Lemon Squeezy trial. Keep the funnel
   // event name stable so the counts stay comparable over time.
-  type Plan = 'monthly' | 'yearly';
+  type Plan = 'yearly';
   let plan = $state<Plan>('yearly');
   async function startCheckout(variant: Plan = plan, resumed = false) {
     errorMessage = '';
@@ -132,8 +132,8 @@
     const user = $currentUser;
     if (!user || hasPremium || resumeStarted || (pending !== 'monthly' && pending !== 'yearly')) return;
     resumeStarted = true;
-    plan = pending;
-    void startCheckout(pending, true);
+    plan = 'yearly';
+    void startCheckout('yearly', true);
   });
 
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
@@ -176,7 +176,7 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content={`The endgame trainer for people who hate studying endgames. Real technique, then prove it against Maia, a human-like chess AI that never resigns. From ${price.monthly.amount} a month.`} />
+  <meta name="description" content={`The endgame trainer for people who hate studying endgames. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
   <meta property="og:description" content="Endgames you’ll actually want to study. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
@@ -196,17 +196,12 @@
       <h1>Stop donating draws. <span class="accent">Start collecting wins. <EmojiText text="💀" /></span></h1>
       <p class="lead">Short lessons, then games to prove it: Convert It, Hold the Draw and Safe or Blunder on every course.</p>
 
-      <div class="plans" role="radiogroup" aria-label="Billing">
-        <button type="button" class="plan" class:chosen={plan === 'yearly'} role="radio" aria-checked={plan === 'yearly'} onclick={() => (plan = 'yearly')}>
-          <span class="plan-name">Yearly <em>{price.yearly.saving}</em></span>
+      <div class="plans" aria-label="Plan">
+        <div class="plan chosen">
+          <span class="plan-name">Premium, yearly</span>
           <strong>{price.yearly.amount}<small>/year</small></strong>
           <span class="plan-note">{price.yearly.effective}</span>
-        </button>
-        <button type="button" class="plan" class:chosen={plan === 'monthly'} role="radio" aria-checked={plan === 'monthly'} onclick={() => (plan = 'monthly')}>
-          <span class="plan-name">Monthly</span>
-          <strong>{price.monthly.amount}<small>/month</small></strong>
-          <span class="plan-note">Cancel any time</span>
-        </button>
+        </div>
       </div>
 
       {#if tierLoading}
@@ -217,7 +212,7 @@
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
         <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : 'Try 7 days free →'}</button>
-        <p class="card-note">Card required. After 7 days, {plan === 'yearly' ? `${price.yearly.amount} per year` : `${price.monthly.amount} per month`}, charged automatically unless you cancel. Cancel any time. {GUARANTEE_DAYS}-day money-back guarantee.</p>
+        <p class="card-note">Card required. After 7 days, {price.yearly.amount} per year, charged automatically unless you cancel. Cancel any time. {GUARANTEE_DAYS}-day money-back guarantee.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
@@ -232,7 +227,7 @@
       <h2>Your first 7 days are free</h2>
       <ol class="steps">
         <li><span class="step-dot"><Icon name="bolt" size={16} /></span><div><strong>Today</strong><small>Enter your card and unlock Premium free for 7 days.</small></div></li>
-        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>After 7 days</strong><small>{plan === 'yearly' ? `${price.yearly.amount} per year` : `${price.monthly.amount} per month`}, charged automatically unless you cancel.</small></div></li>
+        <li><span class="step-dot"><Icon name="badge" size={16} /></span><div><strong>After 7 days</strong><small>{price.yearly.amount} per year, charged automatically unless you cancel.</small></div></li>
         <li><span class="step-dot"><Icon name="check" size={16} /></span><div><strong>Any time</strong><small>Cancel from your account. No charge if you cancel before the trial ends.</small></div></li>
       </ol>
     </aside>
@@ -294,12 +289,10 @@
   .hero h1 { margin: 0; color: #fff; font-size: clamp(2.3rem, 5vw, 3.5rem); font-weight: 950; line-height: 1.04; letter-spacing: -.035em; }
   .hero h1 .accent { color: #62db84; text-shadow: 0 0 28px rgba(98, 219, 132, .35); }
   .lead { max-width: 520px; margin: 18px 0 0; color: #a9a8a1; font-size: 1.08rem; line-height: 1.6; }
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
-  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #2a2c27; border-radius: 14px; background: #10110e; color: #d9d8d2; font: inherit; text-align: left; cursor: pointer; transition: border-color 120ms, background 120ms; }
-  .plan:hover { border-color: #3d5a3d; }
+  .plans { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 440px; margin: 26px 0 16px; }
+  .plan { display: grid; gap: 4px; padding: 14px 16px; border: 1px solid #2a2c27; border-radius: 14px; background: #10110e; color: #d9d8d2; font: inherit; text-align: left; }
   .plan.chosen { border-color: #62db84; background: rgba(98, 219, 132, .07); box-shadow: inset 0 0 0 1px #62db84; }
   .plan-name { display: flex; align-items: center; gap: 8px; color: #a9a8a1; font-size: .82rem; font-weight: 800; }
-  .plan-name em { padding: 2px 7px; border-radius: 999px; background: #62db84; color: #07140a; font-size: .66rem; font-style: normal; font-weight: 900; }
   .plan strong { color: #fff; font-size: 1.6rem; font-weight: 950; letter-spacing: -.02em; }
   .plan strong small { margin-left: 2px; color: #8a8a83; font-size: .85rem; font-weight: 700; }
   .plan-note { color: #8a8a83; font-size: .76rem; line-height: 1.35; }

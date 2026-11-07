@@ -28,19 +28,16 @@ describe('bucketFor', () => {
 });
 
 describe('PRICE_DISPLAY', () => {
-  it('sells monthly and yearly, at the same prices in both buckets', () => {
+  it('sells one yearly plan, at the same price in both buckets', () => {
     for (const bucket of ['control', 'high'] as const) {
-      expect(PRICE_DISPLAY[bucket].monthly.amount).toBe('£4.99');
-      expect(PRICE_DISPLAY[bucket].yearly.amount).toBe('£39');
-      expect(priceSummary(bucket)).toBe('£4.99 a month or £39 a year');
+      expect(PRICE_DISPLAY[bucket].yearly.amount).toBe('£29');
+      expect(priceSummary(bucket)).toBe('£29 a year');
     }
   });
 
-  it('keeps each amount and its number in step', () => {
-    const { monthly, yearly } = PRICE_DISPLAY.control;
-    expect(monthly.amount).toBe(`£${monthly.value}`);
+  it('keeps the amount and its number in step, and the monthly figure honest', () => {
+    const { yearly } = PRICE_DISPLAY.control;
     expect(yearly.amount).toBe(`£${yearly.value}`);
-    // The advertised saving is what yearly really saves over 12 months.
-    expect(yearly.saving).toBe(`Save ${Math.round((1 - yearly.value / (monthly.value * 12)) * 100)}%`);
+    expect(yearly.effective).toContain(`£${(yearly.value / 12).toFixed(2)}`);
   });
 });
