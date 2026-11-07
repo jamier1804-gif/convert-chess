@@ -205,6 +205,8 @@
   // Same route, so client-side arrivals from the rating test are picked up too.
   afterNavigate(() => syncResultParam());
 
+  // One segment per chapter on the Elo ladder (each is the 200 points below its number).
+  const LADDER_TIERS = [1000, 1200, 1400, 1600, 1800, 2000];
   // The player's latest endgame Elo, when this browser has one (signed-in players).
   let elo: number | null = null;
   const readElo = () => { elo = latestEstimate(); };
@@ -324,8 +326,18 @@
     </a>
   {:else}
     <div class="elo-bar">
-      <span class="eb-label">Your endgame Elo</span><b class="eb-elo">{elo}</b>
-      <a class="eb-retake" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses_retake' })}>Retake test</a>
+      <div class="eb-top">
+        <span class="eb-label">Your endgame Elo</span><b class="eb-elo">{elo}</b>
+        <a class="eb-retake" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses_retake' })}>Retake test</a>
+      </div>
+      <!-- Where that sits on the 800 to 2000+ ladder: one segment per chapter. -->
+      <div class="eb-track" role="img" aria-label={`Elo ${elo} on the ladder from 800 to 2000 and above`}>
+        {#each LADDER_TIERS as tier, i (tier)}
+          <span class="seg"><i style:width={`${Math.round(Math.max(0, Math.min(1, (elo - (800 + i * 200)) / 200)) * 100)}%`}></i></span>
+        {/each}
+        <span class="eb-marker" style:left={`${Math.max(0, Math.min(100, ((elo - 800) / 1200) * 100))}%`}></span>
+      </div>
+      <div class="eb-ticks" aria-hidden="true">{#each [800, 1000, 1200, 1400, 1600, 1800, '2000+'] as tick}<span>{tick}</span>{/each}</div>
     </div>
   {/if}
 
@@ -422,7 +434,7 @@
   .reset { margin-top: 12px; padding: 0; border: 0; background: none; color: #7ee29a; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
   .total { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px; text-decoration: none; border-radius: 14px; background: #121211; border: 1px solid #272725; color: #e7e4dd; font-size: 0.92rem; font-weight: 600; }
-  .continue { display: inline-flex; align-items: center; height: 44px; margin: -10px 0 22px; padding: 0 18px; border-radius: 14px; background: #44cc44; color: #07130a; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
+  .continue { display: flex; width: fit-content; align-items: center; height: 44px; margin: -10px auto 22px; padding: 0 18px; border-radius: 14px; background: #44cc44; color: #07130a; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
   .foot { margin-top: auto; }
   .sticker.grey { color: #9a968e; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
@@ -461,10 +473,18 @@
   .sc-text strong { color: #fff; font-size: .98rem; font-weight: 750; }
   .sc-text small { color: #8d8a82; font-size: .82rem; line-height: 1.3; }
   .sc-go { flex: none; color: #7ee29a; font-size: .9rem; font-weight: 750; white-space: nowrap; }
-  .elo-bar { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; padding: 10px 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; }
-  .eb-label { color: #a9a59d; font-size: .88rem; font-weight: 600; }
-  .eb-elo { color: #7ee29a; font-size: 1.25rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-  .eb-retake { margin-left: auto; color: #8d8a82; font-size: .82rem; font-weight: 600; text-decoration: underline; }
+  .elo-bar { margin: 0 0 14px; padding: 9px 14px 8px; border-radius: 14px; border: 1px solid #272725; background: #121211; }
+  .eb-top { display: flex; align-items: baseline; gap: 8px; }
+  .eb-label { color: #a9a59d; font-size: .8rem; font-weight: 600; }
+  .eb-elo { color: #7ee29a; font-size: 1.05rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+  .eb-retake { margin-left: auto; color: #8d8a82; font-size: .76rem; font-weight: 600; text-decoration: underline; }
+  .eb-track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; height: 6px; margin-top: 7px; }
+  .seg { position: relative; overflow: hidden; border-radius: 2px; background: #2a2a27; }
+  .seg:first-child { border-radius: 999px 2px 2px 999px; }
+  .seg:nth-child(6) { border-radius: 2px 999px 999px 2px; }
+  .seg i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #39ba5f, #73e690); }
+  .eb-marker { position: absolute; top: -3px; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, .6); }
+  .eb-ticks { display: flex; justify-content: space-between; margin-top: 4px; color: #6f6d67; font-size: .58rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   /* Phones, laid out like ChessReps': one compact row of controls, then horizontal
      cards with the board on the left. */
