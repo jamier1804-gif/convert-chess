@@ -59,6 +59,9 @@
   .page-container.course-chrome .result-eyebrow { display: none !important; }
   .page-container.course-chrome .result-title { font-size: 1.05rem !important; }
   .page-container.course-chrome .result-explanation { margin: 4px 0 0 !important; font-size: .86rem !important; line-height: 1.35 !important; }
+  /* Buttons in the panel are compact, so they never crowd the board. */
+  .page-container.course-chrome .arena-panel :is(.sob-primary, .ci-primary, .primary, .btn-next, .btn-play-through) { min-height: 36px !important; padding: 7px 12px !important; border-radius: 10px !important; font-size: .82rem !important; }
+  .page-container.course-chrome .arena-panel { gap: 6px !important; }
   /* Safe or Blunder's result: the step strip goes, so the message, the replay and Next fit the panel. */
   .page-container.course-chrome .arena-panel :is(.seq-nav, .rv-nav) { display: none !important; }
   /* The next step is always in reach: a long result scrolls, its button stays. */
