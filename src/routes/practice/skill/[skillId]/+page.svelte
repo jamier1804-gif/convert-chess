@@ -21,7 +21,6 @@
   import type { ExamPositionResult } from '$lib/exam';
   import { countStepOnce } from '$lib/funnelCount';
   import { promptSignup } from '$lib/signupPrompt';
-  import { MASTERY_RUN_SIZE } from '$lib/journey/masterySets';
   import { markLearnComplete } from '$lib/courses/progress';
   import { celebrateLessonComplete } from '$lib/confetti';
   import { learnedLessonFromUrl, withoutLearnedParam } from '$lib/courses/learnedReturn';
@@ -151,6 +150,17 @@
 
   async function onDone(event: CustomEvent<{ results: (ExamPositionResult | null)[] }>) {
     results = event.detail.results;
+    await finishRun();
+  }
+
+  /** Quit part-way: the result card shows what was solved so far. */
+  async function quit() {
+    if (phase !== 'playing') return;
+    track('skill_practice_quit', { skill: data.skill.id, solved, total: positions.length, perfected, setSize });
+    await finishRun();
+  }
+
+  async function finishRun() {
     track('skill_practice_finished', { skill: data.skill.id, solved, total: positions.length, perfected, setSize });
     promptSignup('mastery-save', 'mastery_finished', { delayMs: 1500 });
     if (fromRatingResult) countStepOnce('rating_result_mastery_completed');
@@ -175,14 +185,14 @@
 <div class="page cc-page" class:course-chrome={chromeOn}>
   <div class:chrome-hide={chromeOn}><Navbar showStreakAndProfile={true} mobileTitle={data.skill.name} mobileBackHref={journeyHref} /></div>
   {#if chromeOn}
-    <CourseModeChrome skillId={data.skill.id} current="practice" backHref={lessonHref} solved={Math.min(perfected, setSize || 0)} total={setSize || positions.length} />
+    <CourseModeChrome skillId={data.skill.id} current="practice" backHref={lessonHref} solved={Math.min(perfected, setSize || 0)} total={setSize || positions.length} quit={phase === 'playing'} on:quit={quit} />
   {/if}
 
   {#if phase === 'playing' && sessionId}
     <SessionPlayer
       {sessionId}
       {positions}
-      {results}
+      bind:results
       title={`Mastery Test · ${data.skill.name}`}
       {counter}
       mastery={setSize ? { name: data.skill.name, done: Math.min(perfected, setSize), total: setSize } : null}
@@ -226,8 +236,8 @@
             <h1 bind:this={heading} tabindex="-1">{Math.min(perfected, setSize)}/{setSize} perfected</h1>
             <p>{perfected >= setSize ? `Every position perfected: ${data.skill.name} is mastered.` : 'Any you missed come back in your next run.'}</p>
             {#if perfected < setSize}
-              <!-- Tests are short runs of the set (MASTERY_RUN_SIZE): the next one is the way on. -->
-              <button class="primary" type="button" on:click={start}>Next {Math.min(MASTERY_RUN_SIZE, setSize - perfected)} positions →</button>
+              <!-- Quitting early (or missing some) leaves positions: the next run is the rest. -->
+              <button class="primary" type="button" on:click={start}>Continue: {setSize - perfected} left →</button>
             {/if}
           {:else}
             <h1 bind:this={heading} tabindex="-1">{solved}/{positions.length} solved</h1>

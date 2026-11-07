@@ -31,6 +31,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
@@ -986,7 +987,10 @@
   {/if}
   <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseRunId}
-    <CourseModeChrome skillId={courseRunId} current="hold-the-draw" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} on:flip={() => engine.flipBoard()} />
+    <CourseModeChrome skillId={courseRunId} current="hold-the-draw" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => (quitOpen = true)} on:flip={() => engine.flipBoard()} />
+  {/if}
+  {#if quitOpen && courseRunId}
+    <CourseGameComplete partial game="Hold the Draw" verb="held" done={courseSolvedCount} total={courseTotal} course={courseRunName ?? 'this course'} backHref={courseBack} on:keep={() => (quitOpen = false)} />
   {/if}
 
   <div class="arena-grid">

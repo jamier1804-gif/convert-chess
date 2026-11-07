@@ -1,6 +1,6 @@
 // Skills whose Mastery Test is a fixed, user-supplied set of positions
 // (practice_positions rows seeded by scripts/drills/seed-mastery-positions.mjs).
-// For these skills a test is a short run (MASTERY_RUN_SIZE) of the positions
+// For these skills a test is a run of all the positions
 // the player hasn't solved yet, in set order: each one solved counts as
 // perfected at once, a miss (or leaving) keeps it on the list, and the skill
 // is mastered once the whole set is perfected.
@@ -64,17 +64,9 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 }
 
 /**
- * Positions in one Mastery Test. A whole set at once (30 for most skills)
- * was a wall: a trial user lost 25 of the Opposition set in a row, mostly on
- * positions from a lesson they hadn't reached, and cancelled. Five is a test
- * you can finish, and the set's progress carries on to the next one.
- */
-export const MASTERY_RUN_SIZE = 5;
-
-/**
- * Solved positions a Mastery Test run needs to pass: 4 of a run of 5. The
- * level exams' EXAM_PASS_MARK (8) was applied to these runs too, so no run
- * of 5 or fewer could ever pass, even 5/5. Passing a run is a milestone
+ * Solved positions a Mastery Test run needs to pass: 4. The
+ * level exams' EXAM_PASS_MARK (8) was applied to these runs too, so a short
+ * run could never pass, even when every position was solved. Passing a run is a milestone
  * only: the skill is still mastered by perfecting its whole set.
  */
 export const MASTERY_PASS_MARK = 4;
@@ -85,15 +77,16 @@ export function masteryPassMark(runSize: number): number {
 }
 
 /**
- * The next test's ids: the first MASTERY_RUN_SIZE positions not yet solved
- * (passed) in `solvedIds`, in the set's own order, so a test starts where
- * the set does (the earlier lesson's positions) and a miss comes straight
- * back. Once every position is solved, a random run of the set as review.
+ * The next test's ids: every position not yet solved (passed) in `solvedIds`,
+ * in the set's own order, so a test starts where the set does (the earlier
+ * lesson's positions). A player can quit at any point; what they solved stays
+ * solved and the rest comes back next time. Once every position is solved,
+ * the whole set again in random order, as review.
  */
 export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>, random: () => number = Math.random): string[] {
   const solved = new Set(solvedIds);
   const remaining = set.filter((id) => !solved.has(id));
-  return (remaining.length ? remaining : shuffled(set, random)).slice(0, MASTERY_RUN_SIZE);
+  return remaining.length ? remaining : shuffled(set, random);
 }
 
 /** How many of the set's positions are solved (passed) in `solvedIds`. */

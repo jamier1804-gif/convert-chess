@@ -9,6 +9,7 @@
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import GameIntro from '$lib/components/GameIntro.svelte';
@@ -1271,7 +1272,10 @@
 
   <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseRunId}
-    <CourseModeChrome skillId={courseRunId} current="safe-or-blunder" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} on:flip={() => engine.flipBoard()} />
+    <CourseModeChrome skillId={courseRunId} current="safe-or-blunder" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => (quitOpen = true)} on:flip={() => engine.flipBoard()} />
+  {/if}
+  {#if quitOpen && courseRunId}
+    <CourseGameComplete partial game="Safe or Blunder" verb="solved" done={courseSolvedCount} total={courseTotal} course={courseRunName ?? 'this course'} backHref={courseBack} on:keep={() => (quitOpen = false)} />
   {/if}
   <div class="arena-grid">
     <!-- Board column -->

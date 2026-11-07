@@ -16,7 +16,10 @@
   /** The board's position, for the settings dialog's FEN tools. */
   export let fen = '';
 
-  const dispatch = createEventDispatcher<{ flip: void }>();
+  /** Show a Quit button in the top bar (the page then ends the run with a result card). */
+  export let quit = false;
+
+  const dispatch = createEventDispatcher<{ flip: void; quit: void }>();
 
   type Row = { key: string; label: string; value: string; unit: string; href: string | null; tone: string; icon: 'book' | 'target' | 'bolt' | 'bulb' | 'badge' | 'flame' };
   let name = '';
@@ -54,6 +57,7 @@
 <div class="cmc-head">
   <a class="cmc-back" href={backHref} data-sveltekit-reload aria-label="Back to the course">←</a>
   <div class="cmc-bar" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow={solved}><i style={`width:${percent}%`}></i></div>
+  {#if quit}<button type="button" class="cmc-quit" on:click={() => dispatch('quit')}>Quit</button>{/if}
 </div>
 
 <div class="cmc-controls">
@@ -89,6 +93,7 @@
     .cmc-head { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; height: 40px; box-sizing: border-box; padding: 0 14px; max-width: 480px; margin: 0 auto; background: #0a0a09; }
     .cmc-back { display: grid; place-items: center; width: 28px; height: 28px; color: #f0ede6; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
     .cmc-bar { flex: 1; min-width: 0; height: 12px; border-radius: 999px; background: #34332f; overflow: hidden; }
+    .cmc-quit { flex: none; padding: 4px 10px; border: 1px solid #3a3833; border-radius: 999px; background: none; color: #bdb9b0; font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
     .cmc-bar i { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width .3s; }
     .cmc-controls { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 8px; height: calc(54px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; padding: 8px 10px env(safe-area-inset-bottom, 0px); max-width: 480px; margin: 0 auto; background: #0a0a09; }
     .cmc-spacer { flex: 1; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { MASTERY_PASS_MARK, MASTERY_RUN_SIZE, MASTERY_SETS, masteryEvidenceMatches, masteryPassMark, nextMasteryRun, perfectedCount } from './masterySets';
+import { MASTERY_PASS_MARK, MASTERY_SETS, masteryEvidenceMatches, masteryPassMark, nextMasteryRun, perfectedCount } from './masterySets';
 
 const set = Array.from({ length: 30 }, (_, i) => `p-${i}`);
 
@@ -24,19 +24,19 @@ describe('split mastery sets', () => {
 });
 
 describe('nextMasteryRun', () => {
-  it('deals a short run of the positions not perfected yet, in the set order, so a miss comes back next', () => {
+  it('deals every position not perfected yet, in the set order, so a miss comes back next', () => {
     const solved = set.slice(0, 12);
-    expect(nextMasteryRun(set, solved)).toEqual(set.slice(12, 12 + MASTERY_RUN_SIZE));
-    expect(nextMasteryRun(set, ['p-0', 'p-2'])).toEqual(['p-1', 'p-3', 'p-4', 'p-5', 'p-6']);
+    expect(nextMasteryRun(set, solved)).toEqual(set.slice(12));
+    expect(nextMasteryRun(set, ['p-0', 'p-2'])).toEqual(set.filter((id) => id !== 'p-0' && id !== 'p-2'));
   });
 
   it('deals what is left when fewer than a run remain', () => {
     expect(nextMasteryRun(set, set.slice(0, 28))).toEqual(['p-28', 'p-29']);
   });
 
-  it('reviews a random run of the set once everything is perfected', () => {
+  it('reviews the whole set in random order once everything is perfected', () => {
     const run = nextMasteryRun(set, set);
-    expect(run).toHaveLength(MASTERY_RUN_SIZE);
+    expect(run).toHaveLength(set.length);
     expect(run.every((id) => set.includes(id))).toBe(true);
   });
 });
@@ -50,8 +50,7 @@ describe('perfectedCount', () => {
 describe('masteryPassMark', () => {
   it('passes a full run at MASTERY_PASS_MARK, which a run can actually reach', () => {
     expect(MASTERY_PASS_MARK).toBe(4);
-    expect(masteryPassMark(MASTERY_RUN_SIZE)).toBe(MASTERY_PASS_MARK);
-    expect(MASTERY_PASS_MARK).toBeLessThanOrEqual(MASTERY_RUN_SIZE);
+    expect(masteryPassMark(30)).toBe(MASTERY_PASS_MARK);
   });
 
   it('asks a short run (the set\'s last few) to be solved in full', () => {
