@@ -119,7 +119,7 @@ export function createTrainerEngine() {
     cg = Chessground(el, {
       fen: boardFen(),
       orientation: userColor,
-      animation: { enabled: true, duration: 200 },
+      animation: { enabled: true, duration: 300 },
       draggable: {
         showGhost: true,
         distance: 2,

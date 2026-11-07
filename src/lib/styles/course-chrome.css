@@ -58,10 +58,21 @@
   /* The next step is always in reach: a long result scrolls, its button stays. */
   .page-container.course-chrome .arena-panel :is(.sob-primary, .ci-primary, .primary, .btn-next) { position: sticky; bottom: -8px; z-index: 2; box-shadow: 0 10px 0 #0a0a09, 0 -8px 12px #0a0a09; }
   .page-container.course-chrome .arena-panel.result-phase .panel-top { display: none; }
-  /* Convert It: the clock and the hint share a row. */
-  .page-container.course-chrome.mode-convert .ci-clock-hero { flex: 0 0 auto !important; flex-direction: row !important; align-items: stretch !important; justify-content: space-between !important; gap: 10px !important; }
-  .page-container.course-chrome.mode-convert .ci-clock-ring { flex: 1 1 auto; min-width: 0; }
-  .page-container.course-chrome.mode-convert .ci-clock-hero .ci-hint, .page-container.course-chrome.mode-convert .ci-clock-hero .ci-thinking { flex: 0 0 auto; align-self: stretch; }
+  /* Convert It: a round clock that drains, with the hint beside it. */
+  .page-container.course-chrome.mode-convert .ci-clock-hero { flex: 0 0 auto !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 14px !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring { flex: 0 0 auto; display: grid; place-items: center; width: 96px !important; height: 96px !important; border-radius: 50% !important; background: conic-gradient(#fb923c var(--clock-angle), #2c2a26 0) !important; box-shadow: none !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-warning { background: conic-gradient(#f5c542 var(--clock-angle), #2c2a26 0) !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-critical { background: conic-gradient(#ef4444 var(--clock-angle), #2c2a26 0) !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-core { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 80px !important; height: 80px !important; border-radius: 50% !important; background: #0a0a09 !important; box-shadow: none !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-time { flex-direction: column !important; gap: 2px !important; font-size: 1.9rem !important; line-height: 1 !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-time small { font-size: .55rem !important; letter-spacing: .08em; text-transform: uppercase; }
+  .page-container.course-chrome.mode-convert .ci-hint, .page-container.course-chrome.mode-convert .ci-thinking { flex: 1 1 auto; align-self: center; text-align: center; }
+  /* Hold the Draw: a ring that fills as you survive, the moves left inside it. */
+  .page-container.course-chrome.mode-hold .ci-clock-hero { flex: 0 0 auto !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px !important; }
+  .page-container.course-chrome.mode-hold .ci-clock-icon { display: none !important; }
+  .page-container.course-chrome.mode-hold .ci-clock-time { flex: 0 0 auto; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; font-size: 2.2rem !important; line-height: 1 !important; background: radial-gradient(circle at center, #0a0a09 0 62%, transparent 63%), conic-gradient(#60a5fa var(--clock-angle), #2c2a26 0); }
+  .page-container.course-chrome.mode-hold .ci-clock-label { margin: 0 !important; font-size: 1rem !important; color: #a9a59d; }
+  .page-container.course-chrome.mode-hold .ci-thinking { margin-left: auto; font-size: .8rem; color: #8d8a82; }
 }
 /* Short phones (an SE, a small Android): same extra room for the words as the lesson. */
 @media (max-width: 640px) and (max-height: 720px) {

@@ -5,6 +5,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { pauseLikeAHuman } from '$lib/opponentPause';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getDefenderMove, isEngineTopMove, evalPosition, humanEngineOptions, type PositionEvalResult } from '$lib/engine/convertDefense';
@@ -961,6 +962,7 @@
 
   async function playDefenderMove() {
     if (!stockfish || !roundReady) return;
+    const thinkStart = performance.now();
     const fenAtRequest = engine.getFen();
     // Ask Maia now, so its answer arrives while the engine searches.
     const humanProbabilities = requestHumanProbabilities(fenAtRequest);
@@ -1042,6 +1044,8 @@
     }
     if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
     if (options.length) defenderUci = (await chooseHumanMove(fenAtRequest, options, humanProbabilities)) ?? defenderUci;
+    await pauseLikeAHuman(thinkStart);
+    if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
     const from = defenderUci.slice(0, 2);
     const to = defenderUci.slice(2, 4);
     const promotion = defenderUci.length >= 5 ? defenderUci[4] : 'q';

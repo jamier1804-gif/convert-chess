@@ -5,6 +5,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { pauseLikeAHuman } from '$lib/opponentPause';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { evalPosition } from '$lib/engine/convertDefense';
@@ -634,6 +635,7 @@
 
   async function judgeAndReply(fenBeforePlayerMove: string, playerSan: string) {
     if (!stockfish || !roundReady) return;
+    const thinkStart = performance.now();
     const fenAfterPlayer = engine.getFen(); // attacker to move
     const playerUci = roundHistory[roundHistory.length - 1]?.uci ?? '';
 
@@ -725,6 +727,8 @@
       return;
     }
 
+    await pauseLikeAHuman(thinkStart);
+    if (phase !== 'playing' || engine.getFen() !== fenAfterPlayer) return;
     const from = verifiedReply.slice(0, 2);
     const to = verifiedReply.slice(2, 4);
     const promotion = verifiedReply.length >= 5 ? verifiedReply[4] : 'q';
@@ -1035,7 +1039,7 @@
 
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if phase === 'playing'}
-          <div class="ci-clock-hero">
+          <div class="ci-clock-hero" style={`--clock-angle: ${survivedPct * 3.6}deg`}>
             <svg class="ci-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
             </svg>

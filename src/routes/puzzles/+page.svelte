@@ -20,6 +20,7 @@
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
   import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
   import { premiumNow } from '$lib/arcadeSession';
+  import { opponentThinkMs } from '$lib/opponentPause';
   import { showFeaturePaywall } from '$lib/stores/paywall';
   import { track } from '$lib/analytics';
   import '$lib/chessground.base.css';
@@ -101,7 +102,7 @@
           step += 1;
           phase = 'asking';
           engine.enableUserMoves();
-        }, 650);
+        }, opponentThinkMs() - 150);
         return;
       }
       playSound('success');
@@ -198,7 +199,10 @@
         <a class="primary" href={courseBack} data-sveltekit-reload>Back to course</a>
       {:else if current}
         <div class="question" class:answered={phase === 'right' || phase === 'wrong'}>
-          <p class="eyebrow">{toMove} to move · move {step + 1} of {current.steps.length}</p>
+          <p class="eyebrow">{toMove} to move</p>
+          <div class="dots" aria-label={`Move ${step + 1} of ${current.steps.length}`}>
+            {#each current.steps as _, i}<i class:done={i < step} class:now={i === step}></i>{/each}
+          </div>
           <h2 class="heading">Find the best move.</h2>
           <p class="note">{current.result === 'win' ? 'You’re winning: keep it that way.' : 'You’re holding a draw: don’t let it slip.'}</p>
         </div>
@@ -227,6 +231,10 @@
   .course-exit { color: #8d8a82; font-size: .8rem; text-decoration: underline; }
   .question { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
   .question.answered { display: none; }
+  .dots { display: flex; gap: 8px; margin: 2px 0 6px; }
+  .dots i { width: 28px; height: 8px; border-radius: 999px; background: #2c2a26; }
+  .dots i.done { background: #62db84; }
+  .dots i.now { background: #c18bff; }
   .eyebrow { margin: 0; color: #8d8a82; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .heading { margin: 0; color: #fff; font-size: 1.35rem; font-weight: 850; line-height: 1.25; }
   .note { margin: 0; color: #a9a59d; font-size: .95rem; line-height: 1.5; }
