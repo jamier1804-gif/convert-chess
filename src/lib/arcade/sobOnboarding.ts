@@ -98,12 +98,12 @@ const NEXT_STEP: Record<EndgameCategory, SobNextStep> = {
   },
   queen: {
     title: "Queen against a pawn",
-    body: "Try a guided free lesson on stopping a runaway pawn with the queen.",
+    body: "Start the guided lesson on stopping a runaway pawn with the queen — the first examples are free.",
     href: "/courses/queen-vs-pawn-endgames/queen-pawn-1/learn",
   },
   other: {
     title: "Rule of the Square",
-    body: "Try a guided free lesson, then return and use the idea under pressure.",
+    body: "Try a guided lesson, then return and use the idea under pressure.",
     href: "/courses/pawn-endgame-fundamentals/rule-of-the-square-box/learn",
   },
 };

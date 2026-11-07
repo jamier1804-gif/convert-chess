@@ -269,7 +269,7 @@ export function comeBackEmail(input: { category: EndgameCategory | null; unsubsc
   const lesson = nextStepForCategory(input.category ?? 'pawn');
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const playUrl = `${SITE_URL}/safe-or-blunder`;
-  const body = `We know, endgames are the vegetables of chess. But they're won with technique you've practised, not just seen once, and five minutes today is enough: try the free ${lesson.title} lesson, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
+  const body = `We know, endgames are the vegetables of chess. But they're won with technique you've practised, not just seen once, and five minutes today is enough: start ${lesson.title}, free to try, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
   return {
     subject: 'Your endgames called. They miss you.',
     text: `${body}
