@@ -1711,20 +1711,22 @@
     gap: 8px;
     align-items: center;
     justify-content: center;
-    padding: 8px 16px;
-    background: rgba(245, 197, 66, 0.08);
-    border: 1px solid rgba(245, 197, 66, 0.25);
-    border-radius: 8px;
-    color: #f5c542;
-    font-size: 0.82rem;
-    font-weight: 700;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 16px;
+    background: #f5c542;
+    border: 0;
+    border-radius: 13px;
+    color: #1a1200;
+    font-size: 0.9rem;
+    font-weight: 900;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s;
+    transition: background 0.15s, transform 0.1s;
   }
   .btn-play-through:hover:not(:disabled) {
-    background: rgba(245, 197, 66, 0.15);
-    border-color: rgba(245, 197, 66, 0.45);
+    background: #ffd256;
   }
+  .btn-play-through:active:not(:disabled) { transform: translateY(1px); }
   .btn-play-through:disabled {
     opacity: 0.6;
     cursor: default;
@@ -2056,7 +2058,7 @@
     .result-phase .seq-nav { width: 100%; gap: 6px; padding: 4px 7px; }
     .result-phase .seq-btn { width: 25px; height: 25px; }
     .result-phase .seq-label { min-width: 0; flex: 1; font-size: 0.72rem; }
-    .result-phase .btn-play-through { width: 100%; padding: 6px 10px; font-size: 0.74rem; }
+    .result-phase .btn-play-through { width: 100%; min-height: 40px; padding: 6px 10px; font-size: 0.85rem; }
     .result-phase .btn-next { padding: 8px 12px; font-size: 0.82rem; }
 
     .reviewing-phase .review-view { gap: 4px; }
@@ -2071,7 +2073,7 @@
     .reviewing-phase .rv-steps,
     .reviewing-phase .btn-play-through,
     .reviewing-phase .rv-nav { margin-top: 0; }
-    .reviewing-phase .btn-play-through { width: 100%; padding: 6px 10px; font-size: 0.74rem; }
+    .reviewing-phase .btn-play-through { width: 100%; min-height: 40px; padding: 6px 10px; font-size: 0.85rem; }
     .seq-nav { justify-content: center; }
   }
 
