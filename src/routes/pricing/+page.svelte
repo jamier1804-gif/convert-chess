@@ -295,7 +295,6 @@
   .plan strong small { margin-left: 2px; color: #8a8a83; font-size: .85rem; font-weight: 700; }
   .plan-note { color: #8a8a83; font-size: .76rem; line-height: 1.35; }
   .card-note { max-width: 440px; margin: 10px 0 0; color: #8a8a83; font-size: .86rem; text-align: center; }
-  .faq-grid a { color: #8ce88f; }
   .cta { display: block; box-sizing: border-box; width: 100%; max-width: 440px; padding: 17px; border: 0; border-radius: 14px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
   .cta:hover:not(:disabled) { background: #5ad95a; transform: translateY(-1px); }
   .cta:disabled { opacity: .7; cursor: wait; }
