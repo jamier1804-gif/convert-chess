@@ -14,6 +14,8 @@ const numbered = (prefix: string, numbers: number[]): readonly string[] =>
 export const MASTERY_SETS: Readonly<Record<string, readonly string[]>> = {
   lucena: ids('lucena', 30),
   philidor: ids('philidor', 30),
+  // Rook Activity has no hand-made set: 30 of its tablebase-checked positions, mixed across its two lessons and both results.
+  'rook-activity': ["rook-activity-008za0m", "rook-activity-00jw5sv", "rook-activity-00nb8h5", "rook-activity-022dqrd", "rook-activity-030a515", "rook-activity-03wwvtf", "rook-activity-0a5ovud", "rook-activity-0d65sri", "rook-activity-0f2g0qn", "rook-activity-0gr8zpk", "rook-activity-0jswo2b", "rook-activity-0mltith", "rook-activity-0qrk5co", "rook-activity-0r8r8pb", "rook-activity-0stgkxk", "rook-activity-0tanh21", "rook-activity-0v0qle5", "rook-activity-0vgtxae", "rook-activity-0xxcfyv", "rook-activity-0yiwj2w", "rook-activity-14uawtx", "rook-activity-16mtwre", "rook-activity-1bdj2i5", "rook-activity-1bfkqeb", "rook-activity-1gb5ws6", "rook-activity-1izdavc", "rook-activity-1m3k05q", "rook-activity-1p7x7t9", "rook-activity-1u7sjvy", "rook-activity-1vzp37l"],
   square: ids('square', 12),
   // From scripts/drills/mastery-positions.json (label-mastery-sets.mjs).
   opposition: ids('opposition', 30),
