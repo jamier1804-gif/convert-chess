@@ -8,6 +8,7 @@
 
 import { SITE_URL } from '$lib/siteUrl';
 import { FREE_RUNS_COPY } from '$lib/limits';
+import { COURSE_COUNTS } from '$lib/lessonCounts';
 import { CATEGORY_LABEL, type EndgameCategory } from '$lib/endgame/categories';
 import { nextStepForCategory } from '$lib/arcade/sobOnboarding';
 import { ratingLabel } from '$lib/journey/rating';
@@ -63,7 +64,7 @@ export function trialEndingEmail(input: { daysLeft: number; category: string }):
 export function trialEndingCancelledEmail(input: { daysLeft: number }): EmailContent {
   const accountUrl = `${SITE_URL}/account`;
   const dayWord = input.daysLeft === 1 ? 'tomorrow' : `in ${input.daysLeft} days`;
-  const body = `Your ConvertChess Premium trial ends ${dayWord}. You cancelled it, so you won't be charged, and you'll keep your progress and your rating on a free account. If Premium has been helping, you can keep it with one click from your account: every lesson up to 2000+, unlimited rating tests, Mastery Tests and Arcade games.`;
+  const body = `Your ConvertChess Premium trial ends ${dayWord}. You cancelled it, so you won't be charged, and you'll keep your progress and your rating on a free account. If Premium has been helping, you can keep it with one click from your account: every course up to 2000+, unlimited rating tests, games and Mastery Tests.`;
   return {
     subject: `Your Premium ends ${dayWord}`,
     text: `${body}
@@ -126,22 +127,20 @@ export function trialWelcomeEmail(input: { trialEndsAt: string | null }): EmailC
     ? new Date(input.trialEndsAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
     : null;
   const lessonsUrl = `${SITE_URL}/?utm_source=email&utm_medium=email&utm_campaign=trial_welcome`;
-  const arcadeUrl = `${SITE_URL}/arcade?utm_source=email&utm_medium=email&utm_campaign=trial_welcome`;
   const endLine = ends
     ? `Your free week runs until ${ends}. We'll email you the day before, and you can cancel any time before then without paying.`
     : `We'll email you the day before your free week ends, and you can cancel any time before then without paying.`;
   return {
     subject: 'Your Premium week has started',
-    text: `Your Premium week has started. Everything is unlocked.\n\nThree things worth doing this week:\n1. Finish one course: every lesson in it is open now. ${lessonsUrl}\n2. Pass its Mastery Test: unlimited attempts, so a miss is just practice.\n3. Climb the Arcade past level 1400: the higher levels are Premium. ${arcadeUrl}\n\n${endLine}`,
+    text: `Your Premium week has started. Everything is unlocked.\n\nThree things worth doing this week:\n1. Finish one course: every lesson in it is open now. ${lessonsUrl}\n2. Pass its Mastery Test: unlimited attempts, so a miss is just practice.\n3. Play the games on it: Convert It, Hold the Draw and Safe or Blunder are unlimited now.\n\n${endLine}`,
     html: wrap(
       'Everything is unlocked. Here is how to get the most from your week.',
       `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your Premium week has started</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:16px;">Everything is unlocked. Three things worth doing this week:</td></tr>
        <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:8px;"><strong>1. Finish one course.</strong> <span style="color:#aaa79f;">Every lesson in it is open now.</span></td></tr>
        <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:8px;"><strong>2. Pass its Mastery Test.</strong> <span style="color:#aaa79f;">Attempts are unlimited, so a miss is just practice.</span></td></tr>
-       <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:20px;"><strong>3. Climb the Arcade past level 1400.</strong> <span style="color:#aaa79f;">The higher levels are Premium.</span></td></tr>
+       <tr><td style="color:#e9e6df;font-size:0.95rem;line-height:1.6;padding-bottom:20px;"><strong>3. Play the games on it.</strong> <span style="color:#aaa79f;">Convert It, Hold the Draw and Safe or Blunder are unlimited now.</span></td></tr>
        <tr><td style="padding-bottom:10px;">${button('Continue learning', lessonsUrl)}</td></tr>
-       <tr><td style="padding-bottom:18px;"><a href="${arcadeUrl}" style="color:#c8d8a0;font-size:0.9rem;font-weight:700;">Or play the Arcade →</a></td></tr>
        <tr><td style="color:#77746d;font-size:0.82rem;line-height:1.5;">${endLine}</td></tr>`,
     ),
   };
@@ -211,7 +210,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const intro = weak
     ? `Your check-up says ${weak} are your weak spot. The quickest fix is the free first example of ${lesson.title}. It takes about five minutes.`
     : `A good first step is the free first example of ${lesson.title}. It takes about five minutes.`;
-  const allowance = `Your free account includes the first two examples of every lesson and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
+  const allowance = `Your free account includes ${COURSE_COUNTS.free} courses in full, a two-example preview of every other course, and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
     text: `Welcome to ConvertChess, the endgame trainer for people who hate studying endgames.

@@ -5,6 +5,15 @@ import { track } from '$lib/analytics';
 import { countStep } from '$lib/funnelCount';
 import type { GameKey } from '$lib/data/skills';
 import { freeArcadeDailyLimit } from '$lib/limits';
+import { get } from 'svelte/store';
+import { isPremium, tierState } from '$lib/stores/tier';
+import { showFeaturePaywall } from '$lib/stores/paywall';
+
+/** Whether the player has Premium, waiting a moment for the tier to load. */
+export async function premiumNow(): Promise<boolean> {
+  for (let i = 0; i < 20 && !get(tierState).loaded; i++) await new Promise((r) => setTimeout(r, 200));
+  return get(isPremium);
+}
 
 // Guests get the same daily allowance as a free account (3 runs/mode/day),
 // tracked client-side per mode since there's no user_id to key a server
@@ -57,6 +66,8 @@ export interface ArcadeRunOptions {
       Supported for guests and signed-in users; the signed-in charge is still
       enforced by the server before the game records its first answer. */
   chargeOnPlay?: boolean;
+  /** A game on a Premium course: Premium only, no free allowance. */
+  premiumOnly?: boolean;
 }
 
 /** Guest count for the shared pre-game allowance display (UTC day reset). */
@@ -127,6 +138,11 @@ export async function requestArcadeRun(
 
   unchargedGuestRuns.delete(mode);
   unchargedAuthenticatedRuns.delete(mode);
+
+  if (options.premiumOnly && !(await premiumNow())) {
+    showFeaturePaywall('premium_course');
+    return { allowed: false, token: null, access: 'blocked' };
+  }
 
   if (options.free) {
     if (!authenticated) continueAsGuest();

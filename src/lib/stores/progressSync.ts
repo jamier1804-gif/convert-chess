@@ -13,6 +13,7 @@ import { browser } from '$app/environment';
 import { loginDates } from './progress';
 import { reviewSchedule, replaceSchedule, type StoredSchedule } from '$lib/training/spacedRepetition';
 import { readEvidence, replaceEvidence, MAX_EVIDENCE, type LocalEvidence } from '$lib/skill/diagnostics';
+import { COURSE_GAMES_KEY } from '$lib/courses/gameProgress';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -36,6 +37,9 @@ const MODE_HISTORY_CAP = 60;
 // move backwards, and "prefer server" on a rare same-tick race is harmless).
 const COURSE_PROGRESS_KEY = 'cc-course-progress';
 const COURSE_RESUME_KEY = 'cc-last-course-href';
+// Course game progress (src/lib/courses/gameProgress.ts) — `{ "<game>:<skillId>": [positionId, ...] }`.
+// Arrays of ids merge as a de-duped union, so a position solved on either
+// device stays solved.
 
 interface HistoryPoint { t: string; v: number; }
 type ModeHistory = Record<string, HistoryPoint[]>;
@@ -65,6 +69,7 @@ interface ProgressBlob {
   countdownBests?: Record<string, number>;
   modeHistory?: ModeHistory;
   courses?: Record<string, unknown>;
+  courseGames?: Record<string, string[]>;
   courseResume?: CourseResume | null;
   reviewSchedule?: StoredSchedule;
   evidence?: LocalEvidence[];
@@ -149,6 +154,7 @@ export function buildProgressBlob(): ProgressBlob {
     countdownBests: countdownBests(),
     modeHistory:    readModeHistory(),
     courses:        (readJson(COURSE_PROGRESS_KEY) as Record<string, unknown> | null) ?? {},
+    courseGames:    (readJson(COURSE_GAMES_KEY) as Record<string, string[]> | null) ?? {},
     courseResume:   readCourseResume(),
     reviewSchedule: { version: 1, concepts: get(reviewSchedule) },
     evidence:       readEvidence(),
@@ -192,6 +198,9 @@ function applyBlob(blob: ProgressBlob): void {
   }
   if (blob.courses && typeof blob.courses === 'object') {
     try { localStorage.setItem(COURSE_PROGRESS_KEY, JSON.stringify(blob.courses)); } catch { /* quota */ }
+  }
+  if (blob.courseGames && typeof blob.courseGames === 'object' && !Array.isArray(blob.courseGames)) {
+    try { localStorage.setItem(COURSE_GAMES_KEY, JSON.stringify(blob.courseGames)); } catch { /* quota */ }
   }
   if (blob.courseResume && typeof blob.courseResume.href === 'string' && typeof blob.courseResume.at === 'string') {
     try { localStorage.setItem(COURSE_RESUME_KEY, JSON.stringify(blob.courseResume)); } catch { /* quota */ }
@@ -255,7 +264,7 @@ const ACCOUNT_KEYS = [
   ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY,
   'cc-review-schedule', 'cc-endgame-evidence', 'loginDates',
   'cc-journey-profile', 'cc-journey-focus', 'cc-endgame-estimate-history', 'cc-tier-celebrated',
-  'cc_level_claimed_v1', 'xp-celebrate-baseline',
+  'cc_level_claimed_v1', 'xp-celebrate-baseline', COURSE_GAMES_KEY,
   'userId', 'userName', 'avatarPiece', 'customAvatarUrl', 'leaderboardOptIn', 'memberSince',
   'playerRating', 'puzzleStreak', 'lastVisited',
 ];

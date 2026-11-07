@@ -11,7 +11,7 @@
   import { currentUser } from '$lib/stores/auth';
   import { tierState, isPremium, isInTrial } from '$lib/stores/tier';
   import { authedFetch } from '$lib/authedFetch';
-  import { GUARANTEE_DAYS, priceSummary, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { priceSummary, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { CANCEL_REASONS, cancelReasonStep, type CancelReason } from '$lib/cancelReasons';
   import { countStep } from '$lib/funnelCount';
 
@@ -156,7 +156,7 @@
         </div>
       </div>
       <p class="sub-pitch">
-        Unlock every lesson and unlimited practice runs: {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.
+        Unlock every course, game and Mastery Test: 7 days free, then {priceSummary(pricingVariant())}.
       </p>
       <button class="sub-btn-primary" on:click={() => goto('/pricing')}>
         Upgrade to Premium →

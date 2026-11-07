@@ -18,11 +18,57 @@ export function coachParagraphs(text: string | null | undefined): string[] {
     .filter(Boolean);
 }
 
+// An instruction that only restates the move the pinned "Play X." line already
+// gives: "Push f5.", "Start with Qb3+.", "Let's try Rg3." Anything that adds a
+// reason, a question or a second sentence is explanation and is kept.
+const MOVE_CUE = /^(?:now |so |then |first,? |next,? |okay,? |alright,? )?(?:let[\u2019']s (?:test|try|play|go|start|push|take|do|see|walk|head|bring|move|check|use|begin|open)|start with|try|push|play|take|send|go|move|step|run|grab|meet|block|bring|swing|use|hit|test|begin|open|head)\b/i;
+const MAX_WORDS_BEFORE_MOVE = 3;
+const ECHO_TAIL = /^(?:\s+(?:now|first|again|safely|here|there|next|anyway|this time|too))*[!.]*$/i;
+const ECHO_WINDOW = 3;
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** The move named by a "Play X." line, without check or mate marks. */
+function playLineMove(play: string): string | null {
+  const match = play.match(/^Play (\S+?)\.?$/);
+  return match ? match[1].replace(/[+#!?]+$/, '') : null;
+}
+
+function restatesMove(paragraph: string, move: string): boolean {
+  if (paragraph.trimEnd().endsWith('?')) return false;
+  if ((paragraph.match(/[.!?](?:\s|$)/g) ?? []).length > 1) return false;
+  if (!MOVE_CUE.test(paragraph)) return false;
+  // No lookbehind: older iOS Safari rejects it.
+  const named = new RegExp(`^(.*?)(?:^|[^A-Za-z0-9])(?:\\.\\.\\.)?${escapeRegExp(move)}[+#!]*(?![A-Za-z0-9])(.*)$`).exec(paragraph);
+  if (!named) return false;
+  // The move must be the point of the sentence: a few words before it and
+  // nothing but a filler word after ("Push g7.", "Now push g4 safely."). A
+  // reason ("... to keep the king out") means it is explanation.
+  const before = named[1].trim().split(/\s+/).filter(Boolean).length;
+  return before <= MAX_WORDS_BEFORE_MOVE && ECHO_TAIL.test(named[2]);
+}
+
 /** Split off a final "Play X." instruction so it can stay pinned on screen
- * while the explanation above it is paged. */
+ * while the explanation above it is paged. A short instruction among the last
+ * few paragraphs that only repeats that move is dropped, since the pinned line
+ * already says it; at least two paragraphs of explanation are always kept. */
 export function splitPlayLine(paragraphs: string[]): { body: string[]; play: string | null } {
   const last = paragraphs.at(-1);
-  if (last && /^Play \S+\.?$/.test(last)) return { body: paragraphs.slice(0, -1), play: last };
+  if (last && /^Play \S+\.?$/.test(last)) {
+    let body = paragraphs.slice(0, -1);
+    const move = playLineMove(last);
+    if (move && body.length >= 3) {
+      for (let i = body.length - 1; i >= Math.max(0, body.length - ECHO_WINDOW); i--) {
+        if (restatesMove(body[i], move)) {
+          body = [...body.slice(0, i), ...body.slice(i + 1)];
+          break;
+        }
+      }
+    }
+    return { body, play: last };
+  }
   return { body: paragraphs, play: null };
 }
 

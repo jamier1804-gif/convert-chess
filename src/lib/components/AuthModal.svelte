@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { GUARANTEE_DAYS, priceSummary, pricingVariant } from '$lib/experiments/pricing';
+  import { LEADERBOARD_ENABLED } from '$lib/features';
+  import { priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { onMount } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
   import { noteSignupPromptDismissed } from '$lib/signupPrompt';
@@ -71,7 +72,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium is ${priceSummary(pricingVariant())}, with a ${GUARANTEE_DAYS}-day money-back guarantee.`;
+      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium is ${priceSummary(pricingVariant())}, with a 7-day free trial.`;
     }
     if ($authPromptReason === 'lesson-save') {
       // True, and the reason to act now: guests' lesson progress is not kept (see progressPersistence.ts).
@@ -82,6 +83,9 @@
     }
     if ($authPromptReason === 'mastery-save') {
       return 'You’re not signed in, so this isn’t saved when you leave. A free account keeps what you’ve mastered and your Elo on any device. No card required.';
+    }
+    if ($authPromptReason === 'course-save') {
+      return 'You’re not signed in, so what you’ve solved isn’t saved when you leave. A free account keeps it on every device. No card required.';
     }
     if ($authPromptReason === 'welcome-back') {
       return 'Your progress is only on this device. A free account keeps it safe and lets you carry on anywhere. No card required.';
@@ -104,14 +108,16 @@
     if ($authPromptReason === 'premium-trial') {
       return 'Choose Google or email, then we’ll return you here and continue securely to checkout.';
     }
-    return 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.';
+    return LEADERBOARD_ENABLED
+      ? 'Sync your training across devices, keep your history, and post eligible scores to the leaderboards.'
+      : 'Sync your training across devices and keep your history.';
   };
 
   const googleLabel = () => {
     if (googleLoading) return 'Opening Google…';
     if ($authPromptReason === 'rating-save') return 'Save my Elo with Google';
     if ($authPromptReason === 'rating-retest') return 'Unlock my second test with Google';
-    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'welcome-back') return 'Save my progress with Google';
+    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'course-save' || $authPromptReason === 'welcome-back') return 'Save my progress with Google';
     return 'Continue with Google';
   };
 
@@ -121,7 +127,7 @@
     if (mode === 'reset') return 'Email me a reset link';
     if ($authPromptReason === 'rating-save') return 'Create free account & save my Elo';
     if ($authPromptReason === 'rating-retest') return 'Create free account & unlock test';
-    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'welcome-back') return 'Create free account & save progress';
+    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'course-save' || $authPromptReason === 'welcome-back') return 'Create free account & save progress';
     return 'Create account';
   };
 
@@ -267,7 +273,7 @@
       </button>
       <p class="legal-note">
         By continuing you agree to the <a href="/terms">Terms</a> and acknowledge the
-        <a href="/privacy">Privacy Policy</a>. Leaderboard sharing is private by default.
+        <a href="/privacy">Privacy Policy</a>.{#if LEADERBOARD_ENABLED} Leaderboard sharing is private by default.{/if}
         We'll send a welcome email, one practice reminder and, after a rating test, a reminder to retest; unsubscribe anytime.
       </p>
     {/if}

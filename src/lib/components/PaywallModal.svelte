@@ -8,7 +8,7 @@
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { GUARANTEE_DAYS, pricingVariant, priceSummary } from '$lib/experiments/pricing';
+  import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
   import Icon from '$lib/components/Icon.svelte';
 
@@ -79,7 +79,7 @@
 
   function exploreFreeModes() {
     dismissPaywall();
-    goto('/arcade');
+    goto('/');
   }
 
   // The lesson list is the homepage; free lessons are marked there.
@@ -112,6 +112,9 @@
         {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
           <h2 class="pw-title">The free levels have been handled. Bigger challenges await. <EmojiText text="🔥" /></h2>
           <p class="pw-sub">Levels 1600 to 2000+ are included with Premium.</p>
+        {:else if featureLocked && (payload.endpoint === 'premium_course' || payload.endpoint === 'mastery_test')}
+          <h2 class="pw-title">{payload.endpoint === 'mastery_test' ? 'This Mastery Test' : 'This course’s games'} {payload.endpoint === 'mastery_test' ? 'is' : 'are'} part of Premium. <EmojiText text="🔥" /></h2>
+          <p class="pw-sub">Premium unlocks every lesson, game and Mastery Test on this course. The free courses stay free.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
@@ -134,7 +137,7 @@
           </ul>
           <button class="pw-cta" onclick={viewPremiumPlans}>Try 7 days free →</button>
           <p class="pw-fineprint">Then {displayedPrice}, depending on your plan.</p>
-          <p class="pw-disclosure">Card required. Charges start after 7 days unless cancelled. {GUARANTEE_DAYS}-day money-back guarantee.</p>
+          <p class="pw-disclosure">Card required. Charges start after 7 days unless cancelled.</p>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}

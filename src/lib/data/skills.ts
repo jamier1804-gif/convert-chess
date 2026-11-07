@@ -13,7 +13,6 @@
 // ─────────────────────────────────────────────────────────────────────────
 
 export type GameKey =
-  | 'daily'
   | 'safe-or-blunder'
   | 'countdown'
   | 'mate-rush'
@@ -80,24 +79,6 @@ const ACCENT = {
   rose: '#f472b6',
 } as const;
 
-/** Daily sits beside the repeatable modes in Arcade, but is intentionally not
- * part of GAMES: it has one shared position per day rather than an Elo ladder. */
-export const DAILY_GAME: GameDef = {
-  key: 'daily',
-  name: 'Daily Endgame',
-  route: '/daily',
-  objective: "Find the win in today's position.",
-  format: '1 position · 1 attempt',
-  rules: ['One new winning position every day.', 'You get one attempt.', 'Finish it against Maia without letting the win slip.'],
-  accent: ACCENT.purple,
-  icon: ICONS.star,
-  description: "One endgame a day. One shot. Don't fumble it.",
-  available: true,
-  producesReliableEvidence: false,
-  gameType: 'competitive',
-  statKey: null,
-};
-
 // Ordered by difficulty / prerequisite, not arbitrarily — the homepage grid
 // renders in this order, so it reads as a progression:
 //   Mate Rush        — mate a lone king; the technique everything else assumes
@@ -121,7 +102,7 @@ export const GAMES: GameDef[] = [
     icon: ICONS.crown,
     description:
       'Evict the king before the clock runs out.',
-    available: true,
+    available: false, // retired from the Arcade; the route redirects to /practice
     // Each generated mating position records whether the player converted it,
     // bucketed by its queen/rook material for the profile diagnosis.
     producesReliableEvidence: true,
@@ -215,5 +196,5 @@ export const GAMES: GameDef[] = [
 
 // ── Lookups ──────────────────────────────────────────────────────────────
 export const GAME_BY_KEY: Record<GameKey, GameDef> = Object.fromEntries(
-  [DAILY_GAME, ...GAMES].map((g) => [g.key, g]),
+  GAMES.map((g) => [g.key, g]),
 ) as Record<GameKey, GameDef>;

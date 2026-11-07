@@ -13,6 +13,11 @@ export type CoachTone = 'classic' | 'funny';
 // to the original copy from Profile & appearance at any time.
 export const coachTone = writable<CoachTone>('funny');
 
+// Which arrows the lesson board draws: all of them, only the teaching ones
+// (without the green arrow that points at the move to play), or none.
+export type ArrowMode = 'all' | 'teaching' | 'off';
+export const arrowMode = writable<ArrowMode>('all');
+
 export const boardSize = writable<number>(560);
 
 export const userName = writable<string>('Chess Player');
@@ -39,6 +44,11 @@ if (browser) {
   const storedCoachTone = localStorage.getItem('coachTone');
   if (storedCoachTone === 'classic' || storedCoachTone === 'funny') coachTone.set(storedCoachTone);
   coachTone.subscribe((value) => localStorage.setItem('coachTone', value));
+
+  // --- LESSON ARROWS ---
+  const storedArrowMode = localStorage.getItem('arrowMode');
+  if (storedArrowMode === 'all' || storedArrowMode === 'teaching' || storedArrowMode === 'off') arrowMode.set(storedArrowMode);
+  arrowMode.subscribe((value) => localStorage.setItem('arrowMode', value));
 
   // --- PLAYER RATING ---
   const storedRatingStr = localStorage.getItem('playerRating');

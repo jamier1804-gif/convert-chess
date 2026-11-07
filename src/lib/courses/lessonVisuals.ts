@@ -422,7 +422,16 @@ export function lessonVisuals(courseId: string, line: Line, stepIndex: number, _
   // were only mentioned in passing ("Kf2 lets the king reach d3"), which
   // showed nothing and cluttered the board. Only teaching zones and authored
   // highlights are drawn.
-  return { ...teaching, arrows };
+  return { ...teaching, arrows, squares: highlightsSquares(courseId, line) ? teaching.squares : [] };
+}
+
+/**
+ * Highlighted squares are kept for the Rule of the Square, where the shaded
+ * box is the lesson. Other lessons used them loosely, so they are off; their
+ * arrows still show.
+ */
+function highlightsSquares(courseId: string, line: Line): boolean {
+  return courseId === 'pawn-endgame-fundamentals' && (line.sequenceId ?? line.id).startsWith('rule-of-the-square');
 }
 
 /**
@@ -455,4 +464,18 @@ function teachingVisuals(courseId: string, line: Line, stepIndex: number): Lesso
   // No generic fallback: highlighting a king merely because it exists adds
   // noise and can imply a relationship that the lesson is not teaching.
   return null;
+}
+
+export type ArrowMode = 'all' | 'teaching' | 'off';
+
+/**
+ * The arrows to draw for the player's arrow setting: all of them, only the
+ * teaching ones (the green arrow that points at the move to play is left
+ * out), or none.
+ */
+export function arrowsForMode<T extends { orig: string; dest?: string }>(arrows: T[], moveUci: string | undefined, mode: ArrowMode): T[] {
+  if (mode === 'off') return [];
+  if (mode === 'all' || !moveUci) return arrows;
+  const [orig, dest] = [moveUci.slice(0, 2), moveUci.slice(2, 4)];
+  return arrows.filter((arrow) => !(arrow.orig === orig && arrow.dest === dest));
 }

@@ -32,9 +32,6 @@
     dispatch('courses');
   }
 
-  function arcadeClick() {
-    track('result_arcade_clicked', { rating, guest });
-  }
 
   function saveClick() {
     track('result_save_clicked', { rating });
@@ -72,7 +69,6 @@
   </div>
   <div class="actions">
     <button type="button" class="primary" on:click={coursesClick}>View recommended courses</button>
-    <a class="secondary" href="/arcade" on:click={arcadeClick}>View the Arcade</a>
   </div>
   {#if guest}
     <button type="button" class="save" on:click={saveClick}>Save my Elo with a free account</button>
@@ -105,13 +101,11 @@
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }
   .primary:disabled { opacity: .65; cursor: wait; transform: none; box-shadow: 0 4px 0 #2b7a45; }
   .actions { display: grid; gap: 9px; margin-top: 2px; }
-  .secondary { box-sizing: border-box; display: block; width: 100%; padding: 13px 16px; border: 1px solid #3a3832; border-radius: 12px; background: transparent; color: #eeeae3; font-weight: 850; text-align: center; text-decoration: none; }
-  .secondary:hover { border-color: #62db84; }
   .save { align-self: center; padding: 6px 10px; border: 0; background: transparent; color: #9f9b93; font: inherit; font-size: .82rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .save:hover { color: #d1cdc5; }
   .close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255,255,255,.06); color: #b7b2a9; font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer; }
   .close:hover { background: rgba(255,255,255,.12); color: #fff; }
-  .primary:focus-visible, .secondary:focus-visible, .save:focus-visible, .close:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
+  .primary:focus-visible, .save:focus-visible, .close:focus-visible { outline: 2px solid #f5f3ee; outline-offset: 3px; }
   @keyframes fade { from { opacity: 0; } }
   @keyframes appear { from { opacity: 0; transform: translate(-50%, -44%) scale(.965); } }
 

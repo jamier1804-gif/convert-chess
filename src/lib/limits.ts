@@ -1,9 +1,11 @@
 /**
  * The free tier is two rules:
- *   1. The first two examples of every lesson are free; shorter lessons are
- *      free in full (see entitlements.ts).
- *   2. FREE_DAILY_PLAYS a day of each Arcade game and Mastery Tests. The
- *      longer Endgame Rating Test has its own limit: one a day.
+ *   1. Free courses are free in full; every Premium lesson can be sampled
+ *      through its first two examples (see entitlements.ts).
+ *   2. A free course's games (Convert It, Hold the Draw, Safe or Blunder) and
+ *      Mastery Test have no limit; everything on a Premium course, games and
+ *      Mastery Test, is Premium.
+ *      The longer Endgame Rating Test has its own limit: one a day.
  * Daily counts reset at UTC midnight. Premium is unlimited.
  */
 export const FREE_DAILY_PLAYS = 3;
@@ -18,13 +20,11 @@ export function freeArcadeDailyLimit(mode: string): number {
 }
 
 /** Free and guest Endgame Rating Tests per day (UTC). */
-export const FREE_RATING_TESTS_PER_DAY = 1;
+export const FREE_RATING_TESTS_PER_DAY = 3;
 /** New accounts get two introductory tests in total; guests must sign up after the first. */
 export const FREE_INTRO_RATING_TESTS = 2;
 /** A guest can finish one test before an account is required for the second. */
 export const GUEST_INTRO_RATING_TESTS = 1;
-/** One-skill practice sessions (Mastery Tests) a free player or guest can start per day. */
-export const FREE_SKILL_SESSIONS_PER_DAY = FREE_DAILY_PLAYS;
 /** Positions in a one-skill practice session. */
 export const SKILL_SESSION_SIZE = 3;
 
@@ -32,4 +32,4 @@ export const SKILL_SESSION_SIZE = 3;
 export const PREMIUM_RUNS_PER_MODE_PER_DAY = 9_999;
 
 /** The free tier's daily rule, in words. */
-export const FREE_RUNS_COPY = `${FREE_SAFE_OR_BLUNDER_RUNS_PER_DAY} Safe or Blunder runs a day, ${FREE_DAILY_PLAYS} daily plays in each other Arcade game and Mastery Test, plus one rating test a day`;
+export const FREE_RUNS_COPY = `unlimited games and Mastery Tests on the free courses, plus ${FREE_RATING_TESTS_PER_DAY} rating tests a day`;

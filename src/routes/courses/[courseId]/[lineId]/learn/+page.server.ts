@@ -6,6 +6,7 @@ import { publicLessonGuide } from '$lib/content/publicLessonGuides';
 import { LUCENA_COURSE_ID, LUCENA_LESSON_SLUG, lucenaPracticeEnabled } from '$lib/server/lucenaPractice';
 import { lessonExampleCount } from '$lib/server/protectedLessonContent';
 import { skillForLesson } from '$lib/levels';
+import { convertItCount, holdTheDrawCount, puzzleCount, safeOrBlunderCount } from '$lib/server/courseArcade';
 
 export const load: PageServerLoad = async ({ params, setHeaders }) => {
   // This response contains only the intentionally public catalogue. The
@@ -49,6 +50,11 @@ export const load: PageServerLoad = async ({ params, setHeaders }) => {
     lesson: found.lesson,
     courseExampleCounts,
     skillExamples,
+    // Convert It positions of this course's own (0: no tile).
+    convertItCount: skillLessons.length > 0 ? convertItCount(skillForLesson(params.courseId, params.lineId)!.skill.id) : 0,
+    safeOrBlunderCount: skillLessons.length > 0 ? safeOrBlunderCount(skillForLesson(params.courseId, params.lineId)!.skill.id) : 0,
+    holdTheDrawCount: skillLessons.length > 0 ? holdTheDrawCount(skillForLesson(params.courseId, params.lineId)!.skill.id) : 0,
+    puzzleCount: skillLessons.length > 0 ? puzzleCount(skillForLesson(params.courseId, params.lineId)!.skill.id) : 0,
     lessonIndex: found.lessonIndex,
     previousLesson: found.course.levels?.[found.lessonIndex - 1] ?? null,
     nextLesson: found.nextLesson,

@@ -5,6 +5,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { pauseLikeAHuman } from '$lib/opponentPause';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { evalPosition } from '$lib/engine/convertDefense';
@@ -29,6 +30,9 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
+  let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
@@ -36,6 +40,7 @@
   import {
     HOLD_CONFIGS,
     pickForLevel,
+    pickForCourse,
     chooseDrawPreservingMove,
     positionKey,
     computeHoldRoundScore,
@@ -47,10 +52,17 @@
   import { goto } from '$app/navigation';
   import { CLEAR_RULES, ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import { courseFromSearch, courseTheme, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
+  import { skillById } from '$lib/levels';
+  import { isFreeSkill } from '$lib/courses/entitlements';
+  import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
+  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
   import '$lib/styles/arcade-stage.css';
+  import '$lib/styles/course-chrome.css';
 
   const htdGame = GAME_BY_KEY['hold-the-draw'];
 
@@ -104,6 +116,18 @@
   let pool: HoldPoolEntry[] = [];
   /** Level-tagged positions for 1200 and up (hold-the-draw-levels.json). */
   let levelPool: HoldPoolEntry[] = [];
+  // A course run (?course=<skill id>) deals only that course's positions and
+  // stays out of the level ladder.
+  let courseRunId: string | null = null;
+  // A course run plays the course's whole set: every position not yet held.
+  // A position stays queued until it is held, so a crack comes round again.
+  // Each hold is saved as it happens.
+  let courseQueue: HoldPoolEntry[] = [];
+  let courseTotal = 0;
+  let courseSolvedIds = new Set<string>();
+  let courseBack = '/';
+  $: courseSolvedCount = courseSolvedIds.size;
+  $: courseRunName = courseRunId ? skillById(courseRunId)?.skill.name ?? null : null;
   let poolReady = false;
   let poolFailed = false;
   $: readyToPlay = engineReady && poolReady;
@@ -283,9 +307,16 @@
     unlockAudio();
     sessionToken = null;
 
+    // A run on a course's own positions decides its access first: a free
+    // course's games have no daily limit (the course is free in full).
+    const wantedCourse = courseFromSearch(new URLSearchParams(location.search));
+    const theme = courseTheme(wantedCourse);
+    const scoped = theme ? levelPool.filter((entry) => entry.theme === theme) : [];
+    const courseRun = scoped.length >= MIN_COURSE_POSITIONS ? wantedCourse : null;
+
     startingRun = true;
     try {
-      const access = await requestArcadeRun('hold-the-draw', {}, { chargeOnPlay: true });
+      const access = await requestArcadeRun('hold-the-draw', {}, { chargeOnPlay: true, free: !!courseRun && isFreeSkill(courseRun), premiumOnly: !!courseRun && !isFreeSkill(courseRun) });
       if (!access.allowed) return false;
       sessionToken = access.token;
       runCharged = false;
@@ -296,6 +327,14 @@
     roundIdx = 0;
     ladderVerdict = null;
     ladderLevel = await runLadderLevel('hold-the-draw', new URLSearchParams(location.search));
+    courseRunId = courseRun;
+    if (courseRun) {
+      const already = courseGameSolvedIds('hold-the-draw', courseRun);
+      courseSolvedIds = new Set(scoped.filter((entry) => already.has(entry.id)).map((entry) => entry.id));
+      courseQueue = unsolvedQueue(scoped, courseSolvedIds);
+      courseTotal = scoped.length;
+      courseBack = courseBackHref(new URLSearchParams(location.search));
+    }
     recentPoolIds = loadRecentPoolIds();
     runArchetypes = new Set();
     savedRoundCount = 0;
@@ -343,7 +382,15 @@
   async function startRound() {
     const roundToken = ++roundSeq;
 
-    const picked = pickForLevel(ladderLevel, pool, levelPool, new Set(recentPoolIds), runArchetypes);
+    let picked: ReturnType<typeof pickForLevel>;
+    if (courseRunId) {
+      const entry = courseQueue.shift() ?? null;
+      if (!entry) { finishCourseSet(); return; }
+      courseQueue.push(entry); // stays queued until the draw is held
+      picked = pickForCourse([entry]);
+    } else {
+      picked = pickForLevel(ladderLevel, pool, levelPool, new Set(recentPoolIds), runArchetypes);
+    }
     currentType = picked ? [...pool, ...levelPool].find((entry) => entry.id === picked.id)?.archetype ?? null : null;
     if (picked) rememberPoolPosition(picked.id);
     if (currentType) runArchetypes = new Set([...runArchetypes, currentType]);
@@ -590,6 +637,7 @@
 
   async function judgeAndReply(fenBeforePlayerMove: string, playerSan: string) {
     if (!stockfish || !roundReady) return;
+    const thinkStart = performance.now();
     const fenAfterPlayer = engine.getFen(); // attacker to move
     const playerUci = roundHistory[roundHistory.length - 1]?.uci ?? '';
 
@@ -681,6 +729,8 @@
       return;
     }
 
+    await pauseLikeAHuman(thinkStart);
+    if (phase !== 'playing' || engine.getFen() !== fenAfterPlayer) return;
     const from = verifiedReply.slice(0, 2);
     const to = verifiedReply.slice(2, 4);
     const promotion = verifiedReply.length >= 5 ? verifiedReply[4] : 'q';
@@ -715,6 +765,13 @@
   }
 
   function finishRound(outcome: HoldOutcome) {
+    // A held draw on a course run counts towards the course's tile.
+    if (outcome !== 'cracked' && courseRunId && roundContentId) {
+      recordCourseGameSolve('hold-the-draw', courseRunId, roundContentId);
+      const solvedId = roundContentId;
+      courseSolvedIds = new Set([...courseSolvedIds, solvedId]);
+      courseQueue = courseQueue.filter((entry) => entry.id !== solvedId);
+    }
     // Only for the run log: the server checks rounds against its own clock.
     elapsedMs = Date.now() - roundStartMs;
     const score = computeHoldRoundScore(outcome, roundDifficulty);
@@ -772,6 +829,13 @@
 
   function nextRound() {
     clearRoundAdvance();
+    if (courseRunId) {
+      if (!courseQueue.length) { finishCourseSet(); return; }
+      roundIdx += 1;
+      phase = 'playing';
+      startRound();
+      return;
+    }
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
@@ -784,9 +848,17 @@
     await goto(ladderHref('hold-the-draw', event.detail), { replaceState: true, noScroll: true, keepFocus: true });
   }
 
+  /** Every position of the course is held. */
+  function finishCourseSet() {
+    finalizeRun();
+    track('course_game_completed', { mode: 'hold-the-draw', skill: courseRunId, total: courseTotal });
+    promptSaveCourseProgress(courseSolvedCount, 'hold-the-draw');
+    phase = 'results';
+  }
+
   function endRun() {
     finalizeRun();
-    ladderVerdict = recordLadderRun('hold-the-draw', ladderLevel, heldCount);
+    ladderVerdict = courseRunId ? null : recordLadderRun('hold-the-draw', ladderLevel, heldCount);
     track('activation_completed', { kind: 'arcade', mode: 'hold-the-draw', score: totalScore });
     phase = 'results';
   }
@@ -897,7 +969,7 @@
   <link rel="preload" href="/pools/hold-the-draw-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
-<div class="page-container arcade-stage mode-hold">
+<div class="page-container arcade-stage mode-hold" class:course-chrome={!!courseRunId}>
   {#if phase === 'lobby' && (loadFailed || (autoStartTried && !startingRun))}
     <GameIntro
       game={htdGame}
@@ -915,7 +987,13 @@
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
-  <Navbar showStreakAndProfile={true} inGame={true} />
+  <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  {#if courseRunId}
+    <CourseModeChrome skillId={courseRunId} current="hold-the-draw" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(courseSolvedCount, 'hold-the-draw'); }} on:flip={() => engine.flipBoard()} />
+  {/if}
+  {#if quitOpen && courseRunId}
+    <CourseGameComplete partial game="Hold the Draw" verb="held" done={courseSolvedCount} total={courseTotal} course={courseRunName ?? 'this course'} backHref={courseBack} on:keep={() => (quitOpen = false)} />
+  {/if}
 
   <div class="arena-grid">
     <div class="arena-board-container">
@@ -946,9 +1024,13 @@
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'} class:review-panel={phase === 'review'}>
       <div class="panel-top">
         <!-- Just where you are: the level, and the round. -->
-        <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
+        <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? courseRunName ?? `Level ${ladderLabel(ladderLevel)}` : 'Hold the Draw'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
-          <span class="ci-round-progress"><span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span></span>
+          <span class="ci-round-progress">
+            {#if courseRunId}
+              <span class="ci-round-tag">{courseSolvedCount} / {courseTotal} held</span>
+              <a class="ci-exit" href={courseBack} data-sveltekit-reload>Back to course</a>
+            {:else}<span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span><span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>{/if}</span>
         {/if}
       </div>
 
@@ -963,7 +1045,7 @@
 
       {:else if phase === 'playing' || phase === 'round-end'}
         {#if phase === 'playing'}
-          <div class="ci-clock-hero">
+          <div class="ci-clock-hero" style={`--clock-angle: ${survivedPct * 3.6}deg`}>
             <svg class="ci-clock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" />
             </svg>
@@ -1006,7 +1088,7 @@
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
+            {courseRunId ? (courseQueue.length ? 'Next position' : 'Finish') : roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
           </button>
         {/if}
 
@@ -1025,7 +1107,9 @@
     </div>
   </div>
 
-  {#if phase === 'results'}
+  {#if phase === 'results' && courseRunId}
+    <CourseGameComplete game="Hold the Draw" verb="held" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#4de3ff" />
+  {:else if phase === 'results'}
     <GameResult
       game={htdGame}
       ladder={ladderVerdict}
@@ -1211,4 +1295,13 @@
     .page-container { min-height: calc(100dvh - 48px); }
   }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
+  .ci-exit { color: #8f8b84; font-size: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ci-exit:hover { color: #fff; }
+
+  /* Phones: course runs use the lesson player's frame (CourseModeChrome): the
+     site navbar goes, a slim bar sits on top and the controls under the board. */
+  @media (max-width: 640px) {
+    .chrome-hide { display: none; }
+    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
+  }
 </style>

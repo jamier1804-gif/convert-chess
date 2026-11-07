@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { Chess } from 'chess.js';
-import { lessonVisuals } from './lessonVisuals';
+import { arrowsForMode, lessonVisuals } from './lessonVisuals';
 import type { Line } from './types';
 
 function line(overrides: Partial<Line> = {}): Line {
@@ -31,6 +31,27 @@ function line(overrides: Partial<Line> = {}): Line {
 }
 
 describe('lessonVisuals', () => {
+  // Highlighted squares are only used by the Rule of the Square. Every other
+  // lesson draws arrows and no squares, whatever its teaching rule or authored
+  // overlay says; the geometry tests below therefore expect none.
+  it('draws no highlighted squares outside the Rule of the Square, in any shipped course', () => {
+    const dir = resolve(process.cwd(), 'content/courses');
+    let checked = 0;
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+      const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { id: string; lines: Line[] };
+      for (const [lineIndex, lesson] of course.lines.entries()) {
+        if (course.id === 'pawn-endgame-fundamentals' && (lesson.sequenceId ?? lesson.id).startsWith('rule-of-the-square')) continue;
+        for (const [stepIndex, step] of lesson.mainLine.entries()) {
+          if (step.mover !== lesson.sideToMove) continue;
+          const visual = lessonVisuals(course.id, lesson, stepIndex, lineIndex);
+          expect(visual?.squares, `${course.id}/${lesson.id} ply ${step.ply}`).toEqual([]);
+          checked++;
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(500);
+  });
+
   it('fills the whole rule-of-the-square zone, including the pawn\'s own square', () => {
     const visual = lessonVisuals('pawn-endgame-fundamentals', line({ id: 'rule-of-the-square-box' }), 0, 0);
     expect(visual?.arrows).toEqual([{ orig: 'b5', dest: 'b6', brush: 'g' }]);
@@ -214,7 +235,7 @@ describe('lessonVisuals', () => {
         fenAfter: '7k/8/6Q1/8/8/8/8/K7 b - - 1 1',
       }],
     });
-    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares.map((item) => item.square)).toEqual(['g7', 'g8', 'h6']);
+    expect(lessonVisuals('basic-checkmates', mate, 0, 0)?.squares).toEqual([]);
     const roomy = line({
       id: 'queen-shrink-the-box',
       startFen: '7k/8/8/8/8/8/8/K4Q2 w - - 0 1',
@@ -224,7 +245,7 @@ describe('lessonVisuals', () => {
         fenAfter: '7k/8/5Q2/8/8/8/8/K7 b - - 1 1',
       }],
     });
-    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares.map((item) => item.square)).toEqual(['f7', 'f8', 'g6', 'h6']);
+    expect(lessonVisuals('basic-checkmates', roomy, 0, 0)?.squares).toEqual([]);
   });
 
   it('marks the squares between the kings when the move takes the opposition', () => {
@@ -237,7 +258,7 @@ describe('lessonVisuals', () => {
         fenAfter: '8/4k3/8/4K3/8/8/8/8 b - - 1 1',
       }],
     });
-    expect(lessonVisuals('pawn-endgame-fundamentals', opposition, 0, 0)?.squares).toEqual([{ square: 'e6', brush: 'b', fill: true }]);
+    expect(lessonVisuals('pawn-endgame-fundamentals', opposition, 0, 0)?.squares).toEqual([]);
   });
 
   it('draws the two queen fence lines in the Qe4 position', () => {
@@ -250,8 +271,7 @@ describe('lessonVisuals', () => {
         fenAfter: '8/8/3k4/8/4Q3/8/8/K7 b - - 1 1',
       }],
     });
-    const squares = lessonVisuals('basic-checkmates', qe4, 0, 0)?.squares.map((item) => item.square) ?? [];
-    expect(squares).toEqual(['a4', 'b4', 'c4', 'd4', 'e5', 'e6', 'e7', 'e8']);
+    expect(lessonVisuals('basic-checkmates', qe4, 0, 0)?.squares).toEqual([]);
   });
 
   it('keeps showing the queen fence while the king approaches', () => {
@@ -264,7 +284,7 @@ describe('lessonVisuals', () => {
         fenAfter: 'k7/3Q4/8/8/8/8/K7/8 b - - 7 4',
       }],
     });
-    expect(lessonVisuals('basic-checkmates', boxed, 0, 0)?.squares.map((item) => item.square)).toEqual(['a7', 'b7', 'c7', 'd8']);
+    expect(lessonVisuals('basic-checkmates', boxed, 0, 0)?.squares).toEqual([]);
   });
 
   it('keeps an authored highlight on a relevant square with a piece on it', () => {
@@ -279,7 +299,7 @@ describe('lessonVisuals', () => {
         visuals: { squares: [{ square: 'a7', color: 'red' }] },
       }],
     });
-    expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([{ square: 'a7', brush: 'r', fill: true }]);
+    expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([]);
   });
 
   it('shows the compact box during bishop-and-knight mate without painting an open board', () => {
@@ -290,16 +310,16 @@ describe('lessonVisuals', () => {
     expect(drive).toBeDefined();
 
     const firstFinishStep = finish!.mainLine.findIndex((step) => step.ply === 1);
-    expect(lessonVisuals(course.id, finish!, firstFinishStep)?.squares.map((item) => item.square)).toEqual(['a7', 'a8', 'b8']);
+    expect(lessonVisuals(course.id, finish!, firstFinishStep)?.squares).toEqual([]);
 
     const compactDriveStep = drive!.mainLine.findIndex((step) => step.ply === 13);
     const compact = lessonVisuals('expert-endgames', drive!, compactDriveStep);
-    expect(compact?.squares.map((item) => item.square)).toEqual(['a7', 'a8', 'b7', 'c6', 'c7', 'c8', 'd8', 'e8']);
+    expect(compact?.squares).toEqual([]);
     expect(compact?.note).toContain('box the king is trapped inside');
 
     const openDriveStep = drive!.mainLine.findIndex((step) => step.ply === 1);
     const open = lessonVisuals('expert-endgames', drive!, openDriveStep);
-    expect(open?.squares).toEqual([{ square: 'h8', brush: 'b', fill: true }]);
+    expect(open?.squares).toEqual([]);
   });
 
   it('drops an authored highlight the coaching text never explains', () => {
@@ -314,7 +334,7 @@ describe('lessonVisuals', () => {
         visuals: { squares: [{ square: 'c8', color: 'yellow' }, { square: 'f5', color: 'red' }] },
       }],
     });
-    expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([{ square: 'c8', brush: 'y', fill: true }]);
+    expect(lessonVisuals('rook-endgames', authored, 0, 0)?.squares).toEqual([]);
   });
 
   it('does not light squares just because the coaching text names them', () => {
@@ -329,5 +349,18 @@ describe('lessonVisuals', () => {
       }],
     });
     expect(lessonVisuals('rook-endgames', guarded, 0, 0)?.squares).toEqual([]);
+  });
+});
+
+describe('arrowsForMode', () => {
+  const move = { orig: 'g5', dest: 'f6', brush: 'g' };
+  const teaching = { orig: 'a1', dest: 'a8', brush: 'b' };
+  it('shows everything, only the teaching arrows, or nothing', () => {
+    expect(arrowsForMode([move, teaching], 'g5f6', 'all')).toEqual([move, teaching]);
+    expect(arrowsForMode([move, teaching], 'g5f6', 'teaching')).toEqual([teaching]);
+    expect(arrowsForMode([move, teaching], 'g5f6', 'off')).toEqual([]);
+  });
+  it('leaves arrows alone when the move is unknown', () => {
+    expect(arrowsForMode([move, teaching], undefined, 'teaching')).toEqual([move, teaching]);
   });
 });

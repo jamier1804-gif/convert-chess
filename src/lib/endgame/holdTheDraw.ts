@@ -135,6 +135,8 @@ export function pickRoundOrder(count: number, available: HoldType[]): HoldType[]
 }
 
 export interface HoldPoolEntry {
+  /** The course theme this position belongs to (level positions only; see courseGames.ts). */
+  theme?: string;
   id: string;
   archetype: HoldType;
   // White-to-move position — what the round actually opens with once the
@@ -246,6 +248,24 @@ export function pickForLevel(
   const fresh = atLevel.filter((e) => !excludedIds.has(e.id));
   const varied = fresh.filter((e) => !avoidTypes.has(e.archetype));
   const from = varied.length ? varied : fresh.length ? fresh : atLevel;
+  return validated(from[Math.floor(random() * from.length)]);
+}
+
+/**
+ * A position for a course run: any of the course's own positions, whatever
+ * their ladder level. Same avoidance of recent and repeated archetypes as
+ * pickForLevel.
+ */
+export function pickForCourse(
+  entries: HoldPoolEntry[],
+  excludedIds: ReadonlySet<string> = new Set(),
+  avoidTypes: ReadonlySet<HoldType> = new Set(),
+  random: () => number = Math.random,
+): ValidatedHoldPosition | null {
+  if (!entries.length) return null;
+  const fresh = entries.filter((e) => !excludedIds.has(e.id));
+  const varied = fresh.filter((e) => !avoidTypes.has(e.archetype));
+  const from = varied.length ? varied : fresh.length ? fresh : entries;
   return validated(from[Math.floor(random() * from.length)]);
 }
 

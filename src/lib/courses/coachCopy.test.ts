@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { coachPages, coachParagraphs, displayCoachText, splitPlayLine } from './coachCopy';
 
 describe('coachParagraphs', () => {
@@ -69,5 +71,80 @@ describe('mobile coach pages', () => {
     expect(coachPages([a, b, c], 200)).toEqual([[a], [b, c]]);
     expect(coachPages(['x'.repeat(500)], 200)).toEqual([['x'.repeat(500)]]);
     expect(coachPages([], 200)).toEqual([]);
+  });
+});
+
+describe('splitPlayLine — a restated move is not shown twice', () => {
+  const lesson = ['Alright, the kings aren\u2019t getting anywhere.', 'Maybe the pawn can do something?', 'Push f5.', 'Play f5.'];
+
+  it('drops a short instruction that only repeats the pinned Play line', () => {
+    expect(splitPlayLine(lesson)).toEqual({
+      body: ['Alright, the kings aren\u2019t getting anywhere.', 'Maybe the pawn can do something?'],
+      play: 'Play f5.',
+    });
+  });
+
+  it('also drops a filler word after the move, and a bare instruction before a quip', () => {
+    expect(splitPlayLine(['Black is slow.', 'Now push g4 safely.', 'Play g4.']).body).toEqual(['Black is slow.', 'Now push g4 safely.']); // only 2 body paragraphs: kept
+    expect(splitPlayLine(['Black is slow.', 'It stays slow.', 'Now push g4 safely.', 'Play g4.']).body).toEqual(['Black is slow.', 'It stays slow.']);
+  });
+
+  it('drops it even when a quip follows, and ignores check marks in the move', () => {
+    expect(splitPlayLine(['Black is boxed in.', 'Start with Qb3+.', 'We are about to do a three-point turn.', 'Play Qb3+.'])).toEqual({
+      body: ['Black is boxed in.', 'We are about to do a three-point turn.'],
+      play: 'Play Qb3+.',
+    });
+  });
+
+  it('keeps explanation that happens to name the move', () => {
+    const body = ['Black is threatening to promote.', 'Qc1 puts your queen on the c-file and keeps the rook protected.', 'Which is the whole point.'];
+    expect(splitPlayLine([...body, 'Play Qc1.']).body).toEqual(body);
+  });
+
+  it('keeps an instruction that gives a reason, asks a question or has a second sentence', () => {
+    const intro = ['One.', 'Two.'];
+    for (const line of ['Push g7 to keep the king out.', 'Push g7 with CHECK!', 'Should we push g7?', 'Push g7. Why not.', 'Try g7, but it loses.', 'Meet him on the same side with g7.']) {
+      expect(splitPlayLine([...intro, line, 'Play g7.']).body, line).toEqual([...intro, line]);
+    }
+  });
+
+  it('only looks near the end, and always keeps two paragraphs of explanation', () => {
+    expect(splitPlayLine(['Push f5.', 'A.', 'B.', 'C.', 'Play f5.']).body).toEqual(['Push f5.', 'A.', 'B.', 'C.']);
+    expect(splitPlayLine(['Maybe.', 'Push f5.', 'Play f5.']).body).toEqual(['Maybe.', 'Push f5.']);
+  });
+
+  it('leaves text without a Play line alone', () => {
+    expect(splitPlayLine(['Push f5.', 'Fine.'])).toEqual({ body: ['Push f5.', 'Fine.'], play: null });
+  });
+
+  it('only ever removes one short paragraph per step across every shipped lesson', () => {
+    const dir = resolve(process.cwd(), 'content/courses');
+    let steps = 0;
+    let dropped = 0;
+    for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
+      const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { lines: { id: string; mainLine: { coachText?: string; funnyCoachText?: string }[] }[] };
+      for (const lesson of course.lines) {
+        for (const step of lesson.mainLine) {
+          for (const text of [step.coachText, step.funnyCoachText]) {
+            if (!text) continue;
+            const paragraphs = coachParagraphs(text);
+            const split = splitPlayLine(paragraphs);
+            if (!split.play) continue;
+            steps++;
+            const removed = paragraphs.length - 1 - split.body.length;
+            expect(removed, `${lesson.id}: ${text}`).toBeLessThanOrEqual(1);
+            if (removed === 1) {
+              dropped++;
+              expect(split.body.length, `${lesson.id}: kept too little`).toBeGreaterThanOrEqual(2);
+              const original = paragraphs.slice(0, -1);
+              const gone = original[original.findIndex((p, i) => split.body[i] !== p)];
+              expect(gone.split(/\s+/).length, gone).toBeLessThanOrEqual(8);
+            }
+          }
+        }
+      }
+    }
+    expect(steps).toBeGreaterThan(1500);
+    console.log(`restated moves dropped: ${dropped} of ${steps} steps`);
   });
 });

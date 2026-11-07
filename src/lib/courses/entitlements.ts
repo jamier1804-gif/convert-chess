@@ -1,20 +1,29 @@
-// Which lessons a free account can open in full. Every lesson can be sampled:
-// lessons with up to two examples and selected full lessons are completely free; longer lessons expose their
-// first two examples through the preview endpoint before asking for Premium.
+// Which lessons a free account can open in full. Access is decided per
+// course (a skill on the homepage): a course is either free in full or
+// Premium in full, so what the catalogue says matches what opens. Premium
+// lessons can still be sampled: their first two examples open through the
+// preview endpoint before asking for Premium.
 
 import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
 
 /**
- * Selected lessons available in full to everyone, including visitors from ads.
+ * Skills (courses) that are free in full. The 1200 chapter, plus the Lucena
+ * and Queen vs. Pawn lessons that have always been free. The three
+ * Essential Mates skills stay free because the "free lesson" links still
+ * point at them.
  */
-const FULL_FREE_LESSONS: ReadonlySet<string> = new Set([
-  'pawn-endgame-fundamentals:rule-of-the-square-box',
-  'pawn-endgame-fundamentals:opposition-white-to-move',
-  'pawn-endgame-fundamentals:promoting-passed-pawn-1',
-  'pawn-endgame-fundamentals:pawn-race-1',
-  'rook-endgames:rook-lucena-1',
+const FREE_SKILLS: ReadonlySet<string> = new Set([
+  'queen-mate', 'rook-mate', 'ladder-mates',
+  'square', 'opposition', 'passed-pawns', 'pawn-race',
+  'queen-vs-pawn',
+  'lucena',
 ]);
+
+/** Whether a homepage course (skill) is free in full. */
+export function isFreeSkill(skillId: string): boolean {
+  return FREE_SKILLS.has(skillId);
+}
 
 const lessonKey = (courseId: string, lineId: string) => `${courseId}:${lineId}`;
 
@@ -26,21 +35,21 @@ interface TierLesson {
 
 /** Each tier's published lessons, in Journey order. */
 function journeyLessonsByTier(tracks: TracksFile): TierLesson[][] {
-  const lessons = new Map<string, { title: string; examples: number }>();
+  const lessons = new Map<string, { title: string }>();
   for (const track of tracks.tracks) {
     for (const course of track.courses) {
       if (!course.available) continue;
       for (const level of course.levels ?? []) {
-        lessons.set(lessonKey(course.id, level.id), { title: level.title, examples: level.examples });
+        lessons.set(lessonKey(course.id, level.id), { title: level.title });
       }
     }
   }
   return LEVELS.map((tier) => {
     const seen = new Set<string>();
-    return tier.skills.flatMap((skill) => skill.lessons).flatMap(({ courseId, lessonId }) => {
+    return tier.skills.filter((skill) => FREE_SKILLS.has(skill.id)).flatMap((skill) => skill.lessons).flatMap(({ courseId, lessonId }) => {
       const key = lessonKey(courseId, lessonId);
       const lesson = lessons.get(key);
-      if (!lesson || (lesson.examples > 2 && !FULL_FREE_LESSONS.has(key)) || seen.has(key)) return [];
+      if (!lesson || seen.has(key)) return [];
       seen.add(key);
       return [{ courseId, lineId: lessonId, title: lesson.title }];
     });

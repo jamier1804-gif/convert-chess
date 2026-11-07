@@ -47,8 +47,8 @@ export interface ExamOwner { userId: string | null; guestHash: string | null }
  */
 // `workout` is retired (the daily workout was removed); kept so past
 // sessions still load and count.
-// `daily` is the Daily Endgame (see $lib/dailyEndgame.ts): one position a day,
-// graded like any other but kept out of mastery and the Elo estimate.
+// `daily` is the retired Daily Endgame: one position a day, graded like any
+// other but kept out of mastery and the Elo estimate. Kept so past rows load.
 export type SessionKind = 'exam' | 'placement' | 'workout' | 'skill' | 'rating' | 'correction' | 'daily';
 
 export interface SessionSlot { theme: PracticeThemeId; skillId: string; count: number }
@@ -680,6 +680,24 @@ export async function ratingTestsFinishedTotal(owner: ExamOwner): Promise<number
   const result = await query;
   if (result.error) throw new Error(result.error.message);
   return result.count ?? 0;
+}
+
+/**
+ * Sessions of one kind this owner started since the start of the UTC day,
+ * leaving out any whose skill `exempt` matches (free courses' Mastery Tests,
+ * which don't use up the daily allowance).
+ */
+export async function sessionsStartedTodayExcept(owner: ExamOwner, kind: SessionKind, exempt: (skillId: string) => boolean): Promise<number> {
+  if (!owner.userId && !owner.guestHash) return 0;
+  const today = new Date().toISOString().slice(0, 10);
+  let query = db.from('level_exams').select('positions').eq('kind', kind).gte('started_at', `${today}T00:00:00Z`);
+  query = owner.userId ? query.eq('user_id', owner.userId) : query.eq('guest_token_hash', owner.guestHash!);
+  const result = await query;
+  if (result.error) throw new Error(result.error.message);
+  return (result.data ?? []).filter((row) => {
+    const skillId = (row.positions as { skillId?: string }[] | null)?.[0]?.skillId;
+    return !(skillId && exempt(skillId));
+  }).length;
 }
 
 /** Sessions of one kind this owner started since the start of the UTC day. */

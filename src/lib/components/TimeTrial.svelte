@@ -41,7 +41,7 @@
   /** Endgame Puzzle Rush on the Arcade ladder: the level `drills` were dealt for. */
   export let ladderLevel: LadderLevel | null = null;
   let ladderVerdict: LadderVerdict | null = null;
-  $: resolvedBackHref = backHref ?? '/practice';
+  $: resolvedBackHref = backHref ?? '/';
 
   const engine = createTrainerEngine();
   let boardEl: HTMLDivElement | null = null;

@@ -39,7 +39,7 @@
               }
             ]
           },
-          "funnyCoachText": "Welcome to Passive Rook Defence, where we're about to learn that sometimes the best thing your rook can do is absolutely nothing.\n\nNormally, you want your rook active, checking the enemy king and causing problems.\n\nBut here, moving our rook away from the back rank would let White mate us.\n\nSo we're basically being held hostage by our own defensive setup.\n\nLuckily, White has a rook pawn on the a-file.\n\nAnd that changes everything.\n\nWhite just pushed the pawn with check, so move our king into the corner with Ka8.\n\nWe're about to use the literal edge of the board as a defensive resource.\n\nPlay Ka8."
+          "funnyCoachText": "Welcome to Passive Rook Defence: sometimes the best thing your rook can do is nothing.\n\nNormally the defending rook should be active. Here, if it leaves the back rank, we get mated.\n\nBut White has a rook pawn on the a-file, and that changes everything. He just pushed it with check, so the king steps into the corner and the edge of the board becomes a defensive resource.\n\nPlay Ka8."
         },
         {
           "ply": 2,
@@ -143,7 +143,7 @@
             ],
             "note": "Yellow is b6, the square the pawn left empty."
           },
-          "funnyCoachText": "Alright, now White has a knight pawn on the b-file instead of a rook pawn.\n\nSurely moving one file away from the edge changes the whole result?\n\nWell, not enough.\n\nPassive defence still holds here.\n\nWhite just pushed the pawn to b7, one square from promotion.\n\nLooks dangerous.\n\nExcept pushing the pawn left b6 empty, opening the sixth rank for our rook.\n\nPlay ...Rg6+.\n\nWe're checking White's king and cutting it off from the pawn.\n\nWhite got the pawn closer to promotion and accidentally opened the exact route our rook needed.\n\nPlay Rg6+."
+          "funnyCoachText": "Now White has a knight pawn on the b-file, not a rook pawn. Does one file change the result? Not enough: passive defence still holds.\n\nWhite just pushed the pawn to b7, one square from promotion. It looks dangerous, but the push left b6 empty and opened the sixth rank for our rook.\n\nCheck from the side and cut White's king off from the pawn.\n\nPlay Rg6+."
         },
         {
           "ply": 2,
@@ -347,7 +347,7 @@
               }
             ]
           },
-          "funnyCoachText": "New position. This time we've got a bishop pawn on the c-file.\n\nAnd suddenly everything changes.\n\nOur pawn on c6 protects our king from those annoying sixth-rank checks.\n\nPlus, we've now got the a-file available OUTSIDE the pawn, giving our rook another route to attack.\n\nBlack's king is on b8.\n\nStart with Rb7+.\n\nWe need this check first because going straight to the a-file would let Black's rook reach the sixth rank, tying our pawn down.\n\nFor once, the move order actually matters more than how aggressive the rook looks.\n\nPlay Rb7+."
+          "funnyCoachText": "New position: a bishop pawn on the c-file, and everything changes. Our pawn on c6 shields the king from sixth-rank checks, and the a-file is free outside the pawn for our rook.\n\nBlack's king is on b8. Start with the check: going straight to the a-file would let Black's rook reach the sixth rank and tie our pawn down.\n\nMove order matters here.\n\nPlay Rb7+."
         },
         {
           "ply": 2,
@@ -3982,7 +3982,7 @@
               }
             ]
           },
-          "funnyCoachText": "Welcome to Rook in Front of the Pawn.\n\nHere's the first rule: in rook endgames, your rook usually belongs BEHIND your passed pawn.\n\nUnfortunately, ours is sitting in front of it.\n\nThe pawn is on a7, one square from becoming a queen, and our own rook is blocking a8.\n\nIncredible teamwork.\n\nBut Black has somehow managed to park his rook in an even worse position, beside the pawn instead of behind it.\n\nAnd that gives us a tactical escape.\n\nPlay Rf8+.\n\nWe're moving our rook out of the way WITH CHECK, so Black doesn't get a free turn to stop the promotion.\n\nTurns out the rook can stop being a traffic obstruction and start being useful.\n\nPlay Rf8+."
+          "funnyCoachText": "Welcome to Rook in Front of the Pawn. First rule: in rook endgames, your rook usually belongs BEHIND your passed pawn. Ours is in front of it.\n\nThe pawn is on a7, one square from queening, and our own rook blocks a8. Incredible teamwork.\n\nBut Black's rook is parked beside the pawn instead of behind it, and that gives us an escape: move the rook out of the way WITH CHECK, so Black can't stop the promotion.\n\nPlay Rf8+."
         },
         {
           "ply": 2,
@@ -4743,7 +4743,7 @@
               }
             ]
           },
-          "funnyCoachText": "Final example.\n\nAnd this time we're playing as WHITE, trying to break Black's defensive setup.\n\nWe've seen that extra g- and h-pawns can still leave Black with a draw.\n\nSo what's different about an f-pawn?\n\nIt's further away from the safe squares on g7 and h7.\n\nWhich means advancing it can actually force Black's king to abandon the defensive position.\n\nAnd Black's rook is still tied to the a-file, dealing with our other passed pawn.\n\nSo let's start pushing.\n\nf4.\n\nWe're about to give Black a problem he can't solve by shuffling between two squares.\n\nPlay f4."
+          "funnyCoachText": "Final example, and this time we're White, trying to break Black's defence.\n\nExtra g- and h-pawns can still leave Black a draw. An f-pawn is different: it's further from the safe squares g7 and h7, so advancing it can force Black's king out of the defensive position. And Black's rook is tied to the a-file by our other passed pawn.\n\nStart pushing.\n\nPlay f4."
         },
         {
           "ply": 2,

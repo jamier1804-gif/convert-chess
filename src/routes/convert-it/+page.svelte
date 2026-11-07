@@ -5,6 +5,7 @@
   import { onMount, onDestroy, tick } from 'svelte';
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
+  import { pauseLikeAHuman } from '$lib/opponentPause';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getDefenderMove, isEngineTopMove, evalPosition, humanEngineOptions, type PositionEvalResult } from '$lib/engine/convertDefense';
@@ -30,12 +31,22 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
+  let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
   import { isPremium } from '$lib/stores/tier';
   import { ladderHref, ladderLabel, recordLadderRun, type LadderLevel, type LadderVerdict } from '$lib/arcade/ladder';
   import { runLadderLevel } from '$lib/arcade/ladderAccess';
+  import { courseFromSearch, courseTheme, learnedThemes, MIN_COURSE_POSITIONS } from '$lib/arcade/courseGames';
+  import { lessonLearned } from '$lib/courses/progress';
+  import { skillById } from '$lib/levels';
+  import { isFreeSkill } from '$lib/courses/entitlements';
+  import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
+  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { goto } from '$app/navigation';
   import {
     CONVERT_CONFIGS,
@@ -58,6 +69,7 @@
   import '$lib/chessground.cburnett.css';
   import '$lib/styles/board-theme.css';
   import '$lib/styles/arcade-stage.css';
+  import '$lib/styles/course-chrome.css';
 
   const ciGame = GAME_BY_KEY['convert-it'];
 
@@ -72,6 +84,21 @@
   let runLevel = startLevel(null);
   let roundLevel = runLevel;
   let ladderLevel: LadderLevel = 1000;
+  // A course run (?course=<skill id>) deals only that course's positions and
+  // stays out of the level ladder.
+  let courseRunId: string | null = null;
+  // A review run (?learned=1) deals positions from the courses the player has finished.
+  let reviewRun = false;
+  // A course run plays the course's whole set: every position not yet solved.
+  // A position stays queued until it is converted on the first try, so a miss
+  // comes round again. Each solve is saved as it happens.
+  let courseQueue: ConvertPoolEntry[] = [];
+  let courseTotal = 0;
+  let courseSolvedIds = new Set<string>();
+  let courseBack = '/';
+  $: courseSolvedCount = courseSolvedIds.size;
+  let runPool: ConvertPoolEntry[] = [];
+  $: courseRunName = courseRunId ? skillById(courseRunId)?.skill.name ?? null : null;
   let ladderVerdict: LadderVerdict | null = null;
   let runTypes = new Set<ConvertType>();
   // Set once per run at startRun(); only round 1 reads it (see startRound).
@@ -441,9 +468,16 @@
     unlockAudio();
     sessionToken = null;
 
+    // A run on a course's own positions decides its access first: a free
+    // course's games have no daily limit (the course is free in full).
+    const wantedCourse = courseFromSearch(new URLSearchParams(location.search));
+    const theme = courseTheme(wantedCourse);
+    const scoped = theme ? pool.filter((entry) => entry.theme === theme) : [];
+    const courseRun = scoped.length >= MIN_COURSE_POSITIONS ? wantedCourse : null;
+
     startingRun = true;
     try {
-      const access = await requestArcadeRun('convert-it', {}, { chargeOnPlay: true });
+      const access = await requestArcadeRun('convert-it', {}, { chargeOnPlay: true, free: !!courseRun && isFreeSkill(courseRun), premiumOnly: !!courseRun && !isFreeSkill(courseRun) });
       if (!access.allowed) return false;
       sessionToken = access.token;
       runCharged = false;
@@ -457,7 +491,19 @@
     ladderLevel = await runLadderLevel('convert-it', new URLSearchParams(location.search));
     // A new or struggling player's first round at the bottom level is its
     // most forgiving position — see pickGentleFirstPosition in startRound.
-    firstRoundGentle = ladderLevel === CONVERT_LEVELS[0] && isGentleFirstRun(readConvertItStats(), null);
+    courseRunId = courseRun;
+    if (courseRun) {
+      const already = courseGameSolvedIds('convert-it', courseRun);
+      courseSolvedIds = new Set(scoped.filter((entry) => already.has(entry.id)).map((entry) => entry.id));
+      courseQueue = unsolvedQueue(scoped, courseSolvedIds);
+      courseTotal = scoped.length;
+      courseBack = courseBackHref(new URLSearchParams(location.search));
+    }
+    const learned = new URLSearchParams(location.search).get('learned') === '1' ? learnedThemes(lessonLearned) : null;
+    const reviewPool = learned ? pool.filter((entry) => !!entry.theme && learned.has(entry.theme)) : [];
+    reviewRun = !courseRunId && reviewPool.length >= MIN_COURSE_POSITIONS;
+    runPool = courseRunId ? scoped : reviewRun ? reviewPool : pool;
+    firstRoundGentle = !courseRunId && !reviewRun && ladderLevel === CONVERT_LEVELS[0] && isGentleFirstRun(readConvertItStats(), null);
     firstEverRun = isFirstEverRun(readConvertItStats());
     runLevel = ladderLevel;
     runTypes = new Set();
@@ -491,8 +537,16 @@
     // only returns null for an empty pool. Round 1 of a gentle first run
     // gets the single most forgiving position at the rung instead of the
     // usual adaptive pick.
-    const picked = (roundIdx === 0 && firstRoundGentle && pickGentleFirstPosition(pool, runLevel))
-      || pickForLevel(runLevel, pool, new Set(recentPoolIds), runTypes);
+    let picked: ReturnType<typeof pickForLevel>;
+    if (courseRunId) {
+      const entry = courseQueue.shift() ?? null;
+      if (!entry) { finishCourseSet(); return; }
+      courseQueue.push(entry); // stays queued until converted on the first try
+      picked = pickForLevel(entry.level ?? 1000, [entry]);
+    } else {
+      picked = (roundIdx === 0 && firstRoundGentle && pickGentleFirstPosition(runPool, runLevel))
+        || pickForLevel(runLevel, runPool, new Set(recentPoolIds), runTypes);
+    }
     currentType = picked?.type ?? null;
     if (picked) {
       roundLevel = picked.level;
@@ -910,6 +964,7 @@
 
   async function playDefenderMove() {
     if (!stockfish || !roundReady) return;
+    const thinkStart = performance.now();
     const fenAtRequest = engine.getFen();
     // Ask Maia now, so its answer arrives while the engine searches.
     const humanProbabilities = requestHumanProbabilities(fenAtRequest);
@@ -991,6 +1046,8 @@
     }
     if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
     if (options.length) defenderUci = (await chooseHumanMove(fenAtRequest, options, humanProbabilities)) ?? defenderUci;
+    await pauseLikeAHuman(thinkStart);
+    if (phase !== 'playing' || engine.getFen() !== fenAtRequest) return;
     const from = defenderUci.slice(0, 2);
     const to = defenderUci.slice(2, 4);
     const promotion = defenderUci.length >= 5 ? defenderUci[4] : 'q';
@@ -1042,6 +1099,13 @@
 
   function finishRound(outcome: RoundOutcome) {
     clearLiveTimer();
+    // A first-try conversion on a course run counts towards the course's tile.
+    if (!retrying && outcome === 'converted' && courseRunId && roundContentId) {
+      recordCourseGameSolve('convert-it', courseRunId, roundContentId);
+      const solvedId = roundContentId;
+      courseSolvedIds = new Set([...courseSolvedIds, solvedId]);
+      courseQueue = courseQueue.filter((entry) => entry.id !== solvedId);
+    }
     // The losing move is the player's last one: still pending if it ended
     // the game itself (stalemate), otherwise already in the log.
     slipFen = outcome === 'blundered' ? pendingFenBefore ?? moveLog[moveLog.length - 1]?.fenBefore ?? null : null;
@@ -1159,16 +1223,31 @@
 
   function nextRound() {
     clearRoundAdvance();
+    if (courseRunId) {
+      if (!courseQueue.length) { finishCourseSet(); return; }
+      roundIdx += 1;
+      phase = 'playing';
+      startRound();
+      return;
+    }
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
     startRound();
   }
 
+  /** Every position of the course is solved. */
+  function finishCourseSet() {
+    finalizeRun();
+    track('course_game_completed', { mode: 'convert-it', skill: courseRunId, total: courseTotal });
+    promptSaveCourseProgress(courseSolvedCount, 'convert-it');
+    phase = 'results';
+  }
+
   function endRun() {
     finalizeRun();
     // Practice retries never reach roundResults, so only first-try conversions count.
-    ladderVerdict = recordLadderRun('convert-it', ladderLevel, convertedCount);
+    ladderVerdict = courseRunId || reviewRun ? null : recordLadderRun('convert-it', ladderLevel, convertedCount);
     track('activation_completed', { kind: 'arcade', mode: 'convert-it', score: totalScore });
     phase = 'results';
   }
@@ -1308,7 +1387,7 @@
   <link rel="preload" href="/convert-it-levels.json" as="fetch" type="application/json" crossorigin="anonymous" />
 </svelte:head>
 
-<div class="page-container arcade-stage mode-convert">
+<div class="page-container arcade-stage mode-convert" class:course-chrome={!!courseRunId}>
   {#if phase === 'lobby' && (loadFailed || (autoStartTried && !startingRun))}
     <GameIntro
       game={ciGame}
@@ -1326,7 +1405,13 @@
       on:start={loadFailed ? retryLoad : startRun}
     />
   {/if}
-  <Navbar showStreakAndProfile={true} inGame={true} />
+  <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
+  {#if courseRunId}
+    <CourseModeChrome skillId={courseRunId} current="convert-it" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(courseSolvedCount, 'convert-it'); }} on:flip={() => engine.flipBoard()} />
+  {/if}
+  {#if quitOpen && courseRunId}
+    <CourseGameComplete partial game="Convert It" verb="converted" done={courseSolvedCount} total={courseTotal} course={courseRunName ?? 'this course'} backHref={courseBack} on:keep={() => (quitOpen = false)} />
+  {/if}
 
   <div class="arena-grid">
     <div class="arena-board-container">
@@ -1357,11 +1442,16 @@
     <div bind:this={panelEl} class="arena-panel" class:round-end-panel={phase === 'round-end'} class:review-panel={phase === 'review'}>
       <div class="panel-top">
         <!-- Just where you are: the level, and the round. -->
-        <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? `Level ${ladderLabel(ladderLevel)}` : 'Convert It'}</span>
+        <span class="header-label">{phase === 'review' ? 'Round review' : phase === 'playing' || phase === 'round-end' ? courseRunName ?? (reviewRun ? 'Review' : `Level ${ladderLabel(ladderLevel)}`) : 'Convert It'}</span>
         {#if phase === 'playing' || phase === 'round-end'}
           <span class="ci-round-progress">
-            <span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span>
-            <span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>
+            {#if courseRunId}
+              <span class="ci-round-tag">{courseSolvedCount} / {courseTotal} solved</span>
+              <a class="ci-exit" href={courseBack} data-sveltekit-reload>Back to course</a>
+            {:else}
+              <span class="ci-round-tag">Round {roundIdx + 1} of {ROUNDS}</span>
+              <span class="ci-round-pips" aria-hidden="true">{#each Array(ROUNDS) as _, i}<i class:done={i < roundIdx} class:current={i === roundIdx}></i>{/each}</span>
+            {/if}
           </span>
         {/if}
       </div>
@@ -1438,7 +1528,7 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round →'}
+            {courseRunId ? (courseQueue.length ? 'Next position →' : 'Finish →') : roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round →'}
           </button>
         {/if}
 
@@ -1457,7 +1547,9 @@
     </div>
   </div>
 
-  {#if phase === 'results'}
+  {#if phase === 'results' && courseRunId}
+    <CourseGameComplete game="Convert It" verb="converted" course={courseRunName ?? 'this course'} total={courseTotal} backHref={courseBack} accent="#ff8a3d" />
+  {:else if phase === 'results'}
     <GameResult
       game={ciGame}
       ladder={ladderVerdict}
@@ -1732,4 +1824,13 @@
     .page-container { min-height: calc(100dvh - 48px); }
   }
   /* Phones keep the board as big as the mode's own; the source line waits for the result. */
+  .ci-exit { margin-left: 10px; color: #8f8b84; font-size: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .ci-exit:hover { color: #fff; }
+
+  /* Phones: course runs use the lesson player's frame (CourseModeChrome): the
+     site navbar goes, a slim bar sits on top and the controls under the board. */
+  @media (max-width: 640px) {
+    .chrome-hide { display: none; }
+    .page-container.course-chrome :is(.ci-exit, .course-exit) { display: none; }
+  }
 </style>

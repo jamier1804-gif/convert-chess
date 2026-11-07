@@ -120,6 +120,8 @@ export interface ConvertPoolEntry {
   moveCap: number;
   /** Elo rung (1000-2000). Set on level positions; mined archetypes get theirs from POOL_TYPE_LEVEL. */
   level?: number;
+  /** The course theme this position belongs to (level positions only; see courseGames.ts). */
+  theme?: string;
 }
 
 export interface GeneratedConvertPosition {

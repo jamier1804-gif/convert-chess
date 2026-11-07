@@ -35,7 +35,7 @@
   <p>It still never hands you a free win. Every move it considers is checked against the tablebase first (or Stockfish, in bigger positions), so it only ever picks from moves that keep its result. Stockfish is only used to check moves and to show analysis after a game.</p>
 
   <h2>What's free</h2>
-  <p>The rating test, the first lessons in every Elo tier and a few plays a day of every Mastery Test and Arcade game, with no card.</p>
+  <p>The rating test, the first lessons in every Elo tier and every game and Mastery Test on the free courses, with no card.</p>
 
   <p class="contact">Questions, feedback or an endgame that drove you mad? Email me at <a href="mailto:support@convertchess.com">support@convertchess.com</a>.</p>
   <div class="ctas">

@@ -1,0 +1,110 @@
+/* Phones: every course mode (Convert It, Hold the Draw, Safe or Blunder,
+   Puzzles) lays out exactly like the lesson player: a slim top bar, a coach
+   panel, the board edge to edge at the same size, and a control row under it
+   (see CourseModeChrome.svelte). The numbers below are the lesson page's. */
+@media (max-width: 640px) {
+  div.page-container.course-chrome, div.cc-page.course-chrome {
+    --pl-head: 40px;
+    --pl-ctrl: 54px;
+    --mobile-bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+    --mobile-avail: calc(100vh - var(--pl-head) - var(--pl-ctrl) - 6px - var(--mobile-bottom-space));
+    --mobile-avail: calc(100svh - var(--pl-head) - var(--pl-ctrl) - 6px - var(--mobile-bottom-space));
+    --mobile-panel-height: clamp(150px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px);
+    --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height))));
+    padding: var(--pl-head) 0 0 !important;
+    align-items: stretch !important;
+    min-height: 100svh;
+  }
+  /* The Mastery Test's player (SessionPlayer) in the same frame, with a flat,
+     minimal panel: the goal in one line, the count beside the position. */
+  .course-chrome .arena {
+    --mobile-panel-height: clamp(150px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px) !important;
+    --mobile-arena-size: max(240px, min(100vw, 480px, calc(var(--mobile-avail) - var(--mobile-panel-height)))) !important;
+  }
+  div.cc-page.course-chrome { background: #0a0a09; }
+  .course-chrome .arena { width: 100% !important; max-width: 480px !important; margin: 0 auto !important; grid-template-columns: minmax(0, 1fr) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; background: none !important; overflow: visible !important; }
+  .course-chrome .arena .board-column { order: 2; width: var(--mobile-arena-size) !important; height: var(--mobile-arena-size) !important; aspect-ratio: auto !important; margin: 0 auto; padding: 0 !important; background: none !important; }
+  .course-chrome .arena .panel { order: 1; box-sizing: border-box; height: var(--mobile-panel-height) !important; min-height: var(--mobile-panel-height) !important; max-height: var(--mobile-panel-height) !important; padding: 8px 12px !important; gap: 8px !important; overflow-y: auto !important; background: none !important; }
+  .course-chrome .arena .panel, .page-container.course-chrome .arena-panel { padding-bottom: 14px !important; }
+  .course-chrome .arena .give-up-below { display: none !important; }
+  .course-chrome .arena .panel .give-up { display: block !important; }
+  .course-chrome .arena :is(.mission-icon, .prompt-copy, .mission-meta, .mission-title small, .hold-line, .live-big, .mastery-set) { display: none !important; }
+  .course-chrome .arena .message { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  .course-chrome .arena .message::before, .course-chrome .arena .message::after { display: none !important; }
+  .course-chrome .arena .message h1, .course-chrome .arena .mission-title h1 { margin: 0 !important; font-size: 1.3rem !important; line-height: 1.25 !important; }
+  .course-chrome .arena .review-title { display: none !important; }
+  /* The step-through arrows live in the bottom control row, like the lesson's. */
+  .course-chrome .arena .review-nav { display: flex !important; position: fixed; z-index: 41; right: 64px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); gap: 6px; }
+  .course-chrome .arena .review-nav button { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0 !important; }
+  .course-chrome .arena .review-controls { display: block !important; }
+  .course-chrome .arena .message p { font-size: .86rem !important; line-height: 1.35 !important; margin: 2px 0 0 !important; }
+  .course-chrome .arena .review-controls button { min-height: 36px; padding-top: 0; padding-bottom: 0; }
+  .course-chrome .arena .message { flex: 1 1 auto; min-height: 0; }
+  /* In play: a ring counts the moves, the goal beside it. */
+  .course-chrome .arena .message { display: grid !important; grid-template-columns: auto 1fr; column-gap: 16px; align-content: start; align-items: center; }
+  .course-chrome .arena .message > :not(.move-ring) { grid-column: 2; }
+  .course-chrome .arena .move-ring { grid-column: 1; grid-row: 1 / span 3; display: grid !important; place-items: center; align-content: center; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle at center, #0a0a09 0 62%, transparent 63%), conic-gradient(var(--ring, #60a5fa) var(--p, 0deg), #2c2a26 0); transition: background .3s; }
+  .course-chrome .arena .move-ring b { color: #fff; font-size: 1.7rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .course-chrome .arena .move-ring small { color: #8d8a82; font-size: .62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .course-chrome .arena .goal-sub { display: block !important; margin: 2px 0 0 !important; color: #a9a59d; font-size: .9rem !important; font-weight: 650; }
+  .course-chrome .arena .message .hold-progress { display: none !important; }
+  .course-chrome .arena .hold-progress { margin: 4px 0 0 !important; color: #a9a59d; font-size: .95rem !important; font-weight: 700; }
+  .page-container.course-chrome .arena-grid {
+    width: 100% !important; max-width: 480px !important; margin: 0 auto !important;
+    grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto auto !important;
+    border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; overflow: visible !important;
+  }
+  .page-container.course-chrome .arena-panel {
+    order: 1; box-sizing: border-box; height: var(--mobile-panel-height) !important; min-height: var(--mobile-panel-height) !important; max-height: var(--mobile-panel-height) !important;
+    padding: 8px 12px !important; gap: 8px !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important;
+    overflow-y: auto; overscroll-behavior: contain;
+  }
+  .page-container.course-chrome .arena-panel::before { display: none !important; }
+  .page-container.course-chrome .arena-board-container {
+    order: 2; width: var(--mobile-arena-size) !important; max-width: 100%; height: var(--mobile-arena-size) !important; aspect-ratio: 1 / 1;
+    margin: 0 auto !important; padding: 0 !important; background: none !important; touch-action: none;
+  }
+  .page-container.course-chrome .board-wrapper { padding: 0 !important; }
+  .page-container.course-chrome .board-square { width: 100%; height: 100%; }
+  /* The panel is the lesson's coach box in size, so the extras go. */
+  .page-container.course-chrome .question-side { display: none; }
+  .page-container.course-chrome .result-card { padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  .page-container.course-chrome .result-eyebrow { display: none !important; }
+  .page-container.course-chrome .result-title { font-size: 1.05rem !important; }
+  .page-container.course-chrome .result-explanation { margin: 4px 0 0 !important; font-size: .86rem !important; line-height: 1.35 !important; }
+  /* No scrolling in a panel: everything is sized to fit, long lines are cut short. */
+  .page-container.course-chrome .arena-panel, .course-chrome .arena .panel { overflow: hidden !important; }
+  .page-container.course-chrome :is(.ci-seq-controls, .ci-round-score, .ci-round-note, .ci-reward) { display: none !important; }
+  .page-container.course-chrome .ci-outcome { font-size: 1.15rem !important; }
+  .course-chrome :is(.ci-slip, .result-explanation, .arena .message p, .arena .message h1, .verdict span) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+  .course-chrome .arena .message h1 { -webkit-line-clamp: 2; line-clamp: 2; }
+  .course-chrome .arena .panel:has(.message.failed, .message.success) .mastery-head { display: none; }
+  /* Buttons in the panel are compact, so they never crowd the board. */
+  .page-container.course-chrome .arena-panel :is(.sob-primary, .ci-primary, .primary, .btn-next, .btn-play-through) { min-height: 36px !important; padding: 7px 12px !important; border-radius: 10px !important; font-size: .82rem !important; }
+  .page-container.course-chrome .arena-panel { gap: 6px !important; }
+  /* Safe or Blunder's result: the step strip goes, so the message, the replay and Next fit the panel. */
+  .page-container.course-chrome .arena-panel :is(.seq-nav, .rv-nav) { display: none !important; }
+  /* The next step is always in reach: a long result scrolls, its button stays. */
+  .page-container.course-chrome .arena-panel :is(.sob-primary, .ci-primary, .primary, .btn-next) { margin-top: auto; }
+  .page-container.course-chrome .arena-panel.result-phase .panel-top { display: none; }
+  /* Convert It: a round clock that drains, with the hint beside it. */
+  .page-container.course-chrome.mode-convert .ci-clock-hero { flex: 0 0 auto !important; flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 14px !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring { flex: 0 0 auto; display: grid; place-items: center; width: 96px !important; height: 96px !important; border-radius: 50% !important; background: conic-gradient(#fb923c var(--clock-angle), #2c2a26 0) !important; box-shadow: none !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-warning { background: conic-gradient(#f5c542 var(--clock-angle), #2c2a26 0) !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-ring.ci-timer-critical { background: conic-gradient(#ef4444 var(--clock-angle), #2c2a26 0) !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-core { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 80px !important; height: 80px !important; border-radius: 50% !important; background: #0a0a09 !important; box-shadow: none !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-time { flex-direction: column !important; gap: 2px !important; font-size: 1.9rem !important; line-height: 1 !important; }
+  .page-container.course-chrome.mode-convert .ci-clock-time small { font-size: .55rem !important; letter-spacing: .08em; text-transform: uppercase; }
+  .page-container.course-chrome.mode-convert .ci-hint, .page-container.course-chrome.mode-convert .ci-thinking { flex: 1 1 auto; align-self: center; text-align: center; }
+  /* Hold the Draw: a ring that fills as you survive, the moves left inside it. */
+  .page-container.course-chrome.mode-hold .ci-clock-hero { flex: 0 0 auto !important; display: flex !important; flex-direction: row !important; align-items: center !important; justify-content: flex-start !important; gap: 16px !important; }
+  .page-container.course-chrome.mode-hold .ci-clock-icon { display: none !important; }
+  .page-container.course-chrome.mode-hold .ci-clock-time { flex: 0 0 auto; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; font-size: 2.2rem !important; line-height: 1 !important; background: radial-gradient(circle at center, #0a0a09 0 62%, transparent 63%), conic-gradient(#60a5fa var(--clock-angle), #2c2a26 0); }
+  .page-container.course-chrome.mode-hold .ci-clock-label { margin: 0 !important; font-size: 1rem !important; color: #a9a59d; }
+  .page-container.course-chrome.mode-hold .ci-thinking { margin-left: auto; font-size: .8rem; color: #8d8a82; }
+}
+/* Short phones (an SE, a small Android): same extra room for the words as the lesson. */
+@media (max-width: 640px) and (max-height: 720px) {
+  div.page-container.course-chrome, div.cc-page.course-chrome { --mobile-panel-height: clamp(215px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px); }
+  .course-chrome .arena { --mobile-panel-height: clamp(215px, calc(var(--mobile-avail) - min(100vw, 480px)), 300px) !important; }
+}

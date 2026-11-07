@@ -25,9 +25,9 @@
     {
       n: '04',
       title: 'Keep it sharp',
-      body: 'Five Arcade games, six levels each, test what you’ve learned in fresh positions, from Mate Rush to Hold the Draw.',
-      href: '/arcade',
-      linkLabel: 'Play the Arcade',
+      body: 'Every course ends with a Mastery Test: prove the technique in fresh positions until it is automatic.',
+      href: '/',
+      linkLabel: 'Browse the courses',
     },
   ];
 </script>

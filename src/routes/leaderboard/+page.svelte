@@ -21,7 +21,7 @@
   }
 
   // Every live arcade mode posts scores.
-  const LIVE = new Set(['safe-or-blunder', 'countdown', 'mate-rush', 'convert-it', 'hold-the-draw']);
+  const LIVE = new Set(['safe-or-blunder', 'countdown', 'convert-it', 'hold-the-draw']);
 
   // Per-mode presentation: unit, subtitle, and which extra columns are
   // shown. Every mode submits a score; accuracy and combo are optional

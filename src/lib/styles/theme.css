@@ -25,14 +25,13 @@ body {
   overflow-x: hidden;
   background-color: #0a0a09;
   background-image:
-    url('/chess-wallpaper.svg'),
     radial-gradient(ellipse 46rem 32rem at 15% -4%, rgba(68, 204, 68, .13), transparent 70%),
     radial-gradient(ellipse 36rem 28rem at 96% 18%, rgba(242, 193, 78, .065), transparent 72%),
     radial-gradient(ellipse 48rem 30rem at 56% 108%, rgba(76, 139, 245, .055), transparent 74%),
     radial-gradient(circle, rgba(255, 255, 255, .025) 1px, transparent 1.25px);
-  background-position: center top, center, center, center, 0 0;
-  background-size: 1600px auto, auto, auto, auto, 30px 30px;
-  background-repeat: repeat-y, no-repeat, no-repeat, no-repeat, repeat;
+  background-position: center, center, center, 0 0;
+  background-size: auto, auto, auto, 30px 30px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
   background-attachment: scroll;
   color: #ffffff;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
