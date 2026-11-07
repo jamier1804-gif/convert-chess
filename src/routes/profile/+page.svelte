@@ -689,7 +689,7 @@
   .switch-knob { position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #a8a49c; transition: transform .18s, background .18s; }
   .switch.on { border-color: rgba(67,199,106,.7); background: #1d4a2a; }
   .switch.on .switch-knob { transform: translateX(18px); background: #66dc84; }
-  .appearance-inline { display: grid; grid-template-columns: .75fr 1.25fr; gap: 14px; }
+  .appearance-inline { display: grid; grid-template-columns: 1fr; gap: 16px; }
   .appearance-inline .settings-row { flex-direction: column; align-items: flex-start; gap: 8px; }
 
 
@@ -713,7 +713,7 @@
     gap: 7px;
     flex-wrap: wrap;
   }
-  .board-theme-toggle { flex-direction: column; align-items: flex-start; }
+  .board-theme-toggle { flex-direction: row; align-items: flex-start; }
   .piece-btn {
     display: flex;
     align-items: center;
