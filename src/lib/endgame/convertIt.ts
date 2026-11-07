@@ -106,6 +106,8 @@ export interface ConvertPoolEntry {
   // curated-study entries, which have no real earlier ply to offer; the
   // round starts directly on fen for those.
   preFen: string | null;
+  /** The Black move from preFen into fen, checked on the tablebase; the round replays it. */
+  openingUci?: string | null;
   // White-positive centipawns (or the ±100000-scale tablebase sentinel)
   // this entry was verified at — surfaced for diagnostics/the eval pill,
   // not re-checked at runtime (verification already happened offline,
@@ -128,6 +130,7 @@ export interface GeneratedConvertPosition {
   fen: string;
   playerColor: 'white';
   preFen: string | null;
+  openingUci?: string | null;
 }
 
 export interface ValidatedConvertPosition extends GeneratedConvertPosition {
@@ -246,7 +249,7 @@ export function pickForLevel(
   if (unseen.length) candidates = unseen;
   const entry = candidates[Math.floor(random() * candidates.length)];
   return {
-    id: entry.id, type: entry.type, level: target, fen: entry.fen, playerColor: 'white', preFen: entry.preFen,
+    id: entry.id, type: entry.type, level: target, fen: entry.fen, playerColor: 'white', preFen: entry.preFen, openingUci: entry.openingUci ?? null,
     startCp: entry.startCp, timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,
   };
 }
@@ -324,7 +327,7 @@ export function pickGentleFirstPosition(
     a.difficulty - b.difficulty || (b.startCp ?? 0) - (a.startCp ?? 0) || b.timeLimitSecs - a.timeLimitSecs,
   )[0];
   return {
-    id: entry.id, type: entry.type, level, fen: entry.fen, playerColor: 'white', preFen: entry.preFen,
+    id: entry.id, type: entry.type, level, fen: entry.fen, playerColor: 'white', preFen: entry.preFen, openingUci: entry.openingUci ?? null,
     startCp: entry.startCp, timeLimitSecs: entry.timeLimitSecs, moveCap: entry.moveCap,
   };
 }

@@ -17,6 +17,12 @@
 //
 // Themes with too few multi-move lines also keep their one-move puzzles.
 //
+// Each puzzle starts one opponent move earlier, so the player watches the
+// opponent move and then reacts: findSetup() looks for a position and an
+// opponent move that lead to the puzzle position, where that move is a
+// plausible one (it keeps the result and is among the opponent's most
+// resisting). A puzzle with no such move is left out.
+//
 // Usage: node scripts/build-course-puzzle-pool.mjs
 
 import { spawn } from 'node:child_process';
@@ -24,6 +30,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { resolve } from 'node:path';
 import { Chess } from 'chess.js';
+import { findSetup as retroSetup } from './lib/retroSetup.mjs';
 
 const LEVELS = [1200, 1400, 1600, 1800, 2000];
 const MAX_ANSWERS = 4;
@@ -144,6 +151,15 @@ const multi = out.filter((e) => e.steps.length >= 2);
 const multiByTheme = {};
 for (const e of multi) multiByTheme[e.theme] = (multiByTheme[e.theme] ?? 0) + 1;
 const keep = out.filter((e) => e.steps.length >= 2 || (multiByTheme[e.theme] ?? 0) < MIN_PER_THEME);
+
+let withSetup = 0;
+for (const e of keep) {
+  const setup = await retroSetup(e.fen, e.result === 'win' ? 1 : 0, probe);
+  if (setup) { e.setup = setup; withSetup++; }
+}
+console.log(`${withSetup} of ${keep.length} puzzles start with an opponent move`);
+// Every puzzle starts on the opponent's move; the few without one are left out.
+for (let i = keep.length - 1; i >= 0; i--) if (!keep[i].setup) keep.splice(i, 1);
 
 prober.kill();
 writeFileSync(new URL('../static/pools/course-puzzle-pool.json', import.meta.url), `${JSON.stringify(keep)}\n`);

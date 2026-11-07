@@ -99,6 +99,24 @@ async function punishingLine(blunderFen) {
   return line.length ? line : null;
 }
 
+/**
+ * Whether the side to move in `fen` (the opponent, just after the player's
+ * move) can win a piece outright: a knight, bishop, rook or queen taken with
+ * no recapture. Such a "blunder" is obvious (a hanging rook), not the quiet
+ * technical mistake the mode is about, so it is never used.
+ */
+function hangsAPiece(fen) {
+  const board = new Chess(fen);
+  for (const capture of board.moves({ verbose: true })) {
+    if (!capture.captured || capture.captured === 'p') continue;
+    const next = new Chess(fen);
+    next.move(capture);
+    const recaptured = next.moves({ verbose: true }).some((m) => m.to === capture.to && m.captured);
+    if (!recaptured) return true;
+  }
+  return false;
+}
+
 const out = [];
 const skipped = {};
 const skip = (why) => { skipped[why] = (skipped[why] ?? 0) + 1; };
@@ -142,23 +160,25 @@ for (const level of LEVELS) {
       });
     };
 
-    make(pick(keeps), true, null);
-
     // The mildest blunder first (a win that becomes a draw), then worse ones.
+    // Obvious ones (a piece simply left hanging) are skipped.
     const mildest = Math.max(...throws.map((m) => m.after));
     const ordered = [...throws.filter((m) => m.after === mildest), ...throws.filter((m) => m.after !== mildest)];
-    let made = false;
+    let chosen = null;
     for (const candidate of ordered.sort(() => random() - 0.5).sort((a, b) => b.after - a.after)) {
       const after = new Chess(p.fen);
       playUci(after, candidate.uci);
       if (after.isGameOver()) continue;
+      if (hangsAPiece(after.fen())) continue;
       const line = await punishingLine(after.fen());
       if (!line) continue;
-      make(candidate, false, line);
-      made = true;
+      chosen = { candidate, line };
       break;
     }
-    if (!made) skip('no blunder with a unique punishment');
+    if (!chosen) { skip('no quiet blunder with a unique punishment'); continue; }
+    make(pick(keeps), true, null);
+    make(chosen.candidate, false, chosen.line);
+
   }
 }
 prober.kill();

@@ -12,7 +12,7 @@
   import { chooseHumanMove, likeliestMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { softDefenceUcis } from '$lib/endgame/softDefence';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
@@ -31,9 +31,17 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
+  // Leaving part-way (the logo, a link, the back arrow) shows the result card first.
+  beforeNavigate((nav) => {
+    if (nav.type === 'leave' || !nav.to || quitOpen || !(!!courseRunId && phase !== 'results')) return;
+    nav.cancel();
+    quitOpen = true;
+    promptSaveCourseProgress(courseSolvedCount, 'convert-it');
+  });
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
@@ -134,6 +142,7 @@
   interface RoundSpec {
     fen: string;
     preFen: string | null;
+    openingUci: string | null;
     playerColor: 'white' | 'black';
     startCp: number | null;
     timeLimitSecs: number;
@@ -553,14 +562,14 @@
       runTypes = new Set([...runTypes, picked.type]);
     }
     const round: RoundSpec | null = (picked && {
-      fen: picked.fen, preFen: picked.preFen, playerColor: picked.playerColor,
+      fen: picked.fen, preFen: picked.preFen, openingUci: picked.openingUci ?? null, playerColor: picked.playerColor,
       startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
       contentId: picked.id, type: picked.type,
     });
     if (roundSeq !== roundToken) return;
     if (!round) return; // pool is empty — nothing playable, bail out of the round
     if (picked) rememberPoolPosition(picked.id);
-    const { fen, playerColor, preFen } = round;
+    const { fen, playerColor, preFen, openingUci: storedOpening } = round;
     roundPlayerColor = playerColor;
     roundStartCp = round.startCp;
     roundStartMateInN = null;
@@ -594,7 +603,22 @@
     awaitingOpeningMove = !!preFen;
 
     let openingApplied = false;
-    if (preFen && stockfish) {
+    if (preFen && storedOpening) {
+      // The opponent's move into the position is stored and tablebase-checked:
+      // play it after a beat, so the player sees it and then reacts.
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      if (roundSeq !== roundToken) return;
+      const from = storedOpening.slice(0, 2);
+      const to = storedOpening.slice(2, 4);
+      const promotion = storedOpening.length >= 5 ? storedOpening[4] : 'q';
+      if (engine.applyMoveToGame(from, to, promotion) && engine.getFen().split(' ')[0] === fen.split(' ')[0]) {
+        engine.syncBoard([from as any, to as any]);
+        engine.lockBoard();
+        playMoveSound(preFen, from, to, promotion);
+        openingApplied = true;
+        await new Promise((resolve) => setTimeout(resolve, 300));
+      }
+    } else if (preFen && stockfish) {
       try {
         const result = await getDefenderMove(preFen, stockfish, { movetimeMs: 500 });
         // Only play the defender's computed opening move if it provably keeps the player (White) winning.
@@ -972,7 +996,7 @@
     try {
       // evalPosition rather than getDefenderMove (the same search, renamed)
       // so the full result can be kept for the review badges.
-      const ev = await evalPosition(fenAtRequest, stockfish, { movetimeMs: 700 });
+      const ev = await evalPosition(fenAtRequest, stockfish, { movetimeMs: 300 });
       evalCache.set(fenAtRequest, ev);
       // The player's advantage, from their side of the board.
       const attackerCp = ev.whiteCp === null ? null : roundPlayerColor === 'white' ? ev.whiteCp : -ev.whiteCp;
@@ -1040,7 +1064,7 @@
       // human move.
       const likeliest = likeliestMove(await humanProbabilities);
       if (likeliest && likeliest !== result.uci) {
-        const lines = await stockfish.analyze(fenAtRequest, { movetimeMs: 200, multipv: 3 }).catch(() => []);
+        const lines = await stockfish.analyze(fenAtRequest, { movetimeMs: 150, multipv: 3 }).catch(() => []);
         options = humanEngineOptions(lines);
       }
     }
@@ -1113,7 +1137,7 @@
     if (retrying) {
       roundOutcome = outcome;
       lastRoundScore = 0;
-      playSound(outcome === 'converted' ? 'success' : 'fail');
+      playVerdictSound(outcome === 'converted');
       isSuccess = outcome === 'converted';
       isFailed = outcome !== 'converted';
       phase = 'round-end';
@@ -1164,7 +1188,7 @@
       });
     }
 
-    playSound(outcome === 'converted' ? 'success' : 'fail');
+    playVerdictSound(outcome === 'converted');
     if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
@@ -1433,7 +1457,7 @@
             class:board-blue={$boardTheme === 'blue'}
             class:board-pink={$boardTheme === 'pink'}
           >
-            <Board bind:el={boardEl} />
+            <Board bind:el={boardEl} success={phase === 'round-end' && roundOutcome === 'converted'} failed={phase === 'round-end' && !!roundOutcome && roundOutcome !== 'converted'} />
           </div>
         </div>
       </div>

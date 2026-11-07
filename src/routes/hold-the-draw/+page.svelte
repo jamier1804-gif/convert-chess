@@ -12,7 +12,7 @@
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
@@ -30,9 +30,17 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
+  // Leaving part-way (the logo, a link, the back arrow) shows the result card first.
+  beforeNavigate((nav) => {
+    if (nav.type === 'leave' || !nav.to || quitOpen || !(!!courseRunId && phase !== 'results')) return;
+    nav.cancel();
+    quitOpen = true;
+    promptSaveCourseProgress(courseSolvedCount, 'hold-the-draw');
+  });
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';
@@ -427,6 +435,9 @@
       boardLocked = true;
       awaitingOpeningMove = true;
       try {
+        // A beat first, so the player sees the starting position and then the attacker's move.
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        if (roundSeq !== roundToken) return;
         const from = openingMove.slice(0, 2);
         const to = openingMove.slice(2, 4);
         const promotion = openingMove.length >= 5 ? openingMove[4] : 'q';
@@ -670,7 +681,7 @@
     } else {
       // No tablebase verdict for the pre-move position — fall back to a
       // deep-ish engine eval of the resulting position.
-      const ev = await evalPosition(fenAfterPlayer, stockfish, { movetimeMs: 700 }).catch(() => null);
+      const ev = await evalPosition(fenAfterPlayer, stockfish, { movetimeMs: 300 }).catch(() => null);
       const whiteCp = ev?.whiteCp ?? null;
       const cp = whiteCp === null ? null : roundPlayerColor === 'white' ? whiteCp : -whiteCp;
       const lost = ev?.exact ? (cp !== null && cp < 0) : (cp !== null && cp < DEEP_LOSE_CP);
@@ -687,7 +698,7 @@
       // Among those sound moves it plays the one a human at the player's
       // rating would (Maia).
       reply = await chooseAttackerMove(fenAfterPlayer, stockfish, {
-        movetimeMs: 650,
+        movetimeMs: 300,
         steer: false,
         chooseAmong: (ucis) => chooseHumanMove(fenAfterPlayer, ucis, humanProbabilities),
       });
@@ -796,7 +807,7 @@
     saveStat(); // Incrementally persist completed rounds so reloads do not lose them.
 
     const held = outcome !== 'cracked';
-    playSound(held ? 'success' : 'fail');
+    playVerdictSound(held);
     if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
 
     // Cross-mode endgame-category signal: did the player hold this round?
@@ -1015,7 +1026,7 @@
             class:board-blue={$boardTheme === 'blue'}
             class:board-pink={$boardTheme === 'pink'}
           >
-            <Board bind:el={boardEl} />
+            <Board bind:el={boardEl} success={phase === 'round-end' && !!roundOutcome && roundOutcome !== 'cracked'} failed={phase === 'round-end' && roundOutcome === 'cracked'} />
           </div>
         </div>
       </div>

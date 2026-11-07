@@ -4,7 +4,7 @@
 
 /** How long an opponent reply takes in all, a little different each time. */
 export function opponentThinkMs(random: () => number = Math.random): number {
-  return 700 + Math.round(random() * 500);
+  return 400 + Math.round(random() * 300);
 }
 
 /** Wait until `startedAt` (performance.now()) is a natural thinking time ago. */

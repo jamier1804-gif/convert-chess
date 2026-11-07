@@ -12,7 +12,7 @@
   import Icon from '$lib/components/Icon.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { validatePosition } from '$lib/trainer/validatePosition';
-  import { playMoveSound, playSound, playVerdictSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { popScore } from '$lib/juice';
   import { authedFetch } from '$lib/authedFetch';
   import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
@@ -519,8 +519,7 @@
       rating = reply.rating ?? null;
       if (reply.next) { positions = [...positions, reply.next]; results = [...results, null]; }
       phase = 'graded';
-      if (ratingTest && reply.result.passed) playVerdictSound(true);
-      else playSound(reply.result.passed ? 'success' : 'fail');
+      playVerdictSound(reply.result.passed);
       if (reply.result.passed) {
         popScore(format === 'judge' ? 'Correct!' : current?.goal === 'mate' ? 'Checkmate!' : current?.goal === 'draw' && format !== 'puzzle' ? 'Held!' : 'Solved!', {
           big: true,
