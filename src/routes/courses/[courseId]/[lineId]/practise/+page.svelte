@@ -338,5 +338,4 @@
   @media(max-width:760px){.arena{width:min(100% - 20px,520px);padding:16px 0 36px;grid-template-columns:1fr;gap:16px}.panel{order:1;padding:16px}.board-column{order:2}.board-square{max-width:calc(100vw - 20px)}}
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */
-  @media (max-width: 640px){.promotion-menu,.promotion-menu-bottom{left:50%!important;transform:translateX(-50%);width:auto;flex-direction:row;border-radius:0 0 10px 10px}.promotion-menu-bottom{border-radius:10px 10px 0 0}.promotion-choice,.promotion-cancel{width:52px;height:52px}}
 </style>

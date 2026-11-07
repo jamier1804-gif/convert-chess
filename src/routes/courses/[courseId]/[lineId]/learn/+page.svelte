@@ -2051,7 +2051,6 @@
   }
   /* Phones: one square-wide column gave ~36px buttons down five squares of
      the board. A row of thumb-sized buttons along the promoting edge instead. */
-  @media (max-width: 640px){.promotion-menu,.promotion-menu-bottom{left:50%!important;transform:translateX(-50%);width:auto;flex-direction:row;border-radius:0 0 10px 10px}.promotion-menu-bottom{border-radius:10px 10px 0 0}.promotion-choice,.promotion-cancel{width:52px;height:52px}}
   .premium-next { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; padding: 14px 16px; border: 1px solid rgba(245, 196, 81, .45); border-radius: 12px; background: #23221d; color: #eeeae3; text-decoration: none; }
   .premium-next:hover { border-color: #f5c451; }
   .premium-next-label { color: #f5c451; font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
