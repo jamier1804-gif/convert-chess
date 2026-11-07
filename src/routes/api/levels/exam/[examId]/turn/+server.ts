@@ -223,6 +223,8 @@ async function takeTurn(
   const next = saved.positions.length > exam.positions.length
     ? (await examPositionViews(saved)).find((position) => position.index === saved.positions.length - 1) ?? null
     : null;
+  const reordered = saved.kind === 'skill' && saved.positions.some((position, i) => position.id !== exam.positions[i]?.id);
+  const tail = reordered ? (await examPositionViews(saved)).filter((position) => position.index > index) : null;
   const score = scoreExam(results, sessionSize(saved), sessionPassMark(saved));
   return json({
     turn,
@@ -231,6 +233,7 @@ async function takeTurn(
     score: { ...score, complete: score.complete || !!saved.finished_at },
     skills: saved.finished_at ? skillBreakdown(saved.positions, results) : null,
     next,
+    tail,
     rating: saved.kind === 'rating' && saved.finished_at ? saved.score : null,
   }, { headers: { 'cache-control': 'no-store' } });
 }

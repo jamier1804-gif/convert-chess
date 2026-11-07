@@ -491,6 +491,11 @@
     }
     if (reply.result) {
       results[index] = reply.result;
+      if (Array.isArray(reply.tail)) {
+        positions = [...positions.slice(0, index + 1), ...reply.tail];
+        const done = results.slice(0, index + 1);
+        results = [...done, ...reply.tail.map(() => null)];
+      }
       results = results;
       if (reply.result.passed) {
         let streak = 0;

@@ -34,10 +34,9 @@ describe('nextMasteryRun', () => {
     expect(nextMasteryRun(set, set.slice(0, 28))).toEqual(['p-28', 'p-29']);
   });
 
-  it('reviews the whole set in random order once everything is perfected', () => {
-    const run = nextMasteryRun(set, set);
-    expect(run).toHaveLength(set.length);
-    expect(run.every((id) => set.includes(id))).toBe(true);
+  it('reviews the whole set in its own order once everything is perfected', () => {
+    expect(nextMasteryRun(set, set)).toEqual([...set]);
+    expect(new Set(nextMasteryRun(set, set)).size).toBe(30);
   });
 });
 

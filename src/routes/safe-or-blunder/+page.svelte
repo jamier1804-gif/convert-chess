@@ -28,7 +28,9 @@
   import { skillById } from '$lib/levels';
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
-  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import { courseBackHref } from '$lib/courses/gameSet';
+  import { noteResult, practiceFromEntries, remainingCount, takeNext, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { safeOrBlunderDifficulty } from '$lib/practice/practiceDifficulty';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { sobLevelBand } from '$lib/arcade/sobScoring';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -105,8 +107,10 @@
   // (static/pools/course-sob-pool.json) and stays out of the leaderboard and ladder.
   let courseRunId: string | null = null;
   // A course run plays the course's whole set: every drill not yet solved. A
-  // missed drill is queued again at the end, so it comes round until solved.
-  // Each solve is saved as it happens.
+  // missed drill is queued again after the ones not yet shown, so it comes
+  // round until solved. Each solve is saved as it happens.
+  let courseRows: (SobRow & { theme?: string })[] = [];
+  let coursePractice: PracticeRun | null = null;
   let courseTotal = 0;
   let courseSolvedIds = new Set<string>();
   let courseBack = '/';
@@ -430,7 +434,13 @@
         courseTotal = scoped.length;
         courseBack = courseBackHref(new URLSearchParams(location.search));
         courseComplete = false;
-        drills = unsolvedQueue(scoped, courseSolvedIds);
+        courseRows = scoped;
+        const unsolved = scoped.filter((row) => !courseSolvedIds.has(String(row.id)));
+        coursePractice = unsolved.length ? practiceFromEntries(unsolved, safeOrBlunderDifficulty, true) : null;
+        const first = coursePractice ? takeNext(coursePractice) : { run: coursePractice, id: null };
+        coursePractice = first.run;
+        const row = first.id ? courseRows.find((item) => String(item.id) === first.id) ?? null : null;
+        drills = row ? [row] : [];
         currentIndex = 0;
         loading = false;
         if (!drills.length) { courseComplete = true; return; }
@@ -813,8 +823,8 @@
 
   function logRun(outcome: RunOutcome) {
     if (!drill) return;
-    // A missed drill goes back to the end of the course's queue.
-    if (courseRunId && outcome !== 'correct') drills = [...drills, drill];
+    // A missed drill goes back behind the drills not yet shown.
+    if (courseRunId && coursePractice) coursePractice = noteResult(coursePractice, String(drill.id), outcome === 'correct');
     runLog = [...runLog, {
       san: drill.proposed_move_san,
       isSafe: drill.is_safe,
@@ -956,10 +966,14 @@
 
   function nextDrill() {
     clearAutoAdvance();
-    if (courseRunId) {
-      if (currentIndex + 1 >= drills.length) { finishCourseSet(); return; }
-      currentIndex++;
-      showDrill(currentIndex);
+    if (courseRunId && coursePractice) {
+      const taken = takeNext(coursePractice);
+      coursePractice = taken.run;
+      const row = taken.id ? courseRows.find((item) => String(item.id) === taken.id) ?? null : null;
+      if (!row) { finishCourseSet(); return; }
+      drills = [row];
+      currentIndex = 0;
+      showDrill(0);
       return;
     }
     if (shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount })) { endRun(); return; }
@@ -1469,7 +1483,7 @@
             </div>
           {/if}
           <button class="btn-next" on:click={nextDrill}>
-            {courseRunId ? (currentIndex + 1 >= drills.length ? 'Finish' : 'Next position') : shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
+            {courseRunId ? (coursePractice && remainingCount(coursePractice) ? 'Next position' : 'Finish') : shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         {/if}
