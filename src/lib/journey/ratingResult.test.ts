@@ -181,7 +181,7 @@ describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
   it('all solved with a fitting free lesson they did not solve: that free-in-full lesson', () => {
     const summary = pick(['queen-mate', 'rook-mate'], [pass, pass], 1100);
     expect(summary.recommendedAction).toBe('lesson');
-    expect(summary.recommendedSkill?.id).toBe('lucena');
+    expect(summary.recommendedSkill?.id).toBe('pawn-race');
     const lesson = summary.recommendedSkill!.lessons.find((l) => summary.recommendedHref === `/courses/${l.courseId}/${l.lessonId}/learn`);
     expect(lesson).toBeTruthy();
     expect(isFreeLessonRef(lesson!.courseId, lesson!.lessonId)).toBe(true);
@@ -207,8 +207,8 @@ describe('summarizeRatingTest recommended lesson (easiest fix first)', () => {
   });
 
   it('all solved without a rating: anchors on the hardest solved tier', () => {
-    expect(pick(['queen-mate'], [pass], null).recommendedSkill?.id).toBe('lucena');
-    const next = pick(['lucena'], [pass], null);
+    expect(pick(['queen-mate'], [pass], null).recommendedSkill?.id).toBe('pawn-race');
+    const next = pick(['pawn-race'], [pass], null);
     expect(next.recommendedAction).toBe('lesson');
     const lesson = next.recommendedSkill!.lessons.find((l) => next.recommendedHref === `/courses/${l.courseId}/${l.lessonId}/learn`);
     expect(lesson && isFreeLessonRef(lesson.courseId, lesson.lessonId)).toBe(true);

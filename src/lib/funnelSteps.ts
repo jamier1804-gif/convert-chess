@@ -15,6 +15,17 @@ export const FUNNEL_STEPS = [
   'guest_limit_hit',
   'lesson_started',
   'lesson_completed',
+  // How deep into a multi-example lesson a visitor got before leaving.
+  'lesson_example_1',
+  'lesson_example_2',
+  'lesson_example_3',
+  'lesson_example_4',
+  'lesson_example_5',
+  'lesson_example_6',
+  'lesson_example_7',
+  'lesson_example_8',
+  'lesson_example_9',
+  'lesson_example_10',
   'pricing_viewed',
   'trial_cta_clicked',
   'rating_test_viewed',
@@ -79,6 +90,12 @@ export type FunnelStep = (typeof FUNNEL_STEPS)[number];
 
 const STEP_SET = new Set<string>(FUNNEL_STEPS);
 const CAMPAIGN_RE = /^[a-z0-9_]{1,40}$/;
+
+/** The step for reaching example `n` of a lesson, clamped to the steps that exist. */
+export function lessonExampleStep(n: number): FunnelStep {
+  const clamped = Math.min(Math.max(Math.trunc(n), 1), 10);
+  return `lesson_example_${clamped}` as FunnelStep;
+}
 
 export function isFunnelStep(value: unknown): value is FunnelStep {
   return typeof value === 'string' && STEP_SET.has(value);

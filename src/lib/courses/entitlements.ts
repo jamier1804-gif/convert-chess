@@ -8,16 +8,22 @@ import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
 
 /**
- * Skills (courses) that are free in full. The 1200 chapter, plus the Lucena
- * and Queen vs. Pawn lessons that have always been free. The three
- * Essential Mates skills stay free because the "free lesson" links still
- * point at them.
+ * Skills (courses) that are free in full: enough to show the site works,
+ * not the techniques people arrive looking for.
+ *
+ * The Rule of the Square and Pawn Races are the demo — short, self-contained
+ * and the natural first endgames. The Opposition, Lucena, Passed Pawns and
+ * Queen vs. Pawn used to be here, but they are the most-searched endgames on
+ * the internet: giving them away in full meant search traffic landed, got
+ * exactly what it came for, and left (3,900 visits to 0 sales, Oct-Nov 2026).
+ * Every Premium course still opens its first two examples to anyone.
+ *
+ * The three Essential Mates skills stay free and are not in the catalogue
+ * (the 1000 chapter is hidden); the "free lesson" links still point at them.
  */
 const FREE_SKILLS: ReadonlySet<string> = new Set([
   'queen-mate', 'rook-mate', 'ladder-mates',
-  'square', 'opposition', 'passed-pawns', 'pawn-race',
-  'queen-vs-pawn',
-  'lucena',
+  'square', 'pawn-race',
 ]);
 
 /** Whether a homepage course (skill) is free in full. */

@@ -19,13 +19,16 @@ describe('lesson entitlements', () => {
     }
   });
 
-  it('opens every lesson of the free courses, including the longer ones', () => {
-    expect(isFreeLesson(free, 'rook-endgames', 'rook-lucena-1')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'opposition-white-to-move')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'distant-opposition-1')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'promoting-passed-pawn-1')).toBe(true);
-    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'creating-passed-pawn-1')).toBe(true);
+  it('opens every lesson of the free courses', () => {
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'rule-of-the-square-box')).toBe(true);
     expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'pawn-race-1')).toBe(true);
+    expect(isFreeLesson(free, 'basic-checkmates', 'queen-shrink-the-box')).toBe(true);
+  });
+
+  it('keeps the most-searched endgames behind Premium, so search traffic has something to buy', () => {
+    expect(isFreeLesson(free, 'rook-endgames', 'rook-lucena-1')).toBe(false);
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'opposition-white-to-move')).toBe(false);
+    expect(isFreeLesson(free, 'pawn-endgame-fundamentals', 'promoting-passed-pawn-1')).toBe(false);
   });
 
   it('keeps every other course behind Premium', () => {

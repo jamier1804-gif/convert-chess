@@ -77,13 +77,14 @@ describe('lesson response caching', () => {
 });
 
 describe('protected lesson payload boundaries', () => {
-  it('offers all advertised Lucena examples without exposing neighbouring lessons', async () => {
-    const lesson = findCatalogLesson('rook-endgames', 'rook-lucena-1');
+  it('offers all of a lesson’s examples without exposing neighbouring lessons', async () => {
     const course = await protectedLessonCourse('rook-endgames', 'rook-lucena-1');
-    expect(lesson?.isFree).toBe(true);
     expect(course?.lines).toHaveLength(8);
     expect(course?.lines.every((line) => line.id === 'rook-lucena-1' || line.sequenceId === 'rook-lucena-1')).toBe(true);
-    expect(findCatalogLesson('pawn-endgame-fundamentals', 'opposition-white-to-move')?.isFree).toBe(true);
+    // Only the two demo courses are free in full; the searched-for ones are Premium.
+    expect(findCatalogLesson('pawn-endgame-fundamentals', 'rule-of-the-square-box')?.isFree).toBe(true);
+    expect(findCatalogLesson('rook-endgames', 'rook-lucena-1')?.isFree).toBe(false);
+    expect(findCatalogLesson('pawn-endgame-fundamentals', 'opposition-white-to-move')?.isFree).toBe(false);
     expect(findCatalogLesson('rook-endgames', 'rook-philidor-1')?.isFree).toBe(false);
   });
 

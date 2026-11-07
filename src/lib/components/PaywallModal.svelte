@@ -9,6 +9,7 @@
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
   import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
+  import { COURSE_COUNTS } from '$lib/lessonCounts';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
   import Icon from '$lib/components/Icon.svelte';
 
@@ -89,10 +90,6 @@
     goto('/');
   }
 
-  function playArcadeInstead() {
-    track('paywall_free_alternative_clicked', { endpoint: payload?.endpoint ?? null, to: 'arcade' });
-    exploreFreeModes();
-  }
 </script>
 
 {#if payload}
@@ -103,7 +100,7 @@
       {#if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">You’ve used today’s {payload.limit} free {practiceMode} runs. The chess grind needs a timeout. <EmojiText text="💀" /></h2>
-          <p class="pw-description">Your runs reset at midnight UTC. Play another free mode now, or go Premium for unlimited Arcade runs.</p>
+          <p class="pw-description">Your runs reset at midnight UTC. Play a free course now, or go Premium for unlimited play.</p>
         {:else if featureLocked && payload.endpoint === 'premium_lesson'}
           <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
           <span class="pw-eyebrow">Example complete</span>
@@ -113,8 +110,8 @@
           <h2 class="pw-title">The free levels have been handled. Bigger challenges await. <EmojiText text="🔥" /></h2>
           <p class="pw-sub">Levels 1600 to 2000+ are included with Premium.</p>
         {:else if featureLocked && (payload.endpoint === 'premium_course' || payload.endpoint === 'mastery_test')}
-          <h2 class="pw-title">{payload.endpoint === 'mastery_test' ? 'This Mastery Test' : 'This course’s games'} {payload.endpoint === 'mastery_test' ? 'is' : 'are'} part of Premium. <EmojiText text="🔥" /></h2>
-          <p class="pw-sub">Premium unlocks every lesson, game and Mastery Test on this course. The free courses stay free.</p>
+          <h2 class="pw-title">Unlock {COURSE_COUNTS.total} endgame courses. <EmojiText text="🔥" /></h2>
+          <p class="pw-sub">Every lesson, game and Mastery Test, from 1200 to 2000+. 7 days free, then {displayedPrice}. Cancel any time.</p>
         {:else if featureLocked}
           <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
           <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
@@ -136,21 +133,19 @@
             {/each}
           </ul>
           <button class="pw-cta" onclick={viewPremiumPlans}>Try 7 days free →</button>
-          <p class="pw-fineprint">Then {displayedPrice}, depending on your plan.</p>
+          <p class="pw-fineprint">Then {displayedPrice}.</p>
           <p class="pw-disclosure">Card required. Charges start after 7 days unless cancelled.</p>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}
           <button class="pw-secondary" onclick={exploreFreeModes}>Try another free mode →</button>
           <p class="pw-reset">
-            You can still try other Arcade games for free — each has its own daily allowance.
             Your {practiceMode} runs reset at midnight UTC{resetRemaining ? ` (in approximately ${resetRemaining})` : ''}.
           </p>
         {:else}
           <p class="pw-alt-title">Or keep going for free</p>
           <div class="pw-alt">
-            <button class="pw-secondary" onclick={exploreFreeLessons}>More free lessons</button>
-            <button class="pw-secondary" onclick={playArcadeInstead}>Play the Arcade</button>
+            <button class="pw-secondary" onclick={exploreFreeLessons}>Back to the free courses</button>
           </div>
         {/if}
       {:else}

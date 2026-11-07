@@ -1,10 +1,11 @@
-import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
+import { COURSE_COUNTS, LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
 
 export const ENDGAME_LESSON_COUNT = LESSON_EXAMPLE_TOTAL;
 
 export const PREMIUM_BENEFITS = [
-  'Unlimited rating tests, Mastery Tests and Arcade runs',
-  `Every example in all ${ENDGAME_LESSON_COUNT} lessons up to 2000+ Elo`,
+  `All ${COURSE_COUNTS.total} courses: Lucena, Philidor, the Opposition and every technique to 2000+`,
+  `${ENDGAME_LESSON_COUNT} lessons, and unlimited Convert It, Hold the Draw, Safe or Blunder and Puzzles`,
+  'Unlimited Mastery Tests and rating tests',
 ] as const;
 
 const PRACTICE_MODE_LABEL: Record<string, string> = {

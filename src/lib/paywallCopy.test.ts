@@ -25,7 +25,9 @@ describe('paywall copy', () => {
       .map((name) => JSON.parse(readFileSync(resolve(courseDir, name), 'utf8')))
       .reduce((sum, course) => sum + (course.lines.length), 0);
 
-    expect(PREMIUM_BENEFITS[0]).toBe('Unlimited rating tests, Mastery Tests and Arcade runs');
+    // The first line names what they came for; Arcade no longer exists.
+    expect(PREMIUM_BENEFITS[0]).toContain('courses');
+    expect(PREMIUM_BENEFITS.join(' ')).not.toMatch(/Arcade/);
     expect(ENDGAME_LESSON_COUNT).toBe(lessonCount);
   });
 

@@ -28,6 +28,7 @@
   import { isFreeLessonRef, nextPremiumGain, type NextGain } from '$lib/journey/ratingResult';
   import { loadJourneyProfile } from '$lib/journey/profileStore';
   import { countStep, countStepOnce } from '$lib/funnelCount';
+  import { lessonExampleStep } from '$lib/funnelSteps';
   import { lessonLearned, markExamplesDone, markLearnComplete, readLineProgress, rememberCourseHref } from '$lib/courses/progress';
   import { learnedLessonFromUrl, withLearnedLesson, withoutLearnedParam } from '$lib/courses/learnedReturn';
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
@@ -270,6 +271,10 @@
         );
         if (hasNext) {
           phase = 'example-complete';
+          // How far into a lesson people get, so the drop-off is visible: most
+          // visitors open one lesson and leave, and "started vs completed"
+          // alone can't say whether they quit on example 1 or example 9.
+          countStepOnce(lessonExampleStep(line.sequenceIndex));
           // Save it, so leaving now resumes at the next example rather than
           // starting the lesson over.
           markExamplesDone(courseId, line.sequenceId, line.sequenceIndex);
