@@ -10,7 +10,9 @@
     let last = 0;
     for (const match of value.matchAll(emojiRegex())) {
       const index = match.index;
-      if (index > last) parts.push({ text: value.slice(last, index) });
+      // A space before an emoji becomes a non-breaking one, so the emoji stays
+      // with the word before it instead of wrapping onto a line of its own.
+      if (index > last) parts.push({ text: value.slice(last, index).replace(/(\S)[ \t]+$/, '$1\u00A0') });
       const emoji = match[0];
       const code = [...emoji].map((c) => c.codePointAt(0)!.toString(16)).join('-');
       const plain = code.split('-').filter((c) => c !== 'fe0f').join('-');

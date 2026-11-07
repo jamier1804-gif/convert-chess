@@ -130,6 +130,17 @@
   let line: Line | null = null;
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
+  // The funny tone is the default, so the first lesson says once how to switch
+  // to plain English. Seen after a tap, a dismissal or the first move.
+  const TONE_HINT_KEY = 'cc-tone-hint-seen';
+  let toneHintSeen = true; // until storage has been read in the browser
+  function markToneHintSeen() {
+    toneHintSeen = true;
+    try { localStorage.setItem(TONE_HINT_KEY, '1'); } catch { /* storage unavailable */ }
+  }
+  function switchToClassic() { coachTone.set('classic'); markToneHintSeen(); track('tone_hint_switched', { courseId, lineId }); }
+  $: showToneHint = !toneHintSeen && $coachTone === 'funny' && stepIndex === 0 && !!coachText;
+  $: if (!toneHintSeen && stepIndex > 0) markToneHintSeen();
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
   let lastStageBreakAt = 0;
   // Number of plies currently shown on the board. Normally this follows
@@ -575,6 +586,7 @@
     drawVisuals(lessonVisuals(courseId, line, stepIndex, lineIndex), stepIndex);
   }
   onMount(() => {
+    try { toneHintSeen = localStorage.getItem(TONE_HINT_KEY) === '1'; } catch { toneHintSeen = true; }
     let first = true;
     return arrowMode.subscribe(() => {
       if (first) { first = false; return; }
@@ -1459,6 +1471,13 @@
               {/if}
               {#if coachExpanded}<button type="button" class="coach-close" on:click={closeCoach}>Back to board</button>{/if}
             </div>
+            {#if showToneHint}
+              <div class="tone-hint" role="note">
+                <span>Prefer plain English?</span>
+                <button type="button" class="tone-hint-switch" on:click={switchToClassic}>Switch to Classic</button>
+                <button type="button" class="tone-hint-x" aria-label="Dismiss" on:click={markToneHintSeen}>×</button>
+              </div>
+            {/if}
           </div>
 
           {#if phase === 'refuted'}
@@ -1645,6 +1664,9 @@
   .bubble.bubble-stage-break,.bubble.bubble-better { background:#172119;border-color:#2f5938; }
   .bubble.bubble-review { background:#1b1a18;border-color:#34322e; }
   .coach-bubble-wrap { min-width: 0; width: 100%; }
+  .tone-hint { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #8d8a82; font-size: .8rem; font-weight: 600; }
+  .tone-hint-switch { padding: 3px 10px; border: 1px solid #3a3833; border-radius: 999px; background: #1c1b18; color: #7ee29a; font: inherit; font-weight: 800; cursor: pointer; }
+  .tone-hint-x { margin-left: auto; padding: 0 6px; border: 0; background: none; color: #6f6d67; font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
   .coach-scroll-cue { display: none; }
   .bubble-text { min-width: 0; width: 100%; }
   .bubble-checkpoint {

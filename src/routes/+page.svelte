@@ -114,6 +114,16 @@
   $: resultSummary = resultExam
     ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
     : null;
+  // What the card recommends and why: the course, and what the test showed.
+  $: recommendation = (() => {
+    const skill = resultSummary?.recommendedSkill;
+    if (!resultSummary || !skill) return null;
+    const item = resultSummary.breakdown.find((entry) => entry.name === skill.name);
+    const missed = item && item.solved < item.total
+      ? `You solved ${item.solved} of ${item.total} ${skill.name} ${item.total === 1 ? 'position' : 'positions'} in the test.`
+      : 'You solved everything, so this is the next step up for your level.';
+    return { name: skill.name, why: [missed, resultSummary.gapNote].filter(Boolean).join(' ') };
+  })();
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
     resultCardShownAt = performance.now();
@@ -181,10 +191,12 @@
     progressFilter = 'all'; accessFilter = 'all'; levelFilter = [];
     await tick();
     const target = (skillId && document.getElementById(`skill-${skillId}`)) || (tier && document.getElementById(`chapter-${tier}`));
-    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     highlightSkillId = skillId;
+    // After the result card has gone and the layout has settled, so the scroll isn't cut short.
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     promptSignup('rating-save', 'rating_result', { delayMs: 2600 });
-    setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 2600);
+    setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 6000);
   }
 
   /** A guest's save link: a free account keeps this result (guest tests are claimed on sign-up). */
@@ -205,6 +217,8 @@
   // Same route, so client-side arrivals from the rating test are picked up too.
   afterNavigate(() => syncResultParam());
 
+  // One segment per chapter on the Elo ladder (each is the 200 points below its number).
+  const LADDER_TIERS = [1000, 1200, 1400, 1600, 1800, 2000];
   // The player's latest endgame Elo, when this browser has one (signed-in players).
   let elo: number | null = null;
   const readElo = () => { elo = latestEstimate(); };
@@ -300,6 +314,7 @@
     rating={resultRating}
     solved={resultSummary.solved}
     total={resultSummary.total}
+    {recommendation}
     on:close={closeResultCard}
     on:courses={showRecommendedCourse}
     on:save={saveRatingResult}
@@ -324,8 +339,18 @@
     </a>
   {:else}
     <div class="elo-bar">
-      <span class="eb-label">Your endgame Elo</span><b class="eb-elo">{elo}</b>
-      <a class="eb-retake" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses_retake' })}>Retake test</a>
+      <div class="eb-top">
+        <span class="eb-label">Your endgame Elo</span><b class="eb-elo">{elo}</b>
+        <a class="eb-retake" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses_retake' })}>Retake test</a>
+      </div>
+      <!-- Where that sits on the 800 to 2000+ ladder: one segment per chapter. -->
+      <div class="eb-track" role="img" aria-label={`Elo ${elo} on the ladder from 800 to 2000 and above`}>
+        {#each LADDER_TIERS as tier, i (tier)}
+          <span class="seg"><i style:width={`${Math.round(Math.max(0, Math.min(1, (elo - (800 + i * 200)) / 200)) * 100)}%`}></i></span>
+        {/each}
+        <span class="eb-marker" style:left={`${Math.max(0, Math.min(100, ((elo - 800) / 1200) * 100))}%`}></span>
+      </div>
+      <div class="eb-ticks" aria-hidden="true">{#each [800, 1000, 1200, 1400, 1600, 1800, '2000+'] as tick}<span>{tick}</span>{/each}</div>
     </div>
   {/if}
 
@@ -372,12 +397,12 @@
             <div class="info">
               <div class="title-row">
                 <h3>{c.title}</h3>
+                {#if highlightSkillId === c.id}<span class="rec-tag">Start here</span>{/if}
                 {#if b}<span class={`sticker ${b.tone}`}>{#if b.lock}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>{:else if b.emoji}<EmojiText text={b.emoji} />{/if} {b.label}</span>{/if}
               </div>
               <p>{blurb(c.description)}</p>
               <div class="foot">
               <div class="meta">
-                <span>{total(c)} {total(c) === 1 ? 'position' : 'positions'}</span>
                 <span><b class="n-learn">{x.learned}/{total(c)}</b> lessons learned{' · '}<b class="n-master">{x.mastered}/{c.masteryTotal}</b> mastered</span>
               </div>
               <div class="bar" aria-hidden="true">
@@ -422,12 +447,14 @@
   .reset { margin-top: 12px; padding: 0; border: 0; background: none; color: #7ee29a; font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
   .total { display: inline-flex; align-items: center; gap: 7px; height: 44px; padding: 0 16px; text-decoration: none; border-radius: 14px; background: #121211; border: 1px solid #272725; color: #e7e4dd; font-size: 0.92rem; font-weight: 600; }
-  .continue { display: inline-flex; align-items: center; height: 44px; margin: -10px 0 22px; padding: 0 18px; border-radius: 14px; background: #44cc44; color: #07130a; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
+  .continue { display: flex; width: fit-content; align-items: center; height: 44px; margin: -10px auto 22px; padding: 0 18px; border-radius: 14px; background: #44cc44; color: #07130a; font-weight: 800; text-decoration: none; font-size: 0.92rem; }
   .foot { margin-top: auto; }
   .sticker.grey { color: #9a968e; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .card { display: flex; gap: 16px; padding: 12px; border-radius: 20px; border: 1px solid #2e2e2b; background: linear-gradient(180deg, #1c1c1a, #161615); color: inherit; text-decoration: none; transition: border-color .18s, transform .18s, box-shadow .18s; }
-  .card.hl { border-color: #44cc44; box-shadow: 0 0 0 2px #44cc44, 0 0 30px rgba(68, 204, 68, .4); }
+  .card.hl { border-color: #44cc44; box-shadow: 0 0 0 2px #44cc44, 0 0 30px rgba(68, 204, 68, .4); animation: rec-pulse 1.3s ease-in-out 3; }
+  @keyframes rec-pulse { 50% { box-shadow: 0 0 0 3px #7ee29a, 0 0 46px rgba(68, 204, 68, .75); } }
+  .rec-tag { flex: none; margin: 2px 0 0 auto; padding: 3px 9px; border-radius: 999px; background: #44cc44; color: #07130a; font-size: .72rem; font-weight: 850; white-space: nowrap; }
   .card:hover { border-color: #3b8f45; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
   .board { flex: none; width: 164px; height: 164px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
   .info { display: flex; flex-direction: column; min-width: 0; flex: 1; padding: 4px 4px 2px 0; }
@@ -436,7 +463,7 @@
   .level-head span { color: var(--level); font-weight: 800; letter-spacing: .02em; }
   h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
   .info p { margin: 0; color: #a9a59d; font-size: 0.88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .meta { display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; color: #6c6962; font-size: 0.8rem; }
+  .meta { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; color: #6c6962; font-size: 0.8rem; }
   /* Like ChessReps': the filled part is yellow (mastered) then green (learned). */
   .bar .learn { background: #44cc44; }
   .bar .prac { background: #f5c542; }
@@ -461,10 +488,18 @@
   .sc-text strong { color: #fff; font-size: .98rem; font-weight: 750; }
   .sc-text small { color: #8d8a82; font-size: .82rem; line-height: 1.3; }
   .sc-go { flex: none; color: #7ee29a; font-size: .9rem; font-weight: 750; white-space: nowrap; }
-  .elo-bar { display: flex; align-items: baseline; gap: 10px; margin: 0 0 16px; padding: 10px 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; }
-  .eb-label { color: #a9a59d; font-size: .88rem; font-weight: 600; }
-  .eb-elo { color: #7ee29a; font-size: 1.25rem; font-weight: 850; font-variant-numeric: tabular-nums; }
-  .eb-retake { margin-left: auto; color: #8d8a82; font-size: .82rem; font-weight: 600; text-decoration: underline; }
+  .elo-bar { margin: 0 0 14px; padding: 9px 14px 8px; border-radius: 14px; border: 1px solid #272725; background: #121211; }
+  .eb-top { display: flex; align-items: baseline; gap: 8px; }
+  .eb-label { color: #a9a59d; font-size: .8rem; font-weight: 600; }
+  .eb-elo { color: #7ee29a; font-size: 1.05rem; font-weight: 850; font-variant-numeric: tabular-nums; }
+  .eb-retake { margin-left: auto; color: #8d8a82; font-size: .76rem; font-weight: 600; text-decoration: underline; }
+  .eb-track { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; height: 6px; margin-top: 7px; }
+  .seg { position: relative; overflow: hidden; border-radius: 2px; background: #2a2a27; }
+  .seg:first-child { border-radius: 999px 2px 2px 999px; }
+  .seg:nth-child(6) { border-radius: 2px 999px 999px 2px; }
+  .seg i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #39ba5f, #73e690); }
+  .eb-marker { position: absolute; top: -3px; width: 3px; height: 12px; margin-left: -1.5px; border-radius: 2px; background: #fff; box-shadow: 0 0 8px rgba(255, 255, 255, .6); }
+  .eb-ticks { display: flex; justify-content: space-between; margin-top: 4px; color: #6f6d67; font-size: .58rem; font-weight: 700; font-variant-numeric: tabular-nums; }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
   /* Phones, laid out like ChessReps': one compact row of controls, then horizontal
      cards with the board on the left. */
