@@ -53,7 +53,8 @@
   import { skillById } from '$lib/levels';
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
-  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import { courseBackHref } from '$lib/courses/gameSet';
+  import { noteResult, practiceFromEntries, remainingCount, takeNext, unorderedDifficulty, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { goto } from '$app/navigation';
   import {
@@ -100,7 +101,13 @@
   // A course run plays the course's whole set: every position not yet solved.
   // A position stays queued until it is converted on the first try, so a miss
   // comes round again. Each solve is saved as it happens.
-  let courseQueue: ConvertPoolEntry[] = [];
+  let courseEntries: ConvertPoolEntry[] = [];
+  let coursePractice: PracticeRun | null = null;
+  function courseHasMore(): boolean {
+    if (!coursePractice) return false;
+    const pendingMiss = !retrying && roundOutcome !== null && roundOutcome !== 'converted' && !!roundContentId;
+    return remainingCount(coursePractice) > 0 || pendingMiss;
+  }
   let courseTotal = 0;
   let courseSolvedIds = new Set<string>();
   let courseBack = '/';
@@ -305,7 +312,8 @@
   let hintPending = false;
 
   async function useHint() {
-    if (hintUsedThisRound || hintPending || phase !== 'playing' || boardLocked || !roundReady || !stockfish) return;
+    // Course practice does not ask the engine for a hint.
+    if (courseRunId || hintUsedThisRound || hintPending || phase !== 'playing' || boardLocked || !roundReady || !stockfish) return;
     hintPending = true;
     const fen = engine.getFen();
     try {
@@ -504,9 +512,14 @@
     if (courseRun) {
       const already = courseGameSolvedIds('convert-it', courseRun);
       courseSolvedIds = new Set(scoped.filter((entry) => already.has(entry.id)).map((entry) => entry.id));
-      courseQueue = unsolvedQueue(scoped, courseSolvedIds);
+      // No within-theme rating. File order, whole unsolved set, no padding.
+      courseEntries = scoped.filter((entry) => !courseSolvedIds.has(entry.id));
+      coursePractice = practiceFromEntries(courseEntries, unorderedDifficulty, true);
       courseTotal = scoped.length;
       courseBack = courseBackHref(new URLSearchParams(location.search));
+    } else {
+      courseEntries = [];
+      coursePractice = null;
     }
     const learned = new URLSearchParams(location.search).get('learned') === '1' ? learnedThemes(lessonLearned) : null;
     const reviewPool = learned ? pool.filter((entry) => !!entry.theme && learned.has(entry.theme)) : [];
@@ -547,10 +560,11 @@
     // gets the single most forgiving position at the rung instead of the
     // usual adaptive pick.
     let picked: ReturnType<typeof pickForLevel>;
-    if (courseRunId) {
-      const entry = courseQueue.shift() ?? null;
+    if (courseRunId && coursePractice) {
+      const taken = takeNext(coursePractice);
+      coursePractice = taken.run;
+      const entry = taken.id ? courseEntries.find((row) => row.id === taken.id) ?? null : null;
       if (!entry) { finishCourseSet(); return; }
-      courseQueue.push(entry); // stays queued until converted on the first try
       picked = pickForLevel(entry.level ?? 1000, [entry]);
     } else {
       picked = (roundIdx === 0 && firstRoundGentle && pickGentleFirstPosition(runPool, runLevel))
@@ -1124,11 +1138,13 @@
   function finishRound(outcome: RoundOutcome) {
     clearLiveTimer();
     // A first-try conversion on a course run counts towards the course's tile.
-    if (!retrying && outcome === 'converted' && courseRunId && roundContentId) {
-      recordCourseGameSolve('convert-it', courseRunId, roundContentId);
-      const solvedId = roundContentId;
-      courseSolvedIds = new Set([...courseSolvedIds, solvedId]);
-      courseQueue = courseQueue.filter((entry) => entry.id !== solvedId);
+    if (!retrying && courseRunId && coursePractice && roundContentId) {
+      const converted = outcome === 'converted';
+      if (converted) {
+        recordCourseGameSolve('convert-it', courseRunId, roundContentId);
+        courseSolvedIds = new Set([...courseSolvedIds, roundContentId]);
+      }
+      coursePractice = noteResult(coursePractice, roundContentId, converted);
     }
     // The losing move is the player's last one: still pending if it ended
     // the game itself (stalemate), otherwise already in the log.
@@ -1248,7 +1264,7 @@
   function nextRound() {
     clearRoundAdvance();
     if (courseRunId) {
-      if (!courseQueue.length) { finishCourseSet(); return; }
+      if (!coursePractice || remainingCount(coursePractice) === 0) { finishCourseSet(); return; }
       roundIdx += 1;
       phase = 'playing';
       startRound();
@@ -1505,7 +1521,7 @@
             </div>
             {#if boardLocked}
               <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking($coachTone, 'defending')}</div>
-            {:else if !hintUsedThisRound}
+            {:else if !hintUsedThisRound && !courseRunId}
               <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
             {/if}
           </div>
@@ -1513,7 +1529,9 @@
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
+          {#if courseRunId && roundOutcome !== 'converted'}
+            <p class="ci-slip">{WRONG_MOVE_ENCOURAGEMENT}</p>
+          {:else if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
             <p class="ci-slip"><EmojiText text={maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
           {:else if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
             <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
@@ -1525,7 +1543,7 @@
               {#if feel.combo >= 2}<span class="ci-reward-streak">{feel.combo} in a row</span>{/if}
             </div>
           {/if}
-          {#if analysisMode}
+          {#if analysisMode && !(courseRunId && roundOutcome !== 'converted')}
             <div class="ci-seq-controls">
               <div class="ci-seq-nav">
                 <button class="ci-seq-btn" on:click={analysisStepBackward} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>
@@ -1552,7 +1570,7 @@
           {/if}
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {courseRunId ? (courseQueue.length ? 'Next position →' : 'Finish →') : roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round →'}
+            {courseRunId ? (courseHasMore() ? 'Next position →' : 'Finish →') : roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round →'}
           </button>
         {/if}
 

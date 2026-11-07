@@ -28,7 +28,8 @@
   import { skillById } from '$lib/levels';
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
-  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import { courseBackHref } from '$lib/courses/gameSet';
+  import { noteResult, practiceFromEntries, remainingCount, takeNext, unorderedDifficulty, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { sobLevelBand } from '$lib/arcade/sobScoring';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -104,9 +105,11 @@
   // A course run (?course=<skill id>) plays only that course's drills
   // (static/pools/course-sob-pool.json) and stays out of the leaderboard and ladder.
   let courseRunId: string | null = null;
-  // A course run plays the course's whole set: every drill not yet solved. A
-  // missed drill is queued again at the end, so it comes round until solved.
-  // Each solve is saved as it happens.
+  // A course run plays the course's whole set. There is no within-theme
+  // rating, so the pool order is kept. A miss waits behind drills not yet
+  // shown. Each solve is saved as it happens.
+  let courseRows: (SobRow & { theme?: string })[] = [];
+  let coursePractice: PracticeRun | null = null;
   let courseTotal = 0;
   let courseSolvedIds = new Set<string>();
   let courseBack = '/';
@@ -430,7 +433,13 @@
         courseTotal = scoped.length;
         courseBack = courseBackHref(new URLSearchParams(location.search));
         courseComplete = false;
-        drills = unsolvedQueue(scoped, courseSolvedIds);
+        courseRows = scoped;
+        const unsolved = scoped.filter((row) => !courseSolvedIds.has(String(row.id)));
+        coursePractice = unsolved.length ? practiceFromEntries(unsolved, unorderedDifficulty, true) : null;
+        const first = coursePractice ? takeNext(coursePractice) : { run: coursePractice, id: null };
+        coursePractice = first.run;
+        const row = first.id ? courseRows.find((item) => String(item.id) === first.id) ?? null : null;
+        drills = row ? [row] : [];
         currentIndex = 0;
         loading = false;
         if (!drills.length) { courseComplete = true; return; }
@@ -813,8 +822,8 @@
 
   function logRun(outcome: RunOutcome) {
     if (!drill) return;
-    // A missed drill goes back to the end of the course's queue.
-    if (courseRunId && outcome !== 'correct') drills = [...drills, drill];
+    // A missed drill waits behind the ones not shown yet.
+    if (courseRunId && coursePractice) coursePractice = noteResult(coursePractice, String(drill.id), outcome === 'correct');
     runLog = [...runLog, {
       san: drill.proposed_move_san,
       isSafe: drill.is_safe,
@@ -956,10 +965,14 @@
 
   function nextDrill() {
     clearAutoAdvance();
-    if (courseRunId) {
-      if (currentIndex + 1 >= drills.length) { finishCourseSet(); return; }
-      currentIndex++;
-      showDrill(currentIndex);
+    if (courseRunId && coursePractice) {
+      const taken = takeNext(coursePractice);
+      coursePractice = taken.run;
+      const row = taken.id ? courseRows.find((item) => String(item.id) === taken.id) ?? null : null;
+      if (!row) { finishCourseSet(); return; }
+      drills = [row];
+      currentIndex = 0;
+      showDrill(0);
       return;
     }
     if (shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount })) { endRun(); return; }
@@ -1436,9 +1449,11 @@
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 <span class="sr-only">Incorrect. </span>
-                <span>{timedOutQuestion ? "Time's up!" : !drill.is_safe ? (PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? (autoFailedRefutation ? 'Refutation missed' : 'You missed the threat.')) : 'Not quite.'}</span>
+                <span>{courseRunId ? WRONG_MOVE_ENCOURAGEMENT : timedOutQuestion ? "Time's up!" : !drill.is_safe ? (PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? (autoFailedRefutation ? 'Refutation missed' : 'You missed the threat.')) : 'Not quite.'}</span>
               </div>
-              {#if timedOutQuestion}
+              {#if courseRunId}
+                <!-- Course practice: no explanation of the miss. -->
+              {:else if timedOutQuestion}
                 <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
               {:else if !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
                 <p class="result-explanation"><EmojiText text={judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead} /></p>
@@ -1446,7 +1461,7 @@
             </div>
           {/if}
           <!-- Sequence navigation + play-through (blunder drills only) -->
-          {#if drill && !drill.is_safe && sequenceMoves.length > 0}
+          {#if drill && !drill.is_safe && sequenceMoves.length > 0 && !(courseRunId && !wasCorrect)}
             <div class="seq-controls">
               <div class="seq-nav">
                 <button class="seq-btn" aria-label="Previous move" on:click={stepBackward} disabled={sequenceStep <= 0 || playingThrough || sequencePreparing}>
@@ -1469,7 +1484,7 @@
             </div>
           {/if}
           <button class="btn-next" on:click={nextDrill}>
-            {courseRunId ? (currentIndex + 1 >= drills.length ? 'Finish' : 'Next position') : shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
+            {courseRunId ? (coursePractice && remainingCount(coursePractice) ? 'Next position' : 'Finish') : shouldFinishSobRun({ onboarding: isOnboarding, answered: totalCount }) ? 'See results' : 'Next position'}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         {/if}

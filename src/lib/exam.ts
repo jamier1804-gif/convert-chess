@@ -78,6 +78,28 @@ function shuffled<T>(values: readonly T[], random: () => number): T[] {
 }
 
 /**
+ * Deal exactly these ids, in this order. A missing id is the same shortage
+ * the themed picker reports. A repeated id is dealt once, at its first place.
+ */
+export function dealFixedIds<T extends { id: string }>(pool: readonly T[], ids: readonly string[]): T[] {
+  const byId = new Map(pool.map((row) => [row.id, row]));
+  const out: T[] = [];
+  const seen = new Set<string>();
+  const missing: string[] = [];
+  for (const id of ids) {
+    if (seen.has(id)) continue;
+    const row = byId.get(id);
+    if (!row) missing.push(id);
+    else {
+      seen.add(id);
+      out.push(row);
+    }
+  }
+  if (missing.length) throw new NotEnoughPositionsError(`fixed set is short by ${missing.length}`);
+  return out;
+}
+
+/**
  * Choose an exam's positions: the planned count per skill, preferring
  * positions the player hasn't seen recently (so a retry uses different
  * positions), then shuffled so skills are interleaved (unless `interleave`

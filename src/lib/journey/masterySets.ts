@@ -1,9 +1,13 @@
 // Skills whose Mastery Test is a fixed, user-supplied set of positions
 // (practice_positions rows seeded by scripts/drills/seed-mastery-positions.mjs).
 // For these skills a test is a run of all the positions
-// the player hasn't solved yet, in set order: each one solved counts as
+// the player hasn't solved yet: each one solved counts as
 // perfected at once, a miss (or leaving) keeps it on the list, and the skill
 // is mastered once the whole set is perfected.
+// The rows have no per-position rating (they are stored at one level), so
+// the run stays in the authored set order. See adaptivePractice.ts.
+
+import { beginPractice, takeNext } from '$lib/practice/adaptivePractice';
 
 const ids = (prefix: string, count: number): readonly string[] =>
   Array.from({ length: count }, (_, i) => `mastery-${prefix}-${String(i + 1).padStart(2, '0')}`);
@@ -56,15 +60,6 @@ export function masteryEvidenceMatches(skillId: string, item: { skillId: string;
   return (item.skillId === skillId || item.skillId === legacy[skillId]) && (!set || set.includes(item.positionId));
 }
 
-function shuffled<T>(values: readonly T[], random: () => number): T[] {
-  const out = [...values];
-  for (let i = out.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-
 /**
  * Solved positions a Mastery Test run needs to pass: 4. The
  * level exams' EXAM_PASS_MARK (8) was applied to these runs too, so a short
@@ -80,15 +75,27 @@ export function masteryPassMark(runSize: number): number {
 
 /**
  * The next test's ids: every position not yet solved (passed) in `solvedIds`,
- * in the set's own order, so a test starts where the set does (the earlier
- * lesson's positions). A player can quit at any point; what they solved stays
- * solved and the rest comes back next time. Once every position is solved,
- * the whole set again in random order, as review.
+ * in the set's own order. Nothing is dropped and nothing is repeated to pad
+ * the set. A player can quit at any point; what they solved stays solved and
+ * the rest comes back next time, still in that order. Once every position is
+ * solved, the same full set is dealt again as review (there is no difficulty
+ * signal to reshuffle by).
  */
-export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>, random: () => number = Math.random): string[] {
+export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<string>, _random: () => number = Math.random): string[] {
   const solved = new Set(solvedIds);
   const remaining = set.filter((id) => !solved.has(id));
-  return remaining.length ? remaining : shuffled(set, random);
+  const source = remaining.length ? remaining : [...set];
+  // Flat difficulty: the scheduler keeps the authored order. The live
+  // 2-miss / 3-correct rules have no second bucket to move to.
+  let run = beginPractice(source.map((id) => ({ id, difficulty: 0 })), false);
+  const ids: string[] = [];
+  for (;;) {
+    const taken = takeNext(run);
+    run = taken.run;
+    if (!taken.id) break;
+    ids.push(taken.id);
+  }
+  return ids;
 }
 
 /** How many of the set's positions are solved (passed) in `solvedIds`. */

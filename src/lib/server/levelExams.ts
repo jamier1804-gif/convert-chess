@@ -5,7 +5,7 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { EXAM_PASS_MARK, LEVELS, skillById, type LevelId } from '$lib/levels';
 import { masteryPassMark } from '$lib/journey/masterySets';
-import { NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
+import { dealFixedIds, NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
 import type { PracticeGoal } from '$lib/practice/finish';
 import type { PracticeThemeId } from '$lib/practice/themes';
 import { approvedCount, approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
@@ -195,7 +195,10 @@ export async function startSession(
     recentlySeen(owner, recentSessions),
   ]);
   const pool = pools.flat();
-  const picked = pickExamPositions(pool, plan, seen, Math.random, interleave);
+  // A Mastery Test passes its set in order. Themed sessions still shuffle.
+  const picked = fixedPool
+    ? dealFixedIds(pool, fixedPool).map((position) => ({ ...position, skillId: plan[0]?.skillId ?? '' }))
+    : pickExamPositions(pool, plan, seen, Math.random, interleave);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,

@@ -28,7 +28,8 @@
   import { skillById } from '$lib/levels';
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
-  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import { courseBackHref } from '$lib/courses/gameSet';
+  import { noteResult, practiceFromEntries, puzzleLineDifficulty, remainingCount, takeNext, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
   import { premiumNow } from '$lib/arcadeSession';
   import { opponentThinkMs } from '$lib/opponentPause';
   import { showFeaturePaywall } from '$lib/stores/paywall';
@@ -50,7 +51,7 @@
   let courseName = '';
   let courseBack = '/';
   let all: Puzzle[] = [];
-  let queue: Puzzle[] = [];
+  let puzzlePractice: PracticeRun | null = null;
   let current: Puzzle | null = null;
   let solvedIds = new Set<string>();
   let phase: 'loading' | 'locked' | 'missing' | 'asking' | 'replying' | 'right' | 'wrong' | 'done' = 'loading';
@@ -91,8 +92,12 @@
   }
 
   function next() {
-    if (!queue.length) { phase = 'done'; promptSaveCourseProgress(solvedCount, 'puzzles'); return; }
-    show(queue.shift()!);
+    if (!puzzlePractice) { phase = 'done'; promptSaveCourseProgress(solvedCount, 'puzzles'); return; }
+    const taken = takeNext(puzzlePractice);
+    puzzlePractice = taken.run;
+    const puzzle = taken.id ? all.find((row) => row.id === taken.id) ?? null : null;
+    if (!puzzle) { phase = 'done'; promptSaveCourseProgress(solvedCount, 'puzzles'); return; }
+    show(puzzle);
   }
 
   function onUserMove(orig: string, dest: string) {
@@ -127,19 +132,19 @@
       playVerdictSound(true);
       isSuccess = true;
       solvedIds = new Set([...solvedIds, puzzle.id]);
+      if (puzzlePractice) puzzlePractice = noteResult(puzzlePractice, puzzle.id, true);
       if (courseId) recordCourseGameSolve('puzzles', courseId, puzzle.id);
       track('course_puzzle', { course: courseId, id: puzzle.id, solved: true });
       phase = 'right';
     } else {
-      // Put the position back and show the move that was needed.
+      // The position comes back after the ones not yet shown. No answer arrow.
       game.undo();
       engine.loadFen(game.fen());
       engine.syncBoard();
-      const answer = now.answers[0];
-      engine.setAutoArrowsAndSquares([{ orig: answer.slice(0, 2), dest: answer.slice(2, 4), brush: 'g' }], []);
+      engine.setAutoArrowsAndSquares([], []);
       playVerdictSound(false);
       isFailed = true;
-      queue = [...queue, puzzle];
+      if (puzzlePractice) puzzlePractice = noteResult(puzzlePractice, puzzle.id, false);
       track('course_puzzle', { course: courseId, id: puzzle.id, solved: false, step });
       phase = 'wrong';
     }
@@ -165,7 +170,8 @@
     } catch { all = []; }
     if (all.length < MIN_COURSE_POSITIONS) { phase = 'missing'; return; }
     solvedIds = courseGameSolvedIds('puzzles', courseId);
-    queue = unsolvedQueue(all, solvedIds);
+    const unsolved = all.filter((puzzle) => !solvedIds.has(puzzle.id));
+    puzzlePractice = unsolved.length ? practiceFromEntries(unsolved, puzzleLineDifficulty, true) : null;
     next();
   });
 
@@ -227,10 +233,10 @@
         </div>
         {#if phase === 'right'}
           <div class="verdict good"><strong>Puzzle solved.</strong><span>{current.steps.length === 1 ? 'You found the move.' : `You found all ${current.steps.length} moves.`}</span></div>
-          <button class="primary" on:click={next}>{queue.length ? 'Next puzzle' : 'Finish'}</button>
+          <button class="primary" on:click={next}>{puzzlePractice && remainingCount(puzzlePractice) ? 'Next puzzle' : 'Finish'}</button>
         {:else if phase === 'wrong'}
-          <div class="verdict bad"><strong>Not that one.</strong><span>{current.steps[step].why}</span></div>
-          <button class="primary" on:click={next}>Next puzzle</button>
+          <div class="verdict bad"><strong>{WRONG_MOVE_ENCOURAGEMENT}</strong></div>
+          <button class="primary" on:click={next}>{puzzlePractice && remainingCount(puzzlePractice) ? 'Next puzzle' : 'Finish'}</button>
         {/if}
       {/if}
     </div>

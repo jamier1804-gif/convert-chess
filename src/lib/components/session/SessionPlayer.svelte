@@ -17,6 +17,7 @@
   import { authedFetch } from '$lib/authedFetch';
   import { pieceSet, boardTheme, coachTone } from '$lib/stores/progress';
   import { wrongLine } from '$lib/voice';
+  import { WRONG_MOVE_ENCOURAGEMENT } from '$lib/practice/adaptivePractice';
   import masteryReactions from '$lib/data/masteryReactions.json';
   import { currentUser } from '$lib/stores/auth';
   import { AbortedError, fetchWithReconnect } from '$lib/practice/retry';
@@ -533,7 +534,8 @@
           ratingAdvanceTimer = null;
           if (phase === 'graded') nextPosition();
         }, reply.score?.complete || format === 'judge' ? RATING_FINISH_MS : reply.result.passed ? RATING_ADVANCE_MS : RATING_MISS_ADVANCE_MS);
-      } else {
+      } else if (!mastery) {
+        // Mastery practice does not load a generated review of why the move failed.
         void loadReview(index, moves);
       }
       return;
@@ -885,7 +887,9 @@
     {:else if phase === 'graded' && lastResult && !ratingTest}
       <div class="message" class:failed={!lastResult.passed} class:soft={hideBlunderBadge} class:success={lastResult.passed} role="status">
         {#if themeMode !== 'never' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
-        {#if lastResult.reason === 'judged' || lastResult.reason === 'misjudged'}
+        {#if mastery && !lastResult.passed}
+          <h1>{WRONG_MOVE_ENCOURAGEMENT}</h1>
+        {:else if lastResult.reason === 'judged' || lastResult.reason === 'misjudged'}
           <h1>{#if lastResult.passed}{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}Correct — {lastResult.safe ? 'it’s safe' : 'it’s a blunder'}{:else}Not quite — {lastResult.safe ? 'it was safe' : 'it was a blunder'}{/if}</h1>
           <p><strong>{current?.candidate?.san}</strong> {lastResult.safe ? `keeps the ${stakes}.` : `throws away the ${stakes}.`}</p>
           {#if !lastResult.safe && !lastResult.passed && lastResult.alternatives?.length}<p>Kept it: <strong>{lastResult.alternatives.join(', ')}</strong>.</p>{/if}
