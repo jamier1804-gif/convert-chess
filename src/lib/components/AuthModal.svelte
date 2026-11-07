@@ -53,7 +53,7 @@
     if ($authPromptReason === 'rating-save') return 'Save your endgame Elo and watch it climb';
     if ($authPromptReason === 'rating-retest') return 'Unlock your second Elo test';
     if ($authPromptReason === 'daily-streak') return 'That streak is cooking. Save it.';
-    if ($authPromptReason === 'lesson-save') return 'Lowkey cooked that. Save your progress';
+    if ($authPromptReason === 'lesson-save') return 'Nice work. Save your progress';
     if ($authPromptReason === 'level-cleared') return 'Level cleared. Lock in the W.';
     if ($authPromptReason === 'mastery-save') return 'Save your mastery';
     if ($authPromptReason === 'welcome-back') return 'Welcome back. Save your progress';

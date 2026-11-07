@@ -9,9 +9,17 @@
   import { Chess } from 'chess.js';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
+  // Leaving part-way (the logo, a link, the back arrow) shows the result card first.
+  beforeNavigate((nav) => {
+    if (nav.type === 'leave' || !nav.to || quitOpen || !(!!courseId && (phase === 'asking' || phase === 'replying' || phase === 'right' || phase === 'wrong'))) return;
+    nav.cancel();
+    quitOpen = true;
+    promptSaveCourseProgress(solvedCount, 'puzzles');
+  });
   import Board from '$lib/components/Board.svelte';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { boardTheme, pieceSet } from '$lib/stores/progress';

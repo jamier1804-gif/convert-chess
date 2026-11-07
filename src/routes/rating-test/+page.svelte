@@ -187,7 +187,7 @@
 
 <svelte:head>
   <title>Endgame Rating Test — ConvertChess</title>
-  <meta name="description" content="How cooked are your endgames? Ten quick rounds that adapt to you, checked against the tablebase. Find your endgame Elo in about 3 minutes, free." />
+  <meta name="description" content="How strong are your endgames? Ten quick rounds that adapt to you, checked against the tablebase. Find your endgame Elo in about 3 minutes, free." />
 </svelte:head>
 
 <div class="page">
@@ -224,7 +224,7 @@
           </div>
         {:else if phase === 'intro' || phase === 'starting'}
           <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Endgame Rating Test</span>
-          <h1 bind:this={heading} tabindex="-1">How cooked are your endgames?</h1>
+          <h1 bind:this={heading} tabindex="-1">How strong are your endgames?</h1>
           <p class="intro-copy">Find out in 3 minutes, free. {RATING_TEST_SIZE} quick rounds that adapt to you: puzzles, safe-or-blunder calls and short play-outs. No sign-up.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>

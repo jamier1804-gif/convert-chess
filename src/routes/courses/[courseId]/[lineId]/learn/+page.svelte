@@ -129,16 +129,16 @@
   let line: Line | null = null;
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
-  // The funny tone is the default, so the first lesson says once how to switch
-  // to plain English. Seen after a tap, a dismissal or the first move.
+  // Plain wording is the default, so the first lesson offers the funny tone
+  // once. Seen after a tap, a dismissal or the first move.
   const TONE_HINT_KEY = 'cc-tone-hint-seen';
   let toneHintSeen = true; // until storage has been read in the browser
   function markToneHintSeen() {
     toneHintSeen = true;
     try { localStorage.setItem(TONE_HINT_KEY, '1'); } catch { /* storage unavailable */ }
   }
-  function switchToClassic() { coachTone.set('classic'); markToneHintSeen(); track('tone_hint_switched', { courseId, lineId }); }
-  $: showToneHint = !toneHintSeen && $coachTone === 'funny' && stepIndex === 0 && !!coachText;
+  function switchToFunny() { coachTone.set('funny'); markToneHintSeen(); track('tone_hint_switched', { courseId, lineId, to: 'funny' }); }
+  $: showToneHint = !toneHintSeen && $coachTone === 'classic' && stepIndex === 0 && !!coachText;
   $: if (!toneHintSeen && stepIndex > 0) markToneHintSeen();
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
   // Number of plies currently shown on the board. Normally this follows
@@ -1349,10 +1349,10 @@
                 <p><strong><EmojiText text={$coachTone === 'funny' && basicMateCompletion
                   ? (nextSkillLessonHref
                     ? 'BOOM! You just put a king in timeout. One more lesson and this checkmate skill is yours. 💀👑'
-                    : 'BOOM! You’ve learned to put a king in timeout. Now prove it against Maia—or get humbled by a bunch of code. 🤖🔥')
+                    : 'BOOM! You’ve learned to put a king in timeout. Ready to practise it? 🤖🔥')
                   : (nextSkillLessonHref
                     ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.'
-                    : 'Boom! You’ve got the technique down. Ready to prove it against Maia, our human-like AI?')} /></strong></p>
+                    : 'You’ve got the technique down. Ready to practise?')} /></strong></p>
               </div>
             </div>
           </div>
@@ -1383,7 +1383,7 @@
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' }); setAuthReturnPath(withLearnedLesson(masteryHref, courseId, line?.sequenceId ?? lineId)); showSignInModal('lesson-save'); }}>Save &amp; start practice →</button>
                 <a class="btn btn-ghost" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_no_save' })}>Practise without saving</a>
               {:else}
-                <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Start practice mode →</a>
+                <a class="btn btn-primary" href={masteryHref} on:click={() => track('lesson_challenge_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: resultExamId ? 'rating_result' : 'lesson' })}>Start practising →</a>
               {/if}
             </div>
           {/if}
@@ -1429,8 +1429,8 @@
             </div>
             {#if showToneHint}
               <div class="tone-hint" role="note">
-                <span>Prefer plain English?</span>
-                <button type="button" class="tone-hint-switch" on:click={switchToClassic}>Switch to Classic</button>
+                <span>Want a funnier coach?</span>
+                <button type="button" class="tone-hint-switch" on:click={switchToFunny}>Try Funny</button>
                 <button type="button" class="tone-hint-x" aria-label="Dismiss" on:click={markToneHintSeen}>×</button>
               </div>
             {/if}

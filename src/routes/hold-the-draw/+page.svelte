@@ -30,9 +30,17 @@
   import GameResult from '$lib/components/GameResult.svelte';
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
+  // Leaving part-way (the logo, a link, the back arrow) shows the result card first.
+  beforeNavigate((nav) => {
+    if (nav.type === 'leave' || !nav.to || quitOpen || !(!!courseRunId && phase !== 'results')) return;
+    nav.cancel();
+    quitOpen = true;
+    promptSaveCourseProgress(courseSolvedCount, 'hold-the-draw');
+  });
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
   import { currentUser } from '$lib/stores/auth';

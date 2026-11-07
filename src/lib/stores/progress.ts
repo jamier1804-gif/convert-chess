@@ -9,9 +9,10 @@ export type BoardTheme = 'green' | 'brown' | 'blue' | 'pink';
 export const boardTheme = writable<BoardTheme>('brown');
 
 export type CoachTone = 'classic' | 'funny';
-// Keep the current funny coaching as the default; learners can switch back
-// to the original copy from Profile & appearance at any time.
-export const coachTone = writable<CoachTone>('funny');
+// Plain wording is the default everywhere (lessons and every game); the funny
+// voice is opt-in, offered once in the first lesson and always in Profile &
+// appearance. Only an explicit choice is stored, so nobody is on Funny by default.
+export const coachTone = writable<CoachTone>('classic');
 
 // Which arrows the lesson board draws: all of them, only the teaching ones
 // (without the green arrow that points at the move to play), or none.
@@ -41,9 +42,13 @@ export const memberSince = writable<string | null>(null);
 
 // 2. Browser Logic (Load/Save)
 if (browser) {
-  const storedCoachTone = localStorage.getItem('coachTone');
-  if (storedCoachTone === 'classic' || storedCoachTone === 'funny') coachTone.set(storedCoachTone);
-  coachTone.subscribe((value) => localStorage.setItem('coachTone', value));
+  // v2: the old 'coachTone' key was written for everyone while Funny was the default.
+  if (localStorage.getItem('cc-coach-tone-v2') === 'funny') coachTone.set('funny');
+  let toneInitialised = false;
+  coachTone.subscribe((value) => {
+    if (!toneInitialised) { toneInitialised = true; return; }
+    localStorage.setItem('cc-coach-tone-v2', value);
+  });
 
   // --- LESSON ARROWS ---
   const storedArrowMode = localStorage.getItem('arrowMode');

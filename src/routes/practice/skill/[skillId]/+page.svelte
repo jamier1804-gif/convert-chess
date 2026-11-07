@@ -2,6 +2,7 @@
   import { onMount, tick } from 'svelte';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
+  import { beforeNavigate } from '$app/navigation';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
   import '$lib/styles/course-chrome.css';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -153,6 +154,13 @@
     await finishRun();
   }
 
+  // Leaving part-way (the logo, a link, the back arrow) shows the result card first.
+  beforeNavigate((nav) => {
+    if (nav.type === 'leave' || !nav.to || phase !== 'playing') return;
+    nav.cancel();
+    void quit();
+  });
+
   /** Quit part-way: the result card shows what was solved so far. */
   async function quit() {
     if (phase !== 'playing') return;
@@ -270,6 +278,7 @@
             <a class="primary link" href={journeyHref}>Continue journey</a>
           {/if}
           <a class="text-link" href={lessonHref}>Back to the lesson</a>
+          <a class="text-link" href="/" data-sveltekit-reload>Home</a>
         {/if}
       </section>
     </main>

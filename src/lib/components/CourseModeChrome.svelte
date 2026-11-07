@@ -55,7 +55,12 @@
 </script>
 
 <div class="cmc-head">
-  <a class="cmc-back" href={backHref} data-sveltekit-reload aria-label="Back to the course">←</a>
+  {#if quit}
+    <!-- Leaving part-way shows the result card first (the page decides). -->
+    <button type="button" class="cmc-back" on:click={() => dispatch('quit')} aria-label="Back to the course">←</button>
+  {:else}
+    <a class="cmc-back" href={backHref} data-sveltekit-reload aria-label="Back to the course">←</a>
+  {/if}
   <div class="cmc-bar" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow={solved}><i style={`width:${percent}%`}></i></div>
   {#if quit}<button type="button" class="cmc-quit" on:click={() => dispatch('quit')}>Quit</button>{/if}
 </div>
@@ -91,7 +96,7 @@
   .cmc-head, .cmc-controls { display: none; }
   @media (max-width: 640px) {
     .cmc-head { position: fixed; z-index: 40; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; height: 40px; box-sizing: border-box; padding: 0 14px; max-width: 480px; margin: 0 auto; background: #0a0a09; }
-    .cmc-back { display: grid; place-items: center; width: 28px; height: 28px; color: #f0ede6; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
+    .cmc-back { border: 0; background: none; cursor: pointer; font: inherit; display: grid; place-items: center; width: 28px; height: 28px; color: #f0ede6; font-size: 1.35rem; font-weight: 800; text-decoration: none; }
     .cmc-bar { flex: 1; min-width: 0; height: 12px; border-radius: 999px; background: #34332f; overflow: hidden; }
     .cmc-quit { flex: none; padding: 4px 10px; border: 1px solid #3a3833; border-radius: 999px; background: none; color: #bdb9b0; font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
     .cmc-bar i { display: block; height: 100%; border-radius: 999px; background: #44cc44; transition: width .3s; }

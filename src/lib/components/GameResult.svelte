@@ -28,7 +28,7 @@
   export let showSaveLink = true;
   let reactionIndex = 0;
   $: reactions = ladder?.cleared
-    ? ['Bro came prepared. 🔥', 'That level just got cooked. 🔥', 'Endgame understood the assignment. ✅']
+    ? ['Bro came prepared. 🔥', 'That level is cleared. 🔥', 'Endgame understood the assignment. ✅']
     : ladder && ladder.correct === 0
       ? ['Warm-up complete. Run it back. 💀', 'The comeback starts here. 🎯', 'Next run is personal. 💀']
       : ['Nice work. The next run is waiting. 🔥', 'The endgame has been warned. 👀', 'Bro is getting there. 🎯'];
