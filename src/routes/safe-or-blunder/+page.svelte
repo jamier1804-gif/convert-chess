@@ -29,7 +29,8 @@
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
   import { courseBackHref } from '$lib/courses/gameSet';
-  import { noteResult, practiceFromEntries, remainingCount, takeNext, unorderedDifficulty, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { noteResult, practiceFromEntries, remainingCount, takeNext, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { safeOrBlunderDifficulty } from '$lib/practice/practiceDifficulty';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { sobLevelBand } from '$lib/arcade/sobScoring';
   import GameResult from '$lib/components/GameResult.svelte';
@@ -105,9 +106,9 @@
   // A course run (?course=<skill id>) plays only that course's drills
   // (static/pools/course-sob-pool.json) and stays out of the leaderboard and ladder.
   let courseRunId: string | null = null;
-  // A course run plays the course's whole set. There is no within-theme
-  // rating, so the pool order is kept. A miss waits behind drills not yet
-  // shown. Each solve is saved as it happens.
+  // A course run plays the course's whole set: every drill not yet solved. A
+  // missed drill is queued again after the ones not yet shown, so it comes
+  // round until solved. Each solve is saved as it happens.
   let courseRows: (SobRow & { theme?: string })[] = [];
   let coursePractice: PracticeRun | null = null;
   let courseTotal = 0;
@@ -435,7 +436,7 @@
         courseComplete = false;
         courseRows = scoped;
         const unsolved = scoped.filter((row) => !courseSolvedIds.has(String(row.id)));
-        coursePractice = unsolved.length ? practiceFromEntries(unsolved, unorderedDifficulty, true) : null;
+        coursePractice = unsolved.length ? practiceFromEntries(unsolved, safeOrBlunderDifficulty, true) : null;
         const first = coursePractice ? takeNext(coursePractice) : { run: coursePractice, id: null };
         coursePractice = first.run;
         const row = first.id ? courseRows.find((item) => String(item.id) === first.id) ?? null : null;
@@ -822,7 +823,7 @@
 
   function logRun(outcome: RunOutcome) {
     if (!drill) return;
-    // A missed drill waits behind the ones not shown yet.
+    // A missed drill goes back behind the drills not yet shown.
     if (courseRunId && coursePractice) coursePractice = noteResult(coursePractice, String(drill.id), outcome === 'correct');
     runLog = [...runLog, {
       san: drill.proposed_move_san,
@@ -1449,11 +1450,9 @@
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" width="18" height="18"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 <span class="sr-only">Incorrect. </span>
-                <span>{courseRunId ? WRONG_MOVE_ENCOURAGEMENT : timedOutQuestion ? "Time's up!" : !drill.is_safe ? (PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? (autoFailedRefutation ? 'Refutation missed' : 'You missed the threat.')) : 'Not quite.'}</span>
+                <span>{timedOutQuestion ? "Time's up!" : !drill.is_safe ? (PATTERN_MISSED_MESSAGE[drill.pattern_tag] ?? (autoFailedRefutation ? 'Refutation missed' : 'You missed the threat.')) : 'Not quite.'}</span>
               </div>
-              {#if courseRunId}
-                <!-- Course practice: no explanation of the miss. -->
-              {:else if timedOutQuestion}
+              {#if timedOutQuestion}
                 <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
               {:else if !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
                 <p class="result-explanation"><EmojiText text={judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead} /></p>
@@ -1461,7 +1460,7 @@
             </div>
           {/if}
           <!-- Sequence navigation + play-through (blunder drills only) -->
-          {#if drill && !drill.is_safe && sequenceMoves.length > 0 && !(courseRunId && !wasCorrect)}
+          {#if drill && !drill.is_safe && sequenceMoves.length > 0}
             <div class="seq-controls">
               <div class="seq-nav">
                 <button class="seq-btn" aria-label="Previous move" on:click={stepBackward} disabled={sequenceStep <= 0 || playingThrough || sequencePreparing}>

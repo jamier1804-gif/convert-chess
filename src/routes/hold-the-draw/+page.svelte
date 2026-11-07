@@ -65,7 +65,7 @@
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
   import { courseBackHref } from '$lib/courses/gameSet';
-  import { holdDrawDifficulty, noteResult, practiceFromEntries, remainingCount, takeNext, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { holdDrawDifficulty, noteResult, practiceFromEntries, remainingCount, takeNext, type PracticeRun } from '$lib/practice/adaptivePractice';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -1080,9 +1080,6 @@
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if courseRunId && roundOutcome === 'cracked'}
-            <p class="ci-slip">{WRONG_MOVE_ENCOURAGEMENT}</p>
-          {:else}
           {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
             <p class="ci-slip"><EmojiText text={maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
           {/if}
@@ -1096,9 +1093,8 @@
           {:else if roundOutcome === 'moveCap'}
             <p class="ci-slip">Survived all {currentMoveCap} moves without cracking.</p>
           {/if}
-          {/if}
 
-          {#if analysisMode && !(courseRunId && roundOutcome === 'cracked')}
+          {#if analysisMode}
             <div class="ci-seq-controls">
               <div class="ci-seq-nav">
                 <button class="ci-seq-btn" on:click={analysisStepBackward} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>

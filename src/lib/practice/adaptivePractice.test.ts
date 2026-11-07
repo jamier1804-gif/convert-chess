@@ -5,10 +5,11 @@ import {
   MISSES_FOR_EASIER,
   OPENING_EASIEST,
   PRACTICE_MODES,
-  WRONG_MOVE_ENCOURAGEMENT,
   beginPractice,
+  consume,
   holdDrawDifficulty,
   noteResult,
+  orderAfterResults,
   playThrough,
   practiceFromEntries,
   puzzleLineDifficulty,
@@ -209,17 +210,17 @@ describe('the five modes use only their real signal', () => {
     expect(served.slice(0, 2)).toEqual(['short', 'long']);
   });
 
-  it('Mastery, Convert It, and Safe or Blunder keep the set order because they have no within-concept signal', () => {
+  it('unknown Mastery, Convert It, and Safe or Blunder ids stay in order instead of a fabricated rank', () => {
     for (const id of ['mastery', 'convert-it', 'safe-or-blunder'] as const) {
       const mode = PRACTICE_MODES.find((entry) => entry.id === id)!;
-      expect(mode.signal).toBeNull();
+      expect(mode.signal).toBeTruthy();
       const rows = [
-        { id: 'first', startCp: 100, difficulty: 2000, level: 1600 },
-        { id: 'second', startCp: 99900, difficulty: 1000, level: 1000 },
-        { id: 'third', startCp: 50, difficulty: 1500, level: 1400 },
+        { id: 'not-a-real-position-1', startCp: 100, difficulty: 2000, level: 1600 },
+        { id: 'not-a-real-position-2', startCp: 99900, difficulty: 1000, level: 1000 },
+        { id: 'not-a-real-position-3', startCp: 50, difficulty: 1500, level: 1400 },
       ];
       const served = drain(rows.map((row) => item(row.id, mode.difficulty(row))), mode.retryMisses, () => true);
-      expect(served, id).toEqual(['first', 'second', 'third']);
+      expect(served, id).toEqual(rows.map((row) => row.id));
     }
   });
 
@@ -241,34 +242,64 @@ describe('the five modes use only their real signal', () => {
   });
 });
 
-describe('no generated hints on these practice paths', () => {
-  const sources = [
-    'src/routes/puzzles/+page.svelte',
-    'src/routes/convert-it/+page.svelte',
-    'src/routes/hold-the-draw/+page.svelte',
-    'src/routes/safe-or-blunder/+page.svelte',
-    'src/lib/components/session/SessionPlayer.svelte',
-    'src/routes/rating-test/+page.svelte',
-  ];
-
-  it('uses the generic miss line and does not ask a model for a hint', () => {
-    expect(WRONG_MOVE_ENCOURAGEMENT).toBe('Not quite. Keep going.');
-    for (const path of sources) {
-      const source = readFileSync(path, 'utf8');
-      expect(source, path).not.toMatch(/anthropic|generateHint|openai/i);
+describe('existing hint and explanation surfaces stay', () => {
+  it('does not add a model call, and puts the previous text back', () => {
+    const puzzles = readFileSync('src/routes/puzzles/+page.svelte', 'utf8');
+    const convert = readFileSync('src/routes/convert-it/+page.svelte', 'utf8');
+    const hold = readFileSync('src/routes/hold-the-draw/+page.svelte', 'utf8');
+    const sob = readFileSync('src/routes/safe-or-blunder/+page.svelte', 'utf8');
+    const session = readFileSync('src/lib/components/session/SessionPlayer.svelte', 'utf8');
+    for (const source of [puzzles, convert, hold, sob, session]) {
+      expect(source).not.toMatch(/anthropic|generateHint|openai/i);
+      expect(source).not.toContain('WRONG_MOVE_ENCOURAGEMENT');
     }
-  });
-
-  it('course puzzles do not render the line that says why the move was wrong', () => {
-    const source = readFileSync('src/routes/puzzles/+page.svelte', 'utf8');
-    expect(source).toContain('WRONG_MOVE_ENCOURAGEMENT');
-    expect(source).not.toContain('steps[step].why');
-    expect(source).not.toContain('.why}');
+    expect(puzzles).toContain('current.steps[step].why');
+    expect(puzzles).toContain('orig: answer.slice(0, 2)');
+    expect(convert).toContain('class="ci-hint"');
+    expect(convert).toContain('useHint');
+    expect(hold).toContain('Held instead:');
+    expect(sob).toContain('PATTERN_MISSED_MESSAGE[drill.pattern_tag]');
+    expect(sob).toContain('sequenceMoves.length > 0');
+    expect(session).toContain('void loadReview(index, moves)');
+    expect(session).toContain('The only move was');
   });
 
   it('the rating test is not wired to this scheduler', () => {
     for (const path of ['src/lib/server/ratingStart.ts', 'src/lib/journey/rating.ts', 'src/routes/rating-test/+page.svelte']) {
       expect(readFileSync(path, 'utf8'), path).not.toContain('adaptivePractice');
     }
+  });
+});
+
+describe('mastery tail follows the same streaks', () => {
+  const items = [
+    ...['e1', 'e2', 'e3', 'e4', 'e5'].map((id) => ({ id, difficulty: 0 })),
+    ...['h1', 'h2', 'h3'].map((id) => ({ id, difficulty: 1 })),
+  ];
+
+  it('starts at the easiest band and steps up after three corrects, keeping every id', () => {
+    const order = orderAfterResults(items, [], false);
+    expect(order.slice(0, 3)).toEqual(['e1', 'e2', 'e3']);
+    const after = orderAfterResults(items, [
+      { id: 'e1', correct: true },
+      { id: 'e2', correct: true },
+      { id: 'e3', correct: true },
+    ], false);
+    expect(after[0]).toBe('h1');
+    expect(new Set(after)).toEqual(new Set(['e4', 'e5', 'h1', 'h2', 'h3']));
+  });
+
+  it('two misses on the harder band bring an easier unseen id next, without repeating the miss', () => {
+    const after = orderAfterResults(items, [
+      { id: 'e1', correct: true },
+      { id: 'e2', correct: true },
+      { id: 'e3', correct: true },
+      { id: 'h1', correct: false },
+      { id: 'h2', correct: false },
+    ], false);
+    expect(after[0]).toBe('e4');
+    expect(after).not.toContain('h1');
+    expect(after).not.toContain('h2');
+    expect(consume(beginPractice(items, false), 'e1').served).toBe(1);
   });
 });

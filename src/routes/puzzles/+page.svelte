@@ -29,7 +29,7 @@
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
   import { courseBackHref } from '$lib/courses/gameSet';
-  import { noteResult, practiceFromEntries, puzzleLineDifficulty, remainingCount, takeNext, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { noteResult, practiceFromEntries, puzzleLineDifficulty, remainingCount, takeNext, type PracticeRun } from '$lib/practice/adaptivePractice';
   import { premiumNow } from '$lib/arcadeSession';
   import { opponentThinkMs } from '$lib/opponentPause';
   import { showFeaturePaywall } from '$lib/stores/paywall';
@@ -137,11 +137,12 @@
       track('course_puzzle', { course: courseId, id: puzzle.id, solved: true });
       phase = 'right';
     } else {
-      // The position comes back after the ones not yet shown. No answer arrow.
+      // Put the position back and show the move that was needed.
       game.undo();
       engine.loadFen(game.fen());
       engine.syncBoard();
-      engine.setAutoArrowsAndSquares([], []);
+      const answer = now.answers[0];
+      engine.setAutoArrowsAndSquares([{ orig: answer.slice(0, 2), dest: answer.slice(2, 4), brush: 'g' }], []);
       playVerdictSound(false);
       isFailed = true;
       if (puzzlePractice) puzzlePractice = noteResult(puzzlePractice, puzzle.id, false);
@@ -235,8 +236,8 @@
           <div class="verdict good"><strong>Puzzle solved.</strong><span>{current.steps.length === 1 ? 'You found the move.' : `You found all ${current.steps.length} moves.`}</span></div>
           <button class="primary" on:click={next}>{puzzlePractice && remainingCount(puzzlePractice) ? 'Next puzzle' : 'Finish'}</button>
         {:else if phase === 'wrong'}
-          <div class="verdict bad"><strong>{WRONG_MOVE_ENCOURAGEMENT}</strong></div>
-          <button class="primary" on:click={next}>{puzzlePractice && remainingCount(puzzlePractice) ? 'Next puzzle' : 'Finish'}</button>
+          <div class="verdict bad"><strong>Not that one.</strong><span>{current.steps[step].why}</span></div>
+          <button class="primary" on:click={next}>Next puzzle</button>
         {/if}
       {/if}
     </div>

@@ -17,17 +17,14 @@
 // - Puzzles: how many moves the player has to find (`steps.length`). This is
 //   the length of the checked line, not a rating and not an eval. A short
 //   line can still be a hard move; it is only "less to do".
-// - Convert It, Safe or Blunder, Mastery Test: no within-concept rating,
-//   solve rate, or engine metric that is safe to treat as difficulty.
-//   Convert It's `startCp` varies, but that is eval magnitude, so it is
-//   ignored. Safe or Blunder's `difficulty` is the course tier plus 100,
-//   the same for every drill in the theme. Mastery rows are stored at
-//   level 1600 with no per-position rating. Those modes keep their existing
-//   order (authored set order, or the pool's file order). Streak rules then
-//   have no easier or harder bucket to move to, so they do not reorder.
+// - Convert It, Safe or Blunder, and Mastery: offline Stockfish scores in
+//   practice-difficulty-index.json (see difficultyScore.ts). No local Syzygy
+//   tables are installed, so those scores are not DTZ and not tablebase DTM.
+//   A position with no stored score shares one unscored bucket and keeps its
+//   incoming order. That bucket is not a measured rank.
 //
-// There is no stored solve-rate by position anywhere in the repo, and this
-// does not query a database to invent one.
+// No per-position solve history is stored here, and none is invented. A
+// later blend could use solve rates once enough exist.
 //
 // Play:
 // - The first three serves are the easiest available (the whole set, when
@@ -50,12 +47,11 @@
 //   first. Solved ids stay solved. Streaks are not stored: a reload does
 //   not repeat a solve or skip an unsolved position.
 
+import { convertItDifficulty, masteryDifficulty, safeOrBlunderDifficulty } from './practiceDifficulty';
+
 export const OPENING_EASIEST = 3;
 export const MISSES_FOR_EASIER = 2;
 export const CORRECTS_FOR_STEP = 3;
-
-/** Wrong-move line for these practice paths. It never says why the move failed. */
-export const WRONG_MOVE_ENCOURAGEMENT = 'Not quite. Keep going.';
 
 export interface PracticeItem {
   id: string;
@@ -111,15 +107,15 @@ export function unorderedDifficulty(): number {
 export const PRACTICE_MODES: readonly PracticeMode[] = [
   {
     id: 'mastery',
-    signal: null,
+    signal: 'offline Stockfish band inside the theme (not DTZ, not tablebase DTM)',
     retryMisses: false,
-    difficulty: unorderedDifficulty,
+    difficulty: (item) => masteryDifficulty(String(item.id ?? '')),
   },
   {
     id: 'convert-it',
-    signal: null,
+    signal: 'offline Stockfish band inside the theme (not DTZ, not tablebase DTM)',
     retryMisses: true,
-    difficulty: unorderedDifficulty,
+    difficulty: (item) => convertItDifficulty({ id: String(item.id ?? '') }),
   },
   {
     id: 'hold-the-draw',
@@ -129,9 +125,9 @@ export const PRACTICE_MODES: readonly PracticeMode[] = [
   },
   {
     id: 'safe-or-blunder',
-    signal: null,
+    signal: 'offline Stockfish swing and candidate gap (not a solve rate)',
     retryMisses: true,
-    difficulty: unorderedDifficulty,
+    difficulty: (item) => safeOrBlunderDifficulty({ id: String(item.id ?? '') }),
   },
   {
     id: 'puzzles',
@@ -254,6 +250,52 @@ export function takeNext(run: PracticeRun): { run: PracticeRun; id: string | nul
  * Record the serve from `takeNext`. A miss is queued behind every unseen
  * position when this run requeues misses. It is not placed next.
  */
+/** Remove `id` from the unseen buckets or the retry list and count it as served. */
+export function consume(run: PracticeRun, id: string): PracticeRun {
+  const next = clone(run);
+  let removed = false;
+  for (const bucket of next.buckets) {
+    const at = bucket.indexOf(id);
+    if (at >= 0) {
+      bucket.splice(at, 1);
+      removed = true;
+      break;
+    }
+  }
+  if (!removed) {
+    const at = next.retry.indexOf(id);
+    if (at >= 0) next.retry.splice(at, 1);
+  }
+  next.served += 1;
+  return next;
+}
+
+/** The ids still to serve, in the order `takeNext` would emit with no further results. */
+export function plannedIds(run: PracticeRun): string[] {
+  const ids: string[] = [];
+  let cursor = run;
+  for (;;) {
+    const taken = takeNext(cursor);
+    cursor = taken.run;
+    if (!taken.id) return ids;
+    ids.push(taken.id);
+  }
+}
+
+/** Replay results, then list what is left in adaptive order. */
+export function orderAfterResults(
+  items: readonly { id: string; difficulty: number }[],
+  results: readonly { id: string; correct: boolean }[],
+  retryMisses: boolean,
+): string[] {
+  let run = beginPractice(items, retryMisses);
+  for (const result of results) {
+    run = consume(run, result.id);
+    run = noteResult(run, result.id, result.correct);
+  }
+  return plannedIds(run);
+}
+
 export function noteResult(run: PracticeRun, id: string, correct: boolean): PracticeRun {
   const next = clone(run);
   if (correct) {

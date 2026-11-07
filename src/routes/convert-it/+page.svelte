@@ -54,7 +54,8 @@
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
   import { courseBackHref } from '$lib/courses/gameSet';
-  import { noteResult, practiceFromEntries, remainingCount, takeNext, unorderedDifficulty, WRONG_MOVE_ENCOURAGEMENT, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { noteResult, practiceFromEntries, remainingCount, takeNext, type PracticeRun } from '$lib/practice/adaptivePractice';
+  import { convertItDifficulty } from '$lib/practice/practiceDifficulty';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import { goto } from '$app/navigation';
   import {
@@ -312,8 +313,7 @@
   let hintPending = false;
 
   async function useHint() {
-    // Course practice does not ask the engine for a hint.
-    if (courseRunId || hintUsedThisRound || hintPending || phase !== 'playing' || boardLocked || !roundReady || !stockfish) return;
+    if (hintUsedThisRound || hintPending || phase !== 'playing' || boardLocked || !roundReady || !stockfish) return;
     hintPending = true;
     const fen = engine.getFen();
     try {
@@ -512,9 +512,8 @@
     if (courseRun) {
       const already = courseGameSolvedIds('convert-it', courseRun);
       courseSolvedIds = new Set(scoped.filter((entry) => already.has(entry.id)).map((entry) => entry.id));
-      // No within-theme rating. File order, whole unsolved set, no padding.
       courseEntries = scoped.filter((entry) => !courseSolvedIds.has(entry.id));
-      coursePractice = practiceFromEntries(courseEntries, unorderedDifficulty, true);
+      coursePractice = practiceFromEntries(courseEntries, convertItDifficulty, true);
       courseTotal = scoped.length;
       courseBack = courseBackHref(new URLSearchParams(location.search));
     } else {
@@ -1521,7 +1520,7 @@
             </div>
             {#if boardLocked}
               <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking($coachTone, 'defending')}</div>
-            {:else if !hintUsedThisRound && !courseRunId}
+            {:else if !hintUsedThisRound}
               <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
             {/if}
           </div>
@@ -1529,9 +1528,7 @@
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if courseRunId && roundOutcome !== 'converted'}
-            <p class="ci-slip">{WRONG_MOVE_ENCOURAGEMENT}</p>
-          {:else if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
+          {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
             <p class="ci-slip"><EmojiText text={maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
           {:else if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
             <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
@@ -1543,7 +1540,7 @@
               {#if feel.combo >= 2}<span class="ci-reward-streak">{feel.combo} in a row</span>{/if}
             </div>
           {/if}
-          {#if analysisMode && !(courseRunId && roundOutcome !== 'converted')}
+          {#if analysisMode}
             <div class="ci-seq-controls">
               <div class="ci-seq-nav">
                 <button class="ci-seq-btn" on:click={analysisStepBackward} disabled={analysisIndex <= 0} aria-label="Previous move">‹</button>

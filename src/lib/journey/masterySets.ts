@@ -7,7 +7,8 @@
 // The rows have no per-position rating (they are stored at one level), so
 // the run stays in the authored set order. See adaptivePractice.ts.
 
-import { beginPractice, takeNext } from '$lib/practice/adaptivePractice';
+import { orderAfterResults } from '$lib/practice/adaptivePractice';
+import { masteryDifficulty } from '$lib/practice/practiceDifficulty';
 
 const ids = (prefix: string, count: number): readonly string[] =>
   Array.from({ length: count }, (_, i) => `mastery-${prefix}-${String(i + 1).padStart(2, '0')}`);
@@ -85,17 +86,9 @@ export function nextMasteryRun(set: readonly string[], solvedIds: Iterable<strin
   const solved = new Set(solvedIds);
   const remaining = set.filter((id) => !solved.has(id));
   const source = remaining.length ? remaining : [...set];
-  // Flat difficulty: the scheduler keeps the authored order. The live
-  // 2-miss / 3-correct rules have no second bucket to move to.
-  let run = beginPractice(source.map((id) => ({ id, difficulty: 0 })), false);
-  const ids: string[] = [];
-  for (;;) {
-    const taken = takeNext(run);
-    run = taken.run;
-    if (!taken.id) break;
-    ids.push(taken.id);
-  }
-  return ids;
+  // Easiest measured band first. Unscored ids share one bucket and stay
+  // in the authored order. The in-run step happens as each result is saved.
+  return orderAfterResults(source.map((id) => ({ id, difficulty: masteryDifficulty(id) })), [], false);
 }
 
 /** How many of the set's positions are solved (passed) in `solvedIds`. */
