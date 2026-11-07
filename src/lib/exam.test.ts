@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  dealFixedIds,
   NotEnoughPositionsError,
   pickExamPositions,
   levelForRating,
@@ -88,6 +89,22 @@ describe('pickExamPositions', () => {
 
   it('refuses when a theme has too few approved positions', () => {
     expect(() => pickExamPositions(pool.slice(0, 12), plan, new Set())).toThrow(NotEnoughPositionsError);
+  });
+});
+
+describe('dealFixedIds', () => {
+  const pool = [
+    { id: 'b', theme: 'lucena' as const },
+    { id: 'a', theme: 'lucena' as const },
+    { id: 'c', theme: 'lucena' as const },
+  ];
+
+  it('deals the requested ids in that order and does not pad or repeat', () => {
+    expect(dealFixedIds(pool, ['c', 'a', 'c']).map((row) => row.id)).toEqual(['c', 'a']);
+  });
+
+  it('reports a shortage instead of inventing the missing id', () => {
+    expect(() => dealFixedIds(pool, ['a', 'missing'])).toThrow(NotEnoughPositionsError);
   });
 });
 

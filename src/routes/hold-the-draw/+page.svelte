@@ -64,7 +64,8 @@
   import { skillById } from '$lib/levels';
   import { isFreeSkill } from '$lib/courses/entitlements';
   import { courseGameSolvedIds, recordCourseGameSolve } from '$lib/courses/gameProgress';
-  import { courseBackHref, unsolvedQueue } from '$lib/courses/gameSet';
+  import { courseBackHref } from '$lib/courses/gameSet';
+  import { holdDrawDifficulty, noteResult, practiceFromEntries, remainingCount, takeNext, type PracticeRun } from '$lib/practice/adaptivePractice';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
@@ -130,7 +131,8 @@
   // A course run plays the course's whole set: every position not yet held.
   // A position stays queued until it is held, so a crack comes round again.
   // Each hold is saved as it happens.
-  let courseQueue: HoldPoolEntry[] = [];
+  let courseEntries: HoldPoolEntry[] = [];
+  let coursePractice: PracticeRun | null = null;
   let courseTotal = 0;
   let courseSolvedIds = new Set<string>();
   let courseBack = '/';
@@ -339,9 +341,14 @@
     if (courseRun) {
       const already = courseGameSolvedIds('hold-the-draw', courseRun);
       courseSolvedIds = new Set(scoped.filter((entry) => already.has(entry.id)).map((entry) => entry.id));
-      courseQueue = unsolvedQueue(scoped, courseSolvedIds);
+      // Wider tablebase draws first. The whole unsolved set is kept.
+      courseEntries = scoped.filter((entry) => !courseSolvedIds.has(entry.id));
+      coursePractice = practiceFromEntries(courseEntries, holdDrawDifficulty, true);
       courseTotal = scoped.length;
       courseBack = courseBackHref(new URLSearchParams(location.search));
+    } else {
+      courseEntries = [];
+      coursePractice = null;
     }
     recentPoolIds = loadRecentPoolIds();
     runArchetypes = new Set();
@@ -391,10 +398,11 @@
     const roundToken = ++roundSeq;
 
     let picked: ReturnType<typeof pickForLevel>;
-    if (courseRunId) {
-      const entry = courseQueue.shift() ?? null;
+    if (courseRunId && coursePractice) {
+      const taken = takeNext(coursePractice);
+      coursePractice = taken.run;
+      const entry = taken.id ? courseEntries.find((row) => row.id === taken.id) ?? null : null;
       if (!entry) { finishCourseSet(); return; }
-      courseQueue.push(entry); // stays queued until the draw is held
       picked = pickForCourse([entry]);
     } else {
       picked = pickForLevel(ladderLevel, pool, levelPool, new Set(recentPoolIds), runArchetypes);
@@ -777,11 +785,13 @@
 
   function finishRound(outcome: HoldOutcome) {
     // A held draw on a course run counts towards the course's tile.
-    if (outcome !== 'cracked' && courseRunId && roundContentId) {
-      recordCourseGameSolve('hold-the-draw', courseRunId, roundContentId);
-      const solvedId = roundContentId;
-      courseSolvedIds = new Set([...courseSolvedIds, solvedId]);
-      courseQueue = courseQueue.filter((entry) => entry.id !== solvedId);
+    if (courseRunId && coursePractice && roundContentId) {
+      const held = outcome !== 'cracked';
+      if (held) {
+        recordCourseGameSolve('hold-the-draw', courseRunId, roundContentId);
+        courseSolvedIds = new Set([...courseSolvedIds, roundContentId]);
+      }
+      coursePractice = noteResult(coursePractice, roundContentId, held);
     }
     // Only for the run log: the server checks rounds against its own clock.
     elapsedMs = Date.now() - roundStartMs;
@@ -841,7 +851,7 @@
   function nextRound() {
     clearRoundAdvance();
     if (courseRunId) {
-      if (!courseQueue.length) { finishCourseSet(); return; }
+      if (!coursePractice || remainingCount(coursePractice) === 0) { finishCourseSet(); return; }
       roundIdx += 1;
       phase = 'playing';
       startRound();
@@ -1099,7 +1109,7 @@
           <div class="ci-round-score">+{lastRoundScore} <span>pts</span></div>
           <div class="ci-spacer"></div>
           <button class="ci-primary" on:click={nextRound}>
-            {courseRunId ? (courseQueue.length ? 'Next position' : 'Finish') : roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
+            {courseRunId ? (coursePractice && remainingCount(coursePractice) ? 'Next position' : 'Finish') : roundIdx + 1 >= ROUNDS ? 'See results' : 'Next round'}
           </button>
         {/if}
 

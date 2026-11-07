@@ -5,7 +5,9 @@ import { PUBLIC_SUPABASE_URL } from '$env/static/public';
 import { SUPABASE_SERVICE_ROLE_KEY } from '$env/static/private';
 import { EXAM_PASS_MARK, LEVELS, skillById, type LevelId } from '$lib/levels';
 import { masteryPassMark } from '$lib/journey/masterySets';
-import { NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
+import { dealFixedIds, NotEnoughPositionsError, pickExamPositions, scoreExam, type ExamPositionResult, type PickedPosition } from '$lib/exam';
+import { orderAfterResults } from '$lib/practice/adaptivePractice';
+import { masteryDifficulty } from '$lib/practice/practiceDifficulty';
 import type { PracticeGoal } from '$lib/practice/finish';
 import type { PracticeThemeId } from '$lib/practice/themes';
 import { approvedCount, approvedPositions, positionsByIds, type PracticePositionRow } from './practicePositions';
@@ -195,7 +197,10 @@ export async function startSession(
     recentlySeen(owner, recentSessions),
   ]);
   const pool = pools.flat();
-  const picked = pickExamPositions(pool, plan, seen, Math.random, interleave);
+  // A Mastery Test passes its set in order. Themed sessions still shuffle.
+  const picked = fixedPool
+    ? dealFixedIds(pool, fixedPool).map((position) => ({ ...position, skillId: plan[0]?.skillId ?? '' }))
+    : pickExamPositions(pool, plan, seen, Math.random, interleave);
   const inserted = await db.from('level_exams').insert({
     user_id: owner.userId,
     guest_token_hash: owner.userId ? null : owner.guestHash,
@@ -499,6 +504,35 @@ export async function saveLine(exam: ExamRow, index: number, line: string[]): Pr
  * review). Returns the updated exam, or null if already graded (or changed
  * by another request since `exam` was read: the first write wins).
  */
+/**
+ * Mastery only: keep the already graded prefix, and put the unplayed
+ * positions into the adaptive order for the results so far. Same ids.
+ */
+export function reorderMasteryTail(
+  positions: readonly RoundEntry[],
+  results: Record<string, ExamPositionResult | undefined>,
+): RoundEntry[] {
+  let open = positions.length;
+  const outcomes: { id: string; correct: boolean }[] = [];
+  for (let i = 0; i < positions.length; i += 1) {
+    const result = results[String(i)];
+    if (result) outcomes.push({ id: positions[i].id, correct: result.passed });
+    else if (i < open) open = i;
+  }
+  for (let i = open; i < positions.length; i += 1) {
+    if (results[String(i)]) return [...positions];
+  }
+  const nextIds = orderAfterResults(
+    positions.map((position) => ({ id: position.id, difficulty: masteryDifficulty(position.id) })),
+    outcomes,
+    false,
+  );
+  const tail = positions.slice(open);
+  const byId = new Map(tail.map((position) => [position.id, position]));
+  if (nextIds.length !== tail.length || nextIds.some((id) => !byId.has(id))) return [...positions];
+  return [...positions.slice(0, open), ...nextIds.map((id) => byId.get(id)!)];
+}
+
 export async function gradePosition(exam: ExamRow, index: number, result: ExamPositionResult, line?: string[]): Promise<ExamRow | null> {
   if (exam.finished_at || exam.results[String(index)]) return null;
   const results = { ...exam.results, [String(index)]: result };
@@ -526,9 +560,13 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
       }
     }
   } else {
+    const positions = exam.kind === 'skill' && !score.complete
+      ? reorderMasteryTail(exam.positions, results)
+      : exam.positions;
+    const sameOrder = positions.length === exam.positions.length && positions.every((position, i) => position.id === exam.positions[i].id);
     update = score.complete
       ? { ...lines, results, score: score.score, passed: score.passed, perfect: score.perfect, finished_at: new Date().toISOString() }
-      : { ...lines, results };
+      : { ...lines, results, ...(sameOrder ? {} : { positions }) };
   }
   // Unfinished exams only, so a finished result can never be rewritten.
   // Only if nothing was graded and this line didn't move since `exam` was read.
@@ -540,6 +578,7 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
     examCache.delete(exam.id); // someone else changed it: re-read next time
     return null;
   }
+  if (update.positions) examCache.delete(exam.id);
   if (appendedRow) {
     const previous = examCache.get(exam.id)?.views ?? await examPositionViews(exam);
     const added = (await views([saved.data.positions.at(-1)!], new Map([[appendedRow.id, appendedRow]])))

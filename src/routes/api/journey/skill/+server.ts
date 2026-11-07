@@ -30,8 +30,9 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
     }
     const set = MASTERY_SETS[found.skill.id];
     if (set) {
-      // A fixed set: deal every position not perfected yet, one at a time in
-      // random order (the whole set again for review once all are).
+      // A fixed set: deal every position not perfected yet, in the set's
+      // order (the whole set again for review once all are). There is no
+      // per-position rating, so the order is not shuffled and not padded.
       const solved = (await skillEvidenceFor(owner)).filter((item) => item.passed).map((item) => item.positionId);
       const run = nextMasteryRun(set, solved);
       const slot = { theme: found.skill.examTheme, skillId: found.skill.id, count: run.length };

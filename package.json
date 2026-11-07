@@ -27,6 +27,7 @@
 		"sync-course-summaries": "node scripts/courses/sync-track-summaries.mjs",
 		"trim-terminal-course-lines": "node scripts/courses/trim-terminal-continuations.mjs",
 		"check-copy-overrides": "node scripts/courses/check-copy-overrides.mjs",
+		"score-practice-difficulty": "npx tsx scripts/score-practice-difficulty.ts",
 		"eval:chat": "npx tsx scripts/eval-chat.ts",
 		"eval:causal": "RUN_CAUSAL_EVAL=1 vitest run src/lib/server/eval/causalEvalHarness.test.ts --reporter verbose"
 	},
