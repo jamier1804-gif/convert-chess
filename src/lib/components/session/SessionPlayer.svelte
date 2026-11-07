@@ -156,6 +156,7 @@
   $: format = current?.format ?? 'play';
   /** Moves a round lasts when it's counted on screen: a quick round's, or a full draw hold's. */
   $: countedMoves = current?.keepMoves ?? (format === 'play' && current?.goal === 'draw' ? DRAW_HOLD_MOVES : null);
+  $: ringTotal = countedMoves ?? MOVE_CAP;
   /** What the goal is, in a word, for the safe-or-blunder copy. */
   $: stakes = current?.goal === 'draw' ? 'draw' : 'win';
   $: sideToPlay = current?.sideToPlay ?? 'white';
@@ -817,6 +818,11 @@
     {#if phase === 'playing' && current}
       <div class="message" class:mastery-message={mastery && !ratingTest}>
         {#if themeMode === 'always' && themeTag}<span class="theme-tag">{themeTag}</span>{/if}
+        <!-- Phones in a course's frame: the move counter as a ring (see course-chrome.css). -->
+        <div class="move-ring" style={`--p: ${Math.min(100, (userMoves / ringTotal) * 100) * 3.6}deg; --ring: ${current.goal === 'draw' ? '#60a5fa' : current.goal === 'mate' ? '#fb923c' : '#62db84'}`} aria-hidden="true">
+          <b>{Math.min(userMoves, ringTotal)}</b><small>of {ringTotal}</small>
+        </div>
+        <p class="goal-sub">{current.goal === 'draw' ? `Survive ${ringTotal} moves` : current.goal === 'mate' ? `Checkmate within ${ringTotal} moves` : `Finish within ${ringTotal} moves`}</p>
         {#if missionCard}
           <div class="mission-heading">
             <span class="mission-icon" aria-hidden="true"><Icon name="target" size={22} tone="inherit" /></span>
@@ -1092,6 +1098,7 @@
   .secondary{background:#24221e;color:#d1cdc5;border:1px solid #39362f}
   .secondary:disabled{opacity:.5}
   .give-up-below{display:none}
+  .move-ring,.goal-sub{display:none}
   .give-up{align-self:center;margin-top:auto;padding:7px 10px;border:0;background:none;color:#777a72;font:inherit;font-size:.78rem;font-weight:750;text-decoration:none;cursor:pointer;transition:color .15s,background .15s}.give-up:hover{border-radius:8px;background:rgba(255,255,255,.035);color:#c9cdc4}.give-up:disabled{opacity:.5;cursor:default}
   .primary:focus-visible,.secondary:focus-visible{outline:2px solid #f5f3ee;outline-offset:3px}
   /* Same picker as the lesson board. The piece must reset chessground's
