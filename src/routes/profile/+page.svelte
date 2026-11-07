@@ -678,7 +678,7 @@
 
   .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
   .pref-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px}.pref-head>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.pref-head strong{color:#dedfd9;font-size:.82rem}.pref-head small{color:#777a73;font-size:.7rem}
-  .preferences-body{padding:0 14px 14px;border-top:1px solid #242620}
+  .preferences-body{padding:0 14px 14px}
   .tone-icon{width:21px;height:21px;object-fit:contain;flex:none}
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding:14px 0; margin-bottom:14px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
