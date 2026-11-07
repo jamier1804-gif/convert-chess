@@ -1,5 +1,4 @@
 <script lang="ts">
-  import EmojiText from '$lib/components/EmojiText.svelte';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
@@ -193,7 +192,7 @@
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Stop donating draws. <span class="accent">Start collecting wins. <EmojiText text="💀" /></span></h1>
+      <h1>Stop donating draws. <span class="accent">Start collecting wins.</span></h1>
       <p class="lead">Short lessons, then games to prove it: Convert It, Hold the Draw and Safe or Blunder on every course.</p>
 
       <div class="plans" aria-label="Plan">
@@ -273,7 +272,6 @@
     <div class="faq-grid">
       <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full, with unlimited games and Mastery Tests, and a preview of every other course (its first two examples); the games and Mastery Tests on those are Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
-      <div><strong>What if it’s not for me?</strong><p>Email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of subscribing and we’ll refund you in full.</p></div>
     </div>
   </section>
   <Footer flush />
