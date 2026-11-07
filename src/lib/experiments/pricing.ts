@@ -25,9 +25,6 @@ export const PRICE_DISPLAY: Record<PricingVariant, {
   },
 };
 
-/** Days in which a new subscriber can ask for a full refund. */
-export const GUARANTEE_DAYS = 14;
-
 /** "£29 a year". */
 export function priceSummary(variant: PricingVariant): string {
   const price = PRICE_DISPLAY[variant];

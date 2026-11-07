@@ -8,7 +8,7 @@
   import { goto } from '$app/navigation';
   import { track } from '$lib/analytics';
   import { countStep } from '$lib/funnelCount';
-  import { GUARANTEE_DAYS, pricingVariant, priceSummary } from '$lib/experiments/pricing';
+  import { pricingVariant, priceSummary } from '$lib/experiments/pricing';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
   import Icon from '$lib/components/Icon.svelte';
 
@@ -137,7 +137,7 @@
           </ul>
           <button class="pw-cta" onclick={viewPremiumPlans}>Try 7 days free →</button>
           <p class="pw-fineprint">Then {displayedPrice}, depending on your plan.</p>
-          <p class="pw-disclosure">Card required. Charges start after 7 days unless cancelled. {GUARANTEE_DAYS}-day money-back guarantee.</p>
+          <p class="pw-disclosure">Card required. Charges start after 7 days unless cancelled.</p>
         </div>
 
         {#if practiceMode && !featureLocked && payload.limit_kind === 'daily'}

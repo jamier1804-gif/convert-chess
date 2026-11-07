@@ -12,7 +12,7 @@
   import { sobFunnelStep } from '$lib/sobFunnel';
   import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
-  import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
   import { LESSON_EXAMPLE_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
@@ -211,7 +211,7 @@
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
         <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : 'Try 7 days free →'}</button>
-        <p class="card-note">Card required. After 7 days, {price.yearly.amount} per year, charged automatically unless you cancel. Cancel any time. {GUARANTEE_DAYS}-day money-back guarantee.</p>
+        <p class="card-note">Card required. After 7 days, {price.yearly.amount} per year, charged automatically unless you cancel. Cancel any time.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>

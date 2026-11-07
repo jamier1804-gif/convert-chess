@@ -1,6 +1,6 @@
 <script lang="ts">
   import { LEADERBOARD_ENABLED } from '$lib/features';
-  import { GUARANTEE_DAYS, priceSummary, pricingVariant } from '$lib/experiments/pricing';
+  import { priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { onMount } from 'svelte';
   import { lockBodyScroll } from '$lib/scrollLock';
   import { noteSignupPromptDismissed } from '$lib/signupPrompt';
@@ -72,7 +72,7 @@
     }
     if ($authPromptReason === 'guest-limit') {
       // Server quota is per account, so a new free account starts today's count fresh.
-      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium is ${priceSummary(pricingVariant())}, with a ${GUARANTEE_DAYS}-day money-back guarantee.`;
+      return `You'll get ${FREE_RUNS_COPY}, and your progress will be saved. The account is free and needs no card. Want unlimited play? Premium is ${priceSummary(pricingVariant())}, with a 7-day free trial.`;
     }
     if ($authPromptReason === 'lesson-save') {
       // True, and the reason to act now: guests' lesson progress is not kept (see progressPersistence.ts).

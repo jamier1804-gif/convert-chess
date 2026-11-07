@@ -33,7 +33,7 @@
   import { coachParagraphs, displayCoachText, splitPlayLine } from '$lib/courses/coachCopy';
   import { arrowsForMode, lessonVisuals } from '$lib/courses/lessonVisuals';
   import { authedFetch } from '$lib/authedFetch';
-  import { GUARANTEE_DAYS, priceFrom, priceSummary, pricingVariant } from '$lib/experiments/pricing';
+  import { priceFrom, priceSummary, pricingVariant } from '$lib/experiments/pricing';
   import { loadReviewFlags, isLineUnderReview } from '$lib/courses/reviewFlags';
   import { validatePosition } from '$lib/trainer/validatePosition';
   import type { Course, CourseLevelListing, Line, MainLineStep } from '$lib/courses/types';
@@ -1180,7 +1180,7 @@
             <ul>{#each data.guide.keyIdeas as idea}<li>{idea}</li>{/each}</ul>
           </div>
         {/if}
-        <p>This interactive lesson and its practice are included with Premium: {priceSummary(pricingVariant())}, with a {GUARANTEE_DAYS}-day money-back guarantee.</p>
+        <p>This interactive lesson and its practice are included with Premium: {priceSummary(pricingVariant())}, with a 7-day free trial.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Go Premium →</a>
         <p class="trial-disclosure">Cancel any time.</p>
         <a class="empty-secondary" href={lineId === FREE_STARTER.line && courseId === FREE_STARTER.course ? '/' : `/courses/${FREE_STARTER.course}/${FREE_STARTER.line}/learn`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
