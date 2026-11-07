@@ -280,11 +280,10 @@
           </div>
         </div>
 
-        <details class="preferences">
-          <summary>
+        <section class="preferences">
+          <header class="pref-head">
             <span><strong>Profile & appearance</strong><small>Privacy, lesson style, pieces and board</small></span>
-            <span class="summary-arrow" aria-hidden="true">⌄</span>
-          </summary>
+          </header>
           <div class="preferences-body">
           {#if LEADERBOARD_ENABLED && $currentUser}
             <div class="privacy-setting">
@@ -384,7 +383,7 @@
           </div>
           </div>
           </div>
-        </details>
+        </section>
       </div>
 
       </div>
@@ -678,7 +677,7 @@
   .id-since { font-size: 0.88rem; color: #85827a; margin: 0; }
 
   .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
-  .preferences summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px;cursor:pointer;list-style:none}.preferences summary::-webkit-details-marker{display:none}.preferences summary>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.preferences summary strong{color:#dedfd9;font-size:.82rem}.preferences summary small{color:#777a73;font-size:.7rem}.summary-arrow{color:#787b74;font-size:1rem;font-weight:900;transition:transform .18s}.preferences[open] .summary-arrow{transform:rotate(180deg)}.preferences summary:hover{background:rgba(255,255,255,.02)}.preferences summary:focus-visible{outline:2px solid #f5f3ee;outline-offset:-2px}
+  .pref-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px}.pref-head>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.pref-head strong{color:#dedfd9;font-size:.82rem}.pref-head small{color:#777a73;font-size:.7rem}
   .preferences-body{padding:0 14px 14px;border-top:1px solid #242620}
   .tone-icon{width:21px;height:21px;object-fit:contain;flex:none}
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding:14px 0; margin-bottom:14px; border-bottom: 1px solid #25241f; }
@@ -766,6 +765,5 @@
     .piece-toggle { flex-wrap: wrap; }
     .appearance-inline { grid-template-columns: 1fr; }
   }
-  @media(prefers-reduced-motion:reduce){.summary-arrow{animation:none;transition:none}}
 
 </style>
