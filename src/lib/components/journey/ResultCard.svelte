@@ -19,6 +19,8 @@
   export let total: number;
   /** Not signed in: offered a quiet link to save the result. */
   export let guest = false;
+  /** The course the card sends them to, and why: what the test showed. */
+  export let recommendation: { name: string; why: string } | null = null;
 
   const dispatch = createEventDispatcher<{ close: void; courses: void; save: void }>();
   // The Elo counts up as the card opens (straight to it with reduced motion).
@@ -67,8 +69,15 @@
     </div>
     {#if rating !== null && $coachTone === 'funny'}<p class="title">{ratingTitle(rating)}</p>{/if}
   </div>
+  {#if recommendation}
+    <div class="rec">
+      <span class="rec-label">We recommend</span>
+      <strong class="rec-name">{recommendation.name}</strong>
+      <p class="rec-why">{recommendation.why}</p>
+    </div>
+  {/if}
   <div class="actions">
-    <button type="button" class="primary" on:click={coursesClick}>View recommended courses</button>
+    <button type="button" class="primary" on:click={coursesClick}>{recommendation ? `Take me to ${recommendation.name}` : 'View recommended courses'}</button>
   </div>
   {#if guest}
     <button type="button" class="save" on:click={saveClick}>Save my Elo with a free account</button>
@@ -96,6 +105,10 @@
   .eyebrow-mark{font-size:.88rem;filter:drop-shadow(0 0 7px rgba(98,219,132,.65))}
   h2.rating { margin: 0; line-height: .95; font-size: clamp(2.7rem, 9vw, 3.6rem); font-weight: 950; letter-spacing: -.055em; font-variant-numeric: tabular-nums; text-shadow:0 2px 0 rgba(255,255,255,.06);}
   p { margin: 0; color: #b7b2a9; line-height: 1.55; }
+  .rec { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border: 1px solid #2c2e28; border-radius: 14px; background: #121310; }
+  .rec-label { color: #78e195; font-size: .66rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .rec-name { color: #fff; font-size: 1.1rem; font-weight: 850; letter-spacing: -.01em; }
+  .rec-why { color: #a9a59d; font-size: .86rem; line-height: 1.45; }
   .primary { position:relative;box-sizing: border-box; display: block; width: 100%; overflow:hidden;border: 0; border-radius: 12px; padding: 14px 16px; background: linear-gradient(180deg,#72e293,#55c879); color: #07150a; font: inherit; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 4px 0 #2b7a45,0 12px 26px rgba(68,204,68,.13); cursor: pointer;transition:transform .15s,box-shadow .15s,filter .15s; }
   .primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.3) 45%,transparent 70%);transform:translateX(-130%);transition:transform .55s ease}.primary:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 5px 0 #2b7a45,0 16px 30px rgba(68,204,68,.18)}.primary:hover::after{transform:translateX(130%)}
   .primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #2b7a45; }

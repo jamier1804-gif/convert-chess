@@ -114,6 +114,16 @@
   $: resultSummary = resultExam
     ? summarizeRatingTest({ positions: resultExam.positions, results: resultExam.results, rating: resultRating })
     : null;
+  // What the card recommends and why: the course, and what the test showed.
+  $: recommendation = (() => {
+    const skill = resultSummary?.recommendedSkill;
+    if (!resultSummary || !skill) return null;
+    const item = resultSummary.breakdown.find((entry) => entry.name === skill.name);
+    const missed = item && item.solved < item.total
+      ? `You solved ${item.solved} of ${item.total} ${skill.name} ${item.total === 1 ? 'position' : 'positions'} in the test.`
+      : 'You solved everything, so this is the next step up for your level.';
+    return { name: skill.name, why: [missed, resultSummary.gapNote].filter(Boolean).join(' ') };
+  })();
   $: if (showResultCard && resultSummary && !resultCardTracked) {
     resultCardTracked = true;
     resultCardShownAt = performance.now();
@@ -304,6 +314,7 @@
     rating={resultRating}
     solved={resultSummary.solved}
     total={resultSummary.total}
+    {recommendation}
     on:close={closeResultCard}
     on:courses={showRecommendedCourse}
     on:save={saveRatingResult}
