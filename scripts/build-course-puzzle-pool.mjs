@@ -30,6 +30,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { resolve } from 'node:path';
 import { Chess } from 'chess.js';
+import { findSetup as retroSetup } from './lib/retroSetup.mjs';
 
 const LEVELS = [1200, 1400, 1600, 1800, 2000];
 const MAX_ANSWERS = 4;
@@ -96,55 +97,6 @@ async function reply(fen, result) {
   return best;
 }
 
-/** Squares as chess.js names them. */
-const FILES = 'abcdefgh';
-const squares = [];
-for (let r = 1; r <= 8; r++) for (const f of FILES) squares.push(`${f}${r}`);
-
-/**
- * The opponent's last move: a position `setupFen` (opponent to move) and a
- * move `uci` that lead to `fen`, or null. Only quiet moves (no captures).
- */
-async function findSetup(fen, result) {
-  const base = new Chess(fen);
-  const mover = base.turn() === 'w' ? 'b' : 'w'; // the opponent moves in the setup
-  const placement = fen.split(' ')[0];
-  const found = [];
-  for (const t of squares) {
-    const piece = base.get(t);
-    if (!piece || piece.color !== mover) continue;
-    for (const s of squares) {
-      if (s === t || base.get(s)) continue;
-      if (piece.type === 'p' && (s[1] === '1' || s[1] === '8')) continue;
-      const pre = new Chess(fen);
-      pre.remove(t);
-      if (!pre.put({ type: piece.type, color: piece.color }, s)) continue;
-      let setup;
-      try { setup = new Chess(`${pre.fen().split(' ')[0]} ${mover} - - 0 1`); } catch { continue; }
-      // The other side's king can't be in check with the opponent to move.
-      const kingSq = squares.find((q) => { const x = setup.get(q); return x?.type === 'k' && x.color !== mover; });
-      if (!kingSq || setup.isAttacked(kingSq, mover)) continue;
-      const move = setup.moves({ verbose: true }).find((m) => m.from === s && m.to === t && !m.captured && !m.promotion);
-      if (!move) continue;
-      const after = new Chess(setup.fen()); after.move(move);
-      if (after.fen().split(' ')[0] !== placement || after.turn() === mover) continue;
-      found.push({ setupFen: setup.fen(), uci: `${s}${t}` });
-    }
-  }
-  let best = null;
-  for (const c of found) {
-    let lookup;
-    try { lookup = await probe(c.setupFen); } catch { continue; }
-    const mine = lookup.moves.find((m) => m.uci === c.uci);
-    if (!mine || value(mine.category) !== result) continue; // the move must keep the result
-    const worst = Math.min(...lookup.moves.map((m) => (value(m.category) ?? 9)));
-    if (value(mine.category) !== worst) continue; // and be among the opponent's best
-    const resist = Math.abs(mine.dtz ?? 0);
-    if (!best || resist > best.resist) best = { ...c, resist };
-  }
-  return best ? { fen: best.setupFen, uci: best.uci } : null;
-}
-
 const out = [];
 const skipped = {};
 const skip = (why) => { skipped[why] = (skipped[why] ?? 0) + 1; };
@@ -202,7 +154,7 @@ const keep = out.filter((e) => e.steps.length >= 2 || (multiByTheme[e.theme] ?? 
 
 let withSetup = 0;
 for (const e of keep) {
-  const setup = await findSetup(e.fen, e.result === 'win' ? 1 : 0);
+  const setup = await retroSetup(e.fen, e.result === 'win' ? 1 : 0, probe);
   if (setup) { e.setup = setup; withSetup++; }
 }
 console.log(`${withSetup} of ${keep.length} puzzles start with an opponent move`);

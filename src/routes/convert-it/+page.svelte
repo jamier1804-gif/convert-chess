@@ -142,6 +142,7 @@
   interface RoundSpec {
     fen: string;
     preFen: string | null;
+    openingUci: string | null;
     playerColor: 'white' | 'black';
     startCp: number | null;
     timeLimitSecs: number;
@@ -561,14 +562,14 @@
       runTypes = new Set([...runTypes, picked.type]);
     }
     const round: RoundSpec | null = (picked && {
-      fen: picked.fen, preFen: picked.preFen, playerColor: picked.playerColor,
+      fen: picked.fen, preFen: picked.preFen, openingUci: picked.openingUci ?? null, playerColor: picked.playerColor,
       startCp: picked.startCp, timeLimitSecs: picked.timeLimitSecs,
       contentId: picked.id, type: picked.type,
     });
     if (roundSeq !== roundToken) return;
     if (!round) return; // pool is empty — nothing playable, bail out of the round
     if (picked) rememberPoolPosition(picked.id);
-    const { fen, playerColor, preFen } = round;
+    const { fen, playerColor, preFen, openingUci: storedOpening } = round;
     roundPlayerColor = playerColor;
     roundStartCp = round.startCp;
     roundStartMateInN = null;
@@ -602,7 +603,22 @@
     awaitingOpeningMove = !!preFen;
 
     let openingApplied = false;
-    if (preFen && stockfish) {
+    if (preFen && storedOpening) {
+      // The opponent's move into the position is stored and tablebase-checked:
+      // play it after a beat, so the player sees it and then reacts.
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      if (roundSeq !== roundToken) return;
+      const from = storedOpening.slice(0, 2);
+      const to = storedOpening.slice(2, 4);
+      const promotion = storedOpening.length >= 5 ? storedOpening[4] : 'q';
+      if (engine.applyMoveToGame(from, to, promotion) && engine.getFen().split(' ')[0] === fen.split(' ')[0]) {
+        engine.syncBoard([from as any, to as any]);
+        engine.lockBoard();
+        playMoveSound(preFen, from, to, promotion);
+        openingApplied = true;
+        await new Promise((resolve) => setTimeout(resolve, 300));
+      }
+    } else if (preFen && stockfish) {
       try {
         const result = await getDefenderMove(preFen, stockfish, { movetimeMs: 500 });
         // Only play the defender's computed opening move if it provably keeps the player (White) winning.

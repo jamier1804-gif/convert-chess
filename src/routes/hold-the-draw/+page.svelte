@@ -435,6 +435,9 @@
       boardLocked = true;
       awaitingOpeningMove = true;
       try {
+        // A beat first, so the player sees the starting position and then the attacker's move.
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        if (roundSeq !== roundToken) return;
         const from = openingMove.slice(0, 2);
         const to = openingMove.slice(2, 4);
         const promotion = openingMove.length >= 5 ? openingMove[4] : 'q';

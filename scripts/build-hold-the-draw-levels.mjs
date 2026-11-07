@@ -17,6 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { resolve } from 'node:path';
 import { Chess } from 'chess.js';
+import { findSetup } from './lib/retroSetup.mjs';
 
 const LEVELS = [1200, 1400, 1600, 1800, 2000];
 
@@ -66,6 +67,7 @@ const rank = (category) => (category === 'loss' ? 2 : holds(category) ? 1 : 0);
 
 const out = [];
 const skipped = {};
+let withOpening = 0;
 const skip = (why) => { skipped[why] = (skipped[why] ?? 0) + 1; };
 for (const level of LEVELS) {
   const bank = JSON.parse(readFileSync(new URL(`../content/practice/exam-${level}.json`, import.meta.url), 'utf-8'));
@@ -89,6 +91,11 @@ for (const level of LEVELS) {
         const game = new Chess(fen);
         game.move({ from: move.uci.slice(0, 2), to: move.uci.slice(2, 4), promotion: move.uci[4] });
         fen = game.fen();
+      } else {
+        // The defender is to move: open one attacker move earlier, so the
+        // attacker plays first and the player reacts (see retroSetup.mjs).
+        const setup = await findSetup(fen, 0, probe);
+        if (setup) { preFen = setup.fen; openingMove = setup.uci; withOpening++; }
       }
       const game = new Chess(fen);
       if (game.isGameOver()) { skip('already over'); continue; }
@@ -121,6 +128,7 @@ for (const level of LEVELS) {
   }
 }
 prober.kill();
+console.log(`${withOpening} positions got a new opening move`);
 
 const ids = new Set(out.map((e) => e.id));
 if (ids.size !== out.length) throw new Error('duplicate ids');
