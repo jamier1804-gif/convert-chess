@@ -319,8 +319,8 @@
     <!-- New players: the one thing to do first. -->
     <a class="start-card" href="/rating-test" on:click={() => track('rating_test_cta_clicked', { from: 'courses' })}>
       <span class="sc-icon"><EmojiText text="🎯" /></span>
-      <span class="sc-text"><strong>Not sure where to start?</strong><small>A 3-minute test picks the right course for you.</small></span>
-      <span class="sc-go">Find your level →</span>
+      <span class="sc-text"><strong><span class="sc-long">Not sure where to start?</span><span class="sc-short">Find your level</span></strong><small>A 3-minute test picks the right course for you.</small></span>
+      <span class="sc-go"><span class="sc-long">Find your level →</span><span class="sc-short">Take the test →</span></span>
     </a>
   {:else}
     <div class="elo-bar">
@@ -455,6 +455,7 @@
   .empty { grid-column: 1 / -1; text-align: center; color: #77736c; }
   .start-card { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px 16px; border-radius: 14px; border: 1px solid #272725; background: #121211; color: inherit; text-decoration: none; transition: border-color .15s, background .15s; }
   .start-card:hover { border-color: #3a3a37; background: #181817; }
+  .sc-short { display: none; }
   .sc-icon { flex: none; font-size: 1.3rem; line-height: 1; }
   .sc-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
   .sc-text strong { color: #fff; font-size: .98rem; font-weight: 750; }
@@ -479,7 +480,10 @@
     .total { height: 40px; padding: 0 12px; font-size: .85rem; }
     .start-card { padding: 10px 14px; margin-bottom: 12px; }
     .sc-text small { display: none; }
-    .sc-text strong { font-size: .88rem; white-space: nowrap; }
+    .sc-long { display: none; }
+    .sc-short { display: inline; }
+    .sc-text strong { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sc-text { overflow: hidden; }
     .sc-go { font-size: .85rem; }
     .start-card { gap: 10px; }
     .menu { width: min(260px, calc(100vw - 28px)); }
