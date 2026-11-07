@@ -2,6 +2,8 @@
   import { onMount, tick } from 'svelte';
   import { page } from '$app/stores';
   import Navbar from '$lib/components/Navbar.svelte';
+  import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  import '$lib/styles/course-chrome.css';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
   import type { SessionPosition } from '$lib/components/session/types';
   import { authedFetch } from '$lib/authedFetch';
@@ -161,6 +163,8 @@
       track('skill_practice_elo', { skill: data.skill.id, before: eloBefore, after: eloAfter, next: next?.skillId ?? null, nextGain: next?.gain ?? null });
     }
   }
+  // Playing the test: the same phone frame as the lesson and the games.
+  $: chromeOn = (phase === 'playing' && !!sessionId) || (phase === 'starting' && data.skill.practisable && !notBuilt);
 </script>
 
 <svelte:head>
@@ -168,8 +172,11 @@
   <meta name="description" content={`Prove your ${data.skill.name.toLowerCase()} technique on positions checked against the tablebase.`} />
 </svelte:head>
 
-<div class="page">
-  <Navbar showStreakAndProfile={true} mobileTitle={data.skill.name} mobileBackHref={journeyHref} />
+<div class="page cc-page" class:course-chrome={chromeOn}>
+  <div class:chrome-hide={chromeOn}><Navbar showStreakAndProfile={true} mobileTitle={data.skill.name} mobileBackHref={journeyHref} /></div>
+  {#if chromeOn}
+    <CourseModeChrome skillId={data.skill.id} current="practice" backHref={lessonHref} solved={Math.min(perfected, setSize || 0)} total={setSize || positions.length} />
+  {/if}
 
   {#if phase === 'playing' && sessionId}
     <SessionPlayer
@@ -298,4 +305,10 @@
   .note { margin: -4px 0 0; color: #8f8b84; font-size: .82rem; text-align: center; }
   .text-link { align-self: center; padding: 4px; color: #8f8b84; font-size: .9rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
   .text-link:hover { color: #d1cdc5; }
+  @media (max-width: 640px) {
+    .chrome-hide { display: none; }
+    .cc-page.course-chrome .sk-arena { width: 100%; }
+    .cc-page.course-chrome .sk-panel { height: var(--mobile-panel-height); }
+    .cc-page.course-chrome .sk-board { width: var(--mobile-arena-size); height: var(--mobile-arena-size); padding: 0; margin: 0 auto; aspect-ratio: auto; }
+  }
 </style>

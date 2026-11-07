@@ -9,7 +9,7 @@
 
   export let skillId: string;
   /** The mode on screen. */
-  export let current: CourseGame;
+  export let current: CourseGame | 'practice';
   export let backHref = '/';
   export let solved = 0;
   export let total = 0;
@@ -35,11 +35,11 @@
         c[game] ? {
           key, label, unit, tone, icon,
           value: `${Math.min(courseGameSolved(game, skillId), c[game])}/${c[game]}`,
-          href: current === game ? null : `${path}?course=${encodeURIComponent(skillId)}${back()}`,
+          href: current === (game as string) ? null : `${path}?course=${encodeURIComponent(skillId)}${back()}`,
         } : null;
       rows = [
         { key: 'learn', label: 'Learn', value: '', unit: 'the lessons', href: backHref, tone: 'green', icon: 'book' },
-        { key: 'practice', label: 'Practice', value: String(body.masteryTotal ?? ''), unit: 'positions', href: `/practice/skill/${skillId}`, tone: 'amber', icon: 'target' },
+        { key: 'practice', label: 'Practice', value: String(body.masteryTotal ?? ''), unit: 'positions', href: current === 'practice' ? null : `/practice/skill/${skillId}`, tone: 'amber', icon: 'target' },
         mine('convert-it', 'convert-it', 'Convert It', 'solved', 'orange', 'bolt', '/convert-it'),
         mine('hold-the-draw', 'hold-the-draw', 'Hold the Draw', 'held', 'cyan', 'badge', '/hold-the-draw'),
         mine('puzzles', 'puzzles', 'Puzzles', 'solved', 'purple', 'flame', '/puzzles'),
