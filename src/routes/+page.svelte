@@ -181,10 +181,12 @@
     progressFilter = 'all'; accessFilter = 'all'; levelFilter = [];
     await tick();
     const target = (skillId && document.getElementById(`skill-${skillId}`)) || (tier && document.getElementById(`chapter-${tier}`));
-    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     highlightSkillId = skillId;
+    // After the result card has gone and the layout has settled, so the scroll isn't cut short.
+    await new Promise((resolve) => setTimeout(resolve, 120));
+    target?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     promptSignup('rating-save', 'rating_result', { delayMs: 2600 });
-    setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 2600);
+    setTimeout(() => { if (highlightSkillId === skillId) highlightSkillId = null; }, 6000);
   }
 
   /** A guest's save link: a free account keeps this result (guest tests are claimed on sign-up). */
@@ -384,12 +386,12 @@
             <div class="info">
               <div class="title-row">
                 <h3>{c.title}</h3>
+                {#if highlightSkillId === c.id}<span class="rec-tag">Start here</span>{/if}
                 {#if b}<span class={`sticker ${b.tone}`}>{#if b.lock}<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>{:else if b.emoji}<EmojiText text={b.emoji} />{/if} {b.label}</span>{/if}
               </div>
               <p>{blurb(c.description)}</p>
               <div class="foot">
               <div class="meta">
-                <span>{total(c)} {total(c) === 1 ? 'position' : 'positions'}</span>
                 <span><b class="n-learn">{x.learned}/{total(c)}</b> lessons learned{' · '}<b class="n-master">{x.mastered}/{c.masteryTotal}</b> mastered</span>
               </div>
               <div class="bar" aria-hidden="true">
@@ -439,7 +441,9 @@
   .sticker.grey { color: #9a968e; }
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .card { display: flex; gap: 16px; padding: 12px; border-radius: 20px; border: 1px solid #2e2e2b; background: linear-gradient(180deg, #1c1c1a, #161615); color: inherit; text-decoration: none; transition: border-color .18s, transform .18s, box-shadow .18s; }
-  .card.hl { border-color: #44cc44; box-shadow: 0 0 0 2px #44cc44, 0 0 30px rgba(68, 204, 68, .4); }
+  .card.hl { border-color: #44cc44; box-shadow: 0 0 0 2px #44cc44, 0 0 30px rgba(68, 204, 68, .4); animation: rec-pulse 1.3s ease-in-out 3; }
+  @keyframes rec-pulse { 50% { box-shadow: 0 0 0 3px #7ee29a, 0 0 46px rgba(68, 204, 68, .75); } }
+  .rec-tag { flex: none; margin: 2px 0 0 auto; padding: 3px 9px; border-radius: 999px; background: #44cc44; color: #07130a; font-size: .72rem; font-weight: 850; white-space: nowrap; }
   .card:hover { border-color: #3b8f45; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
   .board { flex: none; width: 164px; height: 164px; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0, 0, 0, .45); }
   .info { display: flex; flex-direction: column; min-width: 0; flex: 1; padding: 4px 4px 2px 0; }
@@ -448,7 +452,7 @@
   .level-head span { color: var(--level); font-weight: 800; letter-spacing: .02em; }
   h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
   .info p { margin: 0; color: #a9a59d; font-size: 0.88rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .meta { display: flex; justify-content: space-between; gap: 10px; padding-top: 8px; color: #6c6962; font-size: 0.8rem; }
+  .meta { display: flex; justify-content: flex-end; gap: 10px; padding-top: 8px; color: #6c6962; font-size: 0.8rem; }
   /* Like ChessReps': the filled part is yellow (mastered) then green (learned). */
   .bar .learn { background: #44cc44; }
   .bar .prac { background: #f5c542; }
