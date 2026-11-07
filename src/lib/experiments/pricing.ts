@@ -8,6 +8,9 @@
 // Squeezy variant, and the amounts here are copy only, not what gets charged:
 // they must match the variant in LEMONSQUEEZY_YEARLY_VARIANT_ID.
 
+/** Days after the first payment in which a subscriber can ask for a full refund. */
+export const GUARANTEE_DAYS = 14;
+
 export type PricingVariant = 'control' | 'high';
 
 export interface PlanPrice { amount: string; value: number }

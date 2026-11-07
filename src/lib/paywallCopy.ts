@@ -6,6 +6,7 @@ export const PREMIUM_BENEFITS = [
   `All ${COURSE_COUNTS.total} courses: Lucena, Philidor, the Opposition and every technique to 2000+`,
   `${ENDGAME_LESSON_COUNT} lessons, and unlimited Convert It, Hold the Draw, Safe or Blunder and Puzzles`,
   'Unlimited Mastery Tests and rating tests',
+  'Every position and answer checked against an endgame tablebase',
 ] as const;
 
 const PRACTICE_MODE_LABEL: Record<string, string> = {

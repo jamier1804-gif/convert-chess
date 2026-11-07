@@ -12,7 +12,7 @@
   import { sobFunnelStep } from '$lib/sobFunnel';
   import { track as trackGa } from '$lib/analytics/gtag';
   import { countStep } from '$lib/funnelCount';
-  import { pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
+  import { GUARANTEE_DAYS, pricingVariant, PRICE_DISPLAY } from '$lib/experiments/pricing';
   import { FREE_RATING_TESTS_PER_DAY, FREE_RUNS_COPY } from '$lib/limits';
   import { addAttribution, attributionFromSearch, mergeAttribution } from '$lib/attribution';
   import { LESSON_EXAMPLE_TOTAL, COURSE_COUNTS } from '$lib/lessonCounts';
@@ -142,6 +142,7 @@
     { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
     { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your Elo climb.' },
     { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every course.' },
+    { icon: 'badge', title: 'Every answer proved', text: 'Positions and solutions are checked against an endgame tablebase, not one coach’s opinion.' },
     { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
   ]);
 
@@ -193,7 +194,7 @@
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
       <h1>Stop donating draws. <span class="accent">Start collecting wins.</span></h1>
-      <p class="lead">Short lessons, then games to prove it: Convert It, Hold the Draw and Safe or Blunder on every course.</p>
+      <p class="lead">Short lessons, then games to prove it. Every position is checked against an endgame tablebase, so the answers are provably right.</p>
 
       <div class="plans" aria-label="Plan">
         <div class="plan chosen">
@@ -211,7 +212,7 @@
       {:else}
         {#if errorMessage}<p class="error">{errorMessage}</p>{/if}
         <button class="cta" disabled={loading} onclick={() => startCheckout()}>{loading ? 'Starting…' : 'Try 7 days free →'}</button>
-        <p class="card-note">Card required. After 7 days, {price.yearly.amount} per year, charged automatically unless you cancel. Cancel any time.</p>
+        <p class="card-note">Card required. After 7 days, {price.yearly.amount} per year, charged automatically unless you cancel. Cancel any time, and a {GUARANTEE_DAYS}-day money-back guarantee after that.</p>
         <p class="free-alt">
           {#if $currentUser}
             <a href={nextHref} onclick={() => track('pricing_free_plan_clicked', { authenticated: true, source: funnelSource })}>Continue on the free plan</a>
@@ -271,6 +272,7 @@
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
       <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full, with unlimited games and Mastery Tests, and a preview of every other course (its first two examples); the games and Mastery Tests on those are Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
+      <div><strong>What if it’s not for me?</strong><p>Cancel during the 7-day trial and you’re never charged. If you’re charged and change your mind, email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of that payment and we’ll refund it in full.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
     </div>
   </section>
