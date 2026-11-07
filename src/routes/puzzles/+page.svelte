@@ -10,6 +10,7 @@
   import { createTrainerEngine } from '$lib/trainer/engine';
   import Navbar from '$lib/components/Navbar.svelte';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import CourseGameComplete from '$lib/components/CourseGameComplete.svelte';
@@ -73,7 +74,7 @@
   }
 
   function next() {
-    if (!queue.length) { phase = 'done'; return; }
+    if (!queue.length) { phase = 'done'; promptSaveCourseProgress(solvedCount, 'puzzles'); return; }
     show(queue.shift()!);
   }
 
@@ -166,7 +167,7 @@
 
   <div class:chrome-hide={!!courseId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseId}
-    <CourseModeChrome skillId={courseId} current="puzzles" backHref={courseBack} solved={solvedCount} {total} fen={engine.getFen()} quit on:quit={() => (quitOpen = true)} on:flip={() => engine.flipBoard()} />
+    <CourseModeChrome skillId={courseId} current="puzzles" backHref={courseBack} solved={solvedCount} {total} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(solvedCount, 'puzzles'); }} on:flip={() => engine.flipBoard()} />
   {/if}
   {#if quitOpen && courseId}
     <CourseGameComplete partial game="Puzzles" verb="solved" done={solvedCount} total={total} course={courseName} backHref={courseBack} on:keep={() => (quitOpen = false)} />

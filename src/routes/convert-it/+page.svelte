@@ -32,6 +32,7 @@
   import ArcadeLeaderboard from '$lib/components/ArcadeLeaderboard.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import { GAME_BY_KEY } from '$lib/data/skills';
@@ -1239,6 +1240,7 @@
   function finishCourseSet() {
     finalizeRun();
     track('course_game_completed', { mode: 'convert-it', skill: courseRunId, total: courseTotal });
+    promptSaveCourseProgress(courseSolvedCount, 'convert-it');
     phase = 'results';
   }
 
@@ -1405,7 +1407,7 @@
   {/if}
   <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseRunId}
-    <CourseModeChrome skillId={courseRunId} current="convert-it" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => (quitOpen = true)} on:flip={() => engine.flipBoard()} />
+    <CourseModeChrome skillId={courseRunId} current="convert-it" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(courseSolvedCount, 'convert-it'); }} on:flip={() => engine.flipBoard()} />
   {/if}
   {#if quitOpen && courseRunId}
     <CourseGameComplete partial game="Convert It" verb="converted" done={courseSolvedCount} total={courseTotal} course={courseRunName ?? 'this course'} backHref={courseBack} on:keep={() => (quitOpen = false)} />

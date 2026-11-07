@@ -9,6 +9,7 @@
   import { cancelXpCelebrationThrottle, syncXpAndCelebrateThrottled } from '$lib/utils/xpSync';
   import Navbar from '$lib/components/Navbar.svelte';
   import CourseModeChrome from '$lib/components/CourseModeChrome.svelte';
+  import { promptSaveCourseProgress } from '$lib/courses/saveProgressPrompt';
   let quitOpen = false;
   import Board from '$lib/components/Board.svelte';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
@@ -1008,6 +1009,7 @@
     stopTimer();
     clearAutoAdvance();
     track('course_game_completed', { mode: 'safe-or-blunder', skill: courseRunId, total: courseTotal });
+    promptSaveCourseProgress(courseSolvedCount, 'safe-or-blunder');
     courseComplete = true;
   }
 
@@ -1272,7 +1274,7 @@
 
   <div class:chrome-hide={!!courseRunId}><Navbar showStreakAndProfile={true} inGame={true} /></div>
   {#if courseRunId}
-    <CourseModeChrome skillId={courseRunId} current="safe-or-blunder" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => (quitOpen = true)} on:flip={() => engine.flipBoard()} />
+    <CourseModeChrome skillId={courseRunId} current="safe-or-blunder" backHref={courseBack} solved={courseSolvedCount} total={courseTotal} fen={engine.getFen()} quit on:quit={() => { quitOpen = true; promptSaveCourseProgress(courseSolvedCount, 'safe-or-blunder'); }} on:flip={() => engine.flipBoard()} />
   {/if}
   {#if quitOpen && courseRunId}
     <CourseGameComplete partial game="Safe or Blunder" verb="solved" done={courseSolvedCount} total={courseTotal} course={courseRunName ?? 'this course'} backHref={courseBack} on:keep={() => (quitOpen = false)} />

@@ -84,6 +84,9 @@
     if ($authPromptReason === 'mastery-save') {
       return 'You’re not signed in, so this isn’t saved when you leave. A free account keeps what you’ve mastered and your Elo on any device. No card required.';
     }
+    if ($authPromptReason === 'course-save') {
+      return 'You’re not signed in, so what you’ve solved isn’t saved when you leave. A free account keeps it on every device. No card required.';
+    }
     if ($authPromptReason === 'welcome-back') {
       return 'Your progress is only on this device. A free account keeps it safe and lets you carry on anywhere. No card required.';
     }
@@ -114,7 +117,7 @@
     if (googleLoading) return 'Opening Google…';
     if ($authPromptReason === 'rating-save') return 'Save my Elo with Google';
     if ($authPromptReason === 'rating-retest') return 'Unlock my second test with Google';
-    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'welcome-back') return 'Save my progress with Google';
+    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'course-save' || $authPromptReason === 'welcome-back') return 'Save my progress with Google';
     return 'Continue with Google';
   };
 
@@ -124,7 +127,7 @@
     if (mode === 'reset') return 'Email me a reset link';
     if ($authPromptReason === 'rating-save') return 'Create free account & save my Elo';
     if ($authPromptReason === 'rating-retest') return 'Create free account & unlock test';
-    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'welcome-back') return 'Create free account & save progress';
+    if ($authPromptReason === 'lesson-save' || $authPromptReason === 'level-cleared' || $authPromptReason === 'mastery-save' || $authPromptReason === 'course-save' || $authPromptReason === 'welcome-back') return 'Create free account & save progress';
     return 'Create account';
   };
 
