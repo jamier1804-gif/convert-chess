@@ -14,6 +14,8 @@
   export let access: 'free' | 'premium' | 'soon' = 'free';
   /** Positions learned / total; null hides the progress bar. */
   export let progress: { done: number; total: number } | null = null;
+  /** What `progress` counts: "positions" for endgames, "puzzles" or "lessons" elsewhere. */
+  export let unit = 'positions';
 
   $: pct = progress && progress.total ? Math.min(100, (progress.done / progress.total) * 100) : 0;
   $: action = access === 'soon' ? 'Coming soon' : progress?.done ? 'Continue' : 'Start course';
@@ -36,7 +38,7 @@
     </span>
     {#if family}<span class="family-label"><img src="/pieces/cburnett/{familyPiece}.svg" alt="" width="14" height="14" />{familyLabel}</span>{/if}
     {#if progress && progress.total > 0 && progress.done > 0}
-      <span class="progress-ring" style={`--progress: ${pct}%`} role="progressbar" aria-label={`${title} positions learned`} aria-valuemin="0" aria-valuemax={progress.total} aria-valuenow={Math.min(progress.done, progress.total)} aria-valuetext={`${progress.done} of ${progress.total} positions learned`}><span>{Math.round(pct)}%</span></span>
+      <span class="progress-ring" style={`--progress: ${pct}%`} role="progressbar" aria-label={`${title} ${unit} done`} aria-valuemin="0" aria-valuemax={progress.total} aria-valuenow={Math.min(progress.done, progress.total)} aria-valuetext={`${progress.done} of ${progress.total} ${unit} done`}><span>{Math.round(pct)}%</span></span>
     {/if}
   </span>
   <span class="body">
@@ -44,7 +46,7 @@
     <strong>{title}</strong>
     <span class="desc">{description}</span>
     <span class="foot">
-      {#if progress}<span>{progress.done}/{progress.total} positions</span>{:else}<span></span>{/if}
+      {#if progress}<span>{progress.done}/{progress.total} {unit}</span>{:else}<span></span>{/if}
       <b>{action}{#if access !== 'soon'}<ShellIcon name="arrow" size={14} stroke={2.5} />{/if}</b>
     </span>
     {#if progress}<span class="ui-bar" style="--c: var(--c)"><i style="width:{pct}%"></i></span>{/if}

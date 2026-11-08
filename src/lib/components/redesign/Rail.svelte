@@ -4,7 +4,7 @@
   import { loginStreak } from '$lib/stores/progress';
   import { loadSummaries } from '$lib/review/cache';
   import { tallyMissed } from '$lib/review/insights';
-  import { isEnding } from '$lib/review/missed';
+  import { isArea } from '$lib/review/missed';
   import { shellEvent } from '$lib/redesign/events';
 
   // Monday-first week strip; today is highlighted.
@@ -38,7 +38,7 @@
     <a class="ui-card from" href={from.href} on:click={() => shellEvent('rail_from_games', from?.id ?? '')}>
       <span class="icon"><ShellIcon name="target" size={22} /></span>
       <div>
-        <strong>{isEnding(from.id) ? `${from.label} cost you ${from.count} moves` : `You missed a ${from.label.toLowerCase()} ${from.count} times`}</strong>
+        <strong>{isArea(from.id) ? `${from.label} cost you ${from.count} moves` : `You missed a ${from.label.toLowerCase()} ${from.count} times`}</strong>
         <small>From your reviewed games. Practise {from.topic} →</small>
       </div>
     </a>

@@ -12,12 +12,12 @@ export const BRAND = {
   /** The sentence that says what "everything" is. */
   promise: 'Lessons, practice, game review and your level, five minutes at a time.',
   /** What is real today. Update when a subject ships. */
-  status: 'Endgames and tactics are live now. Openings and strategy are on the way.',
+  status: 'Endgames, tactics and openings are live now. Strategy is on the way.',
   /** Home page title. */
   homeTitle: 'ConvertChess: everything you need in chess',
   /** Search and share description for the home page. */
   description:
-    'Everything you need in chess: lessons, practice, game review and a level test in one place. Endgames and tactics are live now; openings and strategy are coming.',
+    'Everything you need in chess: lessons, practice, game review and a level test in one place. Endgames, tactics and openings are live now; strategy is coming.',
 } as const;
 
 /** Limits search engines show before cutting a result off. */

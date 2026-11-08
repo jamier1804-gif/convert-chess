@@ -59,6 +59,50 @@
     "size": 42,
     "fen": "r2qr1nk/pppbp1bp/2np2p1/5pN1/3P1B2/2P1P2P/PP1NBPP1/2RQR1K1 b - - 11 12"
   },
+  "open-caro-kann": {
+    "size": 41,
+    "fen": "rnb1kb2/pp2ppp1/8/2q5/4n2r/2P2N2/PP2NPPP/R2QKB1R w KQq - 0 12"
+  },
+  "open-french": {
+    "size": 41,
+    "fen": "rn1qkbnr/3p1pp1/p3p2p/3bP3/1ppPN3/2P2N2/PPB2PPP/R1BQ1RK1 b kq - 1 10"
+  },
+  "open-italian": {
+    "size": 41,
+    "fen": "r1bq1rk1/1pp2Bpp/1p1p3n/n5NQ/3pP3/8/PPP2PPP/R1B2RK1 b - - 0 11"
+  },
+  "open-qgd": {
+    "size": 41,
+    "fen": "r2q1rk1/pppb1pp1/1n2p3/3nP1NQ/3P4/P7/1P3PPP/R1B1K2R b KQ - 3 17"
+  },
+  "open-ruy-lopez": {
+    "size": 42,
+    "fen": "r1b1k2r/pppp1ppp/3b2n1/1B1Qq3/4P3/2N5/PPP2PPP/R1B2RK1 w kq - 7 10"
+  },
+  "open-scandinavian": {
+    "size": 40,
+    "fen": "r3k1nr/ppp2ppp/3b4/4q2b/8/2N4P/PPP1BPP1/R1BQ1RK1 w kq - 0 11"
+  },
+  "open-scotch": {
+    "size": 40,
+    "fen": "r1bq1rk1/ppppnpp1/2n5/2b1P1NQ/3p4/8/PPP2PPP/RNB2RK1 b - - 3 9"
+  },
+  "open-sicilian": {
+    "size": 42,
+    "fen": "1rb1k2r/p1qp2Qp/4p3/5p2/5nn1/2P2N1P/PP1NKbP1/R1B2B1R w k - 2 16"
+  },
+  "opening-f7": {
+    "size": 42,
+    "fen": "r3k1nr/pppb1ppp/2Np1q2/1B6/4P3/2P1b3/PP3PPP/RN1QK2R w KQkq - 0 9"
+  },
+  "opening-mate": {
+    "size": 42,
+    "fen": "r1b1kb1r/ppp2ppp/8/2p1P3/3q2n1/8/PPP1BPPP/RNBQK2R w KQkq - 0 8"
+  },
+  "opening-material": {
+    "size": 40,
+    "fen": "rnb2r1k/pp2q1pp/2p5/2b3N1/4n3/1Q4P1/PP3PBP/R1B1R1K1 w - - 0 15"
+  },
   "pin-king": {
     "size": 39,
     "fen": "8/8/8/p1p5/b4RK1/PkP5/8/8 w - - 5 48"

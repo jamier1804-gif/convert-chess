@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { SUBJECTS } from '$lib/redesign/subjects';
 import { LEVELS } from '$lib/levels';
-import { TACTICS_COURSES } from '$lib/tactics/catalog';
+import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
 import { FREE_SKILLS_BY_SUBJECT, freeSkillsFor, isFreeSkill } from './entitlements';
 
 describe('a free course in every subject', () => {
@@ -20,9 +20,11 @@ describe('a free course in every subject', () => {
     for (const id of freeSkillsFor('endgames')) expect(known.has(id), id).toBe(true);
   });
 
-  it('only offers tactics courses that exist', () => {
-    const known = new Set(TACTICS_COURSES.map((course) => course.id));
-    for (const id of freeSkillsFor('tactics')) expect(known.has(id), id).toBe(true);
+  it('only offers puzzle-subject courses that exist, under the right subject', () => {
+    for (const subject of ['tactics', 'openings'] as const) {
+      const known = new Set(PUZZLE_SUBJECTS[subject].courses.map((course) => course.id));
+      for (const id of freeSkillsFor(subject)) expect(known.has(id), `${subject}: ${id}`).toBe(true);
+    }
   });
 
   it('still opens exactly the courses that are listed free', () => {

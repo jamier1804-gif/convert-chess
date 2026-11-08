@@ -5,15 +5,16 @@
 // about the board, never a guess.
 import { Chess } from 'chess.js';
 import * as D from '$lib/tactics/detect';
+import type { Phase } from './types';
 
 export type MissedId =
   | 'mate-in-one' | 'back-rank' | 'double-check' | 'discovered-check' | 'fork' | 'pin' | 'skewer' | 'discovered-attack'
-  | 'ending-pawn' | 'ending-rook' | 'ending-queen';
+  | 'ending-pawn' | 'ending-rook' | 'ending-queen' | 'opening-principles';
 
 export interface MissedTactic {
   id: MissedId;
-  /** A tactic the better move was, or the kind of ending the move was played in. */
-  kind: 'tactic' | 'ending';
+  /** A tactic the better move was, or the area of the game (an ending, the opening) the move was played in. */
+  kind: 'tactic' | 'area';
   /** Short name for a chip or a list: "Fork". */
   label: string;
   /** The subject of its lesson, for "Learn forks". */
@@ -26,6 +27,7 @@ export interface MissedTactic {
 
 /** What each pattern is called, and where to learn it, for lists that only have the id. */
 export const MISSED_META: Record<MissedId, { label: string; topic: string; href: string }> = {
+  'opening-principles': { label: 'Opening principles', topic: 'the opening principles', href: '/learn/openings/opening-principles/centre' },
   'ending-pawn': { label: 'Pawn endings', topic: 'pawn endings', href: '/learn/endgames/opposition' },
   'ending-rook': { label: 'Rook endings', topic: 'rook endings', href: '/learn/endgames/rook-activity' },
   'ending-queen': { label: 'Queen endings', topic: 'queen endings', href: '/learn/endgames/queen-vs-pawn' },
@@ -39,7 +41,8 @@ export const MISSED_META: Record<MissedId, { label: string; topic: string; href:
   'discovered-attack': { label: 'Discovered attack', topic: 'discovered attacks', href: '/learn/tactics/discovered/discovered-attack' },
 };
 
-export const isEnding = (id: MissedId): boolean => id.startsWith('ending-');
+/** An area of the game rather than a single tactic: an ending, or the opening. */
+export const isArea = (id: MissedId): boolean => id.startsWith('ending-') || id === 'opening-principles';
 export const isMissedId = (value: unknown): value is MissedId => typeof value === 'string' && value in MISSED_META;
 
 // Most specific first: a back-rank mate is also a mate, a double check is also a check.
@@ -81,14 +84,19 @@ export function endingKind(fen: string): MissedId | null {
 
 /**
  * What a costly move can point the player at: the tactic the engine's better
- * move was or, failing that, the kind of ending it was played in (only when the
- * game had reached an ending), so there is something to study either way.
+ * move was or, failing that, the area of the game it was played in, when we
+ * have lessons for it (the opening, or a pawn, rook or queen ending), so there
+ * is something to study either way.
  */
-export function missedPointer(fenBefore: string, bestUci: string | null, endgame: boolean): MissedTactic | null {
+export function missedPointer(fenBefore: string, bestUci: string | null, phase: Phase): MissedTactic | null {
   const tactic = missedTactic(fenBefore, bestUci);
   if (tactic) return tactic;
-  const ending = endgame ? endingKind(fenBefore) : null;
+  if (phase === 'opening') {
+    const { label, topic, href } = MISSED_META['opening-principles'];
+    return { id: 'opening-principles', kind: 'area', label, topic, href, note: 'This came in the opening. These lessons cover how to start a game well.' };
+  }
+  const ending = phase === 'endgame' ? endingKind(fenBefore) : null;
   if (!ending) return null;
   const { label, topic, href } = MISSED_META[ending];
-  return { id: ending, kind: 'ending', label, topic, href, note: `This was a ${topic.replace(/s$/, '')}. This course covers what usually decides them.` };
+  return { id: ending, kind: 'area', label, topic, href, note: `This was a ${topic.replace(/s$/, '')}. This course covers what usually decides them.` };
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { MISSED_META, endingKind, isEnding, isMissedId, missedPointer, missedTactic } from './missed';
-import { tacticsLesson } from '$lib/tactics/catalog';
+import { MISSED_META, endingKind, isArea, isMissedId, missedPointer, missedTactic } from './missed';
+import { tacticsLesson } from '$lib/tactics/registry';
 import { skillById } from '$lib/levels';
 
 describe('missedTactic', () => {
@@ -48,7 +48,7 @@ describe('lessons the review points to', () => {
   for (const href of hrefs) {
     it(`${href} is a real course`, () => {
       const parts = href.split('/');
-      if (parts[2] === 'tactics') expect(tacticsLesson(parts[3], parts[4]), href).not.toBeNull();
+      if (parts[2] === 'tactics' || parts[2] === 'openings') expect(tacticsLesson(parts[3], parts[4]), href).not.toBeNull();
       else expect(skillById(parts[3]), href).not.toBeNull();
     });
   }
@@ -75,14 +75,29 @@ describe('endings', () => {
 
   it('prefers the tactic, and falls back to the ending only in the endgame phase', () => {
     const fork = '8/2r3k1/8/8/3N4/8/8/4K3 w - - 0 1';
-    expect(missedPointer(fork, 'd4e6', true)?.kind).toBe('tactic');
+    expect(missedPointer(fork, 'd4e6', 'endgame')?.kind).toBe('tactic');
     const pawns = '8/8/4k3/8/3P4/4K3/8/8 w - - 0 1';
-    expect(missedPointer(pawns, 'e3e2', true)).toMatchObject({ id: 'ending-pawn', kind: 'ending', href: '/learn/endgames/opposition' });
-    expect(missedPointer(pawns, 'e3e2', false)).toBeNull();
+    expect(missedPointer(pawns, 'e3e2', 'endgame')).toMatchObject({ id: 'ending-pawn', kind: 'area', href: '/learn/endgames/opposition' });
+    expect(missedPointer(pawns, 'e3e2', 'middlegame')).toBeNull();
   });
 
   it('tells endings from tactics', () => {
-    expect(isEnding('ending-rook')).toBe(true);
-    expect(isEnding('fork')).toBe(false);
+    expect(isArea('ending-rook')).toBe(true);
+    expect(isArea('fork')).toBe(false);
+  });
+});
+
+describe('the opening', () => {
+  const start = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  it('points a costly opening move at the opening principles when no tactic was missed', () => {
+    expect(missedPointer(start, 'e2e4', 'opening')).toMatchObject({ id: 'opening-principles', kind: 'area', href: '/learn/openings/opening-principles/centre' });
+  });
+
+  it('still prefers a tactic in the opening', () => {
+    expect(missedPointer('8/2r3k1/8/8/3N4/8/8/4K3 w - - 0 1', 'd4e6', 'opening')?.id).toBe('fork');
+  });
+
+  it('counts the opening as an area, like an ending', () => {
+    expect(isArea('opening-principles')).toBe(true);
   });
 });

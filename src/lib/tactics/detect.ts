@@ -63,7 +63,8 @@ function firstMove(pre: Chess, solution: string[]) {
 /** A fork by the given pieces: the moved piece attacks two worthwhile targets at once. */
 export const fork = (movers: PieceSymbol[]): Classifier => (pre, solution) => {
   const { post, move, us, them } = firstMove(pre, solution);
-  if (!movers.includes(move.piece)) return null;
+  // A checkmate is taught as a mate; "they can only save one" would be wrong when they can save nothing.
+  if (!movers.includes(move.piece) || post.isCheckmate()) return null;
   const targets: Located[] = [];
   for (const piece of pieces(post, them)) {
     if (!post.attackers(piece.square, us).includes(move.to)) continue;
@@ -234,4 +235,23 @@ export const smotheredMate: Classifier = (pre, solution) => {
 export const checkmate: Classifier = (pre, solution) => {
   const mate = mateOf(pre, solution);
   return mate ? `${mate.last.san} is checkmate.` : null;
+};
+
+// ── Openings ────────────────────────────────────────────────────────────────
+
+/** The first of several checks that finds something, so one pool can accept any of several patterns. */
+export const anyOf = (...checks: Classifier[]): Classifier => (pre, solution) => {
+  for (const check of checks) {
+    const note = check(pre, solution);
+    if (note) return note;
+  }
+  return null;
+};
+
+/** We take something on f7 (or f2 for Black), the square beside the king that the opening so often attacks. */
+export const takesOnF7: Classifier = (pre, solution) => {
+  const { move, us } = firstMove(pre, solution);
+  const square: Square = us === 'w' ? 'f7' : 'f2';
+  if (move.to !== square || !move.captured) return null;
+  return `${move.san} takes ${the({ type: move.captured, square })}, right beside the king.`;
 };

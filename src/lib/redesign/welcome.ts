@@ -52,5 +52,6 @@ export function startSubject(picked: readonly SubjectId[]): SubjectId {
 }
 
 export function startHref(picked: readonly SubjectId[]): string {
-  return startSubject(picked) === 'tactics' ? '/learn/tactics' : firstLessonHref();
+  const subject = startSubject(picked);
+  return subject === 'endgames' ? firstLessonHref() : `/learn/${subject}`;
 }

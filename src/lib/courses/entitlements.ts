@@ -31,7 +31,8 @@ export const FREE_SKILLS_BY_SUBJECT: Readonly<Record<SubjectId, readonly string[
   endgames: ['queen-mate', 'rook-mate', 'ladder-mates', 'square', 'pawn-race'],
   // Every tactics course is free for now; the first is what the free-per-subject rule needs.
   tactics: ['forks', 'pins-skewers', 'discovered', 'back-rank', 'remove-defender', 'mate-patterns'],
-  openings: [],
+  // Every opening course is free for now.
+  openings: ['opening-principles', 'opening-tactics', 'openings-in-action'],
   strategy: [],
 };
 

@@ -29,6 +29,7 @@ describe('summarise', () => {
 
   it('uses the starting position for the first move', () => {
     const s = summarise([move({ cls: 'blunder', loss: 40, bestUci: 'e2e4' })], 'w');
-    expect(s.moves[0]).toEqual(['blunder', 40, 'opening']);
+    // A costly move in the opening, with no tactic behind it, points at the opening principles.
+    expect(s.moves[0]).toEqual(['blunder', 40, 'opening', 'opening-principles']);
   });
 });

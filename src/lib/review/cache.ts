@@ -38,7 +38,7 @@ export function summarise(moves: ReviewedMove[], color: 'w' | 'b', startFen: str
     if (m.color !== color) return;
     const entry: GameSummary['moves'][number] = [m.cls, Math.round(m.loss * 10) / 10, m.phase];
     if (COSTLY.has(m.cls)) {
-      const missed = missedPointer(i === 0 ? startFen : moves[i - 1].fen, m.bestUci, m.phase === 'endgame');
+      const missed = missedPointer(i === 0 ? startFen : moves[i - 1].fen, m.bestUci, m.phase);
       if (missed) entry.push(missed.id);
     }
     out.push(entry);

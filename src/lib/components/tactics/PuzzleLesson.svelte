@@ -1,0 +1,123 @@
+<script lang="ts">
+  // One lesson of a puzzle subject: the explanation (with a board position if it
+  // has one), then either puzzles or, for a lesson that is only read, a button
+  // to mark it done.
+  import { onMount } from 'svelte';
+  import MiniBoard from '$lib/components/MiniBoard.svelte';
+  import PuzzlePlayer from '$lib/components/tactics/PuzzlePlayer.svelte';
+  import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
+  import { shellEvent } from '$lib/redesign/events';
+  import { fenAfter, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
+  import { pickLesson, type TacticsPuzzle } from '$lib/tactics/pick';
+  import { recordSolved } from '$lib/tactics/progress';
+  import { lessonHref } from '$lib/tactics/registry';
+  import { subjectById } from '$lib/redesign/subjects';
+
+  let { course, lesson }: { course: TacticsCourse; lesson: TacticsLesson } = $props();
+
+  const subject = $derived(subjectById(course.subject)!);
+  const next = $derived(course.lessons[course.lessons.findIndex((l) => l.id === lesson.id) + 1] ?? null);
+  const boardFen = $derived(lesson.board ? fenAfter(lesson.board.line) : null);
+  const reading = $derived(!lesson.pool);
+
+  type Stage = 'loading' | 'learn' | 'play' | 'done' | 'error';
+  let stage = $state<Stage>('loading');
+  let puzzles = $state<TacticsPuzzle[]>([]);
+  let result = $state({ solved: 0, firstTry: 0 });
+
+  onMount(async () => {
+    if (!lesson.pool) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
+    try {
+      const response = await fetch(`/pools/tactics/${lesson.pool}.json`);
+      if (!response.ok) throw new Error('pool');
+      const body = await response.json();
+      puzzles = pickLesson(body.puzzles, lesson.count);
+      if (!puzzles.length) throw new Error('empty');
+      stage = 'learn';
+      shellEvent('lesson_opened', lesson.id);
+    } catch {
+      stage = 'error';
+    }
+  });
+
+  function begin() { stage = 'play'; shellEvent('lesson_started', lesson.id); }
+  function finished(r: { solved: number; firstTry: number }) {
+    result = r;
+    stage = 'done';
+    shellEvent('lesson_finished', lesson.id);
+  }
+  /** A reading lesson is finished when the learner says so. */
+  function markRead() {
+    recordSolved(course.id, lesson.id, 'read', true);
+    shellEvent('lesson_finished', lesson.id);
+    stage = 'done';
+  }
+</script>
+
+<svelte:head><title>{lesson.title} | ConvertChess</title></svelte:head>
+
+<div class="page s-{course.subject}">
+  <a class="back" href="/learn/{course.subject}"><ShellIcon name="back" size={16} /> {subject.name}</a>
+
+  {#if stage === 'loading'}
+    <p class="note">Loading…</p>
+  {:else if stage === 'error'}
+    <div class="card ui-card"><strong>This lesson couldn't be loaded.</strong><p>Please refresh the page and try again.</p></div>
+  {:else if stage === 'learn'}
+    <section class="learn-wrap" class:with-board={!!boardFen}>
+      <div class="card ui-card learn">
+        <span class="ui-eyebrow">{course.title}</span>
+        <h1 class="ui-h1">{lesson.title}</h1>
+        {#each lesson.learn as line}<p>{line}</p>{/each}
+        {#if reading}
+          <button class="ui-btn" onclick={markRead}>Got it →</button>
+        {:else}
+          <button class="ui-btn" onclick={begin}>Start the puzzles →</button>
+          <small>{puzzles.length} puzzles. The first two show you where to look.</small>
+        {/if}
+      </div>
+      {#if boardFen && lesson.board}
+        <figure class="board ui-card">
+          <MiniBoard fen={boardFen} size={300} />
+          <figcaption>{lesson.board.caption}</figcaption>
+        </figure>
+      {/if}
+    </section>
+  {:else if stage === 'play'}
+    <h1 class="title">{lesson.title}</h1>
+    <PuzzlePlayer
+      {puzzles} ask={lesson.ask} guided={2}
+      onsolved={(id, firstTry) => recordSolved(course.id, lesson.id, id, firstTry)}
+      onfinish={finished} />
+  {:else}
+    <section class="card ui-card learn">
+      <span class="ui-eyebrow">Lesson complete</span>
+      <h1 class="ui-h1">{lesson.title}</h1>
+      {#if !reading}<p>You solved {result.solved} of {puzzles.length} puzzles, {result.firstTry} without a hint or a miss.</p>{/if}
+      {#if next}
+        <a class="ui-btn" href={lessonHref(course, next.id)}>Next: {next.title} →</a>
+      {:else}
+        <a class="ui-btn" href="/learn/{course.subject}">Back to {subject.name} →</a>
+      {/if}
+      {#if !reading}<a class="again" href={lessonHref(course, lesson.id)} data-sveltekit-reload>Do it again</a>{/if}
+    </section>
+  {/if}
+</div>
+
+<style>
+  .page { max-width: 980px; }
+  .back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 20px; color: var(--muted); font-size: 12px; font-weight: 850; }
+  .back:hover { color: var(--text); }
+  .title { margin: 0 0 18px; font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
+  .note { color: var(--muted); }
+  .card { display: grid; gap: 14px; max-width: 560px; padding: 28px; }
+  .learn p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .learn .ui-btn { justify-self: start; margin-top: 8px; }
+  .learn small { color: var(--faint); font-size: 12px; }
+  .again { justify-self: start; color: var(--muted); font-size: 13px; font-weight: 800; }
+  .again:hover { color: var(--text); }
+  .learn-wrap.with-board { display: grid; grid-template-columns: minmax(0, 560px) auto; gap: 24px; align-items: start; }
+  .board { margin: 0; display: grid; gap: 12px; padding: 18px; justify-items: center; }
+  .board figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 300px; text-align: center; }
+  @media (max-width: 960px) { .learn-wrap.with-board { grid-template-columns: 1fr; } .board { justify-self: start; } }
+</style>

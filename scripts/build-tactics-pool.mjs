@@ -41,12 +41,14 @@ const lines = createInterface({ input: spawn('zstd', ['-dc', CSV]).stdout });
 let first = true;
 for await (const line of lines) {
   if (first) { first = false; continue; }
-  const [id, fen, moves, rating, deviation, popularity, plays, themeText] = line.split(',');
+  const [id, fen, moves, rating, deviation, popularity, plays, themeText, , openingText = ''] = line.split(',');
   const rated = Number(rating);
   if (rated < FIRST_BIN || rated >= LAST_BIN + BIN) continue;
   const themes = themeText.split(' ');
+  const openings = openingText.split(' ');
   const wanted = pools.filter((p) =>
     p.tags.every((t) => themes.includes(t)) &&
+    (!p.opening || p.opening.some((o) => openings.includes(o))) &&
     Number(popularity) >= p.minPopularity && Number(plays) >= p.minPlays && Number(deviation) <= p.maxDeviation);
   if (!wanted.length) continue;
   const uci = moves.split(' ');

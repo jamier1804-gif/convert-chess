@@ -16,10 +16,10 @@
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { setAuthReturnPath, showSignInModal, authLoading, currentUser } from '$lib/stores/auth';
   import { courseStats, examplesIn, resumeHref, computeTotals } from '$lib/redesign/progress';
-  import { PLACEHOLDER_COURSES, SUBJECTS } from '$lib/redesign/subjects';
+  import { PLACEHOLDER_COURSES, SUBJECTS, subjectById } from '$lib/redesign/subjects';
   import SubjectTile from '$lib/components/redesign/SubjectTile.svelte';
-  import { TACTICS_COURSES } from '$lib/tactics/catalog';
-  import { loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
+  import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
+  import { lessonDone, loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import type { ExamPositionResult } from '$lib/exam';
   import type { SessionPosition } from '$lib/components/session/types';
   import type { HomePageData } from '$lib/redesign/types';
@@ -36,13 +36,21 @@
   let filter: Filter = 'all';
   let query = '';
 
-  // Tactics has its own catalogue; its courses sit beside the endgame ones.
-  $: tactics = tacticsTotals($tacticsProgress);
-  $: shownTactics = TACTICS_COURSES.filter((course) => {
-    if (filter === 'premium') return false;
-    if (filter === 'progress' && !(tactics.puzzlesSolved > 0 && tactics.lessonsDone < tactics.lessons)) return false;
-    return !needle || `${course.title} ${course.description}`.toLowerCase().includes(needle);
-  });
+  // Tactics and Openings have their own catalogue; their courses sit beside the endgame ones.
+  const PUZZLE_IDS = ['tactics', 'openings'] as const;
+  $: puzzleTotals = { tactics: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.tactics.courses), openings: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.openings.courses) };
+  // Tactics counts puzzles; Openings mixes reading and puzzles, so it counts lessons.
+  const cardProgress = (id: 'tactics' | 'openings', course: (typeof PUZZLE_SUBJECTS)['tactics']['courses'][number], progress: typeof $tacticsProgress) => id === 'tactics'
+    ? { done: course.lessons.reduce((n, l) => n + Math.min(progress[`${course.id}/${l.id}`]?.solved.length ?? 0, l.count), 0), total: course.lessons.reduce((n, l) => n + l.count, 0) }
+    : { done: course.lessons.filter((l) => lessonDone(progress, course.id, l.id, l.count)).length, total: course.lessons.length };
+  $: puzzleSections = PUZZLE_IDS.map((id) => ({
+    id, subject: subjectById(id)!,
+    courses: PUZZLE_SUBJECTS[id].courses.filter((course) => {
+      if (filter === 'premium') return false;
+      if (filter === 'progress') { const p = cardProgress(id, course, $tacticsProgress); if (!(p.done > 0 && p.done < p.total)) return false; }
+      return !needle || `${course.title} ${course.description}`.toLowerCase().includes(needle);
+    }),
+  })).filter((section) => section.courses.length);
 
   $: courses = data.levels.flatMap((level) => level.courses.map((course) => ({ course, level })));
   $: featured = courses.find(({ course }) => course.free)?.course;
@@ -59,11 +67,13 @@
       }),
     }))
     .filter((level) => level.courses.length);
-  $: soon = filter === 'all' || filter === 'free' ? PLACEHOLDER_COURSES.filter((c) => c.subject !== 'tactics' && (!needle || c.title.toLowerCase().includes(needle))) : [];
+  $: soon = filter === 'all' || filter === 'free' ? PLACEHOLDER_COURSES.filter((c) => !subjectById(c.subject)?.live && (!needle || c.title.toLowerCase().includes(needle))) : [];
 
   // How far through each subject, for the subject row.
   $: endgamePct = (() => { const t = computeTotals(data.levels, $courseStats); return t.total ? (t.learned / t.total) * 100 : 0; })();
-  $: subjectPct = (id: string) => (id === 'endgames' ? endgamePct : id === 'tactics' && tactics.puzzles ? (tactics.puzzlesSolved / tactics.puzzles) * 100 : 0);
+  $: subjectPct = (id: string) => id === 'endgames' ? endgamePct
+    : id === 'tactics' && puzzleTotals.tactics.puzzles ? (puzzleTotals.tactics.puzzlesSolved / puzzleTotals.tactics.puzzles) * 100
+    : id === 'openings' && puzzleTotals.openings.lessons ? (puzzleTotals.openings.lessonsDone / puzzleTotals.openings.lessons) * 100 : 0;
 
   const first = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
   const startHref = (c: { lessons: { courseId: string; lessonId: string }[] }) => `/courses/${c.lessons[0].courseId}/${c.lessons[0].lessonId}/learn`;
@@ -260,17 +270,18 @@
         </div>
       </div>
 
-      {#if shownTactics.length}
-        <div class="stage"><span class="ui-chip">Tactics</span><strong>Win material</strong><i></i><small>{shownTactics.length} {shownTactics.length === 1 ? 'course' : 'courses'}</small></div>
+      {#each puzzleSections as section (section.id)}
+        <div class="stage"><span class="ui-chip">{section.subject.name}</span><strong>{section.subject.tagline}</strong><i></i><small>{section.courses.length} {section.courses.length === 1 ? 'course' : 'courses'}</small></div>
         <div class="grid">
-          {#each shownTactics as course (course.id)}
+          {#each section.courses as course (course.id)}
             <CourseCard
-              href="/learn/tactics" title={course.title} description={course.description} fen={course.fen}
-              subject="tactics" kicker="Tactics · {course.lessons.length} lessons" access="free"
-              progress={{ done: course.lessons.reduce((n, l) => n + Math.min($tacticsProgress[`${course.id}/${l.id}`]?.solved.length ?? 0, l.count), 0), total: course.lessons.reduce((n, l) => n + l.count, 0) }} />
+              href="/learn/{section.id}" title={course.title} description={course.description} fen={course.fen}
+              subject={section.id} kicker="{section.subject.name} · {course.lessons.length} lessons" access="free"
+              unit={section.id === 'tactics' ? 'puzzles' : 'lessons'}
+              progress={cardProgress(section.id, course, $tacticsProgress)} />
           {/each}
         </div>
-      {/if}
+      {/each}
 
       {#each shown as level (level.id)}
         <div class="stage"><span class="ui-chip">{level.label}</span><strong>{level.name}</strong><i></i><small>{level.courses.length} courses</small></div>
@@ -294,7 +305,7 @@
         </div>
       {/if}
 
-      {#if !shown.length && !soon.length && !shownTactics.length}
+      {#if !shown.length && !soon.length && !puzzleSections.length}
         <div class="empty"><img src="/logo-knight.png" alt="" /><p>No courses match. Try a different search or filter.</p></div>
       {/if}
     </section>

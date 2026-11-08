@@ -15,6 +15,7 @@
   import type { PlayerRating } from '$lib/journey/playerRating';
   import { SUBJECTS } from '$lib/redesign/subjects';
   import { loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
+  import { PUZZLE_SUBJECTS } from '$lib/tactics/registry';
   import type { HomePageData } from '$lib/redesign/types';
 
   export let data: HomePageData;
@@ -49,11 +50,13 @@
 
   $: totals = computeTotals(data.levels, $courseStats);
   $: endgamePct = totals.total ? (totals.learned / totals.total) * 100 : 0;
-  $: tactics = tacticsTotals($tacticsProgress);
+  $: tactics = tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.tactics.courses);
+  $: openings = tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.openings.courses);
   // How far through each live subject, and the words under its name.
   $: byId = {
     endgames: { pct: endgamePct, text: `${totals.learned} / ${totals.total} positions` },
     tactics: { pct: tactics.puzzles ? (tactics.puzzlesSolved / tactics.puzzles) * 100 : 0, text: `${tactics.puzzlesSolved} / ${tactics.puzzles} puzzles` },
+    openings: { pct: openings.lessons ? (openings.lessonsDone / openings.lessons) * 100 : 0, text: `${openings.lessonsDone} / ${openings.lessons} lessons` },
   } as Record<string, { pct: number; text: string }>;
   $: stats = [
     { label: 'Day streak', value: $loginStreak, icon: 'flame' as IconKey },

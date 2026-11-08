@@ -22,7 +22,7 @@ export interface Subject {
 
 export const SUBJECTS: Subject[] = [
   { id: 'tactics', adjective: 'tactical', name: 'Tactics', tagline: 'Win material', blurb: 'Spot forks, pins and tricks, and win material from your opponent.', piece: 'wN', live: true },
-  { id: 'openings', adjective: 'opening', name: 'Openings', tagline: 'Start well', blurb: 'Get your pieces out, keep your king safe and know what you are playing for.', piece: 'wP', live: false },
+  { id: 'openings', adjective: 'opening', name: 'Openings', tagline: 'Start well', blurb: 'Get your pieces out, keep your king safe and know what you are playing for.', piece: 'wP', live: true },
   { id: 'strategy', adjective: 'strategic', name: 'Strategy', tagline: 'Plan ahead', blurb: 'Improve your pieces, understand pawn structure and always have a plan.', piece: 'wB', live: false },
   { id: 'endgames', adjective: 'endgame', name: 'Endgames', tagline: 'Win & hold endings', blurb: 'Convert winning positions and save the ones that look lost.', piece: 'wK', live: true },
 ];

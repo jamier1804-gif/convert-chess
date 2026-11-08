@@ -1,6 +1,6 @@
 import { get, writable } from 'svelte/store';
 import { progressPersistenceEnabled } from '$lib/progressPersistence';
-import { lessonKey, TACTICS_COURSES } from './catalog';
+import { lessonKey, TACTICS_COURSES, type TacticsCourse } from './catalog';
 
 // Per lesson: which puzzles have been solved, and which of those first try.
 // Kept in this browser, like the other course progress, until it syncs.
@@ -68,9 +68,10 @@ export const lessonDone = (progress: TacticsProgress, courseId: string, lessonId
 
 export interface TacticsTotals { puzzlesSolved: number; lessonsDone: number; lessons: number; puzzles: number }
 
-export function tacticsTotals(progress: TacticsProgress): TacticsTotals {
+/** Totals across a subject's courses (Tactics unless told otherwise). */
+export function tacticsTotals(progress: TacticsProgress, courses: readonly TacticsCourse[] = TACTICS_COURSES): TacticsTotals {
   let puzzlesSolved = 0, lessonsDone = 0, lessons = 0, puzzles = 0;
-  for (const course of TACTICS_COURSES) {
+  for (const course of courses) {
     for (const lesson of course.lessons) {
       lessons++;
       puzzles += lesson.count;

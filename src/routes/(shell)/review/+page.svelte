@@ -79,7 +79,7 @@
   const move = $derived(cur > 0 ? moves[cur - 1] : null);
   // When a costly move had a tactic as the better one, or was played in an ending we teach, say so and point at the lesson.
   const missed = $derived(move && move.color === myColor && ['mistake', 'blunder', 'missedwin'].includes(move.cls)
-    ? missedPointer(cur === 1 ? result!.startFen : moves[cur - 2].fen, move.bestUci, move.phase === 'endgame') : null);
+    ? missedPointer(cur === 1 ? result!.startFen : moves[cur - 2].fen, move.bestUci, move.phase) : null);
   const curCp = $derived(cur === 0 ? (result?.startCp ?? 0) : moves[cur - 1]?.cp ?? 0);
   const curMate = $derived(move?.mate ?? null);
   const whitePct = $derived(winPercent(curCp));

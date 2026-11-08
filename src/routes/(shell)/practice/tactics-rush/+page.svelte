@@ -30,7 +30,7 @@
 
   onMount(async () => {
     try {
-      const pools = [...new Set(TACTICS_COURSES.flatMap((c) => c.lessons.map((l) => l.pool)))];
+      const pools = [...new Set(TACTICS_COURSES.flatMap((c) => c.lessons.flatMap((l) => (l.pool ? [l.pool] : []))))];
       const loaded = await Promise.all(pools.map(async (id) => {
         const response = await fetch(`/pools/tactics/${id}.json`);
         if (!response.ok) throw new Error(id);

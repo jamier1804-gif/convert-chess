@@ -81,3 +81,10 @@ describe('mates', () => {
     expect(run(D.checkmate, '6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1', 'a1a7')).toBeNull();
   });
 });
+
+describe('fork and checkmate', () => {
+  it('does not call a checkmating move a fork', () => {
+    // Nf7 would fork nothing here; this knight move is mate on the king, with a rook also attacked.
+    expect(run(D.fork(['n']), '6rk/6pp/8/6N1/8/8/8/4K3 w - - 0 1', 'g5f7')).toBeNull();
+  });
+});

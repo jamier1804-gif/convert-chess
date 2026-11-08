@@ -5,27 +5,34 @@
 // (levels.ts); this one is deliberately simple so Openings and Strategy can
 // reuse its shape.
 
+import { Chess } from 'chess.js';
 import meta from './poolMeta.json';
 
 /** Puzzles in one lesson at most; a smaller pool gives a shorter lesson. */
 const PER_LESSON = 10;
 
+/** The subjects whose courses are puzzle sets and short lessons (Endgames has its own catalogue). */
+export type PuzzleSubject = 'tactics' | 'openings';
+
 export interface TacticsLesson {
   id: string;
   title: string;
   summary: string;
-  /** The pool file in static/pools/tactics, without the extension. */
-  pool: string;
+  /** The pool file in static/pools/tactics, without the extension. Null for a lesson that is only read. */
+  pool: string | null;
   /** The explanation, one short paragraph each. */
   learn: string[];
-  /** The line the learner is asked to act on, ending the explanation. */
+  /** The line the learner is asked to act on, ending the explanation. Empty for a read-only lesson. */
   ask: string;
-  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller. */
+  /** A position to show beside the explanation: the moves from the start, in SAN, and what to notice. */
+  board?: { line: string; caption: string };
+  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller. A read-only lesson counts as 1. */
   count: number;
 }
 
 export interface TacticsCourse {
   id: string;
+  subject: PuzzleSubject;
   title: string;
   description: string;
   /** A position that shows the idea, for the course's card. */
@@ -33,10 +40,21 @@ export interface TacticsCourse {
   lessons: TacticsLesson[];
 }
 
-type RawLesson = Omit<TacticsLesson, 'count'>;
-interface RawCourse { id: string; title: string; description: string; lessons: RawLesson[] }
+export type RawLesson = Omit<TacticsLesson, 'count'>;
+export interface RawCourse { id: string; title: string; description: string; lessons: RawLesson[] }
 
 const FALLBACK_FEN = '6k1/5ppp/8/3q4/4N3/8/5PPP/6K1 w - - 0 1';
+
+/** The position after a line of SAN moves from the start, or null if the line is not legal. */
+export function fenAfter(line: string): string | null {
+  const game = new Chess();
+  try {
+    for (const san of line.split(/\s+/).filter(Boolean)) game.move(san);
+    return game.fen();
+  } catch {
+    return null;
+  }
+}
 
 const RAW: RawCourse[] = [
   {
@@ -289,14 +307,23 @@ const RAW: RawCourse[] = [
   },
 ];
 
-const fenFor = (course: RawCourse) => (meta as Record<string, { size: number; fen: string }>)[course.lessons[0].pool]?.fen || FALLBACK_FEN;
 const sizeOf = (pool: string) => (meta as Record<string, { size: number }>)[pool]?.size ?? PER_LESSON;
 
-export const TACTICS_COURSES: TacticsCourse[] = RAW.map((course) => ({
-  ...course,
-  fen: fenFor(course),
-  lessons: course.lessons.map((lesson) => ({ ...lesson, count: Math.min(PER_LESSON, sizeOf(lesson.pool)) })),
-}));
+/** Turn a subject's course definitions into courses: puzzle counts and a card position come from the data. */
+export function buildCourses(subject: PuzzleSubject, raw: RawCourse[]): TacticsCourse[] {
+  return raw.map((course) => {
+    const first = course.lessons[0];
+    const poolFen = first.pool ? (meta as Record<string, { fen: string }>)[first.pool]?.fen : '';
+    return {
+      ...course,
+      subject,
+      fen: poolFen || (first.board && fenAfter(first.board.line)) || FALLBACK_FEN,
+      lessons: course.lessons.map((lesson) => ({ ...lesson, count: lesson.pool ? Math.min(PER_LESSON, sizeOf(lesson.pool)) : 1 })),
+    };
+  });
+}
+
+export const TACTICS_COURSES: TacticsCourse[] = buildCourses('tactics', RAW);
 
 /** Courses on the roadmap, shown as coming soon until they are built. */
 export const PLANNED_TACTICS_COURSES = [
@@ -305,10 +332,4 @@ export const PLANNED_TACTICS_COURSES = [
   { id: 'zwischenzug', title: 'In-between moves' },
 ];
 
-export const tacticsCourse = (id: string) => TACTICS_COURSES.find((c) => c.id === id);
-export const tacticsLesson = (courseId: string, lessonId: string) => {
-  const course = tacticsCourse(courseId);
-  const lesson = course?.lessons.find((l) => l.id === lessonId);
-  return course && lesson ? { course, lesson } : null;
-};
 export const lessonKey = (courseId: string, lessonId: string) => `${courseId}/${lessonId}`;
