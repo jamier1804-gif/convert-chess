@@ -14,6 +14,7 @@ import { loginDates } from './progress';
 import { reviewSchedule, replaceSchedule, type StoredSchedule } from '$lib/training/spacedRepetition';
 import { readEvidence, replaceEvidence, MAX_EVIDENCE, type LocalEvidence } from '$lib/skill/diagnostics';
 import { COURSE_GAMES_KEY } from '$lib/courses/gameProgress';
+import { TACTICS_KEY, readTacticsProgress, replaceTacticsProgress, type TacticsProgress } from '$lib/tactics/progress';
 
 // Arcade stat blobs kept as raw JSON under these localStorage keys.
 const STAT_KEYS = [
@@ -73,6 +74,8 @@ interface ProgressBlob {
   courseResume?: CourseResume | null;
   reviewSchedule?: StoredSchedule;
   evidence?: LocalEvidence[];
+  /** Tactics lessons: `{ "<course>/<lesson>": { solved: [id], firstTry: [id] } }`. Arrays union across devices. */
+  tactics?: TacticsProgress;
 }
 
 interface CourseResume { href: string; at: string; }
@@ -158,6 +161,7 @@ export function buildProgressBlob(): ProgressBlob {
     courseResume:   readCourseResume(),
     reviewSchedule: { version: 1, concepts: get(reviewSchedule) },
     evidence:       readEvidence(),
+    tactics:        readTacticsProgress(),
   };
 }
 
@@ -211,6 +215,7 @@ function applyBlob(blob: ProgressBlob): void {
   if (Array.isArray(blob.evidence)) {
     replaceEvidence(blob.evidence);
   }
+  if (blob.tactics && typeof blob.tactics === 'object') replaceTacticsProgress(blob.tactics);
   window.dispatchEvent(new CustomEvent('cc-progress-synced'));
 }
 
@@ -261,7 +266,7 @@ export async function flushProgress(): Promise<void> {
 // different account signing in mustn't merge it into theirs. Device
 // preferences (pieces, board theme, consent) stay.
 const ACCOUNT_KEYS = [
-  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY,
+  ...STAT_KEYS, ...BEST_KEYS, MODE_HISTORY_KEY, COURSE_PROGRESS_KEY, COURSE_RESUME_KEY, TACTICS_KEY,
   'cc-review-schedule', 'cc-endgame-evidence', 'loginDates',
   'cc-journey-profile', 'cc-journey-focus', 'cc-endgame-estimate-history', 'cc-tier-celebrated',
   'cc_level_claimed_v1', 'xp-celebrate-baseline', COURSE_GAMES_KEY,

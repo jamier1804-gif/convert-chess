@@ -167,3 +167,14 @@ describe('mergeReviewSchedule — per-concept "most recently reviewed wins"', ()
     expect(mergeReviewSchedule(undefined, server)).toEqual(server);
   });
 });
+
+describe('tactics progress syncing', () => {
+  it('unions the puzzles each device has solved, per lesson, so none is lost', () => {
+    const local = { tactics: { 'forks/knight-forks': { solved: ['a', 'b'], firstTry: ['a'] } } };
+    const server = { tactics: { 'forks/knight-forks': { solved: ['b', 'c'], firstTry: ['c'] }, 'pins-skewers/skewers': { solved: ['x'], firstTry: [] } } };
+    expect(mergeProgress(local, server).tactics).toEqual({
+      'forks/knight-forks': { solved: ['a', 'b', 'c'], firstTry: ['a', 'c'] },
+      'pins-skewers/skewers': { solved: ['x'], firstTry: [] },
+    });
+  });
+});

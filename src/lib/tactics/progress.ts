@@ -4,12 +4,13 @@ import { lessonKey, TACTICS_COURSES } from './catalog';
 
 // Per lesson: which puzzles have been solved, and which of those first try.
 // Kept in this browser, like the other course progress, until it syncs.
-const KEY = 'cc-tactics-progress';
+export const TACTICS_KEY = 'cc-tactics-progress';
+const KEY = TACTICS_KEY;
 
 export interface LessonProgress { solved: string[]; firstTry: string[] }
 export type TacticsProgress = Record<string, LessonProgress>;
 
-function read(): TacticsProgress {
+export function readTacticsProgress(): TacticsProgress {
   if (!progressPersistenceEnabled()) return {};
   try {
     const parsed = JSON.parse(localStorage.getItem(KEY) ?? '{}');
@@ -22,7 +23,27 @@ function read(): TacticsProgress {
 export const tacticsProgress = writable<TacticsProgress>({});
 
 /** Load what this browser has saved. Call once the page is in the browser. */
-export const loadTacticsProgress = () => tacticsProgress.set(read());
+export const loadTacticsProgress = () => tacticsProgress.set(readTacticsProgress());
+
+/** Keep only well-formed lessons from a blob that came from the server or another device. */
+export function sanitizeTacticsProgress(value: unknown): TacticsProgress {
+  const out: TacticsProgress = {};
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return out;
+  const ids = (list: unknown): string[] => (Array.isArray(list) ? list.filter((id): id is string => typeof id === 'string') : []);
+  for (const [key, entry] of Object.entries(value as Record<string, { solved?: unknown; firstTry?: unknown }>)) {
+    if (!entry || typeof entry !== 'object') continue;
+    const solved = ids(entry.solved);
+    out[key] = { solved, firstTry: ids(entry.firstTry).filter((id) => solved.includes(id)) };
+  }
+  return out;
+}
+
+/** Take progress synced from the account as this browser's own. */
+export function replaceTacticsProgress(value: unknown): void {
+  const next = sanitizeTacticsProgress(value);
+  tacticsProgress.set(next);
+  try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* storage disabled */ }
+}
 
 /** Record a solved puzzle. A first-try solve is kept even if it was solved before after a miss. */
 export function recordSolved(courseId: string, lessonId: string, puzzleId: string, firstTry: boolean): void {
@@ -38,6 +59,7 @@ export function recordSolved(courseId: string, lessonId: string, puzzleId: strin
   tacticsProgress.set(all);
   if (!progressPersistenceEnabled()) return;
   try { localStorage.setItem(KEY, JSON.stringify(all)); } catch { /* storage disabled */ }
+  import('$lib/stores/progressSync').then(({ pushProgress }) => pushProgress()).catch(() => { /* synced next time */ });
 }
 
 /** A lesson is done when every puzzle in it is solved. */

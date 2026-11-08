@@ -56,3 +56,24 @@ describe('tactics progress', () => {
     expect(totals.puzzles).toBe(lessons.reduce((n, l) => n + l.count, 0));
   });
 });
+
+describe('sanitizeTacticsProgress', () => {
+  it('keeps well-formed lessons and drops everything else', async () => {
+    const { sanitizeTacticsProgress } = await import('./progress');
+    expect(sanitizeTacticsProgress({
+      'forks/knight-forks': { solved: ['a', 7, 'b'], firstTry: ['a', 'zzz'] },
+      bad: 'nope', worse: null,
+    })).toEqual({ 'forks/knight-forks': { solved: ['a', 'b'], firstTry: ['a'] } });
+    expect(sanitizeTacticsProgress([1, 2])).toEqual({});
+    expect(sanitizeTacticsProgress(undefined)).toEqual({});
+  });
+
+  it('replaces this browser\'s progress with what the account has', async () => {
+    const { replaceTacticsProgress, tacticsProgress: progress } = await import('./progress');
+    let seen: Record<string, { solved: string[] }> = {};
+    progress.subscribe((v) => { seen = v; });
+    replaceTacticsProgress({ 'forks/knight-forks': { solved: ['a'], firstTry: [] } });
+    expect(seen['forks/knight-forks'].solved).toEqual(['a']);
+    expect(JSON.parse(store.get('cc-tactics-progress')!)['forks/knight-forks'].solved).toEqual(['a']);
+  });
+});
