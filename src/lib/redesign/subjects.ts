@@ -11,6 +11,8 @@ export interface Subject {
   name: string;
   /** Short line under the name on tiles. */
   tagline: string;
+  /** Used before "level": "endgame level", "tactical level". */
+  adjective: string;
   /** One sentence for the subject page header. */
   blurb: string;
   /** Piece sprite used as the subject's icon (cburnett set). */
@@ -19,25 +21,13 @@ export interface Subject {
 }
 
 export const SUBJECTS: Subject[] = [
-  { id: 'tactics', name: 'Tactics', tagline: 'Win material', blurb: 'Spot forks, pins and tricks, and win material from your opponent.', piece: 'wN', live: false },
-  { id: 'openings', name: 'Openings', tagline: 'Start well', blurb: 'Get your pieces out, keep your king safe and know what you are playing for.', piece: 'wP', live: false },
-  { id: 'strategy', name: 'Strategy', tagline: 'Plan ahead', blurb: 'Improve your pieces, understand pawn structure and always have a plan.', piece: 'wB', live: false },
-  { id: 'endgames', name: 'Endgames', tagline: 'Win & hold endings', blurb: 'Convert winning positions and save the ones that look lost.', piece: 'wK', live: true },
+  { id: 'tactics', adjective: 'tactical', name: 'Tactics', tagline: 'Win material', blurb: 'Spot forks, pins and tricks, and win material from your opponent.', piece: 'wN', live: true },
+  { id: 'openings', adjective: 'opening', name: 'Openings', tagline: 'Start well', blurb: 'Get your pieces out, keep your king safe and know what you are playing for.', piece: 'wP', live: false },
+  { id: 'strategy', adjective: 'strategic', name: 'Strategy', tagline: 'Plan ahead', blurb: 'Improve your pieces, understand pawn structure and always have a plan.', piece: 'wB', live: false },
+  { id: 'endgames', adjective: 'endgame', name: 'Endgames', tagline: 'Win & hold endings', blurb: 'Convert winning positions and save the ones that look lost.', piece: 'wK', live: true },
 ];
 
 export const isSubjectId = (value: unknown): value is SubjectId => SUBJECTS.some((s) => s.id === value);
-
-/**
- * Subjects with rating-test content, which are the ones that can be given a
- * level. `live` is about courses; this is about being measurable, and a
- * subject only joins once its test positions and their dealer exist
- * (see startRatingTest). Until the list has more than endgames, rating
- * queries need no subject filter: ratingSubjects.test.ts fails the moment
- * one is added, as a reminder to add it.
- */
-export const RATED_SUBJECTS: readonly SubjectId[] = ['endgames'];
-export const DEFAULT_RATED_SUBJECT: SubjectId = 'endgames';
-export const isRatedSubject = (id: SubjectId): boolean => RATED_SUBJECTS.includes(id);
 
 export const subjectById = (id: string): Subject | undefined => SUBJECTS.find((s) => s.id === id);
 

@@ -10,16 +10,17 @@ const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
 const CACHE_MS = 60 * 60 * 1000;
 const MAX_ROWS = 20_000;
 const PAGE = 1000;
-let cached: { at: number; stats: CommunityStats | null } | null = null;
+let cache: { at: number; stats: CommunityStats | null } | null = null;
 
 /**
- * Every player's first finished rating test, as averages and a histogram.
- * First test only: retests climb as people learn, and counting them would
- * make "the average" drift above what a newcomer should expect. Cached for
- * an hour; the pages that show it are cached for that long anyway.
+ * Every player's first finished rating test, as averages and a
+ * histogram. First test only: retests climb as people learn, and counting
+ * them would make "the average" drift above what a newcomer should expect.
+ * Cached an hour; the pages that show it are cached that long anyway.
  */
 export async function ratingCommunityStats(): Promise<CommunityStats | null> {
-  if (cached && Date.now() - cached.at < CACHE_MS) return cached.stats;
+  const hit = cache;
+  if (hit && Date.now() - hit.at < CACHE_MS) return hit.stats;
   // Supabase returns at most 1000 rows a request, so page through them.
   const rows: { user_id: string | null; guest_token_hash: string | null; score: number }[] = [];
   for (let from = 0; from < MAX_ROWS; from += PAGE) {
@@ -31,9 +32,9 @@ export async function ratingCommunityStats(): Promise<CommunityStats | null> {
       .not('score', 'is', null)
       .order('started_at', { ascending: true })
       .range(from, from + PAGE - 1);
-    if (error) {
-      console.warn('[community] rating stats failed:', error.message);
-      return cached?.stats ?? null;
+    if (error || !data) {
+      console.warn('[community] rating stats failed:', error?.message);
+      return hit?.stats ?? null;
     }
     rows.push(...data);
     if (data.length < PAGE) break;
@@ -44,6 +45,6 @@ export async function ratingCommunityStats(): Promise<CommunityStats | null> {
     if (owner && !firstByOwner.has(owner)) firstByOwner.set(owner, Number(row.score));
   }
   const stats = buildCommunityStats([...firstByOwner.values()]);
-  cached = { at: Date.now(), stats };
+  cache = { at: Date.now(), stats };
   return stats;
 }

@@ -68,8 +68,6 @@ export interface PickedPosition { id: string; theme: PracticeThemeId; skillId: s
 
 export class NotEnoughPositionsError extends Error {}
 
-/** A rating test was asked for in a subject that has no test content yet. */
-export class SubjectNotRatedError extends Error {}
 
 function shuffled<T>(values: readonly T[], random: () => number): T[] {
   const out = [...values];

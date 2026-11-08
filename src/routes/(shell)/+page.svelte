@@ -4,6 +4,8 @@
   import ResultCard from '$lib/components/journey/ResultCard.svelte';
   import CourseCard from '$lib/components/redesign/CourseCard.svelte';
   import Rail from '$lib/components/redesign/Rail.svelte';
+  import { BRAND } from '$lib/brand';
+  import WelcomePrompt from '$lib/components/redesign/WelcomePrompt.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { authedFetch } from '$lib/authedFetch';
@@ -13,8 +15,11 @@
   import { track } from '$lib/analytics';
   import { recordEstimate } from '$lib/journey/estimateStore';
   import { setAuthReturnPath, showSignInModal, authLoading, currentUser } from '$lib/stores/auth';
-  import { courseStats, examplesIn, resumeHref } from '$lib/redesign/progress';
-  import { PLACEHOLDER_COURSES } from '$lib/redesign/subjects';
+  import { courseStats, examplesIn, resumeHref, computeTotals } from '$lib/redesign/progress';
+  import { PLACEHOLDER_COURSES, SUBJECTS } from '$lib/redesign/subjects';
+  import SubjectTile from '$lib/components/redesign/SubjectTile.svelte';
+  import { TACTICS_COURSES } from '$lib/tactics/catalog';
+  import { loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import type { ExamPositionResult } from '$lib/exam';
   import type { SessionPosition } from '$lib/components/session/types';
   import type { HomePageData } from '$lib/redesign/types';
@@ -30,6 +35,14 @@
   ];
   let filter: Filter = 'all';
   let query = '';
+
+  // Tactics has its own catalogue; its courses sit beside the endgame ones.
+  $: tactics = tacticsTotals($tacticsProgress);
+  $: shownTactics = TACTICS_COURSES.filter((course) => {
+    if (filter === 'premium') return false;
+    if (filter === 'progress' && !(tactics.puzzlesSolved > 0 && tactics.lessonsDone < tactics.lessons)) return false;
+    return !needle || `${course.title} ${course.description}`.toLowerCase().includes(needle);
+  });
 
   $: courses = data.levels.flatMap((level) => level.courses.map((course) => ({ course, level })));
   $: featured = courses.find(({ course }) => course.free)?.course;
@@ -47,6 +60,10 @@
     }))
     .filter((level) => level.courses.length);
   $: soon = filter === 'all' || filter === 'free' ? PLACEHOLDER_COURSES.filter((c) => c.subject !== 'tactics' && (!needle || c.title.toLowerCase().includes(needle))) : [];
+
+  // How far through each subject, for the subject row.
+  $: endgamePct = (() => { const t = computeTotals(data.levels, $courseStats); return t.total ? (t.learned / t.total) * 100 : 0; })();
+  $: subjectPct = (id: string) => (id === 'endgames' ? endgamePct : id === 'tactics' && tactics.puzzles ? (tactics.puzzlesSolved / tactics.puzzles) * 100 : 0);
 
   const first = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
   const startHref = (c: { lessons: { courseId: string; lessonId: string }[] }) => `/courses/${c.lessons[0].courseId}/${c.lessons[0].lessonId}/learn`;
@@ -165,6 +182,7 @@
 
 
   onMount(() => {
+    loadTacticsProgress();
     track('journey_viewed', {});
     // A friend's rating from a ?beat= link, kept so it survives the test.
     const linked = parseBeat(new URLSearchParams(location.search).get('beat'));
@@ -186,8 +204,8 @@
 </script>
 
 <svelte:head>
-  <title>Learn chess by playing | ConvertChess</title>
-  <meta name="description" content="Pick a chess skill, play through real positions and practise until it clicks. Five minutes at a time." />
+  <title>{BRAND.homeTitle}</title>
+  <meta name="description" content={BRAND.description} />
 </svelte:head>
 
 {#if showResultCard && resultSummary}
@@ -199,10 +217,12 @@
 <div class="page">
   <div class="main">
     <header class="intro">
-      <span class="ui-eyebrow">Learn by playing</span>
-      <h1 class="ui-h1">Get better at <span class="ui-accent-text">chess.</span></h1>
-      <p class="ui-lede">Five minutes at a time. Learn the idea, play it on the board, make it stick.</p>
+      <span class="ui-eyebrow">Learn · Practise · Review</span>
+      <h1 class="ui-h1">Everything you need in <span class="ui-accent-text">chess.</span></h1>
+      <p class="ui-lede">{BRAND.promise}</p>
     </header>
+
+    <WelcomePrompt />
 
     {#if featured}
       <section class="hero ui-card" aria-label="Your next lesson">
@@ -223,12 +243,13 @@
       </section>
     {/if}
 
-    <a class="tactics-entry" href="/tactics"><span class="tactics-icon">♞</span><span><strong>Try tactics</strong><small>Learn forks, pins and skewers on the board.</small></span><b>Start →</b></a>
-
     <section class="catalogue" id="courses" aria-labelledby="courses-h">
       <div class="head">
         <div><span class="ui-eyebrow">All courses</span><h2 class="ui-h2" id="courses-h">Explore courses</h2></div>
         <a class="link" href="/rating-test">Not sure where to start? <ShellIcon name="arrow" size={14} stroke={2.5} /></a>
+      </div>
+      <div class="subjects" aria-label="Subjects">
+        {#each SUBJECTS as subject (subject.id)}<SubjectTile {subject} pct={subjectPct(subject.id)} />{/each}
       </div>
       <div class="toolbar">
         <label class="search"><ShellIcon name="search" size={18} /><input type="search" placeholder="Search courses" aria-label="Search courses" bind:value={query} /></label>
@@ -238,6 +259,18 @@
           {/each}
         </div>
       </div>
+
+      {#if shownTactics.length}
+        <div class="stage"><span class="ui-chip">Tactics</span><strong>Win material</strong><i></i><small>{shownTactics.length} {shownTactics.length === 1 ? 'course' : 'courses'}</small></div>
+        <div class="grid">
+          {#each shownTactics as course (course.id)}
+            <CourseCard
+              href="/learn/tactics" title={course.title} description={course.description} fen={course.fen}
+              subject="tactics" kicker="Tactics · {course.lessons.length} lessons" access="free"
+              progress={{ done: course.lessons.reduce((n, l) => n + Math.min($tacticsProgress[`${course.id}/${l.id}`]?.solved.length ?? 0, l.count), 0), total: course.lessons.reduce((n, l) => n + l.count, 0) }} />
+          {/each}
+        </div>
+      {/if}
 
       {#each shown as level (level.id)}
         <div class="stage"><span class="ui-chip">{level.label}</span><strong>{level.name}</strong><i></i><small>{level.courses.length} courses</small></div>
@@ -261,7 +294,7 @@
         </div>
       {/if}
 
-      {#if !shown.length && !soon.length}
+      {#if !shown.length && !soon.length && !shownTactics.length}
         <div class="empty"><img src="/logo-knight.png" alt="" /><p>No courses match. Try a different search or filter.</p></div>
       {/if}
     </section>
@@ -290,7 +323,6 @@
   .hero-mascot { position: absolute; right: 15px; bottom: 16px; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: #c5f49d; box-shadow: 0 4px 0 #608c4c; transform: rotate(8deg); }
   .hero-mascot img { width: 55px; height: 55px; object-fit: contain; }
 
-  .tactics-entry { display:flex;align-items:center;gap:15px;padding:16px 20px;border:1px solid #796d3d;border-radius:16px;background:#393a25;color:#f4f5df; }.tactics-entry:hover { border-color:#f4cf75; }.tactics-icon { display:grid;place-items:center;width:48px;height:48px;border-radius:13px;background:#66592c;color:#f4cf75;font-size:30px; }.tactics-entry span:nth-child(2) { flex:1; }.tactics-entry strong,.tactics-entry small { display:block; }.tactics-entry small { margin-top:4px;color:#d0d1b3; }.tactics-entry b { color:#f4cf75; }
   .head { display: flex; justify-content: space-between; align-items: end; gap: 16px; }
   .head .ui-h2 { margin-top: 6px; }
   .link { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 12px; font-weight: 850; }
@@ -299,6 +331,7 @@
   .search { flex: 1 1 220px; display: flex; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); color: var(--muted); }
   .search input { flex: 1; min-width: 0; height: 44px; border: 0; outline: 0; background: none; color: var(--text); font-size: 13px; }
   .search:focus-within { border-color: var(--accent); }
+  .subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 12px; margin-bottom: 18px; }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; }
   .filters button { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; }
   .filters button:hover { color: var(--text); background: var(--surface); }

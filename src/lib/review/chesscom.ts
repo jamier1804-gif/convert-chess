@@ -14,8 +14,11 @@
 // and trim here. We walk archives newest-first and stop once we have enough.
 
 import type { RawGame, Speed, Termination } from './types';
+import { archiveEndsBefore } from './range';
 
 const BASE = 'https://api.chess.com/pub';
+/** Monthly archives fetched in parallel: enough to make a year quick, few enough to stay polite. */
+const ARCHIVES_AT_ONCE = 3;
 const HEADERS = { 'User-Agent': 'ConvertChess/0.1 (endgame trainer; +https://convertchess.com)' };
 
 // chess.com time classes → our Speed. 'daily' is correspondence.
@@ -135,30 +138,39 @@ export async function fetchChesscomGames(
   const speedSet = new Set(speeds);
   const out: RawGame[] = [];
 
-  // Newest month first; stop once we have enough or run out of budget.
-  for (const archiveUrl of archives.slice(-maxArchives).reverse()) {
-    if (out.length >= max) break;
-    let games: Record<string, any>[];
+  // One month's games. A rate limit or a timeout aborts the whole fetch; any
+  // other failure just leaves that month out.
+  const loadMonth = async (archiveUrl: string): Promise<Record<string, any>[]> => {
     try {
       const res = await fetchArchive(archiveUrl);
       if (res.status === 429) throw new Error('Chess.com: rate limited — retry after a minute');
-      if (!res.ok) continue;
+      if (!res.ok) return [];
       const body = (await res.json()) as { games?: Record<string, any>[] };
-      games = Array.isArray(body.games) ? body.games : [];
+      return Array.isArray(body.games) ? body.games : [];
     } catch (cause) {
       // A remote service timeout is not proof the user has zero mistakes.
       // Abort promptly and let the UI show an actionable retry message.
-      if (signal?.aborted || (cause instanceof Error && cause.message === 'chesscom_timeout')) throw cause;
-      continue;
+      if (signal?.aborted || (cause instanceof Error && (cause.message === 'chesscom_timeout' || /rate limited/.test(cause.message)))) throw cause;
+      return [];
     }
-    // Within a month chess.com lists oldest → newest; reverse for newest-first.
-    for (const raw of games.reverse()) {
-      const g = chesscomGameToRawGame(raw);
-      if (!g) continue;
-      if (ratedOnly && !g.rated) continue;
-      if (g.speed && !speedSet.has(g.speed)) continue;
-      if (since && g.playedAt && Date.parse(g.playedAt) < since) continue;
-      out.push(g);
+  };
+
+  // Newest month first, and never a month that ended before `since`. A year is
+  // a dozen archives, so they are fetched a few at a time and read in order.
+  const months = archives.slice(-maxArchives).reverse().filter((url) => !(since && archiveEndsBefore(url, since)));
+  for (let i = 0; i < months.length && out.length < max; i += ARCHIVES_AT_ONCE) {
+    const loaded = await Promise.all(months.slice(i, i + ARCHIVES_AT_ONCE).map(loadMonth));
+    for (const games of loaded) {
+      // Within a month chess.com lists oldest → newest; reverse for newest-first.
+      for (const raw of games.reverse()) {
+        const g = chesscomGameToRawGame(raw);
+        if (!g) continue;
+        if (ratedOnly && !g.rated) continue;
+        if (g.speed && !speedSet.has(g.speed)) continue;
+        if (since && g.playedAt && Date.parse(g.playedAt) < since) continue;
+        out.push(g);
+        if (out.length >= max) break;
+      }
       if (out.length >= max) break;
     }
   }

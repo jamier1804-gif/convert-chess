@@ -176,15 +176,15 @@ function welcomeFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent 
   const lessonUrl = test.lessonHref && test.skillName ? emailLink(test.lessonHref, 'welcome') : null;
   const convertUrl = emailLink(`/convert-it?elo=${test.rating}`, 'welcome');
   const intro = isBeginner(test) && lessonUrl
-    ? `Your rating test put you at ${rating}, and that's your starting line. First step: ${test.skillName}. The lesson takes about five minutes, move by move.`
+    ? `Your test put you at ${rating}, and that's your starting line. First step: ${test.skillName}. The lesson takes about five minutes, move by move.`
     : lessonUrl
-      ? `Your rating test put you at ${rating}. Biggest gap: ${test.skillName}, and its lesson takes about five minutes. Then put it to work in Convert It: three won positions at your level, against Maia, a human-like AI.`
-      : `Your rating test put you at ${rating}. Put it to work in Convert It: three won positions at your level, against Maia, a human-like AI.`;
+      ? `Your test put you at ${rating}. Biggest gap: ${test.skillName}, and its lesson takes about five minutes. Then put it to work in Convert It: three won positions at your level, against Maia, a human-like AI.`
+      : `Your test put you at ${rating}. Put it to work in Convert It: three won positions at your level, against Maia, a human-like AI.`;
   const primary = lessonUrl ? { label: 'Start the lesson', url: lessonUrl } : { label: 'Play Convert It at your level', url: convertUrl };
   const secondary = lessonUrl && !isBeginner(test) ? { label: 'Or play Convert It at your level →', url: convertUrl } : null;
   return {
     subject: `Your level: ${rating}`,
-    text: `Welcome to ConvertChess. Learn chess by playing it.
+    text: `Welcome to ConvertChess. Everything you need in chess.
 
 ${intro}
 
@@ -213,7 +213,7 @@ export function welcomeEmail(input: { category: EndgameCategory | null; unsubscr
   const allowance = `Your free account includes ${COURSE_COUNTS.free} courses in full and ${FREE_RUNS_COPY}, and your stats are saved on any device.`;
   return {
     subject: weak ? `Your weak spot: ${weak}` : 'Welcome to ConvertChess',
-    text: `Welcome to ConvertChess. Learn chess by playing it.
+    text: `Welcome to ConvertChess. Everything you need in chess.
 
 ${intro}
 
@@ -224,7 +224,7 @@ ${allowance}
 You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       intro,
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Welcome. Endgames, minus the boring bit.</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Welcome. Chess, minus the boring bit.</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${intro}</td></tr>
        <tr><td style="padding-bottom:20px;">${button(`Start ${lesson.title}`, lessonUrl)}</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.9rem;line-height:1.6;padding-bottom:16px;">${allowance}</td></tr>
@@ -240,8 +240,8 @@ function reminderFromTest(test: EmailTest, unsubscribeUrl: string): EmailContent
   const level = startLevel(test.rating);
   const subject = beginner ? `Your next step: ${test.skillName}` : `Three positions at the ${level} level`;
   const body = beginner
-    ? `Your rating test put you at ${rating}. The quickest way up is ${test.skillName}: one short lesson, move by move, about five minutes.`
-    : `Your rating test put you at ${rating}, so Convert It starts you at the ${level} level: three won positions against Maia, a human-like AI. Convert one and the next gets harder. About five minutes.`;
+    ? `Your test put you at ${rating}. The quickest way up is ${test.skillName}: one short lesson, move by move, about five minutes.`
+    : `Your test put you at ${rating}, so Convert It starts you at the ${level} level: three won positions against Maia, a human-like AI. Convert one and the next gets harder. About five minutes.`;
   const primary = beginner
     ? { label: 'Start the lesson', url: lessonUrl! }
     : { label: 'Play your three positions', url: emailLink(`/convert-it?elo=${test.rating}`, 'reminder') };
@@ -269,9 +269,9 @@ export function comeBackEmail(input: { category: EndgameCategory | null; unsubsc
   const lesson = nextStepForCategory(input.category ?? 'pawn');
   const lessonUrl = `${SITE_URL}${lesson.href}`;
   const playUrl = `${SITE_URL}/safe-or-blunder`;
-  const body = `We know, endgames are the vegetables of chess. But they're won with technique you've practised, not just seen once, and five minutes today is enough: start ${lesson.title}, free to try, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
+  const body = `Knowing an idea and being able to play it are different things, and five minutes today is enough to close the gap: start ${lesson.title}, free to try, or play a round of Safe or Blunder. Your ${FREE_RUNS_COPY} are there whenever you want them.`;
   return {
-    subject: 'Your endgames called. They miss you.',
+    subject: 'Your chess misses you.',
     text: `${body}
 
 Start the lesson: ${lessonUrl}
@@ -280,7 +280,7 @@ Play Safe or Blunder: ${playUrl}
 You're getting this because you created a ConvertChess account. Unsubscribe: ${input.unsubscribeUrl}`,
     html: wrap(
       'Five minutes today is enough.',
-      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your endgames called. They miss you.</td></tr>
+      `<tr><td style="color:#e9e6df;font-size:1.1rem;font-weight:700;padding-bottom:10px;">Your chess misses you.</td></tr>
        <tr><td style="color:#aaa79f;font-size:0.95rem;line-height:1.6;padding-bottom:20px;">${body}</td></tr>
        <tr><td style="padding-bottom:12px;">${button(`Start ${lesson.title}`, lessonUrl)}</td></tr>
        <tr><td style="padding-bottom:16px;"><a href="${playUrl}" style="color:#c8d8a0;font-size:0.9rem;">Or play Safe or Blunder →</a></td></tr>
@@ -294,7 +294,7 @@ export function retestEmail(input: { rating: number | null; unsubscribeUrl: stri
   const last = input.rating !== null ? `Last week your level came out at about ${input.rating}.` : 'It has been a week since your rating test.';
   const body = `${last} Take the test again and see whether your practice has moved it. Ten positions, about five to ten minutes, and your rating averages your recent tests, so one off day won't sink it.`;
   return {
-    subject: 'Your level wants a rematch.',
+    subject: `Your level wants a rematch.`,
     text: `${body}
 
 Retest now: ${retestUrl}

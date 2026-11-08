@@ -3,38 +3,58 @@
   import type { IconKey } from '$lib/components/redesign/ShellIcon.svelte';
   import { computeTotals, courseStats, resumeHref } from '$lib/redesign/progress';
   import { readMistakes, removeMistake, mistakeHref, type LessonMistake } from '$lib/learning/mistakes';
-  import { SUBJECTS } from '$lib/redesign/subjects';
   import { loginStreak } from '$lib/stores/progress';
   import { onMount } from 'svelte';
+  import { shellEvent } from '$lib/redesign/events';
   import { currentUser } from '$lib/stores/auth';
   import { latestEstimate } from '$lib/journey/estimateStore';
-  import { fetchSubjectRatings } from '$lib/journey/loader';
+  import { fetchCommunity, fetchPlayerRating } from '$lib/journey/loader';
+  import { percentileBeaten, type CommunityStats } from '$lib/journey/community';
+  import { ratingLabel } from '$lib/journey/rating';
+  import EloHistoryChart from '$lib/components/journey/EloHistoryChart.svelte';
+  import type { PlayerRating } from '$lib/journey/playerRating';
+  import { SUBJECTS } from '$lib/redesign/subjects';
+  import { loadTacticsProgress, tacticsProgress, tacticsTotals } from '$lib/tactics/progress';
   import type { HomePageData } from '$lib/redesign/types';
 
   export let data: HomePageData;
 
-  // A level per subject. The server knows them all; this browser's own record
-  // fills in until it answers, or if it cannot (a guest on a new device).
   let mistakes: LessonMistake[] = [];
   $: mistakes = $currentUser ? readMistakes() : [];
   function dismissMistake(item: LessonMistake) { removeMistake(item); mistakes = readMistakes(); }
-  let levels: Partial<Record<string, number | null>> = {};
-  const readLocal = () => { levels = { ...levels, endgames: levels.endgames ?? latestEstimate('endgames') }; };
-  async function readLevels() {
-    readLocal();
-    const server = await fetchSubjectRatings();
-    if (server) levels = Object.fromEntries(server.map((s) => [s.subject,
-      // Endgames' own estimate (tests and practice together) is the level shown elsewhere in the app.
-      s.subject === 'endgames' ? latestEstimate('endgames') ?? s.rating : s.rating]));
+  // One level for all of chess. The server holds the full record (history for
+  // the chart); this browser's own record fills in until it answers, or if it
+  // cannot (a guest on a new device).
+  let rating: PlayerRating | null = null;
+  let level: number | null = null;
+  let community: CommunityStats | null = null;
+  async function readLevel() {
+    level = level ?? latestEstimate();
+    const server = await fetchPlayerRating();
+    if (server) rating = server;
+    // The estimate (tests and practice together) is the level shown elsewhere in the app.
+    level = latestEstimate() ?? server?.rating ?? level;
   }
   onMount(() => {
-    void readLevels();
-    window.addEventListener('cc-estimate-updated', readLevels);
-    return () => window.removeEventListener('cc-estimate-updated', readLevels);
+    void readLevel();
+    loadTacticsProgress();
+    shellEvent('progress_viewed');
+    void fetchCommunity().then((c) => { if (c) community = c; });
+    window.addEventListener('cc-estimate-updated', readLevel);
+    return () => window.removeEventListener('cc-estimate-updated', readLevel);
   });
+
+  $: history = rating?.history ?? [];
+  const when = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '');
 
   $: totals = computeTotals(data.levels, $courseStats);
   $: endgamePct = totals.total ? (totals.learned / totals.total) * 100 : 0;
+  $: tactics = tacticsTotals($tacticsProgress);
+  // How far through each live subject, and the words under its name.
+  $: byId = {
+    endgames: { pct: endgamePct, text: `${totals.learned} / ${totals.total} positions` },
+    tactics: { pct: tactics.puzzles ? (tactics.puzzlesSolved / tactics.puzzles) * 100 : 0, text: `${tactics.puzzlesSolved} / ${tactics.puzzles} puzzles` },
+  } as Record<string, { pct: number; text: string }>;
   $: stats = [
     { label: 'Day streak', value: $loginStreak, icon: 'flame' as IconKey },
     { label: 'Positions learned', value: totals.learned, icon: 'check' as IconKey },
@@ -75,15 +95,38 @@
     {/each}
   </section>
 
+  <section aria-labelledby="level-h">
+    <h2 class="ui-h2" id="level-h">Your level over time</h2>
+    <div class="chart-card ui-card">
+      {#if history.length}
+        <div class="level-head">
+          <div><strong class="big">{level ? ratingLabel(level) : '—'}</strong><small>your level</small></div>
+          <div class="meta">
+            <span>{rating?.tests} {rating?.tests === 1 ? 'test' : 'tests'}</span>
+            <span>last on {when(rating?.lastAt ?? null)}</span>
+          </div>
+        </div>
+        <EloHistoryChart points={history} label="Level over time" />
+        {#if community && level}
+          <p class="vs">The average first test is <b>{community.average}</b>. Your level beats <b>{percentileBeaten(level, community)}%</b> of players.</p>
+        {/if}
+        <a class="retake" href="/rating-test">Test again</a>
+      {:else}
+        <p class="empty">No level yet. Take the test and your history starts here.</p>
+        <a class="ui-btn" href="/rating-test" on:click={() => shellEvent('progress_find_level')}>Find your level</a>
+      {/if}
+    </div>
+  </section>
+
   <section>
     <h2 class="ui-h2">By subject</h2>
     <div class="subjects ui-card">
-      {#each SUBJECTS as subject (subject.id)}
-        <a class="row s-{subject.id}" href="/learn/{subject.id}">
+      {#each [...SUBJECTS].sort((a, b) => Number(b.live) - Number(a.live)) as subject (subject.id)}
+        <a class="row s-{subject.id}" class:dim={!subject.live} href="/learn/{subject.id}">
           <span class="disc"><img src="/pieces/cburnett/{subject.piece}.svg" alt="" width="30" height="30" /></span>
           <div class="grow">
-            <div class="line"><strong>{subject.name}</strong><span class="level" class:rated={!!levels[subject.id]}>{levels[subject.id] ? `Level ${levels[subject.id]}` : subject.live ? 'Not rated' : ''}</span><small>{subject.live ? `${totals.learned} / ${totals.total} positions` : subject.id === 'tactics' ? 'Starter available' : 'Coming soon'}</small></div>
-            <span class="ui-bar"><i style="width:{subject.live ? endgamePct : 0}%"></i></span>
+            <div class="line"><strong>{subject.name}</strong><small>{byId[subject.id]?.text ?? 'Coming soon'}</small></div>
+            <span class="ui-bar"><i style="width:{byId[subject.id]?.pct ?? 0}%"></i></span>
           </div>
         </a>
       {/each}
@@ -135,15 +178,23 @@
   .stat small { color: var(--muted); font-size: 12px; font-weight: 700; }
   .ui-h2 { margin-bottom: 16px; }
   .subjects { display: grid; padding: 8px; }
+  .row.dim { opacity: .55; }
   .row { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: var(--r-md); }
   .row:hover { background: var(--surface-2); }
   .disc { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--c) 20%, var(--surface-2)); }
   .grow { flex: 1; min-width: 0; display: grid; gap: 9px; }
   .line { display: flex; justify-content: space-between; gap: 12px; }
+  .chart-card { display: grid; gap: 16px; padding: 22px; }
+  .level-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  .level-head .big { display: block; font-size: 40px; font-weight: 900; letter-spacing: -.04em; line-height: 1; color: var(--accent); }
+  .level-head small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .meta { display: flex; gap: 14px; color: var(--faint); font-size: 12px; font-weight: 700; }
+  .vs { color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .vs b { color: var(--text); }
+  .retake { justify-self: start; color: var(--accent); font-size: 12px; font-weight: 850; }
+  .empty { color: var(--muted); font-size: 14px; }
+  .chart-card .ui-btn { justify-self: start; }
   .line strong { font-size: 14px; }
-  .level { margin-right: auto; margin-left: 10px; padding: 2px 8px; border-radius: 6px; background: var(--surface-3); color: var(--faint); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
-  .level.rated { background: color-mix(in srgb, var(--c) 18%, var(--surface-2)); color: var(--c); }
-  .level:empty { display: none; }
   .line small { color: var(--faint); font-size: 11px; font-weight: 700; }
   .badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .badge { display: grid; justify-items: center; gap: 6px; padding: 20px 12px; text-align: center; }

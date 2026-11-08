@@ -84,35 +84,20 @@ describe('POST /api/journey/rating for a guest', () => {
   });
 });
 
-describe('POST /api/journey/rating subjects', () => {
+describe('POST /api/journey/rating', () => {
   const started = { exam: { id: 'x', started_at: '2026-11-09T00:00:00Z' }, positions: [] };
 
-  it('starts an endgames test when no subject is named, as older clients do', async () => {
+  it('starts one rating test, with no subject to name', async () => {
     state.ratingTestsFinishedToday.mockResolvedValue(0);
     state.startRatingTest.mockResolvedValue(started);
     expect((await POST(event())).status).toBe(200);
-    expect(state.startRatingTest).toHaveBeenCalledWith(expect.anything(), 900, 'endgames');
+    expect(state.startRatingTest).toHaveBeenCalledWith(expect.anything(), 900);
   });
 
-  it('rejects a subject that does not exist, before anything is counted or started', async () => {
-    const response = await POST(event(undefined, { subject: 'cooking' }));
-    expect(response.status).toBe(400);
-    expect(await response.json()).toEqual({ error: 'unknown_subject' });
-    expect(state.ratingTestsFinishedToday).not.toHaveBeenCalled();
-    expect(state.startRatingTest).not.toHaveBeenCalled();
-  });
-
-  it('says a real subject has no test yet, rather than dealing endgame positions for it', async () => {
-    const response = await POST(event(undefined, { subject: 'tactics' }));
-    expect(response.status).toBe(422);
-    expect(await response.json()).toEqual({ error: 'subject_not_rated', subject: 'tactics' });
-    expect(state.startRatingTest).not.toHaveBeenCalled();
-  });
-
-  it('ignores a startRating in the body: the server works it out', async () => {
+  it('ignores a startRating or subject in the body: the server works the start out', async () => {
     state.ratingTestsFinishedToday.mockResolvedValue(0);
     state.startRatingTest.mockResolvedValue(started);
-    await POST(event(undefined, { subject: 'endgames', startRating: 2900 }));
-    expect(state.startRatingTest).toHaveBeenCalledWith(expect.anything(), 900, 'endgames');
+    await POST(event(undefined, { subject: 'tactics', startRating: 2900 }));
+    expect(state.startRatingTest).toHaveBeenCalledWith(expect.anything(), 900);
   });
 });

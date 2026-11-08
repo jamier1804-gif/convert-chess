@@ -6,14 +6,12 @@ import { checkRateLimit } from '$lib/server/rateLimit';
 import { guestHash, ratingTestsFinishedToday, ratingTestsFinishedTotal, startRatingTest } from '$lib/server/levelExams';
 import { NotEnoughPositionsError } from '$lib/exam';
 import { serverStartRating } from '$lib/server/ratingStart';
-import { DEFAULT_RATED_SUBJECT, isRatedSubject, isSubjectId } from '$lib/redesign/subjects';
 import { FREE_INTRO_RATING_TESTS, FREE_RATING_TESTS_PER_DAY, GUEST_INTRO_RATING_TESTS } from '$lib/limits';
 
 /** Starts a guest may make on one connection a day: room to quit and restart, not to farm tests by clearing cookies. */
 const GUEST_STARTS_PER_IP_PER_DAY = 5;
 
-// POST /api/journey/rating — start an adaptive rating test for a subject
-// (body `{ subject }`, endgames when omitted), beginning near the player's current estimate, which the server works out
+// POST /api/journey/rating — start an adaptive rating test, beginning near the player's current estimate, which the server works out
 // from what it has stored (serverStartRating). Any `startRating` in the body
 // (older clients sent one) is ignored: trusting it let a forged value pick
 // the tier the test starts at. Free accounts and guests get one completed
@@ -22,13 +20,6 @@ const GUEST_STARTS_PER_IP_PER_DAY = 5;
 // introductory test immediately. After two completed tests the usual daily
 // allowance applies. Premium is unlimited.
 export const POST: RequestHandler = async ({ request, cookies, getClientAddress }) => {
-  const body = await request.json().catch(() => null) as { subject?: unknown } | null;
-  // Only `subject` is read from the body. A named subject must exist and have
-  // a test: checked before anything is counted or started.
-  const named = body?.subject;
-  if (named !== undefined && !isSubjectId(named)) return json({ error: 'unknown_subject' }, { status: 400 });
-  const subject = named ?? DEFAULT_RATED_SUBJECT;
-  if (!isRatedSubject(subject)) return json({ error: 'subject_not_rated', subject }, { status: 422 });
   const user = await getUserFromRequest(request);
   const hash = user ? null : guestHash(cookies, true);
   const owner = { userId: user?.id ?? null, guestHash: hash };
@@ -68,7 +59,7 @@ export const POST: RequestHandler = async ({ request, cookies, getClientAddress 
 
   try {
     const startRating = await serverStartRating(owner);
-    const { exam, positions } = await startRatingTest(owner, startRating, subject);
+    const { exam, positions } = await startRatingTest(owner, startRating);
     return json({ sessionId: exam.id, positions, startedAt: exam.started_at, startRating }, { headers: { 'cache-control': 'no-store' } });
   } catch (cause) {
     if (cause instanceof NotEnoughPositionsError) return json({ error: 'not_enough_positions' }, { status: 503 });

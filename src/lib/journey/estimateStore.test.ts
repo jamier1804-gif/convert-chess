@@ -12,24 +12,22 @@ const { latestEstimate, recordEstimate } = await import('./estimateStore');
 
 beforeEach(() => { store.clear(); events.length = 0; });
 
-describe('estimate store, per subject', () => {
-  it('keeps the endgames key it always had, so levels saved before subjects still read', () => {
+describe('estimate store', () => {
+  it('keeps the key it always had, so levels saved earlier still read', () => {
     store.set('cc-endgame-estimate-history', JSON.stringify([{ at: '2026-10-01T00:00:00.000Z', elo: 1400 }]));
     expect(latestEstimate()).toBe(1400);
-    expect(latestEstimate('endgames')).toBe(1400);
   });
 
-  it('records each subject under its own key without touching the others', () => {
+  it('records one level and only when it changed', () => {
     recordEstimate(1400);
-    recordEstimate(1700, new Date(), 'tactics');
-    expect(latestEstimate('endgames')).toBe(1400);
-    expect(latestEstimate('tactics')).toBe(1700);
-    expect(latestEstimate('openings')).toBeNull();
-    expect(store.has('cc-endgame-estimate-history:tactics')).toBe(true);
+    recordEstimate(1400);
+    recordEstimate(1500);
+    expect(latestEstimate()).toBe(1500);
+    expect(JSON.parse(store.get('cc-endgame-estimate-history')!)).toHaveLength(2);
   });
 
-  it('says which subject changed, so a listener can ignore the others', () => {
-    recordEstimate(1700, new Date(), 'tactics');
-    expect(events.at(-1)?.detail).toEqual({ subject: 'tactics' });
+  it('announces a new level so open pages can refresh', () => {
+    recordEstimate(1700);
+    expect(events.at(-1)?.type).toBe('cc-estimate-updated');
   });
 });

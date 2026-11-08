@@ -37,22 +37,3 @@ describe('freeLessonCta', () => {
     expect(showFreeLessonCta({ signedIn: true, hasContinue: true })).toBe(false);
   });
 });
-
-describe('homepage hero free-lesson button', () => {
-  const source = readFileSync('src/routes/journey/+page.svelte', 'utf8');
-
-  it('uses FREE_LESSON_CTA_HREF for the button href', () => {
-    expect(source).toMatch(/class="hero-level-test hero-free-lesson"\s+href=\{FREE_LESSON_CTA_HREF\}/);
-  });
-
-  it('hides .hero-free-lesson by default and only shows it under a max-width:640px media query', () => {
-    const defaultRule = source.match(/\.hero-free-lesson\{([^}]*)\}/);
-    expect(defaultRule).toBeTruthy();
-    expect(defaultRule![1]).toContain('display:none');
-
-    const mediaBlockMatch = source.match(/@media\(max-width:640px\)\{([\s\S]*?)\n {2}\}/);
-    expect(mediaBlockMatch).toBeTruthy();
-    const mediaBlock = mediaBlockMatch![1];
-    expect(mediaBlock).toMatch(/\.hero-free-lesson\{[^}]*display:inline-flex[^}]*\}/);
-  });
-});

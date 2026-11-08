@@ -1,11 +1,12 @@
 <script lang="ts">
   import type { Subject } from '$lib/redesign/subjects';
+  import { shellEvent } from '$lib/redesign/events';
   export let subject: Subject;
   /** 0–100: how much of this subject the learner has finished. */
   export let pct = 0;
 </script>
 
-<a class="tile s-{subject.id}" href="/learn/{subject.id}">
+<a class="tile s-{subject.id}" href="/learn/{subject.id}" on:click={() => shellEvent('subject_tile', subject.id)}>
   <span class="disc"><img src="/pieces/cburnett/{subject.piece}.svg" alt="" width="44" height="44" /></span>
   <span class="text">
     <strong>{subject.name}</strong>

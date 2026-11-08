@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { shellEvent } from '$lib/redesign/events';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { courseStats, examplesIn, masteredBy } from '$lib/redesign/progress';
@@ -9,6 +10,8 @@
   export let data: { subject: Subject; found: { course: HomeCourse; level: HomeLevel } | null; placeholder: PlaceholderCourse | null };
 
   $: subject = data.subject;
+  let viewed = '';
+  $: if (typeof window !== 'undefined' && `${subject.id}/${data.found?.course.id ?? data.placeholder?.id}` !== viewed) { viewed = `${subject.id}/${data.found?.course.id ?? data.placeholder?.id}`; shellEvent('course_viewed', subject.id, data.placeholder ? 'placeholder' : 'live'); }
   $: course = data.found?.course ?? null;
   $: title = course?.title ?? 'Course title';
   $: description = course?.description ?? data.placeholder?.description ?? '';

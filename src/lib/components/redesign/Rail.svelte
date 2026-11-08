@@ -26,8 +26,8 @@
   <a class="ui-card level" href="/rating-test">
     <span class="icon"><ShellIcon name="test" size={22} /></span>
     <div>
-      <strong>Find your endgame level</strong>
-      <small>A short test to find an endgame course for you.</small>
+      <strong>Find your level</strong>
+      <small>A short test to find the right place to start.</small>
     </div>
     <ShellIcon name="chevron" size={18} />
   </a>

@@ -1,6 +1,6 @@
 /**
- * How everyone else did on the Endgame Rating Test. The server turns every
- * player's first finished test into this small shape; the homepage, result
+ * How everyone else did on a subject's rating test. The server turns every
+ * player's first finished test in that subject into this small shape; the homepage, result
  * card and pricing page only ever read it, so they can't disagree.
  */
 
@@ -50,7 +50,7 @@ export function percentileBeaten(rating: number, stats: CommunityStats): number 
   return Math.min(99, Math.max(1, share));
 }
 
-/** "Average endgame Elo: 1340 · can you beat it?" style comparison for a result. */
+/** "Average level: 1340 · can you beat it?" style comparison for a result. */
 export function versusAverage(rating: number, stats: CommunityStats): { diff: number; beats: boolean } {
   const diff = rating - stats.average;
   return { diff, beats: diff > 0 };

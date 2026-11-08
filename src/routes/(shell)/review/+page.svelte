@@ -14,6 +14,10 @@
   import MoveIcon from '$lib/components/review/MoveIcon.svelte';
   import { CLASS_META, boardBadge } from '$lib/review/classMeta';
   import InsightsPanel from '$lib/components/review/InsightsPanel.svelte';
+  import Flag from '$lib/components/review/Flag.svelte';
+  import GeographyPanel from '$lib/components/review/GeographyPanel.svelte';
+  import { buildGeography, opponentOf } from '$lib/review/geography';
+  import { DEFAULT_RANGE, GRADED_PER_RANGE, RANGES, isTimeRange, rangeById, type RangeId } from '$lib/review/range';
   import { analyzeGame, type ReviewResult } from '$lib/review/analyze';
   import { gameKey, loadSummaries, saveSummary, summarise } from '$lib/review/cache';
   import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
@@ -37,14 +41,24 @@
   let games = $state<RawGame[] | null>(null);
 
   let tab = $state<'games' | 'insights'>('games');
-  const INSIGHT_SIZES = [15, 30, 60];
   const INSIGHT_MS = 100;
-  let insightSize = $state(30);
+  let insightRange = $state<RangeId>(DEFAULT_RANGE);
+  /** The range the games on screen were fetched for, which can differ from the one selected until it is rebuilt. */
+  let builtRange = $state<RangeId | null>(null);
+  /** The time range hit its cap, so older games in it are not included. */
+  let insightsTruncated = $state(false);
+  const chosenRange = $derived(rangeById(insightRange)!);
   let insightGames = $state<RawGame[]>([]);
   let summaries = $state.raw<Map<string, GameSummary>>(new Map());
   let batch = $state<{ done: number; total: number } | null>(null);
   let insightsError = $state('');
   let batchAbort: AbortController | null = null;
+
+  // Where opponents are from, keyed `platform:username`. A name that is absent has
+  // not been looked up yet; null means the site has no country for them.
+  let countries = $state.raw<Map<string, string | null>>(new Map());
+  let countriesBusy = $state(false);
+  let countriesFailed = $state(false);
 
   let selected = $state<RawGame | null>(null);
   let speedIdx = $state(1);
@@ -66,9 +80,12 @@
   const curMate = $derived(move?.mate ?? null);
   const whitePct = $derived(winPercent(curCp));
   const insights = $derived(buildInsights(insightGames, me, summaries));
+  const geography = $derived(buildGeography(insightGames, me, countries, summaries));
+  const countryOf = (game: RawGame, name: string) => countries.get(`${game.platform}:${name}`) ?? null;
   const myAcc = $derived(accuracy(moves, myColor));
   const oppAcc = $derived(accuracy(moves, myColor === 'w' ? 'b' : 'w'));
   const myCounts = $derived(counts(moves, myColor));
+  const oppCounts = $derived(counts(moves, myColor === 'w' ? 'b' : 'w'));
   const moments = $derived(keyMoments(moves, myColor));
 
   onMount(() => {
@@ -102,10 +119,46 @@
       }
       games = body.games as RawGame[];
       if (!games.length) gamesError = 'No recent games found for that account.';
+      else void loadCountries(games);
     } catch {
       gamesError = 'Couldn’t reach the site. Try again in a moment.';
     } finally {
       loadingGames = false;
+    }
+  }
+
+  /**
+   * Fill in opponents' flags after a list of games is on screen: it never holds
+   * the list up. A year of games can mean hundreds of opponents, more than one
+   * request can look up in its time budget, so this asks again for whoever is
+   * missing, until everyone has an answer or a round gets nowhere.
+   */
+  async function loadCountries(list: RawGame[]) {
+    if (!list.length) return;
+    const platformOfList = list[0].platform;
+    const missing = () => [...new Set(list.map((g) => opponentOf(g, me)))].filter((n) => !countries.has(`${platformOfList}:${n}`));
+    countriesBusy = true; countriesFailed = false;
+    try {
+      for (let round = 0; round < 12; round++) {
+        const wanted = missing();
+        if (!wanted.length) break;
+        const before = countries.size;
+        for (let i = 0; i < wanted.length; i += 60) {
+          const names = wanted.slice(i, i + 60);
+          const res = await fetch(`/api/review/countries?platform=${platformOfList}&names=${encodeURIComponent(names.join(','))}`);
+          if (!res.ok) { countriesFailed = true; return; }
+          const body = (await res.json()) as { countries?: Record<string, string | null> };
+          const next = new Map(countries);
+          // Only names the server answered for count as looked up; the rest stay pending.
+          for (const [name, code] of Object.entries(body.countries ?? {})) next.set(`${platformOfList}:${name}`, code);
+          countries = next;
+        }
+        if (countries.size === before) break; // a whole round found nothing new: stop rather than hammer the site
+      }
+    } catch {
+      countriesFailed = true;
+    } finally {
+      countriesBusy = false;
     }
   }
 
@@ -124,16 +177,23 @@
     insightsError = '';
     batch = { done: 0, total: 0 };
     try {
-      const res = await fetch(`/api/review/games?platform=${platform}&username=${encodeURIComponent(name)}&count=${insightSize}`, { signal: mine.signal });
+      const query = isTimeRange(chosenRange)
+        ? `range=${chosenRange.id}&graded=${GRADED_PER_RANGE}`
+        : `count=${chosenRange.games}`;
+      const res = await fetch(`/api/review/games?platform=${platform}&username=${encodeURIComponent(name)}&${query}`, { signal: mine.signal });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) { insightsError = gameError(body.error); return; }
       insightGames = body.games as RawGame[];
+      insightsTruncated = !!body.truncated;
+      builtRange = chosenRange.id;
+      void loadCountries(insightGames);
       const color = (g: RawGame) => (g.black === me ? 'b' : 'w');
       const remember = (g: RawGame, summary: GameSummary) => {
         saveSummary(g, summary);
         summaries = new Map(summaries).set(gameKey(g.platform, g.id), summary);
       };
-      let todo = insightGames.filter((g) => !summaries.has(gameKey(g.platform, g.id)));
+      // In a time range only the newest games carry their moves; the rest are counted, not graded.
+      let todo = insightGames.filter((g) => g.pgn && !summaries.has(gameKey(g.platform, g.id)));
 
       // Games the site has already analysed need no engine at all.
       const fresh = new Map(summaries);
@@ -198,9 +258,8 @@
       const summary = summarise(result.moves, mineColor);
       saveSummary(game, summary);
       summaries = new Map(summaries).set(gameKey(game.platform, game.id), summary);
-      // Open on the player's costliest moment, if they had one; otherwise the start.
-      const worst = keyMoments(result.moves, game.black === me ? 'b' : 'w', 1)[0];
-      cur = worst ? worst.ply : 0;
+      // Open at the start: the costliest moments are one tap away in the report card.
+      cur = 0;
     } catch (e: any) {
       if (e?.name === 'AbortError') return;
       progress = null;
@@ -337,15 +396,15 @@
           <p class="ui-lede">Games Lichess has already analysed show up instantly. Any others are graded on your device by several engines at once, and every graded game is remembered for next time.</p>
         </div>
         <div class="builder-row">
-          <div class="speed" role="radiogroup" aria-label="How many games">
-            {#each INSIGHT_SIZES as n (n)}
-              <button type="button" role="radio" aria-checked={insightSize === n} class:on={insightSize === n} disabled={!!batch} onclick={() => (insightSize = n)}>Last {n}</button>
+          <div class="speed" role="radiogroup" aria-label="How far back">
+            {#each RANGES as r (r.id)}
+              <button type="button" role="radio" aria-checked={insightRange === r.id} class:on={insightRange === r.id} disabled={!!batch} onclick={() => (insightRange = r.id)}>{r.label}</button>
             {/each}
           </div>
           {#if batch}
             <button class="ui-btn ghost" onclick={stopBatch}>Stop</button>
           {:else}
-            <button class="ui-btn" onclick={buildInsightsFor} disabled={!username.trim()}>{insightGames.length ? 'Update insights' : 'Build my insights'}</button>
+            <button class="ui-btn" onclick={buildInsightsFor} disabled={!username.trim()}>{insightGames.length && builtRange === insightRange ? 'Update insights' : 'Build my insights'}</button>
           {/if}
         </div>
         {#if batch}
@@ -354,10 +413,17 @@
             <p class="foot">{batch.total ? `Grading game ${Math.min(batch.done + 1, batch.total)} of ${batch.total}…` : 'Finding your games…'}</p>
           </div>
         {/if}
+        {#if isTimeRange(chosenRange)}
+          <p class="foot">Results, months and opponent countries cover every game in the range. Move accuracy is graded for your newest {GRADED_PER_RANGE}, plus any you have graded before.</p>
+        {/if}
         {#if insightsError}<p class="note err" role="alert">{insightsError}</p>{/if}
+        {#if insightsTruncated && builtRange === insightRange}
+          <p class="foot" role="status">That is more games than we can pull at once, so this covers your newest {insightGames.length}, not the whole range.</p>
+        {/if}
       </section>
       {#if insightGames.length}
         <InsightsPanel {insights} />
+        <GeographyPanel {geography} busy={countriesBusy} failed={countriesFailed} platform={insightGames[0]?.platform ?? platform} />
       {/if}
     {:else if games?.length}
       <section>
@@ -375,7 +441,7 @@
             <li>
               <button class="ui-card game" onclick={() => review(g)}>
                 <span class="res {o.tone}">{o.text}</span>
-                <span class="who"><strong>vs {opponent(g)}</strong><small>{g.speed ?? 'game'} · {when(g)}</small></span>
+                <span class="who"><strong>vs <Flag code={countryOf(g, opponent(g))} /> {opponent(g)}</strong><small>{g.speed ?? 'game'} · {when(g)}</small></span>
                 <span class="go">Review <ShellIcon name="arrow" size={16} /></span>
               </button>
             </li>
@@ -386,7 +452,12 @@
   {:else}
     <div class="topline">
       <button class="ui-btn ghost" onclick={backToGames}><ShellIcon name="back" size={16} /> Your games</button>
-      <span class="vs">{myColor === 'w' ? 'You' : selected.white} vs {myColor === 'b' ? 'You' : selected.black} · {selected.speed ?? 'game'} · {when(selected)}</span>
+      <span class="vs">
+        {#if myColor === 'w'}You{:else}<Flag code={countryOf(selected, selected.white)} /> {selected.white}{/if}
+        vs
+        {#if myColor === 'b'}You{:else}<Flag code={countryOf(selected, selected.black)} /> {selected.black}{/if}
+        · {selected.speed ?? 'game'} · {when(selected)}
+      </span>
       <a class="src" href={selected.url} target="_blank" rel="noopener noreferrer">Open on {selected.platform === 'lichess' ? 'Lichess' : 'Chess.com'}</a>
     </div>
 
@@ -444,8 +515,9 @@
               <div><small>Opponent</small><strong>{oppAcc === null ? '—' : oppAcc.toFixed(0)}<i>%</i></strong><em>{accuracyLabel(oppAcc)}</em></div>
             </div>
             <ul class="tally">
+              <li class="head" aria-hidden="true"><span></span><b>You</b><b>Opp.</b></li>
               {#each CLASS_ORDER as c (c)}
-                <li><MoveIcon cls={c} size={20} /><span style:color={CLASS_META[c].color}>{CLASS_META[c].label}</span><b>{myCounts[c]}</b></li>
+                <li><span class="what"><MoveIcon cls={c} size={20} /><span style:color={CLASS_META[c].color}>{CLASS_META[c].label}</span></span><b>{myCounts[c]}</b><b class="opp">{oppCounts[c]}</b></li>
               {/each}
             </ul>
             {#if moments.length}
@@ -542,9 +614,12 @@
   .accs strong { font-size: 32px; font-weight: 900; letter-spacing: -.04em; }
   .accs i { font-size: 16px; font-style: normal; color: var(--muted); }
   .accs em { font-style: normal; color: var(--accent); font-size: 12px; font-weight: 800; }
-  .tally { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 13px; font-weight: 700; }
-  .tally li { display: flex; align-items: center; gap: 8px; }
-  .tally b { margin-left: auto; }
+  .tally { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 13px; font-weight: 700; }
+  .tally li { display: grid; grid-template-columns: 1fr 48px 48px; align-items: center; }
+  .tally .what { display: flex; align-items: center; gap: 8px; }
+  .tally b { text-align: right; }
+  .tally .opp { color: var(--muted); }
+  .tally .head b { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
   .report h3 { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
   .moments { display: grid; gap: 6px; }
   .moments button { display: flex; align-items: center; gap: 10px; background: var(--surface-2); border: 1px solid transparent; color: var(--text); padding: 9px 12px; border-radius: 10px; font-weight: 800; text-align: left; }
@@ -563,6 +638,5 @@
   }
   @media (max-width: 600px) {
     .page { padding: 20px 16px 100px; }
-    .tally { grid-template-columns: 1fr; }
   }
 </style>

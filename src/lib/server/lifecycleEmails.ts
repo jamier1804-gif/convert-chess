@@ -375,6 +375,19 @@ export async function runComeBackScan(now: Date = new Date()): Promise<ScanResul
   return { scanned: users.length, sent, skipped };
 }
 
+export interface FinishedTestRow { id: string; user_id: string; finished_at: string; score: number | null }
+export interface LatestTest { id: string; userId: string; finished_at: string; score: number | null }
+
+/** Each account's latest finished test: there is one level, so one reminder about it. */
+export function latestTestPerUser(rows: readonly FinishedTestRow[]): LatestTest[] {
+  const latest = new Map<string, LatestTest>();
+  for (const row of rows) {
+    const seen = latest.get(row.user_id);
+    if (!seen || row.finished_at > seen.finished_at) latest.set(row.user_id, { id: row.id, userId: row.user_id, finished_at: row.finished_at, score: row.score });
+  }
+  return [...latest.values()];
+}
+
 /**
  * Retest reminders: accounts whose latest finished rating test is 7-9 days
  * old (isRetestDue), one email per test.
@@ -385,14 +398,10 @@ export async function runRetestScan(now: Date = new Date()): Promise<ScanResult>
   const { data, error } = await supabase.from('level_exams').select('id, user_id, finished_at, score')
     .eq('kind', 'rating').not('user_id', 'is', null).gte('finished_at', from).lte('finished_at', to);
   if (error) throw new Error(`retest scan failed: ${error.message}`);
-  // Latest test in the window per account.
-  const latest = new Map<string, { id: string; finished_at: string; score: number | null }>();
-  for (const row of data ?? []) {
-    const seen = latest.get(row.user_id);
-    if (!seen || row.finished_at > seen.finished_at) latest.set(row.user_id, row);
-  }
+  const latest = latestTestPerUser(data ?? []);
   let sent = 0, skipped = 0;
-  for (const [userId, test] of latest) {
+  for (const test of latest) {
+    const { userId } = test;
     // Retested since? Then this reminder is moot.
     const { count } = await supabase.from('level_exams').select('id', { count: 'exact', head: true })
       .eq('kind', 'rating').eq('user_id', userId).gt('started_at', test.finished_at);
@@ -407,7 +416,7 @@ export async function runRetestScan(now: Date = new Date()): Promise<ScanResult>
     });
     if (ok) sent++; else skipped++;
   }
-  return { scanned: latest.size, sent, skipped };
+  return { scanned: latest.length, sent, skipped };
 }
 
 /** Unsubscribe from training emails (signed link or one-click POST). */

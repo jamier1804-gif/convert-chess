@@ -4,6 +4,7 @@
 // lesson has no free example: it goes straight to the paywall.
 
 import { LEVELS } from '../levels';
+import type { SubjectId } from '../redesign/subjects';
 import type { TracksFile } from './types';
 
 /**
@@ -20,10 +21,25 @@ import type { TracksFile } from './types';
  * The three Essential Mates skills stay free and are not in the catalogue
  * (the 1000 chapter is hidden); the "free lesson" links still point at them.
  */
-const FREE_SKILLS: ReadonlySet<string> = new Set([
-  'queen-mate', 'rook-mate', 'ladder-mates',
-  'square', 'pawn-race',
-]);
+/**
+ * The free courses of each subject. The rule: a subject with courses has at
+ * least one free in full, so a visitor can try every subject before paying.
+ * That is enforced for every subject marked `live` (entitlements.test.ts);
+ * a subject that is not live yet has none to give.
+ */
+export const FREE_SKILLS_BY_SUBJECT: Readonly<Record<SubjectId, readonly string[]>> = {
+  endgames: ['queen-mate', 'rook-mate', 'ladder-mates', 'square', 'pawn-race'],
+  tactics: ['forks'],
+  openings: [],
+  strategy: [],
+};
+
+const FREE_SKILLS: ReadonlySet<string> = new Set(Object.values(FREE_SKILLS_BY_SUBJECT).flat());
+
+/** A subject's free courses, in the order they are offered. */
+export function freeSkillsFor(subject: SubjectId): readonly string[] {
+  return FREE_SKILLS_BY_SUBJECT[subject];
+}
 
 /** Whether a homepage course (skill) is free in full. */
 export function isFreeSkill(skillId: string): boolean {

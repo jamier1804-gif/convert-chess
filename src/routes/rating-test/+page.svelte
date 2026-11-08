@@ -5,6 +5,7 @@
   import { onMount, tick } from 'svelte';
   import { goto, preloadData } from '$app/navigation';
   import Navbar from '$lib/components/Navbar.svelte';
+  import AppShell from '$lib/components/redesign/AppShell.svelte';
   import Icon from '$lib/components/Icon.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import SessionPlayer from '$lib/components/session/SessionPlayer.svelte';
@@ -27,14 +28,10 @@
   import { LESSON_EXAMPLE_TOTAL } from '$lib/lessonCounts';
   import { GAMES } from '$lib/data/skills';
   import type { ExamPositionResult } from '$lib/exam';
-  import { DEFAULT_RATED_SUBJECT, isRatedSubject, isSubjectId, type SubjectId } from '$lib/redesign/subjects';
-  import { page } from '$app/stores';
   import '$lib/styles/theme.css';
 
   type Phase = 'loading' | 'intro' | 'starting' | 'playing' | 'summary' | 'unavailable';
-  // The subject being measured: ?subject=, if it is one that has a test.
-  $: asked = $page.url.searchParams.get('subject');
-  $: subject = (isSubjectId(asked) && isRatedSubject(asked) ? asked : DEFAULT_RATED_SUBJECT) as SubjectId;
+  const levelName = 'chess level';
   let phase: Phase = 'loading';
   let estimate: EndgameEstimate | null = null;
   let startRating = 900;
@@ -82,7 +79,7 @@
     phase = 'starting';
     const response = await authedFetch('/api/journey/rating', {
       // The server works out where the test starts; it doesn't take a start rating from here.
-      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subject }),
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
     }).catch(() => null);
     if (!response?.ok) {
       if (response?.status === 403) {
@@ -122,7 +119,7 @@
       ? combinedTestRating([...(server?.tests ?? []), { at: new Date().toISOString(), rating: testRating }])
       : null;
     rating = combined?.rating ?? testRating;
-    if (rating !== null) recordEstimate(rating, new Date(), subject);
+    if (rating !== null) recordEstimate(rating);
     // The result card celebrates when it opens.
     if (rating !== null) popScore(`${ratingLabel(rating)} Elo`, { big: true, color: '#f5c542', ttl: 1400 });
     track('rating_test_finished', { rating, testRating, solved: results.filter((r) => r?.passed).length });
@@ -192,19 +189,17 @@
 </script>
 
 <svelte:head>
-  <title>Find your endgame level — ConvertChess</title>
-  <meta name="description" content="How strong are your endgames? Ten quick rounds that adapt to you. Find your endgame level in about 3 minutes, free." />
+  <title>Find your {levelName} — ConvertChess</title>
+  <meta name="description" content="How strong is your chess? Ten quick rounds that adapt to you. Find your {levelName} in about 3 minutes, free." />
 </svelte:head>
 
+<!-- The test itself is full-screen. Everything around it (the intro, the
+     result, an error) sits inside the app shell, so the sidebar and top bar
+     are still there and the way back to the rest of the site is obvious. -->
+{#if phase === 'playing' && sessionId}
 <div class="page">
-  {#if phase === 'summary' || phase === 'unavailable'}
-    <!-- Offer the choice around the test, never over the board or timer, and
-         not on the intro: on phones it pushed the first screen an ad
-         visitor sees below a cookie notice. -->
-  {/if}
   <Navbar showStreakAndProfile={true} mobileTitle="Rating Test" mobileBackHref="/" />
 
-  {#if phase === 'playing' && sessionId}
     <SessionPlayer
       {sessionId}
       bind:positions
@@ -217,12 +212,15 @@
       on:done={onDone}
       on:unavailable={() => show('unavailable')}
     />
-  {:else}
+</div>
+{:else}
+<AppShell>
+<div class="shell-page">
     <main class="wrap">
       <section class="card cc-pop">
         {#if phase === 'loading'}
           <div class="loading-intro" role="status" aria-label="Preparing the rating test">
-            <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Find your endgame level</span>
+            <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Find your {levelName}</span>
             <div class="skeleton title-skeleton"></div>
             <div class="skeleton copy-skeleton"></div>
             <div class="skeleton copy-skeleton short"></div>
@@ -231,7 +229,7 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <div class="test-intro-header"><div><span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} /> FIND YOUR LEVEL</span><h1 bind:this={heading} tabindex="-1">How strong is your chess?</h1><p class="intro-copy">Play a few positions and find out where to focus your practice.</p></div><div class="test-intro-board" aria-hidden="true"><MiniBoard fen="8/8/8/5k2/8/3P4/3K4/8 w - - 0 1" size={112} /></div></div>
           <div class="test-details"><span><b>{RATING_TEST_SIZE}</b> adaptive rounds</span><span><b>~3 min</b> to complete</span><span><b>Free</b> · no sign-up</span></div>
-          <p class="test-explainer">You'll get puzzles, safe-or-blunder calls and short play-outs tailored to your answers. The test starts with endgame positions; more subjects are coming.</p>
+          <p class="test-explainer">You'll get puzzles, safe-or-blunder calls and short play-outs tailored to your answers. One level for all of your chess: as more subjects arrive, the test draws from them too.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}
@@ -280,12 +278,15 @@
         {/if}
       </section>
     </main>
-  {/if}
 </div>
+</AppShell>
+{/if}
 
 <style>
   .page { min-height: 100vh; background: #16241c; color: #eeeae3; font-family: 'Nunito Variable', sans-serif; }
-  .wrap { display: grid; place-items: start center; padding: 52px 16px 72px; }
+  .wrap { display: grid; place-items: start center; padding: 12px 0 32px; }
+  /* The heading is focused by script for screen readers, not by the learner: no ring around it. */
+  h1:focus, h1:focus-visible { outline: none; }
   .intro-copy { color:#b7b2a9; font-size:.96rem; line-height:1.6; }
   .card { display: flex; flex-direction: column; gap: 14px; width: min(100%, 600px); padding: 30px; border: 1px solid #263e2f; border-radius: 20px; background: #1e3124; box-sizing: border-box; box-shadow:0 18px 50px rgba(0,0,0,.28); }
   .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: #b6eb88; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
@@ -326,10 +327,9 @@
   .next-lesson small, .save-note { color: #918d85; font-size: .78rem; }
   .save-note { text-align: center; }
   .challenge-kicker { margin-bottom: -4px; color: #918d85; font-size: .82rem; text-align: center; }
-  @media (max-width: 560px) { .wrap { padding:24px 14px 48px; }.card { padding:22px 18px; }}
+  @media (max-width: 560px) { .card { padding:22px 18px; }}
   @media (prefers-reduced-motion: reduce) { .skeleton::after, .spinner { animation: none; } }
   /* Match the learning dashboard while keeping the first action obvious. */
-  .wrap { padding-top: 44px; }
   .card { width: min(100%, 650px); padding: 30px; gap: 18px; border: 1px solid #405e47; border-radius: 22px; background: #284132; box-shadow: 0 7px 0 #192920, 0 24px 60px #0006; }
   .test-intro-header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
   .test-intro-header h1 { margin-top: 12px; max-width: 360px; font-size: clamp(1.7rem, 4vw, 2.35rem); letter-spacing: -.045em; }
@@ -341,7 +341,6 @@
   .test-explainer { color: #bbceba; font-size: .86rem; }
   .primary { min-height: 50px; box-shadow: 0 5px 0 #94d46c; }
   @media (max-width: 560px) {
-    .wrap { padding-top: 22px; }
     .card { padding: 22px 18px; gap: 14px; }
     .test-intro-header { gap: 4px; }
     .test-intro-board { transform: scale(.68) rotate(4deg); transform-origin: right center; margin-left: -32px; margin-right: -4px; }

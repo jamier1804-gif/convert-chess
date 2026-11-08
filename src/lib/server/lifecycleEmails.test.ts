@@ -5,6 +5,7 @@ import {
   trialEndingDedupeKey,
   abandonedCheckoutDedupeKey,
   cancellationFeedbackDedupeKey,
+  latestTestPerUser,
 } from './lifecycleEmails';
 
 const NOW = new Date('2026-06-15T12:00:00.000Z');
@@ -57,5 +58,18 @@ describe('dedupe keys', () => {
   it('differ across days so a re-entering trial gets a fresh reminder', () => {
     const later = new Date(NOW.getTime() + 25 * 3_600_000);
     expect(trialEndingDedupeKey('u1', NOW)).not.toBe(trialEndingDedupeKey('u1', later));
+  });
+});
+
+describe('latestTestPerUser', () => {
+  const row = (id: string, user: string, at: string, score = 1200) => ({ id, user_id: user, finished_at: at, score });
+
+  it('keeps an account\'s latest test', () => {
+    const tests = latestTestPerUser([row('a', 'u1', '2026-11-01T00:00:00Z'), row('b', 'u1', '2026-11-03T00:00:00Z')]);
+    expect(tests.map((t) => t.id)).toEqual(['b']);
+  });
+
+  it('keeps different accounts apart', () => {
+    expect(latestTestPerUser([row('a', 'u1', '2026-11-01T00:00:00Z'), row('b', 'u2', '2026-11-01T00:00:00Z')])).toHaveLength(2);
   });
 });

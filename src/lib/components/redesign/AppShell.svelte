@@ -3,6 +3,7 @@
   import '$lib/redesign/tokens.css';
   import ShellIcon from './ShellIcon.svelte';
   import { NAV, activeNav, sectionLabel } from '$lib/redesign/nav';
+  import { shellEvent } from '$lib/redesign/events';
   import { currentUser, showSignInModal } from '$lib/stores/auth';
   import { loginStreak } from '$lib/stores/progress';
   import { isPremium } from '$lib/stores/tier';
@@ -20,7 +21,7 @@
     </a>
     <nav>
       {#each NAV as item (item.id)}
-        <a href={item.href} data-nav={item.id} class:active={active === item.id} aria-current={active === item.id ? 'page' : undefined}>
+        <a href={item.href} data-nav={item.id} on:click={() => shellEvent('nav_click', item.id)} class:active={active === item.id} aria-current={active === item.id ? 'page' : undefined}>
           <span class="nav-icon"><ShellIcon name={item.icon} size={21} /></span>
           <span class="label">{item.label}</span>
         </a>
@@ -66,7 +67,7 @@
 
   <nav class="tabs" aria-label="Main navigation">
     {#each NAV.filter((i) => i.id !== 'test') as item (item.id)}
-      <a href={item.href} data-nav={item.id} class:active={active === item.id} aria-current={active === item.id ? 'page' : undefined}>
+      <a href={item.href} data-nav={item.id} on:click={() => shellEvent('nav_click', item.id)} class:active={active === item.id} aria-current={active === item.id ? 'page' : undefined}>
         <span class="nav-icon"><ShellIcon name={item.icon} size={21} /></span>
         <span>{item.id === 'learn' ? 'Learn' : item.id === 'review' ? 'Your games' : item.label}</span>
       </a>

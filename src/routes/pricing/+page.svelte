@@ -138,9 +138,9 @@
   // What Premium unlocks, one card each. Neon line icons, not emoji, so it
   // looks the same on every device.
   const PERKS: { icon: IconName; title: string; text: string }[] = $derived([
-    { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${LESSON_EXAMPLE_TOTAL} lessons, 1200 to 2000+.` },
+    { icon: 'book', title: `All ${COURSE_COUNTS.total} courses`, text: `${LESSON_EXAMPLE_TOTAL} lessons from beginner to 2000+.` },
     { icon: 'target', title: 'Unlimited Mastery Tests', text: 'On fresh positions every time.' },
-    { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your Elo climb.' },
+    { icon: 'bolt', title: 'Unlimited rating tests', text: 'Watch your level climb.' },
     { icon: 'trophy', title: 'Unlimited games', text: 'Convert It, Hold the Draw and Safe or Blunder on every course.' },
     { icon: 'badge', title: 'Every answer proved', text: 'Positions and solutions are checked by an engine or a tablebase, not one coach’s opinion.' },
     { icon: 'flame', title: 'New courses every week', text: 'Included at no extra cost.' },
@@ -176,9 +176,9 @@
 
 <svelte:head>
   <title>Pricing — ConvertChess</title>
-  <meta name="description" content={`Learn chess by playing. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
+  <meta name="description" content={`Everything you need in chess. Real technique, then prove it against Maia, a human-like chess AI that never resigns. 7 days free, then ${price.yearly.amount} a year.`} />
   <meta property="og:title" content="ConvertChess Pricing" />
-  <meta property="og:description" content="Chess you’ll actually want to study. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
+  <meta property="og:description" content="Everything you need in chess. Real technique, then prove it against Maia, a human-like chess AI that never resigns." />
 </svelte:head>
 
 <Navbar showStreakAndProfile={true} sticky />
@@ -193,7 +193,7 @@
       {:else if funnelSource === 'lesson_preview'}
         <span class="kicker">Finish {diagnosedSkill ?? 'the lesson'}, and every other one</span>
       {/if}
-      <h1>Learn chess by playing. <span class="accent">Five minutes at a time.</span></h1>
+      <h1>Everything you need in chess. <span class="accent">Five minutes at a time.</span></h1>
       <p class="lead">Short lessons, then games to prove it. Every answer is checked by an engine or a tablebase, so you can trust it.</p>
 
       <div class="plans" aria-label="Plan">
@@ -234,13 +234,13 @@
   </section>
 
   <section class="founder cc-rise" style="--i: 2" aria-label="Who makes ConvertChess">
-    <p class="founder-quote">“I built ConvertChess because endgames were where my games went to die. I’d outplay someone for forty moves, reach a winning ending, and then shuffle my king around until it was a draw. So I made the thing I wanted: learn the technique, then win it against an opponent that never resigns.”</p>
+    <p class="founder-quote">“I built ConvertChess because I kept understanding a position and still not being able to play it. It started with endgames, where my games went to die: I’d outplay someone for forty moves, reach a winning ending, and shuffle my king around until it was a draw. So I made the thing I wanted: learn the idea, then win it against an opponent that never resigns.”</p>
     <p class="founder-name">Jamie, founder · <a href="/about">Why I built it</a> · <a href="mailto:support@convertchess.com">support@convertchess.com</a></p>
   </section>
 
   {#if data.community}
     <section class="proof" aria-label="How other players did">
-      <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have taken the Endgame Rating Test</span></div>
+      <div class="proof-stat"><strong>{data.community.tests.toLocaleString('en-GB')}</strong><span>players have found their level</span></div>
       <div class="proof-stat"><strong>{data.community.average}</strong><span>average level. Think you can beat it?</span></div>
 
     </section>

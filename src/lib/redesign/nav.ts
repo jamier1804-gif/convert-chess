@@ -7,8 +7,9 @@ export const NAV: NavItem[] = [
   { id: 'learn', label: 'Learn', href: '/', icon: 'learn', prefixes: ['/learn'] },
   { id: 'practice', label: 'Practice', href: '/practice', icon: 'practice', prefixes: ['/practice'] },
   { id: 'review', label: 'Review your games', href: '/review', icon: 'search', prefixes: ['/review'] },
-  { id: 'test', label: 'Endgame level', href: '/rating-test', icon: 'test', prefixes: ['/rating-test'] },
-  { id: 'leagues', label: 'Leagues', href: '/leagues', icon: 'trophy', prefixes: ['/leagues', '/leaderboard'] },
+  { id: 'test', label: 'Find your level', href: '/rating-test', icon: 'test', prefixes: ['/rating-test'] },
+  // Leagues is a design-only page with no data behind it, so it is left out of
+  // the navigation until it is built. The route still exists (see leagues/+page.svelte).
   { id: 'progress', label: 'Progress', href: '/progress', icon: 'progress', prefixes: ['/progress'] },
 ];
 

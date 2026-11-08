@@ -2,7 +2,8 @@ import { authedFetch } from '$lib/authedFetch';
 import type { ExamRecord } from './journey';
 import type { SkillEvidence } from './mastery';
 import type { RatingTestResult } from './estimate';
-import type { SubjectRating } from './subjectRatings';
+import type { PlayerRating } from './playerRating';
+import type { CommunityStats } from './community';
 
 export interface ServerJourney {
   evidence: SkillEvidence[];
@@ -26,10 +27,18 @@ export async function fetchServerJourney(): Promise<ServerJourney> {
   };
 }
 
-/** The player's level in every subject, or null when the server cannot say. */
-export async function fetchSubjectRatings(): Promise<SubjectRating[] | null> {
-  const response = await authedFetch('/api/journey/ratings', { cache: 'no-store' }).catch(() => null);
+/** The player's one level and its history, or null when the server cannot say. */
+export async function fetchPlayerRating(): Promise<PlayerRating | null> {
+  const response = await authedFetch('/api/journey/level', { cache: 'no-store' }).catch(() => null);
   if (!response?.ok) return null;
   const body = await response.json().catch(() => null);
-  return Array.isArray(body?.subjects) ? body.subjects : null;
+  return body?.level && typeof body.level === 'object' ? body.level : null;
+}
+
+/** How everyone's first rating test went; null when the server cannot say. */
+export async function fetchCommunity(): Promise<CommunityStats | null> {
+  const response = await fetch('/api/journey/community').catch(() => null);
+  if (!response?.ok) return null;
+  const body = await response.json().catch(() => null);
+  return body?.stats && typeof body.stats === 'object' ? body.stats : null;
 }

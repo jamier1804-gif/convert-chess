@@ -96,6 +96,13 @@ describe('retest reminder', () => {
     expect(email.text).toContain('/rating-test?utm_source=email');
     expect(email.html).toContain('https://x/unsub');
   });
+
+  it('talks about one level, not a subject', () => {
+    const email = retestEmail({ rating: 1700, unsubscribeUrl: 'https://x/unsub' });
+    expect(email.subject).toBe('Your level wants a rematch.');
+    expect(email.text).toContain('your level came out at about 1700');
+    expect(email.text).not.toMatch(/endgame|tactics/i);
+  });
 });
 
 describe('emails built from the rating test', () => {

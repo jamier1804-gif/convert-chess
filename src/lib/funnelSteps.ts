@@ -6,6 +6,9 @@
 
 export const FUNNEL_STEPS = [
   'landing',
+  // The first-run setup at /welcome (see routes/welcome).
+  'welcome_started',
+  'welcome_completed',
   'checkup_started',
   'checkup_completed',
   'first_play',

@@ -44,7 +44,6 @@
   import { LEVELS, skillForLesson } from '$lib/levels';
   import Icon from '$lib/components/Icon.svelte';
   import LessonSettings from '$lib/components/LessonSettings.svelte';
-  import { courseGameSolved } from '$lib/courses/gameProgress';
   import '$lib/chessground.base.css';
   import '$lib/chessground.cburnett.css';
   import { promptSignup } from '$lib/signupPrompt';
@@ -658,26 +657,6 @@
   $: if (saveBoxSeen && !$authModalRequested && !$currentUser) saveDeclined = true;
   $: askToSave = !$authLoading && !$currentUser && !saveDeclined;
   $: displayOrientation = boardFlipped ? ((line?.sideToMove ?? 'white') === 'white' ? 'black' : 'white') : (line?.sideToMove ?? 'white');
-  // How many of the course's own positions are solved in each game (signed-in
-  // players only: it reads the same saved progress as the Learn count).
-  let progressSyncs = 0;
-  onMount(() => {
-    const bump = () => { progressSyncs += 1; };
-    window.addEventListener('cc-progress-synced', bump);
-    return () => window.removeEventListener('cc-progress-synced', bump);
-  });
-  $: gameDone = (() => {
-    void $currentUser; void phase; void progressSyncs; // re-read once sign-in settles, after a lesson, and when a sync arrives
-    const id = journeySkill?.skill.id;
-    return id
-      ? {
-          convert: courseGameSolved('convert-it', id),
-          hold: courseGameSolved('hold-the-draw', id),
-          sob: courseGameSolved('safe-or-blunder', id),
-          puzzles: courseGameSolved('puzzles', id),
-        }
-      : { convert: 0, hold: 0, sob: 0, puzzles: 0 };
-  })();
   // Phones: while a lesson is being played, the slim header and control row
   // replace the site navbar. Loading, locked and finished screens keep the navbar.
   $: phoneLesson = !!journeySkill && !['loading', 'not-found', 'premium-locked', 'under-review', 'guard-failed', 'complete'].includes(phase);
@@ -691,10 +670,6 @@
       { key: 'learn', label: 'Learn', value: `${courseExamples.done}/${courseExamples.total}`, unit: 'learned', href: null, tone: 'green', icon: 'book' },
       { key: 'practice', label: 'Practice', value: `${Math.min(skillMasteryTotal, skillMasterySolved)}/${skillMasteryTotal}`, unit: 'mastered', href: masteryHref, tone: 'amber', icon: 'target' },
     ];
-    if (data.convertItCount) rows.push({ key: 'convert-it', label: 'Convert It', value: `${Math.min(gameDone.convert, data.convertItCount)}/${data.convertItCount}`, unit: 'solved', href: `/convert-it?course=${encodeURIComponent(id)}${back}`, tone: 'orange', icon: 'bolt' });
-    if (data.safeOrBlunderCount) rows.push({ key: 'safe-or-blunder', label: 'Safe or Blunder', value: `${Math.min(gameDone.sob, data.safeOrBlunderCount)}/${data.safeOrBlunderCount}`, unit: 'solved', href: `/safe-or-blunder?course=${encodeURIComponent(id)}${back}`, tone: 'green', icon: 'bulb' });
-    if (data.holdTheDrawCount) rows.push({ key: 'hold-the-draw', label: 'Hold the Draw', value: `${Math.min(gameDone.hold, data.holdTheDrawCount)}/${data.holdTheDrawCount}`, unit: 'held', href: `/hold-the-draw?course=${encodeURIComponent(id)}${back}`, tone: 'cyan', icon: 'badge' });
-    if (data.puzzleCount) rows.push({ key: 'puzzles', label: 'Puzzles', value: `${Math.min(gameDone.puzzles, data.puzzleCount)}/${data.puzzleCount}`, unit: 'solved', href: `/puzzles?course=${encodeURIComponent(id)}${back}`, tone: 'purple', icon: 'bulb' });
     return rows;
   })();
   let settingsOpen = false;
@@ -1447,31 +1422,6 @@
               <i class="hero-bar" style={`width:${skillMasteryTotal ? Math.min(100, (skillMasterySolved / skillMasteryTotal) * 100) : 0}%`}></i>
             </a>
             </div>
-            {#if journeySkill && (data.convertItCount || data.safeOrBlunderCount || data.holdTheDrawCount || data.puzzleCount)}
-              <!-- More ways to play this course's own positions. -->
-              <div class="game-grid">
-                {#if data.convertItCount}
-                  <a class="game-tile tone-orange" href={`/convert-it?course=${encodeURIComponent(journeySkill.skill.id)}&back=${encodeURIComponent($page.url.pathname)}`} on:click={() => track('lesson_mode_clicked', { courseId, lineId: line?.sequenceId ?? lineId, mode: 'convert-it' })}>
-                    <span class="game-icon"><Icon name="bolt" size={17} /></span><span class="game-text"><strong>Convert It</strong><b>{Math.min(gameDone.convert, data.convertItCount)}/{data.convertItCount}</b></span>
-                  </a>
-                {/if}
-                {#if data.holdTheDrawCount}
-                  <a class="game-tile tone-cyan" href={`/hold-the-draw?course=${encodeURIComponent(journeySkill.skill.id)}&back=${encodeURIComponent($page.url.pathname)}`} on:click={() => track('lesson_mode_clicked', { courseId, lineId: line?.sequenceId ?? lineId, mode: 'hold-the-draw' })}>
-                    <span class="game-icon"><Icon name="badge" size={17} /></span><span class="game-text"><strong>Hold the Draw</strong><b>{Math.min(gameDone.hold, data.holdTheDrawCount)}/{data.holdTheDrawCount}</b></span>
-                  </a>
-                {/if}
-                {#if data.puzzleCount}
-                  <a class="game-tile tone-purple" href={`/puzzles?course=${encodeURIComponent(journeySkill.skill.id)}&back=${encodeURIComponent($page.url.pathname)}`} on:click={() => track('lesson_mode_clicked', { courseId, lineId: line?.sequenceId ?? lineId, mode: 'puzzles' })}>
-                    <span class="game-icon"><Icon name="flame" size={17} /></span><span class="game-text"><strong>Puzzles</strong><b>{Math.min(gameDone.puzzles, data.puzzleCount)}/{data.puzzleCount}</b></span>
-                  </a>
-                {/if}
-                {#if data.safeOrBlunderCount}
-                  <a class="game-tile tone-green" href={`/safe-or-blunder?course=${encodeURIComponent(journeySkill.skill.id)}&back=${encodeURIComponent($page.url.pathname)}`} on:click={() => track('lesson_mode_clicked', { courseId, lineId: line?.sequenceId ?? lineId, mode: 'safe-or-blunder' })}>
-                    <span class="game-icon"><Icon name="bulb" size={17} /></span><span class="game-text"><strong>Safe or Blunder</strong><b>{Math.min(gameDone.sob, data.safeOrBlunderCount)}/{data.safeOrBlunderCount}</b></span>
-                  </a>
-                {/if}
-              </div>
-            {/if}
           </div>
         {/if}
 
@@ -1658,20 +1608,10 @@
   .hero-practice:hover{border-color:#406647;background:#2a4133}
   .hero-practice .hero-count b{color:#f8c24a}
   .hero-practice .hero-bar{background:#f8c24a}
-  .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .game-tile{display:flex;align-items:center;gap:8px;min-width:0;height:46px;box-sizing:border-box;padding:0 10px;border:1px solid #263e2f;border-radius:12px;background:#22382a;color:#dcd9d1;font-family:'Nunito Variable',sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 color-mix(in srgb,var(--tone) 22%,#0f1613);transition:border-color .15s,background .15s,transform .08s,box-shadow .08s}
-  .game-tile:active{transform:translateY(2px);box-shadow:0 1px 0 color-mix(in srgb,var(--tone) 22%,#0f1613)}
-  .game-tile:hover{border-color:var(--tone);background:#284132;transform:translateY(-1px)}
-    .game-icon{display:grid;flex:none;place-items:center}
-  .game-text{display:flex;flex-direction:column;min-width:0;line-height:1.15}
-  .game-tile strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.74rem;font-weight:800;color:#bdb9b0}
-  .game-tile b{margin-top:2px;color:var(--tone);font-size:.95rem;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .tone-orange{--tone:#ff8a3d}.tone-green{--tone:#b6eb88}.tone-cyan{--tone:#4de3ff}.tone-purple{--tone:#c18bff}
   @media (max-width:640px){
     .hero-card{min-height:44px;padding:5px 10px 9px;gap:6px}
     .hero-text strong{font-size:.9rem}.hero-count b{font-size:1.05rem}
-    .game-tile{height:42px;padding:0 8px}.game-tile strong{font-size:.68rem}.game-tile b{font-size:.84rem}
-  }
+    }
   .utility-bar{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:4px}.utility-bar button{display:flex;min-width:40px;height:34px;align-items:center;justify-content:center;gap:5px;padding:0 12px;border:1px solid #4a6f51;border-radius:9px;background:#2a4233;color:#ece9e2;font:inherit;font-size:.92rem;text-decoration:none;cursor:pointer}.utility-bar button:hover:not(:disabled){border-color:#8a857b;background:#273f30;color:#fff}.utility-bar button:disabled{opacity:.45;cursor:default}.utility-bar span{font-size:.7rem;font-weight:800}.utility-bar button:nth-last-child(-n+2){margin-left:auto;font-size:1.35rem}.utility-bar button:last-child{margin-left:0}
 
   @media (max-width: 1000px) {

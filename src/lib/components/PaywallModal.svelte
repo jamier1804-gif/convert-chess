@@ -56,7 +56,7 @@
     { emoji: '✅', text: 'Every answer checked against a tablebase' },
   ];
   // The founder's own line, until there is a real player quote to put here.
-  const TESTIMONIAL = { quote: 'I built ConvertChess because endgames were where my games went to die.', name: 'Jamie, founder' } as { quote: string; name: string } | null;
+  const TESTIMONIAL = { quote: 'I built ConvertChess because I kept understanding a position and still not being able to play it.', name: 'Jamie, founder' } as { quote: string; name: string } | null;
   let pitchCopy = $derived.by(() => {
     switch (payload?.endpoint) {
       case 'premium_lesson_done':

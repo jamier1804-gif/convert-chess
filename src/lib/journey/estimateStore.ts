@@ -1,5 +1,4 @@
 import { progressPersistenceEnabled } from '$lib/progressPersistence';
-import { DEFAULT_RATED_SUBJECT, type SubjectId } from '$lib/redesign/subjects';
 
 // The latest estimated level in this browser, so the navbar can show
 // it on pages that don't load the journey. The real history (and "this
@@ -7,17 +6,14 @@ import { DEFAULT_RATED_SUBJECT, type SubjectId } from '$lib/redesign/subjects';
 // estimateHistory in estimate.ts.
 
 const KEY = 'cc-endgame-estimate-history';
-// Endgames keeps the original key, so levels saved before subjects still read;
-// every other subject has its own.
-const keyFor = (subject: SubjectId) => (subject === DEFAULT_RATED_SUBJECT ? KEY : `${KEY}:${subject}`);
 const MAX_ENTRIES = 60;
 
 export interface StoredEstimate { at: string; elo: number }
 
-function read(subject: SubjectId = DEFAULT_RATED_SUBJECT): StoredEstimate[] {
+function read(): StoredEstimate[] {
   if (!progressPersistenceEnabled()) return [];
   try {
-    const parsed = JSON.parse(localStorage.getItem(keyFor(subject)) ?? '[]');
+    const parsed = JSON.parse(localStorage.getItem(KEY) ?? '[]');
     return Array.isArray(parsed)
       ? parsed.filter((p) => typeof p?.elo === 'number' && typeof p?.at === 'string' && !Number.isNaN(Date.parse(p.at)))
       : [];
@@ -27,18 +23,18 @@ function read(subject: SubjectId = DEFAULT_RATED_SUBJECT): StoredEstimate[] {
 }
 
 /** Record the current estimate (only when it changed) and return the history. */
-export function recordEstimate(elo: number, now = new Date(), subject: SubjectId = DEFAULT_RATED_SUBJECT): StoredEstimate[] {
+export function recordEstimate(elo: number, now = new Date()): StoredEstimate[] {
   if (!progressPersistenceEnabled()) return [];
-  const history = read(subject);
+  const history = read();
   if (history.at(-1)?.elo === elo) return history;
   const next = [...history, { at: now.toISOString(), elo }].slice(-MAX_ENTRIES);
   try {
-    localStorage.setItem(keyFor(subject), JSON.stringify(next));
-    window.dispatchEvent(new CustomEvent('cc-estimate-updated', { detail: { subject } }));
+    localStorage.setItem(KEY, JSON.stringify(next));
+    window.dispatchEvent(new CustomEvent('cc-estimate-updated'));
   } catch { /* storage disabled */ }
   return next;
 }
 
-export function latestEstimate(subject: SubjectId = DEFAULT_RATED_SUBJECT): number | null {
-  return read(subject).at(-1)?.elo ?? null;
+export function latestEstimate(): number | null {
+  return read().at(-1)?.elo ?? null;
 }

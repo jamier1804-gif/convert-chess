@@ -1,6 +1,7 @@
 <script lang="ts">
   import ArcadeIcon from '$lib/components/ArcadeIcon.svelte';
   import type { GameKey } from '$lib/data/skills';
+  import { shellEvent } from '$lib/redesign/events';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { MODES, forSubject, isLive, type PracticeMode } from '$lib/redesign/modes';
   import { SUBJECTS, subjectById, type SubjectId } from '$lib/redesign/subjects';
@@ -46,11 +47,9 @@
     <a class="ui-btn" href="/convert-it?learned=1">Start practice →</a>
   </section>
 
-  <a class="tactics-link" href="/tactics">♞ &nbsp; Learn and practise tactics <span>Start →</span></a>
-
   <div class="filters" role="group" aria-label="Practise a subject">
     {#each chips as chip (chip.id)}
-      <button class:on={filter === chip.id} aria-pressed={filter === chip.id} on:click={() => (filter = chip.id)}>{chip.label}</button>
+      <button class:on={filter === chip.id} aria-pressed={filter === chip.id} on:click={() => { filter = chip.id; shellEvent('practice_filter', chip.id); }}>{chip.label}</button>
     {/each}
   </div>
 
@@ -60,14 +59,14 @@
       <div class="grid">
         {#each live as mode (mode.id)}
           {@const e = entry(mode)}
-          <a class="mode ui-card s-{filter === 'all' ? 'endgames' : filter}" href={e?.href}>
+          <a class="mode ui-card s-{filter === 'all' ? 'endgames' : filter}" href={e?.href} on:click={() => shellEvent('practice_mode', mode.id)}>
             <div class="mode-visual art-{mode.id}" aria-hidden="true">
               <span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span>
               <span class="mode-emblem">{#if mode.id === 'play-a-bot'}<img class="maia-art" src="/maia-avatar.svg" alt="" />{:else if gameArt[mode.id]}<ArcadeIcon game={gameArt[mode.id]} />{:else}<ShellIcon name={mode.icon} size={52} />{/if}</span>
             </div>
             <strong>{mode.name}</strong>
             <p>{mode.text}</p>
-            <div class="tags">{#each tags(mode) as t}<span class="tag s-{t.s.id}" class:off={!t.live}>{t.s.name}{t.live ? '' : ' · soon'}</span>{/each}</div>
+            <div class="tags">{#each tags(mode).filter((t) => t.live) as t}<span class="tag s-{t.s.id}">{t.s.name}</span>{/each}</div>
             <b>Play <ShellIcon name="arrow" size={14} stroke={2.5} /></b>
           </a>
         {/each}
@@ -102,7 +101,6 @@
   .daily .text { flex: 1; }
   .daily strong { font-size: 17px; }
   .daily p { margin-top: 4px; color: var(--muted); font-size: 13px; }
-  .tactics-link { display:flex;justify-content:space-between;gap:12px;padding:16px 20px;border:1px solid #796d3d;border-radius:14px;background:#393a25;color:#f4e3a1;font-weight:850; }.tactics-link:hover { border-color:#f4cf75; }
   .filters { display: flex; flex-wrap: wrap; gap: 6px; }
   .filters button { padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; }
   .filters button:hover { color: var(--text); background: var(--surface); }
@@ -131,7 +129,6 @@
   .mode p { color: var(--muted); font-size: 13px; line-height: 1.5; }
   .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
   .tag { padding: 3px 8px; border-radius: 6px; background: color-mix(in srgb, var(--c) 16%, var(--surface-2)); color: var(--c); font-size: 10px; font-weight: 800; letter-spacing: .04em; }
-  .tag.off { background: transparent; border: 1px dashed var(--line-strong); color: var(--faint); }
   .mode b { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; color: var(--c); font-size: 12px; font-weight: 850; }
   .mode .ui-chip { margin-top: 8px; }
   @media (max-width: 640px) { .page { gap: 26px; } .grid { grid-template-columns: 1fr; } .mode-visual { height: 120px; } .mode-emblem { width: 82px; height: 82px; border-radius: 23px; } .mode-emblem :global(svg) { width: 58px; height: 58px; } }

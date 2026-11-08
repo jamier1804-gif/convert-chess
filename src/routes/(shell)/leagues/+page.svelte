@@ -13,7 +13,7 @@
   const ghost = Array.from({ length: 8 }, (_, i) => i + 1);
 </script>
 
-<svelte:head><title>Leagues | ConvertChess</title></svelte:head>
+<svelte:head><title>Leagues | ConvertChess</title><meta name="robots" content="noindex" /></svelte:head>
 
 <div class="page">
   <header>
