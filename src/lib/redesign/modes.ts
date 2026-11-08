@@ -52,7 +52,7 @@ export const MODES: PracticeMode[] = [
     text: 'Solve as many puzzles as you can before the clock runs out.',
     subjects: {
       endgames: { href: '/endgame-rush/mixed?time=120', fen: '6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1' },
-      tactics: { href: null },
+      tactics: { href: '/practice/tactics-rush', fen: '6k1/5ppp/8/3q4/4N3/8/5PPP/6K1 w - - 0 1' },
     },
   },
   {
