@@ -1,0 +1,1156 @@
+{
+ "course": "forks",
+ "lessons": {
+  "knight-forks": {
+   "intro": [
+    "A fork is one move that attacks two things at once.",
+    "Your opponent can only answer one of the threats, so you win the other.",
+    "The knight is the best forking piece, because it attacks in a pattern no other piece uses."
+   ],
+   "scenes": [
+    {
+     "id": "check-is-not-a-fork",
+     "role": "experiment",
+     "title": "A check is not a fork",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r3kb2/pp3ppp/8/3N4/8/8/PPP2PPP/2KR4 w - - 0 1",
+       "uci": "d5f6",
+       "san": "Nf6+",
+       "text": [
+        "Your knight on d5 can give check in two places.",
+        "Checks feel strong, so try the one on f6 first."
+       ],
+       "after": [
+        "The g-pawn simply takes the knight.",
+        "That check attacked the king and nothing else.",
+        "A fork needs two targets."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the pawn that takes the knight."
+       },
+       "reply": {
+        "uci": "g7f6",
+        "san": "gxf6",
+        "fen": "r3kb2/pp3p1p/5p2/8/8/8/PPP2PPP/2KR4 w - - 0 2"
+       },
+       "fenAfter": "r3kb2/pp3ppp/5N2/8/8/8/PPP2PPP/2KR4 b - - 1 1",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "royal-fork",
+     "role": "lesson",
+     "title": "The royal fork",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r3kb2/pp3ppp/8/3N4/8/8/PPP2PPP/2KR4 w - - 0 1",
+       "uci": "d5c7",
+       "san": "Nc7+",
+       "text": [
+        "Now look at the other check, on c7.",
+        "From c7 the knight attacks the king on e8 and the rook on a8.",
+        "No black pawn guards c7, so nothing can take the knight."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "c7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e8",
+          "color": "red"
+         },
+         {
+          "square": "a8",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the two targets."
+       },
+       "reply": {
+        "uci": "e8e7",
+        "san": "Ke7",
+        "fen": "r4b2/ppN1kppp/8/8/8/8/PPP2PPP/2KR4 w - - 2 2"
+       },
+       "fenAfter": "r3kb2/ppN2ppp/8/8/8/8/PPP2PPP/2KR4 b - - 1 1",
+       "accepted": [
+        "d5c7"
+       ],
+       "refutations": {
+        "d5f6": {
+         "text": [
+          "That is the check you just tried.",
+          "The g-pawn takes it, because it attacks only the king.",
+          "Find the check that hits the rook as well."
+         ],
+         "reply": {
+          "uci": "g7f6",
+          "san": "gxf6"
+         }
+        }
+       }
+      },
+      {
+       "fen": "r4b2/ppN1kppp/8/8/8/8/PPP2PPP/2KR4 w - - 2 2",
+       "uci": "c7a8",
+       "san": "Nxa8",
+       "text": [
+        "The king had to answer the check, so the rook was left alone.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c7",
+          "to": "a8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "N4b2/pp2kppp/8/8/8/8/PPP2PPP/2KR4 b - - 0 2",
+       "accepted": [
+        "c7a8"
+       ]
+      }
+     ],
+     "done": [
+      "That is a fork: one move, two targets, and they can only save one.",
+      "When the check is one of the targets, they cannot even choose."
+     ]
+    },
+    {
+     "id": "two-rooks",
+     "role": "lesson",
+     "title": "A fork without check",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "2r3k1/3r2pp/p3p3/5p2/N1p2P2/P3P1P1/1PR1K2P/8 w - - 2 31",
+       "uci": "a4b6",
+       "san": "Nb6",
+       "text": [
+        "A fork does not need a check.",
+        "From b6 the knight attacks the rook on c8 and the rook on d7.",
+        "Both rooks are worth more than a knight, so either capture is a good trade for you."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a4",
+          "to": "b6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c8",
+          "color": "red"
+         },
+         {
+          "square": "d7",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the two rooks."
+       },
+       "reply": {
+        "uci": "d7c7",
+        "san": "Rdc7",
+        "fen": "2r3k1/2r3pp/pN2p3/5p2/2p2P2/P3P1P1/1PR1K2P/8 w - - 4 32"
+       },
+       "fenAfter": "2r3k1/3r2pp/pN2p3/5p2/2p2P2/P3P1P1/1PR1K2P/8 b - - 3 31",
+       "accepted": [
+        "a4b6"
+       ]
+      },
+      {
+       "fen": "2r3k1/2r3pp/pN2p3/5p2/2p2P2/P3P1P1/1PR1K2P/8 w - - 4 32",
+       "uci": "b6c8",
+       "san": "Nxc8",
+       "text": [
+        "Black defended one rook, so the other one is still loose.",
+        "Take the rook that is not defended."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b6",
+          "to": "c8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c7c8",
+        "san": "Rxc8",
+        "fen": "2r3k1/6pp/p3p3/5p2/2p2P2/P3P1P1/1PR1K2P/8 w - - 0 33"
+       },
+       "fenAfter": "2N3k1/2r3pp/p3p3/5p2/2p2P2/P3P1P1/1PR1K2P/8 b - - 0 32",
+       "accepted": [
+        "b6c8"
+       ]
+      }
+     ],
+     "done": [
+      "You gave up a knight and won a rook, a profit of two points.",
+      "Forking two rooks is enough, even with no check."
+     ]
+    },
+    {
+     "id": "real-game-queen",
+     "role": "lesson",
+     "title": "From a real game",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/3N4/p7/1p1q1p1k/8/2B5/1P3K2/8 w - - 0 1",
+       "uci": "d7f6",
+       "san": "Nf6+",
+       "text": [
+        "This position came from a real game.",
+        "Black has just put the queen on d5, where it looks safe.",
+        "A knight check from f6 attacks the king on h5 and the queen on d5."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d7",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h5",
+          "color": "red"
+         },
+         {
+          "square": "d5",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the king and the queen."
+       },
+       "reply": {
+        "uci": "h5g5",
+        "san": "Kg5",
+        "fen": "8/8/p4N2/1p1q1pk1/8/2B5/1P3K2/8 w - - 2 2"
+       },
+       "fenAfter": "8/8/p4N2/1p1q1p1k/8/2B5/1P3K2/8 b - - 1 1",
+       "accepted": [
+        "d7f6"
+       ]
+      },
+      {
+       "fen": "8/8/p4N2/1p1q1pk1/8/2B5/1P3K2/8 w - - 2 2",
+       "uci": "f6d5",
+       "san": "Nxd5",
+       "text": [
+        "The king has to move, so the queen is lost.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f6",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/8/p7/1p1N1pk1/8/2B5/1P3K2/8 b - - 0 2",
+       "accepted": [
+        "f6d5"
+       ]
+      }
+     ],
+     "done": [
+      "A queen is worth nine points, a knight three.",
+      "Always check whether your knight can reach a square that attacks the king and the queen."
+     ]
+    },
+    {
+     "id": "find-it",
+     "role": "test",
+     "title": "Find the fork",
+     "ask": [
+      "Black to move.",
+      "Your knight can fork two pieces.",
+      "Find the move."
+     ],
+     "steps": [
+      {
+       "fen": "8/5r2/2k5/3p2P1/4nP2/P3P3/4K3/1R6 b - - 2 42",
+       "uci": "e4c3",
+       "san": "Nc3+",
+       "text": [
+        "Nc3 checks the king on e2 and attacks the rook on b1.",
+        "The king moves, and the rook is yours."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e4",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e2",
+          "color": "red"
+         },
+         {
+          "square": "b1",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "8/5r2/2k5/3p2P1/5P2/P1n1P3/4K3/1R6 w - - 3 43",
+       "accepted": [
+        "e4c3"
+       ],
+       "hint": "Look for a knight check that also attacks the rook on b1."
+      }
+     ],
+     "done": [
+      "Before every move, ask where your knight can land to attack two things."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look for a square where your knight attacks two things at once.",
+    "A fork with check is hardest to answer, because the king must move.",
+    "Check that nothing can simply capture the knight on the fork square."
+   ]
+  },
+  "pawn-forks": {
+   "intro": [
+    "A pawn attacks the two squares diagonally in front of it.",
+    "If an enemy piece stands on each of those squares, one pawn move attacks both.",
+    "Pieces are worth more than a pawn, so the opponent has to lose one of them."
+   ],
+   "scenes": [
+    {
+     "id": "opening-pawn-fork",
+     "role": "lesson",
+     "title": "A pawn fork in the opening",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bqk1nr/pppn1pbp/3p2p1/4p3/2PPP3/2NBB3/PP3PPP/R2QK1NR b KQkq - 1 6",
+       "uci": "e5d4",
+       "san": "exd4",
+       "text": [
+        "Black can take the pawn on d4.",
+        "A pawn on d4 attacks the squares c3 and e3.",
+        "A knight stands on c3 and a bishop on e3.",
+        "Both are worth more than a pawn."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e5",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c3",
+          "color": "red"
+         },
+         {
+          "square": "e3",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the two pieces it attacks."
+       },
+       "reply": {
+        "uci": "e3d4",
+        "san": "Bxd4",
+        "fen": "r1bqk1nr/pppn1pbp/3p2p1/8/2PBP3/2NB4/PP3PPP/R2QK1NR b KQkq - 0 7"
+       },
+       "fenAfter": "r1bqk1nr/pppn1pbp/3p2p1/8/2PpP3/2NBB3/PP3PPP/R2QK1NR w KQkq - 0 7",
+       "accepted": [
+        "e5d4"
+       ]
+      },
+      {
+       "fen": "r1bqk1nr/pppn1pbp/3p2p1/8/2PBP3/2NB4/PP3PPP/R2QK1NR b KQkq - 0 7",
+       "uci": "g7d4",
+       "san": "Bxd4",
+       "text": [
+        "White took the pawn with the bishop, which saved it.",
+        "Now take that bishop with yours.",
+        "The white queen cannot take back, because the bishop on d3 is in its way."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g7",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d3",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the bishop that blocks the queen."
+       },
+       "fenAfter": "r1bqk1nr/pppn1p1p/3p2p1/8/2PbP3/2NB4/PP3PPP/R2QK1NR w KQkq - 0 8",
+       "accepted": [
+        "g7d4"
+       ]
+      }
+     ],
+     "done": [
+      "You won a whole piece for a pawn.",
+      "A pawn is the cheapest forking piece, so a pawn fork wins the most."
+     ]
+    },
+    {
+     "id": "endgame-pawn-fork",
+     "role": "lesson",
+     "title": "A pawn fork with check",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/p7/7p/P5p1/1r1k4/3B4/2PK1PPP/8 w - - 0 41",
+       "uci": "c2c3",
+       "san": "c3+",
+       "text": [
+        "This is from a real game.",
+        "The black rook is on b4 and the black king on d4.",
+        "A pawn on c3 would attack both of them.",
+        "The king cannot take it, because your king on d2 guards c3."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c2",
+          "to": "c3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b4",
+          "color": "red"
+         },
+         {
+          "square": "d4",
+          "color": "red"
+         },
+         {
+          "square": "d2",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: your king guards the pawn."
+       },
+       "reply": {
+        "uci": "d4c5",
+        "san": "Kc5",
+        "fen": "8/p7/7p/P1k3p1/1r6/2PB4/3K1PPP/8 w - - 1 42"
+       },
+       "fenAfter": "8/p7/7p/P5p1/1r1k4/2PB4/3K1PPP/8 b - - 0 41",
+       "accepted": [
+        "c2c3"
+       ]
+      },
+      {
+       "fen": "8/p7/7p/P1k3p1/1r6/2PB4/3K1PPP/8 w - - 1 42",
+       "uci": "c3b4",
+       "san": "cxb4+",
+       "text": [
+        "The king had to move, so the rook is left behind.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c3",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/p7/7p/P1k3p1/1P6/3B4/3K1PPP/8 b - - 0 42",
+       "accepted": [
+        "c3b4"
+       ]
+      }
+     ],
+     "done": [
+      "A pawn fork with check is almost impossible to answer.",
+      "Before you play it, check that the pawn is safe on its new square."
+     ]
+    },
+    {
+     "id": "find-the-pawn-fork",
+     "role": "test",
+     "title": "Find the pawn fork",
+     "ask": [
+      "Black to move.",
+      "One pawn move attacks two white pieces.",
+      "Find it."
+     ],
+     "steps": [
+      {
+       "fen": "5rk1/5pp1/8/4Q1K1/7P/5P2/6P1/8 b - - 0 45",
+       "uci": "f7f6",
+       "san": "f6+",
+       "text": [
+        "The pawn on f6 attacks the king on g5 and the queen on e5.",
+        "The king moves, and the queen falls."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f7",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g5",
+          "color": "red"
+         },
+         {
+          "square": "e5",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g5f4",
+        "san": "Kf4",
+        "fen": "5rk1/6p1/5p2/4Q3/5K1P/5P2/6P1/8 b - - 1 46"
+       },
+       "fenAfter": "5rk1/6p1/5p2/4Q1K1/7P/5P2/6P1/8 w - - 0 46",
+       "accepted": [
+        "f7f6"
+       ],
+       "hint": "Look at the pawn in front of the king."
+      }
+     ],
+     "done": [
+      "Before every move, look at the squares diagonally in front of each of your pawns."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look at the two squares diagonally in front of every pawn.",
+    "If enemy pieces stand on both, a pawn push forks them.",
+    "Make sure the pawn is safe where it lands."
+   ]
+  },
+  "queen-forks": {
+   "intro": [
+    "The queen attacks along ranks, files and diagonals, so it can fork from far away.",
+    "The most common queen fork is a check that also attacks a loose piece.",
+    "The king has to answer the check, so you take the other piece."
+   ],
+   "scenes": [
+    {
+     "id": "check-only",
+     "role": "experiment",
+     "title": "A check is not a fork",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1kb5/4Qp2/p3p3/1p1pq3/8/1P6/P1P2R2/2K5 b - - 2 36",
+       "uci": "e5a1",
+       "san": "Qa1+",
+       "text": [
+        "Black can check the king on c1 from a1.",
+        "A check feels forcing, so try it first."
+       ],
+       "after": [
+        "The king steps to d2 and nothing is lost.",
+        "That check attacked the king and nothing else.",
+        "Look for a check that attacks a second piece."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e5",
+          "to": "a1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c1d2",
+        "san": "Kd2",
+        "fen": "1kb5/4Qp2/p3p3/1p1p4/8/1P6/P1PK1R2/q7 b - - 4 37"
+       },
+       "fenAfter": "1kb5/4Qp2/p3p3/1p1p4/8/1P6/P1P2R2/q1K5 w - - 3 37",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "check-and-rook",
+     "role": "lesson",
+     "title": "Check and a loose piece",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1kb5/4Qp2/p3p3/1p1pq3/8/1P6/P1P2R2/2K5 b - - 2 36",
+       "uci": "e5e1",
+       "san": "Qe1+",
+       "text": [
+        "Now try the check on e1.",
+        "From e1 the queen attacks the king on c1 along the first rank.",
+        "It also attacks the rook on f2.",
+        "The white queen cannot take on e1, because the pawn on e6 blocks the e-file."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e5",
+          "to": "e1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "red"
+         },
+         {
+          "square": "f2",
+          "color": "red"
+         },
+         {
+          "square": "e6",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the pawn that shields the queen."
+       },
+       "reply": {
+        "uci": "c1b2",
+        "san": "Kb2",
+        "fen": "1kb5/4Qp2/p3p3/1p1p4/8/1P6/PKP2R2/4q3 b - - 4 37"
+       },
+       "fenAfter": "1kb5/4Qp2/p3p3/1p1p4/8/1P6/P1P2R2/2K1q3 w - - 3 37",
+       "accepted": [
+        "e5e1"
+       ],
+       "refutations": {
+        "e5a1": {
+         "text": [
+          "That is the check you just tried.",
+          "The king steps to d2 and you have won nothing.",
+          "Pick the check that attacks the rook too."
+         ],
+         "reply": {
+          "uci": "c1d2",
+          "san": "Kd2"
+         }
+        }
+       }
+      },
+      {
+       "fen": "1kb5/4Qp2/p3p3/1p1p4/8/1P6/PKP2R2/4q3 b - - 4 37",
+       "uci": "e1f2",
+       "san": "Qxf2",
+       "text": [
+        "The king moved, so the rook is free.",
+        "Take it, with check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "f2",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "1kb5/4Qp2/p3p3/1p1p4/8/1P6/PKP2q2/8 w - - 0 38",
+       "accepted": [
+        "e1f2"
+       ]
+      }
+     ],
+     "done": [
+      "A queen fork is a check plus a loose piece.",
+      "Look at every check you have, and ask what else it attacks."
+     ]
+    },
+    {
+     "id": "across-the-board",
+     "role": "lesson",
+     "title": "From across the board",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rn1qkb1r/1p3ppp/p2p4/3BP3/3P4/8/PP3PPP/R1BQK2R b KQkq - 0 11",
+       "uci": "d8a5",
+       "san": "Qa5+",
+       "text": [
+        "This is from a real game.",
+        "The black queen is on d8, far from the white king.",
+        "On a5 she checks the king on e1 along the diagonal.",
+        "On a5 she also attacks the bishop on d5 along the fifth rank, and nothing defends it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d8",
+          "to": "a5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e1",
+          "color": "red"
+         },
+         {
+          "square": "d5",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the king and the bishop."
+       },
+       "reply": {
+        "uci": "c1d2",
+        "san": "Bd2",
+        "fen": "rn2kb1r/1p3ppp/p2p4/q2BP3/3P4/8/PP1B1PPP/R2QK2R b KQkq - 2 12"
+       },
+       "fenAfter": "rn2kb1r/1p3ppp/p2p4/q2BP3/3P4/8/PP3PPP/R1BQK2R w KQkq - 1 12",
+       "accepted": [
+        "d8a5"
+       ]
+      },
+      {
+       "fen": "rn2kb1r/1p3ppp/p2p4/q2BP3/3P4/8/PP1B1PPP/R2QK2R b KQkq - 2 12",
+       "uci": "a5d5",
+       "san": "Qxd5",
+       "text": [
+        "White blocked the check, but the bishop is still hanging.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a5",
+          "to": "d5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rn2kb1r/1p3ppp/p2p4/3qP3/3P4/8/PP1B1PPP/R2QK2R w KQkq - 0 13",
+       "accepted": [
+        "a5d5"
+       ]
+      }
+     ],
+     "done": [
+      "The queen crossed the whole board to make the fork.",
+      "Queens fork from a distance, so look at every diagonal and file."
+     ]
+    },
+    {
+     "id": "find-the-queen-fork",
+     "role": "test",
+     "title": "Find the queen fork",
+     "ask": [
+      "White to move.",
+      "A queen check also attacks a second piece.",
+      "Find it."
+     ],
+     "steps": [
+      {
+       "fen": "3r3k/pp4q1/3P4/8/PP1Q4/8/2N3P1/6K1 w - - 1 45",
+       "uci": "d4h4",
+       "san": "Qh4+",
+       "text": [
+        "The queen on h4 checks the king along the h-file and attacks the rook on d8 along the diagonal.",
+        "The king moves, and the rook is yours."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d4",
+          "to": "h4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h8",
+          "color": "red"
+         },
+         {
+          "square": "d8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "h8g8",
+        "san": "Kg8",
+        "fen": "3r2k1/pp4q1/3P4/8/PP5Q/8/2N3P1/6K1 w - - 3 46"
+       },
+       "fenAfter": "3r3k/pp4q1/3P4/8/PP5Q/8/2N3P1/6K1 b - - 2 45",
+       "accepted": [
+        "d4h4"
+       ],
+       "hint": "Look for a check that also hits the rook on d8."
+      }
+     ],
+     "done": [
+      "Before every move, list your checks and see what else each one attacks."
+     ]
+    }
+   ],
+   "takeaway": [
+    "List every check you have.",
+    "For each one, ask what else the queen attacks from there.",
+    "Make sure nothing can capture the queen on the fork square."
+   ]
+  },
+  "bishop-rook-forks": {
+   "intro": [
+    "A bishop forks along diagonals, and a rook along ranks and files.",
+    "Two enemy pieces on lines that meet at one square are a target.",
+    "A fork with check is the strongest, because the king has to move."
+   ],
+   "scenes": [
+    {
+     "id": "attack-one",
+     "role": "experiment",
+     "title": "Attacking one piece is not a fork",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/4bkpp/8/R7/5n2/5P2/1P5P/5K2 w - - 3 34",
+       "uci": "a5e5",
+       "san": "Re5",
+       "text": [
+        "Your rook can attack the bishop on e7 from e5.",
+        "Attacking a piece feels good, so try it."
+       ],
+       "after": [
+        "The king guards the bishop, and Black simply moves it.",
+        "You attacked one piece, and it was defended.",
+        "A fork attacks two."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a5",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e7",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "e7d6",
+        "san": "Bd6",
+        "fen": "8/5kpp/3b4/4R3/5n2/5P2/1P5P/5K2 w - - 5 35"
+       },
+       "fenAfter": "8/4bkpp/8/4R3/5n2/5P2/1P5P/5K2 b - - 4 34",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "rook-on-a-file",
+     "role": "lesson",
+     "title": "A rook fork",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/4bkpp/8/R7/5n2/5P2/1P5P/5K2 w - - 3 34",
+       "uci": "a5f5",
+       "san": "Rf5+",
+       "text": [
+        "Now put the rook on f5.",
+        "It checks the king on f7 along the f-file.",
+        "It also attacks the knight on f4, which is on the same file.",
+        "Nothing can capture the rook there."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a5",
+          "to": "f5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f7",
+          "color": "red"
+         },
+         {
+          "square": "f4",
+          "color": "red"
+         }
+        ],
+        "note": "Red: the king and the knight."
+       },
+       "reply": {
+        "uci": "f7e6",
+        "san": "Ke6",
+        "fen": "8/4b1pp/4k3/5R2/5n2/5P2/1P5P/5K2 w - - 5 35"
+       },
+       "fenAfter": "8/4bkpp/8/5R2/5n2/5P2/1P5P/5K2 b - - 4 34",
+       "accepted": [
+        "a5f5"
+       ],
+       "refutations": {
+        "a5e5": {
+         "text": [
+          "That is the move you just tried.",
+          "It attacks one defended piece, so Black just moves it.",
+          "Find the square that attacks two things."
+         ],
+         "reply": {
+          "uci": "e7d6",
+          "san": "Bd6"
+         }
+        }
+       }
+      },
+      {
+       "fen": "8/4b1pp/4k3/5R2/5n2/5P2/1P5P/5K2 w - - 5 35",
+       "uci": "f5f4",
+       "san": "Rxf4",
+       "text": [
+        "The king stepped aside, so the knight is free.",
+        "Take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f5",
+          "to": "f4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/4b1pp/4k3/8/5R2/5P2/1P5P/5K2 b - - 0 35",
+       "accepted": [
+        "f5f4"
+       ]
+      }
+     ],
+     "done": [
+      "A rook forks along a file or a rank.",
+      "Here the king and the knight stood on the same file."
+     ]
+    },
+    {
+     "id": "protected-bishop",
+     "role": "lesson",
+     "title": "A protected fork",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "r1bq4/1p1kbp2/p1p1p2Q/3pP3/4P3/2N5/PPP2P2/2KR1B2 b - - 1 19",
+       "uci": "e7g5",
+       "san": "Bg5+",
+       "text": [
+        "This is from a real game.",
+        "A bishop on g5 checks the king on c1 along the diagonal.",
+        "It also attacks the queen on h6.",
+        "The bishop is protected by your queen on d8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e7",
+          "to": "g5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c1",
+          "color": "red"
+         },
+         {
+          "square": "h6",
+          "color": "red"
+         },
+         {
+          "square": "d8",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: your queen protects the bishop."
+       },
+       "reply": {
+        "uci": "h6g5",
+        "san": "Qxg5",
+        "fen": "r1bq4/1p1k1p2/p1p1p3/3pP1Q1/4P3/2N5/PPP2P2/2KR1B2 b - - 0 20"
+       },
+       "fenAfter": "r1bq4/1p1k1p2/p1p1p2Q/3pP1b1/4P3/2N5/PPP2P2/2KR1B2 w - - 2 20",
+       "accepted": [
+        "e7g5"
+       ]
+      },
+      {
+       "fen": "r1bq4/1p1k1p2/p1p1p3/3pP1Q1/4P3/2N5/PPP2P2/2KR1B2 b - - 0 20",
+       "uci": "d8g5",
+       "san": "Qxg5+",
+       "text": [
+        "White took the bishop, because the queen was attacked.",
+        "Take the queen back."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d8",
+          "to": "g5",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "r1b5/1p1k1p2/p1p1p3/3pP1q1/4P3/2N5/PPP2P2/2KR1B2 w - - 0 21",
+       "accepted": [
+        "d8g5"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a bishop for a queen.",
+      "A forking piece that is protected is far stronger, because capturing it costs them more."
+     ]
+    },
+    {
+     "id": "find-the-fork",
+     "role": "test",
+     "title": "Find the bishop fork",
+     "ask": [
+      "White to move.",
+      "Your bishop can fork two pieces.",
+      "Find the move."
+     ],
+     "steps": [
+      {
+       "fen": "3r4/pp6/2p5/2P4p/1P1B3k/P3P3/4K3/8 w - - 0 47",
+       "uci": "d4f6",
+       "san": "Bf6+",
+       "text": [
+        "The bishop on f6 checks the king along the diagonal and attacks the rook on d8.",
+        "The king moves, and the rook is yours."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d4",
+          "to": "f6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h4",
+          "color": "red"
+         },
+         {
+          "square": "d8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "h4g4",
+        "san": "Kg4",
+        "fen": "3r4/pp6/2p2B2/2P4p/1P4k1/P3P3/4K3/8 w - - 2 48"
+       },
+       "fenAfter": "3r4/pp6/2p2B2/2P4p/1P5k/P3P3/4K3/8 b - - 1 47",
+       "accepted": [
+        "d4f6"
+       ],
+       "hint": "Look for a bishop check that also hits the rook on d8."
+      }
+     ],
+     "done": [
+      "Before every move, look for a square where your bishop or rook attacks two things."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look for two enemy pieces on lines that meet at one square.",
+    "A check as one of the two targets leaves them no choice.",
+    "If your forking piece is protected, even a capture costs them."
+   ]
+  }
+ }
+}

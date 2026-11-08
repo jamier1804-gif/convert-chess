@@ -6,6 +6,8 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import PuzzlePlayer from '$lib/components/tactics/PuzzlePlayer.svelte';
   import SpotPlayer from '$lib/components/tactics/SpotPlayer.svelte';
+  import TeachPlayer from '$lib/components/tactics/TeachPlayer.svelte';
+  import { teachLesson } from '$lib/tactics/teach';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { shellEvent } from '$lib/redesign/events';
   import { boardFen as fenOf, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
@@ -23,7 +25,10 @@
   // Read-only: no puzzles and no questions, so the learner says when they are done.
   const reading = $derived(!lesson.pool && !lesson.spot);
 
-  type Stage = 'loading' | 'learn' | 'play' | 'done' | 'error';
+  // A lesson with a taught part shows it first, then the practice puzzles.
+  const taught = $derived(teachLesson(course.id, lesson.id));
+
+  type Stage = 'loading' | 'learn' | 'teach' | 'play' | 'done' | 'error';
   let stage = $state<Stage>('loading');
   let puzzles = $state<TacticsPuzzle[]>([]);
   let questions = $state<(SpotQuestion & { id: string })[]>([]);
@@ -54,7 +59,8 @@
     }
   });
 
-  function begin() { stage = 'play'; shellEvent('lesson_started', lesson.id); }
+  function begin() { stage = taught ? 'teach' : 'play'; shellEvent('lesson_started', lesson.id); }
+  function practise() { stage = 'play'; }
   function finished(r: { solved: number; firstTry: number }) {
     result = r;
     stage = 'done';
@@ -82,11 +88,11 @@
       <div class="card ui-card learn">
         <span class="ui-eyebrow">{course.title}</span>
         <h1 class="ui-h1">{lesson.title}</h1>
-        {#each lesson.learn as line}<p>{line}</p>{/each}
+        {#each taught?.intro ?? lesson.learn as line}<p>{line}</p>{/each}
         {#if reading}
           <button class="ui-btn" onclick={markRead}>Got it →</button>
         {:else}
-          <button class="ui-btn" onclick={begin}>{lesson.spot ? 'Start the questions' : 'Start the puzzles'} →</button>
+          <button class="ui-btn" onclick={begin}>{taught ? 'Start the lesson' : lesson.spot ? 'Start the questions' : 'Start the puzzles'} →</button>
           <small>{lesson.spot ? `${total} questions. Click the square on the board.` : `${total} puzzles. The first two show you where to look.`}</small>
         {/if}
       </div>
@@ -97,8 +103,11 @@
         </figure>
       {/if}
     </section>
-  {:else if stage === 'play'}
+  {:else if stage === 'teach' && taught}
     <h1 class="title">{lesson.title}</h1>
+    <TeachPlayer scenes={taught.scenes} onfinish={practise} />
+  {:else if stage === 'play'}
+    <h1 class="title">{taught ? `${lesson.title}: practice` : lesson.title}</h1>
     {#if lesson.spot}
       <SpotPlayer
         {questions}
@@ -114,6 +123,10 @@
     <section class="card ui-card learn">
       <span class="ui-eyebrow">Lesson complete</span>
       <h1 class="ui-h1">{lesson.title}</h1>
+      {#if taught?.takeaway.length}
+        <p class="ui-eyebrow">Remember</p>
+        {#each taught.takeaway as line}<p>{line}</p>{/each}
+      {/if}
       {#if !reading}<p>You got {result.solved} of {total} {lesson.spot ? 'questions' : 'puzzles'}, {result.firstTry} {lesson.spot ? 'first time' : 'without a hint or a miss'}.</p>{/if}
       {#if next}
         <a class="ui-btn" href={lessonHref(course, next.id)}>Next: {next.title} →</a>
