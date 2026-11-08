@@ -7,7 +7,7 @@ import {
   PRIVATE_LESSON_HEADERS,
   PUBLIC_LESSON_HEADERS,
 } from '$lib/server/lessonEntitlements';
-import { hasProtectedLessonChallenge, previewLessonCourse, protectedLessonCourse } from '$lib/server/protectedLessonContent';
+import { hasProtectedLessonChallenge, protectedLessonCourse } from '$lib/server/protectedLessonContent';
 
 export const GET: RequestHandler = async ({ request, params, cookies, url, setHeaders }) => {
   const catalogLesson = findCatalogLesson(params.courseId, params.lineId);
@@ -18,13 +18,8 @@ export const GET: RequestHandler = async ({ request, params, cookies, url, setHe
   setHeaders(catalogLesson.isFree ? PUBLIC_LESSON_HEADERS : PRIVATE_LESSON_HEADERS);
 
   const access = resultAccess ? { allowed: true } : await authorizeLessonRequest(request, catalogLesson.isFree);
-  if (!access.allowed) {
-    // Free players try the first example of a multi-example Premium lesson;
-    // the paywall comes after it, once they've seen what the lesson is.
-    const preview = await previewLessonCourse(params.courseId, params.lineId);
-    if (!preview) throw error(403, 'Premium required');
-    return json({ course: preview.course, hasChallenge: false, preview: { totalExamples: preview.totalExamples } });
-  }
+  // A Premium lesson is locked in full: no free example, straight to the paywall.
+  if (!access.allowed) throw error(403, 'Premium required');
 
   const [course, hasChallenge] = await Promise.all([
     protectedLessonCourse(params.courseId, params.lineId),

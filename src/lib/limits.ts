@@ -1,7 +1,7 @@
 /**
  * The free tier is two rules:
- *   1. Free courses are free in full; every Premium lesson can be sampled
- *      through its first two examples (see entitlements.ts).
+ *   1. Free courses are free in full; every Premium lesson is locked in full
+ *      (see entitlements.ts).
  *   2. A free course's games (Convert It, Hold the Draw, Safe or Blunder) and
  *      Mastery Test have no limit; everything on a Premium course, games and
  *      Mastery Test, is Premium.

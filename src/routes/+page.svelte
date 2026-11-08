@@ -412,7 +412,7 @@
               <span class="cta">
                 {#if x.learnedLessons >= c.lessons.length && c.lessons.length > 0}{x.mastered < c.masteryTotal ? "Learned. Now practise it →" : 'Mastered →'}
                 {:else if x.learned > 0}Continue →
-                {:else if !c.free && !$isPremium}Preview the first lesson →
+                {:else if !c.free && !$isPremium}Unlock with Premium →
                 {:else}Start course →{/if}
               </span>
               </div>

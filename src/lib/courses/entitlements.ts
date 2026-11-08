@@ -1,8 +1,7 @@
 // Which lessons a free account can open in full. Access is decided per
 // course (a skill on the homepage): a course is either free in full or
-// Premium in full, so what the catalogue says matches what opens. Premium
-// lessons can still be sampled: their first two examples open through the
-// preview endpoint before asking for Premium.
+// Premium in full, so what the catalogue says matches what opens. A Premium
+// lesson has no free example: it goes straight to the paywall.
 
 import { LEVELS } from '../levels';
 import type { TracksFile } from './types';
@@ -16,7 +15,7 @@ import type { TracksFile } from './types';
  * Queen vs. Pawn used to be here, but they are the most-searched endgames on
  * the internet: giving them away in full meant search traffic landed, got
  * exactly what it came for, and left (3,900 visits to 0 sales, Oct-Nov 2026).
- * Every Premium course still opens its first two examples to anyone.
+ * Every Premium course is locked in full until the player has Premium.
  *
  * The three Essential Mates skills stay free and are not in the catalogue
  * (the 1000 chapter is hidden); the "free lesson" links still point at them.

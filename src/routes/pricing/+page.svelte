@@ -157,7 +157,7 @@
   // src/lib/limits.ts, the free lessons in
   // src/lib/courses/entitlements.ts.
   const COMPARISON: Array<{ feature: string; free: string; premium: string }> = $derived([
-    { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full, a two-example preview of the rest`, premium: `All ${COURSE_COUNTS.total} courses` },
+    { feature: 'Courses', free: `${COURSE_COUNTS.free} courses free in full`, premium: `All ${COURSE_COUNTS.total} courses` },
     { feature: 'Rating tests', free: `${FREE_RATING_TESTS_PER_DAY} a day (the first needs no account)`, premium: 'Unlimited' },
     { feature: 'Games and Mastery Tests', free: 'Unlimited on the free courses; Premium on the rest', premium: 'Unlimited' },
   ]);
@@ -271,7 +271,7 @@
   <section class="faq cc-rise" style="--i: 5" aria-labelledby="faq-title">
     <h3 id="faq-title">Questions</h3>
     <div class="faq-grid">
-      <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full, with unlimited games and Mastery Tests, and a preview of every other course (its first two examples); the games and Mastery Tests on those are Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
+      <div><strong>What do I get for free?</strong><p>{COURSE_COUNTS.free} courses free in full, with unlimited games and Mastery Tests. Every other course is Premium. Plus a rating test: your first needs no account, then {FREE_RATING_TESTS_PER_DAY} a day with a free account.</p></div>
       <div><strong>What if it’s not for me?</strong><p>Cancel during the 7-day trial and you’re never charged. If you’re charged and change your mind, email <a href="mailto:support@convertchess.com">support@convertchess.com</a> within {GUARANTEE_DAYS} days of that payment and we’ll refund it in full.</p></div>
       <div><strong>How do I cancel?</strong><p>From Account settings, any time. Cancel before the 7-day trial ends to avoid being charged. After payment, Premium lasts until the end of your paid period.</p></div>
     </div>

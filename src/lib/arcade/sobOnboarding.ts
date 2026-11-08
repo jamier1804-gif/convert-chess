@@ -98,7 +98,7 @@ const NEXT_STEP: Record<EndgameCategory, SobNextStep> = {
   },
   queen: {
     title: "Queen against a pawn",
-    body: "Start the guided lesson on stopping a runaway pawn with the queen — the first examples are free.",
+    body: "Start the guided lesson on stopping a runaway pawn with the queen.",
     href: "/courses/queen-vs-pawn-endgames/queen-pawn-1/learn",
   },
   other: {

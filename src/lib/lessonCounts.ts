@@ -1,5 +1,4 @@
-// How many lessons there are, and how many are fully free. Longer lessons
-// still include their first example for free.
+// How many lessons there are, and how many are fully free.
 import catalogJson from '../../static/lesson-catalog.json';
 import { freeLessonKeys } from '$lib/courses/entitlements';
 import type { TracksFile } from '$lib/courses/types';
@@ -24,8 +23,8 @@ export const COURSE_COUNTS = {
   free: CATALOGUE_SKILLS.filter((skill) => isFreeSkill(skill.id)).length,
 } as const;
 
-/** "20 courses: 6 free in full, a two-example preview of the rest" */
-export const LESSON_COUNT_LINE = `${COURSE_COUNTS.total} courses: ${COURSE_COUNTS.free} free in full, a two-example preview of the rest`;
+/** "20 courses: 6 free in full, the rest Premium" */
+export const LESSON_COUNT_LINE = `${COURSE_COUNTS.total} courses: ${COURSE_COUNTS.free} free in full, the rest Premium`;
 
 /**
  * Every example across the library, which is how the course pages and the

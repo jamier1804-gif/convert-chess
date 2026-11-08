@@ -390,12 +390,6 @@
     return total > 1 && done > 0 && done < total ? { done, total } : null;
   }
 
-  /** A Premium lesson a free player can still try: its first example is free. */
-  function hasPreview(skill: JourneySkill) {
-    const lesson = skill.lessons.find((candidate) => !candidate.done) ?? skill.lessons[0];
-    return !!lesson && (data.lessonInfo[`${lesson.courseId}.${lesson.lessonId}`]?.examples ?? 0) > 1;
-  }
-
   function actionFor(skill: JourneySkill) {
     if (isProGate(skill)) return 'Unlock with Premium →';
     const progress = openLessonProgress(skill);
@@ -413,7 +407,7 @@
   }
 
   function isProGate(skill: JourneySkill) {
-    return skill.premiumOnly && $tierState.loaded && !hasPremium && !hasPreview(skill);
+    return skill.premiumOnly && $tierState.loaded && !hasPremium;
   }
 
   function activateSkill(event: MouseEvent, skill: JourneySkill) {
@@ -602,7 +596,6 @@
                 <strong>{skill.name}</strong>
                 <span class="badges">
                   {#if reviewDue}<em class="review-badge"><Icon name="book" size={12} />Review</em>{:else if mastered}<em class="mastered-badge"><Icon name="badge" size={12} />Mastered</em>{:else if lessonsComplete(skill)}<em class="practice-badge"><Icon name="target" size={12} />Practice</em>{:else if current}<em class="up-next"><Icon name="flame" size={12} />{progressReady && !estimate ? 'Start here' : 'Up next'}</em>{/if}
-                  <!-- Said up front, so the offer after the free first example isn't a surprise. -->
                   
                 </span>
               </span>
