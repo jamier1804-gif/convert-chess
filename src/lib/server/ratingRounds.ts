@@ -1,6 +1,7 @@
 import { Chess } from 'chess.js';
 import puzzles from './ratingPuzzles.json';
 import convertRounds from './ratingConvert.json';
+import tacticRounds from './ratingTactics.json';
 import type { PracticePositionRow } from './practicePositions';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import { clampElo, humanMoveProbabilities } from './maia';
@@ -29,7 +30,52 @@ export interface RatingPuzzle {
 const PUZZLES = puzzles as Record<string, RatingPuzzle>;
 const CONVERT = convertRounds as Record<string, { moves: number }>;
 
-export const puzzleFor = (positionId: string): RatingPuzzle | null => PUZZLES[positionId] ?? null;
+/**
+ * A tactics puzzle the rating test can deal, built offline from the Lichess
+ * puzzle database by scripts/build-rating-tactics.mjs. It holds the answer, so
+ * like the endgame rounds it stays on the server.
+ */
+export interface RatingTactic {
+  /** The learner to move. */
+  fen: string;
+  /** The opponent's move into `fen`, played on the board first. */
+  setup: { fen: string; uci: string };
+  /** The key move. */
+  answers: string[];
+  /** Its Lichess puzzle rating. */
+  rating: number;
+}
+
+const TACTICS = tacticRounds as Record<string, RatingTactic>;
+export const TACTIC_PREFIX = 'tactic:';
+export const isTacticId = (id: string) => id.startsWith(TACTIC_PREFIX);
+export const tacticFor = (id: string): RatingTactic | null => TACTICS[id] ?? null;
+
+/**
+ * A tactics puzzle near `target` difficulty that this test has not dealt, and
+ * preferably one the player has not seen recently: one of the few nearest
+ * by rating, at random, so the same target does not always give the same puzzle.
+ */
+export function pickTactic(
+  target: number,
+  exclude: ReadonlySet<string>,
+  recent: ReadonlySet<string>,
+  random: () => number = Math.random,
+): { id: string; tactic: RatingTactic } | null {
+  const fresh = Object.entries(TACTICS).filter(([id]) => !exclude.has(id));
+  const pool = fresh.filter(([id]) => !recent.has(id));
+  const from = (pool.length ? pool : fresh).sort(([, a], [, b]) => Math.abs(a.rating - target) - Math.abs(b.rating - target));
+  const nearest = from.slice(0, 6);
+  const chosen = nearest[Math.floor(random() * nearest.length)];
+  return chosen ? { id: chosen[0], tactic: chosen[1] } : null;
+}
+
+export const puzzleFor = (positionId: string): RatingPuzzle | null => {
+  const endgame = PUZZLES[positionId];
+  if (endgame) return endgame;
+  const tactic = tacticFor(positionId);
+  return tactic ? { fen: tactic.fen, setup: tactic.setup, answers: tactic.answers, kind: 'only-move' } : null;
+};
 
 /** The convert rounds' positions with the learner moves best play needs to finish each (the Daily Endgame deals from these). */
 export const convertPositions = (): { id: string; moves: number }[] =>

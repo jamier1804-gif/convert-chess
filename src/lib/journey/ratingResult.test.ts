@@ -345,3 +345,29 @@ describe('eloPath', () => {
     }
   });
 });
+
+describe('tactics rounds in the result', () => {
+  it('names them Tactics in the rows and the breakdown', () => {
+    const summary = summarizeRatingTest({ positions: [{ skillId: 'queen-mate' }, { skillId: 'tactics' }], results: [pass, fail], rating: 1200 });
+    expect(summary.rows.map((row) => row.name)).toEqual(['Queen Checkmate', 'Tactics']);
+    expect(summary.breakdown.map((item) => item.name)).toEqual(['Queen Checkmate', 'Tactics']);
+  });
+
+  it('points at the Tactics lessons when tactics are all that was missed', () => {
+    const summary = summarizeRatingTest({ positions: [{ skillId: 'queen-mate' }, { skillId: 'tactics' }], results: [pass, fail], rating: 1200 });
+    expect(summary.recommendedHref).toBe('/learn/tactics');
+    expect(summary.recommendedSkill).toBeNull();
+    expect(summary.recommendedAction).toBe('lesson');
+  });
+
+  it('still recommends the endgame technique when one was missed, even if a tactic was too', () => {
+    const summary = summarizeRatingTest({ positions: [{ skillId: 'queen-mate' }, { skillId: 'tactics' }], results: [fail, fail], rating: 1200 });
+    expect(summary.recommendedSkill?.id).toBe('queen-mate');
+    expect(summary.recommendedHref).toContain('/courses/');
+  });
+
+  it('never offers a tactics round as the one to retry', () => {
+    const summary = summarizeRatingTest({ positions: [{ skillId: 'queen-mate' }, { skillId: 'tactics' }], results: [pass, fail], rating: 1200 });
+    expect(summary.correctionIndex).toBeNull();
+  });
+});

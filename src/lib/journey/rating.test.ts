@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { capRating, difficultyOf, fitRating, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, solveChance, stopsEarly, testableTiers, tierOfSkill, warmupSlot, warmupTier, RATING_MAX, RATING_MIN, RATING_ROUND_PLAN, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS } from './rating';
+import { capRating, difficultyOf, fitRating, roundDifficulty, tacticDifficulty, RATING_TACTIC_ROUNDS, TACTICS_SKILL, nextTestSlot, openingSlot, rateTest, ratingLabel, ratingPrior, solveChance, stopsEarly, testableTiers, tierOfSkill, warmupSlot, warmupTier, RATING_MAX, RATING_MIN, RATING_ROUND_PLAN, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS } from './rating';
 
 const prior = ratingPrior(null);
 
@@ -342,5 +342,40 @@ describe('mixed rounds', () => {
     const solved = rateTest([{ skillId, passed: true, format: 'puzzle' }], TEST_PRIOR).rating;
     expect(judged).toBeLessThan(solved);
     expect(judged).toBeGreaterThan(TEST_PRIOR.mean);
+  });
+});
+
+describe('tactics rounds in the one rating', () => {
+  it('count at their own difficulty, on the same scale as the endgame tiers', () => {
+    expect(roundDifficulty({ skillId: TACTICS_SKILL, difficulty: 1500 })).toBe(1500);
+    expect(roundDifficulty({ skillId: 'lucena' })).toBe(difficultyOf(tierOfSkill('lucena')!));
+    expect(roundDifficulty({ skillId: 'not-a-skill' })).toBeNull();
+  });
+
+  it('keeps a puzzle rating inside the range the endgame tiers cover', () => {
+    const tiers = testableTiers();
+    expect(tacticDifficulty(500)).toBe(difficultyOf(tiers[0].id));
+    expect(tacticDifficulty(2900)).toBe(difficultyOf(tiers.at(-1)!.id));
+    expect(tacticDifficulty(1500)).toBe(1500);
+  });
+
+  it('moves the rating: solving a hard tactic raises it, missing an easy one lowers it', () => {
+    const base = [{ skillId: 'lucena', passed: true }, { skillId: 'philidor', passed: true }];
+    const without = rateTest(base, TEST_PRIOR).rating;
+    expect(rateTest([...base, { skillId: TACTICS_SKILL, passed: true, difficulty: 1900 }], TEST_PRIOR).rating).toBeGreaterThanOrEqual(without);
+    expect(rateTest([...base, { skillId: TACTICS_SKILL, passed: false, difficulty: 900 }], TEST_PRIOR).rating).toBeLessThan(without);
+  });
+
+  it('skips a round that has neither a tier nor a difficulty', () => {
+    expect(rateTest([{ skillId: 'lucena', passed: true }, { skillId: 'mystery', passed: false }], TEST_PRIOR))
+      .toEqual(rateTest([{ skillId: 'lucena', passed: true }], TEST_PRIOR));
+  });
+
+  it('plans its tactics rounds inside the test, as puzzle rounds, and not in the warm-up', () => {
+    for (const round of RATING_TACTIC_ROUNDS) {
+      expect(round).toBeGreaterThanOrEqual(WARMUP_ITEMS);
+      expect(round).toBeLessThan(RATING_TEST_SIZE);
+      expect(RATING_ROUND_PLAN[round]).toBe('puzzle');
+    }
   });
 });

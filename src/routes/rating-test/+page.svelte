@@ -229,7 +229,7 @@
         {:else if phase === 'intro' || phase === 'starting'}
           <div class="test-intro-header"><div><span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} /> FIND YOUR LEVEL</span><h1 bind:this={heading} tabindex="-1">How strong is your chess?</h1><p class="intro-copy">Play a few positions and find out where to focus your practice.</p></div><div class="test-intro-board" aria-hidden="true"><MiniBoard fen="8/8/8/5k2/8/3P4/3K4/8 w - - 0 1" size={112} /></div></div>
           <div class="test-details"><span><b>{RATING_TEST_SIZE}</b> adaptive rounds</span><span><b>~3 min</b> to complete</span><span><b>Free</b> · no sign-up</span></div>
-          <p class="test-explainer">You'll get puzzles, safe-or-blunder calls and short play-outs tailored to your answers. One level for all of your chess: as more subjects arrive, the test draws from them too.</p>
+          <p class="test-explainer">You'll get puzzles, safe-or-blunder calls and short play-outs tailored to your answers. It mixes endgame positions with a couple of tactics puzzles, and gives one level for your chess.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}

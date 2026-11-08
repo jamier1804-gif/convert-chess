@@ -143,8 +143,11 @@ describe('the rating test start rating comes from the server, never the request'
     expect(first(honest)).toBe(1000);
     expect(first(forged)).toBe(1000);
     // Same answers, same tiers dealt, same score: the forged 2000 bought nothing.
+    // The tactics rounds pick at random among the nearest puzzles; fix the dice so only the start rating could differ.
+    const dice = vi.spyOn(Math, 'random').mockReturnValue(0);
     const a = await play(honest.sessionId, 1400);
     const b = await play(forged.sessionId, 1400);
+    dice.mockRestore();
     expect(b.tiers).toEqual(a.tiers);
     expect(b.score).toBe(a.score);
   });

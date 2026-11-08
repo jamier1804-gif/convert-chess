@@ -15,9 +15,9 @@ import { verifiedSetupMove, type SetupMove } from '$lib/practice/setupMove';
 import { lookupPracticeTablebase } from './practiceTablebase';
 import type { SkillEvidence } from '$lib/journey/mastery';
 import { TEST_WINDOW_DAYS, type RatingTestResult } from '$lib/journey/estimate';
-import { fitRating, nextTestSlot, openingSlot, rateTest, roundWeight, stopsEarly, testableTiers, tierOfSkill, difficultyOf, warmupSlot, warmupTier, QUICK_PLAY_MOVES, RATING_ROUND_PLAN, RATING_TEST_SIZE, TEST_PRIOR, WARMUP_ITEMS, type PreviousAnswer, type RoundFormat, type TestSlot } from '$lib/journey/rating';
+import { fitRating, nextTestSlot, openingSlot, rateTest, roundDifficulty, roundWeight, stopsEarly, tacticDifficulty, testableTiers, tierOfSkill, difficultyOf, warmupSlot, warmupTier, QUICK_PLAY_MOVES, RATING_ROUND_PLAN, RATING_TACTIC_ROUNDS, RATING_TEST_SIZE, TACTICS_SKILL, TEST_PRIOR, WARMUP_ITEMS, type PreviousAnswer, type RoundFormat, type TestSlot } from '$lib/journey/rating';
 import { Chess } from 'chess.js';
-import { goalOf, judgeRound, puzzleFor, supportsFormat } from './ratingRounds';
+import { goalOf, isTacticId, judgeRound, pickTactic, puzzleFor, supportsFormat, tacticFor } from './ratingRounds';
 import { playerRating, type RatingRow, type PlayerRating } from '$lib/journey/playerRating';
 
 // Server-side owner of level exams. Exam state lives in level_exams and is
@@ -68,6 +68,10 @@ export interface RoundEntry {
   move?: string;
   fen?: string;
   setupUci?: string | null;
+  /** The difficulty this round counts at, when it is not its skill's tier (a tactics round). */
+  difficulty?: number;
+  /** The tier of the slot a tactics round was dealt in, so the staircase can step from it. */
+  tier?: LevelId;
 }
 
 export interface ExamRow {
@@ -243,7 +247,14 @@ async function dealRound(
   exclude: ReadonlySet<string>,
   recent: ReadonlySet<string>,
   available: (theme: PracticeThemeId) => boolean,
-): Promise<{ position: RoundEntry; row: PracticePositionRow }> {
+): Promise<{ position: RoundEntry; row: PracticePositionRow | null }> {
+  // Some rounds are a tactics puzzle near the slot's difficulty. If none can be dealt, the round is an endgame one as usual.
+  if (RATING_TACTIC_ROUNDS.includes(round)) {
+    const picked = pickTactic(difficultyOf(slot.tier), exclude, recent);
+    if (picked) {
+      return { position: { id: picked.id, skillId: TACTICS_SKILL, format: 'puzzle', difficulty: tacticDifficulty(picked.tactic.rating), tier: slot.tier }, row: null };
+    }
+  }
   const wanted = RATING_ROUND_PLAN[round] ?? 'puzzle';
   const uses = (id: string) => usedSkills.filter((used) => used === id).length;
   const others = (LEVELS.find((level) => level.id === slot.tier)?.skills ?? [])
@@ -290,7 +301,7 @@ export async function startRatingTest(owner: ExamOwner, startRating: number): Pr
     positions: [position],
   }).select('*').single<ExamRow>();
   if (inserted.error) throw new Error(inserted.error.message);
-  const positions = await views(inserted.data.positions, new Map([[row.id, row]]));
+  const positions = await views(inserted.data.positions, new Map(row ? [[row.id, row]] : []));
   cacheExam(inserted.data, positions);
   return { exam: inserted.data, positions };
 }
@@ -340,7 +351,7 @@ export async function startRatingCorrection(source: ExamRow, index: number): Pro
 export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
   const graded = exam.positions.flatMap((position, index) => {
     const result = exam.results[String(index)];
-    return result ? [{ skillId: position.skillId, passed: result.passed, format: position.format }] : [];
+    return result ? [{ skillId: position.skillId, passed: result.passed, format: position.format, difficulty: position.difficulty }] : [];
   });
   return rateTest(graded, TEST_PRIOR).rating;
 }
@@ -354,14 +365,15 @@ export function ratingOf(exam: Pick<ExamRow, 'positions' | 'results'>): number {
 export function previousAnswer(exam: Pick<ExamRow, 'positions'>, results: Record<string, ExamPositionResult>): PreviousAnswer | null {
   for (let index = exam.positions.length - 1; index >= WARMUP_ITEMS; index--) {
     const result = results[String(index)];
-    const tier = tierOfSkill(exam.positions[index].skillId);
+    // A tactics round steps the staircase from the tier it was dealt in.
+    const tier = exam.positions[index].tier ?? tierOfSkill(exam.positions[index].skillId);
     if (result && tier) return { tier, passed: result.passed };
   }
   return null;
 }
 
 /** The next position for an unfinished rating test, chosen from its results so far. */
-async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: RoundEntry; row: PracticePositionRow }> {
+async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPositionResult>, owner: ExamOwner): Promise<{ position: RoundEntry; row: PracticePositionRow | null }> {
   const usedSkills = exam.positions.map((position) => position.skillId);
   const [available, avoid] = await Promise.all([stockedThemes(), avoidInRatingTest(owner)]);
   // Still inside the warm-up: deal the next easy position from the same
@@ -370,9 +382,9 @@ async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPos
     ? warmupSlot(exam.level, usedSkills, Math.random, undefined, available)
     : nextTestSlot(
         fitRating(exam.positions.flatMap((position, index) => {
-          const tier = tierOfSkill(position.skillId);
+          const difficulty = roundDifficulty(position);
           const result = results[String(index)];
-          return tier && result ? [{ difficulty: difficultyOf(tier), passed: result.passed, weight: roundWeight(position.format) }] : [];
+          return difficulty !== null && result ? [{ difficulty, passed: result.passed, weight: roundWeight(position.format) }] : [];
         }), TEST_PRIOR).rating,
         usedSkills, Math.random, undefined, previousAnswer(exam, results), available,
       );
@@ -381,6 +393,15 @@ async function nextRatingPosition(exam: ExamRow, results: Record<string, ExamPos
 
 async function views(picked: RoundEntry[], rows: Map<string, PracticePositionRow>): Promise<ExamPositionView[]> {
   const built = await Promise.all(picked.map(async (position, index): Promise<ExamPositionView | null> => {
+    // A tactics round has no practice-position row: it is a stored puzzle, played as a one-move round.
+    if (isTacticId(position.id)) {
+      const tactic = tacticFor(position.id);
+      if (!tactic) return null;
+      return {
+        index, id: position.id, fen: tactic.fen, sideToPlay: new Chess(tactic.fen).turn() === 'w' ? 'white' : 'black',
+        goal: 'win', theme: TACTICS_SKILL, skillId: TACTICS_SKILL, format: 'puzzle', candidate: null, keepMoves: null, setup: tactic.setup,
+      };
+    }
     const row = rows.get(position.id);
     if (!row) return null;
     const format = position.format ?? 'play';
@@ -434,7 +455,7 @@ export async function examPositionViews(exam: ExamRow): Promise<ExamPositionView
   const cached = examCache.get(exam.id)?.views;
   // A rating test grows as it's played, so a shorter cached list is stale.
   if (cached && cached.length === exam.positions.length) return cached;
-  const built = await views(exam.positions, await positionsByIds(exam.positions.map((position) => position.id)));
+  const built = await views(exam.positions, await positionsByIds(exam.positions.filter((position) => !isTacticId(position.id)).map((position) => position.id)));
   cacheExam(exam, built);
   return built;
 }
@@ -541,6 +562,7 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
   const score = scoreExam(exam.positions.map((_, i) => results[String(i)] ?? null), sessionSize(exam), sessionPassMark(exam));
   let update: Record<string, unknown>;
   let appendedRow: PracticePositionRow | null = null;
+  let appended = false;
   if (exam.kind === 'rating') {
     const owner = { userId: exam.user_id, guestHash: exam.guest_token_hash };
     const graded = exam.positions.flatMap((position, i) => {
@@ -555,6 +577,7 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
       if (allGraded) {
         const next = await nextRatingPosition(exam, results, owner);
         appendedRow = next.row;
+        appended = true;
         update = { ...lines, results, positions: [...exam.positions, next.position] };
       } else {
         update = { ...lines, results };
@@ -580,9 +603,9 @@ export async function gradePosition(exam: ExamRow, index: number, result: ExamPo
     return null;
   }
   if (update.positions) examCache.delete(exam.id);
-  if (appendedRow) {
+  if (appended) {
     const previous = examCache.get(exam.id)?.views ?? await examPositionViews(exam);
-    const added = (await views([saved.data.positions.at(-1)!], new Map([[appendedRow.id, appendedRow]])))
+    const added = (await views([saved.data.positions.at(-1)!], new Map(appendedRow ? [[appendedRow.id, appendedRow]] : [])))
       .map((view) => ({ ...view, index: saved.data!.positions.length - 1 }));
     cacheExam(saved.data, [...previous, ...added]);
   } else {

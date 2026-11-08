@@ -77,7 +77,7 @@ vi.mock('./practicePositions', () => {
 });
 
 const { startRatingTest, startRatingCorrection, gradePosition, examPositionViews, findExam, saveLine, sessionSize, withExamLock, lineOf, previousAnswer } = await import('./levelExams');
-const { RATING_MAX, RATING_MIN, RATING_TEST_SIZE, tierOfSkill, fitRating, nextTestSlot, difficultyOf, TEST_PRIOR } = await import('$lib/journey/rating');
+const { RATING_MAX, RATING_MIN, RATING_TEST_SIZE, RATING_TACTIC_ROUNDS, TACTICS_SKILL, tierOfSkill, fitRating, nextTestSlot, difficultyOf, TEST_PRIOR } = await import('$lib/journey/rating');
 
 describe('adaptive rating test', () => {
   it('starts with one position, grows as each is graded, and finishes with a rating', async () => {
@@ -299,5 +299,56 @@ describe('concurrent submits (first write wins)', () => {
     const results = await Promise.allSettled([slow('a', 20), failing, slow('b', 1), withExamLock('exam-2', async () => 'other')]);
     expect(results.map((r) => r.status)).toEqual(['fulfilled', 'rejected', 'fulfilled', 'fulfilled']);
     expect(events).toEqual(['a start', 'a end', 'b start', 'b end']);
+  });
+});
+
+describe('tactics rounds', () => {
+  const play = async (guest: string, passTactics: boolean) => {
+    let current = (await startRatingTest({ userId: null, guestHash: guest.repeat(64).slice(0, 64) }, 1300)).exam;
+    for (let index = 0; !current.finished_at; index++) {
+      const tactic = current.positions[index].skillId === TACTICS_SKILL;
+      const passed = tactic ? passTactics : (tierOfSkill(current.positions[index].skillId) ?? 0) < 1600;
+      current = (await gradePosition(current, index, passed ? { passed: true, reason: 'found', userMoves: 1 } : { passed: false, reason: 'missed', userMoves: 1 }))!;
+    }
+    return current;
+  };
+
+  it('deals the planned rounds from tactics puzzles, as one-move rounds with a difficulty and a stored tier', async () => {
+    const exam = await play('t', true);
+    exam.positions.forEach((position, index) => {
+      if (RATING_TACTIC_ROUNDS.includes(index)) {
+        expect(position.skillId).toBe(TACTICS_SKILL);
+        expect(position.id.startsWith('tactic:')).toBe(true);
+        expect(position.format).toBe('puzzle');
+        expect(position.difficulty).toBeGreaterThanOrEqual(900);
+        expect(position.difficulty).toBeLessThanOrEqual(1900);
+        expect(tierOfSkill(position.skillId)).toBeNull();
+        expect(position.tier).toBeDefined();
+      } else {
+        expect(position.skillId).not.toBe(TACTICS_SKILL);
+      }
+    });
+    expect(new Set(exam.positions.map((p) => p.id)).size).toBe(RATING_TEST_SIZE);
+  });
+
+  it('shows a tactics round as a puzzle with its setup move and no answer', async () => {
+    const exam = await play('u', true);
+    const views = await examPositionViews(exam);
+    const view = views.find((v) => v.index === RATING_TACTIC_ROUNDS[0])!;
+    expect(view).toMatchObject({ format: 'puzzle', theme: TACTICS_SKILL, skillId: TACTICS_SKILL });
+    expect(view.setup).toMatchObject({ uci: expect.any(String), fen: expect.any(String) });
+    expect(JSON.stringify(view)).not.toContain('answers');
+  });
+
+  it('counts toward the rating: missing the tactics rounds scores lower than solving them', async () => {
+    const solved = await play('v', true);
+    const missed = await play('w', false);
+    expect(missed.score!).toBeLessThan(solved.score!);
+  });
+
+  it('steps the staircase from a tactics round using the tier it was dealt in', () => {
+    const exam = { positions: [{ id: 'a', skillId: 'queen-mate' }, { id: 'b', skillId: 'queen-mate' }, { id: 'c', skillId: 'rook-mate' }, { id: 'tactic:x', skillId: 'tactics', tier: 1400 as const, difficulty: 1300 }] };
+    const results = { '2': { passed: true, reason: 'checkmate', userMoves: 3 }, '3': { passed: false, reason: 'missed', userMoves: 1 } };
+    expect(previousAnswer(exam as any, results as any)).toEqual({ tier: 1400, passed: false });
   });
 });

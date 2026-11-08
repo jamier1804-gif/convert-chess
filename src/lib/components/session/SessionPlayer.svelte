@@ -702,7 +702,7 @@
     ? `left: ${(sideToPlay === 'white' ? 'abcdefgh'.indexOf(pendingPromotion.dest[0]) : 7 - 'abcdefgh'.indexOf(pendingPromotion.dest[0])) * 12.5}%;` : '';
   $: goalText = current ? `${GOAL_TEXT[current.goal][0].toUpperCase()}${GOAL_TEXT[current.goal].slice(1)}` : '';
   $: ratingGoalText = format === 'puzzle'
-    ? (current?.goal === 'mate' ? 'Checkmate in one' : current?.goal === 'draw' ? 'Find the only move that holds' : 'Find the only winning move')
+    ? (current?.theme === 'tactics' ? 'Find the best move' : current?.goal === 'mate' ? 'Checkmate in one' : current?.goal === 'draw' ? 'Find the only move that holds' : 'Find the only winning move')
     : format === 'judge' ? 'Safe or blunder?'
     : format === 'convert' ? 'Finish the win'
     : format === 'hold' ? `Hold the draw for ${countedMoves} moves`

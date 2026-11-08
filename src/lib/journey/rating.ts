@@ -14,6 +14,12 @@ import type { PracticeThemeId } from '$lib/practice/themes';
  * gently toward a prior so a handful of results can't run off to extremes.
  * It is a ConvertChess curriculum scale, never a FIDE/Lichess/Chess.com
  * rating.
+ *
+ * One rating covers all of chess. Most rounds are endgame positions, whose
+ * difficulty is their tier; the rounds in RATING_TACTIC_ROUNDS are tactics
+ * puzzles, whose difficulty is the puzzle's own rating (tacticDifficulty).
+ * The two were never calibrated against each other, so treat the mix as an
+ * assumption to check against real results, not a measured fact.
  */
 
 export const RATING_TEST_SIZE = 10;
@@ -32,6 +38,17 @@ export type RoundFormat = 'play' | 'puzzle' | 'judge' | 'convert' | 'hold';
 export const RATING_ROUND_PLAN: readonly RoundFormat[] = [
   'puzzle', 'judge', 'convert', 'puzzle', 'judge', 'hold', 'puzzle', 'judge', 'convert', 'puzzle',
 ];
+
+/**
+ * Rounds (0-based) dealt from tactics puzzles instead of an endgame position,
+ * so the one rating reflects how a player sees tactics as well as endgames.
+ * Both are found-the-move rounds (a quick one-move puzzle), so they take no
+ * longer than the endgame puzzles they replace.
+ */
+export const RATING_TACTIC_ROUNDS: readonly number[] = [3, 9];
+
+/** The skill id a tactics round is recorded under. It is not on the endgame ladder, so the endgame estimate and recommendations skip it. */
+export const TACTICS_SKILL = 'tactics';
 
 /** Learner moves a quick hold round lasts: enough to show the defence, not just a safe first move. */
 export const QUICK_PLAY_MOVES = 5;
@@ -75,6 +92,24 @@ export interface RatingFit {
 }
 
 export const difficultyOf = (tier: LevelId) => tier - 100;
+
+/**
+ * A tactics puzzle's difficulty on this scale. Its Lichess puzzle rating is
+ * used as it stands, kept inside the range the endgame tiers cover, so a
+ * puzzle rated 1500 counts like a 1500-difficulty position. That is an
+ * assumption, not a calibration: the two scales were not fitted to each other.
+ */
+export function tacticDifficulty(puzzleRating: number, levels: readonly Level[] = LEVELS): number {
+  const tiers = testableTiers(levels);
+  return Math.max(difficultyOf(tiers[0].id), Math.min(difficultyOf(tiers.at(-1)!.id), puzzleRating));
+}
+
+/** The difficulty a graded round counts at: its own, when it was dealt with one (a tactics round), else its endgame tier's. */
+export function roundDifficulty(entry: { skillId: string; difficulty?: number }): number | null {
+  if (entry.difficulty !== undefined) return entry.difficulty;
+  const tier = tierOfSkill(entry.skillId);
+  return tier ? difficultyOf(tier) : null;
+}
 
 /** Tiers that can be tested: those with at least one skill that has a graded pool. */
 export function testableTiers(levels: readonly Level[] = LEVELS): Level[] {
@@ -316,12 +351,12 @@ export function stopsEarly(
 
 /** Score a finished (or partial) rating test from its graded positions. */
 export function rateTest(
-  graded: readonly { skillId: string; passed: boolean; format?: RoundFormat }[],
+  graded: readonly { skillId: string; passed: boolean; format?: RoundFormat; difficulty?: number }[],
   prior: RatingPrior,
 ): { rating: number; sd: number } {
   const results: RatedResult[] = graded.flatMap((item) => {
-    const tier = tierOfSkill(item.skillId);
-    return tier ? [{ difficulty: difficultyOf(tier), passed: item.passed, weight: roundWeight(item.format) }] : [];
+    const difficulty = roundDifficulty(item);
+    return difficulty === null ? [] : [{ difficulty, passed: item.passed, weight: roundWeight(item.format) }];
   });
   const fit = fitRating(results, prior);
   return { rating: Math.round(capRating(fit.rating, results) / 10) * 10, sd: fit.sd };

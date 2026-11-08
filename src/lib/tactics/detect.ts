@@ -255,3 +255,9 @@ export const takesOnF7: Classifier = (pre, solution) => {
   if (move.to !== square || !move.captured) return null;
   return `${move.san} takes ${the({ type: move.captured, square })}, right beside the king.`;
 };
+
+/** Any pattern the Tactics courses teach, found on the first move: a mate, a check of a kind, a fork, pin, skewer or discovered attack. */
+export const anyTactic: Classifier = anyOf(
+  checkmate, doubleCheck, discoveredCheck,
+  fork(['n', 'p', 'q', 'b', 'r']), pin(true), pin(false), skewer, discoveredAttack,
+);

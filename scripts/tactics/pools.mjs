@@ -5,10 +5,7 @@ import * as D from '../../src/lib/tactics/detect.ts';
 import * as ST from '../../src/lib/strategy/detect.ts';
 
 /** Anything the Tactics courses teach, found on the first move, plus a mate. For opening puzzles, which can be about any of them. */
-const ANY_TACTIC = D.anyOf(
-  D.checkmate, D.doubleCheck, D.discoveredCheck,
-  D.fork(['n', 'p', 'q', 'b', 'r']), D.pin(true), D.pin(false), D.skewer, D.discoveredAttack,
-);
+const ANY_TACTIC = D.anyTactic;
 /** An opening puzzle from a family of openings (Lichess' OpeningTags), confirmed to be a pattern we teach. */
 const inOpening = (id, family) => ({ id, tags: ['opening'], opening: [family], classify: ANY_TACTIC });
 

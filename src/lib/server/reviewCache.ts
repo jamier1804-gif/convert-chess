@@ -5,6 +5,7 @@
 import { buildReview, type PositionReview } from '$lib/practice/review';
 import { lookupMateInfo, lookupPracticeTablebase } from './practiceTablebase';
 import { examPositionViews, lineOf, type ExamRow } from './levelExams';
+import { isTacticId } from './ratingRounds';
 
 const REVIEW_CACHE_MS = 2 * 60_000;
 const cache = new Map<string, { at: number; review: Promise<PositionReview> }>();
@@ -13,6 +14,8 @@ const cache = new Map<string, { at: number; review: Promise<PositionReview> }>()
 export function reviewFor(exam: ExamRow, index: number, fallbackMoves: string[] = []): Promise<PositionReview> | null {
   const result = exam.results[String(index)];
   if (!result) return null;
+  // A tactics round is a stored puzzle, not a tablebase position: there is no tablebase review of it.
+  if (isTacticId(exam.positions[index]?.id ?? '')) return null;
   const key = `${exam.id}:${index}`;
   const hit = cache.get(key);
   if (hit && Date.now() - hit.at < REVIEW_CACHE_MS) return hit.review;

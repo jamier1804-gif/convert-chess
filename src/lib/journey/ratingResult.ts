@@ -2,7 +2,7 @@ import { FREE_LESSON_KEYS } from '$lib/lessonCounts';
 import type { ExamPositionResult } from '$lib/exam';
 import { LEVELS, levelById, skillById, type Level, type LevelSkill } from '$lib/levels';
 import { journeyPathHref } from './pathView';
-import { tierForElo } from './rating';
+import { TACTICS_SKILL, tierForElo } from './rating';
 import { eloGains, withMastered, type EstimateInputs } from './estimate';
 
 /**
@@ -78,7 +78,7 @@ export function ratingTestRows(
     const result = results[i];
     if (!result) return [];
     const found = skillById(position.skillId);
-    return [{ skillId: position.skillId, name: found?.skill.name ?? position.skillId, tier: found?.level.label ?? '', passed: result.passed }];
+    return [{ skillId: position.skillId, name: position.skillId === TACTICS_SKILL ? 'Tactics' : found?.skill.name ?? position.skillId, tier: found?.level.label ?? '', passed: result.passed }];
   });
 }
 
@@ -192,6 +192,10 @@ function recommendedLesson(rating: number | null, rows: readonly RatingTestRow[]
     return { tier: step.level, skill: step.skill, href: `/courses/${step.lesson.courseId}/${step.lesson.lessonId}/learn`, isFree: true, action: 'lesson' };
   }
   const measuredGap = recommendationOrder(rows).map((id) => skillById(id)).find((found) => !!found?.skill.lessons[0]) ?? null;
+  // Only the tactics rounds were missed: there is no endgame technique to name, so point at the Tactics lessons.
+  if (!measuredGap && rows.some((row) => !row.passed && row.skillId === TACTICS_SKILL) && rows.every((row) => row.passed || row.skillId === TACTICS_SKILL)) {
+    return { tier: ratedTier, skill: null, href: '/learn/tactics', isFree: true, action: 'lesson' };
+  }
   const tier = measuredGap?.level ?? ratedTier;
   const skill = measuredGap?.skill ?? ratedTier?.skills[0] ?? null;
   const lesson = skill?.lessons[0];
@@ -231,10 +235,12 @@ export function summarizeRatingTest(params: {
   const gapSkills = gapSkillIds(rows);
   const gaps = gapSkills.slice(0, 2).map((id) => skillById(id)?.skill.name ?? id);
   const { tier, skill, href, isFree, action } = recommendedLesson(params.rating, rows);
+  // A tactics round has no endgame position to retry, so it is never the correction.
+  const retryable = (index: number) => params.positions[index]?.skillId !== TACTICS_SKILL;
   const correctionIndex = params.results.findIndex((result, index) =>
-    !!result && !result.passed && (!skill || params.positions[index]?.skillId === skill.id),
+    !!result && !result.passed && retryable(index) && (!skill || params.positions[index]?.skillId === skill.id),
   );
-  const firstMiss = params.results.findIndex((result) => !!result && !result.passed);
+  const firstMiss = params.results.findIndex((result, index) => !!result && !result.passed && retryable(index));
   const pickedCorrectionIndex = correctionIndex >= 0 ? correctionIndex : firstMiss >= 0 ? firstMiss : null;
   return {
     solved: rows.filter((row) => row.passed).length,
