@@ -1,10 +1,21 @@
 <script lang="ts">
   import ShellIcon from './ShellIcon.svelte';
+  import { onMount } from 'svelte';
   import { loginStreak } from '$lib/stores/progress';
+  import { loadSummaries } from '$lib/review/cache';
+  import { tallyMissed } from '$lib/review/insights';
+  import { isEnding } from '$lib/review/missed';
+  import { shellEvent } from '$lib/redesign/events';
 
   // Monday-first week strip; today is highlighted.
   const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   const today = (new Date().getDay() + 6) % 7;
+
+  // What the player's reviewed games keep pointing at, once it has happened more than once.
+  let from: ReturnType<typeof tallyMissed>[number] | null = null;
+  onMount(() => {
+    try { const top = tallyMissed(loadSummaries().values())[0]; if (top && top.count >= 2) from = top; } catch { /* nothing saved */ }
+  });
 </script>
 
 <aside class="rail">
@@ -22,6 +33,16 @@
       {/each}
     </ol>
   </section>
+
+  {#if from}
+    <a class="ui-card from" href={from.href} on:click={() => shellEvent('rail_from_games', from?.id ?? '')}>
+      <span class="icon"><ShellIcon name="target" size={22} /></span>
+      <div>
+        <strong>{isEnding(from.id) ? `${from.label} cost you ${from.count} moves` : `You missed a ${from.label.toLowerCase()} ${from.count} times`}</strong>
+        <small>From your reviewed games. Practise {from.topic} →</small>
+      </div>
+    </a>
+  {/if}
 
   <a class="ui-card level" href="/rating-test">
     <span class="icon"><ShellIcon name="test" size={22} /></span>
@@ -47,6 +68,9 @@
   .week i { width: 24px; height: 24px; border-radius: 50%; background: var(--surface-3); }
   .week .today { color: var(--text); }
   .week .today i { background: transparent; border: 2px solid var(--accent); }
+  .from { display: flex; align-items: center; gap: 14px; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  .from .icon { color: var(--accent); display: grid; }
+  .from:hover { border-color: var(--accent); }
   .level { display: flex; align-items: center; gap: 14px; background: var(--surface-2); border-color: var(--line-strong); }
   .level:hover { border-color: var(--accent); }
   .level div { flex: 1; }

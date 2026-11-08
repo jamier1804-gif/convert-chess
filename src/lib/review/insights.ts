@@ -40,8 +40,8 @@ export interface Insights {
   phases: Record<Phase, { moves: number; accuracy: number | null; endedHere: number }>;
   quality: Record<MoveClass, number>;
   qualityTotal: number;
-  /** Tactics the engine's better move was, across analysed games, most often missed first. */
-  missed: Array<{ id: MissedId; label: string; href: string; count: number }>;
+  /** What costly moves pointed at (a tactic missed, or a kind of ending), across analysed games, most often first. */
+  missed: Array<{ id: MissedId; label: string; topic: string; href: string; count: number }>;
 }
 
 export function buildInsights(
@@ -57,7 +57,7 @@ export function buildInsights(
   const phaseLoss: Record<Phase, number[]> = { opening: [], middlegame: [], endgame: [] };
   const endedHere: Record<Phase, number> = { opening: 0, middlegame: 0, endgame: 0 };
   const quality = emptyCounts();
-  const missed = new Map<MissedId, number>();
+  const analysedSummaries: GameSummary[] = [];
   let analysed = 0;
 
   for (const g of games) {
@@ -71,12 +71,12 @@ export function buildInsights(
     const s = summaries.get(`${g.platform}:${g.id}`);
     if (!s || !s.moves.length) continue;
     analysed++;
+    analysedSummaries.push(s);
     const acc = summaryAccuracy(s)!;
     accByOutcome[outcome].push(acc);
     allAcc.push(acc);
-    for (const [cls, loss, phase, tactic] of s.moves) {
+    for (const [cls, loss, phase] of s.moves) {
       quality[cls]++;
-      if (isMissedId(tactic)) missed.set(tactic, (missed.get(tactic) ?? 0) + 1);
       phaseLoss[phase].push(moveAccuracy(loss));
     }
     endedHere[s.moves[s.moves.length - 1][2]]++;
@@ -93,7 +93,7 @@ export function buildInsights(
     phases: Object.fromEntries(PHASES.map((p) => [p, { moves: phaseLoss[p].length, accuracy: mean(phaseLoss[p]), endedHere: endedHere[p] }])) as Insights['phases'],
     quality,
     qualityTotal: Object.values(quality).reduce((a, b) => a + b, 0),
-    missed: [...missed].sort(([, a], [, b]) => b - a).map(([id, count]) => ({ id, count, ...MISSED_META[id] })),
+    missed: tallyMissed(analysedSummaries),
   };
 }
 
@@ -102,4 +102,11 @@ export function weakestPhase(i: Insights): Phase | null {
   const rated = PHASES.filter((p) => i.phases[p].moves >= 20 && i.phases[p].accuracy !== null);
   if (rated.length < 2) return null;
   return rated.reduce((a, b) => (i.phases[a].accuracy! <= i.phases[b].accuracy! ? a : b));
+}
+
+/** What the player's analysed games keep pointing at, most often first. Counts only the ids it knows. */
+export function tallyMissed(summaries: Iterable<GameSummary>): Array<{ id: MissedId; label: string; topic: string; href: string; count: number }> {
+  const counts = new Map<MissedId, number>();
+  for (const s of summaries) for (const move of s.moves) if (isMissedId(move[3])) counts.set(move[3], (counts.get(move[3]) ?? 0) + 1);
+  return [...counts].sort(([, a], [, b]) => b - a).map(([id, count]) => ({ id, count, ...MISSED_META[id] }));
 }

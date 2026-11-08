@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { MISSED_META, isMissedId, missedTactic } from './missed';
+import { MISSED_META, endingKind, isEnding, isMissedId, missedPointer, missedTactic } from './missed';
 import { tacticsLesson } from '$lib/tactics/catalog';
+import { skillById } from '$lib/levels';
 
 describe('missedTactic', () => {
   it('names a knight fork and points at the knight-fork lesson', () => {
@@ -45,9 +46,10 @@ describe('missedTactic', () => {
 describe('lessons the review points to', () => {
   const hrefs = [...Object.values(MISSED_META).map((m) => m.href)];
   for (const href of hrefs) {
-    it(`${href} is a real lesson`, () => {
-      const [, , , course, lesson] = href.split('/');
-      expect(tacticsLesson(course, lesson), href).not.toBeNull();
+    it(`${href} is a real course`, () => {
+      const parts = href.split('/');
+      if (parts[2] === 'tactics') expect(tacticsLesson(parts[3], parts[4]), href).not.toBeNull();
+      else expect(skillById(parts[3]), href).not.toBeNull();
     });
   }
 
@@ -55,5 +57,32 @@ describe('lessons the review points to', () => {
     expect(isMissedId('fork')).toBe(true);
     expect(isMissedId('opening')).toBe(false);
     expect(isMissedId(3)).toBe(false);
+  });
+});
+
+describe('endings', () => {
+  it('knows the endings we teach', () => {
+    expect(endingKind('8/8/4k3/8/3P4/4K3/8/8 w - - 0 1')).toBe('ending-pawn');
+    expect(endingKind('8/5pk1/8/8/8/8/5PK1/R6r w - - 0 1')).toBe('ending-rook');
+    expect(endingKind('8/5pk1/8/8/8/8/5PK1/Q6q w - - 0 1')).toBe('ending-queen');
+  });
+
+  it('says nothing for endings with minor pieces or mixed pieces', () => {
+    expect(endingKind('8/5pk1/8/8/8/8/5PK1/B6b w - - 0 1')).toBeNull();
+    expect(endingKind('8/5pk1/8/8/8/8/5PK1/R6q w - - 0 1')).toBeNull();
+    expect(endingKind('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1')).toBeNull();
+  });
+
+  it('prefers the tactic, and falls back to the ending only in the endgame phase', () => {
+    const fork = '8/2r3k1/8/8/3N4/8/8/4K3 w - - 0 1';
+    expect(missedPointer(fork, 'd4e6', true)?.kind).toBe('tactic');
+    const pawns = '8/8/4k3/8/3P4/4K3/8/8 w - - 0 1';
+    expect(missedPointer(pawns, 'e3e2', true)).toMatchObject({ id: 'ending-pawn', kind: 'ending', href: '/learn/endgames/opposition' });
+    expect(missedPointer(pawns, 'e3e2', false)).toBeNull();
+  });
+
+  it('tells endings from tactics', () => {
+    expect(isEnding('ending-rook')).toBe(true);
+    expect(isEnding('fork')).toBe(false);
   });
 });

@@ -3,6 +3,7 @@
   import { CLASSES, PHASES, weakestPhase, type Insights, type Outcome } from '$lib/review/insights';
   import MoveIcon from './MoveIcon.svelte';
   import { CLASS_META as classMeta } from '$lib/review/classMeta';
+  import { isEnding } from '$lib/review/missed';
   import type { Termination } from '$lib/review/types';
 
   let { insights }: { insights: Insights } = $props();
@@ -135,13 +136,13 @@
 
     {#if insights.missed.length}
       <section class="ui-card block">
-        <h2 class="ui-h2">Tactics you missed</h2>
-        <p class="sub">Moments where the engine's better move was one of these patterns.</p>
+        <h2 class="ui-h2">What to work on</h2>
+        <p class="sub">Costly moves where the engine's better move was a tactic, or that came in an ending we have a course for.</p>
         <ul class="missed">
           {#each insights.missed.slice(0, 5) as m (m.id)}
             <li>
               <strong>{m.label}</strong>
-              <span class="n">{m.count} {m.count === 1 ? 'time' : 'times'}</span>
+              <span class="n">{isEnding(m.id) ? `${m.count} costly ${m.count === 1 ? 'move' : 'moves'}` : `missed ${m.count} ${m.count === 1 ? 'time' : 'times'}`}</span>
               <a href={m.href}>Learn it →</a>
             </li>
           {/each}

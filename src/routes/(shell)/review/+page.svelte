@@ -21,7 +21,7 @@
   import { analyzeGame, type ReviewResult } from '$lib/review/analyze';
   import { gameKey, loadSummaries, saveSummary, summarise } from '$lib/review/cache';
   import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
-  import { missedTactic } from '$lib/review/missed';
+  import { missedPointer } from '$lib/review/missed';
   import { summaryFromAnalysis } from '$lib/review/precomputed';
   import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
   import { accuracy, accuracyLabel, counts, evalLabel, keyMoments, winPercent } from '$lib/review/grade';
@@ -77,9 +77,9 @@
   const myColor = $derived<'w' | 'b'>(selected && selected.black === me ? 'b' : 'w');
   const moves = $derived(result?.moves ?? []);
   const move = $derived(cur > 0 ? moves[cur - 1] : null);
-  // When the player's costly move had a tactic as the better one, say so and point at the lesson.
+  // When a costly move had a tactic as the better one, or was played in an ending we teach, say so and point at the lesson.
   const missed = $derived(move && move.color === myColor && ['mistake', 'blunder', 'missedwin'].includes(move.cls)
-    ? missedTactic(cur === 1 ? result!.startFen : moves[cur - 2].fen, move.bestUci) : null);
+    ? missedPointer(cur === 1 ? result!.startFen : moves[cur - 2].fen, move.bestUci, move.phase === 'endgame') : null);
   const curCp = $derived(cur === 0 ? (result?.startCp ?? 0) : moves[cur - 1]?.cp ?? 0);
   const curMate = $derived(move?.mate ?? null);
   const whitePct = $derived(winPercent(curCp));
