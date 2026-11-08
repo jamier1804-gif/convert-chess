@@ -41,3 +41,22 @@ describe('insights', () => {
     expect(weakestPhase(few)).toBeNull();
   });
 });
+
+describe('missed tactics', () => {
+  const game = (id: string) => ({ platform: 'lichess', id, url: '', speed: 'blitz', rated: true, pgn: '', white: 'me', black: 'them', winner: 'white', playedAt: '2026-11-01T00:00:00Z', termination: 'resignation' } as never);
+  it('counts the patterns the engine\'s better moves were, most often first', () => {
+    const summaries = new Map<string, GameSummary>([
+      ['lichess:a', { moves: [['blunder', 30, 'middlegame', 'fork'], ['best', 0, 'endgame'], ['mistake', 12, 'middlegame', 'pin']] }],
+      ['lichess:b', { moves: [['blunder', 25, 'opening', 'fork'], ['good', 1, 'endgame']] }],
+    ]);
+    const { missed } = buildInsights([game('a'), game('b')], 'me', summaries);
+    expect(missed.map((m) => [m.id, m.count])).toEqual([['fork', 2], ['pin', 1]]);
+    expect(missed[0].href).toBe('/learn/tactics/forks/knight-forks');
+  });
+
+  it('ignores a pattern name it does not know, so an old or corrupt cache cannot break the page', () => {
+    const summaries = new Map<string, GameSummary>([['lichess:a', { moves: [['blunder', 30, 'middlegame', 'nonsense' as never]] }]]);
+    expect(buildInsights([game('a')], 'me', summaries).missed).toEqual([]);
+  });
+});
+

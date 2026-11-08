@@ -21,6 +21,7 @@
   import { analyzeGame, type ReviewResult } from '$lib/review/analyze';
   import { gameKey, loadSummaries, saveSummary, summarise } from '$lib/review/cache';
   import { CLASSES, buildInsights, type GameSummary } from '$lib/review/insights';
+  import { missedTactic } from '$lib/review/missed';
   import { summaryFromAnalysis } from '$lib/review/precomputed';
   import { createStockfishClient, type StockfishClient } from '$lib/engine/stockfishClient';
   import { accuracy, accuracyLabel, counts, evalLabel, keyMoments, winPercent } from '$lib/review/grade';
@@ -76,6 +77,9 @@
   const myColor = $derived<'w' | 'b'>(selected && selected.black === me ? 'b' : 'w');
   const moves = $derived(result?.moves ?? []);
   const move = $derived(cur > 0 ? moves[cur - 1] : null);
+  // When the player's costly move had a tactic as the better one, say so and point at the lesson.
+  const missed = $derived(move && move.color === myColor && ['mistake', 'blunder', 'missedwin'].includes(move.cls)
+    ? missedTactic(cur === 1 ? result!.startFen : moves[cur - 2].fen, move.bestUci) : null);
   const curCp = $derived(cur === 0 ? (result?.startCp ?? 0) : moves[cur - 1]?.cp ?? 0);
   const curMate = $derived(move?.mate ?? null);
   const whitePct = $derived(winPercent(curCp));
@@ -255,7 +259,7 @@
       });
       progress = null;
       const mineColor = game.black === me ? 'b' : 'w';
-      const summary = summarise(result.moves, mineColor);
+      const summary = summarise(result.moves, mineColor, result.startFen);
       saveSummary(game, summary);
       summaries = new Map(summaries).set(gameKey(game.platform, game.id), summary);
       // Open at the start: the costliest moments are one tap away in the report card.
@@ -502,6 +506,9 @@
               <div>
                 <strong>{moveNo(move)} {move.san}</strong>
                 <p>{annotation(move)}</p>
+                {#if missed}
+                  <p class="missed">{missed.note} <a href={missed.href}>Learn {missed.topic} →</a></p>
+                {/if}
               </div>
             {:else}
               <div><strong>Start of the game</strong><p>Step through with the arrow keys, or jump to a moment below.</p></div>
@@ -608,6 +615,8 @@
   .note-card { display: flex; gap: 14px; padding: 16px 18px; align-items: flex-start; min-height: 84px; }
   .note-card p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 4px; }
   .report { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+  .missed { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .missed a { color: var(--accent); font-weight: 850; white-space: nowrap; }
   .accs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .accs div { background: var(--surface-2); border-radius: var(--r-md); padding: 12px 14px; display: flex; flex-direction: column; }
   .accs small { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }

@@ -2,14 +2,15 @@
 // Pure: results and endings come from game metadata, everything about move
 // quality from per-game summaries the engine produced earlier.
 import { emptyCounts, moveAccuracy } from './grade';
+import { MISSED_META, isMissedId, type MissedId } from './missed';
 import type { MoveClass, Phase, RawGame, Termination } from './types';
 
 export type Outcome = 'win' | 'draw' | 'loss';
 
 /** One analysed game, reduced to the player's own moves. */
 export interface GameSummary {
-  /** [class, win-percent lost, phase] for each of the player's moves. */
-  moves: Array<[MoveClass, number, Phase]>;
+  /** [class, win-percent lost, phase, tactic missed] for each of the player's moves. The tactic is only there when the engine's better move was one. */
+  moves: Array<[MoveClass, number, Phase, MissedId?]>;
 }
 
 export const PHASES: Phase[] = ['opening', 'middlegame', 'endgame'];
@@ -39,6 +40,8 @@ export interface Insights {
   phases: Record<Phase, { moves: number; accuracy: number | null; endedHere: number }>;
   quality: Record<MoveClass, number>;
   qualityTotal: number;
+  /** Tactics the engine's better move was, across analysed games, most often missed first. */
+  missed: Array<{ id: MissedId; label: string; href: string; count: number }>;
 }
 
 export function buildInsights(
@@ -54,6 +57,7 @@ export function buildInsights(
   const phaseLoss: Record<Phase, number[]> = { opening: [], middlegame: [], endgame: [] };
   const endedHere: Record<Phase, number> = { opening: 0, middlegame: 0, endgame: 0 };
   const quality = emptyCounts();
+  const missed = new Map<MissedId, number>();
   let analysed = 0;
 
   for (const g of games) {
@@ -70,8 +74,9 @@ export function buildInsights(
     const acc = summaryAccuracy(s)!;
     accByOutcome[outcome].push(acc);
     allAcc.push(acc);
-    for (const [cls, loss, phase] of s.moves) {
+    for (const [cls, loss, phase, tactic] of s.moves) {
       quality[cls]++;
+      if (isMissedId(tactic)) missed.set(tactic, (missed.get(tactic) ?? 0) + 1);
       phaseLoss[phase].push(moveAccuracy(loss));
     }
     endedHere[s.moves[s.moves.length - 1][2]]++;
@@ -88,6 +93,7 @@ export function buildInsights(
     phases: Object.fromEntries(PHASES.map((p) => [p, { moves: phaseLoss[p].length, accuracy: mean(phaseLoss[p]), endedHere: endedHere[p] }])) as Insights['phases'],
     quality,
     qualityTotal: Object.values(quality).reduce((a, b) => a + b, 0),
+    missed: [...missed].sort(([, a], [, b]) => b - a).map(([id, count]) => ({ id, count, ...MISSED_META[id] })),
   };
 }
 

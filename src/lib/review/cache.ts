@@ -2,6 +2,7 @@
 // visits instead of re-grading the same games. Only the player's own moves are
 // kept, a few bytes each.
 import type { GameSummary } from './insights';
+import { missedTactic } from './missed';
 import type { MoveClass, Phase, Platform, RawGame, ReviewedMove } from './types';
 
 const KEY = 'cc-review-summaries-v1';
@@ -23,11 +24,26 @@ export function loadSummaries(): Map<string, GameSummary> {
   return new Map(Object.entries(read()).map(([k, v]) => [k, { moves: v.m }]));
 }
 
-/** Reduce a graded game to the player's own moves. */
-export function summarise(moves: ReviewedMove[], color: 'w' | 'b'): GameSummary {
-  return {
-    moves: moves.filter((m) => m.color === color).map((m) => [m.cls, Math.round(m.loss * 10) / 10, m.phase]),
-  };
+const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+const COSTLY: ReadonlySet<MoveClass> = new Set(['mistake', 'blunder', 'missedwin']);
+
+/**
+ * Reduce a graded game to the player's own moves. A costly move also keeps the
+ * tactic the engine's better move was, if it was one, so Insights can say which
+ * patterns the player keeps missing.
+ */
+export function summarise(moves: ReviewedMove[], color: 'w' | 'b', startFen: string = START_FEN): GameSummary {
+  const out: GameSummary['moves'] = [];
+  moves.forEach((m, i) => {
+    if (m.color !== color) return;
+    const entry: GameSummary['moves'][number] = [m.cls, Math.round(m.loss * 10) / 10, m.phase];
+    if (COSTLY.has(m.cls)) {
+      const missed = missedTactic(i === 0 ? startFen : moves[i - 1].fen, m.bestUci);
+      if (missed) entry.push(missed.id);
+    }
+    out.push(entry);
+  });
+  return { moves: out };
 }
 
 export function saveSummary(game: RawGame, summary: GameSummary): void {

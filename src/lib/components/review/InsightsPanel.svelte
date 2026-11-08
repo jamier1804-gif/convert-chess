@@ -132,6 +132,23 @@
       </div>
       <p class="foot">Across {insights.qualityTotal} of your moves.</p>
     </section>
+
+    {#if insights.missed.length}
+      <section class="ui-card block">
+        <h2 class="ui-h2">Tactics you missed</h2>
+        <p class="sub">Moments where the engine's better move was one of these patterns.</p>
+        <ul class="missed">
+          {#each insights.missed.slice(0, 5) as m (m.id)}
+            <li>
+              <strong>{m.label}</strong>
+              <span class="n">{m.count} {m.count === 1 ? 'time' : 'times'}</span>
+              <a href={m.href}>Learn it →</a>
+            </li>
+          {/each}
+        </ul>
+        <p class="foot">From games graded in your browser. Lichess games using the site's own analysis don't include the better moves.</p>
+      </section>
+    {/if}
   {/if}
 </div>
 
@@ -187,4 +204,10 @@
     .phases { grid-template-columns: 1fr; }
     .headline { gap: 18px; }
   }
+  .sub { margin: 4px 0 14px; color: var(--muted); font-size: 13px; }
+  .missed { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .missed li { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r-md); background: var(--surface-2); }
+  .missed strong { flex: 1; font-size: 14px; font-weight: 850; }
+  .missed .n { color: var(--muted); font-size: 12px; font-weight: 800; }
+  .missed a { color: var(--accent); font-size: 12.5px; font-weight: 850; }
 </style>
