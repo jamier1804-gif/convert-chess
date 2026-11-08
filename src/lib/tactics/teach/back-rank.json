@@ -1,0 +1,797 @@
+{
+ "course": "back-rank",
+ "lessons": {
+  "back-rank-1": {
+   "intro": [
+    "A back-rank mate checks a king that is trapped behind its own pawns.",
+    "The pawns in front of the king take away its escape squares.",
+    "A rook or queen checks along the back rank, and the king has nowhere to go."
+   ],
+   "scenes": [
+    {
+     "id": "rook-takes-rook",
+     "role": "lesson",
+     "title": "Take with mate",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "3k1r2/pp2r3/7p/3P2p1/1PPb2Q1/P7/6PP/5R1K b - - 0 30",
+       "uci": "f8f1",
+       "san": "Rxf1#",
+       "text": [
+        "This is from a real game.",
+        "The white king on h1 is trapped behind its own pawns on g2 and h2.",
+        "Your rook on f8 can take the rook on f1, and that is check.",
+        "The king cannot move forward, and nothing can capture your rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h1",
+          "color": "red"
+         },
+         {
+          "square": "g2",
+          "color": "blue"
+         },
+         {
+          "square": "h2",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the pawns that trap the king."
+       },
+       "fenAfter": "3k4/pp2r3/7p/3P2p1/1PPb2Q1/P7/6PP/5r1K w - - 0 31",
+       "accepted": [
+        "f8f1"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "The king's own pawns did half the work."
+     ]
+    },
+    {
+     "id": "boxed-in-by-its-own-queen",
+     "role": "lesson",
+     "title": "Boxed in by its own pieces",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1k1r1b1r/qpp3pp/4Qp2/8/8/2P3N1/PP3PP1/2KR1B2 w - - 0 19",
+       "uci": "d1d8",
+       "san": "Rxd8#",
+       "text": [
+        "This is from a real game.",
+        "The black king on b8 is boxed in by its own queen on a7 and the pawns on b7 and c7.",
+        "Your rook on d1 can take the rook on d8, and that is check.",
+        "The rook on h8 cannot take back, because its own bishop on f8 is in the way."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d1",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b8",
+          "color": "red"
+         },
+         {
+          "square": "f8",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the bishop that blocks the other rook."
+       },
+       "fenAfter": "1k1R1b1r/qpp3pp/4Qp2/8/8/2P3N1/PP3PP1/2K2B2 b - - 0 19",
+       "accepted": [
+        "d1d8"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "It is not only pawns that trap a king. Any piece of its own can."
+     ]
+    },
+    {
+     "id": "find-the-back-rank-mate",
+     "role": "test",
+     "title": "Find the mate",
+     "ask": [
+      "Black to move.",
+      "The white king cannot escape along the first rank.",
+      "Find the checkmate."
+     ],
+     "steps": [
+      {
+       "fen": "6k1/2R2pp1/p5bp/3P4/3qPQ2/5P2/6PP/1N5K b - - 0 33",
+       "uci": "d4d1",
+       "san": "Qd1#",
+       "text": [
+        "The queen on d1 checks along the first rank.",
+        "The king is stuck behind the pawns on g2 and h2, and nothing can block."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d4",
+          "to": "d1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "h1",
+          "color": "red"
+         }
+        ]
+       },
+       "fenAfter": "6k1/2R2pp1/p5bp/3P4/4PQ2/5P2/6PP/1N1q3K w - - 1 34",
+       "accepted": [
+        "d4d1"
+       ],
+       "hint": "Check along the first rank."
+      }
+     ],
+     "done": [
+      "Before every move, check whether the enemy king has room to move."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Ask whether the enemy king has any escape squares.",
+    "If its own pawns and pieces trap it, a check along the back rank is mate.",
+    "Make sure nothing can block the check or capture the checking piece."
+   ]
+  },
+  "back-rank-2": {
+   "intro": [
+    "Sometimes the back-rank check is not mate yet, because a piece can block it.",
+    "Then you check again by taking the blocker.",
+    "The blocking piece has nowhere safe to stand, so the second check is mate."
+   ],
+   "scenes": [
+    {
+     "id": "grab-the-queen",
+     "role": "experiment",
+     "title": "Material or mate?",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5ppp/Rq2p3/8/1n1P4/4P1P1/3rBPKP/1r6 w - - 0 27",
+       "uci": "a6b6",
+       "san": "Rxb6",
+       "text": [
+        "Your rook on a6 can take the black queen.",
+        "Taking a queen is hard to resist, so try it."
+       ],
+       "after": [
+        "That leaves you with a rook and a bishop against two rooks and a knight.",
+        "Black simply makes room for the king with g6, and is winning.",
+        "Look for a check before you take material."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a6",
+          "to": "b6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b6",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g7g6",
+        "san": "g6",
+        "fen": "6k1/5p1p/1R2p1p1/8/1n1P4/4P1P1/3rBPKP/1r6 w - - 0 28"
+       },
+       "fenAfter": "6k1/5ppp/1R2p3/8/1n1P4/4P1P1/3rBPKP/1r6 b - - 0 27",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "block-with-the-queen",
+     "role": "lesson",
+     "title": "The block that fails",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5ppp/Rq2p3/8/1n1P4/4P1P1/3rBPKP/1r6 w - - 0 27",
+       "uci": "a6a8",
+       "san": "Ra8+",
+       "text": [
+        "Now look at the back rank instead.",
+        "The black king on g8 is trapped behind its pawns on f7, g7 and h7.",
+        "A rook check on a8 has only one answer: the queen has to block on b8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a6",
+          "to": "a8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "b8",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the only square where Black can block."
+       },
+       "reply": {
+        "uci": "b6b8",
+        "san": "Qb8",
+        "fen": "Rq4k1/5ppp/4p3/8/1n1P4/4P1P1/3rBPKP/1r6 w - - 2 28"
+       },
+       "fenAfter": "R5k1/5ppp/1q2p3/8/1n1P4/4P1P1/3rBPKP/1r6 b - - 1 27",
+       "accepted": [
+        "a6a8"
+       ],
+       "refutations": {
+        "a6b6": {
+         "text": [
+          "That is the capture you just tried.",
+          "It wins the queen, but you are still behind in material.",
+          "Check on the back rank first."
+         ],
+         "reply": {
+          "uci": "g7g6",
+          "san": "g6"
+         }
+        }
+       }
+      },
+      {
+       "fen": "Rq4k1/5ppp/4p3/8/1n1P4/4P1P1/3rBPKP/1r6 w - - 2 28",
+       "uci": "a8b8",
+       "san": "Rxb8#",
+       "text": [
+        "The queen blocked, so take her with the rook.",
+        "It is check again, and this time nothing can stop it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a8",
+          "to": "b8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "1R4k1/5ppp/4p3/8/1n1P4/4P1P1/3rBPKP/1r6 b - - 0 28",
+       "accepted": [
+        "a8b8"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "The block failed because your rook could simply take the blocker."
+     ]
+    },
+    {
+     "id": "block-with-the-knight",
+     "role": "lesson",
+     "title": "Blocking with a knight",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rn4k1/pp3ppp/5n2/8/1P6/P2PbN1P/N3BqP1/1KRb3R w - - 0 20",
+       "uci": "c1c8",
+       "san": "Rc8+",
+       "text": [
+        "This is from a real game.",
+        "The black king on g8 has no escape, because of its pawns on f7, g7 and h7.",
+        "Check on c8. The rook on a8 cannot take, because the knight on b8 blocks it.",
+        "Only the knight from f6 can block, on e8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c1",
+          "to": "c8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "b8",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the knight that stops the rook on a8 taking."
+       },
+       "reply": {
+        "uci": "f6e8",
+        "san": "Ne8",
+        "fen": "rnR1n1k1/pp3ppp/8/8/1P6/P2PbN1P/N3BqP1/1K1b3R w - - 2 21"
+       },
+       "fenAfter": "rnR3k1/pp3ppp/5n2/8/1P6/P2PbN1P/N3BqP1/1K1b3R b - - 1 20",
+       "accepted": [
+        "c1c8"
+       ]
+      },
+      {
+       "fen": "rnR1n1k1/pp3ppp/8/8/1P6/P2PbN1P/N3BqP1/1K1b3R w - - 2 21",
+       "uci": "c8e8",
+       "san": "Rxe8#",
+       "text": [
+        "Take the knight that blocked.",
+        "The rook on a8 is still stuck behind its own knight, so nothing can take back."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "c8",
+          "to": "e8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rn2R1k1/pp3ppp/8/8/1P6/P2PbN1P/N3BqP1/1K1b3R b - - 0 21",
+       "accepted": [
+        "c8e8"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "Before you check, ask which pieces can block, and whether you can take the blocker."
+     ]
+    },
+    {
+     "id": "find-the-mate-in-two",
+     "role": "test",
+     "title": "Find the mate in two",
+     "ask": [
+      "White to move.",
+      "Take a rook with check, and the next move is mate.",
+      "Find the first move."
+     ],
+     "steps": [
+      {
+       "fen": "r5k1/5ppp/8/4p3/p7/3bpQP1/5PKP/2r5 w - - 0 29",
+       "uci": "f3a8",
+       "san": "Qxa8+",
+       "text": [
+        "The queen takes the rook with check.",
+        "Black can only block with the rook, and then you take it, with mate."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "a8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "c1c8",
+        "san": "Rc8",
+        "fen": "Q1r3k1/5ppp/8/4p3/p7/3bp1P1/5PKP/8 w - - 1 30"
+       },
+       "fenAfter": "Q5k1/5ppp/8/4p3/p7/3bp1P1/5PKP/2r5 b - - 0 29",
+       "accepted": [
+        "f3a8"
+       ],
+       "hint": "Take the rook on a8."
+      },
+      {
+       "fen": "Q1r3k1/5ppp/8/4p3/p7/3bp1P1/5PKP/8 w - - 1 30",
+       "uci": "a8c8",
+       "san": "Qxc8#",
+       "text": [
+        "The rook blocked, so the queen takes it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "a8",
+          "to": "c8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "2Q3k1/5ppp/8/4p3/p7/3bp1P1/5PKP/8 b - - 0 30",
+       "accepted": [
+        "a8c8"
+       ]
+      }
+     ],
+     "done": [
+      "Before every move, ask what the enemy can block with."
+     ]
+    }
+   ],
+   "takeaway": [
+    "If the king is trapped, check on the back rank.",
+    "Work out what can block, and take the blocker with check.",
+    "Back-rank mates beat material, so look for them before you capture."
+   ]
+  },
+  "back-rank-3": {
+   "intro": [
+    "Some back-rank mates need a sacrifice.",
+    "You give up a piece to drag a defender off the back rank.",
+    "When the last defender has gone, the final check is mate."
+   ],
+   "scenes": [
+    {
+     "id": "double-rooks",
+     "role": "lesson",
+     "title": "Two rooks, one defender after another",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "1k2r3/ppp2ppp/2nr4/q7/P4nB1/1P6/5PPP/3RR1K1 w - - 0 22",
+       "uci": "e1e8",
+       "san": "Rxe8+",
+       "text": [
+        "This is from a real game.",
+        "The black king on b8 has no way out except along the back rank.",
+        "Take the rook on e8 with check.",
+        "Black has to block with the knight on d8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "e8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b8",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "c6d8",
+        "san": "Nd8",
+        "fen": "1k1nR3/ppp2ppp/3r4/q7/P4nB1/1P6/5PPP/3R2K1 w - - 1 23"
+       },
+       "fenAfter": "1k2R3/ppp2ppp/2nr4/q7/P4nB1/1P6/5PPP/3R2K1 b - - 0 22",
+       "accepted": [
+        "e1e8"
+       ]
+      },
+      {
+       "fen": "1k1nR3/ppp2ppp/3r4/q7/P4nB1/1P6/5PPP/3R2K1 w - - 1 23",
+       "uci": "e8d8",
+       "san": "Rxd8+",
+       "text": [
+        "Take the knight, again with check.",
+        "Black's rook on d6 must take, because the king has no other answer."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e8",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d6",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the rook that has to take."
+       },
+       "reply": {
+        "uci": "d6d8",
+        "san": "Rxd8",
+        "fen": "1k1r4/ppp2ppp/8/q7/P4nB1/1P6/5PPP/3R2K1 w - - 0 24"
+       },
+       "fenAfter": "1k1R4/ppp2ppp/3r4/q7/P4nB1/1P6/5PPP/3R2K1 b - - 0 23",
+       "accepted": [
+        "e8d8"
+       ]
+      },
+      {
+       "fen": "1k1r4/ppp2ppp/8/q7/P4nB1/1P6/5PPP/3R2K1 w - - 0 24",
+       "uci": "d1d8",
+       "san": "Rxd8#",
+       "text": [
+        "Your second rook takes the black rook, up the open d-file.",
+        "That is mate."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d1",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "1k1R4/ppp2ppp/8/q7/P4nB1/1P6/5PPP/6K1 b - - 0 24",
+       "accepted": [
+        "d1d8"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "Each check dragged a defender onto the back rank, and each one was taken."
+     ]
+    },
+    {
+     "id": "queen-sacrifice",
+     "role": "lesson",
+     "title": "Sacrificing the queen",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "2r3k1/5ppp/p3p3/1p6/1P2q3/P6P/2r2QP1/1R3R1K w - - 2 27",
+       "uci": "f2f7",
+       "san": "Qxf7+",
+       "text": [
+        "This is from a real game.",
+        "The black king on g8 is trapped behind its pawns, and the rook on c8 guards the back rank.",
+        "Take the pawn on f7 with the queen.",
+        "The rook on f1 protects the queen, so the king cannot take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f2",
+          "to": "f7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "c8",
+          "color": "yellow"
+         },
+         {
+          "square": "f1",
+          "color": "blue"
+         }
+        ],
+        "note": "Yellow: the guard of the back rank. Blue: the rook that protects your queen."
+       },
+       "reply": {
+        "uci": "g8h8",
+        "san": "Kh8",
+        "fen": "2r4k/5Qpp/p3p3/1p6/1P2q3/P6P/2r3P1/1R3R1K w - - 1 28"
+       },
+       "fenAfter": "2r3k1/5Qpp/p3p3/1p6/1P2q3/P6P/2r3P1/1R3R1K b - - 0 27",
+       "accepted": [
+        "f2f7"
+       ]
+      },
+      {
+       "fen": "2r4k/5Qpp/p3p3/1p6/1P2q3/P6P/2r3P1/1R3R1K w - - 1 28",
+       "uci": "f7f8",
+       "san": "Qf8+",
+       "text": [
+        "Now give the queen away.",
+        "The rook on c8 has to take her, and that pulls it off the back-rank guard."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f7",
+          "to": "f8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c8",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "c8f8",
+        "san": "Rxf8",
+        "fen": "5r1k/6pp/p3p3/1p6/1P2q3/P6P/2r3P1/1R3R1K w - - 0 29"
+       },
+       "fenAfter": "2r2Q1k/6pp/p3p3/1p6/1P2q3/P6P/2r3P1/1R3R1K b - - 2 28",
+       "accepted": [
+        "f7f8"
+       ]
+      },
+      {
+       "fen": "5r1k/6pp/p3p3/1p6/1P2q3/P6P/2r3P1/1R3R1K w - - 0 29",
+       "uci": "f1f8",
+       "san": "Rxf8#",
+       "text": [
+        "Your rook takes the rook, and the king has no square."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "f8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "5R1k/6pp/p3p3/1p6/1P2q3/P6P/2r3P1/1R5K b - - 0 29",
+       "accepted": [
+        "f1f8"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "Giving up the queen was worth it, because it was the only way to remove the last defender."
+     ]
+    },
+    {
+     "id": "find-the-sacrifice",
+     "role": "test",
+     "title": "Find the sacrifice",
+     "ask": [
+      "Black to move.",
+      "Check with the rook, and let White take it. Then mate.",
+      "Find the first move."
+     ],
+     "steps": [
+      {
+       "fen": "8/p4p2/1p3k2/5P2/8/2R5/PP3R1r/K7 b - - 0 34",
+       "uci": "h2h1",
+       "san": "Rh1+",
+       "text": [
+        "The rook on h1 checks the king, and the white rook has to block on f1."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h2",
+          "to": "h1",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "a1",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "f2f1",
+        "san": "Rf1",
+        "fen": "8/p4p2/1p3k2/5P2/8/2R5/PP6/K4R1r b - - 2 35"
+       },
+       "fenAfter": "8/p4p2/1p3k2/5P2/8/2R5/PP3R2/K6r w - - 1 35",
+       "accepted": [
+        "h2h1"
+       ],
+       "hint": "Check along the first rank."
+      },
+      {
+       "fen": "8/p4p2/1p3k2/5P2/8/2R5/PP6/K4R1r b - - 2 35",
+       "uci": "h1f1",
+       "san": "Rxf1+",
+       "text": [
+        "Take the blocker, with check again."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "h1",
+          "to": "f1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "reply": {
+        "uci": "c3c1",
+        "san": "Rc1",
+        "fen": "8/p4p2/1p3k2/5P2/8/8/PP6/K1R2r2 b - - 1 36"
+       },
+       "fenAfter": "8/p4p2/1p3k2/5P2/8/2R5/PP6/K4r2 w - - 0 36",
+       "accepted": [
+        "h1f1"
+       ]
+      },
+      {
+       "fen": "8/p4p2/1p3k2/5P2/8/8/PP6/K1R2r2 b - - 1 36",
+       "uci": "f1c1",
+       "san": "Rxc1#",
+       "text": [
+        "The last white rook has to block, and your rook takes it with mate."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f1",
+          "to": "c1",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/p4p2/1p3k2/5P2/8/8/PP6/K1r5 w - - 0 37",
+       "accepted": [
+        "f1c1"
+       ]
+      }
+     ],
+     "done": [
+      "Before every move, count what the enemy king has left to defend with."
+     ]
+    }
+   ],
+   "takeaway": [
+    "If the king has no escape, count its defenders.",
+    "Sacrifice to pull a defender off the back rank.",
+    "Each check should leave the enemy only one answer."
+   ]
+  }
+ }
+}

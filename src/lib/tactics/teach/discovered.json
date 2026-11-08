@@ -1,0 +1,643 @@
+{
+ "course": "discovered",
+ "lessons": {
+  "discovered-check": {
+   "intro": [
+    "A discovered check moves one piece to uncover a check from another piece behind it.",
+    "The opponent has to answer the check, so the piece that moved gets a free move.",
+    "Use that free move to capture something or attack something big."
+   ],
+   "scenes": [
+    {
+     "id": "take-the-queen",
+     "role": "lesson",
+     "title": "A free capture",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "rnbq1rk1/ppp3p1/5bpB/3R4/2B1p3/2P4P/PPP2PP1/2K4R w - - 0 14",
+       "uci": "d5d8",
+       "san": "Rxd8+",
+       "text": [
+        "This is from a real game.",
+        "Your rook on d5 stands between your bishop on c4 and the black king on g8.",
+        "If the rook moves, the bishop gives check.",
+        "The rook can move with a capture: it takes the queen on d8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "c4",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the bishop that gives the check."
+       },
+       "reply": {
+        "uci": "g8h7",
+        "san": "Kh7",
+        "fen": "rnbR1r2/ppp3pk/5bpB/8/2B1p3/2P4P/PPP2PP1/2K4R w - - 1 15"
+       },
+       "fenAfter": "rnbR1rk1/ppp3p1/5bpB/8/2B1p3/2P4P/PPP2PP1/2K4R b - - 0 14",
+       "accepted": [
+        "d5d8"
+       ]
+      },
+      {
+       "fen": "rnbR1r2/ppp3pk/5bpB/8/2B1p3/2P4P/PPP2PP1/2K4R w - - 1 15",
+       "uci": "d8f8",
+       "san": "Rxf8",
+       "text": [
+        "Black had to answer the check, so nobody could take your rook.",
+        "Take the rook on f8."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d8",
+          "to": "f8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "rnb2R2/ppp3pk/5bpB/8/2B1p3/2P4P/PPP2PP1/2K4R b - - 0 15",
+       "accepted": [
+        "d8f8"
+       ]
+      }
+     ],
+     "done": [
+      "The queen and then a rook, all on one free move.",
+      "Black was busy with the check and could not stop either capture."
+     ]
+    },
+    {
+     "id": "block-and-uncover",
+     "role": "lesson",
+     "title": "Blocking and uncovering",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "4Q1k1/1p5p/p5p1/3b4/PP5P/5r2/5PK1/8 b - - 1 39",
+       "uci": "f3f8",
+       "san": "Rf8+",
+       "text": [
+        "This is from a real game.",
+        "Your king is in check from the queen on e8.",
+        "Your rook on f3 stands in front of your bishop on d5, which points at the white king on g2.",
+        "Block the check on f8, and the move uncovers a check from your bishop."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f3",
+          "to": "f8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g2",
+          "color": "red"
+         },
+         {
+          "square": "e8",
+          "color": "yellow"
+         }
+        ],
+        "note": "Yellow: the queen that is checking you."
+       },
+       "reply": {
+        "uci": "g2g3",
+        "san": "Kg3",
+        "fen": "4Qrk1/1p5p/p5p1/3b4/PP5P/6K1/5P2/8 b - - 3 40"
+       },
+       "fenAfter": "4Qrk1/1p5p/p5p1/3b4/PP5P/8/5PK1/8 w - - 2 40",
+       "accepted": [
+        "f3f8"
+       ]
+      },
+      {
+       "fen": "4Qrk1/1p5p/p5p1/3b4/PP5P/6K1/5P2/8 b - - 3 40",
+       "uci": "f8e8",
+       "san": "Rxe8",
+       "text": [
+        "White had to answer the bishop's check.",
+        "That leaves the queen on e8 for you to take."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "f8",
+          "to": "e8",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "4r1k1/1p5p/p5p1/3b4/PP5P/6K1/5P2/8 w - - 0 41",
+       "accepted": [
+        "f8e8"
+       ]
+      }
+     ],
+     "done": [
+      "One move blocked a check and gave one.",
+      "White never had time to take your rook."
+     ]
+    },
+    {
+     "id": "find-the-discovered-check",
+     "role": "test",
+     "title": "Find the discovered check",
+     "ask": [
+      "White to move.",
+      "A knight move uncovers a check and attacks a piece.",
+      "Find it."
+     ],
+     "steps": [
+      {
+       "fen": "8/p1p3kp/2r5/8/P5Nn/4P3/7P/6RK w - - 0 29",
+       "uci": "g4e5",
+       "san": "Ne5+",
+       "text": [
+        "The knight moves away and the rook on g1 gives check.",
+        "On e5 the knight also attacks the rook on c6, so Black can only answer one of them."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g4",
+          "to": "e5",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g7",
+          "color": "red"
+         },
+         {
+          "square": "c6",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "c6g6",
+        "san": "Rg6",
+        "fen": "8/p1p3kp/6r1/4N3/P6n/4P3/7P/6RK w - - 2 30"
+       },
+       "fenAfter": "8/p1p3kp/2r5/4N3/P6n/4P3/7P/6RK b - - 1 29",
+       "accepted": [
+        "g4e5"
+       ],
+       "hint": "Your rook on g1 points at the black king."
+      }
+     ],
+     "done": [
+      "Before every move, look for one of your pieces that is blocking another one."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look for a piece of yours that blocks a line to the enemy king.",
+    "Move it with a capture or an attack, because the check cannot be ignored.",
+    "The best discovered checks win something on the move itself."
+   ]
+  },
+  "discovered-attack": {
+   "intro": [
+    "A discovered attack moves one piece to open a line for another piece.",
+    "The piece that moves attacks something too, so there are two threats at once.",
+    "If the piece that moves gives check, the opponent has no time to answer the second threat."
+   ],
+   "scenes": [
+    {
+     "id": "queen-behind-the-rook",
+     "role": "lesson",
+     "title": "The queen behind the rook",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "2k5/pp3p1p/2p1p3/4p3/4q3/1KPR4/PP3r1P/1Q6 w - - 0 25",
+       "uci": "d3d8",
+       "san": "Rd8+",
+       "text": [
+        "This is from a real game.",
+        "Your queen on b1 and the black queen on e4 are on the same diagonal.",
+        "Your rook on d3 stands in between.",
+        "Move the rook with check, and your queen attacks theirs."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d3",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b1",
+          "color": "blue"
+         },
+         {
+          "square": "e4",
+          "color": "red"
+         }
+        ],
+        "note": "Blue: your queen. Red: the queen it attacks."
+       },
+       "reply": {
+        "uci": "c8d8",
+        "san": "Kxd8",
+        "fen": "3k4/pp3p1p/2p1p3/4p3/4q3/1KP5/PP3r1P/1Q6 w - - 0 26"
+       },
+       "fenAfter": "2kR4/pp3p1p/2p1p3/4p3/4q3/1KP5/PP3r1P/1Q6 b - - 1 25",
+       "accepted": [
+        "d3d8"
+       ]
+      },
+      {
+       "fen": "3k4/pp3p1p/2p1p3/4p3/4q3/1KP5/PP3r1P/1Q6 w - - 0 26",
+       "uci": "b1e4",
+       "san": "Qxe4",
+       "text": [
+        "The king took your rook, which was the only way to answer the check.",
+        "Now take the queen."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b1",
+          "to": "e4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "3k4/pp3p1p/2p1p3/4p3/4Q3/1KP5/PP3r1P/8 b - - 0 26",
+       "accepted": [
+        "b1e4"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a rook and won a queen.",
+      "The check meant Black could not save the queen."
+     ]
+    },
+    {
+     "id": "rook-behind-the-bishop",
+     "role": "lesson",
+     "title": "The rook behind the bishop",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "8/1r2kpp1/pB2p2p/2PnP3/8/1R6/5PPP/5K2 w - - 5 31",
+       "uci": "b6d8",
+       "san": "Bd8+",
+       "text": [
+        "This is from a real game.",
+        "Your rook on b3 points up the b-file at the black rook on b7.",
+        "Your bishop on b6 is in the way.",
+        "Move the bishop with check, and the rook attacks the rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b6",
+          "to": "d8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b3",
+          "color": "blue"
+         },
+         {
+          "square": "b7",
+          "color": "red"
+         }
+        ],
+        "note": "Blue: your rook. Red: the rook it attacks."
+       },
+       "reply": {
+        "uci": "e7d8",
+        "san": "Kxd8",
+        "fen": "3k4/1r3pp1/p3p2p/2PnP3/8/1R6/5PPP/5K2 w - - 0 32"
+       },
+       "fenAfter": "3B4/1r2kpp1/p3p2p/2PnP3/8/1R6/5PPP/5K2 b - - 6 31",
+       "accepted": [
+        "b6d8"
+       ]
+      },
+      {
+       "fen": "3k4/1r3pp1/p3p2p/2PnP3/8/1R6/5PPP/5K2 w - - 0 32",
+       "uci": "b3b7",
+       "san": "Rxb7",
+       "text": [
+        "The king had to take the bishop.",
+        "Now your rook takes theirs."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b3",
+          "to": "b7",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "3k4/1R3pp1/p3p2p/2PnP3/8/8/5PPP/5K2 b - - 0 32",
+       "accepted": [
+        "b3b7"
+       ]
+      }
+     ],
+     "done": [
+      "You gave a bishop and won a rook.",
+      "The discovered attack worked because the move that opened the line was a check."
+     ]
+    },
+    {
+     "id": "find-the-discovered-attack",
+     "role": "test",
+     "title": "Find the discovered attack",
+     "ask": [
+      "White to move.",
+      "A bishop move with check uncovers an attack on the black queen.",
+      "Find it."
+     ],
+     "steps": [
+      {
+       "fen": "1n1r2k1/p1r2pp1/1p1qpb1p/8/7P/3B4/3R1PP1/1Q1KN2R w - - 2 31",
+       "uci": "d3h7",
+       "san": "Bh7+",
+       "text": [
+        "The bishop moves out of the way with check.",
+        "Your rook on d2 now attacks the queen on d6."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d3",
+          "to": "h7",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "d2",
+          "color": "blue"
+         },
+         {
+          "square": "d6",
+          "color": "red"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "g8h8",
+        "san": "Kh8",
+        "fen": "1n1r3k/p1r2ppB/1p1qpb1p/8/7P/8/3R1PP1/1Q1KN2R w - - 4 32"
+       },
+       "fenAfter": "1n1r2k1/p1r2ppB/1p1qpb1p/8/7P/8/3R1PP1/1Q1KN2R b - - 3 31",
+       "accepted": [
+        "d3h7"
+       ],
+       "hint": "Your rook on d2 points at the black queen."
+      }
+     ],
+     "done": [
+      "Before every move, ask which of your pieces is blocking another one."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look for two of your pieces on one line, with the front one in the way.",
+    "Move the front piece with check, so the second threat cannot be answered.",
+    "The piece that moves can be given up, if the piece it uncovers wins more."
+   ]
+  },
+  "double-check": {
+   "intro": [
+    "A double check is a check from two pieces at once.",
+    "You cannot block it or capture both checking pieces, so the king has to move.",
+    "If the king has nowhere to go, a double check is checkmate."
+   ],
+   "scenes": [
+    {
+     "id": "bishop-uncovers-queen",
+     "role": "lesson",
+     "title": "Bishop and queen",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/1pp1r3/p2p3p/3P4/2PbPpBq/PP3P2/3N2QP/7K w - - 1 36",
+       "uci": "g4e6",
+       "san": "Be6+",
+       "text": [
+        "This is from a real game.",
+        "Your queen on g2 points at the black king on g8, with your bishop on g4 in between.",
+        "Move the bishop to e6, and it gives check as well.",
+        "The queen and the bishop both check, so the king must move."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g4",
+          "to": "e6",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "g2",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the queen that gives the second check."
+       },
+       "reply": {
+        "uci": "g8h8",
+        "san": "Kh8",
+        "fen": "7k/1pp1r3/p2pB2p/3P4/2PbPp1q/PP3P2/3N2QP/7K w - - 3 37"
+       },
+       "fenAfter": "6k1/1pp1r3/p2pB2p/3P4/2PbPp1q/PP3P2/3N2QP/7K b - - 2 36",
+       "accepted": [
+        "g4e6"
+       ]
+      },
+      {
+       "fen": "7k/1pp1r3/p2pB2p/3P4/2PbPp1q/PP3P2/3N2QP/7K w - - 3 37",
+       "uci": "g2g8",
+       "san": "Qg8#",
+       "text": [
+        "The king stepped into the corner.",
+        "Now the queen lands on g8, and the bishop on e6 guards it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g2",
+          "to": "g8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "e6",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "6Qk/1pp1r3/p2pB2p/3P4/2PbPp1q/PP3P2/3N3P/7K b - - 4 37",
+       "accepted": [
+        "g2g8"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "The double check left the king only one square, and that was the wrong one."
+     ]
+    },
+    {
+     "id": "knight-uncovers-rook",
+     "role": "lesson",
+     "title": "Knight and rook",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "5r1k/1p4pp/1B6/8/1P2Q1N1/P6P/5PP1/3rn1K1 b - - 0 29",
+       "uci": "e1f3",
+       "san": "Nf3#",
+       "text": [
+        "This is from a real game.",
+        "Your rook on d1 points along the first rank at the white king on g1.",
+        "Your knight on e1 is in the way.",
+        "Move the knight to f3, and it gives check too.",
+        "The king cannot escape both checks."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e1",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g1",
+          "color": "red"
+         },
+         {
+          "square": "d1",
+          "color": "blue"
+         }
+        ],
+        "note": "Blue: the rook that gives the second check."
+       },
+       "fenAfter": "5r1k/1p4pp/1B6/8/1P2Q1N1/P4n1P/5PP1/3r2K1 w - - 1 30",
+       "accepted": [
+        "e1f3"
+       ]
+      }
+     ],
+     "done": [
+      "Checkmate.",
+      "The rook covers the first rank, and the knight covers h2."
+     ]
+    },
+    {
+     "id": "find-the-double-check",
+     "role": "test",
+     "title": "Find the double check",
+     "ask": [
+      "White to move.",
+      "One move gives check with two pieces, and it is checkmate.",
+      "Find it."
+     ],
+     "steps": [
+      {
+       "fen": "r2q2kr/ppp3pp/4R3/4N3/3n4/BQ6/P4PPP/b5K1 w - - 2 17",
+       "uci": "e6e8",
+       "san": "Re8#",
+       "text": [
+        "The rook moves to e8 and gives check along the eighth rank.",
+        "It also uncovers the queen on b3, which gives check along the diagonal."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "e6",
+          "to": "e8",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "g8",
+          "color": "red"
+         },
+         {
+          "square": "b3",
+          "color": "blue"
+         }
+        ]
+       },
+       "fenAfter": "r2qR1kr/ppp3pp/8/4N3/3n4/BQ6/P4PPP/b5K1 b - - 3 17",
+       "accepted": [
+        "e6e8"
+       ],
+       "hint": "Your queen on b3 points at the king, with your rook in the way."
+      }
+     ],
+     "done": [
+      "Before every move, look for a king that two of your pieces can check at once."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look for a piece that blocks another piece's line to the king.",
+    "Move it so that it checks too.",
+    "A double check can only be answered by a king move."
+   ]
+  }
+ }
+}

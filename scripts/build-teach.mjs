@@ -11,7 +11,7 @@
  *   - the scripted opponent reply is a sound answer, not a blunder;
  *   - every move that is just as good as the taught one is stored as accepted,
  *     so the learner is never told a good move is wrong.
- * Step claims (`fork: true`) are also confirmed by the pure detectors in
+ * Step claims (`claim: 'pinKing'` and so on) are also confirmed by the pure detectors in
  * src/lib/tactics/detect.ts.
  *
  * USAGE: node scripts/build-teach.mjs <course> [depth]
@@ -91,10 +91,6 @@ for (const lesson of spec.lessons) {
       const before = new Chess(fen);
       game.move(move);
       const fenAfter = game.fen();
-      if (s.fork) {
-        const { fork } = await import('../src/lib/tactics/detect.ts');
-        if (!fork(['n', 'p', 'b', 'r', 'q', 'k'])(before, ['', uci])) fail(where, `the detector does not see a fork after ${s.move}`);
-      }
       let reply = null;
       if (s.reply) {
         const replyScores = await engine.scoreMoves(fenAfter, depth);
@@ -113,8 +109,24 @@ for (const lesson of spec.lessons) {
         ...(s.flawed ? { flawed: true } : { accepted }),
         ...(Object.keys(refutations).length ? { refutations } : {}),
         ...(s.hint ? { hint: s.hint } : {}),
+        claim: s.claim ?? (s.fork ? 'fork' : null),
       });
       console.log(`${where.padEnd(34)} ${move.san.padEnd(8)} ${String(mine).padStart(6)}cp  best ${String(best).padStart(6)}cp  accepted ${accepted.length}`);
+    }
+    // Claims need the line that follows the move, so they are checked once the scene is built.
+    for (const [i, st] of steps.entries()) {
+      if (!st.claim) { delete st.claim; continue; }
+      const D = await import('../src/lib/tactics/detect.ts');
+      const checks = {
+        fork: D.fork(['n', 'p', 'b', 'r', 'q', 'k']), pinKing: D.pin(true), pinPiece: D.pin(false), skewer: D.skewer,
+        discoveredCheck: D.discoveredCheck, discoveredAttack: D.discoveredAttack, doubleCheck: D.doubleCheck,
+        removeDefender: D.removeDefender, smothered: D.smotheredMate, checkmate: D.checkmate,
+      };
+      const where = `${lesson.id}/${scene.id}#${i + 1}`;
+      const line = ['', st.uci, st.reply?.uci, steps[i + 1]?.uci].filter((m, k) => k === 0 || m);
+      if (!checks[st.claim]) fail(where, `unknown claim ${st.claim}`);
+      else if (!checks[st.claim](new Chess(st.fen), line)) fail(where, `the detector does not see a ${st.claim} after ${st.san}`);
+      delete st.claim;
     }
     scenes.push({ id: scene.id, role: scene.role, title: scene.title, ask: scene.ask ?? [], steps, done: scene.done ?? [] });
   }

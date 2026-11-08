@@ -3,8 +3,6 @@
 // scripts/build-teach.mjs from scripts/tactics/lessons/<course>.mjs; nothing
 // here is written by hand.
 
-import forks from './teach/forks.json';
-
 export type TeachColor = 'green' | 'red' | 'blue' | 'yellow';
 
 export interface TeachVisuals {
@@ -56,8 +54,12 @@ export interface TeachLesson {
 
 interface TeachFile { course: string; lessons: Record<string, TeachLesson> }
 
-const FILES: Record<string, TeachFile> = { forks: forks as unknown as TeachFile };
+// One file per course, built by scripts/build-teach.mjs.
+const built = import.meta.glob<{ default: TeachFile }>('./teach/*.json', { eager: true });
+export const TEACH_FILES: Record<string, TeachFile> = Object.fromEntries(
+  Object.values(built).map((m) => [m.default.course, m.default]),
+);
 
 /** The taught part of a lesson, if it has one. */
 export const teachLesson = (courseId: string, lessonId: string): TeachLesson | null =>
-  FILES[courseId]?.lessons[lessonId] ?? null;
+  TEACH_FILES[courseId]?.lessons[lessonId] ?? null;

@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
-import forks from './teach/forks.json';
-import { teachLesson, type TeachLesson } from './teach';
+import { teachLesson, TEACH_FILES } from './teach';
 import { tacticsLesson } from './registry';
 
-const FILES = { forks } as unknown as Record<string, { lessons: Record<string, TeachLesson> }>;
 const legal = (fen: string, uci: string) =>
   new Chess(fen).moves({ verbose: true }).some((m) => m.from + m.to + (m.promotion ?? '') === uci);
 const play = (fen: string, uci: string) => {
@@ -13,7 +11,7 @@ const play = (fen: string, uci: string) => {
   return game.fen();
 };
 
-describe.each(Object.entries(FILES))('taught lessons: %s', (course, file) => {
+describe.each(Object.entries(TEACH_FILES))('taught lessons: %s', (course, file) => {
   for (const [lessonId, lesson] of Object.entries(file.lessons)) {
     describe(lessonId, () => {
       it('belongs to a lesson in the catalogue', () => {

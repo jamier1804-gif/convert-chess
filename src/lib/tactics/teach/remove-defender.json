@@ -1,0 +1,312 @@
+{
+ "course": "remove-defender",
+ "lessons": {
+  "take-the-defender": {
+   "intro": [
+    "Many pieces look safe only because something else is defending them.",
+    "If you capture or chase away the defender, the piece it was guarding is left alone.",
+    "Before you grab a piece, ask what is holding it up."
+   ],
+   "scenes": [
+    {
+     "id": "the-knight-that-guards",
+     "role": "experiment",
+     "title": "The tempting capture",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/1p4p1/3p3p/1Pp1p3/1rb1P3/5P1P/3N2P1/1R5K w - - 1 36",
+       "uci": "d2c4",
+       "san": "Nxc4",
+       "text": [
+        "Your knight on d2 attacks the bishop on c4.",
+        "Free bishops are hard to resist, so take it."
+       ],
+       "after": [
+        "The knight on d2 was guarding your rook on b1.",
+        "Once it left, the black rook took yours, with check.",
+        "You won a bishop and lost a rook."
+       ],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "c4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "b1",
+          "color": "red"
+         },
+         {
+          "square": "b4",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the rook that loses its guard. Yellow: the rook that takes it."
+       },
+       "reply": {
+        "uci": "b4b1",
+        "san": "Rxb1+",
+        "fen": "6k1/1p4p1/3p3p/1Pp1p3/2N1P3/5P1P/6P1/1r5K w - - 0 37"
+       },
+       "fenAfter": "6k1/1p4p1/3p3p/1Pp1p3/1rN1P3/5P1P/6P1/1R5K b - - 0 36",
+       "flawed": true
+      }
+     ],
+     "done": []
+    },
+    {
+     "id": "rook-takes-the-guard",
+     "role": "lesson",
+     "title": "Take the guard first",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/1p4p1/3p3p/1Pp1p3/1rb1P3/5P1P/3N2P1/1R5K w - - 1 36",
+       "uci": "b1b4",
+       "san": "Rxb4",
+       "text": [
+        "Now ask who is holding the bishop on c4 up.",
+        "It is the black rook on b4, which defends it along the fourth rank.",
+        "Take that rook first with yours."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b1",
+          "to": "b4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c4",
+          "color": "red"
+         },
+         {
+          "square": "b4",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the bishop. Yellow: its defender."
+       },
+       "reply": {
+        "uci": "c5b4",
+        "san": "cxb4",
+        "fen": "6k1/1p4p1/3p3p/1P2p3/1pb1P3/5P1P/3N2P1/7K w - - 0 37"
+       },
+       "fenAfter": "6k1/1p4p1/3p3p/1Pp1p3/1Rb1P3/5P1P/3N2P1/7K b - - 0 36",
+       "accepted": [
+        "b1b4"
+       ],
+       "refutations": {
+        "d2c4": {
+         "text": [
+          "That is the capture you just tried.",
+          "It leaves your own rook without a guard, and Black takes it with check.",
+          "Take the defender first."
+         ],
+         "reply": {
+          "uci": "b4b1",
+          "san": "Rxb1+"
+         }
+        }
+       }
+      },
+      {
+       "fen": "6k1/1p4p1/3p3p/1P2p3/1pb1P3/5P1P/3N2P1/7K w - - 0 37",
+       "uci": "d2c4",
+       "san": "Nxc4",
+       "text": [
+        "Black took back with the pawn, so nothing defends the bishop any more.",
+        "Now take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d2",
+          "to": "c4",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "6k1/1p4p1/3p3p/1P2p3/1pN1P3/5P1P/6P1/7K b - - 0 37",
+       "accepted": [
+        "d2c4"
+       ]
+      }
+     ],
+     "done": [
+      "You traded rooks, then won a bishop for nothing.",
+      "The bishop was only safe because of its defender."
+     ]
+    },
+    {
+     "id": "queen-takes-the-knight",
+     "role": "lesson",
+     "title": "Taking a guard with a rook",
+     "ask": [],
+     "steps": [
+      {
+       "fen": "6k1/5pr1/p7/1p1qp3/P7/2Pp1NR1/3Q1P2/5K2 b - - 1 41",
+       "uci": "g7g3",
+       "san": "Rxg3",
+       "text": [
+        "This is from a real game.",
+        "Your queen on d5 attacks the knight on f3.",
+        "The knight is defended by the rook on g3.",
+        "Take the defender with your rook."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "g7",
+          "to": "g3",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "f3",
+          "color": "red"
+         },
+         {
+          "square": "g3",
+          "color": "yellow"
+         }
+        ],
+        "note": "Red: the knight. Yellow: its defender."
+       },
+       "reply": {
+        "uci": "f2g3",
+        "san": "fxg3",
+        "fen": "6k1/5p2/p7/1p1qp3/P7/2Pp1NP1/3Q4/5K2 b - - 0 42"
+       },
+       "fenAfter": "6k1/5p2/p7/1p1qp3/P7/2Pp1Nr1/3Q1P2/5K2 w - - 0 42",
+       "accepted": [
+        "g7g3"
+       ]
+      },
+      {
+       "fen": "6k1/5p2/p7/1p1qp3/P7/2Pp1NP1/3Q4/5K2 b - - 0 42",
+       "uci": "d5f3",
+       "san": "Qxf3+",
+       "text": [
+        "White took back, but the knight has lost its defender.",
+        "Take it, with check."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "d5",
+          "to": "f3",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "6k1/5p2/p7/1p2p3/P7/2Pp1qP1/3Q4/5K2 w - - 0 43",
+       "accepted": [
+        "d5f3"
+       ]
+      }
+     ],
+     "done": [
+      "A rook for a rook, and then a free knight with check.",
+      "You won because you took the guard first."
+     ]
+    },
+    {
+     "id": "find-the-defender",
+     "role": "test",
+     "title": "Find the defender",
+     "ask": [
+      "Black to move.",
+      "A white piece is only safe because of its defender.",
+      "Take the defender."
+     ],
+     "steps": [
+      {
+       "fen": "8/5ppk/4p2p/p2pP3/1r1N3P/1q6/2RQ1PPK/8 b - - 9 35",
+       "uci": "b4d4",
+       "san": "Rxd4",
+       "text": [
+        "The knight on d4 was guarding the rook on c2.",
+        "After the queen takes back, nothing guards it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b4",
+          "to": "d4",
+          "color": "green"
+         }
+        ],
+        "squares": [
+         {
+          "square": "c2",
+          "color": "red"
+         },
+         {
+          "square": "d4",
+          "color": "yellow"
+         }
+        ]
+       },
+       "reply": {
+        "uci": "d2d4",
+        "san": "Qxd4",
+        "fen": "8/5ppk/4p2p/p2pP3/3Q3P/1q6/2R2PPK/8 b - - 0 36"
+       },
+       "fenAfter": "8/5ppk/4p2p/p2pP3/3r3P/1q6/2RQ1PPK/8 w - - 0 36",
+       "accepted": [
+        "b4d4"
+       ],
+       "hint": "The knight on d4 is guarding something."
+      },
+      {
+       "fen": "8/5ppk/4p2p/p2pP3/3Q3P/1q6/2R2PPK/8 b - - 0 36",
+       "uci": "b3c2",
+       "san": "Qxc2",
+       "text": [
+        "The rook on c2 has lost its guard, so take it."
+       ],
+       "after": [],
+       "visuals": {
+        "arrows": [
+         {
+          "from": "b3",
+          "to": "c2",
+          "color": "green"
+         }
+        ],
+        "squares": []
+       },
+       "fenAfter": "8/5ppk/4p2p/p2pP3/3Q3P/8/2q2PPK/8 w - - 0 37",
+       "accepted": [
+        "b3c2"
+       ]
+      }
+     ],
+     "done": [
+      "Before every move, ask what each enemy piece is defended by."
+     ]
+    }
+   ],
+   "takeaway": [
+    "Look at a piece you want to win, and ask what defends it.",
+    "Take or chase away that defender first.",
+    "Check that your own pieces are not relying on the same guard."
+   ]
+  }
+ }
+}
