@@ -33,7 +33,8 @@ export const FREE_SKILLS_BY_SUBJECT: Readonly<Record<SubjectId, readonly string[
   tactics: ['forks', 'pins-skewers', 'discovered', 'back-rank', 'remove-defender', 'mate-patterns'],
   // Every opening course is free for now.
   openings: ['opening-principles', 'opening-tactics', 'openings-in-action'],
-  strategy: [],
+  // Every strategy course is free for now.
+  strategy: ['pawn-structure', 'piece-activity', 'quiet-moves', 'making-a-plan'],
 };
 
 const FREE_SKILLS: ReadonlySet<string> = new Set(Object.values(FREE_SKILLS_BY_SUBJECT).flat());

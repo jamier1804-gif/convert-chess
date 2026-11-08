@@ -3,12 +3,14 @@
 // "<course>/<lesson>" never clashes.
 import { PLANNED_TACTICS_COURSES, TACTICS_COURSES, lessonKey, type PuzzleSubject, type TacticsCourse } from './catalog';
 import { OPENINGS_COURSES, PLANNED_OPENINGS_COURSES } from './openings';
+import { PLANNED_STRATEGY_COURSES, STRATEGY_COURSES } from './strategy';
 
 export { lessonKey };
 
 export const PUZZLE_SUBJECTS: Record<PuzzleSubject, { courses: TacticsCourse[]; planned: { id: string; title: string }[] }> = {
   tactics: { courses: TACTICS_COURSES, planned: PLANNED_TACTICS_COURSES },
   openings: { courses: OPENINGS_COURSES, planned: PLANNED_OPENINGS_COURSES },
+  strategy: { courses: STRATEGY_COURSES, planned: PLANNED_STRATEGY_COURSES },
 };
 
 export const isPuzzleSubject = (id: string): id is PuzzleSubject => id in PUZZLE_SUBJECTS;

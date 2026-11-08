@@ -10,9 +10,11 @@ import meta from './poolMeta.json';
 
 /** Puzzles in one lesson at most; a smaller pool gives a shorter lesson. */
 const PER_LESSON = 10;
+/** Questions in one "spot it" lesson. */
+export const SPOT_PER_LESSON = 8;
 
 /** The subjects whose courses are puzzle sets and short lessons (Endgames has its own catalogue). */
-export type PuzzleSubject = 'tactics' | 'openings';
+export type PuzzleSubject = 'tactics' | 'openings' | 'strategy';
 
 export interface TacticsLesson {
   id: string;
@@ -24,9 +26,11 @@ export interface TacticsLesson {
   learn: string[];
   /** The line the learner is asked to act on, ending the explanation. Empty for a read-only lesson. */
   ask: string;
-  /** A position to show beside the explanation: the moves from the start, in SAN, and what to notice. */
-  board?: { line: string; caption: string };
-  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller. A read-only lesson counts as 1. */
+  /** "Spot it" questions instead of puzzles: a pool in static/pools/strategy, where the learner clicks a square. */
+  spot?: string;
+  /** A position to show beside the explanation, and what to notice: moves from the start in SAN, or a FEN. */
+  board?: { line?: string; fen?: string; caption: string };
+  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller; SPOT_PER_LESSON questions for a spot lesson. A read-only lesson counts as 1. */
   count: number;
 }
 
@@ -41,6 +45,12 @@ export interface TacticsCourse {
 }
 
 export type RawLesson = Omit<TacticsLesson, 'count'>;
+
+/** The position a lesson's board shows. */
+export function boardFen(board: NonNullable<TacticsLesson['board']>): string | null {
+  if (board.fen) { try { return new Chess(board.fen).fen(); } catch { return null; } }
+  return board.line ? fenAfter(board.line) : null;
+}
 export interface RawCourse { id: string; title: string; description: string; lessons: RawLesson[] }
 
 const FALLBACK_FEN = '6k1/5ppp/8/3q4/4N3/8/5PPP/6K1 w - - 0 1';
@@ -313,12 +323,12 @@ const sizeOf = (pool: string) => (meta as Record<string, { size: number }>)[pool
 export function buildCourses(subject: PuzzleSubject, raw: RawCourse[]): TacticsCourse[] {
   return raw.map((course) => {
     const first = course.lessons[0];
-    const poolFen = first.pool ? (meta as Record<string, { fen: string }>)[first.pool]?.fen : '';
+    const poolFen = first.pool || first.spot ? (meta as Record<string, { fen: string }>)[(first.pool ?? first.spot)!]?.fen : '';
     return {
       ...course,
       subject,
-      fen: poolFen || (first.board && fenAfter(first.board.line)) || FALLBACK_FEN,
-      lessons: course.lessons.map((lesson) => ({ ...lesson, count: lesson.pool ? Math.min(PER_LESSON, sizeOf(lesson.pool)) : 1 })),
+      fen: poolFen || (first.board && boardFen(first.board)) || FALLBACK_FEN,
+      lessons: course.lessons.map((lesson) => ({ ...lesson, count: lesson.pool ? Math.min(PER_LESSON, sizeOf(lesson.pool)) : lesson.spot ? Math.min(SPOT_PER_LESSON, sizeOf(lesson.spot)) : 1 })),
     };
   });
 }

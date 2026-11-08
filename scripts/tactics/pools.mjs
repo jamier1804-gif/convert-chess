@@ -2,6 +2,7 @@
 // detector must confirm the pattern on the first move. Lesson text lives in
 // src/lib/tactics/catalog.ts and names a pool by its id here.
 import * as D from '../../src/lib/tactics/detect.ts';
+import * as ST from '../../src/lib/strategy/detect.ts';
 
 /** Anything the Tactics courses teach, found on the first move, plus a mate. For opening puzzles, which can be about any of them. */
 const ANY_TACTIC = D.anyOf(
@@ -53,4 +54,9 @@ export const POOLS = [
   inOpening('open-caro-kann', 'Caro-Kann_Defense'),
   inOpening('open-scandinavian', 'Scandinavian_Defense'),
   inOpening('open-qgd', 'Queens_Gambit_Declined'),
+
+  // Strategy: quiet moves, where the engine-checked best move is a strategic idea.
+  { id: 'strat-outpost', tags: ['quietMove'], classify: ST.knightToOutpost, ...RARE },
+  { id: 'strat-open-file', tags: ['quietMove'], classify: ST.rookToOpenFile, ...RARE },
+  { id: 'strat-seventh', tags: ['quietMove'], classify: ST.rookToSeventh, ...RARE },
 ];

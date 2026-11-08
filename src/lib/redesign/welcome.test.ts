@@ -39,20 +39,19 @@ describe('first lesson', () => {
   });
 
   it('splits chosen subjects into those with courses and those still coming', () => {
-    expect(splitBySubjectReadiness(['tactics', 'strategy'])).toEqual({ ready: ['tactics'], waiting: ['strategy'] });
+    expect(splitBySubjectReadiness(['tactics', 'strategy'])).toEqual({ ready: ['tactics', 'strategy'], waiting: [] });
     expect(splitBySubjectReadiness([])).toEqual({ ready: [], waiting: [] });
   });
 });
 
 describe('startHref', () => {
   it('starts on the first picked subject that has courses', () => {
-    expect(startHref(['strategy', 'openings', 'tactics', 'endgames'])).toBe('/learn/openings');
+    expect(startHref(['strategy', 'openings', 'tactics', 'endgames'])).toBe('/learn/strategy');
     expect(startHref(['tactics', 'openings'])).toBe('/learn/tactics');
     expect(startHref(['endgames', 'tactics'])).toBe(firstLessonHref());
   });
 
-  it('falls back to the endgame lesson when nothing picked is ready', () => {
-    expect(startHref(['strategy'])).toBe(firstLessonHref());
+  it('falls back to the endgame lesson when nothing is picked', () => {
     expect(startHref([])).toBe(firstLessonHref());
   });
 });

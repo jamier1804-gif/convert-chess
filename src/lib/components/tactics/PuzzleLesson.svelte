@@ -5,9 +5,11 @@
   import { onMount } from 'svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import PuzzlePlayer from '$lib/components/tactics/PuzzlePlayer.svelte';
+  import SpotPlayer from '$lib/components/tactics/SpotPlayer.svelte';
   import ShellIcon from '$lib/components/redesign/ShellIcon.svelte';
   import { shellEvent } from '$lib/redesign/events';
-  import { fenAfter, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
+  import { boardFen as fenOf, type TacticsCourse, type TacticsLesson } from '$lib/tactics/catalog';
+  import type { SpotQuestion } from '$lib/strategy/detect';
   import { pickLesson, type TacticsPuzzle } from '$lib/tactics/pick';
   import { recordSolved } from '$lib/tactics/progress';
   import { lessonHref } from '$lib/tactics/registry';
@@ -17,22 +19,34 @@
 
   const subject = $derived(subjectById(course.subject)!);
   const next = $derived(course.lessons[course.lessons.findIndex((l) => l.id === lesson.id) + 1] ?? null);
-  const boardFen = $derived(lesson.board ? fenAfter(lesson.board.line) : null);
-  const reading = $derived(!lesson.pool);
+  const boardFen = $derived(lesson.board ? fenOf(lesson.board) : null);
+  // Read-only: no puzzles and no questions, so the learner says when they are done.
+  const reading = $derived(!lesson.pool && !lesson.spot);
 
   type Stage = 'loading' | 'learn' | 'play' | 'done' | 'error';
   let stage = $state<Stage>('loading');
   let puzzles = $state<TacticsPuzzle[]>([]);
+  let questions = $state<(SpotQuestion & { id: string })[]>([]);
+  const total = $derived(lesson.spot ? questions.length : puzzles.length);
   let result = $state({ solved: 0, firstTry: 0 });
 
   onMount(async () => {
-    if (!lesson.pool) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
+    if (reading) { stage = 'learn'; shellEvent('lesson_opened', lesson.id); return; }
     try {
-      const response = await fetch(`/pools/tactics/${lesson.pool}.json`);
-      if (!response.ok) throw new Error('pool');
-      const body = await response.json();
-      puzzles = pickLesson(body.puzzles, lesson.count);
-      if (!puzzles.length) throw new Error('empty');
+      if (lesson.spot) {
+        const response = await fetch(`/pools/strategy/${lesson.spot}.json`);
+        if (!response.ok) throw new Error('pool');
+        const all = (await response.json()).questions as (SpotQuestion & { id: string })[];
+        // The same set each time, easy to hard is not a thing here, so just the first few.
+        questions = all.slice(0, lesson.count);
+        if (!questions.length) throw new Error('empty');
+      } else {
+        const response = await fetch(`/pools/tactics/${lesson.pool}.json`);
+        if (!response.ok) throw new Error('pool');
+        const body = await response.json();
+        puzzles = pickLesson(body.puzzles, lesson.count);
+        if (!puzzles.length) throw new Error('empty');
+      }
       stage = 'learn';
       shellEvent('lesson_opened', lesson.id);
     } catch {
@@ -72,8 +86,8 @@
         {#if reading}
           <button class="ui-btn" onclick={markRead}>Got it →</button>
         {:else}
-          <button class="ui-btn" onclick={begin}>Start the puzzles →</button>
-          <small>{puzzles.length} puzzles. The first two show you where to look.</small>
+          <button class="ui-btn" onclick={begin}>{lesson.spot ? 'Start the questions' : 'Start the puzzles'} →</button>
+          <small>{lesson.spot ? `${total} questions. Click the square on the board.` : `${total} puzzles. The first two show you where to look.`}</small>
         {/if}
       </div>
       {#if boardFen && lesson.board}
@@ -85,15 +99,22 @@
     </section>
   {:else if stage === 'play'}
     <h1 class="title">{lesson.title}</h1>
-    <PuzzlePlayer
-      {puzzles} ask={lesson.ask} guided={2}
-      onsolved={(id, firstTry) => recordSolved(course.id, lesson.id, id, firstTry)}
-      onfinish={finished} />
+    {#if lesson.spot}
+      <SpotPlayer
+        {questions}
+        onsolved={(id, firstTry) => recordSolved(course.id, lesson.id, id, firstTry)}
+        onfinish={finished} />
+    {:else}
+      <PuzzlePlayer
+        {puzzles} ask={lesson.ask} guided={2}
+        onsolved={(id, firstTry) => recordSolved(course.id, lesson.id, id, firstTry)}
+        onfinish={finished} />
+    {/if}
   {:else}
     <section class="card ui-card learn">
       <span class="ui-eyebrow">Lesson complete</span>
       <h1 class="ui-h1">{lesson.title}</h1>
-      {#if !reading}<p>You solved {result.solved} of {puzzles.length} puzzles, {result.firstTry} without a hint or a miss.</p>{/if}
+      {#if !reading}<p>You got {result.solved} of {total} {lesson.spot ? 'questions' : 'puzzles'}, {result.firstTry} {lesson.spot ? 'first time' : 'without a hint or a miss'}.</p>{/if}
       {#if next}
         <a class="ui-btn" href={lessonHref(course, next.id)}>Next: {next.title} →</a>
       {:else}

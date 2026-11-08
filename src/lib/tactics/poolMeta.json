@@ -118,5 +118,45 @@
   "skewer": {
     "size": 42,
     "fen": "5r2/8/8/1p5P/1P6/3b1kP1/3K4/7R b - - 2 58"
+  },
+  "spot-backward": {
+    "size": 60,
+    "fen": "5R2/1p6/p1p5/2P1rk2/2K3p1/2P1p1P1/1P5P/8 b - - 1 44"
+  },
+  "spot-bad-bishop": {
+    "size": 60,
+    "fen": "6k1/4p1bp/6p1/1p1pP3/1PpPp3/2P1P3/Q2B1KPP/3q4 b - - 2 23"
+  },
+  "spot-doubled": {
+    "size": 60,
+    "fen": "5R2/1p6/p1p5/2P1rk2/2K3p1/2P1p1P1/1P5P/8 b - - 1 44"
+  },
+  "spot-isolated": {
+    "size": 60,
+    "fen": "rnbq3r/1p2bkpp/p4n2/8/2pNP3/2N5/PPP3PP/R1BQ1RK1 b - - 1 11"
+  },
+  "spot-open-file": {
+    "size": 60,
+    "fen": "2r3k1/2r4p/4p1p1/1p1q1pP1/p1bP1P1Q/P6R/5B2/2R3K1 b - - 5 34"
+  },
+  "spot-outpost": {
+    "size": 60,
+    "fen": "rnbq3r/1p2bkpp/p4n2/8/2pNP3/2N5/PPP3PP/R1BQ1RK1 b - - 1 11"
+  },
+  "spot-passed": {
+    "size": 60,
+    "fen": "5R2/1p6/p1p5/2P1rk2/2K3p1/2P1p1P1/1P5P/8 b - - 1 44"
+  },
+  "strat-open-file": {
+    "size": 33,
+    "fen": "3r2k1/1p3ppp/1p1p4/3R4/4P3/8/rPP2PPP/2K4R w - - 0 18"
+  },
+  "strat-outpost": {
+    "size": 29,
+    "fen": "6k1/6p1/4p2p/1n1pP2P/n1pP1Q1N/1pP3P1/1Pq2P1K/8 b - - 5 43"
+  },
+  "strat-seventh": {
+    "size": 12,
+    "fen": "2r2rk1/1p4p1/p5Qp/4R3/4Pp1P/1P6/P1q2PP1/5RK1 b - - 2 24"
   }
 }

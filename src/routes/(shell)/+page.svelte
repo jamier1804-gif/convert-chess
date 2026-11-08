@@ -37,10 +37,10 @@
   let query = '';
 
   // Tactics and Openings have their own catalogue; their courses sit beside the endgame ones.
-  const PUZZLE_IDS = ['tactics', 'openings'] as const;
-  $: puzzleTotals = { tactics: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.tactics.courses), openings: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.openings.courses) };
+  const PUZZLE_IDS = ['tactics', 'openings', 'strategy'] as const;
+  $: puzzleTotals = { tactics: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.tactics.courses), openings: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.openings.courses), strategy: tacticsTotals($tacticsProgress, PUZZLE_SUBJECTS.strategy.courses) };
   // Tactics counts puzzles; Openings mixes reading and puzzles, so it counts lessons.
-  const cardProgress = (id: 'tactics' | 'openings', course: (typeof PUZZLE_SUBJECTS)['tactics']['courses'][number], progress: typeof $tacticsProgress) => id === 'tactics'
+  const cardProgress = (id: 'tactics' | 'openings' | 'strategy', course: (typeof PUZZLE_SUBJECTS)['tactics']['courses'][number], progress: typeof $tacticsProgress) => id === 'tactics'
     ? { done: course.lessons.reduce((n, l) => n + Math.min(progress[`${course.id}/${l.id}`]?.solved.length ?? 0, l.count), 0), total: course.lessons.reduce((n, l) => n + l.count, 0) }
     : { done: course.lessons.filter((l) => lessonDone(progress, course.id, l.id, l.count)).length, total: course.lessons.length };
   $: puzzleSections = PUZZLE_IDS.map((id) => ({
@@ -73,7 +73,8 @@
   $: endgamePct = (() => { const t = computeTotals(data.levels, $courseStats); return t.total ? (t.learned / t.total) * 100 : 0; })();
   $: subjectPct = (id: string) => id === 'endgames' ? endgamePct
     : id === 'tactics' && puzzleTotals.tactics.puzzles ? (puzzleTotals.tactics.puzzlesSolved / puzzleTotals.tactics.puzzles) * 100
-    : id === 'openings' && puzzleTotals.openings.lessons ? (puzzleTotals.openings.lessonsDone / puzzleTotals.openings.lessons) * 100 : 0;
+    : id === 'openings' && puzzleTotals.openings.lessons ? (puzzleTotals.openings.lessonsDone / puzzleTotals.openings.lessons) * 100
+    : id === 'strategy' && puzzleTotals.strategy.lessons ? (puzzleTotals.strategy.lessonsDone / puzzleTotals.strategy.lessons) * 100 : 0;
 
   const first = (text: string) => text.match(/^.+?[.!?](?=\s|$)/)?.[0] ?? text;
   const startHref = (c: { lessons: { courseId: string; lessonId: string }[] }) => `/courses/${c.lessons[0].courseId}/${c.lessons[0].lessonId}/learn`;
