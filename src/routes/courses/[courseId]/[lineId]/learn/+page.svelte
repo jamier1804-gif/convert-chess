@@ -15,7 +15,7 @@
   import Board from '$lib/components/Board.svelte';
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playExampleCompleteSound, playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { celebrateExampleComplete, celebrateLessonComplete } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme, coachTone, arrowMode } from '$lib/stores/progress';
@@ -273,6 +273,7 @@
             track('lesson_part_completed', { courseId, lineId: line.sequenceId, part: line.sequenceIndex / PART_SIZE, parts: Math.ceil(line.sequenceCount / PART_SIZE) });
           } else {
             celebrateExampleComplete();
+            playExampleCompleteSound();
           }
           void resetPanelScroll();
           return;
@@ -1165,7 +1166,7 @@
         <p>This interactive lesson and its practice are included with Premium: {priceSummary(pricingVariant())}, with a 7-day free trial.</p>
         <a class="empty-cta" href={`/pricing?from=locked_lesson&course=${courseId}&lesson=${lineId}`} on:click={() => track('locked_lesson_trial_clicked', { course_id: courseId, line_id: lineId, source: 'direct' })}>Go Premium →</a>
         <p class="trial-disclosure">Cancel any time.</p>
-        <a class="empty-secondary" href={lineId === FREE_STARTER.line && courseId === FREE_STARTER.course ? '/' : `/courses/${FREE_STARTER.course}/${FREE_STARTER.line}/learn`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
+        <a class="empty-secondary" data-sveltekit-reload href={lineId === FREE_STARTER.line && courseId === FREE_STARTER.course ? '/' : `/courses/${FREE_STARTER.course}/${FREE_STARTER.line}/learn`} on:click={() => track('locked_lesson_free_alternative_clicked', { course_id: courseId, line_id: lineId })}>Try a free lesson instead</a>
       </div>
     </div>
   {:else if phase === 'under-review'}
@@ -1357,9 +1358,9 @@
             <div class="lesson-footer-actions stacked">
               {#if askToSave}
                 <button class="btn btn-primary" on:click={() => { track('lesson_save_clicked', { courseId, lineId: line?.sequenceId ?? lineId, source: 'lesson_next' }); setAuthReturnPath(withLearnedLesson(nextSkillLessonHref ?? journeyHref, courseId, line?.sequenceId ?? lineId)); showSignInModal('lesson-save'); }}>Save &amp; start the next lesson →</button>
-                <a class="btn btn-ghost" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
+                <a class="btn btn-ghost" href={nextSkillLessonHref} data-sveltekit-reload on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: false })}>Next lesson without saving</a>
               {:else}
-                <a class="btn btn-primary" href={nextSkillLessonHref} on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: true })}>Next lesson →</a>
+                <a class="btn btn-primary" href={nextSkillLessonHref} data-sveltekit-reload on:click={() => track('lesson_next_clicked', { courseId, lineId: line?.sequenceId ?? lineId, saved: true })}>Next lesson →</a>
               {/if}
             </div>
           {:else if journeySkill}

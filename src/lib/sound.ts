@@ -169,3 +169,53 @@ export const playMoveSound = (
 ): void => {
   playSound(soundForMove(fen, from, to, promotion));
 };
+
+// --- Reward sounds -----------------------------------------------------
+// Synthesised on the fly (no extra assets to load). Each is a short run of
+// notes; `streak` climbs a major scale so consecutive correct answers sound
+// like they're building towards something.
+const MAJOR_STEPS = [0, 2, 4, 5, 7, 9, 11, 12];
+
+function playNotes(
+  notes: { freq: number; at: number; len: number; vol?: number; type?: OscillatorType }[],
+): void {
+  void (async () => {
+    const context = getContext();
+    if (!context || context.state === 'closed') return;
+    if (context.state !== 'running') await context.resume().catch(() => {});
+    if (context.state !== 'running') return;
+    try {
+      const now = context.currentTime;
+      for (const note of notes) {
+        const oscillator = context.createOscillator();
+        const gain = context.createGain();
+        const start = now + note.at;
+        oscillator.type = note.type ?? 'triangle';
+        oscillator.frequency.value = note.freq;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(note.vol ?? 0.14, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + note.len);
+        oscillator.connect(gain).connect(context.destination);
+        oscillator.start(start);
+        oscillator.stop(start + note.len + 0.02);
+      }
+    } catch { /* Sound must never interrupt play. */ }
+  })();
+}
+
+const pitch = (base: number, semitones: number) => base * 2 ** (semitones / 12);
+
+/** A bright two-note ping that climbs with each consecutive correct answer. */
+export function playStreakSound(streak: number): void {
+  const step = MAJOR_STEPS[Math.min(Math.max(streak, 1), MAJOR_STEPS.length) - 1];
+  const base = pitch(523.25, step); // C5 upward
+  playNotes([
+    { freq: base, at: 0, len: 0.14 },
+    { freq: base * 1.5, at: 0.07, len: 0.2, vol: 0.12 },
+  ]);
+}
+
+/** Example finished: a quick rising arpeggio. */
+export function playExampleCompleteSound(): void {
+  playNotes([523.25, 659.25, 783.99, 1046.5].map((freq, i) => ({ freq, at: i * 0.09, len: 0.22 })));
+}

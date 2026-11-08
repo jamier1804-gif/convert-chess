@@ -38,7 +38,7 @@
   import { supabase } from '$lib/supabase';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { getSharedStockfish } from '$lib/engine/sharedStockfish';
-  import { playMoveSound, playSound, playVerdictSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, playStreakSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { celebrateCombo } from '$lib/arcadeFeel';
   import { pieceSet, boardTheme, playerRating, addRatingGain, coachTone } from '$lib/stores/progress';
   import { judgeReaction } from '$lib/voice';
@@ -681,6 +681,7 @@
     timedOutQuestion = timedOut;
     const correct = !timedOut && guessedSafe === drill.is_safe;
     playVerdictSound(correct);
+    if (streak >= 2) setTimeout(() => playStreakSound(streak - 1), 250);
 
     // Authoritative skill evidence (real answers only, not timeouts).
     if (!timedOut) {

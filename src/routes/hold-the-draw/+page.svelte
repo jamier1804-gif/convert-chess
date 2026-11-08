@@ -12,7 +12,7 @@
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
-  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playStreakSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
@@ -814,6 +814,7 @@
 
     const held = outcome !== 'cracked';
     playVerdictSound(held);
+    if (feel.combo >= 2) setTimeout(() => playStreakSound(feel.combo - 1), 250);
     if (score > 0) popScore(`+${score}`, { color: htdGame.accent, big: true });
 
     // Cross-mode endgame-category signal: did the player hold this round?

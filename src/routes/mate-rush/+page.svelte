@@ -7,7 +7,7 @@
   import type { StockfishClient } from '$lib/engine/stockfishClient';
   import { getTablebaseAll, type TablebaseCategory } from '$lib/engine/tablebase';
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
-  import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playSound, playStreakSound, unlockAudio } from '$lib/sound';
   import { Chess } from 'chess.js';
   import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { mateRushLine, reactionSeed } from '$lib/voice';
@@ -540,6 +540,7 @@
     }
 
     playSound(outcome === 'mated' ? 'success' : 'fail');
+    if (feel.combo >= 2) setTimeout(() => playStreakSound(feel.combo - 1), 250);
     if (score > 0) popScore(`+${score}`, { color: mrGame.accent, big: score >= 90 });
 
     phase = 'round-end';

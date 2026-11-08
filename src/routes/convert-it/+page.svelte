@@ -12,7 +12,7 @@
   import { chooseHumanMove, likeliestMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { softDefenceUcis } from '$lib/endgame/softDefence';
-  import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
+  import { playMoveSound, playStreakSound, playVerdictSound, unlockAudio } from '$lib/sound';
   import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
@@ -1199,6 +1199,7 @@
     }
 
     playVerdictSound(outcome === 'converted');
+    if (feel.combo >= 2) setTimeout(() => playStreakSound(feel.combo - 1), 250);
     if (score > 0) popScore(`+${score}`, { color: ciGame.accent, big: true });
     isSuccess = outcome === 'converted';
     isFailed = outcome !== 'converted';
