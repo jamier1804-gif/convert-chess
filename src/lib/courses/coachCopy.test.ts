@@ -25,7 +25,7 @@ describe('displayCoachText', () => {
     expect(displayCoachText(
       'Use the rook to deny a rank or file. Move the pawn while the defender is tied to stopping it.\n\nPlay e7.',
       'e7',
-    )).toBe('Use the rook to deny a rank or file.\n\nMove the pawn while the defender is tied to stopping it.\n\nPlay e7.');
+    )).toBe('Use the rook to deny a rank or file. Move the pawn while the defender is tied to stopping it.\n\nPlay e7.');
   });
 
   it('keeps added context for an opening move', () => {
@@ -33,7 +33,7 @@ describe('displayCoachText', () => {
       'This is the Lucena position. Build a bridge before the side checks begin.\n\nPlay Re4.',
       'Re4',
       { isOpeningMove: true },
-    )).toBe('This is the Lucena position.\n\nBuild a bridge before the side checks begin.\n\nPlay Re4.');
+    )).toBe('This is the Lucena position. Build a bridge before the side checks begin.\n\nPlay Re4.');
   });
 
   it('keeps a complete four-part opening explanation', () => {
@@ -41,7 +41,18 @@ describe('displayCoachText', () => {
       'White has a king and pawn; Black has a lone king. White has a forced win. The plan is to take the opposition. Kd6 reaches a key square. Play Kd6.',
       'Kd6',
       { isOpeningMove: true },
-    )).toBe('White has a king and pawn; Black has a lone king.\n\nWhite has a forced win.\n\nThe plan is to take the opposition.\n\nKd6 reaches a key square.\n\nPlay Kd6.');
+    )).toBe('White has a king and pawn; Black has a lone king. White has a forced win. The plan is to take the opposition. Kd6 reaches a key square.\n\nPlay Kd6.');
+  });
+
+  it('runs a short message together and breaks a long one into short paragraphs', () => {
+    const short = displayCoachText('His king went to f2. We attack the pawn from behind.\n\nPlay Qd3.', 'Qd3');
+    expect(short).toBe('His king went to f2. We attack the pawn from behind.\n\nPlay Qd3.');
+    const long = 'Welcome to Pawn Endgame Fundamentals. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. His king is outside, so we run. Play h6.';
+    const out = displayCoachText(long, 'h6');
+    const paragraphs = out.split('\n\n');
+    expect(paragraphs.at(-1)).toBe('Play h6.');
+    expect(paragraphs.length).toBeGreaterThan(2);
+    for (const paragraph of paragraphs.slice(0, -1)) expect(paragraph.split(/\s+/).length).toBeLessThanOrEqual(34);
   });
 
   it('always repairs the move prompt from verified SAN', () => {
@@ -53,7 +64,7 @@ describe('displayCoachText', () => {
       'Your King must lead the pawn. Take your time. The whole explanation stays visible. Play Ke2.',
       'Ke2',
       { includeMovePrompt: false },
-    )).toBe('Your King must lead the pawn.\n\nTake your time.\n\nThe whole explanation stays visible.');
+    )).toBe('Your King must lead the pawn. Take your time. The whole explanation stays visible.');
   });
 });
 
@@ -122,10 +133,10 @@ describe('splitPlayLine — a restated move is not shown twice', () => {
     let steps = 0;
     let dropped = 0;
     for (const file of readdirSync(dir).filter((name) => name.endsWith('.json'))) {
-      const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { lines: { id: string; mainLine: { coachText?: string; funnyCoachText?: string }[] }[] };
+      const course = JSON.parse(readFileSync(resolve(dir, file), 'utf8')) as { lines: { id: string; mainLine: { coachText?: string }[] }[] };
       for (const lesson of course.lines) {
         for (const step of lesson.mainLine) {
-          for (const text of [step.coachText, step.funnyCoachText]) {
+          for (const text of [step.coachText]) {
             if (!text) continue;
             const paragraphs = coachParagraphs(text);
             const split = splitPlayLine(paragraphs);
@@ -144,7 +155,7 @@ describe('splitPlayLine — a restated move is not shown twice', () => {
         }
       }
     }
-    expect(steps).toBeGreaterThan(1500);
+    expect(steps).toBeGreaterThan(900);
     console.log(`restated moves dropped: ${dropped} of ${steps} steps`);
   });
 });

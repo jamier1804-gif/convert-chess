@@ -259,7 +259,7 @@ const bnMateSceneLibrary = [
     ],
     coachText: {
       1: paragraphs(
-        'A real game: Ivanchuk against Morozevich, Reggio Emilia 2011. You are White.',
+        'A real game. You are White.',
         'Your bishop is on dark squares this time, so the right corners are a1 and h8.',
         'Black’s king is already on the first rank. First bring your king over.',
         'Play Kd5.',
@@ -311,14 +311,14 @@ const bnMateSceneLibrary = [
       43: go('h6', 'g7', { squares: [sq('a1', 'red'), sq('b1', 'blue')], note: 'Red is Black’s king. Blue is b1, still covered by the knight.' }),
     },
     completionText: paragraphs(
-      'Checkmate, exactly as Ivanchuk played it.',
+      'Checkmate.',
       'A different bishop and a different corner, but the same method: take squares in turn, walk the king to the bishop’s corner, and finish with a knight check and a bishop mate.',
     ),
   },
   {
     id: 'bn-mate-6',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Firouzja–Duda, Sinquefield Cup 2025. Light-squared bishop, so the king is driven to h1; Black resigned after Kg3, and the scene finishes the mate.',
+    distinctnessNote: 'Real game. Light-squared bishop, so the king is driven to h1; Black resigned after Kg3, and the scene finishes the mate.',
     startFen: FIROUZJA,
     moves: [
       'f4e2', 'd1d2', 'd4e4', 'd2e1', 'e4e3', 'e1f1', 'e2f4', 'f1e1', 'd3c2', 'e1f1', 'c2b3', 'f1e1', 'f4g2', 'e1f1', 'e3f3',
@@ -326,7 +326,7 @@ const bnMateSceneLibrary = [
     ],
     coachText: {
       1: paragraphs(
-        'A real game: Firouzja against Duda, Sinquefield Cup 2025. You are White.',
+        'A real game. You are White.',
         'Your bishop is on light squares, so the king has to go to a8 or h1. Here h1 is closer.',
         'Start by bringing the knight to e2, where it covers c1 and c3.',
         'Play Ne2.',
@@ -338,7 +338,7 @@ const bnMateSceneLibrary = [
       11: paragraphs('Black’s king went to f1.', 'A waiting move: from b3 the bishop still covers d1.', 'Play Bb3.'),
       13: paragraphs('Black’s king came back to e1.', 'Check from g2: the king has to go to f1.', 'Play Ng2+.'),
       15: paragraphs('Follow with your king: on f3 it takes e2 and f2, and protects the knight.', 'Play Kf3.'),
-      17: paragraphs('Black’s king went to g1.', 'Firouzja played the next move, and Black resigned.', 'On g3 your king takes f2 and h2.', 'Play Kg3.'),
+      17: paragraphs('Black’s king went to g1.', 'In the game, Black resigned after the next move.', 'On g3 your king takes f2 and h2.', 'Play Kg3.'),
       19: paragraphs('The game ended here, but now finish it the fastest way.', 'Black’s king went to f1. From d1 the bishop takes e2.', 'Play Bd1.'),
       21: paragraphs('Black’s king went to g1.', 'From e2 the bishop takes f1, so the king can only go to h1.', 'Play Be2.'),
       23: paragraphs('Black’s king is in the right corner.', 'The knight heads for h3, where it will check.', 'Play Nf4.'),
@@ -363,7 +363,7 @@ const bnMateSceneLibrary = [
     },
     completionText: paragraphs(
       'Checkmate in the light corner.',
-      'Firouzja’s method was the one you learned: wall the king in, walk it to the bishop’s corner, then knight check and bishop mate.',
+      'The method was the one you learned: wall the king in, walk it to the bishop’s corner, then knight check and bishop mate.',
       'With a bishop and a knight, always ask first: which corner does my bishop control?',
     ),
   },

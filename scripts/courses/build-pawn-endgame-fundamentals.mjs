@@ -107,7 +107,7 @@ const breakthroughExamples = [
     expectedResult: 'win', // Stockfish 18, 45 s: h5 +199.68
     moves: ['b3b4', 'a5b4', 'a4a5', 'd7c7', 'g4g5', 'f6g5', 'f4g5', 'h6g5', 'h4g5', 'b4b3', 'e4d3', 'c7d7', 'g5g6', 'f7g6', 'f5g6'],
     coachText: {
-      1: paragraphs("Black’s king looks active enough to hold everything.", "Capablanca wins by creating passed-pawn threats on both wings.", "Start on the queenside. b4 forces Black to decide what happens to the a- and c-pawns.", "If Black captures with the c-pawn instead, White can take on d4 and use the kingside break.", "Play b4."),
+      1: paragraphs("Black’s king looks active enough to hold everything.", "White wins by creating passed-pawn threats on both wings.", "Start on the queenside. b4 forces Black to decide what happens to the a- and c-pawns.", "If Black captures with the c-pawn instead, White can take on d4 and use the kingside break.", "Play b4."),
       3: paragraphs("Black’s a-pawn has left the a-file.", "Use the space it gave you.", "Play a5."),
       5: paragraphs("Black’s king is now busy on the queenside.", "That is your cue to switch wings.", "Play g5."),
       7: paragraphs("Keep opening files.", "Play fxg5."),
@@ -433,16 +433,16 @@ const specs = applyFunnyPawnEndgameCopy([
     expectedResult: 'win',
     moves: ['h5h6', 'a8b7', 'h6h7', 'b7c6', 'h7h8q'],
     coachText: {
-      1: 'Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Play h6.',
-      3: 'The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7.',
-      5: 'The box is now only two squares wide. Black’s king is still outside it, so the pawn promotes safely. Play h8=Q.',
+      1: 'Welcome to Pawn Endgame Fundamentals. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race.\n\nThe highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. His king is outside, so we run.\n\nPlay h6.',
+      3: 'The box shrinks as the pawn advances. His king moves closer but is still outside, so it can't catch up.\n\nPlay h7.',
+      5: 'The box is now only two squares wide, and his king is still outside it, so the pawn promotes safely.\n\nPlay h8=Q.',
     },
     funnyCoachText: {
       1: 'The rule of the square saves you from calculating the whole race: picture the box from the pawn to promotion. If Black’s king can step inside, it catches the pawn. Black’s king is outside, so run. He’s giving NPC chase energy. 💀\n\nPlay h6.',
       3: 'The pawn advances, so its square shrinks. Black’s king is closer, but still outside: it cannot catch you.\n\nThe king is sprinting and still losing. Embarrassing.\n\nPlay h7.',
       5: 'The box is now only two squares wide. Black’s king is still outside, so promote safely.\n\nHe missed the bus, the train and the entire pawn. It’s wraps.\n\nPlay h8=Q.',
     },
-    completionText: 'Outside the square means the king cannot catch the pawn. Rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.',
+    completionText: 'Outside the square means the king can't catch the pawn. We rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.',
     funnyCompletionText: 'Outside the square means the king cannot catch the pawn. Rebuild the box after every push: it shrinks as the pawn advances. Black’s king missed the whole race. It’s wraps. 💀',
     variants: [
       ['7k/8/8/P7/8/8/8/7K w - - 0 1', 'mirror-files'],
@@ -464,11 +464,11 @@ const specs = applyFunnyPawnEndgameCopy([
     expectedResult: 'win',
     moves: ['g2g4', 'a4b5', 'g4g5', 'b5c5', 'g5g6', 'c5d4', 'g6g7', 'd4e3', 'g7g8q'],
     coachText: {
-      1: 'A pawn that has not moved can advance two squares on its first move. Factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins. Play g4.',
-      3: 'The opening double step gained a full tempo. Black’s king is still outside the box, so keep running. Play g5.',
-      5: 'Each push shrinks the box again. Black keeps chasing, but it still cannot enter in time. Play g6.',
-      7: 'The pawn is one move from promotion and the king remains outside the final box. Play g7.',
-      9: 'The two-square first move kept the pawn ahead for the entire race. Finish the lesson by promoting. Play g8=Q.',
+      1: 'A pawn that hasn't moved can advance two squares on its first move, and we factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins.\n\nPlay g4.',
+      3: 'The opening double step gained a full tempo. His king is still outside the box, so we keep running.\n\nPlay g5.',
+      5: 'Each push shrinks the box again. He keeps chasing, but he still can't enter in time.\n\nPlay g6.',
+      7: 'The pawn is one move from promotion, and his king remains outside the final box.\n\nPlay g7.',
+      9: 'The two-square first move kept the pawn ahead for the entire race. We finish by promoting.\n\nPlay g8=Q.',
     },
     funnyCoachText: {
       1: 'This pawn has not moved yet, so g4 gets a two-square dash. That saves a whole move: g3 only draws here, but g4 wins. The pawn got a head start and is speedrunning. Play g4.',
@@ -477,7 +477,7 @@ const specs = applyFunnyPawnEndgameCopy([
       7: 'One more push and the pawn promotes. Black’s king is still outside the final square; the chase is officially in shambles. Play g7.',
       9: 'The opening double step kept the pawn ahead for the whole race. Cash in the tempo and promote to a queen. The pawn’s speedrun ends with a promotion screen. Play g8=Q.',
     },
-    completionText: 'When a pawn is still on its starting square, remember its two-square first move. Count that as one move when you build the square—the pawn may be one tempo faster than it looks.',
+    completionText: 'When a pawn is still on its starting square, we remember its two-square first move. We count that as one move when we build the square: the pawn may be one tempo faster than it looks.',
     funnyCompletionText: 'A pawn on its starting square can move two squares on move one. Count that as one move when building the square: it may be a full tempo faster than it looks. This pawn got a head start and never looked back. 💀',
     variants: [
       ['1K6/8/8/8/1k6/8/7P/8 w - - 0 1', 'shift-files-+1'],
@@ -500,12 +500,12 @@ const specs = applyFunnyPawnEndgameCopy([
     terminal: 'stalemate',
     moves: ['f5g5', 'f7g7', 'f4f5', 'g7f7', 'f5f6', 'f7f8', 'g5g6', 'f8g8', 'f6f7', 'g8f8', 'g6f6'],
     coachText: {
-      1: 'White has to move first, allowing Black to answer the king’s approach and take the opposition. Begin the attempt by stepping closer. Play Kg5.',
-      3: 'Advance the pawn while the kings remain locked in their opposition battle. Play f5.',
-      5: 'Keep pushing, but notice that Black’s king continues to meet White’s king from the key file. Play f6.',
-      7: 'Bring the king forward to support the pawn. Black still has the defensive opposition. Play Kg6.',
-      9: 'Push with check and force Black back in front of the pawn. Play f7+.',
-      11: 'White cannot make progress without giving Black a move. This final king step produces stalemate and confirms the draw. Play Kf6.',
+      1: 'We have to move first, which lets him answer our king's approach and take the opposition. We begin the attempt by stepping closer.\n\nPlay Kg5.',
+      3: 'We advance the pawn while the kings stay locked in their opposition battle.\n\nPlay f5.',
+      5: 'We keep pushing, but notice that his king keeps meeting ours from the key file.\n\nPlay f6.',
+      7: 'We bring the king forward to support the pawn. He still has the defensive opposition.\n\nPlay Kg6.',
+      9: 'We push with check and force his king back in front of the pawn.\n\nPlay f7+.',
+      11: 'We can't make progress without giving him a move. This final king step produces stalemate and confirms the draw.\n\nPlay Kf6.',
     },
     funnyCoachText: {
       1: 'White has to move first, so Black can answer the king’s approach and take the opposition. That means Black controls who has to give way. Start by stepping closer.\n\nBlack is about to copy your king like it’s a tutorial. 💀\n\nPlay Kg5.',
@@ -515,7 +515,7 @@ const specs = applyFunnyPawnEndgameCopy([
       9: 'Push with check to force Black’s king back in front of the pawn.\n\nOne square forward, one king shoved back. Finally, some movement.\n\nPlay f7+.',
       11: 'White cannot make progress without giving Black a move. This last king step leaves Black with no legal moves and no check: stalemate, so it’s a draw.\n\nWe did all that walking to end in a timeout. 💀\n\nPlay Kf6.',
     },
-    completionText: 'Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.',
+    completionText: 'Draw. Because we moved first, he could keep answering with the opposition. The final position is stalemate: his king isn't in check but has no legal move.',
     funnyCompletionText: 'It’s a draw. White moved first, so Black kept the opposition. The finish is stalemate: Black is not in check but has no legal moves.\n\nAll that king-walking just to get timed out. 💀',
     variants: [],
   },

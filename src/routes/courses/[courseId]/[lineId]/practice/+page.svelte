@@ -19,6 +19,7 @@
   import { validatePosition } from '$lib/trainer/validatePosition';
   import { lookupPosition, type TablebaseLookup } from '$lib/courses/tablebase';
   import { authedFetch } from '$lib/authedFetch';
+  import { showFeaturePaywall } from '$lib/stores/paywall';
   import { chooseHumanMove, requestHumanProbabilities, type HumanProbabilities } from '$lib/engine/humanMove';
   import { markChallengeComplete } from '$lib/courses/progress';
   import { recordActivity } from '$lib/journey/activity';
@@ -482,7 +483,7 @@
 
   onMount(async () => {
     const response = await authedFetch(`/api/lessons/${encodeURIComponent(courseId)}/${encodeURIComponent(lessonId)}/challenge`);
-    if (response.status === 403) { phase = 'premium-locked'; return; }
+    if (response.status === 403) { phase = 'premium-locked'; showFeaturePaywall('mastery_test'); return; }
     if (!response.ok) { phase = 'guard-failed'; return; }
     challenge = ((await response.json()) as { challenge: LessonChallenge }).challenge;
     records = newRecords(challenge.items.length);
@@ -636,10 +637,10 @@
           <div class="bubble" class:bubble-wrong={itemPhase === 'wrong'} class:bubble-complete={itemPhase === 'correct'}>
             <div class="bubble-text">
               {#if itemPhase === 'correct'}
-                <strong>{rightLine($coachTone, index)}</strong>
+                <strong>{rightLine(index)}</strong>
                 {#each coachParagraphs(item.explanation) as paragraph}<p>{paragraph}</p>{/each}
               {:else if itemPhase === 'wrong'}
-                <strong>{wrongLine($coachTone, index)}</strong>
+                <strong>{wrongLine(index)}</strong>
                 {#each coachParagraphs(feedbackText) as paragraph}<p>{paragraph}</p>{/each}
                 {#if feedbackDetail}<p class="detail">{feedbackDetail}</p>{/if}
               {:else if itemPhase === 'offline'}

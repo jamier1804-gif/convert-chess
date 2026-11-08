@@ -137,7 +137,7 @@ export const queenPawnScenes = [
         'Play Qxd2+.',
       ),
       21: paragraphs(
-        'Play Qf2#.',
+        'And that's checkmate.\n\nPlay Qf2#.',
       ),
     },
     visuals: {

@@ -899,7 +899,7 @@
           <p>{current?.goal === 'mate' ? 'Mate in one, found.' : `Every other move ${current?.goal === 'draw' ? 'loses' : 'lets the win slip'}.`}</p>
         {:else if lastResult.reason === 'missed'}
           <!-- Keep the move-specific explanation below the tone-aware headline. -->
-          <h1><EmojiText text={masteryReaction ?? wrongLine($coachTone, index).replace(/\.$/, '')} /></h1>
+          <h1><EmojiText text={masteryReaction ?? wrongLine(index).replace(/\.$/, '')} /></h1>
           <p>{current?.goal === 'mate' ? 'Mate in one was' : 'The only move was'} <strong>{lastResult.alternatives?.join(' or ')}</strong>.</p>
         {:else if lastResult.reason === 'kept'}
           <h1>{#if ratingTest}<span class="rating-check-pop" aria-hidden="true"><Icon name="check" size={20} tone="green" glow={false} /></span>{/if}<EmojiText text={masteryReaction ?? `Correct — ${current?.goal === 'draw' ? 'held' : 'still winning'}`} /></h1>

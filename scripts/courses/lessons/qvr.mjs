@@ -187,7 +187,7 @@ export const qvrScenes = [
   {
     id: 'qvr-4',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Svidler–Howell, Amsterdam 2010. Svidler brings his king up, lets the rook come back next to its king, and uses the triangle Qd5+, Qh1+, Qh5 to reach the Philidor position with Black to move. After the resignation the scene plays on until the rook falls (Qh1+, Qg1+, Qxa7).',
+    distinctnessNote: 'Real game. Svidler brings his king up, lets the rook come back next to its king, and uses the triangle Qd5+, Qh1+, Qh5 to reach the Philidor position with Black to move. After the resignation the scene plays on until the rook falls (Qh1+, Qg1+, Qxa7).',
     startFen: SVIDLER_HOWELL,
     // The game ends at 107.Qd5+ (Black resigned); the scene plays on to show
     // why: 107...Kh8 108.Qh1+ Kg8 109.Qg1+ Kh8 110.Qxa7, the most stubborn
@@ -195,7 +195,7 @@ export const qvrScenes = [
     moves: ['e6e7', 'h6g6', 'e4d4', 'g7g8', 'd4e5', 'g6g1', 'e5d5', 'g8h7', 'd5d3', 'h7g8', 'e7f6', 'g1g7', 'd3d5', 'g8h7', 'd5h1', 'h7g8', 'h1h5', 'g7a7', 'h5d5', 'g8h8', 'd5h1', 'h8g8', 'h1g1', 'g8h8', 'g1a7'],
     coachText: {
       1: paragraphs(
-        'A real game: Svidler against Howell, Amsterdam 2010. You are White.',
+        'A real game. You are White.',
         'This is not yet the Philidor position, so do not hunt for the triangle. First improve the king: it must get close enough to box in Black’s king while the queen controls the other escape squares.',
         'Black’s rook has just checked you. Step toward the target setup.',
         'Play Ke7.',
@@ -218,7 +218,7 @@ export const qvrScenes = [
       ),
       19: paragraphs(
         'Zugzwang did its job: the rook left its king and went to a7.',
-        'Check from d5. Howell resigned after this move; play on to see why.',
+        'Check from d5. Black resigned after this move; play on to see why.',
         'Play Qd5+.',
       ),
       21: paragraphs('Black’s king went to h8.', 'Check along the h-file again.', 'Play Qh1+.'),
@@ -242,8 +242,8 @@ export const qvrScenes = [
     },
     completionText: paragraphs(
       'You won the rook.',
-      'Howell resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.',
-      'Svidler used exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.',
+      'Black resigned after Qd5+: whatever Black plays, the rook is lost within three moves, as you just saw.',
+      'That is exactly the method you learned: reach the Philidor position, triangle to pass the move, then check.',
     ),
   },
 ].map((scene, index, all) => ({

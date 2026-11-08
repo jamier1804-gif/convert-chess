@@ -29,7 +29,7 @@ export const pawnRaceScenes = [
       },
     },
     coachText: {
-      1: paragraphs('This position is from Navara against Carlsen, Shamkir 2019. You are Black.', 'Both pawns need two pushes to promote, so it looks equal.', 'A natural idea is to bring your king back to stop White’s pawn. Test it.', 'Play Kf7.'),
+      1: paragraphs('A real game. You are Black.', 'Both pawns need two pushes to promote, so it looks equal.', 'A natural idea is to bring your king back to stop White’s pawn. Test it.', 'Play Kf7.'),
       3: paragraphs('White pushed to c7, and your king is too late to stop it.', 'Now you have to race too.', 'Play h2.'),
       5: paragraphs('White promoted first. Your queen arrives one move later.', 'Play h1=Q+.'),
     },
@@ -85,7 +85,7 @@ export const pawnRaceScenes = [
         g6f5: { text: paragraphs('You tested this too.', 'White pushes to c7, and its queen will arrive with check on the c8–f5 diagonal.'), reply: 'c6c7' },
       },
     },
-    completionText: paragraphs('Carlsen played h2 and won the game.', 'Both pawns needed two pushes, but your queen arrived with check, which gave you the extra tempo to stop White’s pawn.', 'Before you race, ask: who queens first, and does that promotion give check?'),
+    completionText: paragraphs('Black played h2 and won the game.', 'Both pawns needed two pushes, but your queen arrived with check, which gave you the extra tempo to stop White’s pawn.', 'Before you race, ask: who queens first, and does that promotion give check?'),
   },
   {
     id: 'pawn-race-4',
@@ -124,11 +124,11 @@ export const pawnRaceScenes = [
     id: 'pawn-race-6',
     practiceEligible: true,
     keyMoves: [1],
-    distinctnessNote: 'Real game: Karpov–Kasparov, World Championship 1987. Black queens first, but b7 is the only move that holds.',
+    distinctnessNote: 'Real game. Black queens first, but b7 is the only move that holds.',
     startFen: '8/8/1P6/8/3k4/8/p3K1P1/8 w - - 0 74',
     moves: ['b6b7', 'a2a1q', 'b7b8q'],
     coachText: {
-      1: paragraphs('A real game: Karpov against Kasparov, World Championship 1987. You are White.', 'Black’s a-pawn queens in one move, and your b-pawn needs two.', 'But Black’s promotion will not be check, so you get time to queen as well.', 'Every other move loses. Play b7.'),
+      1: paragraphs('A real game. You are White.', 'Black’s a-pawn queens in one move, and your b-pawn needs two.', 'But Black’s promotion will not be check, so you get time to queen as well.', 'Every other move loses. Play b7.'),
       3: paragraphs('Black queened first, but it was not check.', 'Promote now.', 'Play b8=Q.'),
     },
     visuals: {
@@ -140,7 +140,7 @@ export const pawnRaceScenes = [
         g2g4: { text: paragraphs('Black queens, and your b-pawn is still two moves away.', 'That race is lost. Push the b-pawn at once.'), reply: 'a2a1q' },
       },
     },
-    completionText: paragraphs('Karpov played b7, and the game was drawn.', 'Black queened first, but its promotion was not check, so White’s queen arrived in time.', 'Queening first is not enough: the promotion also has to gain a tempo.'),
+    completionText: paragraphs('White played b7, and the game was drawn.', 'Black queened first, but its promotion was not check, so White’s queen arrived in time.', 'Queening first is not enough: the promotion also has to gain a tempo.'),
   },
 ].map((scene, index, all) => ({
   name: 'Pawn Race',

@@ -268,18 +268,18 @@ export const kingOnSixthRankScenes = [
   },
   {
     id: 'king-sixth-8',
-    distinctnessNote: 'Real game: Fischer–Bisguier, US Championship 1958. Fischer reached the knight-pawn position of Example 4 and won it by going round the outside with Ka7.',
+    distinctnessNote: 'Real game. Fischer reached the knight-pawn position of Example 4 and won it by going round the outside with Ka7.',
     startFen: '8/2k5/8/KP6/8/8/8/8 w - - 2 84',
     moves: ['a5a6', 'c7b8', 'a6b6', 'b8c8', 'b6a7', 'c8c7', 'b5b6', 'c7c8', 'b6b7', 'c8d7', 'b7b8q'],
     coachText: {
-      1: paragraphs('A real game: Fischer against Bisguier, US Championship 1958. You are Fischer, with White.', 'This is the knight-pawn ending from Example 4. First bring your king up on the outside.', 'Play Ka6.'),
+      1: paragraphs('A real game. You are White.', 'This is the knight-pawn ending from Example 4. First bring your king up on the outside.', 'Play Ka6.'),
       3: paragraphs(
         'Black’s king went to b8.',
         'Step up to b6: your king reaches the sixth rank ahead of its pawn, and the rule says that wins.',
         'Play Kb6.',
       ),
       5: paragraphs('Black stepped to c8. Go round the outside, away from the stalemate tricks.', 'Play Ka7.'),
-      7: paragraphs('Bisguier resigned here. Push with check.', 'Play b6+.'),
+      7: paragraphs('Black resigned here. Push with check.', 'Play b6+.'),
       9: paragraphs(
         'Black’s king is back on c8.',
         'Push again, with check.',
@@ -299,7 +299,7 @@ export const kingOnSixthRankScenes = [
       9: go('b6', 'b7'),
       11: go('b7', 'b8'),
     },
-    completionText: paragraphs('You win, as Fischer did.', 'He went round the outside of his knight pawn, so stalemate never came into it.'),
+    completionText: paragraphs('You win.', 'He went round the outside of his knight pawn, so stalemate never came into it.'),
   },
 ].map((scene, index, all) => ({
   name: 'The Sixth-Rank Rule',

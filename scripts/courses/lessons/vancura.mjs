@@ -326,14 +326,14 @@ export const vancuraScenes = [
   {
     id: 'vancura-7',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Portisch–Gracs, Hungarian Championship 1955. Gracs had gone wrong with Rd3, Portisch let the win slip with Kd5, and Gracs found the Vancura (Rf6) to draw.',
+    distinctnessNote: 'Real game. Gracs had gone wrong with Rd3, Portisch let the win slip with Kd5, and Gracs found the Vancura (Rf6) to draw.',
     startFen: PORTISCH_GRACS,
     moves: ['f3f6', 'd5e5', 'f6b6'],
     coachText: {
       1: paragraphs(
-        'A real game: Portisch against Gracs, Hungarian Championship 1955. You are Black.',
+        'A real game. You are Black.',
         'Check the conditions: rook pawn on a6, White’s rook in front on a8, and your king safe on g7. That is the Vancura trigger.',
-        'Attack the pawn from the side, as Gracs did.',
+        'Attack the pawn from the side.',
         'Play Rf6.',
       ),
       3: paragraphs(

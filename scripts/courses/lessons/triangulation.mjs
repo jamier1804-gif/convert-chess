@@ -33,7 +33,7 @@ export const triangulationScenes = [
       },
     },
     coachText: {
-      1: paragraphs('Welcome to Triangulation.', 'Here you learn to waste a move with your king on purpose, so your opponent has to move.', 'This is Polgar against Smyslov, Vienna 1993. You are White.', 'The front pawn on e5 needs your king to protect it.', 'The natural plan is to put your king on d4, right next to it. Test it.', 'Play Kd4.'),
+      1: paragraphs('Welcome to Triangulation.', 'Here you learn to waste a move with your king on purpose, so your opponent has to move.', 'A real game. You are White.', 'The front pawn on e5 needs your king to protect it.', 'The natural plan is to put your king on d4, right next to it. Test it.', 'Play Kd4.'),
       3: paragraphs('Black answered Ke6, right in front of your pawns.', 'Now look at your king’s options.', 'Black’s king covers d5, and every other king move either retreats or stops guarding e5.', 'Try to go round with Kc5.', 'Play Kc5.'),
     },
     visuals: {
@@ -78,7 +78,7 @@ export const triangulationScenes = [
         e5e6: { text: paragraphs('The pawn on e6 is unprotected, and Black takes it.', 'Keep the pawns where they are and solve this with the king.'), reply: 'd7e6' },
       },
     },
-    completionText: paragraphs('Polgar played Kc4 in the game. Smyslov answered Kc6, and he resigned after Kd4.', 'Kd4 drew in the first example and won here.', 'The square was the same. The longer route changed who had to move.', 'That is triangulation: go round a triangle of squares to lose a move with your king.'),
+    completionText: paragraphs('In the game, White played Kc4, Black answered Kc6, and Black resigned after Kd4.', 'Kd4 drew in the first example and won here.', 'The square was the same. The longer route changed who had to move.', 'That is triangulation: go round a triangle of squares to lose a move with your king.'),
   },
   {
     id: 'triangulation-tempo-3',
@@ -89,7 +89,7 @@ export const triangulationScenes = [
     coachText: {
       1: paragraphs('One thing changed: your back pawn is on e3 instead of e4.', 'That pawn still has a move to spare, and it will matter.', 'This time go straight to d4.', 'Play Kd4.'),
       3: paragraphs('This is the same standoff as the first example, with you to move.', 'But now you have a spare move: push the back pawn and hand the move to Black.', 'Play e4.'),
-      5: paragraphs('Black had to give way.', 'The pawns now stand on e4 and e5, exactly as in the Polgar game.', 'Play Kd5.'),
+      5: paragraphs('Black had to give way.', 'The pawns now stand on e4 and e5, exactly as at the start.', 'Play Kd5.'),
       7: paragraphs('Your king on d5 guards e6.', 'Play e6.'),
       9: paragraphs('Step next to the queening square.', 'Play Kd6.'),
       11: paragraphs('Push with check.', 'Play e7+.'),
@@ -119,11 +119,11 @@ export const triangulationScenes = [
     id: 'triangulation-tempo-4',
     practiceEligible: true,
     keyMoves: [1, 3],
-    distinctnessNote: 'Real game: Fischer–Bisguier, US Championship 1959. A full three-move triangle b3–b4–a3–b3 returns to the start with Black to move.',
+    distinctnessNote: 'Real game. A full three-move triangle b3–b4–a3–b3 returns to the start with Black to move.',
     startFen: '8/8/1p6/8/2P5/1K1k4/1P6/8 w - - 0 56',
     moves: ['b3b4', 'd3c2', 'b4a3', 'c2d3', 'a3b3', 'd3d2', 'b3a4', 'd2c2', 'b2b4', 'c2d3', 'c4c5', 'b6c5', 'b4c5', 'd3d4', 'c5c6', 'd4d5', 'c6c7', 'd5d6', 'c7c8q'],
     coachText: {
-      1: paragraphs('A new position: Fischer against Bisguier, US Championship 1959. You are White.', 'Your king on b3 guards c4, but it also blocks your b-pawn. Black’s king on d3 is waiting for it to leave.', 'If Black had the move here, every Black move would lose.', 'So go round a triangle: b4, then a3, then back to b3.', 'This is the only winning move. Play Kb4.'),
+      1: paragraphs('A new position. You are White.', 'Your king on b3 guards c4, but it also blocks your b-pawn. Black’s king on d3 is waiting for it to leave.', 'If Black had the move here, every Black move would lose.', 'So go round a triangle: b4, then a3, then back to b3.', 'This is the only winning move. Play Kb4.'),
       3: paragraphs('Black’s king attacks b2.', 'Guard it from a3. This is the only winning move.', 'Play Ka3.'),
       5: paragraphs('Black’s king came back to attack c4.', 'Close the triangle.', 'Play Kb3.'),
       7: paragraphs('That was the starting position, but with Black to move, and its king had to leave d3.', 'Now c4 is no longer attacked, so your king is free to leave b3.', 'Play Ka4.'),
@@ -155,7 +155,7 @@ export const triangulationScenes = [
         b4b5: { text: paragraphs('Black takes c4, and the position is a draw.', 'Break with c5 instead.'), reply: 'd3c4' },
       },
     },
-    completionText: paragraphs('Fischer played this exact triangle, and Bisguier resigned after b4.', 'Three king moves brought the king back to b3, and the move had passed to Black.', 'When a position would be better with your opponent to move, look for a triangle that lets your king return to the same square.'),
+    completionText: paragraphs('White played this exact triangle, and Black resigned after b4.', 'Three king moves brought the king back to b3, and the move had passed to Black.', 'When a position would be better with your opponent to move, look for a triangle that lets your king return to the same square.'),
   },
 ].map((scene, index, all) => ({
   name: 'Triangulation',

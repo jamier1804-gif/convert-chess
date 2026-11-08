@@ -149,11 +149,11 @@ export const pawnEndgameDrawsScenes = [
   {
     id: 'pawn-draws-6',
     keyMoves: [1, 3, 5],
-    distinctnessNote: 'Real game, Carlsen–Ding Liren, Norway Chess 2019: the same technique on the g-file. Kg2 gets in front of the pawn, Kg1 takes the centre square, Kh1 meets the king.',
+    distinctnessNote: 'Real game: the same technique on the g-file. Kg2 gets in front of the pawn, Kg1 takes the centre square, Kh1 meets the king.',
     startFen: '8/8/8/8/7k/5Kp1/8/8 w - - 4 58',
     moves: ['f3g2', 'h4g4', 'g2g1', 'g4h3', 'g1h1', 'g3g2', 'h1g1', 'h3g3'],
     coachText: {
-      1: paragraphs('A real game: Carlsen against Ding Liren, Norway Chess 2019.', 'You are Carlsen, with White, and Black has the extra g-pawn.', 'First, the rule: get your king in front of the pawn.', 'This is the only drawing move.', 'Play Kg2.'),
+      1: paragraphs('A real game.', 'You are White, and Black has the extra g-pawn.', 'First, the rule: get your king in front of the pawn.', 'This is the only drawing move.', 'Play Kg2.'),
       3: paragraphs('This is the first position of the course, moved over to the g-file.', 'Use the centre square, right in front of the pawn: from g1 you can meet Black’s king on either side, f1 if it goes to f3, h1 if it goes to h3.', 'This is the only drawing move.', 'Play Kg1.'),
       5: paragraphs('Black’s king went to h3.', 'Meet it on h1, so the kings face each other.', 'This is the only drawing move.', 'Play Kh1.'),
       7: paragraphs('Black pushed with check.', 'Step back in front of the pawn: the kings line up with Black to move.', 'Play Kg1.'),
@@ -164,7 +164,7 @@ export const pawnEndgameDrawsScenes = [
       5: { arrows: [{ from: 'g1', to: 'h1', color: 'green' }] },
       7: { arrows: [{ from: 'h1', to: 'g1', color: 'green' }] },
     },
-    completionText: paragraphs('Stalemate: a draw.', 'The players agreed a draw after the pawn reached g2, because this stalemate was coming.', 'Carlsen used exactly the method from this course: get in front of the pawn, take the centre square, and meet the king.'),
+    completionText: paragraphs('Stalemate: a draw.', 'The players agreed a draw after the pawn reached g2, because this stalemate was coming.', 'That is the method from this course: get in front of the pawn, take the centre square, and meet the king.'),
   },
 ].map((scene, index, all) => ({
   name: 'Drawing King and Pawn Endings',

@@ -332,11 +332,11 @@ export const connectedPassedPawnScenes = [
     id: 'connected-pawns-11',
     learnerSide: 'black',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Janata–Smyslov, Lugano Olympiad 1968. The b- and c-pawns leapfrog: b4, c3, b3, c2+, each pawn moving only onto a protected square.',
+    distinctnessNote: 'Real game. The b- and c-pawns leapfrog: b4, c3, b3, c2+, each pawn moving only onto a protected square.',
     startFen: '8/8/4k3/1pp5/2p1PP2/8/3K4/8 b - - 1 39',
     moves: ['b5b4', 'd2c2', 'c4c3', 'c2c1', 'b4b3', 'c1b1', 'c3c2', 'b1c1'],
     coachText: {
-      1: paragraphs('A real game: Janata against Smyslov, Lugano Olympiad 1968. You are Black.', 'Your connected pair is the b5 and c4 pawns. The front pawn is c4.', 'Pushing it with check looks forcing, but on c3 nothing protects it, and White’s king takes it.', 'Bring the rear pawn up instead.', 'Play b4.'),
+      1: paragraphs('A real game. You are Black.', 'Your connected pair is the b5 and c4 pawns. The front pawn is c4.', 'Pushing it with check looks forcing, but on c3 nothing protects it, and White’s king takes it.', 'Bring the rear pawn up instead.', 'Play b4.'),
       3: paragraphs('Now it is the front pawn’s turn.', 'On c3 it is protected by the b4 pawn.', 'Play c3.'),
       5: paragraphs('The b-pawn is behind again.', 'Pushing c2 now would leave that pawn unprotected, and White’s king would take it.', 'Bring the b-pawn up first.', 'Play b3.'),
       7: paragraphs('The front pawn can advance again: on c2 it is protected by b3.', 'Play c2+.'),
@@ -355,7 +355,7 @@ export const connectedPassedPawnScenes = [
         c3c2: { text: paragraphs('The front pawn is unprotected on c2, and White’s king takes it.', 'Bring the b-pawn up first.'), reply: 'c1c2' },
       },
     },
-    completionText: paragraphs('Smyslov played b4 and c3, and White resigned.', 'The pawns took turns: the rear pawn caught up, then the front pawn stepped onto a protected square.', 'White’s king cannot take either pawn, and Black wins.'),
+    completionText: paragraphs('The pawns advanced with b4 and c3, and White resigned.', 'The pawns took turns: the rear pawn caught up, then the front pawn stepped onto a protected square.', 'White’s king cannot take either pawn, and Black wins.'),
   },
 ].map((scene, index, all) => ({
   name: 'Connected Passed Pawns',

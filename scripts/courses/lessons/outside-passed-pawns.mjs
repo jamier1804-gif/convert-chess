@@ -426,11 +426,11 @@ export const outsidePassedPawnScenes = [
     practiceEligible: true,
     keyMoves: [1, 25],
     learnerSide: 'black',
-    distinctnessNote: 'Real game: Burn–Rubinstein, 1912. Escorting the a-pawn draws; Kc5 heads for the centre, the a-pawn drags White’s king away, and Black wins d5 and g5.',
+    distinctnessNote: 'Real game. Escorting the a-pawn draws; Kc5 heads for the centre, the a-pawn drags White’s king away, and Black wins d5 and g5.',
     startFen: '8/8/p5p1/3P2P1/1k6/3K4/8/8 b - - 0 55',
     moves: ['b4c5', 'd3e4', 'c5d6', 'e4d4', 'a6a5', 'd4c4', 'a5a4', 'c4b4', 'd6d5', 'b4a4', 'd5e5', 'a4b4', 'e5f5', 'b4c4', 'f5g5', 'c4d3', 'g5f4', 'd3e2', 'f4g3', 'e2f1', 'g3h2', 'f1f2', 'g6g5', 'f2f3', 'h2h3', 'f3f2', 'g5g4', 'f2f1', 'h3h2', 'f1f2', 'g4g3', 'f2f3', 'g3g2', 'f3f2', 'g2g1q'],
     coachText: {
-      1: paragraphs('A real game: Burn against Rubinstein, 1912. You are Black.', 'Your outside passer is the a6 pawn. Escorting it with your king only draws.', 'Send your king toward the centre instead, where White’s pawns are. This is the only winning move.', 'Play Kc5.'),
+      1: paragraphs('A real game. You are Black.', 'Your outside passer is the a6 pawn. Escorting it with your king only draws.', 'Send your king toward the centre instead, where White’s pawns are. This is the only winning move.', 'Play Kc5.'),
       3: paragraphs(
         'White’s king came to e4 to defend d5.',
         'Step to d6, still watching the d5 pawn.',
@@ -500,12 +500,12 @@ export const outsidePassedPawnScenes = [
         b4a5: { text: paragraphs('Escorting the a-pawn only draws.', 'Your king is needed in the centre.'), reply: 'd3d4' },
       },
     },
-    completionText: paragraphs('You win, as Rubinstein did.', 'The a-pawn pulled White’s king to a4, and your king took d5 and g5 while it was away.', 'The pawn that queened was not the outside passer.'),
+    completionText: paragraphs('You win.', 'The a-pawn pulled White’s king to a4, and your king took d5 and g5 while it was away.', 'The pawn that queened was not the outside passer.'),
   },
   {
     id: 'outside-passer-7',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Rubinstein–Duras, San Sebastian 1911. h6+ throws the bait away; the king walks to a6 while Black’s king takes the h-pawn.',
+    distinctnessNote: 'Real game. h6+ throws the bait away; the king walks to a6 while Black’s king takes the h-pawn.',
     startFen: '8/6k1/p7/P6P/6K1/8/8/8 w - - 1 71',
     moves: ['g4g5', 'g7h7', 'g5f6', 'h7h6', 'f6e6', 'h6h5', 'e6d6', 'h5g5', 'd6c6', 'g5f5', 'c6b6', 'f5e6', 'b6a6', 'e6d7', 'a6b7', 'd7d6', 'a5a6', 'd6c5', 'a6a7', 'c5b5', 'a7a8q'],
     coachText: {
@@ -560,7 +560,7 @@ export const outsidePassedPawnScenes = [
         h5h6: { text: paragraphs('Black’s king takes the pawn, and the bait is gone for nothing.', 'This only draws.'), reply: 'g7h6' },
       },
     },
-    completionText: paragraphs('You win. Duras resigned when Rubinstein played Kf6.', 'The h-pawn kept Black’s king busy on the kingside while your king took a6.'),
+    completionText: paragraphs('You win. Black resigned when you played Kf6.', 'The h-pawn kept Black’s king busy on the kingside while your king took a6.'),
   },
 ].map((scene, index, all) => ({
   name: 'The Outside Passed Pawn',

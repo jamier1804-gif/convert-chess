@@ -130,17 +130,6 @@
   let line: Line | null = null;
   let userSteps: MainLineStep[] = []; // the White (attacker) steps the player actually plays
   let stepIndex = 0; // index into line.mainLine (both colors)
-  // Plain wording is the default, so the first lesson offers the funny tone
-  // once. Seen after a tap, a dismissal or the first move.
-  const TONE_HINT_KEY = 'cc-tone-hint-seen';
-  let toneHintSeen = true; // until storage has been read in the browser
-  function markToneHintSeen() {
-    toneHintSeen = true;
-    try { localStorage.setItem(TONE_HINT_KEY, '1'); } catch { /* storage unavailable */ }
-  }
-  function switchToFunny() { coachTone.set('funny'); markToneHintSeen(); track('tone_hint_switched', { courseId, lineId, to: 'funny' }); }
-  $: showToneHint = !toneHintSeen && $coachTone === 'classic' && stepIndex === 0 && !!coachText;
-  $: if (!toneHintSeen && stepIndex > 0) markToneHintSeen();
   let userStepNumber = 0; // 1-based count of White steps completed, for the progress counter
   // Number of plies currently shown on the board. Normally this follows
   // stepIndex (the live lesson position); it can trail it while the learner
@@ -576,7 +565,6 @@
     drawVisuals(lessonVisuals(courseId, line, stepIndex, lineIndex), stepIndex);
   }
   onMount(() => {
-    try { toneHintSeen = localStorage.getItem(TONE_HINT_KEY) === '1'; } catch { toneHintSeen = true; }
     let first = true;
     return arrowMode.subscribe(() => {
       if (first) { first = false; return; }
@@ -606,7 +594,7 @@
       trialOfferCelebrated = true;
       celebrateLessonComplete();
     }
-    showFeaturePaywall('premium_lesson');
+    showFeaturePaywall('premium_lesson_done');
   }
 
   // Count each rendered offer without introducing a visitor identifier.
@@ -901,7 +889,7 @@
       } else if (previewTotal && item.example > 2 && examplesDoneHere >= 2) {
         // The paywall's copy congratulates finishing example 1, so it must
         // not fire from jumping ahead in the picker before that's true.
-        showFeaturePaywall('premium_lesson');
+        showFeaturePaywall('premium_lesson_done');
       }
       return;
     }
@@ -954,6 +942,7 @@
       if (response.status === 403) {
         phase = 'premium-locked';
         track('locked_lesson_viewed', { course_id: courseId, line_id: lineId, source: 'direct' });
+        showFeaturePaywall('premium_lesson');
         return;
       }
       if (!response.ok) { phase = 'not-found'; return; }
@@ -1023,9 +1012,7 @@
   // visible arguments restores proper reactivity.
   $: step = line?.mainLine[stepIndex] ?? null;
   $: activeStepOverride = line && step ? copyOverrides.lines[line.id]?.steps[String(step.ply)] : undefined;
-  $: activeCoachText = ($coachTone === 'classic'
-    ? activeStepOverride?.coachText ?? step?.classicCoachText ?? step?.coachText
-    : step?.funnyCoachText ?? activeStepOverride?.coachText ?? step?.coachText) ?? '';
+  $: activeCoachText = (activeStepOverride?.coachText ?? step?.coachText) ?? '';
   $: activeCoachPrompt = activeStepOverride?.coachPrompt ?? step?.coachPrompt ?? '';
   // Free players and guests finishing a lesson: their next biggest Elo gain,
   // when it's a Premium lesson (loaded once, when the lesson completes).
@@ -1049,11 +1036,8 @@
     }).catch(() => { premiumNext = nextPremiumSkill(); });
   }
   $: completionCopy = line
-    ? ($coachTone === 'classic'
-      ? copyOverrides.lines[line.id]?.completionText ?? line.classicCompletionText ?? line.completionText
-      : line.funnyCompletionText ?? copyOverrides.lines[line.id]?.completionText ?? line.completionText) ?? ''
+    ? (copyOverrides.lines[line.id]?.completionText ?? line.completionText) ?? ''
     : '';
-  $: basicMateCompletion = courseId === 'basic-checkmates' && ['queen-shrink-the-box', 'rook-build-the-barrier', 'two-rook-ladder', 'queen-rook-ladder'].includes(line?.id ?? '');
   $: coachText = activeCoachText && step
       ? displayCoachText(activeCoachText, step.moveSan, {
         isOpeningMove: step === line?.mainLine.find((candidate) => candidate.mover === (line?.sideToMove ?? 'white')),
@@ -1082,9 +1066,7 @@
   $: reviewedStepOverride = line && reviewedPromptStep
     ? copyOverrides.lines[line.id]?.steps[String(reviewedPromptStep.ply)]
     : undefined;
-  $: reviewedCoachTextRaw = ($coachTone === 'classic'
-    ? reviewedStepOverride?.coachText ?? reviewedPromptStep?.classicCoachText ?? reviewedPromptStep?.coachText
-    : reviewedPromptStep?.funnyCoachText ?? reviewedStepOverride?.coachText ?? reviewedPromptStep?.coachText) ?? '';
+  $: reviewedCoachTextRaw = (reviewedStepOverride?.coachText ?? reviewedPromptStep?.coachText) ?? '';
   $: reviewedCoachPrompt = reviewedStepOverride?.coachPrompt ?? reviewedPromptStep?.coachPrompt ?? '';
   $: reviewedCoachText = reviewedCoachTextRaw && reviewedPromptStep
     ? displayCoachText(reviewedCoachTextRaw, reviewedPromptStep.moveSan, {
@@ -1351,13 +1333,9 @@
           <div class="coach-row" role="status">
             <div class="bubble bubble-complete">
               <div class="bubble-text">
-                <p><strong><EmojiText text={$coachTone === 'funny' && basicMateCompletion
-                  ? (nextSkillLessonHref
-                    ? 'BOOM! You just put a king in timeout. One more lesson and this checkmate skill is yours. 💀👑'
-                    : 'BOOM! You’ve learned to put a king in timeout. Ready to practise it? 🤖🔥')
-                  : (nextSkillLessonHref
-                    ? 'Boom! You’ve got the technique down. One more lesson and this skill is yours.'
-                    : 'You’ve got the technique down. Ready to practise?')} /></strong></p>
+                <p><strong><EmojiText text={nextSkillLessonHref
+                  ? 'Nice, you’ve got the technique down. One more lesson and this skill is yours.'
+                  : 'Nice, you’ve got the technique down. Ready to practise?'} /></strong></p>
               </div>
             </div>
           </div>
@@ -1405,9 +1383,9 @@
                 <div class="bubble-text">
                   {#if checkpointLabel}<span class="bubble-checkpoint">{checkpointLabel}</span>{/if}
                   {#if phase === 'wrong'}
-                    <p><strong><EmojiText text={wrongLine($coachTone, stepIndex + wrongAttempts, wrongSan)} /></strong></p>
+                    <p><strong><EmojiText text={wrongLine(stepIndex + wrongAttempts, wrongSan)} /></strong></p>
                     {#each coachSplit.body as paragraph}<p><EmojiText text={paragraph} /></p>{/each}
-                    <p class="coach-immediate"><strong>{wrongAttempts >= 2 && step ? `Play ${step.moveSan}.` : retryLine($coachTone)}</strong></p>
+                    <p class="coach-immediate"><strong>{wrongAttempts >= 2 && step ? `Play ${step.moveSan}.` : retryLine()}</strong></p>
                   {:else if phase === 'refuted' && refutedText}
                     {#each coachParagraphs(refutedText) as paragraph}<p><EmojiText text={paragraph} /></p>{/each}
                   {:else if phase === 'better' && betterMoveText}
@@ -1432,13 +1410,6 @@
               {/if}
               {#if coachExpanded}<button type="button" class="coach-close" on:click={closeCoach}>Back to board</button>{/if}
             </div>
-            {#if showToneHint}
-              <div class="tone-hint" role="note">
-                <span>Want a funnier coach?</span>
-                <button type="button" class="tone-hint-switch" on:click={switchToFunny}>Try Funny</button>
-                <button type="button" class="tone-hint-x" aria-label="Dismiss" on:click={markToneHintSeen}>×</button>
-              </div>
-            {/if}
           </div>
 
           {#if phase === 'refuted'}
@@ -1625,9 +1596,6 @@
   .bubble.bubble-stage-break,.bubble.bubble-better { background:#172119;border-color:#2f5938; }
   .bubble.bubble-review { background:#1b1a18;border-color:#34322e; }
   .coach-bubble-wrap { min-width: 0; width: 100%; }
-  .tone-hint { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: #8d8a82; font-size: .8rem; font-weight: 600; }
-  .tone-hint-switch { padding: 3px 10px; border: 1px solid #3a3833; border-radius: 999px; background: #1c1b18; color: #7ee29a; font: inherit; font-weight: 800; cursor: pointer; }
-  .tone-hint-x { margin-left: auto; padding: 0 6px; border: 0; background: none; color: #6f6d67; font: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; }
   .coach-scroll-cue { display: none; }
   .bubble-text { min-width: 0; width: 100%; }
   .bubble-checkpoint {
@@ -1643,7 +1611,7 @@
   .bubble-text .coach-prompt strong, .bubble-text .coach-immediate strong { color: #62db84; }
   .bubble-hint { margin-top: 8px !important; color: #aaa69d !important; font-size: 0.82rem !important; }
   .bubble-text strong { color:#fff;font-size:1em; }
-  .coach-immediate{margin-top:10px!important;padding-top:9px;border-top:1px solid #34322e;color:#62db84!important}
+  .coach-immediate{margin-top:8px!important;padding-top:0;color:#62db84!important}
 
 
   .lesson-footer-actions { display: flex; gap: 8px; }
@@ -2098,6 +2066,15 @@
     .phone-title strong { font-weight: 850; }
     .phone-title span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #a9a59d; font-weight: 600; }
     .arena-panel-active .phone-title-inline { display: flex; }
+    /* A finished example keeps the same fixed panel height as every other step,
+       so the board never moves or pushes the page into a scroll. Its title and
+       example row hide (the progress bar and the arrows under the board still
+       move between examples) and anything extra, like a Premium offer, scrolls
+       inside the panel instead of growing it. */
+    .arena-panel:not(.arena-panel-active) { height: var(--mobile-panel-height); min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .arena-panel:not(.arena-panel-active) .lesson-head,
+    .arena-panel:not(.arena-panel-active) .example-nav,
+    .arena-panel:not(.arena-panel-active) .phone-title { display: none; }
     /* Board edge to edge. */
     .arena-board-container { padding: 0; }
     .arena-grid { max-width: 480px; }

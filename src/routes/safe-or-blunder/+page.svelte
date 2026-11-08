@@ -1438,11 +1438,8 @@
               <div class="result-title">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#44cc44" stroke-width="2.5" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
                 <span class="sr-only">Correct. </span>
-                <span><EmojiText text={judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.lead ?? 'Correct!'} /></span>
+                <span>{judgeReaction(drill.is_safe, true, quipSeed)}</span>
               </div>
-              {#if judgeReaction($coachTone, drill.is_safe, true, quipSeed)}
-                <p class="result-explanation"><EmojiText text={judgeReaction($coachTone, drill.is_safe, true, quipSeed)?.detail} /></p>
-              {/if}
             </div>
           {:else}
             <div class="result-card wrong">
@@ -1454,8 +1451,8 @@
               </div>
               {#if timedOutQuestion}
                 <p class="result-explanation">You ran out of time before making a call. Try the next one.</p>
-              {:else if !autoFailedRefutation && judgeReaction($coachTone, drill.is_safe, false, quipSeed)}
-                <p class="result-explanation"><EmojiText text={judgeReaction($coachTone, drill.is_safe, false, quipSeed)?.lead} /></p>
+              {:else if !autoFailedRefutation}
+                <p class="result-explanation">{judgeReaction(drill.is_safe, false, quipSeed)}</p>
               {/if}
             </div>
           {/if}

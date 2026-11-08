@@ -185,12 +185,12 @@ export const creatingPassedPawnScenes = [
     id: 'creating-passed-pawn-7',
     practiceEligible: true,
     learnerSide: 'black',
-    distinctnessNote: 'Real game: Spielmann–Rubinstein, St Petersburg 1909. The natural push f5 throws away the win; the king goes first.',
+    distinctnessNote: 'Real game. The natural push f5 throws away the win; the king goes first.',
     startFen: '8/7K/3k1p2/6p1/8/8/5P2/8 b - - 0 74',
     moves: ['d6e5', 'h7g6', 'g5g4'],
     coachText: {
-      1: paragraphs('A real game: Spielmann against Rubinstein, St Petersburg 1909. You are Black.', 'Pushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.', 'Rubinstein brought his king up first: on e5 it guards f6 and f5.', 'Play Ke5.'),
-      3: paragraphs('White’s king came to g6, but your king guards f6.', 'Now the g-pawn can advance. Spielmann resigned after this move.', 'Play g4.'),
+      1: paragraphs('A real game. You are Black.', 'Pushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.', 'Bring the king up first: on e5 it guards f6 and f5.', 'Play Ke5.'),
+      3: paragraphs('White’s king came to g6, but your king guards f6.', 'Now the g-pawn can advance. White resigned after this move.', 'Play g4.'),
     },
     visuals: {
       1: { arrows: [{ from: 'd6', to: 'e5', color: 'green' }], squares: [{ square: 'f5', color: 'blue' }, { square: 'g6', color: 'red' }], note: 'Blue are the squares your king will guard. Red is the square White’s king is heading for.' },
@@ -201,7 +201,7 @@ export const creatingPassedPawnScenes = [
         f6f5: { text: paragraphs('White’s king goes to g6 and attacks both of your pawns.', 'With the pawns loose, the win is gone. Bring the king up first.'), reply: 'h7g6' },
       },
     },
-    completionText: paragraphs('Rubinstein won the game.', 'The natural push would have left both pawns undefended. He supported them with his king first, and only then pushed.', 'Pawns need their king’s support before they move.'),
+    completionText: paragraphs('Black won the game.', 'The natural push would have left both pawns undefended. He supported them with his king first, and only then pushed.', 'Pawns need their king’s support before they move.'),
   },
   {
     id: 'creating-passed-pawn-8',
@@ -233,7 +233,7 @@ export const creatingPassedPawnScenes = [
   {
     id: 'creating-passed-pawn-9',
     practiceEligible: true,
-    distinctnessNote: 'Real game: Kramnik–Aronian, Amber blindfold 2007. Fix the queenside first, bring the king, then make the kingside contact.',
+    distinctnessNote: 'Real game. Fix the queenside first, bring the king, then make the kingside contact.',
     startFen: '8/8/7p/1p6/5kPP/7K/1P6/8 w - - 0 50',
     moves: ['b2b4', 'f4e5', 'h3g3', 'e5e4', 'g4g5', 'e4d3', 'g5h6'],
     coachText: {

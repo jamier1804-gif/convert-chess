@@ -38,7 +38,7 @@
             "a8a3",
             "a8a1"
           ],
-          "coachText": "Welcome to Queen Against Pawns.\n\nBlack’s pawn is one square from queening: with Black to move, it would promote and the material would be equal.\n\nEven against a queen, a pawn this close to queening is a real danger.\n\nYour best plan is to block it with the queen.\n\nFrom a4, your queen covers d1, the queening square, and keeps Black’s king off c2.\n\nPlay Qa4.",
+          "coachText": "Welcome to Queen against Pawns.\n\nA pawn one square from queening is dangerous even against a queen: if Black gets a move, it promotes.\n\nSo we block it. From a4 our queen covers d1 and keeps his king off c2.\n\nPlay Qa4.",
           "visuals": {
             "arrows": [
               {
@@ -58,8 +58,7 @@
               }
             ],
             "note": "Blue shows d1 and c2, which your queen will control."
-          },
-          "funnyCoachText": "Welcome to Queen Against Pawns.\n\nWe've got a QUEEN. Black has one pawn.\n\nShould be free, right?\n\nUnfortunately, that little idiot is sitting one square from promotion. If Black gets a turn to push it, suddenly we're playing queen versus queen.\n\nAbsolutely not.\n\nPlay Qa4. Our queen controls d1, the promotion square, and keeps Black's king away from c2.\n\nWe're putting this pawn's entire career on hold.\n\nPlay Qa4."
+          }
         },
         {
           "ply": 2,
@@ -92,7 +91,7 @@
             "a4g4",
             "a4d1"
           ],
-          "coachText": "Black’s king stepped to b2.\n\nNow plant your queen on d1, the square in front of the pawn.\n\nPlay Qd1.",
+          "coachText": "His king came to b2, so we put the queen right in front of the pawn.\n\nPlay Qd1.",
           "visuals": {
             "arrows": [
               {
@@ -101,8 +100,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king stepped to b2.\n\nNow put our queen directly on d1, right in front of the pawn.\n\nThat's it. Promotion cancelled.\n\nThe pawn has travelled seven ranks just to find a nine-point piece standing on its graduation stage.\n\nImagine getting this far and there's a queen physically blocking the door. 💀\n\nPlay Qd1."
+          }
         },
         {
           "ply": 4,
@@ -139,7 +137,7 @@
             "d1b1",
             "d1a1"
           ],
-          "coachText": "Now the pawn is blocked, and Black’s king can never reach your queen there.\n\nBlack’s king went back to defend the pawn.\n\nYour queen cannot win the pawn on its own, so your king has to help.\n\nPlay Kf4.",
+          "coachText": "Now the pawn is blocked, but his king is still guarding it, and our queen can't win it alone.\n\nTime to bring our king.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -148,8 +146,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Okay, the pawn is completely blocked.\n\nBlack's king can't reach our queen on d1, but he's still guarding the pawn itself.\n\nAnd here's the annoying part: our queen can't actually win it alone.\n\nSo we need to bring in our king.\n\nStart with Kf4.\n\nYes, we have the most powerful piece in chess and still need our king to walk across the board to deal with ONE pawn.\n\nTeamwork, apparently.\n\nPlay Kf4."
+          }
         },
         {
           "ply": 6,
@@ -184,7 +181,7 @@
             "d1b1",
             "d1a1"
           ],
-          "coachText": "Black’s king cannot leave the pawn’s side.\n\nBring your king even closer.\n\nPlay Kf3.",
+          "coachText": "He can't leave the pawn, so we just keep walking our king over.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -193,8 +190,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king can't abandon the pawn, or we'll just take it.\n\nSo he's stuck guarding his little investment while our king gets closer.\n\nKf3.\n\nThe queen is handling security, and our king is slowly approaching to collect the evidence.\n\nBlack can watch us coming. Doesn't mean he can do anything about it.\n\nPlay Kf3."
+          }
         },
         {
           "ply": 8,
@@ -228,7 +224,7 @@
             "d1b1",
             "d1a1"
           ],
-          "coachText": "Black’s king is still guarding the pawn.\n\nNow attack the pawn with your king.\n\nPlay Ke3.",
+          "coachText": "Now our king is close enough to attack the pawn.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -237,8 +233,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Now Ke3.\n\nOur king is close enough to attack the pawn directly.\n\nBlack's king has spent the entire lesson protecting this one square, and now he's got a queen blocking the front and a king approaching from behind.\n\nBro's pawn is receiving more security attention than the crown jewels.\n\nPlay Ke3."
+          }
         },
         {
           "ply": 10,
@@ -274,7 +269,7 @@
             "d1g1",
             "d1h1"
           ],
-          "coachText": "Black’s king could not keep the pawn.\n\nTake it, with check.\n\nPlay Qxd2+.",
+          "coachText": "He can't hold it any more. We take it, with check.\n\nPlay Qxd2+.",
           "visuals": {
             "arrows": [
               {
@@ -283,18 +278,16 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "And there it is.\n\nBlack's king can't keep defending the pawn forever.\n\nTake it with Qxd2+.\n\nWITH CHECK, because apparently losing your only pawn wasn't quite enough suffering.\n\nNow Black has absolutely nothing left.\n\nPlay Qxd2+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win: a queen and king against a bare king is a simple mate.\n\nWith the queen blocking the pawn, the rest is simple: march the king over and win it.",
+      "completionText": "We win: a queen and king against a bare king is a simple mate.\n\nWith the queen blocking the pawn, the rest is simple: we march the king over and win it.",
       "sequenceId": "queen-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 2,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. The pawn is gone, and queen plus king against a bare king is a straightforward win.\n\nThe technique was simple:\n\nBlock the promotion square with your queen, then bring your king closer until the pawn can be captured.\n\nDon't get distracted by how much stronger a queen is than a pawn.\n\nWhen that pawn is one square from promotion, you actually have to respect it.\n\nWe just used two royal pieces to arrest a single foot soldier.\n\nVery proportionate response."
+      "verified": "tablebase"
     },
     {
       "id": "queen-pawn-2",
@@ -319,7 +312,7 @@
             "a8a6",
             "a8a2"
           ],
-          "coachText": "A new position: Black’s king is on e2 and controls d1, so your queen cannot get in front of the pawn.\n\nUnlike before, going to a4 would just let the pawn promote.\n\nInstead, before every move, check one thing: can the pawn queen next move?\n\nIf it cannot, use the time to bring your king nearer.\n\nIf it can, you need a forcing move: checking, attacking the undefended pawn, or pinning it.\n\nHere it can, so give check.\n\nPlay Qe4+.",
+          "coachText": "New position, and a trickier one: his king on e2 controls d1, so parking the queen in front won't work.\n\nBefore every move, ask one question: can the pawn queen next move? If not, bring the king closer. If it can, we need a forcing move: checking, attacking the undefended pawn, or pinning it.\n\nRight now it can, so we check.\n\nPlay Qe4+.",
           "visuals": {
             "arrows": [
               {
@@ -335,8 +328,7 @@
               }
             ],
             "note": "Yellow is d1, which Black’s king controls."
-          },
-          "funnyCoachText": "Same problem, different headache. Black's pawn is about to promote, and his king on e2 controls d1. So parking the queen in front of the pawn doesn't work: after Qa4, Black just promotes.\n\nThe rule for this example: **before EVERY move, ask whether the pawn can queen next turn.**\n\nIf it can't, bring the king closer. If it can, force something: check the king, attack the pawn or pin it.\n\nPromotion is a threat now, so start with a check.\n\nPlay Qe4+."
+          }
         },
         {
           "ply": 2,
@@ -366,7 +358,7 @@
             "e4d4",
             "e4a4"
           ],
-          "coachText": "Black could not promote while in check.\n\nIts king did not go to d1, which would block its own pawn, so it went to f2.\n\nNow the king and pawn are separated, so attack the pawn from right behind it.\n\nPlay Qd3.",
+          "coachText": "He went to f2, not d1, because d1 would block his own pawn.\n\nNow king and pawn are apart, so we attack the pawn from behind.\n\nPlay Qd3.",
           "visuals": {
             "arrows": [
               {
@@ -375,8 +367,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black couldn't promote while in check.\n\nHe also didn't want to put his own king on d1 and block the pawn, so he went to f2.\n\nAnd now there's a gap between the king and pawn.\n\nBeautiful.\n\nQd3 attacks the pawn from directly behind it.\n\nOur queen is basically following this pawn around asking whether it's still planning to graduate.\n\nPlay Qd3."
+          }
         },
         {
           "ply": 4,
@@ -399,7 +390,7 @@
             "d3g3",
             "d3c3"
           ],
-          "coachText": "Black had to bring the king back to guard the pawn.\n\nThe pawn can queen again, but you have a check that is awkward for Black.\n\nIt checks the king and attacks the pawn at the same time.\n\nPlay Qe3+.",
+          "coachText": "He came back to guard it, and the pawn threatens to queen again.\n\nGood thing we have a check that attacks the pawn too.\n\nPlay Qe3+.",
           "visuals": {
             "arrows": [
               {
@@ -408,8 +399,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black brought his king back to defend the pawn.\n\nAnd guess what?\n\nThe pawn is threatening promotion AGAIN.\n\nThis thing genuinely cannot take a hint.\n\nPlay Qe3+.\n\nWe check Black's king AND attack the pawn at the same time.\n\nOne move, two problems. The queen has started multitasking because apparently nobody else is available.\n\nPlay Qe3+."
+          }
         },
         {
           "ply": 6,
@@ -455,7 +445,7 @@
             "e3b3",
             "e3a3"
           ],
-          "coachText": "Black’s king could not go to f1, because you would take the pawn, so it had to step in front of it.\n\nThe pawn cannot queen for now.\n\nSo bring your king closer.\n\nPlay Kf4.",
+          "coachText": "He couldn't go to f1 because we'd take the pawn, so he had to block it himself.\n\nThat gives us a free move to bring the king closer.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -464,8 +454,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black couldn't move his king to f1 because we'd capture the pawn.\n\nSo he had to step directly in front of it.\n\nWAIT.\n\nBlack is blocking his OWN promotion square.\n\nThat's exactly what we wanted.\n\nThe pawn can't promote right now, which means we've finally got a free turn to bring our king closer.\n\nKf4.\n\nBlack has become his own traffic jam. 😭\n\nPlay Kf4."
+          }
         },
         {
           "ply": 8,
@@ -488,7 +477,7 @@
             "e3f2",
             "e3e2"
           ],
-          "coachText": "Black had two choices, c1 or c2.\n\nOn c1 the pawn would have stayed pinned, so the king went to c2, and the pawn threatens to queen again.\n\nYou have seen a check; this time, pin the pawn.\n\nPlay Qe2.",
+          "coachText": "The pawn threatens to queen again. We've used a check, so this time we pin it.\n\nPlay Qe2.",
           "visuals": {
             "arrows": [
               {
@@ -497,8 +486,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king went to c2 rather than c1, and now the pawn is threatening promotion again.\n\nThis is becoming the world's most annoying game of whack-a-mole.\n\nBut this time we don't need a check.\n\nPlay Qe2 and PIN the pawn to Black's king.\n\nIf it moves, it exposes the king.\n\nSo the pawn is technically one square from becoming a queen, but it's legally forbidden from taking that square.\n\nImagine your own king being the reason you're not allowed a promotion.\n\nPlay Qe2."
+          }
         },
         {
           "ply": 10,
@@ -519,7 +507,7 @@
             "e2c4",
             "e2e3"
           ],
-          "coachText": "Black’s king stepped to c1, and the pawn threatens to queen once more.\n\nGoing back to check from c4 leaves Black without a comfortable square.\n\nPlay Qc4+.",
+          "coachText": "And again. We check from c4, which leaves him no comfortable square.\n\nPlay Qc4+.",
           "visuals": {
             "arrows": [
               {
@@ -528,8 +516,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king stepped to c1.\n\nAnd somehow the pawn is threatening to promote YET AGAIN.\n\nI swear this pawn has more comeback attempts than a cancelled YouTuber.\n\nPlay Qc4+.\n\nWe're checking from a square that gives Black's king no comfortable escape.\n\nThe goal isn't to collect checks for fun. We're forcing the king into positions where it either abandons the pawn or blocks it.\n\nPlay Qc4+."
+          }
         },
         {
           "ply": 12,
@@ -556,7 +543,7 @@
             "c4b4",
             "c4a4"
           ],
-          "coachText": "Black’s king did not want d1, where it blocks the pawn, so it went to b2.\n\nKing and pawn are separated again: attack the pawn from right behind it.\n\nPlay Qd3.",
+          "coachText": "He didn't want to block his pawn on d1, so he went to b2 and left it alone.\n\nWe attack it from behind again.\n\nPlay Qd3.",
           "visuals": {
             "arrows": [
               {
@@ -565,8 +552,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black went to b2 instead of d1.\n\nHe really doesn't want to stand in front of his own pawn.\n\nUnderstandable. Unfortunately, that leaves the pawn separated from its king again.\n\nSo we return to Qd3 and attack it from behind.\n\nSame technique as before.\n\nBlack keeps trying new routes, and our queen keeps showing up like an unpaid parking inspector.\n\nPlay Qd3."
+          }
         },
         {
           "ply": 14,
@@ -589,7 +575,7 @@
             "d3c3",
             "d3a3"
           ],
-          "coachText": "Black had to bring the king back to c1 to defend the pawn.\n\nCheck again: Black’s king cannot go to b1, because you would take the pawn.\n\nPlay Qc3+.",
+          "coachText": "Back to c1 to defend. We check again: he can't go to b1 or we take the pawn.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -605,8 +591,7 @@
               }
             ],
             "note": "Yellow is b1: if Black’s king goes there, the pawn falls."
-          },
-          "funnyCoachText": "Black rushed back to c1 to protect the pawn.\n\nAlright, another check.\n\nQc3+.\n\nBlack can't escape to b1 because we'd take the pawn.\n\nWe're slowly stripping away every useful square until the king has no choice but to interfere with its own promotion.\n\nThis is less of a chase and more of a very elaborate eviction process.\n\nPlay Qc3+."
+          }
         },
         {
           "ply": 16,
@@ -654,7 +639,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "Black’s king had to block its own pawn again, so the pawn cannot queen.\n\nBring your king closer.\n\nPlay Ke3.",
+          "coachText": "He's blocked his own pawn again, so there's no threat.\n\nBring the king closer.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -663,8 +648,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "AND THERE IT IS.\n\nBlack's king has been forced to block his pawn again.\n\nWhich means?\n\nNo promotion threat.\n\nAnd when there's no promotion threat, we bring our king closer.\n\nKe3.\n\nNotice how we've barely moved our own king during this entire sequence?\n\nThat's because every time we tried to get a free turn, Black's pawn threatened to become a queen.\n\nThe queen has been keeping this disaster under control so our king can finally arrive.\n\nPlay Ke3."
+          }
         },
         {
           "ply": 18,
@@ -703,7 +687,7 @@
             "e3f3",
             "e3d3"
           ],
-          "coachText": "Black’s only move was to e1.\n\nMate is now two moves away: take the pawn first, with check.\n\nPlay Qxd2+.",
+          "coachText": "His only move was e1. Mate is now two moves away.\n\nTake the pawn first, with check.\n\nPlay Qxd2+.",
           "visuals": {
             "arrows": [
               {
@@ -712,8 +696,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's only move was to e1.\n\nAnd now the pawn is FINALLY undefended.\n\nTake it with Qxd2+.\n\nAfter all those checks, pins, threats and repeated attempts to promote, we've actually caught the little menace.\n\nBro was one move from becoming royalty for practically the entire lesson.\n\nNow he's off the board.\n\nUnfortunate career trajectory.\n\nPlay Qxd2+."
+          }
         },
         {
           "ply": 20,
@@ -754,7 +737,7 @@
             "d2b2",
             "d2a2"
           ],
-          "coachText": "Play Qf2#.",
+          "coachText": "And that's checkmate.\n\nPlay Qf2#.",
           "visuals": {
             "arrows": [
               {
@@ -763,19 +746,17 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "And we're finishing immediately.\n\nQf2#.\n\nCHECKMATE.\n\nOur queen delivers the final check while our king covers the escape squares.\n\nWe spent the whole lesson stopping one pawn from promoting and somehow ended up mating Black's king instead.\n\nThe pawn caused approximately fifteen different emergencies and achieved absolutely nothing.\n\nPlay Qf2#."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nBefore every move, check one thing: can the pawn queen next move?\n\nIf it cannot, use the time to bring your king nearer.\n\nIf it can, force matters: give check, hit the pawn, or pin it.\n\nA king that starts further off only makes the process longer; the method is unchanged.",
+      "completionText": "Checkmate.\n\nBefore every move, we check one thing: can the pawn queen next move? If it can't, we use the time to bring our king nearer. If it can, we force matters: give check, hit the pawn, or pin it. A king that starts further off only makes the process longer; the method is unchanged.",
       "sequenceId": "queen-pawn-1",
       "sequenceIndex": 2,
       "sequenceCount": 2,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "CHECKMATE.\n\nUnlike the first example, we couldn't simply block the pawn with our queen.\n\nSo we used a different method:\n\nWhenever the pawn threatened to promote, we forced Black to respond with a check, an attack on the pawn or a pin.\n\nWhenever Black's own king blocked the pawn, we used that free turn to bring OUR king closer.\n\nEventually our king arrived, the pawn fell, and we delivered mate.\n\nThat's the key lesson: **you don't need to stop the pawn forever in one move. You just need to keep preventing promotion while your king approaches.**\n\nOur queen spent the entire game putting out fires while our king walked over at approximately three miles per hour.\n\nThen they delivered checkmate together.\n\nAbsolutely terrible customer experience for Black. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "queen-rook-pawn-1",
@@ -816,7 +797,7 @@
             "a3h3",
             "a3a2"
           ],
-          "coachText": "A new position: now Black has a rook pawn, an a-pawn, one step from queening.\n\nRook pawns are a- and h-pawns, and the same ideas work for both.\n\nQueen and king normally beat a lone pawn, but a rook pawn often holds the draw.\n\nYour king is far away on h8.\n\nStart with a check.\n\nPlay Qb3+.",
+          "coachText": "Now a rook pawn: Black's a-pawn, one step from queening.\n\nQueen and king usually beat a lone pawn, but a rook pawn often draws. Our king is far away on h8, so we start with a check.\n\nPlay Qb3+.",
           "visuals": {
             "arrows": [
               {
@@ -832,8 +813,7 @@
               }
             ],
             "note": "Yellow is a1, the corner Black’s king wants."
-          },
-          "funnyCoachText": "Welcome to Queen vs. a Rook Pawn.\n\nWe've got a queen. Black has an a-pawn.\n\nSurely this is the easiest win of our lives.\n\nExcept the pawn is sitting on a2, ONE square from promotion, and our king is all the way on h8.\n\nThat's literally the opposite corner of the board. Outstanding positioning.\n\nRook pawns—the a- and h-pawns—have a nasty drawing trick when they're this close to promotion.\n\nStart with Qb3+.\n\nWe need to get Black's king away from the pawn before it becomes a queen.\n\nPlay Qb3+."
+          }
         },
         {
           "ply": 2,
@@ -876,7 +856,7 @@
             "b3a2",
             "b3a3"
           ],
-          "coachText": "Black’s king did not go to c1, where you would take the pawn: it went into the corner.\n\nUsually a king blocking its own pawn gives you time to bring up your king.\n\nBut here Black has no legal move, so any quiet move would be stalemate.\n\nForce the king out with a check.\n\nPlay Qc3+.",
+          "coachText": "He went into the corner. Careful: he has no legal move, so any quiet move would be stalemate.\n\nWe have to keep checking.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -885,8 +865,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king went into the corner on a1.\n\nAnd here's the problem.\n\nUsually, when Black's king blocks its own pawn, we get a free turn to bring our king closer.\n\nBut NOT HERE.\n\nBlack's king has no legal moves.\n\nSo if we make a quiet move, it's STALEMATE.\n\nWe've got an entire queen and somehow aren't allowed to take a single peaceful turn. 😭\n\nCheck again with Qc3+ to force Black's king out of the corner.\n\nPlay Qc3+."
+          }
         },
         {
           "ply": 4,
@@ -928,7 +907,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "Black’s king stepped out to b1, but can simply return.\n\nPlay Qb3+.",
+          "coachText": "He stepped out, but he can just go back. Check again.\n\nPlay Qb3+.",
           "visuals": {
             "arrows": [
               {
@@ -937,8 +916,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black stepped out to b1.\n\nFinally. A square that isn't the corner.\n\nUnfortunately, he can just go straight back.\n\nPlay Qb3+ and watch him retreat to a1 again.\n\nWe're literally moving our queen back and forth because any attempt to bring our king over gives Black a draw.\n\nBro found a loophole in the rules and is abusing it professionally.\n\nPlay Qb3+."
+          }
         },
         {
           "ply": 6,
@@ -950,13 +928,12 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nBlack just shuttles between a1 and b1, and whenever the king is back on a1, you have no free move for your king.\n\nYour king was simply too far away to help.",
+      "completionText": "A draw.\n\nHis king just shuttles between a1 and b1, and whenever it's back on a1, we have no free move for our king. Our king was simply too far away to help.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 4,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "DRAW.\n\nYes. A queen against ONE pawn.\n\nAnd we couldn't win.\n\nBlack's king simply shuffles between a1 and b1.\n\nWhenever it returns to a1, we can't make a quiet move to bring our king closer because Black would have no legal moves.\n\nThat's stalemate.\n\nOur king started on h8, far too away to help.\n\nThe lesson is that a rook pawn on the second rank can hold a draw against a queen when the attacking king is too far away.\n\nBlack's entire defensive technique is hiding in the corner and refusing to participate.\n\nImagine having a nine-point piece and getting held to a draw by a pawn worth ONE.\n\nAbsolutely criminal. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "queen-rook-pawn-2",
@@ -990,7 +967,7 @@
             "b3d1",
             "b3a3"
           ],
-          "coachText": "A new position: your king is on e4.\n\nThis wins whenever your king is inside the box with corners a4, e4 and e1.\n\nThis close, your king lets you allow the promotion and still mate.\n\nStart by checking Black’s king out of the corner.\n\nPlay Qc3+.",
+          "coachText": "Our king is on e4 now, inside the winning zone.\n\nThat means we can let the pawn promote and still mate. First, check him out of the corner.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -999,8 +976,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Alright. Same kind of position.\n\nBut this time our king is on e4 instead of h8.\n\nAnd that changes EVERYTHING.\n\nOur king is inside the winning zone—the box bounded by the a- and e-files and the first and fourth ranks.\n\nThat means we're close enough to allow Black's pawn to promote and STILL deliver checkmate.\n\nYes, we're going to let him get a queen.\n\nOn purpose.\n\nStart with Qc3+, forcing his king out of the corner.\n\nPlay Qc3+."
+          }
         },
         {
           "ply": 2,
@@ -1024,7 +1000,7 @@
             "c3e1",
             "c3b3"
           ],
-          "coachText": "Black’s king had to go to b1.\n\nNow bring your king closer.\n\nThis lets the pawn queen, but nothing can stop your mate on c2.\n\nPlay Kd3.",
+          "coachText": "He had to go to b1. Now we bring the king closer.\n\nHe can queen, but nothing stops our mate on c2.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -1040,8 +1016,7 @@
               }
             ],
             "note": "Red is c2, your mating square."
-          },
-          "funnyCoachText": "Black's king had to step to b1.\n\nNow bring our king closer with Kd3.\n\nAnd look what we're allowing.\n\nBlack can promote his pawn on a1.\n\nHe's about to get a QUEEN.\n\nNormally that would be an emergency.\n\nBut our king is close enough to support Qc2#, so Black's promotion doesn't save him.\n\nImagine spending the whole game trying to promote, then discovering your opponent was actually waiting for you to do it.\n\nPlay Kd3."
+          }
         },
         {
           "ply": 4,
@@ -1061,7 +1036,7 @@
           "acceptedMoves": [
             "c3c2"
           ],
-          "coachText": "Black made a queen, but your king guards c2.\n\nPlay Qc2#.",
+          "coachText": "He made a queen, but our king guards c2. Mate.\n\nPlay Qc2#.",
           "visuals": {
             "arrows": [
               {
@@ -1070,18 +1045,16 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black promoted.\n\nHE HAS A QUEEN NOW.\n\nCongratulations, mate. 🎉\n\nUnfortunately, our king on d3 protects c2.\n\nWhich means we can play Qc2#.\n\nCHECKMATE.\n\nBlack's new queen has had approximately zero opportunities to contribute to the game.\n\nBro got promoted and immediately received a termination notice.\n\nPlay Qc2#."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nWith your king close enough, the promotion just walks into mate.",
+      "completionText": "Checkmate.\n\nWith our king close enough, the promotion just walks into mate.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 2,
       "sequenceCount": 4,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "CHECKMATE.\n\nThe difference from Example 1 was our king's position.\n\nOn h8, it was too far away to help, and Black could hide behind stalemate.\n\nOn e4, our king was close enough to support a mating attack.\n\nSo we could actually ALLOW promotion because Black's new queen wouldn't prevent Qc2#.\n\nThat's the key idea: **when your king is close enough, the rook pawn's promotion can become part of your winning plan.**\n\nBlack finally got the queen he'd been dreaming about.\n\nUnfortunately, the game ended before he could use it.\n\nShortest reign in chess history."
+      "verified": "tablebase"
     },
     {
       "id": "queen-rook-pawn-3",
@@ -1111,7 +1084,7 @@
             "b3d1",
             "b3a3"
           ],
-          "coachText": "A new position: your king is on d5, a little further away.\n\nFrom anywhere in this larger box the next idea still wins; from e5 it does not, and Black draws.\n\nWith your king further away, you need another method.\n\nFirst check the king out of the corner.\n\nPlay Qc3+.",
+          "coachText": "Our king is on d5 now, a bit further away.\n\nIt still wins from here (from e5 it would be a draw), but we need a different method. Check him out of the corner first.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -1120,8 +1093,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Okay, now our king starts on d5.\n\nA little further away.\n\nBut this position is still winning.\n\nThere's a larger zone where the attacking king is close enough to make the technique work.\n\nAnd here's how precise this gets: **from d5, we win. From e5, Black draws.**\n\nONE SQUARE.\n\nThat's the difference between checkmate and watching a pawn hold your queen hostage.\n\nSince our king is further away, we need a different mating setup.\n\nStart with Qc3+ to force Black's king out of the corner.\n\nPlay Qc3+."
+          }
         },
         {
           "ply": 2,
@@ -1145,7 +1117,7 @@
             "c3e1",
             "c3b3"
           ],
-          "coachText": "Black’s only move was to b1.\n\nCheck from e1 next.\n\nPlay Qe1+.",
+          "coachText": "He had to go to b1. Check from e1.\n\nPlay Qe1+.",
           "visuals": {
             "arrows": [
               {
@@ -1154,8 +1126,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king had to go to b1.\n\nNow check from e1.\n\nWe want to drive Black's king into a position where our king can approach without losing control.\n\nThis isn't about giving random checks and hoping something happens.\n\nWe're arranging where the enemy king is allowed to stand.\n\nVery controlling behaviour.\n\nPlay Qe1+."
+          }
         },
         {
           "ply": 4,
@@ -1180,7 +1151,7 @@
             "e1e5",
             "e1f2"
           ],
-          "coachText": "Black’s king stepped up to b2.\n\nCheck it back down to the first rank.\n\nPlay Qd2+.",
+          "coachText": "He stepped up to b2, so we check him back down.\n\nPlay Qd2+.",
           "visuals": {
             "arrows": [
               {
@@ -1189,8 +1160,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black stepped up to b2.\n\nNope. Back down you go.\n\nPlay Qd2+.\n\nWe're forcing Black's king back towards the first rank.\n\nRemember, our king is on d5, so we can't use the immediate mating trick from Example 2.\n\nWe need to organise a slightly more elaborate welcome party.\n\nPlay Qd2+."
+          }
         },
         {
           "ply": 6,
@@ -1214,7 +1184,7 @@
             "d2e1",
             "d2d1"
           ],
-          "coachText": "Black’s king is back on the first rank.\n\nNow bring your king closer.\n\nPlay Kc4.",
+          "coachText": "He's back on the first rank, so we bring the king closer.\n\nPlay Kc4.",
           "visuals": {
             "arrows": [
               {
@@ -1223,8 +1193,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king is back on the first rank.\n\nNow's our chance.\n\nBring our king closer with Kc4.\n\nWe're preparing the mating net while Black is stuck dealing with our queen's threats.\n\nThe enemy pawn is still sitting one move from promotion.\n\nAnd we're somehow treating it like a minor scheduling inconvenience.\n\nPlay Kc4."
+          }
         },
         {
           "ply": 8,
@@ -1246,7 +1215,7 @@
             "d2d3",
             "d2d1"
           ],
-          "coachText": "Black now has a queen, and the danger seems over.\n\nKeep bringing your king: now several mates are threatened.\n\nFrom b3, your king leaves the new queen stuck on a1 with no useful checks.\n\nPlay Kb3.",
+          "coachText": "He's got a queen, but keep bringing the king.\n\nFrom b3 she's stuck on a1 with no useful checks, and we threaten mate.\n\nPlay Kb3.",
           "visuals": {
             "arrows": [
               {
@@ -1255,8 +1224,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black promoted.\n\nOkay, NOW there are two queens on the board.\n\nThat sounds dangerous.\n\nBut play Kb3.\n\nOur king moves into a position where several checkmates are threatened, while Black's newly promoted queen is stuck on a1 without useful checks.\n\nBro finally upgraded his pawn and found out the new queen came with no available moves to save the game.\n\nImagine unlocking the strongest piece in chess and immediately being told every option loses.\n\nPlay Kb3."
+          }
         },
         {
           "ply": 10,
@@ -1279,7 +1247,7 @@
             "d2c2",
             "d2a2"
           ],
-          "coachText": "Any queen move allows a mate.\n\nHere it went to e5.\n\nPlay Qd1#.",
+          "coachText": "Any queen move allows mate. He went to e5, so we mate on d1.\n\nPlay Qd1#.",
           "visuals": {
             "arrows": [
               {
@@ -1288,19 +1256,17 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black moved his queen to e5.\n\nAnd that's our opening.\n\nQd1#.\n\nCHECKMATE.\n\nThe new queen couldn't stop our mating attack, because our king was already close enough to support it.\n\nAll those checks at the beginning were designed to make this position possible.\n\nPlay Qd1#."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nYour king was close enough, inside the larger box, so it was a win.\n\nWith the pawn on the second rank and your king far away, these endings are a draw.",
+      "completionText": "Checkmate.\n\nOur king was close enough, inside the larger box, so it was a win. With the pawn on the second rank and our king far away, these endings are a draw.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 3,
       "sequenceCount": 4,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "CHECKMATE.\n\nOur king started further away than in Example 2, so we couldn't use the same immediate mating trick.\n\nBut from d5, it was still inside the larger winning zone.\n\nWe used queen checks to control Black's king, brought our own king closer, and allowed the pawn to promote.\n\nThen we delivered mate anyway.\n\nThe important lesson is that **the attacking king's exact square decides whether this ending is won or drawn.**\n\nWith a rook pawn on the second rank and your king too far away, Black can usually hold.\n\nBut close enough? You can sometimes let Black create a whole new queen and STILL checkmate him.\n\nThe pawn finally escaped.\n\nUnfortunately, it was released directly into a losing position."
+      "verified": "tablebase"
     },
     {
       "id": "queen-rook-pawn-4",
@@ -1340,7 +1306,7 @@
             "h8g7",
             "h8g8"
           ],
-          "coachText": "A new position: the pawn is still on the third rank.\n\nYour king is not needed here.\n\nJust attack the pawn.\n\nPlay Qb4.",
+          "coachText": "The pawn is still on the third rank, so we don't even need our king.\n\nJust attack the pawn.\n\nPlay Qb4.",
           "visuals": {
             "arrows": [
               {
@@ -1349,8 +1315,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Final example.\n\nAnd this one is MUCH easier.\n\nWhy?\n\nBecause Black's a-pawn is still on a3, not a2.\n\nThat one extra square makes a massive difference.\n\nWe don't need to bring our king over.\n\nWe don't need a complicated mating net.\n\nWe don't even need to worry about Black hiding behind the same stalemate trick.\n\nJust attack the pawn with Qb4.\n\nFor once, our queen can actually handle a one-point piece without needing an entire tactical investigation.\n\nPlay Qb4."
+          }
         },
         {
           "ply": 2,
@@ -1377,7 +1342,7 @@
             "b4e1",
             "b4a3"
           ],
-          "coachText": "Black’s king had only one move, into the corner.\n\nTake the pawn, with check.\n\nPlay Qxa3+.",
+          "coachText": "He had one move, into the corner. We take the pawn, with check.\n\nPlay Qxa3+.",
           "visuals": {
             "arrows": [
               {
@@ -1386,18 +1351,16 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king had only one move: into the corner.\n\nAnd now?\n\nTake the pawn.\n\nQxa3+.\n\nWITH CHECK.\n\nThe pawn is gone, so Black has no promotion threat left.\n\nAnd because the capture comes with check, this isn't stalemate.\n\nWe've finally found an example where having a queen against a pawn feels like having a queen against a pawn.\n\nWhat a relief.\n\nPlay Qxa3+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "You win: a queen against a bare king.\n\nSo a rook pawn can hold the draw against a queen, unless the queen’s king is near enough.\n\nWhen you are the one with the pawn, keep fighting: plenty of players with the queen do not know this technique.",
+      "completionText": "We win: a queen against a bare king.\n\nSo a rook pawn can hold the draw against a queen, unless the queen's king is near enough. When we're the one with the pawn, we keep fighting: plenty of players with the queen don't know this technique.",
       "sequenceId": "queen-rook-pawn-1",
       "sequenceIndex": 4,
       "sequenceCount": 4,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. We win.\n\nBlack's pawn was still on the third rank, so our queen had enough time to attack and capture it.\n\nNo special king manoeuvres required.\n\nAnd that brings us to the main lesson.\n\nA rook pawn can sometimes draw against a queen when it's one square from promotion and the attacking king is too far away.\n\nBut if the attacking king is close enough—or the pawn hasn't advanced far enough—the queen can win.\n\nAnd here's something worth remembering when YOU are the defender:\n\n**Never give up just because your opponent has a queen.**\n\nPlenty of players don't know the rook-pawn stalemate trick.\n\nThey'll spend ten moves checking your king, get annoyed, grab the pawn, and accidentally give you half a point.\n\nImagine being completely lost on material and surviving because your opponent doesn't understand corners.\n\nThe a-file is a dangerous place.\n\nGG. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-1",
@@ -1441,7 +1404,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "Welcome to Queen vs. a Bishop Pawn.\n\nA bishop pawn is a c-pawn or an f-pawn, and against a queen it is surprisingly tricky.\n\nBlack’s pawn is one step from queening, and your king is far away on h8.\n\nYour queen can stop the pawn; the trouble, as with a rook pawn, is stalemate.\n\nStart by checking from b3.\n\nPlay Qb3+.",
+          "coachText": "Welcome to queen against a bishop pawn.\n\nBishop pawns are the c- and f-pawns, and they're surprisingly tricky. His pawn is one step from queening and our king is far away on h8.\n\nOur queen can stop it, but there's a stalemate trick here too, just like with rook pawns. Start with a check from b3.\n\nPlay Qb3+.",
           "visuals": {
             "arrows": [
               {
@@ -1457,8 +1420,7 @@
               }
             ],
             "note": "Yellow is a1, the corner Black’s king wants."
-          },
-          "funnyCoachText": "Welcome to Queen vs. a Bishop Pawn.\n\nBishop pawns are the ones on the c- and f-files.\n\nAnd somehow, these little guys can cause almost as much trouble as rook pawns.\n\nBlack's c-pawn is ONE square from becoming a queen, and our king is all the way on h8.\n\nThat's not a king position. That's a long-distance relationship.\n\nWe can stop the pawn with our queen, but there's a nasty stalemate trick waiting.\n\nStart with Qb3+.\n\nPlay Qb3+."
+          }
         },
         {
           "ply": 2,
@@ -1499,7 +1461,7 @@
             "b3c2",
             "b3a3"
           ],
-          "coachText": "If Black’s king had stepped in front of the pawn, you would have had time to bring your king closer.\n\nInstead it went to the corner, and the pawn is ready to queen.\n\nThis suits Black: taking the pawn would leave Black with no legal move.\n\nTest it.\n\nPlay Qxc2.",
+          "coachText": "He went to the corner and the pawn is ready to queen.\n\nThe obvious capture is the trap: it leaves him with no legal move. Let's try it and see.\n\nPlay Qxc2.",
           "visuals": {
             "arrows": [
               {
@@ -1523,18 +1485,16 @@
               }
             ],
             "note": "Red shows the king’s squares your queen will cover from c2."
-          },
-          "funnyCoachText": "Black had a choice.\n\nHe could block his own pawn with the king, giving us time to bring our king closer.\n\nOr he could go into the corner.\n\nGuess which one he chose.\n\nYep. The corner.\n\nNow his pawn is threatening promotion, so let's test the obvious move.\n\nQxc2.\n\nWe have a queen. There's a pawn we can capture. What could possibly be wrong with that?\n\nPlay Qxc2."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Stalemate: a draw.\n\nThis time Black is happy to lose the pawn itself, because losing it means stalemate.\n\nSo with the pawn on the second rank and Black’s king on the short side, expect a draw unless your king is on one of a few winning squares.",
+      "completionText": "Stalemate: a draw.\n\nThis time he's happy to lose the pawn itself, because losing it means stalemate. So with the pawn on the second rank and his king on the short side, we expect a draw unless our king is on one of a few winning squares.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "STALEMATE.\n\nWE TOOK THE PAWN AND BLACK GOT A DRAW. 😭\n\nHis king has no legal moves and isn't in check.\n\nThat's it. Game over.\n\nBlack was actually HAPPY to lose the pawn because capturing it produced stalemate.\n\nSo when a bishop pawn reaches the second rank and the defending king is on the short side, you need to be extremely careful.\n\nUnless your own king is on one of the special winning squares, this can be a draw.\n\nWe just fell for a one-pawn sacrifice.\n\nExcept Black didn't sacrifice the pawn to win material.\n\nHe sacrificed it to end the entire game.\n\nAbsolutely disgusting."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-2",
@@ -1558,7 +1518,7 @@
             "e4g2",
             "e4d4"
           ],
-          "coachText": "A new position: now your king is on b4.\n\nWith your king on a4, b4 or c4, this wins.\n\nStart by pinning the pawn to Black’s king.\n\nPlay Qe2.",
+          "coachText": "Our king is on b4 now, one of the winning squares (a4 and c4 work too).\n\nFirst we pin the pawn to his king.\n\nPlay Qe2.",
           "visuals": {
             "arrows": [
               {
@@ -1567,8 +1527,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Alright, new position.\n\nThis time our king is on b4.\n\nAnd that's actually one of the winning squares, along with a4 and c4.\n\nWe're close enough to beat this pawn if we handle the position correctly.\n\nStart with Qe2.\n\nThis pins Black's c-pawn to his king.\n\nThe pawn would LOVE to promote, but moving it would expose the king to check.\n\nSorry, mate. Promotion privileges suspended.\n\nPlay Qe2."
+          }
         },
         {
           "ply": 2,
@@ -1588,7 +1547,7 @@
           "acceptedMoves": [
             "b4b3"
           ],
-          "coachText": "Black’s king stepped out of the pin, to b1.\n\nNow bring your king closer, but carefully.\n\nTest the most natural square.\n\nPlay Kb3.",
+          "coachText": "He stepped out of the pin to b1. Now we bring the king closer, but carefully.\n\nLet's try the most natural square and see.\n\nPlay Kb3.",
           "visuals": {
             "arrows": [
               {
@@ -1612,8 +1571,7 @@
             "b4c4": "Kc4 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
             "e2d3": "Qd3 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3.",
             "e2e4": "Qe4 is a good move: it keeps the win.\n\nThis example tests Kb3, so play that and see what goes wrong. Play Kb3."
-          },
-          "funnyCoachText": "Black's king escaped the pin by moving to b1.\n\nNow we need to bring our king closer.\n\nKb3 looks completely natural.\n\nWe're approaching the pawn, supporting our queen and getting ready to finish the ending.\n\nSurely moving closer to the enemy pawn is good.\n\nLet's test it.\n\nPlay Kb3."
+          }
         },
         {
           "ply": 4,
@@ -1625,14 +1583,13 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nBlack did not make a queen: the pawn became a knight, giving check and attacking your queen at the same time.\n\nYou lose the queen, and with just a knight left, nobody can win.\n\nRemember this knight trick, whichever side you are on.",
+      "completionText": "A draw.\n\nHe didn't make a queen: the pawn became a knight, giving check and attacking our queen at the same time. We lose the queen, and with just a knight left, nobody can win. We remember this knight trick, whichever side we're on.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 2,
       "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "OH, THAT IS FILTHY.\n\nBlack doesn't promote to a queen.\n\nHe promotes to a KNIGHT.\n\nWITH CHECK.\n\nAnd the new knight attacks our queen at the same time.\n\nA KNIGHT FORK ON PROMOTION. 💀\n\nWe have to answer the check, and Black gets our queen.\n\nWith the queens gone and only a knight remaining against a bare king, neither side can force checkmate.\n\nDRAW.\n\nWe started with a theoretically winning position and managed to get forked by a pawn that didn't even exist as a knight one move earlier.\n\nRemember this trick.\n\nWhen a bishop pawn is about to promote, don't just calculate what happens if it becomes a queen.\n\nSometimes the little guy chooses a horse and ruins your entire day."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-3",
@@ -1656,7 +1613,7 @@
             "e4e2",
             "e4d4"
           ],
-          "coachText": "Same position.\n\nPin the pawn again.\n\nPlay Qe2.",
+          "coachText": "Same position, so we pin the pawn again.\n\nPlay Qe2.",
           "visuals": {
             "arrows": [
               {
@@ -1665,8 +1622,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Same position.\n\nSame dangerous c-pawn.\n\nBut this time we're NOT volunteering to get forked by a newly promoted knight.\n\nStart with Qe2 again.\n\nPin the pawn to Black's king.\n\nWe know this part works.\n\nThe problem last time wasn't the queen move.\n\nIt was where we put our king afterwards.\n\nPlay Qe2."
+          }
         },
         {
           "ply": 2,
@@ -1691,7 +1647,7 @@
             "e2d3",
             "e2e4"
           ],
-          "coachText": "Black’s king stepped to b1 again.\n\nThis time, approach from a3.\n\nA knight on c1 would not give check there.\n\nPlay Ka3.",
+          "coachText": "He's on b1 again. This time we come in from a3, because a knight on c1 wouldn't give check there.\n\nPlay Ka3.",
           "visuals": {
             "arrows": [
               {
@@ -1706,8 +1662,7 @@
               "text": "You tested this already.\n\nThe pawn becomes a knight with check and attacks your queen.",
               "reply": "c2c1n"
             }
-          },
-          "funnyCoachText": "Black's king went to b1 again.\n\nNow here's the important difference.\n\nInstead of Kb3, play Ka3.\n\nWhy?\n\nBecause if Black promotes to a knight on c1, it won't check our king on a3.\n\nThe knight fork from the previous example is gone.\n\nWe've literally moved one square to avoid getting embarrassed by an underpromotion.\n\nVery reasonable precaution, considering what happened last time.\n\nPlay Ka3."
+          }
         },
         {
           "ply": 4,
@@ -1727,7 +1682,7 @@
           "acceptedMoves": [
             "a3b3"
           ],
-          "coachText": "Black made a queen, with check.\n\nMaterial is level, but now step up to b3.\n\nBlack’s new queen has no checks, and if it moves away, your queen mates on b2.\n\nPlay Kb3.",
+          "coachText": "He made a queen, with check. Material is level, but we step up to b3.\n\nHis new queen has no checks, and if it moves, we mate on b2.\n\nPlay Kb3.",
           "visuals": {
             "arrows": [
               {
@@ -1743,8 +1698,7 @@
               }
             ],
             "note": "Red is b2, where your queen mates if Black’s queen moves away."
-          },
-          "funnyCoachText": "Black promoted to a QUEEN this time.\n\nAnd it came with check.\n\nOkay, that's slightly alarming.\n\nBut we have the position under control.\n\nPlay Kb3.\n\nNow Black's new queen has no useful checks, and if it moves away, our queen threatens mate on b2.\n\nBlack has finally achieved equal material.\n\nUnfortunately, material equality doesn't help when your king is about to get checkmated.\n\nPlay Kb3."
+          }
         },
         {
           "ply": 6,
@@ -1766,7 +1720,7 @@
             "e2e5",
             "e2a2"
           ],
-          "coachText": "Black’s king ran to the corner.\n\nPlay Qa2#.",
+          "coachText": "He ran to the corner. Mate.\n\nPlay Qa2#.",
           "visuals": {
             "arrows": [
               {
@@ -1775,19 +1729,17 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king ran into the corner.\n\nAnd now?\n\nQa2#.\n\nCHECKMATE.\n\nBlack successfully promoted a pawn into the most powerful piece on the board.\n\nThen immediately lost.\n\nThat's an incredible return on investment.\n\nPlay Qa2#."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nYour king was near enough that the new queen did not matter.",
+      "completionText": "Checkmate.\n\nOur king was near enough that the new queen didn't matter.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. We win.\n\nThe difference was **Ka3 instead of Kb3**.\n\nThat avoided the knight-underpromotion fork, while keeping our king close enough to support a mating attack.\n\nBlack could promote to a queen, but that didn't save him.\n\nOur queen and king worked together to deliver mate.\n\nSo remember: against a bishop pawn, the EXACT square your king occupies can decide everything.\n\nOne square got us forked by a knight.\n\nAnother square let us checkmate a newly promoted queen's entire team.\n\nChess is a deeply unreasonable game."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-4",
@@ -1811,7 +1763,7 @@
             "e4d4",
             "e4b4"
           ],
-          "coachText": "A new position: your king is on e2.\n\nWith your king on e1, e2 or e3, this wins too.\n\nCheck the king first.\n\nPlay Qb4+.",
+          "coachText": "Our king is on e2 now, and e1, e2 and e3 all win.\n\nStart with a check.\n\nPlay Qb4+.",
           "visuals": {
             "arrows": [
               {
@@ -1820,8 +1772,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "New position.\n\nThis time our king is on e2.\n\nAnd that's another winning square.\n\nIn this setup, e1, e2 and e3 all work.\n\nWe're close enough to help our queen deal with the pawn.\n\nStart with Qb4+.\n\nNo need to get creative yet.\n\nJust make Black's king respond.\n\nPlay Qb4+."
+          }
         },
         {
           "ply": 2,
@@ -1849,7 +1800,7 @@
             "b4a4",
             "e2d2"
           ],
-          "coachText": "Black’s king went to the side, to a2.\n\nNothing clever is needed: walk your king in.\n\nPlay Kd2.",
+          "coachText": "He went to a2. Nothing clever needed: just walk the king in.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -1858,8 +1809,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king went sideways to a2.\n\nPerfect.\n\nNow we can bring our king towards the pawn.\n\nKd2.\n\nUnlike the earlier examples, we're close enough to approach without getting trapped in the same stalemate problem.\n\nThe queen has been managing the pawn.\n\nNow the king is arriving to finish the job.\n\nPlay Kd2."
+          }
         },
         {
           "ply": 4,
@@ -1898,7 +1848,7 @@
             "d2c1",
             "d2c2"
           ],
-          "coachText": "Take the pawn with the king.\n\nBlack’s king still has a square, so it is not stalemate.\n\nPlay Kxc2.",
+          "coachText": "Take the pawn with the king. It's not stalemate, because his king still has a square.\n\nPlay Kxc2.",
           "visuals": {
             "arrows": [
               {
@@ -1914,8 +1864,7 @@
               }
             ],
             "note": "Yellow is a2, the square Black’s king keeps."
-          },
-          "funnyCoachText": "And there's the pawn.\n\nTake it with Kxc2.\n\nBut WAIT.\n\nBefore celebrating, check whether this is stalemate.\n\nNope.\n\nBlack's king still has a legal move.\n\nLovely.\n\nWe've finally captured a bishop pawn without accidentally ending the game in a draw.\n\nThis should not feel like such a major achievement, but here we are.\n\nPlay Kxc2."
+          }
         },
         {
           "ply": 6,
@@ -1960,7 +1909,7 @@
             "c2d1",
             "c2c1"
           ],
-          "coachText": "Play Qb2#.",
+          "coachText": "And that's mate.\n\nPlay Qb2#.",
           "visuals": {
             "arrows": [
               {
@@ -1969,18 +1918,16 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Now finish with Qb2#.\n\nCHECKMATE.\n\nOur king collected the pawn, and the queen delivered the final attack.\n\nNo underpromotion tricks.\n\nNo stalemate.\n\nNo mysterious escape.\n\nJust a clean win.\n\nWhat a refreshing change.\n\nPlay Qb2#."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Checkmate.\n\nFrom e2 your king arrived in time to take the pawn.",
+      "completionText": "Checkmate.\n\nFrom e2 our king arrived in time to take the pawn.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 4,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. Checkmate.\n\nOur king started on e2, close enough to help the queen.\n\nWe checked Black's king, approached the pawn, captured it without stalemate, and finished the game.\n\nThat's why the attacking king's starting square matters so much.\n\nFrom a winning square, this ending can be surprisingly straightforward.\n\nFrom the wrong square, we might spend the next twenty moves checking a king that refuses to lose.\n\nAnd honestly, I'd prefer the straightforward version."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-5",
@@ -2004,7 +1951,7 @@
             "e4d4",
             "e4b4"
           ],
-          "coachText": "Same position.\n\nPlay Qb4+.",
+          "coachText": "Same position. We check again.\n\nPlay Qb4+.",
           "visuals": {
             "arrows": [
               {
@@ -2013,8 +1960,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Same position.\n\nBut this time Black is going to choose a different king move.\n\nStart with Qb4+ again.\n\nWe're checking first, then reacting to where Black's king goes.\n\nSimple enough.\n\nPlay Qb4+."
+          }
         },
         {
           "ply": 2,
@@ -2054,7 +2000,7 @@
             "e2f2",
             "e2f1"
           ],
-          "coachText": "This time Black’s king went in front of the pawn, to c1.\n\nIf it were Black’s turn now, Black would have no legal move: stalemate.\n\nSo deliberately hand Black’s king a square by stepping back with yours.\n\nPlay Kd3.",
+          "coachText": "He went in front of his pawn to c1. If it were his move now, that would be stalemate.\n\nSo we step back and hand his king a square.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -2070,8 +2016,7 @@
               }
             ],
             "note": "Yellow is d1, the square you are giving back."
-          },
-          "funnyCoachText": "Black's king stepped to c1, directly in front of its own pawn.\n\nAnd now we've got a weird problem.\n\nIf it were Black's turn immediately, he'd have no legal moves.\n\nSTALEMATE.\n\nSo instead of moving forward and controlling even more squares, we're going BACKWARDS.\n\nPlay Kd3.\n\nThis gives Black's king a legal square to move to.\n\nYes, we are deliberately making our position look slightly less restrictive.\n\nBecause apparently letting the opponent move is necessary if we want to win.\n\nPlay Kd3."
+          }
         },
         {
           "ply": 4,
@@ -2108,7 +2053,7 @@
             "b4a3",
             "b4a4"
           ],
-          "coachText": "Black had to take the square you gave it.\n\nPlay Qd2#.",
+          "coachText": "He had to take the square we gave him. Mate.\n\nPlay Qd2#.",
           "visuals": {
             "arrows": [
               {
@@ -2117,8 +2062,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black had to use the square we gave him.\n\nAnd now?\n\nQd2#.\n\nCHECKMATE.\n\nWe stepped backwards with our king, gave Black one legal move, and immediately ended the game.\n\nImagine being offered a way out and discovering it was actually the entrance to checkmate.\n\nPlay Qd2#."
+          }
         }
       ],
       "planCheckpoints": [],
@@ -2127,8 +2071,7 @@
       "sequenceIndex": 5,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. Another mate.\n\nThe winning move was the king retreat, Kd3.\n\nIt deliberately lifted the stalemate by giving Black a legal move.\n\nThen our queen delivered checkmate.\n\nThis is a really important endgame idea: **sometimes controlling fewer squares is exactly how you win.**\n\nWe had to stop suffocating Black's king long enough for him to make one move.\n\nThen we suffocated him properly.\n\nVery polite of us, really."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-6",
@@ -2173,7 +2116,7 @@
             "e4d3",
             "e4d4"
           ],
-          "coachText": "A new position: your king is on e4, outside the winning squares.\n\nTry the same method.\n\nPlay Qb4+.",
+          "coachText": "Our king is on e4 now, outside the winning squares.\n\nLet's try the same method and see what happens.\n\nPlay Qb4+.",
           "visuals": {
             "arrows": [
               {
@@ -2182,8 +2125,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Alright, same general idea.\n\nBut there's one crucial difference.\n\nOur king is now on e4.\n\nThat's OUTSIDE the winning squares.\n\nSurely being one square further away can't change that much?\n\nWell, let's try the same technique.\n\nQb4+.\n\nWe're checking Black's king and hoping to force some progress.\n\nFamous last words.\n\nPlay Qb4+."
+          }
         },
         {
           "ply": 2,
@@ -2227,7 +2169,7 @@
             "e4d3",
             "e4d4"
           ],
-          "coachText": "Black’s king went to the corner.\n\nKeep checking.\n\nPlay Qc3+.",
+          "coachText": "Back in the corner. Keep checking.\n\nPlay Qc3+.",
           "visuals": {
             "arrows": [
               {
@@ -2236,8 +2178,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black went into the corner.\n\nAnd we're back to the familiar problem.\n\nIf we make a quiet move, Black gets stalemated.\n\nSo we have to keep checking.\n\nQc3+.\n\nOur queen is doing absolutely everything it can to keep the position alive.\n\nMeanwhile, our king is standing just far enough away to be completely unhelpful.\n\nPlay Qc3+."
+          }
         },
         {
           "ply": 4,
@@ -2295,8 +2236,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Another check.\n\nQb3+.\n\nBlack can keep returning to the corner, and we still can't bring our king closer without allowing stalemate.\n\nCould we just let the pawn promote?\n\nUnfortunately, no.\n\nWith our king this far away, Black's new queen would have useful checks.\n\nSo the promotion isn't walking into a forced mate like it did in the winning examples.\n\nWe're stuck.\n\nPlay Qb3+."
+          }
         },
         {
           "ply": 6,
@@ -2308,13 +2248,12 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nBlack is back on a1, and your king is too far away to reach the squares it needs.\n\nAllowing promotion is no answer either: the new queen would be free to check your king.",
+      "completionText": "A draw.\n\nHe's back on a1, and our king is too far away to reach the squares it needs. Allowing promotion is no answer either: the new queen would be free to check our king.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 6,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "DRAW.\n\nBlack's king returns to a1, and we can't make progress.\n\nOur queen can keep checking, but our king isn't close enough to create a winning position.\n\nAllowing promotion doesn't solve anything either, because Black's new queen gets active counterplay.\n\nCompare this with Example 4.\n\nFrom e2, our king was close enough to win.\n\nFrom e4, it isn't.\n\nWe have a QUEEN, we're attacking ONE pawn, and the entire evaluation changes because our king is standing two squares too far away.\n\nThat is absolutely brutal."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-7",
@@ -2358,7 +2297,7 @@
             "c3b3",
             "c3a3"
           ],
-          "coachText": "A new position: Black’s king is now on d1, on the far side of the pawn.\n\nYour king is far away again.\n\nCheck the king.\n\nPlay Qd3+.",
+          "coachText": "His king is on d1, on the far side of the pawn, and ours is far away again.\n\nCheck him.\n\nPlay Qd3+.",
           "visuals": {
             "arrows": [
               {
@@ -2367,8 +2306,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "New position.\n\nBlack's king is on d1, on the other side of the c-pawn.\n\nAnd once again, our king is far away.\n\nWe're going to try a slightly different approach.\n\nStart with Qd3+.\n\nThe queen can stop promotion, but the real question is whether we can bring our king close enough before Black gets the ideal defensive setup.\n\nPlay Qd3+."
+          }
         },
         {
           "ply": 2,
@@ -2412,7 +2350,7 @@
             "d3b3",
             "d3a3"
           ],
-          "coachText": "Going to e1 would lose the pawn, so Black’s king went to c1.\n\nNow the pawn is blocked by its own king, so you have a free move.\n\nBring your king closer.\n\nPlay Kg7.",
+          "coachText": "Going to e1 would lose the pawn, so he went to c1.\n\nNow his own king blocks the pawn, so we get a free move. Bring our king closer.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -2428,8 +2366,7 @@
               }
             ],
             "note": "Yellow is b2, where Black’s king wants to go."
-          },
-          "funnyCoachText": "Black couldn't move to e1 without losing the pawn.\n\nSo he went to c1.\n\nWhich means his own king is blocking the promotion square.\n\nLovely.\n\nThat gives us a free move to bring our king closer.\n\nKg7.\n\nWe're trying to use every available tempo.\n\nUnfortunately, Black has a very specific defensive plan, and he's not going to stand in our way forever.\n\nPlay Kg7."
+          }
         },
         {
           "ply": 4,
@@ -2441,13 +2378,12 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nBlack’s king got to b2, its ideal square, and can shelter on a1 from now on.\n\nYour king started too far away.\n\nIf it could reach a4, b4 or c4 in time, this would win, because Black loses a move getting to b2.",
+      "completionText": "A draw.\n\nHis king got to b2, its ideal square, and can shelter on a1 from now on. Our king started too far away. If it could reach a4, b4 or c4 in time, this would win, because he loses a move getting to b2.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 7,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "DRAW.\n\nBlack's king reached b2, its ideal defensive square.\n\nFrom there, it can shelter on a1 and use the same stalemate resources we've already seen.\n\nOur king simply started too far away.\n\nIf it could have reached a4, b4 or c4 in time, we would have won.\n\nBut Black reached b2 first, and that changed everything.\n\nThis entire ending is basically two kings racing to reach very specific squares.\n\nOne of them started several files away.\n\nGuess who lost the race."
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-8",
@@ -2471,7 +2407,7 @@
             "c3f3",
             "c3b3"
           ],
-          "coachText": "A new position: the same setup, but your king is on g4.\n\nThis wins with your king on g1, g2, g3 or g4, or anywhere nearer.\n\nSince your king is over here, keep Black’s king from escaping to the short side.\n\nPin the pawn.\n\nPlay Qb3.",
+          "coachText": "Same setup, but our king is on g4. From here it wins (g1 to g4, or anywhere nearer).\n\nWe need to stop his king escaping to the short side, so we pin the pawn.\n\nPlay Qb3.",
           "visuals": {
             "arrows": [
               {
@@ -2480,8 +2416,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Okay, same general position.\n\nBut now our king is on g4.\n\nAnd THIS time, that's close enough to win.\n\nIn this setup, our king can win from g1, g2, g3 or g4, or from nearer squares.\n\nThe trick is keeping Black's king from escaping to the short side while our king approaches.\n\nStart with Qb3.\n\nWe're pinning the pawn.\n\nBlack's king and pawn are about to discover what it's like to be managed by an extremely controlling queen.\n\nPlay Qb3."
+          }
         },
         {
           "ply": 2,
@@ -2504,7 +2439,7 @@
             "b3b2",
             "b3a2"
           ],
-          "coachText": "Black’s king stepped to d2.\n\nPin it again, along the second rank.\n\nPlay Qb2.",
+          "coachText": "He stepped to d2. We pin it again, along the second rank.\n\nPlay Qb2.",
           "visuals": {
             "arrows": [
               {
@@ -2513,8 +2448,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king moved to d2.\n\nSo we're pinning the pawn AGAIN, this time along the second rank.\n\nQb2.\n\nWe're keeping the promotion threat under control while arranging the position for our king.\n\nBlack keeps shifting his king to escape the pin.\n\nOur queen keeps finding another angle.\n\nThis is the world's least enjoyable game of hide-and-seek.\n\nPlay Qb2."
+          }
         },
         {
           "ply": 4,
@@ -2536,7 +2470,7 @@
             "b2b3",
             "b2d4"
           ],
-          "coachText": "Black’s king went back to d1, and the pawn threatens to queen.\n\nLet it promote: bring your king up instead.\n\nPlay Kf3.",
+          "coachText": "He's back on d1 and the pawn threatens to queen. This time we let it.\n\nBring our king up instead.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -2552,8 +2486,7 @@
               }
             ],
             "note": "Red is e2, your mating square."
-          },
-          "funnyCoachText": "Black's king returned to d1.\n\nAnd now the pawn is threatening promotion again.\n\nNormally that sounds like an emergency.\n\nBut our king is close enough.\n\nSo instead of spending another turn trying to stop promotion, play Kf3.\n\nYes, we're deliberately allowing Black to get a queen.\n\nWe've calculated what happens next.\n\nBlack has absolutely not.\n\nPlay Kf3."
+          }
         },
         {
           "ply": 6,
@@ -2573,7 +2506,7 @@
           "acceptedMoves": [
             "b2e2"
           ],
-          "coachText": "Black made a queen.\n\nPlay Qe2#.",
+          "coachText": "He made a queen, and it's mate.\n\nPlay Qe2#.",
           "visuals": {
             "arrows": [
               {
@@ -2582,8 +2515,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black promoted.\n\nCongratulations on the new queen.\n\nUnfortunately, Qe2#.\n\nCHECKMATE.\n\nBlack has spent the entire example trying to escape pins and push the pawn.\n\nHe finally achieved promotion.\n\nAnd immediately got checkmated.\n\nBro completed the main quest and discovered the final boss was already standing behind him.\n\nPlay Qe2#."
+          }
         }
       ],
       "planCheckpoints": [],
@@ -2593,8 +2525,7 @@
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. Checkmate.\n\nOur king started close enough to turn Black's promotion into a mating opportunity.\n\nThe queen controlled the pawn while our king approached.\n\nThen, instead of stopping the promotion, we allowed it because the mating net was already complete.\n\nThat's the recurring theme of these bishop-pawn endings.\n\n**The pawn promoting isn't automatically a disaster.**\n\nIf your king is close enough and the new queen can't save Black, promotion can actually be the final step in your winning combination.\n\nImagine becoming a queen and immediately discovering your opponent has already written the checkmate announcement.\n\nAbsolutely tragic. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "queen-bishop-pawn-9",
@@ -2633,7 +2564,7 @@
             "h8g7",
             "h8g8"
           ],
-          "coachText": "A new position: the pawn is still on the third rank, so you have more time.\n\nAttack it.\n\nPlay Qd4.",
+          "coachText": "The pawn is still on the third rank, so we have more time.\n\nAttack it.\n\nPlay Qd4.",
           "visuals": {
             "arrows": [
               {
@@ -2642,8 +2573,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Final example.\n\nAnd thankfully, this one is a little less cursed.\n\nBlack's pawn is still on c3, not c2.\n\nSo we've got more time to work with.\n\nStart by attacking it with Qd4.\n\nWe're not waiting until the pawn reaches the seventh rank and starts threatening all those horrible stalemate tricks.\n\nWe're getting involved EARLY.\n\nFor once, preventative planning.\n\nPlay Qd4."
+          }
         },
         {
           "ply": 2,
@@ -2676,7 +2606,7 @@
             "d4d3",
             "d4d1"
           ],
-          "coachText": "On b2, Black’s king would have left the pawn pinned, so it went to b3 instead.\n\nUse the spare move to bring your king closer.\n\nPlay Kg7.",
+          "coachText": "On b2 his king would have left the pawn pinned, so he went to b3.\n\nWe've got a spare move: bring the king closer.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -2685,8 +2615,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king went to b3 instead of b2.\n\nThat avoids leaving the pawn pinned, but it gives us time to improve our king.\n\nPlay Kg7.\n\nWe're bringing our king closer while Black is still trying to organise the promotion.\n\nNo need to rush.\n\nThe pawn isn't about to become a queen this exact second.\n\nPlay Kg7."
+          }
         },
         {
           "ply": 4,
@@ -2706,7 +2635,7 @@
           "acceptedMoves": [
             "d4a1"
           ],
-          "coachText": "The pawn moved to c2.\n\nTake control of the queening square from the corner.\n\nPlay Qa1.",
+          "coachText": "The pawn moved to c2. We take control of the queening square from the corner.\n\nPlay Qa1.",
           "visuals": {
             "arrows": [
               {
@@ -2726,8 +2655,7 @@
               }
             ],
             "note": "Blue shows squares your queen controls on the first rank."
-          },
-          "funnyCoachText": "Black pushed the pawn to c2.\n\nOkay, NOW it's threatening promotion.\n\nBut we have a solution.\n\nPlay Qa1.\n\nOur queen controls c1, the promotion square, from the corner.\n\nWe've basically moved to the other side of the board just to stare directly at the square Black wants.\n\nThe pawn has made it all the way to c2.\n\nUnfortunately, the exit is now being supervised.\n\nPlay Qa1."
+          }
         },
         {
           "ply": 6,
@@ -2764,7 +2692,7 @@
             "a1g1",
             "a1h1"
           ],
-          "coachText": "With no way forward, Black’s king had to step back to c4.\n\nNow put your queen directly in front of the pawn.\n\nPlay Qc1.",
+          "coachText": "He had no way forward and stepped back to c4.\n\nNow we put the queen right in front of the pawn.\n\nPlay Qc1.",
           "visuals": {
             "arrows": [
               {
@@ -2773,18 +2701,16 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king had no way to make progress and stepped back to c4.\n\nAnd now we can do something beautiful.\n\nQc1.\n\nPut our queen DIRECTLY in front of the pawn.\n\nBlack's king can't attack the queen on that square.\n\nSo the pawn is completely blocked, and our king can approach safely.\n\nWe've finally achieved the ideal setup.\n\nNo endless checking. No knight forks. No stalemate traps.\n\nJust a queen sitting on the promotion square and refusing to move.\n\nPlay Qc1."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "This is the ideal set-up.\n\nYour queen blocks the pawn, on a square Black’s king can never attack.\n\nFrom here, walk your king over and win the pawn.\n\nAs the defender, look for stalemate and the knight promotion; as the attacker, get your king close enough first.",
+      "completionText": "This is the ideal set-up.\n\nOur queen blocks the pawn, on a square his king can never attack. From here, we walk our king over and win the pawn. As the defender, we look for stalemate and the knight promotion; as the attacker, we get our king close enough first.",
       "sequenceId": "queen-bishop-pawn-1",
       "sequenceIndex": 9,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. We've reached the winning setup.\n\nOur queen blocks the c-pawn on c1, where Black's king can never attack her.\n\nFrom here, our king can walk over and help capture the pawn.\n\nAnd that brings us to the main lessons from Queen vs. a Bishop Pawn.\n\nWhen you're defending with the pawn, look for stalemate tricks and knight underpromotion.\n\nWhen you're attacking with the queen, work out whether your king is close enough to help before trying to force everything.\n\nSometimes you can let Black promote and deliver mate.\n\nSometimes you need to block the pawn and bring your king closer.\n\nAnd sometimes you have a whole queen against one pawn and STILL can't win.\n\nChess has truly perfected the art of making one-point pieces feel like a national emergency.\n\nGG. 💀"
+      "verified": "tablebase"
     }
   ]
 }

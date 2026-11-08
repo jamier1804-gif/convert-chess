@@ -484,11 +484,11 @@ export const outflankingScenes = [
     id: 'outflank-4',
     practiceEligible: true,
     keyMoves: [3],
-    distinctnessNote: 'Real game: Botvinnik–Flohr, USSR Championship 1944. Facing the king with Kf5 or Ke5 draws; heading round to b6 wins.',
+    distinctnessNote: 'Real game. Facing the king with Kf5 or Ke5 draws; heading round to b6 wins.',
     startFen: '8/8/1p6/4K2k/1p6/1P6/8/8 w - - 0 58',
     moves: ['e5d5', 'h5g5', 'd5c6', 'g5f5', 'c6b6', 'f5e6', 'b6c5', 'e6d7', 'c5b4', 'd7c6', 'b4a5', 'c6b7', 'a5b5', 'b7c7', 'b5a6', 'c7b8', 'a6b6', 'b8c8', 'b3b4', 'c8b8', 'b4b5', 'b8c8', 'b6a7', 'c8d7', 'b5b6', 'd7c6', 'b6b7', 'c6c7', 'b7b8q'],
     coachText: {
-      1: paragraphs('A real game: Botvinnik against Flohr, USSR Championship 1944. You are White.', 'Black’s king is on h5, and your target is the b6 pawn.', 'Taking the opposition from f5 only draws. You do not need to face the king at all.', 'Head for b6.', 'Play Kd5.'),
+      1: paragraphs('A real game. You are White.', 'Black’s king is on h5, and your target is the b6 pawn.', 'Taking the opposition from f5 only draws. You do not need to face the king at all.', 'Head for b6.', 'Play Kd5.'),
       3: paragraphs('Black’s king is racing back.', 'Stepping back to e5 to face it would draw. Keep going round to the target.', 'This is the only winning move.', 'Play Kc6.'),
       5: paragraphs('Take the pawn.', 'Play Kxb6.'),
       7: paragraphs(
@@ -562,13 +562,13 @@ export const outflankingScenes = [
         d5e5: { text: paragraphs('Facing the king again only draws.', 'Keep going round to b6.'), reply: 'g5g4' },
       },
     },
-    completionText: paragraphs('Botvinnik played exactly this and won.', 'He never tried to face Flohr’s king. He went round to the pawns and took them.', 'The opposition helps only when it gets you to the square you want.'),
+    completionText: paragraphs('White played exactly this and won.', 'He never tried to face Black’s king. He went round to the pawns and took them.', 'The opposition helps only when it gets you to the square you want.'),
   },
   {
     id: 'outflank-5',
     practiceEligible: true,
     keyMoves: [1],
-    distinctnessNote: 'Real game: Anand–Mariotti, Thessaloniki Olympiad 1988. Kg4 takes the opposition and draws; Ke3 goes round to the d5 pawn and wins.',
+    distinctnessNote: 'Real game. Kg4 takes the opposition and draws; Ke3 goes round to the d5 pawn and wins.',
     startFen: '8/6p1/6k1/3pP3/5P2/5K2/8/8 w - - 0 57',
     moves: ['f3e3', 'g6f5', 'e3d4', 'f5f4', 'd4d5', 'f4f5', 'e5e6', 'f5f6', 'd5d6', 'g7g5', 'e6e7', 'g5g4', 'e7e8q'],
     coachText: {
@@ -602,7 +602,7 @@ export const outflankingScenes = [
         f3g4: { text: paragraphs('That takes the opposition, but it only draws.', 'Your target is d5, on the other side.'), reply: 'g6f7' },
       },
     },
-    completionText: paragraphs('Mariotti resigned after Ke3.', 'Anand turned away from Black’s king and went round to the pawn that mattered.', 'Find the target first. Then take the route the defender cannot cover.'),
+    completionText: paragraphs('Your opponent resigned after Ke3.', 'The winning idea was to turn away from Black’s king and go round to the pawn that mattered.', 'Find the target first. Then take the route the defender cannot cover.'),
   },
 ].map((scene, index, all) => ({
   name: 'Outflanking the King',

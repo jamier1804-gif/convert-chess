@@ -169,11 +169,11 @@ export const rookPawnDrawScenes = [
     id: 'rook-pawn-draws-6',
     keyMoves: [3, 5, 7],
     learnerSide: 'black',
-    distinctnessNote: 'Real game, Svidler–Carlsen 2018: Carlsen’s Kf5, Kf6, Kf7, Kg7 reaches the h8 corner; White cannot drive the king out and the game ends in stalemate.',
+    distinctnessNote: 'Real game: Carlsen’s Kf5, Kf6, Kf7, Kg7 reaches the h8 corner; White cannot drive the king out and the game ends in stalemate.',
     startFen: ANCHOR,
     moves: ['e5f5', 'h5h6', 'f5f6', 'h4h5', 'f6f7', 'h6g5', 'f7g7', 'h5h6', 'g7h7', 'g5h5', 'h7h8', 'h5g6', 'h8g8', 'h6h7', 'g8h8', 'g6h6'],
     coachText: {
-      1: paragraphs('A real game: Svidler against Carlsen, European Club Cup 2018. You are Black, a pawn down.', 'Going after the a4 pawn wins it, but White’s h-pawn queens.', 'Forget it. Race your king toward the h8 corner.', 'Play Kf5.'),
+      1: paragraphs('A real game. You are Black, a pawn down.', 'Going after the a4 pawn wins it, but White’s h-pawn queens.', 'Forget it. Race your king toward the h8 corner.', 'Play Kf5.'),
       3: paragraphs('White’s king went to h6, in front of its own pawn.', 'Keep it boxed in on the h-file. This is the only drawing move.', 'Play Kf6.'),
       5: paragraphs('White pushed the pawn.', 'Head for g7. This is the only drawing move.', 'Play Kf7.'),
       7: paragraphs('White’s king stepped out to g5.', 'Get in front of the pawn. This is the only drawing move.', 'Play Kg7.'),
@@ -197,13 +197,13 @@ export const rookPawnDrawScenes = [
         e5d4: { text: paragraphs('Winning a4 lets the h-pawn queen.', 'Race for the corner instead.'), reply: 'h5g6' },
       },
     },
-    completionText: paragraphs('Stalemate: a draw. This is how Carlsen held the game.', 'Your king reached the corner in front of the h-pawn, and White had no way to push it out.'),
+    completionText: paragraphs('Stalemate: a draw. This is how the game was held.', 'Your king reached the corner in front of the h-pawn, and White had no way to push it out.'),
   },
   {
     id: 'rook-pawn-draws-7',
     practiceEligible: true,
     keyMoves: [7],
-    distinctnessNote: 'Real game: Polgar–Anand, M-Tel Masters 2005. White’s king races to the a-pawn’s corner and then trades the b-pawn for it.',
+    distinctnessNote: 'Real game. White’s king races to the a-pawn’s corner and then trades the b-pawn for it.',
     startFen: '5K2/8/8/p7/5k2/1P6/8/8 w - - 1 65',
     moves: ['f8e7', 'f4e5', 'e7d7', 'e5d5', 'd7c7', 'd5c5', 'c7b7', 'c5b4', 'b7a6', 'a5a4', 'b3a4', 'b4a4'],
     coachText: {
@@ -226,7 +226,7 @@ export const rookPawnDrawScenes = [
       9: { arrows: [{ from: 'b7', to: 'a6', color: 'green' }] },
       11: { arrows: [{ from: 'b3', to: 'a4', color: 'green' }], note: 'Green takes the last Black pawn.' },
     },
-    completionText: paragraphs('Bare kings: a draw. Polgar played exactly this.', 'Her king reached the a-pawn’s corner in time, so the extra pawn was worth nothing.'),
+    completionText: paragraphs('Bare kings: a draw. That is how the game went.', 'Your king reached the a-pawn’s corner in time, so the extra pawn was worth nothing.'),
   },
 ].map((scene, index, all) => ({
   name: 'Drawing with a Rook Pawn',

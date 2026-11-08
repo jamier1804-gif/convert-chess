@@ -3,7 +3,7 @@
   // and coaching style are the site-wide settings (also in Profile); the
   // position tools act on the board as it is when the dialog opens.
   import { onMount, tick } from 'svelte';
-  import { pieceSet, boardTheme, coachTone, arrowMode, type BoardTheme, type ArrowMode } from '$lib/stores/progress';
+  import { pieceSet, boardTheme, arrowMode, type BoardTheme, type ArrowMode } from '$lib/stores/progress';
 
   export let open = false;
   /** FEN of the board when the dialog was opened. */
@@ -65,16 +65,6 @@
         <section>
           <div class="head"><h3>Coaching</h3><span>Every course</span></div>
           <div class="card">
-            <h4>Coach style</h4>
-            <div class="options two" role="group" aria-label="Coach style">
-              <button type="button" class:on={$coachTone === 'classic'} aria-pressed={$coachTone === 'classic'} on:click={() => coachTone.set('classic')}>
-                <img src="/emoji/1f9e0.png" alt="" /><span>Classic</span>
-              </button>
-              <button type="button" class:on={$coachTone === 'funny'} aria-pressed={$coachTone === 'funny'} on:click={() => coachTone.set('funny')}>
-                <img src="/emoji/1f480.png" alt="" /><span>Funny</span>
-              </button>
-            </div>
-            <p class="hint">{$coachTone === 'funny' ? 'Jokes and attitude while it explains.' : 'The same lessons, in plain wording.'}</p>
             <h4>Arrows</h4>
             <div class="options three" role="group" aria-label="Board arrows">
               {#each ARROWS as a (a.id)}

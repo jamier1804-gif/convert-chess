@@ -11,7 +11,6 @@
   import { GUARANTEE_DAYS, pricingVariant, priceSummary } from '$lib/experiments/pricing';
   import { COURSE_COUNTS } from '$lib/lessonCounts';
   import { PREMIUM_BENEFITS, approximateRemainingTime, practiceModeName } from '$lib/paywallCopy';
-  import Icon from '$lib/components/Icon.svelte';
 
   const displayedPrice = priceSummary(pricingVariant());
 
@@ -47,6 +46,34 @@
   let usedShown = $derived(payload ? Math.max(payload.used, payload.limit) : 0);
   let resetRemaining = $derived(payload ? approximateRemainingTime(payload.reset_at) : null);
 
+  // A Premium-only feature, not a spent allowance: the modal pitches Premium
+  // as one celebratory card with a hero, benefit rows and a single button.
+  let pitch = $derived(!!payload && payload.tier === 'free' && featureLocked);
+  const PITCH_ROWS: { emoji: string; bold?: string; text: string }[] = [
+    { emoji: '⭐', bold: '7 days of completely free', text: ' access' },
+    { emoji: '📖', text: `Unlock all ${COURSE_COUNTS.total} courses, 1200 to 2000+` },
+    { emoji: '🔥', text: 'Mastery Tests and games on every ending' },
+    { emoji: '✅', text: 'Every answer checked against a tablebase' },
+  ];
+  // The founder's own line, until there is a real player quote to put here.
+  const TESTIMONIAL = { quote: 'I built ConvertChess because endgames were where my games went to die.', name: 'Jamie, founder' } as { quote: string; name: string } | null;
+  let pitchCopy = $derived.by(() => {
+    switch (payload?.endpoint) {
+      case 'premium_lesson_done':
+        return { emoji: '🎉', title: 'Great job on your first examples!', sub: `Want the rest of this lesson and all ${COURSE_COUNTS.total} courses?` };
+      case 'arcade_ladder':
+        return { emoji: '🔥', title: 'Ready for harder levels?', sub: 'Levels 1600 to 2000+ are Premium.' };
+      case 'premium_lesson':
+      case 'premium_course':
+      case 'mastery_test':
+        return { emoji: '🔒', title: 'This one is Premium', sub: `Want all ${COURSE_COUNTS.total} endgame courses, games and Mastery Tests?` };
+      default: {
+        const label = payload ? endpointLabel(payload.endpoint) : '';
+        return { emoji: '🔒', title: `${label.charAt(0).toUpperCase()}${label.slice(1)} is Premium`, sub: 'Unlock everything with a free week.' };
+      }
+    }
+  });
+
   function endpointLabel(ep: string): string {
     if (ep === 'practice_run:lucena') return 'free Lucena practice sessions';
     const mode = practiceModeName(ep);
@@ -66,7 +93,7 @@
 
   function viewPremiumPlans() {
     track('paywall_upgrade_clicked', { endpoint: payload?.endpoint ?? null });
-    const href = payload?.endpoint === 'premium_lesson' ? '/pricing?from=lesson_preview'
+    const href = payload?.endpoint === 'premium_lesson' || payload?.endpoint === 'premium_lesson_done' ? '/pricing?from=lesson_preview'
       : payload?.endpoint === 'arcade_ladder' ? '/pricing?from=arcade_ladder' : '/pricing';
     dismissPaywall();
     goto(href);
@@ -94,27 +121,28 @@
 
 {#if payload}
   <div class="pw-backdrop" role="dialog" aria-modal="true" aria-label="Upgrade required">
-    <div class="pw-modal" class:pw-lesson-modal={payload.endpoint === 'premium_lesson' && featureLocked}>
+    <div class="pw-modal" class:pw-pitch-modal={pitch}>
       <button class="pw-close" aria-label="Close" onclick={closePaywall}>×</button>
 
-      {#if payload.tier === 'free'}
+      {#if pitch}
+        <div class="pw-hero"><EmojiText text={pitchCopy.emoji} /></div>
+        <h2 class="pw-pitch-title">{pitchCopy.title}</h2>
+        <p class="pw-pitch-sub">{pitchCopy.sub}</p>
+        <ul class="pw-rows">
+          {#each PITCH_ROWS as row}
+            <li><span class="pw-row-icon"><EmojiText text={row.emoji} /></span><span>{#if row.bold}<b>{row.bold}</b>{/if}{row.text}</span></li>
+          {/each}
+        </ul>
+        {#if TESTIMONIAL}
+          <p class="pw-quote">“{TESTIMONIAL.quote}” <span>— {TESTIMONIAL.name}</span></p>
+        {/if}
+        <button class="pw-continue" onclick={viewPremiumPlans}>Try 7 days free →</button>
+        <p class="pw-fineprint">Then {displayedPrice}. Card required, and a {GUARANTEE_DAYS}-day money-back guarantee after that.</p>
+        <button class="pw-secondary" onclick={exploreFreeLessons}>Back to the free courses</button>
+      {:else if payload.tier === 'free'}
         {#if practiceMode && !featureLocked}
           <h2 class="pw-title">You’ve used today’s {payload.limit} free {practiceMode} runs. The chess grind needs a timeout. <EmojiText text="💀" /></h2>
           <p class="pw-description">Your runs reset at midnight UTC. Play a free course now, or go Premium for unlimited play.</p>
-        {:else if featureLocked && payload.endpoint === 'premium_lesson'}
-          <div class="pw-complete-mark"><Icon name="badge" size={28} tone="inherit" /></div>
-          <span class="pw-eyebrow">Example complete</span>
-          <h2 class="pw-title pw-lesson-title">Two examples down. Your endgame arc has begun. <EmojiText text="🧠" /></h2>
-          <p class="pw-sub pw-lesson-sub">Keep learning with the rest of this lesson and every course on ConvertChess.</p>
-        {:else if featureLocked && payload.endpoint === 'arcade_ladder'}
-          <h2 class="pw-title">The free levels have been handled. Bigger challenges await. <EmojiText text="🔥" /></h2>
-          <p class="pw-sub">Levels 1600 to 2000+ are included with Premium.</p>
-        {:else if featureLocked && (payload.endpoint === 'premium_course' || payload.endpoint === 'mastery_test')}
-          <h2 class="pw-title">Unlock {COURSE_COUNTS.total} endgame courses. <EmojiText text="🔥" /></h2>
-          <p class="pw-sub">Every lesson, game and Mastery Test, from 1200 to 2000+. 7 days free, then {displayedPrice}. Cancel any time.</p>
-        {:else if featureLocked}
-          <h2 class="pw-title">{endpointLabel(payload.endpoint).charAt(0).toUpperCase() + endpointLabel(payload.endpoint).slice(1)} is a Premium feature.</h2>
-          <p class="pw-sub">Upgrade for unlimited runs on every mode.</p>
         {:else}
           <h2 class="pw-title">You've used {periodLabel(payload.limit_kind)} {endpointLabel(payload.endpoint)}.</h2>
           <p class="pw-sub">
@@ -125,7 +153,7 @@
           </p>
         {/if}
 
-        <div class="pw-cta-block" class:pw-lesson-offer={payload.endpoint === 'premium_lesson' && featureLocked}>
+        <div class="pw-cta-block">
           <h3 class="pw-cta-title">Premium includes</h3>
           <ul class="pw-features">
             {#each PREMIUM_BENEFITS as benefit, index}
@@ -196,16 +224,23 @@
     color: #e8e8e6;
     box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
   }
-  .pw-lesson-modal { max-width: 500px; padding: 38px 36px 28px; text-align: center; }
-  .pw-complete-mark {
-    display: grid; width: 58px; height: 58px; place-items: center; margin: 0 auto 14px;
-    border: 1px solid rgba(98,219,132,.48); border-radius: 18px;
-    background: radial-gradient(circle at 50% 35%,rgba(98,219,132,.3),rgba(21,55,28,.7));
-    color: #75ef98; box-shadow: 0 0 28px rgba(98,219,132,.2),inset 0 0 18px rgba(98,219,132,.1);
-  }
-  .pw-eyebrow { display:block;margin-bottom:8px;color:#75e895;font-size:.7rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase; }
-  .pw-lesson-title { margin-bottom:10px;font-size:1.65rem;letter-spacing:-.025em; }
-  .pw-lesson-sub { max-width:39ch;margin:0 auto 24px;line-height:1.55; }
+  .pw-pitch-modal { max-width: 500px; padding: 30px 28px 22px; text-align: center; border-radius: 22px; }
+  .pw-hero { display: grid; place-items: center; margin: 0 auto 10px; font-size: 3.4rem; line-height: 1; }
+  .pw-hero :global(.emoji) { width: 1em; height: 1em; }
+  .pw-pitch-title { margin: 0 0 8px; color: #fff; font-size: 1.9rem; font-weight: 850; letter-spacing: -.03em; line-height: 1.12; }
+  .pw-pitch-sub { max-width: 32ch; margin: 0 auto 20px; color: #9a9a93; font-size: 1rem; line-height: 1.45; }
+  .pw-rows { margin: 0 0 18px; padding: 0; list-style: none; text-align: left; }
+  .pw-rows li { display: flex; align-items: center; gap: 14px; padding: 13px 4px; border-bottom: 1px solid #23231f; color: #e8e8e6; font-size: 1rem; }
+  .pw-rows li:last-child { border-bottom: 0; }
+  .pw-rows b { color: #fff; font-weight: 800; }
+  .pw-row-icon { flex: none; display: grid; width: 26px; place-items: center; font-size: 1.3rem; }
+  .pw-row-icon :global(.emoji) { width: 1em; height: 1em; }
+  .pw-quote { margin: 0 0 18px; color: #b5b5ae; font-size: .95rem; line-height: 1.45; text-align: left; }
+  .pw-quote span { color: #8a8a83; }
+  .pw-continue { display: block; width: 100%; padding: 16px; border: 0; border-radius: 12px; background: #44cc44; color: #07140a; font: inherit; font-size: 1.08rem; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #2b7a45; transition: background 120ms, transform 120ms; }
+  .pw-continue:hover { background: #5ad95a; transform: translateY(-1px); }
+  .pw-continue:focus-visible { outline: 2px solid #7ee29a; outline-offset: 3px; }
+  .pw-pitch-modal .pw-fineprint { margin: 14px 0 6px; color: #7d7d76; line-height: 1.45; }
   .pw-close {
     position: absolute; top: 12px; right: 14px;
     background: none; border: none; color: #6a6a66;
@@ -234,9 +269,6 @@
     padding: 20px;
     margin-bottom: 12px;
   }
-  .pw-lesson-offer { margin-bottom:10px;text-align:left;background:#171914;border-color:#30352b; }
-  .pw-lesson-offer .pw-cta-title { color:#f0f0ec; }
-  .pw-lesson-offer .pw-cta { margin-top:4px;text-align:center; }
   .pw-cta-title {
     font-size: 1.1rem; font-weight: 700; margin: 0 0 12px;
     color: #c8d8a0;
@@ -292,7 +324,8 @@
 
   @media (max-width: 520px) {
     .pw-backdrop { padding: 14px; }
-    .pw-modal, .pw-lesson-modal { padding: 27px 20px 20px; border-radius: 14px; }
+    .pw-modal, .pw-pitch-modal { padding: 24px 18px 18px; border-radius: 14px; }
+    .pw-pitch-title { font-size: 1.6rem; }
     .pw-title { padding-right: 22px; font-size: 1.23rem; }
     .pw-description { font-size: 0.9rem; margin-bottom: 15px; }
     .pw-cta-block { padding: 17px 16px; }

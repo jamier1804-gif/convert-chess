@@ -31,7 +31,7 @@ export const retiScenes = [
       },
     },
     coachText: {
-      1: paragraphs('Welcome to Réti’s Double Threat, from his famous 1921 study.', 'It looks as if White is too slow in both races.', 'Your king stands outside the h-pawn’s square, so a straight chase fails.', 'It is also far from your own pawn, while Black’s king is right next to it.', 'Yet White can draw, with an idea that shows how strong the king is in an endgame.', 'First, test the obvious pawn race.', 'Play c7.'),
+      1: paragraphs('Welcome to Réti’s Double Threat, from his famous study.', 'It looks as if White is too slow in both races.', 'Your king stands outside the h-pawn’s square, so a straight chase fails.', 'It is also far from your own pawn, while Black’s king is right next to it.', 'Yet White can draw, with an idea that shows how strong the king is in an endgame.', 'First, test the obvious pawn race.', 'Play c7.'),
       3: paragraphs('Black’s king steps to b7 and will take the pawn next move.', 'Turn back and chase the h-pawn.', 'Play Kg7.'),
       5: paragraphs('The c-pawn is gone, so the race against the h-pawn is all that is left.', 'Play Kg6.'),
       7: paragraphs('Your king is still one step outside the pawn’s square.', 'Play Kg5.'),
@@ -152,11 +152,11 @@ export const retiScenes = [
     id: 'reti-6',
     practiceEligible: true,
     keyMoves: [1],
-    distinctnessNote: 'Real game: Lasker–Tarrasch, St Petersburg 1914. Kf5 is the only draw: the king heads for Black’s queenside pawns and stays close to its own.',
+    distinctnessNote: 'Real game. Kf5 is the only draw: the king heads for Black’s queenside pawns and stays close to its own.',
     startFen: '8/8/6K1/ppp5/7k/1P6/1P6/8 w - - 0 42',
     moves: ['g6f5', 'h4g3', 'f5e4', 'g3f2', 'e4d5', 'f2e3', 'd5c5', 'e3d3', 'c5b5', 'd3c2', 'b5a5', 'c2b3'],
     coachText: {
-      1: paragraphs('A real game: Lasker against Tarrasch, St Petersburg 1914. You are White.', 'Black’s queenside pawns are dangerous, and your b-pawns need protecting.', 'Head diagonally toward both. This is the only drawing move.', 'Play Kf5.'),
+      1: paragraphs('A real game. You are White.', 'Black’s queenside pawns are dangerous, and your b-pawns need protecting.', 'Head diagonally toward both. This is the only drawing move.', 'Play Kf5.'),
       3: paragraphs(
         'Black’s king is going after your b-pawns.',
         'Keep heading diagonally toward the queenside.',
@@ -191,14 +191,14 @@ export const retiScenes = [
       9: { arrows: [{ from: 'c5', to: 'b5', color: 'green' }], note: 'Green takes the pawn.' },
       11: { arrows: [{ from: 'b5', to: 'a5', color: 'green' }], note: 'Green takes the pawn.' },
     },
-    completionText: paragraphs('A draw, as Lasker played it.', 'Black’s king went after your pawns, but your king took all of Black’s.', 'The diagonal walk kept your king in touch with both wings.'),
+    completionText: paragraphs('A draw.', 'Black’s king went after your pawns, but your king took all of Black’s.', 'The diagonal walk kept your king in touch with both wings.'),
   },
   {
     id: 'reti-7',
     practiceEligible: true,
     keyMoves: [1],
     learnerSide: 'black',
-    distinctnessNote: 'Real game: Yates–Marshall, 1929. Kb2 is the only draw: the king gives up the a-pawn and heads for White’s f-pawn.',
+    distinctnessNote: 'Real game. Kb2 is the only draw: the king gives up the a-pawn and heads for White’s f-pawn.',
     startFen: '8/8/8/8/pK6/8/5P2/1k6 b - - 0 60',
     moves: ['b1b2', 'b4a4', 'b2c3', 'f2f4', 'c3d4', 'f4f5', 'd4e5', 'f5f6', 'e5f6'],
     coachText: {

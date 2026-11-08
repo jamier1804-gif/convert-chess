@@ -35,8 +35,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Welcome to Pawn Endgame Fundamentals. The rule of the square tells you whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. Black’s king is outside, so run. Play h6.",
-          "funnyCoachText": "Welcome to pawn endgames, where a tiny pawn can outrun a whole king. The rule of the square is your cheat code: imagine a box from your pawn to its promotion square. If Black's king can't step into it, the chase is already over. He's outside. Send it with h6.\n\nPlay h6."
+          "coachText": "Welcome to Pawn Endgame Fundamentals. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race.\n\nThe highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. His king is outside, so we run.\n\nPlay h6."
         },
         {
           "ply": 2,
@@ -59,8 +58,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "The box shrinks as the pawn advances. Black’s king moves closer but is still outside, so it cannot catch up. Play h7.",
-          "funnyCoachText": "Black's king has moved closer, but look at the square again: h7 shrinks it, and the king is STILL outside. Distance isn't a feeling, bro. You either reach the box or you don't.\n\nPlay h7."
+          "coachText": "The box shrinks as the pawn advances. His king moves closer but is still outside, so it can't catch up.\n\nPlay h7."
         },
         {
           "ply": 4,
@@ -84,13 +82,11 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "The box is now only two squares wide. Black’s king is still outside it, so the pawn promotes safely. Play h8=Q.",
-          "funnyCoachText": "h8=Q. That's a queen. Black's king has been running after a pawn this whole time and has now arrived at a completely different problem. The box was only two squares wide; it never got inside.\n\nPlay h8=Q."
+          "coachText": "The box is now only two squares wide, and his king is still outside it, so the pawn promotes safely.\n\nPlay h8=Q."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Outside the square means the king cannot catch the pawn. Rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.",
-      "funnyCompletionText": "That's the rule of the square: king outside the box = pawn gets away. Rebuild it after every push because the box shrinks as the pawn advances. Black's king completed an entire cardio session for absolutely nothing.",
+      "completionText": "Outside the square means the king can't catch the pawn. We rebuild the box after every push: as the pawn gets closer to promotion, the box shrinks with it.",
       "sequenceId": "rule-of-the-square-box",
       "sequenceIndex": 1,
       "sequenceCount": 2,
@@ -138,8 +134,7 @@
           "acceptedMoves": [
             "g2g4"
           ],
-          "coachText": "A pawn that has not moved can advance two squares on its first move. Factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins. Play g4.",
-          "funnyCoachText": "This pawn hasn't moved yet, so it has a secret speed boost: two squares on its first move. g3 only draws, but g4 wins because it skips a whole turn of travelling. This little guy just found the sprint button.\n\nPlay g4."
+          "coachText": "A pawn that hasn't moved can advance two squares on its first move, and we factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -159,8 +154,7 @@
           "acceptedMoves": [
             "g4g5"
           ],
-          "coachText": "The opening double step gained a full tempo. Black’s king is still outside the box, so keep running. Play g5.",
-          "funnyCoachText": "The two-square start saved us a full tempo. Keep the sprint going with g5. Black's king can run all it wants; if it can't enter the pawn's square, this isn't a race. It's a live demonstration of being too late.\n\nPlay g5."
+          "coachText": "The opening double step gained a full tempo. His king is still outside the box, so we keep running.\n\nPlay g5."
         },
         {
           "ply": 4,
@@ -180,8 +174,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Each push shrinks the box again. Black keeps chasing, but it still cannot enter in time. Play g6.",
-          "funnyCoachText": "Push g6. Shrink the square, check where Black's king is, carry on. That's the whole technique. No need to calculate a ten-move chase like you're doing unpaid engine work.\n\nPlay g6."
+          "coachText": "Each push shrinks the box again. He keeps chasing, but he still can't enter in time.\n\nPlay g6."
         },
         {
           "ply": 6,
@@ -204,8 +197,7 @@
             "a8a7",
             "g6g7"
           ],
-          "coachText": "The pawn is one move from promotion and the king remains outside the final box. Play g7.",
-          "funnyCoachText": "g7. One step from queening, and Black still can't get inside the square. Do not get distracted. Your pawn is at the finish line and the king is still looking for the venue.\n\nPlay g7."
+          "coachText": "The pawn is one move from promotion, and his king remains outside the final box.\n\nPlay g7."
         },
         {
           "ply": 8,
@@ -229,20 +221,11 @@
             "g7g8r",
             "g7g8q"
           ],
-          "coachText": "The two-square first move kept the pawn ahead for the entire race. Finish the lesson by promoting. Play g8=Q.",
-          "funnyCoachText": "g8=Q. That's a promotion. The two-square start was the entire difference between drawing and winning, and our pawn has just received the most aggressive career upgrade in history.\n\nPlay g8=Q."
+          "coachText": "The two-square first move kept the pawn ahead for the entire race. We finish by promoting.\n\nPlay g8=Q."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "When a pawn is still on its starting square, remember its two-square first move. Count that as one move when you build the square—the pawn may be one tempo faster than it looks.",
-      "funnyCoachText": {
-        "1": "This pawn has not moved yet, so g4 gets a two-square dash. That saves a whole move: g3 only draws here, but g4 wins. The pawn got a head start and is speedrunning. Play g4.",
-        "3": "That double step bought a tempo, and Black’s king is still outside the square. Keep the escape route open. The king is chasing like it has one bar of Wi-Fi. Play g5.",
-        "5": "Push again and the square shrinks. Black’s king is still too far away to catch the pawn. The pursuit is giving ‘missed the bus.’ Play g6.",
-        "7": "One more push and the pawn promotes. Black’s king is still outside the final square; the chase is officially in shambles. Play g7.",
-        "9": "The opening double step kept the pawn ahead for the whole race. Cash in the tempo and promote to a queen. The pawn’s speedrun ends with a promotion screen. Play g8=Q."
-      },
-      "funnyCompletionText": "When a pawn is still on its starting square, its first two-square move counts as ONE turn, not two. That changes the rule-of-the-square calculation. The pawn got a head start and turned it into a whole queen. Proper speedrun.",
+      "completionText": "When a pawn is still on its starting square, we remember its two-square first move. We count that as one move when we build the square: the pawn may be one tempo faster than it looks.",
       "sequenceId": "rule-of-the-square-box",
       "sequenceIndex": 2,
       "sequenceCount": 2,
@@ -293,8 +276,7 @@
             "f5e4",
             "f5e5"
           ],
-          "coachText": "White has to move first, allowing Black to answer the king’s approach and take the opposition. Begin the attempt by stepping closer. Play Kg5.",
-          "funnyCoachText": "Welcome to opposition, where two kings stare at each other and somehow whoever moves first gets punished.\n\nUnfortunately, that's us.\n\nWhite has to move first, so Black can copy our approach and take the opposition.\n\nLet's walk straight into the problem with Kg5. We're about to learn this the hard way.\n\nPlay Kg5."
+          "coachText": "The opposition is when the two kings face each other with one square between them.\n\nIdeally, you want your opponent to be the one who has to move away.\n\nUnfortunately, in this position it is White to move, so the position is a draw.\n\nPlay Kg5."
         },
         {
           "ply": 2,
@@ -318,8 +300,7 @@
             "g5f5",
             "f4f5"
           ],
-          "coachText": "Advance the pawn while the kings remain locked in their opposition battle. Play f5.",
-          "funnyCoachText": "Alright, the kings aren't getting anywhere. Maybe the pawn can do something?\n\nPush f5.\n\nUnfortunately, Black still has the opposition. Moving the pawn doesn't magically fix our king problem.\n\nThe pawn's trying to carry the entire team while our king loses a staring contest.\n\nPlay f5."
+          "coachText": "And this is the problem.\n\nBlack takes the opposition again, so we are forced to move.\n\nNo matter where our king goes, Black’s king copies it.\n\nPlay f5."
         },
         {
           "ply": 4,
@@ -344,8 +325,7 @@
             "g5g4",
             "g5f4"
           ],
-          "coachText": "Keep pushing, but notice that Black’s king continues to meet White’s king from the key file. Play f6.",
-          "funnyCoachText": "Push again with f6.\n\nOur pawn is getting dangerously close to promotion, but Black's king keeps meeting ours on the key file.\n\nEvery time we make progress, bro is standing there like a nightclub bouncer.\n\n\"Not tonight, mate.\"\n\nPlay f6."
+          "coachText": "Now we no longer have the opposition, and our king cannot escort the pawn to promotion.\n\nIdeally, we want the king ahead of the pawn, guiding it.\n\nPlay f6."
         },
         {
           "ply": 6,
@@ -372,8 +352,7 @@
             "g5f4",
             "g5f5"
           ],
-          "coachText": "Bring the king forward to support the pawn. Black still has the defensive opposition. Play Kg6.",
-          "funnyCoachText": "Okay, surely bringing our king forward will help?\n\nKg6 gets us closer and supports the pawn.\n\nExcept Black STILL has the opposition and can hold the draw.\n\nBro is defending this position like his mortgage depends on it.\n\nPlay Kg6."
+          "coachText": "Let’s keep trying.\n\nPlay Kg6."
         },
         {
           "ply": 8,
@@ -397,8 +376,7 @@
             "g6g5",
             "g6f5"
           ],
-          "coachText": "Push with check and force Black back in front of the pawn. Play f7+.",
-          "funnyCoachText": "FINALLY. SOMETHING WITH A PLUS SIGN.\n\nf7+ forces Black's king back in front of our pawn.\n\nUnfortunately, giving check doesn't automatically mean we're winning. Black is still blocking our promotion square.\n\nWe really thought that one check was gonna fix everything 😭\n\nPlay f7+."
+          "coachText": "Black has the opposition again, and it is our move.\n\nPush with check and force Black’s king back in front of the pawn.\n\nPlay f7+."
         },
         {
           "ply": 10,
@@ -423,13 +401,11 @@
             "g6f5",
             "g6f6"
           ],
-          "coachText": "White cannot make progress without giving Black a move. This final king step produces stalemate and confirms the draw. Play Kf6.",
-          "funnyCoachText": "And now for the grand finale.\n\nKf6.\n\nThat's stalemate.\n\nBlack isn't in check and has literally ZERO legal moves.\n\nWe spent the entire game trying to force bro to move, then accidentally made moving illegal.\n\nOutstanding work. 💀\n\nPlay Kf6."
+          "coachText": "We can't make progress without giving him a move. This final king step produces stalemate and confirms the draw.\n\nPlay Kf6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Draw. Because White moved first, Black could keep answering with the opposition. The final position is stalemate: Black is not in check but has no legal move.",
-      "funnyCompletionText": "Draw. All that effort for half a point.\n\nBecause White had to move first, Black kept answering our king moves and maintaining the opposition.\n\nAnd our final move stalemated him.\n\nThe lesson? In king and pawn endings, whose turn it is can matter more than how close your pawn is to becoming a queen.\n\nWe've just learned that the hard way.",
+      "completionText": "Draw.\n\nBecause White moved first, Black could keep answering with the opposition.\n\nThe final position is stalemate: Black is not in check but has no legal move.\n\nNow let’s try the same position again, but this time with Black to move.",
       "sequenceId": "opposition-white-to-move",
       "sequenceIndex": 1,
       "sequenceCount": 2,
@@ -465,8 +441,7 @@
             "f5e5",
             "f5g5"
           ],
-          "coachText": "Same kings, same pawn, but this time Black has to move first.\n\nBlack is forced to step out of the opposition, and that one detail lets us win instead of draw.\n\nThe key: wherever Black’s king goes, ours goes the other way. Black went to e7, so we go to g6.\n\nPlay Kg6.",
-          "funnyCoachText": "Same kings. Same pawn. Literally the same position.\n\nBut this time BLACK has to move first.\n\nAnd somehow that changes the entire ending from a draw to a win.\n\nBlack stepped to e7, so we head the opposite way with Kg6.\n\nBro blinked first in the world's most expensive staring contest.\n\nPlay Kg6."
+          "coachText": "Same position, but now Black has to move first and must give up the opposition. Wherever his king goes, ours goes the other way. He went to e7, so we go to g6.\n\nPlay Kg6."
         },
         {
           "ply": 3,
@@ -487,8 +462,7 @@
             "f4f5",
             "g6g5"
           ],
-          "coachText": "Black’s king takes the opposition on e6, but it is too late: our king is already on the sixth rank, in front of the pawn, so the pawn can advance with check.\n\nPlay f5+.",
-          "funnyCoachText": "Black takes the opposition on e6.\n\nExcept there's a slight problem for him.\n\nOUR KING IS ALREADY ON THE SIXTH RANK.\n\nWe've made it in front of the pawn, so now f5+ comes with check and keeps our winning position.\n\nBro won the staring contest AFTER we'd already walked past him.\n\nBit late for that, mate.\n\nPlay f5+."
+          "coachText": "His king takes the opposition on e6, but it's too late: our king is already on the sixth rank, in front of the pawn, so the pawn can advance with check.\n\nPlay f5+."
         },
         {
           "ply": 5,
@@ -509,18 +483,11 @@
             "g6g7",
             "f5f6"
           ],
-          "coachText": "The check has driven Black’s king back to e7.\n\nNow we can roll out the red carpet for the pawn.\n\nKg7 guards f6, f7 and f8, all three squares the pawn needs to promote.\n\nPlay Kg7.",
-          "funnyCoachText": "Black got sent back to e7 by that check.\n\nNow play Kg7.\n\nOur king protects f6, f7 AND f8. Every square the pawn needs on its journey to promotion.\n\nWe're basically rolling out a red carpet for this little guy.\n\nVIP access straight to the eighth rank.\n\nPlay Kg7."
+          "coachText": "The check drove his king back to e7. Kg7 guards f6, f7 and f8, all three squares the pawn needs to promote.\n\nPlay Kg7."
         }
       ],
       "planCheckpoints": [],
       "completionText": "Well done! Our pawn can easily promote.\n\nWith White to move, Black could hold the draw. With Black to move, Black had to give way, our king reached the sixth rank in front of the pawn, and the pawn walked through.\n\nNow you know how crucial the opposition is in endgames.",
-      "funnyCoachText": {
-        "2": "Same kings, same pawn, but Black has to move first this time. That tiny turn-order switch changes the result: Black must give up the opposition, so we can win.\n\nBlack goes to e7, so our king heads the other way to g6. Opposition is basically king chess chicken, and Black blinked first. 💀\n\nPlay Kg6.",
-        "4": "Black takes the opposition on e6, but our king already reached the sixth rank in front of the pawn. So f5 comes with check and keeps the win.\n\nThe pawn has entered its ‘main character’ era. Play f5+.",
-        "6": "The check sends Black’s king back to e7. Kg7 protects f6, f7, and f8: every square the pawn needs to promote.\n\nOur king has finally clocked in. Play Kg7."
-      },
-      "funnyCompletionText": "GG. Our pawn has a clear path to promotion.\n\nRemember the previous example where we did all that walking just to stalemate?\n\nSame position, but Black moved first this time. He had to give way, our king reached the sixth rank, and suddenly we're winning.\n\nThat's opposition.\n\nSometimes the difference between winning and drawing is literally whose turn it is.\n\nChess is such an unserious game.\n\n---\n\n# Distant Opposition",
       "sequenceId": "opposition-white-to-move",
       "sequenceIndex": 2,
       "sequenceCount": 2,
@@ -546,8 +513,7 @@
           "acceptedMoves": [
             "e1d2"
           ],
-          "coachText": "Distant opposition is when the kings face each other with either three or five squares between them.\n\nIf it were Black’s move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it is our move, and we have five options.\n\nLet’s try Kd2.\n\nPlay Kd2.",
-          "funnyCoachText": "Alright, now we're taking the king staring contest LONG DISTANCE.\n\nDistant opposition is when the kings face each other with three or five squares between them.\n\nIf Black had to move first, we could respond to wherever his king goes and keep the opposition.\n\nBut guess what?\n\nIT'S OUR TURN AGAIN 😭\n\nWe've got five possible moves. Let's test Kd2 and see how badly this goes.\n\nPlay Kd2.",
+          "coachText": "Distant opposition is when the kings face each other with either three or five squares between them. If it were his move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it's our move, and we have five options. Let's try Kd2.\n\nPlay Kd2.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see why the other king moves fail. Play Kd2."
           }
@@ -570,8 +536,7 @@
           "acceptedMoves": [
             "d2e2"
           ],
-          "coachText": "Black takes the opposition, which means we are going to lose.\n\nWhichever way we go, Black will go the other way and roll out the red carpet for the pawn.\n\nLet’s try to avoid reaching this position.\n\nPlay Ke2.",
-          "funnyCoachText": "Yeah, that's not looking good.\n\nBlack takes the opposition, and now whichever direction our king moves, Black goes the other way and clears a path for his pawn.\n\nBro's literally predicting our movements like he's got wallhacks.\n\nTry Ke2, but we're going to need a better plan than this.\n\nPlay Ke2."
+          "coachText": "He takes the opposition, so we lose. Whichever way we go, he goes the other way. Let's try to avoid reaching this position.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -584,7 +549,6 @@
       ],
       "planCheckpoints": [],
       "completionText": "Let’s try a different move this time.",
-      "funnyCompletionText": "Yep. We're cooked.\n\nKd2 let Black take the opposition, and now his king can make room for the pawn.\n\nWe're not saving this one.\n\nLet's rewind before bro starts celebrating and try another move.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 1,
       "sequenceCount": 9,
@@ -611,8 +575,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Let’s see what happens if we try Ke2.\n\nPlay Ke2.",
-          "funnyCoachText": "Okay, maybe Ke2 is the answer?\n\nJust a normal king move. Nothing suspicious.\n\nLet's see if we can avoid giving Black the distant opposition this time.\n\nSurely we can't mess this up twice.\n\nPlay Ke2.",
+          "coachText": "Let's see what happens if we try Ke2.\n\nPlay Ke2.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see what goes wrong with Ke2. Play Ke2."
           }
@@ -628,7 +591,6 @@
       ],
       "planCheckpoints": [],
       "completionText": "Whoops.\n\nWe were trying to avoid Black taking the opposition.\n\nThat won’t work.\n\nLet’s try another move.",
-      "funnyCompletionText": "We messed it up twice.\n\nBlack took the distant opposition AGAIN.\n\nAt this point our king is collecting losing positions like Pokémon cards.\n\nAlright. Back to the drawing board.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 2,
       "sequenceCount": 9,
@@ -655,8 +617,7 @@
           "acceptedMoves": [
             "e1f1"
           ],
-          "coachText": "Let’s try Kf1.\n\nIf Black’s king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1.",
-          "funnyCoachText": "Kf1 actually looks promising.\n\nIf Black moves his king straight forward, we can meet him by moving up the same file and taking the opposition.\n\nFinally, an actual plan.\n\nSurely Black will cooperate with our extremely reasonable request.\n\nPlay Kf1.",
+          "coachText": "Let's try Kf1. If his king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see what goes wrong with Kf1. Play Kf1."
           }
@@ -679,8 +640,7 @@
           "acceptedMoves": [
             "f1e2"
           ],
-          "coachText": "Unfortunately, Black has a better move: the king goes to d4.\n\nIf we go to f2, Black’s king heads for d3 and rolls out the red carpet for the pawn.\n\nIf we go to e2 instead, the same problem appears.\n\nPlay Ke2.",
-          "funnyCoachText": "Never mind. Black has other plans.\n\nHe plays Kd4 instead.\n\nIf we go to f2, Black heads to d3 and starts clearing a path for his pawn.\n\nAnd if we try Ke2?\n\nSame problem.\n\nBro didn't click the dialogue option we wanted.\n\nPlay Ke2."
+          "coachText": "He has a better move: the king goes to d4. If we go to f2, his king heads for d3. If we go to e2, the same problem appears.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -693,7 +653,6 @@
       ],
       "planCheckpoints": [],
       "completionText": "Once again, Black has the opposition...\n\nTwo more tries left.",
-      "funnyCompletionText": "Another loss.\n\nKf1 only worked if Black politely walked into our plan.\n\nUnfortunately, Black has a functioning brain.\n\nTwo options left. Surely one of them isn't completely tragic.",
       "sequenceId": "distant-opposition-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
@@ -720,11 +679,10 @@
           "acceptedMoves": [
             "e1f2"
           ],
-          "coachText": "Let’s try Kf2 this time.\n\nPlay Kf2.",
+          "coachText": "Let's try Kf2 this time.\n\nPlay Kf2.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s test the last of the other king moves. Play Kf2."
-          },
-          "funnyCoachText": "Okay, attempt number four.\n\nTry Kf2.\n\nAt this point we're testing king moves like passwords.\n\nSurely one of these is correct.\n\nPlay Kf2."
+          }
         },
         {
           "ply": 2,
@@ -744,8 +702,7 @@
           "acceptedMoves": [
             "f2e2"
           ],
-          "coachText": "This is diagonal opposition.\n\nSo again, we are in trouble.\n\nPlay Ke2.",
-          "funnyCoachText": "Oh, brilliant.\n\nNow we're dealing with diagonal opposition.\n\nThe kings aren't facing each other on the same file, but Black still controls the important squares.\n\nSo yes, we're STILL in trouble.\n\nBro has unlocked a new way to ruin our day.\n\nPlay Ke2."
+          "coachText": "This is diagonal opposition, so again, we're in trouble.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -763,8 +720,7 @@
       "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "Another losing position.\n\nWe've somehow discovered four different ways to fail the same endgame.\n\nThere is ONE option left.\n\nPlease let this be the good ending."
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-5",
@@ -785,8 +741,7 @@
           "acceptedMoves": [
             "e1d1"
           ],
-          "coachText": "Kd1 finally shows why distant opposition is crucial.\n\nThe kings face each other with three squares between them, and just as with direct opposition, wherever Black’s king goes, we can meet it.\n\nPlay Kd1.",
-          "funnyCoachText": "FINALLY. Kd1.\n\nThe kings face each other with three squares between them, and this time we've arranged things so Black has to commit first.\n\nWherever his king goes, we can meet him and keep the opposition.\n\nAll those failed attempts, and the answer was literally standing on a different square.\n\nChess is incredible.\n\nPlay Kd1."
+          "coachText": "Kd1 finally shows why distant opposition is crucial. The kings face each other with three squares between them, and just as with direct opposition, wherever his king goes, we can meet it.\n\nPlay Kd1."
         },
         {
           "ply": 2,
@@ -806,8 +761,7 @@
           "acceptedMoves": [
             "d1d2"
           ],
-          "coachText": "Now we can move up one square and take the opposition.\n\nPlay Kd2.",
-          "funnyCoachText": "Now Black has moved, and we can step up to d2 to take the opposition.\n\nNotice what we're doing: we keep answering Black's king moves instead of being the one forced to give way.\n\nWe've basically become that annoying person who copies everything you say.\n\nExcept it's genuinely good chess.\n\nPlay Kd2."
+          "coachText": "Now we can move up one square and take the opposition.\n\nPlay Kd2."
         },
         {
           "ply": 4,
@@ -827,8 +781,7 @@
           "acceptedMoves": [
             "d2e2"
           ],
-          "coachText": "Notice that we are in exactly the same position as in the previous four attempts, but this time it is Black’s turn to move, and that detail turns the loss into a draw.\n\nNow, wherever Black’s king goes, we can just meet it.\n\nPlay Ke2.",
-          "funnyCoachText": "WAIT. Recognise this position?\n\nIt's the exact same one we kept losing in earlier.\n\nBut there's one tiny difference.\n\n**BLACK HAS TO MOVE.**\n\nNow wherever his king goes, we can answer it and keep the draw.\n\nSame position. Different move order.\n\nWe didn't change the problem. We made it HIS problem.\n\nPlay Ke2."
+          "coachText": "Same position as the previous four attempts, but this time it's his move, and that turns the loss into a draw. Wherever his king goes, we meet it.\n\nPlay Ke2."
         }
       ],
       "planCheckpoints": [],
@@ -837,8 +790,7 @@
       "sequenceIndex": 5,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. We actually saved the draw.\n\nThe entire trick was using distant opposition to reach the familiar position with Black to move.\n\nRemember those four failed attempts?\n\nTurns out the position itself wasn't the problem.\n\nWe just kept showing up on the wrong turn.\n\nGenerational comeback."
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-6",
@@ -859,11 +811,10 @@
           "acceptedMoves": [
             "c1d1"
           ],
-          "coachText": "In this position, Black’s king is looking to snack on our pawn.\n\nThere’s not much we can do about that, as our king is too far away.\n\nBut let’s try to get the distant opposition again.\n\nPlay Kd1.",
+          "coachText": "In this position, his king is looking to snack on our pawn. There's not much we can do about that, as our king is too far away. But let's try to get the distant opposition again.\n\nPlay Kd1.",
           "betterMoves": {
             "f4f5": "f5 is exactly right. It is the only move that keeps the draw.\n\nWe will come back to it in example 9.\n\nFirst, let’s see what goes wrong with Kd1. Play Kd1."
-          },
-          "funnyCoachText": "Okay, new problem.\n\nBlack's king has spotted our pawn and is approaching it like it's a free buffet.\n\nAnd our king is way too far away to save it.\n\nLovely.\n\nLet's try Kd1 and see if distant opposition can rescue the draw anyway.\n\nPlay Kd1."
+          }
         },
         {
           "ply": 2,
@@ -883,8 +834,7 @@
           "acceptedMoves": [
             "d1e2"
           ],
-          "coachText": "Black goes for our pawn.\n\nTake the opposition.\n\nPlay Ke2.",
-          "funnyCoachText": "Black's going after our pawn.\n\nWe can't really stop the capture, so let's focus on taking the opposition with Ke2.\n\nIf we're losing a pawn, the least we can do is make bro work for the rest of the position.\n\nPlay Ke2."
+          "coachText": "He goes for our pawn, so we take the opposition.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -904,8 +854,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "We can keep the opposition.\n\nPlay Kf2.",
-          "funnyCoachText": "Kf2 keeps the opposition.\n\nBlack still has to decide where to move his king, and we're ready to respond.\n\nFor a moment, this actually looks like it's working.\n\nWhich is usually when chess decides to ruin your day.\n\nPlay Kf2."
+          "coachText": "We can keep the opposition.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -925,8 +874,7 @@
           "acceptedMoves": [
             "f2e2"
           ],
-          "coachText": "Like before, we have the opposition, and it is Black’s turn.\n\nUsually that would be good, but unfortunately Black’s pawn is on the 6th rank instead of the 5th, which means Black can play a waiting move with it and hand the opposition back to us.\n\nPlay Ke2.",
-          "funnyCoachText": "Okay, we've got the opposition.\n\nBlack has to move.\n\nWe should be chilling, right?\n\nWRONG.\n\nBlack's pawn is on the sixth rank, meaning he can make a waiting move with it and hand the turn right back to us.\n\nBRO BROUGHT A SPARE TURN 😭\n\nPlay Ke2."
+          "coachText": "We have the opposition again, and it's his turn. But with the pawn on the 6th rank, he can play a waiting pawn move and hand the opposition back.\n\nPlay Ke2."
         },
         {
           "ply": 8,
@@ -944,8 +892,7 @@
       "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "And we're back in the losing position.\n\nThe problem is Black's pawn on the sixth rank.\n\nIt can make a waiting move and force us to move our king first, completely ruining our opposition.\n\nSo yeah, distant opposition isn't some magical cheat code.\n\nApparently we also have to worry about what the pawns are doing.\n\nHow inconvenient."
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-7",
@@ -966,8 +913,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Let’s roll back a few moves.\n\nBlack is about to capture our pawn.\n\nThis time, let’s try pushing the pawn.\n\nBlack has two ways of capturing it: with the king or with the pawn.\n\nPlay f5.",
-          "funnyCoachText": "Alright, rewind.\n\nOur pawn is getting captured anyway, so let's stop pretending we can save it.\n\nInstead, push f5.\n\nBlack can capture with either his king or his pawn, but those captures lead to very different endings.\n\nWe're basically offering a pawn with terms and conditions attached.\n\nPlay f5."
+          "coachText": "Let's roll back a few moves. He's about to capture our pawn, so this time let's try pushing it. He has two ways of capturing it: with the king or with the pawn.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -987,8 +933,7 @@
           "acceptedMoves": [
             "d1e2"
           ],
-          "coachText": "Black took with the pawn, so now let’s take the opposition.\n\nPlay Ke2.",
-          "funnyCoachText": "Black captured with his pawn, ...exf5.\n\nAnd that's actually GOOD for us.\n\nHis pawn is now on the fifth rank instead of the sixth, so he no longer has that annoying waiting move.\n\nTake the opposition with Ke2.\n\nFor once, Black taking our pawn has actually helped our position.\n\nPlay Ke2."
+          "coachText": "He took with the pawn, so now we take the opposition.\n\nPlay Ke2."
         },
         {
           "ply": 4,
@@ -1008,8 +953,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "Great: Black’s king moved to the side, so let’s match it.\n\nPlay Kf2.",
-          "funnyCoachText": "Black's king stepped sideways, so we follow with Kf2.\n\nKeep matching his movements and holding the opposition.\n\nOur entire defensive strategy is now just copying Black until he runs out of useful options.\n\nExtremely annoying. Extremely effective.\n\nPlay Kf2."
+          "coachText": "Great: his king moved to the side, so let's match it.\n\nPlay Kf2."
         }
       ],
       "planCheckpoints": [],
@@ -1021,8 +965,7 @@
         "2": "exf5"
       },
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "WE ACTUALLY HELD THE DRAW.\n\nBecause Black captured with ...exf5, his pawn ended up on the fifth rank.\n\nNo spare waiting move. No way to hand the opposition back.\n\nBut there's a catch.\n\nBlack didn't HAVE to capture with the pawn.\n\nHe could've used his king instead.\n\nAnd unfortunately, that version isn't nearly as fun for us."
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-8",
@@ -1043,8 +986,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Let’s play f5, just like last time.\n\nPlay f5.",
-          "funnyCoachText": "Let's try f5 again.\n\nSame pawn sacrifice, same position.\n\nBut this time we're going to see what happens when Black captures with his king instead.\n\nSurely the difference can't be THAT big.\n\nPlay f5."
+          "coachText": "Let's play f5, just like last time.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -1064,8 +1006,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "This time Black captured with the king, so let’s try to meet it.\n\nPlay Ke1.",
-          "funnyCoachText": "Black took with his king.\n\nAlright, try Ke1 and line our king up to fight for distant opposition.\n\nThe defensive plan still looks reasonable.\n\nUnfortunately, Black has been hiding a very annoying detail.\n\nPlay Ke1."
+          "coachText": "This time he captured with the king, so let's try to meet it.\n\nPlay Ke1."
         },
         {
           "ply": 4,
@@ -1085,8 +1026,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "We can take the opposition with Ke2, but notice that Black again has the cheeky waiting move, as the pawn is on the 6th rank...\n\nPlay Ke2.",
-          "funnyCoachText": "Ke2 takes the opposition.\n\nNice! We're back in control!\n\nExcept...\n\nBlack's pawn is STILL on the sixth rank.\n\nWhich means he can make that stupid waiting move again and hand us the turn.\n\nIt's like winning rock-paper-scissors and your opponent suddenly announces it's best of three.\n\nPlay Ke2."
+          "coachText": "Ke2 takes the opposition, but he again has a waiting move: the pawn is on the 6th rank.\n\nPlay Ke2."
         },
         {
           "ply": 6,
@@ -1103,8 +1043,7 @@
       "sequenceIndex": 8,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "Yep. Losing position again.\n\nBecause Black captured with his king, his pawn stayed on the sixth rank and kept its waiting move.\n\nAnd that one tiny detail ruins the entire defensive plan.\n\nWe genuinely need to stop letting this pawn control the schedule."
+      "verified": "tablebase"
     },
     {
       "id": "distant-opposition-9",
@@ -1125,8 +1064,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Our king is too far away to keep the pawn, so accept that it will be lost.\n\nLose it in a way that helps us.\n\nBlack’s pawn on the 6th rank gives Black a waiting move, so push the pawn to force a capture.\n\nPlay f5.",
-          "funnyCoachText": "Okay. Time to actually solve this.\n\nOur pawn can't be saved, so we're going to sacrifice it in a way that helps us.\n\nPush f5 and force Black to deal with it.\n\nIn the line we're aiming for, Black's pawn captures, moving from the sixth rank to the fifth.\n\nAnd that means losing its precious waiting move.\n\nWe're sacrificing a pawn to fix the turn order.\n\nThat is an absurd sentence, but here we are.\n\nPlay f5."
+          "coachText": "Our king is too far away to keep the pawn, so we accept that it will be lost, and lose it in a way that helps us. His pawn on the 6th rank gives him a waiting move, so we push our pawn to force a capture.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -1146,8 +1084,7 @@
           "acceptedMoves": [
             "c1d1"
           ],
-          "coachText": "Now Black’s pawn is on the 5th rank, which is good.\n\nLet’s take the distant opposition by playing Kd1.\n\nPlay Kd1.",
-          "funnyCoachText": "Perfect. Black's pawn is now on the fifth rank.\n\nRemember that annoying waiting move that ruined literally everything?\n\nGONE.\n\nNow take the distant opposition with Kd1.\n\nWe have finally found a way to stop Black from handing the turn back to us.\n\nPlay Kd1."
+          "coachText": "Now his pawn is on the 5th rank, which is good. Let's take the distant opposition by playing Kd1.\n\nPlay Kd1."
         },
         {
           "ply": 4,
@@ -1167,8 +1104,7 @@
           "acceptedMoves": [
             "d1e1"
           ],
-          "coachText": "Now all we do is follow Black’s king and keep the distant opposition.\n\nPlay Ke1.",
-          "funnyCoachText": "Black moved his king, so we answer with Ke1.\n\nKeep the distant opposition and make Black commit first.\n\nIt's the same defensive idea we've been trying this whole time.\n\nExcept now we've actually removed the thing that kept ruining it.\n\nCharacter development.\n\nPlay Ke1."
+          "coachText": "Now all we do is follow his king and keep the distant opposition.\n\nPlay Ke1."
         },
         {
           "ply": 6,
@@ -1188,8 +1124,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Take the opposition.\n\nPlay Ke2.",
-          "funnyCoachText": "Ke2 takes the opposition.\n\nNothing flashy here. Just make sure Black has to move first.\n\nNo heroic sacrifices. No king speedruns.\n\nJust an extremely specific staring contest.\n\nPlay Ke2."
+          "coachText": "We take the opposition.\n\nPlay Ke2."
         },
         {
           "ply": 8,
@@ -1209,8 +1144,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "And you can see that very familiar position coming up again...\n\nPlay Kf2.",
-          "funnyCoachText": "Oh, look. THIS position again.\n\nWe've seen it about seventeen times at this point.\n\nBut now Black has to move, and his pawn has no waiting move to bail him out.\n\nSame familiar position, except this time WE'RE the ones controlling the opposition.\n\nBro's out of loopholes.\n\nPlay Kf2."
+          "coachText": "And you can see that very familiar position coming up again...\n\nPlay Kf2."
         }
       ],
       "planCheckpoints": [],
@@ -1219,8 +1153,7 @@
       "sequenceIndex": 9,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. Draw secured.\n\nWe gave up our pawn to force Black's pawn onto the fifth rank, then used distant opposition to reach that familiar position with Black to move.\n\nAnd because the pawn couldn't make a waiting move, Black had to give ground.\n\nAfter all those failed attempts, the solution was sacrificing a pawn just to make sure the other guy had to move first.\n\nImagine explaining that to someone who doesn't play chess.\n\nActual cinema. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-breakthroughs",
@@ -1247,8 +1180,7 @@
             "g1h1",
             "g1f1"
           ],
-          "coachText": "A passed pawn can be worth more than the pawns you give up to create it.\n\nBlack’s b-pawn is stopping both of your pawns.\n\nYou do not have to save both.\n\nOffer the a-pawn as bait. If Black takes it, the b-pawn leaves the b-file.\n\nPlay a6.",
-          "funnyCoachText": "Welcome to pawn breakthroughs, where we're about to learn that sometimes sacrificing your own pieces is actually the smartest thing you can do.\n\nBlack's b-pawn is blocking BOTH of ours.\n\nNormally we'd want to save our pawns, but today we're doing things differently.\n\nPush a6 and offer Black a free pawn.\n\nIf he takes it, his b-pawn leaves the b-file and our other pawn gets a clear path.\n\nWe're literally sacrificing one employee so the other can get promoted.\n\nHR is NOT going to like this.\n\nPlay a6."
+          "coachText": "A passed pawn can be worth more than the pawns we give up to create it. His b-pawn is stopping both of ours, and we don't have to save both.\n\nWe offer the a-pawn as bait. If he takes it, the b-pawn leaves the b-file.\n\nPlay a6."
         },
         {
           "ply": 2,
@@ -1269,18 +1201,16 @@
             "b5b6",
             "b5a6"
           ],
-          "coachText": "Black’s b-pawn took the bait, so it has left the b-file.\n\nYour b-pawn is now passed. No black pawn can stop it.\n\nThe black king is too far away to catch it.\n\nPlay b6.",
-          "funnyCoachText": "BLACK TOOK THE BAIT.\n\nHis b-pawn has moved out of the way, which means our b-pawn is now passed.\n\nNo enemy pawn can stop it, and Black's king is way too far away to catch up.\n\nPush b6.\n\nOur a-pawn died so this little guy could have a career.\n\nPlay b6."
+          "coachText": "His b-pawn took the bait and left the b-file. Our b-pawn is now passed: no black pawn can stop it, and his king is too far away.\n\nPlay b6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "That’s the breakthrough.\n\nYou gave up the a-pawn to pull the blocker away.\n\nSacrifice one pawn to deflect the pawn that stops another.",
+      "completionText": "That's the breakthrough.\n\nWe gave up the a-pawn to pull the blocker away: sacrifice one pawn to deflect the pawn that stops another.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 1,
       "sequenceCount": 8,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "GG. That's a pawn breakthrough.\n\nWe sacrificed our a-pawn to drag Black's blocker away, leaving our b-pawn free to run towards promotion.\n\nSometimes you don't need to save every pawn.\n\nYou just need ONE to survive.\n\nThe a-pawn really said \"tell my family I love them\" and walked straight into the enemy pawn.\n\nAbsolute cinema."
+      "verified": "tablebase"
     },
     {
       "id": "pawn-breakthroughs-2",
@@ -1301,8 +1231,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Three pawns against three, and nothing seems to move.\n\nThe middle pawn is the key. From b6 it attacks both a7 and c7 at once.\n\nBlack cannot defend both, so the chain has to break.\n\nPlay b6.",
-          "funnyCoachText": "Alright, now we've got three pawns against three pawns.\n\nEveryone's blocking everyone. Nobody's moving. Absolute traffic jam.\n\nBut look at our middle pawn.\n\nIf we push b6, it attacks BOTH a7 and c7.\n\nBlack can't save everything, so he's going to have to capture something.\n\nWe're basically forcing him to choose which side of his pawn structure gets absolutely ruined.\n\nPlay b6."
+          "coachText": "Three pawns against three, and nothing seems to move. The middle pawn is the key: from b6 it attacks both a7 and c7 at once. He can't defend both, so the chain has to break.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -1322,8 +1251,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Black took on b6 with the c-pawn, so the c-pawn has left c7.\n\nNow the a-pawn is the bait.\n\nIf Black takes it with the b-pawn, the b-file opens for your c-pawn.\n\nPlay a6.",
-          "funnyCoachText": "Black captured our b-pawn with his c-pawn.\n\nUnfortunate for our pawn. Extremely convenient for us.\n\nHis c-pawn has now abandoned the c-file.\n\nSo let's offer ANOTHER pawn with a6.\n\nIf Black takes it with his b-pawn, that opens the way for our c-pawn to run.\n\nTwo sacrifices in one lesson.\n\nOur pawns are getting treated like disposable side characters 😭\n\nPlay a6."
+          "coachText": "He took on b6 with the c-pawn, so the c-pawn has left c7. Now the a-pawn is the bait. If he takes it with the b-pawn, the b-file opens for our c-pawn.\n\nPlay a6."
         },
         {
           "ply": 4,
@@ -1343,17 +1271,15 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Both of Black’s blockers have been pulled away.\n\nYour c-pawn is now passed and has a clear road to promotion.\n\nYou gave up two pawns to create one passer.\n\nPlay c6.",
-          "funnyCoachText": "AND IT WORKED.\n\nBoth of Black's blocking pawns have been dragged away.\n\nOur c-pawn is now completely passed, with a clear route towards promotion.\n\nPush c6.\n\nWe've just sacrificed two pawns to create one unstoppable little guy.\n\nThis is the most expensive career development programme I've ever seen.\n\nPlay c6."
+          "coachText": "Both of his blockers have been pulled away. Our c-pawn is passed with a clear road to promotion. We gave up two pawns to create one passer.\n\nPlay c6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Two pawns were sacrificed so one could run.\n\nThe middle pawn forces Black to capture.\n\nThe outside pawn on the other side then pulls away the last blocker.\n\nIf Black takes on b6 with the a-pawn instead, the sides swap and the c-pawn still breaks through.",
+      "completionText": "Two pawns were sacrificed so one could run.\n\nThe middle pawn forces him to capture, and the outside pawn on the other side then pulls away the last blocker. If he takes on b6 with the a-pawn instead, the sides swap and the c-pawn still breaks through.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 2,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "GG. Two pawns sacrificed, one passed pawn created.\n\nThe middle pawn forced Black to capture, then our outside pawn dragged away the remaining blocker.\n\nAnd here's the best part: even if Black captures the first sacrifice with his a-pawn instead, the same breakthrough idea works with the sides reversed.\n\nBlack gets to choose which pawn to capture.\n\nUnfortunately, both options lead to problems.\n\nBro got handed a multiple-choice question where every answer is wrong 💀"
+      "variants": []
     },
     {
       "id": "pawn-breakthroughs-3",
@@ -1374,8 +1300,7 @@
           "acceptedMoves": [
             "g7g6"
           ],
-          "coachText": "White is threatening the classic g6 breakthrough.\n\nYou could wait for the sacrifice, but it is better to change the structure first.\n\nMoving your g-pawn to g6 removes White’s clean wedge.\n\nPlay g6.",
-          "funnyCoachText": "Okay, this time we're BLACK.\n\nAnd White is about to try that classic g6 pawn breakthrough against us.\n\nWe've just learned how devastating these sacrifices can be, so we're not going to politely stand there and watch it happen.\n\nPlay ...g6 ourselves.\n\nThis changes the pawn structure BEFORE White can get his sacrifice going.\n\nBro was preparing his entire tactical masterpiece and we just cancelled the event.\n\nPlay g6."
+          "coachText": "White is threatening the classic g6 breakthrough. We could wait for the sacrifice, but it's better to change the structure first. Moving our g-pawn to g6 removes his clean wedge.\n\nPlay g6."
         },
         {
           "ply": 2,
@@ -1397,8 +1322,7 @@
             "f7g6",
             "h7g6"
           ],
-          "coachText": "White has taken on g6, so now you recapture.\n\nAfter the h-pawn recaptures, White no longer has the two-pawn wedge.\n\nPlay hxg6.",
-          "funnyCoachText": "White captured on g6.\n\nFine. We take back with our h-pawn.\n\nAfter ...hxg6, White no longer has that two-pawn wedge needed to force the breakthrough.\n\nThe whole combination has fallen apart before it even started.\n\nImagine spending ten minutes calculating a beautiful pawn sacrifice just for your opponent to say \"nah\".\n\nPlay hxg6."
+          "coachText": "He's taken on g6, so now we recapture. After the h-pawn recaptures, he no longer has the two-pawn wedge.\n\nPlay hxg6."
         },
         {
           "ply": 4,
@@ -1410,12 +1334,11 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The breakthrough has been stopped.\n\nWhite still has pawns, but it has no forcing wedge.\n\nWhen you defend, ask two questions: can I break through, and can my opponent?",
+      "completionText": "The breakthrough has been stopped.\n\nWhite still has pawns, but no forcing wedge. When we defend, we ask two questions: can I break through, and can my opponent?",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 3,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "Breakthrough successfully denied.\n\nWhite still has pawns, but the forcing pawn wedge is gone.\n\nWe changed the structure early, then recaptured to remove the threat.\n\nAnd that's the important defensive lesson: don't just look for YOUR breakthroughs.\n\nCheck whether your opponent is about to sacrifice three innocent pawns and become a millionaire.\n\nSometimes the best tactic is ruining someone else's tactic.\n\nProfessional hater behaviour."
+      "variants": []
     },
     {
       "id": "pawn-breakthroughs-4",
@@ -1436,8 +1359,7 @@
           "acceptedMoves": [
             "f5f4"
           ],
-          "coachText": "This does not look like the textbook pattern, but Black can still win.\n\nThe idea is to create threats on neighbouring files faster than White can defend them.\n\nPlay f4 first. It gives White two ways to capture, and both create a problem.\n\nIf the g-pawn takes on f4, the h-pawn can break through.\n\nIf the e-pawn takes, ...h4 lets the g- and e-pawns create another passer.\n\nPlay f4.",
-          "funnyCoachText": "This position doesn't even look like the normal breakthrough pattern.\n\nBut we're Black, and we've still got something absolutely disgusting planned.\n\nStart with ...f4.\n\nWhite can capture it in two ways.\n\nIf the g-pawn takes, our h-pawn gets a path through.\n\nIf the e-pawn takes, ...h4 helps set up a different passer using our remaining pawns.\n\nSo whichever pawn White uses, we're creating another problem.\n\nBro thinks he's choosing how to win a free pawn.\n\nHe's actually choosing which disaster he'd prefer.\n\nPlay f4."
+          "coachText": "This doesn't look like the textbook pattern, but we can still win. The idea is to create threats on neighbouring files faster than he can defend them.\n\nWe play f4 first. It gives him two ways to capture, and both create a problem. If the g-pawn takes on f4, the h-pawn can break through. If the e-pawn takes, ...h4 lets the g- and e-pawns create another passer.\n\nPlay f4."
         },
         {
           "ply": 2,
@@ -1457,8 +1379,7 @@
           "acceptedMoves": [
             "h5h4"
           ],
-          "coachText": "White’s king has come forward into the centre.\n\nBlack does not rush one pawn.\n\nThe h-pawn opens a second lever while White’s king is busy.\n\nPlay h4.",
-          "funnyCoachText": "White's king has moved towards the centre.\n\nCute. He's trying to get involved.\n\nBut we're not rushing a single pawn forward and hoping for the best.\n\nPlay ...h4.\n\nNow we've opened up another pawn threat while White's king is busy elsewhere.\n\nWe've got multiple ways to break through, and he can't just babysit everything.\n\nPlay h4."
+          "coachText": "His king has come forward into the centre. We don't rush one pawn: the h-pawn opens a second lever while his king is busy.\n\nPlay h4."
         },
         {
           "ply": 4,
@@ -1478,8 +1399,7 @@
           "acceptedMoves": [
             "f4f3"
           ],
-          "coachText": "White’s king has taken on e4.\n\nNow the f-pawn becomes the sacrifice.\n\nPlay f3.",
-          "funnyCoachText": "White's king took our pawn on e4.\n\nCongratulations on the free material, mate.\n\nNow push ...f3.\n\nWe're offering ANOTHER pawn, but there's a reason.\n\nIf White's g-pawn captures it, that pawn gets dragged away from the h-file.\n\nWhich means our h-pawn finally gets the opportunity it's been waiting for.\n\nWe're basically baiting White's pawn into abandoning its entire job.\n\nPlay f3."
+          "coachText": "His king has taken on e4. Now the f-pawn becomes the sacrifice.\n\nPlay f3."
         },
         {
           "ply": 6,
@@ -1499,17 +1419,15 @@
           "acceptedMoves": [
             "h4h3"
           ],
-          "coachText": "The g-pawn has been dragged onto f3.\n\nNow the h-pawn has a clear path.\n\nPlay h3.",
-          "funnyCoachText": "White's g-pawn took the bait and ended up on f3.\n\nPERFECT.\n\nThe h-file is clear now, so push ...h3.\n\nOur h-pawn has officially escaped the blockade.\n\nAfter all those sacrifices and threats, this is the pawn that's going to cause the real problems.\n\nBro was so busy collecting free pawns he forgot one of ours was heading towards promotion.\n\nPlay h3."
+          "coachText": "The g-pawn has been dragged onto f3, so now the h-pawn has a clear path.\n\nPlay h3."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The h-pawn breaks through.\n\nThis is the same idea as the simple examples, but it is spread across several files.\n\nCreate one threat, force the defender to react, then release a different pawn.\n\nA breakthrough is a mechanism, not a shape.",
+      "completionText": "The h-pawn breaks through.\n\nThis is the same idea as the simple examples, but spread across several files. We create one threat, force the defender to react, then release a different pawn. A breakthrough is a mechanism, not a shape.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 4,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "That's a breakthrough, just with extra steps.\n\n...f4 created multiple threats, ...h4 opened another possibility, and ...f3 dragged the final blocker away.\n\nThen our h-pawn broke through.\n\nThe important thing is that breakthroughs aren't always one obvious sacrifice.\n\nSometimes you have to set up several threats so your opponent keeps moving the exact pawns you want out of the way.\n\nWe basically manipulated White into doing all our construction work for us.\n\nAnd he thought he was winning material.\n\nTragic."
+      "variants": []
     },
     {
       "id": "pawn-breakthroughs-5",
@@ -1530,8 +1448,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "Black’s king looks active enough to hold everything.\n\nCapablanca wins by creating passed-pawn threats on both wings.\n\nStart on the queenside. b4 forces Black to decide what happens to the a- and c-pawns.\n\nIf Black captures with the c-pawn instead, White can take on d4 and use the kingside break.\n\nPlay b4.",
-          "funnyCoachText": "This one is Capablanca, and it shows why threats on BOTH sides of the board are so hard to defend.\n\nBlack's king looks active, but he only has one king. We'll create problems on the queenside AND kingside, then make him choose which one to lose to.\n\nb4 forces Black to decide about his a- and c-pawns. If the c-pawn captures, we take on d4 and use the kingside break.\n\nPlay b4."
+          "coachText": "His king looks active enough to hold everything. We win by creating passed-pawn threats on both wings.\n\nWe start on the queenside: b4 forces him to decide what happens to the a- and c-pawns. If he captures with the c-pawn instead, we can take on d4 and use the kingside break.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -1551,8 +1468,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Black’s a-pawn has left the a-file.\n\nUse the space it gave you.\n\nPlay a5.",
-          "funnyCoachText": "Black's a-pawn has moved off the a-file.\n\nBeautiful. Let's use that space.\n\nPush a5 and keep the queenside pressure going.\n\nWe want Black's king worrying about what's happening over here.\n\nWhich is funny, because this isn't even the only side we're planning to attack.\n\nPlay a5."
+          "coachText": "His a-pawn has left the a-file, so we use the space it gave us.\n\nPlay a5."
         },
         {
           "ply": 4,
@@ -1572,8 +1488,7 @@
           "acceptedMoves": [
             "g4g5"
           ],
-          "coachText": "Black’s king is now busy on the queenside.\n\nThat is your cue to switch wings.\n\nPlay g5.",
-          "funnyCoachText": "Black's king is now busy dealing with the queenside.\n\nAND THAT'S OUR CUE.\n\nSwitch straight over to the kingside with g5.\n\nBro just travelled across the board to defend one problem and we've opened another one on the opposite side.\n\nThis king needs a teleport ability.\n\nPlay g5."
+          "coachText": "His king is now busy on the queenside. That's our cue to switch wings.\n\nPlay g5."
         },
         {
           "ply": 6,
@@ -1593,8 +1508,7 @@
           "acceptedMoves": [
             "f4g5"
           ],
-          "coachText": "Keep opening files.\n\nPlay fxg5.",
-          "funnyCoachText": "Keep opening up the kingside with fxg5.\n\nEvery exchange changes the pawn structure and brings us closer to creating another passed pawn.\n\nMeanwhile, Black's king is still occupied on the queenside.\n\nWe're basically making him manage two emergencies with one employee.\n\nPlay fxg5."
+          "coachText": "We keep opening files.\n\nPlay fxg5."
         },
         {
           "ply": 8,
@@ -1614,8 +1528,7 @@
           "acceptedMoves": [
             "h4g5"
           ],
-          "coachText": "One more capture creates the kingside passer.\n\nPlay hxg5.",
-          "funnyCoachText": "One more capture.\n\nhxg5 creates our kingside passed pawn.\n\nAnd THIS is why we switched sides.\n\nBlack was so busy dealing with the queenside that we've now created another problem miles away.\n\nBro needs to split himself into two kings.\n\nUnfortunately, that's not legal.\n\nPlay hxg5."
+          "coachText": "One more capture creates the kingside passer.\n\nPlay hxg5."
         },
         {
           "ply": 10,
@@ -1635,8 +1548,7 @@
           "acceptedMoves": [
             "e4d3"
           ],
-          "coachText": "Black now has a passer too.\n\nDo not panic.\n\nBring your king close enough to contain it.\n\nPlay Kd3.",
-          "funnyCoachText": "Okay, slight complication.\n\nBlack has a passed pawn too.\n\nWe can't just ignore that and hope everything works out.\n\nBring our king to d3 so it can contain Black's passer while our kingside plan continues.\n\nYes, even Capablanca had to do defensive chores.\n\nNobody's above doing the dishes.\n\nPlay Kd3."
+          "coachText": "He has a passer too, but we don't panic: we bring our king close enough to contain it.\n\nPlay Kd3."
         },
         {
           "ply": 12,
@@ -1656,8 +1568,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Now force the final kingside exchange.\n\nPlay g6.",
-          "funnyCoachText": "Now we can force the final kingside exchange.\n\nPush g6.\n\nWe've created threats on opposite sides of the board, and Black simply can't keep up with both.\n\nThis is what happens when your opponent opens fifteen tabs and your king has 2GB of RAM.\n\nPlay g6."
+          "coachText": "Now we force the final kingside exchange.\n\nPlay g6."
         },
         {
           "ply": 14,
@@ -1677,17 +1588,15 @@
           "acceptedMoves": [
             "f5g6"
           ],
-          "coachText": "Black has taken on g6, so recapture.\n\nBlack cannot stop both sides.\n\nThe queenside break pulled the king one way. The kingside break created a second passer on the other side.\n\nPlay fxg6.",
-          "funnyCoachText": "Black captured on g6.\n\nTake back with fxg6.\n\nAnd there it is: another passed pawn.\n\nOur queenside breakthrough dragged Black's king one way, and the kingside breakthrough created a new threat on the other.\n\nBlack has spent this entire ending trying to put out fires.\n\nAnd we've been the ones starting them.\n\nPlay fxg6."
+          "coachText": "He took on g6, so we recapture. The queenside break pulled his king one way, and the kingside break created a second passer on the other side. He can't stop both.\n\nPlay fxg6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Sometimes the breakthrough is not one combination.\n\nIt is making the king choose which fire to put out.",
+      "completionText": "Sometimes the breakthrough isn't one combination.\n\nIt's making the king choose which fire to put out.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 5,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "Capablanca absolutely cooked.\n\nThe winning idea wasn't one huge pawn sacrifice.\n\nIt was creating problems on opposite sides of the board.\n\nThe queenside threat pulled Black's king away, then the kingside breakthrough created another passed pawn.\n\nThat's the power of playing on both wings.\n\nBlack's king was genuinely trying its best.\n\nUnfortunately, the developers forgot to give it fast travel."
+      "variants": []
     },
     {
       "id": "pawn-breakthroughs-6",
@@ -1707,8 +1616,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "This position has several pawn breaks, but only one sequence wins.\n\nDo not stop calculating when the first pawn is sacrificed.\n\ng4 forces Black’s f-pawn to capture, pulling it away from f5.\n\nPlay g4.",
-          "funnyCoachText": "Alright, this one's a bit more complicated.\n\nThere are several possible pawn breaks here, but only one sequence actually wins.\n\nAnd here's the important part: don't stop calculating just because you've sacrificed something.\n\nStart with g4.\n\nIt forces Black's f-pawn to capture, pulling it away from f5.\n\nWe're deliberately opening up a square for our next pawn.\n\nThink of this as the first domino.\n\nExcept the domino is a pawn and we're sacrificing it voluntarily.\n\nPlay g4."
+          "coachText": "This position has several pawn breaks, but only one sequence wins. We don't stop calculating when the first pawn is sacrificed.\n\ng4 forces his f-pawn to capture, pulling it away from f5.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -1728,8 +1636,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "The f-pawn has left f5.\n\nNow create a passer candidate before Black reorganizes.\n\nPlay f5.",
-          "funnyCoachText": "Black's f-pawn has left f5.\n\nThat's exactly what we wanted.\n\nNow push our own pawn to f5 before Black gets a chance to reorganise.\n\nWe're creating another potential passed pawn.\n\nThe first sacrifice wasn't the entire plan.\n\nIt was just the setup.\n\nPlay f5."
+          "coachText": "The f-pawn has left f5, so we create a passer candidate before he can reorganise.\n\nPlay f5."
         },
         {
           "ply": 4,
@@ -1749,8 +1656,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "Black took your c5-pawn with check.\n\nRecapture with the b-pawn, which keeps your queenside connected.\n\nPlay bxc5.",
-          "funnyCoachText": "Black just captured our c5-pawn with check.\n\nVery dramatic.\n\nAnyway, take it back with bxc5.\n\nThis keeps our queenside pawns connected, which is going to matter for the breakthrough later.\n\nWe're not letting one random check distract us from the actual mission.\n\nPlay bxc5."
+          "coachText": "He took our c5-pawn with check, so we recapture with the b-pawn, which keeps our queenside connected.\n\nPlay bxc5."
         },
         {
           "ply": 6,
@@ -1770,8 +1676,7 @@
           "acceptedMoves": [
             "d4e3"
           ],
-          "coachText": "Black has a dangerous passer on g3.\n\nBring your king toward it without losing your own breakthrough.\n\nPlay Ke3.",
-          "funnyCoachText": "Okay, Black has a passed pawn on g3.\n\nAnd that thing is getting dangerously close to promotion.\n\nBring our king towards it with Ke3, but don't abandon our own breakthrough plans.\n\nWe've basically got two separate emergencies happening at once.\n\nOne king. Several pawns. Absolutely no project manager.\n\nPlay Ke3."
+          "coachText": "He has a dangerous passer on g3. We bring our king toward it without losing our own breakthrough.\n\nPlay Ke3."
         },
         {
           "ply": 8,
@@ -1791,8 +1696,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Now comes the hardest decision in the position.\n\nPushing the d-pawn straight away is too soon.\n\nIf you push it first, Black blocks with ...d5, and the race no longer works.\n\nc6 is a delayed breakthrough. Make the c-pawn threat first, then the d-pawn runs.\n\nPlay c6.",
-          "funnyCoachText": "THIS is the tricky move.\n\nYou might want to push d6 straight away.\n\nDon't.\n\nBlack can answer with ...d5, blocking our pawn and ruining the race.\n\nInstead, play c6 first.\n\nThis creates a threat that needs dealing with BEFORE we release the d-pawn.\n\nWe're literally delaying our breakthrough so the actual breakthrough works.\n\nThe pawns have a whole release schedule.\n\nPlay c6."
+          "coachText": "Pushing the d-pawn first is too soon: he blocks with ...d5, and the race no longer works. We make the c-pawn threat first, then the d-pawn runs.\n\nPlay c6."
         },
         {
           "ply": 10,
@@ -1812,8 +1716,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "Now use the f-pawn with tempo.\n\nThe push gives check to Black’s king on e7.\n\nPlay f6+.",
-          "funnyCoachText": "And now we use the f-pawn.\n\nPush f6+.\n\nThis gives check to Black's king on e7 and forces it to respond.\n\nIn this line, the king gets dragged onto f6, away from the route our d-pawn needs.\n\nOur f-pawn has basically volunteered to distract a literal king.\n\nRespect the commitment.\n\nPlay f6+."
+          "coachText": "Now we use the f-pawn with tempo. The push gives check to his king on e7.\n\nPlay f6+."
         },
         {
           "ply": 12,
@@ -1833,17 +1736,15 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Black’s king was dragged to f6.\n\nThe d-pawn was waiting behind the tactic.\n\nNow it runs to promotion.\n\nPlay d6.",
-          "funnyCoachText": "NOW WE SEND IT.\n\nBlack's king has been dragged to f6.\n\nThe c-pawn created the earlier threat.\n\nAnd finally our d-pawn gets to run with d6.\n\nEverything we've done was preparing this exact moment.\n\nBro thought we were playing random pawn moves.\n\nTurns out we were planning an entire prison break.\n\nPlay d6."
+          "coachText": "His king was dragged to f6. The d-pawn was waiting behind the tactic, so now it runs to promotion.\n\nPlay d6."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A breakthrough can be delayed by several moves.\n\nDo not stop calculating after the sacrifice.\n\nCalculate until you know which pawn survives.",
+      "completionText": "A breakthrough can be delayed by several moves.\n\nWe don't stop calculating after the sacrifice: we calculate until we know which pawn survives.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 6,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "That's a delayed pawn breakthrough.\n\ng4 pulled Black's f-pawn away, c6 prepared the race, and f6+ dragged Black's king away from the d-pawn's route.\n\nThen the d-pawn finally broke through.\n\nThe lesson is to keep calculating AFTER the first sacrifice.\n\nDon't just see a pawn disappear and assume the combination is finished.\n\nSometimes the sacrifice is only the first episode.\n\nThe actual plot twist happens six moves later."
+      "variants": []
     },
     {
       "id": "pawn-breakthroughs-7",
@@ -1864,8 +1765,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "Black has just played ...g5, expecting to fix your kingside.\n\nThere is one breakthrough that turns the position around.\n\nOffer the g-pawn. Whichever black pawn captures, you gain either a passed pawn or a route for your king.\n\nPlay g4.",
-          "funnyCoachText": "Black just played ...g5, trying to lock down our kingside.\n\nApparently he thinks our pawns are going to sit there politely.\n\nAbsolutely not.\n\nPush g4 and offer the pawn.\n\nWhichever black pawn captures it, we're getting something useful: either a passed pawn or a route for our king to invade.\n\nWe're basically offering Black a free pawn with a hidden cancellation fee.\n\nPlay g4."
+          "coachText": "He's just played ...g5, expecting to fix our kingside. There's one breakthrough that turns the position around.\n\nWe offer the g-pawn. Whichever black pawn captures, we gain either a passed pawn or a route for our king.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -1885,8 +1785,7 @@
           "acceptedMoves": [
             "h4h5"
           ],
-          "coachText": "Do not recapture yet.\n\nCreate the passer first.\n\nPlay h5.",
-          "funnyCoachText": "Okay, DON'T immediately recapture.\n\nI know. There's a pawn sitting there looking delicious.\n\nBut we're playing h5 first.\n\nThis creates a passed pawn and forces Black's king to worry about stopping it.\n\nBro's about to get distracted by a pawn that's not even our main plan.\n\nPlay h5."
+          "coachText": "We don't recapture yet: we create the passer first.\n\nPlay h5."
         },
         {
           "ply": 4,
@@ -1906,8 +1805,7 @@
           "acceptedMoves": [
             "e3f2"
           ],
-          "coachText": "Black’s king must come toward the h-pawn.\n\nThat gives your king a route into the kingside.\n\nPlay Kf2.",
-          "funnyCoachText": "Black's king has to go after our h-pawn.\n\nWhich means he's leaving space behind.\n\nAnd THAT'S what we wanted.\n\nBring our king towards the kingside with Kf2.\n\nThe h-pawn has basically lured Black's king away so ours can sneak in through the back door.\n\nPlay Kf2."
+          "coachText": "His king must come toward the h-pawn, and that gives our king a route into the kingside.\n\nPlay Kf2."
         },
         {
           "ply": 6,
@@ -1927,8 +1825,7 @@
           "acceptedMoves": [
             "f2g3"
           ],
-          "coachText": "Bring your king around to attack the pawns from behind.\n\nPlay Kg3.",
-          "funnyCoachText": "Keep going with Kg3.\n\nWe're bringing our king around to attack Black's pawns from behind.\n\nNotice how Black's king is busy chasing our passed h-pawn?\n\nYeah, that's why this works.\n\nThe pawn is causing a distraction while our king commits grand theft pawn.\n\nPlay Kg3."
+          "coachText": "We bring our king around to attack the pawns from behind.\n\nPlay Kg3."
         },
         {
           "ply": 8,
@@ -1948,8 +1845,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "The sacrificed pawn has done its job.\n\nYour king now takes the pawn that captured it, and the kingside is open.\n\nPlay Kxg4.",
-          "funnyCoachText": "And now we collect.\n\nKxg4 takes the pawn that captured our sacrifice.\n\nThe kingside is opening up, and our king has finally made it into Black's position.\n\nOur original pawn got sacrificed, but it has successfully arranged an extremely unfortunate meeting between Black's pawns and our king.\n\nPlay Kxg4."
+          "coachText": "The sacrificed pawn has done its job. Our king now takes the pawn that captured it, and the kingside is open.\n\nPlay Kxg4."
         },
         {
           "ply": 10,
@@ -1969,8 +1865,7 @@
           "acceptedMoves": [
             "g4f5"
           ],
-          "coachText": "Keep walking toward the black pawns.\n\nPlay Kf5.",
-          "funnyCoachText": "Keep moving towards Black's remaining pawns with Kf5.\n\nWe're no longer running away from anything.\n\nWe're the ones doing the chasing now.\n\nBlack's king went to deal with our h-pawn, and ours has decided to clear out the entire kingside.\n\nPlay Kf5."
+          "coachText": "We keep walking toward the black pawns.\n\nPlay Kf5."
         },
         {
           "ply": 12,
@@ -1990,8 +1885,7 @@
           "acceptedMoves": [
             "f5f6"
           ],
-          "coachText": "Take the pawn on f6 and the kingside is cleared.\n\nPlay Kxf6.",
-          "funnyCoachText": "Take the pawn on f6.\n\nKxf6.\n\nThat's the kingside cleared.\n\nRemember how Black thought ...g5 was going to lock everything down?\n\nHis entire pawn structure has now been dismantled by one king.\n\nUnfortunate scenes.\n\nPlay Kxf6."
+          "coachText": "We take the pawn on f6, and the kingside is cleared.\n\nPlay Kxf6."
         },
         {
           "ply": 14,
@@ -2011,8 +1905,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Now the e-pawn is the decisive passer.\n\nRace it up the board.\n\nPlay e5.",
-          "funnyCoachText": "Now our e-pawn becomes the decisive passed pawn.\n\nPush e5 and start the race.\n\nBlack has been busy dealing with everything else, and suddenly this little guy is heading towards promotion.\n\nAnother pawn getting promoted to main character after everyone forgot he existed.\n\nPlay e5."
+          "coachText": "Now the e-pawn is the decisive passer, so we race it up the board.\n\nPlay e5."
         },
         {
           "ply": 16,
@@ -2032,8 +1925,7 @@
           "acceptedMoves": [
             "e5e6"
           ],
-          "coachText": "Play e6.",
-          "funnyCoachText": "Keep going with e6.\n\nWe're not stopping now.\n\nEvery square gets us closer to promotion, and Black is running out of time to organise a defence.\n\nThe pawn has entered its final evolution arc.\n\nPlay e6."
+          "coachText": "Play e6."
         },
         {
           "ply": 18,
@@ -2053,8 +1945,7 @@
           "acceptedMoves": [
             "e6e7"
           ],
-          "coachText": "Your pawn does not have to queen first.\n\nIt just has to queen with check.\n\nPlay e7.",
-          "funnyCoachText": "Okay, here's the REALLY important detail.\n\nWe don't actually need to promote before Black.\n\nWe just need to promote WITH CHECK.\n\nPush e7.\n\nBlack might get a queen first, but that doesn't automatically mean he wins the race.\n\nSometimes the plus sign matters more than who got there first.\n\nPlay e7."
+          "coachText": "Our pawn doesn't have to queen first. It just has to queen with check.\n\nPlay e7."
         },
         {
           "ply": 20,
@@ -2074,17 +1965,15 @@
           "acceptedMoves": [
             "e7e8q"
           ],
-          "coachText": "Black promoted first, but e8=Q+ is check.\n\nBlack gets no free move with the new queen.\n\nPlay e8=Q+.",
-          "funnyCoachText": "Black promoted first.\n\nBRO THINKS HE WON THE RACE 😭\n\nBut now we play e8=Q+.\n\nOur promotion comes with CHECK, which means Black doesn't get a free move to start using his new queen.\n\nThe first queen doesn't automatically get the first attack.\n\nAnd that's why the entire breakthrough works.\n\nPlay e8=Q+."
+          "coachText": "He promoted first, but e8=Q+ is check, so he gets no free move with the new queen.\n\nPlay e8=Q+."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Black promoted first and still lost the race.\n\nA breakthrough can be correct even when the opponent queens first.\n\nCalculate checks, not just promotion order.",
+      "completionText": "He promoted first and still lost the race.\n\nA breakthrough can be correct even when the opponent queens first. We calculate checks, not just promotion order.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 7,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "GG. We won the pawn race even though Black promoted first.\n\nThe original g4 sacrifice distracted Black's king and opened a route for ours.\n\nThen our e-pawn sprinted towards promotion.\n\nAnd the winning detail was e8=Q+.\n\nWhen you're calculating pawn races, don't just count who gets a queen first.\n\nCHECK WHETHER THE PROMOTION COMES WITH CHECK.\n\nBlack won the race to get a queen and still ended up losing.\n\nThat's like crossing the finish line first and discovering you were running the wrong event."
+      "variants": []
     },
     {
       "id": "pawn-breakthroughs-8",
@@ -2105,8 +1994,7 @@
           "acceptedMoves": [
             "c5c4"
           ],
-          "coachText": "Black is to move, and Black wins.\n\nThere is no textbook wedge, and no clue which wing matters.\n\n...c4! looks like giving a pawn away.\n\nIt forces White’s b-pawn to leave b3, which changes the whole queenside.\n\nPlay c4.",
-          "funnyCoachText": "Last breakthrough, and we're playing as Black.\n\nThis position doesn't look like any of the normal examples.\n\nNo obvious pawn wedge. No straightforward sacrifice.\n\nBut ...c4! wins.\n\nIt looks like we're just donating a pawn, but the point is to force White's b-pawn away from b3.\n\nThat completely changes the queenside structure.\n\nWe're basically asking White to take a free pawn so we can rob everything behind it.\n\nPlay c4."
+          "coachText": "It's our move, and we win. There's no textbook wedge, and no clue which wing matters.\n\n...c4! looks like giving a pawn away, but it forces his b-pawn to leave b3, which changes the whole queenside.\n\nPlay c4."
         },
         {
           "ply": 2,
@@ -2126,8 +2014,7 @@
           "acceptedMoves": [
             "a5a4"
           ],
-          "coachText": "The b-pawn has been pulled away.\n\nUse the a-pawn now.\n\nPlay a4.",
-          "funnyCoachText": "White's b-pawn has been dragged away.\n\nPerfect.\n\nNow push ...a4 and start creating an outside passed pawn.\n\nThis is why the c-pawn sacrifice mattered.\n\nWe didn't actually care about saving that pawn.\n\nWe cared about moving White's defender out of position.\n\nPlay a4."
+          "coachText": "The b-pawn has been pulled away, so we use the a-pawn now.\n\nPlay a4."
         },
         {
           "ply": 4,
@@ -2147,8 +2034,7 @@
           "acceptedMoves": [
             "a4a3"
           ],
-          "coachText": "Push the a-pawn one more step.\n\nPlay a3.",
-          "funnyCoachText": "Keep pushing with ...a3.\n\nWe're getting closer to promotion, and White still has to deal with the mess we've created.\n\nOur a-pawn is becoming a serious problem.\n\nThe entire queenside has been rearranged just so this little guy can go on a walk.\n\nPlay a3."
+          "coachText": "We push the a-pawn one more step.\n\nPlay a3."
         },
         {
           "ply": 6,
@@ -2168,8 +2054,7 @@
           "acceptedMoves": [
             "b4a3"
           ],
-          "coachText": "White took on a3 with the b-pawn.\n\nWhat did that capture leave behind?\n\nThe b4-pawn can recapture on a3 and become the runner.\n\nPlay bxa3.",
-          "funnyCoachText": "White captured on a3 with the b-pawn.\n\nNow recapture using our pawn from b4.\n\n...bxa3.\n\nNotice what's happened?\n\nThe original a-pawn might be gone, but now ANOTHER pawn has landed on a3 and become the new runner.\n\nWe basically swapped out the main character halfway through the story.\n\nPlay bxa3."
+          "coachText": "He took on a3 with the b-pawn. What did that capture leave behind? Our b4-pawn can recapture on a3 and become the runner.\n\nPlay bxa3."
         },
         {
           "ply": 8,
@@ -2189,8 +2074,7 @@
           "acceptedMoves": [
             "a3a2"
           ],
-          "coachText": "Now the a-pawn is the runner.\n\nDo not get distracted by White’s c-pawn.\n\nPlay a2.",
-          "funnyCoachText": "Now push ...a2.\n\nOne square from promotion.\n\nAnd don't get distracted by White's c-pawn.\n\nWe've got a promotion race to win, and stopping to collect random material is NOT the assignment.\n\nOur pawn is literally at the finish line.\n\nPlay a2."
+          "coachText": "Now the a-pawn is the runner, and we don't get distracted by his c-pawn.\n\nPlay a2."
         },
         {
           "ply": 10,
@@ -2210,8 +2094,7 @@
           "acceptedMoves": [
             "a2a1q"
           ],
-          "coachText": "The pawn has reached the last rank.\n\nPlay a1=Q.",
-          "funnyCoachText": "And there's our queen.\n\n...a1=Q.\n\nBut don't start celebrating yet.\n\nWhite has a promotion threat too, and this ending isn't just about who gets a queen.\n\nWe still need to make sure our new queen can actually do something useful.\n\nPlay a1=Q."
+          "coachText": "The pawn has reached the last rank.\n\nPlay a1=Q."
         },
         {
           "ply": 12,
@@ -2231,17 +2114,15 @@
           "acceptedMoves": [
             "a1f1"
           ],
-          "coachText": "Both sides have promoted.\n\nThe breakthrough only works if your new queen arrives with tempo.\n\nPlay Qf1+.",
-          "funnyCoachText": "Both sides have promoted.\n\nAnd now comes the move that makes our entire breakthrough work.\n\n...Qf1+.\n\nCHECK.\n\nThat one tempo is the difference.\n\nWe didn't just create a passed pawn and promote. We arranged for our queen to get the first forcing move.\n\nAfter all that pawn sacrificing, Black finally cashes in.\n\nPlay Qf1+."
+          "coachText": "Both sides have promoted. The breakthrough only works if our new queen arrives with tempo.\n\nPlay Qf1+."
         }
       ],
       "planCheckpoints": [],
-      "completionText": "That is a real breakthrough calculation.\n\n...c4! deflected White’s structure, created an outside passer, won the promotion race by a tempo, and gave Black the first check.\n\nFind the pawn you want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away.",
+      "completionText": "That's a real breakthrough calculation.\n\n...c4! deflected White's structure, created an outside passer, won the promotion race by a tempo, and gave us the first check. We find the pawn we want to free, identify what stops it, and calculate whether a sacrifice can drag that defender away.",
       "sequenceId": "pawn-breakthroughs",
       "sequenceIndex": 8,
       "sequenceCount": 8,
-      "variants": [],
-      "funnyCompletionText": "GG. That's a proper calculated breakthrough.\n\nIt all started with ...c4!, which forced White's b-pawn away and changed the entire queenside.\n\nThat let us create an outside passed pawn, win the promotion race by a tempo, and get the first check with ...Qf1+.\n\nThe important idea is to identify which pawn you want to free, then work out what needs to be dragged away.\n\nSometimes your opponent is defending everything perfectly.\n\nSo you offer him a pawn and politely ask him to ruin his own position.\n\nAnd he actually does.\n\nBeautiful."
+      "variants": []
     },
     {
       "id": "creating-passed-pawn-1",
@@ -2262,7 +2143,7 @@
           "acceptedMoves": [
             "g2g3"
           ],
-          "coachText": "Two pawns against one on the same side of the board is a pawn majority.\n\nA majority does not give you a passed pawn by itself, because one enemy pawn can sometimes hold both of yours.\n\nTest the natural idea first: bring the g-pawn forward.\n\nPlay g3.",
+          "coachText": "Two pawns against one on the same side of the board is a pawn majority. A majority doesn't give us a passed pawn by itself, because one enemy pawn can sometimes hold both of ours.\n\nLet's test the natural idea first: bring the g-pawn forward.\n\nPlay g3.",
           "visuals": {
             "arrows": [
               {
@@ -2278,8 +2159,7 @@
             "a1b2": "Kb2 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3.",
             "g2g4": "g4 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3.",
             "h2h3": "h3 is a good move: it keeps the win.\n\nFirst, test g3 and see what goes wrong. Play g3."
-          },
-          "funnyCoachText": "You've got two pawns against one. Surely that's a free win?\n\nUnfortunately, chess doesn't work like that, lil bro. 💀\n\nOne enemy pawn can freeze BOTH of yours if you're not careful.\n\nLet's try g3 and see what happens. What's the worst that could happen?\n\nPlay g3."
+          }
         },
         {
           "ply": 2,
@@ -2299,7 +2179,7 @@
           "acceptedMoves": [
             "h2h3"
           ],
-          "coachText": "Black answered by pushing to g4.\n\nThat one pawn now blocks your g-pawn and attacks h3, the square your h-pawn needs.\n\nTest whether the h-pawn can break through anyway.\n\nPlay h3.",
+          "coachText": "He answered by pushing to g4. That one pawn now blocks our g-pawn and attacks h3, the square our h-pawn needs. Let's test whether the h-pawn can break through anyway.\n\nPlay h3.",
           "visuals": {
             "arrows": [
               {
@@ -2314,8 +2194,7 @@
             "a1a2": "Ka2 is a good move: it keeps the draw.\n\nFirst, test h3 and see what goes wrong. Play h3.",
             "a1b1": "Kb1 is a good move: it keeps the draw.\n\nFirst, test h3 and see what goes wrong. Play h3.",
             "a1b2": "Kb2 is a good move: it keeps the draw.\n\nFirst, test h3 and see what goes wrong. Play h3."
-          },
-          "funnyCoachText": "Black just played ...g4, blocking your g-pawn AND attacking h3.\n\nONE PAWN. TWO JOBS.\n\nBro's employee of the month. 😭\n\nTry h3 anyway and watch why this doesn't work.\n\nPlay h3."
+          }
         },
         {
           "ply": 4,
@@ -2327,14 +2206,13 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The majority is frozen, and Black’s pawn has broken through instead.\n\ng3 already gave away the win: Black’s reply blocked g3 and attacked h3 at the same time.\n\nA majority only works if you keep the flexibility to create a lever later.",
+      "completionText": "The majority is frozen, and his pawn has broken through instead.\n\ng3 already gave away the win: his reply blocked g3 and attacked h3 at the same time. A majority only works if we keep the flexibility to create a lever later.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "Yeah, we're cooked. 💀\n\nBlack's one pawn just shut down our entire two-pawn operation.\n\nThe lesson? Having more pawns means nothing if you let one enemy pawn freeze them all.\n\nKeep your options open before pushing!"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-2",
@@ -2355,7 +2233,7 @@
           "acceptedMoves": [
             "h2h4"
           ],
-          "coachText": "Same position.\n\nNow test the other natural idea: challenge Black’s pawn straight away with the h-pawn.\n\nPlay h4.",
+          "coachText": "Same position. Now we test the other natural idea: challenge his pawn straight away with the h-pawn.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -2377,8 +2255,7 @@
             "a1b2": "Kb2 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4.",
             "g2g4": "g4 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4.",
             "h2h3": "h3 is a good move: it keeps the win.\n\nFirst, test h4 and see what goes wrong. Play h4."
-          },
-          "funnyCoachText": "Okay, so g3 was a disaster. New plan.\n\nWhat if we just push h4 immediately?\n\nSurely Black can't ruin this one too...\n\nThe g-pawn is still chilling on g2 though, so it can't recapture if Black takes.\n\nChat, are we about to throw again? 💀\n\nPlay h4."
+          }
         },
         {
           "ply": 2,
@@ -2398,7 +2275,7 @@
           "acceptedMoves": [
             "g2g3"
           ],
-          "coachText": "Black took on h4.\n\nYour g-pawn on g2 is too far back to recapture there.\n\nSee what happens when it comes forward now.\n\nPlay g3.",
+          "coachText": "He took on h4. Our g-pawn on g2 is too far back to recapture there. Let's see what happens when it comes forward now.\n\nPlay g3.",
           "visuals": {
             "arrows": [
               {
@@ -2413,8 +2290,7 @@
             "a1a2": "Ka2 is a good move: it keeps the draw.\n\nFirst, test g3 and see what goes wrong. Play g3.",
             "a1b1": "Kb1 is a good move: it keeps the draw.\n\nFirst, test g3 and see what goes wrong. Play g3.",
             "a1b2": "Kb2 is a good move: it keeps the draw.\n\nFirst, test g3 and see what goes wrong. Play g3."
-          },
-          "funnyCoachText": "Black took our h-pawn.\n\nAnd our g-pawn was too far away to do anything about it.\n\nBro started a fight and forgot to invite his teammate. 😭\n\nTry g3 now and see why the rescue mission is too late.\n\nPlay g3."
+          }
         },
         {
           "ply": 4,
@@ -2426,14 +2302,13 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Too early.\n\nh4 made contact before the g-pawn was close enough to recapture.\n\nSo g3 lets Black freeze your pawns, and h4 lets Black capture before the g-pawn can help.\n\nThe right first move has to solve both problems.",
+      "completionText": "Too early.\n\nh4 made contact before the g-pawn was close enough to recapture. So g3 lets him freeze our pawns, and h4 lets him capture before the g-pawn can help. The right first move has to solve both problems.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 2,
       "sequenceCount": 9,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "ANOTHER DISASTER. 💀\n\nFirst we tried g3 and got frozen. Then h4 and got robbed.\n\nOur pawns have negative teamwork aura.\n\nWe need to prepare the recapture BEFORE starting the fight.\n\nThere's a winning move order. We just haven't found it yet."
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-3",
@@ -2458,7 +2333,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "You have seen why both pushes fail.\n\nThe answer is h3. It guards g4, so Black can no longer freeze your pawns there, and Black’s pawn on g5 cannot capture it.\n\nPlay h3.",
+          "coachText": "We've seen why both pushes fail. The answer is h3: it guards g4, so he can no longer freeze our pawns there, and his pawn on g5 can't capture it.\n\nPlay h3.",
           "visuals": {
             "arrows": [
               {
@@ -2484,8 +2359,7 @@
               "text": "You tested this too.\n\nBlack takes on h4 before your g-pawn can recapture.",
               "reply": "g5h4"
             }
-          },
-          "funnyCoachText": "Okay, chat. We've tried g3. Cooked.\n\nWe've tried h4. Also cooked.\n\nTime to activate the brain cells. 🧠\n\nPlay h3 first! It guards g4, so Black can't freeze our pawns with ...g4 anymore.\n\nAnd Black's g5-pawn can't capture h3.\n\nBro's favourite trick has officially been patched.\n\nPlay h3."
+          }
         },
         {
           "ply": 2,
@@ -2508,7 +2382,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Now g3 is safe.\n\nIn the first test, g3 let Black push to g4. Now your h3-pawn would simply capture that pawn.\n\nBring the g-pawn up so it can support the next push.\n\nPlay g3.",
+          "coachText": "Now g3 is safe: if he pushes to g4, our h3-pawn captures it. We bring the g-pawn up to support the next push.\n\nPlay g3.",
           "visuals": {
             "arrows": [
               {
@@ -2523,8 +2397,7 @@
               }
             ],
             "note": "Blue shows your h3-pawn guarding g4. Green is the next move."
-          },
-          "funnyCoachText": "NOW we can play g3.\n\nIf Black tries ...g4 again, our h-pawn just captures it.\n\nBro tried the same trick twice and forgot about the software update. 💀\n\nBring the support pawn forward.\n\nPlay g3."
+          }
         },
         {
           "ply": 4,
@@ -2547,7 +2420,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Everything is prepared.\n\nPush the h-pawn to make contact. If Black captures on h4, your g-pawn is ready to recapture.\n\nPlay h4.",
+          "coachText": "Everything is prepared. We push the h-pawn to make contact: if he captures on h4, our g-pawn is ready to recapture.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -2562,8 +2435,7 @@
               }
             ],
             "note": "Green is the push. Blue shows your g3-pawn ready to recapture on h4."
-          },
-          "funnyCoachText": "Both pawns are ready. The squad is finally assembled.\n\nPush h4 and challenge Black's pawn.\n\nIf Black captures, our g-pawn is waiting on g3 to take back.\n\nWe're NOT pulling up to a fight alone this time. 😭\n\nPlay h4."
+          }
         },
         {
           "ply": 6,
@@ -2583,7 +2455,7 @@
           "acceptedMoves": [
             "g3h4"
           ],
-          "coachText": "Black took on h4.\n\nIn the second test, your g-pawn was too far back. This time it is waiting on g3.\n\nRecapture, and your pawn on h4 is passed.\n\nPlay gxh4.",
+          "coachText": "He took on h4. This time our g-pawn is waiting on g3 to recapture, and our pawn on h4 is then passed.\n\nPlay gxh4.",
           "visuals": {
             "arrows": [
               {
@@ -2593,18 +2465,16 @@
               }
             ],
             "note": "Green is the recapture that leaves you with a passed pawn."
-          },
-          "funnyCoachText": "Black captured on h4.\n\nBIG MISTAKE, BUDDY.\n\nOur g-pawn captures back with gxh4, creating a passed h-pawn.\n\nNo enemy pawns left to stop it.\n\nBro just unlocked the highway to promotion. 🏎️💨\n\nPlay gxh4."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Passed pawn created.\n\nh3 stopped the freeze, g3 brought the support close, and h4 forced the exchange your g-pawn was ready for.\n\nPrepare the capture before you create the contact.",
+      "completionText": "Passed pawn created.\n\nh3 stopped the freeze, g3 brought the support close, and h4 forced the exchange our g-pawn was ready for. We prepare the capture before we create the contact.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 3,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "PASSED PAWN UNLOCKED! 🔓🔥\n\nh3 stopped the freeze, g3 brought backup, and h4 forced the exchange.\n\nTurns out the pawns weren't useless. They just needed someone with a functioning game plan.\n\n**Remember: prepare the recapture BEFORE making contact.**"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-4",
@@ -2631,7 +2501,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "One thing changed: Black’s pawn is on g6 instead of g5.\n\nWith the pawn on g5, h4 failed at once. From g6, Black’s pawn guards h5, not h4, so the push is safe.\n\nPlay h4.",
+          "coachText": "One thing changed: his pawn is on g6 instead of g5. With the pawn on g5, h4 failed at once, but from g6 his pawn guards h5, not h4, so the push is safe.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -2651,8 +2521,7 @@
               }
             ],
             "note": "Red shows the squares Black’s g6-pawn guards. h4 is not one of them."
-          },
-          "funnyCoachText": "Hold up. Black's pawn is on g6 instead of g5.\n\nONE SQUARE DIFFERENCE.\n\nAnd suddenly everything changes. 💀\n\nFrom g6, Black attacks h5, not h4. So we can safely push h4 straight away.\n\nSame pawns, different plot armour.\n\nPlay h4."
+          }
         },
         {
           "ply": 2,
@@ -2676,7 +2545,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Black’s pawn cannot reach h4, so there is time to bring the g-pawn up beside it.\n\nPlay g4.",
+          "coachText": "His pawn can't reach h4, so there's time to bring the g-pawn up beside it.\n\nPlay g4.",
           "visuals": {
             "arrows": [
               {
@@ -2686,8 +2555,7 @@
               }
             ],
             "note": "Green brings the g-pawn up beside the h-pawn."
-          },
-          "funnyCoachText": "Black can't capture our h4-pawn, so we've got time to bring in the backup.\n\nPlay g4 and get both pawns ready.\n\nThe support pawn has finally arrived before the fight.\n\nCharacter development. 😭\n\nPlay g4."
+          }
         },
         {
           "ply": 4,
@@ -2711,7 +2579,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Both pawns are in place.\n\nNow make contact: if Black captures on h5, your g4-pawn recaptures.\n\nPlay h5.",
+          "coachText": "Both pawns are in place. Now we make contact: if he captures on h5, our g4-pawn recaptures.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -2726,8 +2594,7 @@
               }
             ],
             "note": "Blue shows your g4-pawn ready to recapture on h5."
-          },
-          "funnyCoachText": "Alright, the squad's ready.\n\nPush h5 and challenge Black's pawn.\n\nIf Black captures, our g-pawn takes back.\n\nThe two-pawn teamwork arc is actually going crazy.\n\nPlay h5."
+          }
         },
         {
           "ply": 6,
@@ -2747,7 +2614,7 @@
           "acceptedMoves": [
             "g4h5"
           ],
-          "coachText": "Black took on h5.\n\nRecapture with the g-pawn, and you have a passed pawn.\n\nPlay gxh5.",
+          "coachText": "He took on h5, so we recapture with the g-pawn, and we have a passed pawn.\n\nPlay gxh5.",
           "visuals": {
             "arrows": [
               {
@@ -2757,18 +2624,16 @@
               }
             ],
             "note": "Green is the recapture."
-          },
-          "funnyCoachText": "Black captured on h5.\n\nOur g-pawn: 'And I took that personally.' 💀\n\nRecapture with gxh5.\n\nCongratulations, we've created another passed pawn.\n\nPlay gxh5."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Same idea, different move order.\n\nWith Black’s pawn on g5, h4 was too early. On g6, h4 is safe, because Black’s pawn cannot capture it.\n\nDo not memorise the pawn move. Check which captures are possible.",
+      "completionText": "Same idea, different move order.\n\nWith his pawn on g5, h4 was too early. On g6, h4 is safe, because his pawn can't capture it. We don't memorise the pawn move: we check which captures are possible.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 4,
       "sequenceCount": 9,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "Same plan, different move order.\n\nWhen Black's pawn was on g5, h4 was a disaster. On g6, it's completely safe.\n\nMoral of the story: check what squares the enemy pawn attacks.\n\nDon't just memorise random pushes like an NPC following a script. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-5",
@@ -2793,7 +2658,7 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "A new position with the same structure, on the other side of the board.\n\nBlack’s pawn on b5 could push to b4 and freeze your pawns.\n\nSo first move the a-pawn one square: from a3 it guards b4.\n\nPlay a3.",
+          "coachText": "A new position with the same structure, on the other side of the board. His pawn on b5 could push to b4 and freeze our pawns, so first we move the a-pawn one square: from a3 it guards b4.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
@@ -2819,8 +2684,7 @@
               "text": "Black takes on a4 before your b-pawn can recapture.\n\nPrepare the capture before you make contact.",
               "reply": "b5a4"
             }
-          },
-          "funnyCoachText": "New location, same problem.\n\nWe've moved the entire pawn drama to the queenside.\n\nBlack wants ...b4, which could freeze both our pawns.\n\nAbsolutely NOT.\n\nPlay a3 to guard b4.\n\nBro's trying to enter a restricted area. Access denied. 🚫\n\nPlay a3."
+          }
         },
         {
           "ply": 2,
@@ -2843,7 +2707,7 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "Your a-pawn now guards b4.\n\nBring the b-pawn up so it can support the next push.\n\nPlay b3.",
+          "coachText": "Our a-pawn now guards b4, so we bring the b-pawn up so it can support the next push.\n\nPlay b3.",
           "visuals": {
             "arrows": [
               {
@@ -2858,8 +2722,7 @@
               }
             ],
             "note": "Blue shows your a3-pawn guarding b4."
-          },
-          "funnyCoachText": "Our a-pawn now controls b4, so Black's freezing trick doesn't work.\n\nBring the b-pawn forward to prepare the exchange.\n\nWe're assembling the Avengers, except everyone moves one square at a time. 💀\n\nPlay b3."
+          }
         },
         {
           "ply": 4,
@@ -2882,7 +2745,7 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "Both pawns are ready.\n\nMake contact: if Black captures on a4, your b3-pawn recaptures.\n\nPlay a4.",
+          "coachText": "Both pawns are ready. We make contact: if he captures on a4, our b3-pawn recaptures.\n\nPlay a4.",
           "visuals": {
             "arrows": [
               {
@@ -2897,8 +2760,7 @@
               }
             ],
             "note": "Blue shows your b3-pawn ready to recapture on a4."
-          },
-          "funnyCoachText": "Both pawns are ready.\n\nPush a4! If Black captures, our b-pawn can recapture.\n\nNotice how we're actually preparing our moves instead of freestyling?\n\nThe character development is unreal. 😭\n\nPlay a4."
+          }
         },
         {
           "ply": 6,
@@ -2918,7 +2780,7 @@
           "acceptedMoves": [
             "b3a4"
           ],
-          "coachText": "Black took on a4.\n\nRecapture with the b-pawn, and your a-pawn is passed.\n\nPlay bxa4.",
+          "coachText": "He took on a4, so we recapture with the b-pawn, and our a-pawn is passed.\n\nPlay bxa4.",
           "visuals": {
             "arrows": [
               {
@@ -2928,19 +2790,17 @@
               }
             ],
             "note": "Green is the recapture."
-          },
-          "funnyCoachText": "Black took on a4.\n\nThanks for that, mate.\n\nRecapture with bxa4 and create a passed a-pawn.\n\nBro just handed us a promotion candidate.\n\nGenerational generosity. 💀\n\nPlay bxa4."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Same structure, different files.\n\nPrepare the outside pawn, bring the support pawn close, make contact, then recapture.",
+      "completionText": "Same structure, different files.\n\nWe prepare the outside pawn, bring the support pawn close, make contact, then recapture.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 5,
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "Another passed pawn secured.\n\na3 stopped the freeze, b3 brought backup, and a4 forced the exchange.\n\nDifferent side of the board. Same winning idea.\n\nWe're officially beating the one-pawn-freeze allegations. 🔥"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-6",
@@ -2968,7 +2828,7 @@
             "h2h3",
             "h2h4"
           ],
-          "coachText": "Now a practical ending. Black has an active king and a queenside pawn.\n\nPushing g4 first would let Black answer g5 and freeze both of your pawns.\n\nSo start with the h-pawn: from h4 it controls g5.\n\nPlay h4.",
+          "coachText": "Now a practical ending: he has an active king and a queenside pawn. Pushing g4 first would let him answer g5 and freeze both of our pawns, so we start with the h-pawn: from h4 it controls g5.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -2990,8 +2850,7 @@
               "text": "This is the deep freeze.\n\nBlack’s pawn on g5 blocks your g-pawn and guards h4, so one pawn holds both of yours.\n\nWith your majority frozen, Black’s king and queenside pawn win the game.",
               "reply": "g6g5"
             }
-          },
-          "funnyCoachText": "Okay, now Black's king is getting involved.\n\nApparently the pawns weren't suffering enough already. 😭\n\nIf we play g4 first, Black plays ...g5 and freezes everything.\n\nSo start with h4, controlling g5 before Black can use it.\n\nWe're changing the locks before the landlord arrives. 💀\n\nPlay h4."
+          }
         },
         {
           "ply": 2,
@@ -3017,7 +2876,7 @@
             "g2g3",
             "g2g4"
           ],
-          "coachText": "Your h4-pawn controls g5, so Black can no longer freeze your pawns.\n\nNow the g-pawn can join it safely.\n\nPlay g4.",
+          "coachText": "Our h4-pawn controls g5, so he can no longer freeze our pawns. Now the g-pawn can join it safely.\n\nPlay g4.",
           "visuals": {
             "arrows": [
               {
@@ -3032,8 +2891,7 @@
               }
             ],
             "note": "Blue shows your h4-pawn controlling g5."
-          },
-          "funnyCoachText": "Our h-pawn is guarding g5.\n\nBlack's freezing strategy has officially been cancelled.\n\nNow bring the g-pawn forward with g4.\n\nThe duo is back in business.\n\nPlay g4."
+          }
         },
         {
           "ply": 4,
@@ -3059,7 +2917,7 @@
             "b3a2",
             "b3a3"
           ],
-          "coachText": "Black’s king is coming for your pawns, so make contact before it arrives.\n\nPlay h5.",
+          "coachText": "His king is coming for our pawns, so we make contact before it arrives.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -3074,8 +2932,7 @@
               }
             ],
             "note": "Blue shows your g4-pawn ready to recapture."
-          },
-          "funnyCoachText": "BLACK'S KING IS APPROACHING. 🚨\n\nBro heard there were free pawns and started sprinting.\n\nWe need to act before he arrives.\n\nPush h5 to force the exchange while our g-pawn is ready to recapture.\n\nPlay h5."
+          }
         },
         {
           "ply": 6,
@@ -3095,7 +2952,7 @@
           "acceptedMoves": [
             "g4h5"
           ],
-          "coachText": "Black took on h5.\n\nThis is the only move that holds: recapture, and your h-pawn is passed.\n\nPlay gxh5.",
+          "coachText": "He took on h5. This is the only move that holds: we recapture, and our h-pawn is passed.\n\nPlay gxh5.",
           "visuals": {
             "arrows": [
               {
@@ -3105,8 +2962,7 @@
               }
             ],
             "note": "Green is the only recapture that holds."
-          },
-          "funnyCoachText": "Black captured on h5.\n\nRecapture with gxh5!\n\nOur new passed h-pawn gives Black's king something to chase.\n\nBro's about to get sent on the longest side quest of his life. 💀\n\nPlay gxh5."
+          }
         },
         {
           "ply": 8,
@@ -3132,7 +2988,7 @@
             "b3a2",
             "b3a3"
           ],
-          "coachText": "Black’s king has to chase your passed h-pawn.\n\nUse that time to go after Black’s queenside pawn.\n\nPlay Kb4.",
+          "coachText": "His king has to chase our passed h-pawn, so we use that time to go after his queenside pawn.\n\nPlay Kb4.",
           "visuals": {
             "arrows": [
               {
@@ -3141,8 +2997,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's king has to chase our h-pawn.\n\nMeanwhile, his queenside pawn is just sitting there UNSUPERVISED. 😭\n\nBring our king towards it with Kb4.\n\nBlack's king cannot be in two places at once.\n\nMassive skill issue.\n\nPlay Kb4."
+          }
         },
         {
           "ply": 10,
@@ -3168,7 +3023,7 @@
             "b4b3",
             "b4a3"
           ],
-          "coachText": "Black’s king is busy on the h-file, so take the b-pawn.\n\nPlay Kxb5.",
+          "coachText": "His king is busy on the h-file, so we take the b-pawn.\n\nPlay Kxb5.",
           "visuals": {
             "arrows": [
               {
@@ -3178,8 +3033,7 @@
               }
             ],
             "note": "Green takes Black’s last pawn."
-          },
-          "funnyCoachText": "Black's king is still busy chasing our h-pawn.\n\nSo we're just gonna take the b-pawn.\n\nFor free.\n\nBro went on a side quest and left his entire house unlocked. 💀\n\nPlay Kxb5."
+          }
         },
         {
           "ply": 12,
@@ -3191,20 +3045,19 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Draw.\n\nYour passed h-pawn kept Black’s king busy, which let your king take the b-pawn.\n\nHad you pushed g4 first, Black’s reply would have frozen both pawns and won.\n\nBefore you create pawn contact, make sure the recapture you want is prepared.",
+      "completionText": "Draw.\n\nOur passed h-pawn kept his king busy, which let our king take the b-pawn. Had we pushed g4 first, his reply would have frozen both pawns and won. Before we create pawn contact, we make sure the recapture we want is prepared.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 6,
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "DRAW SECURED! 🤝\n\nOur passed pawn distracted Black's king long enough for ours to capture the queenside pawn.\n\nWithout that distraction, we were losing.\n\nTurns out you don't always create a passed pawn to promote it.\n\nSometimes you create one to send the enemy king on a completely unnecessary road trip. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-7",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-      "distinctnessNote": "Real game: Spielmann–Rubinstein, St Petersburg 1909. The natural push f5 throws away the win; the king goes first.",
+      "distinctnessNote": "Real game. The natural push f5 throws away the win; the king goes first.",
       "startFen": "8/7K/3k1p2/6p1/8/8/5P2/8 b - - 0 74",
       "sideToMove": "black",
       "expectedResult": "win",
@@ -3224,7 +3077,7 @@
             "d6d5",
             "g5g4"
           ],
-          "coachText": "A real game: Spielmann against Rubinstein, St Petersburg 1909. You are Black.\n\nPushing f5 looks natural, but it lets White’s king reach g6 and attack both pawns.\n\nRubinstein brought his king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
+          "coachText": "A real game, and we're Black. Pushing f5 looks natural, but it lets White's king reach g6 and attack both pawns. We bring the king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -3250,8 +3103,7 @@
               "text": "White’s king goes to g6 and attacks both of your pawns.\n\nWith the pawns loose, the win is gone. Bring the king up first.",
               "reply": "h7g6"
             }
-          },
-          "funnyCoachText": "You're playing Black this time.\n\nPushing f5 looks tempting, but White's king can reach g6 and attack BOTH our pawns.\n\nBro's about to lose his entire workforce. 😭\n\nInstead, play Ke5.\n\nYour king guards f5 and f6, keeping the pawns safe.\n\nFinally, a manager who actually does his job.\n\nPlay Ke5."
+          }
         },
         {
           "ply": 2,
@@ -3272,7 +3124,7 @@
             "e5e6",
             "g5g4"
           ],
-          "coachText": "White’s king came to g6, but your king guards f6.\n\nNow the g-pawn can advance. Spielmann resigned after this move.\n\nPlay g4.",
+          "coachText": "His king came to g6, but our king guards f6. Now the g-pawn can advance. White resigned after this move.\n\nPlay g4.",
           "visuals": {
             "arrows": [
               {
@@ -3287,19 +3139,17 @@
               }
             ],
             "note": "Blue shows your king guarding f6, so the g-pawn is free to advance."
-          },
-          "funnyCoachText": "White's king reached g6.\n\nBut guess what?\n\nOur king already guards f6.\n\nBro pulled up expecting free pawns and found a security guard. 💀\n\nNow push g4 safely.\n\nPlay g4."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Rubinstein won the game.\n\nThe natural push would have left both pawns undefended. He supported them with his king first, and only then pushed.\n\nPawns need their king’s support before they move.",
+      "completionText": "Black won the game.\n\nThe natural push would have left both pawns undefended. He supported them with his king first, and only then pushed. Pawns need their king's support before they move.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 7,
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "BLACK WINS! 🔥\n\nThe king supported the pawns before they advanced.\n\nPush too early and the enemy king collects everything.\n\nSupport them first, then send them forward.\n\nEven pawns deserve basic workplace protection. 😭"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-8",
@@ -3325,7 +3175,7 @@
             "e7d7",
             "h4h5"
           ],
-          "coachText": "You are White. Pushing g5 lets Black take on g5, and the win is gone.\n\nKramnik played h5. It fixes Black’s pawn on h6, where his king can win it.\n\nPlay h5.",
+          "coachText": "We're White. Pushing g5 lets him take on g5, and the win is gone. So we play h5: it fixes his pawn on h6, where his king can win it.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -3341,8 +3191,7 @@
               "text": "Black takes on g5, and one of your pawns is gone.\n\nFix Black’s pawn first, so it can never capture anything.",
               "reply": "h6g5"
             }
-          },
-          "funnyCoachText": "You're White.\n\nPushing g5 immediately would let Black capture it, throwing away the win.\n\nSo we're NOT doing that. 💀\n\nInstead, play h5.\n\nThis locks Black's pawn on h6 so it can't advance.\n\nBro's officially been placed in a glass display case.\n\nPlay h5."
+          }
         },
         {
           "ply": 2,
@@ -3365,7 +3214,7 @@
             "e7e6",
             "e7d6"
           ],
-          "coachText": "Topalov resigned here. The rest shows why.\n\nBlack’s h6-pawn cannot move, so your king simply walks over to it.\n\nPlay Kf6.",
+          "coachText": "Black resigned here, and the rest shows why. His h6-pawn can't move, so our king simply walks over to it.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -3374,8 +3223,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Black's h6-pawn can't move.\n\nWhich means our king can literally just walk over and collect it.\n\nNo tactics. No rush.\n\nJust a king casually planning a robbery. 💀\n\nStart with Kf6.\n\nPlay Kf6."
+          }
         },
         {
           "ply": 4,
@@ -3399,7 +3247,7 @@
             "f6e5",
             "f6e6"
           ],
-          "coachText": "Keep Black’s king pushed into the corner.\n\nPlay Kf7.",
+          "coachText": "We keep his king pushed into the corner.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -3409,8 +3257,7 @@
               }
             ],
             "note": "Green keeps Black’s king in the corner."
-          },
-          "funnyCoachText": "Keep Black's king trapped in the corner with Kf7.\n\nMeanwhile, that poor h6-pawn is still completely stuck.\n\nBro is NOT beating the abandoned allegations. 😭\n\nPlay Kf7."
+          }
         },
         {
           "ply": 6,
@@ -3435,7 +3282,7 @@
             "f7e6",
             "f7e7"
           ],
-          "coachText": "Your king is one step from the h6-pawn.\n\nPlay Kg6.",
+          "coachText": "Our king is one step from the h6-pawn.\n\nPlay Kg6.",
           "visuals": {
             "arrows": [
               {
@@ -3444,8 +3291,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "One step closer.\n\nOur king reaches g6, right next to the trapped pawn.\n\nBlack's pawn has seen the eviction notice.\n\nThe landlord is literally outside. 💀\n\nPlay Kg6."
+          }
         },
         {
           "ply": 8,
@@ -3466,7 +3312,7 @@
             "g6h6",
             "g6f6"
           ],
-          "coachText": "Take the pawn. Your g-pawn is now passed, with your king beside it.\n\nPlay Kxh6.",
+          "coachText": "We take the pawn. Our g-pawn is now passed, with our king beside it.\n\nPlay Kxh6.",
           "visuals": {
             "arrows": [
               {
@@ -3476,25 +3322,23 @@
               }
             ],
             "note": "Green wins the blocker."
-          },
-          "funnyCoachText": "AND WE TAKE IT.\n\nKxh6 removes Black's last pawn.\n\nNow our g-pawn is passed, with our king ready to escort it.\n\nFrom prisoner to promotion candidate.\n\nAbsolute cinema. 🎬\n\nPlay Kxh6."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A passed pawn without a single exchange.\n\nh5 fixed Black’s only pawn, and the king removed it.\n\nSometimes the right push is the one that stops the enemy pawn from ever moving.",
+      "completionText": "A passed pawn without a single exchange.\n\nh5 fixed his only pawn, and the king removed it. Sometimes the right push is the one that stops the enemy pawn from ever moving.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 8,
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "PASSED PAWN CREATED! 🔥\n\nAnd we didn't even need a pawn exchange.\n\nh5 froze the enemy pawn, and our king walked over to collect it.\n\nSometimes the best pawn move isn't about pushing forward.\n\nIt's about making sure your opponent NEVER gets to move theirs. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "creating-passed-pawn-9",
       "name": "Creating a Passed Pawn",
       "techniqueSummary": "Turn a pawn majority into a passed pawn without letting one enemy pawn freeze it.",
-      "distinctnessNote": "Real game: Kramnik–Aronian, Amber blindfold 2007. Fix the queenside first, bring the king, then make the kingside contact.",
+      "distinctnessNote": "Real game. Fix the queenside first, bring the king, then make the kingside contact.",
       "startFen": "8/8/7p/1p6/5kPP/7K/1P6/8 w - - 0 50",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -3511,7 +3355,7 @@
             "b2b3",
             "b2b4"
           ],
-          "coachText": "You are White, with two kingside pawns against one and a queenside pawn to protect.\n\nPushing g5 now lets Black take on g5 and hold.\n\nKramnik first played b4, fixing Black’s b-pawn so it can never run.\n\nPlay b4.",
+          "coachText": "We're White, with two kingside pawns against one and a queenside pawn to protect. Pushing g5 now lets him take on g5 and hold, so we first play b4, fixing his b-pawn so it can never run.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -3527,8 +3371,7 @@
               "text": "Black takes on g5, and the win slips away.\n\nDeal with the queenside first, and bring the king before making contact.",
               "reply": "h6g5"
             }
-          },
-          "funnyCoachText": "You're White, and we've got a kingside pawn majority.\n\nBut Black's queenside pawn needs dealing with first.\n\nIf we rush g5, Black captures and holds the position.\n\nSo play b4 to lock down that queenside pawn.\n\nComplete the side quest before fighting the final boss. 🎮\n\nPlay b4."
+          }
         },
         {
           "ply": 2,
@@ -3552,7 +3395,7 @@
             "h3g2",
             "h3g3"
           ],
-          "coachText": "Bring your king closer to the kingside pawns.\n\nPlay Kg3.",
+          "coachText": "We bring our king closer to the kingside pawns.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -3562,8 +3405,7 @@
               }
             ],
             "note": "Green brings the king toward the kingside pawns."
-          },
-          "funnyCoachText": "Now bring your king towards the kingside.\n\nBlack's king is heading to the queenside, leaving the other wing behind.\n\nBro's defending the wrong postcode. 💀\n\nTime to improve our king.\n\nPlay Kg3."
+          }
         },
         {
           "ply": 4,
@@ -3588,7 +3430,7 @@
             "g3g2",
             "g3f2"
           ],
-          "coachText": "Black’s king is heading for your queenside pawn, away from the kingside.\n\nNow make contact on the kingside.\n\nPlay g5.",
+          "coachText": "His king is heading for our queenside pawn, away from the kingside. Now we make contact on the kingside.\n\nPlay g5.",
           "visuals": {
             "arrows": [
               {
@@ -3603,8 +3445,7 @@
               }
             ],
             "note": "Red is Black’s possible capture."
-          },
-          "funnyCoachText": "Black's king is busy on the queenside.\n\nTHIS IS OUR MOMENT.\n\nPush g5 and challenge the kingside pawn.\n\nThe security guard has left the building.\n\nBro's about to return to a crime scene. 😭\n\nPlay g5."
+          }
         },
         {
           "ply": 6,
@@ -3633,7 +3474,7 @@
             "g3f2",
             "g3f3"
           ],
-          "coachText": "Black did not take on g5.\n\nTake on h6, and your h-pawns are passed, with Black’s king far away.\n\nPlay gxh6.",
+          "coachText": "He didn't take on g5, so we take on h6. Our h-pawns are passed, with his king far away.\n\nPlay gxh6.",
           "visuals": {
             "arrows": [
               {
@@ -3643,19 +3484,17 @@
               }
             ],
             "note": "Green captures and leaves you with passed pawns."
-          },
-          "funnyCoachText": "Black didn't capture our g-pawn.\n\nSo we're taking the pawn on h6 instead.\n\nOur h-pawns are now passed, and Black's king is miles away.\n\nBro chose the wrong side of the map. 💀\n\nPlay gxh6."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Kramnik won the game.\n\nHe did not rush the kingside push. He fixed the queenside pawn, brought the king, and only then made contact.\n\nPrepare first, then create the passer.",
+      "completionText": "White won the game.\n\nHe didn't rush the kingside push. He fixed the queenside pawn, brought the king, and only then made contact. Prepare first, then create the passer.",
       "sequenceId": "creating-passed-pawn-1",
       "sequenceIndex": 9,
       "sequenceCount": 9,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "WHITE WINS! 🔥\n\nWe fixed the queenside pawn, improved our king, and only THEN pushed on the kingside.\n\nBlack's king was too far away to stop our passers.\n\nThe lesson? Don't rush the pawn break.\n\nWait until your opponent is distracted, then start cooking."
+      "verified": "tablebase"
     },
     {
       "id": "promoting-passed-pawn-1",
@@ -3676,8 +3515,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "This position is from Kupreichik against Smyslov, USSR Championship 1976. You are White.\n\nYou have a passed e-pawn, and the obvious move is to push it.\n\nTest that idea first.\n\nPlay e5.",
-          "funnyCoachText": "We've got a passed e-pawn.\n\nNo enemy pawns can stop it. Surely we just push and become a queen?\n\nSounds easy enough.\n\nUnfortunately, Black's king is about to humble us. 💀\n\nLet's test e5 and see what happens.\n\nPlay e5.",
+          "coachText": "This position is from the USSR Championship, 1976. You are White.\n\nYou have a passed e-pawn, and the obvious move is to push it.\n\nTest that idea first.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -3715,8 +3553,7 @@
             "g2g3",
             "g2g4"
           ],
-          "coachText": "Black’s king stepped to f5 and attacks your pawn.\n\nYour king cannot come to e4 to defend it, because e4 is next to Black’s king.\n\nBring the king closer anyway and see what happens.\n\nPlay Ke3.",
-          "funnyCoachText": "Black just played ...Kf5 and attacked our pawn.\n\nOur king can't defend from e4 because kings aren't allowed next to each other.\n\nSo the pawn is basically on its own.\n\nBro went on a solo mission with ZERO backup. 😭\n\nTry bringing the king closer with Ke3.\n\nPlay Ke3.",
+          "coachText": "His king stepped to f5 and attacks our pawn. Our king can't defend from e4, because e4 is next to his king. Let's bring the king closer anyway and see.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -3744,8 +3581,7 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The pawn falls, and the win is gone.\n\nPushing let Black’s king attack the pawn before your king could support it.",
-      "funnyCompletionText": "AND WE'VE THROWN THE WIN. 💀\n\nBlack's king captures our pawn before we can protect it.\n\nBro had one job: become a queen.\n\nDidn't even survive the journey.\n\nRemember: a passed pawn is NOT a guaranteed promotion. Get your king into position before sending it forward.",
+      "completionText": "The pawn falls, and the win is gone.\n\nPushing let his king attack the pawn before our king could support it.",
       "sequenceId": "promoting-passed-pawn-1",
       "sequenceIndex": 1,
       "sequenceCount": 6,
@@ -3772,7 +3608,7 @@
           "acceptedMoves": [
             "f3e3"
           ],
-          "coachText": "Same position.\n\nBefore pushing, bring the king to e3. From there it can reach d4 and protect the pawn on e5.\n\nThis is the only move that wins.\n\nPlay Ke3.",
+          "coachText": "Same position. Before pushing, we bring the king to e3. From there it can reach d4 and protect the pawn on e5. This is the only move that wins.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -3802,8 +3638,7 @@
               "text": "Black captures en passant: the h4-pawn takes on g3.\n\nThe win is gone. Bring the king first.",
               "reply": "h4g3"
             }
-          },
-          "funnyCoachText": "Alright, same position. This time we're using our brains.\n\nInstead of sending the pawn on a suicide mission, bring the king forward FIRST.\n\nKe3 lets our king reach d4 and protect e5.\n\nIt's the only winning move.\n\nThe pawn has finally hired private security. 💀\n\nPlay Ke3."
+          }
         },
         {
           "ply": 2,
@@ -3823,7 +3658,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "Black’s king went to g4.\n\nNow the push works: if Black’s king comes to f5, your king can defend the pawn from d4.\n\nPlay e5.",
+          "coachText": "His king went to g4. Now the push works: if his king comes to f5, our king can defend the pawn from d4.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -3839,8 +3674,7 @@
             ],
             "squares": [],
             "note": "Green is the push. Blue shows your king ready to defend from d4."
-          },
-          "funnyCoachText": "Black's king went to g4.\n\nNOW we can push e5!\n\nIf Black attacks from f5, our king can protect the pawn from d4.\n\nBro's no longer travelling without adult supervision. 😭\n\nPlay e5."
+          }
         },
         {
           "ply": 4,
@@ -3860,7 +3694,7 @@
           "acceptedMoves": [
             "e3d4"
           ],
-          "coachText": "Black’s king attacks the pawn, just as before.\n\nThis time your king defends it from d4. Again, this is the only winning move.\n\nPlay Kd4.",
+          "coachText": "His king attacks the pawn, just as before, but this time our king defends it from d4. Again, this is the only winning move.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -3876,8 +3710,7 @@
             ],
             "squares": [],
             "note": "Red is Black’s attack on the pawn. Green is your king defending it."
-          },
-          "funnyCoachText": "Black's king attacks our pawn again.\n\nNice try, buddy.\n\nThis time we play Kd4, defending e5.\n\nIt's the only move that keeps the win.\n\nThe security guard has clocked in. 🗿\n\nPlay Kd4."
+          }
         },
         {
           "ply": 6,
@@ -3897,7 +3730,7 @@
           "acceptedMoves": [
             "d4e4"
           ],
-          "coachText": "Smyslov resigned after e5. From here on, this is how the win goes.\n\nBlack’s king blocks e6. Only Ke4 keeps the win: your king stands opposite Black’s and stops it coming closer.\n\nPlay Ke4.",
+          "coachText": "Black resigned after e5, and from here on this is how the win goes. His king blocks e6. Only Ke4 keeps the win: our king stands opposite his and stops it coming closer.\n\nPlay Ke4.",
           "visuals": {
             "arrows": [
               {
@@ -3907,8 +3740,7 @@
               }
             ],
             "note": "Green faces Black’s king, which blocks the pawn."
-          },
-          "funnyCoachText": "Black's king is blocking e6.\n\nSo we bring our king to e4 and take the opposition, stopping Black from getting closer.\n\nThis is the only move that keeps the win.\n\nTwo kings having the most intense staring contest in history. 💀\n\nPlay Ke4."
+          }
         },
         {
           "ply": 8,
@@ -3934,7 +3766,7 @@
             "e4d3",
             "e4d4"
           ],
-          "coachText": "Black’s king stepped back, so walk around to f5, beside the pawn.\n\nPlay Kf5.",
+          "coachText": "His king stepped back, so we walk around to f5, beside the pawn.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -3950,8 +3782,7 @@
               }
             ],
             "note": "Yellow is the pawn’s next square. Your king goes beside it."
-          },
-          "funnyCoachText": "Black's king finally backed off.\n\nBro lost the staring contest. 😭\n\nNow walk around to f5 and keep supporting the pawn.\n\nRemember, the king leads. The pawn follows.\n\nPlay Kf5."
+          }
         },
         {
           "ply": 10,
@@ -3976,7 +3807,7 @@
             "f5f4",
             "f5e4"
           ],
-          "coachText": "Your king on f5 guards e6, so the pawn can advance.\n\nPlay e6.",
+          "coachText": "Our king on f5 guards e6, so the pawn can advance.\n\nPlay e6.",
           "visuals": {
             "arrows": [
               {
@@ -3992,8 +3823,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king guarding e6."
-          },
-          "funnyCoachText": "Our king on f5 protects e6.\n\nYou know what that means.\n\nTHE PAWN IS CLEARED FOR TAKEOFF. ✈️\n\nPush to e6 while the king keeps it safe.\n\nPlay e6."
+          }
         },
         {
           "ply": 12,
@@ -4019,7 +3849,7 @@
             "f5e4",
             "f5e5"
           ],
-          "coachText": "Keep the king beside the pawn.\n\nPlay Kf6.",
+          "coachText": "We keep the king beside the pawn.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -4030,8 +3860,7 @@
             ],
             "squares": [],
             "note": "Green keeps the king beside the pawn."
-          },
-          "funnyCoachText": "Keep our king beside the pawn with Kf6.\n\nWe're not abandoning our teammate halfway through the mission.\n\nThat would be generationally poor management. 💀\n\nPlay Kf6."
+          }
         },
         {
           "ply": 14,
@@ -4054,7 +3883,7 @@
             "f6f5",
             "f6e5"
           ],
-          "coachText": "Black’s king blocks e7 and e8, so the e-pawn cannot promote by itself.\n\nIt still has a job: it keeps Black’s king busy. Go and take Black’s h-pawn.\n\nPlay Kg5.",
+          "coachText": "His king blocks e7 and e8, so the e-pawn can't promote by itself. It still has a job: it keeps his king busy. So we go and take his h-pawn.\n\nPlay Kg5.",
           "visuals": {
             "arrows": [
               {
@@ -4063,8 +3892,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "Okay, slight problem.\n\nBlack's king is blocking e7 and e8, so our e-pawn can't promote.\n\nBUT it's keeping Black's king busy.\n\nMeanwhile, there's a completely stealable h-pawn on the other side.\n\nSide quest unlocked. 🎮\n\nBring our king to g5.\n\nPlay Kg5."
+          }
         },
         {
           "ply": 16,
@@ -4087,7 +3915,7 @@
             "g5g4",
             "g5f5"
           ],
-          "coachText": "Take the h-pawn. Black’s king will take your e-pawn, but your g-pawn is now passed.\n\nPlay Kxh4.",
+          "coachText": "We take the h-pawn. His king will take our e-pawn, but our g-pawn is now passed.\n\nPlay Kxh4.",
           "visuals": {
             "arrows": [
               {
@@ -4096,8 +3924,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "FREE PAWN ALERT. 🚨\n\nTake Black's h-pawn with Kxh4.\n\nBlack will capture our e-pawn, but that's fine.\n\nOur g-pawn becomes passed instead.\n\nWe sacrificed one employee so another could get promoted.\n\nCorporate chess is ruthless. 💀\n\nPlay Kxh4."
+          }
         },
         {
           "ply": 18,
@@ -4123,7 +3950,7 @@
             "g2g3",
             "g2g4"
           ],
-          "coachText": "Black took the e-pawn. Now the g-pawn advances, with your king beside it.\n\nPlay g4.",
+          "coachText": "He took the e-pawn. Now the g-pawn advances, with our king beside it.\n\nPlay g4.",
           "visuals": {
             "arrows": [
               {
@@ -4134,8 +3961,7 @@
             ],
             "squares": [],
             "note": "Green starts the g-pawn on its way."
-          },
-          "funnyCoachText": "Black has captured our e-pawn.\n\nRest in peace, little guy. You served your purpose. 🫡\n\nNow our g-pawn gets its chance.\n\nPush g4 with the king beside it.\n\nThe replacement main character has entered the chat.\n\nPlay g4."
+          }
         },
         {
           "ply": 20,
@@ -4155,7 +3981,7 @@
           "acceptedMoves": [
             "h4h5"
           ],
-          "coachText": "King first: keep it ahead of the pawn.\n\nPlay Kh5.",
+          "coachText": "King first: we keep it ahead of the pawn.\n\nPlay Kh5.",
           "visuals": {
             "arrows": [
               {
@@ -4166,8 +3992,7 @@
             ],
             "squares": [],
             "note": "Green keeps the king ahead of the pawn."
-          },
-          "funnyCoachText": "Time for our king to lead again.\n\nBring it to h5, ahead of the pawn.\n\nThe pawn is NOT allowed on another unsupervised field trip.\n\nWe've learned our lesson. 😭\n\nPlay Kh5."
+          }
         },
         {
           "ply": 22,
@@ -4187,7 +4012,7 @@
           "acceptedMoves": [
             "h5g5"
           ],
-          "coachText": "Black’s king blocks the pawn’s path from g7.\n\nBring your king up beside the pawn.\n\nPlay Kg5.",
+          "coachText": "His king blocks the pawn's path from g7, so we bring our king up beside the pawn.\n\nPlay Kg5.",
           "visuals": {
             "arrows": [
               {
@@ -4198,8 +4023,7 @@
             ],
             "squares": [],
             "note": "Green: the king leads."
-          },
-          "funnyCoachText": "Black's king is trying to block our g-pawn from g7.\n\nBro is STILL causing problems. 💀\n\nMove our king to g5 and keep supporting the advance.\n\nNo rushing the pawn into another disaster.\n\nPlay Kg5."
+          }
         },
         {
           "ply": 24,
@@ -4221,7 +4045,7 @@
             "g5h5",
             "g5f5"
           ],
-          "coachText": "Your king takes the square in front of the pawn’s path.\n\nPlay Kf6.",
+          "coachText": "Our king takes the square in front of the pawn's path.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -4237,8 +4061,7 @@
               }
             ],
             "note": "Yellow is a square in front of the pawn. Your king controls it."
-          },
-          "funnyCoachText": "Bring our king to f6, taking control of an important square in front of the pawn.\n\nWe're literally clearing the runway.\n\nThe pawn is sitting there waiting for its flight announcement. ✈️\n\nPlay Kf6."
+          }
         },
         {
           "ply": 26,
@@ -4259,7 +4082,7 @@
             "f6f5",
             "g4g5"
           ],
-          "coachText": "Now push, with check.\n\nPlay g5+.",
+          "coachText": "Now we push, with check.\n\nPlay g5+.",
           "visuals": {
             "arrows": [
               {
@@ -4270,8 +4093,7 @@
             ],
             "squares": [],
             "note": "Green pushes with check."
-          },
-          "funnyCoachText": "NOW WE PUSH.\n\ng5 comes with CHECK!\n\nBlack has to deal with the check instead of blocking our plans.\n\nBro just got interrupted mid-sentence. 💀\n\nPlay g5+."
+          }
         },
         {
           "ply": 28,
@@ -4291,7 +4113,7 @@
           "acceptedMoves": [
             "f6f7"
           ],
-          "coachText": "Keep Black’s king out of the way.\n\nPlay Kf7.",
+          "coachText": "We keep his king out of the way.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -4302,8 +4124,7 @@
             ],
             "squares": [],
             "note": "Green keeps Black’s king out."
-          },
-          "funnyCoachText": "Keep Black's king away with Kf7.\n\nWe're too close to promotion to start making questionable life decisions now.\n\nProtect the route and keep the pressure on.\n\nPlay Kf7."
+          }
         },
         {
           "ply": 30,
@@ -4325,7 +4146,7 @@
             "f7g6",
             "f7f6"
           ],
-          "coachText": "Black’s king is in the corner.\n\nStep in front of your pawn, onto the sixth rank: from there the ending wins.\n\nPlay Kg6.",
+          "coachText": "His king is in the corner. We step in front of our pawn, onto the sixth rank: from there the ending wins.\n\nPlay Kg6.",
           "visuals": {
             "arrows": [
               {
@@ -4336,8 +4157,7 @@
             ],
             "squares": [],
             "note": "Green: the king stays in front."
-          },
-          "funnyCoachText": "Black's king has been shoved into the corner.\n\nBro's living in a studio apartment again. 😭\n\nMove our king to g6, ahead of the pawn on the sixth rank.\n\nThis king position gives us the winning setup.\n\nPlay Kg6."
+          }
         },
         {
           "ply": 32,
@@ -4358,7 +4178,7 @@
             "g6h6",
             "g6f6"
           ],
-          "coachText": "Black’s king faces yours.\n\nStep aside to h6, keeping your king ahead of the pawn.\n\nPlay Kh6.",
+          "coachText": "His king faces ours, so we step aside to h6, keeping our king ahead of the pawn.\n\nPlay Kh6.",
           "visuals": {
             "arrows": [
               {
@@ -4369,8 +4189,7 @@
             ],
             "squares": [],
             "note": "Green: the king stays in front."
-          },
-          "funnyCoachText": "Black's king is staring directly at ours.\n\nBro wants another staring contest. 💀\n\nStep aside to h6 while keeping our king ahead of the pawn.\n\nWe're making room for the promotion run.\n\nPlay Kh6."
+          }
         },
         {
           "ply": 34,
@@ -4402,8 +4221,7 @@
             ],
             "squares": [],
             "note": "Green pushes with check."
-          },
-          "funnyCoachText": "THE PAWN IS MOVING AGAIN. 🚨\n\nPush g6 with check!\n\nOur king is ahead, protecting the route.\n\nBlack's king is NOT having a good day.\n\nPlay g6+."
+          }
         },
         {
           "ply": 36,
@@ -4423,7 +4241,7 @@
           "acceptedMoves": [
             "h6h7"
           ],
-          "coachText": "Your king guards g8, the promotion square.\n\nPlay Kh7.",
+          "coachText": "Our king guards g8, the promotion square.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -4439,8 +4257,7 @@
               }
             ],
             "note": "Blue is g8, the promotion square your king guards."
-          },
-          "funnyCoachText": "Time to secure the final destination.\n\nMove our king to h7, where it guards g8.\n\nThat's the square our pawn needs to become a queen.\n\nVIP entrance secured. 👑\n\nPlay Kh7."
+          }
         },
         {
           "ply": 38,
@@ -4464,7 +4281,7 @@
             "h7g7",
             "g6g7"
           ],
-          "coachText": "Your king on h7 guards g8.\n\nPush.\n\nPlay g7.",
+          "coachText": "Our king on h7 guards g8, so we push.\n\nPlay g7.",
           "visuals": {
             "arrows": [
               {
@@ -4475,8 +4292,7 @@
             ],
             "squares": [],
             "note": "Green keeps the pawn moving."
-          },
-          "funnyCoachText": "ONE SQUARE AWAY.\n\nOur king protects g8, so Black can't stop the promotion.\n\nBro is literally watching his opponent's pawn get a promotion at work. 😭\n\nPush g7.\n\nPlay g7."
+          }
         },
         {
           "ply": 40,
@@ -4509,18 +4325,16 @@
             ],
             "squares": [],
             "note": "Green promotes."
-          },
-          "funnyCoachText": "AND THERE IT IS!\n\ng8=Q+!\n\nOUR PAWN IS NOW A QUEEN. 👑🔥\n\nFrom unemployed foot soldier to CEO.\n\nGenerational career progression.\n\nPlay g8=Q+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "White wins.\n\nThe e-pawn only advanced with the king’s support. When Black’s king blocked it, it still kept Black busy while your king won the h-pawn and the g-pawn queened.\n\nBefore you push, make sure your king can protect the pawn’s next square.",
+      "completionText": "White wins.\n\nThe e-pawn only advanced with the king's support. When his king blocked it, it still kept him busy while our king won the h-pawn and the g-pawn queened. Before we push, we make sure our king can protect the pawn's next square.",
       "sequenceId": "promoting-passed-pawn-1",
       "sequenceIndex": 2,
       "sequenceCount": 6,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "WHITE WINS! 🔥\n\nOur first passed pawn couldn't promote, but it kept Black's king distracted.\n\nThat let our king capture the h-pawn and escort the g-pawn all the way to promotion.\n\nThe lesson? Your king needs to support the pawn's next square.\n\nAnd sometimes one pawn has to take the L so another can become royalty. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "promoting-passed-pawn-3",
@@ -4542,7 +4356,7 @@
             "f3f4",
             "f3g4"
           ],
-          "coachText": "One thing changed: Black’s king is on d4, on the other side of your pawn.\n\nPushing e5 still fails: Black answers h3, swaps off your g-pawn, then takes e5.\n\nBring the king to f4 first. It protects e5 and watches Black’s h-pawn.\n\nPlay Kf4.",
+          "coachText": "One thing changed: his king is on d4, on the other side of our pawn. Pushing e5 still fails: he answers h3, swaps off our g-pawn, then takes e5. So we bring the king to f4 first, where it protects e5 and watches his h-pawn.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -4564,8 +4378,7 @@
               "text": "Black answers h3.\n\nAfter your g-pawn takes it, Black’s king takes e5, and you are left with a rook pawn that only draws.\n\nBring the king first.",
               "reply": "h4h3"
             }
-          },
-          "funnyCoachText": "New position. Black's king is on d4, across from our e-pawn.\n\nIf we immediately push e5, Black can play ...h3, trade off our g-pawn, and then capture e5.\n\nBro's got a whole robbery planned. 💀\n\nInstead, play Kf4.\n\nOur king protects e5 AND keeps an eye on Black's h-pawn.\n\nMultitasking king. Absolute employee of the month.\n\nPlay Kf4."
+          }
         },
         {
           "ply": 2,
@@ -4591,7 +4404,7 @@
             "f4f3",
             "f4e3"
           ],
-          "coachText": "Your king protects e5, so the push is safe now.\n\nPlay e5.",
+          "coachText": "Our king protects e5, so the push is safe now.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -4607,8 +4420,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king protecting e5."
-          },
-          "funnyCoachText": "Our king now protects e5.\n\nSo NOW we can push the pawn.\n\nSame move as before, but this time we actually have backup.\n\nCharacter development goes crazy. 😭\n\nPlay e5."
+          }
         },
         {
           "ply": 4,
@@ -4630,7 +4442,7 @@
             "f4g5",
             "f4g4"
           ],
-          "coachText": "Black’s king attacks your pawn, but your king protects it.\n\nBring the king up beside the pawn again.\n\nPlay Kf5.",
+          "coachText": "His king attacks our pawn, but our king protects it. We bring the king up beside the pawn again.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -4641,8 +4453,7 @@
             ],
             "squares": [],
             "note": "Green brings the king beside the pawn."
-          },
-          "funnyCoachText": "Black's king attacks our pawn again.\n\nBro really thinks he's getting a free meal. 💀\n\nBut our king is protecting it.\n\nMove to f5 and stay beside the pawn.\n\nNo freebies today, buddy.\n\nPlay Kf5."
+          }
         },
         {
           "ply": 6,
@@ -4669,7 +4480,7 @@
             "f5f4",
             "f5e4"
           ],
-          "coachText": "Your king on f5 guards e6.\n\nPlay e6.",
+          "coachText": "Our king on f5 guards e6.\n\nPlay e6.",
           "visuals": {
             "arrows": [
               {
@@ -4685,8 +4496,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king guarding e6."
-          },
-          "funnyCoachText": "Our king guards e6.\n\nYou know the drill by now.\n\nPush the pawn while its bodyguard watches the next square.\n\nWe're NOT sending bro into enemy territory alone. 😭\n\nPlay e6."
+          }
         },
         {
           "ply": 8,
@@ -4713,7 +4523,7 @@
             "f5e4",
             "f5e5"
           ],
-          "coachText": "Black’s king cannot reach the pawn’s path in time.\n\nPlay e7.",
+          "coachText": "His king can't reach the pawn's path in time.\n\nPlay e7.",
           "visuals": {
             "arrows": [
               {
@@ -4724,8 +4534,7 @@
             ],
             "squares": [],
             "note": "Green keeps the pawn moving."
-          },
-          "funnyCoachText": "Black's king can't catch our pawn anymore.\n\nIT'S ACTUALLY HAPPENING.\n\nPush e7.\n\nBro is one square away from getting the biggest promotion of his career. 👑\n\nPlay e7."
+          }
         },
         {
           "ply": 10,
@@ -4760,25 +4569,23 @@
             ],
             "squares": [],
             "note": "Green promotes."
-          },
-          "funnyCoachText": "BOOOOOOM! 💥\n\ne8=Q+!\n\nTHE PAWN IS NOW A QUEEN.\n\nBlack's king just watched a minimum-wage employee become upper management. 💀\n\nPlay e8=Q+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "The pawn promoted, with the king beside it at every step.\n\nHere the danger was Black’s h-pawn, not Black’s king, but the rule is the same: improve the king, then push.",
+      "completionText": "The pawn promoted, with the king beside it at every step.\n\nHere the danger was his h-pawn, not his king, but the rule is the same: improve the king, then push.",
       "sequenceId": "promoting-passed-pawn-1",
       "sequenceIndex": 3,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "PROMOTION SECURED! 🔥\n\nWe kept our king close, protected the pawn's route, and didn't let Black's h-pawn ruin everything.\n\nThe lesson? King first, pawn second.\n\nStop sending your pawns on solo missions like they're the main character in an action movie."
+      "verified": "tablebase"
     },
     {
       "id": "promoting-passed-pawn-4",
       "name": "Promoting a Passed Pawn",
       "techniqueSummary": "Learn when a passed pawn should advance, and when your king must improve first.",
-      "distinctnessNote": "Real game: Fischer–Bisguier, US Championship 1958. The king walks four times before the pawn moves once.",
+      "distinctnessNote": "Real game. The king walks four times before the pawn moves once.",
       "startFen": "8/3k4/8/1P6/K7/8/8/8 w - - 0 83",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -4793,7 +4600,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "A real game: Fischer against Bisguier, US Championship 1958. You are White.\n\nPushing b6 lets Black’s king come in front of the pawn, and it is only a draw.\n\nFischer brought his king forward first. Ka5 is the only winning move.\n\nPlay Ka5.",
+          "coachText": "A real game, and we're White. Pushing b6 lets his king come in front of the pawn, and it's only a draw. So we bring the king forward first: Ka5 is the only winning move.\n\nPlay Ka5.",
           "visuals": {
             "arrows": [
               {
@@ -4815,8 +4622,7 @@
               "text": "Black’s king comes to c6, in front of the pawn’s path.\n\nIt is only a draw. Bring the king first.",
               "reply": "d7c6"
             }
-          },
-          "funnyCoachText": "You're White, and our b-pawn is ready to make a run for it.\n\nBut if we push b6 immediately, Black's king gets in front.\n\nAnd suddenly our winning position becomes a draw.\n\nBro's about to fumble the entire bag. 💀\n\nInstead, play Ka5.\n\nGet the king ahead of the pawn FIRST. It's the only winning move.\n\nPlay Ka5."
+          }
         },
         {
           "ply": 2,
@@ -4836,7 +4642,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "Keep the king ahead of the pawn. Pushing would still only draw.\n\nPlay Ka6.",
+          "coachText": "We keep the king ahead of the pawn. Pushing would still only draw.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -4847,8 +4653,7 @@
             ],
             "squares": [],
             "note": "Green keeps the king ahead of the pawn."
-          },
-          "funnyCoachText": "Still not time to push the pawn.\n\nI KNOW. The promotion button looks tempting. 😭\n\nBut pushing now only draws.\n\nMove the king to a6 and keep clearing the route.\n\nPatience, young grasshopper.\n\nPlay Ka6."
+          }
         },
         {
           "ply": 4,
@@ -4868,7 +4673,7 @@
           "acceptedMoves": [
             "a6b6"
           ],
-          "coachText": "Your king keeps taking squares in front of the pawn.\n\nPlay Kb6.",
+          "coachText": "Our king keeps taking squares in front of the pawn.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -4879,8 +4684,7 @@
             ],
             "squares": [],
             "note": "Green takes another square in front of the pawn."
-          },
-          "funnyCoachText": "Keep marching our king forward.\n\nTake another square in front of the pawn with Kb6.\n\nMeanwhile, our pawn is just waiting behind us.\n\nBro's been standing in the queue for 20 minutes. 💀\n\nPlay Kb6."
+          }
         },
         {
           "ply": 6,
@@ -4902,7 +4706,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "One more step, and your king will guard b8, the promotion square.\n\nPlay Ka7.",
+          "coachText": "One more step, and our king will guard b8, the promotion square.\n\nPlay Ka7.",
           "visuals": {
             "arrows": [
               {
@@ -4918,8 +4722,7 @@
               }
             ],
             "note": "Blue is b8, the promotion square your king will guard."
-          },
-          "funnyCoachText": "ONE MORE KING MOVE.\n\nMove to a7, where our king guards b8.\n\nThat's the promotion square.\n\nThe VIP section is officially secured. 👑\n\nPlay Ka7."
+          }
         },
         {
           "ply": 8,
@@ -4940,7 +4743,7 @@
             "a7a6",
             "b5b6"
           ],
-          "coachText": "Bisguier resigned here. Your king guards b8, so the pawn can now run.\n\nPlay b6+.",
+          "coachText": "Black resigned here. Our king guards b8, so the pawn can now run.\n\nPlay b6+.",
           "visuals": {
             "arrows": [
               {
@@ -4956,8 +4759,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king guarding b8."
-          },
-          "funnyCoachText": "FINALLY.\n\nThe king has done all the boring work.\n\nNow our pawn can actually start moving.\n\nPush b6 with CHECK!\n\nBro's been waiting his entire life for this moment. 😭\n\nPlay b6+."
+          }
         },
         {
           "ply": 10,
@@ -4979,7 +4781,7 @@
             "a7a6",
             "b6b7"
           ],
-          "coachText": "Keep pushing with check.\n\nPlay b7+.",
+          "coachText": "We keep pushing with check.\n\nPlay b7+.",
           "visuals": {
             "arrows": [
               {
@@ -4990,8 +4792,7 @@
             ],
             "squares": [],
             "note": "Green pushes with check."
-          },
-          "funnyCoachText": "KEEP IT MOVING.\n\nPush b7 with check.\n\nBlack's king can't interfere because ours is protecting the promotion route.\n\nBro is watching the pawn's career progression in real time. 💀\n\nPlay b7+."
+          }
         },
         {
           "ply": 12,
@@ -5013,7 +4814,7 @@
             "b7b8r",
             "b7b8q"
           ],
-          "coachText": "Your king guards b8, so the pawn promotes safely.\n\nPlay b8=Q+.",
+          "coachText": "Our king guards b8, so the pawn promotes safely.\n\nPlay b8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -5024,25 +4825,23 @@
             ],
             "squares": [],
             "note": "Green promotes on a square your king guards."
-          },
-          "funnyCoachText": "AND WE'RE IN.\n\nb8=Q+!\n\nTHE PAWN IS NOW A QUEEN. 👑🔥\n\nOur king walked FOUR times just to set this up.\n\nBro deserves a promotion too.\n\nPlay b8=Q+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Fischer’s king walked four times before the pawn moved once.\n\nThe pawn only ran when the king guarded its promotion square.",
+      "completionText": "Our king walked four times before the pawn moved once.\n\nThe pawn only ran when the king guarded its promotion square.",
       "sequenceId": "promoting-passed-pawn-1",
       "sequenceIndex": 4,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "WHITE WINS! 🔥\n\nOur king moved four times before the pawn moved ONCE.\n\nWhy? Because we needed to control b8 before pushing.\n\nRemember: your passed pawn isn't always in a race.\n\nSometimes you've gotta let the king finish building the road before the pawn starts driving. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "promoting-passed-pawn-5",
       "name": "Promoting a Passed Pawn",
       "techniqueSummary": "Learn when a passed pawn should advance, and when your king must improve first.",
-      "distinctnessNote": "Real game: Smyslov–Ivkov, 1962. e6 draws; Kd5 first, then the pawn runs with the king beside it.",
+      "distinctnessNote": "Real game. e6 draws; Kd5 first, then the pawn runs with the king beside it.",
       "startFen": "8/7p/8/4P1k1/3K4/8/8/8 w - - 0 52",
       "sideToMove": "white",
       "expectedResult": "win",
@@ -5058,7 +4857,7 @@
             "d4c5",
             "d4d5"
           ],
-          "coachText": "You are White. Pushing e6 now only draws.\n\nSmyslov played Kd5, bringing his king up to guard e6 first.\n\nPlay Kd5.",
+          "coachText": "We're White. Pushing e6 now only draws, so Kd5 brings the king up to guard e6 first.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -5077,8 +4876,7 @@
           },
           "refutations": {
             "e5e6": "The pawn runs ahead of its king.\n\nWithout your king’s support, Black holds the draw. Bring the king first."
-          },
-          "funnyCoachText": "You're White.\n\nOur e-pawn looks ready to run, but pushing e6 immediately only draws.\n\nNot exactly the result we're looking for. 💀\n\nInstead, play Kd5.\n\nOur king protects e6 before the pawn advances.\n\nWe're sending in security BEFORE the celebrity arrives.\n\nPlay Kd5."
+          }
         },
         {
           "ply": 2,
@@ -5099,7 +4897,7 @@
             "d5d6",
             "e5e6"
           ],
-          "coachText": "Ivkov resigned here. The rest shows the plan.\n\nYour king on d5 guards e6, so the pawn can advance.\n\nPlay e6.",
+          "coachText": "Black resigned here, and the rest shows the plan. Our king on d5 guards e6, so the pawn can advance.\n\nPlay e6.",
           "visuals": {
             "arrows": [
               {
@@ -5115,8 +4913,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king guarding e6."
-          },
-          "funnyCoachText": "Our king now guards e6.\n\nWhich means the pawn can finally move.\n\nNo more standing around.\n\nTHE PROMOTION ARC BEGINS. 🔥\n\nPlay e6."
+          }
         },
         {
           "ply": 4,
@@ -5136,7 +4933,7 @@
           "acceptedMoves": [
             "d5d6"
           ],
-          "coachText": "Bring the king up beside the pawn again.\n\nPlay Kd6.",
+          "coachText": "We bring the king up beside the pawn again.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -5147,8 +4944,7 @@
             ],
             "squares": [],
             "note": "Green brings the king beside the pawn."
-          },
-          "funnyCoachText": "Bring our king to d6, right beside the pawn.\n\nBro's acting like an overprotective parent on the first day of school. 😭\n\nBut it's working.\n\nKeep supporting the next push.\n\nPlay Kd6."
+          }
         },
         {
           "ply": 6,
@@ -5175,7 +4971,7 @@
             "d6c6",
             "e6e7"
           ],
-          "coachText": "Your king on d6 guards e7.\n\nPlay e7.",
+          "coachText": "Our king on d6 guards e7.\n\nPlay e7.",
           "visuals": {
             "arrows": [
               {
@@ -5191,8 +4987,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king guarding e7."
-          },
-          "funnyCoachText": "Our king guards e7.\n\nONE SQUARE TO GO.\n\nPush the pawn forward.\n\nBro can literally see the promotion square from here. 👑\n\nPlay e7."
+          }
         },
         {
           "ply": 8,
@@ -5212,7 +5007,7 @@
           "acceptedMoves": [
             "d6d7"
           ],
-          "coachText": "Your king guards e8, the promotion square.\n\nPlay Kd7.",
+          "coachText": "Our king guards e8, the promotion square.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -5228,8 +5023,7 @@
               }
             ],
             "note": "Blue is e8, the promotion square your king will guard."
-          },
-          "funnyCoachText": "DO NOT GET EXCITED AND THROW.\n\nWe're one square away from promotion.\n\nMove the king to d7 first, where it protects e8.\n\nThe final square is secured.\n\nBro's been waiting too long for us to fumble now. 💀\n\nPlay Kd7."
+          }
         },
         {
           "ply": 10,
@@ -5264,25 +5058,23 @@
             ],
             "squares": [],
             "note": "Green promotes."
-          },
-          "funnyCoachText": "AND THERE IT IS.\n\ne8=Q!\n\nOUR PAWN IS NOW A QUEEN. 👑🔥\n\nFrom tiny little pawn to the most powerful piece on the board.\n\nBro just unlocked the premium subscription.\n\nPlay e8=Q."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Smyslov won the game.\n\nAt every step the king guarded the pawn’s next square before the pawn moved.",
+      "completionText": "White won the game.\n\nAt every step the king guarded the pawn's next square before the pawn moved.",
       "sequenceId": "promoting-passed-pawn-1",
       "sequenceIndex": 5,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "WHITE WINS!\n\nEvery time the pawn moved, our king was already protecting the next square.\n\nThat's how you safely promote a passed pawn.\n\nNo random pushing. No panic. No generational throws.\n\nJust good old-fashioned king-and-pawn teamwork. 🗿"
+      "verified": "tablebase"
     },
     {
       "id": "promoting-passed-pawn-6",
       "name": "Promoting a Passed Pawn",
       "techniqueSummary": "Learn when a passed pawn should advance, and when your king must improve first.",
-      "distinctnessNote": "Real game: Burn–Rubinstein, 1912. ...g5 draws; the king leads the pawn to promotion.",
+      "distinctnessNote": "Real game. ...g5 draws; the king leads the pawn to promotion.",
       "startFen": "8/8/6p1/8/5k2/8/4K3/8 b - - 3 64",
       "sideToMove": "black",
       "expectedResult": "win",
@@ -5300,7 +5092,7 @@
             "f4g3",
             "f4e4"
           ],
-          "coachText": "You are Black. Pushing g5 only draws.\n\nRubinstein played Kg3, taking his king ahead of the pawn.\n\nPlay Kg3.",
+          "coachText": "We're Black. Pushing g5 only draws, so Kg3 takes the king ahead of the pawn.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -5319,8 +5111,7 @@
           },
           "refutations": {
             "g6g5": "The pawn runs ahead of its king.\n\nWithout your king’s support, White holds the draw. Bring the king first."
-          },
-          "funnyCoachText": "You're playing Black.\n\nOur g-pawn wants to become a queen, but pushing g5 immediately only draws.\n\nBro is NOT ready for his promotion arc yet. 💀\n\nFirst, move the king to g3.\n\nGet ahead of the pawn so we can protect its route.\n\nPlay Kg3."
+          }
         },
         {
           "ply": 2,
@@ -5343,7 +5134,7 @@
             "g3h4",
             "g3h3"
           ],
-          "coachText": "Burn resigned here. The rest shows why.\n\nYour king is in front, so the pawn can follow it.\n\nPlay g5.",
+          "coachText": "White resigned here, and the rest shows why. Our king is in front, so the pawn can follow it.\n\nPlay g5.",
           "visuals": {
             "arrows": [
               {
@@ -5354,8 +5145,7 @@
             ],
             "squares": [],
             "note": "Green: the pawn follows its king."
-          },
-          "funnyCoachText": "NOW we can push g5.\n\nOur king is already ahead, clearing the route.\n\nThe pawn has finally been given permission to leave the house. 😭\n\nPlay g5."
+          }
         },
         {
           "ply": 4,
@@ -5380,7 +5170,7 @@
             "g3h2",
             "g3g2"
           ],
-          "coachText": "Keep pushing while your king covers the pawn’s path.\n\nPlay g4.",
+          "coachText": "We keep pushing while our king covers the pawn's path.\n\nPlay g4.",
           "visuals": {
             "arrows": [
               {
@@ -5391,8 +5181,7 @@
             ],
             "squares": [],
             "note": "Green keeps the pawn moving."
-          },
-          "funnyCoachText": "Keep pushing with g4.\n\nOur king is controlling the important squares ahead.\n\nThe promotion train has officially left the station.\n\nNext stop: QUEENHOOD. 🚂\n\nPlay g4."
+          }
         },
         {
           "ply": 6,
@@ -5414,7 +5203,7 @@
             "g3h2",
             "g3f3"
           ],
-          "coachText": "Your king takes h2, guarding g1, the promotion square.\n\nPlay Kh2.",
+          "coachText": "Our king takes h2, guarding g1, the promotion square.\n\nPlay Kh2.",
           "visuals": {
             "arrows": [
               {
@@ -5430,8 +5219,7 @@
               }
             ],
             "note": "Blue is g1, the promotion square your king will guard."
-          },
-          "funnyCoachText": "Move our king to h2.\n\nFrom there, it protects g1, the promotion square.\n\nBlack's king is literally standing there like a nightclub bouncer.\n\n'Name's not on the list? You're not stopping this pawn.' 💀\n\nPlay Kh2."
+          }
         },
         {
           "ply": 8,
@@ -5463,8 +5251,7 @@
             ],
             "squares": [],
             "note": "Green keeps the pawn moving."
-          },
-          "funnyCoachText": "PUSH WITH CHECK!\n\ng3+ forces White to deal with the check.\n\nThe pawn is getting closer, and White's king is running out of excuses.\n\nBro is NOT beating the helpless allegations. 😭\n\nPlay g3+."
+          }
         },
         {
           "ply": 10,
@@ -5485,7 +5272,7 @@
             "g3g2",
             "h2h3"
           ],
-          "coachText": "Push again: your king guards g1.\n\nPlay g2.",
+          "coachText": "We push again: our king guards g1.\n\nPlay g2.",
           "visuals": {
             "arrows": [
               {
@@ -5501,8 +5288,7 @@
             ],
             "squares": [],
             "note": "Blue shows your king guarding g1."
-          },
-          "funnyCoachText": "ONE. MORE. SQUARE.\n\nPush g2.\n\nOur king already protects g1.\n\nWhite's king can do absolutely nothing about the promotion.\n\nBro's just watching the inevitable. 💀\n\nPlay g2."
+          }
         },
         {
           "ply": 12,
@@ -5535,19 +5321,17 @@
             ],
             "squares": [],
             "note": "Green promotes."
-          },
-          "funnyCoachText": "BOOOOOOM! 💥\n\ng1=Q+!\n\nWE'VE GOT A QUEEN.\n\nAND IT COMES WITH CHECK.\n\nBro really got promoted and immediately started beefing with the enemy king. 😭\n\nPlay g1=Q+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Rubinstein won the game.\n\nHis king went first and guarded the promotion square, and the pawn followed.\n\nWhen the defending king can stop the pawn, the king leads and the pawn follows.",
+      "completionText": "Black won the game.\n\nHis king went first and guarded the promotion square, and the pawn followed. When the defending king can stop the pawn, the king leads and the pawn follows.",
       "sequenceId": "promoting-passed-pawn-1",
       "sequenceIndex": 6,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "BLACK WINS! 🔥\n\nOur king moved ahead, secured the promotion square, and escorted the pawn all the way to g1.\n\nThe lesson? When the enemy king can stop your pawn, send YOUR king in first.\n\nBro can't just sit on the sidelines collecting unemployment benefits.\n\nMake him WORK. 💀👑"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-race-1",
@@ -5568,7 +5352,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "This position is from Navara against Carlsen, Shamkir 2019. You are Black.\n\nBoth pawns need two pushes to promote, so it looks equal.\n\nA natural idea is to bring your king back to stop White’s pawn. Test it.\n\nPlay Kf7.",
+          "coachText": "A real game, and we're Black. Both pawns need two pushes to promote, so it looks equal. A natural idea is to bring our king back to stop his pawn. Let's test it.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -5580,8 +5364,7 @@
           },
           "betterMoves": {
             "h3h2": "h2 is the only move that keeps the win. Pushing it queens first, and the promotion comes with check on the long diagonal.\n\nWe will play it in example 3.\n\nFirst, test Kf7 and see what goes wrong. Play Kf7."
-          },
-          "funnyCoachText": "Alright, we've got a PAWN RACE. 🏎️💨\n\nBoth pawns need two pushes to promote. Sounds like a fair race, right?\n\nBut what if we bring our king back with Kf7 to stop White's pawn?\n\nSurely our king can save the day...\n\nBro's about to discover why you don't take a detour during Formula 1. 💀\n\nPlay Kf7."
+          }
         },
         {
           "ply": 2,
@@ -5601,7 +5384,7 @@
           "acceptedMoves": [
             "h3h2"
           ],
-          "coachText": "White pushed to c7, and your king is too late to stop it.\n\nNow you have to race too.\n\nPlay h2.",
+          "coachText": "White pushed to c7, and our king is too late to stop it. Now we have to race too.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -5617,8 +5400,7 @@
               }
             ],
             "note": "Red is White’s promotion square, one move away."
-          },
-          "funnyCoachText": "White just pushed to c7.\n\nAND OUR KING IS NOWHERE NEAR IT. 😭\n\nBro really took the scenic route while White's pawn was sprinting towards promotion.\n\nTime to send our h-pawn down the board.\n\nPush h2 and hope for the best.\n\nPlay h2."
+          }
         },
         {
           "ply": 4,
@@ -5638,7 +5420,7 @@
           "acceptedMoves": [
             "h2h1q"
           ],
-          "coachText": "White promoted first. Your queen arrives one move later.\n\nPlay h1=Q+.",
+          "coachText": "White promoted first. Our queen arrives one move later.\n\nPlay h1=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -5647,19 +5429,17 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "WHITE PROMOTED FIRST. 🚨\n\nOur king's little sightseeing trip cost us a move.\n\nNow promote with h1=Q+.\n\nWe've got a queen too, but she arrived too late to secure the win.\n\nBro showed up to the race AFTER the winner's interview. 💀\n\nPlay h1=Q+."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "It is only a draw.\n\nThe king move cost a tempo, so White queened first and your queen arrived too late to win.",
+      "completionText": "It's only a draw.\n\nThe king move cost a tempo, so White queened first and our queen arrived too late to win.",
       "sequenceId": "pawn-race-1",
       "sequenceIndex": 1,
       "sequenceCount": 6,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "IT'S A DRAW. 🤝\n\nBoth sides got queens, but we threw away our winning chance by moving the king instead of racing immediately.\n\nThat Kf7 detour cost us a precious tempo.\n\nRemember: in a pawn race, EVERY move counts.\n\nThis is chess, not Google Maps. Stop taking the scenic route. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-race-2",
@@ -5680,7 +5460,7 @@
           "acceptedMoves": [
             "g6f5"
           ],
-          "coachText": "Same position.\n\nAnother idea: bring the king toward the centre with Kf5.\n\nTest it.\n\nPlay Kf5.",
+          "coachText": "Same position. Another idea: bring the king toward the centre with Kf5. Let's test it.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -5699,8 +5479,7 @@
           },
           "betterMoves": {
             "h3h2": "h2 is the only move that keeps the win. Pushing it queens first, and the promotion comes with check on the long diagonal.\n\nWe will play it in the next example.\n\nFirst, test Kf5 and see what goes wrong. Play Kf5."
-          },
-          "funnyCoachText": "Okay, last time our king took a detour and ruined everything.\n\nBut what if we move towards the CENTRE instead?\n\nSurely Kf5 is better?\n\nCentralising the king is supposed to be good, right?\n\nChat, surely the chess GPS can't betray us TWICE. 😭\n\nLet's test Kf5.\n\nPlay Kf5."
+          }
         },
         {
           "ply": 2,
@@ -5720,7 +5499,7 @@
           "acceptedMoves": [
             "h3h2"
           ],
-          "coachText": "White pushed to c7. Race your pawn.\n\nPlay h2.",
+          "coachText": "White pushed to c7, so we race our pawn.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -5735,8 +5514,7 @@
               }
             ],
             "note": "Red is the diagonal a new queen on c8 would attack along."
-          },
-          "funnyCoachText": "White has pushed to c7 AGAIN.\n\nBro is absolutely SPEEDRUNNING promotion. 💀\n\nWe need to race our pawn too.\n\nPush h2, getting one square away from becoming a queen.\n\nSurely nothing can go wrong this time...\n\nPlay h2."
+          }
         },
         {
           "ply": 4,
@@ -5748,14 +5526,13 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check.",
+      "completionText": "White promotes with check and wins.\n\nOur king stood on the c8–f5 diagonal, so White's new queen arrived with check and we never got the time to promote. In a race, we look at where the new queen will check.",
       "sequenceId": "pawn-race-1",
       "sequenceIndex": 2,
       "sequenceCount": 6,
       "sceneRole": "experiment",
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "White promotes with check and wins.\n\nYour king stood on the c8–f5 diagonal, so White’s new queen arrived with check and you never got the time to promote.\n\nIn a race, look at where the new queen will check. Bro parked there like it was a free parking spot 💀"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-race-3",
@@ -5776,7 +5553,7 @@
           "acceptedMoves": [
             "h3h2"
           ],
-          "coachText": "Count the whole race, not just the pushes.\n\nIf you push now, your pawn queens on h1 one move before White’s pawn reaches c8.\n\nAnd h1=Q gives check, because White’s king on d5 stands on the long diagonal.\n\nThis is the only winning move. Play h2.",
+          "coachText": "Count the whole race, not just the pushes. If we push now, our pawn queens on h1 one move before his pawn reaches c8. And h1=Q gives check, because his king on d5 stands on the long diagonal. This is the only winning move.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -5798,8 +5575,7 @@
               "text": "You tested this too.\n\nWhite pushes to c7, and its queen will arrive with check on the c8–f5 diagonal.",
               "reply": "c6c7"
             }
-          },
-          "funnyCoachText": "ALRIGHT. ENOUGH THROWING.\n\nWe've tried moving the king twice.\n\nBoth times, absolute cinema for the WRONG reasons. 💀\n\nHere's the actual winning move: h2.\n\nOur pawn promotes one move before White's, AND the new queen will check White's king on d5.\n\nThat check is the secret weapon.\n\nNo more king side quests. We're SPEEDRUNNING QUEENHOOD. 🏎️\n\nPlay h2."
+          }
         },
         {
           "ply": 2,
@@ -5819,7 +5595,7 @@
           "acceptedMoves": [
             "h2h1q"
           ],
-          "coachText": "White pushed to c7.\n\nPromote with check: White must move the king instead of promoting.\n\nPlay h1=Q+.",
+          "coachText": "White pushed to c7. We promote with check, so he must move the king instead of promoting.\n\nPlay h1=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -5834,8 +5610,7 @@
               }
             ],
             "note": "Red shows the check your new queen gives."
-          },
-          "funnyCoachText": "White pushed to c7.\n\nTheir pawn is ONE MOVE from becoming a queen.\n\nBUT GUESS WHAT?\n\nWE PROMOTE FIRST, WITH CHECK! 🚨\n\nWhite can't promote yet because their king has to deal with our queen.\n\nBro was about to cross the finish line and got hit with an unskippable ad. 💀\n\nPlay h1=Q+."
+          }
         },
         {
           "ply": 4,
@@ -5861,7 +5636,7 @@
             "h1d1",
             "h1c1"
           ],
-          "coachText": "White’s king had to move.\n\nNow put your queen on the eighth rank, where it controls c8.\n\nPlay Qh8.",
+          "coachText": "His king had to move. Now we put our queen on the eighth rank, where it controls c8.\n\nPlay Qh8.",
           "visuals": {
             "arrows": [
               {
@@ -5876,18 +5651,16 @@
               }
             ],
             "note": "Blue shows your queen covering c8, White’s promotion square."
-          },
-          "funnyCoachText": "White's king had to move out of check.\n\nNow we play Qh8, controlling c8 — the square White's pawn needs to promote.\n\nAND JUST LIKE THAT, THE RACE IS OVER. 😭\n\nWhite's pawn is standing one square from promotion.\n\nOur queen is literally guarding the finish line like a nightclub bouncer.\n\n'Sorry mate, you're not on the list.' 💀\n\nPlay Qh8."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Carlsen played h2 and won the game.\n\nBoth pawns needed two pushes, but your queen arrived with check, which gave you the extra tempo to stop White’s pawn.\n\nBefore you race, ask: who queens first, and does that promotion give check?",
+      "completionText": "Black played h2 and won the game.\n\nBoth pawns needed two pushes, but our queen arrived with check, which gave us the extra tempo to stop White's pawn. Before we race, we ask: who queens first, and does that promotion give check?",
       "sequenceId": "pawn-race-1",
       "sequenceIndex": 3,
       "sequenceCount": 6,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "BLACK WINS! 🔥👑\n\nBoth pawns needed two pushes, but ours promoted FIRST and gave CHECK.\n\nThat forced White to waste a move dealing with our queen.\n\nWe then played Qh8 and stopped their pawn from promoting.\n\n**The lesson? A promotion with check is worth GOLD in a pawn race.**\n\nBro got a queen AND an extra move to ruin White's dreams.\n\nGenerational efficiency. 🗿"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-race-4",
@@ -5913,7 +5686,7 @@
             "g6f6",
             "h3h2"
           ],
-          "coachText": "One thing changed: White’s king is on d6 instead of d5.\n\nThe pawns are exactly the same distance from promotion.\n\nPush and see what changes.\n\nPlay h2.",
+          "coachText": "One thing changed: his king is on d6 instead of d5. The pawns are exactly the same distance from promotion. Let's push and see what changes.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -5923,8 +5696,7 @@
               }
             ],
             "note": ""
-          },
-          "funnyCoachText": "Okay, we've got basically the SAME position.\n\nBut White's king has moved from d5 to d6.\n\nONE. SQUARE. DIFFERENCE.\n\nSurely that doesn't change anything?\n\nFamous last words. 💀\n\nBoth pawns still need the same number of pushes.\n\nLet's race again and see what happens.\n\nPlay h2."
+          }
         },
         {
           "ply": 2,
@@ -5949,7 +5721,7 @@
             "g6f6",
             "h2h1q"
           ],
-          "coachText": "Your queen still arrives first.\n\nPlay h1=Q.",
+          "coachText": "Our queen still arrives first.\n\nPlay h1=Q.",
           "visuals": {
             "arrows": [
               {
@@ -5959,8 +5731,7 @@
               }
             ],
             "note": "Your queen will not attack the king on d6."
-          },
-          "funnyCoachText": "White pushed to c7.\n\nWe promote first AGAIN!\n\nBut hold on...\n\nWHERE'S THE CHECK? 😭\n\nOur new queen on h1 doesn't check White's king on d6.\n\nWhich means White can immediately promote too.\n\nBro bought the premium queen package but forgot to include the check feature. 💀\n\nPlay h1=Q."
+          }
         },
         {
           "ply": 4,
@@ -5972,14 +5743,13 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nWith the king on d6, your promotion was not check, so White queened straight after you.\n\nSame pushes, one square different, different result. The promotion move itself decides the race.",
+      "completionText": "A draw.\n\nWith the king on d6, our promotion wasn't check, so White queened straight after us. Same pushes, one square different, different result: the promotion move itself decides the race.",
       "sequenceId": "pawn-race-1",
       "sequenceIndex": 4,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "IT'S A DRAW. 🤝\n\nOur pawn promoted first, just like last time.\n\nBut because White's king was on d6 instead of d5, our promotion DIDN'T GIVE CHECK.\n\nSo White promoted immediately afterwards.\n\nONE KING SQUARE changed the entire result.\n\nSame pawns. Same race. Completely different ending.\n\nBro lost his winning advantage because the enemy king moved ONE square.\n\nChess is actually so unserious sometimes. 💀"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-race-5",
@@ -6003,7 +5773,7 @@
             "d5e5",
             "d5d4"
           ],
-          "coachText": "Same position, but now White is to move. You are White.\n\nYour pawn needs two pushes, and so does Black’s, but you move first.\n\nPlay c7.",
+          "coachText": "Same position, but now it's our move, and we're White. Our pawn needs two pushes, and so does his, but we move first.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -6012,8 +5782,7 @@
                 "color": "green"
               }
             ]
-          },
-          "funnyCoachText": "NEW PLOT TWIST.\n\nSame position, but now we're playing WHITE and WE move first.\n\nBoth pawns need two pushes to promote.\n\nAnd we have the first move!\n\nSURELY THAT MEANS WE WIN? 🔥\n\nPush c7 and get one step closer to our new queen.\n\nBro's already celebrating at the starting line. 😭\n\nPlay c7."
+          }
         },
         {
           "ply": 2,
@@ -6036,7 +5805,7 @@
             "d5e5",
             "d5d4"
           ],
-          "coachText": "Your queen arrives first.\n\nPlay c8=Q.",
+          "coachText": "Our queen arrives first.\n\nPlay c8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -6051,8 +5820,7 @@
               }
             ],
             "note": "Red shows the check Black’s queen will give when it arrives on h1."
-          },
-          "funnyCoachText": "Black pushed to h2.\n\nBUT WE GET TO PROMOTE FIRST!\n\nc8=Q!\n\nWE'VE GOT A QUEEN. 👑🔥\n\nSurely we've won the race?\n\nWell... Black's pawn is still sitting on h2.\n\nAnd our king is about to receive a VERY unpleasant notification.\n\nChat, don't celebrate yet. 💀\n\nPlay c8=Q."
+          }
         },
         {
           "ply": 4,
@@ -6064,20 +5832,19 @@
         }
       ],
       "planCheckpoints": [],
-      "completionText": "A draw.\n\nYou queened first, but Black’s queen then arrives with check, so neither side gains the decisive tempo.",
+      "completionText": "A draw.\n\nWe queened first, but his queen then arrives with check, so neither side gains the decisive tempo.",
       "sequenceId": "pawn-race-1",
       "sequenceIndex": 5,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "IT'S ANOTHER DRAW. 😭\n\nWe promoted first, but Black followed with h1=Q+.\n\nWITH CHECK.\n\nBro really waited until we got our queen to interrupt the celebration. 💀\n\nNeither side gets the decisive tempo needed to win.\n\n**The lesson? Being FIRST to promote doesn't automatically mean you're winning.**\n\nYou have to calculate what happens AFTER promotion.\n\nOtherwise, you're just two people showing off expensive queens. 💀👑"
+      "verified": "tablebase"
     },
     {
       "id": "pawn-race-6",
       "name": "Pawn Race",
       "techniqueSummary": "Count a pawn race to the end: whose queen appears first, and does it come with check?",
-      "distinctnessNote": "Real game: Karpov–Kasparov, World Championship 1987. Black queens first, but b7 is the only move that holds.",
+      "distinctnessNote": "Real game. Black queens first, but b7 is the only move that holds.",
       "startFen": "8/8/1P6/8/3k4/8/p3K1P1/8 w - - 0 74",
       "sideToMove": "white",
       "expectedResult": "draw",
@@ -6092,7 +5859,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "A real game: Karpov against Kasparov, World Championship 1987. You are White.\n\nBlack’s a-pawn queens in one move, and your b-pawn needs two.\n\nBut Black’s promotion will not be check, so you get time to queen as well.\n\nEvery other move loses. Play b7.",
+          "coachText": "A real game, and we're White. His a-pawn queens in one move, and our b-pawn needs two. But his promotion won't be check, so we get time to queen as well. Every other move loses.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -6114,8 +5881,7 @@
               "text": "Black queens, and your b-pawn is still two moves away.\n\nThat race is lost. Push the b-pawn at once.",
               "reply": "a2a1q"
             }
-          },
-          "funnyCoachText": "ALRIGHT, FINAL PAWN RACE.\n\nAnd this one's looking ROUGH. 💀\n\nBlack's a-pawn needs just ONE move to promote.\n\nOur b-pawn needs TWO.\n\nBro started the race halfway to the finish line. 😭\n\nBUT here's the catch.\n\nBlack's promotion won't give check, so we can still promote on our next turn.\n\nPush b7. It's the ONLY move that saves the draw.\n\nWe're not winning this race. We're SURVIVING it.\n\nPlay b7."
+          }
         },
         {
           "ply": 2,
@@ -6135,7 +5901,7 @@
           "acceptedMoves": [
             "b7b8q"
           ],
-          "coachText": "Black queened first, but it was not check.\n\nPromote now.\n\nPlay b8=Q.",
+          "coachText": "He queened first, but it wasn't check, so we promote now.\n\nPlay b8=Q.",
           "visuals": {
             "arrows": [
               {
@@ -6145,19 +5911,17 @@
               }
             ],
             "note": "Green promotes your pawn."
-          },
-          "funnyCoachText": "BLACK JUST GOT A QUEEN. 🚨\n\nBUT WAIT.\n\nNO CHECK!\n\nWhich means our pawn can promote too!\n\nPlay b8=Q and join the royalty club.\n\nBro thought promoting first meant an automatic win.\n\nUnfortunately, the chess terms and conditions say otherwise. 💀\n\nPlay b8=Q."
+          }
         }
       ],
       "planCheckpoints": [],
-      "completionText": "Karpov played b7, and the game was drawn.\n\nBlack queened first, but its promotion was not check, so White’s queen arrived in time.\n\nQueening first is not enough: the promotion also has to gain a tempo.",
+      "completionText": "White played b7, and the game was drawn.\n\nHe queened first, but his promotion wasn't check, so White's queen arrived in time. Queening first isn't enough: the promotion also has to gain a tempo.",
       "sequenceId": "pawn-race-1",
       "sequenceIndex": 6,
       "sequenceCount": 6,
       "practiceEligible": true,
       "variants": [],
-      "verified": "tablebase",
-      "funnyCompletionText": "DRAW SECURED! 🤝🔥\n\nBlack promoted first, but their new queen didn't give check.\n\nThat gave us just enough time to promote too.\n\nAnd suddenly, what looked like a completely lost pawn race became a draw.\n\n**Remember: count the moves AND check whether promotion comes with check.**\n\nBecause in pawn races, being first isn't everything.\n\nIt's like finishing a race first and finding out you forgot to register. 💀\n\nGG. YOU SURVIVED THE PAWN OLYMPICS. 🏎️👑"
+      "verified": "tablebase"
     }
   ]
 }

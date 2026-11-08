@@ -154,7 +154,7 @@ export const queenBishopPawnScenes = [
         'Black’s king still has a square, so it is not stalemate.',
         'Play Kxc2.',
       ),
-      7: paragraphs('Play Qb2#.'),
+      7: paragraphs('And that's mate.\n\nPlay Qb2#.'),
     },
     visuals: {
       1: go('e4', 'b4'),

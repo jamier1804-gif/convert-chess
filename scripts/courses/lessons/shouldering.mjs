@@ -242,11 +242,11 @@ export const shoulderingScenes = [
     id: 'shoulder-5',
     practiceEligible: true,
     keyMoves: [1, 3, 5, 7, 9],
-    distinctnessNote: 'Real game: Westerinen–Smyslov, Szolnok 1975. Grabbing g3 lets Black’s king through; Ke3 blocks the route and the game ends in stalemate.',
+    distinctnessNote: 'Real game. Grabbing g3 lets Black’s king through; Ke3 blocks the route and the game ends in stalemate.',
     startFen: '8/8/8/4p3/8/2k3p1/4K1P1/8 w - - 10 63',
     moves: ['e2e3', 'c3c2', 'e3e2', 'e5e4', 'e2e1', 'c2d3', 'e1d1', 'e4e3', 'd1e1', 'e3e2'],
     coachText: {
-      1: paragraphs('A real game: Westerinen against Smyslov, Szolnok 1975. You are White, a pawn down.', 'Black’s king wants to walk in through d3 and escort the e-pawn.', 'Going after the g3 pawn is the shortest route to a target, but it lets Black’s king through.', 'Block its route instead. This is the only drawing move.', 'Play Ke3.'),
+      1: paragraphs('A real game. You are White, a pawn down.', 'Black’s king wants to walk in through d3 and escort the e-pawn.', 'Going after the g3 pawn is the shortest route to a target, but it lets Black’s king through.', 'Block its route instead. This is the only drawing move.', 'Play Ke3.'),
       3: paragraphs('Black’s king is trying to go round.', 'Stay in its way. This is the only drawing move.', 'Play Ke2.'),
       5: paragraphs('Black pushed the e-pawn.', 'Keep your king in its path. This is the only drawing move.', 'Play Ke1.'),
       7: paragraphs('Black’s king reached d3.', 'Keep blocking. This is the only drawing move.', 'Play Kd1.'),
@@ -264,7 +264,7 @@ export const shoulderingScenes = [
         e2f3: { text: paragraphs('You go after g3, but Black’s king walks in through d3.', 'The e-pawn then runs, and Black wins.'), reply: 'c3d3' },
       },
     },
-    completionText: paragraphs('Black pushed e2, and it is stalemate.', 'Your king has no safe square and your g-pawn is blocked.', 'Westerinen held the draw by blocking Black’s king, not by chasing a pawn.'),
+    completionText: paragraphs('Black pushed e2, and it is stalemate.', 'Your king has no safe square and your g-pawn is blocked.', 'You hold the draw by blocking Black’s king, not by chasing a pawn.'),
   },
   {
     id: 'shoulder-6',
@@ -290,7 +290,7 @@ export const shoulderingScenes = [
       5: { arrows: [{ from: 'h3', to: 'h2', color: 'green' }], note: 'Green advances your pawn.' },
       7: { arrows: [{ from: 'h2', to: 'h1', color: 'green' }], note: 'Green promotes your pawn.' },
     },
-    completionText: paragraphs('Both sides have a queen, and it is a draw.', 'Anand did not chase the f-pawn. He blocked White’s king and let his own pawn run.'),
+    completionText: paragraphs('Both sides have a queen, and it is a draw.', 'Do not chase the f-pawn. Block White’s king and let your own pawn run.'),
   },
 ].map((scene, index, all) => ({
   name: 'Shouldering the Enemy King',

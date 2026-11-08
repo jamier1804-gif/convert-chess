@@ -97,7 +97,45 @@ function sentences(text: string): string[] {
     .filter(Boolean);
 }
 
-/** Present all authored copy as one sentence per paragraph, followed by the
+
+const ONE_PARAGRAPH_WORDS = 32;
+const MAX_PARAGRAPH_WORDS = 34;
+const TARGET_PARAGRAPH_WORDS = 26;
+
+const wordCount = (text: string) => text.split(/\s+/).filter(Boolean).length;
+
+/** Group sentences into paragraphs of roughly TARGET_PARAGRAPH_WORDS words. */
+function groupSentences(text: string): string[] {
+  const groups: string[] = [];
+  let current: string[] = [];
+  let words = 0;
+  for (const sentence of sentences(text)) {
+    const n = wordCount(sentence);
+    if (current.length && words + n > TARGET_PARAGRAPH_WORDS) {
+      groups.push(current.join(' '));
+      current = [];
+      words = 0;
+    }
+    current.push(sentence);
+    words += n;
+  }
+  if (current.length) groups.push(current.join(' '));
+  return groups;
+}
+
+/** A short message is one paragraph. A longer one keeps its authored
+ * paragraphs, and any paragraph that is itself too long is split at sentence
+ * boundaries. */
+function shapeExplanation(body: string): string {
+  const authored = body.split(/\n\s*\n+/).map((paragraph) => paragraph.trim()).filter(Boolean);
+  if (wordCount(body) <= ONE_PARAGRAPH_WORDS) return authored.join(' ');
+  return authored
+    .flatMap((paragraph) => (wordCount(paragraph) > MAX_PARAGRAPH_WORDS ? groupSentences(paragraph) : [paragraph]))
+    .join('\n\n');
+}
+
+/** Present the authored copy as one paragraph (short) or a few short
+ * paragraphs (long), followed by the
  * verified move instruction when the lesson has not supplied its own action. */
 export function displayCoachText(
   text: string,
@@ -112,9 +150,11 @@ export function displayCoachText(
 
   if (parts.length === 0) return options.includeMovePrompt === false ? '' : `Play ${moveSan}.`;
 
-  // Keep all authored explanation copy visible, with one sentence per
-  // paragraph so each idea is easy to scan in the lesson panel.
-  const explanation = parts.join('\n\n');
+  // The coach talks in one bubble, like a person. A short message runs
+  // together as a single paragraph; a longer one is broken into short
+  // paragraphs so it never reads as a wall of text. The move instruction is
+  // pinned beneath either way.
+  const explanation = shapeExplanation(plainCoachText(body));
 
   if (options.includeMovePrompt === false) return explanation;
 

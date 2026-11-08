@@ -5,7 +5,7 @@
   import Footer from '$lib/components/Footer.svelte';
   import ProfileCropModal from '$lib/components/ProfileCropModal.svelte';
   import EloProgressSection from '$lib/components/journey/EloProgressSection.svelte';
-  import { memberSince, pieceSet, boardTheme, coachTone, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
+  import { memberSince, pieceSet, boardTheme, userName, avatarPiece, customAvatarUrl, leaderboardOptIn } from '$lib/stores/progress';
   import { authLoading, currentUser, showSignInModal } from '$lib/stores/auth';
   import { onMount } from 'svelte';
   import { validateProfileName } from '$lib/profile/namePolicy';
@@ -309,19 +309,6 @@
             </div>
           {/if}
           <div class="appearance-inline">
-          <div class="settings-row">
-            <div class="settings-label">Lesson coaching</div>
-            <div class="piece-toggle coach-tone-toggle" role="group" aria-label="Lesson coaching style">
-              <button type="button" class="piece-btn" class:active={$coachTone === 'classic'} aria-pressed={$coachTone === 'classic'} on:click={() => coachTone.set('classic')}>
-                <img class="tone-icon" src="/emoji/1f9e0.png" alt="" />
-                <span>Classic</span>
-              </button>
-              <button type="button" class="piece-btn" class:active={$coachTone === 'funny'} aria-pressed={$coachTone === 'funny'} on:click={() => coachTone.set('funny')}>
-                <img class="tone-icon" src="/emoji/1f480.png" alt="" />
-                <span>Funny</span>
-              </button>
-            </div>
-          </div>
           <div class="settings-row">
             <div class="settings-label">Piece Style</div>
             <div class="piece-toggle">
@@ -679,7 +666,6 @@
   .preferences { margin-top:0;border:1px solid #292b26;border-radius:13px;background:rgba(7,8,7,.28);overflow:hidden; }
   .pref-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 14px}.pref-head>span:first-child{display:flex;min-width:0;flex-direction:column;gap:3px}.pref-head strong{color:#dedfd9;font-size:.82rem}.pref-head small{color:#777a73;font-size:.7rem}
   .preferences-body{padding:0 14px 14px}
-  .tone-icon{width:21px;height:21px;object-fit:contain;flex:none}
   .privacy-setting { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding:14px 0; margin-bottom:14px; border-bottom: 1px solid #25241f; }
   .privacy-setting strong { display: block; color: #e3e0d8; font-size: 0.82rem; margin-bottom: 5px; }
   .privacy-setting p { margin: 0; color: #77746d; font-size: 0.72rem; line-height: 1.5; max-width: 470px; }
