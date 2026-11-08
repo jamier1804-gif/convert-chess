@@ -13,7 +13,7 @@
   import { chooseAttackerMove } from '$lib/engine/holdAttack';
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
-  import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
@@ -96,9 +96,6 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
-  const ROUND_ADVANCE_MS = 0;
-  let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
-
   // Everything a round needs.
   interface RoundSpec {
     id: string | null;
@@ -270,7 +267,6 @@
   });
 
   onDestroy(() => {
-    clearRoundAdvance();
     if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun();
     engine.destroy();
   });
@@ -835,21 +831,9 @@
 
     phase = 'round-end';
     engine.lockBoard();
-    scheduleNextRound();
-  }
-
-  function clearRoundAdvance() {
-    if (roundAdvanceTimer) clearTimeout(roundAdvanceTimer);
-    roundAdvanceTimer = undefined;
-  }
-
-  function scheduleNextRound() {
-    clearRoundAdvance();
-    roundAdvanceTimer = setTimeout(nextRound, ROUND_ADVANCE_MS);
   }
 
   function nextRound() {
-    clearRoundAdvance();
     if (courseRunId) {
       if (!coursePractice || remainingCount(coursePractice) === 0) { finishCourseSet(); return; }
       roundIdx += 1;
@@ -887,7 +871,6 @@
   function openRoundReview(index: number) {
     const saved = reviewRounds[index];
     if (!saved) return;
-    clearRoundAdvance();
     roundHistory = saved.history.map((move) => ({ ...move }));
     roundHistoryFens = [...saved.fens];
     roundOutcome = saved.outcome;
@@ -1061,7 +1044,7 @@
           It looks lost, but it's a draw. Hold it against Maia, a human-like AI.
         </p>
         {#if !loadFailed && !(autoStartTried && !startingRun)}
-          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>{$coachTone === 'funny' ? 'Finding a half-point to protect…' : 'Setting up the board…'}</p>
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
@@ -1073,15 +1056,15 @@
             <div class="ci-clock-time">{movesToGo}</div>
             <div class="ci-clock-label">{movesToGo === 1 ? 'move' : 'moves'} to survive</div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : maiaThinking($coachTone, 'pressing')}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? 'The attacking side moves first…' : maiaThinking('pressing')}</div>
             {/if}
           </div>
         {:else if phase === 'round-end' && roundReady}
           <div class="ci-outcome" class:good={roundOutcome !== 'cracked'} class:bad={roundOutcome === 'cracked'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
-            <p class="ci-slip"><EmojiText text={maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
+          {#if maiaLine(roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
+            <p class="ci-slip"><EmojiText text={maiaLine(roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
           {/if}
           {#if roundOutcome === 'cracked'}
             <p class="ci-slip">

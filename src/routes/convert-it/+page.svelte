@@ -13,7 +13,7 @@
   import { getTablebaseAll } from '$lib/engine/tablebase';
   import { softDefenceUcis } from '$lib/endgame/softDefence';
   import { playMoveSound, playVerdictSound, unlockAudio } from '$lib/sound';
-  import { boardTheme, pieceSet, addRatingGain, coachTone } from '$lib/stores/progress';
+  import { boardTheme, pieceSet, addRatingGain } from '$lib/stores/progress';
   import { maiaLine, maiaThinking, reactionSeed } from '$lib/voice';
   import { recordModeScore } from '$lib/skill/history';
   import { markArcadeRunPlayed, requestArcadeRun } from '$lib/arcadeSession';
@@ -142,9 +142,6 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
-  const ROUND_ADVANCE_MS = 0;
-  let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
-
 
   // Everything a round needs.
   interface RoundSpec {
@@ -416,7 +413,6 @@
 
   onDestroy(() => {
     clearLiveTimer();
-    clearRoundAdvance();
     stopConfetti();
     if ((phase === 'playing' || phase === 'round-end') && roundResults.length > 0) finalizeRun(false);
     engine.destroy();
@@ -1157,7 +1153,6 @@
       isFailed = outcome !== 'converted';
       phase = 'round-end';
       engine.lockBoard();
-      scheduleNextRound();
       return;
     }
 
@@ -1217,17 +1212,6 @@
 
     phase = 'round-end';
     engine.lockBoard();
-    scheduleNextRound();
-  }
-
-  function clearRoundAdvance() {
-    if (roundAdvanceTimer) clearTimeout(roundAdvanceTimer);
-    roundAdvanceTimer = undefined;
-  }
-
-  function scheduleNextRound() {
-    clearRoundAdvance();
-    roundAdvanceTimer = setTimeout(nextRound, ROUND_ADVANCE_MS);
   }
 
   function retryFromSlip() {
@@ -1261,7 +1245,6 @@
   }
 
   function nextRound() {
-    clearRoundAdvance();
     if (courseRunId) {
       if (!coursePractice || remainingCount(coursePractice) === 0) { finishCourseSet(); return; }
       roundIdx += 1;
@@ -1294,7 +1277,6 @@
   function openRoundReview(index: number) {
     const saved = reviewRounds[index];
     if (!saved) return;
-    clearRoundAdvance();
     roundHistory = saved.history.map((move) => ({ ...move }));
     roundHistoryFens = [...saved.fens];
     roundPlayerColor = saved.playerColor;
@@ -1502,7 +1484,7 @@
           out. The number by the board is your advantage in pawns.
         </p>
         {#if !loadFailed && !(autoStartTried && !startingRun)}
-          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>{$coachTone === 'funny' ? 'Preparing your winning position… no pressure.' : 'Setting up the board…'}</p>
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
         {/if}
 
       {:else if phase === 'playing' || phase === 'round-end'}
@@ -1519,7 +1501,7 @@
               </div>
             </div>
             {#if boardLocked}
-              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking($coachTone, 'defending')}</div>
+              <div class="ci-thinking">{awaitingOpeningMove ? `${roundPlayerColor === 'white' ? 'Black' : 'White'} moves first…` : maiaThinking('defending')}</div>
             {:else if !hintUsedThisRound}
               <button type="button" class="ci-hint" on:click={useHint} disabled={hintPending}>Hint</button>
             {/if}
@@ -1528,8 +1510,8 @@
           <div class="ci-outcome" class:good={roundOutcome === 'converted'} class:bad={roundOutcome !== 'converted'}>
             {outcomeLabel(roundOutcome!)}
           </div>
-          {#if maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
-            <p class="ci-slip"><EmojiText text={maiaLine($coachTone, roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
+          {#if maiaLine(roundOutcome!, reactionSeed(roundContentId ?? roundIdx))}
+            <p class="ci-slip"><EmojiText text={maiaLine(roundOutcome!, reactionSeed(roundContentId ?? roundIdx))} /></p>
           {:else if roundOutcome !== 'converted' && kindMissLine(roundOutcome!)}
             <p class="ci-slip">{kindMissLine(roundOutcome!)}</p>
           {/if}

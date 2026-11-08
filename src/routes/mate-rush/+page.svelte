@@ -9,7 +9,7 @@
   import { chooseHumanMove, requestHumanProbabilities } from '$lib/engine/humanMove';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
   import { Chess } from 'chess.js';
-  import { boardTheme, pieceSet, coachTone } from '$lib/stores/progress';
+  import { boardTheme, pieceSet } from '$lib/stores/progress';
   import { mateRushLine, reactionSeed } from '$lib/voice';
   import { evalPosition, type PositionEvalResult } from '$lib/engine/convertDefense';
   import { recordModeScore } from '$lib/skill/history';
@@ -61,9 +61,6 @@
 
   type Phase = 'lobby' | 'playing' | 'round-end' | 'results' | 'review';
   let phase: Phase = 'lobby';
-  const ROUND_ADVANCE_MS = 0;
-  let roundAdvanceTimer: ReturnType<typeof setTimeout> | undefined;
-
   interface RoundResult {
     type: EndgameType;
     defenderPiece: DefenderPiece | null;
@@ -147,7 +144,6 @@
 
   onDestroy(() => {
     clearInterval(liveTimer);
-    clearRoundAdvance();
     // Leaving mid-run (nav away, browser back, tab close) shouldn't lose
     // whatever rounds were already completed — bank them now. Guarded so a
     // run that already finished normally (phase is 'results') never
@@ -547,21 +543,9 @@
     if (score > 0) popScore(`+${score}`, { color: mrGame.accent, big: score >= 90 });
 
     phase = 'round-end';
-    scheduleNextRound();
-  }
-
-  function clearRoundAdvance() {
-    if (roundAdvanceTimer) clearTimeout(roundAdvanceTimer);
-    roundAdvanceTimer = undefined;
-  }
-
-  function scheduleNextRound() {
-    clearRoundAdvance();
-    roundAdvanceTimer = setTimeout(nextRound, ROUND_ADVANCE_MS);
   }
 
   function nextRound() {
-    clearRoundAdvance();
     if (roundIdx + 1 >= ROUNDS) { endRun(); return; }
     roundIdx += 1;
     phase = 'playing';
@@ -954,7 +938,7 @@
           levels give it a piece to defend with.
         </p>
         {#if !(autoStartTried && !startingRun)}
-          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>{$coachTone === 'funny' ? 'The king is checking his escape routes…' : 'Setting up the board…'}</p>
+          <p class="board-loading" role="status"><span class="board-loading-dot" aria-hidden="true"></span>Setting up the board…</p>
         {/if}
         {#if bestScore > 0}
           <div class="mr-best-row">Best run <strong>{bestScore}</strong></div>
@@ -977,7 +961,7 @@
         <div class="mr-outcome" class:good={roundOutcome === 'mated'} class:bad={roundOutcome !== 'mated'}>
           {outcomeLabel(roundOutcome!)}
         </div>
-        {#if mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))}<p class="mr-quip"><EmojiText text={mateRushLine($coachTone, roundOutcome!, reactionSeed(roundContentId || roundIdx))} /></p>{/if}
+        {#if mateRushLine(roundOutcome!, reactionSeed(roundContentId || roundIdx))}<p class="mr-quip"><EmojiText text={mateRushLine(roundOutcome!, reactionSeed(roundContentId || roundIdx))} /></p>{/if}
         {#if roundOutcome === 'mated'}<div class="mr-round-score">+{lastRoundScore} <span>pts</span></div>{/if}
         <div class="mr-spacer"></div>
         <button class="mr-primary" on:click={nextRound}>
