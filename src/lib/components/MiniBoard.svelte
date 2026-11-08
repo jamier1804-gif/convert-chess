@@ -14,6 +14,7 @@
   export let fen: string;
   export let orientation: 'white' | 'black' = 'white';
   export let size: number = 80;
+  export let highlights: string[] = [];
 
   const THEME_COLORS: Record<BoardTheme, { light: string; dark: string }> = {
     green: { light: '#eeeed2', dark: '#b6eb88' },
@@ -30,7 +31,7 @@
     p: 'bP', n: 'bN', b: 'bB', r: 'bR', q: 'bQ', k: 'bK',
   };
 
-  interface Cell { piece: string | null; light: boolean; }
+  interface Cell { piece: string | null; light: boolean; square: string; }
 
   // Parse FEN once per fen change. We render 64 cells in display order, where
   // index 0 is the top-left from the chosen orientation's POV.
@@ -63,7 +64,7 @@
         // We need file/rank in absolute terms (rank 0 = top in our `r`, so rank index = 7 - r).
         const rankIdx = 7 - r;
         const light = (rankIdx + f) % 2 === 1;
-        out.push({ piece, light });
+        out.push({ piece, light, square: `${'abcdefgh'[f]}${8 - r}` });
       }
     }
     return out;
@@ -75,7 +76,7 @@
   style="width: {size}px; height: {size}px; background: {colors.dark};"
 >
   {#each cells as cell, i (i)}
-    <div class="sq" style="background: {cell.light ? colors.light : colors.dark};">
+    <div class="sq" class:highlighted={highlights.includes(cell.square)} style="background: {cell.light ? colors.light : colors.dark};">
       {#if cell.piece}
         <img
           class="pc"
@@ -101,6 +102,7 @@
   .sq {
     position: relative;
   }
+  .sq.highlighted::before { content: ''; position: absolute; inset: 0; background: rgba(255, 222, 76, .58); }
   .pc {
     position: absolute;
     inset: 0;

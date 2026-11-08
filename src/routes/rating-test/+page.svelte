@@ -190,7 +190,7 @@
 
 <svelte:head>
   <title>Find your {levelName} — ConvertChess</title>
-  <meta name="description" content="How strong is your chess? Ten quick rounds that adapt to you. Find your {levelName} in about 3 minutes, free." />
+  <meta name="description" content="Try ten adaptive chess positions focused on endgames and tactics. Find a starting point for your practice." />
 </svelte:head>
 
 <!-- The test itself is full-screen. Everything around it (the intro, the
@@ -227,9 +227,9 @@
             <div class="loading-status"><span class="spinner" aria-hidden="true"></span>Preparing your starting position…</div>
           </div>
         {:else if phase === 'intro' || phase === 'starting'}
-          <div class="test-intro-header"><div><span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} /> FIND YOUR LEVEL</span><h1 bind:this={heading} tabindex="-1">How strong is your chess?</h1><p class="intro-copy">Play a few positions and find out where to focus your practice.</p></div><div class="test-intro-board" aria-hidden="true"><MiniBoard fen="8/8/8/5k2/8/3P4/3K4/8 w - - 0 1" size={112} /></div></div>
+          <div class="test-intro-header"><div><span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} /> FIND YOUR LEVEL</span><h1 bind:this={heading} tabindex="-1">Find your starting point.</h1><p class="intro-copy">Play a few positions and find out where to focus your practice.</p></div><div class="test-intro-board" aria-hidden="true"><MiniBoard fen="8/8/8/5k2/8/3P4/3K4/8 w - - 0 1" size={112} /></div></div>
           <div class="test-details"><span><b>{RATING_TEST_SIZE}</b> adaptive rounds</span><span><b>~3 min</b> to complete</span><span><b>Free</b> · no sign-up</span></div>
-          <p class="test-explainer">You'll get puzzles, safe-or-blunder calls and short play-outs tailored to your answers. It mixes endgame positions with a couple of tactics puzzles, and gives one level for your chess.</p>
+          <p class="test-explainer">You'll get puzzles, safe-or-blunder calls and short play-outs tailored to your answers. The current test focuses on endgames, with some tactics. Your result is an experimental starting point, not an overall chess rating; openings and strategy aren't tested yet.</p>
           {#if error}<p class="error" role="alert">{error}</p>{/if}
           <button class="primary" on:click={start} disabled={phase === 'starting'}>{phase === 'starting' ? 'Dealing the first position…' : 'Start the test →'}</button>
         {:else if phase === 'unavailable'}
@@ -238,7 +238,7 @@
           <button class="primary" on:click={() => location.reload()}>Try again</button>
           <a class="secondary link" href="/">Back to the journey</a>
         {:else if phase === 'summary'}
-          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />{rating !== null && rating < 1000 ? 'Your starting Elo' : 'Your level'}</span>
+          <span class="eyebrow"><Icon name="bolt" size={14} tone="inherit" glow={false} />Experimental endgame &amp; tactics level</span>
           <h1 bind:this={heading} tabindex="-1" class="rating">{rating !== null ? ratingLabel(rating) : 'Test complete'}</h1>
           <p>{summary.solved} of {summary.total} solved</p>
           {#if strength}<p class="result-line strength">Strength: <strong>{strength.name}</strong></p>{/if}

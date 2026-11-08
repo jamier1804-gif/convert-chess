@@ -103,6 +103,7 @@
   <section aria-labelledby="level-h">
     <h2 class="ui-h2" id="level-h">Your level over time</h2>
     <div class="chart-card ui-card">
+      <p class="empty">An experimental estimate based mainly on endgames and some tactics, not an overall chess rating.</p>
       {#if history.length}
         <div class="level-head">
           <div><strong class="big">{level ? ratingLabel(level) : '—'}</strong><small>your level</small></div>

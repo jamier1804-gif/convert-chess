@@ -92,7 +92,7 @@
       </div>
       {#if boardFen && lesson.board}
         <figure class="board ui-card">
-          <MiniBoard fen={boardFen} size={300} />
+          <MiniBoard fen={boardFen} size={300} highlights={lesson.board.highlights ?? []} />
           <figcaption>{lesson.board.caption}</figcaption>
         </figure>
       {/if}
@@ -139,6 +139,7 @@
   .again:hover { color: var(--text); }
   .learn-wrap.with-board { display: grid; grid-template-columns: minmax(0, 560px) auto; gap: 24px; align-items: start; }
   .board { margin: 0; display: grid; gap: 12px; padding: 18px; justify-items: center; }
+  .board :global(.mini-board) { max-width: 100%; height: auto !important; aspect-ratio: 1; }
   .board figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; max-width: 300px; text-align: center; }
-  @media (max-width: 960px) { .learn-wrap.with-board { grid-template-columns: 1fr; } .board { justify-self: start; } }
+  @media (max-width: 960px) { .learn-wrap.with-board { grid-template-columns: minmax(0, 1fr); } .board { justify-self: start; max-width: 100%; } }
 </style>

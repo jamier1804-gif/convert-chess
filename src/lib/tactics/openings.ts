@@ -16,7 +16,7 @@ const RAW: RawCourse[] = [
         summary: 'Pawns and pieces aimed at d4, e4, d5 and e5 give you room.',
         learn: [
           'The four central squares are d4, e4, d5 and e5.',
-          'A pawn or piece that controls them also controls more of the board, so your other pieces have more room.',
+          'Controlling central squares can give your pieces room and restrict your opponent.',
           'That is why most openings begin with 1.e4 or 1.d4.',
           'You do not have to stand in the centre. You can also attack it from the side.',
         ],
@@ -24,7 +24,7 @@ const RAW: RawCourse[] = [
       },
       {
         id: 'develop', title: 'Develop your pieces', pool: null, ask: '',
-        summary: 'Bring a new piece into the game with every move.',
+        summary: 'Bring your pieces into the game early.',
         learn: [
           'Development means moving your knights and bishops off their starting squares so they can do something.',
           'Try to bring a new piece into the game with almost every move.',
@@ -40,7 +40,7 @@ const RAW: RawCourse[] = [
           'Castling does two jobs at once. It tucks your king away and brings a rook into the game.',
           'A king left in the middle can be attacked as the position opens.',
           'Aim to castle within your first ten moves, usually on the kingside.',
-          'Castle once your knights and bishops are out, so you do not lose a move.',
+          'Clear the pieces between king and rook, and check that castling is legal and safe.',
         ],
         board: { line: 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 O-O d6', caption: 'White has castled: the king is safe and the rook is ready.' },
       },

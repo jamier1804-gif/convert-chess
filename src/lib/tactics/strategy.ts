@@ -17,11 +17,11 @@ const RAW: RawCourse[] = [
         summary: 'A pawn with no friends beside it.',
         learn: [
           'An isolated pawn has no friendly pawns on the files beside it.',
-          'No pawn can ever protect it, so a piece has to, and that ties the piece down.',
-          'The square in front of it is a good place for the other side\'s pieces.',
+          'No friendly pawn on an adjacent file can protect it, so it may need support from a piece.',
+          'The square in front can become a useful blockading square for an enemy piece.',
           'Isolated pawns are not always bad. They give space and open lines for an attack.',
         ],
-        board: { fen: '4k3/pp3ppp/8/8/3P4/8/PP3PPP/4K3 w - - 0 1', caption: 'White\'s pawn on d4 is isolated: there are no White pawns on the c- or e-file.' },
+        board: { fen: '4k3/pp3ppp/8/8/3P4/8/PP3PPP/4K3 w - - 0 1', caption: 'White\'s pawn on d4 is isolated: there are no White pawns on the c- or e-file.', highlights: ['d4'] },
       },
       {
         id: 'doubled-pawns', title: 'Doubled pawns', pool: null, spot: 'spot-doubled', ask: 'Click the square.',
@@ -32,18 +32,18 @@ const RAW: RawCourse[] = [
           'They often come from a capture, such as a bishop taking a knight and a pawn recapturing.',
           'They are not always a flaw. The half-open file beside them can help your rooks.',
         ],
-        board: { fen: '4k3/pppp1ppp/8/8/8/2P5/PPP2PPP/4K3 w - - 0 1', caption: 'White\'s pawns on c2 and c3 are doubled.' },
+        board: { fen: '4k3/pppp1ppp/8/8/8/2P5/PPP2PPP/4K3 w - - 0 1', caption: 'White\'s pawns on c2 and c3 are doubled.', highlights: ['c2', 'c3'] },
       },
       {
         id: 'passed-pawns', title: 'Passed pawns', pool: null, spot: 'spot-passed', ask: 'Click the square.',
         summary: 'A pawn with a clear road to promotion.',
         learn: [
           'A passed pawn has no enemy pawns in front of it on its own file or the files beside it.',
-          'Only a piece can stop it, so the other side has to keep watching it.',
-          'A passed pawn is strongest in the endgame, where there are fewer pieces to stop it.',
+          'An enemy piece can block or capture it, so it still needs support.',
+          'Passed pawns are often especially dangerous in the endgame, where fewer pieces can stop them.',
           'Push it when it is safe, and support it with your king or pieces.',
         ],
-        board: { fen: '4k3/2pppppp/8/P7/8/8/2PPPPPP/4K3 w - - 0 1', caption: 'White\'s pawn on a5 is passed: there is no Black pawn on the a- or b-file.' },
+        board: { fen: '4k3/2pppppp/8/P7/8/8/2PPPPPP/4K3 w - - 0 1', caption: 'White\'s pawn on a5 is passed: there is no Black pawn on the a- or b-file.', highlights: ['a5'] },
       },
       {
         id: 'backward-pawns', title: 'Backward pawns', pool: null, spot: 'spot-backward', ask: 'Click the square.',
@@ -53,7 +53,7 @@ const RAW: RawCourse[] = [
           'It is a target. The other side can pile up on it, especially on a half-open file.',
           'The square in front of it is often a good place for an enemy piece.',
         ],
-        board: { fen: '4k3/ppp2ppp/8/4p3/2P1P3/3P4/PP3PPP/4K3 w - - 0 1', caption: 'White\'s pawn on d3 is backward: its neighbours have moved ahead, and Black\'s pawn on e5 covers d4.' },
+        board: { fen: '4k3/ppp2ppp/8/4p3/2P1P3/3P4/PP3PPP/4K3 w - - 0 1', caption: 'White\'s pawn on d3 is backward: its neighbours have moved ahead, and Black\'s pawn on e5 covers d4.', highlights: ['d3', 'd4'] },
       },
     ],
   },
@@ -71,7 +71,7 @@ const RAW: RawCourse[] = [
           'Knights suit outposts well, because they are strongest close to the action.',
           'Look for squares on your fourth to sixth ranks that your pawns support and the enemy\'s pawns can never attack.',
         ],
-        board: { fen: '4k3/pp3ppp/3p4/8/2P5/5N2/PP3PPP/4K3 w - - 0 1', caption: 'd5 is an outpost for White: the c4 pawn supports it, and no Black pawn can attack it.' },
+        board: { fen: '4k3/pp3ppp/3p4/8/2P5/5N2/PP3PPP/4K3 w - - 0 1', caption: 'd5 is an outpost for White: the c4 pawn supports it, and no Black pawn can attack it.', highlights: ['d5'] },
       },
       {
         id: 'open-files', title: 'Open files', pool: null, spot: 'spot-open-file', ask: 'Click the file.',
@@ -79,7 +79,7 @@ const RAW: RawCourse[] = [
         learn: [
           'An open file is a file with no pawns of either colour on it.',
           'Rooks need open lines to work, so an open file is a road for them.',
-          'A rook on an open file can reach the other side\'s back rank or their pawns.',
+          'A rook on an open file can sometimes reach the other side\'s back rank or attack pawns.',
           'Fight for the file by putting a rook on it, and double your rooks if you can.',
         ],
         board: { fen: '3rk3/ppp1pppp/8/8/8/8/PPP1PPPP/3RK3 w - - 0 1', caption: 'The d-file is open, and both rooks want it.' },
@@ -117,7 +117,7 @@ const RAW: RawCourse[] = [
         summary: 'A quiet move that gives a rook a file with no pawns.',
         learn: [
           'In these positions the best move is quiet: no capture and no check.',
-          'It puts a rook on a file with no pawns on it, where nothing can block it.',
+          'It puts a rook on a file with no pawns on it, although pieces can still block the line.',
           'Before you move, look for files that have been cleared of pawns.',
         ],
         ask: 'Find the move that puts a rook on an open file.',
@@ -146,7 +146,7 @@ const RAW: RawCourse[] = [
         learn: [
           'Before you choose a plan, ask four questions about the position.',
           'Who has more material? Whose king is safer? Whose pieces are more active? Where are the pawn weaknesses?',
-          'The answers tell you whether to attack, to defend, or to improve your position.',
+          'Use the answers to look for candidate plans. Check concrete threats and tactics before deciding.',
           'Ask them again after every few moves, because the answers change.',
         ],
       },
@@ -163,7 +163,7 @@ const RAW: RawCourse[] = [
         id: 'attack-the-weakness', title: 'Attack the weakness', pool: null, ask: '',
         summary: 'A weakness only matters if you pressure it.',
         learn: [
-          'A weakness only matters if you attack it.',
+          'A weakness matters most when your pieces can reach it and apply pressure.',
           'Put your pieces on an isolated or backward pawn, or on a weak square.',
           'Make your opponent defend, then look for a second weakness to stretch them.',
         ],

@@ -29,7 +29,7 @@ export interface TacticsLesson {
   /** "Spot it" questions instead of puzzles: a pool in static/pools/strategy, where the learner clicks a square. */
   spot?: string;
   /** A position to show beside the explanation, and what to notice: moves from the start in SAN, or a FEN. */
-  board?: { line?: string; fen?: string; caption: string };
+  board?: { line?: string; fen?: string; caption: string; highlights?: string[] };
   /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller; SPOT_PER_LESSON questions for a spot lesson. A read-only lesson counts as 1. */
   count: number;
 }
@@ -77,7 +77,7 @@ const RAW: RawCourse[] = [
         summary: 'The knight forks best, because nothing can block it.',
         learn: [
           'A fork is one move that attacks two things at once.',
-          'Your opponent can only fix one problem, so you win the other.',
+          'A good fork creates threats that are hard to answer at the same time.',
           'The knight is the best forking piece, because it jumps over everything.',
           'It also attacks in a pattern that no other piece uses, so players often miss it.',
           'Before every move, ask where your knight can land to attack two pieces.',
@@ -86,11 +86,11 @@ const RAW: RawCourse[] = [
       },
       {
         id: 'pawn-forks', title: 'Pawn forks', pool: 'fork-pawn',
-        summary: 'A pawn push that attacks two pieces wins one of them.',
+        summary: 'A pawn move can attack two pieces at once.',
         learn: [
           'A pawn attacks the two squares diagonally in front of it.',
           'If enemy pieces stand on both squares, one pawn move attacks them both.',
-          'Pieces are worth far more than a pawn, so this wins material.',
+          'A well-timed fork can win material, but check whether the pawn can be captured.',
           'Check the squares diagonally ahead of every pawn you have.',
         ],
         ask: 'Find the pawn move that forks.',
@@ -129,7 +129,7 @@ const RAW: RawCourse[] = [
         summary: 'A piece pinned to its king cannot legally move.',
         learn: [
           'A pin attacks a piece that cannot move without exposing something more valuable behind it.',
-          'When that something is the king, the pinned piece is not allowed to move at all.',
+          'When that piece shields its king, it cannot legally move off the line of attack.',
           'That makes it a sitting target, and you can attack it again and again.',
           'Only bishops, rooks and queens can pin, because they attack along lines.',
           'Look for a line that runs from your piece, through an enemy piece, to their king.',
@@ -138,10 +138,10 @@ const RAW: RawCourse[] = [
       },
       {
         id: 'pin-to-piece', title: 'Pinning to a bigger piece', pool: 'pin-valuable',
-        summary: 'Move it and you lose the queen or rook behind it.',
+        summary: 'Moving may expose the queen or rook behind it.',
         learn: [
           'A pin does not need the king. Any piece can be pinned to something worth more.',
-          'The pinned piece can move, but the piece behind it is lost if it does.',
+          'The pinned piece can legally move, but doing so may leave the piece behind it under attack.',
           'So it is half stuck, and often cannot defend or escape.',
           'Look for a line through an enemy knight or bishop to their queen or rook.',
         ],
@@ -171,8 +171,8 @@ const RAW: RawCourse[] = [
         learn: [
           'A discovered attack is when one piece moves and uncovers an attack from a piece behind it.',
           'When the uncovered attack is on the king, it is a discovered check.',
-          'The king has to answer the check, so the piece that moved gets a free move.',
-          'Often that free move wins something.',
+          'The opponent has to answer the check, which can make a second threat harder to stop.',
+          'Sometimes the moving piece can create that second threat.',
           'Look for your bishop, rook or queen hiding behind one of your own pieces.',
         ],
         ask: 'Find the move that uncovers a check.',
@@ -249,9 +249,9 @@ const RAW: RawCourse[] = [
         id: 'take-the-defender', title: 'Take the defender', pool: 'remove-defender',
         summary: 'Capture the guard, and the piece it protected is next.',
         learn: [
-          'A defended piece cannot be taken for free.',
+          'A defender may prevent you from taking a piece without losing material.',
           'So take away the defender first.',
-          'Once the guard is gone, the piece it protected has no support.',
+          'Check whether the target has other defenders before taking it.',
           'Look for a piece that is doing an important job, and capture it.',
         ],
         ask: 'Find the move that removes the defender.',
