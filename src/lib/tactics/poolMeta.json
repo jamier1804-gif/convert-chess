@@ -1,0 +1,78 @@
+{
+  "back-rank-1": {
+    "size": 34,
+    "fen": "r3k2r/pp1qpp1p/6p1/3P4/1b1QP3/8/P4PPP/2R2KNR b kq - 0 15"
+  },
+  "back-rank-2": {
+    "size": 42,
+    "fen": "2bR2k1/pr3ppp/5n2/5P2/6Pq/2N1rN1P/PPP5/2K1R3 b - - 1 23"
+  },
+  "back-rank-3": {
+    "size": 42,
+    "fen": "8/p4p2/1p3k2/5P2/8/2R5/PP3r1r/K4R2 w - - 3 34"
+  },
+  "discovered-attack": {
+    "size": 42,
+    "fen": "4r1k1/1bpq1ppp/p2p3B/1p1P4/4N1Q1/8/PbP2PPP/4R1K1 b - - 1 19"
+  },
+  "discovered-check": {
+    "size": 39,
+    "fen": "r1bq1bkr/ppp3pp/2n5/3P4/5pP1/1QPP1N1P/PP3P2/RN3K1R b - - 0 12"
+  },
+  "double-check": {
+    "size": 39,
+    "fen": "5Qnr/2pq1kp1/pp5p/8/P2pPB2/7P/1PP3P1/RN3RK1 b - - 0 17"
+  },
+  "fork-bishop-rook": {
+    "size": 42,
+    "fen": "r1bq4/1p1kbp2/p1p1p2Q/3pP3/4P3/2N5/PPP2P2/R3KB2 w Q - 0 19"
+  },
+  "fork-knight": {
+    "size": 42,
+    "fen": "r1bq1rk1/ppp2p2/2np4/3np1B1/2B1P3/P2P4/1PP2bPP/R2Q1K1R w - - 0 13"
+  },
+  "fork-pawn": {
+    "size": 39,
+    "fen": "8/3P2p1/7p/4k3/8/7P/4p1P1/3R2K1 w - - 0 54"
+  },
+  "fork-queen": {
+    "size": 42,
+    "fen": "7k/6p1/p6p/2N2Q2/2pNp3/q2b4/4rPPP/1BR1R1K1 w - - 2 33"
+  },
+  "mate-anastasia": {
+    "size": 42,
+    "fen": "r3r2k/pp1qNppQ/8/2p2P2/8/4R3/PPP3PP/4R1K1 b - - 0 28"
+  },
+  "mate-arabian": {
+    "size": 42,
+    "fen": "5r1k/p5p1/2P4r/2q1p3/8/P3QnP1/B4P1P/1R3R1K w - - 5 35"
+  },
+  "mate-boden": {
+    "size": 42,
+    "fen": "2kr3r/ppp2ppp/3b1n2/8/1PbP4/P1N1q2P/2PN1PP1/R2QK2R w KQ - 0 13"
+  },
+  "mate-hook": {
+    "size": 42,
+    "fen": "8/1pQ2p2/3Pp1r1/8/2PpkP2/4n1Pp/2P1R2P/2r3K1 w - - 0 51"
+  },
+  "mate-smothered": {
+    "size": 42,
+    "fen": "r2qr1nk/pppbp1bp/2np2p1/5pN1/3P1B2/2P1P2P/PP1NBPP1/2RQR1K1 b - - 11 12"
+  },
+  "pin-king": {
+    "size": 39,
+    "fen": "8/8/8/p1p5/b4RK1/PkP5/8/8 w - - 5 48"
+  },
+  "pin-valuable": {
+    "size": 32,
+    "fen": "1k1r3r/Rpn3p1/1np1p3/3p1p2/3P1P2/2N1Q2P/1qP1B1P1/R3B1K1 w - - 5 25"
+  },
+  "remove-defender": {
+    "size": 37,
+    "fen": "6k1/5pr1/p7/1p1qp3/P7/2Pp1N1R/3Q1P2/5K2 w - - 0 41"
+  },
+  "skewer": {
+    "size": 42,
+    "fen": "5r2/8/8/1p5P/1P6/3b1kP1/3K4/7R b - - 2 58"
+  }
+}

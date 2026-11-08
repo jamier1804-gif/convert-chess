@@ -46,11 +46,13 @@ describe('tactics progress', () => {
     expect(lessonDone(value, 'forks', 'knight-forks', 10)).toBe(false);
   });
 
-  it('totals across lessons', () => {
+  it('totals across lessons', async () => {
     recordSolved('forks', 'knight-forks', 'a', true);
     const totals = tacticsTotals(value);
     expect(totals.puzzlesSolved).toBe(1);
-    expect(totals.lessons).toBe(4);
-    expect(totals.puzzles).toBe(40);
+    const { TACTICS_COURSES } = await import('./catalog');
+    const lessons = TACTICS_COURSES.flatMap((c) => c.lessons);
+    expect(totals.lessons).toBe(lessons.length);
+    expect(totals.puzzles).toBe(lessons.reduce((n, l) => n + l.count, 0));
   });
 });

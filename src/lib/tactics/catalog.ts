@@ -5,6 +5,11 @@
 // (levels.ts); this one is deliberately simple so Openings and Strategy can
 // reuse its shape.
 
+import meta from './poolMeta.json';
+
+/** Puzzles in one lesson at most; a smaller pool gives a shorter lesson. */
+const PER_LESSON = 10;
+
 export interface TacticsLesson {
   id: string;
   title: string;
@@ -15,7 +20,7 @@ export interface TacticsLesson {
   learn: string[];
   /** The line the learner is asked to act on, ending the explanation. */
   ask: string;
-  /** Puzzles in the lesson. The first few are guided with a hint arrow. */
+  /** Puzzles in the lesson: PER_LESSON, or the whole pool if it is smaller. */
   count: number;
 }
 
@@ -28,18 +33,20 @@ export interface TacticsCourse {
   lessons: TacticsLesson[];
 }
 
-export const TACTICS_COURSES: TacticsCourse[] = [
+type RawLesson = Omit<TacticsLesson, 'count'>;
+interface RawCourse { id: string; title: string; description: string; lessons: RawLesson[] }
+
+const FALLBACK_FEN = '6k1/5ppp/8/3q4/4N3/8/5PPP/6K1 w - - 0 1';
+
+const RAW: RawCourse[] = [
   {
     id: 'forks',
     title: 'Forks',
     description: 'One move, two targets. Win material by attacking two things at once.',
-    fen: '6k1/5ppp/8/3q4/4N3/8/5PPP/6K1 w - - 0 1',
     lessons: [
       {
-        id: 'knight-forks',
-        title: 'Knight forks',
+        id: 'knight-forks', title: 'Knight forks', pool: 'fork-knight',
         summary: 'The knight forks best, because nothing can block it.',
-        pool: 'fork-knight',
         learn: [
           'A fork is one move that attacks two things at once.',
           'Your opponent can only fix one problem, so you win the other.',
@@ -48,13 +55,10 @@ export const TACTICS_COURSES: TacticsCourse[] = [
           'Before every move, ask where your knight can land to attack two pieces.',
         ],
         ask: 'Find the knight move that forks.',
-        count: 10,
       },
       {
-        id: 'pawn-forks',
-        title: 'Pawn forks',
+        id: 'pawn-forks', title: 'Pawn forks', pool: 'fork-pawn',
         summary: 'A pawn push that attacks two pieces wins one of them.',
-        pool: 'fork-pawn',
         learn: [
           'A pawn attacks the two squares diagonally in front of it.',
           'If enemy pieces stand on both squares, one pawn move attacks them both.',
@@ -62,13 +66,10 @@ export const TACTICS_COURSES: TacticsCourse[] = [
           'Check the squares diagonally ahead of every pawn you have.',
         ],
         ask: 'Find the pawn move that forks.',
-        count: 10,
       },
       {
-        id: 'queen-forks',
-        title: 'Queen forks',
+        id: 'queen-forks', title: 'Queen forks', pool: 'fork-queen',
         summary: 'A check plus a loose piece: the king moves, the piece falls.',
-        pool: 'fork-queen',
         learn: [
           'The queen attacks along lines and diagonals, so it can fork from far away.',
           'The most common queen fork gives check and attacks a second piece.',
@@ -76,13 +77,10 @@ export const TACTICS_COURSES: TacticsCourse[] = [
           'Look for a queen move that gives check and attacks something else.',
         ],
         ask: 'Find the queen move that forks.',
-        count: 10,
       },
       {
-        id: 'bishop-rook-forks',
-        title: 'Bishop and rook forks',
+        id: 'bishop-rook-forks', title: 'Bishop and rook forks', pool: 'fork-bishop-rook',
         summary: 'Diagonals for bishops, ranks and files for rooks.',
-        pool: 'fork-bishop-rook',
         learn: [
           'Bishops fork along diagonals, and rooks fork along ranks and files.',
           'Two enemy pieces on lines that cross one square are a target.',
@@ -90,19 +88,221 @@ export const TACTICS_COURSES: TacticsCourse[] = [
           'Look for a square where your piece attacks two enemy pieces at once.',
         ],
         ask: 'Find the bishop or rook move that forks.',
-        count: 10,
+      },
+    ],
+  },
+  {
+    id: 'pins-skewers',
+    title: 'Pins and skewers',
+    description: 'Attack along a line, then win what is stuck or what is behind.',
+    lessons: [
+      {
+        id: 'pin-to-king', title: 'Pinning to the king', pool: 'pin-king',
+        summary: 'A piece pinned to its king cannot legally move.',
+        learn: [
+          'A pin attacks a piece that cannot move without exposing something more valuable behind it.',
+          'When that something is the king, the pinned piece is not allowed to move at all.',
+          'That makes it a sitting target, and you can attack it again and again.',
+          'Only bishops, rooks and queens can pin, because they attack along lines.',
+          'Look for a line that runs from your piece, through an enemy piece, to their king.',
+        ],
+        ask: 'Find the move that pins a piece to the king.',
+      },
+      {
+        id: 'pin-to-piece', title: 'Pinning to a bigger piece', pool: 'pin-valuable',
+        summary: 'Move it and you lose the queen or rook behind it.',
+        learn: [
+          'A pin does not need the king. Any piece can be pinned to something worth more.',
+          'The pinned piece can move, but the piece behind it is lost if it does.',
+          'So it is half stuck, and often cannot defend or escape.',
+          'Look for a line through an enemy knight or bishop to their queen or rook.',
+        ],
+        ask: 'Find the move that pins a piece to a bigger one.',
+      },
+      {
+        id: 'skewers', title: 'Skewers', pool: 'skewer',
+        summary: 'A pin in reverse: the big piece moves, the one behind falls.',
+        learn: [
+          'A skewer is a pin in reverse.',
+          'You attack the more valuable piece first. When it moves away, you take what was behind it.',
+          'Skewers often come with check, because the king has to move.',
+          'Look for a king or queen with another piece lined up behind it.',
+        ],
+        ask: 'Find the skewer.',
+      },
+    ],
+  },
+  {
+    id: 'discovered',
+    title: 'Discovered attacks',
+    description: 'Move one piece to unleash another.',
+    lessons: [
+      {
+        id: 'discovered-check', title: 'Discovered check', pool: 'discovered-check',
+        summary: 'Move a piece out of the way and check with the one behind it.',
+        learn: [
+          'A discovered attack is when one piece moves and uncovers an attack from a piece behind it.',
+          'When the uncovered attack is on the king, it is a discovered check.',
+          'The king has to answer the check, so the piece that moved gets a free move.',
+          'Often that free move wins something.',
+          'Look for your bishop, rook or queen hiding behind one of your own pieces.',
+        ],
+        ask: 'Find the move that uncovers a check.',
+      },
+      {
+        id: 'discovered-attack', title: 'Discovered attacks', pool: 'discovered-attack',
+        summary: 'The uncovered attack can hit a queen or rook, not just the king.',
+        learn: [
+          'The uncovered attack does not have to be on the king.',
+          'If the piece behind attacks a queen or a rook, you are making a real threat.',
+          'The piece that moved can attack something too, so you make two threats at once.',
+          'Look for a line from your bishop, rook or queen to a big piece, blocked only by your own piece.',
+        ],
+        ask: 'Find the move that uncovers an attack.',
+      },
+      {
+        id: 'double-check', title: 'Double check', pool: 'double-check',
+        summary: 'Two checks at once: the king has to move.',
+        learn: [
+          'A double check is two checks at once, one from the piece that moved and one it uncovered.',
+          'You cannot block or capture two checking pieces with one move.',
+          'So the king has to move, and nothing else will do.',
+          'Because the reply is forced, a double check is often the start of a mating attack.',
+        ],
+        ask: 'Find the double check.',
+      },
+    ],
+  },
+  {
+    id: 'back-rank',
+    title: 'Back-rank mates',
+    description: 'Checkmate a king trapped behind its own pawns.',
+    lessons: [
+      {
+        id: 'back-rank-1', title: 'Back-rank mate in 1', pool: 'back-rank-1',
+        summary: 'A rook or queen checks along the last row and the king cannot run.',
+        learn: [
+          'A back-rank mate is checkmate on the first or last row of the board.',
+          'It works when the king is shut in by its own pawns.',
+          'A rook or queen gives check along the row, and the king has no square to escape to.',
+          'Look for an enemy king with pawns in front of it, and a way to check along its row.',
+        ],
+        ask: 'Find the checkmate.',
+      },
+      {
+        id: 'back-rank-2', title: 'Back-rank mate in 2', pool: 'back-rank-2',
+        summary: 'Clear the guard first, then mate on the back row.',
+        learn: [
+          'Sometimes the back row is guarded, so the mate needs a first move to clear the way.',
+          'That first move can be a check or a capture that removes the guard.',
+          'Then the back-rank mate follows.',
+          'Ask what stops the mate, then look for a move that gets rid of it.',
+        ],
+        ask: 'Find the first move of a mate in 2.',
+      },
+      {
+        id: 'back-rank-3', title: 'Back-rank mate in 3', pool: 'back-rank-3',
+        summary: 'Longer lines built on the same idea.',
+        learn: [
+          'Longer back-rank mates build on the same idea.',
+          'Each of your moves forces a reply, until the back row falls.',
+          'Keep asking what the king can do, and what still guards the row.',
+        ],
+        ask: 'Find the first move of a mate in 3.',
+      },
+    ],
+  },
+  {
+    id: 'remove-defender',
+    title: 'Removing the defender',
+    description: 'Win a piece by taking away whatever guards it.',
+    lessons: [
+      {
+        id: 'take-the-defender', title: 'Take the defender', pool: 'remove-defender',
+        summary: 'Capture the guard, and the piece it protected is next.',
+        learn: [
+          'A defended piece cannot be taken for free.',
+          'So take away the defender first.',
+          'Once the guard is gone, the piece it protected has no support.',
+          'Look for a piece that is doing an important job, and capture it.',
+        ],
+        ask: 'Find the move that removes the defender.',
+      },
+    ],
+  },
+  {
+    id: 'mate-patterns',
+    title: 'Mating patterns',
+    description: 'Five checkmates worth knowing by sight.',
+    lessons: [
+      {
+        id: 'smothered-mate', title: 'Smothered mate', pool: 'mate-smothered',
+        summary: 'A knight mates a king boxed in by its own pieces.',
+        learn: [
+          'A smothered mate is checkmate by a knight, where the king cannot move because its own pieces surround it.',
+          'A knight\'s check cannot be blocked, which is why this works.',
+          'Look for a king boxed in by its own pieces, and a square where a knight gives check.',
+        ],
+        ask: 'Find the smothered mate.',
+      },
+      {
+        id: 'arabian-mate', title: 'Arabian mate', pool: 'mate-arabian',
+        summary: 'A knight and a rook trap the king in the corner.',
+        learn: [
+          'In the Arabian mate, a knight and a rook trap the king in a corner.',
+          'The rook gives check from next to the king, and the knight protects the rook.',
+          'The king in the corner has nowhere to go.',
+        ],
+        ask: 'Find the Arabian mate.',
+      },
+      {
+        id: 'anastasia-mate', title: 'Anastasia\'s mate', pool: 'mate-anastasia',
+        summary: 'A knight and a rook trap the king against the edge.',
+        learn: [
+          'In Anastasia\'s mate, the king is trapped between the edge of the board and one of its own pieces.',
+          'A knight takes away escape squares, and a rook or queen gives the check.',
+          'Look for a king on the edge of the board with its own piece beside it.',
+        ],
+        ask: 'Find Anastasia\'s mate.',
+      },
+      {
+        id: 'boden-mate', title: 'Boden\'s mate', pool: 'mate-boden',
+        summary: 'Two bishops on crossing diagonals.',
+        learn: [
+          'Boden\'s mate is checkmate by two bishops on criss-crossing diagonals.',
+          'The king is hemmed in by its own pieces, so the bishops only need to attack it.',
+          'Look for a king with its own pieces beside it, and two bishops that can cross.',
+        ],
+        ask: 'Find Boden\'s mate.',
+      },
+      {
+        id: 'hook-mate', title: 'Hook mate', pool: 'mate-hook',
+        summary: 'A rook, a knight and a pawn work together.',
+        learn: [
+          'A hook mate uses a rook, a knight and a pawn.',
+          'One enemy pawn also limits the king\'s escape.',
+          'The pieces work as a team, so look for a rook check that the knight and pawn support.',
+        ],
+        ask: 'Find the hook mate.',
       },
     ],
   },
 ];
 
-/** Courses on the roadmap, shown on the path as shells until they are built. */
+const fenFor = (course: RawCourse) => (meta as Record<string, { size: number; fen: string }>)[course.lessons[0].pool]?.fen || FALLBACK_FEN;
+const sizeOf = (pool: string) => (meta as Record<string, { size: number }>)[pool]?.size ?? PER_LESSON;
+
+export const TACTICS_COURSES: TacticsCourse[] = RAW.map((course) => ({
+  ...course,
+  fen: fenFor(course),
+  lessons: course.lessons.map((lesson) => ({ ...lesson, count: Math.min(PER_LESSON, sizeOf(lesson.pool)) })),
+}));
+
+/** Courses on the roadmap, shown as coming soon until they are built. */
 export const PLANNED_TACTICS_COURSES = [
-  { id: 'pins', title: 'Pins and skewers' },
-  { id: 'discovered', title: 'Discovered attacks' },
-  { id: 'back-rank', title: 'Back-rank mates' },
-  { id: 'deflection', title: 'Deflection and removing the defender' },
-  { id: 'mate-patterns', title: 'Mating patterns' },
+  { id: 'deflection', title: 'Deflection' },
+  { id: 'overloading', title: 'Overloaded pieces' },
+  { id: 'zwischenzug', title: 'In-between moves' },
 ];
 
 export const tacticsCourse = (id: string) => TACTICS_COURSES.find((c) => c.id === id);
