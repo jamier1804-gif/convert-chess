@@ -35,7 +35,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Welcome to Pawn Endgame Fundamentals. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race.\n\nThe highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. His king is outside, so we run.\n\nPlay h6."
+          "coachText": "Welcome to Pawn Endgame Fundamentals.\n\nWe're White and we want to promote this pawn. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion: if the defending king can step inside it, the pawn can be caught.\n\nHis king is outside the box, so we run.\n\nPlay h6."
         },
         {
           "ply": 2,
@@ -134,7 +134,7 @@
           "acceptedMoves": [
             "g2g4"
           ],
-          "coachText": "A pawn that hasn't moved can advance two squares on its first move, and we factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins.\n\nPlay g4."
+          "coachText": "We're White, playing for the win.\n\nA pawn that hasn't moved can advance two squares on its first move, and we factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -276,7 +276,7 @@
             "f5e4",
             "f5e5"
           ],
-          "coachText": "The opposition is when the two kings face each other with one square between them.\n\nIdeally, you want your opponent to be the one who has to move away.\n\nUnfortunately, in this position it is White to move, so the position is a draw.\n\nPlay Kg5."
+          "coachText": "We're White and we want to win, but there's a catch.\n\nThe opposition is when the two kings face each other with one square between them. Ideally, we want our opponent to be the one who has to move away. Unfortunately, in this position it's White to move, so the position is a draw.\n\nLet's walk into it and see why.\n\nPlay Kg5."
         },
         {
           "ply": 2,
@@ -441,7 +441,7 @@
             "f5e5",
             "f5g5"
           ],
-          "coachText": "Same position, but now Black has to move first and must give up the opposition. Wherever his king goes, ours goes the other way. He went to e7, so we go to g6.\n\nPlay Kg6."
+          "coachText": "We're White, playing for the win.\n\nSame position, but now Black has to move first and must give up the opposition. Wherever his king goes, ours goes the other way. He went to e7, so we go to g6.\n\nPlay Kg6."
         },
         {
           "ply": 3,
@@ -513,7 +513,7 @@
           "acceptedMoves": [
             "e1d2"
           ],
-          "coachText": "Distant opposition is when the kings face each other with either three or five squares between them. If it were his move, we could meet the king wherever it went and take the opposition, forcing a draw.\n\nBut here it's our move, and we have five options. Let's try Kd2.\n\nPlay Kd2.",
+          "coachText": "We're White and we want to hold the draw.\n\nDistant opposition is when the kings face each other with either three or five squares between them. If it were his move, we could meet his king wherever it went and take the opposition, forcing a draw.\n\nBut here it's our move, and we have five options. Let's try Kd2.\n\nPlay Kd2.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see why the other king moves fail. Play Kd2."
           }
@@ -575,7 +575,7 @@
           "acceptedMoves": [
             "e1e2"
           ],
-          "coachText": "Let's see what happens if we try Ke2.\n\nPlay Ke2.",
+          "coachText": "We're White, trying to hold the draw.\n\nLet's see what happens if we try Ke2.\n\nPlay Ke2.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see what goes wrong with Ke2. Play Ke2."
           }
@@ -617,7 +617,7 @@
           "acceptedMoves": [
             "e1f1"
           ],
-          "coachText": "Let's try Kf1. If his king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1.",
+          "coachText": "We're White, trying to hold the draw.\n\nLet's try Kf1. If his king steps forward, we can take the opposition by moving our king up the file, which would be great for us.\n\nPlay Kf1.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s see what goes wrong with Kf1. Play Kf1."
           }
@@ -679,7 +679,7 @@
           "acceptedMoves": [
             "e1f2"
           ],
-          "coachText": "Let's try Kf2 this time.\n\nPlay Kf2.",
+          "coachText": "We're White, trying to hold the draw.\n\nLet's try Kf2 this time.\n\nPlay Kf2.",
           "betterMoves": {
             "e1d1": "Kd1 is exactly right. It is the only move that keeps the draw: it takes the distant opposition.\n\nWe will play it in example 5.\n\nFirst, let’s test the last of the other king moves. Play Kf2."
           }
@@ -741,7 +741,7 @@
           "acceptedMoves": [
             "e1d1"
           ],
-          "coachText": "Kd1 finally shows why distant opposition is crucial. The kings face each other with three squares between them, and just as with direct opposition, wherever his king goes, we can meet it.\n\nPlay Kd1."
+          "coachText": "We're White, trying to hold the draw.\n\nKd1 finally shows why distant opposition is crucial. The kings face each other with three squares between them, and just as with direct opposition, wherever his king goes, we can meet it.\n\nPlay Kd1."
         },
         {
           "ply": 2,
@@ -811,7 +811,7 @@
           "acceptedMoves": [
             "c1d1"
           ],
-          "coachText": "In this position, his king is looking to snack on our pawn. There's not much we can do about that, as our king is too far away. But let's try to get the distant opposition again.\n\nPlay Kd1.",
+          "coachText": "We're White, trying to hold the draw.\n\nIn this position, his king is looking to snack on our pawn. There's not much we can do about that, as our king is too far away. But let's try to get the distant opposition again.\n\nPlay Kd1.",
           "betterMoves": {
             "f4f5": "f5 is exactly right. It is the only move that keeps the draw.\n\nWe will come back to it in example 9.\n\nFirst, let’s see what goes wrong with Kd1. Play Kd1."
           }
@@ -913,7 +913,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Let's roll back a few moves. He's about to capture our pawn, so this time let's try pushing it. He has two ways of capturing it: with the king or with the pawn.\n\nPlay f5."
+          "coachText": "We're White, trying to hold the draw.\n\nLet's roll back a few moves. He's about to capture our pawn, so this time let's try pushing it. He has two ways of capturing it: with the king or with the pawn.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -986,7 +986,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Let's play f5, just like last time.\n\nPlay f5."
+          "coachText": "We're White, trying to hold the draw.\n\nLet's play f5, just like last time.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -1064,7 +1064,7 @@
           "acceptedMoves": [
             "f4f5"
           ],
-          "coachText": "Our king is too far away to keep the pawn, so we accept that it will be lost, and lose it in a way that helps us. His pawn on the 6th rank gives him a waiting move, so we push our pawn to force a capture.\n\nPlay f5."
+          "coachText": "We're White, trying to hold the draw.\n\nOur king is too far away to keep the pawn, so we accept that it will be lost, and lose it in a way that helps us. His pawn on the 6th rank gives him a waiting move, so we push our pawn to force a capture.\n\nPlay f5."
         },
         {
           "ply": 2,
@@ -1180,7 +1180,7 @@
             "g1h1",
             "g1f1"
           ],
-          "coachText": "A passed pawn can be worth more than the pawns we give up to create it. His b-pawn is stopping both of ours, and we don't have to save both.\n\nWe offer the a-pawn as bait. If he takes it, the b-pawn leaves the b-file.\n\nPlay a6."
+          "coachText": "We're White and we want to win.\n\nA passed pawn can be worth more than the pawns we give up to create it. His b-pawn is stopping both of ours, and we don't have to save both.\n\nWe offer the a-pawn as bait. If he takes it, the b-pawn leaves the b-file.\n\nPlay a6."
         },
         {
           "ply": 2,
@@ -1231,7 +1231,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "Three pawns against three, and nothing seems to move. The middle pawn is the key: from b6 it attacks both a7 and c7 at once. He can't defend both, so the chain has to break.\n\nPlay b6."
+          "coachText": "We're White, playing for the win.\n\nThree pawns against three, and nothing seems to move. The middle pawn is the key: from b6 it attacks both a7 and c7 at once. He can't defend both, so the chain has to break.\n\nPlay b6."
         },
         {
           "ply": 2,
@@ -1300,7 +1300,7 @@
           "acceptedMoves": [
             "g7g6"
           ],
-          "coachText": "White is threatening the classic g6 breakthrough. We could wait for the sacrifice, but it's better to change the structure first. Moving our g-pawn to g6 removes his clean wedge.\n\nPlay g6."
+          "coachText": "We're Black, trying to hold the draw.\n\nWhite is threatening the classic g6 breakthrough. We could wait for the sacrifice, but it's better to change the structure first. Moving our g-pawn to g6 removes his clean wedge.\n\nPlay g6."
         },
         {
           "ply": 2,
@@ -1359,7 +1359,7 @@
           "acceptedMoves": [
             "f5f4"
           ],
-          "coachText": "This doesn't look like the textbook pattern, but we can still win. The idea is to create threats on neighbouring files faster than he can defend them.\n\nWe play f4 first. It gives him two ways to capture, and both create a problem. If the g-pawn takes on f4, the h-pawn can break through. If the e-pawn takes, ...h4 lets the g- and e-pawns create another passer.\n\nPlay f4."
+          "coachText": "We're Black, playing for the win.\n\nThis doesn't look like the textbook pattern, but we can still win. The idea is to create threats on neighbouring files faster than he can defend them.\n\nWe play f4 first. It gives him two ways to capture, and both create a problem. If the g-pawn takes on f4, the h-pawn can break through. If the e-pawn takes, ...h4 lets the g- and e-pawns create another passer.\n\nPlay f4."
         },
         {
           "ply": 2,
@@ -1448,7 +1448,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "His king looks active enough to hold everything. We win by creating passed-pawn threats on both wings.\n\nWe start on the queenside: b4 forces him to decide what happens to the a- and c-pawns. If he captures with the c-pawn instead, we can take on d4 and use the kingside break.\n\nPlay b4."
+          "coachText": "We're White, playing for the win.\n\nHis king looks active enough to hold everything. We win by creating passed-pawn threats on both wings.\n\nWe start on the queenside: b4 forces him to decide what happens to the a- and c-pawns. If he captures with the c-pawn instead, we can take on d4 and use the kingside break.\n\nPlay b4."
         },
         {
           "ply": 2,
@@ -1616,7 +1616,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "This position has several pawn breaks, but only one sequence wins. We don't stop calculating when the first pawn is sacrificed.\n\ng4 forces his f-pawn to capture, pulling it away from f5.\n\nPlay g4."
+          "coachText": "We're White, playing for the win.\n\nThis position has several pawn breaks, but only one sequence wins. We don't stop calculating when the first pawn is sacrificed.\n\ng4 forces his f-pawn to capture, pulling it away from f5.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -1765,7 +1765,7 @@
           "acceptedMoves": [
             "g3g4"
           ],
-          "coachText": "He's just played ...g5, expecting to fix our kingside. There's one breakthrough that turns the position around.\n\nWe offer the g-pawn. Whichever black pawn captures, we gain either a passed pawn or a route for our king.\n\nPlay g4."
+          "coachText": "We're White, playing for the win.\n\nHe's just played ...g5, expecting to fix our kingside. There's one breakthrough that turns the position around.\n\nWe offer the g-pawn. Whichever black pawn captures, we gain either a passed pawn or a route for our king.\n\nPlay g4."
         },
         {
           "ply": 2,
@@ -1994,7 +1994,7 @@
           "acceptedMoves": [
             "c5c4"
           ],
-          "coachText": "It's our move, and we win. There's no textbook wedge, and no clue which wing matters.\n\n...c4! looks like giving a pawn away, but it forces his b-pawn to leave b3, which changes the whole queenside.\n\nPlay c4."
+          "coachText": "We're Black, playing for the win.\n\nIt's our move, and we win. There's no textbook wedge, and no clue which wing matters.\n\n...c4! looks like giving a pawn away, but it forces his b-pawn to leave b3, which changes the whole queenside.\n\nPlay c4."
         },
         {
           "ply": 2,
@@ -2143,7 +2143,7 @@
           "acceptedMoves": [
             "g2g3"
           ],
-          "coachText": "Two pawns against one on the same side of the board is a pawn majority. A majority doesn't give us a passed pawn by itself, because one enemy pawn can sometimes hold both of ours.\n\nLet's test the natural idea first: bring the g-pawn forward.\n\nPlay g3.",
+          "coachText": "We're White and we want to create a passed pawn.\n\nTwo pawns against one on the same side of the board is a pawn majority. A majority doesn't give us a passed pawn by itself, because one enemy pawn can sometimes hold both of ours.\n\nLet's test the natural idea first: bring the g-pawn forward.\n\nPlay g3.",
           "visuals": {
             "arrows": [
               {
@@ -2233,7 +2233,7 @@
           "acceptedMoves": [
             "h2h4"
           ],
-          "coachText": "Same position. Now we test the other natural idea: challenge his pawn straight away with the h-pawn.\n\nPlay h4.",
+          "coachText": "We're White, playing for the win.\n\nSame position. Now we test the other natural idea: challenge his pawn straight away with the h-pawn.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -2333,7 +2333,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "We've seen why both pushes fail. The answer is h3: it guards g4, so he can no longer freeze our pawns there, and his pawn on g5 can't capture it.\n\nPlay h3.",
+          "coachText": "We're White, playing for the win.\n\nWe've seen why both pushes fail. The answer is h3: it guards g4, so he can no longer freeze our pawns there, and his pawn on g5 can't capture it.\n\nPlay h3.",
           "visuals": {
             "arrows": [
               {
@@ -2501,7 +2501,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "One thing changed: his pawn is on g6 instead of g5. With the pawn on g5, h4 failed at once, but from g6 his pawn guards h5, not h4, so the push is safe.\n\nPlay h4.",
+          "coachText": "We're White, playing for the win.\n\nOne thing changed: his pawn is on g6 instead of g5. With the pawn on g5, h4 failed at once, but from g6 his pawn guards h5, not h4, so the push is safe.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -2658,7 +2658,7 @@
             "h1h2",
             "h1g1"
           ],
-          "coachText": "A new position with the same structure, on the other side of the board. His pawn on b5 could push to b4 and freeze our pawns, so first we move the a-pawn one square: from a3 it guards b4.\n\nPlay a3.",
+          "coachText": "We're White, playing for the win.\n\nA new position with the same structure, on the other side of the board. His pawn on b5 could push to b4 and freeze our pawns, so first we move the a-pawn one square: from a3 it guards b4.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
@@ -2828,7 +2828,7 @@
             "h2h3",
             "h2h4"
           ],
-          "coachText": "Now a practical ending: he has an active king and a queenside pawn. Pushing g4 first would let him answer g5 and freeze both of our pawns, so we start with the h-pawn: from h4 it controls g5.\n\nPlay h4.",
+          "coachText": "We're White, playing for the win.\n\nNow a practical ending: he has an active king and a queenside pawn. Pushing g4 first would let him answer g5 and freeze both of our pawns, so we start with the h-pawn: from h4 it controls g5.\n\nPlay h4.",
           "visuals": {
             "arrows": [
               {
@@ -3077,7 +3077,7 @@
             "d6d5",
             "g5g4"
           ],
-          "coachText": "A real game, and we're Black. Pushing f5 looks natural, but it lets White's king reach g6 and attack both pawns. We bring the king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're Black. Pushing f5 looks natural, but it lets White's king reach g6 and attack both pawns. We bring the king up first: on e5 it guards f6 and f5.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -3175,7 +3175,7 @@
             "e7d7",
             "h4h5"
           ],
-          "coachText": "We're White. Pushing g5 lets him take on g5, and the win is gone. So we play h5: it fixes his pawn on h6, where his king can win it.\n\nPlay h5.",
+          "coachText": "We're playing for the win.\n\nWe're White. Pushing g5 lets him take on g5, and the win is gone. So we play h5: it fixes his pawn on h6, where his king can win it.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -3355,7 +3355,7 @@
             "b2b3",
             "b2b4"
           ],
-          "coachText": "We're White, with two kingside pawns against one and a queenside pawn to protect. Pushing g5 now lets him take on g5 and hold, so we first play b4, fixing his b-pawn so it can never run.\n\nPlay b4.",
+          "coachText": "We're playing for the win.\n\nWe're White, with two kingside pawns against one and a queenside pawn to protect. Pushing g5 now lets him take on g5 and hold, so we first play b4, fixing his b-pawn so it can never run.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -3515,7 +3515,7 @@
           "acceptedMoves": [
             "e4e5"
           ],
-          "coachText": "This position is from the USSR Championship, 1976. You are White.\n\nYou have a passed e-pawn, and the obvious move is to push it.\n\nTest that idea first.\n\nPlay e5.",
+          "coachText": "A real game, and we're White. We have a passed e-pawn and we want to promote it, and the obvious move is to push it.\n\nLet's test that idea first.\n\nPlay e5.",
           "visuals": {
             "arrows": [
               {
@@ -3608,7 +3608,7 @@
           "acceptedMoves": [
             "f3e3"
           ],
-          "coachText": "Same position. Before pushing, we bring the king to e3. From there it can reach d4 and protect the pawn on e5. This is the only move that wins.\n\nPlay Ke3.",
+          "coachText": "We're White, playing for the win.\n\nSame position. Before pushing, we bring the king to e3. From there it can reach d4 and protect the pawn on e5. This is the only move that wins.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -4356,7 +4356,7 @@
             "f3f4",
             "f3g4"
           ],
-          "coachText": "One thing changed: his king is on d4, on the other side of our pawn. Pushing e5 still fails: he answers h3, swaps off our g-pawn, then takes e5. So we bring the king to f4 first, where it protects e5 and watches his h-pawn.\n\nPlay Kf4.",
+          "coachText": "We're White, playing for the win.\n\nOne thing changed: his king is on d4, on the other side of our pawn. Pushing e5 still fails: he answers h3, swaps off our g-pawn, then takes e5. So we bring the king to f4 first, where it protects e5 and watches his h-pawn.\n\nPlay Kf4.",
           "visuals": {
             "arrows": [
               {
@@ -4600,7 +4600,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "A real game, and we're White. Pushing b6 lets his king come in front of the pawn, and it's only a draw. So we bring the king forward first: Ka5 is the only winning move.\n\nPlay Ka5.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're White. Pushing b6 lets his king come in front of the pawn, and it's only a draw. So we bring the king forward first: Ka5 is the only winning move.\n\nPlay Ka5.",
           "visuals": {
             "arrows": [
               {
@@ -4857,7 +4857,7 @@
             "d4c5",
             "d4d5"
           ],
-          "coachText": "We're White. Pushing e6 now only draws, so Kd5 brings the king up to guard e6 first.\n\nPlay Kd5.",
+          "coachText": "We're playing for the win.\n\nWe're White. Pushing e6 now only draws, so Kd5 brings the king up to guard e6 first.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -5092,7 +5092,7 @@
             "f4g3",
             "f4e4"
           ],
-          "coachText": "We're Black. Pushing g5 only draws, so Kg3 takes the king ahead of the pawn.\n\nPlay Kg3.",
+          "coachText": "We're playing for the win.\n\nWe're Black. Pushing g5 only draws, so Kg3 takes the king ahead of the pawn.\n\nPlay Kg3.",
           "visuals": {
             "arrows": [
               {
@@ -5352,7 +5352,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "A real game, and we're Black. Both pawns need two pushes to promote, so it looks equal. A natural idea is to bring our king back to stop his pawn. Let's test it.\n\nPlay Kf7.",
+          "coachText": "A real game, and we're Black. Both pawns need two pushes to promote, so it looks equal, and we want to win the race.\n\nA natural idea is to bring our king back to stop his pawn. Let's test it.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -5460,7 +5460,7 @@
           "acceptedMoves": [
             "g6f5"
           ],
-          "coachText": "Same position. Another idea: bring the king toward the centre with Kf5. Let's test it.\n\nPlay Kf5.",
+          "coachText": "We're Black, playing for the win.\n\nSame position. Another idea: bring the king toward the centre with Kf5. Let's test it.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -5553,7 +5553,7 @@
           "acceptedMoves": [
             "h3h2"
           ],
-          "coachText": "Count the whole race, not just the pushes. If we push now, our pawn queens on h1 one move before his pawn reaches c8. And h1=Q gives check, because his king on d5 stands on the long diagonal. This is the only winning move.\n\nPlay h2.",
+          "coachText": "We're Black, playing for the win.\n\nCount the whole race, not just the pushes. If we push now, our pawn queens on h1 one move before his pawn reaches c8. And h1=Q gives check, because his king on d5 stands on the long diagonal. This is the only winning move.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -5686,7 +5686,7 @@
             "g6f6",
             "h3h2"
           ],
-          "coachText": "One thing changed: his king is on d6 instead of d5. The pawns are exactly the same distance from promotion. Let's push and see what changes.\n\nPlay h2.",
+          "coachText": "We're Black, playing for the win.\n\nOne thing changed: his king is on d6 instead of d5. The pawns are exactly the same distance from promotion. Let's push and see what changes.\n\nPlay h2.",
           "visuals": {
             "arrows": [
               {
@@ -5773,7 +5773,7 @@
             "d5e5",
             "d5d4"
           ],
-          "coachText": "Same position, but now it's our move, and we're White. Our pawn needs two pushes, and so does his, but we move first.\n\nPlay c7.",
+          "coachText": "We're playing for the win.\n\nSame position, but now it's our move, and we're White. Our pawn needs two pushes, and so does his, but we move first.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -5859,7 +5859,7 @@
           "acceptedMoves": [
             "b6b7"
           ],
-          "coachText": "A real game, and we're White. His a-pawn queens in one move, and our b-pawn needs two. But his promotion won't be check, so we get time to queen as well. Every other move loses.\n\nPlay b7.",
+          "coachText": "We're trying to hold the draw.\n\nA real game, and we're White. His a-pawn queens in one move, and our b-pawn needs two. But his promotion won't be check, so we get time to queen as well. Every other move loses.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {

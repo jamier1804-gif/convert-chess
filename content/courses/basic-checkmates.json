@@ -22,7 +22,7 @@
           "moveUci": "b2f2",
           "fenBefore": "8/8/8/4k3/8/8/1R6/Q6K w - - 0 1",
           "fenAfter": "8/8/8/4k3/8/8/5R2/Q6K b - - 1 1",
-          "coachText": "A queen and rook can mate without the king's help. Let's check with the rook: it builds a wall and opens the queen's diagonal.\n\nPlay Rf2+.",
+          "coachText": "We're White and we want checkmate. A queen and rook can mate without the king's help.\n\nWe check with the rook: it builds a wall and opens the queen's diagonal.\n\nPlay Rf2+.",
           "classicCoachText": "Welcome to Basic Checkmating Techniques.\n\nWith a queen and a rook, you can mate the king without any help from your own king.\n\nThe two pieces take turns building walls, each one protecting the other’s next step.\n\nMove the rook to f2: it opens the queen’s diagonal with check and builds a wall on the f-file.\n\nPlay Rf2+.",
           "acceptedMoves": [
             "b2f2",
@@ -357,7 +357,7 @@
           "moveUci": "a1a4",
           "fenBefore": "8/8/8/4k3/8/8/1R6/R6K w - - 0 1",
           "fenAfter": "8/8/8/4k3/R7/8/1R6/7K b - - 1 1",
-          "coachText": "Two rooks can checkmate on their own. One rook builds a wall, and the other climbs past it, one rank at a time. We start on the fourth rank.\n\nPlay Ra4.",
+          "coachText": "We're White and we want checkmate. Two rooks can mate on their own: one rook builds a wall, and the other climbs past it, one rank at a time.\n\nWe start on the fourth rank.\n\nPlay Ra4.",
           "classicCoachText": "Two rooks can mate the king on their own, like climbing a ladder.\n\nOne rook holds a wall while the other steps past it to build the next one.\n\nStart with a wall on the fourth rank: the king is kept above it.\n\nPlay Ra4.",
           "acceptedMoves": [
             "a1a4",
@@ -669,7 +669,7 @@
           "moveUci": "e1e4",
           "fenBefore": "8/8/3k4/8/8/8/8/K3Q3 w - - 0 1",
           "fenAfter": "8/8/3k4/8/4Q3/8/8/K7 b - - 1 1",
-          "coachText": "For the queen-and-king mate, the first step is to build the box.\n\nWe do this by placing the queen a knight’s move from the bare king, so her lines fence it in.\n\nPlay Qe4.",
+          "coachText": "We're White and we want checkmate with queen and king. The first step is to build a box.\n\nWe do this by placing the queen a knight’s move from the bare king, so her lines fence it in.\n\nPlay Qe4.",
           "classicCoachText": "First build the box: place the queen a knight’s move from the bare king, so her lines fence it in.\n\nPlay Qe4.",
           "acceptedMoves": [
             "e1e4",
@@ -1086,7 +1086,7 @@
           "moveUci": "f5e5",
           "fenBefore": "8/8/3k4/5R2/4K3/8/8/8 w - - 0 1",
           "fenAfter": "8/8/3k4/4R3/4K3/8/8/8 b - - 1 1",
-          "coachText": "The goal in this position is similar to the queen-and-king checkmate.\n\nWe build a box until the black king has no more squares left.\n\nWe use our rook to slowly shrink the box and eventually trap the king in the corner.\n\nPlay Re5.",
+          "coachText": "We're White and we want checkmate with rook and king. It works like the queen-and-king mate.\n\nWe build a box until the black king has no more squares left. We use our rook to slowly shrink the box and eventually trap the king in the corner.\n\nPlay Re5.",
           "classicCoachText": "Start with the rook wall.\n\nMoving sideways keeps the fifth-rank barrier intact and leaves the defender boxed above it.\n\nPlay Re5.",
           "acceptedMoves": [
             "f5e5",

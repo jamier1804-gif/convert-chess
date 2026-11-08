@@ -433,7 +433,7 @@ const specs = applyFunnyPawnEndgameCopy([
     expectedResult: 'win',
     moves: ['h5h6', 'a8b7', 'h6h7', 'b7c6', 'h7h8q'],
     coachText: {
-      1: 'Welcome to Pawn Endgame Fundamentals. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race.\n\nThe highlighted squares show the box from the pawn to promotion. If the defending king can step inside it, the pawn can be caught. His king is outside, so we run.\n\nPlay h6.',
+      1: 'Welcome to Pawn Endgame Fundamentals.\n\nWe're White and we want to promote this pawn. The rule of the square tells us whether a king can catch a passed pawn without calculating the whole race. The highlighted squares show the box from the pawn to promotion: if the defending king can step inside it, the pawn can be caught.\n\nHis king is outside the box, so we run.\n\nPlay h6.',
       3: 'The box shrinks as the pawn advances. His king moves closer but is still outside, so it can't catch up.\n\nPlay h7.',
       5: 'The box is now only two squares wide, and his king is still outside it, so the pawn promotes safely.\n\nPlay h8=Q.',
     },
@@ -464,7 +464,7 @@ const specs = applyFunnyPawnEndgameCopy([
     expectedResult: 'win',
     moves: ['g2g4', 'a4b5', 'g4g5', 'b5c5', 'g5g6', 'c5d4', 'g6g7', 'd4e3', 'g7g8q'],
     coachText: {
-      1: 'A pawn that hasn't moved can advance two squares on its first move, and we factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins.\n\nPlay g4.',
+      1: 'We're White, playing for the win.\n\nA pawn that hasn't moved can advance two squares on its first move, and we factor that into the box: the pawn needs one fewer move to promote than its rank suggests. The one-square push only draws here, but the double step wins.\n\nPlay g4.',
       3: 'The opening double step gained a full tempo. His king is still outside the box, so we keep running.\n\nPlay g5.',
       5: 'Each push shrinks the box again. He keeps chasing, but he still can't enter in time.\n\nPlay g6.',
       7: 'The pawn is one move from promotion, and his king remains outside the final box.\n\nPlay g7.',

@@ -35,7 +35,7 @@
           "acceptedMoves": [
             "e2d1"
           ],
-          "coachText": "Welcome to Drawing King and Pawn Endings.\n\nAn extra pawn doesn't always win. If the defending king gets in front of the pawn, the result should be a draw. We're White, defending, and our king is in front of Black's pawn.\n\nBut the pawn is about to push our king back to the first rank, and there the exact square matters. We have three choices: d1, e1 and f1, and two of them lose. Let's test d1 first.\n\nPlay Kd1.",
+          "coachText": "Welcome to Drawing King and Pawn Endings.\n\nWe're White and Black has an extra pawn, but we can still draw: an extra pawn doesn't always win, and if the defending king gets in front of the pawn, the result should be a draw. Our king is in front of his pawn now.\n\nBut the pawn is about to push our king back to the first rank, and there the exact square matters. We have three choices: d1, e1 and f1, and two of them lose. Let's test d1 first.\n\nPlay Kd1.",
           "visuals": {
             "arrows": [
               {
@@ -201,7 +201,7 @@
           "acceptedMoves": [
             "e2f1"
           ],
-          "coachText": "Same position. Going to f1 is the mirror image of d1, so let's test it and see the same problem on the other side.\n\nPlay Kf1.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. Going to f1 is the mirror image of d1, so let's test it and see the same problem on the other side.\n\nPlay Kf1.",
           "visuals": {
             "arrows": [
               {
@@ -367,7 +367,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "Same position. We go to the centre square, right in front of the pawn. From e1 we can meet his king whichever side it chooses: d1 if it goes to d3, f1 if it goes to f3. This is the only drawing move.\n\nPlay Ke1.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. We go to the centre square, right in front of the pawn. From e1 we can meet his king whichever side it chooses: d1 if it goes to d3, f1 if it goes to f3. This is the only drawing move.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -493,7 +493,7 @@
           "acceptedMoves": [
             "e2e1"
           ],
-          "coachText": "Same position. This time he won't commit to a side straight away, so let's watch what he does. We start the same way.\n\nPlay Ke1.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. This time he won't commit to a side straight away, so let's watch what he does. We start the same way.\n\nPlay Ke1.",
           "visuals": {
             "arrows": [
               {
@@ -739,7 +739,7 @@
             "e3e2",
             "e3d2"
           ],
-          "coachText": "A new position: the pawn is one rank further back. We're not on the back rank yet, so we have more room and the defence is easier. We stay on the second rank: d2, e2 and f2 all hold.\n\nOur job is to stop his king getting in front of its pawn.\n\nPlay Ke2.",
+          "coachText": "We're White, trying to hold the draw.\n\nA new position: the pawn is one rank further back. We're not on the back rank yet, so we have more room and the defence is easier. We stay on the second rank: d2, e2 and f2 all hold.\n\nOur job is to stop his king getting in front of its pawn.\n\nPlay Ke2.",
           "visuals": {
             "arrows": [
               {
@@ -962,7 +962,7 @@
           "acceptedMoves": [
             "f3g2"
           ],
-          "coachText": "A real game. We're White, and Black has the extra g-pawn. First, the rule: we get our king in front of the pawn. This is the only drawing move.\n\nPlay Kg2.",
+          "coachText": "We're trying to hold the draw.\n\nA real game. We're White, and Black has the extra g-pawn. First, the rule: we get our king in front of the pawn. This is the only drawing move.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -1108,7 +1108,7 @@
             "f5e6",
             "f5f6"
           ],
-          "coachText": "Welcome to Outflanking the King.\n\nOutflanking comes after the opposition: once the enemy king steps aside, our king walks round it, on the other side, to the key squares. So we take the opposition first, and when the king gives way to one side, we go round on the other.\n\nWe're White. First we put our king in front of the pawn and take the opposition.\n\nPlay Ke6.",
+          "coachText": "Welcome to Outflanking the King.\n\nWe're White and we want to win. Outflanking comes after the opposition: once the enemy king steps aside, our king walks round it, on the other side, to the key squares.\n\nSo we take the opposition first, by putting our king in front of the pawn. Then, when his king gives way to one side, we go round on the other.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -1305,7 +1305,7 @@
           "acceptedMoves": [
             "f4e5"
           ],
-          "coachText": "A new position, and our target is the b6 pawn. His king is close to it, but ours is much more active.\n\nWe approach with the opposition. From e5 we take the diagonal opposition: the kings face each other on a diagonal with one square between them.\n\nPlay Ke5.",
+          "coachText": "We're White, playing for the win.\n\nA new position, and our target is the b6 pawn. His king is close to it, but ours is much more active.\n\nWe approach with the opposition. From e5 we take the diagonal opposition: the kings face each other on a diagonal with one square between them.\n\nPlay Ke5.",
           "visuals": {
             "arrows": [
               {
@@ -1695,7 +1695,7 @@
           "acceptedMoves": [
             "e4d5"
           ],
-          "coachText": "A new position. Our king was on e4 facing his king on e6, and it was his move. We had the opposition, so he was in zugzwang: any king move gives us a way in. If he goes left, we go right toward g5; if he goes right, we go left toward the queenside pawns.\n\nHe went to f6, so we go the other way.\n\nPlay Kd5.",
+          "coachText": "We're White, playing for the win.\n\nA new position. Our king was on e4 facing his king on e6, and it was his move. We had the opposition, so he was in zugzwang: any king move gives us a way in. If he goes left, we go right toward g5; if he goes right, we go left toward the queenside pawns.\n\nHe went to f6, so we go the other way.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -1947,7 +1947,7 @@
           "acceptedMoves": [
             "e4e3"
           ],
-          "coachText": "Same position, but now it's our move, so he has the opposition. We have three natural king moves: d3, e3 and f3. Before we move, let's predict his answer: it'll go to e5. So the question is which square lets us meet it there. Let's test the natural one first.\n\nPlay Ke3.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position, but now it's our move, so he has the opposition. We have three natural king moves: d3, e3 and f3. Before we move, let's predict his answer: it'll go to e5. So the question is which square lets us meet it there. Let's test the natural one first.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -2370,7 +2370,7 @@
           "acceptedMoves": [
             "e4d3"
           ],
-          "coachText": "Same position. Let's ask where our king needs to be after he answers on e5. From d3 or f3, we can step sideways to e3 and meet the king. We keep our king facing his.\n\nPlay Kd3.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. Let's ask where our king needs to be after he answers on e5. From d3 or f3, we can step sideways to e3 and meet the king. We keep our king facing his.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -2515,7 +2515,7 @@
           "acceptedMoves": [
             "h4h5"
           ],
-          "coachText": "Now we have an extra pawn on h4, and it's attacked. Taking on g5 just returns to the last position with us to move, so he'd have the opposition. Instead, we pass the move with our pawn: the centre stays exactly the same, but now he has to move.\n\nPlay h5.",
+          "coachText": "We're White, playing for the win.\n\nNow we have an extra pawn on h4, and it's attacked. Taking on g5 just returns to the last position with us to move, so he'd have the opposition. Instead, we pass the move with our pawn: the centre stays exactly the same, but now he has to move.\n\nPlay h5.",
           "visuals": {
             "arrows": [
               {
@@ -2776,7 +2776,7 @@
           "acceptedMoves": [
             "h2h3"
           ],
-          "coachText": "Now our h-pawn starts on h2. Our spare pawn move is a reserve tempo: we can use it whenever we need to hand the turn to him. We use it now, and he has to move.\n\nPlay h3.",
+          "coachText": "We're White, playing for the win.\n\nNow our h-pawn starts on h2. Our spare pawn move is a reserve tempo: we can use it whenever we need to hand the turn to him. We use it now, and he has to move.\n\nPlay h3.",
           "visuals": {
             "arrows": [
               {
@@ -3037,7 +3037,7 @@
             "d5d4",
             "d5c4"
           ],
-          "coachText": "A new position. Our extra pawn on c6 is passed and protected, our king is active, and his king is trapped on the back rank. It looks completely winning. Let's walk straight in and see where the trap is.\n\nPlay Kd6.",
+          "coachText": "We're White, playing for the win.\n\nA new position. Our extra pawn on c6 is passed and protected, our king is active, and his king is trapped on the back rank. It looks completely winning. Let's walk straight in and see where the trap is.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -3150,7 +3150,7 @@
             "d5d4",
             "d5c4"
           ],
-          "coachText": "Same position. Now let's try to enter from the side instead.\n\nPlay Ke6.",
+          "coachText": "We're White, playing for the win.\n\nSame position. Now let's try to enter from the side instead.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -3332,7 +3332,7 @@
             "d5d4",
             "d5c4"
           ],
-          "coachText": "Same position. Our c6 pawn isn't an asset here: it blocks our own king. So we get rid of it. If he doesn't take it, it simply promotes.\n\nPlay c7.",
+          "coachText": "We're White, playing for the win.\n\nSame position. Our c6 pawn isn't an asset here: it blocks our own king. So we get rid of it. If he doesn't take it, it simply promotes.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -3711,7 +3711,7 @@
             "e5d6",
             "e5d5"
           ],
-          "coachText": "A real game, and we're White. His king is on h5, and our target is the b6 pawn. Taking the opposition from f5 only draws: we don't need to face the king at all. We head for b6.\n\nPlay Kd5.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're White. His king is on h5, and our target is the b6 pawn. Taking the opposition from f5 only draws: we don't need to face the king at all. We head for b6.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -4222,7 +4222,7 @@
           "acceptedMoves": [
             "f3e3"
           ],
-          "coachText": "Our target is the d5 pawn. Taking the opposition from g4 only draws, so we go round the other way, toward d4. This is the only winning move.\n\nPlay Ke3.",
+          "coachText": "We're White, playing for the win.\n\nOur target is the d5 pawn. Taking the opposition from g4 only draws, so we go round the other way, toward d4. This is the only winning move.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -4464,7 +4464,7 @@
           "acceptedMoves": [
             "d3d4"
           ],
-          "coachText": "Welcome to Triangulation. Here we learn to waste a move with our king on purpose, so our opponent has to move.\n\nA real game, and we're White. The front pawn on e5 needs our king to protect it, and the natural plan is to put our king on d4, right next to it. Let's test it.\n\nPlay Kd4.",
+          "coachText": "Welcome to Triangulation: wasting a move with our king on purpose, so our opponent is the one who has to move.\n\nWe're White and we want to win. A real game: the front pawn on e5 needs our king to protect it, and the natural plan is to put our king on d4, right next to it. Let's test that first.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -4559,7 +4559,7 @@
             "d3e3",
             "d3c3"
           ],
-          "coachText": "Same position. d4 is the right square, but we want to arrive there with him to move. So we take the long way: c4, then d4, two moves round a triangle. His king can't reach e5 in one move, so the pawn is safe for now.\n\nPlay Kc4.",
+          "coachText": "We're White, playing for the win.\n\nSame position. d4 is the right square, but we want to arrive there with him to move. So we take the long way: c4, then d4, two moves round a triangle. His king can't reach e5 in one move, so the pawn is safe for now.\n\nPlay Kc4.",
           "visuals": {
             "arrows": [
               {
@@ -4962,7 +4962,7 @@
             "d3c3",
             "e3e4"
           ],
-          "coachText": "One thing changed: our back pawn is on e3 instead of e4. That pawn still has a move to spare, and it will matter. This time we go straight to d4.\n\nPlay Kd4.",
+          "coachText": "We're White, playing for the win.\n\nOne thing changed: our back pawn is on e3 instead of e4. That pawn still has a move to spare, and it will matter. This time we go straight to d4.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -5307,7 +5307,7 @@
           "acceptedMoves": [
             "b3b4"
           ],
-          "coachText": "A new position, and we're White. Our king on b3 guards c4, but it also blocks our b-pawn, and his king on d3 is waiting for it to leave. If he had the move here, every move of his would lose.\n\nSo we go round a triangle: b4, then a3, then back to b3. This is the only winning move.\n\nPlay Kb4.",
+          "coachText": "We're playing for the win.\n\nA new position, and we're White. Our king on b3 guards c4, but it also blocks our b-pawn, and his king on d3 is waiting for it to leave. If he had the move here, every move of his would lose.\n\nSo we go round a triangle: b4, then a3, then back to b3. This is the only winning move.\n\nPlay Kb4.",
           "visuals": {
             "arrows": [
               {
@@ -5672,7 +5672,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Welcome to the Sixth-Rank Rule.\n\nGet your king to the sixth rank ahead of its pawn and you win, whoever's move it is, except with a rook pawn. Once we recognise this setup, we don't need to calculate from scratch.\n\nWe're White. He had to move and went to d8, so we step round on the other side: our king clears the pawn's path.\n\nPlay Kf7.",
+          "coachText": "Welcome to the Sixth-Rank Rule.\n\nWe're White and we want to win. The rule: get our king to the sixth rank ahead of its pawn and we win, whoever's move it is, except with a rook pawn. Once we recognise this setup, we don't need to calculate from scratch.\n\nHere he had to move and went to d8, so we step round on the other side: our king clears the pawn's path.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -5815,7 +5815,7 @@
             "e6f6",
             "e6d6"
           ],
-          "coachText": "Same position, but now it's our move. The rule says we still win. First we get our king out of the pawn's way: going to d6 or f6 both win.\n\nPlay Kd6.",
+          "coachText": "We're White, playing for the win.\n\nSame position, but now it's our move. The rule says we still win. First we get our king out of the pawn's way: going to d6 or f6 both win.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -5995,7 +5995,7 @@
             "e2e3",
             "e2e4"
           ],
-          "coachText": "A new position: our king is already on e6, but our pawn is still back on e2. That doesn't change anything: once the king is on the sixth rank in front, the pawn's distance doesn't matter. We march it up.\n\nPlay e4.",
+          "coachText": "We're White, playing for the win.\n\nA new position: our king is already on e6, but our pawn is still back on e2. That doesn't change anything: once the king is on the sixth rank in front, the pawn's distance doesn't matter. We march it up.\n\nPlay e4.",
           "visuals": {
             "arrows": [
               {
@@ -6232,7 +6232,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "A new position: a knight pawn, on the b-file. Knight pawns still win under the rule, but near the edge there are stalemate tricks. Let's test the central route and see where the traps are.\n\nPlay Kc6.",
+          "coachText": "We're White, playing for the win.\n\nA new position: a knight pawn, on the b-file. Knight pawns still win under the rule, but near the edge there are stalemate tricks. Let's test the central route and see where the traps are.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -6347,7 +6347,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Same position. We take the central route again, and this time we try a different finish.\n\nPlay Kc6.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We take the central route again, and this time we try a different finish.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -6489,7 +6489,7 @@
             "b6c6",
             "b6a6"
           ],
-          "coachText": "Same position. We go round the outside instead, and deliberately leave his king room to move. With our king on the a-file, he's never stalemated, so we can keep improving our position.\n\nPlay Ka6.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We go round the outside instead, and deliberately leave his king room to move. With our king on the a-file, he's never stalemated, so we can keep improving our position.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -6663,7 +6663,7 @@
             "a6b6",
             "a6b5"
           ],
-          "coachText": "A new position: the same setup with a rook pawn. Our king has reached the sixth rank ahead of its pawn, so we play for the win.\n\nPlay Kb6.",
+          "coachText": "We're White, playing for the win.\n\nA new position: the same setup with a rook pawn. Our king has reached the sixth rank ahead of its pawn, so we play for the win.\n\nPlay Kb6.",
           "visuals": {
             "arrows": [
               {
@@ -6769,7 +6769,7 @@
           "acceptedMoves": [
             "a5a6"
           ],
-          "coachText": "A real game, and we're White. This is the knight-pawn ending from Example 4. First we bring our king up on the outside.\n\nPlay Ka6.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're White. This is the knight-pawn ending from Example 4. First we bring our king up on the outside.\n\nPlay Ka6.",
           "visuals": {
             "arrows": [
               {
@@ -6971,7 +6971,7 @@
             "d5e5",
             "d5e4"
           ],
-          "coachText": "Welcome to Corresponding Squares.\n\nRelated squares, often called corresponding squares, are squares of mutual zugzwang: positions where whoever has to move loses. White's king was on f6 and ours on d5, each defending its own pawn and attacking the other. Neither side wants it to be their turn.\n\nWe're Black. White had to move, stepped away to g5, and left e5 undefended.\n\nPlay Kxe5.",
+          "coachText": "Welcome to Corresponding Squares.\n\nWe're Black and we want to win. Corresponding squares are squares of mutual zugzwang: positions where whoever has to move loses. White's king is on f6 and ours on d5, each defending its own pawn and attacking the other, so neither side wants it to be their turn.\n\nWhite had to move, stepped away to g5, and left e5 undefended. So we take it.\n\nPlay Kxe5.",
           "visuals": {
             "arrows": [
               {
@@ -7301,7 +7301,7 @@
             "f6g6",
             "f6e6"
           ],
-          "coachText": "Same board, but this time Black had to move, and the result reverses. He had to leave d5, his king went to c6, and now e6 has no defender.\n\nWe're White.\n\nPlay Kxe6.",
+          "coachText": "We're playing for the win.\n\nSame board, but this time Black had to move, and the result reverses. He had to leave d5, his king went to c6, and now e6 has no defender.\n\nWe're White.\n\nPlay Kxe6.",
           "visuals": {
             "arrows": [
               {
@@ -7489,7 +7489,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Now the kings start on g6 and c5, and it's our move. f6 and d5 are corresponding squares: whenever White plays king to f6, Black has to respond with king to d5, and whenever Black plays king to d5, White has to respond with king to f6.\n\nGoing to f6 now lets him answer on d5, and we'd be the one to move. So we attack e6 from f7 instead: he has to defend it.\n\nPlay Kf7.",
+          "coachText": "We're White, playing for the win.\n\nNow the kings start on g6 and c5, and it's our move. f6 and d5 are corresponding squares: whenever White plays king to f6, Black has to respond with king to d5, and whenever Black plays king to d5, White has to respond with king to f6.\n\nGoing to f6 now lets him answer on d5, and we'd be the one to move. So we attack e6 from f7 instead: he has to defend it.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -7750,7 +7750,7 @@
           "acceptedMoves": [
             "c5d4"
           ],
-          "coachText": "Same kings, but now it's our move, and we're Black. Going to d5 now lets White answer on f6, and we'd be the one to move. So we attack e5 from d4 instead: he has to defend it.\n\nPlay Kd4.",
+          "coachText": "We're playing for the win.\n\nSame kings, but now it's our move, and we're Black. Going to d5 now lets White answer on f6, and we'd be the one to move. So we attack e5 from d4 instead: he has to defend it.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -8147,7 +8147,7 @@
           "acceptedMoves": [
             "e2e3"
           ],
-          "coachText": "A new position. The pawn chains are fixed, so only the kings can fight. The corresponding squares here are e3 and d5: from e3 our king attacks e4, and from d5 his king guards it and attacks our d4 pawn. Whenever our king goes to e3, he needs to be able to answer on d5.\n\nKe3 looks like an improvement, so let's test it.\n\nPlay Ke3.",
+          "coachText": "We're White, playing for the win.\n\nA new position. The pawn chains are fixed, so only the kings can fight. The corresponding squares here are e3 and d5: from e3 our king attacks e4, and from d5 his king guards it and attacks our d4 pawn. Whenever our king goes to e3, he needs to be able to answer on d5.\n\nKe3 looks like an improvement, so let's test it.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -8412,7 +8412,7 @@
             "e2d2",
             "e2f2"
           ],
-          "coachText": "Same position. No matter where our king goes, it needs access to e3, and both d2 and f2 are fine. We stay on the second rank: from there we can step onto e3 the moment his king lands on d5.\n\nPlay Kd2.",
+          "coachText": "We're White, playing for the win.\n\nSame position. No matter where our king goes, it needs access to e3, and both d2 and f2 are fine. We stay on the second rank: from there we can step onto e3 the moment his king lands on d5.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -8723,7 +8723,7 @@
           "acceptedMoves": [
             "e2d2"
           ],
-          "coachText": "Same position. We keep access to e3.\n\nPlay Kd2.",
+          "coachText": "We're White, playing for the win.\n\nWe're White, playing for the win.\n\nSame position. We keep access to e3.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -9041,7 +9041,7 @@
           "acceptedMoves": [
             "e2d2"
           ],
-          "coachText": "Same position. We keep access to e3.\n\nPlay Kd2.",
+          "coachText": "We're White, playing for the win.\n\nWe're White, playing for the win.\n\nSame position. We keep access to e3.\n\nPlay Kd2.",
           "visuals": {
             "arrows": [
               {
@@ -9201,7 +9201,7 @@
           "acceptedMoves": [
             "e2f2"
           ],
-          "coachText": "A real game, and we're White. His king wants f3, then g2, to win our h-pawn. Here there are many corresponding squares, and they follow a pattern: two files to the right of his king, on the same rank.\n\nWe keep his king off f3 and e3. This is the only drawing move.\n\nPlay Kf2.",
+          "coachText": "We're trying to hold the draw.\n\nA real game, and we're White. His king wants f3, then g2, to win our h-pawn. Here there are many corresponding squares, and they follow a pattern: two files to the right of his king, on the same rank.\n\nWe keep his king off f3 and e3. This is the only drawing move.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -9431,7 +9431,7 @@
             "b5b6",
             "b5c6"
           ],
-          "coachText": "Welcome to Shouldering the Enemy King.\n\nBody-checking, often called shouldering, means using our king to block the enemy king's path, forcing it to take a longer route. The benefit is time: while the enemy king walks round, we gain a tempo.\n\nWe're White. We don't push the pawn yet, or his king walks over to the corner in front of it. We put our king in the way first, to stop his king crossing toward c8.\n\nPlay Kc6.",
+          "coachText": "Welcome to Shouldering the Enemy King.\n\nWe're White and we want to win. Shouldering means using our king to block the enemy king's path, forcing it to take a longer route. The benefit is time: while his king walks round, we gain a tempo.\n\nWe don't push the pawn yet, or his king walks over to the corner in front of it. We put our king in the way first, to stop his king crossing toward c8.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -9669,7 +9669,7 @@
           "acceptedMoves": [
             "e6d7"
           ],
-          "coachText": "A new position, and our target is the a7 pawn. Three king routes reach it in four moves: via d7, d6 or d5. They look equally fast, but they aren't equally good: what matters is what his king does in the meantime. Let's test d7 first.\n\nPlay Kd7.",
+          "coachText": "We're White, playing for the win.\n\nA new position, and our target is the a7 pawn. Three king routes reach it in four moves: via d7, d6 or d5. They look equally fast, but they aren't equally good: what matters is what his king does in the meantime. Let's test d7 first.\n\nPlay Kd7.",
           "visuals": {
             "arrows": [
               {
@@ -9892,7 +9892,7 @@
           "acceptedMoves": [
             "e6d6"
           ],
-          "coachText": "Same position. Let's test the middle route.\n\nPlay Kd6.",
+          "coachText": "We're White, playing for the win.\n\nSame position. Let's test the middle route.\n\nPlay Kd6.",
           "visuals": {
             "arrows": [
               {
@@ -10060,7 +10060,7 @@
           "acceptedMoves": [
             "e6d5"
           ],
-          "coachText": "Same position. We take the route that also gets in the way. From d5 our king stands right on his path and takes away the shortcut through d4 and e5. It reaches a7 just as fast, but now he has to go the long way round. This is the only winning move.\n\nPlay Kd5.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We take the route that also gets in the way. From d5 our king stands right on his path and takes away the shortcut through d4 and e5. It reaches a7 just as fast, but now he has to go the long way round. This is the only winning move.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -10303,7 +10303,7 @@
           "acceptedMoves": [
             "c2c3"
           ],
-          "coachText": "A new race. We want to win b7 before his king gets to our pawn. The direct route along the c-file is the shortest, so let's test it.\n\nPlay Kc3.",
+          "coachText": "We're White, playing for the win.\n\nA new race. We want to win b7 before his king gets to our pawn. The direct route along the c-file is the shortest, so let's test it.\n\nPlay Kc3.",
           "visuals": {
             "arrows": [
               {
@@ -10466,7 +10466,7 @@
           "acceptedMoves": [
             "c2d3"
           ],
-          "coachText": "Same position. We don't choose a route only because it's the shortest. From d3 our king still heads for b7, and it also takes e4 away from his king. This is the only winning move.\n\nPlay Kd3.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We don't choose a route only because it's the shortest. From d3 our king still heads for b7, and it also takes e4 away from his king. This is the only winning move.\n\nPlay Kd3.",
           "visuals": {
             "arrows": [
               {
@@ -10868,7 +10868,7 @@
           "acceptedMoves": [
             "e2e3"
           ],
-          "coachText": "A real game. We're White, a pawn down. His king wants to walk in through d3 and escort the e-pawn. Going after the g3 pawn is the shortest route to a target, but it lets his king through.\n\nSo we block its route instead. This is the only drawing move.\n\nPlay Ke3.",
+          "coachText": "We're trying to hold the draw.\n\nA real game. We're White, a pawn down. His king wants to walk in through d3 and escort the e-pawn. Going after the g3 pawn is the shortest route to a target, but it lets his king through.\n\nSo we block its route instead. This is the only drawing move.\n\nPlay Ke3.",
           "visuals": {
             "arrows": [
               {
@@ -11056,7 +11056,7 @@
           "acceptedMoves": [
             "h3g2"
           ],
-          "coachText": "We're Black. White's f-pawn will queen, so our h-pawn has to queen too. His king wants to reach f1 or f2 to stop our pawn. Kg2 covers both squares and clears the way for our pawn. This is the only drawing move.\n\nPlay Kg2.",
+          "coachText": "We're trying to hold the draw.\n\nWe're Black. White's f-pawn will queen, so our h-pawn has to queen too. His king wants to reach f1 or f2 to stop our pawn. Kg2 covers both squares and clears the way for our pawn. This is the only drawing move.\n\nPlay Kg2.",
           "visuals": {
             "arrows": [
               {
@@ -11197,7 +11197,7 @@
           "acceptedMoves": [
             "g5g6"
           ],
-          "coachText": "Welcome to Connected Passed Pawns: pawns on neighbouring files that protect each other. Their great strength is that they protect each other, even when their king is far away.\n\nOur f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs. He took f4 anyway, and now his king is behind our g-pawn and outside its square. We're White.\n\nPlay g6.",
+          "coachText": "Welcome to Connected Passed Pawns: pawns on neighbouring files that protect each other, even when their king is far away.\n\nWe're White and we want to win. Our f4 pawn protected g5 directly, and g5 protected f4 in a different way: if Black takes f4, g5 runs. He took f4 anyway, and now his king is behind our g-pawn and outside its square.\n\nPlay g6.",
           "visuals": {
             "arrows": [
               {
@@ -11310,7 +11310,7 @@
             "a1b2",
             "a1b1"
           ],
-          "coachText": "Same position, but this time his king stayed in the square of the pawns. He still can't take f4, because g5 would run. So we don't waste time defending our pawns with the king: they defend themselves. We bring our king up.\n\nPlay Kb2.",
+          "coachText": "We're White, playing for the win.\n\nSame position, but this time his king stayed in the square of the pawns. He still can't take f4, because g5 would run. So we don't waste time defending our pawns with the king: they defend themselves. We bring our king up.\n\nPlay Kb2.",
           "visuals": {
             "arrows": [
               {
@@ -11686,7 +11686,7 @@
             "c3b2",
             "c3b3"
           ],
-          "coachText": "A new position. He has a passed a-pawn of his own. His king still can't take our connected pawns safely, so they defend themselves. That frees our king for another job: go and take a7 first.\n\nPlay Kb4.",
+          "coachText": "We're White, playing for the win.\n\nA new position. He has a passed a-pawn of his own. His king still can't take our connected pawns safely, so they defend themselves. That frees our king for another job: go and take a7 first.\n\nPlay Kb4.",
           "visuals": {
             "arrows": [
               {
@@ -12164,7 +12164,7 @@
             "c3c2",
             "c3b2"
           ],
-          "coachText": "A new position: now he has connected passers too. Our king can't take the front black pawn without releasing its partner, and his king has the same problem with ours.\n\nPlay Kb4.",
+          "coachText": "We're White, playing for the win.\n\nA new position: now he has connected passers too. Our king can't take the front black pawn without releasing its partner, and his king has the same problem with ours.\n\nPlay Kb4.",
           "visuals": {
             "arrows": [
               {
@@ -12250,7 +12250,7 @@
             "e5d4",
             "e5d5"
           ],
-          "coachText": "A new position, with our rook pawn on h7. Rook pawns bring stalemate tricks near the corner. Let's test the natural king approach.\n\nPlay Ke6.",
+          "coachText": "We're White, playing for the win.\n\nA new position, with our rook pawn on h7. Rook pawns bring stalemate tricks near the corner. Let's test the natural king approach.\n\nPlay Ke6.",
           "visuals": {
             "arrows": [
               {
@@ -12343,7 +12343,7 @@
             "e5d4",
             "e5d5"
           ],
-          "coachText": "Same position. We don't need to keep both pawns of the pair alive, so we give up the rook pawn: it's the one causing the stalemate tricks.\n\nPlay h8=Q+.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We don't need to keep both pawns of the pair alive, so we give up the rook pawn: it's the one causing the stalemate tricks.\n\nPlay h8=Q+.",
           "visuals": {
             "arrows": [
               {
@@ -12512,7 +12512,7 @@
             "f5e6",
             "f5f6"
           ],
-          "coachText": "A new position. His c-pawn is close to queening, and his king blocks our pawns. Pushing a pawn now would let his king blockade them, so we improve our king first.\n\nPlay Kf6.",
+          "coachText": "We're White, playing for the win.\n\nA new position. His c-pawn is close to queening, and his king blocks our pawns. Pushing a pawn now would let his king blockade them, so we improve our king first.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -12679,7 +12679,7 @@
           "acceptedMoves": [
             "b5b6"
           ],
-          "coachText": "A new position: two connected pawns against a light-squared bishop, with the kings far away. Which pawn we push matters. Let's test the push on the b-file.\n\nPlay b6.",
+          "coachText": "We're White, playing for the win.\n\nA new position: two connected pawns against a light-squared bishop, with the kings far away. Which pawn we push matters. Let's test the push on the b-file.\n\nPlay b6.",
           "visuals": {
             "arrows": [
               {
@@ -12737,7 +12737,7 @@
           "acceptedMoves": [
             "c5c6"
           ],
-          "coachText": "Same position. We push the pawn that stops the bishop's blockade. On c6 our pawn takes b7 away, and our b-pawn will queen on b8, a dark square the bishop can never cover. This is the only winning move.\n\nPlay c6.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We push the pawn that stops the bishop's blockade. On c6 our pawn takes b7 away, and our b-pawn will queen on b8, a dark square the bishop can never cover. This is the only winning move.\n\nPlay c6.",
           "visuals": {
             "arrows": [
               {
@@ -12924,7 +12924,7 @@
             "b6b7",
             "c5c6"
           ],
-          "coachText": "A new position: two pawns against a rook, with both kings far away. With both kings far away, a connected pair on the sixth rank can beat a rook. For Black it works the same way, with the pair on the third rank.\n\nPlay c6.",
+          "coachText": "We're White, playing for the win.\n\nA new position: two pawns against a rook, with both kings far away. With both kings far away, a connected pair on the sixth rank can beat a rook. For Black it works the same way, with the pair on the third rank.\n\nPlay c6.",
           "visuals": {
             "arrows": [
               {
@@ -13034,7 +13034,7 @@
             "e6d6",
             "b5b4"
           ],
-          "coachText": "A real game, and we're Black. Our connected pair is the b5 and c4 pawns, and the front pawn is c4. Pushing it with check looks forcing, but on c3 nothing protects it, and White's king takes it. So we bring the rear pawn up instead.\n\nPlay b4.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're Black. Our connected pair is the b5 and c4 pawns, and the front pawn is c4. Pushing it with check looks forcing, but on c3 nothing protects it, and White's king takes it. So we bring the rear pawn up instead.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -13225,7 +13225,7 @@
           "acceptedMoves": [
             "a4a5"
           ],
-          "coachText": "Welcome to the Distant Passer.\n\nAn outside passed pawn sits well away from the rest, most often on the a- or h-file. It's strong because it drags the enemy king away from the action.\n\nWe're White, and our king already stands in front of his e-pawn. We push the a-pawn far enough that his king has to chase it.\n\nPlay a5.",
+          "coachText": "Welcome to the Distant Passer.\n\nWe're White and we want to win. An outside passed pawn sits well away from the rest, most often on the a- or h-file. It's strong because it drags the enemy king away from the action.\n\nOur king already stands in front of his e-pawn, so we push the a-pawn far enough that his king has to chase it.\n\nPlay a5.",
           "visuals": {
             "arrows": [
               {
@@ -13553,7 +13553,7 @@
           "acceptedMoves": [
             "b4b5"
           ],
-          "coachText": "A new position: now we have b4 as well, and he has a6, so nobody has an outside passer yet. We create one with a pawn exchange.\n\nPlay b5.",
+          "coachText": "We're White, playing for the win.\n\nA new position: now we have b4 as well, and he has a6, so nobody has an outside passer yet. We create one with a pawn exchange.\n\nPlay b5.",
           "visuals": {
             "arrows": [
               {
@@ -13897,7 +13897,7 @@
           "acceptedMoves": [
             "a2a3"
           ],
-          "coachText": "A new position. Our plan is a3 and b4, making a passer out on the wing. Let's test the natural move order first.\n\nPlay a3.",
+          "coachText": "We're White, playing for the win.\n\nA new position. Our plan is a3 and b4, making a passer out on the wing. Let's test the natural move order first.\n\nPlay a3.",
           "visuals": {
             "arrows": [
               {
@@ -14394,7 +14394,7 @@
           "acceptedMoves": [
             "b2b3"
           ],
-          "coachText": "Same position. We stop his idea before starting our own: after b3, a4 no longer fixes both our pawns. There's no need to rush when he can't stop our plan.\n\nPlay b3.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We stop his idea before starting our own: after b3, a4 no longer fixes both our pawns. There's no need to rush when he can't stop our plan.\n\nPlay b3.",
           "visuals": {
             "arrows": [
               {
@@ -14804,7 +14804,7 @@
           "acceptedMoves": [
             "c4c5"
           ],
-          "coachText": "A new position: nobody has a passed pawn on the queenside. Our king is active, but if he keeps the structure intact there's no way in.\n\nSo we give up the c-pawn to pull his b6 pawn away and make a passer on the far side.\n\nPlay c5+.",
+          "coachText": "We're White, playing for the win.\n\nA new position: nobody has a passed pawn on the queenside. Our king is active, but if he keeps the structure intact there's no way in.\n\nSo we give up the c-pawn to pull his b6 pawn away and make a passer on the far side.\n\nPlay c5+.",
           "visuals": {
             "arrows": [
               {
@@ -15242,7 +15242,7 @@
           "acceptedMoves": [
             "b4c5"
           ],
-          "coachText": "A real game, and we're Black. Our outside passer is the a6 pawn, and escorting it with our king only draws. Instead we send our king toward the centre, where White's pawns are. This is the only winning move.\n\nPlay Kc5.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're Black. Our outside passer is the a6 pawn, and escorting it with our king only draws. Instead we send our king toward the centre, where White's pawns are. This is the only winning move.\n\nPlay Kc5.",
           "visuals": {
             "arrows": [
               {
@@ -15880,7 +15880,7 @@
             "g4f3",
             "g4f4"
           ],
-          "coachText": "We're White. Our h-pawn is the bait, and the a6 pawn is the target. Pushing h6 with check would just give the pawn away, so we bring our king toward the queenside.\n\nPlay Kg5.",
+          "coachText": "We're playing for the win.\n\nWe're White. Our h-pawn is the bait, and the a6 pawn is the target. Pushing h6 with check would just give the pawn away, so we bring our king toward the queenside.\n\nPlay Kg5.",
           "visuals": {
             "arrows": [
               {
@@ -16259,7 +16259,7 @@
             "h2h1",
             "h2g1"
           ],
-          "coachText": "Welcome to the Rook-Pawn Corner: draws against a- and h-pawns.\n\nThey're good news for the defender: the edge removes one side the attacking king could go round. Against a rook pawn, reaching the corner square in front of it makes the draw easy.\n\nWe're White, and our king already blocks the pawn, so we step into the corner.\n\nPlay Kh1.",
+          "coachText": "Welcome to the Rook-Pawn Corner: how to draw against an a- or h-pawn.\n\nWe're White and we want to draw. Rook pawns are good news for the defender: the edge removes one side the attacking king could go round. Against a rook pawn, reaching the corner square in front of it makes the draw easy.\n\nOur king already blocks the pawn, so we step into the corner.\n\nPlay Kh1.",
           "visuals": {
             "arrows": [
               {
@@ -16371,7 +16371,7 @@
           "acceptedMoves": [
             "e3f2"
           ],
-          "coachText": "A new position. This time his king is in front of its pawn, which is normally what the attacker wants. But the edge of the board can work for us too: we shut the king in so it never escapes the corner. This is the only drawing move.\n\nPlay Kf2.",
+          "coachText": "We're White, trying to hold the draw.\n\nA new position. This time his king is in front of its pawn, which is normally what the attacker wants. But the edge of the board can work for us too: we shut the king in so it never escapes the corner. This is the only drawing move.\n\nPlay Kf2.",
           "visuals": {
             "arrows": [
               {
@@ -16543,7 +16543,7 @@
           "acceptedMoves": [
             "f4f3"
           ],
-          "coachText": "A new position. Here we have two jobs: stop his king reaching g1, beside the promotion square, and keep our own road to the corner.\n\nPlay Kf3.",
+          "coachText": "We're White, trying to hold the draw.\n\nA new position. Here we have two jobs: stop his king reaching g1, beside the promotion square, and keep our own road to the corner.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -16724,7 +16724,7 @@
           "acceptedMoves": [
             "f4f3"
           ],
-          "coachText": "Same position. Again, we start by heading toward the corner.\n\nPlay Kf3.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. Again, we start by heading toward the corner.\n\nPlay Kf3.",
           "visuals": {
             "arrows": [
               {
@@ -16901,7 +16901,7 @@
             "c5d4",
             "c5c4"
           ],
-          "coachText": "A new position. Our king looks far from the h-pawn, but our target isn't the pawn: it's the drawing zone at g1 and h1. We take the diagonal, the shortest road there. If he just pushes the pawn, our king keeps running toward the h-file and gets in front of it.\n\nPlay Kd4.",
+          "coachText": "We're White, trying to hold the draw.\n\nA new position. Our king looks far from the h-pawn, but our target isn't the pawn: it's the drawing zone at g1 and h1. We take the diagonal, the shortest road there. If he just pushes the pawn, our king keeps running toward the h-file and gets in front of it.\n\nPlay Kd4.",
           "visuals": {
             "arrows": [
               {
@@ -17051,7 +17051,7 @@
             "e5f6",
             "e5f5"
           ],
-          "coachText": "A real game, and we're Black, a pawn down. Going after the a4 pawn wins it, but White's h-pawn queens. So we forget it and race our king toward the h8 corner.\n\nPlay Kf5.",
+          "coachText": "We're trying to hold the draw.\n\nA real game, and we're Black, a pawn down. Going after the a4 pawn wins it, but White's h-pawn queens. So we forget it and race our king toward the h8 corner.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -17352,7 +17352,7 @@
             "f8e7",
             "f8e8"
           ],
-          "coachText": "We're White, defending against a passed a-pawn. Our king must get to its corner, in front of it.\n\nPlay Ke7.",
+          "coachText": "We're trying to hold the draw.\n\nWe're White, defending against a passed a-pawn. Our king must get to its corner, in front of it.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {
@@ -17565,7 +17565,7 @@
           "acceptedMoves": [
             "c6c7"
           ],
-          "coachText": "Welcome to Réti's Double Threat, from his famous study. It looks as if White is too slow in both races.\n\nOur king stands outside the h-pawn's square, so a straight chase fails, and it's also far from our own pawn, while his king is right next to it. Yet White can draw, with an idea that shows how strong the king is in an endgame. First, let's test the obvious pawn race.\n\nPlay c7.",
+          "coachText": "Welcome to Réti's Double Threat, from his famous study.\n\nWe're White and we want to draw. It looks as if we're too slow in both races: our king stands outside the h-pawn's square, so a straight chase fails, and it's also far from our own pawn, while his king is right next to it.\n\nYet White can draw, with an idea that shows how strong the king is in an endgame. First, let's test the obvious pawn race.\n\nPlay c7.",
           "visuals": {
             "arrows": [
               {
@@ -17780,7 +17780,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position. We don't choose between the two pawns: we move our king diagonally. Each diagonal step brings it closer to the h-pawn's square and closer to our own pawn at the same time. Our king has two jobs: catch his pawn, or get close enough to help ours queen. This is the only drawing move.\n\nPlay Kg7.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. We don't choose between the two pawns: we move our king diagonally. Each diagonal step brings it closer to the h-pawn's square and closer to our own pawn at the same time. Our king has two jobs: catch his pawn, or get close enough to help ours queen. This is the only drawing move.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -17984,7 +17984,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position.\n\nPlay Kg7.",
+          "coachText": "We're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nSame position.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -18194,7 +18194,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position.\n\nPlay Kg7.",
+          "coachText": "We're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nSame position.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -18431,7 +18431,7 @@
           "acceptedMoves": [
             "h8g7"
           ],
-          "coachText": "Same position.\n\nPlay Kg7.",
+          "coachText": "We're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nSame position.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -18633,7 +18633,7 @@
           "acceptedMoves": [
             "g6f5"
           ],
-          "coachText": "A real game, and we're White. His queenside pawns are dangerous, and our b-pawns need protecting. We head diagonally toward both. This is the only drawing move.\n\nPlay Kf5.",
+          "coachText": "We're trying to hold the draw.\n\nA real game, and we're White. His queenside pawns are dangerous, and our b-pawns need protecting. We head diagonally toward both. This is the only drawing move.\n\nPlay Kf5.",
           "visuals": {
             "arrows": [
               {
@@ -18850,7 +18850,7 @@
           "acceptedMoves": [
             "b1b2"
           ],
-          "coachText": "We're Black. Our a-pawn will fall, and what matters is where our king goes next. Kb2 heads toward the f-pawn along the diagonal. This is the only drawing move.\n\nPlay Kb2.",
+          "coachText": "We're trying to hold the draw.\n\nWe're Black. Our a-pawn will fall, and what matters is where our king goes next. Kb2 heads toward the f-pawn along the diagonal. This is the only drawing move.\n\nPlay Kb2.",
           "visuals": {
             "arrows": [
               {

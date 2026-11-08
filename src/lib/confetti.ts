@@ -89,6 +89,15 @@ export function celebrateLessonComplete() {
   });
 }
 
+// --- EXAMPLE COMPLETE: finishing one example inside a lesson. Just the two
+// corner cannons, lighter than a whole lesson, so it lands every time without
+// getting in the way of the next example.
+export function celebrateExampleComplete() {
+  const base = { colors: ['#44cc44', '#3b82f6', '#ffd700', '#ffffff'], zIndex: 9999, disableForReducedMotion: true };
+  fireConfetti({ ...base, particleCount: 32, angle: 60, spread: 70, startVelocity: 50, origin: { x: 0, y: 0.9 } });
+  fireConfetti({ ...base, particleCount: 32, angle: 120, spread: 70, startVelocity: 50, origin: { x: 1, y: 0.9 } });
+}
+
 // --- RATING TEST COMPLETE: ten adaptive positions is a real milestone.
 // This bridges the final position into the Elo reveal that follows.
 export function celebrateRatingComplete() {

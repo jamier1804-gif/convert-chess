@@ -28,7 +28,7 @@
           "acceptedMoves": [
             "g6f7"
           ],
-          "coachText": "Welcome to Bishop and Knight Mate. There are three phases: we box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst we centralise our king. The bishop is a diagonal wall and the knight plugs its gaps, and we only advance while both pieces stay protected. No chasing with random checks.\n\nThese examples start at the edge. Our bishop moves on light squares, so a8 and h1 are the target corners. His king is on h8, a dark square: the wrong corner, where our bishop can never check it. Let's try the apparent finishing move and see the danger.\n\nPlay Bf7.",
+          "coachText": "Welcome to Bishop and Knight Mate.\n\nWe're White and we want checkmate. There are three phases: we box the king onto an edge, drive it along that edge with the W manoeuvre, then use a fixed mating pattern.\n\nFirst we centralise our king. The bishop is a diagonal wall and the knight plugs its gaps, and we only advance while both pieces stay protected. No chasing with random checks.\n\nThese examples start at the edge. Our bishop moves on light squares, so a8 and h1 are the target corners. His king is on h8, a dark square: the wrong corner, where our bishop can never check it. Let's try the apparent finishing move and see the danger.\n\nPlay Bf7.",
           "visuals": {
             "arrows": [
               {
@@ -116,7 +116,7 @@
             "e6d4",
             "e6c5"
           ],
-          "coachText": "Let's learn the finish before the long drive. His king is beside a8, a light corner our bishop controls.\n\nThe final pattern has four jobs: our king seals the nearby squares, our knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate. We start by bringing our king close enough to build that net.\n\nPlay Kc6.",
+          "coachText": "We're White, playing for the win.\n\nLet's learn the finish before the long drive. His king is beside a8, a light corner our bishop controls.\n\nThe final pattern has four jobs: our king seals the nearby squares, our knight protects the bishop, the knight gives the penultimate check, and the bishop gives mate. We start by bringing our king close enough to build that net.\n\nPlay Kc6.",
           "visuals": {
             "arrows": [
               {
@@ -381,7 +381,7 @@
             "g5f3",
             "g5e4"
           ],
-          "coachText": "Now the main technique: the W manoeuvre. He's chosen h8, the wrong corner, so we have to drive him along the back rank toward a8.\n\nWe use one repeatable rhythm: the knight takes the next escape square, the king follows to hold the ground, and the bishop closes the diagonal behind them. The knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so he can't retreat.\n\nPlay Nf7+.",
+          "coachText": "We're White, playing for the win.\n\nNow the main technique: the W manoeuvre. He's chosen h8, the wrong corner, so we have to drive him along the back rank toward a8.\n\nWe use one repeatable rhythm: the knight takes the next escape square, the king follows to hold the ground, and the bishop closes the diagonal behind them. The knight traces the W. Its first checkpoint is f7, where it checks and covers h8 so he can't retreat.\n\nPlay Nf7+.",
           "visuals": {
             "arrows": [
               {
@@ -1204,7 +1204,7 @@
             "d3c2",
             "d3b1"
           ],
-          "coachText": "Back to the moment his king reached c6 in the drive. A check looks tempting, since it forces the king to move. Let's test it and see where the king goes.\n\nPlay Be4+.",
+          "coachText": "We're White, playing for the win.\n\nBack to the moment his king reached c6 in the drive. A check looks tempting, since it forces the king to move. Let's test it and see where the king goes.\n\nPlay Be4+.",
           "visuals": {
             "arrows": [
               {
@@ -1277,7 +1277,7 @@
             "e5d3",
             "e5c4"
           ],
-          "coachText": "A real game, and we're White. Our bishop is on dark squares this time, so the right corners are a1 and h8.\n\nHis king is already on the first rank, so first we bring our king over.\n\nPlay Kd5.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're White. Our bishop is on dark squares this time, so the right corners are a1 and h8.\n\nHis king is already on the first rank, so first we bring our king over.\n\nPlay Kd5.",
           "visuals": {
             "arrows": [
               {
@@ -2442,7 +2442,7 @@
             "d3f1",
             "d3b1"
           ],
-          "coachText": "A real game, and we're White. Our bishop is on light squares, so the king has to go to a8 or h1, and h1 is closer.\n\nWe start by bringing the knight to e2, where it covers c1 and c3.\n\nPlay Ne2.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're White. Our bishop is on light squares, so the king has to go to a8 or h1, and h1 is closer.\n\nWe start by bringing the knight to e2, where it covers c1 and c3.\n\nPlay Ne2.",
           "visuals": {
             "arrows": [
               {
@@ -3151,7 +3151,7 @@
             "f1f4",
             "f1f6"
           ],
-          "coachText": "Welcome to the Vancura and Short-Side Defence. Vancura applies when a rook pawn is on the sixth rank, its rook is trapped in front, and our king is near the far corner.\n\nWe use this loop: attack the pawn sideways; when the king approaches, check it laterally; when the king retreats, attack the pawn again. Rf6 attacks a6, chaining White's rook to a8, and our king stays safely on g7, outside the checking lane.\n\nPlay Rf6.",
+          "coachText": "Welcome to the Vancura Defence.\n\nWhite has a pawn on a6, with his rook stuck in front of it on a8. We're Black and we want to draw. Our rook attacks the pawn from the side, so his rook can't leave a8 without losing it.\n\nHere's the loop: when his king walks over to help, we check it away from the side; when it retreats, we attack the pawn again. Our king stays safe on g7, out of the way of the checks.\n\nSo we start by attacking the pawn.\n\nPlay Rf6.",
           "visuals": {
             "arrows": [
               {
@@ -3494,7 +3494,7 @@
           "acceptedMoves": [
             "f1a1"
           ],
-          "coachText": "Same position. Most rook endings follow one rule: put the rook behind the passed pawn. Let's test that rule here, so we see why the Vancura is needed.\n\nPlay Ra1.",
+          "coachText": "We're Black, trying to hold the draw.\n\nSame position. Most rook endings follow one rule: put the rook behind the passed pawn. Let's test that rule here, so we see why the Vancura is needed.\n\nPlay Ra1.",
           "visuals": {
             "arrows": [
               {
@@ -3650,7 +3650,7 @@
             "a1a3",
             "a1c1"
           ],
-          "coachText": "This is the Vancura transition: once the pawn reaches a7, we stop attacking sideways and put the rook behind it. His rook is stuck on a8, because if it moves, our rook takes the pawn.\n\nOur king must remain on g7 or h7. From there it guards the h-file entry squares and stops his rook escaping with tempo.\n\nPlay Kh7.",
+          "coachText": "We're Black, trying to hold the draw.\n\nThis is the Vancura transition: once the pawn reaches a7, we stop attacking sideways and put the rook behind it. His rook is stuck on a8, because if it moves, our rook takes the pawn.\n\nOur king must remain on g7 or h7. From there it guards the h-file entry squares and stops his rook escaping with tempo.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -3772,7 +3772,7 @@
           "acceptedMoves": [
             "g7f7"
           ],
-          "coachText": "Same position. Let's test the natural move: bring our king towards the centre.\n\nPlay Kf7.",
+          "coachText": "We're Black, trying to hold the draw.\n\nSame position. Let's test the natural move: bring our king towards the centre.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -3899,7 +3899,7 @@
             "f8g8",
             "f8g7"
           ],
-          "coachText": "This is not Vancura: the pawn is an f-pawn, not a rook pawn, so we use the general short-side defence instead.\n\nThe pawn divides the board. Here the g- and h-files are the short side, and the a- through e-files are the long side. We put the king on the short side and leave the long side for our rook. The rook needs distance for lateral checks, ideally three files from the pawn.\n\nPlay Kg7.",
+          "coachText": "We're Black, trying to hold the draw.\n\nThis is not Vancura: the pawn is an f-pawn, not a rook pawn, so we use the general short-side defence instead.\n\nThe pawn divides the board. Here the g- and h-files are the short side, and the a- through e-files are the long side. We put the king on the short side and leave the long side for our rook. The rook needs distance for lateral checks, ideally three files from the pawn.\n\nPlay Kg7.",
           "visuals": {
             "arrows": [
               {
@@ -4105,7 +4105,7 @@
           "acceptedMoves": [
             "f8e8"
           ],
-          "coachText": "Same position. Let's test the common mistake: putting the king on the long side, where our rook needs checking space.\n\nPlay Ke8.",
+          "coachText": "We're Black, trying to hold the draw.\n\nSame position. Let's test the common mistake: putting the king on the long side, where our rook needs checking space.\n\nPlay Ke8.",
           "visuals": {
             "arrows": [
               {
@@ -4292,7 +4292,7 @@
             "f3f5",
             "f3f6"
           ],
-          "coachText": "A real game, and we're Black. Let's check the conditions: rook pawn on a6, his rook in front on a8, and our king safe on g7. That's the Vancura trigger.\n\nSo we attack the pawn from the side.\n\nPlay Rf6.",
+          "coachText": "We're trying to hold the draw.\n\nA real game, and we're Black. Let's check the conditions: rook pawn on a6, his rook in front on a8, and our king safe on g7. That's the Vancura trigger.\n\nSo we attack the pawn from the side.\n\nPlay Rf6.",
           "visuals": {
             "arrows": [
               {
@@ -4405,7 +4405,7 @@
             "e4c4",
             "e4a4"
           ],
-          "coachText": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nHis king and rook protect each other, so our job is to split them up. The tool for that is the Philidor position: his king on b8, his rook right in front on b7, our king on c6 and our queen on a5.\n\nFirst we have to get there. His rook has wandered off to b3, so we start by pushing the king back towards the corner with a check.\n\nPlay Qe5+.",
+          "coachText": "Welcome to Queen against Rook, a win that even strong players fail to find.\n\nWe're White and we want to win. His king and rook protect each other, so our job is to split them up. The tool for that is the Philidor position: his king on b8, his rook right in front on b7, our king on c6 and our queen on a5.\n\nFirst we have to get there. His rook has wandered off to b3, so we start by pushing his king back towards the corner with a check.\n\nPlay Qe5+.",
           "visuals": {
             "arrows": [
               {
@@ -4891,7 +4891,7 @@
             "a5a2",
             "a5a1"
           ],
-          "coachText": "This is the same Philidor position, but now it's our move. The clean technique is to lose one tempo safely, without breaking the box or lining our king and queen up for a rook check.\n\nWe use a queen triangle: three queen moves that force the king out and back while our queen returns to a5. The pieces finish on the same squares, but he'll be the side to move. We begin with a check.\n\nPlay Qe5+.",
+          "coachText": "We're White, playing for the win.\n\nThis is the same Philidor position, but now it's our move. The clean technique is to lose one tempo safely, without breaking the box or lining our king and queen up for a rook check.\n\nWe use a queen triangle: three queen moves that force the king out and back while our queen returns to a5. The pieces finish on the same squares, but he'll be the side to move. We begin with a check.\n\nPlay Qe5+.",
           "visuals": {
             "arrows": [
               {
@@ -5067,7 +5067,7 @@
             "h5b5",
             "h5a5"
           ],
-          "coachText": "Now we transfer the method to the other side of the board. The target is mirrored: our king on f6 boxes in the king, and the rook on g7 is sheltering beside it.\n\nIt's our move, so we use the same three-move triangle to return the queen to h5 with him to move. We start by forcing the king into the corner.\n\nPlay Qd5+.",
+          "coachText": "We're White, playing for the win.\n\nNow we transfer the method to the other side of the board. The target is mirrored: our king on f6 boxes in the king, and the rook on g7 is sheltering beside it.\n\nIt's our move, so we use the same three-move triangle to return the queen to h5 with him to move. We start by forcing the king into the corner.\n\nPlay Qd5+.",
           "visuals": {
             "arrows": [
               {
@@ -5472,7 +5472,7 @@
             "e6e5",
             "e6d5"
           ],
-          "coachText": "A real game, and we're White. This isn't the Philidor position yet, so we don't hunt for the triangle. First we improve the king: it must get close enough to box in his king while the queen controls the other escape squares.\n\nHis rook has just checked us, so we step toward the target setup.\n\nPlay Ke7.",
+          "coachText": "We're playing for the win.\n\nA real game, and we're White. This isn't the Philidor position yet, so we don't hunt for the triangle. First we improve the king: it must get close enough to box in his king while the queen controls the other escape squares.\n\nHis rook has just checked us, so we step toward the target setup.\n\nPlay Ke7.",
           "visuals": {
             "arrows": [
               {

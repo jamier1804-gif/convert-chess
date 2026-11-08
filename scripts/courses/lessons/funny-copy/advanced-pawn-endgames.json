@@ -870,7 +870,7 @@
   },
   "reti-3": {
     "steps": {
-      "1": "Same position. Same position.\n\nPlay Kg7.",
+      "1": "Same position. We're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nSame position.\n\nPlay Kg7.",
       "3": "Black pushed the h-pawn.\n\nKeep moving diagonally. Keep going diagonally.\n\nPlay Kf6.",
       "5": "This time Black's king attacks your pawn from b6. Now the key move.\n\nFrom e5, your king threatens two things at once: f4, into the h-pawn's square, or d6, next to your pawn. Black can't stop both.\n\nPlay Ke5.",
       "7": "Black took your pawn, but spent a move doing it.\n\nNow the other plan works: your king steps into the h-pawn’s square. He spent a move taking your pawn. Now catch his.\n\nPlay Kf4.",
@@ -881,7 +881,7 @@
   },
   "reti-4": {
     "steps": {
-      "1": "Same position. Same position.\n\nPlay Kg7.",
+      "1": "Same position. We're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nSame position.\n\nPlay Kg7.",
       "3": "Keep both plans alive. We keep both plans alive.\n\nPlay Kf6.",
       "5": "Black’s king came to b6 again.\n\nPlay the key move: from e5 you threaten both pawns. Key move again. Threaten both.\n\nPlay Ke5.",
       "7": "This time Black raced the h-pawn instead of taking yours.\n\nSo take the other road: step next to your pawn. He raced, so you go help your pawn.\n\nPlay Kd6.",
@@ -893,7 +893,7 @@
   },
   "reti-5": {
     "steps": {
-      "1": "Same position. Same position.\n\nPlay Kg7.",
+      "1": "Same position. We're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nWe're White, trying to hold the draw.\n\nSame position.\n\nPlay Kg7.",
       "3": "Black moved the king to b6 first, attacking your pawn.\n\nThe same logic applies: keep moving diagonally. He moved his king first. Same logic: keep going diagonally.\n\nPlay Kf6.",
       "5": "Black pushed the h-pawn.\n\nPlay the same key move: from e5 you threaten both pawns. Key move.\n\nPlay Ke5.",
       "7": "Black kept racing.\n\nStep next to your pawn. Step next to your pawn.\n\nPlay Kd6.",

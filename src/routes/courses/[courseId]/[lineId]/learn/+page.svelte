@@ -16,7 +16,7 @@
   import MiniBoard from '$lib/components/MiniBoard.svelte';
   import { createTrainerEngine } from '$lib/trainer/engine';
   import { playMoveSound, playSound, unlockAudio } from '$lib/sound';
-  import { celebrateLessonComplete } from '$lib/confetti';
+  import { celebrateExampleComplete, celebrateLessonComplete } from '$lib/confetti';
   import MoveEffect from '$lib/components/MoveEffect.svelte';
   import { pieceSet, boardTheme, coachTone, arrowMode } from '$lib/stores/progress';
   import { retryLine, wrongLine } from '$lib/voice';
@@ -271,6 +271,8 @@
           if (line.sequenceCount >= 5 && line.sequenceIndex % PART_SIZE === 0) {
             celebrateLessonComplete();
             track('lesson_part_completed', { courseId, lineId: line.sequenceId, part: line.sequenceIndex / PART_SIZE, parts: Math.ceil(line.sequenceCount / PART_SIZE) });
+          } else {
+            celebrateExampleComplete();
           }
           void resetPanelScroll();
           return;
@@ -838,8 +840,12 @@
       };
     });
   });
+  // The picker's lessons are identified by their first example's id. Once an
+  // example in the same lesson is open, lineId is that example's own id, so
+  // match on the lesson's id instead or the picker snaps back to example 1.
+  $: currentLessonId = line?.sequenceId ?? lineId;
   $: selectedCourseExample = Math.max(0, courseExampleItems.findIndex(
-    (item) => item.courseId === courseId && item.lessonId === lineId && item.example === currentExampleIndex,
+    (item) => item.courseId === courseId && item.lessonId === currentLessonId && item.example === currentExampleIndex,
   ));
 
   async function openExample(index: number) {
@@ -856,7 +862,7 @@
   }
 
   function exampleComplete(item: typeof courseExampleItems[number]) {
-    if (item.courseId === courseId && item.lessonId === lineId) return item.example <= examplesDoneHere;
+    if (item.courseId === courseId && item.lessonId === currentLessonId) return item.example <= examplesDoneHere;
     const progress = readLineProgress(item.courseId, item.lessonId);
     return !!progress.learnCompletedAt || item.example <= (progress.examplesDone ?? 0);
   }
@@ -882,14 +888,14 @@
       to_lesson: item.lessonId,
       to_example: item.example,
     });
-    if (item.courseId === courseId && item.lessonId === lineId) {
+    if (item.courseId === courseId && item.lessonId === currentLessonId) {
       const target = sequenceExamples.find((candidate) => candidate.sequenceIndex === item.example);
       if (target) {
         await openExample(item.example);
-      } else if (previewTotal && item.example > 2 && examplesDoneHere >= 2) {
-        // The paywall's copy congratulates finishing example 1, so it must
-        // not fire from jumping ahead in the picker before that's true.
-        showFeaturePaywall('premium_lesson_done');
+      } else if (previewTotal && item.example > 2) {
+        // Past the free preview. The "great job" wording is only true once the
+        // preview has been played; before that it is a plain locked-lesson prompt.
+        showFeaturePaywall(examplesDoneHere >= 2 ? 'premium_lesson_done' : 'premium_lesson');
       }
       return;
     }

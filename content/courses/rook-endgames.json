@@ -29,7 +29,7 @@
           "acceptedMoves": [
             "b8a8"
           ],
-          "coachText": "Welcome to Rook Endgames: Passive Rook Defence.\n\nNormally a defending rook should be active and check the enemy king. In passive defence our rook stays on the back rank instead, because if it left, we'd get mated. That sounds bad, but sometimes it's good enough, and the pawn's file decides when.\n\nWe're Black, against a rook pawn, and White just pushed it with check. So we go into the corner.\n\nPlay Ka8.",
+          "coachText": "Welcome to Passive Rook Defence.\n\nWe're Black, against a rook pawn, and we want to draw. Normally a defending rook should be active and check the enemy king. In passive defence our rook stays on the back rank instead, because if it left, we'd get mated. That sounds bad, but sometimes it's good enough, and the pawn's file decides when.\n\nWhite just pushed the pawn with check, so we go into the corner.\n\nPlay Ka8.",
           "visuals": {
             "arrows": [
               {
@@ -123,7 +123,7 @@
             "g8e8",
             "g8d8"
           ],
-          "coachText": "A new position: now it's a knight pawn, on the b-file. Passive defence is still good enough here.\n\nHe just pushed the pawn to b7, which looks dangerous, but that left b6 empty and the sixth rank open. We check along it, and his king is cut off from the pawn.\n\nPlay Rg6+.",
+          "coachText": "We're Black, trying to hold the draw.\n\nA new position: now it's a knight pawn, on the b-file. Passive defence is still good enough here.\n\nHe just pushed the pawn to b7, which looks dangerous, but that left b6 empty and the sixth rank open. We check along it, and his king is cut off from the pawn.\n\nPlay Rg6+.",
           "visuals": {
             "arrows": [
               {
@@ -191,7 +191,7 @@
             "a6a5",
             "b6b7"
           ],
-          "coachText": "Same knight pawn, but now we're White, trying to win. Let's try improving with rook checks before we push.\n\nPlay Rb7+.",
+          "coachText": "We're playing for the win.\n\nSame knight pawn, but now we're White, trying to win. Let's try improving with rook checks before we push.\n\nPlay Rb7+.",
           "visuals": {
             "arrows": [
               {
@@ -328,7 +328,7 @@
             "h7b7",
             "h7a7"
           ],
-          "coachText": "A new position: now it's a bishop pawn, on the c-file, and that makes a big difference.\n\nOur pawn on c6 shields our king from checks along the sixth rank, and there's an extra file on the outside, the a-file, for our rook to check from. With his king on b8, we start with a check. If our rook goes straight to the a-file, his rook comes to the sixth rank, and our pawn can't move without exposing our king.\n\nPlay Rb7+.",
+          "coachText": "We're White, playing for the win.\n\nA new position: now it's a bishop pawn, on the c-file, and that makes a big difference.\n\nOur pawn on c6 shields our king from checks along the sixth rank, and there's an extra file on the outside, the a-file, for our rook to check from. With his king on b8, we start with a check. If our rook goes straight to the a-file, his rook comes to the sixth rank, and our pawn can't move without exposing our king.\n\nPlay Rb7+.",
           "visuals": {
             "arrows": [
               {
@@ -513,7 +513,7 @@
             "f7c7",
             "f7a7"
           ],
-          "coachText": "A new position: the same bishop pawn, with his king on c8 and our rook on f7. The move order depends on where his king stands.\n\nHere we don't need a check: we go straight to the outside file.\n\nPlay Ra7.",
+          "coachText": "We're White, playing for the win.\n\nA new position: the same bishop pawn, with his king on c8 and our rook on f7. The move order depends on where his king stands.\n\nHere we don't need a check: we go straight to the outside file.\n\nPlay Ra7.",
           "visuals": {
             "arrows": [
               {
@@ -666,7 +666,7 @@
             "h7b7",
             "b2b3"
           ],
-          "coachText": "A new position: we have a second b-pawn, and this should win. The plan is to force a rook trade, so that one pawn is left to queen.\n\nFirst we bring the spare pawn up.\n\nPlay b4.",
+          "coachText": "We're White, playing for the win.\n\nA new position: we have a second b-pawn, and this should win. The plan is to force a rook trade, so that one pawn is left to queen.\n\nFirst we bring the spare pawn up.\n\nPlay b4.",
           "visuals": {
             "arrows": [
               {
@@ -856,7 +856,7 @@
             "h6d6",
             "h6c6"
           ],
-          "coachText": "A new position: our spare pawn is already on b5, and his rook went to f8. From the sixth rank, our rook keeps his rook stuck on the back rank.\n\nWith the second pawn this close, the front pawn can go.\n\nPlay b7.",
+          "coachText": "We're White, playing for the win.\n\nA new position: our spare pawn is already on b5, and his rook went to f8. From the sixth rank, our rook keeps his rook stuck on the back rank.\n\nWith the second pawn this close, the front pawn can go.\n\nPlay b7.",
           "visuals": {
             "arrows": [
               {
@@ -1210,7 +1210,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Welcome to Lucena: Building the Bridge, the most important winning rook ending.\n\nWe have a rook and a pawn against a rook, and our pawn is on the seventh rank with our king in front of it. As long as it's not a rook pawn, this wins by force, if we know the technique.\n\nThe problem is our own king, which blocks the pawn. If it steps aside, his rook checks it from the side. So first, we drive his king further away with a check.\n\nPlay Rd1+.",
+          "coachText": "Welcome to Lucena: Building the Bridge, the most important winning rook ending.\n\nWe're White and we want to win. We have a rook and a pawn against a rook, with our pawn on the seventh rank and our king in front of it. As long as it's not a rook pawn, this wins by force, if we know the technique.\n\nThe problem is our own king, which blocks the pawn. If it steps aside, his rook checks it from the side. So first, we drive his king further away with a check.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -1341,7 +1341,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position, so we check his king away again.\n\nPlay Rd1+.",
+          "coachText": "We're White, playing for the win.\n\nSame position, so we check his king away again.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -1566,7 +1566,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position. We cut his king off first.\n\nPlay Rd1+.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We cut his king off first.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -1881,7 +1881,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position. We start with the check that drives his king away from the pawn.\n\nPlay Rd1+.",
+          "coachText": "We're White, playing for the win.\n\nWe're White, playing for the win.\n\nWe're White, playing for the win.\n\nSame position. We start with the check that drives his king away from the pawn.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -2251,7 +2251,7 @@
           "acceptedMoves": [
             "d4d5"
           ],
-          "coachText": "A new position from the same line: our king is on c6, and his king came up to e6 instead of waiting. A clever defensive try.\n\nIt looks like the moment to build the fifth-rank bridge, so let's test it.\n\nPlay Rd5.",
+          "coachText": "We're White, playing for the win.\n\nA new position from the same line: our king is on c6, and his king came up to e6 instead of waiting. A clever defensive try.\n\nIt looks like the moment to build the fifth-rank bridge, so let's test it.\n\nPlay Rd5.",
           "visuals": {
             "arrows": [
               {
@@ -2328,7 +2328,7 @@
             "d4c4",
             "d4a4"
           ],
-          "coachText": "Same position. We check the king away first, so that his king can no longer reach our rook when it goes up to the fifth rank.\n\nPlay Rd6+.",
+          "coachText": "We're White, playing for the win.\n\nSame position. We check the king away first, so that his king can no longer reach our rook when it goes up to the fifth rank.\n\nPlay Rd6+.",
           "visuals": {
             "arrows": [
               {
@@ -2543,7 +2543,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position. We start with the check that drives his king away from the pawn.\n\nPlay Rd1+.",
+          "coachText": "We're White, playing for the win.\n\nWe're White, playing for the win.\n\nWe're White, playing for the win.\n\nSame position. We start with the check that drives his king away from the pawn.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -2703,7 +2703,7 @@
             "e1c1",
             "e1b1"
           ],
-          "coachText": "Same position. We start with the check that drives his king away from the pawn.\n\nPlay Rd1+.",
+          "coachText": "We're White, playing for the win.\n\nWe're White, playing for the win.\n\nWe're White, playing for the win.\n\nSame position. We start with the check that drives his king away from the pawn.\n\nPlay Rd1+.",
           "visuals": {
             "arrows": [
               {
@@ -2954,7 +2954,7 @@
           "acceptedMoves": [
             "h8d8"
           ],
-          "coachText": "Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.\n\nThis time we're the defender: White is a pawn down and trying to draw. His king and pawn haven't reached our third rank yet, and our king stands on the queening square. Philidor is a defensive technique designed to stop Black reaching Lucena. First, let's test the natural active move.\n\nPlay Rd8+.",
+          "coachText": "Welcome to Philidor: The Third-Rank Wall, the key drawing method in rook endings.\n\nWe're White, a pawn down, and we want to draw. His king and pawn haven't reached our third rank yet, and our king stands on the queening square. Philidor is a defensive technique designed to stop Black reaching Lucena.\n\nFirst, let's test the natural active move.\n\nPlay Rd8+.",
           "visuals": {
             "arrows": [
               {
@@ -3131,7 +3131,7 @@
             "e1f1",
             "e1d1"
           ],
-          "coachText": "Same position. The clean solution is to cut his king off on our third rank.\n\nWith our rook on the third rank, his king can't cross it, so it can never get in front of its pawn.\n\nPlay Rh3.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position. The clean solution is to cut his king off on our third rank.\n\nWith our rook on the third rank, his king can't cross it, so it can never get in front of its pawn.\n\nPlay Rh3.",
           "visuals": {
             "arrows": [
               {
@@ -3429,7 +3429,7 @@
           "acceptedMoves": [
             "h3g3"
           ],
-          "coachText": "He's just pushed his pawn onto our third rank. Let's test staying on the third rank anyway.\n\nPlay Rg3.",
+          "coachText": "We're White, trying to hold the draw.\n\nHe's just pushed his pawn onto our third rank. Let's test staying on the third rank anyway.\n\nPlay Rg3.",
           "visuals": {
             "arrows": [
               {
@@ -3667,7 +3667,7 @@
             "h3h7",
             "h3h8"
           ],
-          "coachText": "Same position: the pawn has just reached our third rank. We switch plans now: go to the far end and get ready to check from behind.\n\nPlay Rh8.",
+          "coachText": "We're White, trying to hold the draw.\n\nSame position: the pawn has just reached our third rank. We switch plans now: go to the far end and get ready to check from behind.\n\nPlay Rh8.",
           "visuals": {
             "arrows": [
               {
@@ -3855,7 +3855,7 @@
             "g2f1",
             "g2f2"
           ],
-          "coachText": "Welcome to Rook in Front of the Pawn.\n\nIn rook endings, the best place for our rook is usually behind a passed pawn. Sometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other. Our rook is badly placed in front of the pawn, but his is worse still, beside the pawn instead of behind it.\n\nSo we move our rook away with check, clearing a8.\n\nPlay Rf8+.",
+          "coachText": "Welcome to Rook in Front of the Pawn.\n\nWe're White and we want to win. In rook endings, the best place for our rook is usually behind a passed pawn. Sometimes it ends up in front instead, and once the pawn gets to the seventh, the outcome is usually clear one way or the other.\n\nOur rook is badly placed in front of the pawn, but his is worse still, beside the pawn instead of behind it. So we move our rook away with check, clearing a8.\n\nPlay Rf8+.",
           "visuals": {
             "arrows": [
               {
@@ -3969,7 +3969,7 @@
           "acceptedMoves": [
             "g7f6"
           ],
-          "coachText": "A new position: our rook is now behind the pawn, on a1, and we're Black. From a1 it attacks the pawn and watches a8, so White's rook can't simply move away, and ours must never leave the a-file.\n\nOur king looks close enough to win the pawn. Let's test it.\n\nPlay Kf6.",
+          "coachText": "We're trying to hold the draw.\n\nA new position: our rook is now behind the pawn, on a1, and we're Black. From a1 it attacks the pawn and watches a8, so White's rook can't simply move away, and ours must never leave the a-file.\n\nOur king looks close enough to win the pawn. Let's test it.\n\nPlay Kf6.",
           "visuals": {
             "arrows": [
               {
@@ -4032,7 +4032,7 @@
           "acceptedMoves": [
             "g7f7"
           ],
-          "coachText": "Same position. This time we stay on the seventh rank but bring the king closer. Let's test it.\n\nPlay Kf7.",
+          "coachText": "We're Black, trying to hold the draw.\n\nSame position. This time we stay on the seventh rank but bring the king closer. Let's test it.\n\nPlay Kf7.",
           "visuals": {
             "arrows": [
               {
@@ -4129,7 +4129,7 @@
             "a1a5",
             "a1a6"
           ],
-          "coachText": "Same position. The right defence is to wait.\n\nWe keep the rook behind the pawn and walk the king between g7 and h7, two squares where it's never in danger.\n\nPlay Kh7.",
+          "coachText": "We're Black, trying to hold the draw.\n\nSame position. The right defence is to wait.\n\nWe keep the rook behind the pawn and walk the king between g7 and h7, two squares where it's never in danger.\n\nPlay Kh7.",
           "visuals": {
             "arrows": [
               {
@@ -4238,7 +4238,7 @@
           "acceptedMoves": [
             "a1b1"
           ],
-          "coachText": "A new position: his king came up to b6 and now defends the pawn. Now there's a real threat: with the pawn defended, his rook can go to b8 and the pawn promotes.\n\nSo we check the king away.\n\nPlay Rb1+.",
+          "coachText": "We're Black, trying to hold the draw.\n\nA new position: his king came up to b6 and now defends the pawn. Now there's a real threat: with the pawn defended, his rook can go to b8 and the pawn promotes.\n\nSo we check the king away.\n\nPlay Rb1+.",
           "visuals": {
             "arrows": [
               {
@@ -4314,7 +4314,7 @@
           "acceptedMoves": [
             "a1a5"
           ],
-          "coachText": "A new position: he has a second pawn, on g6, and this is still a draw. We leave our king on g7: it can't take on g6, because his rook would leave with check.\n\nSo we wait with the rook. Let's test bringing it up to a5, with check.\n\nPlay Ra5+.",
+          "coachText": "We're Black, trying to hold the draw.\n\nA new position: he has a second pawn, on g6, and this is still a draw. We leave our king on g7: it can't take on g6, because his rook would leave with check.\n\nSo we wait with the rook. Let's test bringing it up to a5, with check.\n\nPlay Ra5+.",
           "visuals": {
             "arrows": [
               {
@@ -4407,7 +4407,7 @@
             "a1a6",
             "a1c1"
           ],
-          "coachText": "Same position. We wait on a safe square of the a-file.\n\nPlay Ra2.",
+          "coachText": "We're Black, trying to hold the draw.\n\nSame position. We wait on a safe square of the a-file.\n\nPlay Ra2.",
           "visuals": {
             "arrows": [
               {
@@ -4512,7 +4512,7 @@
           "acceptedMoves": [
             "a2b2"
           ],
-          "coachText": "A new position: the extra pawn is on h6, and our king is on h7. Without a pawn on g7, the h7 square is enough.\n\nWe don't take on h6, because his rook would leave with check. His king just came to b6, so we check it.\n\nPlay Rb2+.",
+          "coachText": "We're Black, trying to hold the draw.\n\nA new position: the extra pawn is on h6, and our king is on h7. Without a pawn on g7, the h7 square is enough.\n\nWe don't take on h6, because his rook would leave with check. His king just came to b6, so we check it.\n\nPlay Rb2+.",
           "visuals": {
             "arrows": [
               {
@@ -4590,7 +4590,7 @@
             "f2f3",
             "f2f4"
           ],
-          "coachText": "A new position: we're White, and our extra pawn is on f2. An f-pawn is far enough from g7 and h7 to break his defence.\n\nHis rook is tied to the a-file, so we push the pawn.\n\nPlay f4.",
+          "coachText": "We're playing for the win.\n\nA new position: we're White, and our extra pawn is on f2. An f-pawn is far enough from g7 and h7 to break his defence.\n\nHis rook is tied to the a-file, so we push the pawn.\n\nPlay f4.",
           "visuals": {
             "arrows": [
               {
